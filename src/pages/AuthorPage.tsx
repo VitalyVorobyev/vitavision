@@ -1,64 +1,58 @@
 import { use, useMemo } from "react";
-import { Navigate, useParams } from "react-router";
+import { Link, Navigate, useParams } from "react-router";
+import { ButtonLink, SkeletonRows } from "@vitavision/ui";
+import { ExternalLink } from "lucide-react";
 import SeoHead from "../components/seo/SeoHead.tsx";
-import AuthorHeader from "../components/authors/AuthorHeader.tsx";
-import AuthorTimeline from "../components/authors/AuthorTimeline.tsx";
-import AuthorContribution from "../components/authors/AuthorContribution.tsx";
-import AuthorNarratives from "../components/authors/AuthorNarratives.tsx";
 import AuthorPapersTable from "../components/authors/AuthorPapersTable.tsx";
-import AuthorCoauthors from "../components/authors/AuthorCoauthors.tsx";
+import AuthorCoauthorsTable from "../components/authors/AuthorCoauthorsTable.tsx";
+import { LinkList, PageGroups, RegisterHeader, RegisterSection } from "../components/scholarly/Register.tsx";
 import { PapersContext } from "../lib/atlas/papersContext.ts";
 import { useAuthorsIndex } from "../lib/atlas/useAuthorsIndex.ts";
 import { useScholarlyIndex } from "../lib/atlas/useScholarlyIndex.ts";
 import { coAuthorsOf } from "../lib/atlas/authorStats.ts";
 import {
     authorNarrativesUnion,
+    authorReadout,
     authorSeoDescription,
     buildAuthorPaperRows,
-    buildAuthorSummary,
     buildCoAuthorRows,
-    buildTimelineEntries,
     groupContributionByDomain,
 } from "../lib/atlas/authorView.ts";
 import useMediaQuery from "../hooks/useMediaQuery.ts";
 import NotFound from "./NotFound.tsx";
 import type { ScholarlyPageMeta, ScholarlyPaper } from "../lib/atlas/scholarlyTypes.ts";
 
-// Referentially-stable empty fallbacks, so a `useMemo` dependency array never
-// sees a "new" empty object/array on every render while the scholarly index
-// or the author's own paper list are still unresolved.
+// Referentially-stable empty fallbacks, so a `useMemo` dependency array never sees a "new"
+// empty object/array on every render while the indexes are still unresolved.
 const EMPTY_PAPER_IDS: string[] = [];
 const EMPTY_SCHOLARLY_PAPERS: Record<string, ScholarlyPaper> = {};
 const EMPTY_PAGES: Record<string, ScholarlyPageMeta> = {};
 const EMPTY_COAUTHOR_PAPERS: Record<string, Record<string, string[]>> = {};
 
+const CONTAINER = "mx-auto flex w-full min-w-0 max-w-[1180px] flex-col gap-10 px-4 py-6 lg:px-6";
+
 function AuthorPageSkeleton() {
     return (
-        <div className="mx-auto max-w-[1100px] px-4 py-9 lg:px-8" aria-busy="true">
-            <div className="flex max-w-[720px] animate-pulse flex-col gap-4">
-                <div className="h-3 w-40 rounded bg-raised" />
-                <div className="h-9 w-2/3 rounded bg-raised" />
-                <div className="h-5 w-full rounded bg-raised" />
-                <div className="h-24 w-full rounded bg-raised" />
-            </div>
+        <div className={CONTAINER} aria-busy="true">
+            <SkeletonRows rows={8} />
         </div>
     );
 }
 
 export default function AuthorPage() {
-    const { id } = useParams<{ id: string }>();
+    const { id = "" } = useParams<{ id: string }>();
     const authorsIndex = useAuthorsIndex();
     const { index: scholarly, status } = useScholarlyIndex();
     const papers = use(PapersContext);
-    const isDesktop = useMediaQuery("(min-width: 1024px)", true);
+    const desktop = useMediaQuery("(min-width: 1024px)", true);
+    const tablet = useMediaQuery("(min-width: 640px)", true);
+    const layout = desktop ? "desktop" : tablet ? "tablet" : "phone";
 
-    const author = id ? authorsIndex.authors[id] : undefined;
-    // Every hook below must run on every render regardless of whether `author`
-    // resolves, so the early returns for "loading"/"redirect"/"not found"
-    // further down never change the hook count between renders.
+    const author = authorsIndex.authors[id];
+    // Every hook below runs on every render, whether or not `author` resolves, so the early
+    // returns further down never change the hook count between renders.
     const authorPaperIds = author?.papers ?? EMPTY_PAPER_IDS;
-
-    const scholarlyAuthor = scholarly?.authors[id ?? ""];
+    const scholarlyAuthor = scholarly?.authors[id];
     const scholarlyPapers = scholarly?.papers ?? EMPTY_SCHOLARLY_PAPERS;
     const pages = scholarly?.pages ?? EMPTY_PAGES;
     const coauthorPapers = scholarly?.coauthorPapers ?? EMPTY_COAUTHOR_PAPERS;
@@ -67,72 +61,98 @@ export default function AuthorPage() {
         () => authorNarrativesUnion(authorPaperIds, scholarlyPapers),
         [authorPaperIds, scholarlyPapers],
     );
-    const summary = useMemo(
-        () => buildAuthorSummary(scholarlyAuthor, authorPaperIds.length, narratives.length),
-        [scholarlyAuthor, authorPaperIds.length, narratives.length],
-    );
-    const contributionGroups = useMemo(
+    const pageGroups = useMemo(
         () => groupContributionByDomain(authorPaperIds, scholarlyPapers, pages),
         [authorPaperIds, scholarlyPapers, pages],
     );
-    const timelineEntries = useMemo(
-        () => buildTimelineEntries(authorPaperIds, papers, scholarlyPapers, pages),
-        [authorPaperIds, papers, scholarlyPapers, pages],
-    );
     const paperRows = useMemo(
-        () => buildAuthorPaperRows(authorPaperIds, papers, scholarlyPapers, pages),
-        [authorPaperIds, papers, scholarlyPapers, pages],
+        () => buildAuthorPaperRows(id, authorPaperIds, papers, authorsIndex, scholarlyPapers, pages),
+        [id, authorPaperIds, papers, authorsIndex, scholarlyPapers, pages],
     );
-    const coAuthors = useMemo(
-        () => (id ? coAuthorsOf(id, authorsIndex, coauthorPapers) : []),
-        [id, authorsIndex, coauthorPapers],
+    const coAuthorRows = useMemo(
+        () => buildCoAuthorRows(coAuthorsOf(id, authorsIndex, coauthorPapers), papers),
+        [id, authorsIndex, coauthorPapers, papers],
     );
-    const coAuthorRows = useMemo(() => buildCoAuthorRows(coAuthors, papers), [coAuthors, papers]);
 
-    // The identity index arrives asynchronously on the client (SSR/prerender
-    // gets it synchronously). An empty register means "still loading", not
-    // "unknown id" — check that before falling through to alias/404.
+    // The identity index arrives asynchronously on the client (SSR/prerender gets it
+    // synchronously). An empty register means "still loading", not "unknown id".
     const authorsLoaded = Object.keys(authorsIndex.authors).length > 0;
 
     if (!author) {
         if (!authorsLoaded) return <AuthorPageSkeleton />;
-        const canonicalId = id ? authorsIndex.aliases[id] : undefined;
+        const canonicalId = authorsIndex.aliases[id];
         if (canonicalId) return <Navigate to={`/authors/${canonicalId}`} replace />;
         return <NotFound />;
     }
 
     const papersLoaded = Object.keys(papers).length > 0;
-    const scholarlyLoaded = status === "ready" && scholarly !== null;
-
-    if (!papersLoaded || !scholarlyLoaded) {
-        return <AuthorPageSkeleton />;
-    }
+    if (!papersLoaded || status !== "ready" || scholarly === null) return <AuthorPageSkeleton />;
 
     const description = authorSeoDescription(author.name, authorPaperIds.length, scholarlyAuthor?.pageCount ?? 0);
 
     return (
-        <div className="mx-auto max-w-[1100px] px-4 py-9 lg:px-8">
+        <div className={CONTAINER}>
             <SeoHead title={author.name} description={description} url={`/authors/${id}`} ogType="profile" />
 
-            <div className="flex flex-col gap-9">
-                <AuthorHeader id={id ?? ""} name={author.name} orcid={author.orcid} summary={summary} />
+            <RegisterHeader
+                back={{ to: "/atlas?view=people", label: "People" }}
+                title={author.name}
+                titleClassName="text-[28px] font-bold -tracking-[0.5px] sm:text-[34px]"
+                readout={authorReadout(authorPaperIds.length, scholarlyAuthor)}
+                actions={
+                    <>
+                        {author.orcid && (
+                            <ButtonLink
+                                href={`https://orcid.org/${author.orcid}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                icon={<ExternalLink />}
+                            >
+                                ORCID
+                            </ButtonLink>
+                        )}
+                        <ButtonLink
+                            href={`https://openalex.org/${id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            icon={<ExternalLink />}
+                        >
+                            OpenAlex
+                        </ButtonLink>
+                        <ButtonLink asChild>
+                            <Link to={`/atlas?view=people&mode=network&person=${id}`}>Network</Link>
+                        </ButtonLink>
+                    </>
+                }
+            />
 
-                <AuthorTimeline entries={timelineEntries} isDesktop={isDesktop} />
+            <RegisterSection title="Papers" count={paperRows.length}>
+                <AuthorPapersTable rows={paperRows} layout={layout} />
+            </RegisterSection>
 
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
-                    <AuthorContribution groups={contributionGroups} isDesktop={isDesktop} />
-                    <AuthorNarratives narratives={narratives} />
-                </div>
+            {pageGroups.length > 0 && (
+                <RegisterSection title="Pages by domain">
+                    <PageGroups groups={pageGroups} wide={tablet} />
+                </RegisterSection>
+            )}
 
-                <AuthorPapersTable rows={paperRows} />
+            {coAuthorRows.length > 0 && (
+                <RegisterSection title="Co-authors" count={coAuthorRows.length}>
+                    <AuthorCoauthorsTable rows={coAuthorRows} layout={layout} />
+                </RegisterSection>
+            )}
 
-                <AuthorCoauthors
-                    subjectId={id ?? ""}
-                    subjectName={author.name}
-                    coAuthors={coAuthors}
-                    rows={coAuthorRows}
-                />
-            </div>
+            {narratives.length > 0 && (
+                <RegisterSection title="Narratives" count={narratives.length}>
+                    <LinkList
+                        items={narratives.map((n) => ({
+                            key: n.slug,
+                            to: `/atlas/narratives/${n.slug}`,
+                            label: n.title,
+                        }))}
+                    />
+                </RegisterSection>
+            )}
         </div>
     );
 }

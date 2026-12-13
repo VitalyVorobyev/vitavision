@@ -63,9 +63,10 @@ const SCHOLARLY = scholarly(
             cites: [],
             citedBy: Array.from({ length: 15 }, (_, i) => `c${i}`),
             narratives: [],
+            usedIn: [],
         },
-        vit: { primaryPages: ["vit-page"], citingPages: [], cites: [], citedBy: ["c1"], narratives: [] },
-        sift: { primaryPages: [], citingPages: ["a"], cites: [], citedBy: ["c1", "c2"], narratives: [] },
+        vit: { primaryPages: ["vit-page"], citingPages: [], cites: [], citedBy: ["c1"], narratives: [], usedIn: [] },
+        sift: { primaryPages: [], citingPages: ["a"], cites: [], citedBy: ["c1", "c2"], narratives: [], usedIn: [] },
         // fast: no scholarly entry at all — never cited/citing.
     },
     {

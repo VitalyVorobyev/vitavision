@@ -5,6 +5,7 @@ import type {
     ScholarlyPaperInput,
     ScholarlyAuthorsInput,
     ScholarlyNarrativeInput,
+    ScholarlyUseInput,
     BuildScholarlyIndexInput,
 } from "./scholarly.ts";
 
@@ -34,6 +35,7 @@ function build(overrides: Partial<BuildScholarlyIndexInput>): ReturnType<typeof 
         papers: [],
         authorsIndex: emptyAuthorsIndex(),
         narratives: [],
+        uses: [],
         ...overrides,
     });
 }
@@ -130,6 +132,54 @@ describe("buildScholarlyIndex — narratives", () => {
     it("a paper with no reaching narrative gets an empty list", () => {
         const result = build({ papers: [paper({ id: "p1" })] });
         expect(result.papers.p1.narratives).toEqual([]);
+    });
+});
+
+describe("buildScholarlyIndex — usedIn", () => {
+    const use = (overrides: Partial<ScholarlyUseInput> & Pick<ScholarlyUseInput, "kind" | "slug" | "title">) => ({
+        pages: [],
+        ...overrides,
+    });
+
+    it("collects labs, posts and demos naming a primary page, or named by it; labs first, then by title", () => {
+        const result = build({
+            papers: [paper({ id: "p1" }), paper({ id: "p2" })],
+            pages: [
+                page({
+                    slug: "pg1",
+                    title: "Page One",
+                    sources: { primary: "paper:p1" },
+                    relatedPosts: ["post-b", "unpublished-post"],
+                    relatedDemos: ["demo-a"],
+                }),
+                page({ slug: "pg2", title: "Page Two", sources: { primary: "paper:p1" } }),
+                // A page citing p2 only as a reference: its uses do not reach p2.
+                page({ slug: "pg3", title: "Page Three", sources: { references: ["paper:p2"] } }),
+            ],
+            uses: [
+                use({ kind: "demo", slug: "demo-a", title: "Demo A" }),
+                use({ kind: "post", slug: "post-b", title: "Post B" }),
+                use({ kind: "post", slug: "post-a", title: "Post A", pages: ["pg2", "pg3"] }),
+                use({ kind: "lab", slug: "lab-z", title: "Lab Z", pages: ["pg1", "pg2"] }),
+            ],
+        });
+
+        expect(result.papers.p1.usedIn).toEqual([
+            { kind: "lab", slug: "lab-z", title: "Lab Z" },
+            { kind: "post", slug: "post-a", title: "Post A" },
+            { kind: "post", slug: "post-b", title: "Post B" },
+            { kind: "demo", slug: "demo-a", title: "Demo A" },
+        ]);
+        expect(result.papers.p2.usedIn).toEqual([]);
+    });
+
+    it("lists a use once when both sides name each other", () => {
+        const result = build({
+            papers: [paper({ id: "p1" })],
+            pages: [page({ slug: "pg", title: "Page", sources: { primary: "paper:p1" }, relatedPosts: ["post"] })],
+            uses: [use({ kind: "post", slug: "post", title: "Post", pages: ["pg"] })],
+        });
+        expect(result.papers.p1.usedIn).toEqual([{ kind: "post", slug: "post", title: "Post" }]);
     });
 });
 
@@ -243,6 +293,7 @@ describe("buildScholarlyIndex — network", () => {
                 paperAuthors: { pOld: ["a", "b", "c"], pNew: ["a", "b"] },
             },
             narratives: [],
+            uses: [],
         };
     }
 

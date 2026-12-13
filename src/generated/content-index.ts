@@ -1368,6 +1368,35 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "hartley-sturm-triangulation",
+    "frontmatter": {
+      "title": "Hartley–Sturm Optimal Two-View Triangulation",
+      "summary": "Triangulate a point from one noisy correspondence in two views with a known fundamental matrix: find the globally optimal corrected image points by minimising a one-variable rational function whose stationary points are the roots of a degree-6 polynomial.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 14,
+      "access": "public",
+      "prerequisites": [
+        "epipolar-geometry",
+        "pinhole-camera-model",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "tags": [
+        "two-view-geometry",
+        "optimization",
+        "classical"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "hartley1997-triangulation",
+        "notes": "Hartley and Sturm, CVIU 1997. Cost = sum of squared image distances\nto the corrected points (Eq. 2), rewritten as a sum of squared\npoint-to-line distances over corresponding epipolar lines (Eq. 3).\nCanonical frame: u = u' = (0,0,1), epipoles (1,0,f) and (1,0,f'),\nF with entries f, f', a, b, c, d (§4.2). s(t) (Eq. 4), s'(t)\n(Eq. 5), degree-6 numerator (Eq. 6); evaluate s at the real part of\nevery root and at t = infinity. Baselines in §5: Linear-Eigen,\nLinear-LS (Eq. 7), Iterative-Eigen/LS, Mid-point, Poly-Abs.\n"
+      },
+      "date": "2026-12-13",
+      "year": 1997
+    }
+  },
+  {
     "slug": "heikkila-four-step-calibration",
     "frontmatter": {
       "title": "Heikkilä–Silvén Four-Step Camera Calibration",
@@ -1697,6 +1726,45 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "kneip-p3p",
+    "frontmatter": {
+      "title": "Kneip P3P: Direct Perspective-Three-Point Solver",
+      "summary": "Closed-form minimal solver for absolute camera pose from three 2D-3D correspondences: two intermediate frames reduce the relative pose to two angles, which are found from a quartic in cos θ and back-substituted directly into the camera centre and rotation.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 13,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "lambda-twist-p3p",
+          "confidence": "medium",
+          "caution": "Evidence is Persson & Nordberg's own benchmark on 10^7 noise-free samples: Lambda Twist is faster with fewer failures; no comparison under image noise is reported."
+        }
+      ],
+      "tags": [
+        "pose-estimation",
+        "classical",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "kneip2011-p3p",
+        "references": [
+          "persson2018-lambda-twist"
+        ],
+        "notes": "Kneip, Scaramuzza, Siegwart, CVPR 2011. Intermediate camera frame tau\n(Eq. 1) and world frame eta (Eq. 2); two free parameters alpha, theta;\nb = cot(beta) (Eq. 3); C^Pi, C^eta, Q (Eqs. 4-6); P3 in tau (Eq. 7);\nphi1, phi2 (Eq. 8); cot(alpha) (Eq. 9); phi2 form of Eq. 10 checked by\nsubstitution into the printed quartic coefficients a4..a0 (Eq. 11);\nC and R (Eqs. 12-13). Experiments: 4x4x4 point cloud, C = (0,0,6),\n640x480, f = 800 px, noise 0-5 px (Sec. 3).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2011
+    }
+  },
+  {
     "slug": "kumar-generalized-rac",
     "frontmatter": {
       "title": "Kumar-Ahuja Generalized Radial Alignment Constraint",
@@ -1726,6 +1794,34 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-04-23",
       "year": 2014
+    }
+  },
+  {
+    "slug": "lambda-twist-p3p",
+    "frontmatter": {
+      "title": "Lambda Twist: Cubic-Based Perspective-Three-Point Solver",
+      "summary": "Minimal solver for absolute camera pose from three 2D-3D correspondences: eliminate the pose to leave the three ray distances, diagonalise a pencil of two quadratic forms through one real root of a cubic, and recover up to four geometrically feasible poses without ever solving a quartic.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 14,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "pose-estimation",
+        "classical",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "persson2018-lambda-twist",
+        "notes": "Persson, Nordberg, ECCV 2018. Distance constraints (Eqs. 2-4, M_ij),\nhomogeneous pair D1, D2 (Eqs. 5-7), cubic det(D1 + gamma D2) = 0\n(Eqs. 8-10), eigendecomposition with a known zero eigenvalue\n(Eqs. 11-12, Alg. 2), linear relation lambda1 = w0 lambda2 + w1 lambda3\n(Eq. 13), quadratic in tau (Eqs. 14-15), lambda2 (Eq. 16), pose from\nY = R X (Eqs. 17-22), Gauss-Newton refinement (Sec. 3.8). Experiments:\nTables 1-2, 10^7 noise-free synthetic samples (Sec. 4).\n"
+      },
+      "date": "2026-12-13",
+      "year": 2018
     }
   },
   {
@@ -2141,6 +2237,46 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-09",
       "year": 2011
+    }
+  },
+  {
+    "slug": "lu-orthogonal-iteration",
+    "frontmatter": {
+      "title": "Orthogonal Iteration: Globally Convergent PnP",
+      "summary": "Iterative solver for calibrated Perspective-n-Point pose from n ≥ 3 correspondences: minimise an object-space collinearity error by alternating a closed-form translation with an SVD absolute-orientation update that keeps the rotation exactly orthogonal.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 16,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "epnp",
+          "confidence": "high",
+          "caution": "Evidence is EPnP's own MATLAB tests: EPnP is about 10–30× faster; this method beats unrefined EPnP on well-spread points but fails more often off-centre, from its weak-perspective start."
+        }
+      ],
+      "tags": [
+        "pose-estimation",
+        "classical",
+        "optimization"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "lu2000-orthogonal-iteration",
+        "references": [
+          "lepetit2009-epnp"
+        ],
+        "notes": "Lu, Hager, Mjolsness, TPAMI 22(6), 2000. Object-space collinearity\nerror E(R,t) = sum ||(I - V_i)(R p_i + t)||^2 (Eqs. 17-19), closed-form\nt(R) (Eq. 20), iteration R(k+1) = argmax tr(R^t M) with\nM = sum q'_i p'_i^t, targets V_i(R(k) p_i + t(R(k))) (Eqs. 24-27); SVD\nstep read as R = U V^t for M = U Sigma V^t (checked algebraically and\nnumerically). Convergence: strict decrease of E to a fixed point\n(Eq. 33). Weak-perspective initialisation (Eqs. 34-40). Experiments\nare synthetic (Sec. 4.1, 4.2); figure-read values are approximate.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2000
     }
   },
   {
@@ -8414,10 +8550,10 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "bundle-adjustment",
     "frontmatter": {
       "title": "Bundle Adjustment",
-      "summary": "Joint nonlinear least-squares refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises the total reprojection error.",
+      "summary": "Joint refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises a cost on the reprojection errors, classically their sum of squares.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
@@ -8431,7 +8567,8 @@ export const conceptPages: ConceptIndexEntry[] = [
         "references": [
           "tsai1987-versatile",
           "weng1992-camera",
-          "schonberger2016-colmap"
+          "schonberger2016-colmap",
+          "triggs2000-bundle-adjustment"
         ]
       },
       "date": "2026-05-16",

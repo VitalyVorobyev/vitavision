@@ -1,0 +1,838 @@
+{
+  "slug": "hartley1997-triangulation",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e8aad526f0fcc888b54c3bc12a2ec4e485694f9f7f521083e1467003bdd34c02",
+  "sources": [
+    {
+      "id": "hartley1997-triangulation",
+      "cacheFile": "docs/papers/.cache/hartley1997-triangulation.txt",
+      "cacheHash": "4ad81a3917c5356279da0c1a541175badbbccb7e5aafdd0ee4356af93889fdfd",
+      "reason": "source_version_mismatch: cache is the author preprint (triangulation.dvi via dvips, 21 pp., PDF created 2001); index cites the CVIU 1997 journal article (doi 10.1006/cviu.1997.0547). Claims were judged against the preprint; pagination differs from the journal."
+    },
+    {
+      "id": "hartley1997-triangulation",
+      "cacheFile": "docs/papers/.cache/hartley1997-triangulation.pdf",
+      "cacheHash": "f7e9a9d9663a96d4b7814936469fec364f58cd6afab8dd393bc1d6c4c57ea1bd",
+      "reason": "source_version_mismatch: cache is the author preprint (triangulation.dvi via dvips, 21 pp., PDF created 2001); index cites the CVIU 1997 journal article (doi 10.1006/cviu.1997.0547). Claims were judged against the preprint; pagination differs from the journal."
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.txt",
+      "cacheHash": "c85099fb5781d937396524e3587ff3aeb279d6fc311140aee0773de87fe4e25c"
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.pdf",
+      "cacheHash": "30f2b03e75bb53acbb9e8beb8f08fceda53dffd8715537ee5ac107b825257c66"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 59,
+    "derived": 8,
+    "mismatch": 8,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Inputs: two known camera matrices P, P' (hence F) and one noisy pair u <-> u'; output x. 'No knowledge of camera calibration is needed.' (§1)",
+      "sourceQuote": "No knowledge of camera calibration is needed.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Gaussian displacement noise of image coordinates; cameras/F exact or 'great accuracy compared with a pair of matching points in the' two images (§3)",
+      "sourceQuote": "great accuracy compared with a pair of matching points in the",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Corrected points lie on corresponding epipolar lines; best points are feet of perpendiculars, so cost = sum of squared point-to-line distances (Eq. 3, §4.1)",
+      "sourceQuote": "perpendicular distance from the point u to the line",
+      "sourceLocator": "§4.1, p.4",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The method is called the 'Polynomial method'; degree-6 polynomial",
+      "sourceQuote": "method will be referred to as the Polynomial method, since it requires the solution of",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Six other methods benchmarked: Linear-Eigen, Linear-LS, Iterative-Eigen, Iterative-LS, Mid-point, Poly-Abs (§5-§9)",
+      "sourceQuote": "This method may be applied to either the Linear-Eigen or Linear-LS method.",
+      "sourceLocator": "§5.2, p.9",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Invariance: x = tau(u,u',P,P'); invariant under H if tau(u,u',P,P') = H^-1 tau(u,u',PH^-1,P'H^-1)",
+      "sourceQuote": "This means that triangulation using the transformed cameras results in the transformed",
+      "sourceLocator": "§2, p.2 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Eq. 1: u'^T F u = 0",
+      "sourceQuote": "will meet in space if and only if the points satisfy the familiar ([10]) relationship",
+      "sourceLocator": "§3, Eq. 1, p.3 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 2: minimise d(u,û)^2 + d(u',û')^2 s.t. û'^T F û = 0, d Euclidean",
+      "sourceQuote": "represents Euclidean distance, subject to the epipolar constraint",
+      "sourceLocator": "§3, Eq. 2, p.3 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 3: minimise d(u,λ)^2 + d(u',λ')^2 over corresponding epipolar lines",
+      "sourceQuote": "range over all choices of corresponding epipolar lines",
+      "sourceLocator": "§4.1, Eq. 3, p.4 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Canonical frame: u = u' = (0,0,1)^T, epipoles (1,0,f)^T, (1,0,f')^T, f = 0 epipole at infinity; F = [[ff'd, -f'c, -f'd], [-fb, a, b], [-fd, c, d]]",
+      "sourceQuote": "the fundamental matrix has a special form",
+      "sourceLocator": "§4.2, p.5 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "λ(t) = (0,t,1)^T x (1,0,f)^T = (tf,1,-t)^T, d(u,λ(t))^2 = t^2/(1+(tf)^2)",
+      "sourceQuote": "so the sqared distance from the line to the origin is",
+      "sourceLocator": "§4.2, p.5 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "λ'(t) = F(0,t,1)^T = (-f'(ct+d), at+b, ct+d)^T, d(u',λ'(t))^2 = (ct+d)^2/((at+b)^2+f'^2(ct+d)^2)",
+      "sourceQuote": "This is the representation of the line",
+      "sourceLocator": "§4.2, p.5 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 4: s(t) = t^2/(1+f^2t^2) + (ct+d)^2/((at+b)^2+f'^2(ct+d)^2)",
+      "sourceQuote": "The total squared distance is therefore given by",
+      "sourceLocator": "§4.2, Eq. 4, p.5 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 5: s'(t) = 2t/(1+f^2t^2)^2 - 2(ad-bc)(at+b)(ct+d)/((at+b)^2+f'^2(ct+d)^2)^2",
+      "sourceQuote": "compute the derivative",
+      "sourceLocator": "§4.2, Eq. 5, p.5 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 6: f(t) = t((at+b)^2+f'^2(ct+d)^2)^2 - (ad-bc)(1+f^2t^2)^2(at+b)(ct+d) = 0",
+      "sourceQuote": "over a common denominator, and equating the numerator to 0 gives a condition",
+      "sourceLocator": "§4.2, Eq. 6, p.5 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 7: u p3^T x = p1^T x, v p3^T x = p2^T x from wu = p1^T x, wv = p2^T x, w = p3^T x; two views give A x = 0, A 4x4",
+      "sourceQuote": "may be written in the form Ax = 0 for a suitable 4 × 4 matrix, A",
+      "sourceLocator": "§5.1, Eq. 7, p.7-8 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Linear-Eigen: minimise ||Ax|| s.t. ||x|| = 1; unit eigenvector of A^T A for smallest eigenvalue (printed 'smallest eigenvector')",
+      "sourceQuote": "to minimize ||Ax|| subject to the condition ||x|| = 1",
+      "sourceLocator": "§5.1, p.8",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Linear-LS: x = (x,y,z,1)^T, 4 non-homogeneous equations in 3 unknowns, least squares",
+      "sourceQuote": "a set of 4 non- homogeneous equations in 3 unknowns",
+      "sourceLocator": "§5.1, p.8",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Non-invariance: A -> AH^-1; neither ||x||=1 nor x=(x,y,z,1)^T preserved under projective H; (x,y,z,1)^T preserved under affine H",
+      "sourceQuote": "is invariant under application",
+      "sourceLocator": "§5.1 Discussion, p.8",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Mid-point: P = (M | -Mc); ray point c + αM^-1 u; solve αM^-1u - α'M'^-1u' = c' - c by LLS; estimate (c + αM^-1u + c' + α'M'^-1u')/2",
+      "sourceQuote": "This minimizes the squared distance between the two rays.",
+      "sourceLocator": "§5.3, p.10 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Poly-Abs: s2(t) = |t|/sqrt(1+f^2t^2) + |ct+d|/sqrt((at+b)^2+f'^2(ct+d)^2); s2'(t) = ω1/(1+f^2t^2)^{3/2} - ω2 (ad-bc)(at+b)/(...)^{3/2}",
+      "sourceQuote": "are equal to −1 or 1, depending on the signs of t and ct + d respectively",
+      "sourceLocator": "§5.4, p.10 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Poly-Abs squared condition 1/(1+f^2t^2)^3 = (ad-bc)^2(at+b)^2/((at+b)^2+f'^2(ct+d)^2)^3 'leads to a polynomial of degree 8 in t'",
+      "sourceQuote": "leads to a polynomial of degree 8 in t",
+      "sourceLocator": "§5.4, p.11 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Worked example 1: f=f'=1, F=[[4,-3,-4],[-3,2,3],[-4,3,4]] gives s(t) = t^2/(1+t^2) + (3t+4)^2/((2t+3)^2+(3t+4)^2), three minima; (inference) a=2,b=3,c=3,d=4",
+      "sourceQuote": "The three minima are clearly shown.",
+      "sourceLocator": "§4.3, p.6 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Worked example 2: f=f'=1, F=[[0,-1,0],[1,2,-1],[0,1,0]] gives s(t) = t^2/(t^2+1) + t^2/(t^2+(2t-1)^2), exact match at t=0, local minimum at t=1",
+      "sourceQuote": "minimum at t = 0 there is also a local minimum at t = 1",
+      "sourceLocator": "§4.3, p.6-7 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C1 non-iterative global minimum; quote",
+      "sourceQuote": "In this paper a non-iterative solution is given that",
+      "sourceLocator": "Abstract, line 20",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C2 projective/affine invariant, no calibration",
+      "sourceQuote": "It is aﬃne and",
+      "sourceLocator": "§9, Poly entry, p.19",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C3 local minima 'are avoided by the new method'",
+      "sourceQuote": "are avoided by the new method",
+      "sourceLocator": "Abstract",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C4 'consistently gives superior results'",
+      "sourceQuote": "consistently gives superior results",
+      "sourceLocator": "Abstract",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C5 Poly-Abs minimises sum of absolute distances, solved via a degree-8 polynomial (§5.4)",
+      "sourceQuote": "This method will be called Poly-Abs.",
+      "sourceLocator": "§5.4, p.10",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C6 iterative reweighting cheaper than Polynomial but may fail to converge (§5.2)",
+      "sourceQuote": "method is that it sometimes fails to converge",
+      "sourceLocator": "§5.2, p.9; timing §8",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "A1 cameras/F known exactly or very accurately",
+      "sourceQuote": "We assume that the camera matrices, and hence the fundamental matrix, are know",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "A2 zero-mean Gaussian displacement noise; optimality only under this model ('provably optimal')",
+      "sourceQuote": "is then provably optimal",
+      "sourceLocator": "§4, p.3",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "A3 exactly two views; 'not especially easily generalizable to more' (§9, p.19)",
+      "sourceQuote": "not especially easily generalizable to more",
+      "sourceLocator": "§9, p.19",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "A4 neither image point at an epipole; both: undetermined; one: point at the other camera centre",
+      "sourceQuote": "the point in space must coincide with the other camera centre",
+      "sourceLocator": "§4.2, p.4",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "A5 rigid transformation of each image leaves the cost unchanged",
+      "sourceQuote": "(2), and hence does not change the minimization problem.",
+      "sourceLocator": "§4.2, p.5",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "A6 finite f or f = 0 (epipole at infinity allowed)",
+      "sourceQuote": "A value f equal to 0 means that the epipole is at",
+      "sourceLocator": "§4.2, p.5",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Both points at epipoles: position on baseline undetermined",
+      "sourceQuote": "In this case it is impossible to determine the",
+      "sourceLocator": "§4.2, p.4",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Multiple local minima (up to three), one even for a perfect match; quote 'in the case of perfect point matches.'",
+      "sourceQuote": "in the case of perfect point matches.",
+      "sourceLocator": "§4.3, p.7",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Polynomial method used as fallback after 10 iterations without convergence",
+      "sourceQuote": "method as a backup in case convergence has not occured within 10 iterations",
+      "sourceLocator": "§5.2, p.9",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Mid-point by far the worst under affine/projective; Linear-LS fails for points at infinity",
+      "sourceQuote": "of the methods considered here in this regard",
+      "sourceLocator": "§5.3, p.10; §5.1 p.8",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Real images: error large for higher noise 'because there is little movement between the images' (Graph 10)",
+      "sourceQuote": "because there is little movement between the images",
+      "sourceLocator": "Graph 10 caption, p.18",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Check s(t) at the real part of every root and at t -> ∞",
+      "sourceQuote": "More simply, one checks the value of s(t) at the real part of each",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Linear/Mid-point about as good in 3D error for Euclidean, 'orders of magnitude inferior' for affine/projective; Mid-point off scale at 1 px (Graph 8)",
+      "sourceQuote": "orders of magnitude inferior",
+      "sourceLocator": "§9, p.20; Graph 8, p.16",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "2D and 3D errors 'not well correlated' (Graph 3); Polynomial marginally worse in 3D for Euclidean near points (Graph 1)",
+      "sourceQuote": "method performs marginally worse than the others",
+      "sourceLocator": "Graph 1 caption, p.13; Graph 3, p.14",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Relative timing: Poly 28, Linear-Eigen 6, Iterative-Eigen 10, Mid-point 4, Poly-Abs 60, Linear-LS 4, Iterative-LS 6 ('relative measurements only')",
+      "sourceQuote": "Poly-Abs 60",
+      "sourceLocator": "§8, p.18",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "All algorithms 'will process several thousands of points per second'",
+      "sourceQuote": "will process several thousands of points per second",
+      "sourceLocator": "§8, p.18",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "'Poly This is the method of choice when there are only two images and time is not an' issue (§9 p.19)",
+      "sourceQuote": "Poly This is the method of choice when there are only two images and time is not an",
+      "sourceLocator": "§9, p.19",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "'In summary, the Polynomial or Poly-Abs method is the method of choice for almost' all applications (§9 p.20)",
+      "sourceQuote": "In summary, the Polynomial or Poly-Abs method is the method of choice for almost",
+      "sourceLocator": "§9, p.20",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Euclidean: linear methods an alternative as long as 2D error is not important",
+      "sourceQuote": "For Euclidean reconstruction, the linear methods are a possible alternative choice, as long",
+      "sourceLocator": "§9, p.20",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Don't use Mid-point; Linear-LS 'should not be used for projective reconstruction'",
+      "sourceQuote": "Mid-point This is not a method that one could recommend in any circumstances. Even",
+      "sourceLocator": "§9, p.19",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Iterative methods require a back-up such as the polynomial method",
+      "sourceQuote": "If this method is used, there must be a back-up method, such as the polynomial",
+      "sourceLocator": "§9, p.19",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Config. 1: separation 1 unit; sphere radius 0.05; sphere centre on baseline at 0.15/0.55 from second camera's centre; K = diag(700,700,1)",
+      "sourceQuote": "is chosen as 0.15 or 0.55 units",
+      "sourceLocator": "§6, p.11 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Config. 2: nearly parallel cameras, 'fairly benign'",
+      "sourceQuote": "fairly benign",
+      "sourceLocator": "§6, p.11",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Protocol: 50 points, 1-10 px noise in 700x700, 100 reconstructions per point, 5000 trials per data point; invariance tested with one camera in (I|0)",
+      "sourceQuote": "Every data point in the graph is the result of 5000 trials",
+      "sourceLocator": "§6, p.11-12",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Real images: Beardsley et al. pair; 0.02 px correction; 10 runs per noise level; unit = side of a dark square; projective frame once from noiseless data; Poly beats Mid-point, linear/iterative 'gave results close to the' Polynomial",
+      "sourceQuote": "error over all points in 10 separate runs at each chosen noise level",
+      "sourceLocator": "§7, p.17-18; Graph 10",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Relation row: epipolar-geometry -> prerequisite, not a relation",
+      "sourceQuote": "The solution relies on the concepts of epipolar correspondence and the fundamental",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Relation row: fundamental-matrix-eight-point -> none; paper does not cite the eight-point method",
+      "sourceQuote": "A formula is given in [6] for computing the fundamental matrix given a pair",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Builds on: longuet-higgins1981-eight-point (cited [10] for u'^T F u = 0)",
+      "sourceQuote": "will meet in space if and only if the points satisfy the familiar ([10]) relationship",
+      "sourceLocator": "§3, p.3; ref [10]",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Other cited works ([2] Beardsley, [5] Hartley-Gupta-Chang, [6] Hartley, [4] Faugeras) have no paper id",
+      "sourceQuote": "is the most common one, described for instance in [5]",
+      "sourceLocator": "§5.1, p.7; references p.20",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "Polynomial method is invariant under projective transformations of space because the cost is expressed purely in image quantities",
+      "sourceQuote": "is exactly projective-invariant",
+      "sourceLocator": "Graph 4 caption p.14; §9 p.19",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "The paper states Poly is affine and projective-invariant (§9, Graph 4); the 'because' (cost Eq. 2 depends only on u, u', F, which are unchanged by P -> PH^-1) is a correct deduction from §2-§3."
+    },
+    {
+      "id": "c017",
+      "claim": "(note's inference) degree-6 term comes from (1+f^2t^2)^2(at+b)(ct+d) (degree 4+2); first term has degree 1+4 = 5",
+      "sourceQuote": "polynomial of degree 6, which may have up to 6 real roots",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "Correct. Leading coefficient is -(ad-bc) f^4 a c (checked numerically to 4e-16 relative over 240 trials). So the degree drops below 6 when f = 0 (epipole at infinity), a = 0, c = 0 or ad = bc; root-finders must handle the reduced degree."
+    },
+    {
+      "id": "c035",
+      "claim": "Numerical check of the note's Polynomial method (canonical F, Eq. 4 and Eq. 6, minimum over real parts of all roots and t = ∞) against direct minimisation of reprojection error over X",
+      "sourceQuote": "More simply, one checks the value of s(t) at the real part of each",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "Script /private/tmp/claude-501/s/925774808380/scratchpad/wave8/hs_check.py: 240 trials (generic cameras and a corridor-like near-epipole configuration, noise 0.5/2/5 px, K = [700 0 350; 0 700 350; 0 0 1]). s(t_min) equals the reprojection cost of the DLT of the corrected points to 1.4e-11 relative; it equals the Levenberg-Marquardt minimum over X (4 starts) to 4.3e-12 relative, with neither strictly better in any trial; |X_poly - X_LM| ≤ 4.9e-7; corrected points satisfy û'^T F û = 0 to 1e-19. The note's formulation is correct as written. (t = ∞ never won in these trials; s(∞) is given in omission o001.)"
+    },
+    {
+      "id": "c036",
+      "claim": "Poly-Abs procedure as the paper and note give it (roots of the degree-8 polynomial only)",
+      "sourceQuote": "We evaluate s2 (t) at the roots of",
+      "sourceLocator": "§5.4, p.11",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "The note reproduces the source correctly, but the source procedure is incomplete. s2(t) is not differentiable at t = 0 and t = -d/c, and is concave between them for the first term, so its global minimum usually sits at a kink, which is not a root of the squared stationary condition. Dense-grid check (scratchpad polyabs_check.py, 400 random a,b,c,d,f,f'): roots-only evaluation missed the global minimum in 184/200 generic and 200/200 perfect-match (d = 0) cases; in 383/400 the minimum was at t = 0 or t = -d/c (so one image point is left uncorrected). Adding t = 0, t = -d/c and t = ∞ to the candidates recovered the grid minimum in every trial."
+    },
+    {
+      "id": "c055",
+      "claim": "The paper does not discuss floating-point precision, root-finder conditioning, or very large f",
+      "sourceQuote": "More simply, one checks the value of s(t) at the real part of each",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "Confirmed by a full read of the text: the only numerical advice is the real-part-of-every-root check and the t = ∞ check."
+    },
+    {
+      "id": "c068",
+      "claim": "Relation row: colmap -> none; 'COLMAP's two-view DLT triangulation is the Linear-Eigen-style method of §5.1 (note's inference from colmap.md, not stated here)'",
+      "sourceQuote": "the DLT method [26]) and Xab is the triangulated point.",
+      "sourceLocator": "schonberger2016-colmap §4.3, Eq. 2",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "'none' is right: COLMAP is not built on the Polynomial method, so no feeds_into. The DLT claim is supported by the COLMAP primary source (its τ is 'the DLT method [26]', Hartley-Zisserman). The COLMAP paper also cites this paper as [27] among triangulation methods ('[27] R. I. Hartley and P. Sturm. Triangulation. 1997.'). That makes the note's 'none stated' too narrow and its 'inference from colmap.md' attribution weaker than it needs to be."
+    },
+    {
+      "id": "c071",
+      "claim": "Enables: schonberger2016-colmap, triggs2000-bundle-adjustment (note's inference; this paper states no downstream link)",
+      "sourceQuote": "the DLT method [26]) and Xab is the triangulated point.",
+      "sourceLocator": "schonberger2016-colmap §4.3",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "COLMAP does cite this paper ([27]), though it triangulates with DLT. The triggs2000 cache has no reference to Hartley-Sturm (searched 'Hartley ... Sturm' and 'triangulat'; only photogrammetric aerotriangulation refs), so that link stays pure inference."
+    },
+    {
+      "id": "c072",
+      "claim": "Plan: concept page `triangulation`, gated on >=3 sources; 'only this paper and schonberger2016-colmap §4.3 cover triangulation directly'",
+      "sourceQuote": "the DLT method [26]) and Xab is the triangulated point.",
+      "sourceLocator": "schonberger2016-colmap §4.3",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "The concept gate assessment is correct (index has no other triangulation paper; triggs2000 does not cover it; nister2004 is not cached). But it under-uses this paper. Under .claude/CLAUDE.md the >=3-source rule binds concept pages only. This paper specifies one concrete, closed-form, non-iterative algorithm (canonicalise -> sextic -> evaluate s at the roots and t = ∞ -> corrected points -> any triangulation), with worked examples, invariance proofs and a seven-method benchmark. That is a standalone ALGORITHM page (`hartley-sturm-triangulation`) from one primary source, as algo-page does for other single-paper methods. Linear-Eigen/LS, Iterative, Mid-point and Poly-Abs go inline as the paper's baselines (no pages exist, so no relations[]). Prerequisites: epipolar-geometry, pinhole-camera-model, svd-null-space (for the Linear-Eigen baseline). No relations[] edges: fundamental-matrix-eight-point and colmap per rows 3-4; siblings kneip2011-p3p, persson2018-lambda-twist and lu2000-orthogonal-iteration solve absolute pose from 2D-3D data, a different problem, so Rule B applies and there is no edge. The `triangulation` concept can follow later and become a prerequisite of the algorithm page."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c018",
+      "claim": "The paper does not give an explicit root-finding procedure beyond \"finding the roots of $f(t)$\" (§4.2, p.6)",
+      "location": "# Equations, Eq. 6 bullet",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "and evaluating the function s(t) given by (4) at",
+      "sourceLocator": "§4.2, p.6",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "Content is right, but the quoted string is not greppable in the .txt ('ﬁnding' is a ligature glyph and '$f(t)$' is LaTeX; the cache has 'f (t)').",
+      "proposedFix": "beyond \"finding the roots of $f(t)$\" (§4.2, p.6) → beyond finding the roots of $f(t)$ \"and evaluating the function s(t) given by (4) at\" each root (§4.2, p.6)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c023",
+      "claim": "Iterative weights: 'the image error is ε = u - p1^T x / p3^T x', weights 1/w_i, w_i = p3^T x_{i-1}, 1/w'_i, w'_i = p'3^T x_{i-1}, w_0 = w'_0 = 1",
+      "location": "# Equations, Iterative weights bullet",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "not satisfy this equation exactly – rather, there will be an error",
+      "sourceLocator": "§5.2, p.9 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "The paper defines ε = u p3^T x - p1^T x (the algebraic error of the first equation of (7)) and ε' = ε / p3^T x = u - p1^T x / p3^T x (the image error). The note gives the image error the symbol ε. Weights, iteration and w_0 = w'_0 = 1 match.",
+      "proposedFix": "the image error is $\\epsilon = u - \\mathbf{p}_1^\\top\\mathbf{x}/\\mathbf{p}_3^\\top\\mathbf{x}$ → the algebraic error of the first equation of (7) is $\\epsilon = u\\,\\mathbf{p}_3^\\top\\mathbf{x} - \\mathbf{p}_1^\\top\\mathbf{x}$ and the image error is $\\epsilon' = \\epsilon/\\mathbf{p}_3^\\top\\mathbf{x} = u - \\mathbf{p}_1^\\top\\mathbf{x}/\\mathbf{p}_3^\\top\\mathbf{x}$",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "Iterative non-convergence quotes: \"perhaps for 5% of the time\" (§5.2), \"about 1% of trials with noise above 2 pixels\" (Graph 4)",
+      "location": "# Failure regime 3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "5% of the time",
+      "sourceLocator": "§5.2, p.9; Graph 4, p.14",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "Both figures are as printed and refer to different conditions (5%: 'unstable situations, such as when the points are near the epipoles', hedged 'perhaps'; 1%: Graph 4, Iterative-Eigen, noise above 2 px). But neither quoted string lies on one line of the .txt: 'perhaps for' ends line 469 and 'with noise above 2 pixels' begins line 692. Safe page form: 'non-convergence near the epipoles, perhaps 5% of the time (§5.2); about 1% of trials with noise above 2 pixels in Configuration 1 (Graph 4)'.",
+      "proposedFix": "(\"perhaps for 5% of the time\", §5.2; \"about 1% of trials with noise above 2 pixels\", Graph 4, p.14 → (perhaps \"5% of the time\", §5.2; \"about 1% of trials\" with noise above 2 pixels, Graph 4, p.14",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "'Linear-LS and the iterative variants are affine-invariant; Linear-Eigen is not, and Iterative-Eigen is \"almost\" invariant'",
+      "location": "# Numerical sensitivity 4",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "but Iterative-Eigen is not (but almost)",
+      "sourceLocator": "Graph 9 caption, p.17; §5.1 p.8; §5.2 p.10",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "Only Linear-LS and Iterative-LS are affine-invariant. Iterative-Eigen is not affine-invariant ('not (but almost)', Graph 9). 'The iterative variants' (plural) contradicts the second half of the same sentence.",
+      "proposedFix": "Linear-LS and the iterative variants are affine-invariant; Linear-Eigen is not, and Iterative-Eigen is \"almost\" invariant → Linear-LS and Iterative-LS are affine-invariant; Linear-Eigen is not, and Iterative-Eigen is not but \"almost\" so",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "Relation row: Mid-point / Beardsley et al. -> 'none (Rule B: method is not an atlas page; no id)'",
+      "location": "# Stated relations, row 1",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "The importance of a good method for triangulation is clearly shown by Beardsley et. al.",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "Quotes are verbatim and 'none' is the right outcome, but Rule B is the wrong reason: Rule B is for methods solving different problems, whereas the mid-point method solves the same two-view triangulation problem (the paper benchmarks it as a peer). The real reason is that there is neither an Atlas page nor a registered paper id.",
+      "proposedFix": "none (Rule B: method is not an atlas page; no id) → none (no Atlas page and no registered id; Rule B does not apply, same problem class; cover it inline as a baseline)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c073",
+      "claim": "Provenance: '§1 problem: p.2 (Mid-point and Beardsley discussion, lines 35–49 of text)'",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "A commonly suggested method ([2]) is to choose the mid-point of the common perpendic-",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "§1 starts on PDF p.1 (after the Abstract); text lines 35-45 are on p.1 and p.2 begins at line 46 ('an alternative method based on quasi-Euclidean').",
+      "proposedFix": "§1 problem: p.2 (Mid-point and Beardsley discussion, lines 35–49 of text). → §1 problem: p.1–2 (Mid-point and Beardsley discussion, lines 35–49 of text).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "Cache issues: 'Computer Vision and Image Understanding 68(2), 1997'",
+      "location": "# Cache issues",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": null,
+      "note": "The volume/issue 68(2) is in neither the cache (an author preprint without journal metadata) nor docs/papers/index.yaml (venue CVIU, doi 10.1006/cviu.1997.0547).",
+      "proposedFix": "not the journal layout of Computer Vision and Image Understanding 68(2), 1997. → not the journal layout of Computer Vision and Image Understanding, 1997 (doi 10.1006/cviu.1997.0547 per `docs/papers/index.yaml`).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "Cache issues: 'Figure 1 and 2 axis tick labels are illegible at the rendered resolution.'",
+      "location": "# Cache issues",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Figure 1: Example of a cost function with three minima.",
+      "sourceLocator": "Figs 1-2, p.6-7; footnote 1",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "Illegible in the render, but the .txt keeps them: horizontal axis -1.5…1.5, which is θ with t = tan θ (footnote 1); vertical 0.8–1.6 for Fig. 1 and 0.2–1.2 for Fig. 2. Consistent with s(∞) = 1.692 (ex. 1) and 1.2 (ex. 2).",
+      "proposedFix": "Figure 1 and 2 axis tick labels are illegible at the rendered resolution. → Figure 1 and 2 tick labels are illegible in the render but survive in the `.txt`: the horizontal axis is θ from −1.5 to 1.5 with $t=\\tan\\theta$ (footnote 1); the vertical axis spans 0.8–1.6 (Fig. 1) and 0.2–1.2 (Fig. 2).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c076",
+      "claim": "Cache issues typo list: the §9 entry \"Iterative-LS ... similar in performance and properties to Linear-Eigen\" is as printed and may be a slip",
+      "location": "# Cache issues",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "This method is similar in performance and properties to Linear-Eigen",
+      "sourceLocator": "§9, p.19",
+      "sourceId": "hartley1997-triangulation",
+      "quoteVerified": true,
+      "note": "The ellipsis quote is not greppable. Resolution: as printed, the Iterative-LS entry says 'similar in performance and properties to Linear-Eigen', but the rest of the entry (not for projective reconstruction, poor with points at infinity, affine-invariant) describes Linear-LS. The §9 prose compares Iterative-LS with Iterative-Eigen ('In general Iterative-LS seems to perform better than Iterative-Eigen') and calls it 'nearly projective-invariant', so the pairing is a slip. The other recorded slips check out: 'smallest eigenvector' (§5.1, see c020 for the safe form), 'sqared' (§4.2), 'know' (§3).",
+      "proposedFix": "the §9 entry \"Iterative-LS ... similar in performance and properties to Linear-Eigen\" is as printed and may be a slip for a different pairing. → the §9 Iterative-LS entry reads \"This method is similar in performance and properties to Linear-Eigen\" as printed; its other properties (affine-invariant, points at infinity) are Linear-LS's, and the §9 prose compares Iterative-LS with Iterative-Eigen and calls it nearly projective-invariant, so a page should describe Iterative-LS from §5.2/§9 prose (affine-invariant, quite insensitive to projective transformation, about 3 times as fast as Poly, occasional non-convergence) and not repeat the pairing.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Asymptotic value at t = ∞ and the printed epipolar-line sign slip. The note says s(t) is also evaluated at t = ∞ but gives neither s(∞) nor the paper's line, which is printed as '−fu = 1'. Derivation: λ(t)/t → (f, 0, −1)^T, the line fu = 1 (u = 1/f, the vertical through the epipole (1/f, 0)). So '−fu = 1' is a sign slip, and the safe form is fu = 1. s(∞) = 1/f^2 + c^2/(a^2 + f'^2 c^2), infinite when f = 0.",
+      "location": "# Core idea, Equations list, after the Eq. 6 bullet; and # Cache issues typo list",
+      "sourceQuote": "One should also check the asymptotic value of s(t) as t",
+      "sourceLocator": "§4.2, p.6 (rendered)",
+      "sourceId": "hartley1997-triangulation",
+      "proposedFix": "Add after the Eq. 6 bullet: \"- Asymptote (§4.2, p.6): also check 'the asymptotic value of s(t) as t → ∞', printed as the epipolar line '$-fu = 1$'. (note's inference: $\\boldsymbol{\\lambda}(t)/t \\to (f,0,-1)^\\top$, the line $fu = 1$ through the epipole $(1/f,0)$, so the printed sign is a slip, and a page should write $fu = 1$; $s(\\infty) = 1/f^2 + c^2/(a^2 + f'^2c^2)$, infinite when $f = 0$.)\" and append to the Cache issues typo list: \"'$-fu = 1$' for $fu = 1$ (§4.2, p.6).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "What optimality and invariance need in the image plane. 'Optimal' needs the image noise to be isotropic Gaussian with equal variance in both images, because Eq. 2 is an unweighted sum of squared Euclidean distances. The projective invariance is invariance to 3D transformations H of the cameras. It is not invariance to image-plane transformations: only rigid image transforms leave the cost unchanged. So the method must run on the measured (pixel) coordinates, not after an image homography or normalisation.",
+      "location": "# Assumptions (after item 2)",
+      "sourceQuote": "Applying these two rigid transforms has no eﬀect on the sum-of-squares distance function",
+      "sourceLocator": "§4.2, p.5; §3 p.3",
+      "sourceId": "hartley1997-triangulation",
+      "proposedFix": "Add assumption: \"7. Image coordinates are the measurement frame of the noise: Eq. 2 is an unweighted Euclidean sum, so optimality needs isotropic, equal-variance Gaussian noise in both images, and only rigid image transforms leave the cost unchanged (§4.2). The projective invariance is with respect to 3D transformations $H$ of the cameras, not image-plane transformations (note's inference from §2-§4).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Timing-table semantics. The table is headed 'approximate relative relative speeds', but larger numbers mean slower (Poly-Abs 60 is the slowest; §9 calls Poly 'a bit slower'), so the numbers are relative costs. The §9 ratios also disagree with the table: Poly slower 'by a factor of 2 or 3 only' against 28/4–28/10 = 2.8–7, and Iterative-LS 'about 3 times as fast' against 28/6 ≈ 4.7.",
+      "location": "# Numerical sensitivity, timing bullet",
+      "sourceQuote": "approximate relative relative speeds",
+      "sourceLocator": "§8, p.18; §9, p.19",
+      "sourceId": "hartley1997-triangulation",
+      "proposedFix": "Relative timing (§8, p.18; \"relative measurements only\", no units) → Relative timing (§8, p.18; headed \"approximate relative relative speeds\" but larger = slower, so these are relative costs; \"relative measurements only\", no units; §9's \"factor of 2 or 3\" and Iterative-LS \"about 3 times as fast\" do not match the table ratios 28/4–28/10 and 28/6)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Configuration 1 distance is stated inconsistently. The §6 bullets put the sphere centre 0.15/0.55 units from the second camera's projection centre, and Fig. 3 shows Camera 2 as the front camera. p.12 says 'a distance of 0.15 units in front of the first camera (near points case)'. Safe form: 'from the front (second) camera'.",
+      "location": "# Applicability, Experimental setup, Config. 1 bullet",
+      "sourceQuote": "the ﬁrst camera (near points case)",
+      "sourceLocator": "§6, p.11-12; Fig. 3",
+      "sourceId": "hartley1997-triangulation",
+      "proposedFix": "units from the second camera's projection centre; → units from the second (front) camera's projection centre (§6 bullets, Fig. 3; p.12 says \"first camera\", a slip);",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "The paper never writes out the canonicalising transforms, the transformed F, or how to recover the corrected points from t_min. A page or implementation needs these, and any version of them is derived, not quoted.",
+      "location": "# Core idea, Equations list, Canonical frame bullet",
+      "sourceQuote": "Applying these two rigid transforms has no eﬀect on the sum-of-squares distance function",
+      "sourceLocator": "§4.2, p.5",
+      "sourceId": "hartley1997-triangulation",
+      "proposedFix": "Append to the Canonical frame bullet: \"The paper does not write out the transforms or the recovery of $\\hat{\\mathbf{u}},\\hat{\\mathbf{u}}'$. (note's inference, verified numerically: translate each point to the origin with $T, T'$; rotate with $R, R'$ so the epipoles, scaled to $e_1^2+e_2^2=1$, become $(1,0,f)^\\top, (1,0,f')^\\top$; replace $F$ by $R'T'^{-\\top}FT^{-1}R^\\top$ and read $a,b,c,d$ from its lower-right block; $\\hat{\\mathbf{u}}$ is the foot of the perpendicular from the origin to $\\boldsymbol{\\lambda} = \\boldsymbol{\\lambda}(t_{\\min})$, $(-\\lambda_1\\lambda_3, -\\lambda_2\\lambda_3, \\lambda_1^2+\\lambda_2^2)^\\top$, likewise $\\hat{\\mathbf{u}}'$ on $\\boldsymbol{\\lambda}'$; map back with $T^{-1}R^\\top$, $T'^{-1}R'^\\top$.)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o006",
+      "description": "Graph 10 caveat: in the real image pair the epipoles are far from the images, and the paper says the Polynomial methods' advantage is larger when the epipoles are close.",
+      "location": "# Applicability, Experimental setup, Real images bullet",
+      "sourceQuote": "In this pair of images, the two epipoles are distant from the image.",
+      "sourceLocator": "§7, p.18",
+      "sourceId": "hartley1997-triangulation",
+      "proposedFix": "Append to the Real images bullet: \"In this pair the epipoles are distant from the images; the paper expects the Polynomial methods' advantage to be 'more pronounced' when the epipoles are close (§7, p.18).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/hartley1997-triangulation.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 8 first pass; fixes applied as dictated, not re-read; three statements corrected from page findings c047, c049, c054 (1% figure scope, back-up scope, 'may be')"
+}

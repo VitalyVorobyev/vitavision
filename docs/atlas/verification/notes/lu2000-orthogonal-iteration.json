@@ -1,0 +1,768 @@
+{
+  "slug": "lu2000-orthogonal-iteration",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "fa47327e61247f93bcf165cd0a5f1e694fc051e65d52d91716cd71e09067bf1d",
+  "sources": [
+    {
+      "id": "lu2000-orthogonal-iteration",
+      "cacheFile": "docs/papers/.cache/lu2000-orthogonal-iteration.txt",
+      "cacheHash": "ce9f519bb91206abfc7f244dc11796a9b189da01a422d0c40e0684532895c3f4"
+    },
+    {
+      "id": "lu2000-orthogonal-iteration",
+      "cacheFile": "docs/papers/.cache/lu2000-orthogonal-iteration.pdf",
+      "cacheHash": "e5ab161b39dff80951390cc9ad6ea640754b3d7f0f37b6d4b4a599b492cee2be"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.txt",
+      "cacheHash": "85294a7dc84624268d884a5fe6d2a4bca82865dba92ae43336829cab4570b9e7"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.pdf",
+      "cacheHash": "5bdd02357c9a65b9b90566335b7279991ecd23fdd82a2aa37e5ef48638d11d4e"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 67,
+    "derived": 6,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Lu, Hager, Mjolsness, TPAMI 22(6):610-622, 2000; cached PDF is the published TPAMI layout, 13 pages",
+      "sourceQuote": "VOL. 22, NO. 6, JUNE 2000",
+      "sourceLocator": "page header p. 610 (PDF p. 1); last page numbered 622",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Inputs: n >= 3 noncollinear 3-D reference points p_i in an object frame; image points v_i = (u_i, v_i, 1)^t on the normalised image plane z' = 1; optical axis along +z (Eq. 1-3, Fig. 1)",
+      "sourceQuote": "axis points in the positive z direction. The reference points",
+      "sourceLocator": "Sec. 2.1, p. 611, Eq. (1)-(3) read on the PDF page",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Camera internal calibration (lens distortion and metric-to-pixel mapping) is assumed known (footnote 1, p. 611)",
+      "sourceQuote": "We assume throughout this article that the camera internal calibration",
+      "sourceLocator": "footnote 1, p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Outputs R in SO(3), t in R^3 with q_i = R p_i + t (Eq. 1-2)",
+      "sourceQuote": "are a rotation matrix and a translation vector, respectively.",
+      "sourceLocator": "Sec. 2.1, Eq. (1)-(2), p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "For three or four points exact solutions exist via fourth/fifth-degree polynomial systems",
+      "sourceQuote": "fifth-degree polynomial system can be formulated using",
+      "sourceLocator": "Sec. 1, p. 610",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "For more than four points \"closed form solutions do not exist\"; photogrammetry uses nonlinear least squares (Gauss-Newton)",
+      "sourceQuote": "For more than four points, closed form solutions do not",
+      "sourceLocator": "Sec. 1, p. 610",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Approximate methods relax orthogonality and/or simplify the camera model (Sec. 1)",
+      "sourceQuote": "been developed by relaxing the orthogonality constraint on",
+      "sourceLocator": "Sec. 1, p. 610",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Usual image-space collinearity error (Eq. 8) minimised over Euler angles by Gauss-Newton or Levenberg-Marquardt",
+      "sourceQuote": "Two commonly used optimization algorithms are the",
+      "sourceLocator": "Sec. 2.2, Eq. (8), p. 612",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Object-space collinearity: the camera-frame point R p_i + t should equal its orthogonal projection onto the line of sight of its image point (Eq. 5, Fig. 2)",
+      "sourceQuote": "collinearity is that the orthogonal projection of qi on vi",
+      "sourceLocator": "Sec. 2.1, Eq. (5)-(6), p. 612",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 18: V^_i = v^_i v^_i^t / (v^_i^t v^_i), a symmetric idempotent projector with properties Eq. 7a-c",
+      "sourceQuote": "where V^i is the observed line-of-sight projection matrix",
+      "sourceLocator": "Sec. 3.2, Eq. (18), p. 613; Eq. (7a)-(7c), p. 612",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 17: e_i = (I - V^_i)(R p_i + t)",
+      "sourceQuote": "object-space collinearity error vector (see Fig. 2):",
+      "sourceLocator": "Sec. 3.2, Eq. (17), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 19: E(R,t) = sum_i ||(I - V^_i)(R p_i + t)||^2",
+      "sourceQuote": "We then seek to minimize the sum of the squared error",
+      "sourceLocator": "Sec. 3.2, Eq. (19), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 20: t(R) = (1/n)(I - (1/n) sum_j V^_j)^{-1} sum_j (V^_j - I) R p_j",
+      "sourceQuote": "the optimal value for t can be computed in closed form as:",
+      "sourceLocator": "Sec. 3.2, Eq. (20), p. 613; restated as Eq. (41), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "I - (1/n) sum V^_i is positive definite (Eq. 21, \"generally strictly greater than zero\"); degenerates only if all scene points project to the same image point",
+      "sourceQuote": "equal to zero, they cannot be all equal to zero unless all",
+      "sourceLocator": "Sec. 3.2, Eq. (21), p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 22-23: q_i(R) = V^_i(R p_i + t(R)), E(R) = sum_i ||R p_i + t(R) - q_i(R)||^2, resembling absolute orientation (Eq. 10) but with R-dependent targets",
+      "sourceQuote": "This equation now bears a close resemblance to the absolute",
+      "sourceLocator": "Sec. 3.2, Eq. (22)-(23), p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 24: M(R) = sum_i q'_i(R) p'_i^t, p'_i = p_i - p-bar, q'_i(R) = q_i(R) - q-bar(R)",
+      "sourceQuote": "this case, we cannot solve for R in closed form as the sample",
+      "sourceLocator": "Sec. 3.2, Eq. (24), p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 25-27: R^(k+1) = argmin_R sum_i ||R p_i + t - V^_i q_i^(k)||^2 = argmax_R tr(R^t M(R^(k))); t^(k+1) = t(R^(k+1)); q_i^(k) = R^(k) p_i + t^(k)",
+      "sourceQuote": "by solving the following absolute orientation problem:",
+      "sourceLocator": "Sec. 3.2, Eq. (25)-(27), p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "A solution is a fixed point R* of Eq. 28",
+      "sourceQuote": "to be a fixed point to (25), that is,",
+      "sourceLocator": "Sec. 3.2, Eq. (28), p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Absolute-orientation sub-step: centroids (Eq. 11), centred points (Eq. 12), R* = argmax tr(R^t M) (Eq. 14), t* = q-bar - R* p-bar (Eq. 15)",
+      "sourceQuote": "minimize (10), then they satisfy",
+      "sourceLocator": "Sec. 3.1, Eq. (9)-(15), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 13: M = sum_i q'_i p'_i^t (as printed)",
+      "sourceQuote": "M is the sample cross-covariance matrix",
+      "sourceLocator": "Sec. 3.1, Eq. (13), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 16: with SVD U^t M V = Sigma, \"R* = VU^t\" (as printed); Appendix A repeats VU^t",
+      "sourceQuote": "The solution for R is V U t",
+      "sourceLocator": "Sec. 3.1, Eq. (16), p. 613; Appendix A, p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Uniqueness of the optimal R under the SVD's non-uniqueness is argued in Appendix A (Eq. 47)",
+      "sourceQuote": "We show that the best rotation R to (10) is unique. Let",
+      "sourceLocator": "Appendix A, Eq. (47), p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "OI map is closed: composition of continuous F (computing M^(k)), point-to-set SVD map (closed by Appendix B), continuous G of Eq. 16; iterates in compact SO(3)",
+      "sourceQuote": "SVD is also a closed mapping. Therefore, it follows that OI",
+      "sourceLocator": "Sec. 3.3, p. 614; Appendix B, p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Key inequality E(R^(k+1)) <= E(R^(k)) - sum_i ||V^_i q_i^(k+1) - V^_i q_i^(k)||^2 (Eq. 32); strict decrease unless a fixed point (Eq. 29-33)",
+      "sourceQuote": "meaning that OI decreases E strictly unless a solution is",
+      "sourceLocator": "Sec. 3.3, Eq. (29)-(33), p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Stated scope: convergence to a fixed point (\"a solution, or a fixed point\") from an arbitrary starting point; this does not guarantee the true pose",
+      "sourceQuote": "algorithm is globally convergent, that is, a solution, or a",
+      "sourceLocator": "Sec. 3.3, p. 615; also Sec. 3.2 end, p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Weak-perspective initialisation: treat the image points v^_i as the first hypothesised (coplanar) scene points, giving an absolute-orientation problem between p_i and v^_i",
+      "sourceQuote": "as the first hypothesized scene points. This leads to an",
+      "sourceLocator": "Sec. 3.4, p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 34: u_i ~ (1/s)(r_1^t p_i + t_x), v_i ~ (1/s)(r_2^t p_i + t_y), scale s decoupled from t_z",
+      "sourceQuote": "where s is called scale or principle depth. Weak perspective is",
+      "sourceLocator": "Sec. 3.4.1, Eq. (34a,b), p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 37: objective sum_i ||R p_i + t - s v^_i||^2",
+      "sourceQuote": "Combining (35) and (36), and weighting them equally, we",
+      "sourceLocator": "Sec. 3.4.1, Eq. (35)-(37), p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 40: t = s v-bar - R p-bar",
+      "sourceQuote": "The rotation matrix of the pose is independent of s, yet it",
+      "sourceLocator": "Sec. 3.4.1, Eq. (40), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "OI initial translation is Eq. 20 instead; the two agree approximately when points are near the optical axis (Eq. 42) and distributed like a plane parallel to the image plane (Eq. 43)",
+      "sourceQuote": "The first condition states that the scene points are located close",
+      "sourceLocator": "Sec. 3.4.2, Eq. (41)-(43), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Object-space error weights far points more heavily under homogeneous image noise; global convergence \"is attained at the expense of being biased\"",
+      "sourceQuote": "pose solution will implicitly more heavily weight reference",
+      "sourceLocator": "Sec. 3.5, p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Covariance-weighted objective (Eq. 44) has no closed-form rotation solution under the orthogonality constraint",
+      "sourceQuote": "exact closed-form solution is not possible unless the",
+      "sourceLocator": "Sec. 3.5, Eq. (44), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Eq. 45: Lambda_i^(k) ~ (d_i^(k-1))^2 a I, d_i depth of q_i; Eq. 46: sum_i (d_i^(k))^{-2} ||R p_i + t - V^_i(R^(k) p_i + t^(k))||^2",
+      "sourceQuote": "The intermediate absolute orientation problem can now be",
+      "sourceLocator": "Sec. 3.5, Eq. (45)-(46), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Weighted variant presented only as an easily incorporated modification; no experiment reported",
+      "sourceQuote": "easily incorporated into the algorithm developed above.",
+      "sourceLocator": "Sec. 3.5, p. 616; Sec. 4 contains no weighted run",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "C1: reformulate pose estimation as minimising an object-space collinearity error",
+      "sourceQuote": "In our approach, we reformulate the pose estimation",
+      "sourceLocator": "Sec. 1, p. 610",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "C2: iterative algorithm that \"directly computes orthogonal rotation matrices\", enforcing orthogonality by SVD not parameterisation",
+      "sourceQuote": "using singular value decomposition, not from specific",
+      "sourceLocator": "Abstract; Sec. 1, p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "C3: proof of global convergence",
+      "sourceQuote": "prove that the proposed algorithm is globally convergent.",
+      "sourceLocator": "Sec. 1, p. 611; Sec. 3.3",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "C4 / Numerical sensitivity: typically five to ten iterations from very general configurations; accuracy no worse than LM",
+      "sourceQuote": "extremely efficient and usually converges in five to",
+      "sourceLocator": "Sec. 1, p. 611; Sec. 5, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "For uniqueness of the noiseless solution the paper cites \"more than six point correspondences\" (Sec. 4.1.1, citing [43])",
+      "sourceQuote": "With more than six point correspondences, one expects a",
+      "sourceLocator": "Sec. 4.1.1, p. 618",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Spurious fixed points may exist in noisy cases; conclusion: \"few, if any, spurious local minima\"; uniqueness conditions not yet determined",
+      "sourceQuote": "Although in noisy cases there may be a few spurious fixed",
+      "sourceLocator": "Sec. 4.1.1, p. 618; Sec. 5, p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Rotation error \"almost not affected by the bias\" (Fig. 4: roughly 3 deg at all distances, read from figure at SNR = 70 dB)",
+      "sourceQuote": "almost not affected by the bias. It seems that the biasing effects",
+      "sourceLocator": "Sec. 4.1.1, Fig. 4, p. 617",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Sec. 3.4: global convergence does not guarantee that it \"will efficiently or eventually converge to the correct\" solution",
+      "sourceQuote": "it will efficiently or eventually converge to the correct",
+      "sourceLocator": "Sec. 3.4, p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Random initialisation costs more iterations (Fig. 3: about 10 vs about 3-8 for weak-perspective, read from figure)",
+      "sourceQuote": "by OI to converge is roughly the same for different object",
+      "sourceLocator": "Sec. 4.1.1, Fig. 3, p. 617",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Outliers: OI and LM degrade as PO grows (Figs. 13-14, 5-25 %); OI better than LM; no robust wrapper tested; IRLS listed as extension (Sec. 5)",
+      "sourceQuote": "robust optimization step using IRLS methods [44], making",
+      "sourceLocator": "Sec. 5, p. 621; Figs. 13-14, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Tests use a 3-D box (Sec. 4.1) and uniform points in a 3-D box (Sec. 4.2); planar targets not analysed",
+      "sourceQuote": "corners of the box defined by",
+      "sourceLocator": "Sec. 4.1, p. 617; Sec. 4.2, p. 619",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Sec. 1 criticises the two-step linear-then-closest-orthogonal approach, citing [27]",
+      "sourceQuote": "steps: First, a linear (unconstrained) solution is computed",
+      "sourceLocator": "Sec. 1, p. 610",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Quadratic-like local convergence is an empirical inference (Sec. 4.2.2)",
+      "sourceQuote": "has quadratic-like local convergence similar to that of the",
+      "sourceLocator": "Sec. 4.2.2, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Fig. 10 (read from figure): OI about 10-14 iterations over N = 10-50 against LM about 15-55",
+      "sourceQuote": "Figs. 9 and 10 show the average running times and",
+      "sourceLocator": "Sec. 4.2.2, Fig. 10, p. 619",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Error metrics are averages over 1,000 trials; Fig. 13 uses a quaternion error, Figs. 11, 15 use degrees",
+      "sourceQuote": "the mean error in rotation and translation over 1,000 trials",
+      "sourceLocator": "Sec. 4.2.1, p. 620; axis labels of Figs. 11, 13, 15",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Comparators: linear full-perspective method [18] (Abdel-Aziz and Karara) and LM (MINPACK-2 LMDIF), synthetic data",
+      "sourceQuote": "LMDIF) in MINPACK2 is used in our experiments. LM",
+      "sourceLocator": "Sec. 4.2.2, p. 620; ref. [18]",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Sec. 4.1 protocol: 8 box corners [-5,5]^3; D1 t_x = t_y = 5, t_z/10 from 1.5 to 50; D2 t_x = 5, t_z = 200, t_y/10 from 1.5 to 50; SNR 70 dB; SNR = -20 log(sigma t_z/10) dB; 1,000 uniform random rotations per point",
+      "sourceQuote": "Gaussian noise with signal-to-noise ratio (SNR) = 70 dB",
+      "sourceLocator": "Sec. 4.1, p. 617",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Sec. 4.2 protocol: N points uniform in [-5,5]^3; t_x, t_y in [5,15], t_z in [20,50]; C1 N = 20, PO = 0, SNR 30-70 dB step 10; C2 N = 20, SNR 60 dB, PO 5-25 % step 5; C3 PO = 0, SNR 50 dB, N 10-50 step 10; 1,000 trials",
+      "sourceQuote": "C3. Set PO = 0, SNR = 50 dB. Record the log errors of",
+      "sourceLocator": "Sec. 4.2, 4.2.1, pp. 619-620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The text says \"four standard tests\" but lists only C1-C3",
+      "sourceQuote": "The following four standard tests were conducted on the",
+      "sourceLocator": "Sec. 4.2.1, pp. 619-620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "C3 (Figs. 15-16): OI and LM close, linear much worse at small N",
+      "sourceQuote": "Fig. 15. Result (average rotation errors) of Experiment C3 for comparing",
+      "sourceLocator": "Figs. 15-16, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Timing (Fig. 9, SGI IRIS Indigo, MIPS R4400, SNR = 60 dB, PO = 0): LM about 0.4-0.9 s, OI of order 0.02-0.05 s (read from figure)",
+      "sourceQuote": "with a MIPS R4400 processor. The orthogonal iteration",
+      "sourceLocator": "Sec. 4.2.2, Fig. 9, p. 619",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "OI \"is clearly much more efficient than LM, having\" about the same accuracy without outliers (Sec. 4.2.2)",
+      "sourceQuote": "algorithm is clearly much more efficient than LM, having",
+      "sourceLocator": "Sec. 4.2.2, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Gauss-Newton initialisation tolerance \"10 percent of scale ... 15o\" attributed to [29]",
+      "sourceQuote": "approximate solutions have to be within 10 percent of scale",
+      "sourceLocator": "Sec. 2.2, p. 612",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Paper uses \"exterior orientation\" only in references",
+      "sourceQuote": "The Problem of Exterior Orientation in",
+      "sourceLocator": "ref. [13], p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Don't use when the object is very close to the camera relative to its depth extent (ratio < 3.5); the paper then suggests LM",
+      "sourceQuote": "methods like Levenberg-Marquardt may be preferable.",
+      "sourceLocator": "Sec. 3.5, p. 616; Sec. 4.1.1",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "relation: Haralick et al. 1989 [28] — none (unregistered source, no page); developments originally motivated by [28]; seemed globally convergent without full proof; slow (hundreds of iterations)",
+      "sourceQuote": "algorithm seems to be globally convergent, although a",
+      "sourceLocator": "Sec. 1, p. 610",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "relation: Levenberg-Marquardt / Gauss-Newton — none (no atlas page); experimental comparator only",
+      "sourceQuote": "on a good initial guess to converge to the correct solution.",
+      "sourceLocator": "Sec. 1, p. 610; Sec. 4.2.2",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "relation: pose-estimation (concept) — none; concept membership goes in prerequisites/page body",
+      "sourceQuote": "the pose estimation problem, is one",
+      "sourceLocator": "Sec. 1, p. 610",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "relation: svd-null-space — none; SVD used for absolute orientation, not a null space",
+      "sourceQuote": "decomposition (SVD) [27], [38], [36], [37].",
+      "sourceLocator": "Sec. 3.1, p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "relation: icp-registration — none; not mentioned; both use SVD-based absolute orientation (note's inference)",
+      "sourceQuote": "solution to the 3D-3D pose estimation or absolute orientation",
+      "sourceLocator": "Sec. 3, p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Builds on Haralick [28], Horn-Hilden-Negahdaripour [27], Arun et al. [38], Luenberger [39]; none registered; lepetit2009-epnp and fischler1981-ransac registered but not building blocks",
+      "sourceQuote": "vated by the work of Haralick et al. [28]. They introduced a",
+      "sourceLocator": "Sec. 1, p. 610; Sec. 3.1; Sec. 3.3; references",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Enables: the lepetit2009-epnp source uses Lu et al. 2000 as the iterative comparator \"LHM\"",
+      "sourceQuote": "the LHM iterative method (Lu et al. 2000)",
+      "sourceLocator": "lepetit2009-epnp Fig. 6 caption",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Counts: numbered equations (1)-(47), 46 in the main text plus (47) in Appendix A; Appendices A, B on p. 621",
+      "sourceQuote": "be an SVD of M, where U and V are orthogonal matrices",
+      "sourceLocator": "Appendix A, Eq. (47), p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c014",
+      "claim": "Eq. 20 is the closed-form minimiser of E over t for fixed R",
+      "sourceQuote": "objective function is quadratic in t, given a fixed rotation R,",
+      "sourceLocator": "Sec. 3.2, Eq. (19)-(20), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Check: dE/dt = 2 sum_i (I-V_i)^t (I-V_i)(R p_i + t) = 2 sum_i (I-V_i)(R p_i + t) (Eq. 7b-c). Setting to zero: n(I - (1/n) sum V_i) t = sum_i (V_i - I) R p_i, which is Eq. 20 exactly, sign included. Also confirmed in the scratchpad script (oi_check.py), where t(R) at the true R reproduces the true t to ~1e-12."
+    },
+    {
+      "id": "c023",
+      "claim": "Note's inference: as printed, Eq. 13 and Eq. 16 look mutually transposed; maximiser of tr(R^t M) for M = U Sigma V^t is UV^t. \"Likely a notational slip, not checked numerically\"",
+      "sourceQuote": "M is the sample cross-covariance matrix",
+      "sourceLocator": "Sec. 3.1, Eq. (13), (14), (16), p. 613; Appendix A, Eq. (47), p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Correct. Algebra: with M = sum q' p'^t = U Sigma V^t, tr(R^t M) = tr(V^t R^t U Sigma) is maximised when V^t R^t U = I, i.e. R = U V^t. VU^t is the maximiser only for the transposed matrix M^t = sum p' q'^t (Arun's H convention). Numerics (scratchpad oi_check.py, pure Python, noise-free, R(0) perturbed 10-90 deg, n in {6,8,12}): with R = UV^t the OI iteration reached the true pose in 98/100 trials (the other 2 started with the object behind the camera, see c031) and E decreased monotonically in 100/100; with R = VU^t as printed it reached the true pose in 0/100, E was monotone in only 3/100, and det(R) = -1 occurred. So Eq. 16 (and Appendix A's 'VU^t') is a transposition slip relative to Eq. 13/24; the safe page form is R* = U V^t for M = sum_i q'_i p'_i^t = U Sigma V^t (equivalently V U^t if M is defined as sum_i p'_i q'_i^t). Appendix A's uniqueness argument is unaffected by the transposition."
+    },
+    {
+      "id": "c027",
+      "claim": "Derivation of the monotone decrease via Eq. 29-32",
+      "sourceQuote": "But, according to (25) and (27),",
+      "sourceLocator": "Sec. 3.3, Eq. (29)-(31), p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Algebra: Eq. 29-30 give the exact identity E(R^(k+1)) = sum||q^(k+1) - V q^(k)||^2 - sum||V q^(k+1) - V q^(k)||^2 (checked by hand using V = V^t V). Eq. 31 then needs sum||q^(k+1) - V q^(k)||^2 <= E(R^(k)), which follows from Eq. 25 only if q^(k+1) uses the translation t* solved jointly with R in Eq. 25; with t^(k+1) = t(R^(k+1)) from Eq. 27 (as the text says) it does not follow. Numerically (oi_check.py part 2, n = 8, small noise) Eq. 31 and Eq. 32 with t(R^(k+1)) were violated by up to ~40 (E itself ~1), while Eq. 32 with t* held to round-off in 8/8 runs. The conclusion (Eq. 33) still holds: E(R^(k+1)) = min_t E(R^(k+1), t) <= E(R^(k+1), t*) <= E(R^(k)) - sum||V q~^(k+1) - V q^(k)||^2. E was monotone in 100/100 runs. Safe page form: state the strict monotone decrease (Eq. 33), not Eq. 32 verbatim."
+    },
+    {
+      "id": "c029",
+      "claim": "Numerical sanity check requested by the orchestrator: note's iteration (V^_i, t(R), SVD update) on random noise-free poses converges to the true pose with monotone E",
+      "sourceQuote": "However, R can be computed iteratively as follows: First,",
+      "sourceLocator": "Sec. 3.2, Eq. (18)-(27), pp. 613-614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Script /private/tmp/claude-501/s/925774808380/scratchpad/wave8/oi_check.py. n = 8 points in [-1,1]^3, t_z in [8,12], R(0) = R_true rotated 40 deg: E fell from ~1 to <1e-17 in 4/5 seeds (one slow seed at 2.7e-9 after 60 iterations), monotone in 5/5, rotation error 0 and translation error <1e-9, det(R) = +1, all with the UV^t update. 100 trials (n in {6,8,12}, start 10-90 deg off, 200 iterations): 97 at the truth, 1 more after 3000 iterations, 2 at a spurious fixed point (see c031). Noisy run (sigma = 0.002 in normalised coordinates): E monotone in 5/5. Weak-perspective start (Sec. 3.4, Eq. 37-40, rank-safe SVD, noise-free): 6/6 converged to the truth from initial rotation errors of 15-44 deg. The note's Eq. 18-27 are correct once the SVD step is read as UV^t."
+    },
+    {
+      "id": "c031",
+      "claim": "Starting rotation must not place the object behind the camera: the \"only constraint on R^(0)\" observed is that it \"does not result in translation with negative z component,\"",
+      "sourceQuote": "does not result in translation with negative z component,",
+      "sourceLocator": "Sec. 3.3 end, p. 615; Sec. 4.1.1, pp. 618-619",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Quote matches. Numerical support: both of the 2/100 runs that stopped at a spurious fixed point (n = 6, starts 79-86 deg off) had t(R(0))_z < 0 (-0.52, -1.24) and converged to a mirrored pose behind the camera (t_z about -11 vs true +11, rotation error 176-180 deg, E > 0). Every run with t(R(0))_z > 0 reached the truth. Consistent with the paper's empirical statement."
+    },
+    {
+      "id": "c034",
+      "claim": "Eq. 39: s = sqrt(sum ||p'_i||^2 / sum ||q'_i||^2), q'_i here the centred image points (the paper reuses the symbol)",
+      "sourceQuote": "the solution for s can be found to be",
+      "sourceLocator": "Sec. 3.4.1, Eq. (38)-(39), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Printed form matches. Check: Eq. 38 objective (1/s) sum||p'||^2 - 2 sum q'^t R p' + s sum||q'||^2; d/ds = 0 gives s = sqrt(sum||p'||^2 / sum||q'||^2), as printed. Since Eq. 37 has s v^_i, the q'_i of Eq. 38-39 must be the centred image points; the symbol reuse is a fair reading. Numerically s came out 9-14 against true t_z 8-12 in the script."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c045",
+      "claim": "C5: Better robustness to outliers than LM and the linear method on the tested synthetic data (Figs. 13-14)",
+      "location": "# Claimed contributions C5",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "the presence of outliers, as shown by Figs. 13 and 14.",
+      "sourceLocator": "Sec. 4.2.2, p. 620; Figs. 13-14, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "The abstract does claim 'all tested methods', but the C2 outlier figures (13, 14) plot only 'initial guess', 'Levenberg-Marquardt' and 'orthogonal iterations': the linear method is not shown, so the evidence covers OI vs LM only. Fig. 14 (read from figure, approximate) also shows the initial-guess translation error below OI's for PO >= 10 % (about 2.5-4 vs 4.5-8).",
+      "proposedFix": "old: \"- C5: Better robustness to outliers than LM and the linear method on the tested synthetic data\" -> new: \"- C5: Better robustness to outliers than LM on the tested synthetic data (Figs. 13-14 plot only OI, LM and the initial guess, not the linear method; Fig. 14 shows the initial-guess translation error below OI's for PO >= 10 %, read from figure)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lu2000-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "Bias \"noticeable only when the ratio between the size of\" the object along the optical axis and its distance to the camera is below 3.5, where \"unbiased methods like Levenberg-Marquardt may be preferable\"",
+      "location": "# Failure regime, Object close to camera",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "camera and the object size in z direction is smaller than 3.5.",
+      "sourceLocator": "Sec. 4.1.1, p. 617 (with Sec. 3.5, p. 616; Fig. 5)",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "The note copies Sec. 3.5's wording (size/distance < 3.5), but Sec. 3.5 has the ratio inverted: Sec. 4.1.1 says 'the ratio between the distance to camera and the object size in z direction is smaller than 3.5', and Fig. 5's x-axis is 'distance to camera / object size' with the translation error rising only at the left end. Size/distance < 3.5 would hold for every distant object, which contradicts the claim itself. The note's Applicability line ('object is very close to the camera relative to its depth extent (ratio < 3.5)') is the right reading.",
+      "proposedFix": "old: \"the object along the optical axis and its distance to the camera is below 3.5, where\" -> new: \"the object along the optical axis and its distance to the camera is below 3.5 (so printed in §3.5; §4.1.1 and the Fig. 5 axis give the ratio as distance to camera over object size in $z$, the physically meaningful reading: the bias matters when that ratio is below 3.5), where\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lu2000-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "...but not accuracy in the tested configurations (Sec. 4.1.1)",
+      "location": "# Failure regime, Poor initialisation",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "range of 2 percent of the true translation (see plots of",
+      "sourceLocator": "Sec. 4.1.1, p. 618; Figs. 5, 8",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Paper: rotation error with random initialisation is almost the same, while average translation error 'varies within a range of 2 percent of the true translation'. Fig. 5 (read) shows the random-init translation error at about 4-5 % vs about 3 % for weak-perspective beyond distance/size 10, so translation accuracy is somewhat affected.",
+      "proposedFix": "old: \"but not accuracy in the tested configurations (§4.1.1)\" -> new: \"but not rotation accuracy; with random initialisation the average translation error varies within a range of 2 percent of the true translation (§4.1.1, Figs. 5, 8; in Fig. 5 it sits about 1-2 points above the weak-perspective curve, read from figure)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lu2000-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "C1 results (Figs. 11-12): OI and LM coincide, linear worse; at 30 dB roughly 2.5 deg OI vs roughly 12 deg linear (read from figure)",
+      "location": "# Applicability, Results read from the figures",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Fig. 11. Result (average rotation errors) of Experiment C1 for comparing",
+      "sourceLocator": "Fig. 11, p. 619",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Read on a 200-dpi render with the log axis calibrated (1 deg and 10 deg ticks): OI about 2.5 deg (correct), linear about 14 deg at 30 dB (point above the 10 tick), not about 12. Minor, figure-read value.",
+      "proposedFix": "old: \"roughly 12° linear\" -> new: \"roughly 14° linear\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lu2000-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c073",
+      "claim": "relation: epnp — none; \"Chronology forbids a feeds_into from this paper to EPnP. A relation, if any, would be authored from the EPnP side\"",
+      "location": "# Stated relations, row 4; # Atlas update plan (NEW Relations bullet; UPDATE: epnp)",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "only slightly less accurate than the LHM iterative algorithm.",
+      "sourceLocator": "lepetit2009-epnp Sec. 5.1.1 (also Sec. 1, Sec. 4, Sec. 6, Figs. 1, 2, 6)",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true,
+      "note": "EPnP's paper positions this method ('LHM') as the peer it benchmarks against throughout: non-iterative EPnP is 'only slightly less accurate than the LHM iterative algorithm', 'about 10 times faster than LHM' at n = 6, and EPnP + GN 'requires about a twentieth' of LHM's time 'to achieve similar accuracy'; it also notes LHM's weak-perspective initialisation 'can lead to instabilities' when points project 'onto a small region on the side of the image'. That is a peer practitioner choice on calibrated PnP: compared_with (Rule C). Not generalized_by (EPnP is not strictly more accurate; Rule A fails), not feeds_into (EPnP is not built on OI; EPnP + LHM is data flow from EPnP into LHM). Two errors in the note: (a) chronology does not forbid feeds_into from Lu 2000 to EPnP 2009 (2000 <= 2009 satisfies the validator); the edge is absent because EPnP is not built on OI. (b) compared_with is symmetric and, by the CLAUDE.md tiebreaker (older paper hosts), the 2000 page hosts the edge and the `## When to choose` section; EPnP's page carries one Remarks bullet. Both research notes exist (docs/research/notes/lepetit2009-epnp.md, this note). Confidence high: the comparison is explicit and repeated in EPnP's source. Numbers a `## When to choose OI over EPnP` section may cite, all from lepetit2009-epnp: n = 6 EPnP about 10x faster than LHM (Sec. 5.1.1, 'about 10 times faster than LHM, and about 200 times faster'); EPnP + GN about 1/20 of LHM's time at similar accuracy (Fig. 6 text); planar n = 10, tilt 30 deg, about 30x faster than LHM with unoptimised MATLAB LHM ('AD, 30 times faster than LHM, even though the MATLAB'); EPnP slightly less accurate than LHM, EPnP + GN about the same; LHM unstable for points projecting to a small off-centre image region ('jected onto a small region on the side of the image and our'); EPnP + LHM gives accurate results where LHM alone does not converge ('converge perfectly, the combination EPnP + LHM provides'). From this paper: OI keeps R orthogonal, converges from any start not placing the object behind the camera, is biased when distance/object depth < 3.5 (Sec. 3.3-3.5).",
+      "proposedFix": "(1) Row: old: \"| `epnp` | Not mentioned (EPnP is 2009). | none | n/a | Chronology forbids a feeds_into from this paper to EPnP. A relation, if any, would be authored from the EPnP side (EPnP's note records LHM as a comparator); this paper states nothing about EPnP. |\" -> new: \"| `epnp` | Not mentioned here (EPnP is 2009). EPnP's paper benchmarks this method as “LHM”: “only slightly less accurate than the LHM iterative algorithm.” (lepetit2009-epnp §5.1.1) | compared_with | high | Peer practitioner choice on calibrated PnP (Rule C): not generalized_by (EPnP is less accurate), not feeds_into (EPnP is not built on OI; chronology would allow it). Symmetric, so author it once, on this older page, which hosts `## When to choose OI over EPnP` (CLAUDE.md tiebreaker 1); the EPnP page gets one Remarks bullet. Both notes exist. |\" (2) # Atlas update plan, NEW page: old: \"- Relations: none confirmed (see table). Do not add `feeds_into`/`compared_with` against `epnp` from this paper alone; EPnP's paper holds the comparison (its note: `docs/research/notes/lepetit2009-epnp.md`).\" -> new: \"- Relations: `compared_with epnp` (confidence high), supported by EPnP's own benchmarks of LHM (lepetit2009-epnp §1, §5.1); host `## When to choose OI over EPnP` here, citing EPnP's numbers (n = 6: EPnP about 10× faster than LHM; EPnP + GN about a twentieth of LHM's time at similar accuracy; planar n = 10, tilt 30°: about 30× faster, unoptimised MATLAB LHM; EPnP slightly less accurate than LHM; LHM's weak-perspective start unstable when points project to a small region on the side of the image) and this paper's own properties (§3.3–3.5). No `feeds_into`.\" (3) ## UPDATE: epnp: old: \"- The paper offers nothing about EPnP; any mention of LHM as the iterative baseline comes from EPnP's own source. No change driven by this note.\" -> new: \"- Add one Remarks bullet linking to the `## When to choose OI over EPnP` anchor on the new page; no duplicated prose (numbers come from EPnP's own source).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lu2000-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The speed comparison with LM is qualified by the paper: LM was started from OI's own initial solutions in configurations chosen so that weak perspective is poor, and with appropriate initialisation OI is only as fast as LM. A page quoting 'much more efficient than LM' without this caveat overstates the result.",
+      "location": "# Applicability, Results read from the figures (after the Sec. 4.2.2 efficiency sentence)",
+      "sourceQuote": "fast as LM when both are initialized with appropriate",
+      "sourceLocator": "Sec. 4.2.2, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "proposedFix": "Append to the last bullet of # Applicability: \"The paper qualifies the speed gap: LM starts from OI's own initial solutions, the configurations are chosen so that weak perspective is poor (LM then behaves like steepest descent), and “the proposed method is as fast as LM when both are initialized with appropriate values” (§4.2.2).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lu2000-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The paper defines SO(3) as 'the set of 3 x 3 orthogonal matrices' and Eq. 16 carries no det(R) = +1 safeguard, so the update can in principle return a reflection; Appendix A covers SVD non-uniqueness but not reflections or rank-deficient M. The note says R stays in SO(3) / exactly orthogonal without this caveat.",
+      "location": "# Numerical sensitivity, Orthogonality bullet",
+      "sourceQuote": "orthogonal matrices and",
+      "sourceLocator": "Sec. 3.3, p. 614 ('where SO(3) is the set of 3 x 3 orthogonal matrices')",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "proposedFix": "Append to the Orthogonality bullet: \"The paper's $SO(3)$ is defined as the set of $3\\times3$ orthogonal matrices (§3.3) and Eq. 16 has no $\\det R = +1$ guard; a page should present the reflection guard $R = U\\,\\mathrm{diag}(1,1,\\det(UV^t))\\,V^t$ as an implementation convention, not as part of the paper.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lu2000-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The outlier model in Sec. 4.2 replaces a fraction PO of the 3-D reference points by random 3-D points in the box (object-space outliers), not by random image points. The robustness claim (C5) is specific to this model.",
+      "location": "# Applicability, Experimental protocols (Sec. 4.2 sentence)",
+      "sourceQuote": "selected as outliers. Each of these points is replaced by",
+      "sourceLocator": "Sec. 4.2, p. 619",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "proposedFix": "After \"$t_z \\in [20,50]$;\" in # Applicability add: \"outliers: a fraction PO of the 3-D reference points is replaced by random 3-D points in the same box;\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lu2000-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 8 first pass; fixes applied as dictated, not re-read; two statements corrected from page findings c045 and o001 (real-data statement; initial guess vs LM in the outlier test)"
+}

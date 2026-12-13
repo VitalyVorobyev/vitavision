@@ -2878,3 +2878,53 @@
   arxiv: "2410.24164"
   doi: "10.15607/rss.2025.xxi.010"
   pdf: black2024-pi0.pdf
+
+- id: lu2000-orthogonal-iteration
+  title: "Fast and Globally Convergent Pose Estimation from Video Images"
+  authors: ["C. Lu", "G. D. Hager", "E. Mjolsness"]
+  authorIds: [A5041383246, A5088981910]
+  year: 2000
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://www.cs.jhu.edu/~hager/Public/Publications/PoseLuPAMI98.pdf
+  doi: "10.1109/34.862199"
+  pdf: lu2000-orthogonal-iteration.pdf
+
+- id: triggs2000-bundle-adjustment
+  title: "Bundle Adjustment — A Modern Synthesis"
+  authors: ["B. Triggs", "P. F. McLauchlan", "R. I. Hartley", "A. W. Fitzgibbon"]
+  authorIds: [A5062363302, A5053086201, A5020216442, A5018851970]
+  year: 2000
+  venue: "Vision Algorithms: Theory and Practice (LNCS 1883)"
+  url: https://inria.hal.science/inria-00548290/document
+  doi: "10.1007/3-540-44480-7_21"
+  pdf: triggs2000-bundle-adjustment.pdf
+
+- id: kneip2011-p3p
+  title: "A Novel Parametrization of the Perspective-Three-Point Problem for a Direct Computation of Absolute Camera Position and Orientation"
+  authors: ["L. Kneip", "D. Scaramuzza", "R. Siegwart"]
+  authorIds: [A5044711470, A5057116316, A5083003222]
+  year: 2011
+  venue: IEEE Conference on Computer Vision and Pattern Recognition
+  url: https://rpg.ifi.uzh.ch/docs/CVPR11_kneip.pdf
+  doi: "10.1109/cvpr.2011.5995464"
+  pdf: kneip2011-p3p.pdf
+
+- id: hartley1997-triangulation
+  title: "Triangulation"
+  authors: ["R. I. Hartley", "P. F. Sturm"]
+  authorIds: [A5020216442, A5111417803]
+  year: 1997
+  venue: Computer Vision and Image Understanding
+  url: https://users.cecs.anu.edu.au/~hartley/Papers/triangulation/triangulation.pdf
+  doi: "10.1006/cviu.1997.0547"
+  pdf: hartley1997-triangulation.pdf
+
+- id: persson2018-lambda-twist
+  title: "Lambda Twist: An Accurate Fast Robust Perspective Three Point (P3P) Solver"
+  authors: ["M. Persson", "K. Nordberg"]
+  authorIds: [A5129755611, A5075929754]
+  year: 2018
+  venue: European Conference on Computer Vision
+  url: https://openaccess.thecvf.com/content_ECCV_2018/papers/Mikael_Persson_Lambda_Twist_An_ECCV_2018_paper.pdf
+  doi: "10.1007/978-3-030-01225-0_20"
+  pdf: persson2018-lambda-twist.pdf

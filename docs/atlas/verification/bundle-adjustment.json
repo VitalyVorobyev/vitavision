@@ -1,33 +1,33 @@
 {
   "slug": "bundle-adjustment",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "633890df1b3bab1929e9bfc53ec7f9f6bf22722faee54c47ea455c9f3cc0297f",
+  "pageHash": "caa22315ef4c05073a25ef87ed7a2c00513a6f47e3a66a466dc9021348e11116",
   "sources": [
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
       "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "wrong_primary: A camera-calibration paper is listed as the primary source of the bundle-adjustment concept. The canonical source, Triggs, McLauchlan, Hartley, Fitzgibbon 2000 'Bundle Adjustment - A Modern Synthesis' (page Reference 1, COLMAP ref [58]), is not registered in docs/papers/index.yaml. The LM normal equations, damping schedule, robust losses (Huber, truncated) and gauge discussion depend on it, which is why c009-c011, c029, c033 and c038 are not-in-source.; source_version_mismatch: The cache is the MSR-TR-98-71 technical report (last updated 2008); the index cites IEEE TPAMI 22(11), 2000. Claims were judged against the technical report."
+      "reason": "source_version_mismatch: Cache is Microsoft Research Technical Report MSR-TR-98-71 (updated 2008); the index entry and the page's reference cite IEEE TPAMI 22(11):1330–1334, 2000. Claims were judged against the technical report; the TPAMI volume and pages cannot be checked (c071)."
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
       "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "wrong_primary: A camera-calibration paper is listed as the primary source of the bundle-adjustment concept. The canonical source, Triggs, McLauchlan, Hartley, Fitzgibbon 2000 'Bundle Adjustment - A Modern Synthesis' (page Reference 1, COLMAP ref [58]), is not registered in docs/papers/index.yaml. The LM normal equations, damping schedule, robust losses (Huber, truncated) and gauge discussion depend on it, which is why c009-c011, c029, c033 and c038 are not-in-source.; source_version_mismatch: The cache is the MSR-TR-98-71 technical report (last updated 2008); the index cites IEEE TPAMI 22(11), 2000. Claims were judged against the technical report."
+      "reason": "source_version_mismatch: Cache is Microsoft Research Technical Report MSR-TR-98-71 (updated 2008); the index entry and the page's reference cite IEEE TPAMI 22(11):1330–1334, 2000. Claims were judged against the technical report; the TPAMI volume and pages cannot be checked (c071)."
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
       "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text_empty: Scanned PDF with no text layer. Tsai claims (c013, c021, c041, c050) were read from PDF pp. 6-11, so matches cannot be grep-verified."
+      "reason": "text-empty: Scanned PDF with no text layer. Claims were read on the PDF pages (p.1, p.9–10) and recorded as unverifiable, with verbatim readings (c024, c035, c037, c066, c072)."
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
       "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text_empty: Scanned PDF with no text layer. Tsai claims (c013, c021, c041, c050) were read from PDF pp. 6-11, so matches cannot be grep-verified."
+      "reason": "text-empty: Scanned PDF with no text layer. Claims were read on the PDF pages (p.1, p.9–10) and recorded as unverifiable, with verbatim readings (c024, c035, c037, c066, c072)."
     },
     {
       "id": "weng1992-camera",
@@ -50,6 +50,18 @@
       "cacheHash": "30f2b03e75bb53acbb9e8beb8f08fceda53dffd8715537ee5ac107b825257c66"
     },
     {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.txt",
+      "cacheHash": "9de1b8c35fc60d0105aecab94bcc1968c7f6fa77197bbcec71076a3214217017",
+      "reason": "source_version_mismatch: Cache is the HAL author copy (inria-00548290, one cover page, own pagination 1–71); the index and the page cite the LNCS 1883 chapter (pp. 298–372). Sections and equation numbers were judged against the HAL copy. Every 'p.N' locator on the page uses HAL printed page numbers, which do not match the LNCS book pages; consider citing section/equation numbers only, or marking the locators as HAL-copy pages. pdftotext garbles eqs. (7)–(11) and (16)–(20); (7)–(9), (20) and the §3.3 robust cost were read on rendered PDF pages 13, 17 and 23."
+    },
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.pdf",
+      "cacheHash": "57d7c3f0784e4c166d076905cb74251ca536f1876ce35618b6c42e2c7e323856",
+      "reason": "source_version_mismatch: Cache is the HAL author copy (inria-00548290, one cover page, own pagination 1–71); the index and the page cite the LNCS 1883 chapter (pp. 298–372). Sections and equation numbers were judged against the HAL copy. Every 'p.N' locator on the page uses HAL printed page numbers, which do not match the LNCS book pages; consider citing section/equation numbers only, or marking the locators as HAL-copy pages. pdftotext garbles eqs. (7)–(11) and (16)–(20); (7)–(9), (20) and the §3.3 robust cost were read on rendered PDF pages 13, 17 and 23."
+    },
+    {
       "id": "scaramuzza2006-omni",
       "cacheFile": "docs/papers/.cache/scaramuzza2006-omni.txt",
       "cacheHash": "5e6262f8857c3608499ab91a51fecd440f3b2424c08ee3126185dc822c8cea04"
@@ -62,547 +74,774 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 35,
-    "derived": 9,
-    "mismatch": 0,
-    "not-in-source": 7,
-    "unverifiable": 5
+    "match": 56,
+    "derived": 7,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 6
   },
   "matches": [
     {
-      "id": "c001",
-      "claim": "Bundle adjustment is the joint nonlinear least-squares refinement of all camera parameters — intrinsics, lens-distortion coefficients, and per-view extrinsics — and, in the general structure-from-motion case, all 3-D point positions, that minimises the total reprojection error across every observed image point.",
-      "sourceQuote": "joint non-linear refinement of camera parameters Pc and",
-      "sourceLocator": "Sec. 2.2 'Bundle Adjustment', Eq. (1)",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true
-    },
-    {
       "id": "c002",
-      "claim": "min_{K,k,{R_i,t_i},{M_j}} sum_i sum_j || m_ij − m̂(K, k, R_i, t_i, M_j) ||^2, where m̂ is the predicted pixel position obtained by projecting M_j through the pinhole model",
-      "sourceQuote": "kmij − m̆(A, k1 , k2 , Ri , ti , Mj )k2 ,",
-      "sourceLocator": "Sec. 3.3, Eq. (14)",
-      "sourceId": "zhang2000-flexible",
+      "claim": "Bundle adjustment is the joint refinement of all camera parameters — intrinsics, lens-distortion coefficients, and per-view extrinsics — and, in the general structure-from-motion case, all 3-D point positions, that minimises a cost on the reprojection errors across every observed image point.",
+      "sourceQuote": "Bundle adjustment is the problem of refining a visual reconstruction to produce jointly optimal",
+      "sourceLocator": "§1, p.1 (PDF p.2)",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c003",
-      "claim": "Output: the maximum-likelihood parameter set under i.i.d. Gaussian image noise.",
-      "sourceQuote": "that the image points are corrupted by independent and identically distributed noise. The maximum",
-      "sourceLocator": "Sec. 3.2",
-      "sourceId": "zhang2000-flexible",
+      "claim": "Triggs et al. define it by this joint optimality of structure and camera parameters under a cost that need not be least squares (§1, p.2; Glossary, p.61)",
+      "sourceQuote": "Bundle adjustment: Any refinement method for visual reconstructions that aims to produce jointly optimal",
+      "sourceLocator": "Glossary, p.61; §1, p.1–2 (definition starts on p.1, 'will not assume a least squares / quadratic cost model' is on p.2)",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c004",
-      "claim": "In camera calibration the 3-D point positions M_j are fixed by the target geometry and only the camera parameters are free; in structure-from-motion the points are unknown and refined jointly.",
-      "sourceQuote": "In our current formulation, we assume that the exact position of the points in the model plane is",
-      "sourceLocator": "Sec. 5.3.1",
+      "claim": "\\min_{K,k,\\{R_i,t_i\\},\\{M_j\\}} \\sum_i \\sum_j \\| m_{ij} - \\hat{m}(K, k, R_i, t_i, M_j) \\|^2",
+      "sourceQuote": "kmij − m̆(A, k1 , k2 , Ri , ti , Mj )k2 ,",
+      "sourceLocator": "§3.3, eq. (14), p.7–8",
       "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Output: the maximum-likelihood parameter set under i.i.d. Gaussian image noise.",
+      "sourceQuote": "cides with the negative log likelihood for observations zi perturbed by Gaussian noise of mean zero",
+      "sourceLocator": "§3.2, p.10",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c006",
-      "claim": "Zhang's final calibration stage minimises this jointly over the five intrinsic parameters, the two radial-distortion coefficients, and the per-view extrinsics — a full bundle adjustment restricted to the camera variables.",
-      "sourceQuote": "6. Refine all parameters by minimizing (14).",
-      "sourceLocator": "Sec. 3.4 step 6; Eq. (14); step 4 'five intrinsic parameters'",
-      "sourceId": "zhang2000-flexible",
+      "claim": "In camera calibration the 3-D point positions $M_j$ are fixed by the target geometry and only the camera parameters are free; in structure-from-motion the points are unknown and refined jointly.",
+      "sourceQuote": "To estimate the unknown 3D feature and camera parameters from the observations, and hence",
+      "sourceLocator": "§2.1, p.5",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c007",
-      "claim": "Weng et al. minimise the identical pixel-residual sum over the non-distortion intrinsics and the five distortion coefficients.",
-      "sourceQuote": "the objective function is the sum of the squared discrepancy",
-      "sourceLocator": "Sec. III-B-2, Eq. (41); Sec. III-C (Q is 2n x 5)",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true
-    },
-    {
-      "id": "c008",
-      "claim": "The standard solver is Levenberg-Marquardt, a damped Gauss-Newton method.",
-      "sourceQuote": "Levenberg-Marquardt [58, 26] is the method of choice for",
-      "sourceLocator": "Sec. 2.2 'Bundle Adjustment'",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true
-    },
-    {
-      "id": "c012",
-      "claim": "Zhang reports convergence in three to five iterations from a closed-form linear initialisation",
-      "sourceQuote": "The nonlinear refinement within the Levenberg-Marquardt algorithm takes 3",
-      "sourceLocator": "Sec. 5 (first paragraph): '... takes 3 to 5 iterations to converge.'",
+      "claim": "With a fixed target the maximum-likelihood property holds only if the target geometry is exact; systematic target non-planarity biases the solution.",
+      "sourceQuote": "Systematic non-planarity of the model has more effect on the calibration precision than random",
+      "sourceLocator": "§5.3.2, p.15–16",
       "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Zhang's final calibration stage minimises this jointly over the five intrinsic parameters, the two radial-distortion coefficients, and the per-view extrinsics — a full bundle adjustment restricted to the camera variables.",
+      "sourceQuote": "above alternation technique is slow. A natural extension to (10) is then to estimate the complete set of",
+      "sourceLocator": "§3.3 'Complete Maximum Likelihood Estimation', eq. (14), p.7; §3.4 step 4 ('Estimate the five intrinsic parameters')",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "practically all bundle implementations use the Gauss-Newton approximation (Triggs et al. §4.3, p.16)",
+      "sourceQuote": "all current bundle implementations use it. Its main advantage is simplicity: the second derivatives of",
+      "sourceLocator": "§4.3, p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Triggs et al. treat Levenberg-Marquardt as one heuristic damping choice beside trust-region methods (§4.2, p.16; Glossary, p.63).",
+      "sourceQuote": "before solving for the step. Levenberg-Marquardt uses a simple rescaling based heuristic for setting λ, while",
+      "sourceLocator": "Glossary 'Levenberg-Marquardt', p.63; §4.2 below eq. (7), p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c016",
-      "claim": "The Schur complement eliminates the numerous small point blocks, leaving a reduced camera-only system",
-      "sourceQuote": "in which one first solves the reduced camera system and",
-      "sourceLocator": "Sec. 2.2 'Bundle Adjustment'",
-      "sourceId": "schonberger2016-colmap",
+      "claim": "where $\\lambda > 0$ is the damping parameter and $D$ a positive definite weight matrix, often the identity (Triggs et al. §4.2, p.16).",
+      "sourceQuote": "Here, λ is some weighting factor and W is some positive definite weight matrix (often the identity,",
+      "sourceLocator": "§4.2, below eq. (7), p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c017",
-      "claim": "for very large problems an iterative (preconditioned-conjugate-gradient) solve of the reduced system is used instead of factorising it",
-      "sourceQuote": "by using an iterative solver, e.g. preconditioned conjugate",
-      "sourceLocator": "Sec. 2.2 'Bundle Adjustment'",
-      "sourceId": "schonberger2016-colmap",
+      "claim": "Large $\\lambda$ shortens the step and turns it toward the steepest-descent direction; small $\\lambda$ approaches the Gauss-Newton step (§4.2, p.16).",
+      "sourceQuote": "so λ → ∞ becomes gradient descent δx ∝ −g). λ can be chosen to limit the step to a dynamically",
+      "sourceLocator": "§4.2, p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Levenberg-Marquardt sets $\\lambda$ by a simple rescaling heuristic that shortens the step when the quadratic model predicts the cost poorly, whereas trust-region methods bound the step length directly (§4.2, p.16; Glossary, p.63).",
+      "sourceQuote": "chosen maximum size (trust region methods), or manipulated more heuristically, to shorten the step",
+      "sourceLocator": "§4.2, p.16; Glossary, p.63",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c019",
-      "claim": "The objective is non-convex and Levenberg-Marquardt converges only to a local minimum, so a sufficiently accurate closed-form initialisation is required to place the solver in the basin of the global minimum.",
-      "sourceQuote": "procedure may end up with a bad solution unless a good initial",
-      "sourceLocator": "Sec. I-1 'Direct Nonlinear Minimization' (p. 965, right column)",
-      "sourceId": "weng1992-camera",
+      "claim": "Triggs et al. find that second-order (Newton-like) methods need significantly fewer iterations than first-order ones even far from the minimum",
+      "sourceQuote": "said that Newton-like methods generally do require significantly fewer iterations than first order",
+      "sourceLocator": "§4.1, p.15",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c020",
-      "claim": "Zhang's linear stage solves a homogeneous system for the image of the absolute conic, extracts the intrinsics in closed form, and recovers per-view extrinsics from the homographies — the seed for the nonlinear refinement.",
-      "sourceQuote": "describes the image of the absolute conic [16]",
-      "sourceLocator": "Sec. 2.3; Sec. 3.1 Eq. (9) Vb = 0; Appendix B; Sec. 3.1 extrinsics from H",
-      "sourceId": "zhang2000-flexible",
+      "claim": "and converge quadratically near it, in about 5–6 iterations to double precision (§4.1, p.15)",
+      "sourceQuote": "5–6 iterations are needed for full double precision (16 digit) accuracy. Methods that potentially",
+      "sourceLocator": "§4.1, p.15",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c022",
-      "claim": "Weng's central-point linear solve play[s] the same role.",
-      "sourceQuote": "closed-form solution to m assuming d = 0.",
-      "sourceLocator": "Sec. III-A, III-B-1",
-      "sourceId": "weng1992-camera",
+      "claim": "The Gauss-Newton approximation is accurate near the minimum for well-parametrised, outlier-free, small-residual problems (§4.3, p.17).",
+      "sourceQuote": "parametrized (i.e. locally near linear, §2.2) bundle problems under an outlier-free least squares cost",
+      "sourceLocator": "§4.3, p.17",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c023",
-      "claim": "Zhang's final refinement is a joint bundle adjustment; Weng alternates between the distortion and non-distortion parameter groups, and Tsai refines only f, T_z, κ1 — restricted or alternating forms of the same idea, all seeded by a linear estimate.",
-      "sourceQuote": "first measure we take is the partition of m and d so that",
-      "sourceLocator": "Sec. III-A (steps 1-4 and the following discussion)",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true
-    },
-    {
-      "id": "c024",
-      "claim": "Bundle adjustment over a fixed 3-D pattern is, in full or restricted form, the final refinement step of the classical calibration pipelines below.",
-      "sourceQuote": "To minimize (14), we used the Levenberg-Marquadt",
-      "sourceLocator": "Scaramuzza Sec. IV-E; Zhang Sec. 3.4 step 6; Tsai PDF p. 332",
-      "sourceId": "scaramuzza2006-omni",
+      "claim": "Zhang reports convergence in three to five iterations from a closed-form linear initialisation",
+      "sourceQuote": "the number of images. The nonlinear refinement within the Levenberg-Marquardt algorithm takes 3",
+      "sourceLocator": "§5, p.9",
+      "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c025",
-      "claim": "Zhang notes that the closed-form linear estimate of the first distortion coefficient can carry the wrong sign",
-      "sourceQuote": "The nonlinear refinement (MLE) finally recovers the correct distortion shape.",
-      "sourceLocator": "Sec. 5.2, discussion of Table 1 (initial k1 = 0.161 vs final −0.227)",
-      "sourceId": "zhang2000-flexible",
+      "claim": "In the full structure-from-motion case each scalar residual depends only on the parameters of one camera and one point. The resulting $J^\\top J$ is block-sparse — camera-camera and point-point diagonal blocks with camera-point off-diagonal blocks.",
+      "sourceQuote": "bian corresponds to an observed image feature and contains contributions from each of the parameter",
+      "sourceLocator": "§5, Fig. 3, p.20",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c026",
-      "claim": "because the linear distortion estimate compensates for intrinsics fitted without distortion; the joint maximum-likelihood refinement recovers the correct shape.",
-      "sourceQuote": "detected ones. The subsequent distortion estimation tries to spread the outer points and increase the",
-      "sourceLocator": "Sec. 5.2, discussion of Table 1",
-      "sourceId": "zhang2000-flexible",
+      "claim": "The Schur complement eliminates the numerous small point blocks, leaving a reduced camera-only system (Triggs et al. §6.1, eq. 20, p.22",
+      "sourceQuote": "variables and subsume the structure ones, we get the reduced camera system HCC xC = gC , where:",
+      "sourceLocator": "§6.1, eq. (20), p.22 (rendered PDF p.23)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "the structure blocks are block diagonal and couple only to cameras, §5, p.20",
+      "sourceQuote": "is block diagonal: 3D features couple only to cameras, not to other features. (This would no longer",
+      "sourceLocator": "§5, p.20",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c028",
-      "claim": "The Rodrigues 3-vector keeps the nine matrix entries consistent and the Jacobian unconstrained",
-      "sourceQuote": "R and r are related by the Rodrigues formula [5].",
-      "sourceLocator": "Sec. 3.2 (also Scaramuzza 2006 Sec. IV-E)",
-      "sourceId": "zhang2000-flexible",
+      "claim": "for very large problems an iterative (preconditioned-conjugate-gradient) solve of the reduced system is used instead of factorising it (COLMAP;",
+      "sourceQuote": "use a sparse direct solver, and for larger problems, we rely",
+      "sourceLocator": "§4.4 'Parameterization', p.5; §2 (inexact methods: 'by using an iterative solver, e.g. preconditioned conjugate')",
+      "sourceId": "schonberger2016-colmap",
       "quoteVerified": true
     },
     {
-      "id": "c031",
-      "claim": "With a known calibration target the point positions are fixed and gauge freedom does not arise, but degenerate view configurations (pure translation, parallel planes) still leave intrinsics unobservable.",
-      "sourceQuote": "particular, if a plane undergoes a pure translation, then R2 = R1 and image 2 is not helpful for",
-      "sourceLocator": "Sec. 4, Proposition 1",
-      "sourceId": "zhang2000-flexible",
+      "id": "c029",
+      "claim": "Triggs et al. support conjugate gradients for the Newton step when exact sparse factorisation is impractical, §12, p.50",
+      "sourceQuote": "• The problem is so large that exact sparse factorization is impractical. In this case consider either",
+      "sourceLocator": "§12 'Optimization method', p.50",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "In uncalibrated structure-from-motion some intrinsics (typically the principal point) are held fixed because they are poorly constrained.",
+      "sourceQuote": "posed problem [15], we keep it fixed at the image center for",
+      "sourceLocator": "§4.3/§4.4, p.5",
+      "sourceId": "schonberger2016-colmap",
       "quoteVerified": true
     },
     {
       "id": "c032",
-      "claim": "focal lengths in pixels (~10^3) versus radial-distortion coefficients in normalised coordinates (~10^-1 to 10^-2)",
-      "sourceQuote": "k1                0.161    −0.227 0.006",
-      "sourceLocator": "Sec. 5.2, Table 1",
+      "claim": "The objective is non-convex and Levenberg-Marquardt converges only to a local minimum, so a sufficiently accurate closed-form initialisation is required to place the solver in the basin of the global minimum.",
+      "sourceQuote": "Algorithm as implemented in Minpack [18]. It requires an initial guess of A, {Ri , ti |i = 1..n}",
+      "sourceLocator": "§3.2, p.6",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
-      "id": "c035",
-      "claim": "for large problems the reduced system's sparsity must be analysed before choosing a direct Cholesky or a preconditioned-conjugate-gradient solver",
-      "sourceQuote": "use a sparse direct solver, and for larger problems, we rely",
-      "sourceLocator": "Sec. 4.4 'Parameterization'; Sec. 2.2 (PCG)",
-      "sourceId": "schonberger2016-colmap",
+      "id": "c033",
+      "claim": "Zhang's linear stage solves a homogeneous system for the image of the absolute conic, extracts the intrinsics in closed form, and recovers per-view extrinsics from the homographies",
+      "sourceQuote": "m∞ is on the image of the absolute conic, described by A−T A−1 [16]. This gives",
+      "sourceLocator": "§2.4 and §3.1 (Vb = 0, eq. 9; Appendix B; r1 = λA⁻¹h1 ...), p.4–6",
+      "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
-      "id": "c037",
-      "claim": "Robust loss functions — ... Cauchy ... — grow more slowly for large residuals",
-      "sourceQuote": "employ the Cauchy function as the robust loss function ρj",
-      "sourceLocator": "Sec. 4.4 'Parameterization'; Eq. (1) ρ_j 'to potentially down-weight outliers'",
-      "sourceId": "schonberger2016-colmap",
+      "id": "c034",
+      "claim": "Weng's central-point linear solve play[s] the same role",
+      "sourceQuote": "closed-form solution to m assuming d = 0.",
+      "sourceLocator": "§III-A/§III-B, p.971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Weng alternates between the distortion and non-distortion parameter groups",
+      "sourceQuote": "alternatively searched for m and d, where in each step, either",
+      "sourceLocator": "§III-A steps 1–4 and §III-B, p.970–972",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Triggs et al. regard alternation over groups of variables as mainly of historical interest (App. A, p.53; Glossary, p.61)",
+      "sourceQuote": "[95, 2]. These methods are mainly of historical interest. For large sparse problems such as aerial",
+      "sourceLocator": "App. A 'First order & approximate bundle algorithms', p.53; Glossary 'Alternation' ('simplistic and largely outdated'), p.61",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c039",
-      "claim": "standard practice alternates robust bundle adjustment with outlier rejection",
-      "sourceQuote": "form BA, RT, and filtering in an iterative optimization until",
-      "sourceLocator": "Sec. 4.4 'Iterative Refinement'",
-      "sourceId": "schonberger2016-colmap",
+      "claim": "and slow, only linearly convergent, when the groups are strongly coupled (§7.1–7.2)",
+      "sourceQuote": "alternation only reduce the error by a constant factor at each step.",
+      "sourceLocator": "Glossary 'Asymptotic convergence', p.61; §7.2 'Ignoring the camera-feature coupling', p.30",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c040",
-      "claim": "zhang-planar-calibration — the nonlinear Levenberg-Marquardt refinement is the bundle-adjustment stage: all intrinsics, both distortion coefficients, and all per-view extrinsics refined jointly by minimising the total reprojection error, seeded by the closed-form IAC solve.",
-      "sourceQuote": "is solved with the Levenberg-Marquardt Algorithm as implemented in Minpack [18].",
-      "sourceLocator": "Sec. 3.3 'Complete Maximum Likelihood Estimation', Eq. (14)",
+      "claim": "though resection–intersection is competitive for larger problems on strongly convergent geometry (§7.4, p.31)",
+      "sourceQuote": "rapidly. Resection-intersection is a competitive method for larger problems owing to its low cost per",
+      "sourceLocator": "§7.4, p.31",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Zhang notes that the closed-form linear estimate of the first distortion coefficient can carry the wrong sign, because the linear distortion estimate compensates for intrinsics fitted without distortion; the joint maximum-likelihood refinement recovers the correct shape.",
+      "sourceQuote": "scale in order to reduce the distances, although the distortion shape (with positive k1 , called pincush-",
+      "sourceLocator": "§5.2, Table 1 discussion, p.10",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
       "id": "c042",
-      "claim": "scaramuzza-omni-calibration — the omnidirectional model's final nonlinear refinement minimises the same reprojection-error objective with the same solver, over the polynomial coefficients and per-view extrinsics.",
-      "sourceQuote": "To minimize (14), we used the Levenberg-Marquadt",
-      "sourceLocator": "Sec. IV-E 'Non-linear refinement', Eq. (14)",
-      "sourceId": "scaramuzza2006-omni",
+      "claim": "Weng et al. warn that distortion and projection parameters are strongly coupled and that joint refinement from a poor start can reach false minima, hence good initial intrinsics or alternation.",
+      "sourceQuote": "with m to give false minima in F ( R , w , m , d ) because dis-",
+      "sourceLocator": "§III-A, p.970–971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Rotations lie on the three-dimensional manifold $SO(3)$; adding an unconstrained perturbation to a rotation matrix breaks orthogonality.",
+      "sourceQuote": "rotation update of the form R → R(1 + [ r ]× ) will not in general give an exact rotation matrix.",
+      "sourceLocator": "§2.2, p.7",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c044",
-      "claim": "reparameterises each group by a single group-local pose composed with each image's fixed relative pose",
-      "sourceQuote": "using the extrinsic group parameters Gr ∈ SE(3) and fixed",
-      "sourceLocator": "Sec. 4.5, Eq. (7); P_cr = P_c G_r",
-      "sourceId": "schonberger2016-colmap",
+      "claim": "The Rodrigues 3-vector keeps the nine matrix entries consistent and the Jacobian unconstrained; a unit quaternion is the alternative, whose norm must be restored after each update (Triggs et al. §2.2, p.6–7).",
+      "sourceQuote": "updated quaternion q → q + dq will need to have its normalization kqk2 = 1 corrected, and a small",
+      "sourceLocator": "§2.2, p.6 (rotation options, incl. 'the Rodriguez formula') and p.7 (quaternion normalisation)",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c045",
-      "claim": "reducing the effective camera count entering the direct solver and bounding its cubic cost on dense photo collections",
-      "sourceQuote": "as a reduction in the number of cameras affects the cubic",
-      "sourceLocator": "Sec. 4.5 (end)",
-      "sourceId": "schonberger2016-colmap",
+      "claim": "Triggs et al. note that the first-order update $R(1 + [r]_\\times)$ is not in general an exact rotation matrix and recommend a local (residual) rotation or quaternion parametrisation over Euler angles, which are numerically problematic near their singularities (§2.2, p.6–7; §12, p.49).",
+      "sourceQuote": "space error function as isotropic and as near-quadratic as possible. Residual rotation or quaternion",
+      "sourceLocator": "§12 'Parametrization', p.49; §2.2 'Rotations', p.6",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c046",
-      "claim": "Bundle adjustment is the numerical procedure that recovers the parameters of the pinhole-camera-model to maximum-likelihood accuracy from image observations.",
-      "sourceQuote": "nonlinear refinement based on the maximum likelihood criterion",
-      "sourceLocator": "Abstract; Sec. 3.2",
-      "sourceId": "zhang2000-flexible",
-      "quoteVerified": true
-    },
-    {
-      "id": "c047",
-      "claim": "prerequisites: pinhole-camera-model",
-      "sourceQuote": "is modeled by the usual pinhole",
-      "sourceLocator": "Sec. 2.1, Eq. (1)",
-      "sourceId": "zhang2000-flexible",
+      "claim": "any 3-D similarity applied to all points and cameras (3 translation + 3 rotation + 1 scale = 7 degrees of freedom; 15 for projective reconstruction) leaves every reprojection error unchanged (Triggs et al. §9.1, p.37)",
+      "sourceQuote": "In visual reconstruction, the principal gauge groups are the 3 + 3 + 1 = 7 dimensional group",
+      "sourceLocator": "§9.1, p.37",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
       "id": "c048",
-      "claim": "B. Triggs, P. McLauchlan, R. Hartley, A. Fitzgibbon. Bundle Adjustment — A Modern Synthesis. In Vision Algorithms: Theory and Practice, LNCS 1883, Springer, 2000.",
-      "sourceQuote": "[58] B. Triggs, P. F. McLauchlan, R. I. Hartley, and A. Fitzgibbon.",
-      "sourceLocator": "References [58] ('Bundle adjustment a modern synthesis. 2000.')",
-      "sourceId": "schonberger2016-colmap",
+      "claim": "parameter covariances depend on the chosen gauge (§9.1, p.38)",
+      "sourceQuote": "limit to these — they do not change the cost at all). So covariance matrices are gauge-dependent and",
+      "sourceLocator": "§9.1, p.38",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true
     },
     {
-      "id": "c051",
-      "claim": "J. Weng, P. Cohen, M. Herniou. Camera Calibration with Distortion Models and Accuracy Evaluation. IEEE TPAMI, 14(10):965–980, 1992.",
-      "sourceQuote": "MACHINE INTELLIGENCE, VOL. 14, NO. 10, OCTOBER 1992",
-      "sourceLocator": "Running header, p. 965 (first page) to p. 980",
-      "sourceId": "weng1992-camera",
-      "quoteVerified": true
-    },
-    {
-      "id": "c053",
-      "claim": "J. L. Schönberger, J.-M. Frahm. Structure-from-Motion Revisited. CVPR 2016.",
-      "sourceQuote": "Structure-from-Motion Revisited",
-      "sourceLocator": "Title block",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true
-    },
-    {
-      "id": "c054",
-      "claim": "With a fixed target the maximum-likelihood property holds only if the target geometry is exact; systematic target non-planarity biases the solution.",
-      "sourceQuote": "Systematic non-planarity of the model has more effect on the calibration precision than random",
-      "sourceLocator": "Sec. 5.3.1-5.3.2, Figs. 9-10",
+      "id": "c049",
+      "claim": "With a known calibration target the point positions are fixed and gauge freedom does not arise, but degenerate view configurations (pure translation, parallel planes) still leave intrinsics unobservable.",
+      "sourceQuote": "particular, if a plane undergoes a pure translation, then R2 = R1 and image 2 is not helpful for",
+      "sourceLocator": "§4 Degenerate Configurations (Proposition 1, parallel planes), p.8",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     },
     {
+      "id": "c051",
+      "claim": "Newton and Gauss-Newton steps are invariant to a linear rescaling of the parameters, but damping, pivot choice and gauge choice are not (Triggs et al. §4.5, p.19)",
+      "sourceQuote": "One of the great advantages of the Newton-like methods is their theoretical independence of such",
+      "sourceLocator": "§4.5 'Scaling and preconditioning' and footnote 9, p.19",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "choose parameter scalings that make unit errors comparable across parameter types.",
+      "sourceQuote": "problem structure. This involves a judicious comparison of the relative influence of, e.g., a unit of",
+      "sourceLocator": "§4.5, p.19",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "for large problems the reduced system's sparsity must be analysed before choosing a direct Cholesky or a preconditioned-conjugate-gradient solver.",
+      "sourceQuote": "lar connectivities of close range problems, general sparse factorization methods may be required to",
+      "sourceLocator": "§5, p.21; §12 'Variable ordering', p.50",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
       "id": "c055",
-      "claim": "In uncalibrated structure-from-motion some intrinsics (typically the principal point) are held fixed because they are poorly constrained.",
-      "sourceQuote": "Since principal point calibration is an ill-",
-      "sourceLocator": "Sec. 4.4 'Filtering'",
+      "claim": "The least-squares objective penalises all residuals quadratically, so a single mismatch can dominate the cost and the gradient $J^\\top r$.",
+      "sourceQuote": "The main problem with least squares is its high sensitivity to outliers. This happens because the",
+      "sourceLocator": "§3.3, p.11",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Triggs et al. argue that the cost should model the whole inlier-plus-outlier distribution, which makes maximum likelihood naturally robust (§3.1, p.9–10)",
+      "sourceQuote": "naturally robust provided that the total observation distribution including both inliers and outliers is",
+      "sourceLocator": "§3.1, p.9–10",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "examples are a Cauchy density",
+      "sourceQuote": "wide ‘outlier’ density, Cauchy or α-densities, or densities defined piecewise with a central peaked",
+      "sourceLocator": "§3.1, p.10",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "(used by COLMAP)",
+      "sourceQuote": "employ the Cauchy function as the robust loss function ρj",
+      "sourceLocator": "§4.4 'Parameterization', p.5",
       "sourceId": "schonberger2016-colmap",
       "quoteVerified": true
     },
     {
-      "id": "c056",
-      "claim": "Weng et al. warn that distortion and projection parameters are strongly coupled and that joint refinement from a poor start can reach false minima, hence good initial intrinsics or alternation.",
-      "sourceQuote": "with m to give false minima in F ( R , w , m , d ) because dis-",
-      "sourceLocator": "Sec. III-A, considerations a)-c) and the two measures",
+      "id": "c060",
+      "claim": "an inlier/outlier mixture such as a Gaussian peak over a uniform floor, $f = -\\log(e^{-\\chi^2/2} + \\epsilon)$ (§3.3, p.12)",
+      "sourceQuote": "respondence errors, we might model the error distribution as a Gaussian central peak plus a uni-",
+      "sourceLocator": "§3.3, p.12 (equation read on rendered PDF p.13)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "or a cost tending to a constant for large residuals so that distant outliers are ignored (§3.3, p.12)",
+      "sourceQuote": "have sublinear ρi , often tending to a constant at ∞ so that distant outliers are entirely ignored. The",
+      "sourceLocator": "§3.3, p.12",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "With a non-robust cost, observations are instead repeatedly scanned for outliers, removed and refitted (§10.2, p.45)",
+      "sourceQuote": "perturbation δx. In practice, the observations are repeatedly scanned for outliers, at each stage re-",
+      "sourceLocator": "§10.2, p.45",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "and even with a robust cost the result should be checked for outlier sensitivity (§12, p.51)",
+      "sourceQuote": "intuition for this), and check the results afterwards for outlier sensitivity and over-modelling, using a",
+      "sourceLocator": "§12 'Quality control and network design', p.51",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "COLMAP alternates robust bundle adjustment with outlier filtering.",
+      "sourceQuote": "form BA, RT, and filtering in an iterative optimization until",
+      "sourceLocator": "§4.4 'Iterative Refinement', p.5",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "zhang-planar-calibration — the nonlinear Levenberg-Marquardt refinement is the bundle-adjustment stage: all intrinsics, both distortion coefficients, and all per-view extrinsics refined jointly by minimising the total reprojection error, seeded by the closed-form IAC solve.",
+      "sourceQuote": "is solved with the Levenberg-Marquardt Algorithm as implemented in Minpack [18]. A rotation is",
+      "sourceLocator": "§3.3 eq. (14), p.8; §3.4 steps 4–6",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "colmap — ... groups highly overlapping \"unaffected\" images by visibility-vector Jaccard similarity and reparameterises each group by a single group-local pose composed with each image's fixed relative pose, reducing the effective camera count entering the direct solver and bounding its cubic cost on dense photo collections.",
+      "sourceQuote": "as a reduction in the number of cameras affects the cubic",
+      "sourceLocator": "§4.5 'Redundant View Mining', eqs. (6)–(7), p.5–6",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Bundle adjustment is the numerical procedure that recovers the parameters of the pinhole-camera-model to maximum-likelihood accuracy from image observations.",
+      "sourceQuote": "meaningful. We can refine it through maximum likelihood inference.",
+      "sourceLocator": "§3.2, p.6",
+      "sourceId": "zhang2000-flexible",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "1. B. Triggs, P. McLauchlan, R. Hartley, A. Fitzgibbon. Bundle Adjustment — A Modern Synthesis. In Vision Algorithms: Theory and Practice, LNCS 1883, Springer, 2000.",
+      "sourceQuote": "Practice, B. Triggs, A. Zisserman & R. Szeliski (Eds.), Springer-Verlag LNCS 1883, 2000.",
+      "sourceLocator": "p.1 footnote (PDF p.2); HAL cover page",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "4. J. Weng, P. Cohen, M. Herniou. Camera Calibration with Distortion Models and Accuracy Evaluation. IEEE TPAMI, 14(10):965–980, 1992.",
+      "sourceQuote": "VOL. 14, NO. 10, OCTOBER 1992",
+      "sourceLocator": "running header, p.965 (first page) to p.980 (last page)",
       "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "5. J. L. Schönberger, J.-M. Frahm. Structure-from-Motion Revisited. CVPR 2016.",
+      "sourceQuote": "Structure-from-Motion Revisited",
+      "sourceLocator": "title block, p.1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "sources.primary: zhang2000-flexible",
+      "sourceQuote": "6. Refine all parameters by minimizing (14).",
+      "sourceLocator": "§3.4, p.8",
+      "sourceId": "zhang2000-flexible",
       "quoteVerified": true
     }
   ],
   "derived": [
     {
-      "id": "c005",
-      "claim": "Under i.i.d. zero-mean Gaussian image noise of equal variance in both pixel coordinates, the maximum-likelihood estimate of all parameters is exactly the minimiser of the sum of squared Euclidean reprojection errors.",
-      "sourceQuote": "In practice, we simply assume Λmi = σ 2 I for all i.",
-      "sourceLocator": "Appendix A",
-      "sourceId": "zhang2000-flexible",
+      "id": "c008",
+      "claim": "Under i.i.d. zero-mean Gaussian image noise of equal variance in both pixel coordinates, the maximum-likelihood estimate of all parameters is exactly the minimiser of the sum of squared Euclidean reprojection errors",
+      "sourceQuote": "cides with the negative log likelihood for observations zi perturbed by Gaussian noise of mean zero",
+      "sourceLocator": "§3.2, eq. (2), p.10",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true,
-      "note": "Check: with m_ij ~ N(m̂_ij, sigma^2 I) independent, −log L = const + (1/(2 sigma^2)) sum ||m_ij − m̂_ij||^2, so the ML estimate is the least-squares minimiser. Zhang states exactly this reduction (for the homography) in Appendix A ('the above problem becomes a nonlinear least-squares one'). Correct."
+      "note": "Correct: with covariance sigma^2 I, W_i = sigma^-2 I and the weighted SSE (2) is a constant multiple of the unweighted Euclidean sum, so the minimisers coincide."
     },
     {
       "id": "c014",
-      "claim": "In the full structure-from-motion case each scalar residual depends only on the parameters of one camera and one point.",
-      "sourceQuote": "using a function π that projects scene points to image space",
-      "sourceLocator": "Sec. 2.2, Eq. (1)",
-      "sourceId": "schonberger2016-colmap",
+      "claim": "With residual $r(\\theta) = z(\\theta) - \\underline{z}$ (prediction minus observation), Jacobian $J = \\partial r/\\partial\\theta$, gradient $g = J^\\top W r$ and a symmetric positive definite weight $W$ ($W = I$ for i.i.d. noise)",
+      "sourceQuote": "error 4z(x) = z − z(x) and weight matrix W. Differentiation gives the gradient and Hessian in terms",
+      "sourceLocator": "§4.3, eq. (8), p.16 (read on rendered PDF p.17); W defined in §3.2 eq. (2)",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true,
-      "note": "Check: each term of Eq. (1) is ρ_j(||π(Pc, Xk) − x_j||^2), a function of one camera Pc and one point Xk. Correct, with the caveat that with shared intrinsics (the page's own objective uses a single K, k; COLMAP can 'share camera models ... among any combination of images') every residual also depends on the shared intrinsic block."
+      "note": "Correct and self-consistent. Triggs define Δz = z_obs − z(x), J = dz/dx, f = ½ΔzᵀWΔz and print g = ΔzᵀWJ (eq. 8) and (JᵀWJ)δx = −JᵀWΔz (eq. 9). Because dΔz/dx = −J, the true gradient is −JᵀWΔz and the correct normal equations are (JᵀWJ)δx = +JᵀWΔz, so the paper's printed signs fit only Δz = z(x) − z_obs; the Glossary repeats the same sign. The page uses r = z(θ) − z_obs = −Δz with J = ∂r/∂θ = dz/dθ, for which g = JᵀWr is the exact gradient of ½rᵀWr. The page's objective uses m_ij − m̂ (observation minus prediction) without ½; the squared norm does not depend on the sign, and the factor 2 in the gradient is absorbed into λ and does not change the Gauss-Newton step. W SPD and W ≈ inverse covariance: §3.2 ('Wi is an arbitrary symmetric positive definite (SPD) weight matrix')."
     },
     {
       "id": "c015",
-      "claim": "The resulting J^T J is block-sparse — camera-camera and point-point diagonal blocks with camera-point off-diagonal blocks.",
-      "sourceQuote": "using a function π that projects scene points to image space",
-      "sourceLocator": "Sec. 2.2, Eq. (1)",
-      "sourceId": "schonberger2016-colmap",
+      "claim": "$$\\bigl(J^\\top W J + \\lambda D\\bigr)\\,\\delta = -J^\\top W r,$$",
+      "sourceQuote": "Here, λ is some weighting factor and W is some positive definite weight matrix (often the identity,",
+      "sourceLocator": "§4.2 eq. (7) (H + λW)δx = −g and §4.3 eq. (9), p.16 (rendered PDF p.17); Glossary 'Levenberg-Marquardt', p.63",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true,
-      "note": "Follows from c014: with J = [J_C | J_P], J^T J = [[U, W],[W^T, V]] with U block-diagonal over cameras, V block-diagonal over points (3x3), W nonzero only for observed camera-point pairs. Correct."
+      "note": "Correct: substituting the Gauss-Newton Hessian H ≈ JᵀWJ and the correct gradient g = JᵀWr (r = prediction − observation) into the damped Newton system (7) gives the page's equation. Taken literally, the paper's printed (9) would give −JᵀWΔz = +JᵀWr on the right-hand side, but that sign is the paper's typo (see c014), so the page is right to follow the derivation and not the printed sign."
     },
     {
-      "id": "c018",
+      "id": "c031",
       "claim": "In the calibration-only case the 3-D points are fixed and there are no point blocks; the normal matrix is block-diagonal in the per-view extrinsics, bordered by the shared intrinsics (arrowhead), and small enough to solve directly.",
-      "sourceQuote": "m̆(A, k1 , k2 , Ri , ti , Mj )",
-      "sourceLocator": "Sec. 3.3, Eq. (14)",
-      "sourceId": "zhang2000-flexible",
+      "sourceQuote": "giving one of a few standard pattern matrices such as band or arrowhead matrices, perhaps with such",
+      "sourceLocator": "§6.3.1, p.24; §5 Fig. 3 (shared calibrations give off-diagonal blocks), p.20",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true,
-      "note": "Fixed. Check: in Eq. (14) a residual from view i depends only on (A, k1, k2) and (Ri, ti), so extrinsic blocks of different views do not couple: arrowhead structure. 'Small enough' holds: 5 + 2 + 6n parameters for n views. Correct."
+      "note": "Correct: with fixed points, a residual in view i depends only on extrinsics i and the shared intrinsics, so the extrinsic-extrinsic part is block diagonal and the shared intrinsics border it, which is the arrowhead pattern Triggs names."
     },
     {
-      "id": "c027",
-      "claim": "Rotations lie on the three-dimensional manifold SO(3); adding an unconstrained perturbation to a rotation matrix breaks orthogonality.",
-      "sourceQuote": "R is parameterized by a vector of 3 parameters, denoted by r, which is parallel to the rotation axis",
-      "sourceLocator": "Sec. 3.2",
-      "sourceId": "zhang2000-flexible",
+      "id": "c047",
+      "claim": "so $J^\\top J$ has rank deficiency at least 7 (§9.2, p.38)",
+      "sourceQuote": "rank deficiency ng and null space G. This is called gauge deficiency. Many numerical optimization",
+      "sourceLocator": "§9.2, p.38",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true,
-      "note": "Check: (R+E)^T(R+E) = I + R^T E + E^T R + E^T E, which equals I only for special E; a generic 9-entry perturbation leaves SO(3). Three parameters (Zhang) = dim SO(3). Correct."
+      "note": "Correct: H (and the Gauss-Newton JᵀJ, since JG = 0) has rank deficiency at least n_g, and n_g = 7 for Euclidean reconstruction (footnote 14)."
     },
     {
-      "id": "c030",
-      "claim": "In unconstrained structure-from-motion the absolute scale is unobservable — rescaling all points and translations leaves every reprojection error unchanged — so J^T J is rank-deficient and a gauge-fixing convention is required.",
-      "sourceQuote": "parameters which allow us to reconstruct 3-D structure up to a similarity [16, 13]",
-      "sourceLocator": "Sec. 1 (Self-calibration)",
+      "id": "c050",
+      "claim": "focal lengths in pixels ($\\sim 10^3$) versus radial-distortion coefficients in normalised coordinates ($\\sim 10^{-1}$ to $10^{-2}$)",
+      "sourceQuote": "The simulated camera has the following property: α = 1250, β = 900, γ = 1.09083 (equivalent to",
+      "sourceLocator": "§5.1, p.9; Table 1 (α ≈ 832, k1 ≈ −0.228, k2 ≈ 0.19), p.10",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true,
-      "note": "Check: π(K[R | s t] (s X)) = π(s K(RX + t)) = π(K(RX + t)), so scale is a null direction. Correct but incomplete: the reprojection error is invariant to any similarity transform of the world frame (3 rotation + 3 translation + 1 scale), so J^T J has at least a 7-dimensional null space, not only the scale direction."
+      "note": "Roughly right: Zhang's focal lengths are 832–1250 px (~10^3) and his distortion coefficients, in normalised coordinates (eq. 11), are ~0.2 (~10^-1). The 10^-2 lower end has no example in the cited sources but is a reasonable order of magnitude."
     },
     {
-      "id": "c034",
+      "id": "c053",
       "claim": "Eliminating point blocks introduces fill-in in the reduced camera matrix whenever two cameras share a point",
-      "sourceQuote": "due to typically much denser connectivity graphs [54, 4].",
-      "sourceLocator": "Sec. 2.2 'Bundle Adjustment'",
-      "sourceId": "schonberger2016-colmap",
+      "sourceQuote": "to the current node. The coupling of block i to block j via visited block k corresponds to a non-zero",
+      "sourceLocator": "§6.3, p.24; eq. (20), p.22",
+      "sourceId": "triggs2000-bundle-adjustment",
       "quoteVerified": true,
-      "note": "Check: S = U − W V^{-1} W^T; block (i,k) of W V^{-1} W^T = sum_j W_ij V_j^{-1} W_kj^T, nonzero iff some point j is seen by both cameras i and k. Correct; COLMAP ties the cost of sparse direct methods to camera-graph connectivity."
-    },
-    {
-      "id": "c036",
-      "claim": "The least-squares objective penalises all residuals quadratically, so a single mismatch can dominate the cost and the gradient J^T r.",
-      "sourceQuote": "severely affected by outliers, a second step of BA can sig-",
-      "sourceLocator": "Sec. 4.4 'Iterative Refinement'",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Fixed. Check: cost = sum r_i^2 and gradient J^T r = sum J_i^T r_i, both weighted by residual size, so one large residual dominates both. Correct; COLMAP states BA is severely affected by outliers."
-    },
-    {
-      "id": "c043",
-      "claim": "COLMAP's structure-from-motion pipeline groups highly overlapping \"unaffected\" images by visibility-vector Jaccard similarity",
-      "sourceQuote": "Vab = kva ∧ vb k / kva ∨ vb k .",
-      "sourceLocator": "Sec. 4.5 'Redundant View Mining', Eq. (6)",
-      "sourceId": "schonberger2016-colmap",
-      "quoteVerified": true,
-      "note": "Check: V_ab = ||v_a ∧ v_b|| / ||v_a ∨ v_b|| for binary visibility vectors is |A ∩ B| / |A ∪ B|, the Jaccard index. The source does not use the word 'Jaccard' but the identification is correct; grouping applies to unaffected images (Sec. 4.5)."
+      "note": "Correct: in H̄_CC = H_CC − Σ_p H_Cp H_pp⁻¹ H_pC, the (c1, c2) block is non-zero exactly when some point p is seen by both cameras."
     }
   ],
   "findings": [
     {
-      "id": "c009",
-      "claim": "(J^T J + λ D) δ = −J^T r, where λ > 0 is the damping parameter and D is typically diag(J^T J).",
-      "location": "## Levenberg-Marquardt solver",
-      "verdict": "not-in-source",
-      "category": "equation",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "No listed source states the LM normal equations or the Marquardt scaling D = diag(J^T J). Standard and correct, but uncited (Zhang cites Moré 1977 [18] only by name; Triggs et al. 2000 is not a registered source).",
-      "proposedFix": "Register and cite Triggs et al. 2000 (or Moré 1977) as the source for the LM update, or attribute it as standard textbook material.",
-      "resolution": null
+      "id": "c001",
+      "claim": "summary: \"Joint nonlinear least-squares refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises the total reprojection error.\"",
+      "location": "frontmatter summary",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "ors, MDL). For this reason, we will not assume a least squares / quadratic cost model. Instead, the",
+      "sourceLocator": "§1, p.2 (HAL printed page; PDF p.3)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "Borderline but now inconsistent with the revised body: the Definition section (following Triggs et al.) says bundle adjustment is defined by joint optimality under a cost that need not be least squares, with nonlinear least squares as the common case; the summary still defines it as least squares. Triggs et al. say classical BA is nonlinear least squares but explicitly do not assume it (abstract: 'developed for general robust cost functions rather than restricting attention to traditional nonlinear least squares').",
+      "proposedFix": "\"Joint nonlinear least-squares refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises the total reprojection error.\" -> \"Joint refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises a cost on the reprojection errors, classically their sum of squares.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
     },
     {
       "id": "c010",
-      "claim": "Large λ makes δ a scaled steepest-descent step; small λ approaches the Gauss-Newton step. The algorithm raises λ when a step fails to decrease the cost and lowers it when a step is accepted.",
-      "location": "## Levenberg-Marquardt solver",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Mathematically correct (λ -> inf gives δ ≈ −(λD)^{-1} J^T r; λ -> 0 gives the GN step), but no listed source describes LM's damping schedule.",
-      "proposedFix": "Cite a registered LM/BA source (Triggs et al. 2000).",
-      "resolution": null
+      "claim": "Weng et al. minimise the identical pixel-residual sum over the non-distortion intrinsics and the five distortion coefficients.",
+      "location": "## Reprojection-error objective",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "and translation) and the internal nondistortion parameters and",
+      "sourceLocator": "§II/§III-A (parameter vectors m and d), eq. (41), p.970–971",
+      "sourceId": "weng1992-camera",
+      "quoteVerified": true,
+      "note": "Weng's objective (41) is the sum of squared row/column (pixel) discrepancies, and d = (k1, g1, g2, g3, g4) has five distortion coefficients, but the vector m it is minimised over 'comprises the external parameters (rotation and translation) and the internal nondistortion parameters'. The page omits the extrinsics.",
+      "proposedFix": "\"Weng et al. minimise the identical pixel-residual sum over the non-distortion intrinsics and the five distortion coefficients.\" -> \"Weng et al. minimise the identical pixel-residual sum over the extrinsics, the non-distortion intrinsics and the five distortion coefficients.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
     },
     {
-      "id": "c011",
-      "claim": "interpolating between robust gradient descent far from the minimum and fast (near-quadratic for small-residual problems) convergence near it",
-      "location": "## Levenberg-Marquardt solver",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Corrected wording is mathematically right (Gauss-Newton/LM is quadratically convergent only for zero-residual problems, fast linear for small residuals), but no listed source states it; deliberately left as uncited standard mathematics.",
-      "proposedFix": "Cite a registered LM/BA source (Triggs et al. 2000) when registered.",
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "Tsai's stage-2 refinement over three unknowns (f, T_z, κ1), solved by a standard scheme such as steepest descent, usually needs only one or two iterations.",
-      "location": "## Levenberg-Marquardt solver, last sentence",
-      "verdict": "unverifiable",
-      "category": "figure",
-      "sourceQuote": null,
-      "sourceLocator": "Sec. II-F 2) e), journal p. 332 (PDF p. 10; text-empty cache, read from PDF)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": null,
-      "note": "Fixed. Text-empty cache; PDF p. 332 (Sec. II-F 2e) reads 'Solve (8b) with f, Tz, κ1 as unknowns using standard optimization scheme such as steepest descent' and 'Usually only one or two iterations are needed.' Visually confirmed; not grep-verifiable.",
-      "proposedFix": null,
-      "resolution": null
+      "id": "c012",
+      "claim": "and COLMAP uses Levenberg-Marquardt",
+      "location": "## Levenberg-Marquardt solver, first sentence",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Levenberg-Marquardt [58, 26] is the method of choice for",
+      "sourceLocator": "§2 (Bundle Adjustment background), p.2",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true,
+      "note": "The COLMAP paper states, as background, that Levenberg-Marquardt is the method of choice for solving BA problems, and that COLMAP uses Ceres Solver (§4.4); it never says which solver COLMAP itself runs. The page turns a general statement into a claim about COLMAP.",
+      "proposedFix": "\"and COLMAP uses Levenberg-Marquardt.\" -> \"and Schönberger and Frahm call Levenberg-Marquardt the method of choice for solving bundle-adjustment problems.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
     },
     {
       "id": "c021",
-      "claim": "Tsai's radial-alignment-constraint linear stage ... play[s] the same role.",
+      "claim": "linearly convergent methods need about 16, 350 or 3700 iterations for a per-iteration cost reduction of 0.9, 0.1 or 0.01 (§7, p.27)",
+      "location": "## Levenberg-Marquardt solver",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "respectively log 10−16 / log(1 − γ) = 16, 350, 3700 iterations for reduction γ = 0.9, 0.1, 0.01 per",
+      "sourceLocator": "§7, p.27",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "The numbers and locator are right: log(1e-16)/log(0.1) = 16, log(1e-16)/log(0.9) = 349.7, log(1e-16)/log(0.99) = 3666 ≈ 3700. But γ reduces the state error, not the cost: the paper says 'the error is asymptotically reduced by a constant ... factor at each step' and counts iterations to take the error from O(1) to O(10^-16).",
+      "proposedFix": "\"for a per-iteration cost reduction of 0.9, 0.1 or 0.01 (§7, p.27)\" -> \"to reduce the error from O(1) to O(10^-16) when each iteration removes a fraction 0.9, 0.1 or 0.01 of it (§7, p.27)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c024",
+      "claim": "Tsai's stage-2 refinement over three unknowns ($f$, $T_z$, $\\kappa_1$), solved by a standard scheme such as steepest descent, usually needs only one or two iterations.",
+      "location": "## Levenberg-Marquardt solver, last sentence",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "§II-F stage 2, step e), printed p.332 (PDF p.10)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": null,
+      "note": "Text-empty scanned cache; read on PDF p.10. Verbatim reading: 'Solve (8b) with f, Tz, κ1 as unknowns using standard optimization scheme such as steepest descent.' and 'Usually only one or two iterations are needed.' The page's claim agrees with the scan; it stays unverifiable only because the quote cannot be grepped.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "scanned cache without text layer; read from the PDF pages by the verifier and consistent with the page",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c035",
+      "claim": "Tsai's radial-alignment-constraint linear stage ... play[s] the same role",
       "location": "## Initialisation from linear estimates",
       "verdict": "unverifiable",
       "category": "attribution",
       "sourceQuote": null,
-      "sourceLocator": "Sec. II-E Observation IV and II-F stage 1 (journal pp. 329-331, PDF pp. 7-9)",
+      "sourceLocator": "§II-F stage 1 b)–d), printed p.331–332 (PDF p.9–10)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": null,
-      "note": "Cache text is empty (scanned). Read from PDF: stage 1 uses the radial alignment constraint and 'only the solution of linear equations with five to seven unknowns', and its R, Tx, Ty plus the linear (15) approximation of f, Tz are the initial guess for stage 2. Visually confirmed; not grep-verifiable.",
+      "note": "Text-empty scanned cache. Verbatim reading on PDF p.9: 'Equation (10) follows simply from the radial alignment constraint'; on PDF p.10 step d): 'Compute an approximation of f and Tz by ignoring lens distortion', used as the initial guess for step e) ('Use the approximation for f and Tz computed in d) as initial guess, and zero as the initial guess for κ1'). The page's claim agrees with the scan.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "scanned cache without text layer; read from the PDF pages by the verifier and consistent with the page",
+        "date": "2026-12-13"
+      }
     },
     {
-      "id": "c029",
-      "claim": "a unit quaternion is the alternative, with a unit-norm constraint enforced by normalisation after each update",
-      "location": "# Numerical Concerns > Rotation parameterisation",
-      "verdict": "not-in-source",
-      "category": "other",
+      "id": "c037",
+      "claim": "and Tsai refines only $f$, $T_z$, $\\kappa_1$",
+      "location": "## Initialisation from linear estimates",
+      "verdict": "unverifiable",
+      "category": "attribution",
       "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
+      "sourceLocator": "§II-F stage 2 e), printed p.332 (PDF p.10)",
+      "sourceId": "tsai1987-versatile",
       "quoteVerified": null,
-      "note": "COLMAP mentions quaternions only for concatenating group and image rotations (Sec. 4.5); no source describes quaternion BA parameterisation with renormalisation.",
-      "proposedFix": "Cite a registered source or drop the normalisation detail.",
-      "resolution": null
+      "note": "Text-empty scanned cache. Verbatim reading: 'With R, Tx, and Ty all been determined previously, (8b) becomes a nonlinear equation with f, Tz, κ1 as unknowns.' Agrees with the page.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "scanned cache without text layer; read from the PDF pages by the verifier and consistent with the page",
+        "date": "2026-12-13"
+      }
     },
     {
-      "id": "c033",
-      "claim": "Marquardt damping with D = diag(J^T J) normalises each parameter direction to its own curvature.",
-      "location": "# Numerical Concerns > Jacobian conditioning",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Double-precision clause removed. The remaining statement is standard (diag(J^T J) scaling makes LM invariant to parameter rescaling) but no listed source states it; deliberately left.",
-      "proposedFix": "Cite a registered source (Triggs et al. 2000) when registered.",
-      "resolution": null
+      "id": "c056",
+      "claim": "Robust costs grow sublinearly for large residuals, approximating the negative log-likelihood of a realistic heavy-tailed distribution.",
+      "location": "# Numerical Concerns — Outlier sensitivity",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "have sublinear ρi , often tending to a constant at ∞ so that distant outliers are entirely ignored. The",
+      "sourceLocator": "§3.3, eq. (3), p.12",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "Minor imprecision. In Triggs, ρ_i is sublinear in s = ΔzᵀWΔz, the squared weighted residual, so robust costs grow more slowly than quadratically. 'Sublinearly for large residuals' reads as sublinear in the residual itself, which is false for Huber-type costs (linear growth) and stronger than the paper claims. The heavy-tailed NLL part matches §3.1.",
+      "proposedFix": "\"Robust costs grow sublinearly for large residuals,\" -> \"Robust costs grow sublinearly in the squared residual (slower than quadratically) for large residuals,\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
     },
     {
-      "id": "c038",
-      "claim": "Robust loss functions — Huber, ..., truncated quadratic — ... approximating maximum likelihood under a heavy-tailed error distribution",
-      "location": "# Numerical Concerns > Outlier sensitivity",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Huber and truncated-quadratic losses and the heavy-tailed-ML interpretation appear in no listed source (only Cauchy, in COLMAP). Plausibly Triggs et al. 2000, which is not registered.",
-      "proposedFix": "Register Triggs et al. 2000 and cite it, or limit to the Cauchy loss with the COLMAP citation.",
-      "resolution": null
-    },
-    {
-      "id": "c041",
+      "id": "c066",
       "claim": "tsai-versatile-calibration — stage 2 is a restricted bundle adjustment: with rotation and the lateral translation fixed from the linear stage, only focal length, depth translation, and one distortion coefficient are refined.",
       "location": "# Where it appears, bullet 2",
       "verdict": "unverifiable",
       "category": "attribution",
       "sourceQuote": null,
-      "sourceLocator": "Sec. II-F 2) e), journal p. 332 (PDF p. 10)",
+      "sourceLocator": "§II-F stage 2 e), printed p.332 (PDF p.10)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": null,
-      "note": "Text-empty cache; read from PDF: 'With R, Tx, and Ty all been determined previously, (8b) becomes a nonlinear equation with f, Tz, κ1 as unknowns.' Parameter set confirmed visually. Caveat: Tsai's objective is Eq. (8b) (the y-coordinate equation in sensor units with distortion on the observed side), not a pixel reprojection error over both coordinates, so 'restricted bundle adjustment' is a loose label.",
-      "proposedFix": "Optionally: 'stage 2 is a restricted nonlinear refinement of Eq. (8b) ...'.",
-      "resolution": null
+      "note": "Text-empty scanned cache. Verbatim reading: 'With R, Tx, and Ty all been determined previously, (8b) becomes a nonlinear equation with f, Tz, κ1 as unknowns.' Agrees with the page.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "scanned cache without text layer; read from the PDF pages by the verifier and consistent with the page",
+        "date": "2026-12-13"
+      }
     },
     {
-      "id": "c049",
-      "claim": "Z. Zhang. A Flexible New Technique for Camera Calibration. IEEE TPAMI, 22(11):1330–1334, 2000.",
-      "location": "# References, item 2",
+      "id": "c067",
+      "claim": "scaramuzza-omni-calibration — the omnidirectional model's final nonlinear refinement minimises the same reprojection-error objective with the same solver, over the polynomial coefficients and per-view extrinsics.",
+      "location": "# Where it appears, bullet 3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "into two steps. The first one refines the extrinsic parameters,",
+      "sourceLocator": "§IV-E 'Non-linear refinement', eq. (14), p.4",
+      "sourceId": "scaramuzza2006-omni",
+      "quoteVerified": true,
+      "note": "The objective (sum of squared reprojection errors, eq. 14) and solver (Levenberg-Marquardt) match. But Scaramuzza 'split the non-linear minimization into two steps': extrinsics first, then the intrinsics. So it is an alternating, not joint, refinement, and the intrinsics also include the affine matrix A and the image centre O_c. The bullet implies a joint refinement over polynomial coefficients and extrinsics.",
+      "proposedFix": "\"the omnidirectional model's final nonlinear refinement minimises the same reprojection-error objective with the same solver, over the polynomial coefficients and per-view extrinsics.\" -> \"the omnidirectional model's final nonlinear refinement minimises the same reprojection-error objective with Levenberg-Marquardt, split into two steps — first the per-view extrinsics, then the intrinsics (polynomial coefficients, affine matrix and image centre) — an alternating rather than joint form.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "2. Z. Zhang. A Flexible New Technique for Camera Calibration. IEEE Transactions on Pattern Analysis and Machine Intelligence, 22(11):1330–1334, 2000.",
+      "location": "# References, 2",
       "verdict": "unverifiable",
       "category": "attribution",
       "sourceQuote": null,
       "sourceLocator": null,
       "sourceId": "zhang2000-flexible",
       "quoteVerified": null,
-      "note": "The cache is the MSR-TR-98-71 technical report (title and author match); TPAMI volume, issue and pages cannot be checked from it. Needs the TPAMI version.",
+      "note": "The cache is Microsoft Research Technical Report MSR-TR-98-71 (last updated 2008), not the TPAMI article. Author and title match; volume 22(11) and pages 1330–1334 appear nowhere in the cache. Checking them needs the TPAMI edition (DOI 10.1109/34.888718).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "cache is the MSR technical report; journal volume and pages not checkable from it",
+        "date": "2026-12-13"
+      }
     },
     {
-      "id": "c050",
-      "claim": "R. Y. Tsai. A Versatile Camera Calibration Technique for High-Accuracy 3D Machine Vision Metrology. IEEE Journal on Robotics and Automation, 3(4):323–344, 1987.",
-      "location": "# References, item 3",
+      "id": "c072",
+      "claim": "3. R. Y. Tsai. A Versatile Camera Calibration Technique for High-Accuracy 3D Machine Vision Metrology. IEEE Journal on Robotics and Automation, 3(4):323–344, 1987.",
+      "location": "# References, 3",
       "verdict": "unverifiable",
       "category": "attribution",
       "sourceQuote": null,
-      "sourceLocator": "PDF running headers, pp. 329-333",
+      "sourceLocator": "PDF p.1 (printed p.323)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": null,
-      "note": "Text-empty cache. PDF running headers read 'IEEE JOURNAL OF ROBOTICS AND AUTOMATION, VOL. RA-3, NO. 4, AUGUST 1987'; consistent. Title is truncated (omits '... Using Off-the-Shelf TV Cameras and Lenses').",
-      "proposedFix": "Give the full title.",
-      "resolution": null
-    },
-    {
-      "id": "c052",
-      "claim": "R. Hartley, A. Zisserman. Multiple View Geometry in Computer Vision, 2nd ed. Cambridge University Press, 2004.",
-      "location": "# References, item 5",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Not a registered source; COLMAP's bibliography [26] cites it only as 'Multiple view geometry in computer vision. 2003.' Nothing on the page is attributed to it inline.",
-      "proposedFix": "Register it, or drop it from References.",
-      "resolution": null
+      "note": "Text-empty scanned cache. Verbatim reading of PDF p.1: header 'IEEE JOURNAL OF ROBOTICS AND AUTOMATION, VOL. RA-3, NO. 4, AUGUST 1987 323'; title 'A Versatile Camera Calibration Technique for High-Accuracy 3D Machine Vision Metrology Using Off-the-Shelf TV Cameras and Lenses'. Volume, issue and first page agree, and 22 PDF pages from 323 end on 344. The page truncates the title, dropping 'Using Off-the-Shelf TV Cameras and Lenses'.",
+      "proposedFix": "\"A Versatile Camera Calibration Technique for High-Accuracy 3D Machine Vision Metrology.\" -> \"A Versatile Camera Calibration Technique for High-Accuracy 3D Machine Vision Metrology Using Off-the-Shelf TV Cameras and Lenses.\"",
+      "resolution": {
+        "status": "accepted",
+        "ref": "scanned cache without text layer; read from the PDF pages by the verifier and consistent with the page",
+        "date": "2026-12-13"
+      }
     }
   ],
-  "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The page reports Triggs' finding that resection–intersection is competitive on strongly convergent geometry but leaves out the paper's immediate qualification: that geometry is atypical of large-scale bundle problems, and on the representative weakly connected 'strip' geometry resection–intersection is slower even than dense factorisation and fails to converge in 3000 iterations for 16 or more images. Without it the sentence reads as a general endorsement.",
+      "location": "## Initialisation from linear estimates, last sentence",
+      "sourceQuote": "it is atypical for large-scale bundle problems. The ‘strip’ experiment has a more representative geom-",
+      "sourceLocator": "§7.4, p.31",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "\"though resection–intersection is competitive for larger problems on strongly convergent geometry (§7.4, p.31).\" -> \"though resection–intersection is competitive for larger problems on strongly convergent geometry — a setting they call atypical of large-scale bundle problems; on a weakly connected strip it failed to converge within 3000 iterations for 16 or more images (§7.4, p.31).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The page recommends robust costs but presents Gauss-Newton accuracy only for outlier-free least squares, and does not say that Triggs et al. explicitly deny this accuracy for robust costs. Robustifiers add strong nonlinearity at the scale of typical residuals, so the step must account for the robustifier's curvature (their robustified Gauss-Newton, eq. 10). Plain reweighting still converges to the right minimum, but may converge more slowly.",
+      "location": "# Numerical Concerns — Outlier sensitivity (after the sentence ending '(§3.3, p.12).')",
+      "sourceQuote": "However note that this does not extend to robust cost models. Robustification works by intro-",
+      "sourceLocator": "§4.3, eq. (10), p.17",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Add after \"so that distant outliers are ignored (§3.3, p.12).\": \"The near-linear Gauss-Newton behaviour does not extend to robust costs, which add strong nonlinearity at the scale of typical residuals; Triggs et al. recommend a robustified Gauss-Newton step that keeps the robustifier's exact first and second derivatives (§4.3, eq. 10, p.17).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 8: full re-verification against all five sources after the page was revised from Triggs et al.; nine dictated fixes then applied, not re-read"
 }

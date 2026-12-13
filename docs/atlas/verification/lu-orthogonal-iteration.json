@@ -1,0 +1,641 @@
+{
+  "slug": "lu-orthogonal-iteration",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "bab31ee71d8c265f285298a6699d393845cf280abfe485914eb54addf59fceab",
+  "sources": [
+    {
+      "id": "lu2000-orthogonal-iteration",
+      "cacheFile": "docs/papers/.cache/lu2000-orthogonal-iteration.txt",
+      "cacheHash": "ce9f519bb91206abfc7f244dc11796a9b189da01a422d0c40e0684532895c3f4"
+    },
+    {
+      "id": "lu2000-orthogonal-iteration",
+      "cacheFile": "docs/papers/.cache/lu2000-orthogonal-iteration.pdf",
+      "cacheHash": "e5ab161b39dff80951390cc9ad6ea640754b3d7f0f37b6d4b4a599b492cee2be"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.txt",
+      "cacheHash": "85294a7dc84624268d884a5fe6d2a4bca82865dba92ae43336829cab4570b9e7"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.pdf",
+      "cacheHash": "5bdd02357c9a65b9b90566335b7279991ecd23fdd82a2aa37e5ef48638d11d4e"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 50,
+    "derived": 7,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Iterative solver for calibrated PnP from n ≥ 3 correspondences",
+      "sourceQuote": "noncollinear 3D coordinates of reference points pi",
+      "sourceLocator": "Sec. 2.1, p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Image points are homogeneous normalised coordinates on the plane z' = 1; centre of projection at the origin, optical axis along +z",
+      "sourceQuote": "of projection of the camera is at the origin and the optical",
+      "sourceLocator": "Sec. 2.1, p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "R, t map object coordinates to camera coordinates, q_i = R p_i + t",
+      "sourceQuote": "tered reference frame, the corresponding camera-space",
+      "sourceLocator": "Eq. (1), p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Rotation exactly orthogonal at every step via SVD; no Euler-angle parameterisation",
+      "sourceQuote": "using singular value decomposition, not from specific",
+      "sourceLocator": "Sec. 1, p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Internal calibration (lens distortion and metric-to-pixel mapping) known and removed beforehand",
+      "sourceQuote": "(including both lens distortion and the mapping from metric to pixel",
+      "sourceLocator": "footnote 1, p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "V̂_i = v̂ v̂ᵀ / (v̂ᵀ v̂), the orthogonal projector onto the line of sight; symmetric and idempotent",
+      "sourceQuote": "is the line-of-sight projection matrix that, when applied to a",
+      "sourceLocator": "Eqs. (6), (7b), (7c), (18), pp. 612-613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "A camera-frame point lies on its line of sight exactly when q_i = V̂_i q_i",
+      "sourceQuote": "collinearity is that the orthogonal projection of qi on vi",
+      "sourceLocator": "Eq. (5), p. 612",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "e_i = (I − V̂_i)(R p_i + t); E(R,t) = Σ ||(I − V̂_i)(R p_i + t)||²",
+      "sourceQuote": "We then seek to minimize the sum of the squared error",
+      "sourceLocator": "Eqs. (17), (19), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "t(R) = (1/n)(I − (1/n)Σ V̂_j)^{-1} Σ (V̂_j − I) R p_j, from ∂E/∂t = 0 because E is quadratic in t",
+      "sourceQuote": "the optimal value for t can be computed in closed form as:",
+      "sourceLocator": "Eq. (20), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "I − (1/n)Σ V̂_j is positive definite unless all scene points project to the same image point",
+      "sourceQuote": "scene points are projected to the same image point.",
+      "sourceLocator": "Eq. (21), p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Substituting t(R) with targets q_i(R) = V̂_i(R p_i + t(R)) gives E(R) = Σ ||R p_i + t(R) − q_i(R)||²; targets depend on R so R has no closed-form minimiser",
+      "sourceQuote": "this case, we cannot solve for R in closed form as the sample",
+      "sourceLocator": "Eqs. (22)-(24), p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Absolute orientation: rotation maximises tr(Rᵀ M) with M = Σ y′_i p′_iᵀ; t* = ȳ − R* p̄",
+      "sourceQuote": "rotation is contained in M as defined in (13). Hence, only",
+      "sourceLocator": "Eqs. (11)-(15), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The paper argues R* is unique despite the non-uniqueness of the SVD",
+      "sourceQuote": "It is also important to note that, although the SVD of a",
+      "sourceLocator": "Sec. 3.1 and Appendix A, pp. 613, 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The paper defines SO(3) as the set of 3×3 orthogonal matrices and gives no determinant guard; the det guard is an implementation convention",
+      "sourceQuote": "is the set of 3",
+      "sourceLocator": "Sec. 3.3, p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "R(k+1) = argmin Σ ||R p_i + t − V̂_i q_i(k)||² = argmax tr(Rᵀ M(R(k))), t(k+1) = t(R(k+1)); solution is a fixed point",
+      "sourceQuote": "by solving the following absolute orientation problem:",
+      "sourceLocator": "Eqs. (25)-(28), p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Weak-perspective initialisation: image points taken as the first hypothesised scene points (absolute orientation between p_i and v̂_i)",
+      "sourceQuote": "as the first hypothesized scene points. This leads to an",
+      "sourceLocator": "Sec. 3.4, p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Weak perspective: û_i ≈ (1/s)(r1ᵀp_i + t_x), v̂_i ≈ (1/s)(r2ᵀp_i + t_y); s decoupled from t_z",
+      "sourceQuote": "Here, we decouple the scale s from tz",
+      "sourceLocator": "Eqs. (34a), (34b), p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Objective Σ ||R p_i + t − s v̂_i||²",
+      "sourceQuote": "This is the same objective function as for absolute",
+      "sourceLocator": "Eq. (37), p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "s = sqrt(Σ||p′_i||² / Σ||v̂′_i||²), t = s v̄ − R p̄, rotation independent of s",
+      "sourceQuote": "The rotation matrix of the pose is independent of s, yet it",
+      "sourceLocator": "Eqs. (38)-(40), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "t(R) agrees approximately with the weak-perspective t when points lie close to the optical axis and are distributed like a plane parallel to the image plane",
+      "sourceQuote": "scene points are distributed like a plane parallel to the image",
+      "sourceLocator": "Eqs. (41)-(43), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "A random rotation may be used; the only constraint on R(0) observed in the paper is that it does not produce a translation with negative z, i.e. not behind the camera",
+      "sourceQuote": "for OI to recover the true pose is that it",
+      "sourceLocator": "Sec. 3.3, p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Convergence by Luenberger's Global Convergence Theorem: map closed on compact SO(3), E strictly decreases until a fixed point",
+      "sourceQuote": "which is based on the Global Convergence Theorem [39,",
+      "sourceLocator": "Sec. 3.3, Eqs. (29)-(33), pp. 614-615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Convergence is global in the paper's sense: from an arbitrary starting rotation the iteration reaches a fixed point",
+      "sourceQuote": "algorithm is globally convergent, that is, a solution, or a",
+      "sourceLocator": "Sec. 3.3, p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The paper states explicitly that a fixed point need not be the true pose",
+      "sourceQuote": "Note that a solution does not necessarily correspond to the",
+      "sourceLocator": "Sec. 3.2, p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Object-space error weights far points more under homogeneous image noise; global convergence attained at the expense of a biased estimate",
+      "sourceQuote": "the expense of being biased when the observed image",
+      "sourceLocator": "Sec. 3.5, p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Scalar-weighted variant Σ (d_i(k))^{-2} ||R p_i + t − V̂_i q_i(k)||², same SVD step, assuming identical image error per coordinate",
+      "sourceQuote": "error for each image coordinate is identical.",
+      "sourceLocator": "Eqs. (45), (46), p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Experiments suggest few, if any, spurious local minima; conditions for uniqueness not determined",
+      "sourceQuote": "suggesting that there are few, if any, spurious local minima.",
+      "sourceLocator": "Sec. 5, p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "For uniqueness of the noiseless solution it cites \"more than six\" point correspondences",
+      "sourceQuote": "With more than six point correspondences, one expects a",
+      "sourceLocator": "Sec. 4.1.1, p. 618",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Bias noticeable only when distance to camera over object depth along the optical axis is below 3.5; LM may then be preferable; rotation error almost unaffected",
+      "sourceQuote": "camera and the object size in z direction is smaller than 3.5.",
+      "sourceLocator": "Sec. 4.1.1, p. 617; Sec. 3.5, p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Global convergence does not guarantee efficient convergence, or convergence at all, to the correct solution",
+      "sourceQuote": "it will efficiently or eventually converge to the correct",
+      "sourceLocator": "Sec. 3.4, p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Paper does not analyse planar sets or pose ambiguity (tests use a 3-D box); no robust wrapper; IRLS listed as a possible extension",
+      "sourceQuote": "robust optimization step using IRLS methods [44], making",
+      "sourceLocator": "Sec. 5, p. 621",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "All reported experiments are synthetic; implementations also tested on real data but no such results reported",
+      "sourceQuote": "tested in both simulation and on real data and have also",
+      "sourceLocator": "Sec. 4, p. 616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Distance sweep: 8 corners of [−5,5]³, SNR 70 dB, 1,000 random rotations per point",
+      "sourceQuote": "Gaussian noise with signal-to-noise ratio (SNR) = 70 dB",
+      "sourceLocator": "Sec. 4.1, p. 617",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Rotation error roughly 3 degrees at all distance-to-size ratios (Fig. 4, approximate)",
+      "sourceQuote": "Fig. 4. Rotation error as a function of distance to camera. The",
+      "sourceLocator": "Fig. 4, p. 617",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Random initialisation: rotation error almost unchanged; translation error varies within 2 percent of the true translation (Figs. 5, 8)",
+      "sourceQuote": "range of 2 percent of the true translation (see plots of",
+      "sourceLocator": "Sec. 4.1.1, p. 618",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "About 10 iterations with random start against about 3 to 8 for weak-perspective start (Fig. 3, approximate)",
+      "sourceQuote": "Fig. 3. Number of iterations as a function of distance to camera.",
+      "sourceLocator": "Fig. 3, p. 617",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Random-pose protocol: N uniform in [−5,5]³, t_x, t_y ∈ [5,15], t_z ∈ [20,50], 1,000 trials; outliers replace a fraction PO of 3-D points by random points in the same box",
+      "sourceQuote": "selected as outliers. Each of these points is replaced by",
+      "sourceLocator": "Sec. 4.2, p. 619",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Three labelled tests (C1-C3) plus timing runs at SNR 60 dB, PO 0; comparators linear (Abdel-Aziz and Karara) and LM (MINPACK-2 LMDIF)",
+      "sourceQuote": "LMDIF) in MINPACK2 is used in our experiments. LM",
+      "sourceLocator": "Secs. 4.2.1-4.2.2, pp. 619-620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "C1 (N = 20, PO = 0, SNR 30-70 dB): OI and LM coincide, linear worse; at 30 dB about 2.5 deg OI vs about 14 deg linear (Fig. 11)",
+      "sourceQuote": "C1. Set N = 20, PO = 0. Record the log errors of rotation and",
+      "sourceLocator": "Fig. 11, p. 619",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "C2: OI stays below LM; from PO = 10 percent the initial guess has lower translation error than OI; initial guess below LM in translation at every PO and in rotation at PO = 25 percent (quaternion error)",
+      "sourceQuote": "Fig. 14. Result (average translation errors) of Experiment C2 for",
+      "sourceLocator": "Figs. 13, 14, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "C3 (PO = 0, SNR 50 dB, N 10-50): OI and LM close, linear about 26 deg at N = 10 (Fig. 15)",
+      "sourceQuote": "C3. Set PO = 0, SNR = 50 dB. Record the log errors of",
+      "sourceLocator": "Fig. 15, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Speed: OI about 10-14 iterations vs 15-55 for LM; 0.02-0.05 s vs 0.4-0.9 s for LM on an SGI IRIS Indigo (MIPS R4400)",
+      "sourceQuote": "with a MIPS R4400 processor. The orthogonal iteration",
+      "sourceLocator": "Figs. 9, 10, p. 619; Sec. 4.2.2",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Speed qualification: LM starts from OI's initial solutions, configurations chosen so weak perspective is poor, 'as fast as LM when both are initialized with appropriate values'; quadratic-like local convergence inferred",
+      "sourceQuote": "fast as LM when both are initialized with appropriate",
+      "sourceLocator": "Sec. 4.2.2, p. 620",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Typically five to ten iterations from general configurations",
+      "sourceQuote": "extremely efficient and usually converges in five to",
+      "sourceLocator": "Sec. 1, p. 611",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The only head-to-head evidence is from Lepetit, Moreno-Noguer and Fua, who call this method \"LHM\" and ran MATLAB code on synthetic data",
+      "sourceQuote": "running 300 independent MATLAB simulations. To esti-",
+      "sourceLocator": "EPnP Sec. 5.1",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Without Gauss-Newton refinement EPnP is less accurate: n = 6, 15 px noise, mean rotation error about 6 percent LHM vs about 15 percent (Fig. 5a)",
+      "sourceQuote": "only slightly less accurate than the LHM iterative algorithm.",
+      "sourceLocator": "EPnP Fig. 5a (centred, n = 6)",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "At 5 px and n = 5: about 4.7 vs about 10 percent (Fig. 5c)",
+      "sourceQuote": "In Fig. 5c, we plot the errors as a function of the num-",
+      "sourceLocator": "EPnP Fig. 5c (centred, σ = 5)",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "At n = 6 EPnP is about 10 times faster (Sec. 5.1.1, Fig. 2)",
+      "sourceQuote": "about 10 times faster than LHM, and about 200 times faster",
+      "sourceLocator": "EPnP Sec. 5.1.1",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "EPnP with Gauss-Newton reaches similar accuracy in about a twentieth of LHM's time (Fig. 6)",
+      "sourceQuote": "shown in Fig. 6, EPnP + GN requires about a twentieth",
+      "sourceLocator": "EPnP Sec. 5.1.1, Fig. 6",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "When points project to a small region at the side of the image the weak-perspective start can be unstable and EPnP is more robust (Sec. 1; Fig. 5b, n = 6)",
+      "sourceQuote": "jected onto a small region on the side of the image and our",
+      "sourceLocator": "EPnP Sec. 1; Fig. 5b",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c013",
+      "claim": "With M = UΣVᵀ the maximiser is R* = UVᵀ",
+      "sourceQuote": "It is also important to note that, although the SVD of a",
+      "sourceLocator": "Eqs. (14), (16), p. 613",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Paper defines the SVD by UᵗMV = Σ (so M = UΣVᵗ) and prints R* = VUᵗ (Eq. 16, rendered PDF). tr(RᵀUΣVᵀ) = tr((UᵀRV)ᵀ Σ) is maximised by UᵀRV = I, i.e. R = UVᵀ; the page's form is the correct one for M = Σ y′p′ᵀ. Numerically confirmed: UVᵀ recovers the true pose in 300/300 noise-free non-planar trials (script lu_page_check_r2/oi_r2_check.py). Intended deviation from the printed Eq. (16)."
+    },
+    {
+      "id": "c023",
+      "claim": "Step 3: centred image points have zero third coordinate, so M_0 has rank ≤ 2, UVᵀ is not unique, and U diag(1,1,det(UVᵀ)) Vᵀ is needed so R(0) is a rotation",
+      "sourceQuote": "coplanar 3D points. This initial absolute orientation problem",
+      "sourceLocator": "Sec. 3.4, p. 615",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "All v̂_i have third coordinate 1, so the centred v̂′_i have third coordinate 0 and M_0's third row vanishes: rank ≤ 2. With a zero singular value the third singular vectors can be sign-flipped independently, so UVᵀ is not unique and may be a reflection. Numerically: rank(M_0) ≤ 2 in 300/300 trials of every configuration; unguarded UVᵀ at R(0) is a reflection in 134–159 of 300 trials per configuration. Guarded R(0) then converges to the true pose in 300/300 trials (Sec. 4.2 protocol, 8-corner box, close range, off-centre). Correct."
+    },
+    {
+      "id": "c029",
+      "claim": "The paper reports no experiment with this variant",
+      "sourceQuote": "easily incorporated into the algorithm developed above.",
+      "sourceLocator": "Sec. 3.5, p. 616; Sec. 4",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Sec. 4 (4.1, 4.2) tests only OI, the linear method and LM; no weighted run is reported. Correct."
+    },
+    {
+      "id": "c030",
+      "claim": "Procedure steps 1-8 (V̂_i, centring, weak-perspective R(0) with guard, targets, M, R = UVᵀ, t(R), repeat)",
+      "sourceQuote": "by solving the following absolute orientation problem:",
+      "sourceLocator": "Eqs. (20), (24)-(27), (39), pp. 613-616",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Executed strictly from the page text (lu_page_check_r2/oi_r2_check.py, 300 noise-free poses per configuration): true pose recovered in 300/300 (Sec. 4.2 protocol N 10-50), 300/300 (8-corner box, Sec. 4.1 distances), 300/300 (close range), 299/300 off-centre without a guard in step 6 (the failure is a reflection) and 300/300 with it; E non-increasing in every trial. Iterations to |ΔR| < 1e-13: median 38-64. Outside the paper's tested range: n = 4 random points 267-277/300; coplanar reference sets 83/300 unguarded and 185/300 guarded; n = 3 (always coplanar) gives reflections in step 6 in 300/300 trials unless guarded."
+    },
+    {
+      "id": "c032",
+      "claim": "Rust snippet: projector, target y_i = V̂_i(R p_i + t), cross-covariance M = Σ y′_i p′_iᵀ",
+      "sourceQuote": "is the line-of-sight projection matrix that, when applied to a",
+      "sourceLocator": "Eqs. (18), (24), (25), pp. 613-614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Traced by hand: projector computes v[a]v[b]/(vᵀv) (Eq. 18); target computes V̂(Rp + t) (targets of Eq. 25); cross_cov accumulates (y_a − ȳ_a)(p_b − p̄_b) = Σ y′ p′ᵀ, the same orientation as the page's M (paper Eq. 24 has q′ p′ᵗ). Consistent with the page's R = UVᵀ. Correct."
+    },
+    {
+      "id": "c033",
+      "claim": "Each iteration costs one 3×3 SVD, one 3×3 linear solve and O(n) work",
+      "sourceQuote": "the optimal value for t can be computed in closed form as:",
+      "sourceLocator": "Eqs. (16), (20), (24)",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Per iteration: n targets and M (O(n)), one 3×3 SVD (Eq. 16), and t(R) (Eq. 20) whose 3×3 matrix is fixed; Σ(V̂_j − I)Rp_j is O(n). Correct."
+    },
+    {
+      "id": "c039",
+      "claim": "The paper gives no stopping tolerance",
+      "sourceQuote": "extremely efficient and usually converges in five to",
+      "sourceLocator": "Sec. 1, p. 611; Sec. 4",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "No convergence threshold is stated anywhere in Secs. 3-4. Correct; the numerical check (median 38-64 iterations at 1e-13) confirms counts depend on the criterion."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c031",
+      "claim": "Step 6: Set R(k+1) = UVᵀ (no determinant guard after step 3)",
+      "location": "Procedure step 6",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": "is the set of 3",
+      "sourceLocator": "Sec. 3.3, p. 614",
+      "sourceId": "lu2000-orthogonal-iteration",
+      "quoteVerified": true,
+      "note": "Not a paper mismatch but an internal inconsistency of the page found numerically: the page says the guard is 'needed' at R(0) because M_0 has rank ≤ 2, but the same rank deficiency holds for M in every iteration whenever the reference points are coplanar, which is always the case for n = 3, the minimum the page states. Following step 6 literally gave det(R) = −1 iterates in 300/300 n = 3 trials, 163/300 coplanar 10-point trials and 1/300 off-centre non-planar trials. The paper has no guard (SO(3) = orthogonal matrices).",
+      "proposedFix": "In Procedure step 6, replace 'Set $R^{(k+1)} = UV^\\top$.' with 'Set $R^{(k+1)} = UV^\\top$; when $M$ is rank-deficient (coplanar reference points, always for $n = 3$) use the guarded form $U\\,\\mathrm{diag}(1, 1, \\det(UV^\\top))\\,V^\\top$ as in step 3.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lu-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "relation compared_with epnp (confidence high); caution: \"Evidence is EPnP's own MATLAB tests: EPnP is about 10–30× faster; this method is more accurate than unrefined EPnP and fails mainly from a poor weak-perspective start.\"",
+      "location": "frontmatter relations[0]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "which we compare our own approach.",
+      "sourceLocator": "EPnP Sec. 2; Secs. 5.1.1-5.1.2",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true,
+      "note": "Type and confidence are right: both solve calibrated PnP and coexist; EPnP's paper introduces Lu et al. as the iterative method 'against which we compare our own approach' and reports a trade-off (EPnP faster and more stable, 'slightly less accurate than Lu's et al. when it find the correct minimum'), i.e. a peer practitioner choice, not supersession. Lu 2000 is older, so hosting the 'When to choose' section here follows the tiebreaker. Caution (167 characters, ≤ 200): '10–30× faster' matches n = 6 non-planar (10×) and n = 10 tilt-30° planar (30×); 'fails mainly from a poor weak-perspective start' is supported by EPnP Sec. 1 (weak-perspective initial estimate 'can lead to instabilities') and Sec. 5.1.1 (EPnP + LHM gives accurate results wherever LHM does not converge perfectly). But 'more accurate than unrefined EPnP' is unqualified, while EPnP's Fig. 5b, 5d, 5e show LHM's mean rotation error well above EPnP's on uncentred data at every n from 5 to 50 (e.g. Fig. 5d, n = 10: ~42 vs ~8 percent); it holds for centred data and in median error.",
+      "proposedFix": "Replace the caution with: \"Evidence is EPnP's own MATLAB tests: EPnP is about 10–30× faster; this method beats unrefined EPnP on well-spread points but fails more often off-centre, from its weak-perspective start.\" (186 characters)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lu-orthogonal-iteration.md (caution replaced as dictated)",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c057",
+      "claim": "Tilted planar case (n = 10, tilt 30°, Fig. 7): LHM returns about 2 to 9 percent wrong ambiguity solutions against about 15 to 27 percent for EPnP",
+      "location": "When to choose, 'Where Orthogonal Iteration is ahead'",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "average error in the estimated 3D position of the reference points is",
+      "sourceLocator": "EPnP Fig. 7 (right-most panel) and caption; Sec. 5.1.2",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true,
+      "note": "Numbers match the figure read at 600 dpi (LHM ~2.3-9, EPnP ~15-27 percent over noise 0-15 px). But the plotted quantity is the percentage of 'solutions considered as outliers, which are defined as those for which the average error in the estimated 3D position of the reference points is larger than a threshold' (threshold not given), not a count of 'wrong ambiguity solutions'; the paper only frames them in the context of the planar ambiguity. Also omitted: the text says EPnP and LHM give 'similar results accuracy for the inliers', and EPnP + GN was not run in the planar case. The paper is internally inconsistent on n (caption 'n = 6', text 'n = 10'); the page uses the text value, which is acceptable.",
+      "proposedFix": "Replace 'In the tilted planar case ($n = 10$, tilt 30°, Fig. 7) LHM returns about 2 to 9 percent wrong ambiguity solutions against about 15 to 27 percent for EPnP.' with 'In the tilted planar case ($n = 10$, tilt 30°, noise 0 to 15 pixels, Fig. 7) about 2 to 9 percent of LHM solutions count as outliers (mean 3-D error of the reference points above an unstated threshold, attributed to the pose ambiguity) against about 15 to 27 percent for EPnP; accuracy on the remaining solutions is similar.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lu-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c060",
+      "claim": "In the planar case it is about 30 times faster, though the authors note the MATLAB code for LHM is not optimised (Sec. 5.1.2)",
+      "location": "When to choose, 'Where EPnP is ahead'",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "AD, 30 times faster than LHM, even though the MATLAB",
+      "sourceLocator": "EPnP Sec. 5.1.2",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true,
+      "note": "The 30× figure is stated for one setting only: 'For example for n = 10 and a tilt of 30◦ , our solution is about 200 times faster than AD, 30 times faster than LHM, even though the MATLAB code for the latter is not optimized.' The page drops the n = 10, tilt 30° scope and presents it as the planar-case ratio. The 'not optimised' remark is quoted in its scope (it refers to LHM's MATLAB code); the paper's 'even though' phrasing is ambiguous, and the page's 'though' reading as a caveat is reasonable.",
+      "proposedFix": "Replace 'In the planar case it is about 30 times faster, though the authors note the MATLAB code for LHM is not optimised (Sec. 5.1.2).' with 'In the planar case the paper's example is about 30 times faster at $n = 10$ and tilt 30°, with the remark that the MATLAB code for LHM is not optimised (Sec. 5.1.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lu-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c062",
+      "claim": "This page's inference: prefer OI when accuracy matters more than speed and points are well spread around the image centre; otherwise EPnP, optionally refined, is the safer default",
+      "location": "When to choose, closing paragraph",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Note that in all the cases where LHM does not",
+      "sourceLocator": "EPnP Secs. 4, 5.1.1; Figs. 5a, 6",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true,
+      "note": "Correctly labelled as inference, but it overreaches on the accuracy side: EPnP's evidence is that OI beats only unrefined EPnP; with Gauss-Newton EPnP 'becomes then similar to that of LHM' (Sec. 5.1.1, Fig. 5a) at about a twentieth of the time (Fig. 6), so 'accuracy matters more than speed' does not by itself favour OI on non-planar, well-spread data. The evidence that does favour OI is the tilted planar outlier rate (Fig. 7, no EPnP + GN run there) and median accuracy. The guidance also omits the configuration the paper finds most accurate and stable: OI initialised from EPnP (EPnP + LHM), which 'provides accurate results' wherever LHM fails, and runs faster than LHM (Sec. 1: 'yielding both higher stability and faster convergence').",
+      "proposedFix": "Replace the closing paragraph with: 'This page's inference: on these synthetic tests OI with its weak-perspective start beat unrefined EPnP on well-spread points and had fewer gross failures on a tilted plane, while EPnP + Gauss-Newton matched its non-planar accuracy in a fraction of the time and EPnP was more stable off-centre. Starting OI from EPnP's output removed OI's failures in every reported case. Prefer OI, ideally initialised by EPnP, when its accuracy on planar or well-centred targets is worth the extra time; otherwise EPnP, optionally refined, is the safer default.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lu-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "EPnP's paper tests Orthogonal Iteration initialised from EPnP's output (EPnP + LHM) and reports that it gives accurate results in every case where weak-perspective-initialised LHM fails, with faster convergence; the section attributes LHM's failures to its start but never says that this remedy was tested, which is the paper's most favourable evidence for this method and changes the closing guidance.",
+      "location": "'When to choose Orthogonal Iteration over EPnP', end of the 'Where EPnP is ahead' paragraph",
+      "sourceQuote": "converge perfectly, the combination EPnP + LHM provides",
+      "sourceLocator": "EPnP Sec. 5.1.1; Sec. 1",
+      "sourceId": "lepetit2009-epnp",
+      "proposedFix": "Append to the 'Where EPnP is ahead' paragraph: 'Started from EPnP's output instead of weak perspective, LHM gave accurate results in every case where its weak-perspective start failed, similar to EPnP with Gauss-Newton, and converged faster (Sec. 1; Sec. 5.1.1, Figs. 2 and 5).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lu-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The off-centre advantage of EPnP is not confined to n = 6: EPnP's paper reports EPnP more stable on uncentred data for n up to 50 (Fig. 5d) and with 25 percent outliers (Fig. 5e), where LHM's mean rotation error stays far above EPnP's (Fig. 5d n = 10 ~42 vs ~8 percent; n = 50 ~6 vs ~2.5) although its median error is lower. The page's Fig. 5a/5c accuracy figures are from the centred data set, which the section does not say.",
+      "location": "'When to choose', the off-centre sentence and the Fig. 5a/5c sentence",
+      "sourceQuote": "sents a more stable solution when dealing with the uncen-",
+      "sourceLocator": "EPnP Sec. 5.1.1; Figs. 5b, 5d, 5e",
+      "sourceId": "lepetit2009-epnp",
+      "proposedFix": "Replace '(Sec. 1; Fig. 5b, $n = 6$).' with '(Sec. 1; Fig. 5b at $n = 6$, and Figs. 5d and 5e for $n$ up to 50 and with 25 percent outliers, where LHM's mean error stays well above EPnP's although its median error is lower).' and in the 'Where Orthogonal Iteration is ahead' paragraph replace 'Without Gauss-Newton refinement, [EPnP](/atlas/epnp) is less accurate:' with 'On points spread around the image centre and without Gauss-Newton refinement, [EPnP](/atlas/epnp) is less accurate:'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lu-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "In every EPnP experiment 'LHM' means this method initialised with the weak-perspective assumption; the section does not say which initialisation LHM was given, which the reader needs to interpret both the accuracy and the failure results.",
+      "location": "'When to choose', first sentence",
+      "sourceQuote": "tive method initialized with a weak perspective assumption;",
+      "sourceLocator": "EPnP Sec. 5.1.1",
+      "sourceId": "lepetit2009-epnp",
+      "proposedFix": "Replace 'who call this method \"LHM\" and ran MATLAB code on synthetic data;' with 'who call this method \"LHM\", always start it from the weak-perspective initialisation, and ran MATLAB code on synthetic data;'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lu-orthogonal-iteration.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 8: full re-verification against Lu et al. and the EPnP paper after the comparison section was added; eight dictated fixes (incl. the epnp caution) then applied, not re-read; algorithm implemented from the page text and checked numerically"
+}

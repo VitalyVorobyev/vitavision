@@ -2,6 +2,7 @@
 export interface GeneratedHtmlModule { html: string; }
 
 export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>> = {
+  "hybrid-2-5d-visual-servoing": () => import("./content/algorithms/hybrid-2-5d-visual-servoing.ts"),
   "apap-image-stitching": () => import("./content/algorithms/apap-image-stitching.ts"),
   "black-anandan-robust-flow": () => import("./content/algorithms/black-anandan-robust-flow.ts"),
   "brief": () => import("./content/algorithms/brief.ts"),
@@ -28,6 +29,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "hartley-projective-rectification": () => import("./content/algorithms/hartley-projective-rectification.ts"),
   "hog-descriptor": () => import("./content/algorithms/hog-descriptor.ts"),
   "horn-schunck": () => import("./content/algorithms/horn-schunck.ts"),
+  "image-based-visual-servoing": () => import("./content/algorithms/image-based-visual-servoing.ts"),
   "klt-tracker": () => import("./content/algorithms/klt-tracker.ts"),
   "kannala-brandt-model": () => import("./content/algorithms/kannala-brandt-model.ts"),
   "kumar-generalized-rac": () => import("./content/algorithms/kumar-generalized-rac.ts"),
@@ -41,6 +43,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "fundamental-matrix-eight-point": () => import("./content/algorithms/fundamental-matrix-eight-point.ts"),
   "ocpad": () => import("./content/algorithms/ocpad.ts"),
   "orb": () => import("./content/algorithms/orb.ts"),
+  "photometric-visual-servoing": () => import("./content/algorithms/photometric-visual-servoing.ts"),
   "pollefeys-polar-rectification": () => import("./content/algorithms/pollefeys-polar-rectification.ts"),
   "puzzleboard": () => import("./content/algorithms/puzzleboard.ts"),
   "pyramidal-blur-aware-xcorner": () => import("./content/algorithms/pyramidal-blur-aware-xcorner.ts"),

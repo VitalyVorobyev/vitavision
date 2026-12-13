@@ -1,0 +1,858 @@
+{
+  "slug": "hutchinson1996-tutorial",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c3fee9f4c71b86e37fa07d6b42c65ace3cdf876888426935cbc1ec0a7b5ac47f",
+  "sources": [
+    {
+      "id": "hutchinson1996-tutorial",
+      "cacheFile": "docs/papers/.cache/hutchinson1996-tutorial.txt",
+      "cacheHash": "3d65c80307c0ab79b7edb9547e3b7f3bd93c152b9fe37debd27d6edbbc2aa702"
+    },
+    {
+      "id": "hutchinson1996-tutorial",
+      "cacheFile": "docs/papers/.cache/hutchinson1996-tutorial.pdf",
+      "cacheHash": "91b34093438ab2bc94e1f02774e1762cd5f7dc33fc320279a40682545aa17f2a"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 102,
+    "derived": 1,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "IEEE Trans. Robotics and Automation, vol. 12, no. 5, Oct. 1996, pp. 651-670; PDF has 20 pages with p.651 = PDF page 1",
+      "sourceQuote": "IEEE TRANSACTIONS ON ROBOTICS AND AUTOMATION, VOL. 12, NO. 5, OCTOBER 1996 651",
+      "sourceLocator": "p.651 header; last page p.670",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "C1: our goal is limited to providing a basic conceptual framework (Abstract; §I)",
+      "sourceQuote": "disciplines our goal is limited to providing a basic conceptual",
+      "sourceLocator": "Abstract",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "C2: \"Our aim is to assist others in creating visually\" servoed systems \"by providing a consistent terminology and\" nomenclature (§I, last paragraph before the section roadmap)",
+      "sourceQuote": "servoed systems by providing a consistent terminology and",
+      "sourceLocator": "§I, p.651",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C2 repeated in §VII (establish a consistent nomenclature)",
+      "sourceQuote": "consistent nomenclature and to summarize important results",
+      "sourceLocator": "§VII, p.667",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C3: taxonomy adapted from Sanderson and Weiss \"(adapted from [5])\" (§I roadmap; §III)",
+      "sourceQuote": "systems (adapted from [5]). The two major classes of systems,",
+      "sourceLocator": "§I roadmap, p.652",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C4: unified presentation of position-based and image-based control with worked examples (§IV-A, IV-B, V-B, V-E)",
+      "sourceQuote": "are then discussed in detail. Since any visual servo system must",
+      "sourceLocator": "Abstract; §IV, §V",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C5: window-based tracking requiring only a framestore, no specialized image processing hardware, in a publicly available toolkit [4] (§VI)",
+      "sourceQuote": "computer and require a framestore, no specialized image",
+      "sourceLocator": "§VI intro, p.664",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Eq. 47 example Jacobian presented with 'Alternative derivations for this example can be found in a number of references' (not claimed new)",
+      "sourceQuote": "derivations for this example can be found in a number of",
+      "sourceLocator": "§V-B, p.661",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Hard: perspective projection assumed after §II-C",
+      "sourceQuote": "the remainder of the tutorial we will assume the use of",
+      "sourceLocator": "§II-C, p.653",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Hard: camera calibrated (intrinsics, extrinsics / hand-eye pose) before servoing (§II-E)",
+      "sourceQuote": "execution of visual servo tasks, camera calibration must be",
+      "sourceLocator": "§II-E, p.655",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Hard: robot accepts Cartesian velocity or incremental position commands; robot treated as an 'ideal Cartesian motion device' (§III)",
+      "sourceQuote": "an ideal Cartesian motion device. Since many resolved rate",
+      "sourceLocator": "§III, p.656",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Dynamics of the visual loop are not modelled in the control laws; §VII only discusses them qualitatively",
+      "sourceQuote": "our simplified dynamics, the manipulator is stationary when",
+      "sourceLocator": "§IV-A p.657; §VII p.668",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Only point features parameterised by image coordinates are treated in detail (§II-D)",
+      "sourceQuote": "our attention to point features whose parameters are their",
+      "sourceLocator": "§II-D, p.654",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Jacobian of Eq. 47 is a function of the depth z of each point (§V-B)",
+      "sourceQuote": "the distance to the point being imaged",
+      "sourceLocator": "§V-B, p.661",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Soft: in the absence of outside disturbances the proportional law (21) with k > 0 drives the error to zero (§IV-A)",
+      "sourceQuote": "outside disturbances, the proportional control law",
+      "sourceLocator": "§IV-A, p.657, Eq. 21",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Continuous (Taylor) SSD solution 'is mathematically correct only for a fraction of a pixel'; multi-resolution mitigation (§VI-B)",
+      "sourceQuote": "is mathematically correct only for a fraction of a pixel",
+      "sourceLocator": "§VI-B, p.666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Pose-based control inherently depends on an accurate model of the target, a form of calibration (§IV-D)",
+      "sourceQuote": "that they inherently depend on having an accurate model of",
+      "sourceLocator": "§IV-D, p.660",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Task space T is the tool configuration space; T = SE3, m = 6; m = 3 for pure translation or pure rotation (§II-A)",
+      "sourceQuote": "Since the task space is merely the configuration space of",
+      "sourceLocator": "§II-A, p.652",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Two axes inherited from Sanderson and Weiss 1980: hierarchical look-and-move vs direct visual servo; error in task space (PBVS) vs image features (IBVS) (§III)",
+      "sourceQuote": "In 1980, Sanderson and Weiss [5] introduced a taxonomy of",
+      "sourceLocator": "§III, p.655",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Paper adopts look-and-move exclusively (§III)",
+      "sourceQuote": "In this article, we will utilize the look-and-move",
+      "sourceLocator": "§III, p.656",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Definition 4.1: kinematic error function E: T -> R^m; task fulfilled when E(x_e) = 0",
+      "sourceQuote": "This function is referred to as the kinematic",
+      "sourceLocator": "§IV, Definition 4.1, p.657",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 20 E_pp(x_e; S, ^eP) = x_e(^eP) - S",
+      "sourceQuote": "refer to this as point-to-point positioning. In the case where the",
+      "sourceLocator": "§IV-A, Eq. 20, p.657",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 21 u_3 = -k E_pp, gain k > 0",
+      "sourceQuote": "value of the error function is zero [35]. The value k > 0 is a",
+      "sourceLocator": "§IV-A, Eq. 21, p.657",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eqs. 22-23 end-effector-camera form; robot kinematics drop out",
+      "sourceQuote": "also independent of the accuracy of the robot kinematics",
+      "sourceLocator": "§IV-A, Eqs. 22-23, p.658",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "ECL point-to-point laws (Eqs. 24-25) independent of robot kinematics / camera calibration errors",
+      "sourceQuote": "the robot kinematics or the camera calibration. This is an",
+      "sourceLocator": "§IV-A, Eqs. 24-25, p.658",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eq. 13 P-dot = -sk(P) Omega + T; Eq. 14 P-dot = A(P) r-dot, A(P) = [I_3 | -sk(P)] (3 x 6); Eq. 15",
+      "sourceQuote": "Define the 3 x 6 matrix",
+      "sourceLocator": "§II-B, Eqs. 13-15, p.653",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eqs. 26-28: u = A(P)^+ u_3 with right inverse M^+ = M^T (M M^T)^-1",
+      "sourceQuote": "that the matrix right inverse for an m x n matrix M,n > m is",
+      "sourceLocator": "§IV-A, Eqs. 26-28, p.658",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 29 point-to-line error; placing a point on a line is a constraint of degree 2",
+      "sourceQuote": "point on a line is a constraint of degree 2. From the geometry of",
+      "sourceLocator": "§IV-A, Eq. 29, p.658",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Two-point alignment is a four-degree constraint (§IV-A)",
+      "sourceQuote": "now defines a four degree of freedom positioning",
+      "sourceLocator": "§IV-A, p.658",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Eqs. 30-31 two-point rotation/translation laws",
+      "sourceQuote": "ization to a unit vector. Hence, a natural feedback law for the",
+      "sourceLocator": "§IV-A, Eqs. 30-31, pp.658-659",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 32 pose error; rotation parameterisation must be 0 at the desired pose",
+      "sourceQuote": "parameterization of rotations which is 0 when the end-effector",
+      "sourceLocator": "§IV-B, Eq. 32, p.659",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eqs. 33-34 rotation law Omega = k_1 ^{e*}theta_e ^{e*}k_e, T = k_2 ^{e*}t_e - t_e x Omega (exact signs as printed)",
+      "sourceQuote": "rotation in terms of a unit vector",
+      "sourceLocator": "§IV-B, Eqs. 33-34, p.659 (PDF page 9)",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 16 perspective projection pi(x,y,z) = (lambda/z)[x, y]^T",
+      "sourceQuote": "project onto the image plane with coordinates",
+      "sourceLocator": "§II-C-1, Eq. 16, p.654",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Eq. 17 scaled orthographic; Eq. 18 affine (A 2 x 3, c 2-vector)",
+      "sourceQuote": "where A is an arbitrary 2 x 3 matrix and",
+      "sourceLocator": "§II-C-2/3, Eqs. 17-18, p.654",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 19 F: T -> F",
+      "sourceQuote": "computed using the projective geometry of the camera. We",
+      "sourceLocator": "§II-D, Eq. 19, p.654",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Eqs. 1-8 coordinate transform and composition (^xR_z = ^xR_y ^yR_z, ^xt_z = ^xR_y ^yt_z + ^xt_y)",
+      "sourceQuote": "the coordinates of P with respect to frame x by applying the",
+      "sourceLocator": "§II-A, Eqs. 1-8, p.652",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Eqs. 9-12 point velocity",
+      "sourceQuote": "which can be written in vector notation as",
+      "sourceLocator": "§II-B, Eqs. 9-12, p.653",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Eqs. 37-38 f-dot = J_v(r) r-dot, J_v = [df/dr], k x m",
+      "sourceQuote": "is a linear transformation from the tangent space of T at",
+      "sourceLocator": "§V-A, Eqs. 37-38, p.661",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Eqs. 39-46 point velocity and quotient-rule derivation",
+      "sourceQuote": "perspective projection equations (16) into (10) and (11), we",
+      "sourceLocator": "§V-B, Eqs. 39-46, p.661",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Eq. 47 single-point 2 x 6 Jacobian [[lambda/z, 0, -u/z, -uv/lambda, (lambda^2+u^2)/lambda, -v],[0, lambda/z, -v/z, -(lambda^2+v^2)/lambda, uv/lambda, u]]",
+      "sourceQuote": "which relates image-plane velocity of a point to the relative",
+      "sourceLocator": "§V-B, Eq. 47, p.661",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Eq. 48 stacking for k/2 points",
+      "sourceQuote": "case of using k/2 image points for the visual control by",
+      "sourceLocator": "§V-B, Eq. 48, p.662",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Eqs. 49-52: r-dot = J^+ f-dot + (I - J^+ J) b; J^+ = (J^T J)^-1 J^T (k > m); J^+ = J^T (J J^T)^-1 (k < m); plain inverse for k = m nonsingular",
+      "sourceQuote": "a least squares solution, which, in general, is given by",
+      "sourceLocator": "§V-C, Eqs. 49-52, p.662",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "For k = m, Feddema's feature selection to minimise the condition number of J_v (§V-C)",
+      "sourceQuote": "to image feature selection in order to minimize the condition",
+      "sourceLocator": "§V-C, p.662",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Eq. 53 four null-space vectors as printed: [u,v,lambda,0,0,0]; [0,0,0,u,v,lambda]; [uvz, -(u^2+lambda^2)z, lambda v z, -lambda^2, 0, u lambda]; [lambda(u^2+v^2+lambda^2)z, 0, -u(u^2+v^2+lambda^2)z, uv lambda, -(u^2+lambda^2)z, u lambda^2]",
+      "sourceQuote": "shown in [64], the null space of the image Jacobian given in",
+      "sourceLocator": "§V-C, Eq. 53, p.662",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Null space spanned by four vectors, two with physical interpretations (motion along the projection ray; rotation about the projection ray)",
+      "sourceQuote": "a point along a projection ray cannot be observed. The vector",
+      "sourceLocator": "§V-C, p.662",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "IBVS error e(f) = f_d - f (Eq. 55; the stereo example uses e_pp(f) = f - f_d, Eq. 56), resolved-rate law u = K J_v^-1(r) e(f)",
+      "sourceQuote": "If we define the error function as e(f)",
+      "sourceLocator": "§V-D, Eq. 55, p.662 (PDF page 12)",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Eqs. 54-55 u = J_v^-1 f-dot; u = K J_v^-1(r) e(f); pp.662-663",
+      "sourceQuote": "proportional control law is given by",
+      "sourceLocator": "§V-D, Eqs. 54-55, p.662",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Eq. 56 e_pp(f) = f - f_d",
+      "sourceQuote": "in the left and right images. We then define the desired feature",
+      "sourceLocator": "§V-E-1, Eq. 56, p.663",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Eqs. 57-59 point-to-line scalar triple product error and its Jacobian",
+      "sourceQuote": "coplanar if and only if their scalar triple product is zero. For",
+      "sourceLocator": "§V-E-2, Eqs. 57-59, p.663",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Stereo: stacking (47) gives a 4 x 6 Jacobian of rank three; cannot be inverted; epipolar constraint (§V-E-1)",
+      "sourceQuote": "verted as it is a matrix with four rows and six columns which is",
+      "sourceLocator": "§V-E-1, p.663",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Workaround: discard redundant y coordinate when camera x axes roughly coplanar",
+      "sourceQuote": "concentrated in the y (vertical) coordinates, and so one can be",
+      "sourceLocator": "§V-E-1, p.663",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "IBVS singularities in the feature mapping appear as unstable points of the inverse-Jacobian law (§V-F)",
+      "sourceQuote": "position-based methods is the presence of singularities in the",
+      "sourceLocator": "§V-F, p.664",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Point-to-line Jacobian singular when the two stationing points are coplanar with both optical centres",
+      "sourceQuote": "points are coplanar with the optical centers of both cameras. In",
+      "sourceLocator": "§V-F, p.664",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "IBVS: positioning accuracy less sensitive to camera calibration (§V-F)",
+      "sourceQuote": "less sensitive to camera calibration errors.",
+      "sourceLocator": "§V-F, p.664",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Eqs. 35-36 stereo triangulation A_i(p_i) ^aP = b_i(p_i), stacked over-determined system, p.660",
+      "sourceQuote": "Multiplying through by the denominator of the right-hand side,",
+      "sourceLocator": "§IV-C-2a, Eqs. 35-36, p.660",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Image Jacobian depends on depth z, difficult to compute in a monocular system (§VII)",
+      "sourceQuote": "system, is difficult to compute. Many systems utilize a constant",
+      "sourceLocator": "§VII, p.668",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Constant Jacobian valid only over a small region of the task space (§VII)",
+      "sourceQuote": "image Jacobian, which is computationally efficient, but valid",
+      "sourceLocator": "§VII, p.668",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Footnote 6: recent results indicate convergence despite significant image Jacobian errors",
+      "sourceQuote": "However recent results indicate that a visual servo system will converge",
+      "sourceLocator": "§VII, footnote 6, p.668",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Latency: delay destabilises as gain increases; empirical tuning until overshoot/oscillation intolerable (§VII)",
+      "sourceQuote": "tuned empirically, increasing the loop gain until overshoot or",
+      "sourceLocator": "§VII, p.668",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Puma position loops 14 or 28 ms vs vision 33 or 40 ms (RS 170 or CCIR)",
+      "sourceQuote": "operate at a sample interval of 14 or 28 ms while vision",
+      "sourceLocator": "§VII, p.668",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Edge tracker susceptible to mistracking from occluding edges (§VI-A)",
+      "sourceQuote": "tracking caused by background or foreground occluding edges",
+      "sourceLocator": "§VI-A, p.665",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Area-based tracking sensitive to occlusions and background changes (§VI-D)",
+      "sourceQuote": "above, area-based tracking is sensitive to occlusions and",
+      "sourceLocator": "§VI-D, p.667",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "SSD relies on exact gray-value match; contrast/brightness changes bias results (§VI-B)",
+      "sourceQuote": "on an exact match of the gray values—changes in contrast",
+      "sourceLocator": "§VI-B, p.666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Single-camera reconstruction equations often ill-conditioned (§IV-C-1)",
+      "sourceQuote": "camera, the equations governing this process are often",
+      "sourceLocator": "§IV-C-1, p.659",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Moving targets: IBVS design has not been fully explored (§VII)",
+      "sourceQuote": "capturing moving objects has not been fully explored.",
+      "sourceLocator": "§VII, p.667",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Smoothing/averaging pose estimates at the cost of delay; EKF cited (§IV-C-1b)",
+      "sourceQuote": "smoothing or averaging of the computed pose parameters, at",
+      "sourceLocator": "§IV-C-1b, p.660",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "SSD: halving resolution by summing four pixels doubles the maximum displacement",
+      "sourceQuote": "by summing groups of four neighboring pixels doubles the",
+      "sourceLocator": "§VI-B, p.666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Normalise to zero mean and consistent variance; solving (64) then equivalent to maximizing correlation",
+      "sourceQuote": "easy to show that solving (64) is equivalent to maximizing the",
+      "sourceLocator": "§VI-B, p.666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Feature-based methods when there is no prior model of task geometry, e.g. teleoperation (§IV-D)",
+      "sourceQuote": "is no prior model of the geometry of the task, for example",
+      "sourceLocator": "§IV-D, p.660",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Pose-based when arbitrary relative pose with respect to a known object is needed (§IV-D)",
+      "sourceQuote": "generic approach to the problem, as they support arbitrary",
+      "sourceLocator": "§IV-D, p.660",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Moving objects naturally expressed in a Cartesian frame have mostly used position-based methods (§VII)",
+      "sourceQuote": "reason, most systems dealing with moving objects",
+      "sourceLocator": "§VII, p.667",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Area-based tracking for an approximately planar pattern at slow to moderate speeds (§VI-D)",
+      "sourceQuote": "moving at slow to moderate speeds, then area-based tracking",
+      "sourceLocator": "§VI-D, p.667",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Edge-based tracking for occluding contours against a changing background (§VI-D)",
+      "sourceQuote": "contours of an object with a changing background, edge-based",
+      "sourceLocator": "§VI-D, p.667",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Don't use when: with open-loop looking then moving, accuracy depends directly on the accuracy of the visual sensor and the robot end-effector (§I)",
+      "sourceQuote": "the resulting operation depends directly on the accuracy of the",
+      "sourceLocator": "§I, p.651",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Direct visual servo avoided by nearly all implementations (§III)",
+      "sourceQuote": "For several reasons, nearly all implemented systems adopt",
+      "sourceLocator": "§III, p.655",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "EOL (only target observed) vs ECL (target and end-effector observed) (§III)",
+      "sourceQuote": "only observe the target object as endpoint open-loop (EOL)",
+      "sourceLocator": "§III, p.657",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Edge tracking: 20 pixel edge, 15-pixel-wide Prewitt-style mask, search +/-10 pixels and +/-15 degrees, 1.5 ms on a Sun Sparc II, 22 edge segments at 30 Hz",
+      "sourceQuote": "localizing a 20 pixel long edge using a Prewitt-style mask",
+      "sourceLocator": "§VI-A, p.665",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "SSD continuous update less than 5 ms on a Sparc II",
+      "sourceQuote": "solved in less than 5 ms on a Sparc",
+      "sourceLocator": "§VI-B, p.666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Eq. 60 W(x; c, theta, t) = I(c + R(theta) x, t); edge window update theta+ = theta- + d-theta, u+ = u- - d-o sin(theta+), v+ = v- + d-o cos(theta+)",
+      "sourceQuote": "window coordinates is related to the larger image by",
+      "sourceLocator": "§VI-A, Eq. 60, p.665",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Eqs. 61-63 similarity O(d) (tau > 0), Taylor expansion, g(x) = [W_x, W_y]^T sqrt(w), h(x) = W_t sqrt(w)",
+      "sourceQuote": "for sum of squared differences (SSD).",
+      "sourceLocator": "§VI-B, Eqs. 61-63, pp.665-666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Eq. 64 (sum g g^T) d = sum h g",
+      "sourceQuote": "the result equal to zero, and rearranging yields a linear system",
+      "sourceLocator": "§VI-B, Eq. 64, p.666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Prediction f_{t+tau} = f_t + tau J_v u_t (assuming no target motion)",
+      "sourceQuote": "windows can be computed, assuming no target motion, by the",
+      "sourceLocator": "§VI-C, p.666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "1979: Hill and Park first used the term visual servoing (§I)",
+      "sourceQuote": "appears to have been first introduced by Hill and Park [2]",
+      "sourceLocator": "§I, p.651",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Ellipse described by five image feature parameters (§IV-C-1a)",
+      "sourceQuote": "an ellipse. The ellipse can be described by five image feature",
+      "sourceLocator": "§IV-C-1a, p.659",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Pose estimation: analytic (3 and 4 points), unique for four coplanar non-collinear points; least squares; six or more points unique (§IV-C-1b)",
+      "sourceQuote": "solutions exist for four coplanar, but not collinear, points.",
+      "sourceLocator": "§IV-C-1b, p.659",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "General least-squares pose has no known closed-form solution; iterative methods (§IV-C)",
+      "sourceQuote": "problem which has no known closed-form solution",
+      "sourceLocator": "§IV-C-1b, p.659",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "PBVS feedback uses estimated quantities that depend on calibration parameters; can become extremely sensitive to calibration error (§IV-D)",
+      "sourceQuote": "is computed using estimated quantities that are a function of",
+      "sourceLocator": "§IV-D, p.660",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "EOL systems exposed to errors in robot kinematics, camera calibration and visual reconstruction (§IV-A, after Eq. 21)",
+      "sourceQuote": "(robot kinematics, camera calibration and visual reconstruction",
+      "sourceLocator": "§IV-A, p.658",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Under-constrained k < m: motion in the null space of J_v unobservable (§V-C)",
+      "sourceQuote": "ie., there are certain components of the object motion that can",
+      "sourceLocator": "§V-C, p.662",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Hand/eye calibration needed for eye-in-hand; calibration solutions cited 'e.g., [26]-[28]' (§II-E)",
+      "sourceQuote": "known as the hand/eye",
+      "sourceLocator": "§II-E, p.655",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "relation none (Sanderson and Weiss 1980, ref [5]) (confidence high)",
+      "sourceQuote": "In 1980, Sanderson and Weiss [5] introduced a taxonomy of",
+      "sourceLocator": "§III, p.655; §I p.652",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "relation none espiau1992-visual-servoing (naming equivalence; confidence high)",
+      "sourceQuote": "interaction matrix [11] and the B matrix",
+      "sourceLocator": "§V-A, p.661; §IV p.657",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "relation none (Weiss et al., ref [21]) (confidence high)",
+      "sourceQuote": "[21], who referred to it as the feature sensitivity matrix. It is",
+      "sourceLocator": "§V-A, p.661",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "relation none lucas-kanade / klt-tracker (confidence low)",
+      "sourceQuote": "The solution begins by expanding",
+      "sourceLocator": "§VI-B, p.666",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation none tsai-lenz-handeye (confidence medium)",
+      "sourceQuote": "calibration problem. Calibration is a long standing research",
+      "sourceLocator": "§II-E, p.655",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation none (Corke 1993 review, ref [3]) (confidence high)",
+      "sourceQuote": "by Corke [3] and includes a large bibliography.",
+      "sourceLocator": "§I, p.651",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Builds on espiau1992-visual-servoing (interaction matrix, virtual kinematic constraints, §IV and §V-A)",
+      "sourceQuote": "As noted by Espiau",
+      "sourceLocator": "§IV, p.657",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Eq. 47 is derived for a fixed camera, (T, Omega) the end-effector point velocity relative to the camera frame; per-camera Jacobians need a coordinate transformation to the robot frame before stacking",
+      "sourceQuote": "the camera frame in a fixed camera system. Let P be a point",
+      "sourceLocator": "§V-B p.661; §V-E-1 p.663",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "ECL must track the end-effector as well as the target: more demanding vision, field-of-view constraints (§III)",
+      "sourceQuote": "field-of-view constraints on the system that cannot always be",
+      "sourceLocator": "§III, p.657",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "ECL less sensitive to calibration, but in stereo small camera-orientation errors still cause reconstruction errors (§IV-D)",
+      "sourceQuote": "systems, small errors in computing the orientation of the",
+      "sourceLocator": "§IV-D, p.660",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Proportional control drives steady-state error to zero but implies nothing about tracking moving targets; lag; predictors at low sample rate give poor disturbance rejection (§VII)",
+      "sourceQuote": "implies nothing about performance when tracking a moving",
+      "sourceLocator": "§VII, p.668",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "IBVS calibration-insensitivity holds provided the feedback system is asymptotically stable (§V-F)",
+      "sourceQuote": "asymptotically stable, the image error will tend to zero, and",
+      "sourceLocator": "§V-F, p.664",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c045",
+      "claim": "note's inference: the first three Eq. 53 vectors are annihilated by both Eq. 47 rows; the fourth as printed is NOT (J_v v_4 != 0), so it is a misprint",
+      "sourceQuote": "(47), is spanned by the four vectors",
+      "sourceLocator": "§V-C, Eq. 53, p.662",
+      "sourceId": "hutchinson1996-tutorial",
+      "quoteVerified": true,
+      "note": "Check (u=0.3, v=-0.7, lambda=1.9, z=2.3): J_v v_1..v_3 = (0,0); J_v v_4 (as printed) = (-0.355, 1.247). Statement correct."
+    }
+  ],
+  "findings": [],
+  "omissions": []
+}

@@ -1,0 +1,476 @@
+{
+  "slug": "espiau1992-visual-servoing",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "800496ac54e3d19bbeae4156acf96de7878347af60fbc73161e2f61df164c7cc",
+  "sources": [
+    {
+      "id": "espiau1992-visual-servoing",
+      "cacheFile": "docs/papers/.cache/espiau1992-visual-servoing.txt",
+      "cacheHash": "375322ba41c6c9744946891ef91e97cde77ea4e851ca5fee0a5b2473495c18fa"
+    },
+    {
+      "id": "espiau1992-visual-servoing",
+      "cacheFile": "docs/papers/.cache/espiau1992-visual-servoing.pdf",
+      "cacheHash": "6394c822e670114763ba7662e0e96291955831401cb191ab7ed9a0f16d86bd41"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 46,
+    "derived": 1,
+    "mismatch": 1,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The task treated is the robust positioning of a mobile 6-DOF camera with respect to the environment, expressed as an error with respect to a goal image (§I).",
+      "sourceQuote": "regard to the environment, with a task directly expressed as",
+      "sourceLocator": "§I, p. 314; six DOF stated §IV opening, p. 321",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The camera is a perspective pinhole with focal length 1 (§II-B-1, eq. 6).",
+      "sourceQuote": "Without loss of generality, the focal length is assumed to",
+      "sourceLocator": "§II-B-1, eq. 6, p. 315",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The camera-to-end-effector transform and camera model were calibrated beforehand (§IV-C).",
+      "sourceQuote": "A camera calibration step allowing identification of the",
+      "sourceLocator": "§IV-C, p. 324",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Outputs: a desired camera velocity screw T_c, converted to joint velocities through the inverse robot Jacobian (§IV-A, eq. 69, 74).",
+      "sourceQuote": "∂ r̄/∂q being the robot Jacobian matrix. We assume that the",
+      "sourceLocator": "§IV-A, eq. 69, p. 322",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Only geometric changes of the environment may change the sensor output; photometric measurements are excluded (§II-B-1 Remark; §V).",
+      "sourceQuote": "only geometrical variations of the environment are",
+      "sourceLocator": "§V, p. 325; §II-B-1 Remark, p. 315",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Property 1: a vision sensor is defined by a differentiable map from SE3 to R^p (§II-A-2).",
+      "sourceQuote": "Property 1: A sensor is completely defined by a differen",
+      "sourceLocator": "§II-A-2, p. 314",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Its differential is an element of the dual Lie algebra, i.e. a screw, the interaction screw H_j, so that ṡ_j = H_j • T_SE (eq. 3).",
+      "sourceQuote": "that is to say a screw",
+      "sourceLocator": "§II-A-2, eq. 3 and Definition 1, p. 314",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Stacking the screws gives the interaction matrix L^T (p x 6; Definition 2, eq. 4).",
+      "sourceQuote": "Definition 2: The matrix form of the set {H1 · · · Hp } is",
+      "sourceLocator": "Definition 2, p. 315; eq. 4, p. 314; dimension of L 6 × p, p. 321",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The paper derives L^T analytically for points, lines, circles/ellipses and spheres (§II-B-3,4).",
+      "sourceQuote": "established for several simple scene primitives (point, line,",
+      "sourceLocator": "§V, p. 325; §II-B-4, pp. 317-319",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Point interaction matrix (eq. 22, 27): L_X = [ -1/z, 0, X/z, XY, -(1+X^2), Y ], L_Y = [ 0, -1/z, Y/z, 1+Y^2, -XY, -X ]; the 'optical flow' matrix.",
+      "sourceQuote": "Differentiating (6) leads to the well known optical flow",
+      "sourceLocator": "§II-B-3 eq. 22 (p. 316, PDF p. 5); §II-B-4-a eq. 27 (p. 317, PDF p. 6)",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Control is cast in the task-function framework (Samson et al., cited as [24]).",
+      "sourceQuote": "of Samson et al. [24]. The objective of the control is, in the",
+      "sourceLocator": "§I, p. 314; ref. [24], p. 326",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Combination matrix C (m x p, C L^T of rank m), main task e1 = C (s - s_d) (eq. 63) with Jacobian J1 = C L^T (eq. 64).",
+      "sourceQuote": "such that the matrix CLT is of full rank m along qr (t). The",
+      "sourceLocator": "§III-A-3-c, eq. 63-64, p. 321",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Secondary cost h_s minimised in the null space of J1 using a full-rank matrix W with R(W^T) = R(J1^T) (eq. 57).",
+      "sourceQuote": "words, it has to be found any m × n full rank matrix W such",
+      "sourceLocator": "§III-A-3-b, eq. 57, p. 320",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Hybrid task (eq. 65): e = W^+ C (s(r,t) - s_d(t)) + β (I_6 - W^+ W) (∂h_s/∂r)^T.",
+      "sourceQuote": "the task to be regulated is finally written",
+      "sourceLocator": "§III-A-3-c, eq. 65, p. 321 (PDF p. 10)",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Simplified motion-rate law ė = -λ e (eq. 67) and T_c = -λ e - β (I_6 - W^+ W) (∂/∂t)(∂h_s/∂r)^T (eq. 74), with ∂e/∂r modelled by the identity.",
+      "sourceQuote": "Consequently, the simple form of the set velocity screw (i.e.,",
+      "sourceLocator": "§IV-A, eq. 67, 74, p. 322 (PDF p. 11)",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Because L depends on unknown 3-D information, a model L-hat is chosen; the experiments use L-hat = L|_{s=s_d} and C = W L-hat^{T+}, so that ∂e/∂r is I_6 when m = 6.",
+      "sourceQuote": "law by choosing L̂ = L|s=sd and C = W L̂T .",
+      "sourceLocator": "§III-A-3-c (m = 6 → I6), §III-B, §IV-B-1 p. 323",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "C1: the first point 'will consist of proposing a general methodology for' the design of tasks using a visual sensor in the loop (§I).",
+      "sourceQuote": "will consist of proposing a general methodology for",
+      "sourceLocator": "§I, p. 314",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "C2: an analysis of the robustness properties of a control scheme (§I), through the positivity condition (56) and task-function stability results recalled from [24] (§III-A-2).",
+      "sourceQuote": "of control aspects, focusing on the robustness properties of a",
+      "sourceLocator": "§I, p. 314; §III-A-2, p. 320",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C4: the hybrid task (§III-A-3, eq. 58, 65), applied to visual sensors (§III-B) and demonstrated in simulation and on a six-joint robot (§IV).",
+      "sourceQuote": "The positioning task with respect to a square target was",
+      "sourceLocator": "Abstract; §III-A-3; §IV-B, §IV-C pp. 322-325",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Assumptions 1-3 (§II-B-2): no degenerate configurations (e.g. a line projecting to a point), scene/image feature sets are differentiable manifolds, σ is differentiable.",
+      "sourceQuote": "are differential manifolds",
+      "sourceLocator": "§II-B-2, pp. 315-316",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The robot is controlled by joint velocities with q̇_c ≃ q̇ (large-gain low-level loop or modest accelerations), so T_c is a pseudo-control (§IV-A, after eq. 69).",
+      "sourceQuote": "or when accelerations and disturbances are",
+      "sourceLocator": "§IV-A, p. 322",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The robot Jacobian ∂r/∂q is assumed known and non-singular (§III-A-2).",
+      "sourceQuote": "When it is known and nonsingular, as we shall assume",
+      "sourceLocator": "§III-A-2, p. 320",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "3-D information needed by L is a priori unknown; experiments make shape and geometrical assumptions on the targets, hence L-hat = L|_{s=s_d} (§IV opening).",
+      "sourceQuote": "been made. Therefore, L̂ = L|s=sd . Furthermore, we have",
+      "sourceLocator": "§III-B p. 321; §IV opening, p. 321",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Experiments regulate s around a constant s_d only, which permits constant W and C; ∂s/∂t is set to zero (§IV-A).",
+      "sourceQuote": "trajectory sd (t). This limitation allows us to choose constant",
+      "sourceLocator": "§IV opening (p. 322) and §IV-A after eq. 72",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Positivity condition (56) is sufficient, not necessary, for convergence, and with L-hat = L|_{s=s_d} it often holds only near the goal (§III-B).",
+      "sourceQuote": "These results emphasize the sufficiency of the",
+      "sourceLocator": "§III-B p. 321 (condition (66)); §IV-B-1 p. 323 (condition (56))",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "For ellipses/circles L^T is of rank 5, dropping to rank 3 when the projection is a centred circle (eq. 41, isolated singularity).",
+      "sourceQuote": "always of rank 5 except when the projection of a circle is a",
+      "sourceLocator": "§II-B-4-c, eq. 41-42, p. 318",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "For the sphere the rank is 3 for any configuration, and (A3, A4, A5) gives a full-rank matrix, unlike A1 or A2 (§II-B-4-d).",
+      "sourceQuote": "is always of rank 3 for any sphere configuration",
+      "sourceLocator": "§II-B-4-d, p. 319",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Crossing such a singularity reduces the dimension of e1 (§III-B).",
+      "sourceQuote": "of rank for LT and thus to a reduction of the dimension of e1 .",
+      "sourceLocator": "§III-B, p. 321",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "If the target moves and ∂s/∂t is set to zero, a tracking error appears whose size decreases with λ (§IV-A after eq. 72; §IV-C last paragraph).",
+      "sourceQuote": "choice leads to a tracking error, the size of which decreases",
+      "sourceLocator": "§IV-A p. 322; §IV-C p. 325",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Large gains are limited by sampling rates (§V).",
+      "sourceQuote": "Since the use of large gains is limited in practice",
+      "sourceLocator": "§V, p. 325",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "When no scene knowledge exists, ensuring the positivity condition is difficult, even at s = s_d, since L|_{s=s_d} remains unknown (§III-B).",
+      "sourceQuote": "difficult, even when",
+      "sourceLocator": "§III-B, p. 321",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Simulated cases plus one experimental positioning case only (§IV).",
+      "sourceQuote": "The positioning task with respect to a square target was",
+      "sourceLocator": "§IV-B, §IV-C, pp. 322-325",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Open point: choice among the 'infinite number of possibilities' of image features depends on extraction robustness and control requirements (sensitivity, decoupling); 'Much work remains to be done' (§V).",
+      "sourceQuote": "Much work remains to be done",
+      "sourceLocator": "§V, p. 325",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Pseudoinverses (W^+, L-hat^{T+}) cost computing time if recomputed at the control rate (§III-B); in the experiments W and C are constant.",
+      "sourceQuote": "because of the computing time required by the computation",
+      "sourceLocator": "§III-B, p. 321",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "(ρ, θ) line parametrisation ambiguity overcome by modulating θ - θ_d to 2π (§IV-B-2); (a, b) rejected because two non-compatible charts are needed (§II-B-4-b).",
+      "sourceQuote": "is overcome by modulating to 2",
+      "sourceLocator": "§IV-B-2, p. 324; §II-B-4-b, p. 317",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Stated relation: CMU work [26], [29], [30] - 'It appears that these referenced works do not, in general,' 'investigate in depth the choice of the visual features to be used' (§I); proposed type none.",
+      "sourceQuote": "It appears that these referenced works do not, in general,",
+      "sourceLocator": "§I, p. 314",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Stated relation: Feddema et al. [13] - 'Excepted for [13], the results concerned simplified cases: pure' (§I); prior results concerned pure translational camera motion; proposed type none.",
+      "sourceQuote": "Excepted for [13], the results concerned simplified cases: pure",
+      "sourceLocator": "§I, p. 314",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Stated relation: pose-estimation - none (Rule B; the paper never relates itself to pose recovery).",
+      "sourceQuote": "the first step consists in defining in the image a particular",
+      "sourceLocator": "§I, p. 313",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Prose-cited: Samson, Espiau, Le Borgne [24]; Weiss and Sanderson [30]; Feddema et al. [13].",
+      "sourceQuote": "Carnegie Mellon University",
+      "sourceLocator": "References [13], [24], [30], p. 326",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Eq. 75: L^T|_{s=s_d} for four points with a = l/2z_d; eq. 76: c1 = -1/4, c2 = (1+a^2)/4a^2, c3 = 1/8a, c4 = 1/4a^2; eq. 77 e = L^{T+}|_{s=s_d}(s - s_d) (§IV-B-1).",
+      "sourceQuote": "where c1 = −1/4, c2 = (1 + a2 )/4a2 , c3 = 1/8a and c4 = 1/4a2 .",
+      "sourceLocator": "§IV-B-1, eq. 75-77, pp. 322-323",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Simulation λ = 0.1 (p. 323).",
+      "sourceQuote": "example, the value of λ is set to 0.1.",
+      "sourceLocator": "§IV-B-1, p. 323",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Road lines θ_1d = arctan(-l/4y_d), θ_2d = arctan(l/4y_d), θ_3d = arctan(3l/4y_d) (eq. 78-80); W (eq. 82), h_s = ½(z(t) - z0 - Vt)^2 (eq. 84-85).",
+      "sourceQuote": "secondary cost to be minimized is hs = 21 (z(t) − z0 − V t)2",
+      "sourceLocator": "§IV-B-2, eq. 78-85, pp. 323-324",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Road-following parameters λ = 0.1, β = 1, V = 1.25 cm/s (p. 324).",
+      "sourceQuote": "0.1, β = 1 and V = 1.25 cm/s.",
+      "sourceLocator": "§IV-B-2, p. 324",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Experiment: CCD camera on six-jointed robot, 68020-based board, sampling rate 5 ms, four white disks, features in less than 20 ms, odd frames used, λ = 0.1 (§IV-C).",
+      "sourceQuote": "less than 20 ms, which ensures that the video rate is respected.",
+      "sourceLocator": "§IV-C, pp. 324-325",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Quote 'The objective of this paper was to show that technical' (§V, p. 325).",
+      "sourceQuote": "The objective of this paper was to show that technical",
+      "sourceLocator": "§V, p. 325",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Equation count: about 85 numbered equations (1-85).",
+      "sourceQuote": "Tc is obtained from (74), in which we now have",
+      "sourceLocator": "eq. 85, p. 324",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c034",
+      "claim": "Point interaction-matrix translational columns scale with 1/z, so depth error enters through L-hat; the paper fixes z = z_d from the goal configuration (eq. 75).",
+      "sourceQuote": "is sd = (−a, a, a, −a, a, a, −a, −a) where a = l/2zd , l being",
+      "sourceLocator": "eq. 22/27 p. 316-317; eq. 75 p. 322",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true,
+      "note": "Correct: columns 1-3 of eq. 27 are -1/z, 0, X/z and 0, -1/z, Y/z; eq. 75 evaluates them at z_d. The paper does not itself discuss depth error; 'handles this' is the note's reading."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c040",
+      "claim": "Enables: hutchinson1996-tutorial, chaumette1998-potential-problems, malis1999-2-5d-visual-servoing, flandin2000-eye-in-hand-eye-to-hand, corke2001-partitioned, chaumette2006-visual-servo-control-1, chaumette2007-visual-servo-control-2, collewet2011-photometric (note's inference).",
+      "location": "# Connections",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": null,
+      "note": "Correctly flagged by the note itself as its inference; all eight ids exist in docs/papers/index.yaml. A 1992 paper cannot state this.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Enables list is labelled in the note as the note's own inference; verifier: no fix needed",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "Property 1, Definitions 1-5, Assumptions 1-3: §II-A-2, §II-B-2 (pp. 314-315).",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "This allows us to define two local charts [27]:",
+      "sourceLocator": "Assumptions 2-3 on p. 316; Definition 3 in §II-A-3, p. 315",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true,
+      "note": "Assumptions 2 and 3 are on p. 316, and Definition 3 is in §II-A-3, not §II-A-2.",
+      "proposedFix": "'§II-A-2, §II-B-2 (pp. 314-315)' -> '§II-A-2,3, §II-B-2 (pp. 314-316)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/espiau1992-visual-servoing.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The simplification to T_c in eq. 74 (choosing the model of ∂e/∂r as I_6) rests on two stated assumptions: the chosen interaction model satisfies condition (59) around the goal, and β is small enough in the hybrid task. The note says only that ∂e/∂r is modelled by the identity.",
+      "location": "# Core idea, after the eq. 74 sentence (or # Assumptions)",
+      "sourceQuote": "allow to satisfy condition (59) around the goal configuration,",
+      "sourceLocator": "§IV-A, before eq. 74, p. 322",
+      "sourceId": "espiau1992-visual-servoing",
+      "proposedFix": "Add to # Assumptions: '8. The eq. 74 form assumes that the chosen interaction model satisfies condition (59) around the goal configuration and that β is small enough, so that the model of ∂e/∂r can be I_6 (§IV-A, before eq. 74; §III-A-3-b, eq. 60-62).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/espiau1992-visual-servoing.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The hybrid task requires e1 and the secondary goal to be compatible and independent: the secondary goal must be reachable using only the motions left free by the virtual linkage of the sensor task (admissibility, non-singular ∂e/∂q).",
+      "location": "# Assumptions",
+      "sourceQuote": "compatible and independent",
+      "sourceLocator": "§III-A-3-a, p. 320; §IV-B-2 after eq. 84, p. 324",
+      "sourceId": "espiau1992-visual-servoing",
+      "proposedFix": "Add to # Assumptions: '9. The hybrid task needs the sensor task e1 and the secondary goal to be compatible and independent: the secondary goal must be reachable using only the motions left free by the virtual linkage, so that ∂e/∂q stays non-singular along the ideal trajectory (§III-A-3-a).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/espiau1992-visual-servoing.md",
+        "date": "2026-12-12"
+      }
+    }
+  ]
+}

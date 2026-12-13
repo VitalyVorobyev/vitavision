@@ -2216,3 +2216,117 @@
   - ioffe2015-batchnorm
   - ronneberger2015-unet
   - long2015-fcn
+
+- id: espiau1992-visual-servoing
+  title: "A new approach to visual servoing in robotics"
+  authors: ["B. Espiau", "F. Chaumette", "P. Rives"]
+  authorIds: [A5001827841, A5037712031, A5010097635]
+  year: 1992
+  venue: IEEE Transactions on Robotics and Automation
+  url: https://inria.hal.science/hal-05850710v1/file/1992_itra_espiau.pdf
+  doi: "10.1109/70.143350"
+  pdf: espiau1992-visual-servoing.pdf
+
+- id: hutchinson1996-tutorial
+  title: "A tutorial on visual servo control"
+  authors: ["S. Hutchinson", "G. D. Hager", "P. Corke"]
+  authorIds: [A5071296935, A5041383246, A5080187476]
+  year: 1996
+  venue: IEEE Transactions on Robotics and Automation
+  url: https://faculty.cc.gatech.edu/~seth/ResPages/pdfs/HutHagCor96.pdf
+  doi: "10.1109/70.538972"
+  pdf: hutchinson1996-tutorial.pdf
+  cites:
+  - fischler1981-ransac
+  - lucas1981-lucas-kanade
+  - tsai1987-versatile
+  - shi-tomasi1994-features
+  - tsai1989-handeye
+
+- id: wilson1996-relative-control
+  title: "Relative end-effector control using Cartesian position based visual servoing"
+  authors: ["W. Wilson", "C. C. W. Hulls", "G. Bell"]
+  authorIds: [A5009249608, A5002042537, A5111466897]
+  year: 1996
+  venue: IEEE Transactions on Robotics and Automation
+  url: https://doi.org/10.1109/70.538974
+  doi: "10.1109/70.538974"
+  pdf: wilson1996-relative-control.pdf
+
+- id: chaumette1998-potential-problems
+  title: "Potential problems of stability and convergence in image-based and position-based visual servoing"
+  authors: ["F. Chaumette"]
+  authorIds: [A5037712031]
+  year: 1998
+  venue: Lecture notes in control and information sciences
+  url: https://inria.hal.science/inria-00352553/document
+  doi: "10.1007/bfb0109663"
+  pdf: chaumette1998-potential-problems.pdf
+
+- id: malis1999-2-5d-visual-servoing
+  title: "2 1/2 D visual servoing"
+  authors: ["E. Malis", "F. Chaumette", "S. Boudet"]
+  authorIds: [A5045362195, A5037712031, A5089409904]
+  year: 1999
+  venue: IEEE Transactions on Robotics and Automation
+  url: https://inria.hal.science/inria-00352542/document
+  doi: "10.1109/70.760345"
+  pdf: malis1999-2-5d-visual-servoing.pdf
+  cites:
+  - hartley1997-eight-point
+
+- id: flandin2000-eye-in-hand-eye-to-hand
+  title: "Eye-in-hand/eye-to-hand cooperation for visual servoing"
+  authors: ["G. Flandin", "F. Chaumette", "É. Marchand"]
+  authorIds: [A5032519298, A5037712031, A5004362037]
+  year: 2000
+  venue: ICRA 2000
+  url: https://hal.inria.fr/inria-00352159/document
+  doi: "10.1109/robot.2000.846442"
+  pdf: flandin2000-eye-in-hand-eye-to-hand.pdf
+
+- id: corke2001-partitioned
+  title: "A new partitioned approach to image-based visual servo control"
+  authors: ["P. Corke", "S. Hutchinson"]
+  authorIds: [A5080187476, A5071296935]
+  year: 2001
+  venue: IEEE Transactions on Robotics and Automation
+  url: https://faculty.cc.gatech.edu/~seth/ResPages/pdfs/CorHut01.pdf
+  doi: "10.1109/70.954764"
+  pdf: corke2001-partitioned.pdf
+
+- id: chaumette2006-visual-servo-control-1
+  title: "Visual servo control. I. Basic approaches"
+  authors: ["F. Chaumette", "S. Hutchinson"]
+  authorIds: [A5037712031, A5071296935]
+  year: 2006
+  venue: IEEE Robotics & Automation Magazine
+  url: https://hal.inria.fr/inria-00350283/file/2006_ieee_ram_chaumette.pdf
+  doi: "10.1109/mra.2006.250573"
+  pdf: chaumette2006-visual-servo-control-1.pdf
+  cites:
+  - fischler1981-ransac
+
+- id: chaumette2007-visual-servo-control-2
+  title: "Visual servo control. II. Advanced approaches [Tutorial]"
+  authors: ["F. Chaumette", "S. Hutchinson"]
+  authorIds: [A5037712031, A5071296935]
+  year: 2007
+  venue: IEEE Robotics & Automation Magazine
+  url: https://hal.inria.fr/inria-00350638/document
+  doi: "10.1109/mra.2007.339609"
+  pdf: chaumette2007-visual-servo-control-2.pdf
+  cites:
+  - tsai1989-handeye
+
+- id: collewet2011-photometric
+  title: "Photometric Visual Servoing"
+  authors: ["C. Collewet", "É. Marchand"]
+  authorIds: [A5091068796, A5004362037]
+  year: 2011
+  venue: IEEE Transactions on Robotics
+  url: https://inria.hal.science/inria-00629834/document
+  doi: "10.1109/tro.2011.2112593"
+  pdf: collewet2011-photometric.pdf
+  cites:
+  - horn1981-horn-schunck

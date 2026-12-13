@@ -37,4 +37,5 @@ export const conceptHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModul
   "topological-grid-recovery": () => import("./content/concepts/topological-grid-recovery.ts"),
   "transformer": () => import("./content/concepts/transformer.ts"),
   "visual-anomaly-detection": () => import("./content/concepts/visual-anomaly-detection.ts"),
+  "visual-servoing": () => import("./content/concepts/visual-servoing.ts"),
 };

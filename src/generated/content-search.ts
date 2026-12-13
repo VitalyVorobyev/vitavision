@@ -15,6 +15,25 @@ export interface SearchRecord {
 
 export const searchRecords: SearchRecord[] = [
   {
+    "slug": "hybrid-2-5d-visual-servoing",
+    "path": "/atlas/hybrid-2-5d-visual-servoing",
+    "type": "algorithm",
+    "title": "2 1/2 D Visual Servoing",
+    "summary": "Hybrid visual servoing that recovers the rotation between the current and desired views from a plane homography and regulates it together with the extended image coordinates of one reference point, giving a block-triangular interaction matrix and a decoupled control law without a 3-D model.",
+    "tags": [
+      "classical",
+      "linear-algebra"
+    ],
+    "domain": "geometry",
+    "headings": [],
+    "authors": [
+      "E. Malis",
+      "F. Chaumette",
+      "S. Boudet"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
     "slug": "apap-image-stitching",
     "path": "/atlas/apap-image-stitching",
     "type": "algorithm",
@@ -567,6 +586,27 @@ export const searchRecords: SearchRecord[] = [
     "venue": "Artificial Intelligence"
   },
   {
+    "slug": "image-based-visual-servoing",
+    "path": "/atlas/image-based-visual-servoing",
+    "type": "algorithm",
+    "title": "Image-Based Visual Servoing",
+    "summary": "Closed-loop camera control that regulates the error between current and desired image features to zero, using the pseudoinverse of the interaction matrix (which maps the 6-DOF camera velocity screw to feature velocities) to compute the camera velocity.",
+    "tags": [
+      "classical",
+      "optimization"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "When to choose image-based over 2 1/2 D servoing"
+    ],
+    "authors": [
+      "B. Espiau",
+      "F. Chaumette",
+      "P. Rives"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
     "slug": "klt-tracker",
     "path": "/atlas/klt-tracker",
     "type": "algorithm",
@@ -823,6 +863,27 @@ export const searchRecords: SearchRecord[] = [
       "G. Bradski"
     ],
     "venue": "ICCV"
+  },
+  {
+    "slug": "photometric-visual-servoing",
+    "path": "/atlas/photometric-visual-servoing",
+    "type": "algorithm",
+    "title": "Photometric Visual Servoing",
+    "summary": "Drives a 6-DOF camera to a stored desired image by using the luminance of every pixel as the visual feature vector, with an analytic image interaction matrix and a modified Levenberg-Marquardt control law.",
+    "tags": [
+      "optimization",
+      "classical"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "Shape of the cost near the optimum",
+      "Modified Levenberg-Marquardt control"
+    ],
+    "authors": [
+      "C. Collewet",
+      "É. Marchand"
+    ],
+    "venue": "IEEE Transactions on Robotics"
   },
   {
     "slug": "pollefeys-polar-rectification",
@@ -3248,6 +3309,33 @@ export const searchRecords: SearchRecord[] = [
       "Autoencoder reconstruction in feature space",
       "Evaluation metrics"
     ]
+  },
+  {
+    "slug": "visual-servoing",
+    "path": "/atlas/visual-servoing",
+    "type": "concept",
+    "title": "Visual Servoing",
+    "summary": "Closed-loop control of a camera or robot motion by regulating an error between current and desired visual features, built on the interaction matrix that maps camera velocity to feature velocity.",
+    "tags": [
+      "classical",
+      "optimization"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "Choosing a scheme",
+      "Interaction matrix and control law",
+      "Point features",
+      "Position-based features",
+      "Hybrid, partitioned and direct schemes",
+      "Eye-to-hand and joint-space control",
+      "Stability",
+      "Redundancy and moving targets"
+    ],
+    "authors": [
+      "F. Chaumette",
+      "S. Hutchinson"
+    ],
+    "venue": "IEEE Robotics & Automation Magazine"
   },
   {
     "slug": "calibration-changed-the-target",
@@ -8505,6 +8593,132 @@ export const searchRecords: SearchRecord[] = [
     "headings": []
   },
   {
+    "slug": "A5001827841",
+    "path": "/authors/A5001827841",
+    "type": "author",
+    "title": "Bernard Espiau",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5037712031",
+    "path": "/authors/A5037712031",
+    "type": "author",
+    "title": "François Chaumette",
+    "summary": "6 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5010097635",
+    "path": "/authors/A5010097635",
+    "type": "author",
+    "title": "Patrick Rives",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5071296935",
+    "path": "/authors/A5071296935",
+    "type": "author",
+    "title": "Seth Hutchinson",
+    "summary": "4 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5041383246",
+    "path": "/authors/A5041383246",
+    "type": "author",
+    "title": "Gregory D. Hager",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5080187476",
+    "path": "/authors/A5080187476",
+    "type": "author",
+    "title": "Peter Corke",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5009249608",
+    "path": "/authors/A5009249608",
+    "type": "author",
+    "title": "W.J. Wilson",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5002042537",
+    "path": "/authors/A5002042537",
+    "type": "author",
+    "title": "Carol C. W. Hulls",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5111466897",
+    "path": "/authors/A5111466897",
+    "type": "author",
+    "title": "Gregory Bell",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5045362195",
+    "path": "/authors/A5045362195",
+    "type": "author",
+    "title": "Ezio Malis",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5089409904",
+    "path": "/authors/A5089409904",
+    "type": "author",
+    "title": "S. Boudet",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5032519298",
+    "path": "/authors/A5032519298",
+    "type": "author",
+    "title": "Grégory Flandin",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5004362037",
+    "path": "/authors/A5004362037",
+    "type": "author",
+    "title": "Éric Marchand",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5091068796",
+    "path": "/authors/A5091068796",
+    "type": "author",
+    "title": "Christophe Collewet",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
     "slug": "paper:bennett2013-chess",
     "path": "/papers/bennett2013-chess",
     "type": "paper",
@@ -11677,5 +11891,186 @@ export const searchRecords: SearchRecord[] = [
       "O. Ronneberger"
     ],
     "venue": "MICCAI 2016"
+  },
+  {
+    "slug": "paper:espiau1992-visual-servoing",
+    "path": "/papers/espiau1992-visual-servoing",
+    "type": "paper",
+    "title": "A new approach to visual servoing in robotics",
+    "summary": "IEEE Transactions on Robotics and Automation 1992",
+    "tags": [
+      "visual",
+      "servoing"
+    ],
+    "headings": [],
+    "authors": [
+      "B. Espiau",
+      "F. Chaumette",
+      "P. Rives"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
+    "slug": "paper:hutchinson1996-tutorial",
+    "path": "/papers/hutchinson1996-tutorial",
+    "type": "paper",
+    "title": "A tutorial on visual servo control",
+    "summary": "IEEE Transactions on Robotics and Automation 1996",
+    "tags": [
+      "tutorial"
+    ],
+    "headings": [],
+    "authors": [
+      "S. Hutchinson",
+      "G. D. Hager",
+      "P. Corke"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
+    "slug": "paper:wilson1996-relative-control",
+    "path": "/papers/wilson1996-relative-control",
+    "type": "paper",
+    "title": "Relative end-effector control using Cartesian position based visual servoing",
+    "summary": "IEEE Transactions on Robotics and Automation 1996",
+    "tags": [
+      "relative",
+      "control"
+    ],
+    "headings": [],
+    "authors": [
+      "W. Wilson",
+      "C. C. W. Hulls",
+      "G. Bell"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
+    "slug": "paper:chaumette1998-potential-problems",
+    "path": "/papers/chaumette1998-potential-problems",
+    "type": "paper",
+    "title": "Potential problems of stability and convergence in image-based and position-based visual servoing",
+    "summary": "Lecture notes in control and information sciences 1998",
+    "tags": [
+      "potential",
+      "problems"
+    ],
+    "headings": [],
+    "authors": [
+      "F. Chaumette"
+    ],
+    "venue": "Lecture notes in control and information sciences"
+  },
+  {
+    "slug": "paper:malis1999-2-5d-visual-servoing",
+    "path": "/papers/malis1999-2-5d-visual-servoing",
+    "type": "paper",
+    "title": "2 1/2 D visual servoing",
+    "summary": "IEEE Transactions on Robotics and Automation 1999",
+    "tags": [
+      "2",
+      "5d",
+      "visual",
+      "servoing"
+    ],
+    "headings": [],
+    "authors": [
+      "E. Malis",
+      "F. Chaumette",
+      "S. Boudet"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
+    "slug": "paper:flandin2000-eye-in-hand-eye-to-hand",
+    "path": "/papers/flandin2000-eye-in-hand-eye-to-hand",
+    "type": "paper",
+    "title": "Eye-in-hand/eye-to-hand cooperation for visual servoing",
+    "summary": "ICRA 2000",
+    "tags": [
+      "eye",
+      "in",
+      "hand",
+      "eye",
+      "to",
+      "hand"
+    ],
+    "headings": [],
+    "authors": [
+      "G. Flandin",
+      "F. Chaumette",
+      "É. Marchand"
+    ],
+    "venue": "ICRA 2000"
+  },
+  {
+    "slug": "paper:corke2001-partitioned",
+    "path": "/papers/corke2001-partitioned",
+    "type": "paper",
+    "title": "A new partitioned approach to image-based visual servo control",
+    "summary": "IEEE Transactions on Robotics and Automation 2001",
+    "tags": [
+      "partitioned"
+    ],
+    "headings": [],
+    "authors": [
+      "P. Corke",
+      "S. Hutchinson"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
+    "slug": "paper:chaumette2006-visual-servo-control-1",
+    "path": "/papers/chaumette2006-visual-servo-control-1",
+    "type": "paper",
+    "title": "Visual servo control. I. Basic approaches",
+    "summary": "IEEE Robotics & Automation Magazine 2006",
+    "tags": [
+      "visual",
+      "servo",
+      "control",
+      "1"
+    ],
+    "headings": [],
+    "authors": [
+      "F. Chaumette",
+      "S. Hutchinson"
+    ],
+    "venue": "IEEE Robotics & Automation Magazine"
+  },
+  {
+    "slug": "paper:chaumette2007-visual-servo-control-2",
+    "path": "/papers/chaumette2007-visual-servo-control-2",
+    "type": "paper",
+    "title": "Visual servo control. II. Advanced approaches [Tutorial]",
+    "summary": "IEEE Robotics & Automation Magazine 2007",
+    "tags": [
+      "visual",
+      "servo",
+      "control",
+      "2"
+    ],
+    "headings": [],
+    "authors": [
+      "F. Chaumette",
+      "S. Hutchinson"
+    ],
+    "venue": "IEEE Robotics & Automation Magazine"
+  },
+  {
+    "slug": "paper:collewet2011-photometric",
+    "path": "/papers/collewet2011-photometric",
+    "type": "paper",
+    "title": "Photometric Visual Servoing",
+    "summary": "IEEE Transactions on Robotics 2011",
+    "tags": [
+      "photometric"
+    ],
+    "headings": [],
+    "authors": [
+      "C. Collewet",
+      "É. Marchand"
+    ],
+    "venue": "IEEE Transactions on Robotics"
   }
 ];

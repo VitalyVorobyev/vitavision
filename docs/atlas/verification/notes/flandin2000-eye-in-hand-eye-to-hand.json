@@ -1,0 +1,552 @@
+{
+  "slug": "flandin2000-eye-in-hand-eye-to-hand",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "eb8d7399467c5a33857dc4ff316c503862f0d94f9be0661f638ffdf4ee1a064b",
+  "sources": [
+    {
+      "id": "flandin2000-eye-in-hand-eye-to-hand",
+      "cacheFile": "docs/papers/.cache/flandin2000-eye-in-hand-eye-to-hand.txt",
+      "cacheHash": "f1edc6893f321201c48a88b2b47e87260c786403d292ea183033ef054aa1bd86"
+    },
+    {
+      "id": "flandin2000-eye-in-hand-eye-to-hand",
+      "cacheFile": "docs/papers/.cache/flandin2000-eye-in-hand-eye-to-hand.pdf",
+      "cacheHash": "6c6af2c4d321bc65996a246b3b5ef0ce11969de63b733fd444979ba8115a77e4"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 65,
+    "derived": 0,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The global (eye-to-hand) camera is static and observes a mobile landmark mounted at the end of the translating joints of the robot arm; the local camera is on the end effector",
+      "sourceQuote": "mounted at the end of the translating joints",
+      "sourceLocator": "§2, PDF p.2-3, Fig. 1",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The eye-to-hand camera controls the three translational DOF; the eye-in-hand camera controls orientation so a static target is centred in its image",
+      "sourceQuote": "orientation to center a static target in its image",
+      "sourceLocator": "§2 first paragraph, PDF p.2",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Global-image features: centre of gravity (X_G, Y_G) and projected area S of the landmark (three features)",
+      "sourceQuote": "coordinates of the center of gravity (c.o.g.) of the observed target",
+      "sourceLocator": "§2.1, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Translation velocity V expressed in the static robot control frame, so [R,t] is constant",
+      "sourceQuote": "We chose to express the translation control",
+      "sourceLocator": "§2.1, PDF p.3 right column",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The observed global-image target is assumed planar and parallel to the image plane",
+      "sourceQuote": "the observed target is planar and parallel to the image plane",
+      "sourceLocator": "§2.1, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "No radial distortion and perfectly orthogonal image axes assumed for the stability analysis (before Eq. 6)",
+      "sourceQuote": "that image axes are perfectly orthogonal",
+      "sourceLocator": "§2.1 Stability proof, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Six-DOF Cartesian robot; experimental result (C4)",
+      "sourceQuote": "six degrees of freedom cartesian",
+      "sourceLocator": "§1 last paragraph, PDF p.2",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Eq. 1: T = -lambda * Lhat^+ (s - s*)",
+      "sourceQuote": "pseudo-inverse of the estimated jacobian",
+      "sourceLocator": "Eq. 1, §1, PDF p.2",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 2: L_g = -L [[R, -R S(-R^T t)], [0, R]], S(a) the skew-symmetric matrix of a",
+      "sourceQuote": "is the skew symmetric matrix associated with vector",
+      "sourceLocator": "Eq. 2, §1, PDF p.2",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "[R,t] is the camera-to-robot-control-frame mapping",
+      "sourceQuote": "has to take into account the mapping from the camera frame onto",
+      "sourceLocator": "§1, PDF p.2 right column",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 3: L_0 = [[1/z_G, 0, -X_G/z_G], [0, 1/z_G, -Y_G/z_G], [0, 0, -2S/z_G]]",
+      "sourceQuote": "are the coordinates of the c.o.g of the target expressed in the cam",
+      "sourceLocator": "Eq. 3, §2.1, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 4-5: s_T' = L_T V = L_0 R V; V = -lambda_T Lhat_T^+ (s_T - s_T*)",
+      "sourceQuote": "is called the translational jacobian. The associated control law",
+      "sourceLocator": "Eqs. 4-5, §2.1, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 6: A = diag(f/l_x, f/l_x, f^2/(l_x l_y)) as typeset (second entry evidently a typo for f/l_y)",
+      "sourceQuote": "are respectively the focal length, the width",
+      "sourceLocator": "Eq. 6, §2.1, PDF p.3 (read at 600 dpi)",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "L_T = A L_0 R",
+      "sourceQuote": "the global translational jacobian matrix is",
+      "sourceLocator": "§2.1, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Case 1 eigenvalues: f ẑ_G l̂_x/(l_x z_G f̂), f ẑ_G l̂_y/(l_y z_G f̂), f^2 l̂_y S ẑ_G l̂_x/(l_x z_G Ŝ f̂^2 l_y)",
+      "sourceQuote": "In that case, the eigenvalues of",
+      "sourceLocator": "§2.1 Stability proof case 1, PDF p.3 (read at 600 dpi)",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Case 1: positive for positive f, l, z, S and estimates, so local asymptotic stability holds regardless of estimates of X_G, Y_G",
+      "sourceQuote": "whatever the estimations",
+      "sourceLocator": "§2.1 case 1, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Case 2 (A = Ahat, L_0 = Lhat_0): L Lhat^-1 similar to dR, eigenvalues (1, e^{i theta}, e^{-i theta})",
+      "sourceQuote": "are similar and have the same eigenvalues",
+      "sourceLocator": "§2.1 case 2, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Case 2 stability requires -pi/2 < theta < pi/2",
+      "sourceQuote": "This means that, for any rotation axis, the system is locally",
+      "sourceLocator": "§2.1 case 2, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Lhat_0 fixed with X̂_G, Ŷ_G, ẑ_G at desired values, ẑ_G coarsely approximated by hand, R estimated by hand",
+      "sourceQuote": "coarsely approximated by hand",
+      "sourceLocator": "§2.1 end, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 7: Omega = -lambda_R Lhat_R^+ (s_R - s_R*), L_R = [[XY, -(1+X^2), Y], [1+Y^2, -XY, -X]]",
+      "sourceQuote": "is the rotational jacobian",
+      "sourceLocator": "Eq. 7, §2.2, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Rotation-law sufficient condition f, fhat, l_x, lhat_x, l_y, ŷ > 0; the PDF prints ŷ, presumably a typo for l̂_y (note's inference)",
+      "sourceQuote": "sufficient condition",
+      "sourceLocator": "§2.2, PDF p.4 (read at 600 dpi)",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "L_R estimate computed once with X = 0, Y = 0",
+      "sourceQuote": "For future experiments",
+      "sourceLocator": "§2.2, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Interaction: s_R' = L_RT R' V with L_RT = [[-1/z, 0, X/z], [0, -1/z, Y/z]]; translation moves the point in the eye-in-hand image",
+      "sourceQuote": "is the depth of the static target from the local camera",
+      "sourceLocator": "§2.3, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "In L_RT estimation, X and Y fixed to desired values (0), z to constant z*, R' from odometry",
+      "sourceQuote": "computed thanks to odometry",
+      "sourceLocator": "§2.3, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "End-effector rotations do not influence the global image (landmark at end of translating joints)",
+      "sourceQuote": "rotational motions do not",
+      "sourceLocator": "§2 after Fig. 1, PDF p.3",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Global estimated Jacobian [[Lhat_T, 0], [Lhat_RT, Lhat_R]]",
+      "sourceQuote": "global task jacobian is",
+      "sourceLocator": "§3, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Classical law with coupled Jacobian leads to sweeping movements and loss of feature if not perfectly estimated; observed in experiments",
+      "sourceQuote": "as sweeping movements in the images and loss of feature if",
+      "sourceLocator": "§3, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Fixing Lhat_RT = 0 'leads to tracking error' and 'about to vanish from the image' (§3, PDF p.4)",
+      "sourceQuote": "leads to tracking error",
+      "sourceLocator": "§3, PDF p.4 right column top",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C2: independence permits a stability proof: 'be ensured as long as each task is stable.'; Conclusion 'Keeping indepen-' ... 'allowed us to prove stability of the control law'",
+      "sourceQuote": "be ensured as long as each task is stable",
+      "sourceLocator": "§3 and §5, PDF p.4, p.7",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Perturbation term written ∂s_R/∂t (Core idea and Eqs. 8-11)",
+      "sourceQuote": "The translation of the effector can be seen as an unknown per",
+      "sourceLocator": "§3.1, Eqs. 8-11, PDF p.4-5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 8: Omega = -lambda_R Lhat_R^+ (s_R - s_R*) - Lhat_R^+ (∂s_R/∂t)hat; law taken from [2] (Chaumette and Santos 1993), as is the Kalman-filter option",
+      "sourceQuote": "the corresponding control law is given by [2]",
+      "sourceLocator": "Eq. 8, §3.1, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 9 integrator: hat_{k+1} = hat_k + mu (s_Rk - s_R*)",
+      "sourceQuote": "is a compensation gain",
+      "sourceLocator": "Eq. 9, §3.1, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 10: hat_k = (s_Rk - s_R{k-1})/Dt - L_R Omega_{k-1}",
+      "sourceQuote": "Observation / Prediction: An other method consists in",
+      "sourceLocator": "Eq. 10, §3.1, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Eq. 11 simple filter: hat_k = alpha(...) + (1-alpha) hat_{k-1}",
+      "sourceQuote": "is a forgetting factor, or a Kalman filter as the one",
+      "sourceLocator": "Eq. 11, §3.1, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Compensation methods: odometry, integrator, observation/prediction with simple or Kalman filtering (C3)",
+      "sourceQuote": "Odometry: If we have access to the robot odometry",
+      "sourceLocator": "§3.1, PDF p.4-5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Omega_{k-1} is the last computed command or measured; measurement is implemented",
+      "sourceQuote": "we implemented since the first one assumes an ideal time",
+      "sourceLocator": "§3.1 after Eq. 10, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Kalman filter with constant-velocity state and constant correlation model",
+      "sourceQuote": "constant correlation",
+      "sourceLocator": "§3.1, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Task redundancy: e = W^+ (s_R - s_R*) + (I - W^+ W) alpha_2 g_s^T",
+      "sourceQuote": "use the task redundancy approach [10, 3]",
+      "sourceLocator": "§3.2, PDF p.5 (read at 600 dpi)",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "W = Lhat_e = [Lhat_RT, Lhat_R]",
+      "sourceQuote": "is full rank so we can set",
+      "sourceLocator": "§3.2, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Secondary task g_s = C (s_T - s_T*)",
+      "sourceQuote": "where Ö is a combination matrix",
+      "sourceLocator": "§3.2, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Final task function with (Lhat_d (I - Lhat_e^+ Lhat_e))^+ alpha_2 (s_T - s_T*)",
+      "sourceQuote": "A necessary condition",
+      "sourceLocator": "end of §3.2, PDF p.5 (read at 600 dpi)",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "C1: 'The work that we describe in this paper is a first step towards such' a cooperation",
+      "sourceQuote": "is a first step towards such",
+      "sourceLocator": "§1, PDF p.2 right column",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "C3 Conclusion: 'Most of the available techniques for visual servoing were adapted'",
+      "sourceQuote": "Most of the available techniques for visual servoing were",
+      "sourceLocator": "§5, PDF p.7",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "With no compensation 'the centering one can not be achieved until the translation one has converged' (Fig. 3)",
+      "sourceQuote": "the centering one can not be achieved until the translation one has",
+      "sourceLocator": "§4, Fig. 3, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Odometry compensation: 'only few robots' afford accurate translational measures; mobile robots rarely do",
+      "sourceQuote": "only few robots",
+      "sourceLocator": "§3.1, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Odometry performance 'mainly depend on the robot internal sensors accuracy'",
+      "sourceQuote": "robot internal sensors accuracy",
+      "sourceLocator": "§4, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Eq. 10 does not filter noise; with simple filtering alpha = 0.7 'the noise on the control is significant'",
+      "sourceQuote": "the noise on the control is significant",
+      "sourceLocator": "§3.1 and §4, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Integrator: mu 'is quite difficult to adjust'; not optimal due to non-constant velocity; mu = 0.01",
+      "sourceQuote": "The gain was fixed to",
+      "sourceLocator": "§4, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Redundancy: primary task disturbed only during the first iterations 'due to the inexact estimation of the kernel'",
+      "sourceQuote": "due to the inexact estimation of the kernel",
+      "sourceLocator": "§4 Redundancy approach, PDF p.7",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Gains lambda_T = lambda_R = 0.1",
+      "sourceQuote": "chosen as follows",
+      "sourceLocator": "§4, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "'This system is able to ensure positioning while keeping visibility of a target.' (§1)",
+      "sourceQuote": "ensure positioning while keeping visibility of a target",
+      "sourceLocator": "§1, PDF p.2",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Compared within the paper only (integrator, simple filtering, Kalman, odometry, redundancy; Figs. 4-5); no comparison against other published multi-camera schemes",
+      "sourceQuote": "Kalman filter shows really good performances",
+      "sourceLocator": "§4, Figs. 3-5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation none espiau1992-visual-servoing (confidence low): [3] = Espiau, Chaumette, Rives 1992; paper uses its framework",
+      "sourceQuote": "extensively studied [11, 3, 5, 7]",
+      "sourceLocator": "§1 and reference [3], PDF p.2, p.7",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "relation none hutchinson1996-tutorial (confidence high): [7] background citation",
+      "sourceQuote": "A tutorial on visual servo control",
+      "sourceLocator": "§1, reference [7]",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation none chaumette1998-potential-problems (confidence medium): [1] supports fixing Lhat to a constant",
+      "sourceQuote": "for several reasons [1]",
+      "sourceLocator": "§1, PDF p.2",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation none Horaud, Dornaika, Espiau 1998 [6] (unregistered): prior eye-to-hand work, control law identical to (1)",
+      "sourceQuote": "In [6] the control law is identical to (1)",
+      "sourceLocator": "§1, PDF p.2; ref. [6]",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation none Hager 1997 [4], Marchand and Hager 1998 [8] (unregistered)",
+      "sourceQuote": "but rarely making global and local images cooperate",
+      "sourceLocator": "§1, PDF p.2; refs. [4], [8]",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Paper ids espiau1992-visual-servoing, hutchinson1996-tutorial, chaumette1998-potential-problems, chaumette2006-visual-servo-control-1, chaumette2007-visual-servo-control-2 and slugs camera-distortion-models, pose-estimation",
+      "sourceQuote": "eye-in-hand 2D visual servoing has been",
+      "sourceLocator": "docs/papers/index.yaml; content/concepts",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Future work: 'exploration strategies with both global and local cameras' (§5)",
+      "sourceQuote": "exploration strategies with both global and local",
+      "sourceLocator": "§5, PDF p.7",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "ICRA 2000, pp. 2741-2746; section structure; 11 numbered equations; equation page locations",
+      "sourceQuote": "Estimating the perturbation",
+      "sourceLocator": "HAL cover PDF p.1; PDF pp.2-7",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Provenance: quotes grepped on one .txt line, with four listed exceptions verbatim on the PDF but crossing a .txt line break",
+      "sourceQuote": "These fears were observed during",
+      "sourceLocator": "PDF p.4; .txt line 294",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Perturbation model: s_R dot = (∂s_R/∂r)(dr/dt) + ∂s_R/∂t = L_R Omega + ∂s_R/∂t, r the effector position; odometry estimate (∂s_R/∂t)hat = L_RT V",
+      "sourceQuote": "Because of this unknown perturbation, we must write",
+      "sourceLocator": "§3.1, PDF p.4",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "The observation/prediction estimators also handle a mobile target",
+      "sourceQuote": "deal with a mobile target",
+      "sourceLocator": "§3.1 end, PDF p.5",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Redundancy decoupling holds only as long as Lhat_e approximates L_e; C = (Lhat_d (I - Lhat_e^+ Lhat_e))^+ is a necessary condition for exponential decrease of s_T; main-task priority delays convergence of the positioning task",
+      "sourceQuote": "realization will have no effect on the main one as long as",
+      "sourceLocator": "§3.2 and §4, PDF p.5, p.7",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Paper's verdict: the estimator beats the integrator; Kalman filtering and odometry proved the most robust",
+      "sourceQuote": "methods like Kalman filtering or odometry proved to be very",
+      "sourceLocator": "§4 and §5, PDF p.5, p.7",
+      "sourceId": "flandin2000-eye-in-hand-eye-to-hand",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [],
+  "omissions": []
+}

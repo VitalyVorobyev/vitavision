@@ -146,7 +146,7 @@ export function sameAuthorsPapers(
  * (no year token found).
  *
  * Shared by the MiniSearch paper record builder (`scripts/content-search.ts`)
- * and the Papers view's own local search (`matchesPaperSearch` in
+ * and the Papers view's own local search (`buildPaperRows` in
  * `papersDirectory.ts`), so a "resnet" query behaves the same whether it
  * lands via the Atlas catalog's People & Papers matches or is typed directly
  * into the Papers view.

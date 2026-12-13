@@ -65,7 +65,7 @@ function renderNetwork(focusId: string | undefined, onFocusChange = vi.fn()) {
         <AuthorsProvider initial={authorsIndex}>
             <ScholarlyProvider initial={scholarly}>
                 <MemoryRouter>
-                    <PeopleNetwork focusId={focusId} onFocusChange={onFocusChange} />
+                    <PeopleNetwork focusId={focusId} onFocusChange={onFocusChange} era="all" domain="" />
                 </MemoryRouter>
             </ScholarlyProvider>
         </AuthorsProvider>,

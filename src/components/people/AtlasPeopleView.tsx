@@ -1,14 +1,24 @@
-import { lazy, Suspense, use, useMemo, useState } from "react";
-import { Search } from "lucide-react";
-import { Input, SegmentedControl, Select } from "@vitavision/ui";
+import { lazy, Suspense, use, useMemo } from "react";
+import { Button, Empty, SegmentedControl, Select, Skeleton, SkeletonRows } from "@vitavision/ui";
 import SeoHead from "../seo/SeoHead.tsx";
 import AtlasViewTabs from "../algorithms/AtlasViewTabs.tsx";
-import PeopleDirectory from "./directory/PeopleDirectory.tsx";
+import { AtlasSearch, DomainSelect } from "../algorithms/AtlasTable.tsx";
+import PeopleTable from "./directory/PeopleTable.tsx";
 import { useScholarlyIndex } from "../../lib/atlas/useScholarlyIndex.ts";
 import { useAuthorsIndex } from "../../lib/atlas/useAuthorsIndex.ts";
 import { PapersContext } from "../../lib/atlas/papersContext.ts";
-import { buildPeopleRows, type PeopleSort } from "../../lib/atlas/peopleDirectory.ts";
-import type { AlgorithmsView, PeopleMode } from "../../hooks/useAlgorithmsFilters.ts";
+import {
+    PEOPLE_DEFAULT_ORDER,
+    PEOPLE_SORT_KEYS,
+    buildPeopleRows,
+    filterPeopleRows,
+    peopleDomainOptions,
+    sortPeopleRows,
+} from "../../lib/atlas/peopleDirectory.ts";
+import { ERA_OPTIONS, type Era } from "../../lib/atlas/peopleNetwork.ts";
+import { formatOrder, parseOrder } from "../../lib/atlas/tableOrder.ts";
+import useMediaQuery from "../../hooks/useMediaQuery.ts";
+import type { AlgorithmsFilters, AlgorithmsView, PeopleMode } from "../../hooks/useAlgorithmsFilters.ts";
 
 // Code-split: the co-author network (force layout + canvas/SVG rendering) is
 // only needed when the reader picks Network mode.
@@ -19,67 +29,37 @@ const MODE_OPTIONS: { value: PeopleMode; label: string }[] = [
     { value: "network", label: "Network" },
 ];
 
-const SORT_OPTIONS: { key: PeopleSort; label: string }[] = [
-    { key: "reach", label: "Atlas reach" },
-    { key: "name", label: "Name" },
-    { key: "earliest", label: "Earliest paper" },
-];
-
 interface AtlasPeopleViewProps {
     isDesktop: boolean;
-    view: AlgorithmsView;
+    filters: AlgorithmsFilters;
     setView: (view: AlgorithmsView) => void;
-    mode: PeopleMode;
-    setMode: (mode: PeopleMode) => void;
-    personId: string | undefined;
-    setPersonFocus: (id: string | undefined) => void;
-    /** URL-backed (`?q=`) search query — shared with the Catalog and Papers
-     *  views so a "All matching people →" link from a catalog search lands
-     *  here pre-filtered, and typing here updates the same `q` param. */
-    query: string;
-    setQuery: (q: string) => void;
+    /** Writes filter changes to the URL (`?q=`, `?domain=`, `?era=`, `?order=`, `?mode=`, `?person=`). */
+    patch: (changes: Partial<AlgorithmsFilters>) => void;
 }
 
-function NetworkFallback() {
-    return (
-        <div className="flex h-[600px] items-center justify-center rounded-panel border border-line text-[13px] text-fg-muted">
-            Loading the co-author network…
-        </div>
-    );
-}
-
-/** The Atlas People view — a directory table (grouped by domain, searchable,
- *  sortable) plus a Network mode that hands off to the co-author graph. */
-export default function AtlasPeopleView({
-    isDesktop,
-    view,
-    setView,
-    mode,
-    setMode,
-    personId,
-    setPersonFocus,
-    query,
-    setQuery,
-}: AtlasPeopleViewProps) {
+/** The Atlas People view: one flat, sortable, filterable table — or, in Network mode, the
+ *  co-author graph under the same Domain and Era filters. */
+export default function AtlasPeopleView({ isDesktop, filters, setView, patch }: AtlasPeopleViewProps) {
     const { index: scholarly, status } = useScholarlyIndex();
     const authorsIndex = useAuthorsIndex();
     const papersById = use(PapersContext);
+    const tablet = useMediaQuery("(min-width: 640px)", true);
 
-    const [sort, setSort] = useState<PeopleSort>("reach");
-    const [selectedDomain, setSelectedDomain] = useState<string | null>(null);
+    const { query, domain, era, mode, person } = filters;
+    const order = useMemo(() => parseOrder(filters.order, PEOPLE_SORT_KEYS) ?? PEOPLE_DEFAULT_ORDER, [filters.order]);
 
-    const rows = useMemo(() => (scholarly ? buildPeopleRows(scholarly, authorsIndex) : []), [scholarly, authorsIndex]);
+    const rows = useMemo(
+        () => (scholarly ? buildPeopleRows(scholarly, authorsIndex, papersById) : []),
+        [scholarly, authorsIndex, papersById],
+    );
+    const domainOptions = useMemo(() => peopleDomainOptions(rows), [rows]);
+    const visible = useMemo(
+        () => sortPeopleRows(filterPeopleRows(rows, { query, domain, era }), order),
+        [rows, query, domain, era, order],
+    );
 
-    const peopleCount = rows.length;
-    const paperCount = Object.keys(papersById).length;
-    const subtitle =
-        status === "ready"
-            ? `${peopleCount} researchers behind the ${paperCount} papers the Atlas is built on.`
-            : "Loading the researcher register…";
-
-    const containerClass = isDesktop
-        ? "mx-auto w-full min-w-0 max-w-[1180px] flex-1 px-6 py-5"
-        : "mx-auto w-full min-w-0 max-w-[640px] px-4 py-5";
+    const directory = mode === "directory";
+    const containerClass = isDesktop ? "flex-1 px-6 py-5" : "px-4 py-5";
 
     return (
         <div className="flex flex-1 flex-col">
@@ -87,79 +67,77 @@ export default function AtlasPeopleView({
                 title="People"
                 description="Every researcher behind the papers the VitaVision computer vision atlas is built on."
             />
-            <main className={`${containerClass} flex flex-col gap-5`}>
-                <div className={`flex flex-col gap-4 ${isDesktop ? "" : ""}`}>
-                    <div className={isDesktop ? "flex items-end justify-between gap-4" : "flex flex-col gap-3"}>
-                        <div className="flex flex-col gap-1.5">
-                            <h1 className="text-[28px] sm:text-[34px] font-bold -tracking-[0.5px]">Atlas</h1>
-                            <p className="text-[14px] sm:text-[15px] text-fg-muted">{subtitle}</p>
-                        </div>
-                        <AtlasViewTabs view={view} onChange={setView} compact={!isDesktop} />
-                    </div>
+            <main className={`mx-auto flex w-full min-w-0 max-w-[1180px] flex-col gap-4 ${containerClass}`}>
+                <div className={isDesktop ? "flex items-end justify-between gap-4" : "flex flex-col gap-3"}>
+                    <h1 className="text-[28px] sm:text-[34px] font-bold -tracking-[0.5px]">Atlas</h1>
+                    <AtlasViewTabs view={filters.view} onChange={setView} compact={!isDesktop} />
                 </div>
 
-                <div className={`flex gap-3 ${isDesktop ? "items-center justify-between" : "flex-col"}`}>
-                    <div className={`flex gap-3 ${isDesktop ? "items-center" : "flex-col"}`}>
-                        <div className="relative w-full sm:w-[320px]">
-                            <Search
-                                size={16}
-                                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-muted"
-                                aria-hidden="true"
-                            />
-                            <Input
-                                type="search"
-                                aria-label="Search people"
-                                placeholder={`Search ${peopleCount || ""} people or a paper title`}
-                                value={query}
-                                onChange={(e) => setQuery(e.target.value)}
-                                className="pl-10"
-                            />
-                        </div>
-
-                        <SegmentedControl
-                            aria-label="People view"
-                            size="md"
-                            value={mode}
-                            options={MODE_OPTIONS}
-                            onValueChange={(v) => setMode(v as PeopleMode)}
+                <div className="flex flex-wrap items-center gap-2">
+                    {directory && (
+                        <AtlasSearch
+                            label="Search people"
+                            value={query}
+                            onChange={(q) => patch({ query: q })}
+                            className="w-full sm:w-64"
                         />
-                    </div>
-
-                    {mode === "directory" && (
-                        <div className="flex items-center gap-2 text-[13px] text-fg-muted">
-                            <span aria-hidden="true">Sort</span>
-                            <Select
-                                aria-label="Sort"
-                                className="w-44"
-                                value={sort}
-                                options={SORT_OPTIONS.map((o) => ({ value: o.key, label: o.label }))}
-                                onValueChange={(v) => setSort(v as PeopleSort)}
-                            />
-                        </div>
                     )}
+                    <DomainSelect
+                        value={domain}
+                        options={domainOptions}
+                        onChange={(d) => patch({ domain: d })}
+                        className="min-w-0 flex-1 sm:w-44 sm:flex-none"
+                    />
+                    <Select
+                        aria-label="Era"
+                        className="min-w-0 flex-1 sm:w-36 sm:flex-none"
+                        value={era}
+                        options={ERA_OPTIONS}
+                        onValueChange={(v) => patch({ era: v as Era })}
+                    />
+                    <SegmentedControl
+                        aria-label="People view"
+                        size="md"
+                        className="w-full sm:ml-auto sm:w-fit [&>label]:flex-1 [&>label]:justify-center sm:[&>label]:flex-none"
+                        value={mode}
+                        options={MODE_OPTIONS}
+                        onValueChange={(v) => patch({ mode: v as PeopleMode })}
+                    />
                 </div>
 
-                {mode === "directory" ? (
-                    status !== "ready" ? (
-                        <p className="py-10 text-center text-[13px] text-fg-muted">
-                            {status === "error"
-                                ? "Couldn't load the researcher register."
-                                : "Loading the researcher register…"}
-                        </p>
+                {directory ? (
+                    status === "error" ? (
+                        <Empty>Couldn&apos;t load.</Empty>
+                    ) : status !== "ready" ? (
+                        <SkeletonRows rows={8} />
                     ) : (
-                        <PeopleDirectory
-                            rows={rows}
-                            authorsIndex={authorsIndex}
-                            papersById={papersById}
-                            query={query}
-                            sort={sort}
-                            selectedDomain={selectedDomain}
-                            onSelectDomain={setSelectedDomain}
+                        <PeopleTable
+                            rows={visible}
+                            order={order}
+                            onOrderChange={(sort) => patch({ order: formatOrder(sort, PEOPLE_DEFAULT_ORDER) })}
+                            domain={domain}
+                            layout={isDesktop ? "desktop" : tablet ? "tablet" : "phone"}
+                            empty={
+                                <Empty
+                                    action={
+                                        <Button onClick={() => patch({ query: "", domain: "", era: "all" })}>
+                                            Clear
+                                        </Button>
+                                    }
+                                >
+                                    No matches
+                                </Empty>
+                            }
                         />
                     )
                 ) : (
-                    <Suspense fallback={<NetworkFallback />}>
-                        <PeopleNetwork focusId={personId} onFocusChange={setPersonFocus} />
+                    <Suspense fallback={<Skeleton className="h-[600px] w-full" />}>
+                        <PeopleNetwork
+                            focusId={person}
+                            onFocusChange={(id) => patch({ person: id })}
+                            era={era}
+                            domain={domain}
+                        />
                     </Suspense>
                 )}
             </main>

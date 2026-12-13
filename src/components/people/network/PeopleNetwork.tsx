@@ -39,16 +39,19 @@ export interface PeopleNetworkProps {
     /** Focused person (canonical author id) or undefined for the overview. */
     focusId: string | undefined;
     onFocusChange: (id: string | undefined) => void;
+    /** The People view's shared Era / Domain filters: authors outside them are dimmed. */
+    era: Era;
+    /** A domain key, or `""` for any. */
+    domain: string;
 }
 
 const FOCUS_MAX_SCALE = 3;
 
-export default function PeopleNetwork({ focusId, onFocusChange }: PeopleNetworkProps) {
+export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: PeopleNetworkProps) {
     const { index: scholarly, status } = useScholarlyIndex();
     const authorsIdx = useAuthorsIndex();
     const isPhone = useMediaQuery("(max-width: 767px)");
 
-    const [era, setEra] = useState<Era>("all");
     const [labelMode, setLabelMode] = useState<LabelMode>("top20");
     const [hoveredId, setHoveredId] = useState<string | null>(null);
 
@@ -67,7 +70,7 @@ export default function PeopleNetwork({ focusId, onFocusChange }: PeopleNetworkP
         renderNodes,
         labelPeople,
         cameraBounds,
-    } = useNetworkLayout({ scholarly, authorsIdx, focusId, era });
+    } = useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain });
 
     // Keep the URL/parent in sync when focusId turns out to be an alias.
     useEffect(() => {
@@ -193,8 +196,6 @@ export default function PeopleNetwork({ focusId, onFocusChange }: PeopleNetworkP
                 scholarly={{ authors: scholarly?.authors ?? {} }}
                 authorsIdx={{ authors: authorsIdx.authors }}
                 onSelectPerson={onFocusChange}
-                era={era}
-                onEraChange={setEra}
                 labelMode={labelMode}
                 onLabelModeChange={setLabelMode}
             />

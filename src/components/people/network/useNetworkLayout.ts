@@ -32,9 +32,11 @@ export interface UseNetworkLayoutArgs {
     authorsIdx: AuthorsIndex;
     focusId: string | undefined;
     era: Era;
+    /** A domain key, or `""` for any. */
+    domain: string;
 }
 
-export function useNetworkLayout({ scholarly, authorsIdx, focusId, era }: UseNetworkLayoutArgs) {
+export function useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain }: UseNetworkLayoutArgs) {
     // Resolve an alias id (e.g. from a deep link) to its canonical id.
     const effectiveFocusId = focusId ? resolveAuthorId(focusId, authorsIdx.aliases) : undefined;
 
@@ -100,7 +102,8 @@ export function useNetworkLayout({ scholarly, authorsIdx, focusId, era }: UseNet
             const isHot = !activeFocusId || hotIds.has(n.id);
             const eraOk = person ? eraIntersects(era, person.firstYear, person.lastYear) : true;
             let opacity = isHot ? 1 : 0.22;
-            if (!eraOk) opacity *= 0.3;
+            const domainOk = !domain || !person || person.domains.some((d) => d.domain === domain);
+            if (!eraOk || !domainOk) opacity *= 0.3;
             return {
                 id: n.id,
                 name: authorsIdx.authors[n.id]?.name ?? n.id,
@@ -114,7 +117,7 @@ export function useNetworkLayout({ scholarly, authorsIdx, focusId, era }: UseNet
         });
         list.sort((a, b) => a.opacity - b.opacity);
         return list;
-    }, [nodes, scholarly, positions, activeFocusId, hotIds, era, authorsIdx]);
+    }, [nodes, scholarly, positions, activeFocusId, hotIds, era, domain, authorsIdx]);
 
     const labelPeople = useMemo<LabelPerson[]>(
         () =>

@@ -53,7 +53,6 @@ export function Minimap({ nodes, groupOf, bounds, view, vp, dimId }: MinimapProp
 
     return (
         <div className="absolute left-3 top-3 hidden md:flex flex-col gap-1 rounded-control border border-line bg-surface/95 backdrop-blur px-2 py-1.5 shadow-sm">
-            <span className="text-[9px] uppercase tracking-wide text-fg-muted">Whole network</span>
             <svg
                 width={MW}
                 height={MH}

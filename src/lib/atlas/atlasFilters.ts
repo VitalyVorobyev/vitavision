@@ -1,5 +1,8 @@
 import type { AlgorithmIndexEntry, ModelIndexEntry, ConceptIndexEntry } from "../content/schema.ts";
 import { taskOrder } from "../content/taskLabels.ts";
+import { domainLabels } from "../../components/algorithms/domainLabels.ts";
+import { ERA_OPTIONS, type Era } from "./peopleNetwork.ts";
+import type { PapersFilter } from "./papersDirectory.ts";
 
 // ── Public types ────────────────────────────────────────────────────────────
 
@@ -39,6 +42,15 @@ export interface AlgorithmsFilters {
     /** People-view-only: the focused author id in network mode. Same
      *  drop-when-not-"people" rule as `mode`. */
     person: string | undefined;
+    /** People and Papers tables: a domain key, or `""` for any domain. */
+    domain: string;
+    /** People view only: `all` or an era bucket (`pre2000`, `2000-2011`, `2012plus`). */
+    era: Era;
+    /** Papers view only: all papers, or only those with / without an Atlas page. */
+    pageFilter: PapersFilter;
+    /** People and Papers tables: the header sort as `key:asc|desc` (see `tableOrder.ts`);
+     *  `""` = the view's default order. Keys are validated by the view that owns them. */
+    order: string;
 }
 
 export interface FacetCounts {
@@ -58,7 +70,13 @@ export const DEFAULTS: AlgorithmsFilters = {
     problem: "all",
     mode: "directory",
     person: undefined,
+    domain: "",
+    era: "all",
+    pageFilter: "all",
+    order: "",
 };
+
+const PAGE_FILTER_PARAM: Record<Exclude<PapersFilter, "all">, string> = { "has-page": "with", "no-page": "without" };
 
 // ── Pure filter helpers ──────────────────────────────────────────────────────
 
@@ -293,7 +311,19 @@ export function parseFiltersFromParams(params: URLSearchParams): AlgorithmsFilte
     const rawMode = params.get("mode");
     const mode: PeopleMode = rawMode === "network" ? "network" : DEFAULTS.mode;
     const person = params.get("person") ?? undefined;
-    return { kind, tags, query, view, sort, problem, mode, person };
+    const rawDomain = params.get("domain");
+    const domain = rawDomain !== null && Object.hasOwn(domainLabels, rawDomain) ? rawDomain : DEFAULTS.domain;
+    const rawEra = params.get("era");
+    const era = ERA_OPTIONS.find((o) => o.value === rawEra)?.value ?? DEFAULTS.era;
+    const rawPage = params.get("page");
+    const pageFilter: PapersFilter =
+        rawPage === PAGE_FILTER_PARAM["has-page"]
+            ? "has-page"
+            : rawPage === PAGE_FILTER_PARAM["no-page"]
+              ? "no-page"
+              : DEFAULTS.pageFilter;
+    const order = params.get("order") ?? DEFAULTS.order;
+    return { kind, tags, query, view, sort, problem, mode, person, domain, era, pageFilter, order };
 }
 
 export function readStoredView(): AlgorithmsView | null {
@@ -334,7 +364,20 @@ export function readStoredCatalogLayout(): "grid" | "list" {
 
 /** Params this module owns; everything else in the URL (e.g. `focus`) is
  *  carried through untouched by `buildParams`. */
-const FILTER_PARAM_KEYS = ["kind", "tags", "q", "view", "sort", "problem", "mode", "person"] as const;
+const FILTER_PARAM_KEYS = [
+    "kind",
+    "tags",
+    "q",
+    "view",
+    "sort",
+    "problem",
+    "mode",
+    "person",
+    "domain",
+    "era",
+    "page",
+    "order",
+] as const;
 
 export function buildParams(filters: AlgorithmsFilters, current?: URLSearchParams): URLSearchParams {
     const p = new URLSearchParams(current);
@@ -350,6 +393,15 @@ export function buildParams(filters: AlgorithmsFilters, current?: URLSearchParam
     if (filters.view === "people") {
         if (filters.mode !== DEFAULTS.mode) p.set("mode", filters.mode);
         if (filters.person) p.set("person", filters.person);
+        if (filters.era !== DEFAULTS.era) p.set("era", filters.era);
+    }
+    // The People and Papers tables share the domain filter and the header sort.
+    if (filters.view === "people" || filters.view === "papers") {
+        if (filters.domain !== DEFAULTS.domain) p.set("domain", filters.domain);
+        if (filters.order !== DEFAULTS.order) p.set("order", filters.order);
+    }
+    if (filters.view === "papers" && filters.pageFilter !== "all") {
+        p.set("page", PAGE_FILTER_PARAM[filters.pageFilter]);
     }
     return p;
 }

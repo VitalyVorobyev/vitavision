@@ -29,10 +29,9 @@ export interface UseAlgorithmsFiltersReturn {
     setView: (view: AlgorithmsView) => void;
     setSort: (sort: AlgorithmsSort) => void;
     setProblem: (problem: string) => void;
-    /** People-view-only: Directory vs. Network. */
-    setMode: (mode: PeopleMode) => void;
-    /** People-view-only: the focused author id in Network mode; `undefined` clears focus. */
-    setPersonFocus: (id: string | undefined) => void;
+    /** Applies one or several filter changes in one URL update — the People and Papers views'
+     *  setter (`mode`, `person`, `domain`, `era`, `pageFilter`, `order`, `query`). */
+    patch: (changes: Partial<AlgorithmsFilters>) => void;
     /** Resets tags, query, sort, problem — keeps kind and view. */
     reset: () => void;
 }
@@ -84,21 +83,20 @@ export default function useAlgorithmsFilters(): UseAlgorithmsFiltersReturn {
         (view: AlgorithmsView) => {
             writeStoredView(view);
             setStoredViewNonce((n) => n + 1);
-            update({ ...filters, view });
+            // A header sort belongs to the view it was made in: People and Papers share key names.
+            update({ ...filters, view, order: DEFAULTS.order });
         },
+        [filters, update],
+    );
+
+    const patch = useCallback(
+        (changes: Partial<AlgorithmsFilters>) => update({ ...filters, ...changes }),
         [filters, update],
     );
 
     const setSort = useCallback((sort: AlgorithmsSort) => update({ ...filters, sort }), [filters, update]);
 
     const setProblem = useCallback((problem: string) => update({ ...filters, problem }), [filters, update]);
-
-    const setMode = useCallback((mode: PeopleMode) => update({ ...filters, mode }), [filters, update]);
-
-    const setPersonFocus = useCallback(
-        (id: string | undefined) => update({ ...filters, person: id }),
-        [filters, update],
-    );
 
     const reset = useCallback(
         () =>
@@ -119,8 +117,7 @@ export default function useAlgorithmsFilters(): UseAlgorithmsFiltersReturn {
         setView,
         setSort,
         setProblem,
-        setMode,
-        setPersonFocus,
+        patch,
         reset,
     };
 }

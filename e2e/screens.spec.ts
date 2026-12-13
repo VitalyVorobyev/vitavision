@@ -8,6 +8,7 @@ const ROUTES: [name: string, path: string][] = [
     ["blog-post", "/blog/01-chesscorners"],
     ["atlas", "/atlas"],
     ["atlas-people", "/atlas?view=people"],
+    ["atlas-papers", "/atlas?view=papers"],
     ["atlas-algorithm", "/atlas/barath-magsac"],
     ["atlas-model", "/atlas/alexnet"],
     ["atlas-concept", "/atlas/attention-mechanism"],

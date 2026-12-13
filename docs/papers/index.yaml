@@ -2928,3 +2928,129 @@
   url: https://openaccess.thecvf.com/content_ECCV_2018/papers/Mikael_Persson_Lambda_Twist_An_ECCV_2018_paper.pdf
   doi: "10.1007/978-3-030-01225-0_20"
   pdf: persson2018-lambda-twist.pdf
+
+- id: davison2007-monoslam
+  title: "MonoSLAM: Real-Time Single Camera SLAM"
+  authors: ["A. J. Davison", "I. D. Reid", "N. D. Molton", "O. Stasse"]
+  authorIds: [A5108137333, A5089444805, A5027600776, A5071048560]
+  year: 2007
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://www.doc.ic.ac.uk/~ajd/Publications/davison_etal_pami2007.pdf
+  doi: "10.1109/tpami.2007.1049"
+  pdf: davison2007-monoslam.pdf
+
+- id: klein2007-ptam
+  title: "Parallel Tracking and Mapping for Small AR Workspaces"
+  authors: ["G. Klein", "D. W. Murray"]
+  authorIds: [A5060921138, A5109197499]
+  year: 2007
+  venue: IEEE and ACM International Symposium on Mixed and Augmented Reality
+  url: https://www.robots.ox.ac.uk/~gk/publications/KleinMurray2007ISMAR.pdf
+  doi: "10.1109/ismar.2007.4538852"
+  pdf: klein2007-ptam.pdf
+
+- id: mourikis2007-msckf
+  title: "A Multi-State Constraint Kalman Filter for Vision-aided Inertial Navigation"
+  authors: ["A. I. Mourikis", "S. I. Roumeliotis"]
+  authorIds: [A5089122650, A5025573831]
+  year: 2007
+  venue: IEEE International Conference on Robotics and Automation
+  url: https://www-users.cse.umn.edu/~stergios/papers/ICRA07-MSCKF.pdf
+  doi: "10.1109/robot.2007.364024"
+  pdf: mourikis2007-msckf.pdf
+
+- id: newcombe2011-kinectfusion
+  title: "KinectFusion: Real-Time Dense Surface Mapping and Tracking"
+  authors: ["R. A. Newcombe", "S. Izadi", "O. Hilliges", "D. Molyneaux", "D. Kim", "A. J. Davison", "P. Kohli", "J. Shotton", "S. Hodges", "A. Fitzgibbon"]
+  authorIds: [A5111628551, A5018851970, A5014927177, A5025000908, A5110188365, A5108137333, A5058179120, A5002831957, A5031564691]
+  year: 2011
+  venue: IEEE International Symposium on Mixed and Augmented Reality
+  url: https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf
+  doi: "10.1109/ismar.2011.6092378"
+  pdf: newcombe2011-kinectfusion.pdf
+
+- id: engel2014-lsd-slam
+  title: "LSD-SLAM: Large-Scale Direct Monocular SLAM"
+  authors: ["J. Engel", "T. Schöps", "D. Cremers"]
+  authorIds: [A5041557343, A5066540684, A5087710605]
+  year: 2014
+  venue: European Conference on Computer Vision
+  url: https://vision.in.tum.de/_media/spezial/bib/engel14eccv.pdf
+  doi: "10.1007/978-3-319-10605-2_54"
+  pdf: engel2014-lsd-slam.pdf
+
+- id: forster2014-svo
+  title: "SVO: Fast Semi-Direct Monocular Visual Odometry"
+  authors: ["C. Forster", "M. Pizzoli", "D. Scaramuzza"]
+  authorIds: [A5050501384, A5110102087, A5057116316]
+  year: 2014
+  venue: IEEE International Conference on Robotics and Automation
+  url: https://rpg.ifi.uzh.ch/docs/ICRA14_Forster.pdf
+  doi: "10.1109/icra.2014.6906584"
+  pdf: forster2014-svo.pdf
+
+- id: murartal2015-orb-slam
+  title: "ORB-SLAM: A Versatile and Accurate Monocular SLAM System"
+  authors: ["R. Mur-Artal", "J. M. M. Montiel", "J. D. Tardós"]
+  authorIds: [A5003906835, A5072782079, A5030733231]
+  year: 2015
+  venue: IEEE Transactions on Robotics
+  url: https://arxiv.org/pdf/1502.00956
+  arxiv: "1502.00956"
+  doi: "10.1109/tro.2015.2463671"
+  pdf: murartal2015-orb-slam.pdf
+
+- id: murartal2017-orb-slam2
+  title: "ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras"
+  authors: ["R. Mur-Artal", "J. D. Tardós"]
+  authorIds: [A5003906835, A5030733231]
+  year: 2017
+  venue: IEEE Transactions on Robotics
+  url: https://arxiv.org/pdf/1610.06475
+  arxiv: "1610.06475"
+  doi: "10.1109/tro.2017.2705103"
+  pdf: murartal2017-orb-slam2.pdf
+
+- id: engel2018-dso
+  title: "Direct Sparse Odometry"
+  authors: ["J. Engel", "V. Koltun", "D. Cremers"]
+  authorIds: [A5041557343, A5006181255, A5087710605]
+  year: 2018
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://arxiv.org/pdf/1607.02565
+  arxiv: "1607.02565"
+  doi: "10.1109/tpami.2017.2658577"
+  pdf: engel2018-dso.pdf
+
+- id: qin2018-vins-mono
+  title: "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator"
+  authors: ["T. Qin", "P. Li", "S. Shen"]
+  authorIds: [A5082261032, A5016925825, A5001947944]
+  year: 2018
+  venue: IEEE Transactions on Robotics
+  url: https://arxiv.org/pdf/1708.03852
+  arxiv: "1708.03852"
+  doi: "10.1109/tro.2018.2853729"
+  pdf: qin2018-vins-mono.pdf
+
+- id: campos2021-orb-slam3
+  title: "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial, and Multimap SLAM"
+  authors: ["C. Campos", "R. Elvira", "J. J. G. Rodríguez", "J. M. M. Montiel", "J. D. Tardós"]
+  authorIds: [A5110510828, A5044545618, A5049303130, A5072782079, A5030733231]
+  year: 2021
+  venue: IEEE Transactions on Robotics
+  url: https://arxiv.org/pdf/2007.11898
+  arxiv: "2007.11898"
+  doi: "10.1109/tro.2021.3075644"
+  pdf: campos2021-orb-slam3.pdf
+
+- id: teed2021-droid-slam
+  title: "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras"
+  authors: ["Z. Teed", "J. Deng"]
+  authorIds: [A5018873548, A5101542158]
+  year: 2021
+  venue: Advances in Neural Information Processing Systems
+  url: https://arxiv.org/pdf/2108.10869
+  arxiv: "2108.10869"
+  doi: "10.48550/arxiv.2108.10869"
+  pdf: teed2021-droid-slam.pdf

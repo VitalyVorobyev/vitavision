@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "1fcfc2bd07c76123456a41eb0d9b2874563ee94ba940453177499786b0190fab",
+  "pageHash": "6ca1d42b5511da1448ddb7a518ebf6eb7108e03032f2dea1511fe4cce8b8d58d",
   "sources": [
     {
       "id": "simonyan2014-vgg",
@@ -641,5 +641,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to a wave 6 page added, judged by that page's verifier); body not re-read"
+  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 6 pages added, each judged by that page's verifier); body not re-read"
 }

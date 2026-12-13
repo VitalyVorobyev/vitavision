@@ -2712,7 +2712,7 @@
   title: "MegaPose: 6D Pose Estimation of Novel Objects via Render & Compare"
   authors: ["Y. Labbé", "L. Manuelli", "A. Mousavian", "S. Tyree", "S. T. Birchfield", "J. Tremblay", "J. Carpentier", "M. Aubry", "D. Fox", "J. Šivic"]
   authorIds: [A5019358264, A5018953170, A5021728625, A5073763227, A5040617006, A5052530128, A5059986205, A5061634216, A5108257764, A5025398783]
-  year: 2023
+  year: 2022
   venue: Conference on Robot Learning (CoRL)
   url: https://arxiv.org/pdf/2212.06870
   arxiv: "2212.06870"

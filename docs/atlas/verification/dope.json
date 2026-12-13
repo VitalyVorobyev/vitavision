@@ -1,0 +1,845 @@
+{
+  "slug": "dope",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e98b7e41a532b25eae95be8aeac6692cdfedaff17251f63909e92aa91f78ddf0",
+  "sources": [
+    {
+      "id": "tremblay2018-dope",
+      "cacheFile": "docs/papers/.cache/tremblay2018-dope.txt",
+      "cacheHash": "cf7dd7a6b91121b761982f40f361d8905424310b424d72c7c31365c2aa0c93db",
+      "reason": "internal_inconsistency: §3.5 gives the sugar-box DR+photo result as '77.00 AUC', but the Fig. 2 legend and the Fig. 4 six-stage row both give 75.69. The page uses 75.69 and does not repeat 77.00."
+    },
+    {
+      "id": "tremblay2018-dope",
+      "cacheFile": "docs/papers/.cache/tremblay2018-dope.html",
+      "cacheHash": "4151296f2a0c9c89843fc3502f4b50408c08c6a478c2723103eb153ac11a320b",
+      "reason": "internal_inconsistency: §3.5 gives the sugar-box DR+photo result as '77.00 AUC', but the Fig. 2 legend and the Fig. 4 six-stage row both give 75.69. The page uses 75.69 and does not repeat 77.00."
+    },
+    {
+      "id": "tremblay2018-dope",
+      "cacheFile": "docs/papers/.cache/tremblay2018-dope.pdf",
+      "cacheHash": "c4ed60dca816021d67a6d44f5fd124ac16db5dbb9c664f71cfae71b0c956d321",
+      "reason": "internal_inconsistency: §3.5 gives the sugar-box DR+photo result as '77.00 AUC', but the Fig. 2 legend and the Fig. 4 six-stage row both give 75.69. The page uses 75.69 and does not repeat 77.00."
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.txt",
+      "cacheHash": "21c7a70aa6145b983665add7882074f5e2d4b5ee7ef8080d084d4891fa49f0a0"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.html",
+      "cacheHash": "66b48d469233f63a82638456c4042a3c9dca7a402a83cc24f1b8677a22e0966d"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.pdf",
+      "cacheHash": "d19a33a45655a713e8028f6be0538fcbf7f7365a80e12dbc68e1f651b639b421"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.txt",
+      "cacheHash": "85294a7dc84624268d884a5fe6d2a4bca82865dba92ae43336829cab4570b9e7"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.pdf",
+      "cacheHash": "5bdd02357c9a65b9b90566335b7279991ecd23fdd82a2aa37e5ef48638d11d4e"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 72,
+    "derived": 5,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "a six-stage fully convolutional network predicts belief maps for the projected 3D bounding-cuboid vertices and centroid plus vertex-to-centroid vector fields, PnP recovers the pose, and training uses only synthetic domain-randomised and photorealistic images",
+      "sourceQuote": "network estimates belief maps of 2D keypoints of all the objects in the image coordinate system.",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "outputs ... the translation and rotation of the object with respect to the camera, in near real time and without depth",
+      "sourceQuote": "infers, in near real time, the 3D poses of",
+      "sourceLocator": "§1 contributions, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Camera intrinsics and the dimensions of each object's 3D bounding cuboid are required at test time (§2.2, §5)",
+      "sourceQuote": "These points are then used to predict the final pose using PnP, assuming known camera intrinsics and",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Multiple instances of one object type in a frame are handled (§2.1, §3.1)",
+      "sourceQuote": "detection of multiple instances of the same type of object",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a two-step pipeline in which a network predicts only 2D image coordinates and a standard PnP algorithm lifts them to a pose (§2)",
+      "sourceQuote": "We propose a two-step solution to address the problem of detecting and estimating the 6-DoF pose",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "training on synthetic images alone, with no real images and no post-refinement (§2.3, §3.2, §4)",
+      "sourceQuote": "our approach does not rely on post-refinement of",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The page follows the arXiv v1 preprint.",
+      "sourceQuote": "arXiv:1809.10790v1 [cs.RO] 27 Sep 2018",
+      "sourceLocator": "p. 1 margin",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Fully convolutional multistage network \"inspired by convolutional pose machines\" (§2.1)",
+      "sourceQuote": "Inspired by convolutional pose machines (CPMs) [13, 14], our one-shot fully convolutional deep",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "RGB image of size w x h x 3 (w = 640, h = 480 in the experiments)",
+      "sourceQuote": "(In our experiments, w = 640, h = 480.)",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Image features are the first ten layers of ImageNet-pretrained VGG-19",
+      "sourceQuote": "Image features are computed by the first ten layers from VGG-19 [15] (pretrained on ImageNet),",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "two 3x3 convolutions reduce the feature dimension from 512 to 256 and from 256 to 128 (§2.1)",
+      "sourceQuote": "followed by two 3 × 3 convolution layers to reduce the feature dimension from 512 to 256, and from",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Stage 1. Three 3x3x128 layers and one 1x1x512 layer, followed by either a 1x1x9 layer (belief maps) or a 1x1x16 layer (vector fields)",
+      "sourceQuote": "layers and one 1 × 1 × 512 layer, followed by either a 1 × 1 × 9 (belief maps) or a 1 × 1 × 16 (vector",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Stages 2 to 6 ... input has 153 channels (128 + 16 + 9 = 153) ... five 7x7x128 layers and one 1x1x128 layer before the 1x1x9 or 1x1x16 layer",
+      "sourceQuote": "dimensional input (128 + 16 + 9 = 153) and consist of five 7 × 7 × 128 layers and one 1 × 1 × 128",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "All stages have size w/8 x h/8 with ReLU activations",
+      "sourceQuote": "layer before the 1 × 1 × 9 or 1 × 1 × 16 layer. All stages are of size w/8 and h/8, with ReLU",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Nine belief maps: the 8 projected vertices of the object's 3D bounding cuboid plus the centroid",
+      "sourceQuote": "belief maps and vector fields. There are nine belief maps, one for each of the projected 8 vertices of",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Sixteen vector-field channels, i.e. eight 2D vector fields giving the direction from each vertex to the centroid, described as similar to PoseCNN's (§2.1)",
+      "sourceQuote": "the direction from each of the 8 vertices to the corresponding centroid, similar to [5], to enable the",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Local peaks above a threshold are extracted from the belief maps. Vertices are assigned to centroids greedily",
+      "sourceQuote": "searches for local peaks in the belief maps above a threshold, followed by a greedy assignment",
+      "sourceLocator": "§2.2, p. 3",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The paper gives no values for the peak or angular thresholds.",
+      "sourceQuote": "within some angular threshold of the vector",
+      "sourceLocator": "§2.2, p. 3",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "A standard perspective-n-point algorithm, cited in the paper as EPnP, then recovers the pose",
+      "sourceQuote": "Secondly, peaks from these belief maps are fed to a standard perspective-n-point (PnP) algorithm",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "from the detected vertices, the intrinsics and the object dimensions",
+      "sourceQuote": "bounding box, the camera intrinsics, and the object dimensions to recover the final translation and",
+      "sourceLocator": "§2.2, p. 3",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "using all detected vertices provided at least four are found",
+      "sourceQuote": "at least the minimum number (four) are detected.",
+      "sourceLocator": "§2.2, p. 3",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The paper states no RANSAC or refinement around this PnP call.",
+      "sourceQuote": "our approach does not rely on post-refinement of",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the paper argues the method can run on a camera with different intrinsics without retraining, whereas directly regressing the pose bakes the intrinsics into the weights (§4)",
+      "sourceQuote": "the estimated pose, and our use of PnP allows the method to operate on different camera intrinsics",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Loss. L2 on the belief maps and vector fields at the output of every stage, \"to avoid the vanishing gradients problem\" (§3.2)",
+      "sourceQuote": "To avoid the vanishing gradients problem with our network, a loss was computed at the output of",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Belief maps are 2D Gaussians at the vertex locations with sigma = 2 pixels",
+      "sourceQuote": "were generated by placing 2D Gaussians at the vertex locations with σ = 2 pixels. The ground",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Vector fields hold the normalised x and y components of the vector toward the object centroid, set only within a 3-pixel radius of each ground-truth vertex and zero elsewhere; if more than one vertex lies in the radius, one is chosen at random",
+      "sourceQuote": "Only the pixels within a 3-pixel radius of each ground-",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Synthetic only, rendered with the NDDS plugin for Unreal Engine 4",
+      "sourceQuote": "All data were generated by a custom plugin we developed for Unreal Engine 4",
+      "sourceLocator": "§2.3, p. 3",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "non-photorealistic domain-randomised (DR) images, about 60k frames, and photorealistic images, about 60k frames, mixed during training",
+      "sourceQuote": "For training we used ∼60k domain-randomized image frames mixed with ∼60k photorealistic image",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The photorealistic set covers 21 household YCB objects",
+      "sourceQuote": "we included the same subset of 21 household YCB objects as in [5]",
+      "sourceLocator": "§2.3, p. 4",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Gaussian noise (sigma = 2.0), random contrast (sigma = 0.2) and brightness (sigma = 0.2)",
+      "sourceQuote": "For data augmentation, Gaussian noise (σ = 2.0), random",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Adam with learning rate 0.0001, batch size 128, 60 epochs",
+      "sourceQuote": "trained for 60 epochs with a batchsize of 128. Adam [26] was used as the optimizer with learning",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "PyTorch v0.4",
+      "sourceQuote": "Our network was implemented using PyTorch v0.4 [25].",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "trained on 4 P100 or V100 GPUs and tested on a Titan X (§3.2)",
+      "sourceQuote": "P100 or V100 GPUs), and testing used an NVIDIA Titan X.",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "ADD ... AUC, on the YCB-Video test set of 2,949 frames, five objects (§3.1, §3.3)",
+      "sourceQuote": "We used the same testing set of 2,949 frames as suggested by",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Results table row: 003 cracker box | 55.92 | 10.37 | 16.94 | 51.51 | 0.00",
+      "sourceQuote": "numbers in the legend display the area under the curve (AUC)",
+      "sourceLocator": "Fig. 2 caption, p. 6; legend of panel '003_cracker_box'",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Results table row: 004 sugar box | 75.69 | 63.22 | 52.73 | 68.53 | 2.82",
+      "sourceQuote": "numbers in the legend display the area under the curve (AUC)",
+      "sourceLocator": "Fig. 2 caption, p. 6; legend of panel '004_sugar_box'",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Results table row: 005 tomato soup can | 76.06 | 70.20 | 49.72 | 66.07 | 23.16",
+      "sourceQuote": "numbers in the legend display the area under the curve (AUC)",
+      "sourceLocator": "Fig. 2 caption, p. 6; legend of panel '005_tomato_soup_can'",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Results table row: 006 mustard bottle | 81.94 | 24.28 | 58.36 | 79.70 | 6.23",
+      "sourceQuote": "numbers in the legend display the area under the curve (AUC)",
+      "sourceLocator": "Fig. 2 caption, p. 6; legend of panel '006_mustard_bottle'",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Results table row: 010 potted meat can | 39.38 | 24.84 | 34.95 | 59.55 | 10.05",
+      "sourceQuote": "numbers in the legend display the area under the curve (AUC)",
+      "sourceLocator": "Fig. 2 caption, p. 6; legend of panel '010_potted_meat_can'",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The PoseCNN column is the public PoseCNN model trained on real plus synthetic images",
+      "sourceQuote": "publicly available weights, which were trained using an undisclosed synthetic dataset and fine-tuned",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "the last column is PoseCNN trained on the paper's synthetic data",
+      "sourceQuote": "of PoseCNN trained on our DR+photo synthetic data, without real data.",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "DOPE trained on the DR+photo mix has higher AUC on 4 of the 5 objects and better results at thresholds below 2 cm, about the graspability error limit of the Baxter gripper (§3.3, §3.6)",
+      "sourceQuote": "synthetic-only approach achieves higher area under the curve (AUC) for 4 of the 5 objects, as well as",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "the DOPE paper does not state whether ICP was used, so this follows from the numbers",
+      "sourceQuote": "For PoseCNN [5], we used the",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "PoseCNN's real training images come from other YCB-Video sequences, captured by the same camera under similar conditions as the test data (§3.3)",
+      "sourceQuote": "that they were captured by the same camera under similar conditions as the test data. Even so, our",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "with DR data only, 2k images give AUC 0.25, 10k give 54.22, performance saturates around 100k (60.6), and the best is at 300k (66.64)",
+      "sourceQuote": "performance increase occurred from 2k (0.25 AUC) to 10k (54.22 AUC), results saturated around",
+      "sourceLocator": "§3.5, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "with photorealistic data only the best is at 600k (62.94)",
+      "sourceQuote": "then repeated using photorealistic images instead, with the highest value achieved at 600k (62.94",
+      "sourceLocator": "§3.5, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The DR+photo mix reaches 75.69 (Fig. 2 legend).",
+      "sourceQuote": "6 stages 232 75.69",
+      "sourceLocator": "Fig. 4 table, p. 7; Fig. 2 '004_sugar_box' legend, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Stage ablation AUC: 46.44, 59.61, 67.52, 70.59, 73.98, 75.69 for 1-6 stages",
+      "sourceQuote": "1 stage 57 46.44",
+      "sourceLocator": "Fig. 4 table, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Stage ablation time (ms): 57, 88, 124, 165, 202, 232",
+      "sourceQuote": "5 stages 202 73.98",
+      "sourceLocator": "Fig. 4 table, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "AUC and time per frame including object extraction and PnP",
+      "sourceQuote": "including object extraction and PnP, and performance of the system for different numbers of stages.",
+      "sourceLocator": "Fig. 4 caption, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "The test GPU stated in §3.2 is a Titan X; the Fig. 4 table does not name its hardware.",
+      "sourceQuote": "P100 or V100 GPUs), and testing used an NVIDIA Titan X.",
+      "sourceLocator": "§3.2, p. 5; Fig. 4 caption, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "a Baxter robot, 12 trials per object (4 locations by 3 orientations), top-down grasp",
+      "sourceQuote": "to move to a pregrasp point above the object, then execute a top-down grasp, yielding 12 trials per",
+      "sourceLocator": "§3.6, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Successes: 10 (cracker box), 10 (potted meat can), 11 (mustard bottle), 11 (sugar box), 7 (soup can; 9 with the can lying on its side)",
+      "sourceQuote": "(meat), 11 (mustard), 11 (sugar), and 7 (soup). The difficulty of the soup arises because the round",
+      "sourceLocator": "§3.6, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "no closed-loop servoing",
+      "sourceQuote": "robust enough in real-world conditions to execute successful grasps, without any",
+      "sourceLocator": "§3.6, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "three error sources ... imprecise robot control, the last of which \"appears to play a disproportionate role\" (anecdotal per the paper)",
+      "sourceQuote": "to play a disproportionate role in many cases we observed.",
+      "sourceLocator": "§3.6, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Parameter count and FLOPs are not reported.",
+      "sourceQuote": "Our network was implemented using PyTorch v0.4 [25].",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "framework: pytorch",
+      "sourceQuote": "Our network was implemented using PyTorch v0.4 [25].",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Single-shot network ... followed by PnP, with no post-alignment (§1, §2)",
+      "sourceQuote": "known objects in clutter from a single RGB image without requiring post-alignment. This",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "reports performance comparable to a network trained on real data on five YCB-Video objects (§1, §3.3)",
+      "sourceQuote": "achieve results on par with the state-of-the-art PoseCNN method trained on a mixture of synthetic",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Uses PnP on predicted image coordinates, so that intrinsics are not baked into the network weights (§4)",
+      "sourceQuote": "directly regressing to the pose bakes the camera intrinsics directly into the network weights, causing",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "ADD AUC higher than PoseCNN on 4 of 5 YCB-Video objects, for example 75.69 against 68.53 on the sugar box and 81.94 against 79.70 on the mustard bottle",
+      "sourceQuote": "numbers in the legend display the area under the curve (AUC)",
+      "sourceLocator": "Fig. 2 caption and legends, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Accuracy increases with the number of stages, from 46.44 at one stage to 75.69 at six (Fig. 4)",
+      "sourceQuote": "additional stages yield higher accuracy at the cost of greater computation.",
+      "sourceLocator": "§3.5, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Potted meat can: AUC 39.38 against PoseCNN's 59.55; the synthetic data \"does not properly model the highly reflective metallic material\" of the can top, and the failures occur in severely occluded frames where only the top is visible",
+      "sourceQuote": "synthetic data does not properly model the highly reflective metallic material of the top surface, the",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Extreme-lighting videos: all objects detected except the severely occluded soup can and three dark cans (Fig. 3 caption)",
+      "sourceQuote": "are detected except the severely occluded soup can (2nd column) and three dark cans (3rd column).",
+      "sourceLocator": "Fig. 3 caption, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Symmetric objects are not handled; the paper states no mechanism and lists it as further research (§5)",
+      "sourceQuote": "number of objects, handling symmetry, and incorporating closed-loop refinement to increase grasp",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "A pose requires at least four detected vertices, known intrinsics and known cuboid dimensions (§2.2, §5)",
+      "sourceQuote": "at least the minimum number (four) are detected.",
+      "sourceLocator": "§2.2, p. 3",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Round objects under top-down grasps: soup can 7 of 12 trials (§3.6)",
+      "sourceQuote": "geometry is unforgiving to top-down grasps.",
+      "sourceLocator": "§3.6, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "No refinement beyond PnP (§5).",
+      "sourceQuote": "our approach does not rely on post-refinement of",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "References 1-4: Tremblay et al. CoRL 2018; Xiang et al. PoseCNN RSS 2018; Lepetit et al. EPnP IJCV 2009; Simonyan & Zisserman ICLR 2015",
+      "sourceQuote": "for 6D object pose estimation in cluttered scenes. In RSS, 2018.",
+      "sourceLocator": "DOPE references [5], [12], [15], p. 9; title page",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "relation feeds_into dope (confidence medium) — authored on content/models/vgg.md, caution: \"DOPE's image features are the first ten layers of ImageNet-pretrained VGG-19, reduced 512→256→128 before six belief-map stages.\"",
+      "sourceQuote": "Image features are computed by the first ten layers from VGG-19 [15] (pretrained on ImageNet),",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "proposed relation compared_with posecnn <-> dope (confidence medium), hosted on posecnn (not yet authored)",
+      "sourceQuote": "images of the YCB objects, which incidentally is also the primary focus of the leading method for",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "prerequisites [pose-estimation, pinhole-camera-model]; domain: geometry; tags [deep-learning, pose-estimation, keypoint-detection, dense-prediction]; arch_family: cnn",
+      "sourceQuote": "neural network detects keypoints using a multistage architecture",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "six stages in total",
+      "sourceQuote": "The remaining five stages are identical to the first stage",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "1 first stage + 5 remaining = 6; Fig. 4 table also lists '6 stages'. Correct."
+    },
+    {
+      "id": "c018",
+      "claim": "For a 640 x 480 input the output maps are 80 x 60 (arithmetic from w/8 x h/8)",
+      "sourceQuote": "All stages are of size w/8 and h/8",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "640/8 = 80, 480/8 = 60. Correct and labelled as arithmetic."
+    },
+    {
+      "id": "c056",
+      "claim": "Stage ablation on the sugar box ... The plot panel is titled \"004_sugar_box\".",
+      "sourceQuote": "6 stages 232 75.69",
+      "sourceLocator": "Fig. 4, p. 7",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "Panel title '004_sugar_box' read from a 600-dpi render of p. 7; the six-stage AUC 75.69 equals the Fig. 2 sugar-box DR+photo legend. The caption itself does not name the object, so the page is right to cite the panel title."
+    },
+    {
+      "id": "c070",
+      "claim": "Mixing the two synthetic sources outperforms either alone on every object in the table, for example 55.92 against 10.37 (DR) and 16.94 (photo) on the cracker box",
+      "sourceQuote": "data complement one another, yielding results that are much better than those achieved by either",
+      "sourceLocator": "§2.3, p. 3",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "Legend check per object: cracker 55.92 > 10.37, 16.94; sugar 75.69 > 63.22, 52.73; soup 76.06 > 70.20, 49.72; mustard 81.94 > 24.28, 58.36; meat 39.38 > 24.84, 34.95. True for all five."
+    },
+    {
+      "id": "c079",
+      "claim": "The PoseCNN comparison covers 5 of the 21 YCB objects and is against PoseCNN's RGB-only results, with PoseCNN trained on real images from the test camera and DOPE on synthetic data only.",
+      "sourceQuote": "003 cracker box 16.8 40.0 51.7 76.9",
+      "sourceLocator": "PoseCNN Table II, p. 7; DOPE §3.1, §3.3",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "5 of 21: DOPE §3.1. 'RGB-only' is an inference from the numbers (DOPE never mentions ICP or depth), which the Results section marks as such but this bullet states flatly; hedge it for consistency."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c020",
+      "claim": "the vector field at a detected vertex is compared with the direction from the vertex to the centroid, and the vertex is assigned to a centroid when the two agree within an angular threshold",
+      "location": "Architecture, Pose recovery",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "assigning the vertex to the closest centroid within some angular threshold of the vector.",
+      "sourceLocator": "§2.2, p. 3",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "Paper compares the vector field with the direction to EACH centroid and assigns the vertex to the CLOSEST centroid within the angular threshold; the page's 'to a centroid when the two agree' drops the closest-centroid rule that resolves several candidate centroids.",
+      "proposedFix": "the vector field at a detected vertex is compared with the direction from the vertex to the centroid, and the vertex is assigned to a centroid when the two agree within an angular threshold. -> the vector field at a detected vertex is compared with the direction from the vertex to each centroid, and the vertex is assigned to the closest centroid within an angular threshold of the vector.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/dope.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c033",
+      "claim": "Performance is comparable as long as at least 40% of either dataset is included (§3.5)",
+      "location": "Architecture, Training, Data",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "each dataset while keeping the other at 100%",
+      "sourceLocator": "§3.5, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "The 40% finding holds only with the other dataset kept at 100% (one dataset reduced in 10% steps). Without that condition the page reads as if 40% of either dataset alone suffices, which the paper does not test; DR-only and photo-only results are far lower (Fig. 2, §3.5).",
+      "proposedFix": "Performance is comparable as long as at least 40% of either dataset is included (§3.5). -> With one dataset kept at 100% and the other reduced in 10% steps, performance is comparable as long as at least 40% of the reduced dataset is included (§3.5).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/dope.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "The PoseCNN column equals PoseCNN's own RGB-only ADD AUC without ICP (xiang2018-posecnn Table II: 51.7, 68.6, 66.0, 79.9, 59.6)",
+      "location": "Results, qualifying conditions",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "004 sugar box 28.7 48.9 68.6 84.3",
+      "sourceLocator": "PoseCNN Table II (RGB, PoseCNN ADD column), p. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "Table II values quoted on the page are correct (51.7, 68.6, 66.0, 79.9, 59.6), but DOPE's legend values are 51.51, 68.53, 66.07, 79.70, 59.55: differences 0.19, 0.07, 0.07, 0.20, 0.05. They agree closely, not exactly (51.51 and 79.70 do not round to 51.7 and 79.9). The inference that the comparison is colour-only without ICP is reasonable and correctly marked as following from the numbers; only 'equals' is wrong. The RGB-D PoseCNN+ICP ADD values (80.7, 97.2, 81.6, 97.0, 83.8) are far from DOPE's column, which supports the inference.",
+      "proposedFix": "The PoseCNN column equals PoseCNN's own RGB-only ADD AUC without ICP -> The PoseCNN column agrees to within 0.2 with PoseCNN's own RGB-only ADD AUC without ICP",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/dope.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "license.md at the pinned commit is the NVIDIA Source Code License, whose use limitation (Section 3.3) restricts the Work and derivative works to non-commercial use, defined as research or evaluation purposes only; NVIDIA and its affiliates may use it commercially ... it is not an open-source licence",
+      "location": "Implementations; frontmatter implementations[].license; Limitations last bullet",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "license.md @ 035f8e7 (live fetch, not a cached source)",
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "No cached source covers the licence. Live check (curl -fLs raw.githubusercontent.com at the pinned SHA): license.md exists, title 'NVIDIA Source Code License', §3.3 reads: \"3.3 Use Limitation. The Work and any derivative works thereof only may be used or intended for use non-commercially. Notwithstanding the foregoing, NVIDIA and its affiliates may use the Work and any derivative works commercially. As used herein, \\\"non-commercially\\\" means for research or evaluation purposes only.\" The page's paraphrase and the frontmatter string are exact, and the page correctly says it is not open source. Note: the repo readme.md carries a stale 'CC BY-NC-SA 4.0' badge while its License section says the code is under the NVIDIA Source Code License (license.md); the page follows license.md, which is right.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "implementations: role official, repo https://github.com/NVlabs/Deep_Object_Pose, commit 035f8e75d6ab20a33425c5364a8a3481a6c99bc6",
+      "location": "frontmatter implementations[]; Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": "Video and code: https://research.nvidia.com/publication/2018-09_Deep-Object-Pose .",
+      "sourceLocator": "footnote 1, p. 1",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "The paper links code only through the NVIDIA project page, not the GitHub URL. Live check: commit exists (GitHub API, 2025-08-06, 'Update readme'); readme.md says 'This is the official repository for NVIDIA's Deep Object Pose Estimation' and cites the CoRL 2018 paper; the authors (Tremblay, Birchfield) are the listed contacts. It also notes 'The original version of the code used for the CoRL paper is also included for reference, but is no longer being maintained' (folder CoRL/). Pretrained weights are linked from the readme (Google Drive), so the absence of a weights entry is a choice, not a fact gap.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "Grasp success of 10 or 11 of 12 on four objects in a pick-and-place setting (§3.6)",
+      "location": "Assessment, Strengths",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "to move to a pregrasp point above the object, then execute a top-down grasp, yielding 12 trials per",
+      "sourceLocator": "§3.6, p. 6",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "The 12-trial counts come from top-down grasp trials on objects placed amid clutter; pick-and-place (Fig. 5), handoff and path following are shown only qualitatively, with no counts.",
+      "proposedFix": "Grasp success of 10 or 11 of 12 on four objects in a pick-and-place setting (§3.6). -> Grasp success of 10 or 11 of 12 top-down grasps on four objects placed amid clutter (§3.6).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/dope.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c082",
+      "claim": "relation feeds_into dope (confidence medium) — authored on content/algorithms/epnp.md, caution: \"DOPE recovers pose with 'a standard PnP algorithm' (cited as EPnP) on the detected cuboid vertices; no RANSAC or refinement around it is stated.\"",
+      "location": "content/algorithms/epnp.md relations[]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Secondly, peaks from these belief maps are fed to a standard perspective-n-point (PnP) algorithm",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "Type, direction and confidence are supported: PnP [12] = EPnP is the named final step of DOPE's two-step pipeline (§2, §2.2), chronology 2009 ≤ 2018, same pattern as the existing epnp → pvnet edge; medium fits because the paper calls it 'a standard' PnP rather than building on EPnP's idea specifically. Only defect: the caution puts 'a standard PnP algorithm' in quote marks, but the paper's words are 'a standard perspective-n-point (PnP) algorithm'; the quoted string does not occur in the paper. 'No RANSAC or refinement' is correct (no RANSAC in the text; §4 'does not rely on post-refinement').",
+      "proposedFix": "caution: \"DOPE recovers pose with 'a standard PnP algorithm' (cited as EPnP) on the detected cuboid vertices; no RANSAC or refinement around it is stated.\" -> caution: \"DOPE recovers pose with 'a standard perspective-n-point (PnP) algorithm' (cited as EPnP) on the detected cuboid vertices; no RANSAC or refinement is stated.\" (156 chars)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/epnp.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The DR training data is a separate ~60k-image set per object (one dataset per object), while the ~60k photorealistic set is shared by all objects; the page gives both as plain '~60k frames', hiding that training is set up per object (the 9 belief maps carry no class channel).",
+      "location": "Architecture, Training, Data bullet",
+      "sourceQuote": "Whereas we used a separate set of ∼60k images in the former case (one dataset per object),",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "tremblay2018-dope",
+      "proposedFix": "non-photorealistic domain-randomised (DR) images, about 60k frames, and photorealistic images, about 60k frames, mixed during training. -> non-photorealistic domain-randomised (DR) images, a separate set of about 60k frames per object, and photorealistic images, one set of about 60k frames shared by all objects, mixed during training (about 120k images per object, §3.3).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/dope.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; pointer line(s) to the comparison section(s) on the older page(s) added afterwards"
+}

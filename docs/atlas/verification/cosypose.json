@@ -1,0 +1,709 @@
+{
+  "slug": "cosypose",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c0bb2f0272f23257453a0c4adf436b0b2f99bf31e843f7ac0dc987e070cd1174",
+  "sources": [
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.txt",
+      "cacheHash": "9aa0d5c99a618f505abe930f7ece82d6a1e15508b87431bd26b7df680f2e39d4"
+    },
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.html",
+      "cacheHash": "792665bfdb9722619ab1b1842f784e18914082c3457bd4d580859caa1f915057"
+    },
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.pdf",
+      "cacheHash": "dea7d071c24cfc42eb6174838091b40a8c6ee4924ccafaa9f1ed6bee41da2ef4"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.txt",
+      "cacheHash": "21c7a70aa6145b983665add7882074f5e2d4b5ee7ef8080d084d4891fa49f0a0"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.html",
+      "cacheHash": "66b48d469233f63a82638456c4042a3c9dca7a402a83cc24f1b8677a22e0966d"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.pdf",
+      "cacheHash": "d19a33a45655a713e8028f6be0538fcbf7f7365a80e12dbc68e1f651b639b421"
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.txt",
+      "cacheHash": "3c55d5c79e8d20cee9505cd8ec4ba23f7a3d88278977636fbbe84fdd7e8d6e75"
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.html",
+      "cacheHash": "83d25ba6733dfe69a33ab6f302c1d02312f03d6f9f8f582e314f1c795014609c"
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.pdf",
+      "cacheHash": "1fa219dedf1bb34a8cc236f45e3dad7c16aaffe38ca60da0e32ca98c05430d76"
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.txt",
+      "cacheHash": "f3861e9e29f1e3d61b70f97aa0318120eada436b3315f2c710cf37b19afaa24e"
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.html",
+      "cacheHash": "67f9ebae1cf494e71359f2e087c472529e237d30dd3bb9452f4237ac888742f1"
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.pdf",
+      "cacheHash": "172781ddcbabfdf1716d080d1878fbdc7a7ab602b184c2941cfe316397726b2c"
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.txt",
+      "cacheHash": "c85099fb5781d937396524e3587ff3aeb279d6fc311140aee0773de87fe4e25c"
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.pdf",
+      "cacheHash": "30f2b03e75bb53acbb9e8beb8f08fceda53dffd8715537ee5ac107b825257c66"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.html",
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.txt",
+      "cacheHash": "9c5def2c76cd1ef0304620aacc7d0dd439f1ed3112856a6249fb51e4d7079363"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.html",
+      "cacheHash": "65c9b2bcdfb34ad8f9c27967dae6f2287ee139a31e869cf9844e3be59b904131"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.pdf",
+      "cacheHash": "957060a5139b26ff4a41af8af84ad6be57495f11e349b805f48a1ecbdfc8cc6f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 48,
+    "derived": 3,
+    "mismatch": 7,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Inputs are the images, a 3D model with a label for every object, and the intrinsics of every camera; nothing is known about the number or type of objects present, objects may be absent from some views, and depth is not used.",
+      "sourceQuote": "Ca associated to image Ia are known as is usually the case in",
+      "sourceLocator": "§3.2 (also §3.1 'objects may not be visible in some views'; Abstract 'does not require depth measurements')",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The output is a scene model: the number of objects of each type, their 6D poses (each a 4x4 homogeneous matrix T in SE(3)) and the relative camera poses (Abstract, §3.1, §3.2).",
+      "sourceQuote": "We model a 6D pose T ∈ SE(3) as a 4 × 4 homoge",
+      "sourceLocator": "§3.2; §3.1 'Our output is a scene model, which includes the number of objects of each type, their 6D poses and the relative poses of the cameras'",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Three stages (§3.1, Fig. 2): single-view object candidates; matching of candidates across views giving relative camera poses and grouping into physical objects; a global refinement of all object and camera poses.",
+      "sourceQuote": "Our approach is composed of three main stages, summarized in Fig. 2.",
+      "sourceLocator": "§3.1, Fig. 2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The approach is stated to be agnostic to the particular detector and single-view pose method used (§3.2).",
+      "sourceQuote": "While our approach is agnostic to",
+      "sourceLocator": "§3.2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "A detector (Faster R-CNN or RetinaNet are named as examples) proposes a label l and a 2D box for each object, and a single-view single-object estimator gives the pose T_{C_aO_{a,alpha}}.",
+      "sourceQuote": "detections using an object detector (e.g. FasterRCNN [38], RetinaNet [39]), and",
+      "sourceLocator": "§3.2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Detections use a score threshold of 0.3 (§4.2).",
+      "sourceQuote": "stage 1, we only consider object detections with a score superior to 0.3 to limit the",
+      "sourceLocator": "§4.2 Implementation details",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The estimator is a render-and-compare refiner \"building on the idea of DeepIM\".",
+      "sourceQuote": "building on the idea of DeepIM [10]",
+      "sourceLocator": "§3.2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "An EfficientNet-B3 takes a crop of the real image concatenated with a rendering of the object at the current pose estimate, at 320x240 resolution, and outputs 9 values: (v_x,v_y), v_z and two 3-vectors e_1,e_2.",
+      "sourceQuote": "tion: 320 × 240. The backbone is EfficientNet-B3 [41] followed by spatial average",
+      "sourceLocator": "App. A, Network architecture",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The differences from DeepIM that the paper lists are: EfficientNet-B3 and no auxiliary signals; the 6D rotation parametrisation of Zhou et al. instead of quaternions; a disentangled, symmetry-handling loss instead of a point-matching loss; cropped-camera focal lengths instead of fixed 1; one million rendered training images per dataset; colour data augmentation (§3.2).",
+      "sourceQuote": "Third, we disentangle depth and translation prediction in the loss",
+      "sourceLocator": "§3.2, Single-view 6D pose estimation (first to fifth points + 'Finally, we use data augmentation on the RGB images')",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Pose update (Eqs. 7-10): x^{k+1}=(v_x/f^C_x + x^k/z^k) z^{k+1}, y^{k+1}=(v_y/f^C_y + y^k/z^k) z^{k+1}, z^{k+1}=v_z z^k, R^{k+1}=R R^k.",
+      "sourceQuote": "z k+1 = vz z k",
+      "sourceLocator": "App. A, Eqs. 7-10; Eqs. 7-8 confirmed in ar5iv LaTeX '\\left(\\frac{v_{x}}{f_{x}^{C}}+\\frac{x^{k}}{z^{k}}\\right)z^{k+1}'",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "(v_x,v_y) is the shift, in pixels, of the rendered object centre and v_z a multiplicative depth factor; the depth update is linear instead of DeepIM's z^{k+1}=z^k e^{-v_z}, which the paper reports to be more stable to train.",
+      "sourceQuote": "depth (eq. (9)), instead of z k+1 = z k e−vz , which we found more stable to train.",
+      "sourceLocator": "App. A, Transformation parametrization",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The paper reports this 6D parametrisation to be better than quaternions for regression with a network (App. A).",
+      "sourceQuote": "been shown to be better than quaternions (used by DeepIM) to regress with a",
+      "sourceLocator": "App. A, Rotation parametrization",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The paper does not state the order in which the three vectors are assembled into the columns of R.",
+      "sourceQuote": "by the neural network, we recover a rotation parametrization R by following [41]:",
+      "sourceLocator": "App. A, Rotation parametrization (Eqs. 11-13); App. C",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 1: S(l) = {S in SE(3) : for all T in SE(3), R(l,T) = R(l,TS)}.",
+      "sourceQuote": "S(l) = {S ∈ SE(3) s.t ∀ T ∈ SE(3), R(l, T) = R(l, TS)},",
+      "sourceLocator": "§3.2, Eq. 1",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 2: D_l(T_1,T_2) = min_{S in S(l)} (1/|X_l|) sum_{x in X_l} ||T_1 S x - T_2 x||_2.",
+      "sourceQuote": "Dl (T1, T2 ) = min ||T1 Sx − T2 x||2 .",
+      "sourceLocator": "§3.2, Eq. 2 (confirmed in ar5iv LaTeX)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "For objects with an infinite symmetry the set is discretised into 64 rotation angles around each symmetry axis (§3.2).",
+      "sourceQuote": "using 64 rotation angles around each symmetry axis, similar to [9].",
+      "sourceLocator": "§3.2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The paper does not say where the per-object symmetry annotations come from.",
+      "sourceQuote": "model l is associated to a set of symmetries S(l). Following the framework intro",
+      "sourceLocator": "§3.2, Object symmetries",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Loss (Eqs. 15-17): three D_l terms with L1 instead of L2, each isolating one output group (image-plane translation, depth, rotation), where F is the closed-form update of Eqs. 7-10 (Eq. 14).",
+      "sourceQuote": "the L2 norm replaced by the L1 norm. The different terms of this loss separate",
+      "sourceLocator": "App. A, Eqs. 14-17 (all three terms confirmed in ar5iv LaTeX)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Candidates from two views are paired using RANSAC-style sampling: two candidate pairs are sampled, the first (alpha,beta) hypothesises the relative camera pose and the second (gamma,delta) disambiguates symmetries (Eqs. 3-4).",
+      "sourceQuote": "a relative pose hypothesis without ambiguities and we thus sample two pairs of",
+      "sourceLocator": "§3.3 A, Sampling of relative camera poses",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eqs. 3-4: T_{C_aC_b} = T_{C_aO_{a,alpha}} S* T_{C_bO_{b,beta}}^{-1}, S* = argmin_S D_l(T_{C_aO_{a,gamma}}, (T_{C_aO_{a,alpha}} S T_{C_bO_{b,beta}}^{-1}) T_{C_bO_{b,delta}}).",
+      "sourceQuote": "with S ? = argmin Dl (TCa Oa,γ , (TCa Oa,α STC−1",
+      "sourceLocator": "§3.3 A, Eqs. 3-4 (confirmed in ar5iv LaTeX)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the paper states that this low threshold ensures no outliers are considered while associating candidates. A hypothesis with fewer than three inliers is discarded.",
+      "sourceQuote": "TCa Cb . Note that we discard the hypothesis which have fewer than three inliers.",
+      "sourceLocator": "§3.3 A; §4.2 '2 cm. This low threshold ensures that no outliers are considered while associating'",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "If the sampled objects together have a symmetry (for example two spheres) the computed pose may be wrong, but it would not be verified by a third pair and is discarded (§3.3 A).",
+      "sourceQuote": "e.g. two spheres, the pose computed may be incorrect but it would not be verified",
+      "sourceLocator": "§3.3 A",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "A graph is built over all candidates with an edge for every validated pair; isolated vertices are dropped and each connected component becomes one physical object P_n (§3.3 B). The same hyper-parameters are used on both datasets (§4.2).",
+      "sourceQuote": "connected component in the graph a unique physical object, which corresponds",
+      "sourceLocator": "§3.3 B; §4.2 'On both datasets, we use the same hyper-parameters.'",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Stage 3 is an object-level analogue of bundle adjustment: unknowns are T_{P_n} and T_{C_a} in a world frame, measurements are the single-view candidate poses entering through the projections of the model points.",
+      "sourceQuote": "setting, we introduce a reconstruction loss that operates at the level of objects.",
+      "sourceLocator": "§3.4",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 5: L(T_{P_n},T_{C_a} | T_{C_aO_{a,alpha}}) = min_S (1/|X_l|) sum ||pi_a(T_{C_aO_{a,alpha}} S x) - pi_a(T_{C_a}^{-1} T_{P_n} x)||, pi_a the projection through the intrinsics of camera a, ||.|| a truncated L2 loss; the paper does not give the truncation value.",
+      "sourceQuote": "where ||·|| is a truncated L2 loss, l = ln is the label of the physical object Pn , TPn",
+      "sourceLocator": "§3.4, Eq. 5 (ar5iv LaTeX '\\pi_{a}(T_{C_{a}}^{-1}T_{P_{n}}\\mathrm{x})||,')",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 6: min over T_{P_1..P_N}, T_{C_1..C_V} of sum_n sum_{(a,alpha) in P_n} L(T_{P_n},T_{C_a} | T_{C_aO_{a,alpha}}).",
+      "sourceQuote": "TP1 ,...,TPN ,TC1 ,...,TCV",
+      "sourceLocator": "§3.4, Eq. 6 (confirmed in ar5iv LaTeX)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "It is minimised with Levenberg-Marquardt for 100 iterations, and the paper reports that it typically converges in fewer than 10 (§4.2).",
+      "sourceQuote": "scene refinement (stage 3), we use 100 iterations of Levenberg-Marquart (the",
+      "sourceLocator": "§4.2 Implementation details",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Initialisation (App. C): a random camera defines the world frame, the other cameras are placed from the stage-2 relative poses to an already placed camera, and each object is initialised from a random candidate of a random view. Rotations use the same 6D parametrisation as the network.",
+      "sourceQuote": "associated with this physical object from a random view.",
+      "sourceLocator": "App. C, Initialization and Rotation parametrization",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "One million synthetic images per dataset, each with 3 to 9 objects in a 50 cm box, half of them generated with physics simulation.",
+      "sourceQuote": "We randomly sample 3 to 9 objects from the set of 3D models considered,",
+      "sourceLocator": "App. A, Training data",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Adam with learning rate 3e-4, 32 GPUs with 32 images each (batch 1024), a 5k-iteration warm-up, 80k iterations on synthetic data only and then 80k on real plus synthetic data with real images about 25% of each batch.",
+      "sourceQuote": "and synchronous distributed training on 32 gpus, with 32 images per GPU for a",
+      "sourceLocator": "App. A, Training procedure",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "On T-LESS the real training data are single-object images on a black background, and the synthetic camera distances use the distance range of the test set, as the BOP guidelines allow.",
+      "sourceQuote": "images and we use instead the range of distances of the testing set provided",
+      "sourceLocator": "App. A, Training data",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "On YCB-Video the method refines the detections and coarse poses supplied by PoseCNN, the same inputs as DeepIM, with two refinement iterations on the 2949 keyframes of the 12 test scenes, so Table 1a measures the added refiner; on T-LESS it runs its own coarse network.",
+      "sourceQuote": "detections and coarse estimates as DeepIM [10], provided by PoseCNN [18]. We",
+      "sourceLocator": "§4.1 Evaluation on YCB-Video / Evaluation on T-LESS",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table 1a, YCB-Video single view, AUC of ADD-S: MCN 75.1, DeepIM 88.1, CosyPose 89.8 (1 view, RGB).",
+      "sourceQuote": "DeepIM [10]   88.1   81.9",
+      "sourceLocator": "Table 1a (checked on rendered PDF p. 10)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Table 1a, YCB-Video single view, AUC of ADD(-S): PoseCNN 61.3, PVNet 73.4, DeepIM 81.9, CosyPose 84.5.",
+      "sourceQuote": "PoseCNN [18]   -     61.3",
+      "sourceLocator": "Table 1a (rendered PDF p. 10)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Table 1b, T-LESS single view single object, evsd < 0.3: Implicit 26.8, Pix2Pose 29.5, CosyPose 63.8.",
+      "sourceQuote": "Pix2pose [7]         29.5",
+      "sourceLocator": "Table 1b, T-LESS SiSo task (rendered PDF p. 10)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 2a, YCB-Video AUC of ADD-S, 1 / 5 views: Li et al. 75.1 / 80.2, CosyPose 89.8 / 93.4.",
+      "sourceQuote": "[20]  75.1    80.2",
+      "sourceLocator": "Table 2a (rendered PDF p. 12)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 2b, T-LESS ViVo, 1000 images, 1/4/8 views: AUC of ADD-S 72.1/76.0/78.9; ADD-S<0.1d 68.0/72.6/76.6; evsd<0.3 62.6/67.6/71.6; mAP@ADD-S<0.1d 55.0/61.6/69.0; no baselines.",
+      "sourceQuote": "mAP@ADD-S<0.1d       55.0    61.6   69.0",
+      "sourceLocator": "Table 2b (rendered PDF p. 12); §4.2 'no other method has reported results on this task'",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "YCB-Video has at most one instance of each object per scene and limited viewpoint variety (App. D.1); multi-instance scenes are tested on T-LESS only.",
+      "sourceQuote": "There is at most one object of each instance per scene and most of the objects",
+      "sourceLocator": "App. D.1",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 3, mean ADD-S error in mm of the inlier candidates before/after stage 3: YCB-Video 6.40 and 5.05; T-LESS 4.43 and 3.19 (the paper describes an improvement of around 20%). Only predictions with ADD-S below half the object diameter are counted.",
+      "sourceQuote": "After refinement      5.05          3.19",
+      "sourceLocator": "Table 3 (rendered PDF p. 12); §4.2 'around 20% on both datasets'; App. D.2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "COLMAP recovers the cameras for 67% of the groups of 5 YCB-Video views against 95% for the stage-2 recovery, and for 4% of the groups of 8 T-LESS views against 74%.",
+      "sourceQuote": "T-LESS dataset, COLMAP outputs camera poses only in 4% of cases, compared",
+      "sourceLocator": "§4.2 Relative camera pose estimation",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Replacing the recovered cameras with ground truth changes the results by 1% or less for T-LESS (4 views) and YCB-Video (5 views) and by up to 3% for T-LESS (8 views).",
+      "sourceQuote": "Video (5 views), and within 3% for T-LESS (8 views). This demonstrates that",
+      "sourceLocator": "§4.2 Relative camera pose estimation",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "For 4 views with 6 detections each the full pipeline takes about 320 ms: about 190 ms for stage 1 (one coarse and one refinement iteration), 40 ms for stage 2 and 90 ms for stage 3 (§4.2). Parameter count and FLOPs are not reported.",
+      "sourceQuote": "view, our approach takes approximately 320 ms to predict the state of the scene.",
+      "sourceLocator": "§4.2 Computational cost",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Novelty bullets: learned single-view refiner + non-learned matching + global refinement; matching without known camera poses handling symmetries, missing/wrong hypotheses, unknown number of objects; object-level BA with symmetry-aware reprojection loss; refiner changes vs DeepIM incl. linear depth update.",
+      "sourceQuote": "object hypotheses, and automatically recovers the number of objects in",
+      "sourceLocator": "Abstract; §3.4 'candidate reprojection loss accounting for symmetries'; §5",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Limitation I: if two incorrect candidates agree across at least two views an incorrect object enters the scene, typically when two viewpoints are similar; the paper suggests more views and requiring more associated candidates per object (App. E.3).",
+      "sourceQuote": "consistent across at least two views, an (incorrect) object will be present in the",
+      "sourceLocator": "App. E.3 Limitation I",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Limitation II: a correct candidate seen in one view only is dropped from the reconstruction (App. E.3).",
+      "sourceQuote": "rect in one view but not in any other view, it will be missing from the final",
+      "sourceLocator": "App. E.3 Limitation II",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Limitation III: a view with at least three object candidates is needed, two to position the camera and one to validate it; with two visible objects, or three with one inconsistent, the camera cannot be positioned (App. E.3).",
+      "sourceQuote": "object candidate inliers in the view: two for positioning the camera with respect",
+      "sourceLocator": "App. E.3 Limitation III; Fig. 18 caption",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Visually similar T-LESS objects can give several consistent label hypotheses at one 3D location; the visualised output applies a 3D NMS keeping the object with the highest summed 2D detection score (App. E.2).",
+      "sourceQuote": "a simple 3D non-maximum suppression (NMS) strategy on the estimated physi-",
+      "sourceLocator": "App. E.2 Duplicate objects",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Strengths: T-LESS 63.8 vs 29.5 Pix2Pose (Table 1b); YCB-Video AUC of ADD-S 89.8 -> 93.4 with five views (Table 2a); 74% vs 4% camera recovery against COLMAP (§4.2).",
+      "sourceQuote": "Ours 89.8    93.4",
+      "sourceLocator": "Tables 1b, 2a; §4.2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Stages 2 and 3 are not learned.",
+      "sourceQuote": "contribution is to combine learnable 6D pose estimation with robust multi-view",
+      "sourceLocator": "§5",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "Correct: stage 2 is RANSAC + connected components (§3.3) and stage 3 is Levenberg-Marquardt on Eq. 6 (§3.4); neither has trained parameters. The paper contrasts 'learnable 6D pose estimation' with matching and refinement."
+    },
+    {
+      "id": "c015",
+      "claim": "R is built from e_1,e_2 by orthogonalisation (Eqs. 11-13): e_1'=e_1/||e_1||, e_3'=(e_1' x e_2)/||e_1' x e_2||, e_2'=e_3' x e_1', so that e_1',e_2',e_3' are orthonormal.",
+      "sourceQuote": "ered from e1 , e2 using [41] by simply orthogonalizing the basis defined by the",
+      "sourceLocator": "App. A, Network architecture and Eqs. 11-13",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "Check: e_1' is unit; e_3' is unit and orthogonal to e_1' and e_2; e_2' = e_3' x e_1' is a cross product of two orthogonal unit vectors, hence unit and orthogonal to both; e_1' x e_2' = e_1' x (e_3' x e_1') = e_3'(e_1'.e_1') - e_1'(e_1'.e_3') = e_3', so the triple is a right-handed orthonormal basis (fails only when e_1 is parallel to e_2). Same cross products and order as Eqs. 11-13; the page normalises e_3' by ||e_1' x e_2|| (the orthonormal choice, consistent with 'orthogonalizing the basis' following [41]) and does not reproduce or discuss the printed normaliser of Eq. 12. Correct."
+    },
+    {
+      "id": "c053",
+      "claim": "Requires 3D models of all objects, known intrinsics and a stage-1 detector and pose estimator trained on the target object set (§3.1, §3.2, App. A).",
+      "sourceQuote": "because the pose estimation network has not been trained for this object. These can-",
+      "sourceLocator": "App. E.2 Fig. 15 caption; §3.1 'We assume that we know the 3D models'; §3.2 intrinsics known",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "Correct: models and intrinsics are stated assumptions; the networks are trained per dataset on renderings of its object models (App. A), and the paper notes failure on objects the network was not trained for."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "Single-view methods treat objects independently and suffer from depth ambiguity; combining views requires first deciding which detections in different views are the same physical object (§1).",
+      "location": "Motivation",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "object pose hypotheses made in individual images cannot easily be expressed",
+      "sourceLocator": "§1, challenges paragraph",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "The first half matches §1 ('most of these works consider objects independently'; 'depth ambiguities inherent to single view methods'). The second half is not one of the §1 challenges: §1 lists (i) hypotheses cannot be expressed in a common frame when relative camera transformations are unknown, (ii) gross errors (false positives, missed detections), (iii) noisy candidates from depth ambiguity. Cross-view association of candidates is the job of stage 2 (§3.1, §3.3), not a §1 claim.",
+      "proposedFix": "combining views requires first deciding which detections in different views are the same physical object (§1). -> combining views is hard because the hypotheses of different images cannot be expressed in a common frame when the relative camera poses are unknown, and because the single-view hypotheses contain false positives and missed detections (§1).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c011",
+      "claim": "Run with a canonical input pose (the object rendered at 1 m, centred in the 2D box), the same network acts as a coarse estimator (§3.2, App. A).",
+      "location": "Stage 1",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "weights are distinct. Each network is trained independently.",
+      "sourceLocator": "App. A, Coarse estimation",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "Canonical pose (1 m, centre of the 2D box) matches. But the coarse estimator is not 'the same network': App. A says 'The coarse and refinement networks use the same architecture, but the weights are distinct. Each network is trained independently.' (also: canonical pose is provided during both training and testing, §3.2).",
+      "proposedFix": "the same network acts as a coarse estimator (§3.2, App. A). -> the same architecture, trained separately with its own weights (canonical pose used in both training and testing), acts as a coarse estimator; this is how the coarse poses on T-LESS are obtained (§3.2, App. A).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c025",
+      "claim": "Every other candidate pair is then tested under D_l against a 3D inlier threshold C = 2 cm.",
+      "location": "Stage 2",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "view, we find the object candidate in the second view Ob,β with the same label l =",
+      "sourceLocator": "§3.3 A, Counting pairs of inlier candidates; §4.2 for C = 2 cm",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "C = 2 cm is right ('a RANSAC 3D inlier threshold of C = 2 cm'). The scoring rule is misdescribed: the paper does not test every other pair; for each candidate alpha in view a it takes the same-label candidate beta in view b minimising D_l(T_{C_aO_{a,alpha}}, T_{C_aC_b}T_{C_bO_{b,beta}}), the pair is an inlier if that distance is below C, the inlier count scores the hypothesis, and the hypothesis with most inliers is selected ('We then select the solution with the most inliers').",
+      "proposedFix": "Every other candidate pair is then tested under $D_l$ against a 3D inlier threshold $C=2$ cm; -> For every candidate $\\alpha$ in view $a$, the same-label candidate $\\beta$ in view $b$ that minimises $D_l\\big(T_{C_aO_{a,\\alpha}},\\,T_{C_aC_b}T_{C_bO_{b,\\beta}}\\big)$ is found, and the pair is an inlier if this distance is below a 3D threshold $C=2$ cm; the number of inliers scores the hypothesis and the hypothesis with the most inliers is kept;",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c028",
+      "claim": "Sampling is limited to 2000 iterations per view pair; with six candidates in each of two views, 15 iterations enumerate all the hypotheses (§4.2).",
+      "location": "Stage 2",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "two views with six different 6D object candidates in each view, only 15 RANSAC",
+      "sourceLocator": "§4.2 Implementation details",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "2000 matches ('a maximum number of 2000 RANSAC iterations for each pair of views', reached only for the most complex T-LESS scenes with tens of detections). The 15 holds for six DIFFERENT object candidates per view (one same-label match per candidate, C(6,2) = 15 unordered pairs of pairs); the page drops 'different', without which the count is wrong (same-label candidates multiply the pairs).",
+      "proposedFix": "with six candidates in each of two views, 15 iterations enumerate all the hypotheses (§4.2). -> the limit is reached only in the most complex T-LESS scenes with tens of detections; with six different object candidates in each of two views, 15 iterations enumerate all the hypotheses (§4.2).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c038",
+      "claim": "Metrics are the AUC of ADD-S or ADD(-S) on YCB-Video, and evsd < 0.3 or ADD-S < 0.1d on T-LESS (Eqs. 18-19, App. D.2; BOP protocol).",
+      "location": "Results, first paragraph",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "AUC of ADD-S      72.1    76.0   78.9",
+      "sourceLocator": "Table 2b; App. D.2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "On T-LESS the paper also reports the AUC of ADD-S and mAP@ADD-S<0.1d (Table 2b), and the page's own table lists both. Eqs. 18-19 define ADD and ADD-S; evsd uses tau = 20 mm, delta = 15 mm (App. D.2).",
+      "proposedFix": "and evsd $<0.3$ or ADD-S $<0.1d$ on T-LESS -> and evsd $<0.3$, ADD-S $<0.1d$, the AUC of ADD-S and mAP at ADD-S $<0.1d$ on T-LESS",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "Single-view ablation on T-LESS (Table 1b): without the disentangled loss 60.1, without the new network 59.5, without the 6D rotation parametrisation 61.0, without colour data augmentation 37.0, against 63.8.",
+      "location": "Results, ablation paragraph",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "pre-trained), loss (our symmetric and disentangled vs. point-matching loss with",
+      "sourceLocator": "§4.1 Evaluation on T-LESS; Table 1b",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "Numbers match. The 'w/o loss' row replaces the symmetric AND disentangled loss by a point-matching loss with L1 norm, not only the disentanglement; 'w/o network' is a pre-trained FlowNet backbone instead of EfficientNet; 'w/o rot.' uses quaternions.",
+      "proposedFix": "without the disentangled loss 60.1, without the new network 59.5, without the 6D rotation parametrisation 61.0, and without colour data augmentation 37.0 -> with a point-matching $L_1$ loss instead of the symmetric disentangled loss 60.1, with a pre-trained FlowNet backbone instead of EfficientNet-B3 59.5, with quaternions instead of the 6D rotation parametrisation 61.0, and without colour data augmentation 37.0",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "In multi-view evaluation object poses are scored in each camera frame, and initial single-view candidates that are not verified across views stay in the predictions with a confidence strictly below that of the reconstructed objects, so recall is not lost by filtering.",
+      "location": "Results, multi-view evaluation paragraph",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "the initial object candidates to the set of predictions but with confidence scores",
+      "sourceLocator": "§4.2 Evaluation details",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true,
+      "note": "The paper adds 'the initial object candidates' (no restriction to the unverified ones is stated) to the predictions with scores strictly lower than the reconstruction's predictions, 'to avoid being penalized for removing objects that cannot be verified'. The page narrows this to unverified candidates.",
+      "proposedFix": "and initial single-view candidates that are not verified across views stay in the predictions with a confidence strictly below that of the reconstructed objects, so recall is not lost by filtering. -> and the initial single-view candidates are added to the predictions with confidence scores strictly below those of the reconstructed objects, so that objects which cannot be verified across views do not cost recall.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c059",
+      "claim": "implementations: role official, repo https://github.com/Simple-Robotics/cosypose, commit b33c3490f3f6fffe1366347ea21de91bf74b0a34, framework pytorch, license MIT; body: 'The repository is the authors' release, under the MIT licence.'",
+      "location": "frontmatter implementations[]; # Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "Abstract footnote 5 (project webpage); App. A ('Networks are trained using Pytorch')",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": null,
+      "note": "The paper names only the project webpage ('pre-trained models are available on the project webpage.') and PyTorch (framework supported). Repo facts checked externally with curl (no cached source): the project webpage links https://github.com/ylabbe/cosypose, which 301-redirects to https://github.com/yannlabb/cosypose (account rename; GitHub API fork:false, MIT, created 2020-08-18, last push 2022-09-19, master HEAD c90a04f434b1e89f02341cc03899eb63ea8facba, LICENSE 'Copyright (c) 2020 Yann Labbé'). https://github.com/Simple-Robotics/cosypose is a FORK (GitHub API fork:true, parent yannlabb/cosypose, created 2022-09-12), 23 commits ahead / 1 behind the original master; the pinned commit b33c349 exists (2024-12-29, 'Merge pull request #20 ... Fix SE(3) matrix multiplication') and its LICENSE is the same MIT text. So licence MIT and framework PyTorch are right, but the listed repo is a fork, not the authors' original release, and role 'official' with this URL is wrong.",
+      "proposedFix": "In frontmatter replace `    repo: https://github.com/Simple-Robotics/cosypose\\n    commit: b33c3490f3f6fffe1366347ea21de91bf74b0a34` -> `    repo: https://github.com/yannlabb/cosypose\\n    commit: c90a04f434b1e89f02341cc03899eb63ea8facba` (role official, pytorch, MIT unchanged); optionally add a second entry `- role: community, repo: https://github.com/Simple-Robotics/cosypose, commit: b33c3490f3f6fffe1366347ea21de91bf74b0a34, framework: pytorch, license: MIT`. In the body: 'The repository is the authors' release, under the MIT licence.' -> 'The authors' release (linked from the project page as github.com/ylabbe/cosypose, now github.com/yannlabb/cosypose) is under the MIT licence; Simple-Robotics/cosypose is a later maintained fork.' (drop the fork sentence if the community entry is not added).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md — official repository yannlabb/cosypose at c90a04f, MIT LICENSE read by curl on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Table 2a's baseline (Li et al. [20]) uses ground-truth camera poses to align the views, whereas CosyPose estimates them; the page prints the row without saying so, which hides that the comparison favours the baseline's information.",
+      "location": "Results table, row 'YCB-Video, AUC of ADD-S (Table 2a)', or the sentence after the table",
+      "sourceQuote": "view scenarios on YCB-Video and uses ground truth camera poses to align the",
+      "sourceLocator": "§4.2; Table 2 caption",
+      "sourceId": "labbe2020-cosypose",
+      "proposedFix": "In the table cell 'Li et al. 75.1 / 80.2' -> 'Li et al. (known cameras) 75.1 / 80.2', or add after the table: 'Li et al. use ground-truth camera poses; CosyPose estimates them (§4.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The runtime figure is given without hardware; the paper does not state the hardware, and the page should say so rather than leave the 320 ms unqualified.",
+      "location": "Complexity paragraph",
+      "sourceQuote": "Computational cost. For a common case with 4 views and 6 2D detections per",
+      "sourceLocator": "§4.2 Computational cost",
+      "sourceId": "labbe2020-cosypose",
+      "proposedFix": "Parameter count and FLOPs are not reported. -> The paper does not state the hardware used for this timing; parameter count and FLOPs are not reported.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/cosypose.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; pointer line(s) to the comparison section(s) on the older page(s) added afterwards; an extended_by link to megapose (judged by the MegaPose page verifier) added to the frontmatter"
+}

@@ -1721,6 +1721,28 @@ export const searchRecords: SearchRecord[] = [
     "venue": "ICML 2021"
   },
   {
+    "slug": "cosypose",
+    "path": "/atlas/cosypose",
+    "type": "model",
+    "title": "CosyPose",
+    "summary": "Multi-view, multi-object 6D pose from RGB images with unknown cameras: a DeepIM-style render-and-compare refiner gives per-view candidates, RANSAC-style matching of candidate pairs recovers relative camera poses and groups candidates into objects, and an object-level bundle adjustment refines the whole scene.",
+    "tags": [
+      "deep-learning",
+      "pose-estimation",
+      "robust-estimation",
+      "optimization"
+    ],
+    "domain": "geometry",
+    "headings": [],
+    "authors": [
+      "Y. Labbé",
+      "J. Carpentier",
+      "M. Aubry",
+      "J. Šivic"
+    ],
+    "venue": "European Conference on Computer Vision (ECCV)"
+  },
+  {
     "slug": "deeplab-semantic-segmentation",
     "path": "/atlas/deeplab-semantic-segmentation",
     "type": "model",
@@ -1989,6 +2011,30 @@ export const searchRecords: SearchRecord[] = [
     "venue": "arXiv preprint"
   },
   {
+    "slug": "dope",
+    "path": "/atlas/dope",
+    "type": "model",
+    "title": "DOPE",
+    "summary": "Single-RGB-image 6-DoF pose estimation of known household objects: a six-stage fully convolutional network predicts belief maps for the projected 3D bounding-cuboid vertices and centroid plus vertex-to-centroid vector fields, PnP recovers the pose, and training uses only synthetic domain-randomised and photorealistic images.",
+    "tags": [
+      "deep-learning",
+      "pose-estimation",
+      "keypoint-detection",
+      "dense-prediction"
+    ],
+    "domain": "geometry",
+    "headings": [],
+    "authors": [
+      "J. Tremblay",
+      "T. To",
+      "B. Sundaralingam",
+      "Y. Xiang",
+      "D. Fox",
+      "S. T. Birchfield"
+    ],
+    "venue": "Conference on Robot Learning (CoRL)"
+  },
+  {
     "slug": "dpt",
     "path": "/atlas/dpt",
     "type": "model",
@@ -2152,6 +2198,26 @@ export const searchRecords: SearchRecord[] = [
       "H. Zhao"
     ],
     "venue": "CVPR 2022 (arXiv 2022)"
+  },
+  {
+    "slug": "foundationpose",
+    "path": "/atlas/foundationpose",
+    "type": "model",
+    "title": "FoundationPose",
+    "summary": "Unified RGB-D 6D pose estimation and tracking for novel objects from either a CAD model or about 16 posed reference images: a neural object field renders the object when no CAD model exists, a transformer refiner updates each of 504 initial hypotheses, and a hierarchical ranker trained with a pose-conditioned triplet loss picks the output; trained on synthetic data only.",
+    "tags": [
+      "deep-learning",
+      "pose-estimation"
+    ],
+    "domain": "geometry",
+    "headings": [],
+    "authors": [
+      "B. Wen",
+      "W. Yang",
+      "J. Kautz",
+      "S. T. Birchfield"
+    ],
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
   },
   {
     "slug": "googlenet",
@@ -2367,6 +2433,34 @@ export const searchRecords: SearchRecord[] = [
     "venue": "Sensors"
   },
   {
+    "slug": "megapose",
+    "path": "/atlas/megapose",
+    "type": "model",
+    "title": "MegaPose",
+    "summary": "6D pose of objects unseen in training from a CAD model given only at test time: a coarse network scores rendered pose hypotheses, a render-and-compare refiner fed with four rendered views of the CAD model updates the best one, both trained on 2 million synthetic images; RGB or RGB-D input.",
+    "tags": [
+      "deep-learning",
+      "pose-estimation"
+    ],
+    "domain": "geometry",
+    "headings": [
+      "When to choose MegaPose over FoundationPose"
+    ],
+    "authors": [
+      "Y. Labbé",
+      "L. Manuelli",
+      "A. Mousavian",
+      "S. Tyree",
+      "S. T. Birchfield",
+      "J. Tremblay",
+      "J. Carpentier",
+      "M. Aubry",
+      "D. Fox",
+      "J. Šivic"
+    ],
+    "venue": "Conference on Robot Learning (CoRL)"
+  },
+  {
     "slug": "midas",
     "path": "/atlas/midas",
     "type": "model",
@@ -2481,6 +2575,29 @@ export const searchRecords: SearchRecord[] = [
     "venue": "arXiv (Cornell University)"
   },
   {
+    "slug": "nocs",
+    "path": "/atlas/nocs",
+    "type": "model",
+    "title": "NOCS",
+    "summary": "Category-level 6D pose and size estimation of unseen object instances from one RGB-D image: a Mask R-CNN network with three added heads predicts a Normalized Object Coordinate Space (NOCS) map per instance, and a similarity fit (Umeyama with RANSAC) between that map and the masked depth points gives rotation, translation and scale.",
+    "tags": [
+      "deep-learning",
+      "pose-estimation",
+      "dense-prediction"
+    ],
+    "domain": "geometry",
+    "headings": [],
+    "authors": [
+      "H. Wang",
+      "S. Sridhar",
+      "J. Huang",
+      "J. Valentin",
+      "S. Song",
+      "L. J. Guibas"
+    ],
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  {
     "slug": "patchcore",
     "path": "/atlas/patchcore",
     "type": "model",
@@ -2540,7 +2657,9 @@ export const searchRecords: SearchRecord[] = [
     "domain": "geometry",
     "headings": [
       "When to choose PoseCNN over DenseFusion",
-      "When to choose PoseCNN over PVNet"
+      "When to choose PoseCNN over PVNet",
+      "When to choose PoseCNN over DOPE",
+      "When to choose PoseCNN over CosyPose"
     ],
     "authors": [
       "Y. Xiang",
@@ -2563,7 +2682,9 @@ export const searchRecords: SearchRecord[] = [
       "dense-prediction"
     ],
     "domain": "geometry",
-    "headings": [],
+    "headings": [
+      "When to choose PVNet over CosyPose"
+    ],
     "authors": [
       "S. Peng",
       "Y. Liu",
@@ -13951,7 +14072,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/papers/labbe2022-megapose",
     "type": "paper",
     "title": "MegaPose: 6D Pose Estimation of Novel Objects via Render & Compare",
-    "summary": "Conference on Robot Learning (CoRL) 2023",
+    "summary": "Conference on Robot Learning (CoRL) 2022",
     "tags": [
       "megapose"
     ],

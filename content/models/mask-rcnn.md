@@ -12,6 +12,10 @@ prerequisites: []
 failureModes: []
 relations:
   - type: feeds_into
+    target: nocs
+    confidence: high
+    caution: "NOCS keeps Mask R-CNN's class, box and mask heads and adds three NOCS-map heads; pose and size come from a separate Umeyama + RANSAC fit."
+  - type: feeds_into
     target: pointrend
     confidence: medium
     caution: "PointRend replaces Mask R-CNN's mask head for instance segmentation; it also plugs into DeepLabV3/SemanticFPN for semantic segmentation."

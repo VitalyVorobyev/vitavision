@@ -1,0 +1,900 @@
+{
+  "slug": "megapose",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f11f67750954ecc7e471c9016b0f9c9b9b82efaa3dacb06a6b631de314e40b8c",
+  "sources": [
+    {
+      "id": "labbe2022-megapose",
+      "cacheFile": "docs/papers/.cache/labbe2022-megapose.txt",
+      "cacheHash": "12043d4ae1eb899656b08d83dfb1c5d6376031a921a93f9a2006f27410f2351d",
+      "reason": "internal_inconsistency: Known slips (§4.2/Table 1 caption 'row 11' for CosyPose coarse and for Zephyr; App. D Eq. 22 dimensionally inconsistent; App. F cites [22] Gen6D for Halcon PPF; App. F '4s mentioned in line 276'; '(0.02, 0.02, 0.05) centimeters'). Checked: the page reproduces none of them except the perturbation unit, which appears only as the attributed quotation."
+    },
+    {
+      "id": "labbe2022-megapose",
+      "cacheFile": "docs/papers/.cache/labbe2022-megapose.html",
+      "cacheHash": "b4cb71d1837b1213894d4ae8bb6ba9c401a4409142c4523915eb85e197896b8d",
+      "reason": "internal_inconsistency: Known slips (§4.2/Table 1 caption 'row 11' for CosyPose coarse and for Zephyr; App. D Eq. 22 dimensionally inconsistent; App. F cites [22] Gen6D for Halcon PPF; App. F '4s mentioned in line 276'; '(0.02, 0.02, 0.05) centimeters'). Checked: the page reproduces none of them except the perturbation unit, which appears only as the attributed quotation."
+    },
+    {
+      "id": "labbe2022-megapose",
+      "cacheFile": "docs/papers/.cache/labbe2022-megapose.pdf",
+      "cacheHash": "b3fae7874a49074eb0070136d77235540adf3fe4ff8526943535c12b230d95dd",
+      "reason": "internal_inconsistency: Known slips (§4.2/Table 1 caption 'row 11' for CosyPose coarse and for Zephyr; App. D Eq. 22 dimensionally inconsistent; App. F cites [22] Gen6D for Halcon PPF; App. F '4s mentioned in line 276'; '(0.02, 0.02, 0.05) centimeters'). Checked: the page reproduces none of them except the perturbation unit, which appears only as the attributed quotation."
+    },
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.txt",
+      "cacheHash": "9aa0d5c99a618f505abe930f7ece82d6a1e15508b87431bd26b7df680f2e39d4"
+    },
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.html",
+      "cacheHash": "792665bfdb9722619ab1b1842f784e18914082c3457bd4d580859caa1f915057"
+    },
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.pdf",
+      "cacheHash": "dea7d071c24cfc42eb6174838091b40a8c6ee4924ccafaa9f1ed6bee41da2ef4"
+    },
+    {
+      "id": "drost2010-ppf",
+      "cacheFile": "docs/papers/.cache/drost2010-ppf.txt",
+      "cacheHash": "6051c37e12210f4a49b69bff0b5e80cd67cbfbb732bf0a14756e85e96e34746c"
+    },
+    {
+      "id": "drost2010-ppf",
+      "cacheFile": "docs/papers/.cache/drost2010-ppf.pdf",
+      "cacheHash": "83baf7a81edc8b8c2df470b92a0223991cfe5f890e29a56262b5b11acdc57e73"
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.txt",
+      "cacheHash": "f3861e9e29f1e3d61b70f97aa0318120eada436b3315f2c710cf37b19afaa24e"
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.html",
+      "cacheHash": "67f9ebae1cf494e71359f2e087c472529e237d30dd3bb9452f4237ac888742f1"
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.pdf",
+      "cacheHash": "172781ddcbabfdf1716d080d1878fbdc7a7ab602b184c2941cfe316397726b2c"
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.txt",
+      "cacheHash": "9f25673eb3a1ba5a0a1f8ae592a08449293c350e376ff5bf36882aaad675b065",
+      "reason": "edition_note: Cache is arXiv 2312.08344v2 (26 Mar 2024); index cites CVPR 2024. Claims judged against v2; Table 3 confirmed on rendered PDF p. 7. Table 3's 'All methods use Mask R-CNN' does not hold for its own (PPF, Sift)+Zephyr row (irrelevant to the page)."
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.html",
+      "cacheHash": "7720848a45fa89b9d7a921465b8ae97b3e6ed3c0767aa10bcdc22fcd579fb4dd",
+      "reason": "edition_note: Cache is arXiv 2312.08344v2 (26 Mar 2024); index cites CVPR 2024. Claims judged against v2; Table 3 confirmed on rendered PDF p. 7. Table 3's 'All methods use Mask R-CNN' does not hold for its own (PPF, Sift)+Zephyr row (irrelevant to the page)."
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.pdf",
+      "cacheHash": "2f02b05d5c6ac8ca0b0828bce7d6ffeabfa1fea5f61934a5716acdb348fecebc",
+      "reason": "edition_note: Cache is arXiv 2312.08344v2 (26 Mar 2024); index cites CVPR 2024. Claims judged against v2; Table 3 confirmed on rendered PDF p. 7. Table 3's 'All methods use Mask R-CNN' does not hold for its own (PPF, Sift)+Zephyr row (irrelevant to the page)."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 76,
+    "derived": 8,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: 6D pose of objects unseen in training from a CAD model given only at test time ... both trained on 2 million synthetic images; RGB or RGB-D input.",
+      "sourceQuote": "Our method can consume either RGB or RGB-D images depending on the input modalities that are available.",
+      "sourceLocator": "§3.2 footnote 1; Abstract ('a CAD model of the observed object'); §1 '2 million photorealistic'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Estimates the 6D pose T_CO, the pose of the object frame O expressed in the camera frame C, when the object is novel: unseen during training and known only through a CAD model that arrives at inference time.",
+      "sourceQuote": "the pose TCO (the pose of object frame O expressed in camera frame C composed of 3D rotation",
+      "sourceLocator": "§3",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "if depth is present, the RGB and depth images are concatenated before entering the network",
+      "sourceQuote": "RGB or RGBD inputs, if depth is available the RGB and D images are concatenated before being",
+      "sourceLocator": "§3",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "no category information is used",
+      "sourceQuote": "inference, but does not rely on any category-level information",
+      "sourceLocator": "§2",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Camera intrinsics are known (App. A, D), and detection is left to an external detector (§3).",
+      "sourceQuote": "where fx and fy are the (known) focal lengths of the camera",
+      "sourceLocator": "App. D, Eq. 20-21; §3 'lies outside the scope of this paper'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Object symmetries are not assumed known (§1, App. B).",
+      "sourceQuote": "for coarse pose estimation which does not require knowledge of the object symmetries during training",
+      "sourceLocator": "§1 Contributions; App. B 'without using symmetry'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "per-object training is unaffordable when CAD models arrive only at test time, and methods with non-learned stages (hypothesis generation, PnP, ICP) cannot benefit from large-scale training (§1)",
+      "sourceQuote": "inherently cannot benefit from being trained on large amount of data to gain robustness with respect",
+      "sourceLocator": "§1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The pipeline follows CosyPose and DeepIM: detection, coarse pose estimation, then iterative render-and-compare refinement.",
+      "sourceQuote": "the object. Similar to DeepIM [20] and CosyPose [4], our method consists of three components (1)",
+      "sourceLocator": "§3; §1 'split the problem into three parts'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The paper states that it extends this approach to objects unseen at training time ... with a new coarse model, a new refiner and new training data (§1, §3.2, App. A, B).",
+      "sourceQuote": "estimation, and (iii) iterative refinement via render & compare. We aim at extending this approach to",
+      "sourceLocator": "§1; §3 'requiring novel approaches for the coarse model, the refiner and the training data'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "reusing CosyPose's pose update and loss (without symmetry information) and its RGB augmentation",
+      "sourceQuote": "Our refiner network is trained using the same loss as in CosyPose [4], but without using symmetry",
+      "sourceLocator": "App. B; App. A 'We use the same pose update as DeepIM [20] and CosyPose [4]'; App. E 'the same data augmentation as CosyPose [4] for the RGB images'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "The page follows the arXiv v1 preprint (CoRL 2022).",
+      "sourceQuote": "arXiv:2212.06870v1 [cs.CV] 13 Dec 2022",
+      "sourceLocator": "cache header",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Two networks, a coarse model and a refiner, each a ResNet-34 backbone followed by spatial average pooling and one fully connected layer (§3.1)",
+      "sourceQuote": "Network architecture. Both the coarse and refiner networks consists of a ResNet-34 backbone",
+      "sourceLocator": "§3.1 (continues 'followed by spatial average pooling'; 'a single fully-connected layer')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The pose of a novel object depends on its shape and on its CAD coordinate system, so these are given to the networks as input, by rendering the CAD model",
+      "sourceQuote": "novel object are provided as inputs to the network by rendering multiple synthetic",
+      "sourceLocator": "Abstract; §1 first challenge",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Refiner: observed crop and renderings at the current pose estimate and three further viewpoints, four views in total, chosen so that 'the anchor point O projects to the image center'; from the rays through the image centres the network can infer the anchor point",
+      "sourceQuote": "the network can infer the location of the anchor point O as",
+      "sourceLocator": "§3.1 ('the intersection point of camera rays that pass through the image center'); Fig. 2(b) '3 additional viewpoints'; §4.3 '4 rendered views'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Optionally, depth and surface-normal channels are rendered, in addition to colour (§3.1).",
+      "sourceQuote": "depth and surface normal channels in the rendered image Ir . We normalize both input depth (if",
+      "sourceLocator": "§3.1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The network outputs 9 values: v_x, v_y, v_z for the translation update and two 3-vectors e_1, e_2 for the rotation update.",
+      "sourceQuote": "9 values corresponding to one 3-vector [vx , vy , vz ] to predict an update of the translation of a 3D",
+      "sourceLocator": "App. A; §3.1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "x^{k+1} = (v_x/f_x^C + x^k/z^k) z^{k+1}; y^{k+1} = (v_y/f_y^C + y^k/z^k) z^{k+1}; z^{k+1} = v_z z^k; R^{k+1}_CO = R(e1,e2) R^k_CO (App. A, Eq. 1-4), the update of DeepIM and CosyPose",
+      "sourceQuote": "Pose update. We use the same pose update as DeepIM [20] and CosyPose [4]. The network predicts",
+      "sourceLocator": "App. A, Eq. 1-4 (HTML LaTeX checked: \\left(\\frac{v_{x}}{f_{x}^{C}}+\\frac{x^{k}_{\\mathcal{O}}}{z^{k}_{\\mathcal{O}}}\\right)z^{k+1}_{\\mathcal{O}}, v_{z}z^{k}_{\\mathcal{O}}, R(e_{1},e_{2})R^{k}_{CO})",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "f^C_x, f^C_y the focal lengths of the virtual camera of the cropped image",
+      "sourceQuote": "are the (known) focal lengths that correspond to the (virtual) camera associated with the cropped",
+      "sourceLocator": "App. A",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "R(e_1,e_2) is obtained by orthogonalising the basis defined by e_1, e_2, a parametrisation that follows reference [68] of the paper (App. A).",
+      "sourceQuote": "e1 , e2 using [68] by orthogonalizing the basis defined by the two predicted rotation vectors e1 , e2",
+      "sourceLocator": "App. A",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Observed and rendered depth are clipped to [0, z^k+1] and centred as D/z^k - 1 (App. C, Eq. 18-19), so that the network becomes invariant to absolute depth.",
+      "sourceQuote": "to become invariant to the absolute depth values of the inputs, we normalize both observed and",
+      "sourceLocator": "App. C, Eq. 18-19 (HTML: D\\leftarrow\\text{clip}(D^{k},0,z^{k}_{\\mathcal{O}}+1); D\\leftarrow\\frac{D}{z^{k}_{\\mathcal{O}}}-1)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The refiner is trained with K=3 iterations and no gradient through rendering or across iterations.",
+      "sourceQuote": "We sum the loss over K = 3 refinement iterations to imitate how the refinement algorithm is applied",
+      "sourceLocator": "App. B (next line: 'error gradients are not backpropagated through rendering and iterations')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "2000 points sampled uniformly on the CAD surface with an L1 norm",
+      "sourceQuote": "where | · | is the L1 norm. In practice, we uniformly sample 2000 points on the surface of an object’s",
+      "sourceLocator": "App. B, Eq. 13",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "the loss disentangles the image-plane translation, the depth and the rotation terms (App. B, Eq. 13-17)",
+      "sourceQuote": "terms of this loss separate the influence of: xy translation (15), relative depth (16) and rotation (17).",
+      "sourceLocator": "App. B",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Coarse model posed as classification; score xi_j classifies 'whether the pose hypothesis is within the basin of attraction of the refiner'; highest score initialises refinement (§3.1)",
+      "sourceQuote": "whether the pose hypothesis is within the basin of attraction of the refiner. The highest scoring pose",
+      "sourceLocator": "§3.1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Training uses binary cross-entropy. Positives are poses sampled from the same perturbation distribution that the refiner is trained to correct, and sufficiently distinct poses are negatives (§3.2, App. D).",
+      "sourceQuote": "negatives. The model is then trained with binary cross entropy loss.",
+      "sourceLocator": "§3.2 ('The positives are sampled from the same')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "As several poses can be scored as correct, symmetries are handled implicitly and symmetry knowledge is not needed in training (§3.1).",
+      "sourceQuote": "classification, our method can implicitly handle object symmetries, as multiple poses can be classified",
+      "sourceLocator": "§3.1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Hypotheses (App. D): 26 cameras on a cube of size 2 z^0 (corners, half-sides, face centres), in-plane rotations 90/180/270: 26 x 4 = 104 hypotheses, 1 positive and 103 negatives; positives about 30% of a mini-batch.",
+      "sourceQuote": "of 26 ∗ 4 = 104 cameras with one positive and 103 negatives.",
+      "sourceLocator": "App. D ('cube of size 2zO'; 'around 30% of the total numbers of images in a mini-batch')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "At test time the depth is guessed at 1 m, the anchor x, y come from the detection centre and the depth is updated from the ratio of box sizes; with P=5 orientations this gives 5 x 104 = 520 hypotheses.",
+      "sourceQuote": "5 ∗ 104 = 520 pose hypotheses.",
+      "sourceLocator": "App. D, Eq. 20-21 ('= 1m'; 'We repeat the operation P = 5 times')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "2 million photorealistic images rendered with BlenderProc, over 20K models from ShapeNet and Google Scanned Objects dropped on a plane with a physics simulator, randomised materials, backgrounds, lighting and cameras (§1, §3.2)",
+      "sourceQuote": "highly diverse synthetic dataset consisting of 2 million photorealistic [31] images depicting over 20K",
+      "sourceLocator": "§1; §3.2 ('dropped them on a plane using a physics simulator'; 'Materials, background textures, lighting and camera positions are randomized')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "perturbation with Gaussian translation standard deviations of \"(0.02, 0.02, 0.05) centimeters\", as printed in the paper (§3.2, repeated in App. D), and random Euler-angle rotations with a standard deviation of 15 degrees per axis",
+      "sourceQuote": "of (0.02, 0.02, 0.05) centimeters and rotation is sampled as random Euler angles with a standard",
+      "sourceLocator": "§3.2 and App. D ('standard deviation of 15 degrees in each axis')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Depth is augmented with blur, ellipse dropout and correlated and uncorrelated noise (App. E).",
+      "sourceQuote": "inspiration from the augmentations used in [70, 71, 72]. Augmentations include blur, ellipse dropout,",
+      "sourceLocator": "App. E (next line 'correlated and uncorrelated noise')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Training takes 32 hours for the coarse model and 48 hours for the refiner on 32 V-100 GPUs (App. E).",
+      "sourceQuote": "GPU hardware and training time. Training time is respectively 32 and 48 hours for the coarse",
+      "sourceLocator": "App. E ('and refiner models using 32 V-100 GPUs')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "No fine-tuning is applied to novel objects at test time.",
+      "sourceQuote": "novel objects does not require any fine-tuning on the target objects.",
+      "sourceLocator": "App. E",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The 7 BOP core datasets (LM-O, T-LESS, TUD-L, IC-BIN, ITODD, HB, YCB-V; 132 objects) with BOP AR, and ModelNet with 7 classes (§4.1)",
+      "sourceQuote": "YCB-Video (YCB-V) [47]. These datasets exhibit 132 different objects in cluttered scenes with",
+      "sourceLocator": "§4.1 ('(bathtub, bookshelf, guitar, range hood, sofa, tv stand and wardrobe)')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "the Zephyr comparison rows use PPF and SIFT detections and pose hypotheses, as in Zephyr (§4.2)",
+      "sourceQuote": "PPF and SIFT, similar to the state-of-the-art method Zephyr [21]. For each object detection, these",
+      "sourceLocator": "§4.2 ('We first use the detections and pose hypotheses provided by a combination of')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table 1: CosyPose (RGB; trained on target objects) 57.0",
+      "sourceQuote": "CosyPose [4]                   7       CosyPose       7              63.3   64.0   68.5     58.3   21.6    65.6    57.4     57.0",
+      "sourceLocator": "Table 1 row 1 (PDF p. 6)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Table 1: SurfEmb 65.0; SurfEmb + ICP 75.2",
+      "sourceQuote": "66.3   73.5   71.5     58.8   41.3    79.1    64.7     65.0",
+      "sourceLocator": "Table 1 rows 2-3 (row 3 mean 75.2)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table 1: CosyPose coarse 42.3; + MegaPose refiner (RGB) 59.6; (RGB-D) 66.0",
+      "sourceQuote": "53.6   52.0   57.6     53.0   13.1    33.5    33.3     42.3",
+      "sourceLocator": "Table 1 rows 8-10 (row 9 59.6; row 10 66.0 with RGB-D tick)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Table 1: MegaPose coarse only 16.2; coarse + refiner (RGB) 54.5; (RGB-D) 57.2",
+      "sourceQuote": "58.3   54.3   71.2     37.1   40.4    75.7    63.3     57.2",
+      "sourceLocator": "Table 1 rows 11-13 (row 11 mean 16.2; row 12 mean 54.5)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Per dataset RGB 53.7, 62.2, 58.4, 43.6, 30.1, 72.9, 60.4; RGB-D 58.3, 54.3, 71.2, 37.1, 40.4, 75.7, 63.3",
+      "sourceQuote": "53.7   62.2   58.4     43.6   30.1    72.9    60.4     54.5",
+      "sourceLocator": "Table 1 rows 12-13",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Against Zephyr, with PPF and SIFT hypotheses, MegaPose coarse + refiner scores 57.0 on LM-O and 62.3 on YCB-V, where Zephyr scores 59.8 and 51.6.",
+      "sourceQuote": "our method achieves a +10.7 AR score improvement compared to Zephyr (row 6). Averaged across",
+      "sourceLocator": "Table 1 rows 6-7 (PDF p. 6); §4.2 (62.3-51.6 = 10.7)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "its RGB refiner performs better on average than the CosyPose refiner while not having seen the BOP objects in training",
+      "sourceQuote": "(row 9) performs better than the CosyPose refiner (row 1) on average, while not having seen the BOP",
+      "sourceLocator": "§4.2",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "SurfEmb performs better than MegaPose but relies on training on the target objects (§4.2)",
+      "sourceQuote": "approach, but heavily relies on the knowledge of the objects for training and cannot generalize to",
+      "sourceLocator": "§4.2",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "ModelNet: initial poses are ground truth with added noise (§4.1), overlapping ShapeNet categories removed from training (§4.2); columns (5°,5 cm), ADD (0.1d), Proj2D (5 px)",
+      "sourceQuote": "the test ones in ModelNet from our training set in order to provide a fair comparison on novel",
+      "sourceLocator": "§4.2; §4.1 'by adding noise to the ground truth'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Table 2: DeepIM (RGB-D) 64.3/83.6/73.3; Multi-Path 84.8/90.1/81.6; LatentFusion (RGB-D) 85.5/94.3/94.7; MegaPose RGB 88.6/90.5/88.9; RGB-D 97.6/98.9/97.5",
+      "sourceQuote": "LatentFusion[15]         X          85.5           94.3            94.7",
+      "sourceLocator": "Table 2 (PDF p. 7)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 3 uses the RGB-only refiner; BOP5 = mean AR of LM-O, T-LESS, TUD-L, IC-BIN, YCB-V",
+      "sourceQuote": "Average recall is reported on BOP5 (mean of LM-O, T-LESS, TUD-L, IC-BIN and YCB-V) and ModelNet.",
+      "sourceLocator": "Table 3 caption; §4.3 'we consider the RGB-only refiner'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Views 1/2/4 with normals: BOP5 52.0/59.0/61.7; 4 views no normals 59.1; ModelNet ADD 83.3/90.4/96.1/83.1",
+      "sourceQuote": "4           X         61.7       96.1        GSO                 1000               62.2       95.7",
+      "sourceLocator": "Table 3(a) (PDF p. 8)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Training objects 10+100 ... 1000+20000: BOP5 47.9/49.3/56.9/59.3/61.7, ModelNet 28.7/80.3/82.0/89.3/96.1; GSO 1000: 62.2/95.7; BOP 132: 62.6/93.4",
+      "sourceQuote": "GSO+ShapeNet        10 + 100           47.9       28.7",
+      "sourceLocator": "Table 3(b) (PDF p. 8)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "PPF hypotheses (Halcon 20.05, same as Zephyr's) re-scored by MegaPose coarse: YCB-V / LM-O 61.6 / 52.1 vs PPF 52.7 / 34.4 and PPF+Zephyr 59.8 / 45.8",
+      "sourceQuote": "PPF+Our coarse          61.6      52.1",
+      "sourceLocator": "Table 4, App. F ('Halcon 20.05'; 'the same pose hypotheses used in Zephyr [21]')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Raising M from 104 to 520 adds 11.4 BOP5 AR, and 4608 hypotheses add only 0.9 more (App. F).",
+      "sourceQuote": "improves from M=104 to M=520 (+11.4 AR on BOP5) while keeping the running-time of the coarse",
+      "sourceLocator": "App. F ('(+0.9 AR) for 4608 hypotheses')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "One refiner iteration takes about 50 ms on an RTX 2080 GPU, and the refiner runs at 20 Hz (§4.2, §4.4).",
+      "sourceQuote": "One iteration of our refiner takes approximately 50 milliseconds on a RTX 2080 GPU, making it",
+      "sourceLocator": "§4.2; §4.4 'the refiner which runs at 20Hz'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "the 20 Hz tracking mode runs the coarse model on the first frame and one refiner iteration per subsequent frame (Appendix, introduction)",
+      "sourceQuote": "frame of a video sequence, and then applying one iteration of the refiner on each new image, using",
+      "sourceLocator": "Appendix introduction ('This approach can process 20 images per second.')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The coarse model takes around 2.5 s per object for M=520 (§4.4); App. F gives 1.6 s for M=520 and 0.3 s for M=120, with no GPU named for the coarse timings.",
+      "sourceQuote": "coarse model. We use M = 520 pose hypotheses per object which takes around 2.5 seconds to be",
+      "sourceLocator": "§4.4; App. F 'model reasonable (1.6 seconds for M=520 compared to 0.3 seconds for M=120)'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Novelty: refiner receiving CAD shape and coordinate system through four rendered views, one network for unseen objects (§3.1)",
+      "sourceQuote": "by using 4 rendered views pointing towards the anchor point, see Figure 2(b). Table 3(a) shows the",
+      "sourceLocator": "§4.3; Abstract",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Novelty: coarse model as classification of whether a hypothesis lies within the refiner's basin of attraction, no symmetry knowledge in training (§1, §3.1)",
+      "sourceQuote": "to classify whether pose TCO    is within the basin of attraction of the refiner. In other words, if the",
+      "sourceLocator": "§3.2; §1 Contributions",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Novelty: large synthetic training set whose diversity the paper reports as crucial for generalisation (Abstract, Table 3)",
+      "sourceQuote": "properties, and show that this diversity is crucial to obtain good generalization",
+      "sourceLocator": "Abstract",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Strength: 54.5 (RGB) and 57.2 (RGB-D) mean AR on BOP without target training, close to CosyPose's 57.0 trained on them (Table 1)",
+      "sourceQuote": "performance of both models is competitive with the learning-based refiner of CosyPose [4] (row 1)",
+      "sourceLocator": "§4.2; Table 1 rows 1, 12, 13",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Strength: MegaPose refiner raises CosyPose's coarse estimates from 42.3 to 59.6 (RGB) and 66.0 (RGB-D)",
+      "sourceQuote": "these initial pose estimates (+23.7 in average for the RGB-D model). Notably, the RGB-only method",
+      "sourceLocator": "§4.2; Table 1 rows 8-10 (66.0-42.3 = 23.7)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Strength: re-scores PPF hypotheses better than Zephyr on both datasets of Table 4 (App. F)",
+      "sourceQuote": "in the table 4. On both datasets, our coarse network is better than the two baselines (PPF and Zephyr)",
+      "sourceLocator": "App. F, Table 4",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Strength: applicable when the CAD model does not exactly match the real object, qualitative low-fidelity CAD examples (App. I, Fig. 8)",
+      "sourceQuote": "Our approach can be applied even if the 3D model of the object does not exactly matches the real",
+      "sourceLocator": "App. I",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Limitation: a CAD model, a 2D detection and the camera intrinsics are required (§3, App. A, D)",
+      "sourceQuote": "where fx and fy are the (known) focal lengths of the camera. We then update the depth estimate",
+      "sourceLocator": "App. D; §3 ('given an input RGB (or RGBD) image, Io , and a 3D model of'; 'we assume access to an object detector')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Limitation: 'The most common failure mode' is 'due to inaccurate initial pose estimates'; the refiner 'can fail if the initial error is too large' (§4.4)",
+      "sourceQuote": "is due to inaccurate initial pose estimates from the coarse model. The refiner model is trained to",
+      "sourceLocator": "§4.4 ('correct poses that are within a constrained range but can fail if the initial error is too large')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Limitation: Appendix H (YCB-V, per-object analysis) names three failure modes: similar appearance under different viewpoints (textureless bowl upright or flipped); asymmetric objects needing fine detail (scissors), refiner 'gets stuck into a local minimal due to an inaccurate coarse estimate'; CAD model of incorrect scale gives wrong depth (wooden block)",
+      "sourceQuote": "observed that our refiner gets stuck into a local minimal due to an inaccurate coarse estimate outside",
+      "sourceLocator": "App. H ('observed three main failure modes'; 'We carry out a per-object analysis of the performance of our approach on the YCB-V dataset')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Limitation: CosyPose-like regression coarse network with six views at the poles 'collapsed during training'; authors suggest symmetric training objects or difficulty reading 3D geometry from six distant views (App. F)",
+      "sourceQuote": "of a sphere centered on the object. The network collapsed during training, leading to large errors",
+      "sourceLocator": "App. F",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Limitation: a method trained on the target objects can be more accurate, as SurfEmb is on the BOP datasets (§4.2)",
+      "sourceQuote": "while not requiring to be trained on the test objects. The recent SurfEmb [3] performs better than our",
+      "sourceLocator": "§4.2",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Both estimate the pose of objects unseen in training by render-and-compare.",
+      "sourceQuote": "render-and-compare iterations. In addition to the color ren-",
+      "sourceLocator": "FoundationPose §3.2 Rendering; Abstract 'instantly applied at test-time to a novel object without fine-'; MegaPose title 'via Render & Compare'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "FoundationPose requires RGB-D input",
+      "sourceQuote": "model-free setups, using RGBD images. As seen in Fig. 1,",
+      "sourceLocator": "FoundationPose §1; Table 3 caption 'All methods use the RGBD modality.'; §3.3 translation initialised from 'the median depth'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "MegaPose runs on RGB or RGB-D.",
+      "sourceQuote": "Our method can consume either RGB or RGB-D images depending on the input modalities that are available.",
+      "sourceLocator": "MegaPose §3.2 footnote 1; §3 'Our approach can accept either'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Its Table 3 gives mean average recall over LM-O, T-LESS and YCB-V with Mask R-CNN detections: 83.3 for FoundationPose against 58.6 for MegaPose-RGBD, as the FoundationPose paper reports.",
+      "sourceQuote": "MegaPose-RGBD [32]                  ✓             58.3           54.3            63.3          58.6",
+      "sourceLocator": "FoundationPose Table 3 (rendered PDF p. 7 confirms values); §4.3 'All methods use Mask R-CNN [18] for 2D de-'; datasets 'Occluded-LINEMOD [1], YCB-Video [73] and T-'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "MegaPose's own paper reports a mean of 57.2 for its RGB-D refiner over the seven BOP datasets and 54.5 for RGB (its Table 1)",
+      "sourceQuote": "58.3   54.3   71.2     37.1   40.4    75.7    63.3     57.2",
+      "sourceLocator": "MegaPose Table 1 row 13 (row 12 mean 54.5); §4.2 'after running the refiner network, on RGB (row 12) or RGB-D (row 13) images'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "FoundationPose also supports a model-free setup from about 16 posed reference images",
+      "sourceQuote": "with the ground-truth annotation of the",
+      "sourceLocator": "FoundationPose §4.1 (HTML: 'reference images ... are selected from the training split of the datasets, equipped with the ground-truth annotation of the object pose'); §1 'with a small number (∼16) of'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "FoundationPose gives about 1.3 s per object for estimation on its own hardware",
+      "sourceQuote": "GPU. The pose estimation takes about 1.3 s for one ob-",
+      "sourceLocator": "FoundationPose §4.5 Running time ('Intel i9-10980XE CPU and NVIDIA RTX 3090')",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "MegaPose's coarse stage about 2.5 s for 520 hypotheses (§4.4) and about 50 ms per refiner iteration on an RTX 2080",
+      "sourceQuote": "coarse model. We use M = 520 pose hypotheses per object which takes around 2.5 seconds to be",
+      "sourceLocator": "MegaPose §4.4; §4.2 '50 milliseconds on a RTX 2080 GPU'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Reference 5: B. Wen, W. Yang, J. Kautz, S. T. Birchfield. FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects. CVPR, 2024. arXiv:2312.08344",
+      "sourceQuote": "arXiv:2312.08344v2 [cs.CV] 26 Mar 2024",
+      "sourceLocator": "cache header; docs/papers/index.yaml wen2024-foundationpose (authors, year 2024, CVPR, arXiv 2312.08344)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "relation compared_with foundationpose (confidence medium); caution: \"FoundationPose needs RGB-D; it beats MegaPose-RGBD 83.3 vs 58.6 mean AR on LM-O, T-LESS, YCB-V (Mask R-CNN detections). MegaPose also runs on RGB alone, so not a generalisation.\"",
+      "sourceQuote": "like MegaPose [32], which renders multiple views around",
+      "sourceLocator": "FoundationPose §3.3 ('Unlike MegaPose [32], which renders multiple views around the coarse pose to find the anchor point, we observed rendering a single view ... suffices'); Table 3 (MegaPose-RGBD baseline)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "relation extended_by megapose (confidence medium) — authored on content/models/cosypose.md; caution: \"MegaPose extends CosyPose's detect/coarse/render-and-compare pipeline to objects unseen in training, with a new coarse classifier, a 4-view rendered refiner and data.\"",
+      "sourceQuote": "estimation, and (iii) iterative refinement via render & compare. We aim at extending this approach to",
+      "sourceLocator": "MegaPose §1 (next line 'novel objects unseen at training time.'; 'Extending the paradigm from [4] presents three major'); §3 'requiring novel approaches for the coarse model, the refiner and the training data'; App. A/B/E reuse CosyPose's update, loss, RGB augmentation",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c020",
+      "claim": "The depth update is multiplicative, so v_z is a depth ratio.",
+      "sourceQuote": "zO      =    vz zO ,",
+      "sourceLocator": "App. A Eq. 3",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "From Eq. 3, z^{k+1} = v_z z^k, hence v_z = z^{k+1}/z^k; correct."
+    },
+    {
+      "id": "c036",
+      "claim": "For the complete set of results (Table 1, rows 8-13: CosyPose coarse estimates and MegaPose's own rows) the detections come from Mask-RCNN networks trained on the synthetic PBR data of the target objects",
+      "sourceQuote": "trained on the synthetic PBR data of the target objects [2] which are publicly available for each dataset.",
+      "sourceLocator": "§4.2 ('Next, we provide a complete set of results using the detections from Mask-RCNN networks.')",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "§4.2 names rows 11-13 explicitly in that paragraph; rows 8-10 (CosyPose coarse estimates) are introduced in the next paragraph without naming a detector. Reading 'complete set of results' as rows 8-13 is a reasonable inference (App. F also uses 'the Mask-RCNN detector from CosyPose [4]') but not stated for rows 8-10. Optional precision: 'For MegaPose's own rows (Table 1, rows 11-13) ... ; the CosyPose coarse rows 8-10 are presumably on the same detections (not stated)'."
+    },
+    {
+      "id": "c057",
+      "claim": "Parameter count and FLOPs are not reported.",
+      "sourceQuote": "Network architecture. Both the coarse and refiner networks consists of a ResNet-34 backbone",
+      "sourceLocator": "§3.1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "Full-text search of the cache finds no parameter or FLOP count; statement correct."
+    },
+    {
+      "id": "c069",
+      "claim": "Limitation: AR is lower on ITODD and IC-BIN than on other datasets (Table 1); the paper gives no explanation.",
+      "sourceQuote": "53.7   62.2   58.4     43.6   30.1    72.9    60.4     54.5",
+      "sourceLocator": "Table 1 rows 12-13",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "RGB: ITODD 30.1 and IC-BIN 43.6 are the two lowest; RGB-D: ITODD 40.4, IC-BIN 37.1 the two lowest. No explanation in the text. Correct."
+    },
+    {
+      "id": "c075",
+      "claim": "On reported accuracy FoundationPose leads.",
+      "sourceQuote": "Ours                      ✓             78.8           83.0            88.0          83.3",
+      "sourceLocator": "FoundationPose Table 3 (PDF p. 7)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "Holds for the only shared benchmark (RGB-D, LM-O/T-LESS/YCB-V, Table 3): 83.3 vs 58.6, and per dataset 78.8 vs 58.3, 83.0 vs 54.3, 88.0 vs 63.3. The next sentence scopes it correctly; no RGB-only comparison exists, where FoundationPose has no result."
+    },
+    {
+      "id": "c078",
+      "claim": "that mean covers different datasets from the 58.6 above",
+      "sourceQuote": "58.3   54.3   71.2     37.1   40.4    75.7    63.3     57.2",
+      "sourceLocator": "MegaPose Table 1 row 13; FoundationPose Table 3",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "Correct (7 vs 3 datasets), but the 58.6 is computed from the same row-13 numbers (LM-O 58.3, T-LESS 54.3, YCB-V 63.3) - it is the same run restricted to three datasets, not a different measurement. See o002."
+    },
+    {
+      "id": "c081",
+      "claim": "Neither paper reports a head-to-head timing",
+      "sourceQuote": "nificantly faster than previous render-and-compare meth-",
+      "sourceLocator": "FoundationPose §1 (cites [32, 36, 67]); §4.5 Running time",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "MegaPose (2022) predates FoundationPose; FoundationPose gives only its own timing. Its only cross-method speed statement is qualitative: rendering 'significantly faster than previous render-and-compare methods [32, 36, 67]' ([32] = MegaPose), about its neural-field rendering, with no measured comparison. So 'no head-to-head timing' is correct; mentioning the qualitative claim would be fairer to FoundationPose (optional)."
+    },
+    {
+      "id": "c084",
+      "claim": "What remains for MegaPose: it works without a depth sensor",
+      "sourceQuote": "ZePHyR [21] strongly relies on the depth modality, whereas our approach can also be used in",
+      "sourceLocator": "MegaPose §2 (next line 'RGB-only images'); Table 1 row 12 (RGB, 54.5)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "Follows from MegaPose running on RGB (Table 1 row 12, Table 2) and FoundationPose being RGBD-only. Page's inference, correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c054",
+      "claim": "The benchmark results apply 5 refiner iterations per object (§4.2, Fig. 3)",
+      "location": "Complexity",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "coarse network, and apply 5 iterations of our refiner. Results are reported in row 7. On YCB-V,",
+      "sourceLocator": "§4.2; Fig. 3 caption 'after applying 5 iterations of our refiner'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "Page generalises to 'the benchmark results'; the paper states 5 iterations only for the PPF/SIFT-hypothesis row (Table 1 row 7) and for the qualitative Fig. 3 (plus the SurfEmb runtime comparison). No iteration count is stated for the Mask-RCNN rows 9-13 or for ModelNet Table 2.",
+      "proposedFix": "'The benchmark results apply 5 refiner iterations per object (§4.2, Fig. 3);' -> 'The paper states 5 refiner iterations for the PPF/SIFT-hypothesis results (Table 1 row 7) and the qualitative results of Fig. 3 (§4.2); it gives no count for the other rows;'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/megapose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "Implementations: official repo github.com/megapose6d/megapose6d @ f3b8e12, PyTorch, Apache-2.0; LICENSE at pinned commit is Apache-2.0, README states Apache 2.0; pretrained-weight licences not verified",
+      "location": "Implementations / frontmatter implementations[]",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": null,
+      "note": "No repo cache among the listed sources; the paper only says code, dataset and models are on the project page [1] ('megapose6d.github.io'). Licence, commit and framework need the repo itself.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "licences are repository facts, not in the paper caches; MegaPose LICENSE/README and FoundationPose LICENSE read by the first-pass verifiers by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c080",
+      "claim": "FoundationPose also supports ... tracking; MegaPose needs a CAD model.",
+      "location": "## When to choose MegaPose over FoundationPose ¶3",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "in tracking mode on several videos. Tracking consists in running the coarse estimator on the first",
+      "sourceLocator": "MegaPose Appendix introduction; §4.4 'the object can be tracked using the refiner which runs at 20Hz'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "FoundationPose does support tracking (its Tables 4-5; 'Tracking runs much faster at ∼32 Hz'), and MegaPose does need a CAD model (correct). But listing tracking as something FoundationPose 'also supports' in contrast to MegaPose is unfair to MegaPose: the MegaPose paper describes a tracking mode (coarse once, one refiner iteration per frame, 20 images per second), which this page's own Complexity section reports. The real difference is that FoundationPose benchmarks tracking (YCBInEOAT, YCB-Video) and MegaPose reports none.",
+      "proposedFix": "'FoundationPose also supports a model-free setup from about 16 posed reference images and tracking; MegaPose needs a CAD model.' -> 'FoundationPose also supports a model-free setup from about 16 posed reference images; MegaPose needs a CAD model. Both have a tracking mode, but only FoundationPose benchmarks it (YCBInEOAT, YCB-Video; about 32 Hz), while MegaPose describes one refiner iteration per frame at 20 Hz without a tracking benchmark (§4.4, Appendix).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/megapose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c085",
+      "claim": "its official code is under Apache-2.0, while the FoundationPose repository carries a non-commercial NVIDIA licence (the repositories' licences, not the papers')",
+      "location": "## When to choose MegaPose over FoundationPose ¶4",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Correctly attributed to the repositories, not the papers. Neither repository is cached among the listed sources (no docs/sources cache for either), and neither paper states a licence, so both licence statements are unverifiable from the caches.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "licences are repository facts, not in the paper caches; MegaPose LICENSE/README and FoundationPose LICENSE read by the first-pass verifiers by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c087",
+      "claim": "Reference 1: Y. Labbé, L. Manuelli, A. Mousavian, S. Tyree, S. Birchfield, J. Tremblay, J. Carpentier, M. Aubry, D. Fox, J. Sivic. MegaPose ... CoRL, 2022. arXiv:2212.06870",
+      "location": "References #1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Stan Birchfield 2         Jonathan Tremblay   2",
+      "sourceLocator": "cache title block; docs/papers/index.yaml labbe2022-megapose (year 2022, CoRL)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true,
+      "note": "Year 2022 and CoRL match the index. Author forms differ from the index ('S. T. Birchfield', 'J. Šivic'); the paper prints 'Stan Birchfield' and 'Josef Sivic', so the page follows the paper, but the FoundationPose page's reference to MegaPose uses the index forms. Cosmetic.",
+      "proposedFix": "'S. Tyree, S. Birchfield, J. Tremblay' -> 'S. Tyree, S. T. Birchfield, J. Tremblay' and 'D. Fox, J. Sivic.' -> 'D. Fox, J. Šivic.' (to match docs/papers/index.yaml)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/megapose.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The 83.3 vs 58.6 comparison gives no hint that MegaPose's weak link is its coarse stage: in MegaPose's own Table 1 the same RGB-D refiner started from CosyPose's (object-specific) coarse estimates reaches 71.2 / 63.8 / 69.2 on LM-O / T-LESS / YCB-V, and MegaPose §4.4 names inaccurate coarse estimates as the most common failure. Without this a reader may attribute the whole gap to the refiner. (Fairness to MegaPose; the CosyPose coarse model is not novel-object, so this is context, not a competing number.)",
+      "location": "## When to choose MegaPose over FoundationPose, ¶2 after the 57.2 / 54.5 sentence",
+      "sourceQuote": "10    CosyPose [4]                   7       Ours           X      X       71.2   63.8   85.0     55.1   39.9    73.2    69.2     66.0",
+      "sourceLocator": "MegaPose Table 1 row 10; §4.4 'The most common failure mode'",
+      "sourceId": "labbe2022-megapose",
+      "proposedFix": "Add after 'that mean covers different datasets from the 58.6 above.': 'MegaPose's paper names inaccurate coarse estimates as its most common failure (§4.4); its refiner started from CosyPose's object-specific coarse estimates reaches 66.0 over the seven datasets (Table 1), a setting FoundationPose's table does not cover.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/megapose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The section says the 57.2 mean 'covers different datasets from the 58.6 above' but not that the 58.6 is computed from the very same MegaPose run (Table 1 row 13: MegaPose coarse + RGB-D refiner, Mask-RCNN detections): FoundationPose's LM-O/T-LESS/YCB-V entries 58.3/54.3/63.3 are copied from it. Without this the two figures read as independent measurements.",
+      "location": "## When to choose MegaPose over FoundationPose, ¶2",
+      "sourceQuote": "MegaPose-RGBD [32]                  ✓             58.3           54.3            63.3          58.6",
+      "sourceLocator": "FoundationPose Table 3; MegaPose Table 1 row 13 '58.3   54.3   71.2     37.1   40.4    75.7    63.3     57.2'",
+      "sourceId": "wen2024-foundationpose",
+      "proposedFix": "'MegaPose's own paper reports a mean of 57.2 for its RGB-D refiner over the seven BOP datasets and 54.5 for RGB (its Table 1); that mean covers different datasets from the 58.6 above.' -> 'MegaPose's own paper reports a mean of 57.2 over the seven BOP datasets for its full RGB-D pipeline (MegaPose coarse model + RGB-D refiner) and 54.5 for RGB (its Table 1); the 58.6 is the mean of that same RGB-D row on LM-O, T-LESS and YCB-V (58.3, 54.3, 63.3).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/megapose.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 part 2: full re-verification against both papers after the FoundationPose comparison section was added; five dictated fixes then applied, not re-read"
+}

@@ -672,6 +672,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/clip",
       "draft": false
     },
+    "cosypose": {
+      "slug": "cosypose",
+      "type": "model",
+      "title": "CosyPose",
+      "summary": "Multi-view, multi-object 6D pose from RGB images with unknown cameras: a DeepIM-style render-and-compare refiner gives per-view candidates, RANSAC-style matching of candidate pairs recovers relative camera poses and groups candidates into objects, and an object-level bundle adjustment refines the whole scene.",
+      "path": "/atlas/cosypose",
+      "draft": false
+    },
     "deeplab-semantic-segmentation": {
       "slug": "deeplab-semantic-segmentation",
       "type": "model",
@@ -752,6 +760,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/dinov3",
       "draft": false
     },
+    "dope": {
+      "slug": "dope",
+      "type": "model",
+      "title": "DOPE",
+      "summary": "Single-RGB-image 6-DoF pose estimation of known household objects: a six-stage fully convolutional network predicts belief maps for the projected 3D bounding-cuboid vertices and centroid plus vertex-to-centroid vector fields, PnP recovers the pose, and training uses only synthetic domain-randomised and photorealistic images.",
+      "path": "/atlas/dope",
+      "draft": false
+    },
     "dpt": {
       "slug": "dpt",
       "type": "model",
@@ -814,6 +830,14 @@ export const contentGraph: ContentGraph = {
       "title": "FocalClick",
       "summary": "Practical click-based interactive segmentation that runs each click as a small local-crop forward pass (Segmentor on a Target Crop, Refiner on a Focus Crop) and composits results back via Progressive Merge — sub-300 ms per click on CPU (hrnet18s-S2) with first-class support for refining preexisting masks.",
       "path": "/atlas/focalclick",
+      "draft": false
+    },
+    "foundationpose": {
+      "slug": "foundationpose",
+      "type": "model",
+      "title": "FoundationPose",
+      "summary": "Unified RGB-D 6D pose estimation and tracking for novel objects from either a CAD model or about 16 posed reference images: a neural object field renders the object when no CAD model exists, a transformer refiner updates each of 504 initial hypotheses, and a hierarchical ranker trained with a pose-conditioned triplet loss picks the output; trained on synthetic data only.",
+      "path": "/atlas/foundationpose",
       "draft": false
     },
     "googlenet": {
@@ -896,6 +920,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/mate-checkerboard-detector",
       "draft": false
     },
+    "megapose": {
+      "slug": "megapose",
+      "type": "model",
+      "title": "MegaPose",
+      "summary": "6D pose of objects unseen in training from a CAD model given only at test time: a coarse network scores rendered pose hypotheses, a render-and-compare refiner fed with four rendered views of the CAD model updates the best one, both trained on 2 million synthetic images; RGB or RGB-D input.",
+      "path": "/atlas/megapose",
+      "draft": false
+    },
     "midas": {
       "slug": "midas",
       "type": "model",
@@ -934,6 +966,14 @@ export const contentGraph: ContentGraph = {
       "title": "MobileSAM",
       "summary": "Lightweight SAM family — replaces SAM's heavy ViT-H image encoder (632M params, ~452 ms on a single GPU) with a distilled TinyViT encoder (5.78M params, ~8 ms), keeping SAM's prompt encoder + mask decoder frozen and unchanged; MobileSAMv2 adds an object-aware prompt sampler (YOLOv8-style detector → bounding-box prompts) that replaces SAM's 32×32 grid-prompt + NMS pipeline for the Segment-Everything task, cutting the prompt-encoding + mask-decoding stage of Segment-Everything from ≈1616 ms to ≈97 ms (≥16×, image encoder excluded) at equivalent mask AR.",
       "path": "/atlas/mobilesam",
+      "draft": false
+    },
+    "nocs": {
+      "slug": "nocs",
+      "type": "model",
+      "title": "NOCS",
+      "summary": "Category-level 6D pose and size estimation of unseen object instances from one RGB-D image: a Mask R-CNN network with three added heads predicts a Normalized Object Coordinate Space (NOCS) map per instance, and a similarity fit (Umeyama with RANSAC) between that map and the masked depth points gives rotation, translation and scale.",
+      "path": "/atlas/nocs",
       "draft": false
     },
     "patchcore": {
@@ -1630,6 +1670,12 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "dope",
+          "confidence": "medium",
+          "caution": "DOPE recovers pose with 'a standard perspective-n-point (PnP) algorithm' (cited as EPnP) on the detected cuboid vertices; no RANSAC or refinement is stated."
+        },
         {
           "type": "feeds_into",
           "target": "pvnet",
@@ -2921,6 +2967,37 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "cosypose": {
+      "prerequisites": [
+        "pose-estimation",
+        "bundle-adjustment",
+        "ransac",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "megapose",
+          "confidence": "medium",
+          "caution": "MegaPose extends CosyPose's detect/coarse/render-and-compare pipeline to objects unseen in training, with a new coarse classifier, a 4-view rendered refiner and data."
+        },
+        {
+          "type": "compared_with",
+          "target": "posecnn",
+          "confidence": "medium",
+          "caution": "On YCB-Video CosyPose refines PoseCNN's own detections and coarse poses, so Table 1a measures the added refiner; its 61.3 is PoseCNN's Table II averaged under ADD(-S).",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "pvnet",
+          "confidence": "medium",
+          "caution": "CosyPose's Table 1a compares only its single-view refiner, started from PoseCNN's coarse poses, with PVNet; its multi-view stages have no PVNet counterpart.",
+          "mirrored": true
+        }
+      ]
+    },
     "deeplab-semantic-segmentation": {
       "prerequisites": [],
       "failureModes": [],
@@ -3146,6 +3223,22 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": []
+    },
+    "dope": {
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "posecnn",
+          "confidence": "medium",
+          "caution": "DOPE's PoseCNN figures, on five YCB-Video objects, agree with PoseCNN's colour-only results without ICP; DOPE trains on synthetic data only.",
+          "mirrored": true
+        }
+      ]
     },
     "dpt": {
       "prerequisites": [
@@ -3411,6 +3504,21 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "foundationpose": {
+      "prerequisites": [
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "megapose",
+          "confidence": "medium",
+          "caution": "FoundationPose needs RGB-D; it beats MegaPose-RGBD 83.3 vs 58.6 mean AR on LM-O, T-LESS, YCB-V (Mask R-CNN detections). MegaPose also runs on RGB alone, so not a generalisation.",
+          "mirrored": true
+        }
+      ]
+    },
     "googlenet": {
       "prerequisites": [
         "convolutional-neural-network"
@@ -3566,6 +3674,12 @@ export const contentGraph: ContentGraph = {
       "relations": [
         {
           "type": "feeds_into",
+          "target": "nocs",
+          "confidence": "high",
+          "caution": "NOCS keeps Mask R-CNN's class, box and mask heads and adds three NOCS-map heads; pose and size come from a separate Umeyama + RANSAC fit."
+        },
+        {
+          "type": "feeds_into",
           "target": "pointrend",
           "confidence": "medium",
           "caution": "PointRend replaces Mask R-CNN's mask head for instance segmentation; it also plugs into DeepLabV3/SemanticFPN for semantic segmentation."
@@ -3684,6 +3798,20 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "megapose": {
+      "prerequisites": [
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "foundationpose",
+          "confidence": "medium",
+          "caution": "FoundationPose needs RGB-D; it beats MegaPose-RGBD 83.3 vs 58.6 mean AR on LM-O, T-LESS, YCB-V (Mask R-CNN detections). MegaPose also runs on RGB alone, so not a generalisation."
+        }
+      ]
+    },
     "midas": {
       "prerequisites": [
         "monocular-depth-estimation",
@@ -3782,6 +3910,14 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "nocs": {
+      "prerequisites": [
+        "pose-estimation",
+        "ransac"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "patchcore": {
       "prerequisites": [
         "visual-anomaly-detection",
@@ -3827,6 +3963,18 @@ export const contentGraph: ContentGraph = {
       "relations": [
         {
           "type": "compared_with",
+          "target": "dope",
+          "confidence": "medium",
+          "caution": "DOPE's PoseCNN figures, on five YCB-Video objects, agree with PoseCNN's colour-only results without ICP; DOPE trains on synthetic data only."
+        },
+        {
+          "type": "compared_with",
+          "target": "cosypose",
+          "confidence": "medium",
+          "caution": "On YCB-Video CosyPose refines PoseCNN's own detections and coarse poses, so Table 1a measures the added refiner; its 61.3 is PoseCNN's Table II averaged under ADD(-S)."
+        },
+        {
+          "type": "compared_with",
           "target": "densefusion",
           "confidence": "medium",
           "caution": "PoseCNN estimates pose from colour alone and uses depth only for ICP refinement; DenseFusion requires RGB-D input."
@@ -3847,6 +3995,12 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "compared_with",
+          "target": "cosypose",
+          "confidence": "medium",
+          "caution": "CosyPose's Table 1a compares only its single-view refiner, started from PoseCNN's coarse poses, with PVNet; its multi-view stages have no PVNet counterpart."
+        },
         {
           "type": "compared_with",
           "target": "posecnn",
@@ -4238,6 +4392,12 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "dope",
+          "confidence": "medium",
+          "caution": "DOPE's image features are the first ten layers of ImageNet-pretrained VGG-19, reduced 512→256→128 before six belief-map stages."
+        },
         {
           "type": "feeds_into",
           "target": "posecnn",
@@ -5551,6 +5711,14 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "cosypose": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "deeplab-semantic-segmentation": {
       "usedBy": [],
       "affects": [],
@@ -5720,6 +5888,25 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "dope": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "epnp",
+          "confidence": "medium",
+          "caution": "DOPE recovers pose with 'a standard perspective-n-point (PnP) algorithm' (cited as EPnP) on the detected cuboid vertices; no RANSAC or refinement is stated."
+        },
+        {
+          "slug": "vgg",
+          "confidence": "medium",
+          "caution": "DOPE's image features are the first ten layers of ImageNet-pretrained VGG-19, reduced 512→256→128 before six belief-map stages."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "dpt": {
       "usedBy": [],
       "affects": [],
@@ -5851,6 +6038,14 @@ export const contentGraph: ContentGraph = {
           "caution": "SegFormer-B0 and SegFormer-B3 are explicit Segmentor backbones in FocalClick Table 3; the MiT encoder + all-MLP decoder is reused and the decoder logits feed FocalClick's Refiner."
         }
       ],
+      "hasLearnedAlternative": []
+    },
+    "foundationpose": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
       "hasLearnedAlternative": []
     },
     "googlenet": {
@@ -6000,6 +6195,20 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "megapose": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "cosypose",
+          "confidence": "medium",
+          "caution": "MegaPose extends CosyPose's detect/coarse/render-and-compare pipeline to objects unseen in training, with a new coarse classifier, a 4-view rendered refiner and data."
+        }
+      ],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "midas": {
       "usedBy": [],
       "affects": [],
@@ -6066,6 +6275,20 @@ export const contentGraph: ContentGraph = {
         }
       ],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "nocs": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "mask-rcnn",
+          "confidence": "high",
+          "caution": "NOCS keeps Mask R-CNN's class, box and mask heads and adds three NOCS-map heads; pose and size come from a separate Umeyama + RANSAC fit."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "patchcore": {
@@ -6409,6 +6632,7 @@ export const contentGraph: ContentGraph = {
     "bundle-adjustment": {
       "usedBy": [
         "colmap",
+        "cosypose",
         "dust3r",
         "feed-forward-3d-reconstruction",
         "mei-rives-omni-calibration",
@@ -6801,7 +7025,9 @@ export const contentGraph: ContentGraph = {
         "aruco-fiducial-markers",
         "bundle-adjustment",
         "camera-distortion-models",
+        "cosypose",
         "depth-anything-3",
+        "dope",
         "dust3r",
         "epipolar-geometry",
         "epnp",
@@ -6839,18 +7065,23 @@ export const contentGraph: ContentGraph = {
         "apriltag",
         "aruco-fiducial-markers",
         "colmap",
+        "cosypose",
         "densefusion",
         "depth-anything-3",
+        "dope",
         "dornaika-robot-world-handeye",
         "dust3r",
         "epnp",
         "feed-forward-3d-reconstruction",
+        "foundationpose",
         "fusiello-compact-rectification",
         "hand-eye-calibration",
         "horaud-dornaika-handeye",
         "hybrid-2-5d-visual-servoing",
         "longuet-higgins-eight-point",
         "mast3r",
+        "megapose",
+        "nocs",
         "posecnn",
         "pvnet",
         "stereo-rectification",
@@ -6879,6 +7110,7 @@ export const contentGraph: ContentGraph = {
         "barath-magsac",
         "ccs-camera-calibration",
         "colmap",
+        "cosypose",
         "dlt-normalisation",
         "epipolar-geometry",
         "epnp",
@@ -6889,6 +7121,7 @@ export const contentGraph: ContentGraph = {
         "homography",
         "lin-sva-stitching",
         "lo-ransac",
+        "nocs",
         "pvnet",
         "raguram-usac",
         "spatially-varying-image-stitching",
@@ -7153,6 +7386,7 @@ export const contentGraph: ContentGraph = {
     "bisenet": 2,
     "ccdn-checkerboard-detector": 2,
     "ccs-camera-calibration": 3,
+    "cosypose": 2,
     "deeplab-semantic-segmentation": 0,
     "knowledge-distillation": 0,
     "deit": 3,
@@ -7166,6 +7400,7 @@ export const contentGraph: ContentGraph = {
     "dino": 3,
     "dinov2": 3,
     "dinov3": 4,
+    "dope": 2,
     "dpt": 3,
     "dust3r": 4,
     "efficientad": 3,
@@ -7174,6 +7409,7 @@ export const contentGraph: ContentGraph = {
     "fcn-semantic-segmentation": 0,
     "fpn": 2,
     "focalclick": 0,
+    "foundationpose": 2,
     "googlenet": 2,
     "hrnet": 2,
     "lightglue": 4,
@@ -7184,12 +7420,14 @@ export const contentGraph: ContentGraph = {
     "maskformer": 3,
     "mast3r": 4,
     "mate-checkerboard-detector": 2,
+    "megapose": 2,
     "midas": 2,
     "mnasnet": 2,
     "mobilenetv2": 2,
     "mobilenetv3": 2,
     "sam": 2,
     "mobilesam": 3,
+    "nocs": 2,
     "patchcore": 3,
     "pointrend": 2,
     "posecnn": 2,

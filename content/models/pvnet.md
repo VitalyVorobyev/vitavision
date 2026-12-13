@@ -9,6 +9,11 @@ difficulty: intermediate
 arch_family: cnn
 prerequisites: [pose-estimation, ransac, pinhole-camera-model]
 failureModes: []
+relations:
+  - type: compared_with
+    target: cosypose
+    confidence: medium
+    caution: "CosyPose's Table 1a compares only its single-view refiner, started from PoseCNN's coarse poses, with PVNet; its multi-view stages have no PVNet counterpart."
 sources:
   primary: peng2019-pvnet
   references:
@@ -16,6 +21,7 @@ sources:
     - lepetit2009-epnp
     - he2016-resnet
     - xiang2018-posecnn
+    - labbe2020-cosypose
   notes: |
     Eq. 1 (unit vector), Eq. 2 (voting score, theta = 0.99), Eqs. 3-4 (weighted mean and covariance), FPS keypoints: Section 3.1.
     Eq. 5 (Mahalanobis objective), EPnP initialisation, Levenberg-Marquardt: Section 3.2. Architecture, Eq. 6, data, schedule: Sections 4, 4.1.
@@ -118,6 +124,16 @@ The repository is the authors' release; its README points to a separate "clean-p
 - The paper does not discuss near-singular covariances $\boldsymbol\Sigma_k$ in Eq. 5, gives no sensitivity study for $\theta$, and has no limitations section.
 - For the choice between this model and PoseCNN, see [When to choose PoseCNN over PVNet](/atlas/posecnn#when-to-choose-posecnn-over-pvnet).
 
+## When to choose PVNet over CosyPose
+
+On YCB-Video the CosyPose paper's Table 1a reports AUC of ADD(-S) 73.4 for PVNet against 84.5 for CosyPose, single view; 73.4 is also PVNet's own Table 7 value. CosyPose is ahead on that table. Its figure starts from PoseCNN's detections and coarse poses on YCB-Video, so it measures a refiner applied to another network's output.
+
+CosyPose's multi-view stages (object matching across views, scene refinement) have no PVNet counterpart and need at least three inlier candidate pairs per view pair (CosyPose paper, §3.3). PVNet is single-view.
+
+The reasons to choose PVNet come from its own paper: keypoint voting is built for occlusion and truncation, with ADD(-S) 40.77 on Occlusion LINEMOD (Table 5) and 31.48 on Truncation LINEMOD (Table 6), and the paper reports about 25 fps on a 480x640 image on an Intel i7 3.7 GHz CPU with a GTX 1080 Ti GPU. CosyPose's paper reports about 320 ms for 4 views with 6 detections per view and states no hardware. The two timings are not comparable: the settings and the hardware reporting differ.
+
+PVNet's runtime breakdown (data loading, network forward pass, voting, uncertainty-driven PnP) lists no rendering step, whereas CosyPose's refiner compares a rendering with the image. The CosyPose paper reports no LINEMOD results; it evaluates on YCB-Video and T-LESS.
+
 # References
 
 1. S. Peng, Y. Liu, Q. Huang, X. Zhou, H. Bao. *PVNet: Pixel-Wise Voting Network for 6DoF Pose Estimation.* CVPR, 2019. [arXiv:1812.11788](https://arxiv.org/pdf/1812.11788)
@@ -125,3 +141,4 @@ The repository is the authors' release; its README points to a separate "clean-p
 3. V. Lepetit, F. Moreno-Noguer, P. Fua. *EPnP: An Accurate O(n) Solution to the PnP Problem.* IJCV, 2009. (EPnP)
 4. K. He, X. Zhang, S. Ren, J. Sun. *Deep Residual Learning for Image Recognition.* CVPR, 2016. (ResNet-18 encoder)
 5. Y. Xiang, T. Schmidt, V. Narayanan, D. Fox. *PoseCNN.* RSS, 2018. (similar idea for object detection; YCB-Video benchmark)
+6. Y. Labbé, J. Carpentier, M. Aubry, J. Šivic. *CosyPose: Consistent Multi-View Multi-Object 6D Pose Estimation.* ECCV, 2020. [arXiv:2008.08465](https://arxiv.org/pdf/2008.08465)

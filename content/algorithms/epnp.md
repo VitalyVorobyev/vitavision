@@ -10,6 +10,10 @@ prerequisites: [pinhole-camera-model, pose-estimation, dlt-normalisation, ransac
 failureModes: []
 relations:
   - type: feeds_into
+    target: dope
+    confidence: medium
+    caution: "DOPE recovers pose with 'a standard perspective-n-point (PnP) algorithm' (cited as EPnP) on the detected cuboid vertices; no RANSAC or refinement is stated."
+  - type: feeds_into
     target: pvnet
     confidence: medium
     caution: "EPnP only initialises PVNet's PnP from the four lowest-trace keypoints; the final pose is LM on the Mahalanobis objective."

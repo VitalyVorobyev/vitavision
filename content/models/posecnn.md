@@ -11,6 +11,14 @@ prerequisites: [pose-estimation, pinhole-camera-model]
 failureModes: []
 relations:
   - type: compared_with
+    target: dope
+    confidence: medium
+    caution: "DOPE's PoseCNN figures, on five YCB-Video objects, agree with PoseCNN's colour-only results without ICP; DOPE trains on synthetic data only."
+  - type: compared_with
+    target: cosypose
+    confidence: medium
+    caution: "On YCB-Video CosyPose refines PoseCNN's own detections and coarse poses, so Table 1a measures the added refiner; its 61.3 is PoseCNN's Table II averaged under ADD(-S)."
+  - type: compared_with
     target: densefusion
     confidence: medium
     caution: "PoseCNN estimates pose from colour alone and uses depth only for ICP refinement; DenseFusion requires RGB-D input."
@@ -23,6 +31,8 @@ sources:
   references:
     - wang2019-densefusion
     - peng2019-pvnet
+    - tremblay2018-dope
+    - labbe2020-cosypose
   notes: |
     Eq. 1 pinhole projection of T; Eq. 2 per-pixel target (unit direction to the centre, Tz) (§III-C).
     Eq. 3 PLoss and Eq. 4 SLoss, each with 1/(2m) (§III-D). Eq. 5 ADD and Eq. 6 ADD-S, each with 1/m (§V-B).
@@ -156,8 +166,30 @@ On reported accuracy the comparison favours PVNet. The PVNet paper reports, on O
 
 PoseCNN is not the better choice on those RGB-only figures. What remains is that PoseCNN can take depth for ICP refinement within its own pipeline, reaching 79.3 ADD and 93.0 ADD-S AUC on YCB-Video (PoseCNN paper, Table II), whereas the PVNet paper is RGB only.
 
+## When to choose PoseCNN over DOPE
+
+Both take a single RGB image. PoseCNN segments, votes for the object centre and regresses a quaternion; DOPE predicts belief maps of projected cuboid vertices and solves PnP on their peaks.
+
+On reported accuracy DOPE mostly leads. The DOPE paper's Fig. 2 gives ADD AUC on five YCB-Video objects, DOPE trained on domain-randomised plus photorealistic synthetic data against its PoseCNN baseline: cracker box 55.92 against 51.51, sugar box 75.69 against 68.53, tomato soup can 76.06 against 66.07, mustard bottle 81.94 against 79.70, potted meat can 39.38 against 59.55. DOPE leads on four objects and trails on the potted meat can. Those PoseCNN values agree to within 0.2 with the colour-only, no-ICP values in PoseCNN's own Table II; this follows from the numbers and is not stated by the DOPE paper. The DOPE paper never compares against PoseCNN+ICP.
+
+The training data differ: DOPE uses synthetic data only, while its PoseCNN baseline uses synthetic plus real images from the same camera as the test data. PoseCNN retrained on DOPE's synthetic data falls to 0.00 to 23.16 AUC on these objects (DOPE paper, Fig. 2).
+
+What remains for PoseCNN is coverage: the PoseCNN paper evaluates all 21 YCB-Video objects and treats symmetric objects in its loss through ShapeMatch-Loss, whereas the DOPE paper reports five objects. None of the five is among the objects PoseCNN's Table II marks symmetric, and the DOPE paper lists handling symmetry as future work. DOPE's official code is released under a non-commercial NVIDIA licence (the repository, not the paper).
+
+## When to choose PoseCNN over CosyPose
+
+In the CosyPose paper's YCB-Video evaluation the two are stages of one pipeline, although CosyPose describes itself as agnostic to the coarse estimator. CosyPose takes PoseCNN's detections and coarse poses and refines them with a render-and-compare network, so its Table 1a row measures the added refiner: AUC of ADD(-S) 61.3 for PoseCNN against 84.5 for CosyPose, single view, as the CosyPose paper prints them. The 61.3 is not printed in the PoseCNN paper, but it follows from it: it is the mean over the 21 objects of PoseCNN's colour-only Table II values, taking ADD-S for the five objects that table marks symmetric and ADD for the others, which is how CosyPose defines ADD(-S). The ALL row of that table, pooled differently, gives 53.7 ADD and 75.9 ADD-S AUC. On accuracy CosyPose is the better choice there.
+
+CosyPose also adds multi-view object matching and scene refinement; PoseCNN is single-view. It needs a 3D model of each object, as PoseCNN does, and a renderer in the loop at test time, because its refiner compares a rendering with the image (CosyPose paper, §3.2).
+
+With depth, PoseCNN's own ICP variant reaches 79.3 ADD and 93.0 ADD-S AUC on YCB-Video (PoseCNN paper, Table II). CosyPose is RGB only. CosyPose's Table 1a also gives AUC of ADD-S, the metric of PoseCNN's ADD-S column, computed with the YCB-Video evaluation code on the same 2,949 key frames: 89.8 for CosyPose from RGB, against 93.0 for PoseCNN+ICP from RGB-D and 75.9 for colour-only PoseCNN (PoseCNN paper, Table II). These figures come from two papers, not one head-to-head run.
+
+On T-LESS CosyPose runs its own coarse network, so PoseCNN is not required there.
+
 # References
 
 1. Xiang, Y., Schmidt, T., Narayanan, V., & Fox, D. *PoseCNN: A Convolutional Neural Network for 6D Object Pose Estimation in Cluttered Scenes.* Robotics: Science and Systems (RSS), 2018. [arxiv](https://arxiv.org/abs/1711.00199)
 2. Wang, C., Xu, D., Zhu, Y., Martín-Martín, R., Lu, C., Fei-Fei, L., & Savarese, S. *DenseFusion: 6D Object Pose Estimation by Iterative Dense Fusion.* IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2019. [arxiv](https://arxiv.org/abs/1901.04780)
 3. Peng, S., Liu, Y., Huang, Q., Zhou, X., & Bao, H. *PVNet: Pixel-Wise Voting Network for 6DoF Pose Estimation.* IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2019. [arxiv](https://arxiv.org/abs/1812.11788)
+4. J. Tremblay, T. To, B. Sundaralingam, Y. Xiang, D. Fox, S. T. Birchfield. *Deep Object Pose Estimation for Semantic Robotic Grasping of Household Objects.* CoRL, 2018. [arXiv:1809.10790](https://arxiv.org/pdf/1809.10790)
+5. Y. Labbé, J. Carpentier, M. Aubry, J. Šivic. *CosyPose: Consistent Multi-View Multi-Object 6D Pose Estimation.* ECCV, 2020. [arXiv:2008.08465](https://arxiv.org/pdf/2008.08465)

@@ -44,6 +44,10 @@ relations:
     target: detr
     confidence: high
     caution: "DETR's CNN backbone is an ImageNet-pretrained ResNet-50/101 feeding the transformer encoder (DETR §3.2, §4)."
+  - type: feeds_into
+    target: pvnet
+    confidence: medium
+    caution: "PVNet's encoder is a pretrained ResNet-18 kept at stride 8 with dilated convolutions, named in its implementation details (PVNet §4)."
 sources:
   primary: he2016-resnet
   references:

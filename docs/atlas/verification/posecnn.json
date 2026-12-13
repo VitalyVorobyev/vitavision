@@ -1,0 +1,931 @@
+{
+  "slug": "posecnn",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "fd50aef7fb29a78f0d8346b64d38b9236e27a86a5f2565bb370bafeaa2145420",
+  "sources": [
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.txt",
+      "cacheHash": "21c7a70aa6145b983665add7882074f5e2d4b5ee7ef8080d084d4891fa49f0a0"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.html",
+      "cacheHash": "66b48d469233f63a82638456c4042a3c9dca7a402a83cc24f1b8677a22e0966d"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.pdf",
+      "cacheHash": "d19a33a45655a713e8028f6be0538fcbf7f7365a80e12dbc68e1f651b639b421"
+    },
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.txt",
+      "cacheHash": "c516fa8f0168a458799766490977ba6576e7c03198d4315c61c8bb331b1b1429",
+      "reason": "source_version_mismatch: Cache is arXiv 1901.04780v1; index.yaml cites CVPR 2019. Claims were judged against the v1 text (Table 1 and Table 3 values are as used on the page)."
+    },
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.html",
+      "cacheHash": "9537bf52f9d7972065e9f4c993a5369d2abdfc7e528fa7d134119f301f9e400c",
+      "reason": "source_version_mismatch: Cache is arXiv 1901.04780v1; index.yaml cites CVPR 2019. Claims were judged against the v1 text (Table 1 and Table 3 values are as used on the page)."
+    },
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.pdf",
+      "cacheHash": "e04a4c884ee00ccbbc22470ab002717f1c98bfb089a02cfc195f200da200acef",
+      "reason": "source_version_mismatch: Cache is arXiv 1901.04780v1; index.yaml cites CVPR 2019. Claims were judged against the v1 text (Table 1 and Table 3 values are as used on the page)."
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.txt",
+      "cacheHash": "3c55d5c79e8d20cee9505cd8ec4ba23f7a3d88278977636fbbe84fdd7e8d6e75",
+      "reason": "source_version_mismatch: Cache is arXiv 1812.11788v1 (author order Peng, Liu, Huang, Bao, Zhou); index.yaml cites CVPR 2019 (order Peng, Liu, Huang, Zhou, Bao). Claims were judged against the v1 text; the table figures used on the page are present in v1."
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.html",
+      "cacheHash": "83d25ba6733dfe69a33ab6f302c1d02312f03d6f9f8f582e314f1c795014609c",
+      "reason": "source_version_mismatch: Cache is arXiv 1812.11788v1 (author order Peng, Liu, Huang, Bao, Zhou); index.yaml cites CVPR 2019 (order Peng, Liu, Huang, Zhou, Bao). Claims were judged against the v1 text; the table figures used on the page are present in v1."
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.pdf",
+      "cacheHash": "1fa219dedf1bb34a8cc236f45e3dad7c16aaffe38ca60da0e32ca98c05430d76",
+      "reason": "source_version_mismatch: Cache is arXiv 1812.11788v1 (author order Peng, Liu, Huang, Bao, Zhou); index.yaml cites CVPR 2019 (order Peng, Liu, Huang, Zhou, Bao). Claims were judged against the v1 text; the table figures used on the page are present in v1."
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 85,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "53.7 / 75.9 ADD / ADD-S AUC on YCB-Video from colour alone",
+      "sourceQuote": "ALL 15.1 29.8 53.7 75.9 64.6 83.7 74.5 90.1 79.3 93.0",
+      "sourceLocator": "Table II, ALL row, PoseCNN (RGB) columns, PDF p. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "decouples translation from rotation: a Hough voting layer on per-pixel centre directions and depths gives the 2D centre and Tz, and a quaternion branch trained with ShapeMatch-Loss handles symmetric objects",
+      "sourceQuote": "internally decouples the estimation of R and T.",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Eq. 1 pinhole projection of T; Eq. 2 per-pixel target; Eq. 3 PLoss and Eq. 4 SLoss each with 1/(2m); Eq. 5 ADD and Eq. 6 ADD-S each with 1/m; Table II p. 7; Table III p. 8; Fig. 8(b) §V-G vs Tekin et al. [29]",
+      "sourceQuote": "dataset, where we compare PoseCNN with [29] that achieves",
+      "sourceLocator": "§V-G; Eqs. 1-6 in ar5iv LaTeX; PDF pages via pdftotext -f/-l",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "outputs ... the rigid SE(3) transform from the object frame O to the camera frame C, with T the coordinate of the origin of O in C (§III)",
+      "sourceQuote": "of the origin of O in the camera coordinate system C. In the",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "for each detected object of a fixed set of known classes with available 3D models",
+      "sourceQuote": "that the 3D model of the object is available and the object",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "\"these two parameters have distinct visual properties\" and each is estimated by a branch suited to it (§III)",
+      "sourceQuote": "Since these two parameters have distinct visual properties,",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Camera intrinsics are assumed known for the translation recovery",
+      "sourceQuote": "Assuming known camera intrinsics, estimation of the",
+      "sourceLocator": "§I",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "depth is optional and only used by a separate ICP refinement stage (§I, §V-D)",
+      "sourceQuote": "(we use depth images in the Iterative Closest Point (ICP)",
+      "sourceLocator": "§I; §V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The first stage has 13 convolutional layers and 4 max-pooling layers and produces feature maps at several resolutions shared by all tasks",
+      "sourceQuote": "first stage consists of 13 convolutional layers and 4 max-",
+      "sourceLocator": "§III-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "its 13 convolutional layers are VGG16's, initialised from ImageNet weights",
+      "sourceQuote": "training, the parameters of the first 13 convolutional layers in",
+      "sourceLocator": "§V-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "VGG16 itself has five max-pooling layers to this stage's four",
+      "sourceQuote": "five max-pooling layers, which follow some of the conv. layers (not all the conv. layers are followed",
+      "sourceLocator": "VGG paper §2.1",
+      "sourceId": "simonyan2014-vgg",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The second stage embeds these high-dimensional features into low-dimensional task-specific features",
+      "sourceQuote": "an embedding step that embeds the high-dimensional feature",
+      "sourceLocator": "§III-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Two feature maps with 512 channels, at 1/8 and 1/16 of the image size, are reduced to 64 channels by two convolutions",
+      "sourceQuote": "The resolutions of the two feature maps are 1/8 and 1/16 of",
+      "sourceLocator": "§III-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The 1/16 map is doubled in resolution by a deconvolution, the two maps are summed, another deconvolution upsamples by 8x to the original size, and a final convolution outputs n channels",
+      "sourceQuote": "layer is used to increase the resolution by 8 times in order to",
+      "sourceLocator": "§III-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The branch design follows the fully convolutional network (FCN, §III-B)",
+      "sourceQuote": "design of the semantic labeling branch is inspired by the fully",
+      "sourceLocator": "§III-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Training uses softmax cross-entropy.",
+      "sourceQuote": "training, a softmax cross entropy loss is applied to train the",
+      "sourceLocator": "§III-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The centre branch has the same architecture but embeds to 128 dimensions",
+      "sourceQuote": "dimensional features into a 128-dimensional space instead of",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "its last convolution has 3 x n channels (direction x, direction y, distance, per class)",
+      "sourceQuote": "this branch has channel dimension 3 × n with n the number",
+      "sourceLocator": "§III-C; Fig. 2 labels",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Training uses a smoothed L1 loss as in Fast R-CNN (§III-C)",
+      "sourceQuote": "applied for regression as in [11].",
+      "sourceLocator": "§III-C; [11] = Girshick, Fast R-CNN",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 1: c_x = f_x T_x/T_z + p_x, c_y = f_y T_y/T_z + p_y, focal lengths f_x, f_y, principal point (p_x, p_y)",
+      "sourceQuote": "where fx and fy denote the focal lengths of the camera, and",
+      "sourceLocator": "Eq. 1, §III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "If the object origin is the object centroid, c = (c_x, c_y) is called the 2D centre",
+      "sourceQuote": "centroid of the object, we call c the 2D center of the object.",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 2: (x, y) -> (n_x = (c_x - x)/||c - p||, n_y = (c_y - y)/||c - p||, T_z)",
+      "sourceQuote": "regresses to three variables:",
+      "sourceLocator": "Eq. 2, §III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "the unit vector is \"scale-invariant and therefore easier to be trained (as we verified experimentally)\"",
+      "sourceQuote": "which is scale-invariant and therefore easier to be trained (as",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Hough voting layer: inputs are the pixel-wise semantic labels and the centre regression",
+      "sourceQuote": "voting layer takes the pixel-wise semantic labeling",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "each pixel of that class adds votes at the locations along the ray predicted by the network (Fig. 4), and the centre is the location of maximum score",
+      "sourceQuote": "locations. Then the object center is selected as the location",
+      "sourceLocator": "§III-C; Fig. 4",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "For multiple instances ... non-maximum suppression is applied to the voting scores and locations above a threshold are kept; the threshold value is not given",
+      "sourceQuote": "non-maximum suppression to the voting scores, and then select",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The pixels that voted for a centre are its inliers. T_z is the mean of the inlier depth predictions, T_x and T_y then follow from Eq. 1, and the 2D rectangle bounding all inliers is the bounding box",
+      "sourceQuote": "computed as the mean of the depths predicted by the inliers.",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The layer is implemented on the GPU following van den Braak et al.; no gradient is back-propagated through it (§V-C)",
+      "sourceQuote": "The Hough voting layer is implemented on GPU as in [31]. In",
+      "sourceLocator": "§V-C; [31] = van den Braak et al.",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "two RoI pooling layers (as in Fast R-CNN) ... pooled maps are added and fed to three fully connected layers: two of dimension 4096 and a last one of dimension 4 x n",
+      "sourceQuote": "4096, and the last FC layer has dimension 4 × n with n the",
+      "sourceLocator": "§III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "PLoss (Eq. 3) = 1/(2m) sum_x ||R(q~)x - R(q)x||^2",
+      "sourceQuote": "where M denotes the set of 3D model points and m is",
+      "sourceLocator": "Eq. 3, §III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "\"very similar to a regression loss on the quaternions, as we have verified experimentally\" ... \"for consistency with the other loss\" (footnote 1)",
+      "sourceQuote": "It is very similar to a regression loss on the quaternions, as we have verified",
+      "sourceLocator": "footnote 1, §III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "SLoss (Eq. 4) = 1/(2m) sum_{x1} min_{x2} ||R(q~)x1 - R(q)x2||^2, the minimum inside the sum",
+      "sourceQuote": "As we can see, just like ICP, this loss measures the offset",
+      "sourceLocator": "Eq. 4, §III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "it \"is minimized when the two 3D models match each other\" (§III-D)",
+      "sourceQuote": "when the two 3D models match each other. In this way, the",
+      "sourceLocator": "§III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Rotations that are equivalent under the object's shape symmetry therefore are not penalised, with no symmetry specification needed",
+      "sourceQuote": "function that does not require the specification of symmetries.",
+      "sourceLocator": "§III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "SLoss \"sometimes results in local minimums in the pose space similar to ICP\" (§VI)",
+      "sourceQuote": "that the SL OSS sometimes results in local minimums in the",
+      "sourceLocator": "§VI",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Training data are the real images of the dataset plus 80,000 synthetic images (§V-A)",
+      "sourceQuote": "addition, we generate 80,000 synthetic images for training on",
+      "sourceLocator": "§V-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The first 13 convolutional layers and the first two fully connected layers of the rotation branch are initialised from ImageNet-trained VGG16. Optimisation is SGD with momentum, implemented in TensorFlow",
+      "sourceQuote": "Descent (SGD) with momentum is used for training.",
+      "sourceLocator": "§V-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "§V-G only states that ShapeMatch-Loss was used for training on OccludedLINEMOD; loss weighting, PLoss/SLoss assignment, rendering protocol, RoI pooling size are not stated",
+      "sourceQuote": "By using our ShapeMatch-Loss for training,",
+      "sourceLocator": "§V-G",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "YCB-Video: 21 YCB objects, 92 videos and 133,827 frames at 640 x 480, object count 3 to 9 (mean 4.47) (Table I, §IV-B)",
+      "sourceQuote": "Mean Object Count 4.47",
+      "sourceLocator": "Table I, §IV-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Twelve videos are held out for testing, 80 are used for training, and 2,949 key frames from the held-out videos are evaluated (§V-A)",
+      "sourceQuote": "and test on 2,949 key frames extracted from the rest 12",
+      "sourceLocator": "§V-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "OccludedLINEMOD is one video of 1,214 frames with eight objects",
+      "sourceQuote": "video with 1,214 frames from the original LINEMOD dataset",
+      "sourceLocator": "§V-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "it is trained from the eight LINEMOD sequences plus the synthetic images (§V-A)",
+      "sourceQuote": "For training, we use the eight sequences from the original",
+      "sourceLocator": "§V-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "ADD (Eq. 5) = 1/m sum_x ||(Rx + T) - (R~x + T~)||, not squared",
+      "sourceQuote": "We adopt the average distance (ADD) metric as proposed",
+      "sourceLocator": "Eq. 5, §V-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "ADD-S (Eq. 6) = 1/m sum_{x1} min_{x2} ||(Rx1 + T) - (R~x2 + T~)||, not squared",
+      "sourceQuote": "using the closest point distance:",
+      "sourceLocator": "Eq. 6, §V-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "on OccludedLINEMOD ADD-S is used for the symmetric objects, while on YCB-Video both ADD and ADD-S are reported for every object",
+      "sourceQuote": "the ADD-S metric, where we vary the threshold for the average",
+      "sourceLocator": "§V-B; §V-F",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "On YCB-Video ... maximum threshold of 10 cm; on OccludedLINEMOD ... fixed threshold of 10% of the model diameter",
+      "sourceQuote": "threshold is set to 10cm.",
+      "sourceLocator": "§V-F; §V-B ('the threshold is set to 10% of the 3D model diameter')",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table II ALL rows: 3D Coordinate RGB 15.1/29.8; PoseCNN RGB 53.7/75.9; 3D Coordinate RGB-D 64.6/83.7; 3D Coordinate+ICP 74.5/90.1; PoseCNN+ICP 79.3/93.0",
+      "sourceQuote": "ALL 15.1 29.8 53.7 75.9 64.6 83.7 74.5 90.1 79.3 93.0",
+      "sourceLocator": "Table II, PDF p. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Table III MEAN: Michel 76.7, Hinterstoisser 76.3, Krull 70.3, Brachmann 56.6, PoseCNN Color 24.9, PoseCNN+ICP 78.0",
+      "sourceQuote": "MEAN 76.7 76.3 70.3 56.6 24.9 78.0",
+      "sourceLocator": "Table III, PDF p. 8",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "All methods use depth except \"PoseCNN Color\"",
+      "sourceQuote": "EXCEPT FOR P OSE CNN C OLOR .",
+      "sourceLocator": "Table III caption",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The paper attributes the largest improvement on OccludedLINEMOD to the symmetric Eggbox and Glue \"By using our ShapeMatch-Loss\" (§V-G)",
+      "sourceQuote": "provement comes from the two symmetric objects “Eggbox”",
+      "sourceLocator": "§V-G",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "PoseCNN+ICP is not the best on every object, for example Ape (Hinterstoisser 81.4 against 76.2) and Driller (Michel 94.7 against 90.3)",
+      "sourceQuote": "Ape 80.7 81.4 68.0 53.1 9.6 76.2",
+      "sourceLocator": "Table III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Contributes the YCB-Video dataset, with 6D annotations for 21 YCB objects (§I)",
+      "sourceQuote": "annotations for 21 YCB objects.",
+      "sourceLocator": "§I contributions",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "template-based methods cannot handle occlusion well because the template similarity score drops; 3D object-coordinate regression encounters ambiguities with symmetric objects (§I, §II)",
+      "sourceQuote": "coordinate regression encounters ambiguities in dealing with",
+      "sourceLocator": "§II",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "against 15.1 and 29.8 for the in-paper 3D-coordinate baseline of the same architecture (Table II)",
+      "sourceQuote": "We can use the same architecture since each pixel still",
+      "sourceLocator": "§V-D; Table II",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "for the wood block and large clamp, PLoss rotation errors spread from 0 to 180 degrees, whereas SLoss errors concentrate at 180 degrees (wood block) and at 0 and 180 degrees (large clamp) (§V-E, Fig. 7)",
+      "sourceQuote": "error for the wood block and 0 degree and 180 degree for",
+      "sourceLocator": "§V-E",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Voting for the 2D centre is independent of object scale (§VI)",
+      "sourceQuote": "robustly independent of scale. More importantly, pixels vote",
+      "sourceLocator": "§VI",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "state-of-the-art claim for colour-only OccludedLINEMOD rests on reprojection-error accuracy curves against Tekin et al. on seven objects (Fig. 8(b))",
+      "sourceQuote": "threshold curves with reprojection error for 7 objects in the",
+      "sourceLocator": "§V-G; Fig. 8(b)",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "colour-only accuracy in Table III is 24.9 against 78.0 with ICP; the threshold \"is usually smaller than 2cm\" and it is very challenging for colour-based methods (§V-G)",
+      "sourceQuote": "than 2cm. It is very challenging for color-based methods to",
+      "sourceLocator": "§V-G",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "tuna fish can among difficult objects; large and extra large clamps confused (ADD with ICP 52.6 and 28.7, Table II; §V-F)",
+      "sourceQuote": "confused by the large clamp and the extra large clamp since",
+      "sourceLocator": "§V-F; Table II rows 051, 052",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "ICP refinement is not robust to local minima, so several perturbed poses are refined and the best is selected by an alignment metric (§V-D)",
+      "sourceQuote": "ICP is not robust to local minimums, we refinement multiple",
+      "sourceLocator": "§V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "the paper lists more efficient handling of symmetry as future work (§VI)",
+      "sourceQuote": "more efficient way in handle symmetric objects in 6D pose",
+      "sourceLocator": "§VI",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Ground-truth annotation accuracy ... limited by rolling shutter, model inaccuracies, RGB-depth asynchrony and uncertain intrinsics and extrinsics (§IV-B)",
+      "sourceQuote": "from several sources of error, including the rolling shutter",
+      "sourceLocator": "§IV-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "PoseCNN estimates pose from a colour image and uses depth only in its optional ICP refinement",
+      "sourceQuote": "(we use depth images in the Iterative Closest Point (ICP)",
+      "sourceLocator": "PoseCNN §I; §V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "DenseFusion requires an RGB-D input",
+      "sourceQuote": "objects present in an RGB-D image of a cluttered scene.",
+      "sourceLocator": "DenseFusion §3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "DenseFusion also depends on PoseCNN: it reuses PoseCNN's segmentation architecture as its first stage.",
+      "sourceQuote": "use an existing segmentation architecture proposed by [40].",
+      "sourceLocator": "DenseFusion §3.2; [40] = PoseCNN",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "the DenseFusion paper's Table 1 compares the two on YCB-Video (all methods using PoseCNN's segmentation masks, mean over 21 objects) against PoseCNN+ICP, the only PoseCNN variant it includes",
+      "sourceQuote": "comparison, all methods use the same segmentation masks",
+      "sourceLocator": "DenseFusion §4.5; Table 1 header and MEAN row",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "DenseFusion leads on the ADD-S under 2 cm metric, 96.8 against 93.2; the DenseFusion paper's text states a 3.5% lead on that metric, while the table figures differ by 3.6 points.",
+      "sourceQuote": "PoseCNN + ICP by 3.5% on the ADD-S<2cm metric.",
+      "sourceLocator": "DenseFusion §4.5; Table 1 MEAN row",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Without iterative refinement DenseFusion (per-pixel) scores 95.3 under 2 cm but 91.2 AUC, below PoseCNN+ICP's 93.0.",
+      "sourceQuote": "MEAN 83.9 74.1 93.0 93.2 88.2 87.9 91.2 95.3 93.1 96.8",
+      "sourceLocator": "DenseFusion Table 1, MEAN row",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "the DenseFusion paper's Table 3 reports 10.6 seconds per frame for PoseCNN+ICP, of which 10.4 is ICP, against 0.06 for DenseFusion",
+      "sourceQuote": "0.03 0.17 10.4 10.6 0.03 0.02 0.01 0.06",
+      "sourceLocator": "DenseFusion Table 3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Both take a single RGB image.",
+      "sourceQuote": "translation in 3D, from a single RGB image of the object.",
+      "sourceLocator": "PVNet §1",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "PoseCNN regresses a quaternion per object and votes only for the object centre",
+      "sourceQuote": "of the object is estimated by regressing to a quaternion repre-",
+      "sourceLocator": "PoseCNN Abstract; §III-C, §III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "PVNet votes for several keypoints and solves an uncertainty-weighted PnP stage",
+      "sourceQuote": "We propose to utilize an uncertainty-driven PnP algo-",
+      "sourceLocator": "PVNet §1, §3.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "PVNet therefore needs keypoints defined on a known 3D model and a PnP solver; PoseCNN's pipeline needs neither.",
+      "sourceQuote": "Keypoint selection. The keypoints need to be defined",
+      "sourceLocator": "PVNet §3.1",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "For symmetric objects PoseCNN treats symmetry in the loss through its ShapeMatch-Loss, while PVNet uses a canonical pose in training, following BB8 (PVNet paper, Section 4).",
+      "sourceQuote": "pose during training, as suggested by [33].",
+      "sourceLocator": "PVNet §4 (Implementation details); [33] = Rad & Lepetit, BB8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "on Occlusion LINEMOD, 2D projection 17.2 for PoseCNN against 61.06 for PVNet (Table 4)",
+      "sourceQuote": "average 6.16 17.2 60.9 61.06",
+      "sourceLocator": "PVNet Table 4, average row (Tekin, PoseCNN, Oberweger, OURS)",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "ADD(-S) 24.9 against 40.77 (Table 5)",
+      "sourceQuote": "average 6.42 24.9 30.4 40.77",
+      "sourceLocator": "PVNet Table 5, average row",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "On YCB-Video it reports 2D projection 3.72 against 47.4 and ADD(-S) AUC 61.0 against 73.4 (Table 7)",
+      "sourceQuote": "ADD(-S) AUC 61.0 72.8 73.4",
+      "sourceLocator": "PVNet Table 7 (PoseCNN, Oberweger, OURS)",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "The PVNet authors took the YCB-Video PoseCNN figures from Oberweger et al.",
+      "sourceQuote": "PoseCNN were obtained from Oberweger [30].",
+      "sourceLocator": "PVNet §5.4, YCB-Video paragraph",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "61.0 is not a figure from the PoseCNN paper's own tables, which give 53.7 ADD AUC and 75.9 ADD-S AUC for colour-only PoseCNN",
+      "sourceQuote": "ALL 15.1 29.8 53.7 75.9 64.6 83.7 74.5 90.1 79.3 93.0",
+      "sourceLocator": "PoseCNN Table II, ALL row, PDF p. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "PoseCNN can take depth for ICP refinement within its own pipeline, reaching 79.3 ADD and 93.0 ADD-S AUC on YCB-Video (PoseCNN paper, Table II), whereas the PVNet paper is RGB only.",
+      "sourceQuote": "ALL 15.1 29.8 53.7 75.9 64.6 83.7 74.5 90.1 79.3 93.0",
+      "sourceLocator": "PoseCNN Table II; PVNet §5.4",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Reference 1: Xiang, Schmidt, Narayanan, Fox. PoseCNN: A Convolutional Neural Network for 6D Object Pose Estimation in Cluttered Scenes. RSS 2018; arXiv 1711.00199",
+      "sourceQuote": "Object Pose Estimation in Cluttered Scenes",
+      "sourceLocator": "title block",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Reference 2 / sources.references: Wang, Xu, Zhu, Martín-Martín, Lu, Fei-Fei, Savarese. DenseFusion: 6D Object Pose Estimation by Iterative Dense Fusion. CVPR 2019; arXiv 1901.04780",
+      "sourceQuote": "DenseFusion: 6D Object Pose Estimation by Iterative Dense Fusion",
+      "sourceLocator": "title block",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Reference 3 / sources.references: Peng, Liu, Huang, Zhou, Bao. PVNet: Pixel-Wise Voting Network for 6DoF Pose Estimation. CVPR 2019; arXiv 1812.11788",
+      "sourceQuote": "PVNet: Pixel-wise Voting Network for 6DoF Pose Estimation",
+      "sourceLocator": "title block",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "relation compared_with densefusion (confidence medium)",
+      "sourceQuote": "PoseCNN + ICP by 3.5% on the ADD-S<2cm metric.",
+      "sourceLocator": "DenseFusion §4.5; Tables 1, 3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation compared_with pvnet (confidence medium)",
+      "sourceQuote": "PoseCNN were obtained from Oberweger [30].",
+      "sourceLocator": "PVNet §5.4; Tables 4, 5, 7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c049",
+      "claim": "the paper does not say how depth enters the plain 3D Coordinate RGB-D column",
+      "sourceQuote": "pose is recovered using the pre-emptive RANSAC as in [4].",
+      "sourceLocator": "§V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "Correct: §V-D describes the baseline only as 3D-coordinate regression plus pre-emptive RANSAC, and the only depth use described is ICP; the plain RGB-D column is not explained."
+    },
+    {
+      "id": "c054",
+      "claim": "The two tables use different metrics, thresholds and data, so their numbers are not comparable with each other",
+      "sourceQuote": "threshold is set to 10cm.",
+      "sourceLocator": "§V-B, §V-F",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "Correct: Table II is AUC up to 10 cm on YCB-Video; Table III is accuracy at 10% of model diameter on OccludedLINEMOD."
+    },
+    {
+      "id": "c059",
+      "claim": "mean accuracy of 78.0 on OccludedLINEMOD, above the four RGB-D methods compared (Table III)",
+      "sourceQuote": "MEAN 76.7 76.3 70.3 56.6 24.9 78.0",
+      "sourceLocator": "Table III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "78.0 > 76.7, 76.3, 70.3, 56.6: correct."
+    },
+    {
+      "id": "c064",
+      "claim": "outputs are per class (3n and 4n channels) and the rotation losses use the model points; known camera intrinsics are required for translation (§III)",
+      "sourceQuote": "this branch has channel dimension 3 × n with n the number",
+      "sourceLocator": "§III-C, §III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "Correct: 3 x n centre channels, 4 x n quaternion outputs, PLoss/SLoss sum over model points M, Eq. 1 needs f and p."
+    },
+    {
+      "id": "c071",
+      "claim": "Without a depth sensor, PoseCNN is the applicable one of the two.",
+      "sourceQuote": "objects present in an RGB-D image of a cluttered scene.",
+      "sourceLocator": "DenseFusion §3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Follows from the input requirements of the two papers; reads as the page's inference. Correct."
+    },
+    {
+      "id": "c074",
+      "claim": "Mean ADD-S AUC is tied: 93.0 for PoseCNN+ICP and 93.1 for DenseFusion with iterative refinement.",
+      "sourceQuote": "MEAN 83.9 74.1 93.0 93.2 88.2 87.9 91.2 95.3 93.1 96.8",
+      "sourceLocator": "DenseFusion Table 1, MEAN row",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Figures correct (93.0 vs 93.1, a 0.1-point difference); 'tied' is the page's characterisation of a 0.1-point gap, fair to both papers."
+    },
+    {
+      "id": "c078",
+      "claim": "these timings are that paper's measurements, not PoseCNN's",
+      "sourceQuote": "model with PoseCNN+ICP in Table 3. We can see",
+      "sourceLocator": "DenseFusion §4.5",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Correct: the PoseCNN paper reports no runtime figures at all (searched for fps/second/runtime/time); the timings exist only in DenseFusion's Table 3."
+    },
+    {
+      "id": "c079",
+      "claim": "On reported YCB-Video accuracy and speed with depth, DenseFusion is not worse; PoseCNN's reasons to be chosen are colour-only operation and the absence of a depth requirement.",
+      "sourceQuote": "MEAN 83.9 74.1 93.0 93.2 88.2 87.9 91.2 95.3 93.1 96.8",
+      "sourceLocator": "DenseFusion Tables 1 and 3",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "Supported by Table 1 (AUC 93.1 vs 93.0, <2cm 96.8 vs 93.2) and Table 3 (0.06 vs 10.6 s); it is the page's judgement and reads as such. Precision note: DenseFusion reports only ADD-S on YCB-Video (no ADD), so 'reported accuracy' means ADD-S. Optional clarification: 'On the YCB-Video accuracy DenseFusion reports (ADD-S only) and on speed, DenseFusion is not worse; ...'."
+    },
+    {
+      "id": "c090",
+      "claim": "On reported accuracy the comparison favours PVNet. ... PoseCNN is not the better choice on those RGB-only figures.",
+      "sourceQuote": "average 6.42 24.9 30.4 40.77",
+      "sourceLocator": "PVNet Tables 4, 5, 7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "Follows from every PVNet-table figure; attributed to the PVNet paper and reads as the page's judgement."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "implementations[]: official repo yuxng/PoseCNN, framework tensorflow, license MIT, commit 9f3dd7b",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": null,
+      "note": "The paper supports only TensorFlow ('PoseCNN is implemented using the TensorFlow library [1].', §V-C) and code availability at the rse-lab.cs.washington.edu project page; repo URL, licence and commit are covered by no cached source.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; first-pass verifier confirmed repository, commit 9f3dd7b, MIT LICENSE and README authorship by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "Official TensorFlow release by the first author, who created it at the RSE-Lab (University of Washington) and NVIDIA Research.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": null,
+      "note": "The paper gives TensorFlow, the authors' affiliations (NVIDIA Research, University of Washington) and a code link at rse-lab.cs.washington.edu; that the first author created the repo is a repo fact no cached source covers.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; first-pass verifier confirmed repository, commit 9f3dd7b, MIT LICENSE and README authorship by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The PVNet section says PVNet needs 'keypoints defined on a known 3D model and a PnP solver' and that 'PoseCNN's pipeline needs neither', which reads as if only PVNet needs the object's 3D model. PoseCNN assumes the 3D model of every object (§III), and its rotation losses (PLoss, SLoss) are computed over the model points.",
+      "location": "## When to choose PoseCNN over PVNet, first paragraph",
+      "sourceQuote": "that the 3D model of the object is available and the object",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "proposedFix": "Replace 'PVNet therefore needs keypoints defined on a known 3D model and a PnP solver; PoseCNN's pipeline needs neither.' with 'PVNet therefore needs keypoints selected on the object's 3D model and a PnP solver; PoseCNN needs neither keypoints nor a PnP stage, though both methods need a 3D model of each object (PoseCNN's rotation losses are computed over the model points).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The PVNet section contrasts the two voting schemes (centre only vs several keypoints) without saying that PVNet itself presents its pixel-wise direction voting as PoseCNN's idea applied to keypoints. Without this, the architectural contrast reads as two unrelated designs.",
+      "location": "## When to choose PoseCNN over PVNet, first paragraph, after the second sentence",
+      "sourceQuote": "a similar idea to detect objects and here we use it to localize",
+      "sourceLocator": "PVNet §1",
+      "sourceId": "peng2019-pvnet",
+      "proposedFix": "After '...whereas PVNet votes for several keypoints and solves an uncertainty-weighted PnP stage.' add: 'The PVNet paper presents its pixel-wise direction voting as PoseCNN's centre-voting idea applied to keypoints (PVNet paper, Section 1).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The page flags that PVNet's YCB-Video PoseCNN figures come from Oberweger et al. but says nothing about the provenance of the Occlusion LINEMOD PoseCNN figures. The 24.9 ADD(-S) is the PoseCNN paper's own colour-only Table III mean (same per-object values). The PoseCNN paper has no 2D-projection table for OccludedLINEMOD, only reprojection-error curves for seven objects (Fig. 8(b)), and PVNet does not say where its 17.2 comes from. A reader could take 17.2 to be a PoseCNN-paper figure.",
+      "location": "## When to choose PoseCNN over PVNet, second paragraph, after '(Table 5).'",
+      "sourceQuote": "threshold curves with reprojection error for 7 objects in the",
+      "sourceLocator": "PoseCNN §V-G; Fig. 8(b); Table III",
+      "sourceId": "xiang2018-posecnn",
+      "proposedFix": "After 'and ADD(-S) 24.9 against 40.77 (Table 5).' add: 'The 24.9 is colour-only PoseCNN's mean in the PoseCNN paper's own Table III. The PoseCNN paper has no 2D-projection table for this dataset, only reprojection-error curves for seven objects (Fig. 8(b)), and the PVNet paper does not give the source of its 17.2.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/posecnn.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6: full re-verification against all three papers after the two comparison sections were added (no mismatches); three dictated additions then applied, not re-read"
+}

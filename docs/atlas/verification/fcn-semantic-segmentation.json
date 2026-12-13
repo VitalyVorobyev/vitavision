@@ -1,9 +1,9 @@
 {
   "slug": "fcn-semantic-segmentation",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "1a32e1f7d12b04a0c25860675388e3cb39fc8cc352e06e303f885c1f731aea1d",
+  "pageHash": "9fb318ea448a543857946ef7207ff20476e01829409abdc4a3a7348150f73850",
   "sources": [
     {
       "id": "long2015-fcn",
@@ -625,5 +625,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to a wave 6 page added, judged by that page's verifier); body not re-read"
 }

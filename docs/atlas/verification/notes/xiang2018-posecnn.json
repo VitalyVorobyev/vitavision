@@ -1,0 +1,740 @@
+{
+  "slug": "xiang2018-posecnn",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "7e4bb6bcccfc90026f39c0c1bde7b630e1bf5c53685f44c369225c2eb9267337",
+  "sources": [
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.txt",
+      "cacheHash": "21c7a70aa6145b983665add7882074f5e2d4b5ee7ef8080d084d4891fa49f0a0"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.html",
+      "cacheHash": "66b48d469233f63a82638456c4042a3c9dca7a402a83cc24f1b8677a22e0966d"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.pdf",
+      "cacheHash": "d19a33a45655a713e8028f6be0538fcbf7f7365a80e12dbc68e1f651b639b421"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 63,
+    "derived": 5,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "T is the coordinate of the origin of O in C; pose is the SE(3) transform from O to C",
+      "sourceQuote": "T is the coordinate",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "a 3D model is available and the object coordinate system is defined in the model's 3D space",
+      "sourceQuote": "that the 3D model of the object is available and the object",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "camera intrinsics are assumed known for the translation recovery (§I, §III-C)",
+      "sourceQuote": "center. Assuming known camera intrinsics, estimation of the",
+      "sourceLocator": "§I",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Depth is optional and used only by a separate ICP refinement stage (§V-D)",
+      "sourceQuote": "can be refined when depth is available. We use the Iterative",
+      "sourceLocator": "§V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "decouples translation from rotation because \"these two parameters have distinct visual properties\" (§III)",
+      "sourceQuote": "Since these two parameters have distinct visual properties,",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Eq. 1: c_x = f_x T_x/T_z + p_x, c_y = f_y T_y/T_z + p_y; c is called the 2D centre if the origin is the centroid",
+      "sourceQuote": "centroid of the object, we call c the 2D center of the object.",
+      "sourceLocator": "§III-C Eq. 1",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Eq. 2: (x,y) -> (n_x=(c_x-x)/||c-p||, n_y=(c_y-y)/||c-p||, T_z)",
+      "sourceQuote": "regresses to three variables:",
+      "sourceLocator": "§III-C Eq. 2",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "unit vector regressed because it is \"scale-invariant and therefore easier to be trained (as we verified experimentally)\"",
+      "sourceQuote": "which is scale-invariant and therefore easier to be trained (as",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 3 PLoss = 1/(2m) sum_x ||R(q~)x - R(q)x||^2, M model points, m their number",
+      "sourceQuote": "where M denotes the set of 3D model points and m is",
+      "sourceLocator": "§III-D Eq. 3",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 4 SLoss = 1/(2m) sum_{x1} min_{x2} ||R(q~)x1 - R(q)x2||^2",
+      "sourceQuote": "SL OSS is defined as",
+      "sourceLocator": "§III-D Eq. 4",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "SLoss \"just like ICP\" measures offset to the closest point and \"is minimized when the two 3D models match each other\"",
+      "sourceQuote": "As we can see, just like ICP, this loss measures the offset",
+      "sourceLocator": "§III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 5 ADD = 1/m sum_x ||(Rx+T) - (R~x+T~)||, cited to Hinterstoisser et al. ACCV 2012 [13]",
+      "sourceQuote": "We adopt the average distance (ADD) metric as proposed",
+      "sourceLocator": "§V-B Eq. 5",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 6 ADD-S = 1/m sum_{x1} min_{x2} ||(Rx1+T) - (R~x2+T~)||, used for symmetric objects",
+      "sourceQuote": "using the closest point distance:",
+      "sourceLocator": "§V-B Eq. 6",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Backbone: 13 conv + 4 max-pool layers, multi-resolution features shared by all tasks; second stage embeds to low-dimensional task-specific features",
+      "sourceQuote": "first stage consists of 13 convolutional layers and 4 max",
+      "sourceLocator": "§III-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Semantic branch: two 512-channel maps at 1/8 and 1/16 reduced to 64 channels; 1/16 map doubled by deconv; summed; deconv x8; final conv n channels",
+      "sourceQuote": "The resolutions of the two feature maps are 1/8 and 1/16 of",
+      "sourceLocator": "§III-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Semantic branch trained with softmax cross-entropy; softmax at test time",
+      "sourceQuote": "training, a softmax cross entropy loss is applied to train the",
+      "sourceLocator": "§III-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Centre branch: same architecture, 128-d embedding instead of 64, last conv 3 x n channels; smoothed L1 loss as in [11]",
+      "sourceQuote": "this branch has channel dimension 3 × n with n the number",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Hough voting: per class voting score at every location, pixels vote along predicted rays, centre = max score; NMS and a threshold (value not given) for multiple instances",
+      "sourceQuote": "locations with scores larger than a certain threshold.",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Inliers = pixels voting for a centre; Tz = mean of inlier depth predictions; bbox = 2D rectangle bounding all inliers",
+      "sourceQuote": "computed as the mean of the depths predicted by the inliers.",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Hough layer implemented on GPU as in [31] (van den Braak et al.); no gradient back-propagated through it (§V-C)",
+      "sourceQuote": "The Hough voting layer is implemented on GPU as in [31].",
+      "sourceLocator": "§V-C; ref [31]",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Rotation branch: two RoI pooling layers [11] on first-stage features, pooled maps added, three FC layers 4096, 4096, 4 x n (one quaternion per class)",
+      "sourceQuote": "4096, and the last FC layer has dimension 4 × n with n the",
+      "sourceLocator": "§III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C1: \"We propose a novel convolutional neural network for 6D object pose estimation named PoseCNN\" ... \"achieves end-to-end 6D pose estimation and is very robust to occlusions between objects\"",
+      "sourceQuote": "achieves end-to-end 6D pose estimation and is very robust",
+      "sourceLocator": "§I bullet 1",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C2: \"We introduce ShapeMatch-Loss, a new training loss function for pose estimation of symmetric objects\"",
+      "sourceQuote": "We introduce ShapeMatch-Loss, a new training loss",
+      "sourceLocator": "§I bullet 2",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C3: \"We contribute a large scale RGB-D video dataset for 6D object pose estimation\", 6D annotations for 21 YCB objects",
+      "sourceQuote": "We contribute a large scale RGB-D video dataset for",
+      "sourceLocator": "§I bullet 3",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "state-of-the-art on OccludedLINEMOD when depth is used for ICP refinement (Table III); colour-alone accuracy claimed on Fig. 8(b) and Table II",
+      "sourceQuote": "our approach achieves state-of-the-art results on the",
+      "sourceLocator": "Abstract; Table III MEAN 78.0",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Assumption 4: origin O at centroid for c to be the 2D centre",
+      "sourceQuote": "centroid of the object, we call c the 2D center of the object.",
+      "sourceLocator": "§III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "80,000 synthetic images for training (§V-A)",
+      "sourceQuote": "addition, we generate 80,000 synthetic images for training on",
+      "sourceLocator": "§V-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "\"care must be taken to ensure that performance generalizes between real and rendered scenes\" (§IV)",
+      "sourceQuote": "must be taken to ensure that performance generalizes between",
+      "sourceLocator": "§IV",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "ICP with projective data association and a point-plane residual (§V-D)",
+      "sourceQuote": "ically, we employ ICP with projective data association and a",
+      "sourceLocator": "§V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "tuna fish can \"small and with less texture\"; Table II PoseCNN RGB 70.4/87.9, 3D Coordinate 5.4/10.4",
+      "sourceQuote": "007 tuna fish can 5.4 10.4 70.4 87.9",
+      "sourceLocator": "§V-F; Table II",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "clamps confused (same appearance); PoseCNN+ICP ADD large clamp 52.6, extra large clamp 28.7",
+      "sourceQuote": "confused by the large clamp and the extra large clamp since",
+      "sourceLocator": "§V-F; Table II",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "PLoss histograms span 0 to 180 deg for wood block and large clamp; SLoss concentrates at 180 (wood block) and 0 and 180 (large clamp)",
+      "sourceQuote": "error for the wood block and 0 degree and 180 degree for",
+      "sourceLocator": "§V-E, Fig. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Colour-only OccludedLINEMOD mean 24.9 vs 78.0 with ICP; threshold \"usually smaller than 2cm\"",
+      "sourceQuote": "are much lower since the threshold here is usually smaller",
+      "sourceLocator": "§V-G; Table III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "ICP \"not robust to local minimums\"; multiple perturbed poses refined; best chosen by alignment metric of [33] (SegICP)",
+      "sourceQuote": "ICP is not robust to local minimums, we refinement multiple",
+      "sourceLocator": "§V-D; ref [33]",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Conclusion: SLoss sometimes results in local minimums similar to ICP; future work on symmetry",
+      "sourceQuote": "sometimes results in local minimums in the",
+      "sourceLocator": "§VI",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Annotation error sources: rolling shutter, model inaccuracies, RGB-depth asynchrony, intrinsic/extrinsic uncertainty (§IV-B)",
+      "sourceQuote": "of the RGB sensor, inaccuracies in the object models, slight",
+      "sourceLocator": "§IV-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "PLoss \"very similar to a regression loss on the quaternions\"; used \"for consistency with the other loss\" (footnote 1)",
+      "sourceQuote": "We use this formulation for consistency with the other loss.",
+      "sourceLocator": "§III-D footnote 1",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Quaternion normalisation not stated",
+      "sourceQuote": "outputs a 3D rotation represented by a quaternion.",
+      "sourceLocator": "§III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "centre vote independent of scale (\"the center can be estimated robustly independent of scale\", §VI)",
+      "sourceQuote": "robustly independent of scale. More importantly, pixels vote",
+      "sourceLocator": "§VI",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "YCB-Video 640 x 480; no hyperparameters beyond \"SGD with momentum\" (§V-C)",
+      "sourceQuote": "Descent (SGD) with momentum is used for training.",
+      "sourceLocator": "§V-C; Table I",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Compared against: 3D coordinate regression baseline with pre-emptive RANSAC; Michel [21], Hinterstoisser [14] PPF, Krull [17], Brachmann [3] (Table III); Tekin [29] in Fig. 8(b)",
+      "sourceQuote": "pose is recovered using the pre-emptive RANSAC as in [4].",
+      "sourceLocator": "§V-D; Table III; §V-G",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "relation feeds_into fcn-semantic-segmentation -> posecnn (confidence medium)",
+      "sourceQuote": "design of the semantic labeling branch is inspired by the fully",
+      "sourceLocator": "§III-B; ref [19] Long et al. CVPR 2015",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "relation faster-rcnn: none (high) - RoI pooling and smoothed L1 cited to Fast R-CNN [11], not Faster R-CNN",
+      "sourceQuote": "applied for regression as in [11].",
+      "sourceLocator": "§III-C, §III-D; ref [11] Girshick, Fast R-CNN, ICCV 2015",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "ISM quote: \"Inspired by the traditional Implicit Shape Model (ISM) in which image patches vote for the object center for detection [18]\"",
+      "sourceQuote": "vote for the object center for detection [18], we design our",
+      "sourceLocator": "§III-C; ref [18] Leibe et al. 2004",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation pose-estimation: none (concept, prerequisite) - defines 6D pose as SE(3) O to C",
+      "sourceQuote": "The rigid transformation here consists of an SE(3) transform",
+      "sourceLocator": "§III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "3D-coordinate regression methods [3,4] \"cannot handle symmetric objects\"; \"3D coordinate regression encounters ambiguities in dealing with symmetric objects\"",
+      "sourceQuote": "estimation [3, 4] cannot handle symmetric objects.",
+      "sourceLocator": "§I, §II",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Template-based methods \"cannot handle occlusions between objects very well, since the template will have low similarity score if the object is occluded\" (§II; refs [12, 13, 6]); hinterstoisser2012-linemod",
+      "sourceQuote": "object is occluded.",
+      "sourceLocator": "§II",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "wang2019-densefusion / peng2019-pvnet / hodan2018-bop not discussed (later work)",
+      "sourceQuote": "[35] Andy Zeng, Kuan-Ting Yu, Shuran Song, Daniel Suo,",
+      "sourceLocator": "references (last entry [35])",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Builds on: Fast R-CNN, FCN, VGG16, ISM, Brachmann 2014/2016, Hinterstoisser 2012, SegICP (Wong 2017), Xiang and Fox 2017 DA-RNN",
+      "sourceQuote": "used in our previous work for scene labeling [34].",
+      "sourceLocator": "refs [3],[4],[11],[13],[18],[19],[27],[33],[34]",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "YCB-Video: 21 objects, 92 videos, 133,827 frames, 640x480, 12 held-out, min/max/mean 3/9/4.47; 80 train videos, 2,949 key frames from the other 12",
+      "sourceQuote": "and test on 2,949 key frames extracted from the rest 12",
+      "sourceLocator": "Table I; §V-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Asus Xtion Pro Live in fast-cropping mode; annotation: manual first-frame poses, SDF refinement, depth tracking of camera trajectory, global optimisation",
+      "sourceQuote": "Asus Xtion Pro Live RGB-D camera in fast-cropping mode,",
+      "sourceLocator": "§IV-A, §IV-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Metrics: AUC with maximum threshold 10 cm on YCB-Video; 10% of model diameter on OccludedLINEMOD; reprojection-error curves for colour-only (§V-B, §V-F)",
+      "sourceQuote": "the OccludedLINEMOD dataset, the threshold is set to 10%",
+      "sourceLocator": "§V-B, §V-F",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Training: VGG16 init of first 13 conv and first two FC of rotation branch; SGD with momentum; TensorFlow",
+      "sourceQuote": "PoseCNN is implemented using the TensorFlow library [1].",
+      "sourceLocator": "§V-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Code and dataset URL https://rse-lab.cs.washington.edu/projects/posecnn/",
+      "sourceQuote": "available at https://rse-lab.cs.washington.edu/projects/posecnn/.",
+      "sourceLocator": "Abstract",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Table II ALL: 3D Coord RGB 15.1/29.8; PoseCNN RGB 53.7/75.9; 3D Coord RGB-D 64.6/83.7; +ICP 74.5/90.1; PoseCNN+ICP 79.3/93.0",
+      "sourceQuote": "ALL 15.1 29.8 53.7 75.9 64.6 83.7 74.5 90.1 79.3 93.0",
+      "sourceLocator": "Table II, p. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table II selected rows: master chef can, cracker box, bowl, wood block, large clamp, extra large clamp, foam brick (all five columns)",
+      "sourceQuote": "036 wood block 1.2 19.6 31.8 65.8 14.6 76.7 21.7 85.2 79.2 90.5",
+      "sourceLocator": "Table II, p. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Symmetric (red) objects in Table II: bowl, wood block, large clamp, extra large clamp, foam brick; 21 object rows plus ALL",
+      "sourceQuote": "R ED COLORED OBJECTS ARE SYMMETRIC .",
+      "sourceLocator": "Table II caption; PDF p. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Table III rows Ape..Holepuncher and MEAN 76.7/76.3/70.3/56.6/24.9/78.0; all methods use depth except PoseCNN Color",
+      "sourceQuote": "MEAN 76.7 76.3 70.3 56.6 24.9 78.0",
+      "sourceLocator": "Table III, p. 8",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table III uses ADD at 10% of model diameter, ADD-S for symmetric Eggbox and Glue",
+      "sourceQuote": "Eggbox and Glue, the matching between points is ambiguous",
+      "sourceLocator": "§V-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Largest improvement on symmetric Eggbox and Glue \"By using our ShapeMatch-Loss\"; PoseCNN+ICP not best on Ape (81.4 Hinterstoisser) or Driller (94.7 Michel)",
+      "sourceQuote": "and “Glue”. By using our ShapeMatch-Loss for training,",
+      "sourceLocator": "§V-G; Table III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Fig. 8(b): seven OccludedLINEMOD objects (ape, can, cat, driller, duck, glue, holepuncher), colour only, reprojection-error curves vs Tekin et al. [29]",
+      "sourceQuote": "threshold curves with reprojection error for 7 objects in the",
+      "sourceLocator": "§V-G; Fig. 8(b) PDF p. 7",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "OccludedLINEMOD: one video, 1,214 frames, eight objects; trained from eight LINEMOD sequences plus 80,000 synthetic images",
+      "sourceQuote": "video with 1,214 frames from the original LINEMOD dataset",
+      "sourceLocator": "§V-A",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Verbatim single-line quotes listed in Provenance (seven) are present in the .txt",
+      "sourceQuote": "much lower since the threshold",
+      "sourceLocator": "§V-G etc.",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "A shared VGG16-style backbone feeds three branches (Fig. 2, §III-A)",
+      "sourceQuote": "network [27] trained on ImageNet [9]. No gradient is back-",
+      "sourceLocator": "§III-A, §V-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "§III-A gives the backbone as 13 conv + 4 max-pool layers; §V-C says these 13 conv layers are initialised from VGG16. 'VGG16-style' is a correct summary."
+    },
+    {
+      "id": "c027",
+      "claim": "Assumption 2: class set fixed and known at training (per-class 3n and 4n outputs)",
+      "sourceQuote": "of object classes. In training, a smoothed L1 loss function is",
+      "sourceLocator": "§III-C, §III-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "Follows from the per-class output channels (3 x n, 4 x n); not stated as an assumption in words. Correct inference."
+    },
+    {
+      "id": "c041",
+      "claim": "SLoss is O(m^2) per sample as written; cost/subsampling not discussed",
+      "sourceQuote": "min kR(q̃)x1 − R(q)x2 k2 . (4)",
+      "sourceLocator": "§III-D Eq. 4",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "For each of m points x1 a min over m points x2: m^2 distance evaluations. Correct; the paper does not discuss cost."
+    },
+    {
+      "id": "c043",
+      "claim": "Tz errors scale Tx, Ty errors (note's inference)",
+      "sourceQuote": "and estimate the depth Tz , then we can recover Tx and Ty",
+      "sourceLocator": "§III-C Eq. 1",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "Inverting Eq. 1: Tx = (cx - px) Tz / fx, so a relative error in Tz gives the same relative error in Tx, Ty. Correct."
+    },
+    {
+      "id": "c045",
+      "claim": "Don't use when objects with identical appearance but different size (large vs extra-large clamp) must be separated",
+      "sourceQuote": "they have the same appearance. The 3D coordinate regression",
+      "sourceLocator": "§V-F",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "Paper says 'same appearance'; 'different size' is inferred from the object names, not stated. Acceptable."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c048",
+      "claim": "FCN quote: \"(the fragment is a paraphrase of the sentence, not a single-line quote verified in the .txt)\"",
+      "location": "# Stated relations, row 1",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "design of the semantic labeling branch is inspired by the fully",
+      "sourceLocator": "§III-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "The quote is verbatim in the source (it spans two .txt lines and continues 'for semantic labeling'); it is not a paraphrase.",
+      "proposedFix": "(the fragment is a paraphrase of the sentence, not a single-line quote verified in the .txt) -> (verbatim; the sentence continues \"for semantic labeling\" and spans two .txt lines)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c049",
+      "claim": "relation vgg: none (low) - 'Weight initialisation of a backbone, not a conceived-on lineage of the method; Rule C: do not use feeds_into for a component swap'",
+      "location": "# Stated relations, row 2",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "network [27] trained on ImageNet [9]. No gradient is back-",
+      "sourceLocator": "§III-A, §V-C; ref [27]",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "The PoseCNN first stage (13 conv + 4 max-pool, 512-channel maps at 1/8 and 1/16) is the VGG16 conv stack, and the rotation branch's FC 4096-4096 layers are VGG16's FC layers, both initialised from VGG16 [27]; simonyan2014-vgg: 'the first two have 4096 channels each'. VGG16 is a named internal component the architecture is built on, exactly the repo's own worked example (VGG -> FCN). Rule C forbids feeds_into only for data-flow chaining; it says nothing about 'component swap'. Chronology 2014 <= 2018. Quote of §V-C in the note uses an ellipsis; fine as a paraphrase.",
+      "proposedFix": "| none | low | Weight initialisation of a backbone, ... -> | feeds_into (vgg -> posecnn) | medium | The first stage (13 conv + 4 max-pool) and the rotation branch's first two FC layers (4096) are VGG16's, initialised from ImageNet VGG16 [27] (§III-A, §V-C); same pattern as the repo's VGG -> FCN example. Chronology 2014 <= 2018. Confirm with user. |",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "relation hough-transform: none (medium) - inspiration is ISM [18]; 'the paper does not cite the Hough transform for lines'",
+      "location": "# Stated relations, row 4",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "and Henk Corporaal. Fast Hough transform on GPUs:",
+      "sourceLocator": "§III-C, §V-C; ref [31]",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "The 'none' judgement is right (the stated conceptual source is ISM [18]; the hough-transform page is 'Hough Transform for Lines', primary duda1972-hough, which the paper does not cite; a voting layer over 2D centre locations is not built on Duda-Hart line detection). But the note omits that the paper DOES cite a Hough-transform paper: [31] van den Braak et al. 2011 'Fast Hough transform on GPUs', used for the implementation of the voting layer. Name similarity plus an implementation citation does not make a feeds_into edge.",
+      "proposedFix": "the paper does not cite the Hough transform for lines. -> the paper cites no Hough or Duda-Hart paper for the method; its only Hough-transform citation is [31] (van den Braak et al. 2011, a GPU Hough-transform implementation) for the voting layer's implementation (§V-C).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "tekin2018 [29] (single-shot 6D) as row target",
+      "location": "# Stated relations, row 7",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "[29] Bugra Tekin, Sudipta N Sinha, and Pascal Fua. Real-time",
+      "sourceLocator": "ref [29]",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "'tekin2018' is not a registered id in docs/papers/index.yaml. The comparison claim itself matches (§V-G: 'Our method significantly outperforms [29] by a large margin'; the note's ellipsis omits nothing).",
+      "proposedFix": "tekin2018 [29] (single-shot 6D) -> Tekin et al. 2018 [29] (single-shot 6D; not registered)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "\"`epnp` and `ransac` appear only as the 3D-coordinate baseline's pre-emptive RANSAC (§V-D)\"",
+      "location": "# Atlas update plan, NEW posecnn, Relations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "pose is recovered using the pre-emptive RANSAC as in [4].",
+      "sourceLocator": "§V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "RANSAC appears only as the baseline's pre-emptive RANSAC, but PnP/EPnP is not mentioned anywhere in the paper.",
+      "proposedFix": "`epnp` and `ransac` appear only as the 3D-coordinate baseline's pre-emptive RANSAC (§V-D), which is not the `ransac` page. -> `ransac` appears only as the 3D-coordinate baseline's pre-emptive RANSAC (§V-D), and `epnp`/PnP is not mentioned in the paper.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "Provenance: Fig. 7 caption says \"three symmetric objects\" while the text and the two histograms discuss wood block and large clamp (inconsistency in the source; the figure shows more panels)",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "estimation on three symmetric objects in the YCB-Video dataset.",
+      "sourceLocator": "Fig. 7 caption, PDF p. 6",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true,
+      "note": "The caption does say 'three symmetric objects', but the figure (PDF p. 6) shows only two objects, wood block and large clamp, each with one PLoss and one SLoss histogram (four histograms); there is no third object or extra panel. The text (§V-E) says 'two symmetric objects'.",
+      "proposedFix": "while the text and the two histograms discuss wood block and large clamp (inconsistency in the source; the figure shows more panels) -> while the figure and the text (§V-E, \"two symmetric objects\") show only wood block and large clamp, each with a PLoss and an SLoss histogram (four panels; no third object appears): a caption error in the source",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "§I claims state-of-the-art on OccludedLINEMOD for colour-only as well as RGB-D; the note records only the depth/ICP SOTA claim. The colour-only claim rests on the reprojection-error comparison with Tekin et al. [29] on 7 objects (Fig. 8(b)), not on Table III, where colour-only ADD accuracy is 24.9.",
+      "location": "# Claimed contributions, paragraph after C3",
+      "sourceQuote": "art results for both color only and RGB-D pose estimation",
+      "sourceLocator": "§I",
+      "sourceId": "xiang2018-posecnn",
+      "proposedFix": "Add: §I also claims state-of-the-art \"for both color only and RGB-D pose estimation\" on OccludedLINEMOD; the colour-only claim rests on reprojection-error curves vs Tekin et al. [29] on 7 objects (Fig. 8(b)), whereas the colour-only ADD accuracy in Table III is 24.9.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Training-protocol gaps a page author needs flagged: the paper does not state how the three branch losses are weighted or combined, whether PLoss or SLoss is used for which objects in the Table II/III runs (§V-G says only that SLoss was used for training on OccludedLINEMOD), the synthetic rendering protocol beyond 'randomly placing objects in a scene', or the RoI pooling output size.",
+      "location": "# Numerical sensitivity, last bullet",
+      "sourceQuote": "both datasets by randomly placing objects in a scene.",
+      "sourceLocator": "§V-A, §V-C, §V-G",
+      "sourceId": "xiang2018-posecnn",
+      "proposedFix": "Append to the last bullet: Also not stated: the weighting of the three branch losses, which rotation loss (PLoss or SLoss) is used for which objects in Tables II/III (§V-G only says ShapeMatch-Loss was used for training on OccludedLINEMOD), the synthetic-image rendering protocol beyond \"randomly placing objects in a scene\", and the RoI pooling output size.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "ICP stage details: semantic labels crop the observed depth points; points with residual above a threshold are rejected and the rest minimised by gradient descent. Relevant because the RGB-D results depend on the network's segmentation.",
+      "location": "# Assumptions 6",
+      "sourceQuote": "are rejected and the remaining residuals are minimized using",
+      "sourceLocator": "§V-D",
+      "sourceId": "xiang2018-posecnn",
+      "proposedFix": "Append to Assumption 6: the network's semantic labels crop the observed depth points; residuals above a threshold (value not given) are rejected and the rest minimised by gradient descent (§V-D).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/xiang2018-posecnn.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 first pass; prose-only fixes then applied as dictated, not re-read"
+}

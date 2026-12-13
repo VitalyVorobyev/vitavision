@@ -12,6 +12,10 @@ params: "134M (FCN-VGG16, Table 1)"
 prerequisites: []
 failureModes: []
 relations:
+  - type: feeds_into
+    target: posecnn
+    confidence: medium
+    caution: "PoseCNN's labelling branch is inspired by FCN and its centre-regression branch reuses that design; Hough voting and the rotation branch are its own."
   - type: extended_by
     target: unet-segmentation
     confidence: high

@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 168 — 72 algorithms · 59 models · 37 concepts (0 drafts) |
+| Published pages | 174 — 75 algorithms · 62 models · 37 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 204 — 202 papers · 2 repos · 0 docs |
-| Research notes | 179 (68 v2 · 111 v1); every note has an index entry |
+| Registered sources | 217 — 215 papers · 2 repos · 0 docs |
+| Research notes | 186 (75 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -288,22 +288,23 @@ and streaming variants, feed-forward Gaussian splatting. Field is well anchored;
 
 | Work | Status | Ref |
 |---|---|---|
-| Besl & McKay 1992, ICP (TPAMI) | missing | |
-| Rusu, Blodow, Beetz 2009, FPFH (ICRA) | missing | |
-| Drost et al. 2010, point-pair features (CVPR) | missing | |
-| Hinterstoisser et al. 2012, LINEMOD (ACCV) | missing | |
-| Hodaň et al. 2018, BOP benchmark (ECCV) | missing | |
-| Xiang et al. 2018, PoseCNN (RSS) | missing | |
-| Tremblay et al. 2018, DOPE (CoRL) | missing | |
-| Peng et al. 2019, PVNet (CVPR) | missing | |
-| Wang et al. 2019, DenseFusion (CVPR) | missing | |
-| Wang et al. 2019, NOCS category-level pose (CVPR) | missing | |
-| Labbé et al. 2020, CosyPose (ECCV) | missing | |
-| Labbé et al. 2022, MegaPose (CoRL) | missing | |
-| Wen et al. 2024, FoundationPose (CVPR) | missing | |
+| Besl & McKay 1992, ICP (TPAMI) | page | `icp-registration` |
+| Rusu, Blodow, Beetz 2009, FPFH (ICRA) | page | `fpfh-sac-ia` |
+| Drost et al. 2010, point-pair features (CVPR) | page | `point-pair-feature-matching` |
+| Hinterstoisser et al. 2012, LINEMOD (ACCV) | registered | `hinterstoisser2012-linemod` (no usable copy) |
+| Hodaň et al. 2018, BOP benchmark (ECCV) | note-only | `hodan2018-bop` |
+| Xiang et al. 2018, PoseCNN (RSS) | page | `posecnn` |
+| Tremblay et al. 2018, DOPE (CoRL) | registered | `tremblay2018-dope` |
+| Peng et al. 2019, PVNet (CVPR) | page | `pvnet` |
+| Wang et al. 2019, DenseFusion (CVPR) | page | `densefusion` |
+| Wang et al. 2019, NOCS category-level pose (CVPR) | registered | `wang2019-nocs` |
+| Labbé et al. 2020, CosyPose (ECCV) | registered | `labbe2020-cosypose` |
+| Labbé et al. 2022, MegaPose (CoRL) | registered | `labbe2022-megapose` |
+| Wen et al. 2024, FoundationPose (CVPR) | registered | `wen2024-foundationpose` |
 
-Coverage: 0 page / 0 note-only / 13 missing (only the generic `pose-estimation` concept and `epnp`).
-Gap: whole field; central to robot guidance and bin picking.
+Coverage: 6 page / 1 note-only / 6 registered / 0 missing. Gaps: the five registered learned methods
+(DOPE, NOCS, CosyPose, MegaPose, FoundationPose), LINEMOD (no usable copy), an object-pose concept
+page, and Horn's absolute orientation (the registration step inside ICP).
 
 ### Detection
 
@@ -550,7 +551,7 @@ blending and seams, post-APAP warps.
 | SLAM / VO | 0 | 0 | 0 | 12 |
 | Stereo, MVS, NeRF, 3DGS | 1 | 0 | 0 | 12 |
 | Feed-forward 3D | 4 | 0 | 0 | 5 |
-| Object pose (6-DoF) | 0 | 0 | 0 | 13 |
+| Object pose (6-DoF) | 6 | 1 | 6 | 0 |
 | Detection | 8 | 1 | 0 | 7 |
 | Segmentation | 6 | 1 | 0 | 8 |
 | Depth | 3 | 0 | 0 | 9 |
@@ -562,8 +563,7 @@ blending and seams, post-APAP warps.
 | VLM / VLA | 1 | 0 | 1 | 13 |
 | Stitching | 3 | 0 | 0 | 9 |
 
-Counts are table rows (a row may bundle several pages). Empty fields: visual servoing, SLAM/VO,
-object pose, generative. Near-empty: metrology, image-formation primary sources, VLM/VLA, hand-eye.
+Counts are table rows (a row may bundle several pages). Empty fields: SLAM/VO, generative. Near-empty: metrology, image-formation primary sources, VLM/VLA, hand-eye.
 
 ## Reference debt from verification
 

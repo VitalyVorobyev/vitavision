@@ -1,9 +1,9 @@
 {
   "slug": "epnp",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f1e92023142a7abce2066660fc4dead61b9c92fd7200f78ec84ef6ecee918644",
+  "pageHash": "017bc1b25ef8b607db4b4e5590c0d87e0fe3cae9a251949be1901273452fb428",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -426,5 +426,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 1, after fixes (targeted re-verification)"
+  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to a wave 6 page added, judged by that page's verifier); body not re-read"
 }

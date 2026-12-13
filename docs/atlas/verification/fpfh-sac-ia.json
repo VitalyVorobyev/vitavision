@@ -1,0 +1,502 @@
+{
+  "slug": "fpfh-sac-ia",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "acc1d856371c6dbbbb33f4c2d2bf340a41ff3d8887eeaecc3252884322445260",
+  "sources": [
+    {
+      "id": "rusu2009-fpfh",
+      "cacheFile": "docs/papers/.cache/rusu2009-fpfh.txt",
+      "cacheHash": "14a6339f8587cbe0bd8fcf04d1b7c61c5f28b237b751786799a8184e2d9eaf98"
+    },
+    {
+      "id": "rusu2009-fpfh",
+      "cacheFile": "docs/papers/.cache/rusu2009-fpfh.pdf",
+      "cacheHash": "8a393fe09f4061d67cd76645dfa80e9176ec6c56cc72c8ee5d7eab61d80218a8"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 46,
+    "derived": 5,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: coarse rigid alignment of two overlapping 3D point clouds; histogram of three Darboux-frame angles; O(nk) simplified re-weighted form (FPFH); sample consensus over descriptor-similar correspondences (SAC-IA), scored with a Huber penalty",
+      "sourceQuote": "propose a new sample consensus based method for bringing",
+      "sourceLocator": "Abstract; §III (O(n·k)); §IV Eq. 5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Estimate a rough rigid transform (rotation and translation, 6 DOF) that aligns two overlapping partial 3D views of a scene, with no initial pose given.",
+      "sourceQuote": "and translation (6 DOF) between the datasets such that the",
+      "sourceLocator": "§I Introduction",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Output: a transform that places the data inside the convergence basin of a local non-linear optimiser, which then refines it.",
+      "sourceQuote": "two datasets into the convergence basin of a local non-linear",
+      "sourceLocator": "Abstract",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Input: two point clouds with estimated surface normals.",
+      "sourceQuote": "p relies on the presence of 3D coordinates and estimated",
+      "sourceLocator": "§II-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "FPFH is a cheaper variant of the Point Feature Histogram (PFH) of the same authors' earlier work.",
+      "sourceQuote": "In our recent work [1], [2], we proposed Point",
+      "sourceLocator": "Abstract",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "k the number of neighbours of a point inside the sphere of radius r; n the number of points in a cloud",
+      "sourceQuote": "Feature Histogram for a given point cloud P with n points is",
+      "sourceLocator": "§III intro; §II-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "the source p_i is the point of the pair \"with a smaller angle between its associated normal and the line connecting the points\"",
+      "sourceQuote": "with a smaller angle between its associated normal and the",
+      "sourceLocator": "§II-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "u = n_i, v = (p_j − p_i) × u, w = u × v",
+      "sourceQuote": "(u = ni , v = (pj − pi ) × u, w = u × v)",
+      "sourceLocator": "§II-A, before Eq. 1 (PDF p. 2)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "α = v · n_j",
+      "sourceQuote": "α = v · nj",
+      "sourceLocator": "Eq. 1 (PDF p. 2)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "φ = u · (p_j − p_i) / ‖p_j − p_i‖",
+      "sourceQuote": "φ = (u · (pj − pi ))/||pj − pi ||",
+      "sourceLocator": "Eq. 1 (PDF p. 2)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "θ = arctan(w · n_j, u · n_j)",
+      "sourceQuote": "θ = arctan(w · nj , u · nj )",
+      "sourceLocator": "Eq. 1 (PDF p. 2)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "the three angular features",
+      "sourceQuote": "angular variations of ni and nj as follows:",
+      "sourceLocator": "§II-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The earlier PFH also used a fourth feature, the Euclidean distance between the two points; this paper drops it, on the stated grounds that in 2.5D data the point spacing grows with distance from the viewpoint.",
+      "sourceQuote": "in 2.5D datasets where the distance between neighboring",
+      "sourceLocator": "§II-A, after Eq. 1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "PFH takes every pair of points inside the sphere of radius r around p (all neighbours fully interconnected), computes the three features per pair",
+      "sourceQuote": "the radius r) are fully interconnected in a mesh.",
+      "sourceLocator": "§II-A, Fig. 1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "joint histogram with q^d bins, where q is the number of subdivision intervals and d the number of features",
+      "sourceQuote": "where q is the number of quantums (i.e. subdivision intervals",
+      "sourceLocator": "§III-A (PDF p. 4, right column)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "With q = 5 and d = 3 the histogram has 5^3 = 125 bins.",
+      "sourceQuote": "selected (in our case: 53 = 125 bins)",
+      "sourceLocator": "§III-A (PDF p. 4: '5^3 = 125 bins', '5 × 5 × 5 cube')",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The cost is O(nk^2).",
+      "sourceQuote": "O(n · k 2 ), where k is the number of neighbors for each point",
+      "sourceLocator": "§III intro",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "SPFH: for each point compute the features only between the point and its own k neighbours.",
+      "sourceQuote": "compute only the relationships (see Equation 1) between",
+      "sourceLocator": "§III-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Then, for each point, re-gather its neighbours and add their SPFHs, weighted by inverse distance",
+      "sourceQuote": "for each point we re-determine its k neighbors and use the",
+      "sourceLocator": "§III-A, Eq. 4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "FPFH(p) = SPFH(p) + (1/k) Σ_{m=1}^{k} (1/ω_m) SPFH(p_m)",
+      "sourceQuote": "where the weight ωk represents the distance between query",
+      "sourceLocator": "Eq. 4 (PDF p. 4)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "the weight ω_m is the distance between the query point p and the neighbour p_m in a given metric space",
+      "sourceQuote": "where the weight ωk represents the distance between query",
+      "sourceLocator": "§III-A, after Eq. 4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The cost drops from O(nk^2) to O(nk).",
+      "sourceQuote": "of the algorithm to O(n · k), while still retaining most of the",
+      "sourceLocator": "§III intro",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Because each neighbour's SPFH was itself built from that neighbour's own neighbours, FPFH includes point pairs outside the radius-r sphere, at most 2r away",
+      "sourceQuote": "sphere (though at most 2r away); and finally iii) because of",
+      "sourceLocator": "§III-A; Fig. 5 caption",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "some pairs are counted twice",
+      "sourceQuote": "contribute to the FPFH twice.",
+      "sourceLocator": "Fig. 5 caption; §III-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Compared with PFH, the pairs are not fully interconnected (some value pairs are missing), the surface model around p is less precisely bounded, and the re-weighting recovers part of the missing pairs.",
+      "sourceQuote": "and re-captures some of the point neighboring value pairs.",
+      "sourceLocator": "§III-A, differences i)–iii)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The joint q^d histogram contains many zero bins. FPFH instead builds one separate histogram per feature and concatenates them.",
+      "sourceQuote": "separate feature histograms, one for each feature dimension,",
+      "sourceLocator": "§III-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "the paper states 5 bins per feature for the PFH cube ... The ranges used to bin α, φ, θ are not given.",
+      "sourceQuote": "where q is the number of quantums (i.e. subdivision intervals",
+      "sourceLocator": "§III-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The reduced histograms keep most of the discriminative power of PFH but lose some fine detail.",
+      "sourceQuote": "the discriminative power of the PFH has been retained, but",
+      "sourceLocator": "§III-B",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "To avoid ambiguous correspondences on large dominant surfaces, points with common features are discarded.",
+      "sourceQuote": "which are considerably dominant in the dataset and thus",
+      "sourceLocator": "§II-B",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Compute the distance, in a metric space, from the mean histogram of the dataset to every point's histogram; this distribution is approximated as Gaussian with mean μ and standard deviation σ.",
+      "sourceQuote": "distances from the mean PFH of a dataset to all the features",
+      "sourceLocator": "§II-B",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Features outside μ ± βσ are selected as unique, where β acts as a band-stop cut-off.",
+      "sourceQuote": "outside the µ ± β · σ interval can be selected as less common",
+      "sourceLocator": "§II-B",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The test is repeated over a discrete set of radii r_1, …, r_n, and the persistent set is P_f = ∪_{i=1}^{n-1} [P_{f_i} ∩ P_{f_{i+1}}], with P_{f_i} the set of points unique at radius r_i.",
+      "sourceQuote": "selected in both ri and ri+1 , that is:",
+      "sourceLocator": "§II-B, Eq. 2 (PDF p. 2)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Let P and Q denote the two clouds. The following three steps are repeated, and the transform with the best error metric is kept",
+      "sourceQuote": "These three steps are repeated, and the transformation that",
+      "sourceLocator": "§IV",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "1. Select s sample points from P such that their pairwise distances exceed a user-defined minimum distance d_min.",
+      "sourceQuote": "1) Select s sample points from P while making sure that",
+      "sourceLocator": "§IV step 1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "2. For each sample point, find the points in Q whose FPFH histograms are similar to the sample's, and pick one of them at random as its correspondence.",
+      "sourceQuote": "histogram. From these, select one randomly which will",
+      "sourceLocator": "§IV step 2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "3. Compute the rigid transform defined by the samples and their correspondences, and score it with an error metric over the point cloud.",
+      "sourceQuote": "error metric for the point cloud that computes the",
+      "sourceLocator": "§IV step 3",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "L_h(e_i) = ½ e_i² if ‖e_i‖ ≤ t_e; ½ t_e (2‖e_i‖ − t_e) if ‖e_i‖ > t_e",
+      "sourceQuote": "2 te (2||ei || − te ) ||ei || > te",
+      "sourceLocator": "Eq. 5 (PDF p. 5)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The paper speaks of \"correspondence triplets\", which implies s = 3, but states neither s explicitly nor d_min, t_e, the size of the similarity list, how the penalty is summed over points, or which solver computes the transform. The best transform is refined by Levenberg-Marquardt (not ICP).",
+      "sourceQuote": "at a very large number of different correspondence triplets1 .",
+      "sourceLocator": "§IV; Eq. 5; refinement 'tion is applied using a Levenberg-Marquardt algorithm [8].'",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The only statistics the paper reports are timings. ... No registration error numbers are reported; the before/after results are qualitative.",
+      "sourceQuote": "run time                   > 17 min         > 43 min          34 sec",
+      "sourceLocator": "Table I; Figs. 8–10",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "On an outdoor urban scan pair with about 45% overlap (Table I)",
+      "sourceQuote": "The datasets have an estimated overlap of ≈ 45%.",
+      "sourceLocator": "§V; Table I (Ljubljana outdoor dataset); Fig. 9 'two overlapping urban datasets'",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "the authors' earlier greedy initial alignment ran more than 17 min and more than 43 min in two runs (200 and 250 points considered)",
+      "sourceQuote": "# points considered          200              250             10462",
+      "sourceLocator": "Table I (PDF p. 6)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "SAC-IA ran 1000 iterations in 34 s over 10462 points, finding its best transform at iteration 476",
+      "sourceQuote": "ations, and found the best transformation in iteration 476.",
+      "sourceLocator": "§V; Table I",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "FPFH requires estimated surface normals; the Darboux frame uses both normals of every pair. The neighbourhood radius r sets the feature scale, which the persistence analysis scans over several radii.",
+      "sourceQuote": "the above is repeated over a discrete scaling interval (i.e.",
+      "sourceLocator": "§II-A, §II-B",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The paper lists noisier data (stereo, Time-of-Flight) as untested future work and reports no experiment on low overlap.",
+      "sourceQuote": "feature histogram spaces for noisier point cloud data, coming",
+      "sourceLocator": "§VI",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "frontmatter notes: Eq. 1 (§II-A); PFH 5x5x5 = 125 bins, O(n k^2) (§III, §III-A); SPFH + weighted neighbours, Eq. 4, O(n k), reach up to 2r (§III-A); persistence Eq. 2 (§II-B, §III-B); SAC-IA three steps and Huber Eq. 5, LM refinement (§IV); Table I timings on the Ljubljana outdoor pair (§V). FPFH length 15 inferred from the Fig. 7 axis.",
+      "sourceQuote": "I NITIAL A LIGNMENT RESULTS FOR THE L JUBLJANA OUTDOOR DATASET.",
+      "sourceLocator": "§II–§V; Table I; Fig. 7",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Reference: R. B. Rusu, N. Blodow, M. Beetz. Fast Point Feature Histograms (FPFH) for 3D Registration. ICRA 2009.",
+      "sourceQuote": "Fast Point Feature Histograms (FPFH) for 3D Registration",
+      "sourceLocator": "Title block",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c027",
+      "claim": "With d = 3 and 5 bins per feature this gives 3 × 5 = 15 bins; ... the length 15 is an inference from the axis of its FPFH signature figure, not a printed value.",
+      "sourceQuote": "as a subdivided 5 × 5 × 5 cube in 3 dimensions, where one",
+      "sourceLocator": "§III-A; Fig. 7 (PDF p. 5)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Checked on the PDF: the Fig. 7 'Bins' axis runs 1 to 15, consistent with 3 × 5. No histogram length is printed in the text. The page correctly flags it as an inference."
+    },
+    {
+      "id": "c041",
+      "claim": "Source-rule implementation: `c = |n · d| / |d|`, source = larger c (smaller angle with the line); 'exact ties keep the first argument'",
+      "sourceQuote": "with a smaller angle between its associated normal and the",
+      "sourceLocator": "§II-A",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Taking |n·d̂| treats the joining line as undirected, the natural reading of 'line connecting the points'; larger |cos| = smaller angle. Correct. Symmetry tested: 0 difference over random pairs. On an exact tie the result can change on swap: with n1 = (1,0,1)/√2, n2 = (1,1,0)/√2, d = (1,0,0) (both |cos| = 0.707) the orders give (α, φ, θ) = (−0.707, +0.707, +0.785) vs (−0.707, −0.707, −0.785) (corrected code; page code shows the same sign flips). The lead-in's parenthetical hints at this but reads as if the result were still unchanged; the reworded lead-in in c040's fix states it."
+    },
+    {
+      "id": "c042",
+      "claim": "two points one unit apart with identical normals perpendicular to the line give (α, φ, θ) = (0, 0, 0)",
+      "sourceQuote": "θ = arctan(w · nj , u · nj )",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Hand check with n = (0,0,1), d = (1,0,0): v = (0,−1,0), w = (1,0,0), α = 0, φ = 0, θ = atan2(0, 1) = 0. Confirmed by running both the page code and the corrected code."
+    },
+    {
+      "id": "c048",
+      "claim": "Histogram length: PFH has 5^3 = 125 bins; FPFH has 15 as inferred from the paper's figure, not stated in its text.",
+      "sourceQuote": "selected (in our case: 53 = 125 bins)",
+      "sourceLocator": "§III-A; Fig. 7",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Same as c016/c027; Fig. 7 bin axis 1–15 checked on the PDF."
+    },
+    {
+      "id": "c051",
+      "claim": "SAC-IA is a sample-consensus scheme in the general sense: minimal samples, a randomly chosen similar-descriptor correspondence per sample, and a robust score over the whole cloud ... The paper does not itself cite RANSAC.",
+      "sourceQuote": "implemented a SAmple Consensus method that tries to",
+      "sourceLocator": "§IV; References [1]–[18]",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Reference list checked: no Fischler–Bolles/RANSAC entry. 'Minimal samples' follows from 'correspondence triplets' (3 non-collinear correspondences are minimal for a rigid transform) — an inference, consistent with the page's 'implies s = 3'. Robust score = Huber over the cloud (Eq. 5)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c040",
+      "claim": "Rust pair_features: `let v = cross(d, u);` with unnormalised d, then `alpha = dot(v, nj)`, `w = cross(u, v)`, `theta = dot(w, nj).atan2(dot(u, nj))` — presented as 'The three angular features of one oriented point pair, following the formulas above.'",
+      "location": "# Implementation, code",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "in 2.5D datasets where the distance between neighboring",
+      "sourceLocator": "§II-A, Eq. 1 and the paragraph after it; §VI 'The features are pose invariant'",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Compiled and ran the snippet (rustc, own main). It is invariant to rigid motion (max diff 1.6e-14 over 1000 random pairs) and symmetric under swapping off ties (0 diff), but because v = d × u is not normalised, |v| = ‖p_j − p_i‖·sin∠(d, n_i): α scales linearly with the point spacing and θ (= atan2 of |v|-scaled w·n_j against u·n_j) changes with it. Test: same pair with positions scaled by 0.01 / 1 / 100 gave α = −0.00063 / −0.063 / −6.31 and θ = −0.0085 / −0.70 / −1.56, φ constant 0.546. So the snippet's α and θ are not angular, have no fixed range to bin, and reintroduce exactly the point-spacing dependence the paper drops the distance feature to avoid ('the distance between neighboring points increases as we move away from the viewpoint'). The paper prints v without normalisation (PDF p. 2) but calls the features 'angular variations' and normalises the connecting vector in φ; θ = atan2(w·n_j, u·n_j) is the angle of n_j in the u–w plane only when u, v, w are orthonormal. With v normalised (and u = n_i unit), w = u × v is unit too, and the corrected code gives α ∈ [−1, 1], invariance to rigid motion (1.3e-12), to uniform scaling 10^±3 (3.7e-13) and to swapping off ties (0) over 100 000 random pairs. The snippet also returns NaN/meaningless values on degenerate input: coincident points give φ = NaN; n_i parallel to the joining line gives v = 0 and (0, 1, 0) (θ = atan2(0, ±1)), a frame-less result.",
+      "proposedFix": "Replace the whole code block with (compiled and run, rustc):\n```rust\ntype V3 = [f64; 3];\n\nfn dot(a: V3, b: V3) -> f64 { a[0] * b[0] + a[1] * b[1] + a[2] * b[2] }\nfn cross(a: V3, b: V3) -> V3 {\n    [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]\n}\nfn sub(a: V3, b: V3) -> V3 { [a[0] - b[0], a[1] - b[1], a[2] - b[2]] }\nfn norm(a: V3) -> f64 { dot(a, a).sqrt() }\nfn scale(a: V3, s: f64) -> V3 { [a[0] * s, a[1] * s, a[2] * s] }\n\n/// Angular features (alpha, phi, theta) of an oriented point pair; normals are unit length.\n/// The source point is the one whose normal makes the smaller angle with the\n/// line joining the two points, i.e. the larger |n . d| / |d|.\n/// v is normalised so that (u, v, w) is orthonormal; None when the points coincide\n/// or the source normal is parallel to the joining line (v = 0, frame undefined).\nfn pair_features(p1: V3, n1: V3, p2: V3, n2: V3) -> Option<(f64, f64, f64)> {\n    let d12 = sub(p2, p1);\n    let len = norm(d12);\n    if len < 1e-12 { return None; }\n    let c1 = dot(n1, d12).abs() / len;\n    let c2 = dot(n2, d12).abs() / len;\n    let (pi, ni, pj, nj) = if c2 > c1 { (p2, n2, p1, n1) } else { (p1, n1, p2, n2) };\n\n    let d = scale(sub(pj, pi), 1.0 / len); // unit connecting vector\n    let u = ni;                            // u = n_i\n    let v_raw = cross(d, u);               // v ∝ (p_j - p_i) x u\n    let v_len = norm(v_raw);\n    if v_len < 1e-12 { return None; }\n    let v = scale(v_raw, 1.0 / v_len);\n    let w = cross(u, v);                   // w = u x v (unit)\n    let alpha = dot(v, nj);                // alpha = v . n_j, in [-1, 1]\n    let phi = dot(u, d);                   // phi = u . (p_j - p_i) / |p_j - p_i|\n    let theta = dot(w, nj).atan2(dot(u, nj)); // theta = atan2(w . n_j, u . n_j)\n    Some((alpha, phi, theta))\n}\n```\nand replace the lead-in sentence 'The three angular features of one oriented point pair, following the formulas above. The source point is chosen by the angle rule, so the result is unchanged when the two points are swapped (exact ties keep the first argument).' -> 'The three angular features of one oriented point pair. Eq. 1 is printed with $\\mathbf{v} = (\\mathbf{p}_j - \\mathbf{p}_i) \\times \\mathbf{u}$ unnormalised; the code normalises $\\mathbf{v}$, so that $(\\mathbf{u}, \\mathbf{v}, \\mathbf{w})$ is orthonormal, $\\alpha$ is a cosine in $[-1, 1]$ and none of the features depends on the point spacing. The source point is chosen by the angle rule, so the result is unchanged when the two points are swapped, except on an exact tie, where the first argument is the source and swapping can flip the signs of $\\phi$ and $\\theta$. Coincident points and a source normal parallel to the joining line leave the frame undefined.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/fpfh-sac-ia.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "with p_1 = 0, n_1 = (0.6, 0, 0.8), p_2 = (1, 0, 0), n_2 = (0, 1, 0) the result is (−0.8, 0.6, 0)",
+      "location": "# Implementation, example sentence",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "angular variations of ni and nj as follows:",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Correct for the page's literal code (v = (0, −0.8, 0), |v| = 0.8 = sin∠(d, n_1)), which is how the scale-dependence of c040 shows up: α = −0.8 is not the cosine of the angle between v̂ and n_2 (which is −1, since n_2 ∥ v). Also θ = 0 here only because w·n_2 = 0 and u·n_2 = 0, i.e. Rust's atan2(0, 0) convention, so the example does not exercise θ. With the corrected code the result is (−1, 0.6, 0). A cleaner example (hand-checked and run): p_1 = 0, n_1 = (0,0,1), p_2 = (1,0,0), n_2 = (0.6,0,0.8): source is p_2 (|cos| 0.6 > 0), u = (0.6,0,0.8), d̂ = (−1,0,0), v = (0,1,0), w = (−0.8,0,0.6), giving (0, −0.6, atan2(0.6, 0.8) = 0.6435), identical when the arguments are swapped.",
+      "proposedFix": "'with $\\mathbf{p}_1 = \\mathbf{0}$, $\\mathbf{n}_1 = (0.6, 0, 0.8)$, $\\mathbf{p}_2 = (1, 0, 0)$, $\\mathbf{n}_2 = (0, 1, 0)$ the result is $(-0.8, 0.6, 0)$.' -> 'with $\\mathbf{p}_1 = \\mathbf{0}$, $\\mathbf{n}_1 = (0, 0, 1)$, $\\mathbf{p}_2 = (1, 0, 0)$, $\\mathbf{n}_2 = (0.6, 0, 0.8)$ the source is $\\mathbf{p}_2$ and the result is $(0, -0.6, \\arctan(0.6, 0.8)) \\approx (0, -0.6, 0.6435)$.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/fpfh-sac-ia.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "A single-sweep online variant of FPFH is described, which delays processing a point until its neighbour list can no longer change; no timings are given for it.",
+      "location": "# Remarks, bullet 6",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "list for a certain point, the point in question can be processed.",
+      "sourceLocator": "§III-D, Algorithm 1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Preceding line: 'points in the queue. Once a new scan line doesn’t affect this'. The criterion is that the latest scan line left the point's neighbour list unchanged (Algorithm 1: 'q_i's neighborhood unaffected by cur. scan line'), not that the list can no longer change; the paper says the method estimates features 'close to real-time'. No timings: correct.",
+      "proposedFix": "'which delays processing a point until its neighbour list can no longer change; no timings are given for it.' -> 'which processes a point as soon as a new scan line leaves its neighbour list unchanged, at the cost of a small delay; the paper calls it close to real time but gives no timings for it.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/fpfh-sac-ia.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 6 first pass; verifier's compiled replacement snippet and text fixes then applied as dictated; snippet rebuilt and run (example and scale invariance pass), page not re-read"
+}

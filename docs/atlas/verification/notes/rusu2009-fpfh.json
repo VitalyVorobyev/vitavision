@@ -1,0 +1,699 @@
+{
+  "slug": "rusu2009-fpfh",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "9179e0790e0b5856e30349a755bc63bd7b5227c87f9656e1f251e43a2445daf7",
+  "sources": [
+    {
+      "id": "rusu2009-fpfh",
+      "cacheFile": "docs/papers/.cache/rusu2009-fpfh.txt",
+      "cacheHash": "14a6339f8587cbe0bd8fcf04d1b7c61c5f28b237b751786799a8184e2d9eaf98"
+    },
+    {
+      "id": "rusu2009-fpfh",
+      "cacheFile": "docs/papers/.cache/rusu2009-fpfh.pdf",
+      "cacheHash": "8a393fe09f4061d67cd76645dfa80e9176ec6c56cc72c8ee5d7eab61d80218a8"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 67,
+    "derived": 3,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Rigid registration solved for the best rotation and translation (6 DOF) such that the distance between overlapping areas is minimal",
+      "sourceQuote": "and translation (6 DOF) between the datasets such that the",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Scope: feature estimation and selection for point-correspondence search used in geometrical-based alignment methods bringing datasets into the convergence basin of non-linear optimizers",
+      "sourceQuote": "used in geometrical-based alignment methods which bring",
+      "sourceLocator": "§I, p.1 right column",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "No initial pose or known overlap assumed in the problem statement",
+      "sourceQuote": "information on their initial pose in space or the datasets’",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Output: rough rigid transform from SAC-IA, refined by Levenberg-Marquardt",
+      "sourceQuote": "tion is applied using a Levenberg-Marquardt algorithm [8].",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Demonstrated on Stanford bunny partial views bunny00 and bunny90",
+      "sourceQuote": "SAC-IA on two partial views (bunny00 and bunny90) of the",
+      "sourceLocator": "§IV, Fig. 8, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Outdoor urban scan pair (Ljubljana dataset), ~45% overlap",
+      "sourceQuote": "The datasets have an estimated overlap of ≈ 45%. As",
+      "sourceLocator": "§V, p.5; Table I title",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Paper is incremental work from [1], [2], [15], [16]; PFH and GIA are the authors' own prior work",
+      "sourceQuote": "stitutes incremental work from [1], [2], [15], [16]. Due",
+      "sourceLocator": "§I, p.1; §V 'our previously proposed Greedy Initial Alignment (GIA)'",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "PFH: neighbours of p within a sphere of radius r (k-neighborhood), all pairs fully interconnected (Fig. 1)",
+      "sourceQuote": "given radius r are selected (k-neighborhood); ii) for every",
+      "sourceLocator": "§II-A, p.2; Fig. 1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Darboux frame u = n_i, v = (p_j - p_i) x u, w = u x v",
+      "sourceQuote": "(u = ni , v = (pj − pi ) × u, w = u × v) and compute the",
+      "sourceLocator": "§II-A, p.2 (confirmed on PDF p.2)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "alpha = v . n_j",
+      "sourceQuote": "α = v · nj",
+      "sourceLocator": "Eq. (1), p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "phi = u . (p_j - p_i) / ||p_j - p_i||",
+      "sourceQuote": "φ = (u · (pj − pi ))/||pj − pi ||",
+      "sourceLocator": "Eq. (1), p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "theta = arctan(w . n_j, u . n_j)",
+      "sourceQuote": "θ = arctan(w · nj , u · nj )",
+      "sourceLocator": "Eq. (1), p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Earlier PFH ([2],[15]) used a fourth feature, the Euclidean distance p_i to p_j; this paper drops it",
+      "sourceQuote": "Euclidean distance from pi to pj . However, recent experi-",
+      "sourceLocator": "§II-A, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Fourth-feature drop motivated for 2.5D data where neighbour distance grows with distance from viewpoint; stated as an experimental finding without a reported experiment",
+      "sourceQuote": "in 2.5D datasets where the distance between neighboring",
+      "sourceLocator": "§II-A, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "PFH bins q^d, q = number of quantums (subdivision intervals), d = number of features; 5^3 = 125 bins, subdivided 5x5x5 cube",
+      "sourceQuote": "as a subdivided 5 × 5 × 5 cube in 3 dimensions, where one",
+      "sourceLocator": "§III-A, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "PFH complexity O(n k^2)",
+      "sourceQuote": "O(n · k 2 ), where k is the number of neighbors for each point",
+      "sourceLocator": "§III, p.3",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "FPFH complexity O(n k)",
+      "sourceQuote": "of the algorithm to O(n · k), while still retaining most of the",
+      "sourceLocator": "§III, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "SPFH: for each point compute only the Eq. 1 relationships between itself and its neighbours",
+      "sourceQuote": "compute only the relationships (see Equation 1) between",
+      "sourceLocator": "§III-A, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. (4): FPFH(p) = SPF(p) + (1/k) sum_{i=1}^{k} (1/omega_k) SPF(p_k), printed with 'SPF', index i, summand p_k / omega_k",
+      "sourceQuote": "F P F H(p) = SP F (p) +             · SP F (pk ) (4)",
+      "sourceLocator": "Eq. (4), p.4 (confirmed on PDF p.4)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "omega_k is the distance between query point p and neighbour p_k in a given metric space (quoted as \"the weight $\\omega_k$ represents ... metric space.\")",
+      "sourceQuote": "where the weight ωk represents the distance between query",
+      "sourceLocator": "§III-A, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "FPFH includes point pairs outside the r sphere, at most 2r away",
+      "sourceQuote": "sphere (though at most 2r away); and finally iii) because of",
+      "sourceLocator": "§III-A, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Some value pairs counted twice (Fig. 5)",
+      "sourceQuote": "counted twice (marked with 2 in the figure). The differences",
+      "sourceLocator": "§III-A, Fig. 5, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Three PFH vs FPFH differences: not fully interconnected; PFH models a precisely determined surface while FPFH reaches 2r; re-weighting re-captures some neighbouring value pairs",
+      "sourceQuote": "and re-captures some of the point neighboring value pairs.",
+      "sourceLocator": "§III-A, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Joint histogram contains many zero values; decorrelate into d separate per-feature histograms and concatenate",
+      "sourceQuote": "separate feature histograms, one for each feature dimension,",
+      "sourceLocator": "§III-A, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "FPFH retains most of the discriminative power of PFH but loses fine detail (bunny face, front leg)",
+      "sourceQuote": "of the bunny face and the front leg. This arises the question",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "FPFH histograms are 'no longer as informative' as PFH but still discriminative",
+      "sourceQuote": "included in the PFH, the resulted histograms are no longer as",
+      "sourceLocator": "§III-C, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Sliding problem: points on certain surfaces give ambiguous correspondences [17]",
+      "sourceQuote": "distance metric due to ambiguous correspondences [17].",
+      "sourceLocator": "§II-B, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Persistence: distances from the mean PFH to all features in a metric space (metric unspecified)",
+      "sourceQuote": "distances from the mean PFH of a dataset to all the features",
+      "sourceLocator": "§II-B, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Distance distribution approximately Gaussian (as shown in [2])",
+      "sourceQuote": "can be approximated with a Gaussian distribution, and using",
+      "sourceLocator": "§II-B, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Features outside mu +/- beta*sigma are unique; mu mean PFH, sigma std of distance distribution",
+      "sourceQuote": "outside the µ ± β · σ interval can be selected as less common",
+      "sourceLocator": "§II-B, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "beta acts as a band-stop filter cut-off parameter",
+      "sourceQuote": "the interval and acts as a band-stop filter cut-off parameter.",
+      "sourceLocator": "§II-B, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Repeat over discrete radii; persistent if unique at r_i and r_{i+1}; Eq. (2) P_f = U_{i=1}^{n-1} [P_{f_i} ∩ P_{f_{i+1}}]",
+      "sourceQuote": "selected in both ri and ri+1 , that is:",
+      "sourceLocator": "§II-B, Eq. (2), p.2 (confirmed PDF p.2)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Paper prints 'fixing the value of α between 1..2'; most plausibly beta (labelled note's inference)",
+      "sourceQuote": "fixing the value of α between 1..2 will give satisfactory",
+      "sourceLocator": "§II-B, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Radii r1 = 0.003, r2 = 0.004, r3 = 0.005 (Fig. 2), units not stated",
+      "sourceQuote": "Fig. 2. From left to right: PFH persistence over multiple scales (r1 =",
+      "sourceLocator": "Fig. 2 caption, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Radii selected based on feature size and sensor resolution",
+      "sourceQuote": "of the features that need to be detected. Based on the sensor’s",
+      "sourceLocator": "§II-B, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Eq. (3) histogram intersection kernel d = sum_{i=1}^{nr_bins} min(PFH^i_mu1, PFH^i_mu2), used for the Fig. 3 and Fig. 7 confusion matrices",
+      "sourceQuote": "Histogram Intersection Kernel [18]:",
+      "sourceLocator": "§II-C, Eq. (3), p.3; §III-C (Fig. 7 uses 'the formulation in Equation 3')",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Signatures for plane, sphere (r=5 cm), cylinder (r=5 cm), edge, corner",
+      "sourceQuote": "with a radius of 5 cm, an edge, a corner, and finally a",
+      "sourceLocator": "§II-C, p.3",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "SAC-IA step 1: select s sample points with pairwise distances greater than user-defined d_min",
+      "sourceQuote": "their pairwise distances are greater than a user-defined",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "SAC-IA step 2: for each sample, list of points in Q with similar histograms; pick one at random as correspondence",
+      "sourceQuote": "histogram. From these, select one randomly which will",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "SAC-IA step 3: compute rigid transform from samples and correspondences; error metric over the point cloud scores it",
+      "sourceQuote": "error metric for the point cloud that computes the",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Huber penalty Eq. (5): 1/2 e_i^2 if ||e_i|| <= t_e; 1/2 t_e (2||e_i|| - t_e) otherwise",
+      "sourceQuote": "Huber penalty measure Lh :",
+      "sourceLocator": "§IV, Eq. (5), p.5 (confirmed PDF p.5)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Steps repeated; best-error transform stored and used to roughly align; then LM refinement per [8] (Fitzgibbon)",
+      "sourceQuote": "yielded the best error metric is stored and used to roughly",
+      "sourceLocator": "§IV, p.5; ref [8] 'A. W. Fitzgibbon, “Robust Registration of 2D and 3D Point Sets,”'",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "e_i undefined; summation over points not stated; t_e, d_min, similarity-list size and transformation solver unspecified",
+      "sourceQuote": "minimum distance dmin .",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Online FPFH for single-sweep scans: queue of points with unfinished neighbourhoods; processed once a new scanline no longer changes neighbour list; small delay; no timings",
+      "sourceQuote": "This introduces a small delay before a scanned point can be",
+      "sourceLocator": "§III-D, Algorithm 1, p.4-5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Cache: growing, FIFO replacement past a limit; 2 GB holds more than 1.3·10^8 point pairs",
+      "sourceQuote": "can hold the feature values of more than 1.3·108 point pairs,",
+      "sourceLocator": "§II-D, p.3",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Theoretical runtime unchanged by caching; lookups faster",
+      "sourceQuote": "need to be considered. However, the lookups are considerably",
+      "sourceLocator": "§II-D, p.3",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Reordering by growing algorithm in Euclidean space with an octree",
+      "sourceQuote": "gorithm in Euclidean distance space using an octree to",
+      "sourceLocator": "§II-D, p.3",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Ordered dataset runtime reduced by about 75%; speedup lower for random order (Fig. 4)",
+      "sourceQuote": "75% compared to the standard computation method. The",
+      "sourceLocator": "§II-D, p.3",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Fig. 4 radius axis 0.0010-0.0050, time axis 0-500 s",
+      "sourceQuote": "Analysis of map/cache performance improvements",
+      "sourceLocator": "Fig. 4, p.3",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "C1: optimizations of PFH reducing run time by reordering and caching",
+      "sourceQuote": "time drastically by reordering the dataset and caching",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "C2: FPFH computable online with complexity O(k) as opposed to O(k^2) for PFH, retaining most descriptive power",
+      "sourceQuote": "which have a computational complexity of O(k) (as",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "C3: Sample Consensus based initial alignment into the convergence basin of a local non-linear optimizer (SAC-IA)",
+      "sourceQuote": "of a local non-linear optimizer (SAC-IA).",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "GIA is combinatorial, can get trapped in a local minimum; downsampling 'averages' FPFH features",
+      "sourceQuote": "it might get trapped in a local minimum. Therefore, we",
+      "sourceLocator": "§IV, p.5; §V",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Future work: noisier data from stereo or ToF cameras",
+      "sourceQuote": "from stereo or Time Of Flight cameras. Another direction of",
+      "sourceLocator": "§VI, p.6",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "No registration error numbers anywhere; Figs. 8-10 qualitative",
+      "sourceQuote": "Fig. 10. Fine registration after SAC-IA, using a non-linear Levenberg-",
+      "sourceLocator": "Fig. 10, p.6; Table I",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table I: run time >17 min / >43 min / 34 sec; points 200 / 250 / 10462; combinations 37186 / 58300 / 1000",
+      "sourceQuote": "run time                   > 17 min         > 43 min          34 sec",
+      "sourceLocator": "Table I, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "GIA combinations ≈ p_c(p_c - 1)(1 - 1/16) from 2-point to 16-point merging",
+      "sourceQuote": "16-point correspondences (totaling ≈ pc (pc − 1)(1 − 1/16)",
+      "sourceLocator": "§V, p.6",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "SAC-IA ran 1000 iterations, best at iteration 476, over 10000 points",
+      "sourceQuote": "ations, and found the best transformation in iteration 476.",
+      "sourceLocator": "§V, p.6",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Hardware, language and FPFH radius/k for the experiment not stated",
+      "sourceQuote": "from [2]. Table I presents a comparison between the two",
+      "sourceLocator": "§V, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation none besl1992-icp (Rule B / data-flow), confidence high",
+      "sourceQuote": "Point (ICP) algorithm [5], [6].",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation none fischler-bolles-ransac; RANSAC not cited in the reference list",
+      "sourceQuote": "implemented a SAmple Consensus method that tries to",
+      "sourceLocator": "§IV, p.5; references [1]-[18]",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation none to PFH prior works [1],[2],[15],[16]; not registered in docs/papers/index.yaml",
+      "sourceQuote": "stitutes incremental work from [1], [2], [15], [16]. Due",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "relation none to GIA ([2]); SAC-IA claimed faster (Table I)",
+      "sourceQuote": "with respect to registration speed. Note that for GIA, the",
+      "sourceLocator": "§V, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "relation none drost2010-ppf; paper predates and does not mention PPF",
+      "sourceQuote": "[18] A. Barla, F. Odone, and A. Verri, “Histogram intersection kernel for",
+      "sourceLocator": "References, p.6",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "UPDATE ransac / fischler-bolles-ransac: no update, paper does not cite RANSAC",
+      "sourceQuote": "implemented a SAmple Consensus method that tries to",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "relevant_atlas_pages slugs fischler-bolles-ransac, ransac, feature-descriptors, feature-matching, pose-estimation exist",
+      "sourceQuote": "IV. SA MPLE CO NSENSUS I NITIAL A LIGNMENT: SAC-IA",
+      "sourceLocator": "—",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Eq. count: 5 numbered equations",
+      "sourceQuote": "Huber penalty measure Lh :",
+      "sourceLocator": "Eqs. (1)-(5)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c021",
+      "claim": "FPFH re-weighting is 'weighted by inverse distance'",
+      "sourceQuote": "where the weight ωk represents the distance between query",
+      "sourceLocator": "§III-A, Eq. (4)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Check: Eq. 4 multiplies each neighbour SPF by 1/omega_k with omega_k a distance, so weighting is inverse distance. Correct."
+    },
+    {
+      "id": "c026",
+      "claim": "With d = 3 and 5 bins each the FPFH axis in Fig. 7 runs 1..15 (read from the figure; 15 not stated in prose)",
+      "sourceQuote": "selected (in our case: 53 = 125 bins). This can be described",
+      "sourceLocator": "§III-A, p.4; Fig. 7, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Check: d·q = 3·5 = 15; Fig. 7 bin axis on PDF p.5 has ticks 1..15. The paper never states the FPFH length in prose, and never states 33 (3 x 11 = 33 is the later PCL implementation, not this paper). Correct as labelled."
+    },
+    {
+      "id": "c027",
+      "claim": "Histogram quantisation is 5 bins per feature; ranges of alpha, phi, theta not stated",
+      "sourceQuote": "where q is the number of quantums (i.e. subdivision intervals",
+      "sourceLocator": "§III-A, p.4",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "q = 5 is stated for the PFH cube; that the FPFH also uses 5 bins per feature is inferred (consistent with Fig. 7's 15 bins). Feature value ranges are indeed not stated."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c047",
+      "claim": "The paper does not state s",
+      "location": "SAC-IA, after Eq. (5)",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "at a very large number of different correspondence triplets1 .",
+      "sourceLocator": "§IV, p.5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "Note says s is unspecified. The paper gives no symbolic value, but describes its scheme as 'looking at a very large number of different correspondence triplets', which implies s = 3 sample points per iteration.",
+      "proposedFix": "Replace 'does not state $s$, $d_{min}$' with 'does not state $s$ explicitly (it speaks of \"correspondence triplets\" (§IV), implying $s = 3$), nor $d_{min}$'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rusu2009-fpfh.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "ICP is the cited local method (besl1992-icp) that the initial alignment is meant to feed into",
+      "location": "# Applicability",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "registration method to date is indubitably the Iterative Closest",
+      "sourceLocator": "§I, p.1; §IV",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "The paper cites ICP [5],[6] only as the most popular local registration method in its related-work survey. SAC-IA is said to bring data into the basin of 'a local non-linear optimizer', and the paper's own refinement is Levenberg-Marquardt per [8]; it never says SAC-IA feeds ICP.",
+      "proposedFix": "Replace 'ICP is the cited local method (besl1992-icp) that the initial alignment is meant to feed into (§I).' with 'ICP (besl1992-icp) is cited in §I as the most popular local registration method; the paper's own refinement after SAC-IA is Levenberg-Marquardt per [8], not ICP (§IV).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rusu2009-fpfh.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "Builds on: [besl1992-icp]",
+      "location": "# Connections",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Point (ICP) algorithm [5], [6].",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true,
+      "note": "ICP is cited as background (most popular local method), not as a component or basis of FPFH/SAC-IA.",
+      "proposedFix": "Replace 'Builds on: [besl1992-icp] (the registration problem and local-optimiser context cited in §I), plus' with 'Builds on: (context only: [besl1992-icp] cited in §I as background, not used) plus'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rusu2009-fpfh.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "Update plan: NEW algorithm page fpfh-sac-ia; 'Category: 3D registration / local geometric descriptor (check category enum)'",
+      "location": "# Atlas update plan",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": null,
+      "note": "Repo check, not a paper claim: slug fpfh-sac-ia is free; scope (descriptor + SAC-IA from one primary source) is reasonable. The algorithm schema has no 'category' field: it uses `domain` (enum; 'geometry' or 'features' fit) and closed-vocab `tags` ('local-descriptors', 'robust-estimation', 'classical' exist).",
+      "proposedFix": "Replace 'Category: 3D registration / local geometric descriptor (suggested; check category enum in the schema)' with 'Domain: geometry (or features); tags: local-descriptors, robust-estimation, classical; prerequisites: feature-descriptors, ransac'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rusu2009-fpfh.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Rule for the Darboux source point: p_i is the point whose normal makes the smaller angle with the line connecting the two points. The note quotes only the fragment '(pi being the point'.",
+      "location": "Equations, line introducing the PFH Darboux frame",
+      "sourceQuote": "with a smaller angle between its associated normal and the",
+      "sourceLocator": "§II-A, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "proposedFix": "After '(see PDF p. 2) (§II-A):' add: 'The source p_i is the point of the pair \"with a smaller angle between its associated normal and the line connecting the points\"; u = n_i is its normal, and alpha, theta use the other normal n_j.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rusu2009-fpfh.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Inconsistency in the persistence definition: the prose says a point is persistent if it is unique 'over the entire interval', but Eq. 2 only requires uniqueness at some consecutive pair (r_i, r_{i+1}).",
+      "location": "Persistence analysis, after Eq. (2)",
+      "sourceQuote": "unique over the entire interval are marked as persistent. In",
+      "sourceLocator": "§II-B, p.2",
+      "sourceId": "rusu2009-fpfh",
+      "proposedFix": "After Eq. (2) add: 'The prose says points unique \"over the entire interval\" are persistent, but Eq. (2) is a union of consecutive-pair intersections (weaker); a page should follow Eq. (2) and note the discrepancy.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/rusu2009-fpfh.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 first pass; prose-only fixes then applied as dictated, not re-read"
+}

@@ -1,0 +1,776 @@
+{
+  "slug": "peng2019-pvnet",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "3d5817f17b6d41bc187375c552d1aa97987f1ca75baf2df1534e2fa9fdfd8ce7",
+  "sources": [
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.txt",
+      "cacheHash": "3c55d5c79e8d20cee9505cd8ec4ba23f7a3d88278977636fbbe84fdd7e8d6e75",
+      "reason": "source_version_mismatch: Cache is arXiv 1812.11788v1 (31 Dec 2018); the index cites the CVPR 2019 edition (DOI 10.1109/cvpr.2019.00469). Visible difference: the arXiv title block lists H. Bao before X. Zhou, whereas the index/note lists Zhou before Bao. All claims were judged against the arXiv v1 text; no supplementary material is cached."
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.html",
+      "cacheHash": "83d25ba6733dfe69a33ab6f302c1d02312f03d6f9f8f582e314f1c795014609c",
+      "reason": "source_version_mismatch: Cache is arXiv 1812.11788v1 (31 Dec 2018); the index cites the CVPR 2019 edition (DOI 10.1109/cvpr.2019.00469). Visible difference: the arXiv title block lists H. Bao before X. Zhou, whereas the index/note lists Zhou before Bao. All claims were judged against the arXiv v1 text; no supplementary material is cached."
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.pdf",
+      "cacheHash": "1fa219dedf1bb34a8cc236f45e3dad7c16aaffe38ca60da0e32ca98c05430d76",
+      "reason": "source_version_mismatch: Cache is arXiv 1812.11788v1 (31 Dec 2018); the index cites the CVPR 2019 edition (DOI 10.1109/cvpr.2019.00469). Visible difference: the arXiv title block lists H. Bao before X. Zhou, whereas the index/note lists Zhou before Bao. All claims were judged against the arXiv v1 text; no supplementary material is cached."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 74,
+    "derived": 4,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "6DoF pose of a known rigid object from a single RGB image, under severe occlusion or truncation (Abstract; §1)",
+      "sourceQuote": "from a single RGB image of the object.",
+      "sourceLocator": "§1 p.1",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The pose is a rigid transformation (R;t) from the object coordinate system to the camera coordinate system (§3)",
+      "sourceQuote": "by a rigid transformation (R; t) from the object coordinate",
+      "sourceLocator": "§3 p.3",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The 3D object model is required (keypoints are defined on it, §3.1)",
+      "sourceQuote": "Keypoint selection. The keypoints need to be defined",
+      "sourceLocator": "§3.1 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "camera intrinsics are needed by π in Eq. 5 (note's inference: the paper does not state how intrinsics enter, only that π is \"perspective projection func-\")",
+      "sourceQuote": "and π is the perspective projection",
+      "sourceLocator": "§3.2 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Inputs: an H×W×3 RGB image; C object classes and K keypoints per class (§4)",
+      "sourceQuote": "for each class, PVNet takes as input the H × W × 3 image,",
+      "sourceLocator": "§4 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Outputs: H×W×(K×2×C) tensor of unit vectors and H×W×(C+1) tensor of class probabilities (§4)",
+      "sourceQuote": "tensor representing class",
+      "sourceLocator": "§4 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Pipeline: first detects 2D object keypoints \"using CNNs and then compute\" the pose with PnP; innovation is \"a new representation for 2D object keypoints\" as well as a modified PnP algorithm (§3)",
+      "sourceQuote": "vation is in a new representation for 2D object keypoints",
+      "sourceLocator": "§3 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 1: v_k(p) = (x_k − p)/||x_k − p||_2",
+      "sourceQuote": "The vector vk (p) is defined as",
+      "sourceLocator": "§3.1 Eq. 1, PDF p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "repeated N times, giving {h_{k,i}}_{i=1}^N; the paper does not give a numeric value of N (searched §3.1, §4, §5; not stated)",
+      "sourceQuote": "This step is repeated N times to generate a set of",
+      "sourceLocator": "§3.1 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "All pixels of the object then vote for each hypothesis",
+      "sourceQuote": "Finally, all pixels of the object vote for these",
+      "sourceLocator": "§3.1 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 2: w_{k,i} = Σ_{p∈O} I( (h_{k,i}−p)^T/||h_{k,i}−p||_2 · v_k(p) ≥ θ ), θ = 0.99",
+      "sourceQuote": "where I represents the indicator function, θ is a threshold",
+      "sourceLocator": "§3.1 Eq. 2, PDF p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "θ \"0.99 in all experiments\"; O the set of object pixels",
+      "sourceQuote": "(0.99 in all experiments), and p ∈ O means that the pixel",
+      "sourceLocator": "§3.1 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "all N hypotheses are kept and the weighted mean and covariance are estimated (Eqs. 3, 4)",
+      "sourceQuote": "Σk for a keypoint xk are estimated by:",
+      "sourceLocator": "§3.1 Eqs. 3-4, PDF p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Bounding-box corners are far from object pixels; \"larger localization errors\" because hypotheses are generated from vectors that start at object pixels",
+      "sourceQuote": "object pixels results in larger localization errors, since the",
+      "sourceLocator": "§3.1 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "FPS: initialise with the object center; repeatedly add the surface point farthest to the current set until size K",
+      "sourceQuote": "set until the size of the set reaches K",
+      "sourceLocator": "§3.1 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Suggested: K = 8 (§3.1, from the ablation)",
+      "sourceQuote": "both accuracy and efficiency, we suggest K = 8 according",
+      "sourceLocator": "§3.1 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "In §5.3 \"FPS 8\" is 8 surface points by FPS plus the center (9 in total); §3.1 counts the center in K; (? unresolved in the paper)",
+      "sourceQuote": "surface points selected by the FPS algorithm plus the center.",
+      "sourceLocator": "§5.3 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 5: min_{R,t} Σ_k (x̃_k−μ_k)^T Σ_k^{-1} (x̃_k−μ_k), x̃_k = π(R X_k + t)",
+      "sourceQuote": "minimizing the Mahalanobis distance:",
+      "sourceLocator": "§3.2 Eq. 5, PDF p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "R and t \"initialized by EPnP\" \"based on four keypoints, whose covariance matrices have\" the smallest traces",
+      "sourceQuote": "based on four keypoints, whose covariance matrices have",
+      "sourceLocator": "§3.2 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "then Eq. 5 is solved \"using the Levenberg-\" Marquardt algorithm",
+      "sourceQuote": "the smallest traces. Then, we solve (5) using the",
+      "sourceLocator": "§3.2 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "The implementation uses the iterative solver Ceres for Eq. 5 and OpenCV's EPnP for the initialisation (§4)",
+      "sourceQuote": "the final pose, we use the iterative solver Ceres [1]",
+      "sourceLocator": "§4 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "EPnP as reference PnP solver: \"used in many\" previous methods; such solvers ignore \"fact that different keypoints may have different confidences\"",
+      "sourceQuote": "fact that different keypoints may have different confidences",
+      "sourceLocator": "§3.2 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "EPnP as ablation baseline: \"without Un, the pose is estimated using the EPnP\"; FPS 4/8/12 and BBox 8 use EPnP; FPS 8 + Un replaces it",
+      "sourceQuote": "without Un, the pose is estimated using the EPnP [24].",
+      "sourceLocator": "Table 1 caption p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "RANSAC [12] cited as origin of the voting: \"then vote for the keypoint locations based on RANSAC\" (§1)",
+      "sourceQuote": "then vote for the keypoint locations based on RANSAC",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The paper calls its procedure \"RANSAC-based voting\" and \"RANSAC-like\" (§3)",
+      "sourceQuote": "(PVNet) to detect 2D keypoints in a RANSAC-like fashion,",
+      "sourceLocator": "§3 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "voting \"prunes outlier predictions\" (§1)",
+      "sourceQuote": "RANSAC-based voting prunes outlier predictions",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Multiple instances: center hypotheses, modes as instance centers, pixels assigned to nearest instance center they vote for (§3.1, citing [31, 43])",
+      "sourceQuote": "stances based on the strategy proposed in [43, 31]. For",
+      "sourceLocator": "§3.1 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "\"to infer the relative directions to other parts\" (§1); \"to represent object keypoints that are even outside the input\"; \"the directions estimated from other\" (§1, §3.1)",
+      "sourceQuote": "to represent object keypoints that are even outside the input",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C1: \"We propose a novel framework for 6D pose\" ... \"naturally deals with occlusion\" (§1, bullet 1)",
+      "sourceQuote": "We propose a novel framework for 6D pose",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C2: \"We propose to utilize an uncertainty-driven PnP\" (§1, bullet 2)",
+      "sourceQuote": "We propose to utilize an uncertainty-driven PnP",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C3: ADD 86.3% vs. 79% (LINEMOD) and 40.8% vs. 30.4% (OCCLUSION); new truncation dataset",
+      "sourceQuote": "art on benchmark datasets (ADD: 86.3% vs. 79% and",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "runs \"25 fps on a GTX 1080ti GPU\" (§1)",
+      "sourceQuote": "which runs 25 fps on a GTX 1080ti GPU, to be used for",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Symmetric objects: \"pose during training, as suggested by [33]\" (§4)",
+      "sourceQuote": "pose during training, as suggested by [33].",
+      "sourceLocator": "§4 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "network output need not be unit length at test time, \"uses only the directions of the vectors\" (§4.1)",
+      "sourceQuote": "ing uses only the directions of the vectors.",
+      "sourceLocator": "§4.1 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Per object 10000 rendered images (uniform viewpoints) and 10000 \"Cut and Paste\" images, backgrounds from SUN397 (§4.1)",
+      "sourceQuote": "For each object, we render 10000 images",
+      "sourceLocator": "§4.1 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Occlusion LINEMOD and Truncation LINEMOD are test-only: \"model tested on these two datasets is only trained on the\" (§5.1)",
+      "sourceQuote": "model tested on these two datasets is only trained on the",
+      "sourceLocator": "§5.1 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Truncation failure cases \"where the visible parts are too ambiguous\" (Fig. 5 caption)",
+      "sourceQuote": "the failure cases, where the visible parts are too ambiguous",
+      "sourceLocator": "Fig. 5 caption p.8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "\"obvious for small objects, such as duck and ape\" (§5.4)",
+      "sourceQuote": "obvious for small objects, such as duck and ape, which have",
+      "sourceLocator": "§5.4 p.8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Occlusion failures: eggbox 50.17 ADD(-S) but 2D projection 8.43 vs Oberweger 13.1; ape 15.81 vs 17.6; Table 4 ape 69.14 vs 69.6, driller 73.06 vs 73.8; \"best performance among all methods\"; 2D-proj average 61.06 vs 60.9",
+      "sourceQuote": "achieves the best performance among all methods",
+      "sourceLocator": "§5.4 p.7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Tekin's released model \"does not obtain reasonable results\" ... \"not designed for this case\" (§5.4)",
+      "sourceQuote": "from [39], but it does not obtain reasonable results as it is",
+      "sourceLocator": "§5.4 p.8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "accuracy rises with K but gap FPS 8 vs FPS 12 \"is negligible\" (Table 1 averages 39.76 vs 39.92)",
+      "sourceQuote": "average 6.42 33.88 17.96 39.76 39.92 40.77",
+      "sourceLocator": "Table 1 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Metric thresholds: 5 pixels (2D projection); 10% of model diameter (ADD) (§5.2)",
+      "sourceQuote": "ered as correct if the distance is less than 5 pixels.",
+      "sourceLocator": "§5.2 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "ADD-S (closest-point distance) for symmetric objects (eggbox, glue); paper writes ADD(-S)",
+      "sourceQuote": "ADD-S metric [43], where the mean distance is computed",
+      "sourceLocator": "§5.2 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "YCB-Video: ADD(-S) AUC, \"the area under the accuracy-threshold curve\" [43]",
+      "sourceQuote": "AUC is the area under the accuracy-threshold curve, which",
+      "sourceLocator": "§5.2 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Truncation LINEMOD: random crops so that \"40% to 60% of the area of the target object remain\" (§5.1)",
+      "sourceQuote": "40% to 60% of the area of the target object remain in the",
+      "sourceLocator": "§5.1 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "the paper restricts itself to RGB-input methods only (§5.4)",
+      "sourceQuote": "RGB images as input and output 6D object poses.",
+      "sourceLocator": "§5.4 p.7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Architecture: pretrained ResNet-18; stop downsampling at H/8×W/8 (discard pooling); dilated convs keep receptive fields; FC → conv (§4)",
+      "sourceQuote": "feature map of the network has the size H/8 × W/8, we do",
+      "sourceLocator": "§4 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Decoder: skip connection, convolution and upsampling \"until its size reaches\" H×W; final 1×1 convolution produces vectors and class probabilities",
+      "sourceQuote": "applying a 1 × 1 convolution on the final feature map, we",
+      "sourceLocator": "§4 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Eq. 6: smooth ℓ1 (Fast R-CNN [13]) on x and y components, summed over k=1..K and p∈O; Δv_k = ṽ_k − v_k",
+      "sourceQuote": "where w represents the parameters of PVNet",
+      "sourceLocator": "§4.1 Eq. 6, PDF p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Semantic labels: softmax cross-entropy; relative weighting of the two losses not stated",
+      "sourceQuote": "For training semantic labels, a softmax cross-entropy",
+      "sourceLocator": "§4.1 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Online augmentation: random cropping, resizing, rotation, colour jittering (§4.1)",
+      "sourceQuote": "ply online data augmentation including random cropping,",
+      "sourceLocator": "§4.1 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Schedule: lr 0.001 halved every 20 epochs, 200 epochs; optimizer, batch size, input resolution and amount of real LINEMOD data not stated",
+      "sourceQuote": "set the initial learning rate as 0.001 and halve it every 20",
+      "sourceLocator": "§4.1 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Runtime: 480×640 image, Intel i7 3.7GHz CPU, GTX 1080 Ti, 25 fps; 10.9 / 3.3 / 22.8 / 3.1 ms; sum 40.1 ms = 24.9 fps",
+      "sourceQuote": "data loading, 3.3 ms for network forward propagation, 22.8",
+      "sourceLocator": "§5.5 p.8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table 1 (all 9 rows x 6 columns as transcribed)",
+      "sourceQuote": "holepuncher 5.45 35.06 15.98 39.50 40.16 39.67",
+      "sourceLocator": "Table 1 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table 2 (all 14 rows x 4 columns as transcribed)",
+      "sourceQuote": "average 83.9 90.37 99.00 89.3",
+      "sourceLocator": "Table 2 p.7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table 3 (all 14 rows x 6 columns as transcribed)",
+      "sourceQuote": "average 43.6 2.42 55.95 86.27 62.7 79",
+      "sourceLocator": "Table 3 p.7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Table 4 (all 9 rows x 4 columns as transcribed)",
+      "sourceQuote": "eggbox - 1.9 13.1 8.43",
+      "sourceLocator": "Table 4 p.7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Table 5 (all 9 rows x 4 columns as transcribed)",
+      "sourceQuote": "average 6.42 24.9 30.4 40.77",
+      "sourceLocator": "Table 5 p.7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Table 6 (2D projection and ADD(-S), 13 objects + average)",
+      "sourceQuote": "ADD(-S) 44.13 38.11 22.39 42.01 40.91 30.86 31.48",
+      "sourceLocator": "Table 6 p.8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table 7 (2D projection 3.72/39.4/47.4; ADD(-S) AUC 61.0/72.8/73.4)",
+      "sourceQuote": "ADD(-S) AUC 61.0 72.8 73.4",
+      "sourceLocator": "Table 7 p.8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Table 3 text: \"a large margin of at least 30.32%\" (86.27 − 55.95); \"still outperforms it by 7.27%\" (86.27 − 79); refined SSD-6D higher on ape, duck, eggbox, glue only",
+      "sourceQuote": "them by a large margin of at least 30.32%",
+      "sourceLocator": "§5.4 p.7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table 5 text: margin 10.37% ADD(-S) (40.77 − 30.4); FPS 8 + Un column equals Table 5 OURS",
+      "sourceQuote": "10.37% in terms of the ADD(-S) metric. Some qualitative",
+      "sourceLocator": "§5.4 p.7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "\"PoseCNN were obtained from Oberweger\" (§5.4); no per-object YCB-Video table",
+      "sourceQuote": "PoseCNN were obtained from Oberweger [30].",
+      "sourceLocator": "§5.4 p.8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "BBox 8 uses the pipeline of [39] re-implemented with PVNet keypoints (§5.3)",
+      "sourceQuote": "include 8 bounding box corners and the object center",
+      "sourceLocator": "§5.3 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Code URL in the abstract: https://zju-3dv.github.io/pvnet/",
+      "sourceQuote": "https://zju-3dv.github.io/pvnet/.",
+      "sourceLocator": "Abstract p.1",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "hough-transform: the paper cites \"a vote for the final result in a generalized Hough voting\" (§2 Dense methods)",
+      "sourceQuote": "a vote for the final result in a generalized Hough voting",
+      "sourceLocator": "§2 p.3",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Ferraz [11]: \"In [11], the authors also consider\" ... \"Sampson errors\"; PVNet \"In our method, we directly minimize the\"",
+      "sourceQuote": "Sampson errors. In our method, we directly minimize the",
+      "sourceLocator": "§3.2 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "relation none ransac (high) — \"then vote for the keypoint locations based on RANSAC\"; concept page, not typed by the vocabulary; linked as prerequisite",
+      "sourceQuote": "then vote for the keypoint locations based on RANSAC",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "relation none/candidate feeds_into xiang2018-posecnn (medium) — \"a similar idea to detect objects and here we use it to localize\"",
+      "sourceQuote": "a similar idea to detect objects and here we use it to localize",
+      "sourceLocator": "§1 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "relation compared_with xiang2018-posecnn (medium) — PoseCNN localizes \"objects in the 2D image\"; YCB-Video Table 7 (61.0 vs 73.4 AUC)",
+      "sourceQuote": "objects in the 2D image and predicts their depths to obtain",
+      "sourceLocator": "§2 p.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "relation none hinterstoisser2012-linemod (high) — \"is a standard benchmark for 6D object\"",
+      "sourceQuote": "LINEMOD [18] is a standard benchmark for 6D object",
+      "sourceLocator": "§5.1 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "relation none Tekin [39] (unregistered) — \"employs the YOLO\"; \"pixel-wise voting\" more robust (Tekin vs BBox 8)",
+      "sourceQuote": "the two columns demonstrates that pixel-wise voting",
+      "sourceLocator": "§5.3 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "relation none Oberweger [30] (unregistered) — \"However, since heatmaps are fix-sized,\"",
+      "sourceQuote": "However, since heatmaps are fix-sized,",
+      "sourceLocator": "§2 p.3",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "relation none Brachmann [3],[4], Doumanoglou/Kehl [9],[21] — \"It can be regarded as a hyprid of keypoint-based\"",
+      "sourceQuote": "It can be regarded as a hyprid of keypoint-based and dense",
+      "sourceLocator": "§2 p.3",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "(Note's inference) both vectors unit → cosine threshold; arccos 0.99 ≈ 8.1°",
+      "sourceQuote": "(0.99 in all experiments), and p ∈ O means that the pixel",
+      "sourceLocator": "§3.1 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "(h−p)/||h−p|| is unit and v_k is unit by Eq. 1 (at training), so the dot product is a cosine; arccos(0.99) = 8.11°. Correct. (At test time the paper notes predicted vectors need not be unit, §4.1, so strictly the test is a scaled cosine unless normalised; the inference is labelled as such.)"
+    },
+    {
+      "id": "c027",
+      "claim": "EPnP itself is not modified; no RANSAC-around-PnP is stated (note's inference)",
+      "sourceQuote": "The parameters R and t are initialized by EPnP [24]",
+      "sourceLocator": "§3.2 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "Checked: the only EPnP uses are §3.2 (off-the-shelf mention, initialisation), §4 (OpenCV), Table 1 caption and §5.3 (baseline). No RANSAC around PnP anywhere. Correct."
+    },
+    {
+      "id": "c031",
+      "claim": "voting implemented in CUDA (§4); takes 22.8 ms of the 40.1 ms pipeline (§5.5)",
+      "sourceQuote": "ms for the RANSAC-based voting scheme, and 3.1 ms for",
+      "sourceLocator": "§5.5 p.8",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "10.9+3.3+22.8+3.1 = 40.1 ms. Correct. CUDA: \"We implement hypothesis generation, pixel-wise voting and density estimation using CUDA\" (§4)."
+    },
+    {
+      "id": "c067",
+      "claim": "Table 1 inference: Un changes average by +1.01; ape 15.81 vs 17.44 and duck 25.24 vs 26.12 lower, driller 65.65 vs 62.19 and eggbox 50.17 vs 44.96 higher",
+      "sourceQuote": "average 6.42 33.88 17.96 39.76 39.92 40.77",
+      "sourceLocator": "Table 1 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "40.77 − 39.76 = 1.01; per-object values confirmed. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "authors: [\"S. Peng\", \"Y. Liu\", \"Q. Huang\", \"X. Zhou\", \"H. Bao\"]",
+      "location": "frontmatter",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": null,
+      "note": "The cache is arXiv 1812.11788v1 (31 Dec 2018), whose title block (PDF p.1) lists Sida Peng, Yuan Liu, Qixing Huang, Hujun Bao, Xiaowei Zhou (Bao before Zhou). The note and index follow the cited CVPR 2019 edition (DOI 10.1109/cvpr.2019.00469), which is not cached; the order cannot be confirmed from the cache.",
+      "proposedFix": "No edit to the note if the CVPR 2019 edition lists Zhou before Bao; confirm against the CVPR edition (see source_issues).",
+      "resolution": {
+        "status": "accepted",
+        "ref": "cache is arXiv v1; index cites the CVPR 2019 edition, author order not checkable from the cache",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c010",
+      "claim": "Hypotheses by random pixel pairs: object pixels from semantic labels; two pixels chosen at random; \"of their vectors\" is taken as a hypothesis h_{k,i}",
+      "location": "# Core idea",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Then, we randomly choose two pixels and take the",
+      "sourceLocator": "§3.1 p.4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "The note's quote fragment drops the operation: the paper takes \"the intersection of their vectors\" as the hypothesis; the note's sentence as written does not say intersection.",
+      "proposedFix": "two pixels are chosen at random; \"of their vectors\" is taken as a hypothesis → two pixels are chosen at random and the intersection of their vectors is taken as a hypothesis",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/peng2019-pvnet.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "Use when: texture-less rigid objects with known 3D models, occlusion or truncation (Abstract, §1)",
+      "location": "# Applicability",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "pose estimation: cluttered scenes, texture-less objects, and",
+      "sourceLocator": "§5.1 p.6",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "Neither the Abstract nor §1 mentions texture-less objects; \"texture-less\" appears only in §2 (traditional methods struggle with them) and §5.1 (LINEMOD contains them). The locator is wrong for that word.",
+      "proposedFix": "occlusion or partial truncation by the image border (Abstract, §1) → occlusion or partial truncation by the image border (Abstract, §1; texture-less: §2, §5.1)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/peng2019-pvnet.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "relation none epnp (high) — \"used in many\" previous methods; \"initialized by EPnP\"; Rule C data-flow, not an idea PVNet builds on",
+      "location": "# Stated relations row epnp; # Atlas update plan (Relations, Prerequisites, UPDATE: epnp)",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "The parameters R and t are initialized by EPnP [24]",
+      "sourceLocator": "§3.2 p.5; §4 p.5; Table 1 caption",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "The paper names EPnP as an internal component of its own pipeline: the uncertainty-driven PnP is initialised by EPnP on the four lowest-trace keypoints (§3.2), implemented via OpenCV (§4: \"The EPnP [24] used to initialize the pose\"), and the paper frames its stage as \"a modified PnP algorithm\" over an off-the-shelf solver \"e.g., the EPnP [24]\". Under the repo rule this is feeds_into (B conceived building on A, incorporating A as a named building-block component), the same pattern as fast-corner-detector feeds_into orb and resnet feeds_into detr; it is not the excluded case of mere output chaining. Chronology OK (2009 <= 2019). Confidence medium, not high: EPnP only initialises; the pose comes from LM on Eq. 5, and the contribution is precisely replacing EPnP's equal treatment of keypoints. No repo page currently lists epnp as a prerequisite; pose-estimation already covers PnP, so epnp-as-prerequisite is optional.",
+      "proposedFix": "Row epnp, proposed type: none (Rule C: data-flow, EPnP is a component PVNet calls, not an idea PVNet builds on at method level) | high → feeds_into (authored on epnp: epnp → pvnet; EPnP is the named initialiser of the uncertainty-driven PnP, §3.2, §4) | medium; caution: \"EPnP only initialises PVNet's PnP from the four lowest-trace keypoints; the final pose is LM on the Mahalanobis objective.\" In the update plan replace \"EPnP and RANSAC are linked as prerequisites (below), not through `relations[]`\" → \"EPnP is linked by `epnp feeds_into pvnet` (medium, authored on the epnp page); RANSAC as a prerequisite\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/peng2019-pvnet.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c083",
+      "claim": "relation none resnet (high) — \"We use a pretrained ResNet-18\"; architectural component, a backbone reuse, not a lineage claim; UPDATE: resnet none required",
+      "location": "# Stated relations row resnet; # Atlas update plan (Prerequisites candidates; UPDATE: resnet)",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "ities. We use a pretrained ResNet-18 [16] as the backbone",
+      "sourceLocator": "§4 p.5",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "The repo convention for a named backbone is feeds_into authored on the backbone page: content/models/resnet.md carries feeds_into → mask-rcnn, deeplab-semantic-segmentation, detr, fpn, hrnet, loftr, clip (high), with cautions naming the backbone use. PVNet incorporates a modified ResNet-18 as its named encoder (§4, three revisions), so `resnet feeds_into pvnet` (high) fits that pattern; chronology 2016 <= 2019. No model page uses resnet as a prerequisite. (retinanet.md lists he2016-resnet only in sources, so the convention is not universal, but feeds_into is the majority form.)",
+      "proposedFix": "Row resnet, proposed type: none (architectural component; not a Related Work positioning) | high | a backbone reuse, not a lineage claim. → feeds_into (authored on resnet: resnet → pvnet; named encoder, a pretrained ResNet-18 modified to stride 8 with dilated convolutions, §4) | high | repo convention for backbones (cf. resnet → detr, mask-rcnn). And UPDATE: resnet \"None required (backbone reuse is not a stated relation); optionally list ...\" → \"Add `feeds_into` → `pvnet` (high), caution: \\\"PVNet's encoder is a pretrained ResNet-18 kept at stride 8 with dilated convolutions (§4).\\\"\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/peng2019-pvnet.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Training protocol for YCB-Video is not described: §4.1 gives the synthetic-data recipe and schedule only in LINEMOD terms (per object, LINEMOD-trained models for Occlusion/Truncation), and Table 7 reports YCB-Video results with no training details. A page must not say the YCB-Video model was trained on LINEMOD only or with the §4.1 recipe.",
+      "location": "# Architecture and training (Schedule bullet) or # Assumptions 6",
+      "sourceQuote": "Note that, in our experiments, the Occlusion LINEMOD",
+      "sourceLocator": "§5.1 p.6; §5.4 p.8 (Table 7 paragraph)",
+      "sourceId": "peng2019-pvnet",
+      "proposedFix": "Append to Assumption 6: \"The paper gives no training details for the YCB-Video model (Table 7); the test-only/LINEMOD-trained statement covers Occlusion and Truncation LINEMOD only.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/peng2019-pvnet.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 first pass; prose-only fixes then applied as dictated, not re-read"
+}

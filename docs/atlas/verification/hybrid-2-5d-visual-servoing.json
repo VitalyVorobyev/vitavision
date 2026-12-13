@@ -1,0 +1,566 @@
+{
+  "slug": "hybrid-2-5d-visual-servoing",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "5cbc95bfd0a85a19998208b3eeb8b852c9f61ceaf0fdc299d23bc497ed2f2b84",
+  "sources": [
+    {
+      "id": "malis1999-2-5d-visual-servoing",
+      "cacheFile": "docs/papers/.cache/malis1999-2-5d-visual-servoing.txt",
+      "cacheHash": "cd0dc8ed96f18df24e1a25f54238e7a9bcc9b5742bd1bce25362e773dad2db9a",
+      "reason": "garbled_text_layer: The .txt is tesseract OCR of the HAL author copy: prose greppable, equations garbled; all equations and numbers were read on the PDF pages. The article itself is internally inconsistent in two places the page correctly avoids: the 56 deg skew bound (Eq. 45 gives 69.4 deg for the stated ratios) and Example 3's '10 deg' cone for ||dp0|| = 0.0875 (Example 2 calls the same value a 5 deg cone; tan 5 deg = 0.0875)."
+    },
+    {
+      "id": "malis1999-2-5d-visual-servoing",
+      "cacheFile": "docs/papers/.cache/malis1999-2-5d-visual-servoing.pdf",
+      "cacheHash": "fd130ba92d37706e1044e0f8c89c34b67010fa1c34c0a9e773f5069ada192fc1",
+      "reason": "garbled_text_layer: The .txt is tesseract OCR of the HAL author copy: prose greppable, equations garbled; all equations and numbers were read on the PDF pages. The article itself is internally inconsistent in two places the page correctly avoids: the 56 deg skew bound (Eq. 45 gives 69.4 deg for the stated ratios) and Example 3's '10 deg' cone for ||dp0|| = 0.0875 (Example 2 calls the same value a 5 deg cone; tan 5 deg = 0.0875)."
+    },
+    {
+      "id": "espiau1992-visual-servoing",
+      "cacheFile": "docs/papers/.cache/espiau1992-visual-servoing.txt",
+      "cacheHash": "375322ba41c6c9744946891ef91e97cde77ea4e851ca5fee0a5b2473495c18fa"
+    },
+    {
+      "id": "espiau1992-visual-servoing",
+      "cacheFile": "docs/papers/.cache/espiau1992-visual-servoing.pdf",
+      "cacheHash": "6394c822e670114763ba7662e0e96291955831401cb191ab7ed9a0f16d86bd41"
+    },
+    {
+      "id": "hutchinson1996-tutorial",
+      "cacheFile": "docs/papers/.cache/hutchinson1996-tutorial.txt",
+      "cacheHash": "3d65c80307c0ab79b7edb9547e3b7f3bd93c152b9fe37debd27d6edbbc2aa702"
+    },
+    {
+      "id": "hutchinson1996-tutorial",
+      "cacheFile": "docs/papers/.cache/hutchinson1996-tutorial.pdf",
+      "cacheHash": "91b34093438ab2bc94e1f02774e1762cd5f7dc33fc320279a40682545aa17f2a"
+    },
+    {
+      "id": "chaumette1998-potential-problems",
+      "cacheFile": "docs/papers/.cache/chaumette1998-potential-problems.txt",
+      "cacheHash": "c11db182a0cdf85c7f16fc1a19f88454c8751d4f98367d5d9b5b1c07085ce34d"
+    },
+    {
+      "id": "chaumette1998-potential-problems",
+      "cacheFile": "docs/papers/.cache/chaumette1998-potential-problems.pdf",
+      "cacheHash": "94dd930af77ea5e07a34d656d8112a81248c01d61b8d32c13364344b00f4c50a"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 58,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Hybrid visual servoing that recovers the rotation between the current and desired views from a plane homography and regulates it together with the extended image coordinates of one reference point, giving a block-triangular interaction matrix and a decoupled control law without a 3-D model.",
+      "sourceQuote": "ment allow us to design a decoupled control law control-",
+      "sourceLocator": "Abstract (PDF p.2); Sec. IV-B, Eq. 21 'upper triangular matrix'",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input: matched image points ... (at least four coplanar points, or eight points of which three define a reference plane, for a non-planar target)",
+      "sourceQuote": "If at least 8 points are available (3 to define a",
+      "sourceLocator": "Sec. IV-A (PDF p.4)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the camera intrinsics (possibly coarse), and a rough value of the distance from the reference plane to the desired camera pose",
+      "sourceQuote": "imate value d* has thus to be chosen during the off-line",
+      "sourceLocator": "Sec. IV-B, after Eq. 22 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "G the projective homography of a reference plane pi, with p_i = G p_i^* for matched pixels, estimated from at least four points of pi for a planar target, or from at least eight points (three defining pi, five off it) for a non-planar target.",
+      "sourceQuote": "If at least 8 points are available (3 to define a",
+      "sourceLocator": "Sec. IV-A (PDF p.4)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "n^* the unit normal of pi in F^*, d^* the distance from pi to the desired optical centre, R the rotation between the two frames, t the translation between them; d the distance from pi to the current optical centre",
+      "sourceQuote": "is the current distance between F and 7), but the ratio",
+      "sourceLocator": "Sec. IV-A, text of Eqs. 6-7 (PDF p.4)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "H = A^{-1} G A = R + (t/d^*) n^{*T}",
+      "sourceQuote": "defined as t/d*, t being the translation vector between F",
+      "sourceLocator": "Eqs. 5-6 (PDF p.4)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The decomposition yields R (hence u, theta), the ratio r = d/d^* = det(H)",
+      "sourceQuote": "r = d/d* can easily be estimated. Indeed, noting n = Rn*",
+      "sourceLocator": "Eq. 7 (PDF p.4)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "for a reference point on pi, the depth ratios rho_1 = Z/d^* ... where rho_1 = r/(n^T m) ... with n = R n^*",
+      "sourceQuote": "Furthermore, ratio p, between the unknown depth Z of a",
+      "sourceLocator": "Eq. 8 (PDF p.4)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "rho_2 = Z/Z^* ... rho_2 = rho_1 n^{*T} m^*",
+      "sourceQuote": "Finally, we can also obtain",
+      "sourceLocator": "Eq. 9 (PDF p.4)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "With the extended image coordinates of the reference point m_e = (X/Z, Y/Z, log Z)^T",
+      "sourceQuote": "Let us define the extended image coordinates m, as follows:",
+      "sourceLocator": "Eq. 14 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "e = [m_e - m_e^* ; theta u]",
+      "sourceQuote": "The positioning task can be described as the regulation",
+      "sourceLocator": "Eq. 19 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The last component of m_e - m_e^* equals log rho_2, so it is available from the homography without knowing Z.",
+      "sourceQuote": "component, equal to log (2), is estimated using (9). The",
+      "sourceLocator": "Text after Eq. 19 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "L = [[(1/d^*) L_v, L_{v omega}], [0, L_omega]] (block-triangular)",
+      "sourceQuote": "where L is an upper triangular matrix given by",
+      "sourceLocator": "Eq. 21 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "L_v = (1/rho_1) [[-1, 0, x], [0, -1, y], [0, 0, -1]]",
+      "sourceQuote": "where d* is unknown and L, is an upper triangular matrix",
+      "sourceLocator": "Eq. 16 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "L_{v omega} = [[xy, -(1+x^2), y], [1+y^2, -xy, -x], [-y, x, 0]]",
+      "sourceQuote": "where Liy,.) is the matrix",
+      "sourceLocator": "Eq. 18 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "L_omega = I_3 - (theta/2)[u]_x + (1 - sinc(theta)/sinc^2(theta/2)) [u]_x^2",
+      "sourceQuote": "where the Jacobian matrix L,, is given by [15]",
+      "sourceLocator": "Eq. 11 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "det L_omega = 1/sinc^2(theta/2); L_omega is singular only for theta = 2k pi, k in Z^*",
+      "sourceQuote": "and it is thus singular only for 6 = 2kx, Vk € Z* (ie. out",
+      "sourceLocator": "Eq. 12 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "L_omega^{-1} theta u = theta u",
+      "sourceQuote": "Indeed, due to the particular form of the matrix LZ\", we",
+      "sourceLocator": "Eq. 24 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "This page follows the paper's convention: error e = s - s^* and v = -lambda L_hat^{-1} e; imposing e_dot = -lambda e gives the control law",
+      "sourceQuote": "corresponding control law is given by [7]",
+      "sourceLocator": "Eqs. 2, 22 (PDF pp.3, 5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "v = -lambda [[d_hat^* L_v^{-1}, -d_hat^* L_v^{-1} L_{v omega}], [0, I_3]] [m_e - m_e^*; theta u]",
+      "sourceQuote": "nally, the control law is given by",
+      "sourceLocator": "Eq. 23 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The angular velocity is therefore omega = -lambda theta u, independent of the translation",
+      "sourceQuote": "loop is decoupled from the translational one, and the cho-",
+      "sourceLocator": "Sec. IV-B, after Fig. 4 (PDF p.6)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "1. Estimate G from the matched points (at least four on the reference plane for a planar target; otherwise at least eight, three of them defining the plane) and form H = A_hat^{-1} G A_hat.",
+      "sourceQuote": "using at least 4 points of this plane. On the other hand, if",
+      "sourceLocator": "Sec. IV-A (PDF p.4); Eq. 26 (PDF p.6)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "2. Decompose H into R and t/d^*; extract u, theta and r = det H. 3. Compute rho_1 and rho_2 for the reference point; form m_e - m_e^* with last entry log rho_2.",
+      "sourceQuote": "image features, it is thus possible to determine the motion",
+      "sourceLocator": "Sec. IV-A, Eqs. 6-9 (PDF p.4)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "let lvw = [[x*y, -(1+x*x), y], [1+y*y, -x*y, -x], [-y, x, 0]]",
+      "sourceQuote": "where Liy,.) is the matrix",
+      "sourceLocator": "Eq. 18 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "the only unmeasurable quantity in the law is d^*, replaced by an off-line value d_hat^*",
+      "sourceQuote": "the unknown distance d* (that is the only value which can",
+      "sourceLocator": "Sec. IV-B, after Eq. 22 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The paper reports this value as having a small influence on stability, but it changes the convergence time of the translational velocity and the tracking error caused by rotational motion.",
+      "sourceQuote": "precisely, it influences the time-to-convergence of the trans-",
+      "sourceLocator": "Sec. IV-B, after Eq. 22 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The target is assumed motionless.",
+      "sourceQuote": "known to be motionless (see [3], [1], [17] otherwise), the",
+      "sourceLocator": "Sec. IV-B, before Eq. 22 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "L is singular when the optical centre lies on pi (d = r = rho_1 = 0)",
+      "sourceQuote": "This matrix is singular only if the camera optical center",
+      "sourceLocator": "Text after Eq. 21 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "and at the other degenerate cases listed for Eq. 21 (Z = 0, 1/Z = 0, 1/d = 0, theta = ±2 pi); the singularity-free workspace is the half-space in front of pi",
+      "sourceQuote": "Other degenerate cases occur when Z = 0,1/Z = 0, 1/d=",
+      "sourceLocator": "Text after Eq. 21 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The reference point is kept in the image in the nominal case, but this does not ensure that the other target points remain visible.",
+      "sourceQuote": "available, the reference point will thus always remain in the",
+      "sourceLocator": "Sec. IV-B, after Fig. 4 (PDF p.6)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Stability under intrinsic-calibration error is analysed in closed form because L is triangular: theta, r and rho_2 are unaffected",
+      "sourceQuote": "the ratios r and pg are computed without error",
+      "sourceLocator": "Eqs. 28-29 (PDF p.6); Theorem 2 preamble (PDF p.7)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "so e_hat is linear in e",
+      "sourceQuote": "pends linearly of the real (but unknown) one e. Of course,",
+      "sourceLocator": "Eq. 31 and following text (PDF p.7)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Theorem 1 gives necessary and sufficient conditions for local asymptotic stability, alpha_hat_u/alpha_u > 0, alpha_hat_v/alpha_v > 0, d_hat^*/d^* > 0 (Eq. 34)",
+      "sourceQuote": "system (32) is locally asymptotically stable around the",
+      "sourceLocator": "Theorem 1, Eq. 34 (PDF p.7)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Theorem 2 and Corollary 1 give sufficient conditions for global asymptotic stability (Eqs. 35-42)",
+      "sourceQuote": "it is more interesting to find sufficient conditions to ensure",
+      "sourceLocator": "Theorem 2 (Eqs. 35-39), Corollary 1 (Eqs. 40-42), PDF p.7",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "the bounds on the skew-angle error and on the principal-point error follow from Eqs. 43-47",
+      "sourceQuote": "Let us now analyze condition (41). This condition can",
+      "sourceLocator": "Eqs. 43-45 (skew, from condition 40), Eqs. 46-47 (principal point, from condition 41), PDF p.8",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The article states these results without proof; the proofs are in Malis's thesis.",
+      "sourceQuote": "control subsystem. The proof of this theorem is given in",
+      "sourceLocator": "Theorem 1, Theorem 2, Corollary 1 (PDF p.7); ref. [15] (PDF p.14)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The conditions are sufficient only, and convergence can occur for larger errors.",
+      "sourceQuote": "ficient, and the convergence can be realized even for larger",
+      "sourceLocator": "End of Sec. V (PDF p.9)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "For perfect intrinsics, Eq. 51 bounds the distance ratio; for a 20° vision angle it gives 0.24 < d_hat^*/d^* < 4.22",
+      "sourceQuote": "if 0.24 < d* /d* < 4.22. If the real distance d* is 50 cm,",
+      "sourceLocator": "Example 1, Eqs. 50-51 (PDF p.9)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "that is 12 to 211 cm for d^* = 50 cm",
+      "sourceQuote": "sition in the task space if d* is chosen between 12 and 211",
+      "sourceLocator": "Example 1 (PDF p.9)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "With a 50% error on both pixel lengths, a skew-angle error of 5° and a principal-point error of norm 0.0875, the bound narrows to 0.45 < nu < 1.7 (Example 2)",
+      "sourceQuote": "angle), then 0.45 < v < 1.7. In order to obtain a simpler",
+      "sourceLocator": "Example 2 (PDF p.9)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "where nu = Z_hat/Z and nu ≈ d_hat^*/d^* if n^* ≈ (0, 0, 1)^T",
+      "sourceQuote": "d* /d* (which means that the normal to the reference plane",
+      "sourceLocator": "Eq. 33 definition of nu (PDF p.7); Sec. V before Example 2 (PDF p.9)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The experiments use an end-effector-mounted camera on a seven-d.o.f. industrial arm and on a six-d.o.f. Cartesian robot",
+      "sourceQuote": "The control law has been tested on a seven d.o.f. indus-",
+      "sourceLocator": "Sec. VI (PDF p.9)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "12 white marks on three planes at 25 Hz",
+      "sourceQuote": "The target is composed by twelve white marks lying on",
+      "sourceLocator": "Sec. VI (PDF p.10)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "In the compared pair of views, position-based servoing loses the target from the field of view, image-based servoing loses a point through coupling",
+      "sourceQuote": "not satisfactory because of coupling between the different",
+      "sourceLocator": "Sec. VI-A, VI-B, Fig. 11 (PDF p.10)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "and the 2 1/2 D scheme converges under coarse and bad calibration",
+      "sourceQuote": "As far as calibration is concerned, two different set of",
+      "sourceLocator": "Sec. VI and VI-C, Figs. 12-14 (PDF pp.9-11)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The paper reports rotation and translation-direction errors of about 5° with coarse calibration, and of about 7° (rotation) and 9° (translation direction) with bad calibration",
+      "sourceQuote": "errors may approximatively reach 7 and 9° respectively.",
+      "sourceLocator": "Sec. VI-C (PDF p.10)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "about 100 s with constant gain against about 30 s with an adaptive gain",
+      "sourceQuote": "the convergence is very slow (approximatively 100 s). This",
+      "sourceLocator": "Sec. VI-C and VI-C-3 (PDF pp.10-11)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "and failures when points are occluded or leave the image",
+      "sourceQuote": "It occurs when some parts of the target occlude one or more",
+      "sourceLocator": "Sec. VI-C, end (PDF p.11)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "It reports greater sensitivity to image noise than image-based visual servoing, since image-based servoing feeds the visual features to the law directly, without the homography-estimation step.",
+      "sourceQuote": "more sensitive to image noise than 2D visual servoing, since",
+      "sourceLocator": "Sec. VIII Conclusion (PDF p.13)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The law requires point correspondences (not treated), at least four coplanar points or eight points otherwise",
+      "sourceQuote": "considered here, because of the simplicity of the considered",
+      "sourceLocator": "Sec. VI (PDF p.10); Sec. VIII (PDF p.13)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "A hand-eye error is handled experimentally; its sufficient conditions are given in the thesis.",
+      "sourceQuote": "sufficient conditions for global asymptotic stability of the",
+      "sourceLocator": "End of Sec. V (PDF p.9); ref. [15]",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The paper also adds an adaptive gain that keeps the reference point in the image; its proof is likewise in the thesis.",
+      "sourceQuote": "reference point never leaves the image even in presence of",
+      "sourceLocator": "Sec. VII, Eqs. 52-55 (PDF p.12)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Reference 1: E. Malis, F. Chaumette, S. Boudet. 2 1/2 D visual servoing. IEEE T-RA 15(2):238–250, 1999. HAL inria-00352542",
+      "sourceQuote": "tomation, 1999, 15 (2), pp.238-250. <inria-00352542)",
+      "sourceLocator": "HAL cover (PDF p.1)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Reference 2: Espiau, Chaumette, Rives, A new approach to visual servoing in robotics, IEEE T-RA 1992, doi:10.1109/70.143350",
+      "sourceQuote": "⟨10.1109/70.143350⟩",
+      "sourceLocator": "HAL cover (PDF p.1)",
+      "sourceId": "espiau1992-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "References 3-4: Hutchinson, Hager, Corke, A tutorial on visual servo control, IEEE T-RA 1996; Chaumette, Potential problems of stability and convergence..., The Confluence of Vision and Control, 1998",
+      "sourceQuote": "S. Hutchinson, G. D. Hager, and P. I. Corke, “A tutorial on",
+      "sourceLocator": "Refs. [13], [5] (PDF p.14)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "The analysis assumes the intrinsic parameters do not change after the desired image is acquired.",
+      "sourceQuote": "we here assume that the intrinsic camera parameters do",
+      "sourceLocator": "After Eq. 31 (PDF p.7)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "They ensure that ||e|| decreases at each iteration, not that the target stays in view: under calibration errors even the reference point may leave the image.",
+      "sourceQuote": "can even not be sure that the reference point will always be",
+      "sourceLocator": "After Theorem 2 (PDF p.7)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Choosing between this scheme and image-based servoing: see [When to choose image-based over 2 1/2 D servoing](/atlas/image-based-visual-servoing#when-to-choose-image-based-over-2-12-d-servoing).",
+      "sourceQuote": "which avoids the respective drawbacks of classical position-",
+      "sourceLocator": "Abstract (PDF p.2); Sec. VI-C end (PDF p.11)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c024",
+      "claim": "5. Compute v = -lambda d_hat^* L_v^{-1} [(m_e - m_e^*) - L_{v omega} theta u]. 6. ... repeat at the video rate.",
+      "sourceQuote": "nally, the control law is given by",
+      "sourceLocator": "Eq. 23 (PDF p.5); video rate 25 Hz, Sec. VI (PDF p.10)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true,
+      "note": "Top block row of Eq. 23: v = -lambda(d_hat* L_v^-1 (m_e - m_e*) - d_hat* L_v^-1 L_(v,omega) theta u) = -lambda d_hat* L_v^-1 [(m_e - m_e*) - L_(v,omega) theta u]. Correct."
+    },
+    {
+      "id": "c025",
+      "claim": "L_v^{-1} = rho_1 M^{-1} with M^{-1} the inverse of the constant matrix in L_v; // Lv^-1 = rho1 * [[-1,0,-x],[0,-1,-y],[0,0,-1]]",
+      "sourceQuote": "where d* is unknown and L, is an upper triangular matrix",
+      "sourceLocator": "Eq. 16 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true,
+      "note": "Multiplied out: M = [[-1,0,x],[0,-1,y],[0,0,-1]], M*[[-1,0,-x],[0,-1,-y],[0,0,-1]]: row1·col3 = x - x = 0, row2·col3 = y - y = 0, diagonal = 1, all other off-diagonals 0 -> I_3 (also confirmed numerically). Since L_v = M/rho_1, L_v^-1 = rho_1 M^-1. Correct."
+    },
+    {
+      "id": "c027",
+      "claim": "control_step: b = dm - Lvw*theta_u; lv_inv_b = rho1*(-b0 - x b2, -b1 - y b2, -b2); v = -lambda*d_hat*lv_inv_b; w = -lambda*theta_u",
+      "sourceQuote": "nally, the control law is given by",
+      "sourceLocator": "Eq. 23 (PDF p.5)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true,
+      "note": "Traced by hand and simulated (random dm, theta_u, x, y, rho1, d*): with d_hat = d*, L·(v, w) from Eq. 21 equals -lambda e to machine precision, i.e. the snippet implements Eq. 23 exactly."
+    },
+    {
+      "id": "c041",
+      "claim": "The skew-angle bound is given here by its equation (Eq. 45), not by a numerical angle.",
+      "sourceQuote": "For a more common camera with a,,/ay, = 3/4, if @,/@,) =",
+      "sourceLocator": "Eq. 45 and following text (PDF p.8)",
+      "sourceId": "malis1999-2-5d-visual-servoing",
+      "quoteVerified": true,
+      "note": "Eq. 45: |dphi| < arctan(2 sqrt((alpha_hat_u/alpha_hat_v)/(alpha_u/alpha_v))). Ratios exact -> arctan 2 = 63.4 deg (paper: 63); worst case 1/5 vs 5 -> arctan 0.4 = 21.8 deg (paper: 22); but alpha_u/alpha_v = 3/4, alpha_hat_u/alpha_hat_v = 4/3 -> arctan(8/3) = 69.4 deg, while the paper prints 56 deg (= arctan 1.5, the inverted ratio). The page correctly avoids the 56 deg figure and states no numerical angle; it also does not state the '10 deg' cone of Example 3 (inconsistent with Example 2's 5 deg for the same 0.0875 = tan 5 deg)."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 2: re-check after fixes"
+}

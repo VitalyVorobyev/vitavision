@@ -1,0 +1,400 @@
+{
+  "slug": "photometric-visual-servoing",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f9c630e866c6848723e817aed8d01c8fdb3d7cb84ab010bfd710ab8afcf94c1b",
+  "sources": [
+    {
+      "id": "collewet2011-photometric",
+      "cacheFile": "docs/papers/.cache/collewet2011-photometric.txt",
+      "cacheHash": "f1377258cf1d93ac58659a2977a1ddb0019f1b2a8de44ebc88815a53a6b6e573"
+    },
+    {
+      "id": "collewet2011-photometric",
+      "cacheFile": "docs/papers/.cache/collewet2011-photometric.pdf",
+      "cacheHash": "d8c2a2dede60661f0ad6686ac9b6137537fe88e93f24fd8a02aa555faecf6df7"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.txt",
+      "cacheHash": "38509a9d6a3bda1dab3ec8774294c85341c1395f378ed0f9b21b2958ac79a705"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
+      "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    },
+    {
+      "id": "chaumette2006-visual-servo-control-1",
+      "cacheFile": "docs/papers/.cache/chaumette2006-visual-servo-control-1.txt",
+      "cacheHash": "d636c97af03e07bf84251d13aaad584378a990d612d935c9ff871e0704139172"
+    },
+    {
+      "id": "chaumette2006-visual-servo-control-1",
+      "cacheFile": "docs/papers/.cache/chaumette2006-visual-servo-control-1.pdf",
+      "cacheHash": "d7a737c448f7bbaf83961b21f91706b2951286c51e1f96fdd6cbd3771b92c71f"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 41,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Drives a 6-DOF camera to a stored desired image by using the luminance of every pixel as the visual feature vector, with an analytic image interaction matrix and a modified Levenberg-Marquardt control law.",
+      "sourceQuote": "homography, as is usually done, the luminance of all pixels in",
+      "sourceLocator": "Abstract; §III-B (MLM, Eq. 22)",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Conventions follow the paper: feature s = I_x(p) (Eq. 1), error e = I_x(p) - I_x(p*) (Eq. 13), camera-frame velocity v = (v, omega) (Eq. 2), control (Eq. 22), L_I = -grad(I)^T L_x (Eq. 5), L_x of Eq. 6, rank-4 Hessian (Eq. 17), mu ~1 then ~1e-2 (§III-B).",
+      "sourceQuote": "s(p) = Ix (p) = (I1• , I2• , · · · , IN • )",
+      "sourceLocator": "Eq. 1, p. 2; equation numbers checked on PDF pp. 2-4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The visual feature vector is the set of all pixel luminances itself, so no feature extraction, tracking or matching is required",
+      "sourceQuote": "approach is that it does not require any tracking or matching",
+      "sourceLocator": "Abstract",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "the only image processing is the spatial gradient ∇I",
+      "sourceQuote": "point out that it is the only image processing step necessary",
+      "sourceLocator": "§II, after Eq. 12",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "I_x(p) stacked into a vector of size k = N × M (76800 for a 320×240 image).",
+      "sourceQuote": "of size k = N × M where N × M is the size of the image.",
+      "sourceLocator": "§II after Eq. 1; §IV ('a resolution of 320 × 240 ... The size of the vector Ix is then 76800')",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "x = (x, y): normalised image coordinates of a pixel; L_x: the 2×6 interaction matrix of an image point, with ẋ = L_x v",
+      "sourceQuote": "ẋ = Lx v) has been introduced",
+      "sourceLocator": "§II, before Eq. 6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "L_x = [[-1/Z, 0, x/Z, xy, -(1+x^2), y], [0, -1/Z, y/Z, 1+y^2, -xy, -x]]",
+      "sourceQuote": "−1/Z 0 x/Z xy −(1 + x2 ) y",
+      "sourceLocator": "Eq. 6, PDF p. 3 (paper p. 2)",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Differentiating I(x(t), t) gives İ = ∇I^T ẋ + İ_x. Setting İ = 0 (Lambertian scene, light source motionless with respect to the scene) yields L_I = −∇I^T L_x.",
+      "sourceQuote": "LIx = −∇I ⊤ Lx",
+      "sourceLocator": "Eqs. 4-5, §II",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "For scenes where this assumption fails, the paper replaces the constancy constraint with the Phong reflection model (ambient, diffuse and specular terms, with specular parameters K_s and η). The interaction matrix then gains two additional terms, one from the specular and one from the diffuse component, each depending on how the surface normal and the light direction move relative to the camera.",
+      "sourceQuote": "LIx = −∇I ⊤ Lx + ηKs u1 η−1 L⊤",
+      "sourceLocator": "Eqs. 7-11, §II",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "For a light source mounted on the camera, a directional source and a planar object parallel to the image plane at the desired pose, the paper gives a closed form with a single constant depth Z* (Eq. 12 of the paper).",
+      "sourceQuote": "robot system where the light source is mounted on the camera",
+      "sourceLocator": "§II, before Eq. 12",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C(p) = ½‖e‖², e = I_x(p) − I_x(p*)",
+      "sourceQuote": "where e = Ix (p) − Ix (p∗ ).",
+      "sourceLocator": "Eq. 13",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "A first-order expansion at p* gives Ĉ(p) = ½ (vΔt)^T H* (vΔt) with H* = L*^T L*.",
+      "sourceQuote": "series expansion of the visual features Ix (p) around p∗ , an",
+      "sourceLocator": "§III-A, Eqs. 14-15",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "For an object plane parallel to the image plane, H* has rank 4 whatever the image content, so 0 is a double eigenvalue.",
+      "sourceQuote": "whatever the image content is, 0 is a double eigenvalue,",
+      "sourceLocator": "§III-A, after Eq. 17",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Its kernel is spanned by two compensating motions: a translation along x paired with a rotation about the y axis, and a translation along y paired with a rotation about the x axis.",
+      "sourceQuote": "Ker H∗k = −Z ∗ 0 0 0 1 0 , 0 Z ∗ 0 1 0 0",
+      "sourceLocator": "§III-A, kernel after Eq. 17; text p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "For a non-parallel plane the rank stays 4 and the kernel is spanned by two vectors of the same compensating structure with image-dependent coefficients.",
+      "sourceQuote": "Ker H∗ = −1/c 0 µ1 0 1 µ2 , µ3 1/c µ4 1 µ5 0",
+      "sourceLocator": "§III-A, after Eq. 19",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The cost therefore varies slowly along two directions.",
+      "sourceQuote": "will slowly vary. Note that these motions coincide with what it",
+      "sourceLocator": "§III-A, after kernel of Eq. 17",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Near p* the gradient ∇C is orthogonal to the kernel and is taken as the steepest descent direction.",
+      "sourceQuote": "direction orthogonal to dk . Such a direction can be simply",
+      "sourceLocator": "§III-A, Eq. 18 and Eq. 20",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "v = −λ (H + µ diag(H))^{-1} L̂^T e (MLM control law; also algorithm step 4)",
+      "sourceQuote": "v = −λ (H + µ diag(H))",
+      "sourceLocator": "Eq. 22, PDF p. 5 (paper p. 4)",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "A Levenberg-Marquardt form in which each gradient component is scaled by the Hessian diagonal.",
+      "sourceQuote": "each component of the gradient is scaled according to",
+      "sourceLocator": "§III-B, footnote 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "With µ large the law behaves like steepest descent, and with µ small like Gauss-Newton. The paper starts with µ high (typically 1) and then lowers it (typically 10^-2) to explore the two-dimensional subspace left by the steepest-descent phase.",
+      "sourceQuote": "(typically µ = 1) to turn the control law into a steepest descent",
+      "sourceLocator": "§III-B",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Move with constant norm v_c along −∇C(p_init)/‖∇C(p_init)‖, open loop, until the minimum of C along that direction is roughly detected (the paper uses third-order polynomial filtering of C).",
+      "sourceQuote": "along the direction of ∇C from a 3rd order polynomial filtering",
+      "sourceLocator": "§III-B, Eq. 21",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "assemble L̂ row by row from −∇I^T L_x with depth Z*, and form H, at each iteration",
+      "sourceQuote": "matrix has been computed at each iteration but assuming that",
+      "sourceLocator": "§IV-A, first experiment",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Rust snippet: Matrix2x6::new(-1/z, 0, x/z, x*y, -(1+x*x), y, 0, -1/z, y/z, 1+y*y, -x*y, -x)",
+      "sourceQuote": "ẏ = −v y /Z + yv z /Z + (1 + y2 )ωx − xyω y − xω z",
+      "sourceLocator": "Chaumette & Hutchinson 2006 Eq. 9; Collewet 2011 Eq. 6 (PDF p. 3)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Rust snippet: row = −([ix, iy] * lx); h += rowᵀrow; g += rowᵀe; damped = h + µ·diag(h); v = −λ damped⁻¹ g (Eqs. 5, 22)",
+      "sourceQuote": "v = −λ (H + µ diag(H))",
+      "sourceLocator": "Eqs. 5 and 22",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "the paper evaluates L̂ at every iteration on 320×240 images, and notes that higher resolutions add cost without a clear control benefit; cost per iteration O(k) plus one 6×6 solve",
+      "sourceQuote": "advantage to use high resolution images for control issues.",
+      "sourceLocator": "§IV, footnote 4; §IV-A",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The method is local. Because the features are redundant (k > 6), only local stability can be established, as in classical visual servoing (the domain can be large in practice); far-from-optimum convergence is shown only experimentally, and no global statement is made.",
+      "sourceQuote": "local stability can be obtained (see [1] for a proof). However,",
+      "sourceLocator": "§III-B, 'Remarks about the stability'; §III-A",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The Hessian is rank 4 at the desired pose for parallel planes, independent of image content, so two compensating motions are weakly observed; this motivates the steepest-descent phase, which moves orthogonally to that kernel before the Gauss-Newton-like phase explores it.",
+      "sourceQuote": "direction orthogonal to dk . Such a direction can be simply",
+      "sourceLocator": "§III-A Eq. 18; §III-B",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "A single coarse depth Z* is used for all pixels. In the paper's experiments Z* = 80 cm, and convergence was also obtained on a non-planar scene with a tower about 30 cm high.",
+      "sourceQuote": "castle tower is around 30 cm). The initial and desired poses",
+      "sourceLocator": "§IV-A, first and third experiments",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "With a moving light the paper uses the Phong-model matrix; its tracking experiments with K_s = η = 200 report failure without it, with the supporting evidence in a cited technical report.",
+      "sourceQuote": "same values (Ks = 200 and η = 200) have been used for all",
+      "sourceLocator": "§IV-B; ref. [15]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Experiments on a 6-DOF gantry robot report a final translation error of 0.07 mm in the SURF comparison run (Table I), against 0.87 mm and 1.28 mm for classical servoing on SURF points (plain and with a robust control law)",
+      "sourceQuote": "Translation error (that is k t k) is only 0.07 mm (our robot",
+      "sourceLocator": "§IV-A 'Comparison with a feature matching process'; Table I, PDF p. 7",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "robustness to partial occlusion and low texture",
+      "sourceQuote": "law converges in each case, and even in the case of a low",
+      "sourceLocator": "§IV-A, second and fourth experiments",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "in the first experiment, a much longer and shakier convergence for Gauss-Newton than for MLM (the paper does not state the cause)",
+      "sourceQuote": "trajectory when using the GN method is also shaky compared",
+      "sourceLocator": "§IV-A, first experiment, Fig. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The cost reaches only the acquisition noise floor (mean intensity error 2.2).",
+      "sourceQuote": "intensity levels is 2.2 (with a standard deviation of 0.4) at the end of the",
+      "sourceLocator": "§IV-A, footnote 6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Related approaches positioned against in the paper: eigenspace intensity servoing, kernel-based servoing (4 DOF) and entropy-based direct servoing.",
+      "sourceQuote": "the translations and the rotation around the optical axis have",
+      "sourceLocator": "§I, refs [9]-[11], [16]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The scope here is eye-in-hand positioning and tracking of a rigid link; the tracking result covers one object degree of freedom at constant velocity, with a simple integrator added to the control law to remove the steady-state tracking error.",
+      "sourceQuote": "one d.o.f of the object is controlled (with a motion that is",
+      "sourceLocator": "§IV-B",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "prerequisites: [visual-servoing, image-gradient, optical-flow]",
+      "sourceQuote": "that leads to a general formulation of the optical flow",
+      "sourceLocator": "§II, Eq. 10; Eq. 5 needs ∇I",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C. Collewet, E. Marchand. Photometric Visual Servoing. IEEE Transactions on Robotics 27(4):828-834, 2011.",
+      "sourceQuote": "Christophe Collewet, Eric Marchand. Photometric visual servoing. IEEE Transactions on Robotics, 2011, 27",
+      "sourceLocator": "HAL cover page",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "F. Chaumette, S. Hutchinson. Visual servo control. I. Basic approaches. IEEE Robotics & Automation Magazine, 2006.",
+      "sourceQuote": "François Chaumette, S. Hutchinson. Visual servo control, Part I: Basic approaches. IEEE Robotics and Au-",
+      "sourceLocator": "HAL cover page",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "B. K. P. Horn, B. G. Schunck. Determining optical flow. Artificial Intelligence 17:185-203, 1981.",
+      "sourceQuote": "gence, vol. 17, no. 1-3, pp. 185–203, August 1981.",
+      "sourceLocator": "Collewet 2011 ref. [17]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Move a camera with six degrees of freedom, the task of visual servoing, so that the image it observes becomes a stored desired image",
+      "sourceQuote": "Visual servo control refers to the use of computer vision data to",
+      "sourceLocator": "Chaumette & Hutchinson 2006, Introduction",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "This distinguishes the method from feature-based image-based visual servoing and from servoing on other geometric features (points, lines, pose, homography), whose pipelines depend on detection and matching.",
+      "sourceQuote": "trol (IBVS), in which s consists of a set of features that are",
+      "sourceLocator": "Chaumette & Hutchinson 2006, Introduction; Collewet 2011 Abstract and §I",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "Nothing on the page rests on the paper's Eq. 16 (suspected misprint in its sixth entry).",
+      "sourceQuote": "LIx∗ = ∇Ix /Z ∗ , ∇Iy /Z ∗ , −h(m∇Ix + n∇Iy )/Z ∗ ,",
+      "sourceLocator": "Eq. 16, PDF p. 4 (paper p. 3)",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true,
+      "note": "The page never writes Eq. 16; it uses Eq. 5/6 directly (prose and code). Check of Eq. 16 against −∇I^T Lx with x = mh, y = nh: entries 1-5 agree at first order in h; entry 6 from Lx column 6 (y, −x) is −(n∇Ix − m∇Iy)h, whereas the paper prints −(n∇Ix + m∇Iy)h, so the misprint suspicion is confirmed. The page's rank-4/kernel claims are unaffected: the kernel vectors (−Z*,0,0,0,1,0) and (0,Z*,0,1,0,0) annihilate each row using only entries 1,5 (∇Ix/Z*·(−Z*) + ∇Ix·1 = 0) and 2,4 (∇Iy/Z*·Z* − ∇Iy·1 = 0); entry 6 never enters."
+    },
+    {
+      "id": "c025",
+      "claim": "Lower µ to about 10^-2 and continue until e is at the noise floor.",
+      "sourceQuote": "this error is due to the acquisition noise and",
+      "sourceLocator": "§IV-A, footnote 6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true,
+      "note": "The paper states no stopping rule; the final residual is the acquisition-noise level (footnote 6). The page's termination phrasing is a reasonable reading of that, not a paper rule."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 2: re-check after fixes"
+}

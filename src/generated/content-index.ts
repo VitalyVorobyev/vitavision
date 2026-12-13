@@ -114,6 +114,40 @@ export const blogPosts: BlogIndexEntry[] = [
 
 export const algorithmPages: AlgorithmIndexEntry[] = [
   {
+    "slug": "hybrid-2-5d-visual-servoing",
+    "frontmatter": {
+      "title": "2 1/2 D Visual Servoing",
+      "summary": "Hybrid visual servoing that recovers the rotation between the current and desired views from a plane homography and regulates it together with the extended image coordinates of one reference point, giving a block-triangular interaction matrix and a decoupled control law without a 3-D model.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 10,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "visual-servoing",
+        "homography",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "linear-algebra"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "malis1999-2-5d-visual-servoing",
+        "references": [
+          "espiau1992-visual-servoing",
+          "hutchinson1996-tutorial",
+          "chaumette1998-potential-problems"
+        ],
+        "notes": "Malis, Chaumette, Boudet, IEEE T-RA 15(2):238-250, 1999. Euclidean\nhomography H = A^-1 G A = R + t/d* n*^T (Eqs. 5-6); r = det(H),\nrho1 = Z/d*, rho2 = Z/Z* (Eqs. 7-9). Extended coordinates\nm_e = [X/Z Y/Z log Z] (Eq. 14); task e = [(m_e - m_e*), theta u]\n(Eq. 19); interaction matrix (Eq. 21); law v = -lambda L_hat^-1 e\n(Eqs. 22-23), L_omega^-1 theta u = theta u (Eq. 24). Stability\nstatements Eqs. 34-51; the proofs of Theorems 1-2 and Corollary 1\nare in Malis's thesis, not in the article. Sign convention follows\nthe primary paper: e = s - s*, v = -lambda L_hat^-1 e, camera-frame\nvelocity screw (v, omega).\n"
+      },
+      "date": "2026-12-13",
+      "year": 1999
+    }
+  },
+  {
     "slug": "apap-image-stitching",
     "frontmatter": {
       "title": "As-Projective-As-Possible Image Stitching",
@@ -1169,6 +1203,45 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "image-based-visual-servoing",
+    "frontmatter": {
+      "title": "Image-Based Visual Servoing",
+      "summary": "Closed-loop camera control that regulates the error between current and desired image features to zero, using the pseudoinverse of the interaction matrix (which maps the 6-DOF camera velocity screw to feature velocities) to compute the camera velocity.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "visual-servoing"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "hybrid-2-5d-visual-servoing",
+          "confidence": "medium",
+          "caution": "2 1/2 D needs a homography estimate each iteration (8+ points if the target is not planar); image-based servoing needs only depths."
+        }
+      ],
+      "tags": [
+        "classical",
+        "optimization"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "espiau1992-visual-servoing",
+        "references": [
+          "chaumette2006-visual-servo-control-1",
+          "chaumette1998-potential-problems"
+        ],
+        "notes": "Espiau, Chaumette, Rives, IEEE T-RA 8(3), 1992. Sensor output is a\ndifferentiable map of camera/scene pose; its differential is the\ninteraction screw, stacked into the interaction matrix (Eqs. 3-4).\nPoint matrix for focal length 1, X = x/z, Y = y/z (Eqs. 22, 27).\nTask e1 = C (s - s_d) (Eq. 63); motion-rate law e_dot = -lambda e\n(Eq. 67), T_c = -lambda e (Eq. 74); experiments use L_hat = L at\ns = s_d and C = W L_hat^{T+} (Section IV). Ellipse matrix rank 5,\nrank 3 for a centred circle (Eq. 41). Positivity condition Eq. 56.\nChoices of the interaction-matrix estimate and the Lyapunov condition\nL_e L_e_hat^+ > 0: Chaumette-Hutchinson 2006, Eqs. 5, 19. Rotation about\nthe optical axis and local minima: Chaumette 1998, Sections 2.1-2.2.\nSign convention follows the primary note: error s - s_d, camera-frame\nvelocity screw T_c = (v, omega).\n"
+      },
+      "date": "2026-12-13",
+      "year": 1992
+    }
+  },
+  {
     "slug": "klt-tracker",
     "frontmatter": {
       "title": "Kanade-Lucas-Tomasi Feature Tracker",
@@ -1664,6 +1737,38 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "notes": "Method (Rublee et al. 2011, ICCV). Two-stage pipeline:\noFAST (detector) + rBRIEF (descriptor).\n\noFAST (§3): FAST-9 candidates at each level of a 5-level\nimage pyramid (scale factor √2, area-based interpolation).\nAdaptive intensity threshold yields ≥ N candidates; Harris\ncornerness response orders them and the top-N per level\nsurvive. Orientation θ = atan2(m_{01}, m_{10}) (Eq. 3) from\nthe first-order moments of a circular patch of radius r chosen\nas the patch size, x, y ∈ [−r, r] (Eq. 1: m_{pq} = Σ x^p y^q I(x,y);\nEq. 2: C = (m_{10}/m_{00}, m_{01}/m_{00})).\n\nrBRIEF (§4): binary tests on the smoothed 31×31 patch via an\nintegral image; each test compares the mean intensity of two\n5×5 sub-windows (so the candidate-pair pool size is\nM = (wp − wt)² choose-2 with overlap eliminated → 205,590).\nThe test set S = [(x_i, y_i)] (2×n matrix) is steered to S_θ\n= R_θ S using θ from oFAST, discretised to 2π/30 (12°)\nincrements via a precomputed lookup table — 30 LUT entries.\nGreedy learning (§4.3) selects 256 tests on ~300k PASCAL 2006\nkeypoints by ranking |mean − 0.5| and rejecting any candidate\nwhose absolute pairwise correlation with the running set\nexceeds a threshold (raised if fewer than 256 survive).\nEq. 4–6 define τ, f_n, g_n.\n\nMatching: Hamming distance via XOR + popcount (SSE 4.2 in\nthe paper). Large-scale retrieval: multi-probe LSH with a\nsub-signature-of-bits hash, 16-bit sub-signature, 4–20 hash\ntables.\n\nBenchmarks (§6.1, 640×480, Intel i7 2.8 GHz, single thread):\nPyramid 4.43 ms, oFAST 8.68 ms, rBRIEF 2.12 ms, total ≈\n15.3 ms; SURF 217.3 ms, SIFT 5228.7 ms on the same data.\nCellphone (1 GHz ARM, ~400 points): ORB 66.6 ms, matching\n72.8 ms, H-fit 20.9 ms — ~7 Hz at 640×480 (§6.3).\n\nInlier rates (§4.4): outdoor \"Boat\" — ORB 45.8%, SURF 28.6%,\nSIFT 30.2%; indoor \"Magazines\" — ORB 36.2%, SURF 38.3%, SIFT\n34.0%. Rotation robustness (Fig. 7) > 70% inliers across all\nangles under Gaussian noise σ = 10; BRIEF (without steering)\ndrops sharply beyond ~10°.\n\nScope: ORB targets in-plane rotation and modest scale; per-\nkeypoint scale is a discrete pyramid level, not a continuous\nestimate. BSD-licensed reference implementation in OpenCV\n2.3+.\n"
       },
       "date": "2026-05-09",
+      "year": 2011
+    }
+  },
+  {
+    "slug": "photometric-visual-servoing",
+    "frontmatter": {
+      "title": "Photometric Visual Servoing",
+      "summary": "Drives a 6-DOF camera to a stored desired image by using the luminance of every pixel as the visual feature vector, with an analytic image interaction matrix and a modified Levenberg-Marquardt control law.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "access": "public",
+      "prerequisites": [
+        "visual-servoing",
+        "image-gradient",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "tags": [
+        "optimization",
+        "classical"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "collewet2011-photometric",
+        "references": [
+          "horn1981-horn-schunck",
+          "chaumette2006-visual-servo-control-1"
+        ],
+        "notes": "Conventions follow the paper: feature s = I_x(p) (Eq. 1), error e = I_x(p) - I_x(p*) (Eq. 13),\ncamera-frame velocity v = (v, omega) (Eq. 2), control v = -lambda (H + mu diag(H))^-1 L^T e (Eq. 22).\nInteraction matrix under luminance constancy: L_I = -grad(I)^T L_x (Eq. 5), with the\npoint interaction matrix L_x of Eq. 6. The Hessian at the desired pose has rank 4 for\nparallel planes (Eq. 17). Mu is about 1 first and about 1e-2 afterwards (§III-B).\n"
+      },
+      "date": "2026-12-13",
       "year": 2011
     }
   },
@@ -7470,6 +7575,40 @@ export const conceptPages: ConceptIndexEntry[] = [
         "notes": "Survey concept page per docs/README.md §4: three surveyed methods\n(uninformed-students, patchcore, efficientad), decision table near the\ntop, >=800 words. AST and GCAD appear as context only — neither has a\npage.\n\nMetric attribution is deliberate. AU-PRO is defined in none of the\ncited papers: MVTec AD 2019 never uses the term, EfficientAD uses \"AU-PRO\" and attributes it to the 2021 IJCV paper [7], MVTec LOCO always\nspells out \"area under the sPRO curve\" and credits plain PRO to prior\nwork, and VisA argues for AU-PR over AU-ROC without using AU-PRO. The\nAU-PRO definition lives in the 2021 IJCV MVTec AD extension, which is\nnot ingested — the page must not attribute it to a source it cites.\n\nLatency figures are not cross-comparable: EfficientAD reports end-to-end\ninference on an RTX A6000, PatchCore seconds-per-image on Nvidia Tesla\nGPUs (supplement). The decision table\ncarries the measurement basis per row rather than ranking a single\nlatency axis.\n"
       },
       "date": "2026-08-06"
+    }
+  },
+  {
+    "slug": "visual-servoing",
+    "frontmatter": {
+      "title": "Visual Servoing",
+      "summary": "Closed-loop control of a camera or robot motion by regulating an error between current and desired visual features, built on the interaction matrix that maps camera velocity to feature velocity.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 21,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "tags": [
+        "classical",
+        "optimization"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "chaumette2006-visual-servo-control-1",
+        "references": [
+          "chaumette2007-visual-servo-control-2",
+          "hutchinson1996-tutorial",
+          "espiau1992-visual-servoing",
+          "chaumette1998-potential-problems",
+          "corke2001-partitioned",
+          "flandin2000-eye-in-hand-eye-to-hand",
+          "collewet2011-photometric"
+        ]
+      },
+      "date": "2026-12-13",
+      "year": 2006
     }
   }
 ];

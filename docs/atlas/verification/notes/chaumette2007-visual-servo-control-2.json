@@ -1,0 +1,699 @@
+{
+  "slug": "chaumette2007-visual-servo-control-2",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "791f3d8c74c91538e3e1e75d75ca3017965004d00fbb9e164aaca8d3b366e0ed",
+  "sources": [
+    {
+      "id": "chaumette2007-visual-servo-control-2",
+      "cacheFile": "docs/papers/.cache/chaumette2007-visual-servo-control-2.txt",
+      "cacheHash": "04ae4c24fb5ed04ff6bd5311458b0fe1e244cfb52d12ccb7762f12ad7519c043"
+    },
+    {
+      "id": "chaumette2007-visual-servo-control-2",
+      "cacheFile": "docs/papers/.cache/chaumette2007-visual-servo-control-2.pdf",
+      "cacheHash": "1cec812588d7eca2ed1d18a0e8859e4a0d9f654e4fa8b9fd079f897cf42c689d"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 81,
+    "derived": 0,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "IEEE RAM, vol. 14 no. 1, pp. 109-118",
+      "sourceQuote": "Automation Magazine, 2007, 14 (1), pp.109-118",
+      "sourceLocator": "HAL cover page; journal footer p. 109",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Only velocity controllers ... considered (Conclusion, p. 117)",
+      "sourceQuote": "In this tutorial, we have only considered velocity controllers.",
+      "sourceLocator": "Conclusion, p. 117",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "s-dot = L_s v_c (Eq. 1, p. 109)",
+      "sourceQuote": "rely on the relationship",
+      "sourceLocator": "Eq. (1), p. 109 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "v_c = -lambda hat(L_e^+) e with e = s - s* (Eq. 2, p. 109)",
+      "sourceQuote": "A classical proportional control scheme is given by:",
+      "sourceLocator": "Eq. (2), p. 109 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "e-dot = L_e v_c (Eq. 3)",
+      "sourceQuote": "where Le is defined by",
+      "sourceLocator": "Eq. (3), p. 109",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "An approximation is needed because the 3-D parameters (notably point depth) are not measured directly (p. 109)",
+      "sourceQuote": "approximation must be used because visual servo schemes",
+      "sourceLocator": "p. 109",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "H = R + (t/d*) n*^T (Eq. 4, p. 110)",
+      "sourceQuote": "Once H is available, it can be decomposed as",
+      "sourceLocator": "Eq. (4), p. 110 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "decomposition yields R, t/d* and n* (two solutions; correct one selected with knowledge of the desired pose)",
+      "sourceQuote": "for these quantities exist [4], but it is quite easy to select the",
+      "sourceLocator": "p. 110",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Epipolar geometry degenerates near convergence; homography generally preferred (p. 110)",
+      "sourceQuote": "when the current and desired images are similar, the epipolar",
+      "sourceLocator": "p. 110",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "homography is therefore generally preferred",
+      "sourceQuote": "this reason, using homography is generally prefered.",
+      "sourceLocator": "p. 110",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Pose estimation from a 3-D model 'unstable due to image noise' (p. 109)",
+      "sourceQuote": "unstable due to image noise",
+      "sourceLocator": "p. 109",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Homography needs four matched coplanar points (p. 110)",
+      "sourceQuote": "homography can be estimated using the position of four",
+      "sourceLocator": "p. 110",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "for non-coplanar points, three points define a plane and five more are needed (p. 110, citing [3])",
+      "sourceQuote": "plementary points are needed to estimate H [3].",
+      "sourceLocator": "p. 110",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "N>6 independent camera motions for L_s; L_s A = B, A in R^{6xN}, B in R^{kxN}; Eq. 5",
+      "sourceQuote": "Using a set of N independent camera motions",
+      "sourceLocator": "p. 110, Eq. (5) (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "N>k for L_s^+ (Eq. 6)",
+      "sourceQuote": "with N > k, we now obtain",
+      "sourceLocator": "p. 110, Eq. (6) (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Broyden rule (unnumbered, p. 111), update speed alpha",
+      "sourceQuote": "iterative formulation uses the Broyden update rule given by",
+      "sourceLocator": "p. 111 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Broyden update with speed alpha",
+      "sourceQuote": "where α defines the update speed.",
+      "sourceLocator": "p. 111",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Numerically estimated interaction matrices: no theoretical stability and robustness analysis (p. 111)",
+      "sourceQuote": "that no theoretical stability and robustness analysis can be",
+      "sourceLocator": "p. 111",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "omega_c = -lambda theta u (Eq. 7)",
+      "sourceQuote": "Suppose we have access to a clever control law for ω c , such as",
+      "sourceLocator": "Eq. (7), p. 111 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "s_t-dot = L_v v_c + L_omega omega_c; v_c = -L_v^+(lambda e_t + L_omega omega_c) (Eq. 8)",
+      "sourceQuote": "Considering a feature vector s t and an error e t devoted to",
+      "sourceLocator": "Eq. (8), p. 111 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "For 2 1/2-D, s_t=(x, log Z) and L_v is triangular and always invertible (p. 111)",
+      "sourceQuote": "of its depth, so that Lv is a triangular always invertible matrix.",
+      "sourceLocator": "p. 111",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "rho_Z = Z/Z* is obtained from the partial pose estimate (p. 111)",
+      "sourceQuote": "Note that the ratio ρZ can be obtained directly from the",
+      "sourceLocator": "p. 111",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "s=(c*t_c, x_g, theta u_z) block-triangular L_e and s=(u1Z1, v1Z1, Z1, ...): p. 112",
+      "sourceQuote": "proposed in [17]. In that case, s is selected as",
+      "sourceLocator": "p. 112 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Redundant feature sets (k>=9 with three points, Cervera et al.)",
+      "sourceQuote": "degrees of freedom (we here have k ≥ 9). However, it has",
+      "sourceLocator": "p. 112",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "stated free of attractive local minima per [19] (p. 112)",
+      "sourceQuote": "tures is free of attractive local minima.",
+      "sourceLocator": "p. 112",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Partitioned: v_xy = -L_xy^+(lambda e(t) + L_z v_z), first partition isolating the optic axis [20]",
+      "sourceQuote": "The first work in this area partitioned the interaction",
+      "sourceLocator": "pp. 112 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "alpha in-image angle drives omega_z",
+      "sourceQuote": "closely related to the rotation around the optic axis.",
+      "sourceLocator": "p. 112",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "sigma^2 polygon area",
+      "sourceQuote": "Define σ to be the area of the polygon defined by",
+      "sourceLocator": "p. 112",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "nu_z = lambda ln(sigma*/sigma), omega_z = lambda (alpha* - alpha)",
+      "sourceQuote": "Using these features, v z has been defined in [20] as",
+      "sourceLocator": "p. 113 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "cylindrical coordinates (rho, theta) of image points (Eq. 9)",
+      "sourceQuote": "As proposed in [21], another option is to use the cylindrical",
+      "sourceLocator": "Eq. (9), p. 113",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "theta is undefined at rho=0 (Eq. 9, p. 113)",
+      "sourceQuote": "in which case θ is not defined",
+      "sourceLocator": "p. 113 (txt drops the 'not equal' sign; PDF reads rho != 0)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "L_rho, L_theta (columns 3 and 6 argument): p. 113",
+      "sourceQuote": "sixth column of Lρ and Lθ , we can note that ρ is invariant",
+      "sourceLocator": "p. 113",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Depth appears in the translational columns and must be estimated unless only Z* is used (p. 109, p. 113)",
+      "sourceQuote": "depth Z ∗ of each point for the desired pose is needed,",
+      "sourceLocator": "p. 109; also p. 113",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Depth of primitive/object appears in translational coefficients (p. 113)",
+      "sourceQuote": "sidered appears in the coefficients of the interaction matrix",
+      "sourceLocator": "p. 113",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "LQG optimal control",
+      "sourceQuote": "which linear quadratic Gaussian (LQG) control design is used",
+      "sourceLocator": "p. 114",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "resolvability / motion perceptibility",
+      "sourceQuote": "resolvability in [31] and motion perceptibility in [32]",
+      "sourceLocator": "p. 114",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Contradictory constraints: joint-limit motion opposite to goal motion gives zero global motion (p. 114)",
+      "sourceQuote": "near the desired pose, which results in a zero global motion.",
+      "sourceLocator": "p. 114",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Gradient projection e_g = hat(L_e^+) e + P_e e_s, P_e = I_6 - hat(L_e^+) hat(L_e): p. 114",
+      "sourceQuote": "this method to visual servoing has been proposed in [25] and",
+      "sourceLocator": "p. 114 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Gradient projection fails when L_e has full rank 6 because P_e e_s = 0 for all e_s",
+      "sourceQuote": "is of full rank 6, we have",
+      "sourceLocator": "p. 114",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "IBVS/PBVS switching on Lyapunov thresholds gamma_P, gamma_I",
+      "sourceQuote": "A simple switching controller can be designed using an",
+      "sourceLocator": "p. 114",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Switching thresholds must be 'selected appropriately' (p. 114)",
+      "sourceQuote": "switching thresholds are selected appropriately, the system is",
+      "sourceLocator": "p. 114",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Fig. 4 (160 degree rotation about the optical axis): p. 114",
+      "sourceQuote": "Figure 4. Image feature trajectories for a rotation of 160◦",
+      "sourceLocator": "Fig. 4, p. 114",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "feature-trajectory planning with a feedforward term (p. 115)",
+      "sourceQuote": "The new second term of this control law anticipates the",
+      "sourceLocator": "p. 115 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "e-dot = L_e v_c + de/dt (Eq. 10)",
+      "sourceQuote": "We now consider the case of a moving target and a constant",
+      "sourceLocator": "Eq. (10), p. 115 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "compensated by an estimate of de/dt (Eq. 11)",
+      "sourceQuote": "term must be introduced in the control law to compensate for",
+      "sourceLocator": "Eq. (11), p. 115 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "e(t) = e(0) exp(-lambda t) + b/lambda converges to b/lambda",
+      "sourceQuote": "simplification of (12), we obtain e(t) = e(0) exp(−λt) + b/λ,",
+      "sourceLocator": "p. 115",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "too high a gain can destabilise (p. 115)",
+      "sourceQuote": "the gain too high can make the system unstable",
+      "sourceLocator": "p. 115",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Integral compensation cancels tracking error only for constant target velocity (p. 115)",
+      "sourceQuote": "scheme allows to cancel the tracking errors only if the target",
+      "sourceLocator": "p. 115",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "integral term mu sum_j e(j), de/dt-hat = e-dot-hat - L_e v_c-hat: p. 115",
+      "sourceQuote": "where µ is the integral gain, which must be tuned. This",
+      "sourceLocator": "p. 115 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Finite-difference estimate hat(e-dot)(t)=(e(t)-e(t-Delta t))/Delta t, giving hat(de/dt)=hat(e-dot)-L_e hat(v_c)",
+      "sourceQuote": "can, for instance, be obtained as",
+      "sourceLocator": "p. 115 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Kalman or other filtering can improve it (p. 115)",
+      "sourceQuote": "control loop. A Kalman filter [39] or more elaborate filtering",
+      "sourceLocator": "p. 115",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "s-dot = J_s q-dot + ds/dt (Eq. 13)",
+      "sourceQuote": "Here, Js ∈ Rk×n is the feature Jacobian matrix, which can",
+      "sourceLocator": "Eq. (13), p. 116",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "J_s = L_s cV_N J(q) (eye-in-hand, Eq. 14)",
+      "sourceQuote": "time variation of s due to a potential object motion, and Js is",
+      "sourceLocator": "Eq. (14), p. 116 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "J_s = -L_s cV_N NJ(q) (eye-to-hand, Eq. 15)",
+      "sourceQuote": "now the time variation of s due to a potential vision sensor",
+      "sourceLocator": "Eq. (15), p. 116 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "q-dot = -lambda hat(J_e^+) e - hat(J_e^+) hat(de/dt) (Eq. 17), p. 116",
+      "sourceQuote": "exponential decoupled decrease of e",
+      "sourceLocator": "Eq. (17), p. 116 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "J_e hat(J_e^+) > 0 for k=n (Eq. 18)",
+      "sourceQuote": "sufficient condition to ensure the global asymptotic stability is",
+      "sourceLocator": "Eq. (18), p. 116",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "hat(J_e^+) J_e > 0 for k>n (local, Eq. 19)",
+      "sourceQuote": "to ensure the local asymptotic stability of the system. Note",
+      "sourceLocator": "Eq. (19), p. 116",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Actual extrinsics appear in J_e, estimated ones in hat(J_e^+) (p. 116)",
+      "sourceQuote": "that the actual extrinsic camera parameters appears in Je ,",
+      "sourceLocator": "p. 116",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "cV_N usually constant for eye-in-hand",
+      "sourceQuote": "the end effector frame. It is usually a constant matrix (as",
+      "sourceLocator": "p. 116",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "a coarse approximation of this transform ... is sufficient (p. 116)",
+      "sourceQuote": "trol schemes, a coarse approximation of this transform",
+      "sourceLocator": "p. 116",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "J(q) can be singular while J_s is not (p. 117)",
+      "sourceQuote": "that the robot Jacobian J(q) is singular while the feature",
+      "sourceLocator": "p. 117",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "with (2) v_c is minimal, with (17) q-dot is minimal (p. 117)",
+      "sourceQuote": "properties of the pseudo-inverse ensure that using (2)",
+      "sourceLocator": "p. 117 (norms ||v_c||, ||q-dot|| per PDF)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Perspective-camera geometric features only; no image-motion features or non-perspective sensors (Conclusion, p. 117)",
+      "sourceQuote": "tric camera, echographic probes, etc.) necessitate to revisit the",
+      "sourceLocator": "Conclusion, p. 117",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "the robot cannot realise the 6-D camera velocity (e.g. fewer than six DOF) so control must be in joint space; the same joint-space formulation covers eye-to-hand cameras (p. 116)",
+      "sourceQuote": "because it has less than six degrees of freedom, the control",
+      "sourceLocator": "p. 116",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Fig. 1-3 compare the hybrid and cylindrical schemes on the Part I example",
+      "sourceQuote": "If we consider the example chosen in Part I of the tutorial",
+      "sourceLocator": "p. 111; Figs. 1-3 pp. 111-113",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Scope quote 'We begin Part II of the tutorial by describing two' (p. 109)",
+      "sourceQuote": "We begin Part II of the tutorial by describing two",
+      "sourceLocator": "p. 109",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Scope quote 'relative shortcomings of the PBVS and IBVS methods' (p. 109)",
+      "sourceQuote": "relative shortcomings of the PBVS and IBVS methods",
+      "sourceLocator": "p. 109",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation none chaumette2006-visual-servo-control-1 (confidence high)",
+      "sourceQuote": "In Part I (IEEE Robotics and",
+      "sourceLocator": "p. 109",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "relation none malis1999-2-5d-visual-servoing (confidence medium); [13] = Malis, Chaumette, Boudet 1999",
+      "sourceQuote": "D) Visual Servo [13] was the first to exploit such a partitioning in",
+      "sourceLocator": "p. 111; ref [13] p. 117",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "relation none corke2001-partitioned (confidence medium); [20] = Corke and Hutchinson 2001",
+      "sourceQuote": "The first work in this area partitioned the interaction",
+      "sourceLocator": "p. 112; ref [20] p. 117",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "'This work has inspired some' (p. 112), an inspiration statement only: Corke-Hutchinson does not use 2 1/2-D as a component, so no feeds_into edge is supported (Rule C)",
+      "sourceQuote": "called 2 1/2-D visual servoing). This work has inspired some",
+      "sourceLocator": "p. 112",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "relation none espiau1992-visual-servoing (confidence low); [25] cited for primitives' interaction matrices and gradient projection",
+      "sourceQuote": "of geometrical primitives, such as segments, straight lines,",
+      "sourceLocator": "p. 113; p. 114; ref [25] p. 117",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "relation none tsai-lenz-handeye (confidence low); ref [46] Tsai and Lenz 1989",
+      "sourceQuote": "eye calibration methods [46].",
+      "sourceLocator": "p. 116; ref [46] p. 118",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "For eye-to-hand, cV_N in Eq. 15 changes along the servo and must be re-estimated each iteration (pose estimation)",
+      "sourceQuote": "each iteration of the control scheme, usually using pose",
+      "sourceLocator": "p. 116",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Eq. 16, J_s = -L_s cV_0 0J(q), uses a constant cV_0, for which a coarse approximation is usually sufficient (p. 116)",
+      "sourceQuote": "from the vision sensor frame to that reference frame is constant",
+      "sourceLocator": "Eq. (16), p. 116 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Numerical (direct) estimation of the interaction matrix is useful only for IBVS; for PBVS all its coefficients are obtained from s (p. 110)",
+      "sourceQuote": "step, or an on-line estimation scheme. This idea is only useful",
+      "sourceLocator": "p. 110",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Closed loop (Eq. 12): even if L_e hat(L_e^+) > 0, e converges to zero only if L_e hat(L_e^+) hat(de/dt) = de/dt; otherwise tracking errors remain (p. 115)",
+      "sourceQuote": "Otherwise, tracking errors will be observed",
+      "sourceLocator": "Eq. (12), p. 115 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "joint space: J_e hat(J_e^+) hat(de/dt) = de/dt, p. 117",
+      "sourceQuote": "Finally, to remove tracking errors, we have to ensure that",
+      "sourceLocator": "p. 117 (PDF read)",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "2 1/2-D globally asymptotically stable in perfect conditions (k = 6)",
+      "sourceQuote": "As for stability, it is clear that this scheme is globally",
+      "sourceLocator": "pp. 111-112",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "stability under calibration errors analysed in [14]",
+      "sourceQuote": "errors using the homography estimation approach [14]",
+      "sourceLocator": "p. 112",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "the single unknown Z* can be estimated online by adaptive techniques [15] (pp. 111-112)",
+      "sourceQuote": "techniques [15].",
+      "sourceLocator": "p. 112",
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c074",
+      "claim": "Enables: [collewet2011-photometric]? (not stated by this paper, which predates it; the Conclusion only says ... 'necessitate to revisit the', p. 117)",
+      "location": "Connections",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chaumette2007-visual-servo-control-2",
+      "quoteVerified": null,
+      "note": "Downgraded from match by the orchestrator check (match verdict carried no quote). Open question now correctly disclaimed: the 2007 paper cannot cite the 2011 work; the Conclusion quote is verbatim.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "statement about what the paper does not say (it predates the later work); no quote can support an absence",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

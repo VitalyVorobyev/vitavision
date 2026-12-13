@@ -1,0 +1,622 @@
+{
+  "slug": "chaumette2006-visual-servo-control-1",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4b520dd2003690650ed630f3fd00f5fb41559179a67dfeb56174b3fa8d8a2985",
+  "sources": [
+    {
+      "id": "chaumette2006-visual-servo-control-1",
+      "cacheFile": "docs/papers/.cache/chaumette2006-visual-servo-control-1.txt",
+      "cacheHash": "d636c97af03e07bf84251d13aaad584378a990d612d935c9ff871e0704139172"
+    },
+    {
+      "id": "chaumette2006-visual-servo-control-1",
+      "cacheFile": "docs/papers/.cache/chaumette2006-visual-servo-control-1.pdf",
+      "cacheHash": "d7a737c448f7bbaf83961b21f91706b2951286c51e1f96fdd6cbd3771b92c71f"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 62,
+    "derived": 1,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "IEEE Robotics & Automation Magazine, Dec. 2006, pp. 82-90",
+      "sourceQuote": "tomation Magazine, 2006, 13 (4), pp.82-90",
+      "sourceLocator": "HAL cover sheet; page footers 82-90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The paper considers a fixed goal pose and a motionless target, so the desired features are constant and changes in s depend only on camera motion (p. 82)",
+      "sourceQuote": "and changes in s depend only on camera motion",
+      "sourceLocator": "p. 82",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the tutorial focuses on the \"so-called eye-in-hand, case\" (p. 82)",
+      "sourceQuote": "focus primarily on the former, so-called eye-in-hand, case.",
+      "sourceLocator": "p. 82, Introduction",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "extra parameters a, \"coarse camera intrinsic parameters or 3-D models of objects\" (p. 82)",
+      "sourceQuote": "coarse camera intrinsic parameters or 3-D models of objects",
+      "sourceLocator": "p. 82",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "will \"not specifically address issues related to feature tracking or\" 3-D pose estimation (p. 82); more general cases deferred to Part II",
+      "sourceQuote": "not specifically address issues related to feature tracking or",
+      "sourceLocator": "p. 82",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "All simulation figures use four coplanar points forming a square, with \"no noise or modeling errors\" (p. 84)",
+      "sourceQuote": "no noise or modeling errors have been introduced in order to",
+      "sourceLocator": "p. 84",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "e(t)=s(m(t),a)-s* (Eq. 1)",
+      "sourceQuote": "error e(t), which is typically defined by",
+      "sourceLocator": "Eq. 1, p. 82 (PDF p. 2)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "interaction matrix L_s in R^{k x 6}, defined by sdot = L_s v_c (Eq. 2)",
+      "sourceQuote": "is named the interaction matrix related to s",
+      "sourceLocator": "Eq. 2, p. 82",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "With L_e=L_s, edot=L_e v_c (Eq. 3)",
+      "sourceQuote": "where Le = Ls",
+      "sourceLocator": "Eq. 3, p. 82",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "v_c=-lambda L_e^+ e, L_e^+=(L_e^T L_e)^{-1} L_e^T for full rank 6 (Eq. 4)",
+      "sourceQuote": "is chosen as the Moore-Penrose",
+      "sourceLocator": "Eq. 4, p. 83 (PDF p. 3)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "in practice v_c=-lambda hat(L_e^+) e (Eq. 5), because L_e cannot be known exactly",
+      "sourceQuote": "estimation of one of these two matrices must be realized",
+      "sourceLocator": "Eq. 5, p. 83",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "x=X/Z=(u-c_u)/f alpha, y=Y/Z=(v-c_v)/f (Eq. 6); a=(c_u,c_v,f,alpha)",
+      "sourceQuote": "camera intrinsic parameters: c u and c v are the coordinates of",
+      "sourceLocator": "Eq. 6, p. 83 (PDF p. 3)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Xdot=-v_c-omega_c x X (Eq. 8) with components Xdot=-v_x-omega_y Z+omega_z Y, Ydot=-v_y-omega_z X+omega_x Z, Zdot=-v_z-omega_x Y+omega_y X; differentiating the projection (Eq. 7)",
+      "sourceQuote": "spatial velocity using the well-known equation",
+      "sourceLocator": "Eqs. 7-8, p. 83 (PDF p. 3)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "L_x = [[-1/Z,0,x/Z,xy,-(1+x^2),y],[0,-1/Z,y/Z,1+y^2,-xy,-x]] (Eq. 11); depends on unknown depth Z and intrinsics",
+      "sourceQuote": "the value Z is the depth of the point relative",
+      "sourceLocator": "Eq. 11, p. 83 (PDF p. 3)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Three ways to choose hat(L_e^+): L_e^+ (current), L_{e*}^+ (constant, desired pose), (1/2(L_e+L_{e*}))^+",
+      "sourceQuote": "There are several choices available for constructing the",
+      "sourceLocator": "pp. 83-84",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Stereo IBVS: stack left and right points, transform with spatial motion transform V (Eq. 12), L_{x_s} in R^{4x6} of rank 3",
+      "sourceQuote": "using the spatial motion transform matrix V to transform",
+      "sourceLocator": "Eq. 12, p. 86 (PDF p. 6)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "L_{x_s} \"is always of rank 3 because of the\" epipolar constraint; also because a 3-D point has three independent parameters",
+      "sourceQuote": "is always of rank 3 because of the",
+      "sourceLocator": "p. 86",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Two points give rank 5; at least three points needed to control 6 DOF (stereo)",
+      "sourceQuote": "matrix by considering only two points being equal to 5.",
+      "sourceLocator": "p. 86",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "PBVS features s=(t, theta u)",
+      "sourceQuote": "We can define s to be (t, θu), in which t is a translation",
+      "sourceLocator": "p. 87",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "t = c t_o gives L_e of Eq. 13 [-I3 [c t_o]x; 0 L_thetau] with L_thetau = I3 - theta/2 [u]x + (1 - sinc theta / sinc^2(theta/2)) [u]x^2 (Eq. 14), given by [18]",
+      "sourceQuote": "identity matrix and Lθu is given by [18]",
+      "sourceLocator": "Eqs. 13-14, p. 87 (PDF p. 7)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 15 inverse [-I3 [c t_o]x L_thetau^{-1}; 0 L_thetau^{-1}]; control law Eq. 16",
+      "sourceQuote": "we obtain after simple developments:",
+      "sourceLocator": "Eqs. 15-16, p. 87 (PDF p. 7)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "t = c* t_c gives block-diagonal L_e (Eq. 17) and control law Eq. 18",
+      "sourceQuote": "Note the decoupling between translational and rotational",
+      "sourceLocator": "Eqs. 17-18, p. 87 (PDF p. 7)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Lyapunov L=1/2||e||^2, Ldot=-lambda e^T L_e hat(L_e^+) e, sufficient condition L_e hat(L_e^+) > 0 (Eq. 19)",
+      "sourceQuote": "when the following sufficient condition is ensured:",
+      "sourceLocator": "Eq. 19, p. 87 (PDF p. 7)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 20 for the k>6 local case, with e'=hat(L_e^+) e and e'dot=(hat(L_e^+) L_e + O) v_c, O = 0 when e = 0",
+      "sourceQuote": "is equal to 0 when e = 0, whatever the",
+      "sourceLocator": "Eq. 20, p. 89 (PDF p. 9)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "IBVS with k>6 gets local asymptotic stability only and can sit in local minima (e in ker hat(L_e^+)); L_e hat(L_e^+) in R^{kxk} has rank at most 6",
+      "sourceQuote": "Thus, only local asymptotic stability can be obtained for",
+      "sourceLocator": "pp. 88-89",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "PBVS global asymptotic stability only if pose estimate is perfect; \"under the strong hypothesis that all\" pose parameters are perfect",
+      "sourceQuote": "under the strong hypothesis that all",
+      "sourceLocator": "p. 89",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 21 states the true condition (L_e hat(L_e^{-1}) > 0 with real L_e unknown)",
+      "sourceQuote": "The true positivity condition (19) should be in",
+      "sourceLocator": "Eq. 21, pp. 89-90 (PDF p. 10)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C1: general overview of the formulation of the visual servo control problem",
+      "sourceQuote": "overview of the formulation of the visual servo control",
+      "sourceLocator": "p. 82, lead paragraph",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C2: two archetypal schemes, image-based and position-based",
+      "sourceQuote": "schemes: image-based and position-based visual servo control.",
+      "sourceLocator": "p. 82, lead paragraph",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C3: discusses performance and stability issues, motivating the second article",
+      "sourceQuote": "Finally, we discuss performance and stability issues that pertain",
+      "sourceLocator": "p. 82, lead paragraph",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C4: \"there is no definitive answer—only a set of performance\" tradeoffs (Conclusions, p. 90)",
+      "sourceQuote": "there is no definitive answer—only a set of performance",
+      "sourceLocator": "Conclusions, p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "depth Z and intrinsics must be estimated or approximated because they enter L_x and the features (p. 83)",
+      "sourceQuote": "Similarly, the camera intrinsic parameters",
+      "sourceLocator": "p. 83, after Eq. 11",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "PBVS needs the camera intrinsics and the 3-D model of the object to be known (p. 86)",
+      "sourceQuote": "meters and the 3-D model of the object observed to be",
+      "sourceLocator": "p. 86",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "kinematic velocity controller: \"Perhaps the most straightforward approach is to\" design a velocity controller; no robot dynamics modelled (note's inference)",
+      "sourceQuote": "Perhaps the most straightforward approach is to",
+      "sourceLocator": "p. 82",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Three points: L_x singular in some configurations; \"four global minima exist, and it is\" impossible to differentiate them; more than three points usually considered",
+      "sourceQuote": "four global minima exist, and it is",
+      "sourceLocator": "p. 83",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Large displacements in IBVS: local minimum or singularity; unpredictable, often suboptimal Cartesian trajectories (Conclusions)",
+      "sourceQuote": "to realize is large, the camera may reach a local minimum or",
+      "sourceLocator": "Conclusions, p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "rotation about optical axis combined with a retreating translational motion along the optical axis (p. 85), cited to [10]",
+      "sourceQuote": "retreating translational motion along the optical axis [10]",
+      "sourceLocator": "p. 85",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "\"to the coupling between\" the third and sixth columns of the interaction matrix",
+      "sourceQuote": "to the coupling between the third and sixth columns in the",
+      "sourceLocator": "p. 85",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "For a rotation of pi rad, \"no rotational motion at all will be induced by\" the scheme, citing [11]",
+      "sourceQuote": "rad where no rotational motion at all will be induced by",
+      "sourceLocator": "p. 85",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Size of the neighborhood where stability and convergence hold is an open issue, though quite large in practice",
+      "sourceQuote": "an open issue, even if this neighborhood is surprisingly",
+      "sourceLocator": "p. 89",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "With L_e^+, large camera velocities at the start indicate high condition number of hat(L_e^+) at the start of the trajectory (p. 84, Fig. 3)",
+      "sourceQuote": "of the servo indicate that the condition number of",
+      "sourceLocator": "p. 84",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "PBVS pose noise: even small image errors lead to pose errors that significantly affect accuracy and stability (p. 89-90, Fig. 10)",
+      "sourceQuote": "impact significantly the accuracy and the stability of the",
+      "sourceLocator": "p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "correct estimation of 3-D parameters matters in IBVS because they appear in L_e and condition (20); \"Poor estimation can thus\" make the system unstable; coarse estimations only perturb trajectory, no effect on accuracy of pose reached",
+      "sourceQuote": "thus in the stability condition (20). Poor estimation can thus",
+      "sourceLocator": "Conclusions, p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "L_{e*}^+: converges despite large displacement; undesirable properties far from convergence (first 30 or so iterations)",
+      "sourceQuote": "for the first 30 or so iterations",
+      "sourceLocator": "p. 84, Fig. 2",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "L_e^+: image trajectories almost straight, 3-D behaviour \"even less satisfactory\"",
+      "sourceQuote": "induced in 3-D is even less satisfactory than for the case",
+      "sourceLocator": "p. 84, Fig. 3",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "1/2(L_e+L_{e*})^+: good performance in practice",
+      "sourceQuote": "the camera velocity components do not include large",
+      "sourceLocator": "p. 84, Fig. 4",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "PBVS: correct pose estimation crucial since it appears in e and L_e; coarse estimates also affect accuracy of pose reached after convergence",
+      "sourceQuote": "pose is crucial in PBVS, since it appears both in the error e to be",
+      "sourceLocator": "Conclusions, p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "L_thetau (Eq. 14) uses sinc and is non-singular for theta != 2k pi (p. 89)",
+      "sourceQuote": "given in (14) is nonsingular when",
+      "sourceLocator": "p. 89 (PDF p. 9)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "IBVS with monocular camera: \"allows IBVS to be remark-\" ably robust to errors in calibration and image noise (p. 90)",
+      "sourceQuote": "monocular camera is used, and this allows IBVS to be",
+      "sourceLocator": "Conclusions, p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "PBVS when a good, stable pose estimate is available and a Cartesian straight-line camera trajectory is wanted (p. 87, 90)",
+      "sourceQuote": "camera to follow theoretically an optimal trajectory in that",
+      "sourceLocator": "Conclusions, p. 90; p. 87",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Don't use PBVS with a single image and noisy measurements",
+      "sourceQuote": "image is used, even small errors in the image measurements",
+      "sourceLocator": "Conclusions, p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation none hutchinson1996-tutorial (confidence low): choice L_e^+ when the current depth of each point is available, citing [7]",
+      "sourceQuote": "if the current depth Z of each point is available [7]",
+      "sourceLocator": "p. 83; ref. [7] Hutchinson, Hager, Corke 1996",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation none espiau1992-visual-servoing (confidence low): choice L_{e*}^+ cited to [8], 'A new approach to visual servoing in robotics'",
+      "sourceQuote": "B. Espiau, F. Chaumette, and P. Rives",
+      "sourceLocator": "pp. 83-84; ref. [8]",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation none chaumette1998-potential-problems (confidence low): cited [11] for rotation-by-pi and PBVS pose-error sensitivity (p. 89)",
+      "sourceQuote": "Potential problems of stability and convergence in",
+      "sourceLocator": "pp. 85, 89; ref. [11]",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation none corke2001-partitioned (confidence low): retreating motion cited to [10], 'A new partitioned approach to image-based visual servo control'",
+      "sourceQuote": "P. Corke and S. Hutchinson",
+      "sourceLocator": "p. 85; ref. [10]",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation none malis1999-2-5d-visual-servoing (confidence low): L_thetau given by [18]",
+      "sourceQuote": "E. Malis, F. Chaumette, and S. Boudet",
+      "sourceLocator": "p. 87; ref. [18]",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "relation none chaumette2007-visual-servo-control-2 (confidence low): \"will form one of the main points presented in\" Part II",
+      "sourceQuote": "ent approaches will form one of the main points presented in",
+      "sourceLocator": "Conclusions, p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "fischler1981-ransac cited as ref. [6] for the four camera poses giving e=0 for three points",
+      "sourceQuote": "M. Fischler and R. Bolles",
+      "sourceLocator": "p. 83; ref. [6]",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "the paper only cites two pose methods, Dementhon-Davis [16] and Lowe [17] (p. 86)",
+      "sourceQuote": "the literature (see, e.g., [16] and [17]).",
+      "sourceLocator": "p. 86",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Numbered equations: 21 (Eqs. 1-21)",
+      "sourceQuote": "The true positivity condition (19) should be in",
+      "sourceLocator": "Eq. 21, p. 90 (PDF p. 10)",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Figure 9's caption refers to (f) for the velocity plot while the panel is (e)",
+      "sourceQuote": "and (f) the evolution of the six components of the camera",
+      "sourceLocator": "Fig. 9, p. 88",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Cache is the HAL author version, first PDF page is the HAL cover sheet",
+      "sourceQuote": "Submitted on 6 Jan 2009",
+      "sourceLocator": "PDF p. 1",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Output: camera spatial velocity v_c=(v_c, omega_c), a 6-vector, sent to the robot controller",
+      "sourceQuote": "Let the spatial velocity of the camera be denoted by",
+      "sourceLocator": "p. 82, before Eq. 2",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true,
+      "note": "6-vector follows from L_s in R^{k x 6} (Eq. 2) and v_c as input to the robot controller (p. 82). Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c034",
+      "claim": "Intrinsics are hard for IBVS (they define $x,y$); depth is soft (see Numerical sensitivity).",
+      "location": "Assumptions 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "ably robust to errors in calibration and image noise.",
+      "sourceLocator": "Conclusions, p. 90",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true,
+      "note": "Note grades intrinsics as a hard requirement and depth as soft. The paper makes no such split: it says IBVS is remarkably robust to calibration errors, and that poor estimation of the 3-D parameters (depth) can make the system unstable while coarse estimates only perturb the trajectory.",
+      "proposedFix": "Both are needed to compute the features and L_x, but coarse values are tolerated: IBVS is remarkably robust to calibration errors (p. 90), while a poor depth estimate can make it unstable (see Numerical sensitivity).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chaumette2006-visual-servo-control-1.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c037",
+      "claim": "For the stability conditions, $L_e$ and $\\widehat{L_e^{+}}$ are of full rank 6 and the approximations involved in $\\widehat{L_e^{+}}$ are not too coarse (p. 88, after Eq. 19; paraphrase).",
+      "location": "Assumptions 6",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "camera degrees of freedom (i.e., k = 6), and if the",
+      "sourceLocator": "p. 88, after Eq. 19; p. 89, after Eq. 20",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true,
+      "note": "For Eq. 19 the paper also requires k = 6 (number of features equal to camera DOF); the full-rank + not-too-coarse condition without k = 6 is stated only for Eq. 20 (p. 89). The note drops the k = 6 precondition.",
+      "proposedFix": "For Eq. 19, k = 6 (as many features as camera DOF), $L_e$ and $\\widehat{L_e^{+}}$ of full rank 6, and approximations in $\\widehat{L_e^{+}}$ not too coarse (p. 88); for the local condition Eq. 20 (k > 6), full rank 6 and not-too-coarse approximations (p. 89).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chaumette2006-visual-servo-control-1.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "**PBVS image-space behaviour.** The camera path is straight, but some configurations can be found where some points leave the camera field of view (p. 87, Fig. 8 discussion; paraphrase).",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "involved in (18) are perfectly estimated, the camera",
+      "sourceLocator": "p. 87",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "quoteVerified": true,
+      "note": "The straight camera path holds only for the second scheme s=(c*t_c, theta u) with perfectly estimated pose; for the first scheme s=(c t_o, theta u) the paper says 'the camera trajectory does not follow a straight line' (p. 87). The note states it for PBVS in general.",
+      "proposedFix": "Replace 'The camera path is straight, but' with 'With $s=({}^{c^*}t_c,\\theta u)$ and a perfect pose estimate the camera path is straight (with $s=({}^{c}t_o,\\theta u)$ it is not), but'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chaumette2006-visual-servo-control-1.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Per-choice depth requirements and attribution of the third estimate: with L_{e*}^+ only the desired depth of each point is set and no varying 3-D parameters are estimated; L_e^+ and the mean 1/2(L_e+L_{e*})^+ both need the current depth of each point at every iteration; the mean was 'recently proposed' in ref. [9] (Malis, ICRA 2004, not registered in index.yaml).",
+      "location": "Core idea, IBVS bullet, after the sentence listing the three choices",
+      "sourceQuote": "constant, and only the desired depth of each point has to be",
+      "sourceLocator": "pp. 83-84",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "proposedFix": "Add: \"$L_{e^*}^{+}$ needs only the desired depth of each point and no 3-D estimation during the servo [8]; $L_e^{+}$ and the mean, proposed in [9] (Malis 2004), need the current depth of each point at every iteration (pp. 83-84).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chaumette2006-visual-servo-control-1.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Geometric interpretation results: with L_{e*}^+ the rotation about the optical axis is combined with an unexpected forward motion; with the mean choice the motion is a pure rotation about the optical axis in all cases except a rotation of pi rad.",
+      "location": "Failure regime, after the 'IBVS rotation about the optical axis' bullet",
+      "sourceQuote": "In all cases but the rotation around π rad, the camera motion",
+      "sourceLocator": "p. 85, Fig. 5",
+      "sourceId": "chaumette2006-visual-servo-control-1",
+      "proposedFix": "Add: \"With $L_{e^*}^{+}$ the rotation is combined with an unexpected forward motion along the optical axis; with $\\tfrac12(L_e+L_{e^*})^{+}$ the camera motion is a pure rotation about the optical axis in all cases but a rotation of $\\pi$ rad (p. 85).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chaumette2006-visual-servo-control-1.md",
+        "date": "2026-12-12"
+      }
+    }
+  ]
+}

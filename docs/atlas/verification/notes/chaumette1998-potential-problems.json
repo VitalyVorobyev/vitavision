@@ -1,0 +1,630 @@
+{
+  "slug": "chaumette1998-potential-problems",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "3cd6d1015fea926666960e571b4989ab5dade43722fd13dc9e7c091dd22d2184",
+  "sources": [
+    {
+      "id": "chaumette1998-potential-problems",
+      "cacheFile": "docs/papers/.cache/chaumette1998-potential-problems.txt",
+      "cacheHash": "c11db182a0cdf85c7f16fc1a19f88454c8751d4f98367d5d9b5b1c07085ce34d"
+    },
+    {
+      "id": "chaumette1998-potential-problems",
+      "cacheFile": "docs/papers/.cache/chaumette1998-potential-problems.pdf",
+      "cacheHash": "94dd930af77ea5e07a34d656d8112a81248c01d61b8d32c13364344b00f4c50a"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 70,
+    "derived": 2,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Page locators are paper page numbers as printed (p. 1 = PDF page 2; LNCIS pp. 66-78)",
+      "sourceQuote": "(eds.), Lecture Notes in Control and Informations Systems, Vol. 237, pp. 66-78,",
+      "sourceLocator": "PDF p.2 header",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Eye-in-hand visual servoing ... static target, with the task constraining all six camera degrees of freedom (Abstract; §1, p. 1)",
+      "sourceQuote": "system and a positioning task with respect to a static target which",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "image-based control (s driven to s*) and position-based control (estimate r-hat of the camera pose driven to r*)",
+      "sourceQuote": "desired pose r* [29,18]. Since the control schemes are based on inputs expressed",
+      "sourceLocator": "§3, p.9 (and §2, p.1 for s*)",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "image-point coordinates X, Y in a unit-focal-length perspective model; 2D straight lines parameterised by (rho,theta) also used",
+      "sourceQuote": "spective projection model with unit focal length, and if X and Y coordinates",
+      "sourceLocator": "§2, p.2; lines §2.1, p.5",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "depth z of each point (known, estimated, or approximated)",
+      "sourceQuote": "either from the knowledge of a 3D model of the object [4], either from the",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Outputs: camera velocity screw T=(V^T,Omega^T)^T sent to the robot controller (§2, p. 2)",
+      "sourceQuote": "All the existing control schemes compute the camera velocity sent to the",
+      "sourceLocator": "§2, p.2 (screw form read on PDF p.3)",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "most results generalise to other systems, e.g. monocular or binocular vision observing a target and a robot end-effector together (§1, p. 1)",
+      "sourceQuote": "most of the given results can be generalized to other kind of systems, such as",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 1: s-dot = (ds/dr)(dr/dt) = J_s T, T = dr/dt = (V^T, Omega^T)^T (§2, p. 2)",
+      "sourceQuote": "It is well known that the image Jacobian J,, also called interaction matrix",
+      "sourceLocator": "§2, Eq. 1, p.2",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 2 rows (-1/z, 0, X/z, XY, -(1+X^2), Y) and (0, -1/z, Y/z, 1+Y^2, -XY, -X); z depth of the point in the camera frame",
+      "sourceQuote": "where z is the depth of the corresponding point in the camera frame.",
+      "sourceLocator": "§2, Eq. 2, p.2",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 3: T = Jhat_s^+ s-dot or T = f(Jhat_s^+ (s - s*))",
+      "sourceQuote": "where function f may be as simple as a proportional gain [6], or a more complex",
+      "sourceLocator": "§2, Eq. 3, p.2",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 4: Jhat_s^+ J_s(s(t), z(t)) > 0 for all t, sufficient global asymptotic stability condition, cited to Samson et al. [24]",
+      "sourceQuote": "A well known sufficient condition to ensure the global asymptotic stability",
+      "sourceLocator": "§2, Eq. 4, p.2",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "image-based servoing can fail even though it is usually satisfactory",
+      "sourceQuote": "Image-based visual servoing is known to be generally satisfactory, even in",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "With four or more image points the image Jacobian can still become singular during servoing.",
+      "sourceQuote": "by a concrete example that, whatever the number of points and their",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "pure 180 degree rotation about the optical axis: every image point travels in a straight line to the principal point, a pure backward translation along the optical axis moving the camera to infinity",
+      "sourceQuote": "to a pure backward translational camera motion along the optical axis (and",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "where every point's Jacobian equals Eq. 5, so the stacked $J_s$ and $\\widehat{J_s^+}$ have rank 2 instead of 6",
+      "sourceQuote": "The interaction matrix J,, and J¢, are here of rank 2, instead of 6, which of",
+      "sourceLocator": "§2.1, p.4 after Eq. 5",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 5: J_si rows (0 0 0 0 -1 0) and (0 0 0 1 0 0) at the unexpected position",
+      "sourceQuote": "At this unexpected position, the image Jacobian of each",
+      "sourceLocator": "§2.1, Eq. 5, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "With J_s^+(s*, z*) the camera moves straight forward toward the target, toward the singularity z=0 (Eq. 6; Fig. 2b)",
+      "sourceQuote": "now a pure forward translational motion along the optical axis (and, once again,",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 6: J_si -> rows (inf 0 inf inf inf inf) and (0 inf inf inf inf inf) as z=0",
+      "sourceQuote": "J;. Indeed, when z = 0, for all points not lying on the optical center, J,; is",
+      "sourceLocator": "§2.1, Eq. 6, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Switching from points to 2D straight lines in s gives a pure rotation about the optical axis for the same example (Fig. 2c, Fig. 3)",
+      "sourceQuote": "(see Figure 2.c). Indeed, by considering the (p,@) parameters which describe",
+      "sourceLocator": "§2.1, p.5",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "A local minimum is T=0 with s != s*, equivalent to s - s* in Ker Jhat_s^+ (Eq. 7)",
+      "sourceQuote": "definition, local minima are defined such that T = 0 and s # s* (or 6 # 0).",
+      "sourceLocator": "§2.2, Eq. 7, p.6",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 8: s-dot-perp not in Im J_s => s-dot-perp in (Im J_s)^perp = Ker J_s^T",
+      "sourceQuote": "that they do not belong to the range space of J,. In other words:",
+      "sourceLocator": "§2.2, Eq. 8, p.6",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Since Ker J_s^T = Ker J_s^+ always, and Jhat_s^+ = J_s^+ under perfect measurement and estimation with J_s(s(t), zhat(t)), a camera whose image error sits in that kernel is stuck (p. 9).",
+      "sourceQuote": "since we always have Ker JZ = Ker J+. Indeed, if the camera reaches a position",
+      "sourceLocator": "§2.2, p.6 and p.9",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "With Jhat_s^+ = J_s^+(s*, z*) the kernels generally differ, which can avoid the trap (Fig. 5 vs Fig. 4).",
+      "sourceQuote": "On the other hand, using J,(s*,z*) generally implies that Ker JZ 4",
+      "sourceLocator": "§2.2, p.9",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "For position-based servoing the ideal task Jacobian is block upper triangular and full rank (Eq. 9); Eq. 9 block rows (-I3, As(U)) and (0, -I3)",
+      "sourceQuote": "always of full rank 6 and such that Ker Je = Ker Jt = 0. However, the form",
+      "sourceLocator": "§3, Eq. 9, pp.9-10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the true Jacobian factorises as dr-hat/ds times ds/dr (Eq. 10), the first factor depending on the pose-estimation algorithm and being analytically unknown",
+      "sourceQuote": "pose estimation algorithm (generally based on iterative numerical methods [4]).",
+      "sourceLocator": "§3, Eq. 10, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "A sufficient stability condition analogous to Eq. 4 is out of reach theoretically (Eq. 11: Jhat_r^+ J_r > 0 for all t)",
+      "sourceQuote": "visual servoing seems therefore to be out of reach since a sufficient condition is",
+      "sourceLocator": "§3, Eq. 11, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "there is no control in the image, so the target can leave the field of view",
+      "sourceQuote": "Furthermore, since there is no more control in the image, it is impossible to",
+      "sourceLocator": "§3, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "the pose-estimation (perspective-from-N-points) problem can be ill-conditioned for planar targets",
+      "sourceQuote": "very different results, especially in the case of a planar target, as can be seen on",
+      "sourceLocator": "§3, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C1 quote: to emphasize these problems with simple and concrete examples. We consider",
+      "sourceQuote": "to emphasize these problems with simple and concrete examples. We consider",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C2: image Jacobian may become singular whatever the number and configuration of points (set in bold)",
+      "sourceQuote": "by a concrete example that, whatever the number of points and their",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C3: straight lines sometimes more interesting than points, but nothing more",
+      "sourceQuote": "is sometimes more interesting than using points, but nothing more. Indeed,",
+      "sourceLocator": "§2.1, p.5",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C4: J_s(s(t),zhat(t)) vs J_s(s*,zhat*) sometimes better one way, but nothing more",
+      "sourceQuote": "more interesting to use J,(s*,z*) instead of J,(s(t),2(t)), but nothing more.",
+      "sourceLocator": "§2.2, p.9",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C5: supplementary sufficient conditions ... The conditions are Ker Jhat_s^+ = Ker J_s^T = 0 in all the possible workspace, which also excludes task singularities.",
+      "sourceQuote": "correct modeling of an image-based task are that Ker J# = Ker J? =0 in all",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eye-in-hand with a static target and a positioning task constraining all six camera degrees of freedom (§1, p. 1)",
+      "sourceQuote": "in this paper an eye-in-hand system, and a generic positioning task with respect",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Perfect measurements and estimation assumed in the singularity example (§2.1, p. 4); small perturbations in the straight-line experiment (§2.1, p. 5); noise leaves the local-minimum result unchanged (§2.2, p. 6)",
+      "sourceQuote": "course introduce small perturbations), and that these results do not depend on",
+      "sourceLocator": "§2.1, p.5; §2.2, p.6",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Samson et al. [24] 'Robot Control: the Task Function Approach'",
+      "sourceQuote": "C. Samson, M. Le Borgne, and B. Espiau. Robot Control: the Task Function",
+      "sourceLocator": "References [24], p.12",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Eq. 9 holds only with perfect calibration, image measurements, object model and pose algorithm (§3, p. 10)",
+      "sourceQuote": "of Je given by (9) is only valid when a perfect camera calibration, perfect image",
+      "sourceLocator": "§3, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "the camera goes to infinity where every J_si equals Eq. 5, so J_s and Jhat_s^+ have rank 2 instead of 6 (Eq. 5, §2.1, p. 4; Fig. 2a)",
+      "sourceQuote": "The interaction matrix J,, and J¢, are here of rank 2, instead of 6, which of",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "pseudo-inverse used is not itself singular; problem is the singularity of J_s in condition (4); collision avoided in practice because the target leaves the image",
+      "sourceQuote": "It is interesting to note that, in that case, J+ (s*, z*), which is used in the control",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "With three image points J_s has full rank 6 so Ker Jhat_s^+ = 0, no local minima; same image of three points from four poses (Horaud [12])",
+      "sourceQuote": "If s is composed by three image points (such that J, is full rank 6), Ker J7 = 0,",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "With four points J_s is 8x6, dim Ker Jhat_s^+ = 2, dim Ker J_s^T = 2",
+      "sourceQuote": "Once again, if s is composed of four points, dim Ker JZ = 2. An illustration,",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "This does not prove local minima exist because configurations in the kernel must be physically coherent.",
+      "sourceQuote": "must be physically coherent (which means that a corresponding camera pose",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Fig. 4: planar target of four points, J_s(s(t),zhat(t)); features decrease, velocity to zero far from desired pose; residual approx one pixel on each X and Y",
+      "sourceQuote": "is approximately one pixel on each X and Y coordinate). Introducing noise in",
+      "sourceLocator": "§2.2, p.6; Fig. 4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Same start with J_s(s*,zhat*) reaches the global minimum (Fig. 5), surprising image trajectory and control law",
+      "sourceQuote": "the same initial camera position if J,(s*,2*) is used in the control scheme (see",
+      "sourceLocator": "§2.2, p.6; Fig. 5",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Coarse or numerically estimated Jacobian: stability cannot be demonstrated; coarse initial estimates may give unstable results; features may leave the field of view (Fig. 1a)",
+      "sourceQuote": "lead to unstable results, especially at the beginning of the servoing, and some",
+      "sourceLocator": "§2, pp.2-3",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Constant Jacobian J_s^+(s*,zhat*): condition (4) holds only in a neighbourhood of the desired pose; trajectory hard to foresee; features may leave view when far (Fig. 1c)",
+      "sourceQuote": "of the points depth at the desired camera pose. Condition (4) is now ensured",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "perspective-from-N-points ill-posed and sensitive, control law 'completely unstable' in some cases, especially for planar targets (§3, p. 10, referring to Fig. 4)",
+      "sourceQuote": "Figure 4. In such cases, the control law can be completely unstable. In practice,",
+      "sourceLocator": "§3, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Conditioning of dr-hat/ds depends on the pose algorithm, features, object shape and calibration",
+      "sourceQuote": "the shape of the object, the camera calibration parameters, and the used",
+      "sourceLocator": "§3, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Satisfactory results with a non-coplanar object (citing Wilson et al. [29] and Martinet et al. [18])",
+      "sourceQuote": "satisfactory results are obtained if a non coplanar object is considered [29,18].",
+      "sourceLocator": "§3, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "condition number of J_s and of Jhat_s^+ needs to be minimal (citing Feddema et al. [7]; see also [20,25])",
+      "sourceQuote": "the condition number of J,, and also of Jj, has to be minimal.",
+      "sourceLocator": "§4, pp.10-11",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "since camera calibration errors, noise and unknown depth make the true J_s unknown, the controller uses a model of J_s^+",
+      "sourceQuote": "and unknown depth z involved in (2) imply the use of such model, since the",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "the §4 sufficient conditions Ker Jhat_s^+ = Ker J_s^T = 0 over the workspace are stated without proof or a means to check them",
+      "sourceQuote": "correct modeling of an image-based task are that Ker J# = Ker J? =0 in all",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "the 2 1/2 D scheme is mentioned as a candidate remedy (§4)",
+      "sourceQuote": "2D1/2 visual servoing scheme that has been recently proposed [16], seems also",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation none -> espiau1992-visual-servoing (confidence low); [6] is Espiau, Chaumette, Rives, 'A new approach to visual servoing in robotics', IEEE T-RA 8(3), 1992",
+      "sourceQuote": "B. Espiau, F. Chaumette, and P. Rives. A new approach to visual servoing in",
+      "sourceLocator": "References [6], p.11",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "[6] cited for the proportional-gain control law, (rho,theta) lines, centred circle (§2, p. 2; §2.1, p. 5; §4, p. 11)",
+      "sourceQuote": "where function f may be as simple as a proportional gain [6], or a more complex",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation none -> hutchinson1996-tutorial (confidence low); [14] cited in §1 in the group [28,10,14]",
+      "sourceQuote": "S. Hutchinson, G. Hager, and P. Corke. A tutorial on visual servo control. IEEE",
+      "sourceLocator": "References [14], p.12; §1, p.1",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation none -> wilson1996-relative-control (confidence low); [29] Wilson, Hulls and Bell, cited [29,18] on p.9 and p.10",
+      "sourceQuote": "W. Wilson, C. Hulls, and G. Bell. Relative end-effector control using",
+      "sourceLocator": "References [29], p.12",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation none -> pose-estimation (slug, confidence medium): in position-based servoing most control problems are reported on the pose estimation algorithm",
+      "sourceQuote": "To conclude, in position-based visual servoing, most of the control problems",
+      "sourceLocator": "§3, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "the paper itself cites Dementhon-Davis [4], not EPnP",
+      "sourceQuote": "4. D. Dementhon and L. Davis. Model-based object pose in 25 lines of code. Int.",
+      "sourceLocator": "References [4], p.11",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "As(U) the antisymmetric matrix of U, defined by the origins of target and camera frames",
+      "sourceQuote": "by the origins of target to camera frames. Ideally, J is thus an upper triangular",
+      "sourceLocator": "§3, p.9",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Image Jacobian singular for three collinear points or three points on a cylinder containing the optical centre (cites [3,19,22])",
+      "sourceQuote": "containing the camera optical center [3,19,22]. Using more than three points",
+      "sourceLocator": "§2.1, p.4",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Four lines out of the six definable from four points; rho errors stay zero, theta errors converge from -180 to 0 degrees",
+      "sourceQuote": "converges from -180 dg to 0 dg, thanks to the computation of a pure camera",
+      "sourceLocator": "§2.1, p.5; Fig. 3",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Six first inertial moments as candidate features; a centred circle is a singular case (cites [6])",
+      "sourceQuote": "Intuitively, the six first inertial moments of the image of an object seem to be",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Fig. 6 (kernel vectors of J_s^T for four coplanar points forming a square, p. 9)",
+      "sourceQuote": "points parallel to the image plane and forming a square.",
+      "sourceLocator": "§2.2, p.6; Fig. 6 on p.9",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Fig. 1 (trajectory sketches for three choices of Jhat_s^+)",
+      "sourceQuote": "Fig. 1. Possible choices for J;* and corresponding behavior: black points represent",
+      "sourceLocator": "Fig. 1, p.3",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Supporting quotes (nine single-line fragments) are verbatim in the .txt",
+      "sourceQuote": "the same image of three points can be seen from four different camera poses [12].",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "two mechanisms: task singularity and local minima from unrealisable image motions",
+      "sourceQuote": "local minima may be reached owing to the existence of unrealizable image",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Paper ids named (espiau1992-visual-servoing, hutchinson1996-tutorial, wilson1996-relative-control, malis1999-2-5d-visual-servoing, flandin2000-eye-in-hand-eye-to-hand, corke2001-partitioned, chaumette2006-visual-servo-control-1, chaumette2007-visual-servo-control-2, collewet2011-photometric) and slugs pose-estimation, epnp, homography exist",
+      "sourceQuote": "S. Hutchinson, G. Hager, and P. Corke. A tutorial on visual servo control. IEEE",
+      "sourceLocator": "index.yaml / content/",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "C5 appended: conditions Ker Jhat_s^+ = Ker J_s^T = 0 in all the possible workspace, also excluding task singularities",
+      "sourceQuote": "correct modeling of an image-based task are that Ker J# = Ker J? =0 in all",
+      "sourceLocator": "§4, p.11",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Smaller rotations about the optical axis: singularity no longer reached, but coupling still gives an unsatisfactory trajectory nearing then moving away from the singularity (§2.1, p. 5)",
+      "sourceQuote": "In the two previous cases, the reaching of the singularity can be avoided if",
+      "sourceLocator": "§2.1, p.5",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "Contribution is analytic and illustrative (simple concrete examples and simulations); it proves no new control law.",
+      "sourceQuote": "to emphasize these problems with simple and concrete examples. We consider",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true,
+      "note": "Correct characterisation: the paper states its aim as emphasising problems by examples and introduces no control law."
+    },
+    {
+      "id": "c068",
+      "claim": "Counts: 11 numbered equations",
+      "sourceQuote": "Jt Je >0, Vt (11)",
+      "sourceLocator": "§3, Eq. 11, p.10",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true,
+      "note": "Equations numbered (1)-(11), last on p.10: correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c055",
+      "claim": "relation none -> malis1999-2-5d-visual-servoing (low); [16] is the authors' ICRA 1998 paper \"Positioning a coarse-calibrated camera with respect to an unknown object by 2D 1/2 visual servoing\" (not registered), of which malis1999 is the later journal treatment (note's inference)",
+      "location": "Stated relations row 1",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "with respect to an unknown object by 2d 1/2 visual servoing. In IEEE Int. Conf.",
+      "sourceLocator": "References [16], p.12 (PDF p.13)",
+      "sourceId": "chaumette1998-potential-problems",
+      "quoteVerified": true,
+      "note": "Reference list (PDF p.13) prints the title as 'Positioning a coarse-calibrated camera with respect to an unknown object by 2d 1/2 visual servoing' (lowercase '2d'); the note has '2D'. Everything else word for word identical; authors Malis, Chaumette, Boudet; ICRA, Leuven, May 1998. 'none' type supportable; inference flagged.",
+      "proposedFix": "by 2D 1/2 visual servoing\" -> by 2d 1/2 visual servoing\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chaumette1998-potential-problems.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": []
+}

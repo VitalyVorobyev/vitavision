@@ -1,0 +1,697 @@
+{
+  "slug": "corke2001-partitioned",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f8c6d7aef72924c445ebf2db517f32391f78dc950c8f0dc19cdb721a50b1f5c3",
+  "sources": [
+    {
+      "id": "corke2001-partitioned",
+      "cacheFile": "docs/papers/.cache/corke2001-partitioned.txt",
+      "cacheHash": "470d4c3c996ace09db88103d65745d887dffde1014c56b509c76c03e2a178174"
+    },
+    {
+      "id": "corke2001-partitioned",
+      "cacheFile": "docs/papers/.cache/corke2001-partitioned.pdf",
+      "cacheHash": "b2c8d3d88f95e4fa60a79eb1637130f9dc10d89301d906fce6e347e8f0531562"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 64,
+    "derived": 6,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The error signal is measured in the image and mapped directly to actuator commands (§I).",
+      "sourceQuote": "In image-based visual servo (IBVS) control, an error signal is",
+      "sourceLocator": "§I, p. 507",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "\"trajectories that the robot executes, while producing image trajectories that are visually appealing, can appear quite contorted in the Cartesian space\" (§I, p. 507-508)",
+      "sourceQuote": "visually appealing, can appear quite contorted in the Cartesian space.",
+      "sourceLocator": "§I, p. 508",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "All simulations use the four vertices of a unit square (1 m side) in the XY plane, intersecting the Z axis at z = 8 m",
+      "sourceQuote": "features are the coordinates of the vertices of a unit square (1 m side",
+      "sourceLocator": "§I, p. 508",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "central projection camera, focal length lambda = 8 mm",
+      "sourceQuote": "uses a central projection model, with focal length",
+      "sourceLocator": "§I, p. 508 (lambda = 8 mm confirmed on PDF page)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "square pixels of side 10 um, principal point (256, 256)",
+      "sourceQuote": "and the principal point is (256, 256).",
+      "sourceLocator": "§I, p. 508 (10 um confirmed on PDF; txt drops the mu)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Outputs: camera velocity u = r_dot (translational v and angular omega), §II.",
+      "sourceQuote": "gain matrix, and u = r_ is the control input.",
+      "sourceLocator": "§II, p. 509",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Classical IBVS (eq. 3, §II) is a gradient descent on the feature error and drives feature points in straight image lines.",
+      "sourceQuote": "represents a gradient descent on the feature error, when this control law",
+      "sourceLocator": "§II, p. 509",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "geometric model of camera retreat (§III, eqs. 5-7)",
+      "sourceQuote": "metric terms, leading to a model that predicts the magnitude of the",
+      "sourceLocator": "§III, p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "\"Chaumette Conundrum\" (pure rotation by pi about the optic axis)",
+      "sourceQuote": "Here, the desired camera pose corresponds to a pure rotation about the",
+      "sourceLocator": "§III, p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "that it terms \"IBVS failure\"",
+      "sourceQuote": "the term IBVS failure to refer to cases for which the system fails to",
+      "sourceLocator": "§III, p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 9: f_dot = J_xy r_xy_dot + J_z r_z_dot; r_xy_dot = [Tx Ty omega_x omega_y], r_z_dot = [Tz omega_z]; J_xy = columns {1,2,4,5}, J_z = columns {3,6}",
+      "sourceQuote": "respectively, columns {1, 2, 4, 5} and {3, 6} of J . Since r_z will be",
+      "sourceLocator": "§V, eq. (9), p. 511",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 10: r_xy_dot = J_xy^+ { f_dot - J_z r_z_dot }",
+      "sourceQuote": "computed separately, we can write (9) as",
+      "sourceLocator": "§V, eq. (10), p. 511 (PDF)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "omega_z = gamma_omegaz (theta*_ij - theta_ij), theta_ij the angle between the image u axis and the line segment joining feature points i and j",
+      "sourceQuote": "the image plane and the directed line segment joining feature points",
+      "sourceLocator": "§V, p. 511 (law read on PDF)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "T_z = gamma_Tz (sigma* - sigma), sigma = sqrt(area) of the polygon whose vertices are the image feature points (eq. 11)",
+      "sourceQuote": "camera z -axis translation rate is thus given by",
+      "sourceLocator": "§V, eq. (11), p. 512 (PDF)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "repulsive potential U_rep at the image boundary (eq. 12) whose gradient is mapped to T_z (eqs. 13-16)",
+      "sourceQuote": "directly to the Tz component of the velocity command by combining",
+      "sourceLocator": "§VI, p. 513",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "C1: \"we introduce a new partitioned approach to visual servo control that overcomes this problem\" - decouple Z-axis rotation and translation",
+      "sourceQuote": "approach to visual servo control that overcomes this problem. In particular,",
+      "sourceLocator": "Abstract, p. 507",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "C2: potential function to \"guarantee that all features remain in the image throughout the entire trajectory\"",
+      "sourceQuote": "features remain in the image throughout the entire trajectory",
+      "sourceLocator": "Abstract, p. 507",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C3: Fig. 4 compares model with simulation \"close agreement\"; \"simple geometric insight into the root cause\"",
+      "sourceQuote": "are compared in Fig. 4 and show close agreement.",
+      "sourceLocator": "§III, p. 510; §VII, p. 515",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C4: \"inexpensively overcomes these limitations\", \"two easily computed image features\", no \"explicit 3-D information\"",
+      "sourceQuote": "voing scheme that inexpensively overcomes these limitations",
+      "sourceLocator": "§VII, p. 515; §IV end, p. 511",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Assumption 1: sigma needs \"the regular polygon whose vertices are the image feature points\" (§V, Fig. 5 text); examples use four points",
+      "sourceQuote": "of the regular polygon whose vertices are the image feature points (see",
+      "sourceLocator": "§V body text, p. 511",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Assumption 2: work best \"when the target normal is within +-40 deg of the camera's optical axis\"; otherwise perspective ... can cause \"small, but unnecessary, z-axis rotational motion\" (§V, p. 512)",
+      "sourceQuote": "trol are simple and inexpensive to compute, but work best when the",
+      "sourceLocator": "§V, p. 512",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Assumption 4: \"this assumes that no goal feature point locations lie within the influence of the potential field\" (§VI)",
+      "sourceQuote": "Of course, this assumes that no goal feature point locations lie within",
+      "sourceLocator": "§VI, p. 514",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Assumption 5: central projection with known lambda; how z is supplied in the simulations is not stated (?)",
+      "sourceQuote": "uses a central projection model, with focal length",
+      "sourceLocator": "§I p. 508; §II eq. (2)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Chaumette Conundrum: points driven in straight lines toward the image origin, \"which corresponds to a singularity in the image Jacobian\"; camera retreats to infinity; system \"will servo forever without reaching the goal\"",
+      "sourceQuote": "drive the feature points in straight lines and in this case they are driven",
+      "sourceLocator": "§III, p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "problem \"cannot be detected by simply examining the image Jacobian, since the image Jacobian is well conditioned (at least initially)\"",
+      "sourceQuote": "since the image Jacobian is well conditioned (at least initially). We use",
+      "sourceLocator": "§III, p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "omega_z = (J^+)_6 f_dot is zero because \"the various contributions to rotational velocity cancel one another\" (eq. 4)",
+      "sourceQuote": "the various contributions to rotational velocity cancel one another.",
+      "sourceLocator": "§III, eq. (4), p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Partitioned scheme: \"the possibility of the points leaving the field of view\" (Fig. 8 text)",
+      "sourceQuote": "motion that admits the possibility of the points leaving the field of",
+      "sourceLocator": "§V, p. 512",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "f error \"does not decrease monotonically and the points follow complex curves\"; with pure rotation the error \"must increase before it can decrease\"",
+      "sourceQuote": "point feature error must increase before it can decrease. Note also that",
+      "sourceLocator": "§V, p. 512",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "chatter; at very high rates points may pass through the field and be trapped; rotational rate \"should properly be controlled by another loop\" (§VI, p. 514-515)",
+      "sourceQuote": "For high rotational rates, the chatter phenomenon will occur and at",
+      "sourceLocator": "§VI, pp. 514-515",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "No local minima (\"these issues do not arise\"), because the field is only used to force retreat",
+      "sourceQuote": "used merely to force a camera retreat and since it will be possible for",
+      "sourceLocator": "§VI, p. 514",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "longest line segment for theta_ij \"for numerical conditioning\", may change during motion",
+      "sourceQuote": "advantageous to select the longest line segment that can be constructed",
+      "sourceLocator": "§V, p. 511",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "sigma = sqrt(area) has units of pixels so that \"a similar magnitude control gain as for the features f\" can be used",
+      "sourceQuote": "which has the dimension of length, giving this feature the units of pixels",
+      "sourceLocator": "§V, p. 512",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "eta = 5 x 10^6, mu = 0.8 (§VI, p. 514, for Fig. 9)",
+      "sourceQuote": "rotates the feature points move into the potential field. The parameters",
+      "sourceLocator": "§VI, p. 514 (values read on PDF; txt garbles them)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "rho_0 value is not given in the text (?)",
+      "sourceQuote": "the zone of the image in which Urep affects the control; if the feature",
+      "sourceLocator": "§VI, p. 513",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Asymmetric clipping |T_z,max| < |T_z,min|, camera can retreat faster than it approaches, reduces bounces; numeric limits not stated",
+      "sourceQuote": "faster than it can approach the target. This reduces the magnitude of",
+      "sourceLocator": "§VI, p. 514",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "\"tasks that require large Z-axis rotation (including the example of Chaumette [4])\" (§I)",
+      "sourceQuote": "sive and improves performance, particularly for tasks that require large",
+      "sourceLocator": "§I, p. 508",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Compared against: classical IBVS (Fig. 1, 2, 7, 8)",
+      "sourceQuote": "Fig. 8 compares the Cartesian camera motion for the two IBVS",
+      "sourceLocator": "§V, p. 512; Figs. 1, 2, 7, 8",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "relation none chaumette1998-potential-problems (confidence low): \"In [4], Chaumette introduced an extreme version of this problem\" (§III)",
+      "sourceQuote": "In [4], Chaumette introduced an extreme version of this problem,",
+      "sourceLocator": "§III, p. 510; ref [4], p. 515",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "relation none-or-compared_with malis1999-2-5d-visual-servoing (confidence low)",
+      "sourceQuote": "special treatment, unlike the hybrid approaches mentioned above which",
+      "sourceLocator": "§IV-§V, pp. 510-511; ref [5]",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "relation none hutchinson1996-tutorial (confidence high): \"Derivations of this can be found in [8]\"",
+      "sourceQuote": "be found in [8]. The image Jacobian was first introduced by Weiss et",
+      "sourceLocator": "§II, p. 509; ref [8]",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "relation none espiau1992-visual-servoing (confidence high): \"the task function approach is used\" [9]",
+      "sourceQuote": "and [9] where the task function approach is used.",
+      "sourceLocator": "§II, p. 509; ref [9]",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "relation none Deguchi [7], Morel [6], Oh and Allen [12]: \"partion the axes according to dynamic performance [12]\"; no registered ids",
+      "sourceQuote": "the axes according to dynamic performance [12].",
+      "sourceLocator": "§IV, p. 510; refs [6], [7], [12]",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Contrasts with: [malis1999-2-5d-visual-servoing] (hybrid approach [5], §IV-§V)",
+      "sourceQuote": "treat all three rotational degrees of freedom specially.",
+      "sourceLocator": "§V, p. 511",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Refutes / supersedes: none stated",
+      "sourceQuote": "Other hybrid IBVS schemes have been recently proposed and are",
+      "sourceLocator": "§VII, p. 515",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "epipolar-geometry bullet: homography \"must then be decomposed to extract the rotational component and the problem of nonunique solutions must be dealt with\"; method \"requires coplanar feature points\" (§IV, p. 510-511)",
+      "sourceQuote": "tionally complex, though tractable in real-time and requires coplanar",
+      "sourceLocator": "§IV, pp. 510-511",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "homography bullet: \"amounts to computing a homography between two images\"",
+      "sourceQuote": "the camera [13], which amounts to computing a homography between",
+      "sourceLocator": "§IV, p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Journal pages pp. 507-515; first page begins with the tail of another paper (Table III and references), last page begins \"Computation of 3-D Form-Closure Grasps\"",
+      "sourceQuote": "Computation of 3-D Form-Closure Grasps",
+      "sourceLocator": "pp. 507, 515",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Eq. 1 (p. 509): f_dot = J(f, r) r_dot, f = (u, v)^T, r_dot = (T_x, T_y, T_z, omega_x, omega_y, omega_z)^T",
+      "sourceQuote": "corresponding velocities. The image Jacobian relationship is given by",
+      "sourceLocator": "§II, eq. (1), p. 509",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Eq. 2 (p. 509): rows [lambda/z, 0, -u/z, -uv/lambda, (lambda^2+u^2)/lambda, -v] and [0, lambda/z, -v/z, -(lambda^2+v^2)/lambda, uv/lambda, u]",
+      "sourceQuote": "is the focal length for the camera. Derivations of this can",
+      "sourceLocator": "§II, eq. (2), p. 509 (checked on a 400 dpi PDF render; row 2 col 4 printed as (-lambda^2 - v^2)/lambda)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Eq. 3 (p. 509): u = Gamma J^{-1}(f, r) f_dot, with J^+ for non-square J",
+      "sourceQuote": "The simplest approach to IBVS is to merely use (1) to construct the",
+      "sourceLocator": "§II, eq. (3), p. 509",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Eq. 4 (p. 510): omega_z = (J^+)_6 f_dot",
+      "sourceQuote": "in which (J + )6 denotes the bottom row of the generalized inverse. In",
+      "sourceLocator": "§III, eq. (4), p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Eq. 5 (p. 510): (OC/OB)_max = cos(alpha/2), attained at theta = alpha/2",
+      "sourceQuote": "the ratio of the distances OC and OB . The scale reduction attains its",
+      "sourceLocator": "§III, eq. (5), p. 510 (PDF)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Eq. 6 (p. 510): OC/OB = d_targ / d",
+      "sourceQuote": "in which d is the current distance to the target and dtarg is the desired",
+      "sourceLocator": "§III, eq. (6), p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Eq. 7 (p. 510): d_max = d_targ / cos(alpha/2)",
+      "sourceQuote": "The maximum reduction is thus given by",
+      "sourceLocator": "§III, eq. (7), p. 510 (PDF)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Eq. 8 (p. 510): f_dot = J_v(u, v, z) v + J_omega(u, v) omega",
+      "sourceQuote": "where Jv (u; v; z ) contains the first three columns of the image",
+      "sourceLocator": "§IV, eq. (8), p. 510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Unnumbered (p. 511): omega_z = gamma_omegaz (theta*_ij - theta_ij); sigma = sqrt(area)",
+      "sourceQuote": "is a scalar gain coefficient. This form allows explicit",
+      "sourceLocator": "§V, p. 511 (PDF)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Eq. 13 (p. 513): rho(u, v) = min{u, v, N_r - u, N_c - v}",
+      "sourceQuote": "For an Nr 2 Nc image, the value of",
+      "sourceLocator": "§VI, eq. (13), p. 513",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Eq. 14 (p. 513): grad U_rep = F n, F = eta (1/rho - 1/rho_0)(1/rho^2) for rho <= rho_0, else 0",
+      "sourceQuote": "If n is the unit vector directed from the nearest boundary to image",
+      "sourceLocator": "§VI, eq. (14), p. 513 (PDF render)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Eq. 15/16 (p. 514): T_z'(k) = mu T_z'(k-1) + (1 - mu)(sigma* - sigma - F); T_z = min{ max{ T_z'(k), T_z,min }, T_z,max }",
+      "sourceQuote": "the potential field); we smooth and clip the resulting Tz , yielding the",
+      "sourceLocator": "§VI, eqs. (15)-(16), p. 514 (PDF)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Fig. 1 caption: pure target rotation 0.3 rad; Fig. 6 and 9 captions: pure target rotation pi rad",
+      "sourceQuote": "IBVS for pure target rotation (0.3 rad).",
+      "sourceLocator": "Fig. 1 caption p. 508; Fig. 6 p. 512, Fig. 9 p. 514 (pi on PDF)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "the paper has no results tables - Table III on p. 507 belongs to the preceding paper",
+      "sourceQuote": "PRECISION EVALUATION USING STEREO VISION",
+      "sourceLocator": "p. 507 (preceding paper)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Key quotes are single lines in the cache .txt (11 quotes)",
+      "sourceQuote": "partitioned scheme singles out just Z -axis translation and rotation for",
+      "sourceLocator": "§§III-VI",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Reference [14] is the conference version of this paper (ref list, p. 515).",
+      "sourceQuote": "visual servo control,” in Proc. 31st Int. Symp. Robot., Montreal, May",
+      "sourceLocator": "ref [14], p. 515",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Frontmatter: title, authors P. Corke and S. Hutchinson, 2001",
+      "sourceQuote": "A New Partitioned Approach to Image-Based Visual Servo",
+      "sourceLocator": "p. 507 header; IEEE TRA vol. 17 no. 4, Aug 2001",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "All results are simulations; there is no experiment on a real robot in this paper.",
+      "sourceQuote": "Throughout the paper, we illustrate various concepts and methods",
+      "sourceLocator": "§I, p. 508",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "Correct: every figure is a simulation and pp. 507-515 contain no experimental section."
+    },
+    {
+      "id": "c023",
+      "claim": "Assumption 3: Desired feature set sigma*, theta*_ij is known (goal image)",
+      "sourceQuote": "camera z -axis translation rate is thus given by",
+      "sourceLocator": "§V, eq. (11) and omega_z law, pp. 511-512",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "Correct: both laws take sigma* and theta*_ij as inputs."
+    },
+    {
+      "id": "c039",
+      "claim": "Don't use when target tilted beyond +-40 deg (§V); when goal features lie near the image boundary (§VI)",
+      "sourceQuote": "trol are simple and inexpensive to compute, but work best when the",
+      "sourceLocator": "§V p. 512; §VI p. 514",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "A fair reading of the two caveats; the paper adds that other image features can be used in the partitioning framework."
+    },
+    {
+      "id": "c048",
+      "claim": "Builds on: [hutchinson1996-tutorial, espiau1992-visual-servoing, chaumette1998-potential-problems] (cited in §I-§III)",
+      "sourceQuote": "points in the image (e.g., [2], [9], [10]), but many other image features",
+      "sourceLocator": "§II-§III, pp. 509-510",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "Acceptable as citation lineage: [8] for derivations of the Jacobian, [9] for point features and the task-function approach, [4] for the failure case. The paper credits Weiss et al. [1] (not registered) with introducing the image Jacobian."
+    },
+    {
+      "id": "c067",
+      "claim": "Equation count: 16 numbered plus 2 unnumbered (omega_z law, sigma).",
+      "sourceQuote": "computed separately, we can write (9) as",
+      "sourceLocator": "eqs. (1)-(16), pp. 509-514",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "Correct: numbering runs (1)-(16); the omega_z law and sigma = sqrt(area) are unnumbered."
+    },
+    {
+      "id": "c070",
+      "claim": "Figure readings: Fig. 1(c) Z about -1 m; Fig. 2(c) about -110 m, still diverging at sample ~65; Fig. 4 ratio 1.0 to about 1.14 for theta 0.1 to 1 rad",
+      "sourceQuote": "Performance of classical IBVS with the Chaumette example.",
+      "sourceLocator": "Figs. 1(c), 2(c), 4 (PDF pp. 508, 509, 511)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "Checked on the PDF plots: Fig. 1(c) minimum about -0.98 m near sample 70; Fig. 2(c) ends near -108 m at sample ~64; Fig. 4 rises from 1.00 to about 1.14. Consistent."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c041",
+      "claim": "No quantitative comparison against hybrid methods is reported; the only comparison with a hybrid model is Fig. 4 (camera-retreat ratio simulation vs. the model \"from [7]\").",
+      "location": "# Applicability",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "ratio observed in visual servo simulations and the simple model of (7)",
+      "sourceLocator": "§III, p. 510; Fig. 4 caption and legend ('simulation', 'model'), p. 511",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "Fig. 4 compares the simulated retreat ratio with the paper's own geometric model, eq. (7); its caption's 'from [7]' refers to that equation (the legend reads 'simulation' / 'model'). The paper has no comparison with any hybrid method.",
+      "proposedFix": "No comparison against hybrid methods is reported. Fig. 4 compares the simulated camera-retreat ratio with the paper's own model, eq. (7) (the caption's \"from [7]\" means eq. (7); the text says \"the simple model of (7)\").",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/corke2001-partitioned.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "All positioning in this paper is by short citation; there is no Related Work section.",
+      "location": "# Stated relations, after table",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "IV. SOME RECENT HYBRID APPROACHES",
+      "sourceLocator": "§IV, pp. 510-511",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "§IV is a prior-work section: it reviews the hybrid methods [5]-[7] and [12].",
+      "proposedFix": "There is no section titled Related Work; §IV (\"Some recent hybrid approaches\") reviews the hybrid methods [5]-[7] and [12]; other positioning is by short citation.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/corke2001-partitioned.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "Eq. 12 (p. 513): U_rep(u, v) = (1/2) eta (1/rho(u,v) - 1/rho_0)^2 for rho <= rho_0, else 0. The squared exponent is read from the PDF image (the txt drops it).",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "We use the simple potential given by",
+      "sourceLocator": "§VI, eq. (12), p. 513 (checked on a 400 dpi PDF render)",
+      "sourceId": "corke2001-partitioned",
+      "quoteVerified": true,
+      "note": "The printed eq. (12) has no exponent: U_rep = (1/2) eta (1/rho - 1/rho_0). The square is absent from the PDF as well as the txt. Eq. (14)'s F = eta(1/rho - 1/rho_0)/rho^2 is (up to sign) the derivative of the squared form, so the printed (12) is inconsistent with (14); most likely a missing exponent in print.",
+      "proposedFix": "Eq. 12 (p. 513): U_rep(u, v) = (1/2) eta (1/rho(u,v) - 1/rho_0) for rho <= rho_0, else 0, as printed (no exponent). The F of eq. 14 is the gradient of the squared form (1/2) eta (1/rho - 1/rho_0)^2, so the printed eq. 12 appears to have lost its square.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/corke2001-partitioned.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The camera-retreat model (eqs. 6-7) assumes the camera moves normal to the target.",
+      "location": "# Failure regime (or # Provenance, eq. 6)",
+      "sourceQuote": "target distance and assuming the camera is moving normal to the target.",
+      "sourceLocator": "§III, p. 510",
+      "sourceId": "corke2001-partitioned",
+      "proposedFix": "Add to # Provenance after Eq. 6: \"Eqs. 6-7 assume the camera moves normal to the target (§III).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/corke2001-partitioned.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Fig. 9 (the potential-field result) uses a larger target than the 1 m unit square, chosen so that the rotating points enter the potential field; the 'all simulations' set-up does not hold for it.",
+      "location": "# Setting, Inputs",
+      "sourceQuote": "shown in Fig. 9. The target is larger than before, so that as the camera",
+      "sourceLocator": "§VI, p. 514",
+      "sourceId": "corke2001-partitioned",
+      "proposedFix": "Add to # Setting after the unit-square sentence: \"Exception: Fig. 9 uses a larger target, so that the rotating points move into the potential field (§VI, p. 514).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/corke2001-partitioned.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "When the target is tilted, its image area appears diminished, so the sigma feature makes the camera initially approach the target (an unwanted Z translation).",
+      "location": "# Assumptions 2",
+      "sourceQuote": "diminished, due to perspective, which causes the camera to initially",
+      "sourceLocator": "§V, p. 512",
+      "sourceId": "corke2001-partitioned",
+      "proposedFix": "In Assumption 2, after \"otherwise perspective changes the apparent area\" insert \"(the area appears diminished, which causes the camera to initially approach the target)\".",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/corke2001-partitioned.md",
+        "date": "2026-12-12"
+      }
+    }
+  ]
+}

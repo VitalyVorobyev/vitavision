@@ -1,0 +1,695 @@
+{
+  "slug": "collewet2011-photometric",
+  "kind": "note",
+  "verifiedAt": "2026-12-12",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "900cddd9429f9758526731126cb7dc8acefcd85cbe5e2dbed9e18150eb77b284",
+  "sources": [
+    {
+      "id": "collewet2011-photometric",
+      "cacheFile": "docs/papers/.cache/collewet2011-photometric.txt",
+      "cacheHash": "f1377258cf1d93ac58659a2977a1ddb0019f1b2a8de44ebc88815a53a6b6e573",
+      "reason": "author_manuscript_layout: Cache is the HAL author copy inria-00629834 (deposited 6 Oct 2011, after publication). The HAL cover cites the published IEEE T-RO 27(4) pp. 828-834 article as 'To cite this version', and the body is the same article in submitted-manuscript layout (header 'SUBMITTED TO IEEE TRANS. ON ROBOTICS', printed pp. 1-8). Judged NOT a source_version_mismatch: same work, same venue, no conference/journal split; only pagination and typesetting differ, and any copy-edit wording changes in the final T-RO typeset cannot be checked from this cache. Equation numbers (1)-(22) and Table I are internal and safe to cite; journal page numbers are not."
+    },
+    {
+      "id": "collewet2011-photometric",
+      "cacheFile": "docs/papers/.cache/collewet2011-photometric.pdf",
+      "cacheHash": "d8c2a2dede60661f0ad6686ac9b6137537fe88e93f24fd8a02aa555faecf6df7",
+      "reason": "author_manuscript_layout: Cache is the HAL author copy inria-00629834 (deposited 6 Oct 2011, after publication). The HAL cover cites the published IEEE T-RO 27(4) pp. 828-834 article as 'To cite this version', and the body is the same article in submitted-manuscript layout (header 'SUBMITTED TO IEEE TRANS. ON ROBOTICS', printed pp. 1-8). Judged NOT a source_version_mismatch: same work, same venue, no conference/journal split; only pagination and typesetting differ, and any copy-edit wording changes in the final T-RO typeset cannot be checked from this cache. Equation numbers (1)-(22) and Table I are internal and safe to cite; journal page numbers are not."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 72,
+    "derived": 2,
+    "mismatch": 0,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Eye-in-hand 2D visual servoing of a 6 d.o.f. camera ... the visual feature vector is the image itself and the desired feature vector is the desired image (Intro p. 1: \"is nothing but the image\")",
+      "sourceQuote": "In that case, the visual feature vector s is nothing but the image",
+      "sourceLocator": "§I Introduction, printed p. 1",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "a coarse depth Z* (a single constant, used for every pixel)",
+      "sourceQuote": "all the depths are constant and equal to Z",
+      "sourceLocator": "§IV-A, printed p. 5; also §II p. 3 before Eq. 12",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Output: a 6-vector camera velocity v=(υ,ω) (Eq. 2)",
+      "sourceQuote": "is the linear camera velocity and",
+      "sourceLocator": "§II, Eq. 2, printed p. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Used for positioning (reach p*) and tracking (keep a rigid link to a moving target) tasks (§IV-A, §IV-B)",
+      "sourceQuote": "to a moving object. That is, we have to maintain a rigid link",
+      "sourceLocator": "§IV-B, printed p. 6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "No tracking, matching or image-processing step is needed other than the spatial image gradient ∇I (§II, after Eq. 12)",
+      "sourceQuote": "point out that it is the only image processing step necessary",
+      "sourceLocator": "§II after Eq. 12, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "s(p)=I_x(p)=(I_1•,…,I_N•) (Eq. 1), a vector of size k=N×M",
+      "sourceQuote": "of size k = N × M where N × M is the size of the image.",
+      "sourceLocator": "§II, Eq. 1, printed p. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "İ_x = L_{I_x} v (Eq. 2) via the total derivative İ = ∇I^T ẋ + İ_x (Eq. 4), with ẋ = L_x v and the standard point interaction matrix L_x (Eq. 6)",
+      "sourceQuote": "the spatial gradient of Ix (t)",
+      "sourceLocator": "§II, Eqs. 2-6, printed p. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Under temporal luminance constancy this gives L_{I_x} = -∇I^T L_x (Eq. 5), valid for Lambertian scenes with a lighting source that does not move relative to the scene",
+      "sourceQuote": "hypothesis, (5) is only valid for Lambertian scenes, that is for",
+      "sourceLocator": "§II, Eq. 5, printed p. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Phong model I = K_s cos^η α + K_d cos θ + K_a (Eq. 7)",
+      "sourceQuote": "According to the Phong model (see Fig. 1), the intensity",
+      "sourceLocator": "§II, Eq. 7, printed p. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "I = K_s u1^η + K_d u2 + K_a (Eq. 8) with u1 = r^T d, u2 = n^T l, d = -x̃/||x̃||, r = 2u2 n - l, x̃ = (x,y,1)",
+      "sourceQuote": "Considering that r, d and l are normalized, we can rewrite",
+      "sourceLocator": "§II, Eq. 8, printed p. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "İ = η K_s u1^{η-1} u̇1 + K_d u̇2 (Eq. 9), a Phong-model version of the optical flow constraint equation (Eq. 10)",
+      "sourceQuote": "that leads to a general formulation of the optical flow",
+      "sourceLocator": "§II, Eqs. 9-10, printed p. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "L_{I_x} = -∇I^T L_x + η K_s u1^{η-1} L_1^T + K_d L_2^T (11), where u̇1 = L_1^T v, u̇2 = L_2^T v",
+      "sourceQuote": "interaction matrix related to the intensity at pixel x in the",
+      "sourceLocator": "§II, Eq. 11, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 12: L̂ = (η K_s u1^{η-1}/||x̃||)[x/Z̄ y/Z̄ -(x²+y²)/Z̄ y -x 0] - ∇I^T L_x, Z̄ = Z*||x̃||², for light source on the camera, matrix at the desired pose, planar object parallel to the image plane at constant depth Z*, directional source",
+      "sourceQuote": "at this position. Moreover, we consider a directional lighting",
+      "sourceLocator": "§II, Eq. 12, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C(p) = ½||e||², e = I_x(p) - I_x(p*) (Eq. 13)",
+      "sourceQuote": "problem where the goal was to minimize the following cost",
+      "sourceLocator": "§III, Eq. 13, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "a first-order Taylor expansion gives Ĉ(p) = ½(vΔt)^T H*(vΔt) (Eq. 14) with H* = L*^T L* (Eq. 15)",
+      "sourceQuote": "At the desired position, thanks to a first order Taylor",
+      "sourceLocator": "§III-A, Eqs. 14-15, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "With x=mh, y=nh, m=u-u0, n=v-v0, h=1/F, F=f/μ, a row of L_{I*_x} is (∇Ix/Z*, ∇Iy/Z*, -h(m∇Ix+n∇Iy)/Z*, -∇Iy, ∇Ix, -(n∇Ix+m∇Iy)h) (Eq. 16)",
+      "sourceQuote": "length and µ the size of a pixel (supposed to be square).",
+      "sourceLocator": "§III-A, Eq. 16, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "For parallel planes H*_∥ (Eq. 17) has rank 4, \"whatever the image content is, 0 is a double eigenvalue\", kernel {(-Z* 0 0 0 1 0),(0 Z* 0 1 0 0)}",
+      "sourceQuote": "whatever the image content is, 0 is a double eigenvalue,",
+      "sourceLocator": "§III-A, Eq. 17, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "the cost is nearly flat along compensating x-translation/y-rotation (and y-translation/x-rotation) motions, independent of image content",
+      "sourceQuote": "not depend at all on the image content, moreover dk is a",
+      "sourceLocator": "§III-A, printed p. 3-4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "For non-parallel planes (1/Z=ax+by+c) H* = H*_∥ + H*_∠ (Eq. 19, b_ij = aα_ij + bβ_ij); rank still 4, kernel {(-1/c 0 μ1 0 1 μ2),(μ3 1/c μ4 1 μ5 0)}, μ_k functions of h_ij, b_ij",
+      "sourceQuote": "In that case, the depths are given by 1/Z = ax + by + c and",
+      "sourceLocator": "§III-A, Eq. 19, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Since ∇C is orthogonal to the kernel near p* (Eqs. 18, 20), it is taken as the steepest direction.",
+      "sourceQuote": "since near p∗ , ∇C (p) and d are orthogonal",
+      "sourceLocator": "§III-A, Eqs. 18 and 20, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "first step, a constant-norm velocity along the steepest descent at the initial pose, v = -v_c ∇C(p_init)/||∇C(p_init)|| (Eq. 21), open loop",
+      "sourceQuote": "quently, this first step behaves as an open-loop system. To turn",
+      "sourceLocator": "§III-B, Eq. 21, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "the minimum along ∇C is roughly detected with a 3rd-order polynomial filtering of C(p)",
+      "sourceQuote": "along the direction of ∇C from a 3rd order polynomial filtering",
+      "sourceLocator": "§III-B, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "MLM law v = -λ(H + μ diag(H))^{-1} L̂^T (I_x(p) - I_x(p*)) (22) with λ, μ > 0, H the Hessian at p",
+      "sourceQuote": "where λ and µ are positive scalars, H is the Hessian matrix",
+      "sourceLocator": "§III-B, Eq. 22, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "μ high (typically 1) first (steepest-descent-like), then low (typically 10^-2) to switch continuously to Gauss–Newton (GN) and explore the remaining 2-D subspace",
+      "sourceQuote": "used (typically µ = 10−2 ) to switch continuously to a Gauss-",
+      "sourceLocator": "§III-B, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C1: 2D visual servoing using \"the luminance of all pixels in\" the image (Abstract), called photometric visual servoing",
+      "sourceQuote": "homography, as is usually done, the luminance of all pixels in",
+      "sourceLocator": "Abstract",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C1: \"does not require any tracking or matching\" (Abstract; also §V)",
+      "sourceQuote": "approach is that it does not require any tracking or matching",
+      "sourceLocator": "Abstract",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C2: \"The key point of our approach relies on the analytic\" computation of the interaction matrix, based on temporal luminance constancy or a reflection model (Phong)",
+      "sourceQuote": "process. The key point of our approach relies on the analytic",
+      "sourceLocator": "Abstract",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "C3: reformulation of visual servoing as an optimisation problem with an analysis of the cost function and a dedicated control law (Intro p. 1, §III)",
+      "sourceQuote": "optimization problem. More precisely, we analytically analyse",
+      "sourceLocator": "§I, printed p. 1",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C4: robustness to approximated depths, low-textured objects, partial occlusions and specular scenes, lower positioning errors than classical 2D geometric-feature VS",
+      "sourceQuote": "to approximated depths, low textured objects, partial occlusions",
+      "sourceLocator": "Abstract",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C5: All 6 d.o.f. controlled, unlike [11] ... (\"our work, the 6 degrees of freedom are controlled. However,\")",
+      "sourceQuote": "our work, the 6 degrees of freedom are controlled. However,",
+      "sourceLocator": "§I, printed p. 1",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "[11]: the translations and the rotation around the optical axis (the 4 most simple d.o.f.)",
+      "sourceQuote": "been considered (that is the 4 most simple d.o.f.) whereas, in",
+      "sourceLocator": "§I, printed p. 1",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C6: \"To the best of our knowledge this\" is \"the first time that visual servoing has been handled without\" any complex image processing task (except the image gradient) nor learning step (§V)",
+      "sourceQuote": "is the first time that visual servoing has been handled without",
+      "sourceLocator": "§V, printed p. 7",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "\"In this paper, we summarize several previous works.\" — ICRA'08 [12] Lambertian positioning, CVPR'08 [13] Blinn-Phong tracking, ICRA'09 [14] Phong positioning, TR INRIA 6631 [15] detailed derivations",
+      "sourceQuote": "In this paper, we summarize several previous works. In",
+      "sourceLocator": "§I, printed p. 1; refs [12]-[15]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "new content stated: the cost-function analysis and the comparison with classical 2D geometric features",
+      "sourceQuote": "control law. Moreover, additional experimental results than",
+      "sourceLocator": "§I, printed p. 1",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Assumption 1: temporal luminance constancy (Lambertian, light motionless w.r.t. scene); in the experiments diffuse static lighting was used (§IV-A)",
+      "sourceQuote": "possible, a diffuse lighting has been used so that the luminance",
+      "sourceLocator": "§IV-A, printed p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Assumption 2: experiments use Z*=80 cm and the paper calls this \"a coarse approximation\"; convergence on a non-planar scene (Fig. 4-5)",
+      "sourceQuote": "which is of course a coarse approximation.",
+      "sourceLocator": "§IV-A, printed p. 5-6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Assumption 3: directional source on the camera, planar object parallel at the desired pose, a single material (§II p. 2, text after Eq. 8)",
+      "sourceQuote": "only constituted by one material)",
+      "sourceLocator": "§II, between Eqs. 8 and 9, printed p. 2",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "K_s and η must be supplied; one value pair worked across materials (§IV-B)",
+      "sourceQuote": "our experiments and never been changed despite the fact that",
+      "sourceLocator": "§IV-B, printed p. 7",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Assumption 4: with occlusion the cost cannot vanish but positioning error is reported unaffected",
+      "sourceQuote": "desired image is not the true one, the error cannot vanish at",
+      "sourceLocator": "§IV-A, printed p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Assumption 5: stability is local (k>6); \"this domain can be quite large in practice\"; null-space motions need not all be feasible",
+      "sourceQuote": "as pointed out in [1], this domain can be quite large in practice.",
+      "sourceLocator": "§III-B Remarks about the stability, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Assumption 6: pixel is square, F=f/μ large so the first-order expansion (16) holds",
+      "sourceQuote": "Note that since F is a high value, the first order Taylor series",
+      "sourceLocator": "§III-A, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "\"without using this new model, experiments fail [15]\" (§IV-B)",
+      "sourceQuote": "without using this new model, experiments fail [15].",
+      "sourceLocator": "§IV-B, printed p. 7",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "mean intensity error 2.2 (std 0.4) at the end of the MLM motion (§IV-A, footnote 6), due to acquisition noise",
+      "sourceQuote": "functions vanish6 . However, the time-to-convergence with the",
+      "sourceLocator": "§IV-A footnote 6, printed p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Tracking error peaks when the target accelerates or stops; during constant velocity |I_x - I*_x| < 5 for every pixel (§IV-B, Fig. 7a)",
+      "sourceQuote": "For each pixel, except during accelerations and decelerations,",
+      "sourceLocator": "§IV-B, printed p. 7, Fig. 7a",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Convergence far from the optimum is shown only empirically (§III-A \"will be proved by the experimental results\")",
+      "sourceQuote": "far from p∗ as will be proved by the experimental results.",
+      "sourceLocator": "§III-A, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Feature vector size 76800 for 320×240 images; L̂ computable at each iteration if needed on a Core 2 Duo 3 GHz",
+      "sourceQuote": "76800. Despite this size, the matrix Lb I can be computed at",
+      "sourceLocator": "§IV, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Footnote 4: higher resolutions raise the cost, no real advantage in high-resolution images for control",
+      "sourceQuote": "to decrease their size by decreasing the image resolution. There is no real",
+      "sourceLocator": "§IV footnote 4, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "The error e is very sensitive to the pose p, the reason for the very low positioning errors (§IV-A)",
+      "sourceQuote": "e is very sensitive to the pose p.",
+      "sourceLocator": "§IV-A, printed p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "MLM scaling: each gradient component is scaled by the Hessian diagonal, giving larger steps where the gradient is low (§III-B, footnote 3)",
+      "sourceQuote": "each component of the gradient is scaled according to",
+      "sourceLocator": "§III-B footnote 3, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "a large domain of values for these parameters has led to good results; K_s=η=200 throughout (§IV-B)",
+      "sourceQuote": "are required: Ks and η. However, in practice, a large domain",
+      "sourceLocator": "§IV-B, printed p. 7",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Compared against classical 2D VS on SURF points (200 SURF points in the desired image, 50–100 matched per iteration)",
+      "sourceQuote": "extracted in the desired image and between 50 and 100 points",
+      "sourceLocator": "§IV-A, printed p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table I: Initial error t=(143.042,-177.517,12.496) mm, uθ=(-16.083,-10.139,-1.517)°; Photometric VS (-0.027,0.042,-0.049) mm, (0.001,-0.001,-0.006)°; SURF (2D VS) (0.486,0.558,-0.467), (0.041,-0.046,-0.018); SURF (2D robust VS) (1.072,-0.560,-0.418), (-0.056,-0.027,-0.074)",
+      "sourceQuote": "SURF (2D robust VS) 1.072 -0.560 -0.418 -0.056 -0.027 -0.074",
+      "sourceLocator": "Table I, printed p. 6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "0.07 mm vs 0.87 mm and 1.28 mm translation error; robot precision 0.1 mm",
+      "sourceQuote": "precision is 0.1 mm) which has to be compared to the 0.87 mm",
+      "sourceLocator": "§IV-A, printed p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Initial error Δp_init=(5 cm, -23 cm, 5 cm, -12.5°, -8.4°, -15.5°), Z*=80 cm",
+      "sourceQuote": "initial error pose was ∆pinit = (5 cm, -23 cm, 5 cm, -12.5◦ ,",
+      "sourceLocator": "§IV-A, printed p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "final Δp=(0.26 mm, 0.30 mm, 0.03 mm, 0.02°, -0.02°, 0.03°) (MLM)",
+      "sourceQuote": "the MLM method we obtained ∆p = (0.26 mm, 0.30 mm,",
+      "sourceLocator": "§IV-A, printed p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Occlusion experiment Δp=(-0.1 mm, 2 mm, 0.3 mm, 0.13°, 0.04°, 0.07°)",
+      "sourceQuote": "have ∆p = (-0.1 mm, 2 mm, 0.3 mm, 0.13◦ , 0.04◦ , 0.07◦ ). It",
+      "sourceLocator": "§IV-A, printed p. 6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Non-planar scene (tower about 30 cm high, Z*=80 cm) Δp=(0.2 mm, -0.0 mm, 0.1 mm, -0.01°, 0.00°, 0.06°)",
+      "sourceQuote": "castle tower is around 30 cm). The initial and desired poses",
+      "sourceLocator": "§IV-A, printed p. 6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Tracking: light ring, directional LEDs, object velocity 1 cm/s, integrator as in [23]",
+      "sourceQuote": "of the robot are controlled (the object velocity is 1 cm/s).",
+      "sourceLocator": "§IV-B and footnote 7, printed p. 6-7",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "platform: 6 d.o.f. gantry robot, 66 Hz, IEEE 1394 camera",
+      "sourceQuote": "Images are acquired at 66Hz using an IEEE 1394 camera with",
+      "sourceLocator": "§IV, printed p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Image-content experiment: convergence for different planar objects incl. low-textured (Fig. 6)",
+      "sourceQuote": "law converges in each case, and even in the case of a low",
+      "sourceLocator": "§IV-A, printed p. 6, Fig. 6",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Related direct approaches in the Intro: 2D motion-model parameters [5]–[8]",
+      "sourceQuote": "motion model have been used in [5]–[8]. Nevertheless, such",
+      "sourceLocator": "§I, printed p. 1",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "relation none horn-schunck (paper id horn1981-horn-schunck, ref. [17]); quotes \"temporal luminance constancy hypothesis [17], as it is the\" and \"that leads to a general formulation of the optical flow\" (confidence high)",
+      "sourceQuote": "temporal luminance constancy hypothesis [17], as it is the",
+      "sourceLocator": "§II, printed p. 2; ref. [17]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation none chaumette2006-visual-servo-control-1 (ref. [1]); quotes \"the interaction matrix Ls is usually required [1]\" and \"It is a very classical way to proceed [1]\" (confidence high)",
+      "sourceQuote": "the interaction matrix Ls is usually required [1].",
+      "sourceLocator": "§I p. 1; §II p. 3; ref. [1]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation none Nayar 1996 [9], Deguchi 2000 [10]; quotes \"not directly use the image intensity since an eigenspace\", \"interaction matrix related to the eigenspace is not computed\"; learning \"has to be done for each new\" object (confidence high)",
+      "sourceQuote": "not directly use the image intensity since an eigenspace",
+      "sourceLocator": "§I, printed p. 1; refs [9], [10]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation none Kallem et al. 2007 [11]; quote \"intensity, has been recently proposed in [11]. However, only\" (confidence high)",
+      "sourceQuote": "intensity, has been recently proposed in [11]. However, only",
+      "sourceLocator": "§I, printed p. 1; ref. [11]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "relation none Malis & Benhimane 2005 [3], Benhimane & Malis 2007 [4]; quote \"is to use non geometric visual measurements as in [3], [4]\" (confidence medium)",
+      "sourceQuote": "is to use non geometric visual measurements as in [3], [4]",
+      "sourceLocator": "§I, printed p. 1; refs [3], [4]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "relation none Dame & Marchand 2009 [16]; quote \"Note that in [16], although this is also a direct visual\"; features \"are very different\" (confidence high)",
+      "sourceQuote": "given. Note that in [16], although this is also a direct visual",
+      "sourceLocator": "§I, printed p. 1; ref. [16]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "relation none own prior work [12]-[15] (confidence high)",
+      "sourceQuote": "Part of this paper has been published in the IEEE Int. Conf. on Robotics and",
+      "sourceLocator": "§I and first-page footnote, printed p. 1",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Phong 1975 and Verri–Poggio 1989 (not registered) are cited for the illumination model and for constancy violations",
+      "sourceQuote": "easily violated [18]. Therefore, to derive the interaction matrix,",
+      "sourceLocator": "§II p. 2; refs [18], [20]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Sibling notes not cited by this paper; only [1] (2006 Part I); the 2007 Part II is not in the reference list",
+      "sourceQuote": "[1] F. Chaumette and S. Hutchinson, “Visual servo control, Part I: Basic",
+      "sourceLocator": "References, printed p. 8",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "pose-estimation and homography: the paper names pose or a homography only as classical geometric visual features it replaces (Abstract)",
+      "sourceQuote": "geometric features such as points, straight lines, pose or a",
+      "sourceLocator": "Abstract",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "HAL author copy (HAL Id inria-00629834, \"Submitted on 6 Oct 2011\"; cover citation IEEE T-RO 2011, 27 (4), pp. 828-834); pages 2-9 carry the header \"SUBMITTED TO IEEE TRANS. ON ROBOTICS\"",
+      "sourceQuote": "Submitted on 6 Oct 2011",
+      "sourceLocator": "PDF page 1 (HAL cover); running header PDF pp. 2-9",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c055",
+      "claim": "the norms of the three translation rows are 0.07, 0.87 and 1.28 mm, matching the prose",
+      "sourceQuote": "Photometric VS -0.027 0.042 -0.049 0.001 -0.001 -0.006",
+      "sourceLocator": "Table I, printed p. 6; §IV-A p. 5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true,
+      "note": "Check: sqrt(0.027²+0.042²+0.049²)=0.0700; sqrt(0.486²+0.558²+0.467²)=0.875; sqrt(1.072²+0.560²+0.418²)=1.280. Correct; prose states 0.07, 0.87, 1.28 mm."
+    },
+    {
+      "id": "c076",
+      "claim": "22 numbered equations (Eqs. 1-22; Eq. 17 and 19 are matrices)",
+      "sourceQuote": "∇C (20)",
+      "sourceLocator": "PDF pages 3-5",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": true,
+      "note": "Counted on the PDF pages: equations numbered (1) through (22), (17) and (19) are 6×6 matrices. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c042",
+      "claim": "Paper-stated: cost varies slowly along the kernel directions of H* (two directions), so Gauss–Newton alone is slow and shaky; MLM was faster and smoother in the first experiment (§IV-A, Fig. 2).",
+      "location": "# Failure regime, bullet 1",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "§IV-A p. 5; §III-A p. 4",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": null,
+      "note": "Both halves are in the paper (slow variation along Ker H*, §III-A; GN 'much higher' time-to-convergence and 'shaky' trajectory, §IV-A), but the paper never attributes GN's behaviour to the kernel directions; the causal 'so' is the note's inference presented as paper-stated.",
+      "proposedFix": "'so Gauss–Newton alone is slow and shaky; MLM was faster and smoother in the first experiment' → 'and in the first experiment GN took much longer to converge, with a shakier trajectory, than MLM (the paper does not state the causal link)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/collewet2011-photometric.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "plain and with an M-estimator-type robust control law [22]",
+      "location": "# Applicability, 'Compared against' bullet",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "§IV-A, printed p. 5; ref. [22]",
+      "sourceId": "collewet2011-photometric",
+      "quoteVerified": null,
+      "note": "The paper only says 'within a robust one [22]. The later allows to reject wrong matched features directly at the control level'; ref. [22] is 'Statistically robust 2D visual servoing'. 'M-estimator' appears nowhere in the cache.",
+      "proposedFix": "'with an M-estimator-type robust control law [22]' → 'with a statistically robust control law [22] that rejects wrong matches at the control level'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/collewet2011-photometric.md",
+        "date": "2026-12-12"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The cost-function analysis (Eqs. 14-20: rank 4, two-dimensional kernel, ∇C orthogonal to it) is carried out only for the temporal-luminance-constancy interaction matrix (Eq. 5), not for the Phong matrix of Eqs. 11-12; the note presents the rank-4 result without that restriction.",
+      "location": "# Core idea, paragraph starting 'The servoing is cast as minimising'",
+      "sourceQuote": "can be easily evaluated. However, we will consider here only",
+      "sourceLocator": "§III-A, printed p. 3",
+      "sourceId": "collewet2011-photometric",
+      "proposedFix": "Add after the sentence ending '(Eq. 15).': 'The analysis that follows assumes temporal luminance constancy, i.e. the Eq. 5 interaction matrix (§III-A).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/collewet2011-photometric.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The tracking evidence is narrow: the object moves along a single d.o.f. on a motorized rail at constant velocity 1 cm/s, and a simple integrator [23] that assumes a constant target velocity is added to cancel the steady-state error.",
+      "location": "# Applicability, 'Use when' bullet",
+      "sourceQuote": "Since we have a constant target velocity, a simple integrator,",
+      "sourceLocator": "§IV-B, printed p. 7",
+      "sourceId": "collewet2011-photometric",
+      "proposedFix": "Add to the 'Use when' bullet: 'The tracking result covers one object d.o.f. on a motorized rail at a constant 1 cm/s, with an integrator [23] that assumes constant target velocity (§IV-B).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/collewet2011-photometric.md",
+        "date": "2026-12-12"
+      }
+    }
+  ]
+}

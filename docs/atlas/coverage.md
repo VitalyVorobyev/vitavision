@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 150 — 56 algorithms · 59 models · 35 concepts (0 drafts) |
+| Published pages | 154 — 59 algorithms · 59 models · 36 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 170 — 168 papers · 2 repos · 0 docs |
-| Research notes | 157 (46 v2 · 111 v1); every note has an index entry |
+| Registered sources | 180 — 178 papers · 2 repos · 0 docs |
+| Research notes | 166 (55 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -157,24 +157,25 @@ no nonlinear/optimal method, no robot-world (AX = YB) method — all core to the
 
 | Work | Status | Ref |
 |---|---|---|
-| Espiau, Chaumette, Rives 1992, new approach to visual servoing (IEEE T-RA) | missing | |
-| Hutchinson, Hager, Corke 1996, tutorial on visual servo control (IEEE T-RA) | missing | |
-| Wilson, Hulls, Bell 1996, Cartesian position-based visual servoing (IEEE T-RA) | missing | |
-| Chaumette 1998, stability and convergence problems in IBVS/PBVS | missing | |
-| Malis, Chaumette, Boudet 1999, 2-1/2-D visual servoing (IEEE T-RA) | missing | |
-| Flandin, Chaumette, Marchand 2000, eye-in-hand / eye-to-hand cooperation (ICRA) | missing | |
-| Corke & Hutchinson 2001, partitioned IBVS (IEEE T-RA) | missing | |
+| Espiau, Chaumette, Rives 1992, new approach to visual servoing (IEEE T-RA) | page | `image-based-visual-servoing` |
+| Hutchinson, Hager, Corke 1996, tutorial on visual servo control (IEEE T-RA) | note-only | `hutchinson1996-tutorial` (source of `visual-servoing`) |
+| Wilson, Hulls, Bell 1996, Cartesian position-based visual servoing (IEEE T-RA) | registered, no open copy | `wilson1996-relative-control` |
+| Chaumette 1998, stability and convergence problems in IBVS/PBVS | note-only | `chaumette1998-potential-problems` |
+| Malis, Chaumette, Boudet 1999, 2-1/2-D visual servoing (IEEE T-RA) | page | `hybrid-2-5d-visual-servoing` |
+| Flandin, Chaumette, Marchand 2000, eye-in-hand / eye-to-hand cooperation (ICRA) | note-only | `flandin2000-eye-in-hand-eye-to-hand` |
+| Corke & Hutchinson 2001, partitioned IBVS (IEEE T-RA) | note-only | `corke2001-partitioned` |
 | Marchand, Spindler, Chaumette 2005, ViSP (IEEE RAM) | missing | |
-| Chaumette & Hutchinson 2006 / 2007, visual servo control I and II (IEEE RAM) | missing | |
-| Collewet & Marchand 2011, photometric visual servoing (IEEE T-RO) | missing | |
+| Chaumette & Hutchinson 2006 / 2007, visual servo control I and II (IEEE RAM) | page | `visual-servoing` (concept) |
+| Collewet & Marchand 2011, photometric visual servoing (IEEE T-RO) | page | `photometric-visual-servoing` |
 | Levine et al. 2016, end-to-end deep visuomotor policies (JMLR) | missing | |
 | Bateux et al. 2018, deep networks for visual servoing (ICRA) | missing | |
 | Mahler et al. 2017, Dex-Net 2.0 grasp planning (RSS) | missing | |
 | ten Pas et al. 2017, grasp pose detection in point clouds (IJRR) | missing | |
 
-Coverage: 0 page / 0 note-only / 14 missing. Gap: the whole field — no `visual-servoing` concept,
-no interaction-matrix concept, no IBVS/PBVS/2.5D pages. Existing anchors that would gain links:
-`pose-estimation`, `epnp`, `homography`, the hand-eye pages.
+Coverage: 4 page / 4 note-only / 1 registered (Wilson 1996, no open copy) / 5 missing. Gap: a
+position-based servoing page, an interaction-matrix concept, ViSP, and the learning-based and
+grasping rows. Linked anchors: `pose-estimation`, `homography`, `pinhole-camera-model`,
+`optical-flow`.
 
 ### Features, matching & tracking
 

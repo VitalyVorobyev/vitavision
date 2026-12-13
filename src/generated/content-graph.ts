@@ -24,6 +24,14 @@ export type {
 
 export const contentGraph: ContentGraph = {
   "nodes": {
+    "hybrid-2-5d-visual-servoing": {
+      "slug": "hybrid-2-5d-visual-servoing",
+      "type": "algorithm",
+      "title": "2 1/2 D Visual Servoing",
+      "summary": "Hybrid visual servoing that recovers the rotation between the current and desired views from a plane homography and regulates it together with the extended image coordinates of one reference point, giving a block-triangular interaction matrix and a decoupled control law without a 3-D model.",
+      "path": "/atlas/hybrid-2-5d-visual-servoing",
+      "draft": false
+    },
     "apap-image-stitching": {
       "slug": "apap-image-stitching",
       "type": "algorithm",
@@ -232,6 +240,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/horn-schunck",
       "draft": false
     },
+    "image-based-visual-servoing": {
+      "slug": "image-based-visual-servoing",
+      "type": "algorithm",
+      "title": "Image-Based Visual Servoing",
+      "summary": "Closed-loop camera control that regulates the error between current and desired image features to zero, using the pseudoinverse of the interaction matrix (which maps the 6-DOF camera velocity screw to feature velocities) to compute the camera velocity.",
+      "path": "/atlas/image-based-visual-servoing",
+      "draft": false
+    },
     "klt-tracker": {
       "slug": "klt-tracker",
       "type": "algorithm",
@@ -334,6 +350,14 @@ export const contentGraph: ContentGraph = {
       "title": "ORB: Oriented FAST and Rotated BRIEF",
       "summary": "Detects rotation-invariant oriented keypoints by running FAST-9 on a √2 image pyramid, ranking by Harris cornerness, and assigning orientation from the intensity centroid; describes each keypoint with a 256-bit rBRIEF binary string formed by greedy selection of low-correlation, high-variance pairwise pixel-intensity tests on a smoothed 31×31 patch.",
       "path": "/atlas/orb",
+      "draft": false
+    },
+    "photometric-visual-servoing": {
+      "slug": "photometric-visual-servoing",
+      "type": "algorithm",
+      "title": "Photometric Visual Servoing",
+      "summary": "Drives a 6-DOF camera to a stored desired image by using the luminance of every pixel as the visual feature vector, with an analytic image interaction matrix and a modified Levenberg-Marquardt control law.",
+      "path": "/atlas/photometric-visual-servoing",
       "draft": false
     },
     "pollefeys-polar-rectification": {
@@ -1223,9 +1247,35 @@ export const contentGraph: ContentGraph = {
       "summary": "One-class detection and localisation of defects from defect-free training images only, organised by the structural-versus-logical anomaly distinction and surveying the student-teacher, memory-bank, and feature-space-autoencoder method families.",
       "path": "/atlas/visual-anomaly-detection",
       "draft": false
+    },
+    "visual-servoing": {
+      "slug": "visual-servoing",
+      "type": "concept",
+      "title": "Visual Servoing",
+      "summary": "Closed-loop control of a camera or robot motion by regulating an error between current and desired visual features, built on the interaction matrix that maps camera velocity to feature velocity.",
+      "path": "/atlas/visual-servoing",
+      "draft": false
     }
   },
   "forward": {
+    "hybrid-2-5d-visual-servoing": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "visual-servoing",
+        "homography",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "image-based-visual-servoing",
+          "confidence": "medium",
+          "caution": "2 1/2 D needs a homography estimate each iteration (8+ points if the target is not planar); image-based servoing needs only depths.",
+          "mirrored": true
+        }
+      ]
+    },
     "apap-image-stitching": {
       "prerequisites": [
         "homography",
@@ -1695,6 +1745,21 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "image-based-visual-servoing": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "visual-servoing"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "hybrid-2-5d-visual-servoing",
+          "confidence": "medium",
+          "caution": "2 1/2 D needs a homography estimate each iteration (8+ points if the target is not planar); image-based servoing needs only depths."
+        }
+      ]
+    },
     "klt-tracker": {
       "prerequisites": [
         "image-gradient",
@@ -1934,6 +1999,15 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "photometric-visual-servoing": {
+      "prerequisites": [
+        "visual-servoing",
+        "image-gradient",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "pollefeys-polar-rectification": {
       "prerequisites": [
@@ -4159,9 +4233,25 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": []
+    },
+    "visual-servoing": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": []
     }
   },
   "reverse": {
+    "hybrid-2-5d-visual-servoing": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "apap-image-stitching": {
       "usedBy": [],
       "affects": [],
@@ -4466,6 +4556,14 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "image-based-visual-servoing": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "klt-tracker": {
       "usedBy": [],
       "affects": [],
@@ -4623,6 +4721,14 @@ export const contentGraph: ContentGraph = {
           "caution": "XFeat targets ORB-class deployment budgets (mobile, real-time, low-power CPU) and replaces ORB's hand-crafted oFAST + rBRIEF binary pipeline with a learned 64-D float descriptor."
         }
       ]
+    },
+    "photometric-visual-servoing": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
     },
     "pollefeys-polar-rectification": {
       "usedBy": [],
@@ -5910,6 +6016,7 @@ export const contentGraph: ContentGraph = {
         "gao-dual-homography-stitching",
         "geometric-bev",
         "hartley-projective-rectification",
+        "hybrid-2-5d-visual-servoing",
         "kannala-brandt-model",
         "lin-sva-stitching",
         "loop-zhang-rectification",
@@ -5951,6 +6058,7 @@ export const contentGraph: ContentGraph = {
         "ocpad",
         "optical-flow",
         "orb",
+        "photometric-visual-servoing",
         "puzzleboard",
         "pyramidal-blur-aware-xcorner",
         "rochade",
@@ -6055,6 +6163,7 @@ export const contentGraph: ContentGraph = {
         "horn-schunck",
         "klt-tracker",
         "lucas-kanade",
+        "photometric-visual-servoing",
         "raft"
       ],
       "affects": [],
@@ -6074,6 +6183,8 @@ export const contentGraph: ContentGraph = {
         "feed-forward-3d-reconstruction",
         "fusiello-compact-rectification",
         "geometric-bev",
+        "hybrid-2-5d-visual-servoing",
+        "image-based-visual-servoing",
         "kannala-brandt-model",
         "midas",
         "monocular-depth-estimation",
@@ -6082,6 +6193,7 @@ export const contentGraph: ContentGraph = {
         "stereo-rectification",
         "sturm-plane-based-calibration",
         "tsai-versatile-calibration",
+        "visual-servoing",
         "zhang-planar-calibration"
       ],
       "affects": [],
@@ -6098,10 +6210,12 @@ export const contentGraph: ContentGraph = {
         "epnp",
         "feed-forward-3d-reconstruction",
         "fusiello-compact-rectification",
+        "hybrid-2-5d-visual-servoing",
         "longuet-higgins-eight-point",
         "mast3r",
         "stereo-rectification",
-        "vggt"
+        "vggt",
+        "visual-servoing"
       ],
       "affects": [],
       "generalises": [],
@@ -6263,12 +6377,28 @@ export const contentGraph: ContentGraph = {
       "extending": [],
       "fedBy": [],
       "hasLearnedAlternative": []
+    },
+    "visual-servoing": {
+      "usedBy": [
+        "hybrid-2-5d-visual-servoing",
+        "image-based-visual-servoing",
+        "photometric-visual-servoing"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
     }
   },
   "depth": {
+    "pinhole-camera-model": 0,
+    "pose-estimation": 1,
+    "visual-servoing": 2,
     "ransac": 0,
     "svd-null-space": 0,
     "homography": 1,
+    "hybrid-2-5d-visual-servoing": 3,
     "dlt-normalisation": 1,
     "spatially-varying-image-stitching": 2,
     "apap-image-stitching": 3,
@@ -6289,9 +6419,7 @@ export const contentGraph: ContentGraph = {
     "laureano-topological-chessboard": 3,
     "attention-mechanism": 0,
     "feature-matching": 3,
-    "pinhole-camera-model": 0,
     "epipolar-geometry": 2,
-    "pose-estimation": 1,
     "bundle-adjustment": 1,
     "colmap": 4,
     "daniilidis-dual-quaternion-handeye": 0,
@@ -6316,6 +6444,7 @@ export const contentGraph: ContentGraph = {
     "hartley-projective-rectification": 4,
     "hog-descriptor": 3,
     "horn-schunck": 4,
+    "image-based-visual-servoing": 3,
     "klt-tracker": 4,
     "camera-distortion-models": 1,
     "kannala-brandt-model": 2,
@@ -6331,6 +6460,7 @@ export const contentGraph: ContentGraph = {
     "ocpad": 2,
     "image-pyramid": 0,
     "orb": 3,
+    "photometric-visual-servoing": 4,
     "pollefeys-polar-rectification": 4,
     "puzzleboard": 3,
     "pyramidal-blur-aware-xcorner": 2,

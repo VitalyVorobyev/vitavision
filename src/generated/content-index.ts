@@ -4376,6 +4376,67 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "diffusion-policy",
+    "frontmatter": {
+      "title": "Diffusion Policy",
+      "summary": "Visuomotor policy represented as a conditional denoising diffusion process over a sequence of robot actions, conditioned on the latest observations and executed in receding-horizon fashion, with a 1D temporal CNN or a time-series transformer as the noise-prediction network and an end-to-end ResNet-18 encoder — 46.9% average improvement over baselines, as reported by the paper for its simulation benchmarks (Tables 1, 2 and 4).",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 15,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "convolutional-neural-network",
+        "normalization"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "octo",
+          "confidence": "medium",
+          "caution": "Octo reuses Diffusion Policy's conditional denoising of action chunks as a small MLP head on transformer readout tokens, not Chi's CNN/transformer denoiser."
+        },
+        {
+          "type": "compared_with",
+          "target": "openvla",
+          "confidence": "medium",
+          "caution": "Evidence is OpenVLA's Franka and LIBERO tests: from-scratch DP leads on most narrow single-instruction tasks, fine-tuned OpenVLA on diverse language-conditioned ones."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "arch_family": "diffusion",
+      "params": "CNN denoiser 256M (most simulation tasks), 67M (real-world tasks); transformer denoiser 9M (robomimic, Push-T, Block Push), 80M (Kitchen, real Push-T)",
+      "sources": {
+        "primary": "chi2023-diffusion-policy",
+        "references": [
+          "he2016-resnet",
+          "wu2018-groupnorm",
+          "vaswani2017-attention",
+          "dosovitskiy2020-vit",
+          "radford2021-clip",
+          "kim2024-openvla"
+        ],
+        "notes": "DDPM update Eq. 1 and gradient-step reading Eq. 2 (Sec. 2.1); training\nloss Eq. 3 (Sec. 2.2); visuomotor update Eq. 4 and loss Eq. 5 (Sec. 2.3);\nEBM density, InfoNCE and score identity Eq. 6-8 (Sec. 4.4); LQR sanity\ncheck Eq. 9 (Sec. 4.5). Backbones Sec. 3.1, encoder Sec. 3.2, noise\nschedule Sec. 3.3, real-world inference Sec. 3.4. Hyperparameters App.\nA.4, Tables 7-8. Task statistics Table 3. Results Tables 1, 2, 4 (state,\nvisual, multi-stage), Table 5 (encoders), Table 6 (real Push-T), Sec.\n5.3, 6, 7. Average-improvement definition App. B.2. Limitations Sec. 9.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/real-stanford/diffusion_policy",
+          "commit": "5ba07ac6661db573af695b419a7947ecb704690f",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2023
+    }
+  },
+  {
     "slug": "dino",
     "frontmatter": {
       "title": "DINO",
@@ -4484,6 +4545,11 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "mae",
+          "confidence": "high"
+        },
+        {
+          "type": "feeds_into",
+          "target": "openvla",
           "confidence": "high"
         }
       ],
@@ -6349,6 +6415,122 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "octo",
+    "frontmatter": {
+      "title": "Octo",
+      "summary": "Open-source generalist robot policy: a transformer over language, goal-image and observation tokens with a small conditional-diffusion action head, pretrained on 800k Open X-Embodiment trajectories (Octo-Small 27M, Octo-Base 93M) and finetuned to new observations and action spaces from about 100 demonstrations — 72% average success over six finetuning domains against 20% for a from-scratch baseline (Table I).",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 13,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "openvla",
+          "confidence": "medium",
+          "caution": "Evidence comes from OpenVLA's paper only; Octo is 93M parameters with flexible sensors and action heads, OpenVLA 7B with one third-person image."
+        },
+        {
+          "type": "compared_with",
+          "target": "pi0",
+          "confidence": "medium",
+          "caution": "Compared on π0's own tasks only; Octo (93M, not a VLA) trained on π0's mixture for 320k steps out of the box, fine-tuned from its public checkpoint."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "arch_family": "hybrid",
+      "params": "27M (Octo-Small); 93M (Octo-Base)",
+      "sources": {
+        "primary": "octo2024-octo",
+        "references": [
+          "brohan2023-rt1",
+          "brohan2023-rt2",
+          "chi2023-diffusion-policy",
+          "dosovitskiy2020-vit",
+          "kim2024-openvla",
+          "black2024-pi0"
+        ],
+        "notes": "Setting and tokenisation: Sec. III-A, App. D. Attention mask and readout\ntokens: Sec. III-A. Diffusion head and Eq. 1: Sec. III-C, App. D. Data\nmixture: Sec. III-B, Fig. 3, Table III. Training: Sec. III-D, Table IV.\nSizes: Table V. Results: Table I (finetuning), Table II / VI (ablations),\nTable VII (zero-shot generalisation), Fig. 5 (zero-shot), Fig. 6 (scale).\nLimitations: Sec. V. Ablation details: App. E. Evaluation setups: App. F.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/octo-models/octo",
+          "commit": "241fb3514b7c40957a86d869fecb7c7fc353f540",
+          "framework": "jax",
+          "license": "MIT"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2024
+    }
+  },
+  {
+    "slug": "openvla",
+    "frontmatter": {
+      "title": "OpenVLA",
+      "summary": "Open 7B vision-language-action model: a Prismatic-7B vision-language model (fused SigLIP and DinoV2 encoders, 2-layer MLP projector, Llama 2) fine-tuned on 970k Open X-Embodiment trajectories to emit 7-dimensional robot actions as 256-bin language tokens — 70.6% mean success on 17 BridgeData V2 tasks against 50.6% for the 55B RT-2-X (Table 4).",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit",
+        "siglip",
+        "dinov2"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "pi0",
+          "confidence": "medium",
+          "caution": "Tested only on π0's own robots and tasks; OpenVLA trained on π0's mixture for 160k steps; no shared public benchmark."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "arch_family": "hybrid",
+      "params": "7B (Llama 2 backbone) with a 600M-parameter visual encoder",
+      "sources": {
+        "primary": "kim2024-openvla",
+        "references": [
+          "brohan2023-rt2",
+          "octo2024-octo",
+          "chi2023-diffusion-policy",
+          "black2024-pi0"
+        ],
+        "notes": "Architecture: Sec. 3.1, Fig. 2. Action tokenisation and loss: Sec. 3.2\n(no displayed equation). Data mixture: Sec. 3.3, Table 3. Design\ndecisions and training: Sec. 3.4, 3.5. Evaluation: Sec. 5.1, Tables 4\nand 6; fine-tuning study Sec. 5.2, Fig. 5, Table 7; LoRA Sec. 5.3,\nTable 1; quantisation Sec. 5.4, Tables 2 and 11; footnote 4 (SigLIP-only\nvariant behind Tables 1, 2, 5, 8). Ablations Table 9, Table 10. LIBERO\nApp. E, Table 12. No-op filtering App. C. Limitations Sec. 6.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/openvla/openvla",
+          "commit": "c8f03f48af692657d3060c19588038c7220e9af9",
+          "framework": "pytorch",
+          "license": "MIT",
+          "weights_url": "https://huggingface.co/openvla/openvla-7b",
+          "weights_license": "Llama 2 Community License per the repository README; the Hugging Face model card declares MIT"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2024
+    }
+  },
+  {
     "slug": "owl-vit",
     "frontmatter": {
       "title": "OWL-ViT",
@@ -6399,6 +6581,49 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-12-13",
       "year": 2022
+    }
+  },
+  {
+    "slug": "palm-e",
+    "frontmatter": {
+      "title": "PaLM-E",
+      "summary": "Embodied multimodal language model: images, object-centric scene representations and state vectors are encoded into the embedding space of a pre-trained PaLM decoder-only LLM and interleaved with text tokens as 'multi-modal sentences', then trained on robot and internet-scale vision-language data; output is text (answers or plans for separate low-level policies) — PaLM-E-562B scores 80.0 on VQAv2 test-dev and 66.1 on OK-VQA (Table 5).",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 9,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "rt-2",
+          "confidence": "high",
+          "caution": "PaLM-E-12B is the backbone of one of RT-2's two instantiations (the other is PaLI-X); RT-2 adds action tokens and co-fine-tuning."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "noPublicImpl": true,
+      "arch_family": "hybrid",
+      "params": "12B / 84B / 562B",
+      "sources": {
+        "primary": "driess2023-palme",
+        "references": [
+          "dosovitskiy2020-vit",
+          "alayrac2022-flamingo",
+          "brohan2023-rt1"
+        ],
+        "notes": "Eq. 1-3: Sec. 3. Encoders (state MLP, ViT, object-centric ViT, OSRT,\nentity referrals): Sec. 4. Loss, model sizes, freezing, data mixture:\nSec. 5, Table 6. Results: Table 1 and Table 7 (TAMP, Sec. 6.2), Table 2\n(Language-Table, Sec. 6.3, App. B.2), Table 4 (mobile manipulation,\nSec. 6.4), Table 5 (vision-language, Sec. 6.5), Table 8 (language,\nSec. 6.6). Limitations: Sec. 6.4, Sec. 7. noPublicImpl: the paper\nmentions only a project page (palm-e.github.io) for videos and states no\nrelease of code or weights; google-research/palm-e, google-deepmind/palm-e\nand google/palm-e return 404 by direct lookup.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2023
     }
   },
   {
@@ -6977,6 +7202,98 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "rt-1",
+    "frontmatter": {
+      "title": "RT-1",
+      "summary": "Robotics Transformer: a language-conditioned manipulation policy that turns a history of six camera images and an instruction into 48 tokens with a FiLM-conditioned EfficientNet-B3 and TokenLearner, then emits 256-bin action tokens with an 8-layer decoder-only Transformer (35M parameters, 3 Hz) — 97% on seen training instructions and 76% on held-out instructions (Table 2), trained on about 130k demonstrations.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 10,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "rt-2",
+          "confidence": "high",
+          "caution": "RT-2 inherits RT-1's action tokenisation, robot data and evaluation protocol, not its network; RT-1 is also RT-2's main baseline."
+        },
+        {
+          "type": "compared_with",
+          "target": "octo",
+          "confidence": "medium",
+          "caution": "Octo's paper compares against RT-1-X (35M parameters, pretrained on a 350K-episode Open X-Embodiment subset), not RT-1; zero-shot, in-distribution tasks only."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "arch_family": "hybrid",
+      "params": "35M",
+      "sources": {
+        "primary": "brohan2023-rt1",
+        "references": [
+          "octo2024-octo"
+        ],
+        "notes": "Pipeline and token counts: Sec. 5.1, Fig. 1a, Fig. 3. Data: Sec. 5.2,\nTable 1. Headline results Table 2 (Sec. 6.2), realistic scenarios\nTable 3, simulation and cross-robot Tables 4-5 (Sec. 6.3), SayCan\nTable 6 (Sec. 6.4), data ablations Table 7 (Sec. 6.5), model\nablations Table 13 (App. D.4). Limitations Sec. 7; model card App. B,\nFig. 7. Code: Sec. 7, footnote 4.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/google-research/robotics_transformer",
+          "commit": "4569641b8111f3f402c32d8e24becd2a6e952ecc",
+          "framework": "tensorflow",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2023
+    }
+  },
+  {
+    "slug": "rt-2",
+    "frontmatter": {
+      "title": "RT-2",
+      "summary": "Vision-language-action model: robot actions written as text tokens (eight integers, 256 bins per continuous dimension) so that a web-pretrained vision-language model (PaLI-X 5B/55B or PaLM-E 12B) is co-fine-tuned on robot trajectories and web data with no new parameters — on unseen-generalisation trials RT-2-PaLI-X-55B averages 62 against 32 for RT-1 (Table 4).",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 7,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "openvla",
+          "confidence": "medium",
+          "caution": "Same actions-as-tokens recipe on an open Prismatic backbone with quantile bins and no web co-fine-tuning; not a replacement: RT-2-X leads on semantic generalisation."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "noPublicImpl": true,
+      "arch_family": "hybrid",
+      "params": "5B / 55B (PaLI-X); 12B (PaLM-E); 3B (PaLI, Language-Table variant)",
+      "sources": {
+        "primary": "brohan2023-rt2",
+        "notes": "Action encoding and token binding: Sec. 3.2. Co-fine-tuning and mixture\nfractions: Sec. 3.2, App. B. Inference rates: Sec. 3.3. Backbones: App. D.\nTraining hyperparameters: App. E. Results: Table 1 (Language-Table),\nTable 4 (generalisation, App. H.1), Table 5 (emergent), Table 6\n(ablation); Sec. 4.1-4.3. Chain of thought: Sec. 4.4. Limitations:\nSec. 5, App. G. noPublicImpl: the paper points only to a project website\nwith execution examples (Fig. 1 caption) and states no release of code\nor weights; the google-research/robotics_transformer repository exists\nbut is the RT-1 code, and google-deepmind/rt-2 and\ngoogle-deepmind/robotics_transformer2 return 404 by direct lookup.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2023
+    }
+  },
+  {
     "slug": "sam",
     "frontmatter": {
       "title": "SAM",
@@ -7186,6 +7503,11 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "siglip-2",
           "confidence": "medium",
           "caution": "Same ViT+MAP architecture and unchanged sigmoid loss; SigLIP 2 adds decoder, self-distillation, masked-prediction losses and multilingual data. SigLIP remains the loss's source."
+        },
+        {
+          "type": "feeds_into",
+          "target": "openvla",
+          "confidence": "high"
         }
       ],
       "tags": [
@@ -7786,6 +8108,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "segformer",
           "confidence": "medium",
           "caution": "SegFormer's MiT encoder is 'partly inspired by ViT' (via PVT). It is hierarchical, has no positional encoding and uses overlapping patches, so it contains no plain ViT component."
+        },
+        {
+          "type": "feeds_into",
+          "target": "palm-e",
+          "confidence": "medium",
+          "caution": "One of several interchangeable encoders (state MLP, OSRT); PaLM-E uses the later ViT-4B and ViT-22B, not the original ViT sizes."
         }
       ],
       "tags": [
@@ -8000,6 +8328,50 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-05-13",
       "year": 2016
+    }
+  },
+  {
+    "slug": "pi0",
+    "frontmatter": {
+      "title": "π0",
+      "summary": "Vision-language-action flow model: a pre-trained PaliGemma 3B VLM plus a roughly 300M-parameter action expert (3.3B in total) that generates 50-step continuous action chunks by conditional flow matching, integrated with 10 forward-Euler steps, pre-trained on about 10,000 hours of multi-robot data and then post-trained on task-specific data.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "representation-learning",
+      "arch_family": "hybrid",
+      "params": "3.3B total (PaliGemma 3B + about 300M action expert)",
+      "sources": {
+        "primary": "black2024-pi0",
+        "references": [
+          "brohan2023-rt2",
+          "kim2024-openvla",
+          "octo2024-octo",
+          "chi2023-diffusion-policy"
+        ],
+        "notes": "Setting, flow-matching loss, path, target and Euler step: Sec. IV\n(rendered PDF p. 5; the target sign follows the PDF). Action expert,\nattention mask, timestep sampling and action embedding: App. B. Training\nmixture and weighting: Sec. III, V-A. Baselines and protocols: Sec.\nVI-A, VI-C. Inference timing and execution cadence: App. D, Table I.\nLimitations: Sec. VII. Implementation: Physical-Intelligence/openpi,\nREADME read at the pinned commit.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/Physical-Intelligence/openpi",
+          "commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
+          "framework": "jax",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2024
     }
   }
 ];

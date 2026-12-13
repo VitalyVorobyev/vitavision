@@ -1,0 +1,1176 @@
+{
+  "slug": "diffusion-policy",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "4b5fda0dbf3f3f52c8f173671f4a35fe68f8ff08d617ada7c964b31133848956",
+  "sources": [
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.txt",
+      "cacheHash": "5f51239d4159ab51794f5bd60c82c46cf67cdb90b7a80b8991fbe4ee296af9e7",
+      "reason": "source_version_mismatch: index.yaml cites the RSS 2023 paper (venue 'Robotics: Science and Systems') with the extended version's 8-name author list (and 7 authorIds, a length mismatch), but the cache is arXiv 2303.04137v5 (14 Mar 2024), the extended version, whose reference list gives the RSS paper's 7 authors. The page discloses that it follows the extended version and References 1 now says so; all claims judged against the v5 cache."
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.html",
+      "cacheHash": "2f37659b791286d0c54c870e4662fc6bc71adbd63829ba78f6e2b08b18216b3c",
+      "reason": "source_version_mismatch: index.yaml cites the RSS 2023 paper (venue 'Robotics: Science and Systems') with the extended version's 8-name author list (and 7 authorIds, a length mismatch), but the cache is arXiv 2303.04137v5 (14 Mar 2024), the extended version, whose reference list gives the RSS paper's 7 authors. The page discloses that it follows the extended version and References 1 now says so; all claims judged against the v5 cache."
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.pdf",
+      "cacheHash": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f",
+      "reason": "source_version_mismatch: index.yaml cites the RSS 2023 paper (venue 'Robotics: Science and Systems') with the extended version's 8-name author list (and 7 authorIds, a length mismatch), but the cache is arXiv 2303.04137v5 (14 Mar 2024), the extended version, whose reference list gives the RSS paper's 7 authors. The page discloses that it follows the extended version and References 1 now says so; all claims judged against the v5 cache."
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "wu2018-groupnorm",
+      "cacheFile": "docs/papers/.cache/wu2018-groupnorm.txt",
+      "cacheHash": "bc1ede486cdaf78119db8c9f551d5c6b41d9bf14a7bc0bb137300e2ca91771f5"
+    },
+    {
+      "id": "wu2018-groupnorm",
+      "cacheFile": "docs/papers/.cache/wu2018-groupnorm.html",
+      "cacheHash": "7c92038cf8446b201dd58cc22977d574e50f7229a3f7f778d995deb2227ca993"
+    },
+    {
+      "id": "wu2018-groupnorm",
+      "cacheFile": "docs/papers/.cache/wu2018-groupnorm.pdf",
+      "cacheHash": "b2863f7fc089095da466c4318a4764ae666ce60b7d264b5de129d1867a4541a3"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.txt",
+      "cacheHash": "ccc9fd3451dc99e8822b747f53c1351dce55c04fc649fced4052070951a758e7"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.html",
+      "cacheHash": "0c54ea2f265d4f7a24111c8703d51acdcfc0ae8b0c559e36a98e21cf62ce4e19"
+    },
+    {
+      "id": "vaswani2017-attention",
+      "cacheFile": "docs/papers/.cache/vaswani2017-attention.pdf",
+      "cacheHash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.txt",
+      "cacheHash": "6f00f0fd90f3f3da2945cdbb0b57968da5c14c5800e36c21bd3f836d96f2b632"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.html",
+      "cacheHash": "38433afece65ee3bcf76712d5d867efe3c6afad0e6a41dc495b38a0e4fbcf150"
+    },
+    {
+      "id": "dosovitskiy2020-vit",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2020-vit.pdf",
+      "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.txt",
+      "cacheHash": "886906a28a65c545dda0e426cc1f2d05801815327a6321c0d0421b72dd468938"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.html",
+      "cacheHash": "9b9620029a3ad1b9f34495d081cf0c56bf2721951ba1ff39cad68cf09015a4d4"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.pdf",
+      "cacheHash": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.txt",
+      "cacheHash": "0355d97cc29353e15d4f1efffe38c613425bc52ac475efd0905ee2393ea17468"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.html",
+      "cacheHash": "90ae9df3235461d1138b849729dd6c8c6db76c3cccde514ed060d34a7a33cc94"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.pdf",
+      "cacheHash": "73bff297cfafe523319162124e6b7f96919c0930e0a380f307255c4c7464ac93"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 102,
+    "derived": 0,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 5
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "46.9% average improvement over baselines across 15 tasks of 4 benchmarks, as reported by the paper",
+      "sourceQuote": "methods with an average improvement of 46.9%",
+      "sourceLocator": "Abstract",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The paper evaluates 15 tasks from 4 benchmarks, simulated and real (Abstract, §5).",
+      "sourceQuote": "This evaluation suite includes both simulated and real",
+      "sourceLocator": "§5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: CNN denoiser 256M (most simulation tasks), 67M (real-world tasks); transformer denoiser 9M (robomimic, Push-T, Block Push), 80M (Kitchen, real Push-T)",
+      "sourceQuote": "Real Push-T Pos 2 6 16 80 22 8 768 0.3 1e-4 1e-3 100 16",
+      "sourceLocator": "App. A.4, Tables 7-8 (PDF p.17)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "takes the latest T_o steps of observations and outputs a sequence of T_p future robot actions, of which T_a are executed before the policy re-plans (§2.3)",
+      "sourceQuote": "Tp steps of actions, of which Ta steps of actions are executed",
+      "sourceLocator": "§2.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "observations O_t (camera images, optionally proprioception, or low-dimensional state in the state-based benchmarks)",
+      "sourceQuote": "truth pose of the T block, both with proprioception for end-",
+      "sourceLocator": "§5.1 (Push-T variants); Fig. 2 'Robot Pose' input",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "the paper names multimodal action distributions, sequential correlation of actions and a need for high precision as the difficulties (§1)",
+      "sourceQuote": "of multimodal distributions, sequential correlation, and the",
+      "sourceLocator": "§1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "the intractable normalisation constant of an energy-based policy never has to be estimated (§2.3, §4.4)",
+      "sourceQuote": "requires negative sampling to estimate an intractable",
+      "sourceLocator": "§1 (Stable training); §4.4 Eq. 8 text",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "the vision encoder is run once per policy inference rather than once per denoising iteration (§2.3, §4.4)",
+      "sourceQuote": "the policy extracts the visual representation once",
+      "sourceLocator": "§1 (Visual conditioning)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The paper presents bringing these properties to robotics as its primary contribution (§1).",
+      "sourceQuote": "Our primary contribution is to bring the above",
+      "sourceLocator": "§1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Figures on this page follow the extended arXiv version of the paper, which adds the control-theory discussion (§4.5), encoder and pretraining ablations (§5.4) and three bimanual tasks (§7).",
+      "sourceQuote": "This work is an extended version of the conference paper",
+      "sourceLocator": "§1 (p.2)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Starting from Gaussian noise A^K_t, the network is applied K times conditioned on O_t to produce the noise-free action sequence A^0_t (§2.3, Fig. 2)",
+      "sourceQuote": "drawn from Gaussian noise, the output of noise-prediction network εθ is subtracted, repeating K times to get At0 , the denoised",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Action spaces range from 2 to 14 dimensions in simulation and from 2 to 7 in the real-world benchmark (Table 3: Push-T 2, Pour and Spread 6, Mug Flip 7)",
+      "sourceQuote": "Transport 2 3 14 200 300 700 Yes No",
+      "sourceLocator": "Table 3 (PDF p.7)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "the bimanual tasks use end-effector poses plus gripper widths (§7.1)",
+      "sourceQuote": "space is extended to include the desired poses of both end-",
+      "sourceLocator": "§7.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 1: x^{k-1} = α(x^k − γ ε_θ(x^k,k) + N(0,σ^2 I))",
+      "sourceQuote": "xk−1 = α(xk − γεθ (xk , k) + N 0, σ 2 I ),",
+      "sourceLocator": "Eq. 1, §2.1 (PDF p.2)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 2: x' = x − γ∇E(x), the gradient step Eq. 1 is read as",
+      "sourceQuote": "x′ = x − γ∇E(x),",
+      "sourceLocator": "Eq. 2, §2.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The paper attributes to Ho et al. 2020 the observation that α slightly below 1 improves stability (§2.1).",
+      "sourceQuote": "than 1 has been shown to improve stability Ho et al. (2020).",
+      "sourceLocator": "§2.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "models the conditional p(A_t|O_t) rather than the joint distribution with observations, which the paper contrasts with the joint distribution that Janner et al. use for planning (§2.3)",
+      "sourceQuote": "the joint distribution p(At , Ot ) used in Janner et al. (2022a)",
+      "sourceLocator": "§2.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 4: A^{k-1}_t = α(A^k_t − γ ε_θ(O_t, A^k_t, k) + N(0,σ^2 I))",
+      "sourceQuote": "Atk−1 = α(Atk − γεθ (Ot , Atk , k) + N 0, σ 2 I )",
+      "sourceLocator": "Eq. 4, §2.3 (PDF p.3)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 5: L = MSE(ε^k, ε_θ(O_t, A^0_t + ε^k, k))",
+      "sourceQuote": "L = MSE(ε k , εθ (Ot , At0 + ε k , k))",
+      "sourceLocator": "Eq. 5, §2.3 (PDF p.3)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 3: L = MSE(ε^k, ε_θ(x^0 + ε^k, k)) (§2.2)",
+      "sourceQuote": "L = MSE(ε k , εθ (x0 + ε k , k))",
+      "sourceLocator": "Eq. 3, §2.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Because observations condition the network and are not part of the denoised output, the visual representation is extracted once per policy inference, regardless of the number of denoising iterations (§1, §2.3).",
+      "sourceQuote": "regardless of the denoising iterations, which",
+      "sourceLocator": "§1 (Visual conditioning)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "A 1D temporal CNN, taken from Janner et al. (2022b) with a few modifications, conditioned on the observation features and on the iteration k with FiLM",
+      "sourceQuote": "CNN from Janner et al. (2022b) with a few modifications:",
+      "sourceLocator": "§3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The paper attributes to the inductive bias of temporal convolutions a preference for low-frequency signals, so this backbone performs worse when the action sequence changes rapidly and sharply, as in velocity command spaces.",
+      "sourceQuote": "through time (such as velocity command action space), likely",
+      "sourceLocator": "§3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "A minGPT-style time-series diffusion transformer, in which the noisy actions are input tokens and the observations enter through the multi-head cross-attention layer of each decoder block",
+      "sourceQuote": "into a multi-head cross-attention layer of each transformer decoder block. Each action embedding is constrained to only attend to",
+      "sourceLocator": "Fig. 2 caption; §3.1 ('the transformer architecture from minGPT')",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "It is the paper's remedy for the CNN's over-smoothing but is \"more sensitive to hyperparameters\".",
+      "sourceQuote": "to be more sensitive to hyperparameters. The difficulty of",
+      "sourceLocator": "§3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The paper recommends starting with the CNN variant and moving to the transformer if performance is low due to task complexity or high-rate action changes, \"at the cost of additional tuning\" (§3.1).",
+      "sourceQuote": "first attempt at a new task. If performance is low due to task",
+      "sourceLocator": "§3.1 Recommendations",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "It states that the choice of noise-prediction network is independent of the visual encoder (§3.1).",
+      "sourceQuote": "prediction network εθ is independent of visual encoders,",
+      "sourceLocator": "§3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "standard ResNet-18 without pretraining, trained end-to-end, with spatial softmax pooling in place of global average pooling and GroupNorm in place of BatchNorm",
+      "sourceQuote": "standard ResNet-18 (without pretraining) as the encoder with",
+      "sourceLocator": "§3.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "GroupNorm important \"in conjunction with Exponential Moving Average\" and never states an EMA decay (§3.2)",
+      "sourceQuote": "conjunction with Exponential Moving Average He et al.",
+      "sourceLocator": "§3.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The paper treats the encoder as swappable: ResNet-34 and ViT-B/16 appear in an ablation (§5.4).",
+      "sourceQuote": "evaluated 3 different architectures: ResNet-18, ResNet-34",
+      "sourceLocator": "§5.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The noise schedule is the Square Cosine Schedule of iDDPM (§3.3).",
+      "sourceQuote": "empirically found that the Square Cosine Schedule proposed",
+      "sourceLocator": "§3.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "a policy that predicts T_p steps and executes T_a of them gives temporal consistency and robustness to idle actions (§4.3)",
+      "sourceQuote": "• Robustness to idle actions: Idle actions occur when",
+      "sourceLocator": "§4.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Position control is the best-performing action space for Diffusion Policy, whereas baselines performed best with velocity control (§4.2, §5.2-5.3).",
+      "sourceQuote": "position control for Diffusion Policy and velocity control",
+      "sourceLocator": "§5.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Rotations use 3D axis-angle for velocity control and the 6D representation of Zhou et al. (2019) for positional control (App. A.2).",
+      "sourceQuote": "6D rotation representation proposed in Zhou et al. (2019) for",
+      "sourceLocator": "App. A.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 6: p_θ(a|o) = e^{−E_θ(o,a)}/Z(o,θ)",
+      "sourceQuote": "where Z(o, θ ) is an intractable normalization constant (with",
+      "sourceLocator": "Eq. 6, §4.4 (PDF p.5)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "trained with an InfoNCE-style loss that needs negative samples ã^j to estimate Z (Eq. 7)",
+      "sourceQuote": "the intractable normalization constant Z(o, θ ). In practice,",
+      "sourceLocator": "Eq. 7, §4.4 (PDF p.6)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Eq. 8: ∇_a log p(a|o) = −∇_a E_θ(a,o) − ∇_a log Z(o,θ) [=0] ≈ −ε_θ(a,o)",
+      "sourceQuote": "∇a log p(a|o) = −∇a Eθ (a, o) − ∇a log Z(o, θ ) ≈ −εθ (a, o)",
+      "sourceLocator": "Eq. 8, §4.4 (PDF p.6)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "linear plant s_{t+1}=A s_t + B a_t + w_t with expert a_t = −K s_t and T_p = 1",
+      "sourceQuote": "st+1 = Ast + Bat + wt ,",
+      "sourceLocator": "§4.5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Eq. 9: L = MSE(ε^k, ε_θ(s_t, −K s_t + ε^k, k)); optimal denoiser ε_θ(s,a,k) = (1/σ_k)[a + K s]",
+      "sourceQuote": "L = MSE(ε k , εθ (st , −Kst + ε k , k))",
+      "sourceLocator": "Eq. 9, §4.5 (PDF p.6)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "DDIM sampling is stated to converge to the global minima at a = −K s (§4.5)",
+      "sourceQuote": "converge to the global minima at a = −Ks.",
+      "sourceLocator": "§4.5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "200 proficient-human demonstrations per robomimic task (Table 3)",
+      "sourceQuote": "Lift 1 1 7 200 300 400 Yes No",
+      "sourceLocator": "Table 3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "136 [demonstrations] for real Push-T (Table 3, App. C.1.1)",
+      "sourceQuote": "C.1.1 Demonstrations 136 demonstrations are collected",
+      "sourceLocator": "App. C.1.1; Table 3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "or from a scripted oracle (Block Push; Table 3 caption, App. A.4)",
+      "sourceQuote": "uses 1000 episodes of scripted demonstrations.",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Action data are min-max normalised per dimension to [-1,1], since DDPM clips the prediction to [-1,1] at each iteration and zero-mean unit-variance normalisation would leave part of the action space inaccessible",
+      "sourceQuote": "for most tasks. Since DDPMs clip prediction to [−1, 1] at",
+      "sourceLocator": "App. A.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "rotation dimensions are left unchanged, and near-constant dimensions are only shifted to zero mean (App. A.1)",
+      "sourceQuote": "small (e.g., near constant value), shift the data to zero-mean",
+      "sourceLocator": "App. A.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Images are randomly cropped at training and centre-cropped at inference (App. A.3).",
+      "sourceQuote": "task is indicated in Tab. 7. During inference, we take a static",
+      "sourceLocator": "App. A.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Simulation uses iDDPM with 100 training and 100 inference iterations",
+      "sourceQuote": "Nichol and Dhariwal (2021) with the same 100 denoising",
+      "sourceLocator": "App. A.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "the real-world setting uses DDIM with 100 training iterations and 16 inference iterations (App. A.4, Tables 7-8)",
+      "sourceQuote": "the inference denoising iterations to 16 therefore reducing",
+      "sourceLocator": "App. A.4; Tables 7-8 D-Iters Eval = 16",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "cosine schedule with linear warmup, 500 steps for the CNN and 1000 for the transformer",
+      "sourceQuote": "CNN-based Diffusion Policy is warmed up for 500 steps",
+      "sourceLocator": "App. A.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "learning rate 1e-4, batch size 256 (state-based) and 64 (image-based)",
+      "sourceQuote": "We used batch size of 256 for all state-based experiments",
+      "sourceLocator": "App. A.4; Tables 7-8 Lr 1e-4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "weight decay 1e-6 for the CNN (Table 7) and between 1e-3 and 1e-1 for the transformer (Table 8)",
+      "sourceQuote": "Push-T Pos 2 8 16 9 22 8 256 0.01 1e-4 1e-1 100 100",
+      "sourceLocator": "Tables 7-8 (PDF p.17)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Simulation policies train for 4500 epochs (state-based) or 3000 epochs (image-based) (§5.2)",
+      "sourceQuote": "4500 epochs, and image-based tasks for 3000 epochs. Each",
+      "sourceLocator": "§5.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "the real Push-T policies train for a fixed 12 hours per method (App. C.1.2)",
+      "sourceQuote": "C.1.2 Evaluation We used a fixed training time of 12",
+      "sourceLocator": "App. C.1.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Horizons are T_o=2, T_a=8 and T_p=16 for most CNN-based tasks (Table 7), with real Push-T using T_a=6",
+      "sourceQuote": "Lift Pos 2 8 16 2x84x84 2x76x76 256 22 1e-4 1e-6 100 100",
+      "sourceLocator": "Table 7 (PDF p.17)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "the paper finds a horizon of 8 steps \"to be optimal for most tasks that we tested\" (§5.3)",
+      "sourceQuote": "horizon of 8 steps to be optimal for most tasks that we tested.",
+      "sourceLocator": "§5.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Vision-based policies, especially the CNN, degrade as T_o grows, while state-based ones are insensitive; T_o=2 is the paper's compromise (App. B.1, Fig. 14).",
+      "sourceQuote": "vision-based Diffusion Policy, in particular the variant with",
+      "sourceLocator": "App. B.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "FiLM observation conditioning beat inpainting on all tasks except Push-T, and the DiffusionPolicy-C Push-T result in Table 1 used inpainting instead of FiLM (App. A.4).",
+      "sourceQuote": "pass-in observations is better than impainting on all tasks",
+      "sourceLocator": "App. A.4 (PDF p.16-17)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "the ResNet-18 encoder has 22M; transformer 80M with embedding dimension 768, 8 layers",
+      "sourceQuote": "Kitchen Pos 4 8 16 80 0 8 768 0.1 1e-4 1e-3 100 100",
+      "sourceLocator": "Tables 7-8",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "The policy predicts at 10 Hz; on the UR5 Push-T station the commands are linearly interpolated to 125 Hz for robot execution (§6.1, App. D.0.1)",
+      "sourceQuote": "command at 125Hz, which is linearly interpolated from the",
+      "sourceLocator": "App. D.0.1 (also §6.1)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "on the Franka station a mid-level controller running at about 1 kHz interpolates them (App. D.1)",
+      "sourceQuote": "mid-level controller runs around 1kHz. Desired end effector",
+      "sourceLocator": "App. D.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "in simulation the policy tolerates up to 4 steps of latency (§5.3, Fig. 5)",
+      "sourceQuote": "performance with latency up to 4 steps (Fig 5). We also find",
+      "sourceLocator": "§5.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "positions existing explicit policies as prone to mode collapse and existing implicit policies as unstable to train because they need negative samples (§8)",
+      "sourceQuote": "et al. 2021) are unstable to train due to the necessity of",
+      "sourceLocator": "§8 Related Work",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Combines action-sequence prediction with receding-horizon control, and conditions on observations so that the visual representation is extracted once regardless of the number of denoising iterations (§1).",
+      "sourceQuote": "policy’s capability to predict high-dimensional action",
+      "sourceLocator": "§1 (Closed-loop action sequences)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "time-series diffusion transformer ... minimises over-smoothing and gives state-of-the-art results on tasks that need high-frequency action changes and velocity control (§1)",
+      "sourceQuote": "minimizes the over-smoothing effects of typical",
+      "sourceLocator": "§1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Reports concurrent work by Pearce et al., Reuss et al. and Hansen-Estruch et al. ... empirical findings largely concur in the simulated regime; ... focuses on action spaces and real-world design",
+      "sourceQuote": "empirical findings largely concur in the simulated regime.",
+      "sourceLocator": "§8",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Across 15 tasks from 4 benchmarks the paper reports an average improvement of 46.9% (Abstract, §5.3, App. B.2), as reported by the paper; App. B.2 computes it over the simulation results of Tables 1, 2 and 4 (mh results ignored).",
+      "sourceQuote": "and Tab. 4 (mh results ignored), we find the maximum",
+      "sourceLocator": "App. B.2 (0.46858 ≈ 46.9%); §5.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Baselines are reported at their best from any source: LSTM-GMM (the BC-RNN of robomimic) as reproduced by the authors, and BET and IBC from the numbers reported in their original papers, each in its best action space (§5.2).",
+      "sourceQuote": "our reproduced result (LSTM-GMM) or original number",
+      "sourceLocator": "§5.2 Evaluation Methodology",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "State-based robomimic (Table 1; max-checkpoint success, the first of the paper's max / last-10-average pair): Transport (ph) 0.94 CNN and 1.00 transformer vs 0.76 LSTM-GMM and 0.38 BET; ToolHang (ph) 1.00 transformer vs 0.67 LSTM-GMM; Square (ph) 1.00 vs 0.95",
+      "sourceQuote": "DiffusionPolicy-T 1.00/1.00 1.00/1.00 1.00/1.00 1.00/0.94 1.00/0.89 0.95/0.81 1.00/0.84 0.62/0.35 1.00/0.87 0.95/0.79",
+      "sourceLocator": "Table 1 (PDF p.7)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Image-based robomimic (Table 2; max-checkpoint success): ToolHang (ph) 0.95 CNN vs 0.68 LSTM-GMM; Transport (ph) 1.00 vs 0.88",
+      "sourceQuote": "DiffusionPolicy-C 1.00/1.00 1.00/1.00 1.00/0.97 1.00/0.96 0.98/0.92 0.98/0.84 1.00/0.93 0.89/0.69 0.95/0.73 0.91/0.84",
+      "sourceLocator": "Table 2 (PDF p.7)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Multi-stage (Table 4): Block Push p2 0.94 transformer vs 0.71 BET, a 32% relative improvement that the paper's text also states (§5.3)",
+      "sourceQuote": "DiffusionPolicy-T 0.99 0.94 1.00 0.99 0.99 0.96",
+      "sourceLocator": "Table 4 (PDF p.8); §5.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Kitchen p4 0.99 for the CNN variant against 0.44 for BET",
+      "sourceQuote": "BET 0.96 0.71 0.99 0.93 0.71 0.44",
+      "sourceLocator": "Table 4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Real-world Push-T (Table 6, §6.1): 0.95 success and 0.80 IoU end-to-end CNN vs 1.00 and 0.84 human; best LSTM-GMM 0.20, best IBC 0.00",
+      "sourceQuote": "Succ% 1.00 0.00 0.00 0.20 0.10 0.65 0.15 0.80 0.95",
+      "sourceLocator": "Table 6 (PDF p.9)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "In Table 6, the same policy with a pretrained ImageNet encoder gets 0.15 success, with R3M 0.80, and with the end-to-end encoder 0.95.",
+      "sourceQuote": "Diffusion Policy with pre-trained vision encoders (ImageNet",
+      "sourceLocator": "§6.1, Table 6 (PDF p.9)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Real-world Mug Flip: 90% success over 20 trials, against 0% for an LSTM-GMM trained on a subset of the same data (§6.2, Fig. 9).",
+      "sourceQuote": "this task with 90% success rate over 20 trials. The richness",
+      "sourceLocator": "§6.2; Fig. 9 (Succ % 1.0 / 0.0 / 0.9)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Pour and Spread: IoU 0.74 against 0.79 for Pour and coverage 0.77 against 0.79 for Spread (§6.3, Fig. 10)",
+      "sourceQuote": "Diffusion Policy 0.74 0.79 0.77 1.00",
+      "sourceLocator": "Fig. 10 table",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Bimanual: Egg Beater 55% over 20 trials (210 demonstrations), Mat Unrolling 75% (162) and Shirt Folding 75% (284), each over 20 trials (§7.3-7.5)",
+      "sourceQuote": "task with 75% success rate over 20 trials, trained using 284",
+      "sourceLocator": "§7.3-7.5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Encoder ablation (Table 5): end-to-end ResNet-18 0.94, ResNet-34 0.92; frozen ResNet-18 0.58, ResNet-34 0.40, CLIP ViT-B 0.70; ViT-B/16 from scratch 22%; finetuned CLIP ViT-B/16 0.98",
+      "sourceQuote": "ViT-base (clip) 0.22 0.70 0.98",
+      "sourceLocator": "Table 5 (PDF p.9)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "inherits the limitations of behavior cloning ...; higher computational cost and inference latency than simpler methods such as LSTM-GMM, partly mitigated by action-sequence prediction but possibly insufficient for high-rate control (§9)",
+      "sourceQuote": "higher computational costs and inference latency compared",
+      "sourceLocator": "§9",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "transformer: optimal attention dropout and weight decay vary greatly (0.01 on Push-T vs 0.3, weight decay 1e-1 vs 1e-3; Table 8), and increasing transformer size, in particular the number of layers, sometimes hurts (§3.1, App. A.4)",
+      "sourceQuote": "attention dropout rate and weight decay varies greatly",
+      "sourceLocator": "App. A.4; Table 8",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Too long an action horizon reduces performance through slow reaction (§5.3, Fig. 5).",
+      "sourceQuote": "portions of the demonstration, but too long a horizon reduces",
+      "sourceLocator": "§5.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Training a ViT-B/16 encoder from scratch is challenging (22% success on Square (ph), §5.4, Table 5)",
+      "sourceQuote": "(with only 22% success rate), likely due to the limited",
+      "sourceLocator": "§5.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "in Table 6 a pretrained ImageNet encoder is far worse than the end-to-end encoder (0.15 against 0.95)",
+      "sourceQuote": "Diffusion Policy with pre-trained vision encoders (ImageNet",
+      "sourceLocator": "§6.1, Table 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Bimanual failures: Egg Beater out-of-domain initial position or missed/lost crank handle; Mat Unrolling missed initial grasps and repeated behaviour; Shirt Folding missed grasps for the initial fold and inability to stop adjusting (§7.3-7.5)",
+      "sourceQuote": "and the policy being unable to stop adjusting the shirt at the",
+      "sourceLocator": "§7.3-7.5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "robomimic evaluation used only 22 environment initialisations instead of 50; does not change conclusion because all baselines are evaluated the same way (§5.2 footnote, §11)",
+      "sourceQuote": "∗ Due to a bug in our evaluation code, only 22 environment initializations",
+      "sourceLocator": "§5.2 footnote",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Reference 1: Chi, C., Xu, Z., Feng, S., Cousineau, E., Du, Y., Burchfiel, B., Tedrake, R., & Song, S. ... Extended version (arXiv 2303.04137v5, 2024) of the Robotics: Science and Systems 2023 paper by Chi, Feng, Du, Xu, Cousineau, Burchfiel and Song.",
+      "sourceQuote": "Chi C, Feng S, Du Y, Xu Z, Cousineau E, Burchfiel B and Song S",
+      "sourceLocator": "v5 reference list (RSS 2023 entry); header 'arXiv:2303.04137v5 [cs.RO] 14 Mar 2024'",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "References 2-5: He et al. CVPR 2016; Wu & He ECCV 2018; Vaswani et al. NeurIPS 2017; Dosovitskiy et al. ICLR 2021",
+      "sourceQuote": "Deep Residual Learning for Image Recognition",
+      "sourceLocator": "he2016-resnet title; index.yaml",
+      "sourceId": "he2016-resnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Reference 6: Radford, A. et al. Learning Transferable Visual Models From Natural Language Supervision. ICML, 2021. arXiv 2103.00020",
+      "sourceQuote": "Learning Transferable Visual Models From Natural Language Supervision",
+      "sourceLocator": "radford2021-clip title; index.yaml venue 'ICML 2021', arxiv 2103.00020",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "All the head-to-head evidence is in OpenVLA's paper (Tables 7 and 12), not this one.",
+      "sourceQuote": "Comparisons. We compare to Diffusion Policy [3], a state-of-the-art data-efficient imitation learning",
+      "sourceLocator": "OpenVLA §5.2; App. B.3.2 Table 7; App. E.2 Table 12",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "There Diffusion Policy was trained from scratch on 10-150 demonstrations per task and set against a fine-tuned 7B OpenVLA.",
+      "sourceQuote": "scratch on seven Franka Emika Panda tasks (10–150 demonstrations each), as well as generalist robot policies",
+      "sourceLocator": "OpenVLA Fig. 5 caption; §5.2; App. B.3.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Franka-Tabletop 48.5 ± 4.9% for Diffusion Policy against 67.2 ± 4.0% (Table 7, full variant)",
+      "sourceQuote": "Average 48.5±4.9% 43.4±4.7% 43.4±4.4% 43.4±4.6% 67.2±4.0%",
+      "sourceLocator": "OpenVLA Table 7, Franka-Tabletop 'Average' row (PDF p.32)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Franka-DROID 35.0 ± 8.0% against 58.3 ± 7.2% (Table 7, full variant)",
+      "sourceQuote": "Average 35.0±8.0% 26.7±7.5% 38.3±8.5% 21.7±6.6% 58.3±7.2%",
+      "sourceLocator": "OpenVLA Table 7, Franka-DROID 'Average' row (PDF p.32)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "the matched variant scored 43.4% on Franka-Tabletop",
+      "sourceQuote": "Average 48.5±4.9% 43.4±4.7% 43.4±4.4% 43.4±4.6% 67.2±4.0%",
+      "sourceLocator": "OpenVLA Table 7 (second column, 'Diffusion Policy (matched)'); §5.2 footnote 3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Put Carrot in Bowl at 90.0% against 70.0%",
+      "sourceQuote": "“Put Carrot in Bowl” (in-distribution) 10 90.0% 80.0% 40.0% 70.0% 70.0%",
+      "sourceLocator": "OpenVLA Table 7 (PDF p.32)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Pour Corn into Pot at 100.0% against 50.0%",
+      "sourceQuote": "“Pour Corn into Pot” (in-distribution) 10 100.0% 90.0% 0.0% 10.0% 50.0%",
+      "sourceLocator": "OpenVLA Table 7 (PDF p.32)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "OpenVLA matches or beats it on Flip Pot Upright",
+      "sourceQuote": "“Flip Pot Upright” (OOD) 5 50.0% 20.0% 0.0% 40.0% 80.0%",
+      "sourceLocator": "OpenVLA Table 7",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "and [OpenVLA matches or beats it] on the diverse multi-instruction tasks",
+      "sourceQuote": "pretrained generalist policies perform better in more diverse fine-tuning tasks that involve multiple",
+      "sourceLocator": "OpenVLA §5.2; Table 7",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "OpenVLA's authors note Diffusion Policy's smoother, more precise trajectories on narrow dexterous tasks.",
+      "sourceQuote": "but highly dexterous tasks, Diffusion Policy still shows smoother and more precise trajectories;",
+      "sourceLocator": "OpenVLA §5.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "On LIBERO (Table 12) the averages are 72.4 ± 0.7% against 76.5 ± 0.6%",
+      "sourceQuote": "Diffusion Policy from scratch 78.3 ± 1.1% 3 92.5 ± 0.7% 1 68.3 ± 1.2% 3 50.5 ± 1.3% 3 72.4 ± 0.7% 2.5",
+      "sourceLocator": "OpenVLA Table 12 (PDF p.37)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "with Diffusion Policy best on the Object suite, 92.5 ± 0.7% against 88.4 ± 0.8%",
+      "sourceQuote": "OpenVLA fine-tuned (ours) 84.7 ± 0.9% 1 88.4 ± 0.8% 2 79.2 ± 1.0% 2 53.7 ± 1.3% 1 76.5 ± 0.6% 1.5",
+      "sourceLocator": "OpenVLA Table 12 (PDF p.37)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "That protocol uses the DROID-paper Diffusion Policy implementation with DistilBERT language embeddings",
+      "sourceQuote": "We use the implementation of Diffusion Policy that is described in the DROID dataset paper [11], which",
+      "sourceLocator": "OpenVLA App. E.1 footnote 8",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "a third-person camera only, so it is not this paper's setup",
+      "sourceQuote": "For all methods in our comparisons, we only utilize the static third-person camera images;",
+      "sourceLocator": "OpenVLA App. E.1 item 5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "relation feeds_into octo (confidence medium); caution: \"Octo reuses Diffusion Policy's conditional denoising of action chunks as a small MLP head on transformer readout tokens, not Chi's CNN/transformer denoiser.\"",
+      "sourceQuote": "tinuous, multi-modal action distributions [34, 17]. Importantly,",
+      "sourceLocator": "Octo §III-C Training objective; §III-A; App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [
+    {
+      "id": "c062",
+      "claim": "The authors' repository provides Colab notebooks for the state-based and vision-based environments, and for each experiment behind the paper's Tables 1, 2 and 4 (as the README numbers them) a config.yaml, training and evaluation logs, and the best and last checkpoints, hosted on the project website.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "README at 5ba07ac (live gh api)",
+      "sourceId": "repo:real-stanford/diffusion_policy@5ba07ac",
+      "quoteVerified": null,
+      "note": "No cached source holds the repository README/API data; this was confirmed live earlier today (earlier verdict, same claim) and was not re-requested per instructions. Needed for a cache-backed verdict: a pinned README/LICENSE cache under docs/sources/.cache/.",
+      "proposedFix": "No text change (old text = new text); keep as is unless a repo cache contradicts it.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "It also provides the training data downloads and the setup of the real-robot Push-T task (UR5, two RealSense D415 cameras, SpaceMouse teleoperation).",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "README at 5ba07ac, 'Real Robot' / 'Download Training Data'",
+      "sourceId": "repo:real-stanford/diffusion_policy@5ba07ac",
+      "quoteVerified": null,
+      "note": "No cached source holds the repository README/API data; this was confirmed live earlier today (earlier verdict, same claim) and was not re-requested per instructions. Needed for a cache-backed verdict: a pinned README/LICENSE cache under docs/sources/.cache/.",
+      "proposedFix": "No text change (old text = new text); keep as is unless a repo cache contradicts it.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "The repository is not a fork and is not archived.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "gh api repos/real-stanford/diffusion_policy (live)",
+      "sourceId": "repo:real-stanford/diffusion_policy@5ba07ac",
+      "quoteVerified": null,
+      "note": "No cached source holds the repository README/API data; this was confirmed live earlier today (earlier verdict, same claim) and was not re-requested per instructions. Needed for a cache-backed verdict: a pinned README/LICENSE cache under docs/sources/.cache/.",
+      "proposedFix": "No text change (old text = new text); keep as is unless a repo cache contradicts it.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "implementations[]: official, real-stanford/diffusion_policy, commit 5ba07ac6661db573af695b419a7947ecb704690f, framework pytorch, license MIT",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "gh api (live): commits/5ba07ac..., contents/LICENSE@5ba07ac, conda_environment.yaml",
+      "sourceId": "repo:real-stanford/diffusion_policy@5ba07ac",
+      "quoteVerified": null,
+      "note": "No cached source holds the repository README/API data; this was confirmed live earlier today (earlier verdict, same claim) and was not re-requested per instructions. Needed for a cache-backed verdict: a pinned README/LICENSE cache under docs/sources/.cache/.",
+      "proposedFix": "No text change (old text = new text); keep as is unless a repo cache contradicts it.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "its code is MIT-licensed",
+      "location": "Implementations (moved from Limitations since the earlier pass)",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "LICENSE at 5ba07ac (live check earlier today)",
+      "sourceId": "repo:real-stanford/diffusion_policy@5ba07ac",
+      "quoteVerified": null,
+      "note": "Licence fact now sits in # Implementations (earlier finding applied). Not in any cache; confirmed live earlier today, not re-requested.",
+      "proposedFix": "No text change (old text = new text).",
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "Reference 7: Kim, M. J. et al. OpenVLA: An Open-Source Vision-Language-Action Model. 2024. arXiv 2406.09246",
+      "location": "References 7 (new)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "An Open-Source Vision-Language-Action Model",
+      "sourceLocator": "kim2024-openvla title (cache arXiv 2406.09246v3); index.yaml venue 'Conference on Robot Learning', year 2024",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Title, year and arXiv id match; the venue in index.yaml (Conference on Robot Learning) is omitted, while entries 2-6 all give a venue (and content/models/pi0.md cites the same paper as 'CoRL, 2024').",
+      "proposedFix": "old: \"*OpenVLA: An Open-Source Vision-Language-Action Model.* 2024.\" -> new: \"*OpenVLA: An Open-Source Vision-Language-Action Model.* CoRL, 2024.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c099",
+      "claim": "Diffusion Policy wins the narrow single-instruction tasks in-distribution, Put Carrot in Bowl ... and Pour Corn into Pot ...",
+      "location": "Assessment, ## When to choose Diffusion Policy over OpenVLA, para 1 s4",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "“Flip Pot Upright” (in-distribution) 10 100.0% 85.0% 40.0% 85.0% 100.0%",
+      "sourceLocator": "OpenVLA Table 7; App. B.3.1 ('the first three of six tasks correspond to single-instruction tasks')",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "There are three narrow single-instruction tasks; in distribution DP wins two (Carrot, Corn) and ties the third (Flip Pot 100.0 vs 100.0). The appositive reads as if the two named tasks were 'the narrow single-instruction tasks'. (Out of distribution OpenVLA also wins Carrot, 40.0 vs 20.0, and Flip Pot, 80.0 vs 50.0.)",
+      "proposedFix": "old: \"Diffusion Policy wins the narrow single-instruction tasks in-distribution, Put Carrot in Bowl\" -> new: \"In distribution, Diffusion Policy wins two of the three narrow single-instruction tasks, Put Carrot in Bowl\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c109",
+      "claim": "For scale, this paper lists denoisers from 9M (transformer, several simulation tasks) to 256M (CNN, most simulation tasks), against 7B for OpenVLA.",
+      "location": "Assessment, ## When to choose Diffusion Policy over OpenVLA, para 2 s3",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "Transport Pos 2 8 16 4x84x85 4x76x76 264 45 1e-4 1e-6 100 100",
+      "sourceLocator": "Chi Table 7 (PDF p.17)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "The largest denoiser listed is the 264M CNN on Transport, not 256M; 'from 9M to 256M' states the wrong upper bound. 9M (Table 8) and OpenVLA 7B ('a 7B-parameter open-source VLA') are correct. The comparison is denoiser-only against OpenVLA's whole model; the ResNet-18 encoder adds 22M (45M on Transport), which keeps the comparison fair if mentioned.",
+      "proposedFix": "old: \"to 256M (CNN, most simulation tasks), against 7B for OpenVLA.\" -> new: \"to 264M (CNN, Transport; 256M on most simulation tasks), plus a 22M ResNet-18 encoder (45M on Transport) on image tasks, against 7B for OpenVLA.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c110",
+      "claim": "Choosing Diffusion Policy for a narrow, dexterous task with its own demonstration set, and OpenVLA for varied language instructions, is an inference from the two papers, not a statement of either.",
+      "location": "Assessment, ## When to choose Diffusion Policy over OpenVLA, para 3",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "success rate across all tested tasks, suggesting that it can be a strong default option for imitation",
+      "sourceLocator": "OpenVLA §5.2 (and Fig. 5 caption)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "OpenVLA's paper does state the OpenVLA half: next line 'learning tasks, particularly if they involve a diverse set of language instructions.' The Fig. 5 caption goes further ('suggesting that it is an effective default for learning a policy on a downstream task'). Only the Diffusion Policy half is the page's inference (supported by Table 7 and the 'smoother and more precise trajectories' remark). 'Not a statement of either' is wrong and understates OpenVLA's own recommendation.",
+      "proposedFix": "old: \"Choosing Diffusion Policy for a narrow, dexterous task with its own demonstration set, and OpenVLA for varied language instructions, is an inference from the two papers, not a statement of either.\" -> new: \"OpenVLA's authors suggest fine-tuned OpenVLA as a strong default for imitation learning, particularly with a diverse set of language instructions (§5.2). Preferring Diffusion Policy for a narrow, dexterous task with its own demonstration set is an inference from their Table 7 and their remark on smoother trajectories, not a statement of either paper.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c111",
+      "claim": "Heading '## When to choose Diffusion Policy over OpenVLA' is preceded by a blank line",
+      "location": "line 128 (after the last Limitations bullet)",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Editorial check requested by the task, not a source claim: the heading follows the list item on line 127 directly, with no blank line. All other headings are preceded by blank lines.",
+      "proposedFix": "old: \"evaluated the same way (§5.2 footnote, §11).\\n## When to choose Diffusion Policy over OpenVLA\" -> new: \"evaluated the same way (§5.2 footnote, §11).\\n\\n## When to choose Diffusion Policy over OpenVLA\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c113",
+      "claim": "relation compared_with openvla (confidence medium); caution: \"Evidence is OpenVLA's Franka study: from-scratch DP wins narrow dexterous tasks, fine-tuned OpenVLA wins diverse language-conditioned ones.\"",
+      "location": "frontmatter relations[1]",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Comparisons. We compare to Diffusion Policy [3], a state-of-the-art data-efficient imitation learning",
+      "sourceLocator": "OpenVLA §5.2; Table 7; App. E.2 Table 12",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Type, direction (DP hosts; 2023 is older) and medium confidence are supported: OpenVLA positions DP as a peer choice for learning a downstream policy ('a strong default option for imitation' learning vs DP trained from scratch on the same data). The caution has two problems: (1) it names only the Franka study, while the hosted section also rests on LIBERO (Table 12); (2) 'DP wins narrow dexterous tasks' overstates Table 7: in distribution DP wins 2 of 3 narrow tasks and ties Flip Pot; OOD OpenVLA wins Carrot and Flip Pot.",
+      "proposedFix": "old: \"Evidence is OpenVLA's Franka study: from-scratch DP wins narrow dexterous tasks, fine-tuned OpenVLA wins diverse language-conditioned ones.\" -> new: \"Evidence is OpenVLA's Franka and LIBERO tests: from-scratch DP leads on most narrow single-instruction tasks, fine-tuned OpenVLA on diverse language-conditioned ones.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/diffusion-policy.md (caution as dictated)",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Frontmatter summary states the 46.9% average 'across 15 tasks of 4 benchmarks' without the scope the body now gives: App. B.2 computes it over the simulation results of Tables 1, 2 and 4 only (mh ignored), not the real-world tasks.",
+      "location": "frontmatter summary",
+      "sourceQuote": "and Tab. 4 (mh results ignored), we find the maximum",
+      "sourceLocator": "App. B.2; §5.3 ('our simulation benchmark study (Tabs 1, 2 and 4)')",
+      "sourceId": "chi2023-diffusion-policy",
+      "proposedFix": "old: \"46.9% average improvement over baselines across 15 tasks of 4 benchmarks, as reported by the paper.\" -> new: \"46.9% average improvement over baselines, as reported by the paper for its simulation benchmarks (Tables 1, 2 and 4).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7: full re-verification against the Diffusion Policy (arXiv v5, extended version), OpenVLA, Octo and other cited papers after the OpenVLA comparison section was added; seven dictated fixes (incl. the openvla caution and the summary) then applied, not re-read"
+}

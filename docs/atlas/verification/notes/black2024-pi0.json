@@ -1,0 +1,864 @@
+{
+  "slug": "black2024-pi0",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "beb2132c9ee227f2eb85de7155cee613a5d0b2e951be71747addc6692fa6dd72",
+  "sources": [
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.txt",
+      "cacheHash": "04a30cae659e05ba6c62a8cf9f7ae55d21adaf5c7750f5c9ef9a63f2d7b69c60",
+      "reason": "html_equation_sign_discrepancy: ar5iv HTML (v4) annotates the flow-matching target as u = ε − A_t; the rendered PDF p. 5 and the pdftotext give u = A_t − ε, the only sign consistent with A^τ = τA + (1−τ)ε and forward Euler from τ=0 to 1. PDF is authoritative.; edition_note: Cache is arXiv v4 (8 Jan 2026); the index entry also carries an RSS 2025 DOI. Claims judged against arXiv v4 only."
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.html",
+      "cacheHash": "7b1d699ac425c0d214d85331062267afedb3f87c8fd48079c99e4ea62e2434ed",
+      "reason": "html_equation_sign_discrepancy: ar5iv HTML (v4) annotates the flow-matching target as u = ε − A_t; the rendered PDF p. 5 and the pdftotext give u = A_t − ε, the only sign consistent with A^τ = τA + (1−τ)ε and forward Euler from τ=0 to 1. PDF is authoritative.; edition_note: Cache is arXiv v4 (8 Jan 2026); the index entry also carries an RSS 2025 DOI. Claims judged against arXiv v4 only."
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.pdf",
+      "cacheHash": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+      "reason": "html_equation_sign_discrepancy: ar5iv HTML (v4) annotates the flow-matching target as u = ε − A_t; the rendered PDF p. 5 and the pdftotext give u = A_t − ε, the only sign consistent with A^τ = τA + (1−τ)ε and forward Euler from τ=0 to 1. PDF is authoritative.; edition_note: Cache is arXiv v4 (8 Jan 2026); the index entry also carries an RSS 2025 DOI. Claims judged against arXiv v4 only."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 77,
+    "derived": 2,
+    "mismatch": 8,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "o_t = [I_t^1, ..., I_t^n, l_t, q_t]",
+      "sourceQuote": "such that ot = [I1t , ..., Int , ℓt , qt ]",
+      "sourceLocator": "§IV para 'Formally...'; PDF p. 5",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "I_t^i are RGB images (2 or 3 per robot)",
+      "sourceQuote": "(with 2 or 3 images per robot), ℓt is a sequence of language",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "q_t is a vector of joint angles (proprioceptive state)",
+      "sourceQuote": "tokens, and qt is a vector of joint angles.",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "A_t = [a_t, a_{t+1}, ..., a_{t+H-1}] action chunk of future actions",
+      "sourceQuote": "where At = [at , at+1 , ..., at+H−1 ] corresponds to an action",
+      "sourceLocator": "§IV; PDF p. 5",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "H = 50 for the paper's tasks",
+      "sourceQuote": "chunk of future actions (we use H = 50 for our tasks), and ot",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "State/action vectors have the dimensionality of the largest robot (18); lower-dimensional robots zero-padded",
+      "sourceQuote": "dimensionality of the largest robot in the dataset (18 in our",
+      "sourceLocator": "§V-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "missing image slots are masked (§V-A)",
+      "sourceQuote": "three images, we also mask out the missing image slots.",
+      "sourceLocator": "§V-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The model learns p(A_t | o_t)",
+      "sourceQuote": "Formally, we want to model the data distribution p(At |ot ),",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Control rates up to 50 Hz are claimed (§I)",
+      "sourceQuote": "at frequencies of up to 50 Hz for dexterous tasks such as",
+      "sourceLocator": "§I",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "PaliGemma, 3B parameters",
+      "sourceQuote": "source 3 billion parameter VLM that offers a convenient trade-",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "action expert, about 300M parameters, initialised from scratch",
+      "sourceQuote": "for the action expert (which is initialized from scratch) for a",
+      "sourceLocator": "§IV; App. B ('∼300M')",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "the two weight sets interact only through self-attention layers; images+language to VLM weights, state+noisy actions to action expert",
+      "sourceQuote": "weights interact only through the transformer",
+      "sourceLocator": "App. B 'Action expert'",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "analogous to a mixture of experts with two mixture elements",
+      "sourceQuote": "mixture of experts [45, 25, 12, 16] with two mixture elements,",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "L^tau(theta) = E_{p(A_t|o_t), q(A_t^tau|A_t)} || v_theta(A_t^tau, o_t) - u(A_t^tau|A_t) ||^2",
+      "sourceQuote": "Lτ (θ) = Ep(At |ot ),q(Aτt |At ) ||vθ (Aτt , ot ) − u(Aτt |At )||2 ,",
+      "sourceLocator": "§IV, PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "tau in [0,1] flow-matching timestep (superscript), t robot timestep (subscript)",
+      "sourceQuote": "denote flow matching timesteps, with τ ∈ [0, 1]. Recent",
+      "sourceLocator": "§IV, PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "q(A_t^tau | A_t) = N(tau A_t, (1-tau) I)",
+      "sourceQuote": "by q(Aτt |At ) = N (τ At , (1 − τ )I). In practice, the network",
+      "sourceLocator": "§IV, PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "eps ~ N(0, I); noisy actions A_t^tau = tau A_t + (1-tau) eps",
+      "sourceQuote": "Aτt = τ At + (1 − τ )ϵ, and then training",
+      "sourceLocator": "§IV, PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "target u(A_t^tau | A_t) = A_t - eps (PDF), ar5iv prints the opposite sign",
+      "sourceQuote": "field u(Aτt |At ) = At − ϵ. The action expert uses a full",
+      "sourceLocator": "§IV, PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "A_t^{tau+delta} = A_t^tau + delta v_theta(A_t^tau, o_t) (forward Euler)",
+      "sourceQuote": "Aτt +δ = Aτt + δvθ (Aτt , ot ),",
+      "sourceLocator": "§IV, PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Integrate from tau=0 (noise, A_t^0 ~ N(0,I)) to tau=1",
+      "sourceQuote": "learned vector field from τ = 0 to τ = 1, starting with random",
+      "sourceLocator": "§IV, PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "10 steps (delta = 0.1)",
+      "sourceQuote": "steps (corresponding to δ = 0.1) in our experiments. Note",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "KV of the observation prefix cached; only the action suffix recomputed per step",
+      "sourceQuote": "the attention keys and values for the prefix ot and only",
+      "sourceLocator": "§IV; App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Pre-training then post-training; diverse data teaches recovery, post-training teaches fluent execution",
+      "sourceQuote": "Intuitively, training only on high-quality data does not teach",
+      "sourceLocator": "§I; §V",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C1 quote 'The contributions of our work consist of a novel generalist'",
+      "sourceQuote": "The contributions of our work consist of a novel generalist",
+      "sourceLocator": "§I",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C2 quote 'we use a novel action expert that augments the'",
+      "sourceQuote": "with VLMs, we use a novel action expert that augments the",
+      "sourceLocator": "§I",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C3 quotes 'introduce what to our knowledge is the first flow matching' / 'high-frequency action chunks for dexterous'",
+      "sourceQuote": "introduce what to our knowledge is the first flow matching",
+      "sourceLocator": "§II",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C4 quotes 'represents by far the largest robot learning' / 'in terms of the amount of robot data'",
+      "sourceQuote": "knowledge, this represents by far the largest robot learning",
+      "sourceLocator": "§II",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "about 10,000 hours of demonstrations plus OXE",
+      "sourceQuote": "larger dataset, with about 10,000 hours of demonstrations,",
+      "sourceLocator": "§II",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C5 quote 'a new state of the art in dexterous robot' (§VI-D)",
+      "sourceQuote": "tasks represents a new state of the art in dexterous robot",
+      "sourceLocator": "§VI-D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C5 quotes 'To our knowledge, our work' ... 'robot learning literature.' (§II)",
+      "sourceQuote": "demonstrates the longest dexterous tasks in the end-to-end",
+      "sourceLocator": "§II (end)",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C6 'fundamentally integrative'",
+      "sourceQuote": "fundamentally integrative, focusing on a framework for robot",
+      "sourceLocator": "§II",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Chunks executed open-loop; temporal ensembling 'found that it hurt'",
+      "sourceQuote": "temporal ensembling [57] early on and found that it hurt",
+      "sourceLocator": "App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "'framework is compatible with any base pre-trained VLM.'; PaliGemma chosen 'for convenience and because of its comparatively' small size (§III)",
+      "sourceQuote": "framework is compatible with any base pre-trained VLM.",
+      "sourceLocator": "§III (end)",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Post-training data high quality, consistent and fluent; pre-training data diverse",
+      "sourceQuote": "task execution, which should exhibit a consistent and fluent",
+      "sourceLocator": "§V",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Blockwise causal mask, 3 blocks; prefix does not attend to later blocks (minimise shift from PaliGemma pre-training); state block cacheable",
+      "sourceQuote": "Attention mask. π0 uses a blockwise causal attention mask",
+      "sourceLocator": "App. B 'Attention mask'",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Latency for an NVIDIA GeForce RTX 4090 with 3 camera images",
+      "sourceQuote": "the computation time for this operation with 3 camera images.",
+      "sourceLocator": "App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "data weighting 'remains an open problem'",
+      "sourceQuote": "how it should be weighted remains an open problem. Not all",
+      "sourceLocator": "§VII",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "'tasks in our evaluation work reliably, and it remains unclear'",
+      "sourceQuote": "tasks in our evaluation work reliably, and it remains unclear",
+      "sourceLocator": "§VII",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "'to much more distinct domains, such as autonomous driving,'",
+      "sourceQuote": "to much more distinct domains, such as autonomous driving,",
+      "sourceLocator": "§VII",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "'results in a brittle model that does not reliably recover from' / 'does not always exhibit the fluent strategies demonstrated in'",
+      "sourceQuote": "results in a brittle model that does not reliably recover from",
+      "sourceLocator": "§VII",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "'it is difficult to remove this confounder' (§VI-B)",
+      "sourceQuote": "unfortunately, it is difficult to remove this confounder, because",
+      "sourceLocator": "§VI-B",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "compute parity version 160k steps vs 700k",
+      "sourceQuote": "which is trained for only 160k steps (as opposed to 700k",
+      "sourceLocator": "§VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "OpenVLA struggles: 'its autoregressive' discretization architecture 'does not support action chunks'",
+      "sourceQuote": "OpenVLA struggles on these tasks because its autoregressive",
+      "sourceLocator": "§VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "p(tau) = Beta((s - tau)/s; 1.5, 1)",
+      "sourceQuote": "by p(τ ) = Beta( s−τ",
+      "sourceLocator": "App. B 'Sampling the flow matching timestep'; PDF p. 16 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "cutoff s = 0.999; no samples above s; allows delta > 1/1000, up to 1,000 integration steps",
+      "sourceQuote": "or up to 1,000 integration steps.",
+      "sourceLocator": "App. B; Fig. 14; PDF p. 16",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Low tau = noisier actions emphasised",
+      "sourceQuote": "lower timesteps (corresponding to noisier actions), and does",
+      "sourceLocator": "Fig. 14 caption",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Stated reason: predicting E[A_t|o_t] is harder than the image-synthesis analogue",
+      "sourceQuote": "robot observation (i.e., learning E[At |ot ]) is a much harder",
+      "sourceLocator": "App. B",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Original flow matching papers sample tau ~ U(0,1); Esser et al. logit-normal emphasising middle timesteps",
+      "sourceQuote": "from a uniform distribution: τ ∼ U(0, 1). Esser et al. [14]",
+      "sourceLocator": "App. B",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Task-robot sampling weight n^0.43, down-weights over-represented combinations",
+      "sourceQuote": "we weight each task-robot combination by n0.43 , where n",
+      "sourceLocator": "§V-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table I: image encoders 14 ms; observation forward 32 ms; 10-step action forward 27 ms; network 13 ms; on-board 73 ms; off-board 86 ms",
+      "sourceQuote": "x10 action forward pass (flow) 27 ms",
+      "sourceLocator": "App. D, Table I; PDF p. 16",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "20 Hz UR5e/Franka infer every 0.8 s (after 16 actions); others 50 Hz every 0.5 s (after 25)",
+      "sourceQuote": "and Franka robots, we run inference every 0.8 seconds (after",
+      "sourceLocator": "App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "OpenVLA (7B, autoregressive discretised actions)",
+      "sourceQuote": "compare to OpenVLA [24], a 7B parameter VLA model that",
+      "sourceLocator": "§VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Octo (93M, diffusion head, not a VLA)",
+      "sourceQuote": "smaller 93M parameter model. While Octo is not a VLA, it",
+      "sourceLocator": "§VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "ACT, Diffusion Policy (trained only on the fine-tuning data)",
+      "sourceQuote": "smaller datasets. ACT and Diffusion Policy are trained only",
+      "sourceLocator": "§VI-C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "π0-small (470M, no VLM initialisation)",
+      "sourceQuote": "which we refer to as π0 -small, has 470M parameters, does not",
+      "sourceLocator": "§IV 'Non-VLM baseline model'",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "normalised score averaged over 10 episodes per task and method",
+      "sourceQuote": "10 episodes per task and method, where an episode receives a",
+      "sourceLocator": "§VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "OpenVLA and Octo retrained on the full mixture (160k and 320k steps)",
+      "sourceQuote": "number of steps provided to the baselines (160k for OpenVLA,",
+      "sourceLocator": "§VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "'by far the best results across' the board",
+      "sourceQuote": "in Figure 7, show that π0 attains by far the best results across",
+      "sourceLocator": "§VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation none brohan2023-rt2 (confidence medium)",
+      "sourceQuote": "language action (VLA) models, which use pre-trained VLMs",
+      "sourceLocator": "§I; §II",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "relation none driess2023-palme",
+      "sourceQuote": "standard late fusion VLM recipe [3, 11, 30], image encoders",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "relation none flamingo",
+      "sourceQuote": "standard late fusion VLM recipe [3, 11, 30], image encoders",
+      "sourceLocator": "§IV; ref [3]",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "relation none llava",
+      "sourceQuote": "standard late fusion VLM recipe [3, 11, 30], image encoders",
+      "sourceLocator": "§IV; ref [30]",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "relation none siglip (Fig. 3 label only; the paper does not cite SigLIP in running text (?))",
+      "sourceQuote": "are initialized from PaliGemma [5], providing representations learned",
+      "sourceLocator": "Fig. 3 (PDF p. 4)",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Transfusion: 'inspired by Transfusion [59], which trains a' (§IV); 'Like Zhou et al. [59], we train our model' (§II)",
+      "sourceQuote": "architecture is inspired by Transfusion [59], which trains a",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Playground v3: 'Like Liu et al. [29], we use'",
+      "sourceQuote": "for decoder-only transformers. Like Liu et al. [29], we use",
+      "sourceLocator": "§II",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "flow matching: 'flow matching [28, 32] to model the continuous distribution'",
+      "sourceQuote": "flow matching [28, 32] to model the continuous distribution",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "PaliGemma: VLM backbone weights initialized from PaliGemma [5]",
+      "sourceQuote": "are initialized from PaliGemma [5], providing representations learned",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "π0-small image encoder: R26-S-32 ResNet-ViT hybrid from Steiner et al. (App. C)",
+      "sourceQuote": "encoder (specifically, the R26-S-32 ResNet-ViT hybrid from",
+      "sourceLocator": "App. C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "total 3.3B parameters",
+      "sourceQuote": "total of 3.3 billion parameters. We provide a full description",
+      "sourceLocator": "§IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Gemma 2B config {width 2048, depth 18, mlp dim 16,384, num heads 18, num kv heads 1, head dim 256}",
+      "sourceQuote": "{width=2048, depth=18, mlp dim=16,384, num heads=18,",
+      "sourceLocator": "App. B 'Action expert'",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "expert {width 1024, mlp dim 4096}, ~300M",
+      "sourceQuote": "mlp dim=4096}, resulting in a parameter count of ∼300M.",
+      "sourceLocator": "App. B",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "action embedding W3 swish(W2 concat(W1 a^tau_{t'}, phi(tau)))",
+      "sourceQuote": "transformer is W3 · swish(W2 · concat(W1 · aτt′ , ϕ(τ ))), where",
+      "sourceLocator": "App. B 'Incorporating the flow matching timestep'; PDF p. 15",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "W1 in R^{w x d}, W2 in R^{w x 2w}, W3 in R^{w x w}; phi sinusoidal",
+      "sourceQuote": "W1 ∈ Rw×d , W2 ∈ Rw×2w , W3 ∈ Rw×w , d is the action",
+      "sourceLocator": "App. B; PDF p. 15",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "903M timesteps own data (106M single-arm, 797M dual-arm)",
+      "sourceQuote": "from single-arm robots and 797M are from dual-arm robots.",
+      "sourceLocator": "§V-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "9.1% open-source (OXE, Bridge v2, DROID)",
+      "sourceQuote": "of timesteps in this discussion. 9.1% of the training mixture",
+      "sourceLocator": "§V-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "7 robot configurations, 68 tasks",
+      "sourceQuote": "collected on 7 different robot configurations for 68 different",
+      "sourceLocator": "§III",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "OXE has 22 robots",
+      "sourceQuote": "from 22 robots. The pre-training phase (Section V-A) also uses",
+      "sourceLocator": "§III",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c023",
+      "claim": "Sign consistency: d/dtau of tau A_t + (1-tau) eps is A_t - eps, matching forward Euler from tau=0 to 1",
+      "sourceQuote": "Aτt = τ At + (1 − τ )ϵ, and then training",
+      "sourceLocator": "§IV, PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Check: d/dtau[tau A + (1-tau) eps] = A - eps = u (PDF sign). A^0 = eps (noise, tau=0), A^1 = A (data, tau=1). Euler A^{tau+delta} = A^tau + delta v moves from noise to data when v ≈ A - eps; with the ar5iv sign (eps - A) the same update would move away from the data. Path, target and integration step are mutually consistent only with the PDF sign. Correct."
+    },
+    {
+      "id": "c057",
+      "claim": "No precision (fp16/fp32) statements are made in the paper (?)",
+      "sourceQuote": "tion, and other improvements might further reduce inference",
+      "sourceLocator": "App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Answered: no fp16/bf16/fp32/mixed-precision statement anywhere in the text layer; the only related mention is quantization as a possible future speed-up (App. D: 'Further optimizations, quantiza-tion, and other improvements might further reduce inference times')."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "The paper cites the version arXiv:2410.24164v4 (cache: v4, 8 Jan 2026; the 2024 first release is the index year).",
+      "location": "# Setting, para 1",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "arXiv:2410.24164v4 [cs.LG] 8 Jan 2026",
+      "sourceLocator": "PDF p. 1 margin stamp",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "The cache is indeed v4 dated 8 Jan 2026, but it is the note, not the paper, that cites this version; the paper does not cite itself.",
+      "proposedFix": "'The paper cites the version arXiv:2410.24164v4' -> 'This note cites the version arXiv:2410.24164v4'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c020",
+      "claim": "locator: 'rendered PDF p. 4' for the loss, path, noisy action and u (Core idea)",
+      "location": "# Core idea, end of flow-matching paragraph",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "field u(Aτt |At ) = At − ϵ. The action expert uses a full",
+      "sourceLocator": "PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "The flow-matching display equation and the following paragraph are on PDF page 5 (left column). Page 4 holds Fig. 3 and the start of §IV.",
+      "proposedFix": "'(§IV, rendered PDF p. 4; see Cache issues below' -> '(§IV, rendered PDF p. 5; see Cache issues below'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c021",
+      "claim": "Provenance locator: 'rendered PDF p. 4, left-then-right column'",
+      "location": "# Provenance, bullet 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Lτ (θ) = Ep(At |ot ),q(Aτt |At ) ||vθ (Aτt , ot ) − u(Aτt |At )||2 ,",
+      "sourceLocator": "PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "All four items (loss, path, noisy action, u) sit in the left column of PDF p. 5; nothing continues into the right column.",
+      "proposedFix": "'§IV (rendered PDF p. 4, left-then-right column, first display equation and following paragraph)' -> '§IV (rendered PDF p. 5, left column, first display equation and following paragraph)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c022",
+      "claim": "Cache issues: 'the rendered PDF page 4 and the pdftotext both give A_t - eps'",
+      "location": "# Cache issues, bullet 1",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "field u(Aτt |At ) = At − ϵ. The action expert uses a full",
+      "sourceLocator": "PDF p. 5 left column",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "The sign claim is right (PDF and .txt give A_t − ε, ar5iv gives ε − A_t), but the page is 5, not 4.",
+      "proposedFix": "'while the rendered PDF page 4 and the pdftotext' -> 'while the rendered PDF page 5 and the pdftotext'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "relation (none / compared_with if page) kim2024-openvla (confidence low)",
+      "location": "# Stated relations, row kim2024-openvla",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "OpenVLA struggles on these tasks because its autoregressive",
+      "sourceLocator": "§II; §VI-A; §VI-C; §VII",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Quotes verbatim (also 'employ autoregressive discretization to represent actions in a', §II). The paper uses OpenVLA as its main VLA baseline in both the out-of-box (§VI-A) and fine-tuning (§VI-C) experiments and contrasts the action representation (autoregressive tokens vs flow-matching chunks): same problem class, both alive, practitioner choice -> compared_with (Rule C). Not Rule A: π0 does not recover OpenVLA as a special case, so no generalized_by. The openvla page is a sibling of this wave and the kim2024-openvla note exists, so the equivocal 'compared_with or none | low' undersells a head-to-head the paper runs twice. Host by tiebreaker: OpenVLA (arXiv 2406, June 2024) is older than π0 (2410), so the openvla page hosts '## When to choose'. Medium, not high: the superiority claim is on π0's own tasks and OpenVLA was trained for fewer steps.",
+      "proposedFix": "'none (no page yet); if a page exists, compared_with or none | low |' -> 'compared_with (openvla is a sibling page of this wave; OpenVLA, the older paper, hosts the comparison section; caution: OpenVLA trained for fewer steps, results on π0's tasks) | medium |'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "relation (none / compared_with if page) octo2024-octo (confidence low)",
+      "location": "# Stated relations, row octo2024-octo",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "smaller 93M parameter model. While Octo is not a VLA, it",
+      "sourceLocator": "§VI-A; §VI-C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Quotes verbatim ('Octo does support action chunks,' §VI-A). Octo is a direct baseline in §VI-A (retrained on π0's mixture, 320k steps) and §VI-C (public OXE checkpoint, fine-tuned), described as 'a valuable point of comparison for our flow matching VLA' since it 'does use a diffusion process to generate actions'. Same problem class (generalist cross-embodiment policy), both alive: compared_with is right and the octo page is a sibling of this wave, so confidence should rise to medium. Octo (arXiv 2405) is older and hosts.",
+      "proposedFix": "'none (no page yet); compared_with if a page exists | low |' -> 'compared_with (octo is a sibling page of this wave; Octo, the older paper, hosts; caution: Octo is a 93M non-VLA policy) | medium |'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "relation none chi2023-diffusion-policy (confidence low)",
+      "location": "# Stated relations, row chi2023-diffusion-policy",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "smaller datasets. ACT and Diffusion Policy are trained only",
+      "sourceLocator": "§II; §VI-C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Quotes verbatim ('resembles a number of recent works on diffusion models for', 'In contrast to these works, our model', 'uses a pre-trained VLM backbone [5].'). π0 does not incorporate Diffusion Policy as a component (its building blocks are flow matching [28, 32] and ACT-style chunking [57]), so no feeds_into. But §VI-C benchmarks π0 head-to-head against DP on the same single-task fine-tuning problems and states that 'the strongest prior models are the ones that are trained entirely from scratch on the target tasks': a real practitioner choice (fine-tune π0 vs train DP from scratch on 1-10 h of task data) -> compared_with, with a caution limiting it to that setting. DP (2023) is older and hosts; the diffusion-policy page is a sibling of this wave.",
+      "proposedFix": "'| none (no page yet) | low | Positioned as prior work' -> '| compared_with (diffusion-policy is a sibling page of this wave; Diffusion Policy, the older paper, hosts; caution: compared only for per-task fine-tuning, DP trained from scratch) | medium | Positioned as prior work'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c077",
+      "claim": "Builds on: [brohan2023-rt2, kim2024-openvla (VLA baseline), octo2024-octo (baseline...), chi2023-diffusion-policy (... baseline), driess2023-palme]",
+      "location": "# Connections, Builds on",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Our work is most closely related to recently proposed vision-",
+      "sourceLocator": "§II; §VI",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "OpenVLA, Octo and Diffusion Policy are experimental baselines (§VI-A, §VI-C), not methods π0 builds on; listing them under 'Builds on' invites a wrong feeds_into edge and contradicts the note's own Stated relations rows.",
+      "proposedFix": "'kim2024-openvla (VLA baseline), octo2024-octo (baseline, shares action-chunking diffusion), chi2023-diffusion-policy (diffusion for action generation, baseline), driess2023-palme (late fusion citation)];' -> 'driess2023-palme (late fusion citation)]; compared against as baselines, not ancestors: [kim2024-openvla, octo2024-octo, chi2023-diffusion-policy];'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Fine-tuning comparison protocol (§VI-C) differs from §VI-A: OpenVLA and Octo start from their public OXE-pretrained checkpoints (not the π-mixture retrains), ACT and Diffusion Policy are trained only on each task's fine-tuning data, and OpenVLA/Octo were run for only one dataset size. The note records only the §VI-A protocol, so a page could misattribute the 160k/320k retrains to the fine-tuning results.",
+      "location": "# Applicability, after the 'Specifics of the baseline protocol (§VI-A)' bullet",
+      "sourceQuote": "available pre-trained checkpoints for these models, which are",
+      "sourceLocator": "§VI-C",
+      "sourceId": "black2024-pi0",
+      "proposedFix": "Add bullet: '- Fine-tuning protocol (§VI-C): OpenVLA and Octo are fine-tuned from their public OXE-pretrained checkpoints; ACT and Diffusion Policy are trained only on each task's fine-tuning data; OpenVLA and Octo were run at one dataset size only. π0 is evaluated both fine-tuned from the base model and trained from scratch.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The paper is internally inconsistent on OXE: §III says the mixture includes 'the entire OXE dataset', while the Fig. 4 caption says it uses a subset called 'OXE Magic Soup' [24]. The note repeats only 'OXE'.",
+      "location": "# Cache issues (new bullet)",
+      "sourceQuote": "a subset of OXE, which we refer to as OXE Magic Soup",
+      "sourceLocator": "Fig. 4 caption vs §III",
+      "sourceId": "black2024-pi0",
+      "proposedFix": "Add bullet: '- The paper is inconsistent on OXE: §III says the pre-training mixture includes \"the entire OXE dataset\", the Fig. 4 caption says \"a subset of OXE, which we refer to as OXE Magic Soup\" [24]. A page should not write \"entire OXE\".'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Post-training data requirement: task-specific fine-tuning sets range from about 5 hours for the simplest tasks to 100 or more hours for the most complex ones. This sizes the 'Use when' case and is absent from the note.",
+      "location": "# Assumptions 4",
+      "sourceQuote": "necessitating only 5 hours and the most complex tasks using",
+      "sourceLocator": "§V-A",
+      "sourceId": "black2024-pi0",
+      "proposedFix": "Append to Assumption 4: ' Post-training sets range from about 5 hours (simplest tasks) to 100 or more hours (most complex) (§V-A).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/black2024-pi0.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; fixes applied as dictated, not re-read"
+}

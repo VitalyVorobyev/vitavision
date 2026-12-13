@@ -1,0 +1,1081 @@
+{
+  "slug": "rt-1",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "e90ba3cabaca4a5121f57136c6fa80cda26049d2a7f79a058dead6982468fc8e",
+  "sources": [
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.txt",
+      "cacheHash": "76293e6a6971f8ac1099f44bf058352fdcd0dbd467448c10c4ed3bc389964841"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.html",
+      "cacheHash": "5de0be0479a2d886fdd0855a20549b84e300c9621fcea3c6899962758f8e20ab"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.pdf",
+      "cacheHash": "81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.txt",
+      "cacheHash": "0355d97cc29353e15d4f1efffe38c613425bc52ac475efd0905ee2393ea17468"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.html",
+      "cacheHash": "90ae9df3235461d1138b849729dd6c8c6db76c3cccde514ed060d34a7a33cc94"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.pdf",
+      "cacheHash": "73bff297cfafe523319162124e6b7f96919c0930e0a380f307255c4c7464ac93"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.txt",
+      "cacheHash": "f4f87c23a8eb3076b838cc06c02f7eff9fad37d95da486ba8b06be7db1b2daf2"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.html",
+      "cacheHash": "33831f087e01eb5d67d4e9000725e82780ee4b0e99a99f11a0c69403f376f347"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.pdf",
+      "cacheHash": "0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 105,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 2,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "turns a history of six camera images and an instruction into 48 tokens",
+      "sourceQuote": "RT-1 tokenizes a history of 6 images by passing",
+      "sourceLocator": "Sec. 5.1; Fig. 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "with a FiLM-conditioned EfficientNet-B3 and TokenLearner, then emits 256-bin action tokens with an 8-layer decoder-only Transformer",
+      "sourceQuote": "The Transformer is a decoder-only sequence model with 8 self-attention layers and 19M total",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "(35M parameters, 3 Hz)",
+      "sourceQuote": "its size (35M parameters), it does this at 3 Hz",
+      "sourceLocator": "Fig. 1a caption",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "97% on seen training instructions and 76% on held-out instructions (Table 2)",
+      "sourceQuote": "RT-1 (ours) 97 76 83 59",
+      "sourceLocator": "Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "trained on about 130k demonstrations",
+      "sourceQuote": "real-world training (130k demonstrations)",
+      "sourceLocator": "Fig. 1b caption; Sec. 5.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "sources.notes locators: Sec. 5.1/Fig. 1a/Fig. 3 pipeline; Sec. 5.2/Table 1 data; Table 2 (Sec. 6.2); Table 3; Tables 4-5 (Sec. 6.3); Table 6 (Sec. 6.4); Table 7 (Sec. 6.5); Table 13 (App. D.4); Sec. 7 limitations; App. B, Fig. 7 model card; Sec. 7 footnote 4 code",
+      "sourceQuote": "We present the Model Card for RT-1 in Fig. 7.",
+      "sourceLocator": "App. B; all section/table numbers checked against the v2 PDF",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "a history of 6 RGB images (300 x 300) and an instruction go in",
+      "sourceQuote": "images of resolution 300 × 300 as input and outputs a spatial feature map of shape 9 × 9 × 512 from",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "one action per step comes out, in closed loop at 3 Hz until a \"terminate\" action or a step limit (§4, §5.1)",
+      "sourceQuote": "commands actions at 3 Hz until it either yields a",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The paper asks whether a single, capable, multi-task backbone model can be trained on a large and broad dataset of real-world robotic tasks (§1)",
+      "sourceQuote": "can we train a single, capable, large multi-task backbone model on data",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Its answer is a Transformer policy whose inputs are compressed into few tokens so that inference stays real-time, trained by behavioural cloning on about 130k demonstrations (§1, §5.1, §5.2)",
+      "sourceQuote": "using behavioral cloning (Pomerleau, 1988), which optimizes",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "seven arm dimensions (x, y, z, roll, pitch, yaw, gripper opening)",
+      "sourceQuote": "of seven dimensions for the arm movement (x, y, z, roll, pitch, yaw, opening of the gripper), three",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "three base dimensions (x, y, yaw) and one discrete mode variable that selects arm, base or terminate",
+      "sourceQuote": "dimensions for base movement (x, y, yaw) and a discrete dimension to switch between three modes:",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The policy is trained on successful episodes only, and the evaluation reward is binary per episode (§3)",
+      "sourceQuote": "be given a binary reward r",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Hybrid: an ImageNet-pretrained convolutional image tokenizer feeding a decoder-only Transformer, 35M parameters in total (§5.1, Fig. 1a)",
+      "sourceQuote": "its size (35M parameters), it does this at 3 Hz",
+      "sourceLocator": "Fig. 1a caption; Sec. 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The instruction is embedded with the Universal Sentence Encoder (Cer et al., 2018)",
+      "sourceQuote": "Figure 3: The architecture diagram of RT-1. The instruction is transformed into a USE embedding",
+      "sourceLocator": "Sec. 5.1; Fig. 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Each of the 6 images passes through an ImageNet-pretrained EfficientNet-B3 (Tan & Le, 2019)",
+      "sourceQuote": "RT-1 tokenizes a history of 6 images by passing",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Its 9 x 9 x 512 final feature map is flattened into 81 tokens",
+      "sourceQuote": "from the EfficientNet into 81 visual tokens which are passed on to the later layers of the network.",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "with no patchification",
+      "sourceQuote": "Unlike Reed et al. (2022), we do not patchify the images into visual",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The instruction embedding conditions the network through FiLM layers (Perez et al., 2018); the dense layers producing the FiLM affine parameters are zero-initialised, so each FiLM layer starts as the identity and preserves the pretrained function",
+      "sourceQuote": "allowing the FiLM layer to initially act as an identity and preserve the function of the",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "This tokenizer has 16M parameters and 26 MBConv layers",
+      "sourceQuote": "image and instruction tokenization via FiLM EfficientNet-B3 is a total of 16M parameters",
+      "sourceLocator": "Sec. 5.1; Fig. 3 ('26 MBConv Blocks, 26 FiLM Layers Interweaved, 16M parameters')",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "TokenLearner (Ryoo et al., 2021) reduces the 81 tokens per image to 8",
+      "sourceQuote": "subsamples the 81 visual tokens that come out of the pre-trained FiLM-EfficientNet layers to just 8",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The 6 x 8 = 48 tokens plus position encoding enter a decoder-only Transformer with 8 self-attention layers and 19M parameters, which outputs action tokens",
+      "sourceQuote": "forming 48 total tokens (with added position encoding) to be fed into the Transformer backbone of",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Each action dimension is discretised into 256 uniform bins within its bounds",
+      "sourceQuote": "bins are uniformly distributed within the bounds of each variable.",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "the loss is categorical cross-entropy with causal masking",
+      "sourceQuote": "Loss. We use a standard categorical cross-entropy entropy objective and causal masking that was",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The final model does not condition actions auto-regressively on previous action tokens (§5.1, App. D.4)",
+      "sourceQuote": "does not significantly influence the performance, the final version of RT-1 does not generate actions",
+      "sourceLocator": "App. D.4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The paper gives no numbered equation and does not state the bin bounds",
+      "sourceQuote": "bins are uniformly distributed within the bounds of each variable.",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Two measures: TokenLearner and caching image tokens across overlapping windows, which speed up inference by 2.4 and 1.7 times respectively",
+      "sourceQuote": "ence by 2.4 and 1.7 times, respectively.",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The budget is at least 3 Hz with inference under 100 ms (§5.1)",
+      "sourceQuote": "in the system, to be less than 100ms.",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "A fixed 280 ms wait after state capture removes control jitter (App. C.1)",
+      "sourceQuote": "mechanism that waits a certain amount of time (280ms, the max observed latency of all components)",
+      "sourceLocator": "App. C.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "About 130k demonstrations from 13 robots over 17 months",
+      "sourceQuote": "collected with a fleet of 13 robots over the course of 17 months.",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "collected with two VR remotes mapped to the policy action space (App. C.2)",
+      "sourceQuote": "We map remote controls onto our policy action space to preserve consistency of",
+      "sourceLocator": "App. C.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The paper open-sources the code (§7, footnote 4)",
+      "sourceQuote": "http://github.com/google-research/robotics_transformer",
+      "sourceLocator": "Sec. 7, footnote 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The RT-1 architecture, which the paper names as one of the main contributions of its system, together with experiments on a large and broad real-world robotic dataset (§1, §4)",
+      "sourceQuote": "One of the main contributions of our system is the network architecture, Robotics Transformer 1",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Token compression (TokenLearner on FiLM-conditioned EfficientNet features) so that a Transformer policy runs in real time (§1, §5.1)",
+      "sourceQuote": "Transformer, allows for efficient inference at runtime to make real-time control feasible.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Absorption of heterogeneous data: simulation and another robot type, with the original-task performance retained (§1, §6.3)",
+      "sourceQuote": "from simulation or even other robot types, retaining performance on the original tasks and improving",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Table 2: RT-1 97 / 76 / 83 / 59",
+      "sourceQuote": "RT-1 (ours) 97 76 83 59",
+      "sourceLocator": "Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Table 2: Gato 65 / 52 / 43 / 35",
+      "sourceQuote": "Gato (Reed et al., 2022) 65 52 43 35",
+      "sourceLocator": "Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 2: BC-Z 72 / 19 / 47 / 41",
+      "sourceQuote": "BC-Z (Jang et al., 2021) 72 19 47 41",
+      "sourceLocator": "Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 2: BC-Z XL 56 / 43 / 23 / 35",
+      "sourceQuote": "BC-Z XL 56 43 23 35",
+      "sourceLocator": "Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The seen figure is 97% on seen training instructions (over 200 evaluated)",
+      "sourceQuote": "In all, we test over 200 tasks in",
+      "sourceLocator": "Sec. 6.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "the unseen figure is 76% on instructions held out from training (53 held out, Table 8)",
+      "sourceQuote": "Unseen tasks. We evaluate policy performance on 53 tasks that are held out during training.",
+      "sourceLocator": "App. D.1; Table 8",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Gato and BC-Z were both retrained on the RT-1 dataset",
+      "sourceQuote": "Importantly both of these are trained on our data described",
+      "sourceLocator": "Sec. 6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "the Gato baseline is a 37M-parameter re-implementation, against 35M for RT-1",
+      "sourceQuote": "(37M parameters for Gato vs. 35M for RT-1)",
+      "sourceLocator": "Sec. 6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "the paper calls the comparison one of architectures only (§6)",
+      "sourceQuote": "the evaluation only compares the model architectures, not the task",
+      "sourceLocator": "Sec. 6.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Table 3, All / L1 / L2 / L3: RT-1 70 / 88 / 75 / 50",
+      "sourceQuote": "RT-1 (ours) 70 88 75 50",
+      "sourceLocator": "Table 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Table 3: Gato 30 / 63 / 25 / 0",
+      "sourceQuote": "Gato Reed et al. (2022) 30 63 25 0",
+      "sourceLocator": "Table 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 3: BC-Z 45 / 38 / 50 / 50",
+      "sourceQuote": "BC-Z Jang et al. (2021) 45 38 50 50",
+      "sourceLocator": "Table 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table 3: BC-Z XL 55 / 63 / 75 / 38",
+      "sourceQuote": "BC-Z XL 55 63 75 38",
+      "sourceLocator": "Table 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "SayCan execution success Kitchen1 / Kitchen2: RT-1 67 / 67",
+      "sourceQuote": "SayCan w/ RT-1 (ours) 87 67 87 67",
+      "sourceLocator": "Table 6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "SayCan: BC-Z 53 / 13",
+      "sourceQuote": "SayCan w/ BC-Z (Jang et al., 2021) 87 53 87 13",
+      "sourceLocator": "Table 6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "SayCan: Gato 33 / 0",
+      "sourceQuote": "SayCan w/ Gato (Reed et al., 2022) 87 33 87 0",
+      "sourceLocator": "Table 6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "47 for original SayCan on Kitchen1 (not evaluated on Kitchen2); planning success is 87% for all but original SayCan (73%)",
+      "sourceQuote": "except for original SayCan, all methods get 87% as planning success rate, and",
+      "sourceLocator": "Sec. 6.4 / App. D.3; Table 6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "The quantitative set is 15 instructions averaging 9.6 steps (App. D.3)",
+      "sourceQuote": "each instruction requires an average of 9.6 steps to complete",
+      "sourceLocator": "App. D.3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Simulation data (Table 4; pick and move-to skills only)",
+      "sourceQuote": "instructions evaluated, we focus on pick and move-to skills.",
+      "sourceLocator": "Sec. 6.3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "sim-only objects 23 to 87 (+64), unseen skill with sim objects 7 to 33 (+26), real objects 92 to 90 (-2)",
+      "sourceQuote": "RT-1 Real + Sim 90(-2) 87(+64) 33(+26)",
+      "sourceLocator": "Table 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The simulated data are 518k RL-generated picking trajectories (App. D.2)",
+      "sourceQuote": "we extract 518k successful",
+      "sourceLocator": "App. D.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Cross-robot data (Table 5; pick and move-to skills only)",
+      "sourceQuote": "(in this case, we also focus on",
+      "sourceLocator": "App. D.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "bin-picking evaluation 22 to 39 (+17) when 209k Kuka QT-Opt episodes are mixed in, classroom evaluation 92 to 90 (-2)",
+      "sourceQuote": "Kuka bin-picking data + EDR data 90(-2) 39(+17)",
+      "sourceLocator": "Table 5",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Kuka-only training gives 0 / 0 on the EDR evaluations",
+      "sourceQuote": "Kuka bin-picking only data 0 0",
+      "sourceLocator": "Table 5",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Kuka actions were mapped to RT-1's action space, relabelled \"pick anything\", and mixed 2:1 (RT-1 : Kuka)",
+      "sourceQuote": "With these modifications, we mix both datasets with the 2:1 (RT-1 data : Kuka data) ratio and train",
+      "sourceLocator": "App. D.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "the bin-picking evaluation is 72 grasping trials (App. D.2)",
+      "sourceQuote": "Robots robot with the picking commands and evaluate it based on 72 grasping trials.",
+      "sourceLocator": "App. D.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Table 7, seen / All / unseen / distractors / backgrounds: full data 97 / 73 / 76 / 83 / 59",
+      "sourceQuote": "RT-1 (ours) 100 100 97 73 76 83 59",
+      "sourceLocator": "Table 7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "51% of data 71 / 50 / 52 / 39 / 59",
+      "sourceQuote": "RT-1 100 51 71 50 52 39 59",
+      "sourceLocator": "Table 7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "37% 55 / 46 / 57 / 35 / 47",
+      "sourceQuote": "RT-1 100 37 55 46 57 35 47",
+      "sourceLocator": "Table 7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "22% 59 / 29 / 14 / 31 / 41",
+      "sourceQuote": "RT-1 100 22 59 29 14 31 41",
+      "sourceLocator": "Table 7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "the narrow set with 75% of tasks and 97% of data 86 / 54 / 67 / 42 / 53",
+      "sourceQuote": "RT-1 75 97 86 54 67 42 53",
+      "sourceLocator": "Table 7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "The paper's takeaway is that data diversity is more essential than data quantity (§6.5)",
+      "sourceQuote": "Our key takeaway is thus that data diversity is more essential than data quantity.",
+      "sourceLocator": "Sec. 6.5",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Table 13: RT-1 97 / 76 / 83 / 59 / 15",
+      "sourceQuote": "RT-1 (ours) 97 76 83 100 100 64 59 15",
+      "sourceLocator": "Table 13",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "smaller model 89 / 62 / 77 / 53 / 13.5",
+      "sourceQuote": "RT-1 w/o big model 89 (-8) 62 (-14) 77 (-6) 100 100 50 53 (-6) 13.5",
+      "sourceLocator": "Table 13",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "no pre-training 84 / 43 / 60 / 41 / 15",
+      "sourceQuote": "RT-1 w/o pre-training 84 (-13) 43 (-33) 60 (-23) 100 67 36 41 (-18) 15",
+      "sourceLocator": "Table 13",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "continuous actions 68 / 43 / 37 / 35 / 16",
+      "sourceQuote": "RT-1 w/ continuous actions 68 (-29) 43 (-33) 37 (-46) 71 67 0 35 (-24) 16",
+      "sourceLocator": "Table 13",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "auto-regressive actions 85 / 71 / 67 / 65 / 36",
+      "sourceQuote": "RT-1 w/ auto-regressive actions 85 (-12) 71 (-5) 67 (-16) 100 78 43 65 (+6) 36",
+      "sourceLocator": "Table 13",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "no history 82 / 62 / 50 / 59 / 15",
+      "sourceQuote": "RT-1 w/o history 82 (-15) 62 (-14) 50 (-33) 71 89 14 59 (+0) 15",
+      "sourceLocator": "Table 13",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "no Transformer 86 / 62 / 67 / 59 / 26",
+      "sourceQuote": "RT-1 w/o Transformer 86 (-13) 62 (-14) 67 (-16) 100 100 29 59 (+0) 26",
+      "sourceLocator": "Table 13",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Network latency is 15 ms for RT-1 against 129 ms for Gato and 5.3 ms for BC-Z",
+      "sourceQuote": "BC-Z (Jang et al., 2021) 72 (-25) 19 (-57) 47 (-36) 100 67 7 41 (-18) 5.3",
+      "sourceLocator": "Table 13 (Inference Time (ms) column)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "the robot loop budget is larger because of camera latency and communication, which are the same for all models (Table 13, App. D.4)",
+      "sourceQuote": "such as the camera latency and communication overhead. However, these factors will be constant",
+      "sourceLocator": "App. D.4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Auto-regressive action conditioning costs about 2x (36 ms against 15 ms) with no clear gain",
+      "sourceQuote": "biggest slow-down is caused by including auto-regressive actions (∼2x slow-down), and since this",
+      "sourceLocator": "App. D.4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "The continuous multivariate-Gaussian head loses 29 points on seen and 33 on unseen instructions",
+      "sourceQuote": "RT-1 w/ continuous actions 68 (-29) 43 (-33) 37 (-46) 71 67 0 35 (-24) 16",
+      "sourceLocator": "Table 13; App. D.4 ('using an MSE loss and multivariate normal output')",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "per-dimension discretisation can represent multi-modal distributions where a Gaussian captures only a single mode",
+      "sourceQuote": "distribution captures only a single mode.",
+      "sourceLocator": "App. D.4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "may not be able to surpass the demonstrators, is not yet able to generalise to a completely new motion, and covers a large but not very dexterous set of manipulation tasks (§7)",
+      "sourceQuote": "the combinations of previously seen concepts and RT-1 is not yet able to generalize to a completely",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Generalisation is limited to combinations of previously seen concepts (§7)",
+      "sourceQuote": "the combinations of previously seen concepts and RT-1 is not yet able to generalize to a completely",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Backgrounds are the weakest axis at 59% (Table 2); the authors say it could be improved by greatly increasing environment diversity (§7)",
+      "sourceQuote": "robustness to backgrounds and environments could be further improved by greatly increasing the",
+      "sourceLocator": "Sec. 7; Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "The hard distractor setting (9 distractors, occluded target) gives 64%, against 0 to 4 distractors in the training data (Table 13, App. D.1)",
+      "sourceQuote": "more difficult than scenarios in the training dataset, which contained between 0 and 4 distractors.",
+      "sourceLocator": "App. D.1; Table 13 (Distractors Hard = 64)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "the realistic L3 level gives 50% (Table 3)",
+      "sourceQuote": "RT-1 (ours) 70 88 75 50",
+      "sourceLocator": "Table 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "removing 25% of tasks while keeping 97% of data drops unseen-instruction success from 76 to 67, the aggregate generalisation score from 73 to 54 and distractors from 83 to 42 (Table 7)",
+      "sourceQuote": "RT-1 75 97 86 54 67 42 53",
+      "sourceLocator": "Table 7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "The model card lists \"unclear suitability as a learned representation for different robotic embodiments\" and \"not suitable for interaction with humans\" (App. B, Fig. 7)",
+      "sourceQuote": "Unclear suitability as a learned representation for different robotic embodiments",
+      "sourceLocator": "Fig. 7 (Model Card)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Training is single-embodiment for the main model on the Everyday Robots mobile manipulator (7-DoF arm, two-fingered gripper, mobile base) in kitchen environments (§4)",
+      "sourceQuote": "which have a 7 degree-of-freedom arm, a two-fingered gripper, and a mobile base",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "prerequisites: [transformer, attention-mechanism]",
+      "sourceQuote": "RT-1. The Transformer is a decoder-only sequence model with 8 self-attention layers and 19M total",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation feeds_into rt-2 (confidence high), caution: \"RT-2 inherits RT-1's action tokenisation, robot data and evaluation protocol, not its network; RT-1 is also RT-2's main baseline.\"",
+      "sourceQuote": "proposed by Brohan et al. (2022) for the RT-1 model. The action space consists of 6-DoF positional",
+      "sourceLocator": "RT-2 Sec. 3.2 (action tokenisation); Sec. 1; Sec. 4",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "relation compared_with octo (confidence medium), caution: \"Octo's paper compares against RT-1-X (...), not RT-1; zero-shot, in-distribution tasks only.\"",
+      "sourceQuote": "the task specification would require re-initializing or re-training",
+      "sourceLocator": "Octo Sec. III-A (on prior architectures [10, 81]); Sec. IV-A, Fig. 5",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Neither paper tests RT-1 against Octo directly.",
+      "sourceQuote": "generalist robot policy, RT-1-X [67], using the released",
+      "sourceLocator": "Octo Sec. IV (Comparisons)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Octo-Base ... trained on 800k episodes",
+      "sourceQuote": "restricted subset of 350K episodes (compared to 800k episodes",
+      "sourceLocator": "Octo Sec. IV (Comparisons)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "RT-1-X ... (35M parameters)",
+      "sourceQuote": "a 29% higher success rate than RT-1-X (35M parameters). For",
+      "sourceLocator": "Octo Sec. IV-A; Fig. 5 legend 'RT-1-X (35M)'",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "trained on a 350K-episode subset of Open X-Embodiment, not the original RT-1 policy",
+      "sourceQuote": "checkpoint. Similar to Octo, RT-1-X is pretrained on the Open",
+      "sourceLocator": "Octo Sec. IV (Comparisons)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "Averaged over WidowX, UR5 and the RT-1 robot, with two in-distribution language tasks per robot and 10 trials each",
+      "sourceQuote": "drawers. For each robot, we selected two language tasks from",
+      "sourceLocator": "Octo Sec. IV-A; App. F-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "Octo had a 29% higher zero-shot success rate",
+      "sourceQuote": "a 29% higher success rate than RT-1-X (35M parameters). For",
+      "sourceLocator": "Octo Sec. IV-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "per-robot values exist only as a figure and are not quoted",
+      "sourceQuote": "Fig. 5: Zero-Shot Evaluation. Out-of-the-box, Octo can control",
+      "sourceLocator": "Octo Fig. 5 (PDF p. 6); App. F",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "RT-1-X takes a language instruction only, while Octo takes a language instruction or a goal image",
+      "sourceQuote": "Additionally, while RT-1-X and RT-2-X only support condi-",
+      "sourceLocator": "Octo Sec. IV-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "and is designed for fine-tuning to new sensors and action spaces",
+      "sourceQuote": "tasks — including new sensory inputs and action spaces —",
+      "sourceLocator": "Octo Sec. III (intro)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "In Octo's own ablation (... Table II), a discretised action head ... scored 18% aggregate against 83% for the diffusion head.",
+      "sourceQuote": "Discretized Action Prediction [67] 18%",
+      "sourceLocator": "Octo Table II (and per-task Table VI)",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "a discretised action head like RT-1's",
+      "sourceQuote": "like in Brohan et al. [10] led to more “decisive” policies,",
+      "sourceLocator": "Octo App. E (Discrete Action Heads); Sec. IV-C ('cross-entropy loss on discretized actions [10, 103]')",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "(Octo-Small, WidowX, 40 trials, Table II)",
+      "sourceQuote": "WidowX setup. Success rates are averaged over 40 trials across",
+      "sourceLocator": "Octo Table II caption; Sec. IV-C ('we perform all ablations on the Octo-Small model')",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c115",
+      "claim": "RT-1's own paper reports a different setting: 3 Hz closed-loop control on one mobile manipulator, a 35M-parameter model, and 97% seen and 76% unseen-instruction success on that robot (Table 2).",
+      "sourceQuote": "RT-1 (ours) 97 76 83 59",
+      "sourceLocator": "Table 2; Fig. 1a caption ('its size (35M parameters), it does this at 3 Hz'); Sec. 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c117",
+      "claim": "All head-to-head evidence comes from the newer paper, which evaluated RT-1-X zero-shot on in-distribution tasks.",
+      "sourceQuote": "chosen tasks are “in-distribution” from the pre-training data,",
+      "sourceLocator": "Octo Sec. IV-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c119",
+      "claim": "Reference 2: Octo Model Team. Octo: An Open-Source Generalist Robot Policy. RSS, 2024. arXiv 2405.12213; sources.references: [octo2024-octo]",
+      "sourceQuote": "Octo Model Team",
+      "sourceLocator": "Octo title block, p. 1",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c013",
+      "claim": "the action is 11-dimensional (7 arm, 3 base, 1 mode), 256 bins each (§4, §5.1)",
+      "sourceQuote": "256 bins. As mentioned previously, the action dimensions we consider include seven variables",
+      "sourceLocator": "Sec. 5.1; Fig. 3 label '11D, discrete action space'",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "7 + 3 + 1 = 11, matching the '11D, discrete action space' label of Fig. 3 (image text, not greppable). 256 bins per dimension is stated in Sec. 5.1. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "covering 744 instructions: 735 in 8 skill groups plus 9 instructions for the realistic and long-horizon experiments (Table 1, §5.2)",
+      "sourceQuote": "Section 6.3 and 6.4 tasks 9 Skills trained for realistic, long instructions",
+      "sourceLocator": "Table 1 (Sec. 5.2); Total row 744",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Check: 130+337+8+8+3+3+84+162 = 735 over the 8 skill rows; +9 (the 'Section 6.3 and 6.4 tasks' row, 'Skills trained for realistic, long instructions') = 744 = Table 1 Total. Correct; the earlier '9 extra' ambiguity is fixed."
+    },
+    {
+      "id": "c047",
+      "claim": "Over the next-best baseline RT-1 leads by 24 points on unseen instructions, 36 on distractors and 18 on backgrounds (Table 2)",
+      "sourceQuote": "instructions, 24% more than the next best baseline.",
+      "sourceLocator": "Table 2; Sec. 6.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Unseen 76 - 52 (Gato) = 24; distractors 83 - 47 (BC-Z) = 36; backgrounds 59 - 41 (BC-Z) = 18. Correct; the 24 agrees with Sec. 6.2."
+    },
+    {
+      "id": "c073",
+      "claim": "\"All\" is the aggregate generalisation score",
+      "sourceQuote": "Models % Tasks % Data Seen Tasks All Unseen Tasks Distractors Backgrounds",
+      "sourceLocator": "Table 7 header (PDF p. 14: 'All' sits under the 'Generalization' span)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "The paper does not define 'All' in words, but on the PDF it is the first column under 'Generalization', and each value equals the rounded mean of the three generalisation columns: (76+83+59)/3=72.7->73; (52+39+59)/3=50; (57+35+47)/3=46.3->46; (14+31+41)/3=28.7->29; (67+42+53)/3=54. 'Aggregate generalisation score' is correct."
+    },
+    {
+      "id": "c082",
+      "claim": "The smaller model is about 40% smaller (35M to 21M, App. D.4)",
+      "sourceQuote": "decreasing the model size (from 35M",
+      "sourceLocator": "App. D.4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Next line: 'to 21M parameters)'. 1 - 21/35 = 0.40, so 'about 40% smaller' is correct and avoids the paper's inconsistent 31M/25M figure."
+    },
+    {
+      "id": "c101",
+      "claim": "compares Octo-Base (93M parameters ...) with RT-1-X",
+      "sourceQuote": "Octo-Base 12 768 3072 12 93M",
+      "sourceLocator": "Octo Table V; Fig. 5 legend 'Octo (93M)'",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true,
+      "note": "The text never names the variant in Fig. 5, but the legend says 'Octo (93M)' and Table V gives Octo-Base = 93M (Octo-Small = 27M). Identification correct."
+    },
+    {
+      "id": "c114",
+      "claim": "RT-1 is not the better choice for new robots, new observation sets or goal-image conditioning.",
+      "sourceQuote": "the task specification would require re-initializing or re-training",
+      "sourceLocator": "Octo Sec. III-A (on [10, 81]); RT-1 App. B, Fig. 7",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true,
+      "note": "Supported, but stated without a locator while the section otherwise cites everything: Octo says of RT-1 [10] that 'adding or removing an image input or changing the task specification would require re-initializing or re-training large components'; Octo finetunes to new observations, action spaces and embodiments (Table I); RT-1's own model card lists 'Unclear suitability as a learned representation for different robotic embodiments'; RT-1 conditions on language only (Sec. 3). Neither paper finetunes RT-1 itself to a new robot, so add the grounds."
+    },
+    {
+      "id": "c116",
+      "claim": "These figures are not on Octo's tasks and are not comparable.",
+      "sourceQuote": "RT-1 Robot: Uses the setup of Brohan et al. [10], in",
+      "sourceLocator": "Octo App. F-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true,
+      "note": "Correct: Octo's RT-1 Robot zero-shot tasks are two specific in-distribution OXE tasks (pick a 7up can/apple/chip bag; open or close drawers) on RT-1's robot setup, evaluated on RT-1-X; RT-1's Table 2 aggregates its own seen/unseen suites. Different tasks and policies, so not comparable."
+    },
+    {
+      "id": "c118",
+      "claim": "Reading RT-1 as the choice for the single platform and data it was built for is an inference from the two papers, not a statement of either.",
+      "sourceQuote": "which have a 7 degree-of-freedom arm, a two-fingered gripper, and a mobile base",
+      "sourceLocator": "RT-1 Sec. 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Explicitly marked as the page's inference; neither paper states it. Inputs: RT-1 trained and evaluated on one platform (Sec. 4); Octo evaluates only RT-1-X. Fair to both papers: the page also gives the size and data differences (93M/800k vs 35M/350K) that confound the 29% figure."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c035",
+      "claim": "The official repository is archived and not an officially supported product.",
+      "location": "Implementations; frontmatter implementations[0]",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "repo:https://github.com/google-research/robotics_transformer@4569641b8111f3f402c32d8e24becd2a6e952ecc",
+      "quoteVerified": null,
+      "note": "No cached source covers repository facts (archived status, README contents, commit, licence). Confirmed live earlier today; per instructions not re-requested. Marked unverifiable from caches.",
+      "proposedFix": "None needed: implementations[] / repo facts were confirmed live earlier today (gh api); no cached source covers them, so not re-requested.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c036",
+      "claim": "Its README lists a FiLM-EfficientNet image tokenizer, TokenLearner compression and the Transformer, with tests, and states that checkpoints are included for three models as TensorFlow SavedModel files: RT-1 trained on 700 tasks, RT-1 jointly trained on EDR and Kuka data, and RT-1 jointly trained on sim and real data. The README describes the code as an initial set of libraries and says more components may come.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "repo:https://github.com/google-research/robotics_transformer@4569641b8111f3f402c32d8e24becd2a6e952ecc",
+      "quoteVerified": null,
+      "note": "No cached source covers repository facts (archived status, README contents, commit, licence). Confirmed live earlier today; per instructions not re-requested. Marked unverifiable from caches.",
+      "proposedFix": "None needed: implementations[] / repo facts were confirmed live earlier today (gh api); no cached source covers them, so not re-requested.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c037",
+      "claim": "implementations[0]: role official, repo google-research/robotics_transformer, commit 4569641b8111f3f402c32d8e24becd2a6e952ecc, framework tensorflow, license Apache-2.0",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "repo:https://github.com/google-research/robotics_transformer@4569641b8111f3f402c32d8e24becd2a6e952ecc",
+      "quoteVerified": null,
+      "note": "No cached source covers repository facts (archived status, README contents, commit, licence). Confirmed live earlier today; per instructions not re-requested. Marked unverifiable from caches.",
+      "proposedFix": "None needed: implementations[] / repo facts were confirmed live earlier today (gh api); no cached source covers them, so not re-requested.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c099",
+      "claim": "caution parenthetical: \"RT-1-X (RT-1 trained on a 350K-episode Open X-Embodiment subset)\"",
+      "location": "frontmatter relations[1].caution",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "octo2024-octo",
+      "quoteVerified": null,
+      "note": "Octo states that RT-1-X is pretrained on Open X-Embodiment, 35M parameters, on a 350K-episode subset, but never says RT-1-X is the RT-1 architecture; RT-2 (the other cached source) predates RT-X. The identity is plausible from the name but no cached source states it.",
+      "proposedFix": "In relations[1].caution replace \"Octo's paper compares against RT-1-X (RT-1 trained on a 350K-episode Open X-Embodiment subset), not RT-1; zero-shot, in-distribution tasks only.\" with \"Octo's paper compares against RT-1-X (35M parameters, pretrained on a 350K-episode Open X-Embodiment subset), not RT-1; zero-shot, in-distribution tasks only.\" (158 chars)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/rt-1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c104",
+      "claim": "RT-1-X, the RT-1 architecture (35M parameters)",
+      "location": "When to choose RT-1 over Octo, para 1",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "octo2024-octo",
+      "quoteVerified": null,
+      "note": "Octo describes RT-1-X only as 'the best openly available generalist robot policy', pretrained on Open X-Embodiment, 35M parameters, 350K episodes; it does not say RT-1-X uses the RT-1 architecture. No other cached source covers RT-1-X.",
+      "proposedFix": "Replace \"with RT-1-X, the RT-1 architecture (35M parameters) trained on a 350K-episode subset of Open X-Embodiment, not the original RT-1 policy.\" with \"with RT-1-X (35M parameters), a released policy pretrained on a 350K-episode subset of Open X-Embodiment, not the original RT-1 policy; Octo's paper does not describe RT-1-X's architecture.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/rt-1.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 7: full re-verification against the RT-1, Octo and RT-2 papers after the Octo comparison section was added; three dictated fixes (incl. the octo caution) then applied, not re-read"
+}

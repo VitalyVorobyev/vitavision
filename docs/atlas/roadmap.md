@@ -30,8 +30,8 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 
 ## Current state (2026-12-13)
 
-187 published pages (75 algorithms · 75 models · 37 concepts) · 13 narratives · 224 registered
-sources (222 papers, 2 repos) · 199 research notes (88 v2, 111 v1) · 44 notes with no page of their
+194 published pages (75 algorithms · 82 models · 37 concepts) · 13 narratives · 231 registered
+sources (229 papers, 2 repos) · 206 research notes (95 v2, 111 v1) · 44 notes with no page of their
 own. Per-field coverage: `docs/atlas/coverage.md`.
 
 ## Workstream status
@@ -64,7 +64,7 @@ Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-st
 - **Unverifiable findings** (178): mostly licence, checkpoint size and repo facts that need the
   implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
   cache the repos where a page states repo facts.
-- **Note ledgers:** 55 of 199 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
+- **Note ledgers:** 62 of 206 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
   at ingestion (rule above); whether to backfill existing notes — status to confirm.
 
 ### I — Coverage waves
@@ -125,8 +125,16 @@ ingest → verify notes → pages → verify pages → one PR.
   `compared_with`, hosted on the older page: `flamingo` ↔ `blip-2` (medium), `blip-2` ↔ `llava`
   (low), `owl-vit` ↔ `grounding-dino` (medium). Not authored on the papers' evidence: `clip` ↔
   `blip`; `clip` ↔ `siglip-2` (reachable through `siglip`); `flamingo` ↔ `llava`; any edge from the
-  self-supervised `dino*` pages to `grounding-dino`. Part 2 (VLA models: RT-1, PaLM-E, RT-2,
-  Diffusion Policy, Octo, OpenVLA, π0) is next.
+  self-supervised `dino*` pages to `grounding-dino`.
+- **Wave 7 — vision-language-action models, part 2:** done. Pages: `rt-1`, `palm-e`, `rt-2`,
+  `diffusion-policy`, `octo`, `openvla`, `pi0`. Seven verified notes. Relations: `vit` `feeds_into`
+  `palm-e` (medium); `palm-e` and `rt-1` `feeds_into` `rt-2` (high); `siglip` and `dinov2`
+  `feeds_into` `openvla` (high); `rt-2` `extended_by` `openvla` (medium); `diffusion-policy`
+  `feeds_into` `octo` (medium); `compared_with` (medium, hosted on the older page): `rt-1` ↔ `octo`,
+  `diffusion-policy` ↔ `openvla`, `octo` ↔ `openvla`, `octo` ↔ `pi0`, `openvla` ↔ `pi0`. Not authored
+  on the papers' evidence: `rt-2` ↔ `octo` and `diffusion-policy` ↔ `pi0` (too thin for a hosted
+  section); `siglip` → `pi0` (enters only through PaliGemma); any edge from `resnet`, `clip` or
+  `unet-segmentation` to `diffusion-policy`. Open: a robot-guidance domain for these pages.
 - Later waves by field, in the order listed in `coverage.md`.
 - Carried over from the previous plan and folded into the waves: survey concept
   `multi-scale-feature-fusion` (FPN, U-Net, HRNet, DeepLab/ASPP, SegFormer, DPT) — segmentation wave;
@@ -137,7 +145,7 @@ ingest → verify notes → pages → verify pages → one PR.
 
 ### H — Note v2 migration
 
-111 of 199 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
+111 of 206 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
 `# Stated relations`), so relations on most pages cannot be confirmed against the counterpart's note.
 Method: paper-ingest **Refresh mode** (insert-only sections, one Sonnet agent per note, `git diff` shows
 insertions only), then a per-page relation audit — each edge *supported* / *unsupported* / *new

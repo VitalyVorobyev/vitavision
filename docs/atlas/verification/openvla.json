@@ -1,0 +1,1047 @@
+{
+  "slug": "openvla",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "2d14b606573e3af0413ef2428757fbca7b617a9cc2010ea2bc87b68dd2fac041",
+  "sources": [
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.txt",
+      "cacheHash": "886906a28a65c545dda0e426cc1f2d05801815327a6321c0d0421b72dd468938",
+      "reason": "figure-text-garbled: Bar-chart values for Figs. 3-6 are scrambled in the .txt; the Fig. 5 values were read from the rendered PDF p. 9. Cache is arXiv v3 (5 Sep 2024), which contains App. E (LIBERO); the index cites CoRL 2024."
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.html",
+      "cacheHash": "9b9620029a3ad1b9f34495d081cf0c56bf2721951ba1ff39cad68cf09015a4d4",
+      "reason": "figure-text-garbled: Bar-chart values for Figs. 3-6 are scrambled in the .txt; the Fig. 5 values were read from the rendered PDF p. 9. Cache is arXiv v3 (5 Sep 2024), which contains App. E (LIBERO); the index cites CoRL 2024."
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.pdf",
+      "cacheHash": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+      "reason": "figure-text-garbled: Bar-chart values for Figs. 3-6 are scrambled in the .txt; the Fig. 5 values were read from the rendered PDF p. 9. Cache is arXiv v3 (5 Sep 2024), which contains App. E (LIBERO); the index cites CoRL 2024."
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.txt",
+      "cacheHash": "f4f87c23a8eb3076b838cc06c02f7eff9fad37d95da486ba8b06be7db1b2daf2"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.html",
+      "cacheHash": "33831f087e01eb5d67d4e9000725e82780ee4b0e99a99f11a0c69403f376f347"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.pdf",
+      "cacheHash": "0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.txt",
+      "cacheHash": "0355d97cc29353e15d4f1efffe38c613425bc52ac475efd0905ee2393ea17468"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.html",
+      "cacheHash": "90ae9df3235461d1138b849729dd6c8c6db76c3cccde514ed060d34a7a33cc94"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.pdf",
+      "cacheHash": "73bff297cfafe523319162124e6b7f96919c0930e0a380f307255c4c7464ac93"
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.txt",
+      "cacheHash": "5f51239d4159ab51794f5bd60c82c46cf67cdb90b7a80b8991fbe4ee296af9e7",
+      "reason": "source_version_mismatch: The cache is arXiv 2303.04137v5 (14 Mar 2024, the extended journal-length version), but the index cites RSS 2023. No claim on this page was judged against it; it matters only for the DP page."
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.html",
+      "cacheHash": "2f37659b791286d0c54c870e4662fc6bc71adbd63829ba78f6e2b08b18216b3c",
+      "reason": "source_version_mismatch: The cache is arXiv 2303.04137v5 (14 Mar 2024, the extended journal-length version), but the index cites RSS 2023. No claim on this page was judged against it; it matters only for the DP page."
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.pdf",
+      "cacheHash": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f",
+      "reason": "source_version_mismatch: The cache is arXiv 2303.04137v5 (14 Mar 2024, the extended journal-length version), but the index cites RSS 2023. No claim on this page was judged against it; it matters only for the DP page."
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.txt",
+      "cacheHash": "04a30cae659e05ba6c62a8cf9f7ae55d21adaf5c7750f5c9ef9a63f2d7b69c60",
+      "reason": "figure-only-results: All OpenVLA comparison results are plots (Figs. 7, 11); Fig. 11 read on the rendered PDF p. 10. Index venue arXiv, but the index doi is an RSS 2025 DOI; the cache is the arXiv version."
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.html",
+      "cacheHash": "7b1d699ac425c0d214d85331062267afedb3f87c8fd48079c99e4ea62e2434ed",
+      "reason": "figure-only-results: All OpenVLA comparison results are plots (Figs. 7, 11); Fig. 11 read on the rendered PDF p. 10. Index venue arXiv, but the index doi is an RSS 2025 DOI; the cache is the arXiv version."
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.pdf",
+      "cacheHash": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+      "reason": "figure-only-results: All OpenVLA comparison results are plots (Figs. 7, 11); Fig. 11 read on the rendered PDF p. 10. Index venue arXiv, but the index doi is an RSS 2025 DOI; the cache is the arXiv version."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 85,
+    "derived": 7,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 8
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Prismatic-7B vision-language model (fused SigLIP and DinoV2 encoders, 2-layer MLP projector, Llama 2) fine-tuned on 970k Open X-Embodiment trajectories to emit 7-dimensional robot actions as 256-bin language tokens",
+      "sourceQuote": "ture described above, with a 600M-parameter visual encoder, a small 2-layer MLP projector, and a",
+      "sourceLocator": "Sec. 3.1; Sec. 3.2; Fig. 2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "70.6% mean success on 17 BridgeData V2 tasks against 50.6% for the 55B RT-2-X (Table 4)",
+      "sourceQuote": "Mean Success Rate 18.5±2.7% 20.0±2.6% 50.6±3.5% 70.6±3.2%",
+      "sourceLocator": "App. B.1.3, Table 4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "params: 7B (Llama 2 backbone) with a 600M-parameter visual encoder",
+      "sourceQuote": "7B-parameter Llama 2 language model backbone [10]",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "OpenVLA takes one third-person RGB image (224 x 224 px) and a natural-language task instruction",
+      "sourceQuote": "while the latter takes 3x longer to train. We thus opt for a resolution of 224 × 224px for the",
+      "sourceLocator": "Sec. 3.4 Image Resolution; App. E.1 item 5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "outputs a 7-dimensional end-effector control action, emitted as discrete language tokens",
+      "sourceQuote": "predicts 7-dimensional robot control actions. The architecture consists of three key components: (1) a vision",
+      "sourceLocator": "Fig. 2 caption; Sec. 3.2-3.3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "the checkpoints, fine-tuning notebooks and PyTorch training codebase are released (§1, §4)",
+      "sourceQuote": "release model checkpoints, fine-tuning notebooks, and our PyTorch codebase with",
+      "sourceLocator": "Abstract; Sec. 1; Sec. 4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "the model is 7B parameters on an open Prismatic backbone trained on a larger, more carefully cleaned Open X-Embodiment mixture (970k against 350k trajectories; §2, §5.1)",
+      "sourceQuote": "for OpenVLA with 970k trajectories (vs. 350k for RT-2-X); we performed more careful cleaning of",
+      "sourceLocator": "Sec. 5.1; Sec. 2 ('combining a strong open VLM backbone with a richer robot pretraining dataset')",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "its quantile action bins also depart from the min-max bins of RT-2 (§3.2)",
+      "sourceQuote": "Using quantiles instead of the min-max bounds Brohan et al. [7] used allows us to ignore outlier",
+      "sourceLocator": "Sec. 3.2; ref. [7] = RT-2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "each image goes through both encoders and the patch features are concatenated channel-wise",
+      "sourceQuote": "separately through both encoders and the resulting feature vectors are concatenated channel-wise. In",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "a small 2-layer MLP projector, and a 7B Llama 2 language backbone. The visual encoder has 600M parameters (§3.1, Fig. 2)",
+      "sourceQuote": "ture described above, with a 600M-parameter visual encoder, a small 2-layer MLP projector, and a",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "prompt \"What should the robot do to {task}? A:\"",
+      "sourceQuote": "“What should the robot do to {task}? A:”",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "the output is a 7-dimensional action, \"[Δx, Δθ, ΔGrip]\" (Fig. 2)",
+      "sourceQuote": "[Δx, Δθ, ΔGrip] = …",
+      "sourceLocator": "Fig. 1 (bracketed string); Fig. 2 (Δx, Δθ, ΔGrip de-tokenizer outputs)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Only third-person images are used, with no observation history and no proprioception (§3.3, §6, App. E.1)",
+      "sourceQuote": "sensory inputs [5]. Expanding OpenVLA to support multiple image and proprioceptive inputs as well",
+      "sourceLocator": "Sec. 6; App. E.1 item 5; footnote 3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The target regime is single-arm end-effector control with at least one third-person camera (§3.3)",
+      "sourceQuote": "with at least one 3rd person camera and use single-arm end-effector control. For (2), we leverage the",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Each action dimension is discretised separately into 256 bins whose edges uniformly divide the interval between the 1st and 99th quantile",
+      "sourceQuote": "to uniformly divide the interval between the 1st and 99th quantile of the actions in the training data.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Quantiles are used so that outlier actions do not expand the interval and reduce resolution",
+      "sourceQuote": "actions in the data that could otherwise drastically expand the discretization interval and reduce the",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The 256 least-used tokens of the Llama tokenizer (its last 256 tokens) are overwritten with the action tokens, because the tokenizer reserves only 100 special tokens",
+      "sourceQuote": "vocabulary (which corresponds to the last 256 tokens) with our action tokens. Once the actions are",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Training is next-token prediction with cross-entropy computed on the predicted action tokens only (§3.2)",
+      "sourceQuote": "objective, evaluating the cross-entropy loss on the predicted action tokens only. We discuss key",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "970k real-robot trajectories curated from Open X-Embodiment, which comprises more than 70 robot datasets and more than 2M trajectories (§3.3)",
+      "sourceQuote": "writing, consists of more than 70 individual robot datasets, with more than 2M robot trajectories,",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The mixture weights follow Octo for all datasets that pass the first filtering round (§3.3, App. A)",
+      "sourceQuote": "data mixture weights of Octo [5] for all datasets that pass the first round of filtering. Octo heuristically",
+      "sourceLocator": "Sec. 3.3 (App. A: 'mostly follows [5], with a few additional datasets')",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "the largest are Bridge 13.3%, Fractal 12.7%, Kuka 12.7%, DROID 10.0%, BC-Z 7.5% and FMB 7.1% (Table 3)",
+      "sourceQuote": "Bridge[6, 47] 13.3%",
+      "sourceLocator": "App. A, Table 3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "because its action-token accuracy \"remained low throughout training\", DROID is dropped for the final third of training and its weight is redistributed across all other datasets (§3.3, Table 3 footnote 6)",
+      "sourceQuote": "We remove DROID for the last third of training due to slow learning progress (see Section 3.3) and re-",
+      "sourceLocator": "Sec. 3.3; footnote 6",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The Prismatic VLM itself is fine-tuned on the LLaVA 1.5 data mixture of approximately 1M image-text and text-only samples (§3.1)",
+      "sourceQuote": "Prismatic VLM is fine-tuned on top of these components using the LLaVA 1.5 data mixture [43],",
+      "sourceLocator": "Sec. 3.1; ref. [43]",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "27 epochs",
+      "sourceQuote": "training action token accuracy surpasses 95%. Our final training run completes 27 epochs through its",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "fixed learning rate 2e-5, no learning-rate warmup",
+      "sourceQuote": "and achieved the best results using a fixed learning rate of 2e-5 (the same learning rate used during",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "vision encoder fine-tuned rather than frozen (frozen is worse: in early Bridge-only tests on two other Prismatic VLMs, SigLIP ViT-SO 224px and LLaVa v1.5 7B (Reproduction), Table 10 gives 80.0% against 46.7% average where both were tested, App. D.3)",
+      "sourceQuote": "BridgeData V2. The two pretrained models are named SigLIP ViT-SO 224px and LLaVa v1.5 7B",
+      "sourceLocator": "App. D.3; Table 10 caption",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Resolution is 224 px, since 384 px showed no performance difference while taking 3x longer to train",
+      "sourceQuote": "with 224 × 224px and 384 × 384px inputs, but found no performance difference in our evaluations,",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Real-robot performance kept increasing until training action-token accuracy surpassed 95%",
+      "sourceQuote": "training dataset significantly more times, with real robot performance continually increasing until",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Training used 64 A100 GPUs for 14 days (21,500 A100-hours) at batch size 2048 (§3.5)",
+      "sourceQuote": "The final OpenVLA model is trained on a cluster of 64 A100 GPUs for 14 days, or a total of",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Inference needs 15 GB in bfloat16 and runs at approximately 6 Hz on one RTX 4090 without compilation or speculative decoding (§3.5, final model)",
+      "sourceQuote": "During inference, OpenVLA requires 15GB of GPU",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The parameter-efficient and quantisation experiments (Tables 1, 2, 5, 8) were run on ... the footnote-4 variant, which uses only a SigLIP encoder instead of the fused encoder and is pretrained on the smaller Octo data mixture (§5.3-5.4)",
+      "sourceQuote": "a smaller robot data mixture (the same OpenX dataset mixture as Octo) and has a slightly smaller architecture",
+      "sourceLocator": "footnote 4 (p. 10)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "On that variant, full fine-tuning updates 7,188.1M parameters (69.7 ± 7.2% over 33 rollouts, 163.3 GB over 2 GPUs)",
+      "sourceQuote": "Full FT 69.7 ± 7.2 % 7,188.1 163.3 GB*",
+      "sourceLocator": "Sec. 5.3, Table 1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "LoRA at rank 32 updates 97.6M (1.4%) for 68.2 ± 7.5% at 59.7 GB (Table 1)",
+      "sourceQuote": "LoRA, rank=32 68.2 ± 7.5% 97.6 59.7 GB",
+      "sourceLocator": "Sec. 5.3, Table 1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "LoRA fine-tunes a new task in 10-15 hours on one A100, an 8x reduction in compute (§5.3)",
+      "sourceQuote": "With LoRA, we can fine-tune OpenVLA on a new task within 10-15 hours on a single A100 GPU –",
+      "sourceLocator": "Sec. 5.3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table 2 reports bfloat16 71.3 ± 4.8% at 16.8 GB, int8 58.1 ± 5.1% at 10.2 GB and int4 71.9 ± 4.7% at 7.0 GB on eight Bridge tasks (80 rollouts)",
+      "sourceQuote": "bfloat16 71.3 ± 4.8% 16.8 GB",
+      "sourceLocator": "Sec. 5.4, Table 2 and caption; Table 5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "on an A5000 int8 runs at 1.2 Hz and int4 at 3 Hz (§5.4)",
+      "sourceQuote": "4-bit quantized models can run at 3Hz on the A5000, thus more closely matching",
+      "sourceLocator": "Sec. 5.4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Under blocking control the three precisions are comparable: 70.0 ± 5.1%, 74.4 ± 4.9% and 68.8 ± 5.2% (Table 11, App. D.4)",
+      "sourceQuote": "Mean Success Rate 70.0 ± 5.1% 74.4 ± 4.9% 68.8 ± 5.2%",
+      "sourceLocator": "App. D.4, Table 11",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "framework: pytorch",
+      "sourceQuote": "Along with our model, we release the OpenVLA codebase, a modular PyTorch codebase for training",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Presents itself as the first generalist VLA that is open-source (§2); the 55B RT-2-X is the closed prior state of the art",
+      "sourceQuote": "approaches for VLAs; and (4) OpenVLA is the first generalist VLA that is open-source and thus",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "RT-2 is the prior VLA recipe whose actions-as-tokens idea it follows (§3.2)",
+      "sourceQuote": "Following Brohan et al. [7], we discretize each dimension of",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Replaces min-max action binning with quantile bins and builds on an open Prismatic backbone trained on Open X-Embodiment data (§3.2, §3.3)",
+      "sourceQuote": "Using quantiles instead of the min-max bounds Brohan et al. [7] used allows us to ignore outlier",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Claims the first demonstration of modern parameter-efficient fine-tuning (LoRA) and quantisation for VLAs (§2, §5.3, §5.4)",
+      "sourceQuote": "the first to demonstrate the effectiveness of modern parameter-efficient fine-tuning and quantization",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "BridgeData V2 (WidowX): 70.6 ± 3.2% mean success over 17 tasks with 10 trials each, against RT-2-X 50.6 ± 3.5%, Octo 20.0 ± 2.6% and RT-1-X 18.5 ± 2.7% (Table 4)",
+      "sourceQuote": "Mean Success Rate 18.5±2.7% 20.0±2.6% 50.6±3.5% 70.6±3.2%",
+      "sourceLocator": "App. B.1.3, Table 4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Google robot, 12 tasks with 5 trials each: 85.0 ± 4.6% against RT-2-X 78.3 ± 5.4% (Table 6), which the paper calls comparable (overlapping error bars)",
+      "sourceQuote": "bold the mean success rate for both due to overlapping error bars). See Fig. 9 for illustrations of all tasks.",
+      "sourceLocator": "App. B.2.2, Table 6 and caption; Sec. 5.1 / Fig. 4 ('VLA and RT-2-X attain comparable performance')",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "The headline is 16.5% absolute success above RT-2-X across 29 evaluation tasks with 7x fewer parameters (Abstract, §1)",
+      "sourceQuote": "closed models such as RT-2-X (55B) by 16.5% in absolute task success rate across",
+      "sourceLocator": "Abstract",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "OpenVLA is trained on 970k trajectories against 350k for RT-2-X (§5.1)",
+      "sourceQuote": "for OpenVLA with 970k trajectories (vs. 350k for RT-2-X); we performed more careful cleaning of",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "RT-2-X ... was queried for its second-most-likely action at every step (the Open X-Embodiment workaround, which the authors still consider suboptimal compared with re-training RT-2-X on cleaned data, App. C)",
+      "sourceQuote": "suboptimal compared to re-training the model on the preprocessed version of the dataset.",
+      "sourceLocator": "App. C",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "the BridgeData V2 suite is harder than earlier evaluations (the end-effector starts above the sink rather than above the target in 16 of 17 tasks), so RT-1-X and Octo score below previously reported numbers (App. B.1.2)",
+      "sourceQuote": "the success rates for policies like RT-1-X and Octo are lower than what is reported in prior works.",
+      "sourceLocator": "App. B.1.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Fine-tuning on a Franka arm from 10-150 demonstrations (§5.2)",
+      "sourceQuote": "tuning of all model parameters, using small datasets with 10–150 demonstrations of a target task (see",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Per-setup averages (Table 7): Franka-Tabletop 67.2 ± 4.0% against 48.5 ± 4.9% for Diffusion Policy, 43.4% for Octo and 43.4% for OpenVLA trained from scratch; Franka-DROID 58.3 ± 7.2% against 35.0 ± 8.0% for Diffusion Policy and 38.3 ± 8.5% for Octo",
+      "sourceQuote": "Average 48.5±4.9% 43.4±4.7% 43.4±4.4% 43.4±4.6% 67.2±4.0%",
+      "sourceLocator": "App. B.3.2, Table 7",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The paper states that OpenVLA is the only approach that achieves at least 50% success on every tested task (§5.2).",
+      "sourceQuote": "success rate across all tested tasks, suggesting that it can be a strong default option for imitation",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "DinoV2 matters in the Bridge-only setting: 76.3 ± 4.8% for OpenVLA, 45.6 ± 5.6% for OpenVLA-Bridge and 40.6 ± 5.5% for OpenVLA-Bridge-SigLIP, eight Bridge tasks (Table 9, App. D)",
+      "sourceQuote": "Mean Success Rate 76.3 ± 4.8% 45.6 ± 5.6% 40.6 ± 5.5%",
+      "sourceLocator": "App. D.1-D.2, Table 9",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "removing OpenX pretraining costs about 30 points of absolute success, and additionally removing DinoV2 about 5 more (App. D.1, D.2); the paper notes DinoV2 helps generalisation \"in only some cases\"",
+      "sourceQuote": "OpenVLA with OpenVLA-Bridge, we see that performance drops drastically (reduction of 30 percent",
+      "sourceLocator": "App. D.1, D.2; Table 9",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "RT-2-X leads on semantic generalisation and the paper expects this because RT-2-X uses larger-scale Internet pretraining data and is co-fine-tuned with Internet data (§5.1, Fig. 3)",
+      "sourceQuote": "it uses larger-scale Internet pretraining data and",
+      "sourceLocator": "Sec. 5.1; Fig. 3 caption",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Narrow single-instruction tasks: both Diffusion Policy variants are competitive with or better than OpenVLA on \"Put Carrot in Bowl\" and \"Pour Corn into Pot\" (on the third, \"Flip Pot Upright\", OpenVLA matches or beats it).",
+      "sourceQuote": "of Diffusion Policy are competitive with or outperform the generalist policies Octo and OpenVLA",
+      "sourceLocator": "Sec. 5.2; Table 7",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "In-distribution on Franka-Tabletop \"Put Carrot in Bowl\" it scores 90.0% against 70.0% and on \"Pour Corn into Pot\" 100.0% against 50.0% (Table 7)",
+      "sourceQuote": "(in-distribution) 10 90.0% 80.0% 40.0% 70.0% 70.0%",
+      "sourceLocator": "App. B.3.2, Table 7",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "the paper reports smoother and more precise trajectories (§5.2)",
+      "sourceQuote": "but highly dexterous tasks, Diffusion Policy still shows smoother and more precise trajectories;",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Diffusion Policy is also the only compared method that predicts absolute Cartesian coordinates (§5.2 footnote 3)",
+      "sourceQuote": "in Section 5.2 that predicts absolute Cartesian coordinates to control the robot; all other methods use relative",
+      "sourceLocator": "footnote 3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "LIBERO protocol regenerates demonstrations at 256 x 256 px, removes no-op actions and failed demonstrations, uses the third-person camera only (no wrist camera) and rotates images by 180 degrees",
+      "sourceQuote": "we regenerate all demonstrations at an increased resolution of 256 × 256px.",
+      "sourceLocator": "App. E.1 items 1-5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "OpenVLA is fine-tuned with LoRA at r = 32 and Diffusion Policy is the DROID-paper implementation with DistilBERT language embeddings",
+      "sourceQuote": "conditions action generation on DistilBERT [117] language embeddings of the task label.",
+      "sourceLocator": "App. E.1; footnote 8",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Average success is 76.5 ± 0.6% for OpenVLA, 75.1 ± 0.6% for Octo and 72.4 ± 0.7% for Diffusion Policy over 500 trials per suite and 3 seeds",
+      "sourceQuote": "across 500 trials for each task suite, and the reported performance is the average success rate over",
+      "sourceLocator": "App. E.1-E.2, Table 12",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "per suite OpenVLA scores 84.7 (Spatial), 88.4 (Object), 79.2 (Goal) and 53.7 (Long) (Table 12, App. E.2)",
+      "sourceQuote": "OpenVLA fine-tuned (ours) 84.7 ± 0.9% 1 88.4 ± 0.8% 2 79.2 ± 1.0% 2 53.7 ± 1.3% 1 76.5 ± 0.6% 1.5",
+      "sourceLocator": "App. E.2, Table 12",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "but Diffusion Policy is best on LIBERO-Object (92.5 ± 0.7%) and Octo on LIBERO-Goal (84.6 ± 0.9%)",
+      "sourceQuote": "Octo fine-tuned 78.9 ± 1.0% 2 85.7 ± 0.9% 3 84.6 ± 0.9% 1",
+      "sourceLocator": "App. E.2, Table 12",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "The smaller margin is attributed to pretraining on real-robot data only.",
+      "sourceQuote": "real-world robot data and no simulation data, which suggests that fine-tuning the model on simulated",
+      "sourceLocator": "App. E.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "reliability is typically below 90% success on the tested tasks, only single-image observations are supported (no history, no proprioception), and the throughput is unsuited to high-frequency control such as ALOHA at 50 Hz (§6)",
+      "sourceQuote": "high-frequency control setups such as ALOHA [90], which runs at 50Hz. This will also enable",
+      "sourceLocator": "Sec. 6",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Training demonstrations must exclude all-zero actions; otherwise the policy frequently predicts all-zero actions and freezes (App. C)",
+      "sourceQuote": "preprocessing led to a policy that frequently predicted all-zero actions and froze during evaluations.",
+      "sourceLocator": "App. C; App. E.1 item 2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "the 8-bit model at 1.2 Hz on an A5000 degraded success against a 5 Hz non-blocking BridgeData V2 controller (§5.4)",
+      "sourceQuote": "5Hz non-blocking controller used in the BridgeData V2 tasks.",
+      "sourceLocator": "Sec. 5.4; footnote 5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "For the choice between this model and Diffusion Policy, see [When to choose Diffusion Policy over OpenVLA](/atlas/diffusion-policy#when-to-choose-diffusion-policy-over-openvla).",
+      "sourceQuote": "of Diffusion Policy are competitive with or outperform the generalist policies Octo and OpenVLA",
+      "sourceLocator": "Sec. 5.2 (the comparison the anchor hosts)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "For the choice between this model and Octo, see [When to choose Octo over OpenVLA](/atlas/octo#when-to-choose-octo-over-openvla).",
+      "sourceQuote": "RT-1-X [1], RT-2-X [1], and Octo [5]. RT-1-X (35M parameters) and Octo (93M parameters) are",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "All the evidence comes from π0's paper (§VI-A, §VI-C), on π0's own robots and tasks.",
+      "sourceQuote": "OpenVLA on our full mixture. This is a very difficult mixture",
+      "sourceLocator": "Sec. VI-A (Figs. 6-7); Sec. VI-C (Figs. 10-11)",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "There OpenVLA was trained on π0's pre-training mixture for 160k steps and compared with the full π0 (700k steps) and with a compute-parity π0 trained for 160k steps.",
+      "sourceQuote": "which is trained for only 160k steps (as opposed to 700k",
+      "sourceLocator": "Sec. VI-A; Fig. 7 caption",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "In the fine-tuning study it started from its public checkpoint, at one dataset size.",
+      "sourceQuote": "available pre-trained checkpoints for these models, which are",
+      "sourceLocator": "Sec. VI-C; Fig. 11 (PDF p. 10)",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "OpenVLA is 7B parameters and π0 is 3.3B.",
+      "sourceQuote": "total of 3.3 billion parameters. We provide a full description",
+      "sourceLocator": "Sec. IV (3B PaliGemma + 300M action expert); Sec. VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "The π0 paper reports π0 ahead of OpenVLA and gives as the reason that OpenVLA's autoregressive discretised actions do not support action chunking",
+      "sourceQuote": "OpenVLA struggles on these tasks because its autoregressive",
+      "sourceLocator": "Sec. VI-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "whereas π0 uses flow matching over 50-step chunks, claiming up to 50 Hz",
+      "sourceQuote": "chunk of future actions (we use H = 50 for our tasks), and ot",
+      "sourceLocator": "Sec. IV (H = 50); Sec. I ('up to 50 Hz')",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "OpenVLA is not the better choice for dexterous, high-rate manipulation on those tasks.",
+      "sourceQuote": "for OpenVLA, which does not support action chunking or",
+      "sourceLocator": "Sec. VI-A; Fig. 7 caption; Sec. VI-C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "On the SigLIP-only, smaller-mixture variant used for those experiments (footnote 4), LoRA at rank 32 scored 68.2 ± 7.5% against 69.7 ± 7.2% for full fine-tuning (Table 1, 33 rollouts)",
+      "sourceQuote": "LoRA, rank=32 68.2 ± 7.5% 97.6 59.7 GB",
+      "sourceLocator": "Sec. 5.3, Table 1; footnote 4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "4-bit inference scored 71.9 ± 4.7% against 71.3 ± 4.8% for bfloat16 (Table 2, 8 Bridge tasks, 80 rollouts)",
+      "sourceQuote": "bfloat16 71.3 ± 4.8% 16.8 GB",
+      "sourceLocator": "Sec. 5.4, Table 2 and caption; footnote 4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Reference 5: Black, K. et al. π0: A Vision-Language-Action Flow Model for General Robot Control. 2024. arXiv 2410.24164",
+      "sourceQuote": "Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai,",
+      "sourceLocator": "title page",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation compared_with pi0 (confidence medium)",
+      "sourceQuote": "compare to OpenVLA [24], a 7B parameter VLA model that",
+      "sourceLocator": "π0 Sec. VI-A, VI-C",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "relation feeds_into openvla (confidence high) - mirrored context, authored on siglip",
+      "sourceQuote": "OpenVLA uses multiple pretrained model components: SigLIP [9] and DinoV2 [25] vision encoders and a",
+      "sourceLocator": "footnote 1; Sec. 3.1; Fig. 2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "relation feeds_into openvla (confidence high) - mirrored context, authored on dinov2",
+      "sourceQuote": "The OpenVLA model architecture consists of a fused vision backbone that combines the SigLIP [9]",
+      "sourceLocator": "App. D.2; Sec. 3.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "relation extended_by openvla (confidence medium) - mirrored context, authored on rt-2",
+      "sourceQuote": "Following Brohan et al. [7], we discretize each dimension of",
+      "sourceLocator": "Sec. 3.2; Sec. 2; Sec. 5.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "relation compared_with openvla (confidence medium) - mirrored context, authored on octo",
+      "sourceQuote": "RT-1-X [1], RT-2-X [1], and Octo [5]. RT-1-X (35M parameters) and Octo (93M parameters) are",
+      "sourceLocator": "Sec. 5.1-5.2; App. B, E; footnote 2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "relation compared_with openvla (confidence medium) - mirrored context, authored on diffusion-policy",
+      "sourceQuote": "success rate across all tested tasks, suggesting that it can be a strong default option for imitation",
+      "sourceLocator": "Sec. 5.2; Table 7; App. E",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "sources.notes: footnote 4 (SigLIP-only variant behind Tables 1, 2, 5, 8)",
+      "sourceQuote": "In Section 5.3 and Section 5.4, we experiment with a version of the OpenVLA model that is pretrained with",
+      "sourceLocator": "footnote 4 (p. 10); App. B.1.3 and B.3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Footnote 4 scopes the variant to Sec. 5.3 and 5.4, i.e. Tables 1 and 2. Table 5 is 'the detailed version of the results shown in Table 2' and Table 8 'the detailed task performance results summarized in Table 1', so extending to Tables 5 and 8 is a correct deduction."
+    },
+    {
+      "id": "c020",
+      "claim": "The discretisation and loss are given in prose; the paper displays no equation.",
+      "sourceQuote": "Using this discretization, we obtain N discrete integers ∈ [0 . . . 255] for an N -dimensional robot ac-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Checked Sec. 3.2 in the text and PDF: the procedure is in prose with only inline math; no displayed equation. Correct."
+    },
+    {
+      "id": "c034",
+      "claim": "The paper does not say which model Table 11 or the LIBERO runs used.",
+      "sourceQuote": "Specifically, we evaluate OpenVLA again with the three different levels of precision listed above,",
+      "sourceLocator": "App. D.4; App. E.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Checked: App. D.4 says only 'evaluate OpenVLA again' (after 'In Section 5.3 [sic], we evaluated OpenVLA ...'), which hints at continuity with the Sec. 5.4 setup but never names the model; App. E.1 says 'OpenVLA fine-tuned on the target dataset via LoRA (r = 32) as described in Section 5.3' (the recipe, not the model). Statement is accurate."
+    },
+    {
+      "id": "c060",
+      "claim": "OpenVLA outperforms from-scratch Diffusion Policy by 20.4% in aggregate over the seven Franka tasks (Fig. 5 \"Average\": 63.8% against 43.4%)",
+      "sourceQuote": "imitation learning methods such as Diffusion Policy by 20.4%",
+      "sourceLocator": "Abstract; Fig. 5 (PDF p. 9)",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Read on the rendered PDF p. 9: the Fig. 5 'Average' group shows 43.4 (DP), 37.1 (DP matched), 41.5 (Octo), 35.2 (OpenVLA scratch), 63.8 (OpenVLA); 63.8 - 43.4 = 20.4, matching the abstract. Caveat for reuse: the paper does not define this average and it is not reproducible from Table 7 by obvious weightings (rollout-pooled 65.1 vs 45.3; mean of 7 per-task scores 66.0 vs 48.9), so a comparison section should prefer the Table 7 per-setup averages."
+    },
+    {
+      "id": "c065",
+      "claim": "The four semantic rows of Table 4 give RT-2-X 5, 0, 5 and 5.5 successes in 10 trials each against 5, 1, 4 and 4.5 for OpenVLA (15.5 against 14.5 of 40)",
+      "sourceQuote": "Semantic gen Stack Blue Cup on Pink Cup 10 0.5 0 5.5 4.5",
+      "sourceLocator": "App. B.1.3, Table 4; Fig. 3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Rows: Skull 5/5, White Tape 0/1, Grapes 5/4, Stack 5.5/4.5 (RT-2-X/OpenVLA). Sums 15.5 and 14.5 correct; 15.5/40 = 38.8% and 14.5/40 = 36.3%, matching the Fig. 3 semantic bars."
+    },
+    {
+      "id": "c089",
+      "claim": "Its results are figure-only, so no per-task scores are quoted.",
+      "sourceQuote": "in Figure 7, show that π0 attains by far the best results across",
+      "sourceLocator": "Sec. VI-A, VI-C; Figs. 7, 11; App. D Table I",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Checked the whole cached text: the OpenVLA results appear only in Figs. 7 and 11 (bar/line plots); the only table (Table I, App. D) is π0's inference timing. No numeric per-task scores for OpenVLA exist. The section quotes none and does not use 'entire OXE' anywhere (π0's paper itself says 'the entire OXE dataset' in §III but 'a subset of OXE' in Fig. 4)."
+    },
+    {
+      "id": "c094",
+      "claim": "These numbers are not on π0's tasks and are not comparable.",
+      "sourceQuote": "OpenVLA on our full mixture. This is a very difficult mixture",
+      "sourceLocator": "Sec. VI-A; kim2024-openvla Sec. 5.3-5.4",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Correct: OpenVLA's Tables 1-2 are Franka/Bridge tasks on the footnote-4 variant; π0 reports no LoRA or quantisation results and evaluates a re-trained OpenVLA on its own tasks."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c041",
+      "claim": "implementations[0]: role official, repo https://github.com/openvla/openvla",
+      "location": "frontmatter implementations; Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": null,
+      "note": "LIVE-CHECKED 2026-12-13 (gh api repos/openvla/openvla; README and LICENSE at the pinned SHA; project page https://openvla.github.io; Hugging Face API/model card). No cached source covers repository facts. The paper names only the project page ('see https://openvla.github.io', Sec. 4); that project page's Code button links to https://github.com/openvla/openvla. The repo README badges arXiv 2406.09246 and calls openvla-7b 'The flagship model from our paper'; LICENSE copyright 'Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti' (the three equal-contribution first authors). Despite being a GitHub fork of TRI-ML/prismatic-vlms, it is the authors' official repository. role: official is correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c042",
+      "claim": "commit: c8f03f48af692657d3060c19588038c7220e9af9",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": null,
+      "note": "LIVE-CHECKED 2026-12-13 (gh api repos/openvla/openvla; README and LICENSE at the pinned SHA; project page https://openvla.github.io; Hugging Face API/model card). No cached source covers repository facts. Commit exists: 2025-03-23, 'Update README: Remove code block typo' (it is also the latest push on main, 2025-03-23).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "license: MIT",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": null,
+      "note": "LIVE-CHECKED 2026-12-13 (gh api repos/openvla/openvla; README and LICENSE at the pinned SHA; project page https://openvla.github.io; Hugging Face API/model card). No cached source covers repository facts. GitHub reports spdx MIT; LICENSE at the pinned SHA begins 'MIT License / Copyright (c) 2024 Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti.' Confirmed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "weights_license: \"Llama 2 Community License per the repository README; the Hugging Face model card declares MIT\"",
+      "location": "frontmatter implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": null,
+      "note": "LIVE-CHECKED 2026-12-13 earlier today (gh api, README/LICENSE at the pinned SHA, Hugging Face model card); no cached source covers repository facts. Earlier live check: README says both models 'are subject to the Llama Community License'; the HF card for openvla/openvla-7b declares 'license: mit' and 'All OpenVLA checkpoints ... are released under an MIT License.' The new value states both, as previously proposed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "The official repository is a GitHub fork of TRI-ML/prismatic-vlms, not archived.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": null,
+      "note": "LIVE-CHECKED 2026-12-13 earlier today (gh api, README/LICENSE at the pinned SHA, Hugging Face model card); no cached source covers repository facts. gh api: fork=true, parent=source=TRI-ML/prismatic-vlms, archived=false. Confirmed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "Its README lists two released checkpoints: openvla-7b ... trained from the Prismatic prism-dinosiglip-224px VLM on the 970K-trajectory mixture, and openvla-v01-7b, an early development model trained from a SigLIP-only VLM on the Octo mixture.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": null,
+      "note": "LIVE-CHECKED 2026-12-13 earlier today (gh api, README/LICENSE at the pinned SHA, Hugging Face model card); no cached source covers repository facts. README 'Pretrained VLAs': openvla-7b 'trained from the Prismatic `prism-dinosiglip-224px` VLM ... spanning 970K trajectories'; openvla-v01-7b 'trained from the Prismatic `siglip-224px` VLM (singular SigLIP vision backbone, and a Vicuña v1.5 LLM). Trained on the same mixture of datasets as Octo'. Confirmed. Note: the README says v01 uses Vicuña v1.5 as its LLM (a Llama-2 derivative); the paper never says whether v01 is the footnote-4 variant, so the page should not equate them (it does not).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "The README states that the code is MIT-licensed and that both models are derived from Llama 2 and subject to the Llama Community License.",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": null,
+      "note": "LIVE-CHECKED 2026-12-13 earlier today (gh api, README/LICENSE at the pinned SHA, Hugging Face model card); no cached source covers repository facts. README: 'While all code in this repository is released under an MIT License ... both the above models are derived from Llama-2, and as such are subject to the Llama Community License.' Confirmed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c080",
+      "claim": "Weights: the repository code is MIT, while the README states that both released models inherit the Llama Community License of Llama 2; the Hugging Face model card for openvla-7b declares MIT for all checkpoints (in its licence tag and text), which conflicts with the README.",
+      "location": "Assessment / Limitations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": null,
+      "note": "LIVE-CHECKED 2026-12-13 earlier today (gh api, README/LICENSE at the pinned SHA, Hugging Face model card); no cached source covers repository facts. Earlier live check confirmed the HF card YAML 'license: mit' and text 'All OpenVLA checkpoints, as well as our training codebase are released under an MIT License.' New wording matches what was found.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier confirmed repository, pinned commit, licence text and README by live check on 2026-12-13",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c091",
+      "claim": "In its own paper it is evaluated on public benchmarks (BridgeData V2, Google robot, LIBERO), with LoRA fine-tuning and quantised inference results.",
+      "location": "## When to choose OpenVLA over π0, para 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "embodiments: the WidowX robot from the BridgeData V2 evaluations [6] (see Fig. 1, left) and",
+      "sourceLocator": "Sec. 5.1; App. B.1, B.2; App. E.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "Only LIBERO is a benchmark in OpenVLA's paper ('the LIBERO benchmark [116]', App. E.1, a simulation suite). BridgeData V2 and the Google robot are real-robot embodiments with publicly released training data, evaluated on the authors' own real-world task suites (17 WidowX tasks of their design, App. B.1; 12 Google-robot tasks following RT-1/RT-2 evaluations, App. B.2); they are not shared, reproducible benchmarks. Calling all three 'public benchmarks' overstates OpenVLA's side relative to π0's 'own robots and tasks'.",
+      "proposedFix": "OLD: In its own paper it is evaluated on public benchmarks (BridgeData V2, Google robot, LIBERO), with LoRA fine-tuning and quantised inference results. -> NEW: In its own paper it is evaluated out of the box on two embodiments with public training data (the BridgeData V2 WidowX and the Google robot, on the authors' own real-world task suites) and fine-tuned on the LIBERO simulation benchmark, with LoRA fine-tuning and quantised inference results.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/openvla.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c095",
+      "claim": "Preferring OpenVLA for a public-benchmark workflow or a lighter fine-tuning recipe is an inference from the two papers, not a statement of either.",
+      "location": "## When to choose OpenVLA over π0, para 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "total of 3.3 billion parameters. We provide a full description",
+      "sourceLocator": "π0 Sec. IV; kim2024-openvla Sec. 5.3",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "Correctly marked as inference, but 'lighter' is not inferable from the two papers: π0 (3.3B) is the smaller model, π0's paper reports no fine-tuning cost, and OpenVLA's LoRA figures (10-15 h on one A100, 59.7 GB at batch 16) are for the footnote-4 variant with nothing on π0 to compare against. What OpenVLA's paper does support is a documented LoRA and quantisation recipe. 'Public-benchmark workflow' should follow the fix to the preceding sentence.",
+      "proposedFix": "OLD: Preferring OpenVLA for a public-benchmark workflow or a lighter fine-tuning recipe is an inference from the two papers, not a statement of either. -> NEW: Preferring OpenVLA for work built on the BridgeData V2 or Google-robot setups or the LIBERO benchmark, or for a documented LoRA and quantisation recipe, is an inference from the two papers, not a statement of either; neither paper compares fine-tuning cost, and π0 is the smaller model.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/openvla.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The π0 fine-tuning comparison with OpenVLA covers only two of π0's five fine-tuning tasks (UR5e stack bowls and Tupperware in microwave), at one dataset size (5 h in Fig. 11). The page says 'at one dataset size' but not the two-task scope, so the fine-tuning evidence reads broader than it is.",
+      "location": "## When to choose OpenVLA over π0, para 1, third sentence",
+      "sourceQuote": "all of the baselines on the stack bowls and Tupperware in mi-",
+      "sourceLocator": "Sec. VI-C; Fig. 11 (PDF p. 10)",
+      "sourceId": "black2024-pi0",
+      "proposedFix": "OLD: In the fine-tuning study it started from its public checkpoint, at one dataset size. -> NEW: In the fine-tuning study it started from its public checkpoint and was run on only two tasks (UR5e stack bowls and Tupperware in microwave) at one dataset size.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/openvla.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7: full re-verification against the OpenVLA and π0 papers and the other cited sources after the π0 comparison section was added; four dictated fixes then applied, not re-read"
+}

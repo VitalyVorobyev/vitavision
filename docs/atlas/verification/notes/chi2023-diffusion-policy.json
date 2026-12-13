@@ -1,0 +1,953 @@
+{
+  "slug": "chi2023-diffusion-policy",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "1fe279a543611f8bca9bd2419472139c175d73a1029ef40daf3de926c2c71f1f",
+  "sources": [
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.txt",
+      "cacheHash": "5f51239d4159ab51794f5bd60c82c46cf67cdb90b7a80b8991fbe4ee296af9e7",
+      "reason": "source_version_mismatch: index.yaml cites venue 'Robotics: Science and Systems' (2023 conference paper); the cache is arXiv 2303.04137v5 (14 Mar 2024), the extended version that adds Sec. 4.5, Sec. 5.4 and Sec. 7. All items judged against v5."
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.html",
+      "cacheHash": "2f37659b791286d0c54c870e4662fc6bc71adbd63829ba78f6e2b08b18216b3c",
+      "reason": "source_version_mismatch: index.yaml cites venue 'Robotics: Science and Systems' (2023 conference paper); the cache is arXiv 2303.04137v5 (14 Mar 2024), the extended version that adds Sec. 4.5, Sec. 5.4 and Sec. 7. All items judged against v5."
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.pdf",
+      "cacheHash": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f",
+      "reason": "source_version_mismatch: index.yaml cites venue 'Robotics: Science and Systems' (2023 conference paper); the cache is arXiv 2303.04137v5 (14 Mar 2024), the extended version that adds Sec. 4.5, Sec. 5.4 and Sec. 7. All items judged against v5."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 92,
+    "derived": 3,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "the cache is arXiv v5, the extended journal-length version (RSS conference paper extended)",
+      "sourceQuote": "This work is an extended version of the conference paper",
+      "sourceLocator": "Sec. 1, PDF p. 2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "200 proficient-human demos per robomimic task, 136 for real Push-T",
+      "sourceQuote": "136 demonstrations are collected",
+      "sourceLocator": "Table 3 (PH = 200 for Lift, Can, Square, Transport, ToolHang); App. C.1.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "scripted oracle (Block Push; Table 3 caption)",
+      "sourceQuote": "oracle policy to generate demonstration data, we found its",
+      "sourceLocator": "Table 3 caption ('BlockPush uses 1000 episodes of scripted demonstrations', PDF p. 7); App. A.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Evaluation: 15 tasks from 4 benchmarks, simulated and real",
+      "sourceQuote": "We benchmark Diffusion Policy across 15 different tasks from 4",
+      "sourceLocator": "Abstract",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Eq. 1: x^{k-1}=α(x^k−γ ε_θ(x^k,k)+N(0,σ²I))",
+      "sourceQuote": "xk−1 = α(xk − γεθ (xk , k) + N 0, σ 2 I )",
+      "sourceLocator": "Eq. 1, Sec. 2.1, PDF p. 2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Eq. 2: x'=x−γ∇E(x)",
+      "sourceQuote": "x′ = x − γ∇E(x)",
+      "sourceLocator": "Eq. 2, Sec. 2.1, PDF p. 2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "unconditioned form Eq. 3",
+      "sourceQuote": "L = MSE(ε k , εθ (x0 + ε k , k))",
+      "sourceLocator": "Eq. 3, Sec. 2.2, PDF p. 3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 4: A_t^{k-1}=α(A_t^k−γ ε_θ(O_t,A_t^k,k)+N(0,σ²I)); models p(A_t|O_t) not the joint",
+      "sourceQuote": "Atk−1 = α(Atk − γεθ (Ot , Atk , k) + N 0, σ 2 I )",
+      "sourceLocator": "Eq. 4, Sec. 2.3, PDF p. 3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 5: L=MSE(ε^k, ε_θ(O_t, A_t^0+ε^k, k))",
+      "sourceQuote": "L = MSE(ε k , εθ (Ot , At0 + ε k , k))",
+      "sourceLocator": "Eq. 5, Sec. 2.3, PDF p. 3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "the vision encoder runs once per control step, not once per denoising iteration (Sec. 2.3)",
+      "sourceQuote": "the policy extracts the visual representation once",
+      "sourceLocator": "Sec. 1 bullet 'Visual conditioning'; Sec. 2.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "1D temporal CNN with FiLM conditioning on observation features and on k",
+      "sourceQuote": "features Ot with Feature-wise Linear Modulation (FiLM)",
+      "sourceLocator": "Sec. 3.1, PDF p. 3-4 ('as well as denoising iteration k')",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "minGPT-style transformer: noisy actions are input tokens, observations enter through cross-attention",
+      "sourceQuote": "into a multi-head cross-attention layer of each transformer decoder block",
+      "sourceLocator": "Fig. 2 caption; Sec. 3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "ResNet-18 trained from scratch, spatial-softmax pooling, GroupNorm instead of BatchNorm",
+      "sourceQuote": "standard ResNet-18 (without pretraining) as the encoder",
+      "sourceLocator": "Sec. 3.2, PDF p. 4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "real-world inference uses DDIM to cut the number of denoising steps (Sec. 3.4, App. A.4)",
+      "sourceQuote": "the inference denoising iterations to 16 therefore reducing",
+      "sourceLocator": "App. A.4; Sec. 3.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "multimodality comes from stochastic initialisation plus stochastic sampling (Sec. 4.1)",
+      "sourceQuote": "stochastic sampling procedure and a stochastic initialization.",
+      "sourceLocator": "Sec. 4.1, PDF p. 4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 6: p_θ(a|o)=e^{−E_θ(o,a)}/Z(o,θ)",
+      "sourceQuote": "is an intractable normalization constant",
+      "sourceLocator": "Eq. 6, Sec. 4.4, PDF p. 5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 7 InfoNCE: −log( e^{−E(o,a)} / (e^{−E(o,a)} + Σ_{j=1}^{N_neg} e^{−E(o,ã^j)}) )",
+      "sourceQuote": "To train the EBM for implicit policy, an InfoNCE-style",
+      "sourceLocator": "Eq. 7, Sec. 4.4, PDF p. 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 8: ∇_a log p(a|o) = −∇_a E_θ(a,o) − ∇_a log Z(o,θ) ≈ −ε_θ(a,o), log Z term marked =0",
+      "sourceQuote": "∇a log p(a|o) = −∇a Eθ (a, o) − ∇a log Z(o, θ ) ≈ −εθ (a, o)",
+      "sourceLocator": "Eq. 8, Sec. 4.4, PDF p. 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 9 LQR sanity-check loss with T_p=1 and expert a_t=−K s_t",
+      "sourceQuote": "L = MSE(ε k , εθ (st , −Kst + ε k , k))",
+      "sourceLocator": "Eq. 9, Sec. 4.5, PDF p. 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "optimal denoiser ε_θ(s,a,k)=(1/σ_k)[a+Ks]",
+      "sourceQuote": "where σk is the variance on denoising iteration k.",
+      "sourceLocator": "Sec. 4.5 (unnumbered), PDF p. 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "DDIM sampling is stated to converge to the global minima at a=−Ks",
+      "sourceQuote": "converge to the global minima at a = −Ks.",
+      "sourceLocator": "Sec. 4.5, PDF p. 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "a_{t+t'}=−K(A−BK)^{t'} s_t",
+      "sourceQuote": "= −K(A − BK)t st",
+      "sourceLocator": "Sec. 4.5 (unnumbered), PDF p. 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "linear plant s_{t+1}=A s_t + B a_t + w_t",
+      "sourceQuote": "st+1 = Ast + Bat + wt",
+      "sourceLocator": "Sec. 4.5, PDF p. 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "\"Our primary contribution is to bring the above\" advantages to the field of robotics",
+      "sourceQuote": "Our primary contribution is to bring the above",
+      "sourceLocator": "Sec. 1, PDF p. 2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C1: visuomotor policy as a conditional denoising diffusion process over robot actions",
+      "sourceQuote": "policy as a conditional denoising diffusion process. We benchmark Diffusion Policy across 15 different tasks from 4",
+      "sourceLocator": "Abstract",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C2 \"Closed-loop action sequences.\" receding-horizon control",
+      "sourceQuote": "Closed-loop action sequences.",
+      "sourceLocator": "Sec. 1 bullet 1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "C3 \"Visual conditioning.\"",
+      "sourceQuote": "Visual conditioning.",
+      "sourceLocator": "Sec. 1 bullet 2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C4 \"Time-series diffusion transformer.\" minimizes over-smoothing",
+      "sourceQuote": "minimizes the over-smoothing effects of typical",
+      "sourceLocator": "Sec. 1 bullet 3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C5: \"with an average improvement of 46.9%\"",
+      "sourceQuote": "with an average improvement of 46.9%",
+      "sourceLocator": "Abstract; Sec. 5.3; App. B.2 (0.46858)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C6: multimodal action distributions, high-dimensional output space, stable training",
+      "sourceQuote": "Expressing multimodal action distributions.",
+      "sourceLocator": "Sec. 1 bullets",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C7: new Sec. 4.5, ablations Sec. 5.4, three bimanual tasks Sec. 7",
+      "sourceQuote": "Extend the real-world experimental results with three",
+      "sourceLocator": "Sec. 1, PDF p. 2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "\"our implementation inherits limitations from behavior\" cloning",
+      "sourceQuote": "our implementation inherits limitations from behavior",
+      "sourceLocator": "Sec. 9",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "min-max to [−1,1]; DDPM clips to [−1,1]; z-score leaves part of the action space inaccessible",
+      "sourceQuote": "iteration to ensure stability, the common zero-mean",
+      "sourceLocator": "App. A.1, PDF p. 16",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Rotation dimensions are left unchanged",
+      "sourceQuote": "dimensions corresponding to rotation representations (e.g.",
+      "sourceLocator": "App. A.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Position-control action spaces best for Diffusion Policy; baselines best with velocity control",
+      "sourceQuote": "action space consistently outperforms Diffusion Policy with",
+      "sourceLocator": "Sec. 4.2, Fig. 4; Sec. 5.2-5.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "3D axis-angle for velocity control, 6D representation (Zhou et al. 2019) for positional control",
+      "sourceQuote": "6D rotation representation proposed in Zhou et al. (2019) for",
+      "sourceLocator": "App. A.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "T_o=2, T_a=8, T_p=16 for most CNN-based tasks (Table 7)",
+      "sourceQuote": "Lift Pos 2 8 16 2x84x84 2x76x76 256 22 1e-4 1e-6 100 100",
+      "sourceLocator": "Table 7, PDF p. 17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "\"horizon of 8 steps to be optimal for most tasks that we tested\"",
+      "sourceQuote": "horizon of 8 steps to be optimal for most tasks that we tested",
+      "sourceLocator": "Sec. 5.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Block Push, Markovian scripted oracle, very different horizons",
+      "sourceQuote": "Markovian scripted",
+      "sourceLocator": "App. A.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "policy predicts at 10 Hz, commands linearly interpolated to 125 Hz",
+      "sourceQuote": "linearly interpolated to 125 Hz for robot execution.",
+      "sourceLocator": "Sec. 6.1; App. D.0.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "up to 4 steps of latency tolerated in simulation",
+      "sourceQuote": "performance with latency up to 4 steps",
+      "sourceLocator": "Sec. 5.3, Fig. 5 right",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "random-crop augmentation at training, static centre crop at inference",
+      "sourceQuote": "center crop with the same size.",
+      "sourceLocator": "App. A.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "CNN prefers low-frequency signals (velocity command spaces)",
+      "sourceQuote": "due to the inductive bias of temporal convolutions to prefer",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Transformer \"more sensitive to hyperparameters\"",
+      "sourceQuote": "more sensitive to hyperparameters",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Table 8: attention dropout 0.01 on Push-T vs 0.3 most tasks; weight decay 1e-1 on Push-T vs 1e-3 elsewhere",
+      "sourceQuote": "Push-T Pos 2 8 16 9 22 8 256 0.01 1e-4 1e-1 100 100",
+      "sourceLocator": "Table 8, PDF p. 17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "increasing transformer size, in particular layers, sometimes hurts",
+      "sourceQuote": "of layers) hurts performance sometimes",
+      "sourceLocator": "App. A.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "too long an action horizon reduces performance through slow reaction",
+      "sourceQuote": "performance due to slow reaction time",
+      "sourceLocator": "Sec. 5.3, Fig. 5 left",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "ViT-B/16 from scratch 22% on Square PH",
+      "sourceQuote": "with only 22% success rate",
+      "sourceLocator": "Sec. 5.4; Table 5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Table 5: frozen ResNet-18 0.58, ResNet-34 0.40, CLIP ViT-B 0.70; from scratch 0.94/0.92",
+      "sourceQuote": "Resnet18 (in21) 0.94 0.58 0.92",
+      "sourceLocator": "Table 5, PDF p. 9",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Real Push-T: ImageNet 0.15, R3M 0.80, end-to-end 0.95 success",
+      "sourceQuote": "Succ% 1.00 0.00 0.00 0.20 0.10 0.65 0.15 0.80 0.95",
+      "sourceLocator": "Table 6, PDF p. 9",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Egg Beater 55%, Mat Unrolling 75%, Shirt Folding 75% over 20 trials, with the stated failure modes",
+      "sourceQuote": "task with 55% success rate over 20 trials, trained using",
+      "sourceLocator": "Sec. 7.3-7.5, PDF pp. 11-12",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "\"higher computational costs and inference latency compared\" to LSTM-GMM",
+      "sourceQuote": "higher computational costs and inference latency compared",
+      "sourceLocator": "Sec. 9",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "only 22 environment initialisations for robomimic instead of 50",
+      "sourceQuote": "only 22 environment initializations",
+      "sourceLocator": "Sec. 5.2 footnote; Sec. 11",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Square Cosine Schedule from iDDPM",
+      "sourceQuote": "empirically found that the Square Cosine Schedule proposed",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "α slightly below 1 \"has been shown to improve stability\" (Ho et al. 2020)",
+      "sourceQuote": "has been shown to improve stability",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "simulation iDDPM 100 train / 100 inference; real-world DDIM 100 train / 16 inference",
+      "sourceQuote": "On simulation benchmarks, we used the iDDPM algorithm",
+      "sourceLocator": "App. A.4 ('with the same 100 denoising diffusion iterations for both training and inference'); Tables 7-8 D-Iters columns",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Sec. 3.4 states DDIM with 100 training and 10 inference iterations, 0.1 s on an Nvidia 3080; 10-vs-16 mismatch inside the paper",
+      "sourceQuote": "using DDIM with 100 training iterations and 10 inference",
+      "sourceLocator": "Sec. 3.4, PDF p. 4 vs App. A.4 and Tables 7-8, PDF pp. 16-17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "near-constant dimensions shifted to zero-mean without scaling",
+      "sourceQuote": "shift the data to zero-mean",
+      "sourceLocator": "App. A.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "GroupNorm important in \"conjunction with Exponential Moving Average\"",
+      "sourceQuote": "conjunction with Exponential Moving Average",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "The EMA decay value is not stated in the text read (?)",
+      "sourceQuote": "conjunction with Exponential Moving Average",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "batch 256/64; warmup 500 CNN / 1000 transformer; lr 1e-4; weight decay 1e-6 CNN, 1e-3 to 1e-1 transformer",
+      "sourceQuote": "CNN-based Diffusion Policy is warmed up for 500 steps",
+      "sourceLocator": "App. A.4; Tables 7-8",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Epochs 4500 state, 3000 image",
+      "sourceQuote": "4500 epochs, and image-based tasks for 3000 epochs",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "real Push-T trained for a fixed 12 h per method",
+      "sourceQuote": "hours for each method, and selected the last checkpoint",
+      "sourceLocator": "App. C.1.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "CNN diffusion network 256M (264M Transport), 67M real; ResNet-18 22M (45M Transport, 4 cameras)",
+      "sourceQuote": "Transport Pos 2 8 16 4x84x85 4x76x76 264 45 1e-4 1e-6 100 100",
+      "sourceLocator": "Table 7, PDF p. 17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "transformer 9M on robomimic/Push-T/Block Push, 80M on Kitchen and real Push-T (emb dim 768, 8 layers)",
+      "sourceQuote": "Kitchen Pos 4 8 16 80 0 8 768 0.1 1e-4 1e-3 100 100",
+      "sourceLocator": "Table 8, PDF p. 17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "HiPrec: Square, ToolHang, Push-T",
+      "sourceQuote": "Square 1 1 7 200 300 400 Yes Yes",
+      "sourceLocator": "Table 3, PDF p. 7",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "start with CNN, move to transformer \"at the cost of additional tuning\"",
+      "sourceQuote": "at the cost of additional tuning",
+      "sourceLocator": "Sec. 3.1 Recommendations",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "State Table 1: Transport ph 0.94/1.00 vs LSTM-GMM 0.76, BET 0.38; ToolHang 1.00 (T) vs 0.67; Square 1.00 vs 0.95",
+      "sourceQuote": "LSTM-GMM 1.00/0.96 1.00/0.93 1.00/0.91 1.00/0.81 0.95/0.73 0.86/0.59 0.76/0.47 0.62/0.20 0.67/0.31 0.67/0.61",
+      "sourceLocator": "Table 1, PDF p. 7",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Visual Table 2: ToolHang ph 0.95 (C) vs 0.68; Transport ph 1.00 vs 0.88",
+      "sourceQuote": "DiffusionPolicy-C 1.00/1.00 1.00/1.00 1.00/0.97 1.00/0.96 0.98/0.92 0.98/0.84 1.00/0.93 0.89/0.69",
+      "sourceLocator": "Table 2, PDF p. 7",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 4: Block Push p2 0.94 (T) vs BET 0.71; Kitchen p4 0.99 (C) vs BET 0.44",
+      "sourceQuote": "BET 0.96 0.71 0.99 0.93 0.71 0.44",
+      "sourceLocator": "Table 4, PDF p. 8",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Real Push-T: 0.95 success, 0.80 IoU vs human 1.00/0.84; LSTM-GMM best 0.20; IBC 0.00",
+      "sourceQuote": "human level with 95% success rate and 0.8 v.s. 0.84",
+      "sourceLocator": "Sec. 6.1; Table 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Mug flipping 90% over 20 trials vs LSTM-GMM 0%",
+      "sourceQuote": "this task with 90% success rate over 20 trials",
+      "sourceLocator": "Sec. 6.2; Fig. 9",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "relation: DDPM (Ho et al. 2020) — none",
+      "sourceQuote": "We formulate visuomotor robot policies as Denoising",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "relation: BC-RNN / LSTM-GMM — none; \"exhibit mode collapse\"",
+      "sourceQuote": "exhibit mode collapse",
+      "sourceLocator": "Sec. 8 (Explicit Policy paragraph)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "relation: BET — none; Fig. 3 caption quote; minGPT transformer from BET",
+      "sourceQuote": "to commit to a single mode due to its lack of temporal action",
+      "sourceLocator": "Fig. 3 caption; Sec. 3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "relation: transformer — none (component usage; prerequisite candidate)",
+      "sourceQuote": "Vaswani et al. (2017), and compare their perfor",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "relation: unet-segmentation — none; CNN adopted from Janner et al. (2022b), Ronneberger cited only for the CNN type",
+      "sourceQuote": "CNN from Janner et al. (2022b) with a few modifications",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "relation: Janner et al. 2022a — conditional instead of joint distribution",
+      "sourceQuote": "approximate the conditional distribution p(At |Ot ) instead of",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "relation: Pearce/Reuss/Hansen-Estruch concurrent — none",
+      "sourceQuote": "Concurrent to us, Pearce et al. (2023), Reuss et al.",
+      "sourceLocator": "Sec. 8",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "relation: resnet — none (component usage)",
+      "sourceQuote": "standard ResNet-18 (without pretraining) as the encoder",
+      "sourceLocator": "Sec. 3.2; Sec. 3.1; Sec. 5.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "relation: vit — none (evaluation only); finetuned CLIP ViT-B/16 0.98 vs ResNet-18 0.94",
+      "sourceQuote": "reaches 98% success rate with only 50 epochs of training",
+      "sourceLocator": "Sec. 5.4; Table 5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "clip: no update/no edge (pretraining used only in the Sec. 5.4 ablation)",
+      "sourceQuote": "pretraining for ResNet and CLIP Radford et al. (2021)",
+      "sourceLocator": "Sec. 5.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "ronneberger2015-unet (Sec. 3.1), wu2018-groupnorm (Sec. 3.2), vaswani2017-attention (Sec. 3.1), dosovitskiy2020-vit and radford2021-clip (Sec. 5.4)",
+      "sourceQuote": "with GroupNorm Wu and He (2018) for stable training.",
+      "sourceLocator": "Secs. 3.1, 3.2, 5.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Kitchen 656 in Table 3 vs 566 in Sec. 5.1, both on PDF p. 7",
+      "sourceQuote": "human demonstration dataset of 566 demonstrations, each",
+      "sourceLocator": "Sec. 5.1 and Table 3, PDF p. 7",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Table 7 Transport ImgRes \"4x84x85\" vs CropRes 4x76x76 (probable typo; ?)",
+      "sourceQuote": "Transport Pos 2 8 16 4x84x85 4x76x76 264 45 1e-4 1e-6 100 100",
+      "sourceLocator": "Table 7, PDF p. 17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Table 8 Tp 10 robomimic, 16 Push-T/Kitchen/real Push-T, 5 Block Push (Vel, T_o=3, T_a=1)",
+      "sourceQuote": "Block Push Vel 3 1 5 9 0 8 256 0.3 1e-4 1e-3 100 100",
+      "sourceLocator": "Table 8, PDF p. 17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Table 7 Block Push T_o=3, T_a=1, T_p=12",
+      "sourceQuote": "Block Push Pos 3 1 12 N/A N/A 256 0 1e-4 1e-6 100 100",
+      "sourceLocator": "Table 7, PDF p. 17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "pour IoU 0.74 vs human 0.79; spread coverage 0.77 vs 0.79",
+      "sourceQuote": "human performance on both tasks, with coverage 0.74 vs",
+      "sourceLocator": "Sec. 6.3; Fig. 10",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Sec. 7.3-7.5: 210, 162, 284 demonstrations",
+      "sourceQuote": "task with 75% success rate over 20 trials, trained using 162",
+      "sourceLocator": "Sec. 7.4 (210 in Sec. 7.3, 284 in Sec. 7.5 confirmed on PDF pp. 11-12)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "UR5 interpolation, limit 0.43 m/s",
+      "sourceQuote": "velocity to be below 0.43 m/s",
+      "sourceLocator": "App. D.0.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Franka tele-op and policy at 10 Hz, mid-level controller about 1 kHz",
+      "sourceQuote": "Tele-op and learned policies run at 10Hz, and the",
+      "sourceLocator": "App. D.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Real Push-T: 20 evaluation episodes per method",
+      "sourceQuote": "Each method is evaluated for 20 episodes, all",
+      "sourceLocator": "App. C.1.2",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c074",
+      "claim": "32% on Block Push p2 matches 0.94 vs 0.71",
+      "sourceQuote": "by a large margin: 32% improvement on Block Push",
+      "sourceLocator": "Sec. 5.3; Table 4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "(0.94-0.71)/0.71 = 0.324: correct."
+    },
+    {
+      "id": "c075",
+      "claim": "213% does not reproduce from Table 4: 0.99 vs 0.44 is +125%, vs LSTM-GMM 0.34 is +191%",
+      "sourceQuote": "metric and 213% improvement on Kitchen",
+      "sourceLocator": "Sec. 5.3, PDF p. 8; Table 4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "Check: (0.99-0.44)/0.44 = 1.25; (0.99-0.34)/0.34 = 1.91; also vs IBC 0.24 = 3.13 and DP-T 0.96 vs 0.44 = 1.18. No Table 4 pair gives 213%, and Table 4 is the only Kitchen table (state only, single number per cell, so no avg/max alternative). The 213% is a real slip relative to the v5 table, not a different setting. Note is correct."
+    },
+    {
+      "id": "c091",
+      "claim": "sibling robot-policy papers (RT-1, PaLM-E, RT-2, Octo, OpenVLA, pi0) not cited",
+      "sourceQuote": "Ajay A, Du Y, Gupta A, Tenenbaum J, Jaakkola T and Agrawal",
+      "sourceLocator": "References, PDF pp. 13-16",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "Checked the full reference list (pp. 13-16): no Brohan, Driess, Octo, Kim or Black entry. Correct. All six sibling ids exist in index.yaml."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "Action spaces covered: 2 to 14 dimensions in simulation (Table 3, \"ActD\"), 6D/7D in the real world",
+      "location": "# Setting",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "Push-T 1 1 2 136 0 600 Yes Yes",
+      "sourceLocator": "Table 3, Realworld Benchmark rows, PDF p. 7",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "Simulation 2-14 is right (Push-T/BlockPush 2 ... Transport 14). Real-world ActD in Table 3 is Push-T 2, 6DoF Pour 6, Peri Spread 6, Mug Flip 7, so the real world spans 2-7, not only 6D/7D.",
+      "proposedFix": "6D/7D in the real world → 2 to 7 dimensions in the real-world benchmark (Table 3: Push-T 2, Pour and Spread 6, Mug Flip 7)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c031",
+      "claim": "C5 caveat: mean over tasks of (max DP variant − max baseline)/max baseline, using each side's best-performing checkpoint, ignoring mh results (App. B.2, 0.46858)",
+      "location": "# Claimed contributions",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "improvementi = 0.46858",
+      "sourceLocator": "App. B.2, PDF p. 17",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "The formula and 'mh results ignored' match B.2. 'Using each side's best-performing checkpoint' is the note's gloss: B.2 says only 'maximum performance' (over methods). Recomputing from the v5 Tables 1, 2 and 4 (18 ph/task columns) with the max-checkpoint values gives 0.218; with the last-10-average values 0.397; including mh 0.220 / 0.467. No reading reproduces 0.46858 from the v5 tables.",
+      "proposedFix": "using each side's best-performing checkpoint, ignoring mh results (App. B.2, 0.46858) → ignoring mh results (App. B.2, 0.46858); B.2 does not say whether the max-checkpoint or the last-10-average numbers are used, and 0.46858 does not reproduce from the v5 Tables 1, 2, 4 under either reading (max-checkpoint gives 0.218, average 0.397), so cite the 46.9% as the paper's figure only",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "Compared against (Sec. 5, Tables 1-4, 6): LSTM-GMM, IBC, BET",
+      "location": "# Applicability",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "LSTM-GMM 0.03 0.01 1.00 0.90 0.74 0.34",
+      "sourceLocator": "Tables 1, 2, 4, 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "Table 3 is the task summary and has no method rows; the baselines appear in Tables 1, 2, 4 and 6 (BET only in 1 and 4).",
+      "proposedFix": "Tables 1-4, 6 → Tables 1, 2, 4, 6",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c079",
+      "claim": "relation: IBC — none; 'IBC is the main implicit-policy baseline in Tables 1-4 and 6'",
+      "location": "# Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "existing implicit policies (Florence",
+      "sourceLocator": "Sec. 8; Tables 1, 2, 4, 6",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "No-edge verdict and quote are right (no IBC page or index entry). Table 3 has no method rows.",
+      "proposedFix": "Tables 1-4 and 6 → Tables 1, 2, 4 and 6",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c089",
+      "claim": "he2016-resnet (visual encoder, Sec. 3.2)",
+      "location": "# Connections",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "He et al. (2016) and ViT-B/16 Dosovitskiy et al.",
+      "sourceLocator": "Sec. 5.4, PDF p. 8",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true,
+      "note": "He et al. (2016) is cited only in Sec. 5.4; Sec. 3.2 names ResNet-18 without a citation, and its 'He et al. (2020)' is MoCo (EMA), not ResNet.",
+      "proposedFix": "he2016-resnet (visual encoder, Sec. 3.2) → he2016-resnet (ResNet-18/34 encoders; cited in Sec. 5.4, ResNet-18 named uncited in Sec. 3.2)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Eq. 3 and Eq. 9 are listed as 'Equations in the note' but never written out; a page author needs the formulas.",
+      "location": "# Core idea (Eq. 3) and the 'Eq. 9 and the following' paragraph",
+      "sourceQuote": "L = MSE(ε k , εθ (st , −Kst + ε k , k))",
+      "sourceLocator": "Eq. 3 Sec. 2.2; Eq. 9 Sec. 4.5",
+      "sourceId": "chi2023-diffusion-policy",
+      "proposedFix": "(Eq. 5; unconditioned form Eq. 3) → (Eq. 5; unconditioned form $\\mathcal{L}=MSE(\\epsilon^{k},\\epsilon_{\\theta}(\\mathbf{x}^{0}+\\epsilon^{k},k))$, Eq. 3); and 'Eq. 9 and the following: with $T_p=1$ and expert $\\mathbf{a}_t=-\\mathbf{K}\\mathbf{s}_t$, the optimal' → 'Eq. 9 and the following: with $T_p=1$ and expert $\\mathbf{a}_t=-\\mathbf{K}\\mathbf{s}_t$, the loss is $\\mathcal{L}=MSE(\\epsilon^{k},\\epsilon_{\\theta}(\\mathbf{s}_t,-\\mathbf{K}\\mathbf{s}_t+\\epsilon^{k},k))$ (Eq. 9) and the optimal'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "FiLM conditioning beat inpainting on all tasks except Push-T, and the DiffusionPolicy-C Push-T number in Table 1 used inpainting, not FiLM.",
+      "location": "# Numerical sensitivity (new bullet)",
+      "sourceQuote": "on Push-T in Tab. 1 used impaiting instead of FiLM.",
+      "sourceLocator": "App. A.4, PDF p. 16",
+      "sourceId": "chi2023-diffusion-policy",
+      "proposedFix": "Add bullet: '- Conditioning: FiLM observation conditioning beat inpainting on all tasks except Push-T; the DiffusionPolicy-C Push-T result in Table 1 used inpainting instead of FiLM (App. A.4).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Observation horizon: state-based policies are insensitive to T_o, but vision-based (especially CNN) performance drops as T_o grows; T_o=2 is the recommended compromise.",
+      "location": "# Assumptions item 4",
+      "sourceQuote": "of 2 is good for most of the tasks for both state and",
+      "sourceLocator": "App. B.1, Fig. 14",
+      "sourceId": "chi2023-diffusion-policy",
+      "proposedFix": "Append to Assumption 4: 'Vision-based (especially CNN) policies degrade as $T_o$ grows, while state-based ones are insensitive; $T_o=2$ is the paper's compromise (App. B.1, Fig. 14).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Baseline numbers in the simulation tables are mixed-provenance: LSTM-GMM is the authors' reproduction, BET and IBC use the best of reproduced or originally reported numbers; each method is run in its best action space.",
+      "location": "# Applicability, after 'Compared against' bullet",
+      "sourceQuote": "our reproduced result (LSTM-GMM) or original number",
+      "sourceLocator": "Sec. 5.2, PDF p. 7",
+      "sourceId": "chi2023-diffusion-policy",
+      "proposedFix": "Add to the 'Compared against' bullet: 'Baselines are reported at their best from any source: LSTM-GMM reproduced by the authors, BET/IBC from reproduction or original papers, each in its best action space (Sec. 5.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chi2023-diffusion-policy.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; fixes applied as dictated, not re-read; then three statements corrected (denoising once per policy inference; interpolation on the UR5 station only; BET/IBC numbers from the original papers) after the page verifier's findings"
+}

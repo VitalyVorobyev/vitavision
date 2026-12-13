@@ -752,6 +752,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/detr",
       "draft": false
     },
+    "diffusion-policy": {
+      "slug": "diffusion-policy",
+      "type": "model",
+      "title": "Diffusion Policy",
+      "summary": "Visuomotor policy represented as a conditional denoising diffusion process over a sequence of robot actions, conditioned on the latest observations and executed in receding-horizon fashion, with a 1D temporal CNN or a time-series transformer as the noise-prediction network and an end-to-end ResNet-18 encoder — 46.9% average improvement over baselines, as reported by the paper for its simulation benchmarks (Tables 1, 2 and 4).",
+      "path": "/atlas/diffusion-policy",
+      "draft": false
+    },
     "dino": {
       "slug": "dino",
       "type": "model",
@@ -1016,12 +1024,36 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/nocs",
       "draft": false
     },
+    "octo": {
+      "slug": "octo",
+      "type": "model",
+      "title": "Octo",
+      "summary": "Open-source generalist robot policy: a transformer over language, goal-image and observation tokens with a small conditional-diffusion action head, pretrained on 800k Open X-Embodiment trajectories (Octo-Small 27M, Octo-Base 93M) and finetuned to new observations and action spaces from about 100 demonstrations — 72% average success over six finetuning domains against 20% for a from-scratch baseline (Table I).",
+      "path": "/atlas/octo",
+      "draft": false
+    },
+    "openvla": {
+      "slug": "openvla",
+      "type": "model",
+      "title": "OpenVLA",
+      "summary": "Open 7B vision-language-action model: a Prismatic-7B vision-language model (fused SigLIP and DinoV2 encoders, 2-layer MLP projector, Llama 2) fine-tuned on 970k Open X-Embodiment trajectories to emit 7-dimensional robot actions as 256-bin language tokens — 70.6% mean success on 17 BridgeData V2 tasks against 50.6% for the 55B RT-2-X (Table 4).",
+      "path": "/atlas/openvla",
+      "draft": false
+    },
     "owl-vit": {
       "slug": "owl-vit",
       "type": "model",
       "title": "OWL-ViT",
       "summary": "Open-vocabulary detector built from an image-text pre-trained ViT: pooling removed, one box and one class embedding per output token, text-query embeddings as classifier weights, no decoder and no image-text fusion; fine-tuned end-to-end with a bipartite matching loss. 34.6 AP / 31.2 AP_rare on LVIS (ViT-L/14, CLIP initialisation), and image-conditioned one-shot detection with no model change.",
       "path": "/atlas/owl-vit",
+      "draft": false
+    },
+    "palm-e": {
+      "slug": "palm-e",
+      "type": "model",
+      "title": "PaLM-E",
+      "summary": "Embodied multimodal language model: images, object-centric scene representations and state vectors are encoded into the embedding space of a pre-trained PaLM decoder-only LLM and interleaved with text tokens as 'multi-modal sentences', then trained on robot and internet-scale vision-language data; output is text (answers or plans for separate low-level policies) — PaLM-E-562B scores 80.0 on VQAv2 test-dev and 66.1 on OK-VQA (Table 5).",
+      "path": "/atlas/palm-e",
       "draft": false
     },
     "patchcore": {
@@ -1094,6 +1126,22 @@ export const contentGraph: ContentGraph = {
       "title": "RITM",
       "summary": "Feedforward click-based interactive segmentation: HRNet+OCR model taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes.",
       "path": "/atlas/ritm-interactive-segmentation",
+      "draft": false
+    },
+    "rt-1": {
+      "slug": "rt-1",
+      "type": "model",
+      "title": "RT-1",
+      "summary": "Robotics Transformer: a language-conditioned manipulation policy that turns a history of six camera images and an instruction into 48 tokens with a FiLM-conditioned EfficientNet-B3 and TokenLearner, then emits 256-bin action tokens with an 8-layer decoder-only Transformer (35M parameters, 3 Hz) — 97% on seen training instructions and 76% on held-out instructions (Table 2), trained on about 130k demonstrations.",
+      "path": "/atlas/rt-1",
+      "draft": false
+    },
+    "rt-2": {
+      "slug": "rt-2",
+      "type": "model",
+      "title": "RT-2",
+      "summary": "Vision-language-action model: robot actions written as text tokens (eight integers, 256 bins per continuous dimension) so that a web-pretrained vision-language model (PaLI-X 5B/55B or PaLM-E 12B) is co-fine-tuned on robot trajectories and web data with no new parameters — on unseen-generalisation trials RT-2-PaLI-X-55B averages 62 against 32 for RT-1 (Table 4).",
+      "path": "/atlas/rt-2",
       "draft": false
     },
     "sam": {
@@ -1214,6 +1262,14 @@ export const contentGraph: ContentGraph = {
       "title": "YOLOv1",
       "summary": "Single-stage CNN object detector that frames detection as one regression problem from full-image pixels to a 7×7×30 tensor of grid-cell box offsets, objectness, and 20-class probabilities — trained end-to-end and inferring 98 boxes per image at 45 fps on a Titan X.",
       "path": "/atlas/yolo-v1",
+      "draft": false
+    },
+    "pi0": {
+      "slug": "pi0",
+      "type": "model",
+      "title": "π0",
+      "summary": "Vision-language-action flow model: a pre-trained PaliGemma 3B VLM plus a roughly 300M-parameter action expert (3.3B in total) that generates 50-step continuous action chunks by conditional flow matching, integrated with 10 forward-Euler steps, pre-trained on about 10,000 hours of multi-robot data and then post-trained on task-specific data.",
+      "path": "/atlas/pi0",
       "draft": false
     },
     "attention-mechanism": {
@@ -3293,6 +3349,29 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "diffusion-policy": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "convolutional-neural-network",
+        "normalization"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "octo",
+          "confidence": "medium",
+          "caution": "Octo reuses Diffusion Policy's conditional denoising of action chunks as a small MLP head on transformer readout tokens, not Chi's CNN/transformer denoiser."
+        },
+        {
+          "type": "compared_with",
+          "target": "openvla",
+          "confidence": "medium",
+          "caution": "Evidence is OpenVLA's Franka and LIBERO tests: from-scratch DP leads on most narrow single-instruction tasks, fine-tuned OpenVLA on diverse language-conditioned ones."
+        }
+      ]
+    },
     "dino": {
       "prerequisites": [
         "vit",
@@ -3358,6 +3437,11 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "mae",
+          "confidence": "high"
+        },
+        {
+          "type": "feeds_into",
+          "target": "openvla",
           "confidence": "high"
         },
         {
@@ -4123,6 +4207,67 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "octo": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "openvla",
+          "confidence": "medium",
+          "caution": "Evidence comes from OpenVLA's paper only; Octo is 93M parameters with flexible sensors and action heads, OpenVLA 7B with one third-person image."
+        },
+        {
+          "type": "compared_with",
+          "target": "pi0",
+          "confidence": "medium",
+          "caution": "Compared on π0's own tasks only; Octo (93M, not a VLA) trained on π0's mixture for 320k steps out of the box, fine-tuned from its public checkpoint."
+        },
+        {
+          "type": "compared_with",
+          "target": "rt-1",
+          "confidence": "medium",
+          "caution": "Octo's paper compares against RT-1-X (35M parameters, pretrained on a 350K-episode Open X-Embodiment subset), not RT-1; zero-shot, in-distribution tasks only.",
+          "mirrored": true
+        }
+      ]
+    },
+    "openvla": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit",
+        "siglip",
+        "dinov2"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "pi0",
+          "confidence": "medium",
+          "caution": "Tested only on π0's own robots and tasks; OpenVLA trained on π0's mixture for 160k steps; no shared public benchmark."
+        },
+        {
+          "type": "compared_with",
+          "target": "diffusion-policy",
+          "confidence": "medium",
+          "caution": "Evidence is OpenVLA's Franka and LIBERO tests: from-scratch DP leads on most narrow single-instruction tasks, fine-tuned OpenVLA on diverse language-conditioned ones.",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "octo",
+          "confidence": "medium",
+          "caution": "Evidence comes from OpenVLA's paper only; Octo is 93M parameters with flexible sensors and action heads, OpenVLA 7B with one third-person image.",
+          "mirrored": true
+        }
+      ]
+    },
     "owl-vit": {
       "prerequisites": [
         "vit",
@@ -4137,6 +4282,22 @@ export const contentGraph: ContentGraph = {
           "target": "grounding-dino",
           "confidence": "medium",
           "caution": "Compared only on ODinW zero-shot in Grounding DINO's Table 4 (CLIP ViT-L/14 OWL-ViT); OWL-ViT has no cross-modal fusion; training data and model sizes differ."
+        }
+      ]
+    },
+    "palm-e": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "rt-2",
+          "confidence": "high",
+          "caution": "PaLM-E-12B is the backbone of one of RT-2's two instantiations (the other is PaLI-X); RT-2 adds action tokens and co-fine-tuning."
         }
       ]
     },
@@ -4389,6 +4550,43 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "rt-1": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "rt-2",
+          "confidence": "high",
+          "caution": "RT-2 inherits RT-1's action tokenisation, robot data and evaluation protocol, not its network; RT-1 is also RT-2's main baseline."
+        },
+        {
+          "type": "compared_with",
+          "target": "octo",
+          "confidence": "medium",
+          "caution": "Octo's paper compares against RT-1-X (35M parameters, pretrained on a 350K-episode Open X-Embodiment subset), not RT-1; zero-shot, in-distribution tasks only."
+        }
+      ]
+    },
+    "rt-2": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "openvla",
+          "confidence": "medium",
+          "caution": "Same actions-as-tokens recipe on an open Prismatic backbone with quantile bins and no web co-fine-tuning; not a replacement: RT-2-X leads on semantic generalisation."
+        }
+      ]
+    },
     "sam": {
       "prerequisites": [
         "convolutional-neural-network",
@@ -4502,6 +4700,11 @@ export const contentGraph: ContentGraph = {
           "target": "siglip-2",
           "confidence": "medium",
           "caution": "Same ViT+MAP architecture and unchanged sigmoid loss; SigLIP 2 adds decoder, self-distillation, masked-prediction losses and multilingual data. SigLIP remains the loss's source."
+        },
+        {
+          "type": "feeds_into",
+          "target": "openvla",
+          "confidence": "high"
         }
       ]
     },
@@ -4763,6 +4966,12 @@ export const contentGraph: ContentGraph = {
           "target": "segformer",
           "confidence": "medium",
           "caution": "SegFormer's MiT encoder is 'partly inspired by ViT' (via PVT). It is hierarchical, has no positional encoding and uses overlapping patches, so it contains no plain ViT component."
+        },
+        {
+          "type": "feeds_into",
+          "target": "palm-e",
+          "confidence": "medium",
+          "caution": "One of several interchangeable encoders (state MLP, OSRT); PaLM-E uses the later ViT-4B and ViT-22B, not the original ViT sizes."
         }
       ]
     },
@@ -4841,6 +5050,30 @@ export const contentGraph: ContentGraph = {
           "target": "retinanet",
           "confidence": "medium",
           "caution": "Paper positions YOLO and SSD as speed-tuned one-stage detectors trailing in accuracy; its tables report YOLOv2, not YOLOv1.",
+          "mirrored": true
+        }
+      ]
+    },
+    "pi0": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "octo",
+          "confidence": "medium",
+          "caution": "Compared on π0's own tasks only; Octo (93M, not a VLA) trained on π0's mixture for 320k steps out of the box, fine-tuned from its public checkpoint.",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "openvla",
+          "confidence": "medium",
+          "caution": "Tested only on π0's own robots and tasks; OpenVLA trained on π0's mixture for 160k steps; no shared public benchmark.",
           "mirrored": true
         }
       ]
@@ -6167,6 +6400,14 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "diffusion-policy": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "dino": {
       "usedBy": [],
       "affects": [],
@@ -6177,7 +6418,8 @@ export const contentGraph: ContentGraph = {
     },
     "dinov2": {
       "usedBy": [
-        "dinov3"
+        "dinov3",
+        "openvla"
       ],
       "affects": [],
       "generalises": [],
@@ -6649,6 +6891,43 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "octo": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "diffusion-policy",
+          "confidence": "medium",
+          "caution": "Octo reuses Diffusion Policy's conditional denoising of action chunks as a small MLP head on transformer readout tokens, not Chi's CNN/transformer denoiser."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "openvla": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "rt-2",
+          "confidence": "medium",
+          "caution": "Same actions-as-tokens recipe on an open Prismatic backbone with quantile bins and no web co-fine-tuning; not a replacement: RT-2-X leads on semantic generalisation."
+        }
+      ],
+      "fedBy": [
+        {
+          "slug": "dinov2",
+          "confidence": "high"
+        },
+        {
+          "slug": "siglip",
+          "confidence": "high"
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "owl-vit": {
       "usedBy": [],
       "affects": [],
@@ -6669,6 +6948,20 @@ export const contentGraph: ContentGraph = {
           "slug": "vit",
           "confidence": "high",
           "caution": "Image encoder is a standard ViT (or ResNet-ViT hybrid) with token pooling removed; each output token yields one box and one class embedding."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "palm-e": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "vit",
+          "confidence": "medium",
+          "caution": "One of several interchangeable encoders (state MLP, OSRT); PaLM-E uses the later ViT-4B and ViT-22B, not the original ViT sizes."
         }
       ],
       "hasLearnedAlternative": []
@@ -6800,6 +7093,33 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "rt-1": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "rt-2": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "palm-e",
+          "confidence": "high",
+          "caution": "PaLM-E-12B is the backbone of one of RT-2's two instantiations (the other is PaLI-X); RT-2 adds action tokens and co-fine-tuning."
+        },
+        {
+          "slug": "rt-1",
+          "confidence": "high",
+          "caution": "RT-2 inherits RT-1's action tokenisation, robot data and evaluation protocol, not its network; RT-1 is also RT-2's main baseline."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "sam": {
       "usedBy": [
         "mobilesam"
@@ -6851,6 +7171,7 @@ export const contentGraph: ContentGraph = {
     },
     "siglip": {
       "usedBy": [
+        "openvla",
         "siglip-2"
       ],
       "affects": [],
@@ -6984,7 +7305,12 @@ export const contentGraph: ContentGraph = {
         "dino",
         "dinov2",
         "llava",
+        "octo",
+        "openvla",
         "owl-vit",
+        "palm-e",
+        "pi0",
+        "rt-2",
         "siglip",
         "siglip-2",
         "swin",
@@ -7020,6 +7346,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "pi0": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "attention-mechanism": {
       "usedBy": [
         "anomalyclip",
@@ -7028,6 +7362,7 @@ export const contentGraph: ContentGraph = {
         "blip-2",
         "clip",
         "detr",
+        "diffusion-policy",
         "dino",
         "dinov2",
         "dpt",
@@ -7042,8 +7377,14 @@ export const contentGraph: ContentGraph = {
         "maskformer",
         "mobilenetv3",
         "mobilesam",
+        "octo",
+        "openvla",
+        "palm-e",
+        "pi0",
         "positional-encoding",
         "rf-detr",
+        "rt-1",
+        "rt-2",
         "sam",
         "segformer",
         "superglue",
@@ -7130,6 +7471,7 @@ export const contentGraph: ContentGraph = {
         "asymmetric-student-teacher",
         "bisenet",
         "detr",
+        "diffusion-policy",
         "efficientad",
         "fast-scnn",
         "fpn",
@@ -7425,6 +7767,7 @@ export const contentGraph: ContentGraph = {
     },
     "normalization": {
       "usedBy": [
+        "diffusion-policy",
         "self-supervised-learning",
         "transformer"
       ],
@@ -7666,12 +8009,19 @@ export const contentGraph: ContentGraph = {
         "blip",
         "blip-2",
         "clip",
+        "diffusion-policy",
         "dpt",
         "flamingo",
         "grounding-dino",
         "llava",
         "maskformer",
+        "octo",
+        "openvla",
         "owl-vit",
+        "palm-e",
+        "pi0",
+        "rt-1",
+        "rt-2",
         "siglip",
         "siglip-2",
         "swin"
@@ -7839,6 +8189,7 @@ export const contentGraph: ContentGraph = {
     "depth-anything-3": 4,
     "depth-anything-v2": 3,
     "detr": 2,
+    "diffusion-policy": 3,
     "dino": 3,
     "dinov2": 3,
     "dinov3": 4,
@@ -7873,7 +8224,11 @@ export const contentGraph: ContentGraph = {
     "sam": 2,
     "mobilesam": 3,
     "nocs": 2,
+    "octo": 3,
+    "siglip": 4,
+    "openvla": 5,
     "owl-vit": 4,
+    "palm-e": 3,
     "patchcore": 3,
     "pointrend": 2,
     "posecnn": 2,
@@ -7883,8 +8238,9 @@ export const contentGraph: ContentGraph = {
     "retinanet": 2,
     "rf-detr": 2,
     "ritm-interactive-segmentation": 0,
+    "rt-1": 3,
+    "rt-2": 3,
     "segformer": 2,
-    "siglip": 4,
     "siglip-2": 5,
     "superglue": 4,
     "superpoint": 2,
@@ -7895,6 +8251,7 @@ export const contentGraph: ContentGraph = {
     "vggt": 4,
     "wu-deep-checkerboard-detector": 3,
     "xfeat": 2,
-    "yolo-v1": 0
+    "yolo-v1": 0,
+    "pi0": 3
   }
 };

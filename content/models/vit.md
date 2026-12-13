@@ -46,6 +46,10 @@ relations:
     target: segformer
     confidence: medium
     caution: "SegFormer's MiT encoder is 'partly inspired by ViT' (via PVT). It is hierarchical, has no positional encoding and uses overlapping patches, so it contains no plain ViT component."
+  - type: feeds_into
+    target: palm-e
+    confidence: medium
+    caution: "One of several interchangeable encoders (state MLP, OSRT); PaLM-E uses the later ViT-4B and ViT-22B, not the original ViT sizes."
 sources:
   primary: dosovitskiy2020-vit
   references:

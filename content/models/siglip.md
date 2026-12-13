@@ -19,6 +19,9 @@ relations:
     target: siglip-2
     confidence: medium
     caution: "Same ViT+MAP architecture and unchanged sigmoid loss; SigLIP 2 adds decoder, self-distillation, masked-prediction losses and multilingual data. SigLIP remains the loss's source."
+  - type: feeds_into
+    target: openvla
+    confidence: high
 sources:
   primary: zhai2023-siglip
   references:

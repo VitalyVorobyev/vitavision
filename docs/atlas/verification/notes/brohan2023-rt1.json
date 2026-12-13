@@ -1,0 +1,877 @@
+{
+  "slug": "brohan2023-rt1",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c0962fee21d159c80a14a242a4066169d06df4d49d6ac7288561090fe652659b",
+  "sources": [
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.txt",
+      "cacheHash": "76293e6a6971f8ac1099f44bf058352fdcd0dbd467448c10c4ed3bc389964841"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.html",
+      "cacheHash": "5de0be0479a2d886fdd0855a20549b84e300c9621fcea3c6899962758f8e20ab"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.pdf",
+      "cacheHash": "81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 67,
+    "derived": 4,
+    "mismatch": 10,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Source edition: arXiv v2 (11 Aug 2023)",
+      "sourceQuote": "arXiv:2212.06817v2 [cs.RO] 11 Aug 2023",
+      "sourceLocator": "p.1 margin",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Everyday Robots: 7-DoF arm, two-fingered gripper, mobile base; kitchen environments (§4)",
+      "sourceQuote": "which have a 7 degree-of-freedom arm, a two-fingered gripper, and a mobile base",
+      "sourceLocator": "§4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Input: a history of 6 RGB images (300 x 300) and a natural language instruction (§5.1)",
+      "sourceQuote": "images of resolution 300 × 300 as input and outputs a spatial feature map of shape 9 × 9 × 512 from",
+      "sourceLocator": "§5.1; Fig. 3 (p.6)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "closed loop at 3 Hz until a 'terminate' action or a pre-set step limit (§4)",
+      "sourceQuote": "commands actions at 3 Hz until it either yields a",
+      "sourceLocator": "§4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "seven arm dimensions, three base dimensions, one discrete mode variable (arm/base/terminate)",
+      "sourceQuote": "of seven dimensions for the arm movement (x, y, z, roll, pitch, yaw, opening of the gripper), three",
+      "sourceLocator": "§4; §5.1; Fig. 3 '11D'",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "training set D of successful episodes only; behavioural cloning",
+      "sourceQuote": "We learn π using behavioral cloning (Pomerleau, 1988), which optimizes π by",
+      "sourceLocator": "§3 Imitation learning",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Evaluation reward is binary r in {0, 1} per episode (§3)",
+      "sourceQuote": "be given a binary reward r ∈ {0, 1} indicating whether the robot performed the instruction i",
+      "sourceLocator": "§3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "decoder-only Transformer with 8 self-attention layers, 19M parameters",
+      "sourceQuote": "The Transformer is a decoder-only sequence model with 8 self-attention layers and 19M total",
+      "sourceLocator": "§5.1; Fig. 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Instruction embedded with Universal Sentence Encoder (Cer et al., 2018)",
+      "sourceQuote": "The instruction is transformed into a USE embedding",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "ImageNet-pretrained EfficientNet-B3; 9 x 9 x 512 map flattened to 81 tokens (no patchification)",
+      "sourceQuote": "from the EfficientNet into 81 visual tokens which are passed on to the later layers of the network.",
+      "sourceLocator": "§5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "FiLM dense layers zero-initialised so each FiLM layer starts as identity",
+      "sourceQuote": "allowing the FiLM layer to initially act as an identity and preserve the function of the",
+      "sourceLocator": "§5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "TokenLearner reduces 81 tokens per image to 8",
+      "sourceQuote": "subsamples the 81 visual tokens that come out of the pre-trained FiLM-EfficientNet layers to just 8",
+      "sourceLocator": "§5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "6 images x 8 = 48 tokens plus position encoding",
+      "sourceQuote": "forming 48 total tokens (with added position encoding) to be fed into the Transformer backbone of",
+      "sourceLocator": "§5.1; Fig. 3 '48 tokens x 512'",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Each action dimension discretised into 256 uniform bins",
+      "sourceQuote": "bins are uniformly distributed within the bounds of each variable.",
+      "sourceLocator": "§5.1 Action tokenization",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "loss is categorical cross-entropy with causal masking",
+      "sourceQuote": "Loss. We use a standard categorical cross-entropy entropy objective and causal masking that was",
+      "sourceLocator": "§5.1 Loss",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "TokenLearner and token caching speed up inference by 2.4 and 1.7 times",
+      "sourceQuote": "by 2.4 and 1.7 times, respectively",
+      "sourceLocator": "§5.1 Inference speed",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "at least 3 Hz, inference under 100 ms",
+      "sourceQuote": "3Hz control frequency and the resulting inference time budget for the model, given other latencies",
+      "sourceLocator": "§5.1 (p.7)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "fixed 280 ms wait after state capture removes jitter (App. C.1)",
+      "sourceQuote": "mechanism that waits a certain amount of time (280ms, the max observed latency of all components)",
+      "sourceLocator": "App. C.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "about 130k demonstrations, 13 robots, 17 months",
+      "sourceQuote": "∼130k robot demonstrations, collected with a fleet of 13 robots over the course of 17 months",
+      "sourceLocator": "§5.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Demonstrations collected via two VR remotes mapped to the policy action space (App. C.2)",
+      "sourceQuote": "We map remote controls onto our policy action space to preserve consistency of",
+      "sourceLocator": "App. C.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C1 quote: \"One of the main contributions of our system is the network architecture\" (§4)",
+      "sourceQuote": "One of the main contributions of our system is the network architecture",
+      "sourceLocator": "§4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C2 quote \"allows for efficient inference at runtime to make real-time control feasible\" (§1)",
+      "sourceQuote": "allows for efficient inference at runtime to make real-time control feasible",
+      "sourceLocator": "§1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C3: RT-1 performs over 700 training instructions at 97% success (§1)",
+      "sourceQuote": "that RT-1 can perform over 700 training instructions at 97% success rate, and can generalize to new",
+      "sourceLocator": "§1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "C3: new tasks, distractors, backgrounds 25%, 36%, 18% better than next best baseline (§1; Table 2)",
+      "sourceQuote": "tasks, distractors, and backgrounds 25%, 36% and 18% better than the next best baseline",
+      "sourceLocator": "§1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C4: SayCan with as many as 50 stages (§1, §6.4)",
+      "sourceQuote": "et al., 2022) framework, with as many as 50 stages",
+      "sourceLocator": "§1; §6.4 says 'steps'",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C5 quote \"retaining performance on the original tasks and improving\" (§1, §6.3)",
+      "sourceQuote": "retaining performance on the original tasks and improving",
+      "sourceLocator": "§1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C6 quote \"data diversity is more essential than data quantity\" (§6.5)",
+      "sourceQuote": "data diversity is more essential than data quantity",
+      "sourceLocator": "§6.5",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C7: open-sourced code, §7 footnote 4: github.com/google-research/robotics_transformer",
+      "sourceQuote": "http://github.com/google-research/robotics_transformer",
+      "sourceLocator": "§7 footnote 4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Assumption 1: demonstrations are all successful episodes",
+      "sourceQuote": "of episodes, all of which are successful (i.e., have a",
+      "sourceLocator": "§3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Assumption 2: Kuka-only training gives 0% on the EDR evaluations (Table 5)",
+      "sourceQuote": "data and evaluated on the bin-picking tasks with the Everyday Robots (EDR) robot achieves 0%",
+      "sourceLocator": "§6.3; Table 5 (p.13, rendered: 0 / 0)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Assumption 4: instructions are verb + nouns",
+      "sourceQuote": "a verb and one or more nouns describing the target objects",
+      "sourceLocator": "§4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Assumption 5 quote \"the combinations of previously seen concepts\" (§7)",
+      "sourceQuote": "the combinations of previously seen concepts and RT-1 is not yet able to generalize to a completely",
+      "sourceLocator": "§7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Assumption 6: removing history lowers distractor robustness (Table 13)",
+      "sourceQuote": "Adding history has an impact primarily on generalization to distractors, while removing",
+      "sourceLocator": "App. D.4; Table 13 (83 -> 50)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Failure: \"it may not be able to surpass\" (§7)",
+      "sourceQuote": "it may not be able to surpass",
+      "sourceLocator": "§7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Failure: \"a large but not very\" dexterous set (§7)",
+      "sourceQuote": "a large but not very",
+      "sourceLocator": "§7",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Backgrounds 59% weakest axis; \"could be further improved by greatly increasing the\" (§7)",
+      "sourceQuote": "robustness to backgrounds and environments could be further improved by greatly increasing the",
+      "sourceLocator": "§7; Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Hard distractors 64% (Table 13); training data had 0 to 4 distractors (App. D.1)",
+      "sourceQuote": "more difficult than scenarios in the training dataset, which contained between 0 and 4 distractors.",
+      "sourceLocator": "App. D.1; Table 13 (p.30, rendered: Hard 64)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Realistic L3 generalisation: 50% (Table 3)",
+      "sourceQuote": "RT-1 (ours) 70 88 75 50",
+      "sourceLocator": "Table 3 (p.11, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Model Card quotes: \"Unclear suitability as a learned representation for different robotic embodiments\"; \"Not suitable for interaction with humans\"",
+      "sourceQuote": "Unclear suitability as a learned representation for different robotic embodiments,",
+      "sourceLocator": "Fig. 7, App. B",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Continuous Gaussian head loses 29 points seen, 33 unseen (Table 13); \"captures only a single mode\" (§D.4)",
+      "sourceQuote": "RT-1 w/ continuous actions 68 (-29) 43 (-33) 37 (-46) 71 67 0 35 (-24) 16",
+      "sourceLocator": "Table 13 (p.30, rendered); App. D.4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Latency: 15 ms RT-1, 129 ms Gato, 5.3 ms BC-Z; camera latency/communication constant for all models",
+      "sourceQuote": "Gato (Reed et al., 2022) 65 (-32) 52 (-24) 43 (-40) 71 44 29 35 (-24) 129",
+      "sourceLocator": "Table 13; App. D.4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Auto-regressive actions: about 2x slow-down (36 ms vs 15 ms), no clear gain",
+      "sourceQuote": "biggest slow-down is caused by including auto-regressive actions (∼2x slow-down), and since this",
+      "sourceLocator": "App. D.4; Table 13",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Gato and BC-Z both retrained on the RT-1 dataset (§6)",
+      "sourceQuote": "Importantly both of these are trained on our data described",
+      "sourceLocator": "§6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Table 2 values: RT-1 97/76/83/59; Gato 65/52/43/35; BC-Z 72/19/47/41; BC-Z XL 56/43/23/35",
+      "sourceQuote": "RT-1 (ours) 97 76 83 59",
+      "sourceLocator": "Table 2 (p.10, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Table 3 values All/L1/L2/L3: RT-1 70/88/75/50; Gato 30/63/25/0; BC-Z 45/38/50/50; BC-Z XL 55/63/75/38",
+      "sourceQuote": "Gato Reed et al. (2022) 30 63 25 0",
+      "sourceLocator": "Table 3 (p.11, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 6: execution K1/K2 RT-1 67/67; BC-Z 53/13; Gato 33/0; original SayCan 47/-; planning 87 except original 73",
+      "sourceQuote": "SayCan w/ BC-Z (Jang et al., 2021) 87 53 87 13",
+      "sourceLocator": "Table 6 (p.14, rendered) = Table 11",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table 4: 23 -> 87 (+64), 7 -> 33 (+26), 92 -> 90 (-2)",
+      "sourceQuote": "RT-1 Real + Sim 90(-2) 87(+64) 33(+26)",
+      "sourceLocator": "Table 4 (p.12, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 5: Bin-picking 22 -> 39 (+17), Classroom 92 -> 90 (-2), Kuka-only 0/0; 209k QT-Opt episodes",
+      "sourceQuote": "RT-1 Kuka bin-picking data + EDR data 90(-2) 39(+17)",
+      "sourceLocator": "Table 5 (p.13, rendered); §6.3 '209k episodes'",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Table 7 rows: full 97,73,76,83,59; 51%: 71,50,52,39,59; 37%: 55,46,57,35,47; 22%: 59,29,14,31,41; 75%/97%: 86,54,67,42,53",
+      "sourceQuote": "RT-1 100 51 71 50 52 39 59",
+      "sourceLocator": "Table 7 (p.14, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table 13 rows: RT-1 97/76/83/59/15; w/o big model 89/62/77/53/13.5; w/o pre-training 84/43/60/41/15; continuous 68/43/37/35/16; AR 85/71/67/65/36; w/o history 82/62/50/59/15; w/o Transformer 86/62/67/59/26",
+      "sourceQuote": "RT-1 w/ auto-regressive actions 85 (-12) 71 (-5) 67 (-16) 100 78 43 65 (+6) 36",
+      "sourceLocator": "Table 13 (p.30, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "relation none transformer (confidence low)",
+      "sourceQuote": "RT-1 uses a Transformer (Vaswani et al., 2017) to parameterize the policy",
+      "sourceLocator": "§3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "relation none vit (confidence low)",
+      "sourceQuote": "Unlike Reed et al. (2022), we do not patchify the images into visual",
+      "sourceLocator": "§5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "relation none resnet (confidence low)",
+      "sourceQuote": "ResNet architecture, and was used in SayCan (Ahn et al., 2022). BC-Z differs from RT-1 in that it is",
+      "sourceLocator": "§6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation compared_with Gato (if page; confidence medium)",
+      "sourceQuote": "similarly to RT-1, based on a Transformer architecture, but varies from RT-1 in multiple aspects.",
+      "sourceLocator": "§6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation compared_with BC-Z (if page; confidence medium)",
+      "sourceQuote": "a feedforward model that does not use previous timesteps, and it uses continuous actions rather than",
+      "sourceLocator": "§6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "relation feeds_into FiLM -> RT-1 (if page; confidence low)",
+      "sourceQuote": "initialize the weights of the dense layers",
+      "sourceLocator": "§5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "relation feeds_into TokenLearner -> RT-1 (if page; confidence low)",
+      "sourceQuote": "speed up inference, RT-1 uses TokenLearner (Ryoo et al., 2021).",
+      "sourceLocator": "§5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation feeds_into EfficientNet -> RT-1 (if page; confidence low)",
+      "sourceQuote": "ImageNet pretrained EfficientNet-B3",
+      "sourceLocator": "§5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation none SayCan (confidence medium)",
+      "sourceQuote": "we execute RT-1 and various base",
+      "sourceLocator": "§6.4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation none clip (confidence low)",
+      "sourceQuote": "data collection and curation is often the “unsung hero” of many large-scale machine learning",
+      "sourceLocator": "§1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Connections: vaswani2017-attention registered; EfficientNet, FiLM, TokenLearner, USE, Gato, BC-Z, SayCan, QT-Opt, RetinaGAN not registered; siblings no claim",
+      "sourceQuote": "requires a high capacity model, and Transformer (Vaswani et al., 2017) models excel in this regard,",
+      "sourceLocator": "§1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "FiLM-EfficientNet-B3 16M params, 26 MBConv layers, 81 tokens/image; total 35M (Fig. 1a)",
+      "sourceQuote": "with 26 layers of MBConv blocks and FiLM layers, which output 81 vision-language tokens.",
+      "sourceLocator": "§5.1; Fig. 1a; Fig. 3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Motivation quote \"can we train a single, capable, large multi-task backbone model on data\" (§1)",
+      "sourceQuote": "can we train a single, capable, large multi-task backbone model on data",
+      "sourceLocator": "§1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "SayCan: Table 6 = App. Table 11; App. D.3: 15 instructions, average 9.6 steps, 2.4 manipulation skills",
+      "sourceQuote": "instructions, each instruction requires an average of 9.6 steps to complete, and involves an average",
+      "sourceLocator": "App. D.3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "App. C.3: real-to-sim model selection with RetinaGAN, 551 tasks, expanded from Lee et al. 2022b",
+      "sourceQuote": "by Lee et al. (2022b) to support 551 of the tasks described in Section 5.2.",
+      "sourceLocator": "App. C.3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Fig. 7 model card merges open/close drawer into 6, same 744 total",
+      "sourceQuote": "Open / Close Drawer 6 Open or close any of the cabinet drawers",
+      "sourceLocator": "Fig. 7 (App. B)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Attention visualisation: App. D.5, Fig. 13",
+      "sourceQuote": "at hand, which may be the cause of poor distractor performance for Gato. Figure 13 visualizes",
+      "sourceLocator": "App. D.5",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c022",
+      "claim": "744 instructions in 8 skill groups plus 9 extra (Table 1); counts 130, 337, 8, 8, 3, 3, 84, 162, 9",
+      "sourceQuote": "Section 6.3 and 6.4 tasks 9 Skills trained for realistic, long instructions",
+      "sourceLocator": "Table 1 (p.7, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Checked on the rendered Table 1: rows 130, 337, 8, 8, 3, 3, 84, 162 (8 skill rows) + 9; sum = 744 = printed Total."
+    },
+    {
+      "id": "c029",
+      "claim": "Unseen-task margin is 25% in §1 and 24% in §6.2; Table 2: 76 vs Gato 52 = 24",
+      "sourceQuote": "instructions, 24% more than the next best baseline",
+      "sourceLocator": "§6.2 (p.10); Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Rendered Table 2: RT-1 76, Gato 52, BC-Z XL 43, BC-Z 19 -> 76-52 = 24 points. §1's 25 is a real arithmetic inconsistency in the paper, not a different quantity (both are Table 2 unseen vs next best)."
+    },
+    {
+      "id": "c046",
+      "claim": "Resolution per dimension equals range/256 (note's inference); bounds not given",
+      "sourceQuote": "bins are uniformly distributed within the bounds of each variable.",
+      "sourceLocator": "§5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Uniform 256 bins over [lo, hi] give width (hi-lo)/256: correct. The paper gives no bounds: correct."
+    },
+    {
+      "id": "c074",
+      "claim": "Table 2 arithmetic: 97-72 = 25, 97-65 = 32, 83-47 = 36, 59-41 = 18",
+      "sourceQuote": "tions successfully, which is 25% more than BC-Z and 32% more than Gato. On unseen tasks, RT-1",
+      "sourceLocator": "§6.2; Table 2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "All differences recomputed from the rendered Table 2: correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c008",
+      "claim": "quote: \"minimizing the negative log-likelihood of actions a_t given the images and language instructions\"",
+      "location": "Setting (Formalisation), lines 23-24",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "minimizing the negative log-likelihood of actions at given the images and language instructions",
+      "sourceLocator": "§3 Imitation learning",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Content is right, but the quoted string is not verbatim: the cache prints 'actions at given' (pdftotext drops the subscript), so 'a_t' inside the quote fails the grep.",
+      "proposedFix": "old: `of actions a_t given the images and language instructions\" (§3, Imitation learning).` -> new: `of actions\" a_t \"given the images and language instructions\" (§3, Imitation learning).`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c017",
+      "claim": "Actions not conditioned auto-regressively in the final model (§5.1 \"Inference speed\" and App. D.4)",
+      "location": "Core idea step 5",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "does not significantly influence the performance, the final version of RT-1 does not generate actions",
+      "sourceLocator": "App. D.4 (p.30); §6",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Fact is right, locator is wrong: §5.1 'Inference speed' never mentions auto-regressive actions; §6 ('TokenLearner and the removal of auto-regressive actions') and App. D.4 do.",
+      "proposedFix": "old: `(§5.1 \"Inference speed\" and App. D.4).` -> new: `(§6 and App. D.4).`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c024",
+      "claim": "C1 quote: \"Our contribution is the RT-1 model and experiments with this model on a large and broad dataset of real-world robotic tasks.\"",
+      "location": "Claimed contributions C1, lines 53-54",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Our contribution is the RT-1 model and experiments with this model on a large and broad dataset of",
+      "sourceLocator": "§1 (p.2)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Verbatim, but the sentence breaks across two cache lines after 'dataset of', so the full quote fails the single-line grep (contrary to the note's Provenance claim).",
+      "proposedFix": "old: `broad dataset of real-world robotic tasks.\" (§1)` -> new: `broad dataset of\" real-world robotic tasks (§1)`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "Narrow data: removing 25% of tasks while keeping 97% of data drops unseen-task success from 73 to 54 and distractors from 83 to 42 (Table 7)",
+      "location": "Failure regime, lines 92-93",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "RT-1 75 97 86 54 67 42 53",
+      "sourceLocator": "Table 7 (p.14, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "73 -> 54 is the 'All' (aggregate generalization) column, not unseen tasks. Unseen tasks go 76 -> 67; distractors 83 -> 42 is right.",
+      "proposedFix": "old: `success from 73 to 54 and distractors from 83 to 42 (Table 7).` -> new: `success from 76 to 67, the aggregate generalization (\"All\") score from 73 to 54, and distractors from 83 to 42 (Table 7).`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c057",
+      "claim": "Table 7 'All' column: 'the second numeric column after seen ... the exact meaning ... left uninterpreted'; header 'all-unseen?'",
+      "location": "Applicability, lines 126-128",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Models % Tasks % Data Seen Tasks All Unseen Tasks Distractors Backgrounds",
+      "sourceLocator": "Table 7 (p.14, rendered); §6.5",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "'All' is the first column after Seen, under the 'Generalization' header. Not defined in text, but in every row it equals the mean of Unseen/Distractors/Backgrounds to rounding (76,83,59->72.7=73; 52,39,59->50; 57,35,47->46.3=46; 14,31,41->28.7=29; 67,42,53->54), the plot below Table 7 labels these points 'Generalization', and §6.5's 'equivalent generalization performance' (narrow 54 vs 51%-data 50) uses this column. It is an aggregate generalization score, not unseen-only.",
+      "proposedFix": "old: `columns % tasks / % data / seen / all-unseen? / unseen / distractors / backgrounds` -> new: `columns % tasks / % data / seen / All (aggregate generalization) / unseen / distractors / backgrounds`; old: `(the second numeric column after seen is labelled \"All\" under Generalization in the table header; the exact` -> new: `(the column right after seen is labelled \"All\" under Generalization in the table header; the exact`; old: `meaning of that column is not defined in the main text, so it is left uninterpreted):` -> new: `meaning is not defined in the text, but in every row it equals the mean of the unseen, distractor and background columns to rounding, and the Table 7 plot labels it \"Generalization\"):`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "Architecture: ... 256-bin discretisation, 11 action dims + mode",
+      "location": "Atlas update plan, line 179",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "of seven dimensions for the arm movement (x, y, z, roll, pitch, yaw, opening of the gripper), three",
+      "sourceLocator": "§4; Fig. 3 'Action 11D, discrete action space' (p.6, rendered)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Note implies 12 dimensions. The paper has 11 in total including mode: 7 arm + 3 base + 1 mode; Fig. 3 labels the output '11D'.",
+      "proposedFix": "old: `256-bin discretisation, 11 action dims + mode` -> new: `256-bin discretisation, 11 action dims (7 arm + 3 base + 1 mode)`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c073",
+      "claim": "Evaluation sizes: §6.1 says 21 unseen instructions and \">200\" seen tasks; App. D.1 says 744 seen and 53 unseen",
+      "location": "Provenance, line 204",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "the skills to generalize to realistic variability in the environment. In all, we test over 200 tasks in",
+      "sourceLocator": "§6.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Counts are reported correctly, but '>200' is shown as a quotation and the paper writes 'over 200' ('In all, we test over 200 tasks in'), so the quote fails the grep. Per-skill list 36+35+35+48+18+36 = 208. Resolution of the flagged `?` is in o001/o002.",
+      "proposedFix": "old: `§6.1 says 21 unseen instructions and \">200\" seen tasks;` -> new: `§6.1 says 21 unseen instructions and \"over 200\" seen tasks (its per-skill list sums to 208);`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "Ablation prose: \"(from 35M to 21M parameters)\" vs \"(from 31M to 25M)\"; not reconciled (?)",
+      "location": "Provenance, lines 211-213",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "reduce the number of parameters only by 40% (from 31M to 25M). Resulting performance drops",
+      "sourceLocator": "App. D.4 (p.29)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Both figures are in the paper, but '(from 35M to 21M parameters)' breaks across cache lines after '35M', so that quote fails the grep. The `?` is answerable: 35M -> 21M is exactly a 40% cut (14/35) and 35M is the full model (Fig. 1a, §6), whereas 31M -> 25M is a 19% cut, so the 31M/25M pair is the inconsistent one. It is a real contradiction, not two quantities.",
+      "proposedFix": "old: `App. D.4 lists \"(from 35M to 21M parameters)\" for the smaller model but later` -> new: `App. D.4 lists (1) \"decreasing the model size (from 35M\" to 21M parameters) for the smaller model but later`; old: `\"reduce the number of parameters only by 40% (from 31M to 25M)\". Both quoted as the paper gives them; not` -> new: `\"reduce the number of parameters only by 40% (from 31M to 25M)\". The stated 40% matches 35M to 21M (14/35) and the 35M full model (Fig. 1a, §6); 31M to 25M is only a 19% cut, so that pair is the outlier; not`; old (line 213, delimited by double backticks because it contains backticks): ``reconciled (`?`).`` -> new: ``resolved by the paper; a page should say \"about 40% smaller (35M to 21M, App. D.4)\".``",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c076",
+      "claim": "Table 7: App. text \"capping the number of examples per task at 200 (resulting in 51% of the data), 100 (37%), and 50 (22.5%)\" (§6.5)",
+      "location": "Provenance, lines 214-215",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "with the largest data, capping the number of examples per task at 200 (resulting in 51% of the data),",
+      "sourceLocator": "§6.5 (pp.14-15)",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Not appendix text: it is §6.5 body. The quote is not verbatim (paper: '100 (37% of the data), and 50 (22.5% of the data)') and spans a page break. Table 7 prints 22 for the 22.5% row.",
+      "proposedFix": "old: `- Table 7: App. text \"capping the number of examples per task at 200 (resulting in 51% of the data), 100 (37%),` -> new: `- Table 7: §6.5 text \"capping the number of examples per task at 200 (resulting in 51% of the data)\", 100 (37%),`; old: `and 50 (22.5%)\" (§6.5);` -> new: `and 50 (22.5%; Table 7 prints 22) (§6.5);`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c081",
+      "claim": "Every double-quoted fragment was grepped and found on a single line of the .txt",
+      "location": "Provenance, line 222",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": null,
+      "note": "False for five quotes as written: c008 (a_t), c024 (C1 sentence across a line break), c073 ('>200'), c075 ('(from 35M to 21M parameters)') and c076 ('capping ...'). All other quoted fragments grep cleanly (checked by script).",
+      "proposedFix": "No text change to this line: apply the fixes of c008, c024, c073, c075 and c076; the sentence then holds.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Scope of the 97% seen-task figure and resolution of the seen count (>200 vs 744). 744 is the training-instruction count (Table 1). §6.1 evaluates 'over 200' sampled seen instructions (per-skill list sums to 208) and §6.2 reports 97% 'of the more than 200 instructions'; App. D.1 says the metric is a skill-weighted average. App. D.1's 'We evaluate on 744 tasks' (with 'between 12 skills' vs Table 1's 9 rows) contradicts §6.1/§6.2, and §1/§7's 'over 700 instructions at 97%' leans on D.1. This is a real wording conflict, but the evaluated set described in detail is the >200 one.",
+      "location": "Provenance, after the 'Evaluation sizes' bullet (line 206)",
+      "sourceQuote": "models significantly. On seen tasks, RT-1 is able to perform 97% of the more than 200",
+      "sourceLocator": "§6.1, §6.2, App. D.1, Table 1",
+      "sourceId": "brohan2023-rt1",
+      "proposedFix": "Add bullet: `- Seen-count resolution: 744 is the training-instruction count (Table 1). §6.1 tests over 200 seen instructions (36+35+35+48+18+36 = 208) and §6.2 reports 97% of \"the more than 200\"; App. D.1 calls the metric a skill-weighted average but also says 744 were evaluated (and \"12 skills\" vs Table 1's 9 rows), which conflicts with §6.1. Safe page figure: 97% on seen training instructions (skill-weighted, over 200 evaluated; §6.2), not \"over 700 instructions at 97%\".`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Resolution of the unseen count (21 vs 53). Table 8 lists 53 instructions, captioned 'List of Unseen Instructions in Sec. 6.2' and 'we exclude a total of 53 tasks during training'; App. D.1 says performance is evaluated on 53 held-out tasks; §6.1 says 21 are tested. All three describe the same Sec. 6.2 evaluation, so the evaluated count is a genuine contradiction; the held-out-from-training count (53, listed row by row) is uncontested.",
+      "location": "Provenance, after the 'Evaluation sizes' bullet (line 206)",
+      "sourceQuote": "Unseen tasks. We evaluate policy performance on 53 tasks that are held out during training. While",
+      "sourceLocator": "§6.1; App. D.1; Table 8 (p.25, 53 rows counted)",
+      "sourceId": "brohan2023-rt1",
+      "proposedFix": "Add bullet: `- Unseen-count resolution: Table 8 lists 53 instructions excluded from training (\"List of Unseen Instructions in Sec. 6.2\"), and App. D.1 says those 53 are evaluated, while §6.1 says 21 are tested: the same evaluation, so this is a real contradiction. Safe page figure: 76% on instructions held out from training (53 held out, Table 8), without an evaluated count.`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Which unseen-task margin a page may state. Table 2 gives 76 vs Gato 52 = 24 points, and §6.2 says 24%; §1's 25% is unsupported by any table. The note records both but never says which to use.",
+      "location": "Provenance, end of the 'Table 2 percentage claims' bullet (line 209)",
+      "sourceQuote": "instructions, 24% more than the next best baseline",
+      "sourceLocator": "§6.2; Table 2",
+      "sourceId": "brohan2023-rt1",
+      "proposedFix": "After `backgrounds 59 vs 41 gives 18 (matches).` add: ` Safe page figure for unseen tasks: 24 points over Gato (Table 2); §1's 25 is an arithmetic slip in the paper. All margins are percentage points.`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "The 50-step / 50-stage long-horizon claim comes from the supplementary video, not from the quantitative evaluation; Table 6 covers 15 instructions averaging 9.6 steps.",
+      "location": "Claimed contributions C4",
+      "sourceQuote": "that this enables us to operate unseen drawers in Kitchen2, and that we can use SayCan-RT1 to plan",
+      "sourceLocator": "§6.4 (p.14); App. D.3",
+      "sourceId": "brohan2023-rt1",
+      "proposedFix": "old: `- C4: Long-horizon use inside SayCan with as many as 50 stages (§1, §6.4).` -> new: `- C4: Long-horizon use inside SayCan with as many as 50 stages (§1; \"steps\" in §6.4, shown in the supplementary video; the quantitative Table 6 set is 15 instructions averaging 9.6 steps, App. D.3).`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "Baseline caveats a page needs for Table 2/13: Gato was shrunk from the published 1.2B parameters to 37M so it could run on the robot, and the authors say the comparison covers model architectures only, all trained on RT-1's data. Without this a page could read the numbers as RT-1 vs the original Gato.",
+      "location": "Applicability, 'Compared against' bullet",
+      "sourceQuote": "to be of similar size to RT-1 (37M parameters for Gato vs. 35M for RT-1). BC-Z is based on a",
+      "sourceLocator": "§6; §6.2",
+      "sourceId": "brohan2023-rt1",
+      "proposedFix": "old: `both retrained on the RT-1 dataset` -> new: `both retrained on the RT-1 dataset, with Gato shrunk from its published 1.2B to 37M parameters for on-robot speed; the paper says the comparison is of architectures only`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o006",
+      "description": "Tables 4/5 are not on the full seen-task protocol: the 92 'Real objects' / 'Classroom eval' score is on pick and move-to skills only (hence not 97). The sim data are 518k RL-generated picking trajectories; the Kuka data were mapped to RT-1's action space (roll and pitch set to 0, gripper made continuous), relabelled 'pick anything', and mixed 2:1 (RT-1 : Kuka); the Bin-picking eval is 72 grasping trials.",
+      "location": "Applicability, after the 'Sim data (Table 4) ... Cross-robot (Table 5)' sentences",
+      "sourceQuote": "With these modifications, we mix both datasets with the 2:1 (RT-1 data : Kuka data) ratio and train",
+      "sourceLocator": "§6.3; App. D.2",
+      "sourceId": "brohan2023-rt1",
+      "proposedFix": "After `Kuka-only data gives 0 / 0.` add: ` Both tables evaluate pick and move-to skills only (so 92, not the 97 seen-task figure); sim data are 518k RL-generated picking trajectories; Kuka actions were mapped to RT-1's space, relabelled \"pick anything\" and mixed 2:1 (RT-1 : Kuka); Bin-picking eval = 72 grasping trials (App. D.2).`",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/brohan2023-rt1.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; fixes applied as dictated, not re-read; then one statement corrected (the 744 instructions: 735 in 8 skill groups plus 9 instructions) after the page verifier's finding c032"
+}

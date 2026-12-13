@@ -1,0 +1,635 @@
+{
+  "slug": "rt-2",
+  "kind": "model",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "f16c5b180419e1dda4bf5478dc284a70817f62a6b25d425ba52ccafc09451cd0",
+  "sources": [
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.txt",
+      "cacheHash": "f4f87c23a8eb3076b838cc06c02f7eff9fad37d95da486ba8b06be7db1b2daf2"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.html",
+      "cacheHash": "33831f087e01eb5d67d4e9000725e82780ee4b0e99a99f11a0c69403f376f347"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.pdf",
+      "cacheHash": "0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 59,
+    "derived": 2,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: robot actions written as text tokens (eight integers, 256 bins per continuous dimension)",
+      "sourceQuote": "the discrete termination command) are discretized into 256 bins uniformly. Thus, the robot action",
+      "sourceLocator": "Sec. 3.2, p. 5",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "summary: web-pretrained VLM (PaLI-X 5B/55B or PaLM-E 12B) co-fine-tuned on robot trajectories and web data with no new parameters",
+      "sourceQuote": "with already-amortized significant compute investment, are trained without any new parameters to",
+      "sourceLocator": "Sec. 1, p. 2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "summary: on unseen-generalisation trials RT-2-PaLI-X-55B averages 62 against 32 for RT-1 (Table 4)",
+      "sourceQuote": "RT-2-PaLI-X-55B (ours) 91 70 62 96 48 63 35 62",
+      "sourceLocator": "App. H.1, Table 4, p. 23 (confirmed on rendered PDF page)",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "domain: representation-learning",
+      "sourceQuote": "We refer to this category of models as vision-language-action (VLA)",
+      "sourceLocator": "Sec. 1, p. 2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "arch_family: hybrid; 'Family & shape. Hybrid, depending on the backbone.'",
+      "sourceQuote": "The PaLI-X model architecture consists of a ViT-22B Dehghani et al. (2023) to process images, which",
+      "sourceLocator": "App. D, p. 20",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "params: 5B / 55B (PaLI-X); 12B (PaLM-E); 3B (PaLI, Language-Table variant)",
+      "sourceQuote": "model, PaLI (Chen et al., 2023b) 3B model and the PaLM-E (Driess et al., 2023) 12B model. For",
+      "sourceLocator": "App. E, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "prerequisites: [transformer, attention-mechanism, vit]",
+      "sourceQuote": "backbone of 32B parameters and 50 layers, similar to UL2 Tay et al. (2023), which jointly processes",
+      "sourceLocator": "App. D, p. 20",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "noPublicImpl: true; 'The paper points to a project website with execution examples (Fig. 1 caption) and states no release of code or weights; no public implementation is listed here.'",
+      "sourceQuote": "understanding, and reasoning to robotic control. We demonstrate examples of RT-2 execution on the project",
+      "sourceLocator": "Fig. 1 caption, p. 2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Earlier uses of language models in robotics act as high-level planners that parse a command into primitives for separate low-level controllers (§1)",
+      "sourceQuote": "robotic planning, essentially taking the role of a state machine that interprets commands and parses",
+      "sourceLocator": "Sec. 1, p. 3",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "one set of weights answers visual questions and drives the robot; the paper calls this category vision-language-action (VLA) models (§1, §3.2)",
+      "sourceQuote": "output space of our formulation enables model weights to be entirely shared across language and",
+      "sourceLocator": "Sec. 2, p. 4",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "approaches such as CLIPort and MOO that build significant structure into the policy and a restricted 2D action space or a calibrated camera (§2)",
+      "sourceQuote": "et al., 2023) integrate pre-trained VLMs into end-to-end visuomotor manipulation policies, both",
+      "sourceLocator": "Sec. 2, p. 4",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "RT-2-PaLI-X is built from PaLI-X 5B and 55B; RT-2-PaLM-E is built from PaLM-E 12B",
+      "sourceQuote": "55B PaLI-X (Chen et al., 2023a), and (2) RT-2-PaLM-E is built from 12B PaLM-E (Driess et al., 2023).",
+      "sourceLocator": "Sec. 4, p. 7",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "App. D describes PaLI-X as a ViT-22B image encoder plus a 32B-parameter, 50-layer UL2-like encoder-decoder",
+      "sourceQuote": "backbone of 32B parameters and 50 layers, similar to UL2 Tay et al. (2023), which jointly processes",
+      "sourceLocator": "App. D, p. 20",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "PaLM-E 12B, a decoder-only language model with a ViT-4B visual model (App. D)",
+      "sourceQuote": "a ViT-4B Chen et al. (2023b). The concatenation of continuous variables to textual input allows",
+      "sourceLocator": "App. D, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "A Language-Table variant uses a 3B PaLI model with a ViT-G/14 (2B) encoder and a UL2-3B language model (App. D)",
+      "sourceQuote": "2022) (2B parameters) to process images, and UL2-3B (Tay et al., 2023) for the encoder-decoder",
+      "sourceLocator": "App. D, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Input prompt 'Q: what action should the robot take to [task instruction]? A:' with the robot camera image",
+      "sourceQuote": "robot camera image and textual task description",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The output is a string of action tokens, de-tokenized into an end-effector command (Fig. 1, §3.2)",
+      "sourceQuote": "trained together with Internet-scale vision-language datasets. During inference, the text tokens are de-tokenized",
+      "sourceLocator": "Fig. 1 caption, p. 2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "action space: 6-DoF positional and rotational end-effector displacement, gripper extension level and a discrete episode-termination command (§3.2)",
+      "sourceQuote": "proposed by Brohan et al. (2022) for the RT-1 model. The action space consists of 6-DoF positional",
+      "sourceLocator": "Sec. 3.2, p. 5",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Experiments use a 7-DoF mobile manipulator (§4)",
+      "sourceQuote": "of conditions, which we describe in the following sections. Unless specified otherwise, we use a",
+      "sourceLocator": "Sec. 4, p. 7",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Following RT-1, every continuous dimension is discretised into 256 uniform bins, so an action is eight integers (§3.2)",
+      "sourceQuote": "can be represented using ordinals of the discrete bins as 8 integer numbers.",
+      "sourceLocator": "Sec. 3.2, p. 5",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Target string 'terminate Δpos_x Δpos_y Δpos_z Δrot_x Δrot_y Δrot_z gripper_extension', space-separated",
+      "sourceQuote": "for VLM fine-tuning we convert the action vector into a single string by simply concatenating action",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "example '1 128 91 241 5 101 127' (§3.2)",
+      "sourceQuote": "1 128 91 241 5 101 127",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "PaLI-X has a unique token for each integer up to 1000, so bins map to the matching integer tokens",
+      "sourceQuote": "different tokenizations. For PaLI-X, integers up to 1000 each have a unique token, so we simply",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "PaLM-E: the 256 least frequently used tokens are overwritten as the action vocabulary, a form of symbol tuning (§3.2)",
+      "sourceQuote": "which does not provide this convenient representation of numbers, we simply overwrite the 256 least",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Co-fine-tuning: robot and web data mixed, ratio balanced by raising the sampling weight of the robot dataset (§3.2)",
+      "sourceQuote": "actions during fine-tuning, instead of just robot actions. During co-fine-tuning we balance the ratios",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "robot data is about 50% of the mixture for RT-2-PaLI-X and about 66% for RT-2-PaLM-E (App. B)",
+      "sourceQuote": "for co-fine-tuning. RT-2-PaLM-E weights the robotics dataset to be about 66% of the training mixture.",
+      "sourceLocator": "App. B, p. 20",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The loss is next-token prediction, which the paper identifies with the behaviour-cloning loss (App. E)",
+      "sourceQuote": "next token prediction objective, which corresponds to the behavior cloning loss in robot learning. For",
+      "sourceLocator": "App. E, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "robot data is the RT-1 demonstration set: 13 robots over 17 months in an office-kitchen environment (§4, App. B)",
+      "sourceQuote": "which was collected with 13 robots over 17 months in an office kitchen environment.",
+      "sourceLocator": "Sec. 4, p. 7",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Hyperparameters: RT-2-PaLI-X-55B lr 1e-3, batch 2048, 80K steps; RT-2-PaLI-X-5B 1e-3, 2048, 270K",
+      "sourceQuote": "80K gradient steps whereas for RT-2-PaLI-X-5B, we use the same learning rate and batch size and",
+      "sourceLocator": "App. E, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Hyperparameters: RT-2-PaLM-E-12B lr 4e-4, batch 512, 1M steps",
+      "sourceQuote": "batch size 512 to co-fine-tune the model for 1M gradient steps. Both models are trained with the",
+      "sourceLocator": "App. E, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Hyperparameters: RT-2-PaLI-3B (Language-Table) lr 1e-3, batch 128, 300K steps",
+      "sourceQuote": "size 128 to co-fine-tune the model for 300K gradient steps.",
+      "sourceLocator": "App. E, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "When the prompt is a robot-action task, sampling is restricted to valid action tokens; on ordinary vision-language tasks the full vocabulary stays available (§3.2)",
+      "sourceQuote": "valid action tokens when the model is prompted with a robot-action task, whereas the model is still",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "served from a multi-TPU cloud service queried over the network because on-board hosting is infeasible (§3.3)",
+      "sourceQuote": "robots by deploying them in a multi-TPU cloud service and querying this service over the network.",
+      "sourceLocator": "Sec. 3.3, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "the 55B model runs at 1-3 Hz and the 5B model at about 5 Hz (§3.3)",
+      "sourceQuote": "can run at a frequency of 1-3 Hz. The smaller version of that model, consisting of 5B parameters, can",
+      "sourceLocator": "Sec. 3.3, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Chain of thought: fine-tuning RT-2 (PaLM-E) for a few hundred gradient steps on plan-augmented data",
+      "sourceQuote": "of RT-2 with PaLM-E for just a few hundred gradient steps to increase its capability of utilizing",
+      "sourceLocator": "Sec. 4.4, p. 10",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "example 'Instruction: I'm hungry. Plan: pick rxbar chocolate. Action: 1 128 124 136 121 158 111 255.'",
+      "sourceQuote": "Plan: pick rxbar chocolate. Action: 1 128 124 136 121 158 111",
+      "sourceLocator": "Sec. 4.4, p. 10",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "enables multi-stage semantic reasoning; the evidence is qualitative (§4.4, Fig. 7)",
+      "sourceQuote": "We qualitatively observe that RT-2 with chain-of-thought reasoning is able to answer more so-",
+      "sourceLocator": "Sec. 4.4, p. 10",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Novelty: casting robot actions as text tokens in the same training set as natural-language tokens, a simple recipe (Abstract, §3.2)",
+      "sourceQuote": "and robotic actions into the same format, we express the actions as text tokens and incorporate them",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Novelty: co-fine-tuning on robot plus web data, described as a key technical detail over robot-only fine-tuning (§3.2, §4.3)",
+      "sourceQuote": "Co-Fine-Tuning. As we will show in our experiments, a key technical detail of the training recipe",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Novelty: to its knowledge, the largest model by over an order of magnitude used for direct closed-loop robotic control (§3.3)",
+      "sourceQuote": "real-time robot control. To the best of our knowledge, our model is the largest ever, by over an order",
+      "sourceLocator": "Sec. 3.3, p. 6",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Seen tasks: RT-2-PaLI-X-55B 91 and RT-2-PaLM-E-12B 93 against 92 for RT-1, which the paper calls similar performance (§4.1, Table 4)",
+      "sourceQuote": "tasks is similar between the RT-2 models and RT-1, with other baselines attaining a lower success",
+      "sourceLocator": "Sec. 4.1, p. 8; Table 4, p. 23",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Unseen generalisation, Table 4 average: RT-2-PaLI-X-55B 62, RT-2-PaLM-E-12B 62, RT-1 32, MOO 35, R3M 12, VC-1 10",
+      "sourceQuote": "RT-2-PaLM-E-12B1 (ours) 93 84 76 75 71 36 33 62",
+      "sourceLocator": "App. H.1, Table 4, p. 23",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Quote: 'resulting in ∼2x improvement over the next two baselines, RT-1 and MOO, and ∼6x better than the other baselines' (§4.1)",
+      "sourceQuote": "over the next two baselines, RT-1 and MOO, and ∼6x better than the other baselines.",
+      "sourceLocator": "Sec. 4.1, p. 8",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Per-split (Table 4, easy/hard): unseen objects 70/62 (PaLI-X-55B) and 84/76 (PaLM-E-12B); backgrounds 96/48 and 75/71; environments 63/35 and 36/33",
+      "sourceQuote": "RT-2-PaLI-X-55B (ours) 91 70 62 96 48 63 35 62",
+      "sourceLocator": "App. H.1, Table 4, p. 23",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Emergent evaluation (Table 5, overall average): RT-2-PaLI-X-55B 60, RT-2-PaLM-E-12B 40, RT-1 17, VC-1 11",
+      "sourceQuote": "RT-2-PaLI-X-55B (ours) 93 60 93 82 25 52 48 58 46 53 53 53 60",
+      "sourceLocator": "App. H.2, Table 5, p. 24",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Sub-averages for RT-2-PaLI-X-55B: 82 symbol, 46 reasoning, 53 person; for RT-2-PaLM-E-12B 36, 43, 43",
+      "sourceQuote": "RT-2-PaLM-E-12B (ours) 67 20 20 36 35 56 44 35 43 33 53 43 40",
+      "sourceLocator": "App. H.2, Table 5, p. 24",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Ablation (Table 6, average): PaLI-X 5B from scratch 9, 5B fine-tuning 42, 5B co-fine-tuning 44, 55B fine-tuning 52 (§4.3)",
+      "sourceQuote": "RT-2-PaLI-X 55B fine-tuning 60 62 75 38 57 19 52",
+      "sourceLocator": "App. H.3, Table 6, p. 24",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The from-scratch result is described as very poor.",
+      "sourceQuote": "that training a very large model from scratch results in a very poor performance even for the 5B",
+      "sourceLocator": "Sec. 4.3, p. 10",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Language-Table (Table 1, success): BC-Zero 72 ± 3, RT-1 74 ± 13, LAVA 77 ± 4, RT-2-PaLI-3B 90 ± 10 (§4.1)",
+      "sourceQuote": "RT-2-PaLI-3B (ours) 90 ± 10",
+      "sourceLocator": "Table 1, p. 9",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "No new physical skills: the robot does not acquire any ability to perform new motions; skills stay within the robot-data distribution (§5)",
+      "sourceQuote": "over semantic and visual concepts, the robot does not acquire any ability to perform new motions",
+      "sourceLocator": "Sec. 5, p. 11",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Failures (App. G): grasping by a specific part such as a handle, novel motions such as wiping with a towel or tool use, dexterous or precise motions such as folding a towel, extended reasoning with several layers of indirection",
+      "sourceQuote": "Novel motions beyond what was seen in the robot data, such as wiping with a towel or tool use",
+      "sourceLocator": "App. G, p. 23",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "On Language-Table it fails to generalise to unseen object dynamics (App. G, Fig. 9)",
+      "sourceQuote": "RT-2 model not generalizing to unseen object dynamics. In these cases, although the model is able",
+      "sourceLocator": "App. G, p. 23",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Latency: 1-3 Hz for the 55B model, and high-frequency control may become a major bottleneck (§3.3, §5)",
+      "sourceQuote": "control, real-time inference may become a major bottleneck.",
+      "sourceLocator": "Sec. 5, p. 11",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Few generally available VLMs exist to build on, which the paper lists as a limitation (§5)",
+      "sourceQuote": "only a small number of generally available VLM models that can be used to create RT-2.",
+      "sourceLocator": "Sec. 5, p. 11",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "emergent evaluations ran each instruction 5 times with all four models tested one after another under identical conditions (§4.2, App. F.2)",
+      "sourceQuote": "quantitative emergent evals. Each instruction was run 5 times.",
+      "sourceLocator": "App. F.2, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "unseen-generalisation instructions (Table 4) were run 1-5 times each, depending on set size (App. F.2)",
+      "sourceQuote": "and environments. Each instruction was run between 1-5 times, depending on the number of total",
+      "sourceLocator": "App. F.2, p. 21",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "relation feeds_into rt-2 from rt-1 (proposed; author on rt-1 page; confidence high)",
+      "sourceQuote": "proposed by Brohan et al. (2022) for the RT-1 model. The action space consists of 6-DoF positional",
+      "sourceLocator": "Sec. 3.2, p. 5; Sec. 1, p. 2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "relation feeds_into rt-2 from palm-e (proposed; author on palm-e page; confidence high)",
+      "sourceQuote": "55B PaLI-X (Chen et al., 2023a), and (2) RT-2-PaLM-E is built from 12B PaLM-E (Driess et al., 2023).",
+      "sourceLocator": "Sec. 4, p. 7",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation (none) rt-2 <-> vit, clip, flamingo, llava (expected: no edge)",
+      "sourceQuote": "et al., 2021), which learn common embeddings for both modalities, and (2) visual language models",
+      "sourceLocator": "Sec. 2, p. 4",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "which is the 55B configuration; the 5B configuration is not described",
+      "sourceQuote": "The PaLI-X model architecture consists of a ViT-22B Dehghani et al. (2023) to process images, which",
+      "sourceLocator": "App. D, p. 20",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true,
+      "note": "App. D does not say which PaLI-X size it describes. 22B + 32B = 54B, consistent with the 55B model (plus projection layer), and no 5B description exists, so the inference is reasonable but is the page's, not the paper's. Suggest marking it as an inference."
+    },
+    {
+      "id": "c026",
+      "claim": "The paper reports no sweep over the bin count or range.",
+      "sourceQuote": "In particular, we compare two different model sizes, 5B and 55B, as well as three different training",
+      "sourceLocator": "Sec. 4.3, p. 10",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true,
+      "note": "Checked: the only ablations (Sec. 4.3, Table 6) vary model size and training routine; no bin-count or range experiment appears anywhere in the text. Correct absence claim."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c009",
+      "claim": "sources.notes: google-research/robotics_transformer exists but is the RT-1 code; google-deepmind/rt-2 and google-deepmind/robotics_transformer2 return 404 by direct lookup",
+      "location": "frontmatter sources.notes",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": null,
+      "note": "No cached source covers repository facts. Live check (gh api repos/<name>, 2026-12-13): google-deepmind/rt-2 404, google-research/rt-2 404, google-deepmind/robotics_transformer2 404; google-research/robotics_transformer exists (archived, Apache-2.0, no description); its being the RT-1 code was not checked beyond the name. No official RT-2 repository found. Consistent with noPublicImpl: true.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "not in the paper cache; verifier's live check on 2026-12-13: the named repository exists (archived, Apache-2.0) and no official RT-2 repository was found",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c012",
+      "claim": "The paper contrasts this with designing new action-specific architectures that add parameters, since its models are trained without any new parameters (§1)",
+      "location": "Motivation",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "for incorporating VLMs into robot policies (Shridhar et al., 2022a) or designing new vision-language-",
+      "sourceLocator": "Sec. 1, p. 2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true,
+      "note": "Sec. 1 contrasts RT-2 with 'designing new vision-language-action architectures from scratch (Reed et al., 2022)', not with architectures that 'add parameters'; the no-new-parameters point is about RT-2 reusing pre-existing VLMs ('pre-existing vision-language models, with already-amortized significant compute investment, are trained without any new parameters'). The 'action-only layers' contrast is made in Sec. 2 against CLIPort/MOO, not here.",
+      "proposedFix": "old: The paper contrasts this with designing new action-specific architectures that add parameters, since its models are trained without any new parameters (§1), -> new: The paper contrasts this with designing new vision-language-action architectures from scratch, since pre-existing vision-language models are trained without any new parameters (§1),",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/rt-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "Results below are success rates in percent, from over 6k evaluation trials (Abstract)",
+      "location": "Assessment, Strengths",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "We evaluate our approach and several baselines with about 6,000 evaluation trajectories in a variety",
+      "sourceLocator": "Sec. 4, p. 7 (Abstract: '(6k evaluation trials)')",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true,
+      "note": "Page says 'over 6k'; the abstract says '6k evaluation trials' and Sec. 4 'about 6,000 evaluation trajectories'. Also the list below includes the Language-Table results, which are simulation (Sec. 4.1) and not part of the real-robot trial count.",
+      "proposedFix": "old: Results below are success rates in percent, from over 6k evaluation trials (Abstract). -> new: Results below are success rates in percent; the real-robot evaluation totals about 6,000 trajectories across RT-2 and the baselines (Abstract, §4), and the Language-Table results are from simulation (§4.1).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/rt-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "the paper states its best RT-2-PaLI-X model achieves more than 3x the average success rate of the baselines (§4.2)",
+      "location": "Assessment, Strengths",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "our best RT-2-PaLI-X model achieving more than 3x average success rate over the next best baseline",
+      "sourceLocator": "Sec. 4.2, p. 9",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true,
+      "note": "The paper's comparison is against the next best baseline, RT-1 (60/17 = 3.5), not 'the baselines' in general.",
+      "proposedFix": "old: achieves more than 3x the average success rate of the baselines (§4.2). -> new: achieves more than 3x the average success rate of the next best baseline, RT-1 (§4.2).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/rt-2.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "Caveat on the PaLM-E rows of Table 4 (footnote 1): PaLM-E-12B's original pre-training mixture includes robot images for high-level VQA planning that can be similar to the generalisation-scenario images, though none include low-level actions.",
+      "location": "Assessment, Limitations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "The original pre-training data mixture used in PaLM-E-12B (as described in Driess et al. (2023)) includes robot images",
+      "sourceLocator": "App. H, footnote 1, p. 24",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true,
+      "note": "Content matches the footnote ('However, none of those training examples include low-level actions that are evaluated in this experiment.'), but Table 4 has a single PaLM-E row (footnote marker on 'RT-2-PaLM-E-12B'), not 'rows'. Trivial wording fix.",
+      "proposedFix": "old: Caveat on the PaLM-E rows of Table 4 (footnote 1): -> new: Caveat on the RT-2-PaLM-E-12B row of Table 4 (footnote 1):",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/rt-2.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The page states universally that every continuous action dimension is discretised into 256 bins (eight integers), yet also reports RT-2-PaLI-3B Language-Table results; that variant encodes a 2D end-effector delta as text 'X Y' with X, Y in {-10, ..., +10}, a different action tokenisation.",
+      "location": "Architecture, Action encoding, after the sentence ending 'so an action is eight integers (§3.2).'",
+      "sourceQuote": "format “X Y”, where X and Y range between {-10, -9, . . . , +9, +10}, and represent delta 2D cartesian",
+      "sourceLocator": "Sec. 4.1, p. 8",
+      "sourceId": "brohan2023-rt2",
+      "proposedFix": "Insert after 'Following RT-1, every continuous dimension is discretised into 256 uniform bins, so an action is eight integers (§3.2).': ' The Language-Table variant instead writes a 2D end-effector delta as \"X Y\", with X and Y integers from -10 to +10 (§4.1).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/rt-2.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; an extended_by link to openvla added to the frontmatter as the OpenVLA page verifier advised"
+}

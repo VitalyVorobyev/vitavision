@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "402ad206757f9c105d04038dfac2f9d8a71c6ab37ba434cc975e808b14eb7464",
+  "pageHash": "8eeaedb1f851dc4c6cfadd6302f68625b3411bb224bce617d120ac404bbb416f",
   "sources": [
     {
       "id": "zhai2023-siglip",
@@ -753,5 +753,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; relations to clip and siglip-2 added to the frontmatter as the page verifiers advised"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; relations to clip, siglip-2 and (wave 7 part 2) openvla added to the frontmatter as the page verifiers advised"
 }

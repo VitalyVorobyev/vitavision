@@ -2806,3 +2806,75 @@
   arxiv: "2303.05499"
   doi: "10.1007/978-3-031-72970-6_3"
   pdf: liu2024-grounding-dino.pdf
+
+- id: brohan2023-rt1
+  title: "RT-1: Robotics Transformer for Real-World Control at Scale"
+  authors: ["A. Brohan", "N. Brown", "J. Carbajal", "Y. Chebotar", "J. Dabis", "C. Finn", "K. Gopalakrishnan", "K. Hausman", "A. Herzog", "J. Hsu", "J. Ibarz", "B. Ichter", "A. Irpan", "T. Jackson", "S. Jesmonth", "N. J. Joshi", "R. Julian", "D. Kalashnikov", "Y. Kuang", "I. Leal", "K.-H. Lee", "S. Levine", "Y. Lu", "U. Malla", "D. Manjunath", "I. Mordatch", "O. Nachum", "C. Parada", "J. Peralta", "E. Perez", "K. Pertsch", "J. Quiambao", "K. Rao", "M. Ryoo", "G. Salazar", "P. Sanketi", "K. Sayed", "J. Singh", "S. Sontakke", "A. Stone", "C. Tan", "H. Tran", "V. Vanhoucke", "S. Vega", "Q. Vuong", "F. Xia", "T. Xiao", "P. Xu", "S. Xu", "T. Yu", "B. Zitkovich"]
+  authorIds: [A5063513636, A5103122635, A5054829550, A5001178359, A5049929810, A5005431772, A5025695094, A5088777896, A5102014112, A5050024610, A5053574266, A5018507768, A5022032374, A5022376977, A5070738960, A5085810270, A5041959064, A5013014454, A5005543177, A5030702181, A5026322200, A5100334841, A5069003332, A5014193325, A5057773393, A5090570382, A5025072836, A5011162929, A5035555714, A5049634735, A5111514705, A5084829008, A5050841760, A5064611781, A5041104358, A5053418052, A5017710939, A5045044268, A5105180206, A5013813527, A5071764145, A5101445461, A5100676785, A5025016495, A5100396254, A5005985316, A5100572936, A5038131970]
+  year: 2023
+  venue: "Robotics: Science and Systems"
+  url: https://arxiv.org/pdf/2212.06817
+  arxiv: "2212.06817"
+  pdf: brohan2023-rt1.pdf
+
+- id: driess2023-palme
+  title: "PaLM-E: An Embodied Multimodal Language Model"
+  authors: ["D. Driess", "F. Xia", "M. S. M. Sajjadi", "C. Lynch", "A. Chowdhery", "B. Ichter", "A. Wahid", "J. Tompson", "Q. Vuong", "T. Yu", "W. Huang", "Y. Chebotar", "P. Sermanet", "D. Duckworth", "S. Levine", "V. Vanhoucke", "K. Hausman", "M. Toussaint", "K. Greff", "A. Zeng", "I. Mordatch", "P. Florence"]
+  authorIds: [A5080239685, A5100676785, A5014641975, A5021773088, A5055969617, A5018507768, A5051147070, A5066924496, A5101445461, A5100572936, A5001178359, A5066544075, A5026322200, A5013813527, A5088777896, A5065672819, A5082808731, A5005577303, A5014193325, A5021289514]
+  year: 2023
+  venue: International Conference on Machine Learning
+  url: https://arxiv.org/pdf/2303.03378
+  arxiv: "2303.03378"
+  pdf: driess2023-palme.pdf
+
+- id: brohan2023-rt2
+  title: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control"
+  authors: ["A. Brohan", "N. Brown", "J. Carbajal", "Y. Chebotar", "X. Chen", "K. Choromanski", "T. Ding", "D. Driess", "A. Dubey", "C. Finn", "P. Florence", "C. Fu", "M. G. Arenas", "K. Gopalakrishnan", "K. Han", "K. Hausman", "A. Herzog", "J. Hsu", "B. Ichter", "A. Irpan", "N. Joshi", "R. Julian", "D. Kalashnikov", "Y. Kuang", "I. Leal", "L. Lee", "T.-W. E. Lee", "S. Levine", "Y. Lu", "H. Michalewski", "I. Mordatch", "K. Pertsch", "K. Rao", "K. Reymann", "M. Ryoo", "G. Salazar", "P. Sanketi", "P. Sermanet", "J. Singh", "A. Singh", "R. Soricut", "H. Tran", "V. Vanhoucke", "Q. Vuong", "A. Wahid", "S. Welker", "P. Wohlhart", "J. Wu", "F. Xia", "T. Xiao", "P. Xu", "S. Xu", "T. Yu", "B. Zitkovich"]
+  authorIds: [A5063513636, A5103122635, A5054829550, A5001178359, A5031842812, A5001795595, A5080239685, A5047098924, A5005431772, A5021289514, A5069825251, A5016345263, A5025695094, A5032655543, A5088777896, A5102014112, A5050024610, A5018507768, A5022032374, A5085810270, A5041959064, A5163575599, A5013014454, A5005543177, A5101529103, A5077425326, A5026322200, A5100334841, A5016302450, A5014193325, A5035555714, A5111514705, A5061315944, A5084829008, A5050841760, A5064611781, A5066544075, A5053418052, A5088818925, A5089152779, A5105180206, A5013813527, A5101445461, A5051147070, A5090341246, A5089600388, A5101825497, A5100676785, A5025016495, A5101929475, A5005985316, A5100572936, A5038131970]
+  year: 2023
+  venue: Conference on Robot Learning
+  url: https://arxiv.org/pdf/2307.15818
+  arxiv: "2307.15818"
+  pdf: brohan2023-rt2.pdf
+
+- id: chi2023-diffusion-policy
+  title: "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
+  authors: ["C. Chi", "Z. Xu", "S. Feng", "E. Cousineau", "Y. Du", "B. Burchfiel", "R. Tedrake", "S. Song"]
+  authorIds: [A5101510131, A5053373302, A5041777043, A5101340675, A5085247461, A5091048694, A5004644695]
+  year: 2023
+  venue: "Robotics: Science and Systems"
+  url: https://arxiv.org/pdf/2303.04137
+  arxiv: "2303.04137"
+  pdf: chi2023-diffusion-policy.pdf
+
+- id: octo2024-octo
+  title: "Octo: An Open-Source Generalist Robot Policy"
+  authors: ["D. Ghosh", "H. Walke", "K. Pertsch", "K. Black", "O. Mees", "S. Dasari", "J. Hejna", "T. Kreiman", "R. Doshi", "C. Xu", "J. Luo", "Y. L. Tan", "L. Y. Chen", "P. Sanketi", "Q. Vuong", "T. Xiao", "D. Sadigh", "C. Finn", "S. Levine"]
+  authorIds: [A5052979358, A5064208112, A5035555714, A5101664820, A5054505204, A5069471785, A5014139284, A5092977673, A5076432186, A5100510108, A5102674055, A5005858438, A5101445461, A5025016495, A5064611781, A5080725225, A5005431772, A5026322200]
+  year: 2024
+  venue: "Robotics: Science and Systems"
+  url: https://arxiv.org/pdf/2405.12213
+  arxiv: "2405.12213"
+  pdf: octo2024-octo.pdf
+
+- id: kim2024-openvla
+  title: "OpenVLA: An Open-Source Vision-Language-Action Model"
+  authors: ["M. J. Kim", "K. Pertsch", "S. Karamcheti", "T. Xiao", "A. Balakrishna", "S. Nair", "R. Rafailov", "E. Foster", "G. Lam", "P. Sanketi", "Q. Vuong", "T. Kollar", "B. Burchfiel", "R. Tedrake", "D. Sadigh", "S. Levine", "P. Liang", "C. Finn"]
+  authorIds: [A5061514595, A5035555714, A5066892638, A5025016495, A5103260170, A5101603882, A5028522433, A5044082862, A5064611781, A5101445461, A5073644080, A5091048694, A5074291890, A5080725225, A5026322200, A5025255782, A5005431772]
+  year: 2024
+  venue: Conference on Robot Learning
+  url: https://arxiv.org/pdf/2406.09246
+  arxiv: "2406.09246"
+  doi: "10.48550/arxiv.2406.09246"
+  pdf: kim2024-openvla.pdf
+
+- id: black2024-pi0
+  title: "π₀: A Vision-Language-Action Flow Model for General Robot Control"
+  authors: ["K. Black", "N. Brown", "D. Driess", "A. Esmail", "M. Equi", "C. Finn", "N. Fusai", "L. Groom", "K. Hausman", "B. Ichter", "S. Jakubczak", "T. Jones", "L. Ke", "S. Levine", "A. Li-Bell", "M. Mothukuri", "S. Nair", "K. Pertsch", "L. X. Shi", "J. Tanner", "Q. Vuong", "A. Walling", "H. Wang", "U. Zhilinsky"]
+  authorIds: [A5101664820, A5103122635, A5080239685, A5092453717, A5005431772, A5114636782, A5088777896, A5018507768, A5039874727, A5134014642, A5026314250, A5026322200, A5025313946, A5114636780, A5101603882, A5035555714, A5113862737, A5057441223, A5101445461, A5114636781, A5044800754]
+  year: 2024
+  venue: arXiv
+  url: https://arxiv.org/pdf/2410.24164
+  arxiv: "2410.24164"
+  doi: "10.15607/rss.2025.xxi.010"
+  pdf: black2024-pi0.pdf

@@ -1,0 +1,441 @@
+{
+  "slug": "dornaika-robot-world-handeye",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "25727eaad32b7c8713fda91b289262d83d573c89d2e9de01f1c1f6f864e35c08",
+  "sources": [
+    {
+      "id": "dornaika1998-robot-world",
+      "cacheFile": "docs/papers/.cache/dornaika1998-robot-world.txt",
+      "cacheHash": "4ddd8487e9c1f866bcf1eb69afcb9dbe48d7e0305e68b4cddad553b14ac8f8be"
+    },
+    {
+      "id": "dornaika1998-robot-world",
+      "cacheFile": "docs/papers/.cache/dornaika1998-robot-world.pdf",
+      "cacheHash": "0efed559a892645f7da862012009c87ce4d7a5234173b7995b351d10bc5fd66a"
+    },
+    {
+      "id": "zhuang1994-axyb",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/zhuang1994-axyb.txt, docs/papers/.cache/zhuang1994-axyb.pdf); cache_missing: docs/papers/.cache/zhuang1994-axyb.{txt,pdf} MISSING; all page statements about Zhuang et al. are framed as this paper's description and were checked against dornaika1998-robot-world only."
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.txt",
+      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
+      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/daniilidis1999-hand-eye.txt, docs/papers/.cache/daniilidis1999-hand-eye.pdf); cache_missing: Related source (inline link) MISSING; the 'Daniilidis is an AX = XB method' aside is unverifiable."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 30,
+    "derived": 12,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Z = (R_Z, t_Z): robot-world transform. The paper words it both as \"from world frame to robot base frame\" and as \"the robot-to-world rigid transformation\".",
+      "sourceQuote": "and Z is the robot-to-world rigid transformation. Quaternion algebra",
+      "sourceLocator": "§I, p.1 right of Fig. 2 column (left col.)",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "X = (R_X, t_X): hand-eye transform, gripper to camera.",
+      "sourceQuote": "AX = ZB, where X is the gripper-to-camera rigid transformation",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Unlike an AX = XB hand-eye method such as Tsai-Lenz ..., which solves for X alone from the robot's motions and the resulting sensor motions, so that the robot-world transform never enters, both X and Z are unknowns here.",
+      "sourceQuote": "problem. One can find this relationship by moving the robot and",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The problem has two configurations: a camera mounted on the gripper observing a calibration pattern whose frame is the world frame, or a tool mounted on the gripper observed by a fixed camera, where the world frame is the camera frame.",
+      "sourceQuote": "pattern. The world frame is the frame of the calibration pattern.",
+      "sourceLocator": "Fig. 1 caption, p.1",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The paper gives two solutions: a closed-form method that obtains both rotations together from unit quaternions, and a non-linear method that estimates rotations and translations together.",
+      "sourceQuote": "simultaneously solves for rotations and translations. These results may be",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "R_A R_X = R_Z R_B,  R_A t_X + t_A = R_Z t_B + t_Z; the translation part is linear in t_X, t_Z once R_Z is known.",
+      "sourceQuote": "Equation (3) is a linear equation in tX and tZ if RZ is known.",
+      "sourceLocator": "§II, Eq. (2)-(3), p.2",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "q_A * q_X = q_Z * q_B; q_{A_i} * q_X = Q(q_{A_i}) q_X and q_Z * q_{B_i} = W(q_{B_i}) q_Z, with Q and W both orthogonal for unit quaternions.",
+      "sourceQuote": "Moreover, these two matrices are orthogonal and for a unit quaternion",
+      "sourceLocator": "§II-A Eq. (4); §III-A, p.2",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C_i = -Q(q_{A_i})^T W(q_{B_i}) (an orthogonal matrix), C = sum C_i, sum_i ||Q(q_{A_i}) q_X - W(q_{B_i}) q_Z||^2 = v^T S v with S = [[nI, C],[C^T, nI]].",
+      "sourceQuote": "where Ci = −Q(q Ai )T W (q Bi ) is an orthogonal matrix of rank",
+      "sourceLocator": "§III-A, Eq. (9)-(10), p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Lagrange conditions (n - l_1) q_X + C q_Z = 0 and (n - l_2) q_Z + C^T q_X = 0; q_X = C q_Z / (l_1 - n); C^T C q_Z = (l_1 - n)(l_2 - n) q_Z.",
+      "sourceQuote": "CT Cq Z = (λ1 − n)(λ2 − n)q Z",
+      "sourceLocator": "§III-A, Eq. (12)-(15), p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "q_Z is an eigenvector of the symmetric positive semi-definite 4x4 matrix C^T C, with four real positive eigenvalues alpha_i and eigenvectors e_i. The error at the stationary point is l_1 + l_2.",
+      "sourceQuote": "definite matrix CT C. Such a matrix has four real positive eigenvalues",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The unit-norm condition on q_X forces l_1 = l_2 = l with (l - n)^2 = alpha_i, that is l = n +/- sqrt(alpha_i). The minimiser corresponds to the alpha_i and sign for which l is the smallest positive value.",
+      "sourceQuote": "Since λ must be a positive number, one has to select among the",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The method assumes C has full rank, which the paper describes as true in general; rank-deficient configurations are described as very rare in practice.",
+      "sourceQuote": "configurations are very rare in practice and, without loss of generality,",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "If a measured quaternion q_A has a_0 = 0 (purely imaginary), [0, a^T]^T and [0, -a^T]^T describe the same rotation; two candidate matrices S_i^+ = [[I, C_i],[C_i^T, I]], S_i^- = [[I, -C_i],[-C_i^T, I]], two distinct solutions, keep the one with the smallest minimum; rank of S_i unaffected.",
+      "sourceQuote": "these two solutions, the solution yielding the smallest minimum.",
+      "sourceLocator": "§III-A-1, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The closed-form method needs no case split when z_0 = 0.",
+      "sourceQuote": "solution is able to deal with situations for which z0 = 0. The",
+      "sourceLocator": "§III-A-1, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The baseline linear method of Zhuang et al., as this paper describes it (eliminating x_0 and solving a 3 x 6 linear system per measurement for the vector parts of q_X and q_Z, then recovering the quaternions from their unit-norm constraints), requires a_0 != 0 and z_0 != 0 and fails when either vanishes.",
+      "sourceQuote": "configurations for which the linear method fails to provide a solution:",
+      "sourceLocator": "§II-A Eq. (5)-(8); §III-A-1, pp.2-3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Non-linear cost: 24 parameters (two rotation matrices, 18; two translation vectors, 6).",
+      "sourceQuote": "two rotation matrices (18 parameters) and two translation vectors (6",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The last two terms are penalties that force R_X and R_Z to be rotations. This is a non-linear least-squares problem min_x 1/2 sum_j Phi_j(x)^2 over x in R^24.",
+      "sourceQuote": "penalty functions which constrain the matrices RX and RZ to be",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Refine all 24 parameters by Levenberg-Marquardt on f, initialised from this solution, with mu_1 = mu_2 = 1 and mu_3 = mu_4 = 10^6 (the values used in all the paper's experiments).",
+      "sourceQuote": "values: µ1 = µ2 = 1 and µ3 = µ4 = 106 In the next two sections we",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Algorithm steps 1-3 and 5 (form C_i, sum, eigen-decompose C^T C, pick l, q_Z = e_i, q_X = C q_Z/(l - n), convert to rotations).",
+      "sourceQuote": "smallest positive number.",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The paper states that the closed-form and non-linear methods yield a unique solution provided the robot performs two motions with distinct rotation axes. This is a sufficient condition as stated; the paper gives no necessary condition.",
+      "sourceQuote": "provided that the robot performs two motions with distinct rotation",
+      "sourceLocator": "§I, p.1",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Rotations are solved first and translations second, so rotation errors propagate into the translation estimate; the paper lists this as a drawback ... that the non-linear method avoids. Closed-form and linear solutions also give no characterisation of solution quality, unlike non-linear minimisation.",
+      "sourceQuote": "then translations. Errors from the first stage propagate to the",
+      "sourceLocator": "§III-B items 1) and 3), p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The paper initialises the non-linear method from the linear or closed-form solution.",
+      "sourceQuote": "or closed-form methods can be used to initialize the non-linear",
+      "sourceLocator": "§VI, p.6",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The paper does not analyse the effect of the penalty-to-data weight ratio (10^6 versus 1).",
+      "sourceQuote": "High values for µ3 and µ4 inforce the role of the penalty functions",
+      "sourceLocator": "§III-B, p.4",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Simulation: 500 trials per setting, ||t_X|| = 229 mm, ||t_Z|| = 768 mm, noise 1% to 6%.",
+      "sourceQuote": "In all our simulations we set N = 500, ∥tX ∥ = 229mm, and",
+      "sourceLocator": "§IV, p.4",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "One of the simulation figures that the text describes as comparing all three methods plots only the linear and non-linear curves, and the same holds for the figure varying the number of positions; the closed-form method appears only in the Gaussian-noise figure at three positions.",
+      "sourceQuote": "camera positions. These errors are obtained with the three methods.",
+      "sourceLocator": "§IV, p.4; captions of Figs. 3-5",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Real-data results (camera calibrated by the Faugeras-Toscani method): 17 positions PPPRRR — Linear 0.00031/0.00068, Closed-form 0.00026/0.00075, Non-linear 0.00071/0.00021; 7 positions RRRRRR — Linear 0.12174/0.00738, Closed-form 0.00068/0.00515, Non-linear 0.00109/0.00451.",
+      "sourceQuote": "Non-linear optimization 0.00071 0.00021",
+      "sourceLocator": "Tables I-II, pp.5-6",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The paper attributes the non-linear method's slightly larger rotation errors to an imperfectly calibrated robot kinematic chain (errors in the robot's translation parameters that the simulated noise models do not represent)",
+      "sourceQuote": "the cost of slightly larger rotation errors. This is due to the fact that",
+      "sourceLocator": "§V, p.6",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "and concludes that the non-linear method is the most accurate, while noting that the real data do not show the closed-form method outperforming the linear one (the linear method has the smaller E_t on the 17-position set).",
+      "sourceQuote": "yields the most accurate results and outperforms both the linear and",
+      "sourceLocator": "§VI, p.6; §V p.5",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Scope: kinematic parameters must be known; the paper reports that kinematic errors degrade real-data results.",
+      "sourceQuote": "the robot’s kinematic chain is not perfectly calibrated and therefore",
+      "sourceLocator": "§II p.2; §V p.6",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "References: Zhuang, Roth, Sudhakar, 'Simultaneous robot/world and tool/flange calibration by solving homogeneous transformation equations of the form AX=YB', IEEE T-RA 1994; Tsai & Lenz, IEEE T-RA 5(3):345-358, 1989; Dornaika & Horaud, IEEE T-RA 14(4), 1998.",
+      "sourceQuote": "vol. 10, no. 4, pp. 549–554, 1994.",
+      "sourceLocator": "Ref. [1], p.6",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "Z bullet: the paper names Z two ways ... Eq. 1 is written with column-vector homogeneous matrices, and Fig. 1 draws X from the hand to the camera, A from the camera to the world frame, B from the hand to the robot base and Z from the base to the world frame. A_i X and Z B_i then both take gripper coordinates to world coordinates, which holds only if Z takes robot-base coordinates to world coordinates (the pose of the base in the world frame).",
+      "sourceQuote": "RA tA RX tX RZ tZ RB tB",
+      "sourceLocator": "§II, unnumbered block form of Eq. (1), p.2",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Correct. Eq. (1) block form (PDF p.2) has translation in the last column and Eq. (3) reads R_A t_X + t_A = R_Z t_B + t_Z, so X acts first in AX. Fig. 1 (rendered at 300 dpi) draws exactly the four arrows stated; with X hand->camera coords, AX = ZB composes only with A camera->world, B hand->base, Z base->world. B_i = Z^-1 A_i X (§IV) is a rearrangement and adds no direction information. Attributions of the two Z wordings: Abstract 'world frame to robot base frame' and §I 'centered frame to the robot-base frame' vs §I 'robot-to-world' — correct."
+    },
+    {
+      "id": "c003",
+      "claim": "A_i: obtained by calibrating the camera against the fixed calibration object ... The paper does not state its direction in words; Eq. 1 and Fig. 1 (arrow from the camera to the world frame) imply that A_i takes camera coordinates to calibration-frame coordinates, i.e. it is the camera's pose in the calibration frame.",
+      "sourceQuote": "calibrating the camera with respect to a fixed calibrating object",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Calibration statement matches §II. Direction: correctly marked as implied, not stated; Fig. 1 arrow Camera->World and Eq. 1 give camera->calibration-frame coordinates (see c002)."
+    },
+    {
+      "id": "c004",
+      "claim": "B_i: computed from the manipulator's kinematics, with the kinematic parameters supposed known; Fig. 1 draws it from the hand to the robot base, so B_i takes gripper coordinates to base coordinates (the gripper's pose in the base frame).",
+      "sourceQuote": "parameters are supposed to be known (see [7] for an approach which",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Kinematics statement matches §II. Fig. 1 arrow B runs Hand->Base (PDF p.1, 300 dpi); gripper->base coordinates follows with Eq. 1 (see c002)."
+    },
+    {
+      "id": "c006",
+      "claim": "Given n robot stations, each supplying a camera pose A_i relative to a fixed calibration object and a gripper pose B_i from the manipulator's kinematics, recover ... the hand-eye transform X and the robot-world transform Z, which satisfy A_i X = Z B_i at every station.",
+      "sourceQuote": "In the particular case of a camera, the matrix A is obtained by",
+      "sourceLocator": "§II, p.2",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Pose wording (camera pose in the calibration frame; gripper pose in the base) agrees with the directions the page now derives in the Symbols list (c002-c004). The paper itself only says A comes from camera calibration and B from forward kinematics."
+    },
+    {
+      "id": "c022",
+      "claim": "f = mu_1 sum_i ||R_{A_i} R_X - R_Z R_{B_i}||^2 + mu_2 sum_i ||R_{A_i} t_X + t_{A_i} - R_Z t_{B_i} - t_Z||^2 + mu_3 ||R_X R_X^T - I||^2 + mu_4 ||R_Z R_Z^T - I||^2",
+      "sourceQuote": "∥RAi RX − RBi RZ ∥2",
+      "sourceLocator": "§III-B, unnumbered criterion, p.4",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Terms 2-4 match the paper exactly ('∥RAi tX + tAi − RZ tBi − tZ ∥2'; 'µ3 ∥RX RTX − I∥2 + µ4 ∥RZ RTZ − I∥2', PDF p.4). Term 1: the paper prints R_{A_i} R_X − R_{B_i} R_Z (confirmed on the PDF), inconsistent with Eq. (2) and with Eq. (16) E_R = Σ||R_A R_X − R_Z R_B||^2. The page's R_{A_i} R_X − R_Z R_{B_i} is the self-consistent order: correct. By house rule the misprint is recorded in the research note, not on the page; no page change."
+    },
+    {
+      "id": "c025",
+      "claim": "Solve the linear least-squares system stacking R_{A_i} t_X - t_Z = R_Z t_{B_i} - t_{A_i} over all i for (t_X, t_Z).",
+      "sourceQuote": "of determining the best translations, tX and tZ , becomes a linear",
+      "sourceLocator": "§III-A, p.3; Eq. (3)",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Rearranging Eq. (3) R_A t_X + t_A = R_Z t_B + t_Z gives R_A t_X − t_Z = R_Z t_B − t_A: correct. Three equations, six unknowns per station (§II-A)."
+    },
+    {
+      "id": "c028",
+      "claim": "Rust closed_form_quaternions(c): eigen-decompose C^T C, take the largest eigenvalue alpha and its eigenvector as q_Z, d = -sqrt(alpha) = l - n, q_X = C q_Z / d.",
+      "sourceQuote": "f (q X , q Z ) = λ1 + λ2",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Compiled verbatim (nalgebra 0.33, cargo --offline) and run on synthetic data with B_i = Z^-1 A_i X: noise-free n=3 (4 cases) and 1e-9 rad noise (3 cases): 0.0000 deg error on both rotations, cost ~1e-30 / 1e-18; noisy 0.01 rad n=3 and 0.05 rad n=8: errors 0.3-3.9 deg, |q_X| = 1. Implements the paper's Eq. (14)-(15) with the admissible minimum l = n - sqrt(alpha_max); q_X = C q_Z/(l - n) coded correctly."
+    },
+    {
+      "id": "c029",
+      "claim": "The closed-form step is a single eigen-decomposition of a 4x4 symmetric matrix and a selection rule; no iteration is used. The paper does not discuss the conditioning of C beyond the full-rank assumption.",
+      "sourceQuote": "Therefore q Z is an eigenvector of the symmetric positive semi-",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Follows from Eq. (15) and the selection rule; the paper indeed says nothing on conditioning beyond the full-rank remark."
+    },
+    {
+      "id": "c034",
+      "claim": "Errors grow with noise and broadly fall as the number of positions goes from 3 to 8.",
+      "sourceQuote": "while on Figure 5 the number of positions varies from 3 to 8.",
+      "sourceLocator": "§IV; Figs. 3-5, pp.5-6",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Read from the plots on PDF pp.5-6: every curve in Figs. 3-4 rises with noise level; in Fig. 5 all curves decrease (not strictly monotone) as sqrt(n) goes 1.732->2.828. Correct."
+    },
+    {
+      "id": "c037",
+      "claim": "In both tables the non-linear method has the smallest translation error E_t and a larger rotation error E_R than the closed-form method.",
+      "sourceQuote": "Closed-form solution 0.00026 0.00075",
+      "sourceLocator": "Tables I-II",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Table I: E_t 0.00021 < 0.00068 < 0.00075; E_R NL 0.00071 > CF 0.00026. Table II: E_t 0.00451 < 0.00515 < 0.00738; E_R NL 0.00109 > CF 0.00068. Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "Frontmatter notes: S_i = [[I, C_i],[C_i^T, I]] (Eq. 9), C = sum C_i, C^T C q_Z = (l - n)^2 q_Z (Eq. 15), l = n +/- sqrt(alpha_i) smallest positive; 24 parameters, weights mu = (1, 1, 1e6, 1e6), Levenberg-Marquardt; sufficient condition two motions with distinct rotation axes; real-data results from Tables I and II.",
+      "sourceQuote": "(λ − n)2 = αi",
+      "sourceLocator": "§III-A Eq. (9), (15), p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Eq. (15) is (λ1−n)(λ2−n); with λ1 = λ2 = λ it becomes (λ−n)^2 as written. 'smallest positive' in these internal notes is the paper's wording (see c043/c044). Other items match."
+    },
+    {
+      "id": "c043",
+      "claim": "Because C is a sum of n orthogonal matrices, sqrt(alpha_i) <= n, so this is always l = n - sqrt(alpha_max) with q_Z the eigenvector of the largest eigenvalue; for noise-free data l = 0 (zero error), so 'positive' must be read as non-negative.",
+      "sourceQuote": "Notice that C = C is the sum of n orthogonal matrices.",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Check: ||C||_2 <= sum ||C_i||_2 = n, so every singular value of C, sqrt(alpha_i), is <= n; hence n - sqrt(alpha_i) >= 0 and the smallest admissible l is n - sqrt(alpha_max). Noise-free: C q_Z = -n q_X, so alpha_max = n^2 and l = 0, matching f = l_1 + l_2 = 0. Confirmed numerically (alpha_max = 9.000000 for n = 3 exact data)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c008",
+      "claim": "[Daniilidis](/atlas/daniilidis-dual-quaternion-handeye) is an AX = XB hand-eye method.",
+      "location": "Goal (line 29)",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": null,
+      "note": "Daniilidis 1999 is not cited by the 1998 paper and its cache (daniilidis1999-hand-eye) is MISSING; needs that source.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "cross-link to the published daniilidis-dual-quaternion-handeye page, whose own text states it solves AX = XB; Daniilidis 1999 has no readable copy",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "3. Among l = n +/- sqrt(alpha_i) choose the smallest positive l; set q_Z = e_i for its eigenvalue and q_X = C q_Z / (l - n).",
+      "location": "Algorithm block, step 3 (line 103)",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Since λ must be a positive number, one has to select among the",
+      "sourceLocator": "§III-A, p.3",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "Step 3 still states the literal 'smallest positive l', which the page itself (line 68, c043) and the snippet now correct to non-negative: read literally, step 3 rejects l = 0 and returns a wrong solution for noise-free data (shown numerically in the earlier pass). The step contradicts the page's own corrected rule and code.",
+      "proposedFix": "\"choose the smallest positive $l$; set $q_Z = e_i$ for its eigenvalue\" -> \"choose the smallest non-negative $l$ (always $l = n - \\sqrt{\\alpha_{\\max}}$); set $q_Z = e_i$ for its eigenvalue\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/dornaika-robot-world-handeye.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 3: re-check after fixes; c044 then fixed as dictated, not re-read; ledger refreshed after a frontmatter-only edit (hand-eye-calibration added to prerequisites)"
+}

@@ -1,0 +1,760 @@
+{
+  "slug": "andreff2001-sfm",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "81056d81df25490afdca958600eac3d6b52d8ede098a630b78a4d3bb0ee84e84",
+  "sources": [
+    {
+      "id": "andreff2001-sfm",
+      "cacheFile": "docs/papers/.cache/andreff2001-sfm.txt",
+      "cacheHash": "fcef5471a98653c8cf05af9d9845155e58f522de3741557bfc8cb7a159238be5"
+    },
+    {
+      "id": "andreff2001-sfm",
+      "cacheFile": "docs/papers/.cache/andreff2001-sfm.pdf",
+      "cacheHash": "b96802692a4d615c1d3133c71a896e530e8b2e207acd9b5c58d3097d9290fdc7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 73,
+    "derived": 8,
+    "mismatch": 2,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Camera motion A and end-effector motion B are conjugated by X, so AX=XB (Eq. 2; §2.2). A is estimated from images, B is assumed known (from the encoders) (§2.2, §1).",
+      "sourceQuote": "where A is estimated, B is assumed to be known and X is",
+      "sourceLocator": "§2.2, Eq. 2; §1 (encoders)",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Design goal: calibration \"in the working site\" with (i) no calibration rig and (ii) no special or large motions, because on-site workspace is limited (§1).",
+      "sourceQuote": "the hand-eye calibration to be performed in the working site.",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The camera intrinsics must be known, because Euclidean reconstruction \"assumes that the camera is calibrated\" (§2.3).",
+      "sourceQuote": "It assumes that the camera is calibrated",
+      "sourceLocator": "§2.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The paper uses the iterative affine-approximation method of Christy and Horaud 1996 (§2.3, §5.3.1).",
+      "sourceQuote": "propose a method for Euclidean reconstruction by successive",
+      "sourceLocator": "§2.3; §5.3.1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Unknowns: R_x, t_x and one global scale factor lambda (§3.1).",
+      "sourceQuote": "where the unknowns are now Rx , tx and λ.",
+      "sourceLocator": "§3.1, after Eq. 9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Output: the hand-eye transformation and lambda in the general case; a partial calibration for singular motion classes (§4, Table 1).",
+      "sourceQuote": "formulation is performed which shows that partial calibration",
+      "sourceLocator": "§1; §4; Table 1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "SfM recovers rotations completely, translations up to one shared scale; A_i(lambda) = [R_ai, lambda u_ai; 0, 1] (Eq. 5), t_ai = lambda u_ai (Eq. 6).",
+      "sourceQuote": "while camera translations are recovered up to a single",
+      "sourceLocator": "§2.3, Eqs. 5-6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Taking the first motion as one with non-zero translation lets u_a1 be a unit vector, so lambda = ||t_a1|| (§2.3).",
+      "sourceQuote": "as a unit vector. Hence, λ = ∥ta1 ∥.",
+      "sourceLocator": "§2.3, after Eq. 6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "A_i(lambda)X = XB_i (Eq. 7) <=> R_ai R_x = R_x R_bi (8), R_ai t_x + lambda u_ai = R_x t_bi + t_x (9).",
+      "sourceQuote": "Rai tx + λuai = Rx tbi + tx",
+      "sourceLocator": "§3.1, Eqs. 7-9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Represent rotation by the full orthogonal matrix R_x (9 unknowns) rather than a minimal parameterization.",
+      "sourceQuote": "parameters (9 instead of 3 to 4) or to take into account the",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Embed the rotation part, intrinsically in SO(3), in a larger space; the orthogonality constraint reduces to a linear norm constraint (§3.2).",
+      "sourceQuote": "non-linear orthogonality constraint reduces to a linear norm",
+      "sourceLocator": "§3.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Row-wise vec operator and Kronecker product (Eq. 1).",
+      "sourceQuote": "(Neudecker 1969) and reorders (one line after the other) the",
+      "sourceLocator": "§2.1, Eq. 1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "vec(CDE) = (C ⊗ E^T) vec(D) (Eq. 11).",
+      "sourceQuote": "vec(CDE) = (C ⊗ ET )vec(D)",
+      "sourceLocator": "§3.2, Eq. 11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 8 becomes (R_ai ⊗ R_bi) vec(R_x) = vec(R_x) (Eq. 12).",
+      "sourceQuote": "(Rai ⊗ Rbi )vec(Rx ) = vec(Rx )",
+      "sourceLocator": "§3.2, Eq. 12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 9 becomes (I_3 ⊗ t_bi^T) vec(R_x) + (I_3 - R_ai) t_x - lambda u_ai = 0 (Eq. 13).",
+      "sourceQuote": "+ (I3 − Rai )tx − λuai = 0",
+      "sourceLocator": "§3.2, Eq. 13",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Stacked, one homogeneous linear system in the 13-vector (vec(R_x), t_x, lambda) with blocks [I_9 - R_ai⊗R_bi, 0_9x3, 0_9x1; I_3⊗t_bi^T, I_3 - R_ai, -u_ai] (Eq. 14).",
+      "sourceQuote": "of ℜ13 . The latter subspace must be 1-dimensional and",
+      "sourceLocator": "§3.2, Eq. 14; §4.4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Resemblance to the Sylvester equation UV+VW=T (Eq. 10) motivated the formulation (§3.2).",
+      "sourceQuote": "The new formulation is inspired by the similarity of (8)",
+      "sourceLocator": "§3.2, Eq. 10",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "By Lemma 1 (Eq. 30) the null space is 1-dimensional, V = vec^-1(v) proportional to R_x, R_x = sign(det V)/|det V|^(1/3) V.",
+      "sourceQuote": "(26) has rank 8, its null space K is 1-dimensional and the",
+      "sourceLocator": "§4.2, Lemma 1, Eq. 30; App. A.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "v found by SVD; noise makes V non-orthogonal, so an orthogonalization step is applied (Horn et al. 1988).",
+      "sourceQuote": "an orthogonalization step(Horn et al 1988). However, even",
+      "sourceLocator": "§4.2 after Lemma 1; §4.4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 43 least squares for (t_x, lambda) with rows [I_3 - R_ai, -u_ai] and RHS -R_x t_bi; full rank as soon as two general motions with non-parallel axes are used.",
+      "sourceQuote": "used, this system has full rank. It thus yields a linear least",
+      "sourceLocator": "§4.4, Eq. 43",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Two steps preferred: one-shot solve may depend on translation unit (Wei et al. 1998 remark, by analogy), does not guarantee orthogonal R_x, no evident correction on t_x.",
+      "sourceQuote": "improbable to find the corresponding correction on the hand-",
+      "sourceLocator": "§4.4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Pure translations (R_bi = I): t_ai = R_x t_bi (Eq. 15). Prop. 1: three independent pure translations give R_x and lambda linearly; t_x not observable.",
+      "sourceQuote": "a linear estimation of hand-eye rotation Rx and of the",
+      "sourceLocator": "§4.1, Eq. 15, Prop. 1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Closed form for R~_x via a 9x9 system with analytic inverse (Eqs. 16-24), Delta = det(t_b1,t_b2,t_b3), N = Delta I_3.",
+      "sourceQuote": "Recalling that Rx is orthogonal and verifying that N = ∆I3 ,",
+      "sourceLocator": "§4.1, Eqs. 16-24",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Prop. 2: two independent pure translations suffice (non-linear, two-step: lambda||u_ai|| = ||t_bi||, then full-rank 9x9 Eq. 25 using R_x(t_b1 x t_b2) = (R_x t_b1) x (R_x t_b2)); paper calls it \"not linear any more\".",
+      "sourceQuote": "Proof. The solution is not linear any more and comes in two",
+      "sourceLocator": "§4.1, Prop. 2, Eq. 25",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Pure rotations (t_bi = 0): Eq. 14 decouples into Eq. 26 (R_x) and Eq. 27 ((I_3 - R_ai) t_x = lambda u_ai).",
+      "sourceQuote": "diagonal and decouples into:",
+      "sourceLocator": "§4.2, Eqs. 26-27",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Prop. 3: n >= 2 pure rotations, two with non-parallel axes: R_x and t_x/lambda obtained linearly and decoupled.",
+      "sourceQuote": "eye translation up to the unknown scale factor tx /λ. These",
+      "sourceLocator": "§4.2, Prop. 3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "If camera motion came from pose computation, lambda is known and t_x fully recovered; paper credits Li 1998 with the same result.",
+      "sourceQuote": "translation can thus be fully recovered, as does Li (Li 1998).",
+      "sourceLocator": "§4.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Lemma 2: one planar motion with non-identity rotation plus one non-zero pure translation not parallel to n_b give R_x and lambda, and t_x(alpha) = t_perp + alpha n_a (Eq. 36).",
+      "sourceQuote": "can only be estimated up to an unknown height α along the",
+      "sourceLocator": "§4.3, Lemma 2, Eq. 36",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Prop. 4: two planar motions suffice under any of three condition sets, third: both non-identity rotation and (I_3 - R_b2) t_b1 - (I_3 - R_b1) t_b2 != 0.",
+      "sourceQuote": "one the following three sets of conditions is fulfilled:",
+      "sourceLocator": "§4.3, Prop. 4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Prop. 5: two independent general motions with non-parallel axes recover (R_x, t_x) and lambda; same sufficient condition attributed to Tsai and Lenz 1989 and Chen 1991.",
+      "sourceQuote": "geometrically (Chen 1991), that a sufficient condition to the",
+      "sourceLocator": "§1; §4; §4.4 Prop. 5",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Table 1 (p. 6), all nine cells as transcribed (rows Motion 2, columns Motion 1).",
+      "sourceQuote": "Table 1. Summary of the results for two independent motions.",
+      "sourceLocator": "Table 1, PDF p. 6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C1 quote \"Firstly, hand-eye calibration is reformulated in order to\".",
+      "sourceQuote": "Firstly, hand-eye calibration is reformulated in order to",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C2 quote \"Secondly, a linear\" formulation, orthogonal matrices, small motions, common framework for general and singular cases.",
+      "sourceQuote": "Secondly, a linear",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C3 algebraic study shows partial calibration when the sufficient condition is not fulfilled.",
+      "sourceQuote": "can nevertheless be performed when the sufficient condition",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C4 experiments show SfM does not affect the numerical accuracy with respect to existing ones.",
+      "sourceQuote": "does not affect the numerical accuracy of our method with",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Abstract claim: combine SfM with known robot motions; solution obtained in linear form.",
+      "sourceQuote": "Instead, we combine structure-from-motion with known robot motions and we show that the solution can be obtained in",
+      "sourceLocator": "Abstract",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Assumption 1: known robot motions B_i from the encoders.",
+      "sourceQuote": "the end-effector motions can be obtained from the encoders,",
+      "sourceLocator": "§1; §2.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Assumption 2: part of the self-calibration accuracy loss linked to approximative estimation of intrinsics (§5.3.1).",
+      "sourceQuote": "and can be explained by an approximative estimation of the",
+      "sourceLocator": "§5.3.1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Assumption 3: one scale factor lambda shared by the whole sequence (§2.3).",
+      "sourceQuote": "scale factor is a global scale factor associated with the fact",
+      "sourceLocator": "§2.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Assumption 4: points tracked from beginning to end of the trajectory; \"a hard constraint\" (§6).",
+      "sourceQuote": "trajectory. This is a hard constraint since, in practice, one",
+      "sourceLocator": "§6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Assumption 6: rigid scene (Abstract) and rigid hand-eye link (App. A.2).",
+      "sourceQuote": "Under the assumption that the camera motions and the robot",
+      "sourceLocator": "Abstract; App. A.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Assumption 7: noise-free statements; under noise V is non-orthogonal and corrected by orthogonalization.",
+      "sourceQuote": "a non orthogonal matrix, which requires to be corrected by",
+      "sourceLocator": "§4.1; §4.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Two pure rotations with parallel axes do not determine the solution (1-dim solution subspace in Eqs. 28-29 needs non-parallel axes).",
+      "sourceQuote": "which has full rank because Ra1 and Ra2 have non parallel",
+      "sourceLocator": "§4.2, Eqs. 28-29",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Small rotations make axis-based methods inaccurate: \"when the rotation angle is small, it\" (§1).",
+      "sourceQuote": "Moreover, when the rotation angle is small, it",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The paper's simulation and experiments report that the linear method is less sensitive to small-amplitude motions than M1-M3 (§5.2.3, §6).",
+      "sourceQuote": "(Fig. 10) show that our linear formulation is less sensitive to",
+      "sourceLocator": "§5.2.3 Fig. 10; §5.2.4 Fig. 11; §6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Experiment 2: M3 shows an awful behavior, probably due to the small number of data (Table 3: rotation 1.82, translation 1.01).",
+      "sourceQuote": "experiment are given in Fig. 15. They show an awful",
+      "sourceLocator": "§5.3.2; Fig. 15; Table 3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Noise model multiplicative on camera translation norm and on roll-pitch-yaw angles (§5.2.2); nu from 0 to 20%.",
+      "sourceQuote": "making it vary from 0 to 20% in two simulation series. In",
+      "sourceLocator": "§5.2.2-5.2.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Wei et al. 1998: simultaneous estimation accuracy not independent of the physical unit of translation; one-step solve \"may yield the same dependence\".",
+      "sourceQuote": "independent of the physical unit used for the translation.",
+      "sourceLocator": "§4.4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Small rotation error of M4 in Experiment 1 attributed to the numerical efficiency of the SVD.",
+      "sourceQuote": "the SVD and thus obtains also a reduced error in translation.",
+      "sourceLocator": "§5.3.1 (Fig. 13)",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Results before orthogonalization are close to orthogonal, not quantified.",
+      "sourceQuote": "before orthogonalization are close to be orthogonal.",
+      "sourceLocator": "§4.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Open question (§6): which motions yield the highest numerical accuracy; \"never answered\".",
+      "sourceQuote": "Finally, there is a pending question which was never",
+      "sourceLocator": "§6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Use when: on site, no rig, small motions; mobile robots, space robotics, remote/unmanned vehicles (§1, Abstract).",
+      "sourceQuote": "unmanned vehicles, robots working in remote places, and so forth.",
+      "sourceLocator": "Abstract; §1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Accuracy good enough in the context of visual servoing (§6).",
+      "sourceQuote": "However, the obtained precision is good enough in the",
+      "sourceLocator": "§6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Compared against M1 Tsai-Lenz 1989, M2 Daniilidis and Bayro-Corrochano 1996, M3 Horaud and Dornaika 1995, M4 linear pose-based, M5 self-calibration.",
+      "sourceQuote": "dual quaternion method (Daniilidis and Bayro-Corrochano",
+      "sourceLocator": "§5 opening",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "M2 is Daniilidis and Bayro-Corrochano 1996 (ICPR, pp 318-322), not the 1999 journal article registered as daniilidis1999-hand-eye.",
+      "sourceQuote": "Daniilidis K, Bayro-Corrochano E (1996) The dual quaternion",
+      "sourceLocator": "References",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation compared_with tsai-lenz-handeye (confidence medium)",
+      "sourceQuote": "new linear solution owns the same sufficient condition but",
+      "sourceLocator": "§2.2; §4; §5 (M1)",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "relation compared_with daniilidis-dual-quaternion-handeye (confidence low)",
+      "sourceQuote": "developed in (Daniilidis and Bayro-Corrochano 1996) to",
+      "sourceLocator": "§2.2; References",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "relation compared_with horaud1995-hand-eye (confidence low)",
+      "sourceQuote": "the rotations with unit quaternions was proposed in (Horaud",
+      "sourceLocator": "§2.2; §5 (M3)",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "relation none (background) shiu1989-calibration (confidence high)",
+      "sourceQuote": "Hand-eye calibration was first studied a decade ago (Tsai",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation none (data-flow) visual-servoing (confidence high)",
+      "sourceQuote": "The background of this work is the guidance of a robot",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation none Wei et al. 1998 (not registered)",
+      "sourceQuote": "this requires a complex non-linear minimization and the use",
+      "sourceLocator": "§1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Builds on: [shiu1989-calibration, tsai1989-handeye, espiau1992-visual-servoing] (the cites: list); chou1991-finding has no note.",
+      "sourceQuote": "by visual servoing (Espiau et al 1992; Andreff 1999). In",
+      "sourceLocator": "§1; docs/papers/index.yaml",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Proposes stereo-based Euclidean reconstruction to relax tracking (§6, Devernay and Faugeras 1996; Ruf and Horaud 1999).",
+      "sourceQuote": "Ruf et al. proposed a method for projective robot kinematic",
+      "sourceLocator": "§6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Simulation: M1 and M4 highest accuracy in rotation; translation powerful at low noise but less accurate than M2 or M3 at higher noise; small motions 2 cm, 10 deg: linear formulation less sensitive (§5.2.3).",
+      "sourceQuote": "method (M1) and ours (M4) obtain the highest accuracy in",
+      "sourceLocator": "§5.2.3, Figs. 9-10",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "M2 real data: 1.61e-5, 0.096 (Exp. 1); 2.8e-5, 0.22 (Exp. 2).",
+      "sourceQuote": "M2 1.61.10−5 0.096",
+      "sourceLocator": "Tables 2-3, PDF pp. 11-12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "SfM \"does not require any knowledge about the observed\" 3D object (§2.3).",
+      "sourceQuote": "former does not require any knowledge about the observed",
+      "sourceLocator": "§2.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Authors' manuscript, arXiv 2311.11808v2, 21 Nov 2023; running head IJRR 2001 20(3); 14 pages.",
+      "sourceQuote": "arXiv:2311.11808v2 [cs.RO] 21 Nov 2023",
+      "sourceLocator": "p. 1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Simulation constants: 100 draws per noise level, two motions, 1 m and 180 deg; reduced to 2 cm and 10 deg.",
+      "sourceQuote": "amplitude of 1 m in translation and 180 deg in rotation. Fig. 9",
+      "sourceLocator": "§5.2.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "nu = 0.01, 2 to 15 motions, 1 cm and 10 deg, 100 draws per length.",
+      "sourceQuote": "motions. Their amplitude was chosen to be small (1 cm",
+      "sourceLocator": "§5.2.4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "33 reference positions, 100 sets of 11 positions (10 motions) for the reference estimate.",
+      "sourceQuote": "From a set of recorded 33 reference positions, we chose 100",
+      "sourceLocator": "§5.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Experiment 2 uses four positions; M5 translation relative error close to 3%.",
+      "sourceQuote": "since the relative error in translation is close to 3%.",
+      "sourceLocator": "§5.3.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Table 2: M1 1.10e-5, 0.018; M2 1.61e-5, 0.096; M3 9.77e-5, 0.149; M4 0.06e-5, 0.023; M5 1.99e-5, 0.322 (p. 11).",
+      "sourceQuote": "M4 0.06.10−5 0.023",
+      "sourceLocator": "Table 2, PDF p. 11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Table 3: M1 2.7e-5, 0.18; M2 2.8e-5, 0.22; M3 1.82, 1.01; M4 2.3e-5, 0.17; M5 2.8e-4, 0.20 (p. 12).",
+      "sourceQuote": "M5 2.8.10−4 0.20",
+      "sourceLocator": "Table 3, PDF p. 12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c018",
+      "claim": "Eq. 42 null space of stacked (I_3 - R_ai ⊗ R_bi) vec(R_x) = 0, printed with I_3 where the 9x9 identity of Eq. 26 is meant (note's inference from dimensions).",
+      "sourceQuote": "of the hand-eye rotation as in the case of pure rotations (26),",
+      "sourceLocator": "§4.4, Eq. 42; Eq. 26",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "PDF p. 9 indeed prints I_3 - R_a1 ⊗ R_b1 in Eq. 42. R_a⊗R_b is 9x9, so I_3 is dimensionally inconsistent; the text refers back to Eq. 26, which prints I_9. Reading correct and properly labelled."
+    },
+    {
+      "id": "c046",
+      "claim": "A rotation angle that is a multiple of pi breaks the rank-6 claim for I_9 - R_a⊗R_b (§4.2).",
+      "sourceQuote": "multiple of π, then the (9 × 9) matrix of (26) I9 − Rai ⊗",
+      "sourceLocator": "§4.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Correct: eigenvalues {1,1,1,e^{±iθ} x2, e^{±2iθ}}; at θ = π, e^{2iθ} = 1 and the rank drops below 6. The paper states only the conditional."
+    },
+    {
+      "id": "c049",
+      "claim": "M5 translation error 0.322 vs 0.023 for M4 in Experiment 1 (Table 2); rotation error of the same order as M1-M3.",
+      "sourceQuote": "M5 1.99.10−5 0.322",
+      "sourceLocator": "Table 2, PDF p. 11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "M5 rotation 1.99e-5 vs M1-M3 1.10e-5..9.77e-5: same order. Correct."
+    },
+    {
+      "id": "c055",
+      "claim": "Orientation error ||q^ - q||, printed = 2 - 2cos(alpha/2), strictly increasing from 0 to 4; note's inference that this is the squared norm.",
+      "sourceQuote": "from 0 to 4 as α goes from 0 to 2π. Moreover, this",
+      "sourceLocator": "§5.1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "For unit quaternions with q^.q = cos(alpha/2), ||q^ - q||^2 = 2 - 2cos(alpha/2), reaching 4 at alpha = 2pi; the norm itself reaches 2. Inference correct. Translation relative error ||t^-t||/||t|| also matches §5.1."
+    },
+    {
+      "id": "c057",
+      "claim": "Sylvester printing detail: with row-wise vec, vec(IVW) = (I⊗W^T)vec(V), whereas Eq. 10 prints I⊗W.",
+      "sourceQuote": "(U ⊗ I + I ⊗ W)vec(V) = vec(T)",
+      "sourceLocator": "§3.2, Eq. 10; Eq. 11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "By Eq. 11 with C = I, D = V, E = W: vec(VW) = (I⊗W^T)vec(V). Eq. 10 on PDF p. 4 prints I⊗W. Inference correct."
+    },
+    {
+      "id": "c060",
+      "claim": "Don't use when highest accuracy needed and a rig available: \"a small degradation of the numerical accuracy\" (§6, Table 2: M5 0.322 vs 0.018 for M1).",
+      "sourceQuote": "constraint is a small degradation of the numerical accuracy.",
+      "sourceLocator": "§6; Table 2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Quote and values correct; the 'don't use' framing is the note's reading of the stated cost, not a stated recommendation."
+    },
+    {
+      "id": "c077",
+      "claim": "46 numbered equations (Eqs. 1-46), plus the unnumbered closed form for mu at the end of Appendix A.",
+      "sourceQuote": "A Proof of Lemma 1",
+      "sourceLocator": "§1-App. A.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Last numbered equation is (46) in App. A.2; mu = sgn(det V)|det V|^(1/3) unnumbered at the end. Correct."
+    },
+    {
+      "id": "c084",
+      "claim": "Roughly 45 numeric constants, of which 20 are table entries.",
+      "sourceQuote": "M3 1.82 1.01",
+      "sourceLocator": "Tables 2-3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "5 methods x 2 columns x 2 tables = 20. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c042",
+      "claim": "Assumption 5: \"Hard for full calibration: ... with a pure-rotation set, rotation angles not a multiple of $\\pi$ (rank-6 statement, §4.2).\"",
+      "location": "# Assumptions 5",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "§4.2, Lemma 1, Prop. 3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": null,
+      "note": "The paper only states that a single block I_9 - R_ai⊗R_bi has rank 6 when theta_i is not a multiple of pi (§4.2). Lemma 1 and Prop. 3 carry no angle condition (only n >= 2 rotations, two with non-parallel axes). Presenting the angle condition as a hard requirement for full calibration is not stated by the source.",
+      "proposedFix": "Replace \"; with a pure-rotation set, rotation angles not a multiple of $\\pi$ (rank-6 statement, §4.2).\" with \". The paper states a single pure-rotation block $I_9-R_{a_i}\\otimes R_{b_i}$ has rank 6 when $\\theta_i$ is not a multiple of $\\pi$ (§4.2), but attaches no angle condition to Lemma 1 or Prop. 3.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/andreff2001-sfm.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "Page-drafting caution: \"these are the authors' own simulations (Fig. 9-11) and one real-data set (Tables 2-3)\"",
+      "location": "# Atlas update plan, UPDATE tsai-lenz-handeye",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "The following two experiments follow the same",
+      "sourceLocator": "§5.3, §5.3.1-5.3.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Note says one real-data set; the paper reports two real-data experiments (Experiment 1, calibration grid, Table 2; Experiment 2, blocks, four positions, Table 3).",
+      "proposedFix": "one real-data set (Tables 2-3) -> two real-data experiments (Tables 2-3)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/andreff2001-sfm.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c076",
+      "claim": "\"the equations, Table 1, Tables 2-3 and Figures 9-15 were checked on PDF pages 6, 11 and 12\"",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Calibration errors with respect to noise level using small motions",
+      "sourceLocator": "PDF pp. 2-12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Figures 9-10 are on PDF p. 10 and the numbered equations on pp. 2-9 and 12-13; only Table 1 (p. 6), Figs. 11-14 and Table 2 (p. 11), Fig. 15 and Table 3 (p. 12) are on the pages listed.",
+      "proposedFix": "were checked on PDF pages 6, 11 and 12 -> were checked on PDF pages 2-13 (equations), 6 (Table 1), 10-12 (Figures 9-15, Tables 2-3)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/andreff2001-sfm.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The simulations (Figs. 9-11) compare M1-M4 only; the SfM self-calibration M5 is evaluated only on the two real-data experiments. The small-motion and noise robustness results are for the pose-based linear formulation M4, not for M5.",
+      "location": "# Failure regime (after the small-rotations bullet)",
+      "sourceQuote": "the numerical behavior of our linear method (M4) with",
+      "sourceLocator": "§5.2",
+      "sourceId": "andreff2001-sfm",
+      "proposedFix": "Add to # Failure regime: \"- The simulations (§5.2, Figs. 9-11) compare only M1-M4; the small-motion and noise robustness is shown for the pose-based linear method M4. The SfM variant M5 is evaluated only on the two real-data experiments (§5.3).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/andreff2001-sfm.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 3: first pass; the four findings were then fixed as dictated, not re-read"
+}

@@ -1,0 +1,564 @@
+{
+  "slug": "andreff-sfm-handeye",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "ef694d2514c261d1a5092ebcae2c194d8860de2477fe83f6db50c6f4796f19dc",
+  "sources": [
+    {
+      "id": "andreff2001-sfm",
+      "cacheFile": "docs/papers/.cache/andreff2001-sfm.txt",
+      "cacheHash": "fcef5471a98653c8cf05af9d9845155e58f522de3741557bfc8cb7a159238be5"
+    },
+    {
+      "id": "andreff2001-sfm",
+      "cacheFile": "docs/papers/.cache/andreff2001-sfm.pdf",
+      "cacheHash": "b96802692a4d615c1d3133c71a896e530e8b2e207acd9b5c58d3097d9290fdc7"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.txt",
+      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
+      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 56,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "No calibration rig is used ... camera ... tracked points of an unknown rigid scene",
+      "sourceQuote": "the robot-mounted camera looks to an unknown rigid layout, tracks points",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the formulation remains usable for small motions and for restricted motion classes, for which it reports which part of X is recoverable",
+      "sourceQuote": "a sufficient condition is not fulfilled (the so-called partial",
+      "sourceLocator": "Sec. 4, p.5",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "A_i X = X B_i with A_i camera motion, B_i end-effector motion",
+      "sourceQuote": "Ai (λ)X = XBi",
+      "sourceLocator": "Eq. 7, Sec. 3.1, p.4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "R_ai — camera rotation from SfM; recovered completely",
+      "sourceQuote": "camera rotations are completely recovered",
+      "sourceLocator": "Sec. 2.3, p.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "lambda — one scale factor shared by all motions; Euclidean SfM with calibrated intrinsics recovers translations only up to it",
+      "sourceQuote": "that rigidity is defined up to a similitude and is the same for",
+      "sourceLocator": "Sec. 2.3, p.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Taking the first motion as one with non-zero translation, lambda = ||t_a1|| and u_a1 is a unit vector",
+      "sourceQuote": "as a unit vector. Hence, λ = ∥ta1 ∥",
+      "sourceLocator": "Sec. 2.3 after Eq. 6, p.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "vec(.) row-wise stacking",
+      "sourceQuote": "coefficients of a (m × n) matrix M into the mn vector",
+      "sourceLocator": "Sec. 2.1, p.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "vec(CDE) = (C kron E^T) vec(D)",
+      "sourceQuote": "vec(CDE) = (C ⊗ ET )vec(D)",
+      "sourceLocator": "Eq. 11, p.4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "A_i(lambda) = [R_ai, lambda u_ai; 0, 1]; R_ai R_x = R_x R_bi and R_ai t_x + lambda u_ai = R_x t_bi + t_x",
+      "sourceQuote": "where the unknowns are now Rx , tx and λ.",
+      "sourceLocator": "Eqs. 5, 8, 9, pp.3-4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Per-motion 12x13 block [I9 - R_ai kron R_bi, 0_9x3, 0_9x1; I3 kron t_bi^T, I3 - R_ai, -u_ai] acting on (vec(R_x), t_x, lambda) = 0",
+      "sourceQuote": "I9 − Rai ⊗ Rbi",
+      "sourceLocator": "Eq. 14 (with Eqs. 12-13), p.4",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Solving it jointly may depend on the physical unit of the translations and does not guarantee an orthogonal R_x; the rotation is therefore solved first and the translation and scale second",
+      "sourceQuote": "a solution does not guarantee that the estimated Rx is an",
+      "sourceLocator": "Sec. 4.4, pp.8-9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Rotation system: stacked [I9 - R_ai kron R_bi] vec(R_x) = 0, 9n x 9",
+      "sourceQuote": "(I9 − Rai ⊗ Rbi ) vec(Rx )",
+      "sourceLocator": "Eq. 26, p.6; Eq. 42, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "For two or more motions with non-parallel rotation axes its null space is one-dimensional, so V = vec^-1(v) is proportional to R_x",
+      "sourceQuote": "(26) has rank 8, its null space K is 1-dimensional and the",
+      "sourceLocator": "Lemma 1, p.7",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "R_x = sign(det V)/|det V|^(1/3) V",
+      "sourceQuote": "where sign() returns the sign of its argument, V =",
+      "sourceLocator": "Eq. 30, Lemma 1, p.7",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Translation and scale system [I3 - R_ai, -u_ai](t_x; lambda) = -R_x t_bi, 3n x 4, full rank as soon as two general motions with non-parallel axes are used",
+      "sourceQuote": "used, this system has full rank. It thus yields a linear least",
+      "sourceLocator": "Eq. 43, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Step 2: compute right null vector by SVD (smallest singular value)",
+      "sourceQuote": "Decomposition (SVD) which is known to accurately estimate",
+      "sourceLocator": "Sec. 4.2 after Lemma 1, p.7",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Step 4: orthogonalise the result to the nearest rotation, since noise makes V non-orthogonal",
+      "sourceQuote": "an orthogonalization step(Horn et al 1988). However, even",
+      "sourceLocator": "Sec. 4.2, p.7; also Sec. 4.4, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Motion classes that do not satisfy the sufficient condition still determine part of X; t_x(alpha) = t_perp + alpha n_a",
+      "sourceQuote": "tx (α) = t⊥ + αna",
+      "sourceLocator": "Eq. 36, p.8",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Two independent pure translations (R_bi = I): R_x, lambda recovered; t_x not",
+      "sourceQuote": "translations are intrinsically enough to estimate the hand-",
+      "sourceLocator": "Prop. 2, p.5; Table 1 cell Translation/Translation",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Three independent pure translations: R_x, lambda (linear, closed form); t_x not",
+      "sourceQuote": "Proposition 1. Three independent pure translations yield",
+      "sourceLocator": "Prop. 1, p.5; Eq. 23",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Two pure rotations, non-parallel axes: R_x, t_x/lambda (decoupled); t_x fully if lambda known; lambda not from these motions alone",
+      "sourceQuote": "eye translation up to the unknown scale factor tx /λ. These",
+      "sourceLocator": "Prop. 3, p.6; Table 1 Rotation/Rotation cell",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "One planar motion (non-identity rotation) plus one non-zero pure translation not parallel to the rotation axis: R_x, lambda, t_x(alpha); t_x along n_a not recovered",
+      "sourceQuote": "can only be estimated up to an unknown height α along the",
+      "sourceLocator": "Lemma 2, p.7",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Translation plus general motion: R_x, lambda, t_x(alpha)",
+      "sourceQuote": "Notice that this Lemma is not limited to the planar motion",
+      "sourceLocator": "Table 1 Translation/General cell, p.6; note after Lemma 2, p.7",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Rotation plus general motion: R_x, t_x, lambda",
+      "sourceQuote": "Rx , t x , λ          Rx , tx , λ",
+      "sourceLocator": "Table 1 Rotation/General and General/Rotation cells, p.6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Two general motions, non-parallel axes: R_x, t_x, lambda",
+      "sourceQuote": "independent general motions with non-parallel axes, then the",
+      "sourceLocator": "Prop. 5, p.8",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Two independent pure translations determine R_x non-linearly in two steps: lambda||u_ai|| = ||t_bi|| first, then a full-rank 9x9 system using R_x(t_b1 x t_b2) = (R_x t_b1) x (R_x t_b2). Three independent translations make the problem linear.",
+      "sourceQuote": "Proof. The solution is not linear any more and comes in two",
+      "sourceLocator": "Proof of Prop. 2, p.6; Eq. 25",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Determinant scaling and orthogonalisation are outside the linear solve; the two-pure-translation case is non-linear",
+      "sourceQuote": "this correction is non-linear in essence and it is hence",
+      "sourceLocator": "Sec. 4.4, p.9; proof of Prop. 2, p.6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The camera must be calibrated for Euclidean SfM; end-effector motions known; one shared lambda requires one consistent reconstruction over the whole sequence",
+      "sourceQuote": "It assumes that the camera is calibrated",
+      "sourceLocator": "Sec. 2.3, p.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "With the SfM engine used, points must be tracked from the first to the last image; long trajectories make this restrictive",
+      "sourceQuote": "are tracked from the beginning until the end of the robot",
+      "sourceLocator": "Sec. 6, p.12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "A single pure-rotation block I9 - R_ai kron R_bi has rank 6 when the rotation angle is not a multiple of pi",
+      "sourceQuote": "Rbi has rank 6. Hence, the solution Rx lies in a 3-",
+      "sourceLocator": "Sec. 4.2, p.6",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Simulations (two motions, noise up to 20 %, motions up to 1 m and 180 degrees, then 2 cm and 10 degrees) evaluate the pose-based variant of the linear method, not the SfM variant",
+      "sourceQuote": "the numerical behavior of our linear method (M4) with",
+      "sourceLocator": "Sec. 5.2, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "In these simulations Tsai-Lenz and the linear method give the highest rotation accuracy; for translation accurate at low noise and less accurate than dual-quaternion and non-linear methods at higher noise",
+      "sourceQuote": "method (M1) and ours (M4) obtain the highest accuracy in",
+      "sourceLocator": "Sec. 5.2.3, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The linear method degrades less with small motions than the compared methods",
+      "sourceQuote": "(Fig. 10) show that our linear formulation is less sensitive to",
+      "sourceLocator": "Sec. 5.2.3, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The SfM variant is evaluated only in two real-data experiments",
+      "sourceQuote": "(M4), and self-calibration (M5).",
+      "sourceLocator": "Sec. 5 intro p.9; Secs. 5.3.1-5.3.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "... against a reference hand-eye estimate: the mean of 100 estimates, each from 11 of 33 recorded calibration-grid positions (a RANSAC-style procedure)",
+      "sourceQuote": "From a set of recorded 33 reference positions, we chose 100",
+      "sourceLocator": "Sec. 5.3, p.10; Fig. 13 caption",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Errors are rotation as quaternion distance and translation as relative error",
+      "sourceQuote": "defined. We chose the quaternion norm used in (Daniilidis",
+      "sourceLocator": "Sec. 5.1, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Experiment 1 Axis/angle (Tsai and Lenz): 1.10e-5, 0.018",
+      "sourceQuote": "M1       1.10.10−5                 0.018",
+      "sourceLocator": "Table 2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Experiment 1 Dual quaternion: 1.61e-5, 0.096",
+      "sourceQuote": "M2       1.61.10−5                 0.096",
+      "sourceLocator": "Table 2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Experiment 1 Non-linear minimisation: 9.77e-5, 0.149",
+      "sourceQuote": "M3       9.77.10−5                 0.149",
+      "sourceLocator": "Table 2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Experiment 1 Linear pose-based: 0.06e-5, 0.023",
+      "sourceQuote": "M4       0.06.10−5                 0.023",
+      "sourceLocator": "Table 2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Experiment 1 Linear SfM: 1.99e-5, 0.322",
+      "sourceQuote": "M5       1.99.10−5                 0.322",
+      "sourceLocator": "Table 2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Experiment 2 Axis/angle: 2.7e-5, 0.18",
+      "sourceQuote": "M1              2.7.10−5                 0.18",
+      "sourceLocator": "Table 3, p.12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Experiment 2 Dual quaternion: 2.8e-5, 0.22",
+      "sourceQuote": "M2              2.8.10−5                 0.22",
+      "sourceLocator": "Table 3, p.12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Experiment 2 Non-linear minimisation: 1.82, 1.01",
+      "sourceQuote": "M3                1.82                   1.01",
+      "sourceLocator": "Table 3, p.12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Experiment 2 Linear pose-based: 2.3e-5, 0.17",
+      "sourceQuote": "M4              2.3.10−5                 0.17",
+      "sourceLocator": "Table 3, p.12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Experiment 2 Linear SfM: 2.8e-4, 0.20",
+      "sourceQuote": "M5              2.8.10−4                 0.20",
+      "sourceLocator": "Table 3, p.12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Method labels: Axis/angle (Tsai and Lenz) = M1",
+      "sourceQuote": "as follows: axis/angle method (Tsai and Lenz 1989) (M1),",
+      "sourceLocator": "Sec. 5 intro, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Dual quaternion (Daniilidis and Bayro-Corrochano, 1996) = M2, no link to the 1999 page",
+      "sourceQuote": "dual quaternion method (Daniilidis and Bayro-Corrochano",
+      "sourceLocator": "Sec. 5 intro, p.9; reference list (ICPR 1996, pp. 318-322)",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Non-linear minimisation (Horaud and Dornaika) = M3",
+      "sourceQuote": "1995) (M3), our linear formulation adapted to the case where",
+      "sourceLocator": "Sec. 5 intro, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "The non-linear minimisation behaves poorly in Experiment 2, which has four positions",
+      "sourceQuote": "behavior of the non linear minimization method, probably",
+      "sourceLocator": "Sec. 5.3.2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Reference 1: Andreff, Horaud, Espiau, IJRR 20(3), 2001",
+      "sourceQuote": "The International Journal of Robotics Research, 2001, 20(3)",
+      "sourceLocator": "Running header",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Reference 2: Tsai and Lenz, IEEE TRA 5(3):345-358, 1989",
+      "sourceQuote": "IEEE TRANSACTIONS ON ROBOTICS AND AUTOMATION, VOL. 5, NO. 3, JUNE 1989",
+      "sourceLocator": "Tsai cache header",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Two planar motions with non-identity rotations about a common axis, with (I3 - R_b2) t_b1 - (I3 - R_b1) t_b2 != 0: R_x, lambda, t_x(alpha); t_x along n_a not recovered",
+      "sourceQuote": "the two motions contain a non-identity rotation and",
+      "sourceLocator": "Prop. 4, Sec. 4.3, p.8",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "relation alternative_formulation_of tsai-lenz-handeye (confidence medium)",
+      "sourceQuote": "On the opposite, a two-step solution, as in (Tsai and Lenz",
+      "sourceLocator": "Sec. 4.4, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation compared_with horaud-dornaika-handeye (confidence low)",
+      "sourceQuote": "1995) (M3), our linear formulation adapted to the case where",
+      "sourceLocator": "Sec. 5 intro, p.9; Secs. 5.2.3, 5.3, Tables 2-3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Choosing between this method and the non-linear fit of Horaud and Dornaika: see When to choose Horaud-Dornaika over Andreff (/atlas/horaud-dornaika-handeye#when-to-choose-horaud-dornaika-over-andreff)",
+      "sourceQuote": "non-linear minimization (Horaud and Dornaika 1995) (M3)",
+      "sourceLocator": "Sec. 5.3.1, p.10",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c011",
+      "claim": "Stacking n blocks gives a 12n x 13 homogeneous system (the 13-vector unknown)",
+      "sourceQuote": "calibration is a 13 × 1 vector to be found in a 1-dimensional",
+      "sourceLocator": "Sec. 4.4, p.8",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "12 rows per motion (Eq. 14) times n; 13-vector unknown matches 'subspace of R^13'. Correct."
+    },
+    {
+      "id": "c028",
+      "claim": "Row-wise vec realised by reading and writing R_x in row-major order",
+      "sourceQuote": "coefficients of a (m × n) matrix M into the mn vector",
+      "sourceLocator": "Sec. 2.1, p.2",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Matrix3::from_row_slice on the null vector = vec^-1 for row-wise vec; nalgebra kronecker follows Eq. 1 (block M_ij N). Verified numerically: noise-free synthetic data recover R_x to 8e-16."
+    },
+    {
+      "id": "c029",
+      "claim": "Orthogonalisation in step 4 implemented here as the SVD polar factor of V",
+      "sourceQuote": "an orthogonalization step(Horn et al 1988). However, even",
+      "sourceLocator": "Sec. 4.2, p.7",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "The page labels the SVD polar factor as its own implementation choice ('implemented here'), not as the paper's; accurate. The paper only cites Horn et al. 1988 for an orthogonalisation step. Check: U V^T of the sign-corrected V is the nearest orthogonal matrix and has det +1 because det V > 0 after step 3 (only the sign of the step-3 factor matters for the polar factor). Built and run with nalgebra 0.33.3: noisy data gave ||R^T R - I|| = 1.4e-15, det = 1."
+    },
+    {
+      "id": "c030",
+      "claim": "Rust snippet: builds the 9n x 9 system, takes the last row of V^T (singular values sorted descending), rescales by determinant, polar-factor orthogonalises, then solves the 3n x 4 least squares",
+      "sourceQuote": "I9 − Rai ⊗ Rbi",
+      "sourceLocator": "Eqs. 14, 26, 30, 43",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Compiled the function verbatim against nalgebra 0.33.3 and ran it on synthetic data (A_i = X B_i X^-1, u_ai = t_ai/||t_a1||): n=3 and n=2 noise-free: R_x err 8e-16 / 5e-16, t_x err 3e-16 / 2e-16, lambda exact; with 2 mrad rotation and 1e-3 translation noise: R_x err 3.4e-3, t_x err 6.6e-4, lambda 0.33061 vs 0.33052. nalgebra's SVD::new sorts singular values descending, so row 8 is the smallest. Matches steps 1-6 and Eqs. 26/30/43."
+    },
+    {
+      "id": "c035",
+      "claim": "Two pure rotations with parallel axes do not determine the solution",
+      "sourceQuote": "equivalent since both motions have the same rotation axis.",
+      "sourceLocator": "Sec. 4.3 proof of Prop. 4, p.8",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Paper shows rotation blocks of same-axis motions are equivalent (L1 ~ L3), so the rotation system keeps the 3-dim null space of a single rank-6 block; Lemma 1/Prop. 3 require non-parallel axes. Correct."
+    },
+    {
+      "id": "c036",
+      "claim": "The null space is exactly one-dimensional only for noise-free data",
+      "sourceQuote": "the null space of a linear mapping. Nevertheless, noise yields",
+      "sourceLocator": "Sec. 4.2, p.7",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Paper: 'in the noise-free case, any matrix V extracted for the null space ...'; with noise the stacked matrix is generically full rank and the SVD's smallest singular vector is used. Correct."
+    },
+    {
+      "id": "c056",
+      "claim": "The SfM variant gives a rotation error of the same order as the pose-based methods in Experiment 1",
+      "sourceQuote": "M5       1.99.10−5                 0.322",
+      "sourceLocator": "Table 2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "1.99e-5 vs M1 1.10e-5, M2 1.61e-5, M3 9.77e-5 (same order 1e-5); M4 0.06e-5 is smaller. Acceptable."
+    },
+    {
+      "id": "c057",
+      "claim": "... and a larger translation error (0.322 against 0.018 to 0.149 for the four pose-based methods)",
+      "sourceQuote": "M3       9.77.10−5                 0.149",
+      "sourceLocator": "Table 2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Table 2 translation errors M1 0.018, M2 0.096, M3 0.149, M4 0.023: range 0.018-0.149; M5 0.322 is larger than all. Correct."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "wave 3: re-check after fixes; ledger refreshed after a frontmatter-only edit (hand-eye-calibration added to prerequisites)"
+}

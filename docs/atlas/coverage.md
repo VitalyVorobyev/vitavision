@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 154 — 59 algorithms · 59 models · 36 concepts (0 drafts) |
+| Published pages | 158 — 62 algorithms · 59 models · 37 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 180 — 178 papers · 2 repos · 0 docs |
-| Research notes | 166 (55 v2 · 111 v1); every note has an index entry |
+| Registered sources | 187 — 185 papers · 2 repos · 0 docs |
+| Research notes | 169 (58 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
 | Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
@@ -141,17 +141,18 @@ P3P), planar pose ambiguity (Schweighofer–Pinz), BA reference (Triggs), the MV
 |---|---|---|
 | Shiu & Ahmad 1989, AX = XB | registered | `shiu1989-calibration` |
 | Tsai & Lenz 1989 | page | `tsai-lenz-handeye` |
-| Chou & Kamel 1991, quaternion hand-eye (IJRR) | missing | |
-| Park & Martin 1994, AX = XB on the Euclidean group (IEEE T-RA) | missing | |
-| Zhuang, Roth, Sudhakar 1994, robot-world AX = YB (IEEE T-RA) | missing | |
-| Horaud & Dornaika 1995, hand-eye calibration (IJRR) | missing | |
-| Dornaika & Horaud 1998, simultaneous robot-world and hand-eye (IEEE T-RA) | missing | |
+| Chou & Kamel 1991, quaternion hand-eye (IJRR) | registered, no open copy | `chou1991-finding` |
+| Park & Martin 1994, AX = XB on the Euclidean group (IEEE T-RA) | registered, no open copy | `park1994-axxb` |
+| Zhuang, Roth, Sudhakar 1994, robot-world AX = YB (IEEE T-RA) | registered, no open copy | `zhuang1994-axyb` |
+| Horaud & Dornaika 1995, hand-eye calibration (IJRR) | page | `horaud-dornaika-handeye` |
+| Dornaika & Horaud 1998, simultaneous robot-world and hand-eye (IEEE T-RA) | page | `dornaika-robot-world-handeye` |
 | Daniilidis 1999, dual quaternions | page | `daniilidis-dual-quaternion-handeye` (unverified: PDF blocked) |
-| Andreff, Horaud, Espiau 2001, hand-eye from structure-from-motion (IJRR) | missing | |
-| Strobl & Hirzinger 2006, optimal hand-eye calibration (IROS) | missing | |
+| Andreff, Horaud, Espiau 2001, hand-eye from structure-from-motion (IJRR) | page | `andreff-sfm-handeye` |
+| Strobl & Hirzinger 2006, optimal hand-eye calibration (IROS) | registered, no open copy | `strobl2006-optimal` |
 
-Coverage: 2 page / 0 note-only / 1 registered / 7 missing. Gaps: no concept page for AX = XB / AX = YB,
-no nonlinear/optimal method, no robot-world (AX = YB) method — all core to the owner's hand-eye work.
+Coverage: 5 page / 0 note-only / 5 registered / 0 missing, plus the survey concept `hand-eye-calibration`.
+Gaps: the five registered papers have no open copy (Shiu–Ahmad, Chou–Kamel, Park–Martin, Zhuang,
+Strobl–Hirzinger); Daniilidis 1999 is unreadable too, so its page stays unverified.
 
 ### Visual servoing & robot guidance
 

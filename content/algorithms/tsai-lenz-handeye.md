@@ -7,14 +7,18 @@ domain: calibration
 tasks: [hand-eye-calibration]
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: []
+prerequisites: [hand-eye-calibration]
 
 failureModes: []
 relations:
   - type: alternative_formulation_of
     target: daniilidis-dual-quaternion-handeye
     confidence: high
-    caution: "Daniilidis's dual-quaternion solver couples rotation and translation simultaneously; both methods remain in practitioner use."
+    caution: "Daniilidis's dual-quaternion solver estimates rotation and translation simultaneously."
+  - type: compared_with
+    target: horaud-dornaika-handeye
+    confidence: medium
+    caution: "Horaud and Dornaika's own simulation and 3-data-set comparison; their non-linear method was not always better in rotation on real data."
 sources:
   primary: tsai1989-handeye
   references:
@@ -113,7 +117,7 @@ The skew matrix $[P_{g_{ij}} + P_{c_{ij}}]_\times$ has rank 2, and so does $R_{g
    P_{cg} = \frac{2\,P_{cg}'}{\sqrt{1 + |P_{cg}'|^2}}, \qquad R_{cg} = R(P_{cg}).
    $$
 5. Stack the translation constraint over all pairs into a $3M \times 3$ system $A_T\,T_{cg} = b_T$ and solve by linear least squares.
-6. Special case: if $P_{g_{ij}} + P_{c_{ij}}$ is collinear across pairs while $P_{g_{ij}}$ varies, then $\theta_{cg} = \pi$ and $n_{cg}$ is parallel to $P_{g_{ij}} + P_{c_{ij}}$; assemble $P_{cg} = 2 \sin(\pi/2)\,n_{cg} = 2 n_{cg}$ directly, then proceed to step 5.
+6. Special case: if $P_{g_{ij}} + P_{c_{ij}}$ is collinear across pairs while the $P_{g_{ij}}$ themselves are not collinear across pairs, then $\theta_{cg} = \pi$ and $n_{cg}$ is parallel to $P_{g_{ij}} + P_{c_{ij}}$; assemble $P_{cg} = 2 \sin(\pi/2)\,n_{cg} = 2 n_{cg}$ directly, then proceed to step 5.
 :::
 
 ![tsai-lenz-handeye pipeline: 7-stage flow from station observations through pair motion computation, modified Rodrigues vector encoding, rotation linear least squares, rotation recovery, translation linear least squares, to the final hand-eye transform.](./images/tsai-lenz-handeye/pipeline.svg)
@@ -164,7 +168,7 @@ fn solve_handeye(pairs: &[(Matrix3<f64>, Vector3<f64>,
         a.fixed_view_mut::<3, 3>(3 * k, 0).copy_from(&skew(&(pg + pc)));
         b.fixed_rows_mut::<3>(3 * k).copy_from(&(pc - pg));
     }
-    let p_prime = a.svd(true, true).solve(&b, 1e-9).unwrap();
+    let p_prime = a.clone().svd(true, true).solve(&b, 1e-9).unwrap();
     let p_prime = Vector3::new(p_prime[0], p_prime[1], p_prime[2]);
     let p_cg = (2.0 / (1.0 + p_prime.norm_squared()).sqrt()) * p_prime;
     let r_cg = rot_from_rodrigues(&p_cg);
@@ -199,6 +203,18 @@ fn solve_handeye(pairs: &[(Matrix3<f64>, Vector3<f64>,
 | Singular configurations | hand-eye rotation $\theta_{cg} = \pi$ requires explicit branch handling | dual-quaternion parametrisation is singularity-free |
 
 Editorial judgement, not from the Tsai-Lenz paper: choose Tsai-Lenz when (1) you want a clean two-stage decomposition where rotation and translation can be inspected separately — useful for diagnosing which component is the dominant error source; (2) the implementation simplicity of the modified Rodrigues parametrisation matters more than singularity safety; (3) the hand-eye rotation angle $\theta_{cg}$ is not near $\pi$. Choose Daniilidis when (1) the hand-eye rotation angle $\theta_{cg}$ can reach $\pi$; (2) you need a singularity-free parametrisation throughout the rotation domain.
+
+## When to choose Tsai-Lenz over Horaud-Dornaika
+
+[Horaud-Dornaika hand-eye](/atlas/horaud-dornaika-handeye) (1995) compares Tsai-Lenz against its own closed-form and non-linear solvers. What Horaud and Dornaika report:
+
+- They apply Tsai-Lenz both to the classical $AX = XB$ and to their $MY = M'YB$ formulation, which uses the perspective matrices directly and needs no intrinsic/extrinsic decomposition.
+- In their simulations Tsai-Lenz and their closed-form method behave almost identically; their simultaneous non-linear method is more accurate in all situations, which they attribute to a bias from decoupling rotation and translation.
+- On their real data the non-linear method is not uniformly better: in data sets 2 and 3 (classical form) the decoupled methods have the smaller rotation measure, the non-linear one the smaller translation measure (Tables 2-3).
+- The formulation comparison rests on two data sets of 7 and 6 positions.
+- They state a preference for the non-linear technique.
+
+Notation: this page defines the hand-eye transform $H_{cg}$ from camera to gripper, whereas their $X$ maps the hand frame to the camera frame, the inverse.
 
 # References
 

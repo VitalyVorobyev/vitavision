@@ -104,6 +104,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/felzenszwalb-deformable-parts",
       "draft": false
     },
+    "dornaika-robot-world-handeye": {
+      "slug": "dornaika-robot-world-handeye",
+      "type": "algorithm",
+      "title": "Dornaika-Horaud Simultaneous Robot-World and Hand-Eye Calibration",
+      "summary": "Solve AX = ZB for the hand-eye transform X and the robot-world transform Z together, either in closed form with unit quaternions (two rotations from one 4x4 eigenproblem, then linear translations) or by non-linear constrained minimisation.",
+      "path": "/atlas/dornaika-robot-world-handeye",
+      "draft": false
+    },
     "epnp": {
       "slug": "epnp",
       "type": "algorithm",
@@ -208,6 +216,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/graph-cut-segmentation",
       "draft": false
     },
+    "andreff-sfm-handeye": {
+      "slug": "andreff-sfm-handeye",
+      "type": "algorithm",
+      "title": "Hand-Eye Calibration from Structure-from-Motion (Andreff)",
+      "summary": "Calibrate the camera-to-end-effector transform from known robot motions and structure-from-motion camera motions that carry one unknown global scale, by a linear Kronecker-product system whose rotation block is solved by a null space and then orthogonalised.",
+      "path": "/atlas/andreff-sfm-handeye",
+      "draft": false
+    },
     "harris-corner-detector": {
       "slug": "harris-corner-detector",
       "type": "algorithm",
@@ -230,6 +246,14 @@ export const contentGraph: ContentGraph = {
       "title": "HOG: Histograms of Oriented Gradients",
       "summary": "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the Dalal–Triggs pedestrian detector, which won the 2006 PASCAL object detection challenge.",
       "path": "/atlas/hog-descriptor",
+      "draft": false
+    },
+    "horaud-dornaika-handeye": {
+      "slug": "horaud-dornaika-handeye",
+      "type": "algorithm",
+      "title": "Horaud-Dornaika Hand-Eye Calibration",
+      "summary": "Recover the rigid transform between a hand-mounted sensor and the robot hand from AX=XB or from perspective matrices (MY=M'YB), by a closed-form unit-quaternion rotation step or a simultaneous non-linear fit of rotation and translation.",
+      "path": "/atlas/horaud-dornaika-handeye",
       "draft": false
     },
     "horn-schunck": {
@@ -1064,6 +1088,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/feed-forward-3d-reconstruction",
       "draft": false
     },
+    "hand-eye-calibration": {
+      "slug": "hand-eye-calibration",
+      "type": "concept",
+      "title": "Hand-Eye Calibration",
+      "summary": "Estimating the fixed rigid transform between a camera mounted on a robot hand and the hand itself from pairs of robot and camera motions, with the AX = XB, AX = ZB and unknown-scale variants, their solution structure and motion degeneracies.",
+      "path": "/atlas/hand-eye-calibration",
+      "draft": false
+    },
     "hessian-saddle-response": {
       "slug": "hessian-saddle-response",
       "type": "concept",
@@ -1407,14 +1439,16 @@ export const contentGraph: ContentGraph = {
       "relations": []
     },
     "daniilidis-dual-quaternion-handeye": {
-      "prerequisites": [],
+      "prerequisites": [
+        "hand-eye-calibration"
+      ],
       "failureModes": [],
       "relations": [
         {
           "type": "alternative_formulation_of",
           "target": "tsai-lenz-handeye",
           "confidence": "high",
-          "caution": "Daniilidis's dual-quaternion solver couples rotation and translation simultaneously; both methods remain in practitioner use.",
+          "caution": "Daniilidis's dual-quaternion solver estimates rotation and translation simultaneously.",
           "mirrored": true
         }
       ]
@@ -1432,6 +1466,14 @@ export const contentGraph: ContentGraph = {
           "caution": "Never compared head-to-head: VJ is a real-time boosted cascade shown on frontal faces; DPM is a slower (~2 s/image) part-based detector for general PASCAL categories."
         }
       ]
+    },
+    "dornaika-robot-world-handeye": {
+      "prerequisites": [
+        "pose-estimation",
+        "hand-eye-calibration"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "epnp": {
       "prerequisites": [
@@ -1630,6 +1672,28 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "andreff-sfm-handeye": {
+      "prerequisites": [
+        "svd-null-space",
+        "pose-estimation",
+        "hand-eye-calibration"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "tsai-lenz-handeye",
+          "confidence": "medium",
+          "caution": "Same two-step AX=XB solve, rotation as a 9-vector null space; the SfM variant also estimates the unknown translation scale."
+        },
+        {
+          "type": "compared_with",
+          "target": "horaud-dornaika-handeye",
+          "confidence": "low",
+          "caution": "Compared only against the 1995 non-linear simultaneous fit, not the closed-form quaternion method."
+        }
+      ]
+    },
     "harris-corner-detector": {
       "prerequisites": [
         "image-gradient",
@@ -1721,6 +1785,29 @@ export const contentGraph: ContentGraph = {
           "target": "felzenszwalb-deformable-parts",
           "confidence": "high",
           "caution": "DPM uses HOG cells (k=8 px, α=0.2) with an analytic 31-dim projection of a 108-dim contrast-sensitive + insensitive HOG vector as its feature pyramid."
+        }
+      ]
+    },
+    "horaud-dornaika-handeye": {
+      "prerequisites": [
+        "pose-estimation",
+        "hand-eye-calibration"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "andreff-sfm-handeye",
+          "confidence": "low",
+          "caution": "Compared only against the 1995 non-linear simultaneous fit, not the closed-form quaternion method.",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "tsai-lenz-handeye",
+          "confidence": "medium",
+          "caution": "Horaud and Dornaika's own simulation and 3-data-set comparison; their non-linear method was not always better in rotation on real data.",
+          "mirrored": true
         }
       ]
     },
@@ -2287,14 +2374,29 @@ export const contentGraph: ContentGraph = {
       ]
     },
     "tsai-lenz-handeye": {
-      "prerequisites": [],
+      "prerequisites": [
+        "hand-eye-calibration"
+      ],
       "failureModes": [],
       "relations": [
         {
           "type": "alternative_formulation_of",
           "target": "daniilidis-dual-quaternion-handeye",
           "confidence": "high",
-          "caution": "Daniilidis's dual-quaternion solver couples rotation and translation simultaneously; both methods remain in practitioner use."
+          "caution": "Daniilidis's dual-quaternion solver estimates rotation and translation simultaneously."
+        },
+        {
+          "type": "compared_with",
+          "target": "horaud-dornaika-handeye",
+          "confidence": "medium",
+          "caution": "Horaud and Dornaika's own simulation and 3-data-set comparison; their non-linear method was not always better in rotation on real data."
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "andreff-sfm-handeye",
+          "confidence": "medium",
+          "caution": "Same two-step AX=XB solve, rotation as a 9-vector null space; the SfM variant also estimates the unknown translation scale.",
+          "mirrored": true
         }
       ]
     },
@@ -4083,6 +4185,15 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "hand-eye-calibration": {
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "hessian-saddle-response": {
       "prerequisites": [
         "image-gradient"
@@ -4367,6 +4478,14 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "dornaika-robot-world-handeye": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "epnp": {
       "usedBy": [],
       "affects": [],
@@ -4512,6 +4631,14 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "andreff-sfm-handeye": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "harris-corner-detector": {
       "usedBy": [],
       "affects": [],
@@ -4535,6 +4662,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "hog-descriptor": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "horaud-dornaika-handeye": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -5996,6 +6131,20 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "hand-eye-calibration": {
+      "usedBy": [
+        "andreff-sfm-handeye",
+        "daniilidis-dual-quaternion-handeye",
+        "dornaika-robot-world-handeye",
+        "horaud-dornaika-handeye",
+        "tsai-lenz-handeye"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "hessian-saddle-response": {
       "usedBy": [
         "laureano-topological-chessboard",
@@ -6183,6 +6332,7 @@ export const contentGraph: ContentGraph = {
         "feed-forward-3d-reconstruction",
         "fusiello-compact-rectification",
         "geometric-bev",
+        "hand-eye-calibration",
         "hybrid-2-5d-visual-servoing",
         "image-based-visual-servoing",
         "kannala-brandt-model",
@@ -6204,12 +6354,16 @@ export const contentGraph: ContentGraph = {
     },
     "pose-estimation": {
       "usedBy": [
+        "andreff-sfm-handeye",
         "colmap",
         "depth-anything-3",
+        "dornaika-robot-world-handeye",
         "dust3r",
         "epnp",
         "feed-forward-3d-reconstruction",
         "fusiello-compact-rectification",
+        "hand-eye-calibration",
+        "horaud-dornaika-handeye",
         "hybrid-2-5d-visual-servoing",
         "longuet-higgins-eight-point",
         "mast3r",
@@ -6325,10 +6479,12 @@ export const contentGraph: ContentGraph = {
     },
     "svd-null-space": {
       "usedBy": [
+        "andreff-sfm-handeye",
         "dlt-normalisation",
         "epipolar-geometry",
         "fundamental-matrix-eight-point",
         "gao-dual-homography-stitching",
+        "hand-eye-calibration",
         "homography",
         "longuet-higgins-eight-point"
       ],
@@ -6422,8 +6578,10 @@ export const contentGraph: ContentGraph = {
     "epipolar-geometry": 2,
     "bundle-adjustment": 1,
     "colmap": 4,
-    "daniilidis-dual-quaternion-handeye": 0,
+    "hand-eye-calibration": 2,
+    "daniilidis-dual-quaternion-handeye": 3,
     "felzenszwalb-deformable-parts": 2,
+    "dornaika-robot-world-handeye": 3,
     "epnp": 2,
     "fast-corner-detector": 2,
     "loy-fast-radial-symmetry": 2,
@@ -6440,9 +6598,11 @@ export const contentGraph: ContentGraph = {
     "energy-minimization": 0,
     "grabcut-iterative-segmentation": 1,
     "graph-cut-segmentation": 1,
+    "andreff-sfm-handeye": 3,
     "harris-corner-detector": 3,
     "hartley-projective-rectification": 4,
     "hog-descriptor": 3,
+    "horaud-dornaika-handeye": 3,
     "horn-schunck": 4,
     "image-based-visual-servoing": 3,
     "klt-tracker": 4,
@@ -6473,7 +6633,7 @@ export const contentGraph: ContentGraph = {
     "sturm-plane-based-calibration": 2,
     "surf": 2,
     "shu-topological-grid": 2,
-    "tsai-lenz-handeye": 0,
+    "tsai-lenz-handeye": 3,
     "tsai-versatile-calibration": 2,
     "raguram-usac": 1,
     "viola-jones-detector": 1,

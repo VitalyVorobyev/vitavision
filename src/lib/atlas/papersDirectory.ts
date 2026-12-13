@@ -1,20 +1,21 @@
 /**
- * Pure derivations for the Atlas Papers index (`/atlas?view=papers`).
+ * Pure derivations for the Atlas Papers table (`/atlas?view=papers`).
  *
  * Combines paper metadata (`PapersById` — title/authors/venue/year) with the
  * scholarly index's per-paper citation data (primary/citing Atlas pages,
- * registry `citedBy`) into flat, sortable, searchable, decade-grouped rows.
- * No React, no fetching — `AtlasPapersView.tsx` and its `papersIndex/**`
- * pieces call these over already-loaded index data.
+ * registry `citedBy`) into flat, filterable, sortable rows. No React, no
+ * fetching — `AtlasPapersView.tsx` calls these over already-loaded index data.
  */
 import type { PapersById } from "./paperRefTypes.ts";
-import type { ScholarlyIndex, ScholarlyPageMeta } from "./scholarlyTypes.ts";
+import type { ScholarlyIndex } from "./scholarlyTypes.ts";
 import { paperNicknameTags, shortAuthorList } from "./paperView.ts";
+import { directed, type TableOrder } from "./tableOrder.ts";
+import { domainOptions, orderDomains } from "./domainOptions.ts";
+import { normalizeSearchText, searchHaystack } from "./searchText.ts";
 
 export interface PaperPageTag {
     slug: string;
     title: string;
-    kind: ScholarlyPageMeta["kind"];
 }
 
 export interface PaperRow {
@@ -24,15 +25,17 @@ export interface PaperRow {
     venue: string;
     /** "Surname, Surname et al." — display byline. */
     authorsShort: string;
-    /** Raw author display names, for search. */
-    authorsRaw: readonly string[];
     /** Pages whose `sources.primary` is this paper (build-order = title A–Z). */
     primaryPages: PaperPageTag[];
-    /** Distinct pages citing it as a reference only, beyond `primaryPages`. */
-    citingPageCount: number;
+    /** Distinct published pages citing it, primary or reference. */
+    pageCount: number;
+    /** Domains of those pages (raw domain keys, canonical order). */
+    domains: string[];
     /** Registry papers citing this one (`ScholarlyPaper.citedBy.length`). */
     citedByCount: number;
     hasPage: boolean;
+    /** Normalized title, venue, author names and id nickname: the haystack of the search box. */
+    search: string;
 }
 
 /** One row per paper in `papers`; citation data defaults to zero/empty when
@@ -44,96 +47,105 @@ export function buildPaperRows(papers: PapersById, scholarly: ScholarlyIndex | u
         const primaryPages: PaperPageTag[] = (sp?.primaryPages ?? [])
             .map((slug) => {
                 const meta = scholarly?.pages[slug];
-                return meta ? { slug, title: meta.title, kind: meta.kind } : undefined;
+                return meta ? { slug, title: meta.title } : undefined;
             })
             .filter((t): t is PaperPageTag => t !== undefined);
+        const pageSlugs = new Set([...(sp?.primaryPages ?? []), ...(sp?.citingPages ?? [])]);
+        const domains = new Set<string>();
+        for (const slug of pageSlugs) {
+            const domain = scholarly?.pages[slug]?.domain;
+            if (domain) domains.add(domain);
+        }
         return {
             id: p.id,
             year: p.year,
             title: p.title,
             venue: p.venue,
             authorsShort: shortAuthorList(p.authors),
-            authorsRaw: p.authors,
             primaryPages,
-            citingPageCount: sp?.citingPages.length ?? 0,
+            pageCount: pageSlugs.size,
+            domains: orderDomains(domains),
             citedByCount: sp?.citedBy.length ?? 0,
             hasPage: primaryPages.length > 0,
+            search: searchHaystack([p.title, p.venue, ...p.authors, ...paperNicknameTags(p.id)]),
         };
     });
 }
 
 export type PapersFilter = "all" | "has-page" | "no-page";
 
-export function filterPaperRows(rows: PaperRow[], filter: PapersFilter): PaperRow[] {
-    if (filter === "has-page") return rows.filter((r) => r.hasPage);
-    if (filter === "no-page") return rows.filter((r) => !r.hasPage);
-    return rows;
+export interface PapersFilterState {
+    query: string;
+    /** `""` = any domain. */
+    domain: string;
+    page: PapersFilter;
 }
 
-export type PapersSort = "citedBy" | "newest" | "oldest";
+/** Search, domain-of-citing-pages, and has/lacks-a-page filter, ANDed. */
+export function filterPaperRows(rows: PaperRow[], { query, domain, page }: PapersFilterState): PaperRow[] {
+    const needle = normalizeSearchText(query.trim());
+    return rows.filter(
+        (r) =>
+            (page === "all" || r.hasPage === (page === "has-page")) &&
+            (!domain || r.domains.includes(domain)) &&
+            (!needle || r.search.includes(needle)),
+    );
+}
 
-function comparePaperRows(sort: PapersSort): (a: PaperRow, b: PaperRow) => number {
-    switch (sort) {
-        case "newest":
-            return (a, b) => b.year - a.year || a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
-        case "oldest":
-            return (a, b) => a.year - b.year || a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
-        case "citedBy":
-        default:
-            return (a, b) =>
-                b.citedByCount - a.citedByCount ||
-                b.year - a.year ||
-                a.title.localeCompare(b.title) ||
-                a.id.localeCompare(b.id);
+/** Domains of the pages citing any paper, in the Atlas's canonical domain order. */
+export function paperDomainOptions(rows: PaperRow[]): { value: string; label: string }[] {
+    return domainOptions(rows.flatMap((r) => r.domains));
+}
+
+/** `cited` = Pages + Papers: the "Without page" default, a column only on the phone layout. */
+export const PAPER_SORT_KEYS = ["year", "title", "page", "pages", "papers", "cited"] as const;
+export type PaperSortKey = (typeof PAPER_SORT_KEYS)[number];
+export type PapersOrder = TableOrder<PaperSortKey>;
+
+function tieBreak(a: PaperRow, b: PaperRow): number {
+    return a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
+}
+
+/** The order with no header sort in the URL: Year desc — except under "Without page", where it
+ *  is the most built-upon first, (Pages + Papers) desc. */
+export function papersDefaultOrder(page: PapersFilter): PapersOrder {
+    return page === "no-page" ? { key: "cited", direction: "descending" } : { key: "year", direction: "descending" };
+}
+
+/** Year desc by default; among papers without a page, the most built-upon first. Ties: title. */
+function byDefault(page: PapersFilter): (a: PaperRow, b: PaperRow) => number {
+    if (page === "no-page") {
+        return (a, b) =>
+            b.pageCount + b.citedByCount - (a.pageCount + a.citedByCount) || b.year - a.year || tieBreak(a, b);
     }
+    return (a, b) => b.year - a.year || tieBreak(a, b);
 }
 
-/** Stable-sorted copy — never mutates the input. */
-export function sortPaperRows(rows: PaperRow[], sort: PapersSort): PaperRow[] {
-    return [...rows].sort(comparePaperRows(sort));
-}
+const ASCENDING: Record<Exclude<PaperSortKey, "page">, (a: PaperRow, b: PaperRow) => number> = {
+    year: (a, b) => a.year - b.year,
+    title: (a, b) => a.title.localeCompare(b.title),
+    pages: (a, b) => a.pageCount - b.pageCount,
+    papers: (a, b) => a.citedByCount - b.citedByCount,
+    cited: (a, b) => a.pageCount + a.citedByCount - (b.pageCount + b.citedByCount),
+};
 
-/** Diacritic-insensitive, lowercased comparison key. */
-export function normalizeSearchText(s: string): string {
-    return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-}
-
-/** True when the title, venue, any author name, or the paper id's colloquial
- *  nickname (e.g. "resnet" for "he2016-resnet" — see `paperNicknameTags`)
- *  contains the (already normalized) search needle. An empty needle always
- *  matches. Nickname tokens keep this in sync with the Atlas catalog's
- *  MiniSearch-backed People & Papers matches, so a "resnet" query behaves the
- *  same whether typed here directly or landed on via that block's "All
- *  matching papers →" link. */
-export function matchesPaperSearch(row: PaperRow, needle: string): boolean {
-    if (!needle) return true;
-    const haystack = [row.title, row.venue, ...row.authorsRaw, ...paperNicknameTags(row.id)]
-        .map(normalizeSearchText)
-        .join(" ␟ ");
-    return haystack.includes(needle);
-}
-
-export interface PaperDecadeGroup {
-    /** e.g. 2020 for "2020s". */
-    decade: number;
-    label: string;
-    rows: PaperRow[];
-}
-
-export function decadeOf(year: number): number {
-    return Math.floor(year / 10) * 10;
-}
-
-/** Groups (already-sorted) rows by decade, newest decade first. */
-export function groupPapersByDecade(rows: PaperRow[]): PaperDecadeGroup[] {
-    const byDecade = new Map<number, PaperRow[]>();
-    for (const row of rows) {
-        const decade = decadeOf(row.year);
-        const list = byDecade.get(decade) ?? [];
-        list.push(row);
-        byDecade.set(decade, list);
+/** Stable-sorted copy by the header order (ties fall back to the default order for the active
+ *  page filter); `null` gives the default order. Papers without a page sort last under the
+ *  Page header in both directions. Never mutates the input. */
+export function sortPaperRows(rows: PaperRow[], order: PapersOrder | null, page: PapersFilter = "all"): PaperRow[] {
+    const fallback = byDefault(page);
+    if (!order) return [...rows].sort(fallback);
+    if (order.key === "page") {
+        const sign = order.direction === "ascending" ? 1 : -1;
+        return [...rows].sort((a, b) => {
+            const ta = a.primaryPages[0]?.title;
+            const tb = b.primaryPages[0]?.title;
+            if (ta === undefined || tb === undefined) {
+                return ta === tb ? fallback(a, b) : ta === undefined ? 1 : -1;
+            }
+            return sign * ta.localeCompare(tb) || fallback(a, b);
+        });
     }
-    return [...byDecade.entries()]
-        .sort((a, b) => b[0] - a[0])
-        .map(([decade, decadeRows]) => ({ decade, label: `${decade}s`, rows: decadeRows }));
+    const cmp = directed(ASCENDING[order.key], order.direction);
+    return [...rows].sort((a, b) => cmp(a, b) || fallback(a, b));
 }

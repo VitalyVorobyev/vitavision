@@ -1,115 +1,112 @@
-import { use, useMemo, useState } from "react";
-import { Search } from "lucide-react";
-import { Input, SegmentedControl, Select } from "@vitavision/ui";
+import { use, useMemo } from "react";
+import { Button, Empty, SegmentedControl, SkeletonRows } from "@vitavision/ui";
 import SeoHead from "../seo/SeoHead.tsx";
 import AtlasViewTabs from "../algorithms/AtlasViewTabs.tsx";
-import PapersList from "./PapersList.tsx";
+import { AtlasSearch, DomainSelect } from "../algorithms/AtlasTable.tsx";
+import PapersTable from "./PapersTable.tsx";
 import { PapersContext } from "../../lib/atlas/papersContext.ts";
 import { useScholarlyIndex } from "../../lib/atlas/useScholarlyIndex.ts";
-import { buildPaperRows, type PapersFilter, type PapersSort } from "../../lib/atlas/papersDirectory.ts";
-import type { AlgorithmsView } from "../../hooks/useAlgorithmsFilters.ts";
+import {
+    PAPER_SORT_KEYS,
+    buildPaperRows,
+    filterPaperRows,
+    paperDomainOptions,
+    papersDefaultOrder,
+    sortPaperRows,
+    type PapersFilter,
+} from "../../lib/atlas/papersDirectory.ts";
+import { formatOrder, parseOrder } from "../../lib/atlas/tableOrder.ts";
+import useMediaQuery from "../../hooks/useMediaQuery.ts";
+import type { AlgorithmsFilters, AlgorithmsView } from "../../hooks/useAlgorithmsFilters.ts";
 
-const FILTER_OPTIONS: { key: PapersFilter; label: string }[] = [
-    { key: "all", label: "All" },
-    { key: "has-page", label: "Has a page" },
-    { key: "no-page", label: "No page yet" },
-];
-
-const SORT_OPTIONS: { key: PapersSort; label: string }[] = [
-    { key: "citedBy", label: "Most built upon" },
-    { key: "newest", label: "Newest" },
-    { key: "oldest", label: "Oldest" },
+const PAGE_OPTIONS: { value: PapersFilter; label: string }[] = [
+    { value: "all", label: "All" },
+    { value: "has-page", label: "With page" },
+    { value: "no-page", label: "Without page" },
 ];
 
 interface AtlasPapersViewProps {
     isDesktop: boolean;
-    view: AlgorithmsView;
+    filters: AlgorithmsFilters;
     setView: (view: AlgorithmsView) => void;
-    /** URL-backed (`?q=`) search query — shared with the Catalog and People
-     *  views so a "All matching papers →" link from a catalog search lands
-     *  here pre-filtered, and typing here updates the same `q` param. */
-    query: string;
-    setQuery: (q: string) => void;
+    /** Writes filter changes to the URL (`?q=`, `?domain=`, `?page=`, `?order=`). */
+    patch: (changes: Partial<AlgorithmsFilters>) => void;
 }
 
-/** The Atlas Papers view — every registry paper, searchable, filterable by
- *  whether it anchors an Atlas page, sortable, grouped by decade. */
-export default function AtlasPapersView({ isDesktop, view, setView, query, setQuery }: AtlasPapersViewProps) {
+/** The Atlas Papers view: one flat, sortable, filterable table of every registry paper. */
+export default function AtlasPapersView({ isDesktop, filters, setView, patch }: AtlasPapersViewProps) {
     const papersById = use(PapersContext);
     const { index: scholarly, status } = useScholarlyIndex();
+    const tablet = useMediaQuery("(min-width: 640px)", true);
 
-    const [filter, setFilter] = useState<PapersFilter>("all");
-    const [sort, setSort] = useState<PapersSort>("citedBy");
+    const { query, domain, pageFilter } = filters;
+    const defaultOrder = papersDefaultOrder(pageFilter);
+    const order = useMemo(() => parseOrder(filters.order, PAPER_SORT_KEYS), [filters.order]);
 
     const rows = useMemo(() => buildPaperRows(papersById, scholarly ?? undefined), [papersById, scholarly]);
-    const withPageCount = useMemo(() => rows.filter((r) => r.hasPage).length, [rows]);
+    const domainOptions = useMemo(() => paperDomainOptions(rows), [rows]);
+    const visible = useMemo(
+        () => sortPaperRows(filterPaperRows(rows, { query, domain, page: pageFilter }), order, pageFilter),
+        [rows, query, domain, pageFilter, order],
+    );
 
-    const subtitle =
-        rows.length > 0
-            ? `${rows.length} papers the Atlas is built on — ${withPageCount} anchor a page of their own.`
-            : "Loading the paper register…";
-
-    const containerClass = isDesktop
-        ? "mx-auto w-full min-w-0 max-w-[1180px] flex-1 px-6 py-5"
-        : "mx-auto w-full min-w-0 max-w-[640px] px-4 py-5";
+    const containerClass = isDesktop ? "flex-1 px-6 py-5" : "px-4 py-5";
 
     return (
         <div className="flex flex-1 flex-col">
             <SeoHead title="Papers" description="Every paper the VitaVision computer vision atlas is built on." />
-            <main className={`${containerClass} flex flex-col gap-5`}>
+            <main className={`mx-auto flex w-full min-w-0 max-w-[1180px] flex-col gap-4 ${containerClass}`}>
                 <div className={isDesktop ? "flex items-end justify-between gap-4" : "flex flex-col gap-3"}>
-                    <div className="flex flex-col gap-1.5">
-                        <h1 className="text-[28px] sm:text-[34px] font-bold -tracking-[0.5px]">Atlas</h1>
-                        <p className="text-[14px] sm:text-[15px] text-fg-muted">{subtitle}</p>
-                    </div>
-                    <AtlasViewTabs view={view} onChange={setView} compact={!isDesktop} />
+                    <h1 className="text-[28px] sm:text-[34px] font-bold -tracking-[0.5px]">Atlas</h1>
+                    <AtlasViewTabs view={filters.view} onChange={setView} compact={!isDesktop} />
                 </div>
 
-                <div className={`flex gap-3 ${isDesktop ? "items-center justify-between" : "flex-col"}`}>
-                    <div className="relative w-full sm:w-[380px]">
-                        <Search
-                            size={16}
-                            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-muted"
-                            aria-hidden="true"
-                        />
-                        <Input
-                            type="search"
-                            aria-label="Search papers"
-                            placeholder="Search titles, authors, venues"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            className="pl-10"
-                        />
-                    </div>
-
-                    <div className={`flex gap-3 ${isDesktop ? "items-center" : "flex-col"}`}>
-                        <SegmentedControl
-                            aria-label="Filter"
-                            size="md"
-                            value={filter}
-                            options={FILTER_OPTIONS.map((o) => ({ value: o.key, label: o.label }))}
-                            onValueChange={(v) => setFilter(v as PapersFilter)}
-                        />
-
-                        <div className="flex items-center gap-2 text-[13px] text-fg-muted">
-                            <span aria-hidden="true">Sort</span>
-                            <Select
-                                aria-label="Sort"
-                                className="w-44"
-                                value={sort}
-                                options={SORT_OPTIONS.map((o) => ({ value: o.key, label: o.label }))}
-                                onValueChange={(v) => setSort(v as PapersSort)}
-                            />
-                        </div>
-                    </div>
+                <div className="flex flex-wrap items-center gap-2">
+                    <AtlasSearch
+                        label="Search papers"
+                        value={query}
+                        onChange={(q) => patch({ query: q })}
+                        className="w-full sm:w-64"
+                    />
+                    <DomainSelect
+                        value={domain}
+                        options={domainOptions}
+                        onChange={(d) => patch({ domain: d })}
+                        className="min-w-0 flex-1 sm:w-44 sm:flex-none"
+                    />
+                    <SegmentedControl
+                        aria-label="Atlas page"
+                        size="md"
+                        className="w-full sm:w-fit [&>label]:flex-1 [&>label]:justify-center sm:[&>label]:flex-none"
+                        value={pageFilter}
+                        options={PAGE_OPTIONS}
+                        onValueChange={(v) => patch({ pageFilter: v as PapersFilter })}
+                    />
                 </div>
 
-                {rows.length === 0 ? (
-                    <p className="py-10 text-center text-[13px] text-fg-muted">
-                        {status === "error" ? "The paper register failed to load." : "Loading the paper register…"}
-                    </p>
+                {status === "error" ? (
+                    <Empty>Couldn&apos;t load.</Empty>
+                ) : status !== "ready" ? (
+                    <SkeletonRows rows={8} />
                 ) : (
-                    <PapersList rows={rows} query={query} filter={filter} sort={sort} />
+                    <PapersTable
+                        rows={visible}
+                        order={order ?? defaultOrder}
+                        onOrderChange={(sort) => patch({ order: formatOrder(sort, defaultOrder) })}
+                        layout={isDesktop ? "desktop" : tablet ? "tablet" : "phone"}
+                        withoutPage={pageFilter === "no-page"}
+                        empty={
+                            <Empty
+                                action={
+                                    <Button onClick={() => patch({ query: "", domain: "", pageFilter: "all" })}>
+                                        Clear
+                                    </Button>
+                                }
+                            >
+                                No matches
+                            </Empty>
+                        }
+                    />
                 )}
             </main>
         </div>

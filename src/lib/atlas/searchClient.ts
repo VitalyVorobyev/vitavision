@@ -10,7 +10,7 @@ export type SearchEntityType = "author" | "paper";
 const ENTITY_TYPES: ReadonlySet<SearchRecord["type"]> = new Set(["author", "paper"]);
 
 /** Strips diacritics after lowercasing, so "jegou" matches "Jégou" — mirrors
- *  `normalizeSearchText` in peopleDirectory.ts/papersDirectory.ts, applied
+ *  `normalizeSearchText` in searchText.ts (the People and Papers tables), applied
  *  here at the MiniSearch term-processing level (indexing AND querying, since
  *  `processTerm` is shared between both by default) rather than per-caller. */
 function foldTerm(term: string): string {

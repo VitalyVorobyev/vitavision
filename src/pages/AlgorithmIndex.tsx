@@ -9,7 +9,7 @@ import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
 import useMediaQuery from "../hooks/useMediaQuery.ts";
 
 export default function AlgorithmIndex() {
-    const { filters, setKind, setQuery, setView, setProblem, setMode, setPersonFocus, toggleTag, setTags, reset } =
+    const { filters, setKind, setQuery, setView, setProblem, patch, toggleTag, setTags, reset } =
         useAlgorithmsFilters();
     const [searchParams] = useSearchParams();
     const focusParam = searchParams.get("focus") ?? undefined;
@@ -27,31 +27,11 @@ export default function AlgorithmIndex() {
     }
 
     if (filters.view === "people") {
-        return (
-            <AtlasPeopleView
-                isDesktop={isDesktop}
-                view={filters.view}
-                setView={setView}
-                mode={filters.mode}
-                setMode={setMode}
-                personId={filters.person}
-                setPersonFocus={setPersonFocus}
-                query={filters.query}
-                setQuery={setQuery}
-            />
-        );
+        return <AtlasPeopleView isDesktop={isDesktop} filters={filters} setView={setView} patch={patch} />;
     }
 
     if (filters.view === "papers") {
-        return (
-            <AtlasPapersView
-                isDesktop={isDesktop}
-                view={filters.view}
-                setView={setView}
-                query={filters.query}
-                setQuery={setQuery}
-            />
-        );
+        return <AtlasPapersView isDesktop={isDesktop} filters={filters} setView={setView} patch={patch} />;
     }
 
     return (

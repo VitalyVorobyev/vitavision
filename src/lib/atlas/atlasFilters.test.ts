@@ -110,6 +110,35 @@ describe("buildParams / parseFiltersFromParams round-trip", () => {
         expect(parseFiltersFromParams(params)).toEqual(filters);
     });
 
+    it("round-trips the People table filters (domain, era, order) and drops them elsewhere", () => {
+        const filters = baseFilters({ view: "people", domain: "robot-guidance", era: "2012plus", order: "pages:desc" });
+        const params = buildParams(filters);
+        expect(params.get("domain")).toBe("robot-guidance");
+        expect(params.get("era")).toBe("2012plus");
+        expect(params.get("order")).toBe("pages:desc");
+        expect(parseFiltersFromParams(params)).toEqual(filters);
+        const elsewhere = buildParams({ ...filters, view: "graph" });
+        expect(elsewhere.get("domain")).toBeNull();
+        expect(elsewhere.get("era")).toBeNull();
+        expect(elsewhere.get("order")).toBeNull();
+    });
+
+    it("round-trips the Papers table filters (domain, page, order); era is People-only", () => {
+        const filters = baseFilters({ view: "papers", domain: "geometry", pageFilter: "no-page", order: "year:asc" });
+        const params = buildParams({ ...filters, era: "pre2000" });
+        expect(params.get("page")).toBe("without");
+        expect(params.get("era")).toBeNull();
+        expect(parseFiltersFromParams(params)).toEqual(filters);
+        expect(parseFiltersFromParams(new URLSearchParams("view=papers&page=with")).pageFilter).toBe("has-page");
+    });
+
+    it("ignores an unknown domain, era or page value", () => {
+        const parsed = parseFiltersFromParams(new URLSearchParams("view=people&domain=toString&era=1850&page=maybe"));
+        expect(parsed.domain).toBe("");
+        expect(parsed.era).toBe("all");
+        expect(parsed.pageFilter).toBe("all");
+    });
+
     it("round-trips the all-defaults filter set to an empty param string", () => {
         const params = buildParams(DEFAULTS);
         expect(params.toString()).toBe("");

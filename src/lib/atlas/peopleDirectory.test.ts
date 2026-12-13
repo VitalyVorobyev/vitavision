@@ -1,15 +1,12 @@
 import { describe, it, expect } from "vitest";
 import {
-    NOT_YET_CITED_DOMAIN,
     buildPeopleRows,
-    computeDomainChips,
+    domainBadges,
+    filterPeopleRows,
+    formatYears,
+    peopleDomainOptions,
     sortPeopleRows,
-    normalizeSearchText,
-    matchesPeopleSearch,
-    paperTitlesForAuthor,
-    groupPeopleByDomain,
-    domainLabel,
-    type PeopleRow,
+    PEOPLE_DEFAULT_ORDER,
 } from "./peopleDirectory.ts";
 import type { ScholarlyIndex } from "./scholarlyTypes.ts";
 import type { AuthorsIndex } from "../../generated/authors-index.ts";
@@ -34,7 +31,7 @@ const SCHOLARLY = scholarly({
         firstYear: 2015,
         lastYear: 2021,
         pageCount: 22,
-        primaryPages: [],
+        primaryPages: ["page-a", "page-b"],
         domains: [
             { domain: "segmentation", count: 9 },
             { domain: "features", count: 2 },
@@ -45,12 +42,24 @@ const SCHOLARLY = scholarly({
         firstYear: 2010,
         lastYear: 2024,
         pageCount: 14,
-        primaryPages: [],
+        primaryPages: ["page-c"],
         domains: [{ domain: "detection", count: 5 }],
         group: "recognition",
     },
+    dana: {
+        firstYear: 1995,
+        lastYear: 2003,
+        pageCount: 20,
+        primaryPages: ["page-d"],
+        domains: [
+            { domain: "geometry", count: 8 },
+            { domain: "features", count: 6 },
+            { domain: "robot-guidance", count: 3 },
+        ],
+        group: "geometry",
+    },
     ghost: {
-        // Reaches no Atlas page at all — falls into "Not yet cited".
+        // Reaches no Atlas page at all.
         firstYear: 2020,
         lastYear: 2020,
         pageCount: 0,
@@ -64,6 +73,7 @@ const AUTHORS = authorsIndex({
     kaiming: { name: "Kaiming He", orcid: "0000-0001", papers: ["p1", "p2"] },
     ross: { name: "Ross Girshick", papers: ["p3"] },
     ghost: { name: "Ghost Author", papers: ["p4"] },
+    dana: { name: "Dana Épée", papers: ["p5"] },
 });
 
 const PAPERS: PapersById = {
@@ -78,123 +88,149 @@ const PAPERS: PapersById = {
     p2: { id: "p2", title: "Mask R-CNN", authors: ["Kaiming He"], year: 2017, venue: "ICCV", url: "" },
     p3: { id: "p3", title: "Fast R-CNN", authors: ["Ross Girshick"], year: 2015, venue: "ICCV", url: "" },
     p4: { id: "p4", title: "An Unrelated Paper", authors: ["Ghost Author"], year: 2020, venue: "Workshop", url: "" },
+    p5: { id: "p5", title: "Visual Servoing Revisited", authors: ["Dana Épée"], year: 1999, venue: "ICRA", url: "" },
 };
+
+const ROWS = buildPeopleRows(SCHOLARLY, AUTHORS, PAPERS);
+const ids = (rows: { id: string }[]) => rows.map((r) => r.id);
+const NO_FILTER = { query: "", domain: "", era: "all" } as const;
 
 describe("buildPeopleRows", () => {
     it("joins scholarly domain/page stats with author display fields", () => {
-        const rows = buildPeopleRows(SCHOLARLY, AUTHORS);
-        const kaiming = rows.find((r) => r.id === "kaiming")!;
+        const kaiming = ROWS.find((r) => r.id === "kaiming")!;
         expect(kaiming.name).toBe("Kaiming He");
-        expect(kaiming.orcid).toBe("0000-0001");
         expect(kaiming.papers).toBe(2);
         expect(kaiming.pages).toBe(22);
+        expect(kaiming.primary).toBe(2);
         expect(kaiming.domains).toEqual(["segmentation", "features"]);
-        expect(kaiming.mainDomain).toBe("segmentation");
     });
 
-    it("falls back to the sentinel domain for a person with no domains", () => {
-        const rows = buildPeopleRows(SCHOLARLY, AUTHORS);
-        const ghost = rows.find((r) => r.id === "ghost")!;
-        expect(ghost.mainDomain).toBe(NOT_YET_CITED_DOMAIN);
-        expect(ghost.orcid).toBeUndefined();
+    it("gives a person who reaches no page an empty domain list", () => {
+        expect(ROWS.find((r) => r.id === "ghost")!.domains).toEqual([]);
     });
 });
 
-describe("computeDomainChips", () => {
-    const rows = buildPeopleRows(SCHOLARLY, AUTHORS);
-
-    it("counts people by main domain, ties broken alphabetically by label", () => {
-        const chips = computeDomainChips(rows);
-        // segmentation and detection each have exactly one person here —
-        // "Detection" sorts before "Segmentation".
-        expect(chips[0]).toEqual({ domain: "detection", label: "Detection", count: 1 });
-        expect(chips[1]).toEqual({ domain: "segmentation", label: "Segmentation", count: 1 });
+describe("filterPeopleRows", () => {
+    it("returns everyone with no filter", () => {
+        expect(ids(filterPeopleRows(ROWS, NO_FILTER))).toHaveLength(4);
     });
 
-    it("always sorts the not-yet-cited sentinel last, even if it's the biggest group", () => {
-        const bigGhost = scholarly({
-            ...SCHOLARLY.authors,
-            ghost2: { firstYear: 2021, lastYear: 2021, pageCount: 0, primaryPages: [], domains: [], group: "other" },
-        });
-        const chips = computeDomainChips(buildPeopleRows(bigGhost, AUTHORS));
-        expect(chips.at(-1)!.domain).toBe(NOT_YET_CITED_DOMAIN);
-        expect(chips.at(-1)!.label).toBe("Not yet cited");
+    it("searches by name, diacritic-insensitively", () => {
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, query: "girshick" }))).toEqual(["ross"]);
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, query: "epee" }))).toEqual(["dana"]);
+    });
+
+    it("searches by the title of one of the person's papers", () => {
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, query: "mask r-cnn" }))).toEqual(["kaiming"]);
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, query: "servoing" }))).toEqual(["dana"]);
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, query: "no such thing" }))).toEqual([]);
+    });
+
+    it("matches a domain filter against ANY of the person's domains", () => {
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, domain: "features" })).sort()).toEqual(["dana", "kaiming"]);
+        // robot-guidance is only dana's third domain.
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, domain: "robot-guidance" }))).toEqual(["dana"]);
+    });
+
+    it("filters by era overlap", () => {
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, era: "pre2000" }))).toEqual(["dana"]);
+        expect(ids(filterPeopleRows(ROWS, { ...NO_FILTER, era: "2012plus" })).sort()).toEqual([
+            "ghost",
+            "kaiming",
+            "ross",
+        ]);
+    });
+
+    it("ANDs search, domain and era", () => {
+        expect(ids(filterPeopleRows(ROWS, { query: "r-cnn", domain: "detection", era: "2012plus" }))).toEqual(["ross"]);
+        expect(ids(filterPeopleRows(ROWS, { query: "r-cnn", domain: "detection", era: "pre2000" }))).toEqual([]);
+    });
+});
+
+describe("peopleDomainOptions", () => {
+    it("lists every domain any person reaches, labelled, in canonical order", () => {
+        expect(peopleDomainOptions(ROWS)).toEqual([
+            { value: "features", label: "Features" },
+            { value: "geometry", label: "Geometry" },
+            { value: "robot-guidance", label: "Robot guidance" },
+            { value: "detection", label: "Detection" },
+            { value: "segmentation", label: "Segmentation" },
+        ]);
     });
 });
 
 describe("sortPeopleRows", () => {
-    const rows = buildPeopleRows(SCHOLARLY, AUTHORS);
+    it("defaults to Primary desc, then Pages desc, then name", () => {
+        expect(ids(sortPeopleRows(ROWS, PEOPLE_DEFAULT_ORDER))).toEqual(["kaiming", "dana", "ross", "ghost"]);
+    });
 
-    it("sorts by Atlas reach: pageCount desc, then papers desc", () => {
-        const sorted = sortPeopleRows(rows, "reach");
-        expect(sorted.map((r) => r.id)).toEqual(["kaiming", "ross", "ghost"]);
+    it("sorts by a header in either direction, falling back to the default order on ties", () => {
+        expect(ids(sortPeopleRows(ROWS, { key: "pages", direction: "descending" }))).toEqual([
+            "kaiming",
+            "dana",
+            "ross",
+            "ghost",
+        ]);
+        expect(ids(sortPeopleRows(ROWS, { key: "pages", direction: "ascending" }))).toEqual([
+            "ghost",
+            "ross",
+            "dana",
+            "kaiming",
+        ]);
+        expect(ids(sortPeopleRows(ROWS, { key: "papers", direction: "descending" }))).toEqual([
+            "kaiming",
+            "dana",
+            "ross",
+            "ghost",
+        ]);
+        expect(ids(sortPeopleRows(ROWS, { key: "years", direction: "ascending" }))).toEqual([
+            "dana",
+            "ross",
+            "kaiming",
+            "ghost",
+        ]);
     });
 
     it("sorts by name using the surname-first key", () => {
-        const sorted = sortPeopleRows(rows, "name");
-        // "Author Ghost" < "Girshick Ross" < "He Kaiming" (surname-first keys)
-        expect(sorted.map((r) => r.id)).toEqual(["ghost", "ross", "kaiming"]);
-    });
-
-    it("sorts by earliest paper year ascending", () => {
-        const sorted = sortPeopleRows(rows, "earliest");
-        expect(sorted.map((r) => r.id)).toEqual(["ross", "kaiming", "ghost"]);
+        // keys: "author ghost" < "epee dana" < "girshick ross" < "he kaiming"
+        expect(ids(sortPeopleRows(ROWS, { key: "name", direction: "ascending" }))).toEqual([
+            "ghost",
+            "dana",
+            "ross",
+            "kaiming",
+        ]);
+        expect(ids(sortPeopleRows(ROWS, { key: "name", direction: "descending" }))).toEqual([
+            "kaiming",
+            "ross",
+            "dana",
+            "ghost",
+        ]);
     });
 
     it("never mutates the input array", () => {
-        const copy = [...rows];
-        sortPeopleRows(rows, "name");
-        expect(rows).toEqual(copy);
+        const copy = [...ROWS];
+        sortPeopleRows(ROWS, { key: "name", direction: "ascending" });
+        expect(ROWS).toEqual(copy);
     });
 });
 
-describe("normalizeSearchText / matchesPeopleSearch", () => {
-    it("is diacritic-insensitive", () => {
-        expect(normalizeSearchText("Hervé Jégou")).toBe("herve jegou");
+describe("domainBadges", () => {
+    it("shows two domains and counts the rest as +n", () => {
+        expect(domainBadges(["a", "b", "c", "d"])).toEqual({ shown: ["a", "b"], more: 2 });
+        expect(domainBadges(["a", "b"])).toEqual({ shown: ["a", "b"], more: 0 });
+        expect(domainBadges(["a"])).toEqual({ shown: ["a"], more: 0 });
+        expect(domainBadges([])).toEqual({ shown: [], more: 0 });
     });
 
-    it("matches on name", () => {
-        const row = buildPeopleRows(SCHOLARLY, AUTHORS).find((r) => r.id === "kaiming")!;
-        expect(matchesPeopleSearch(row, "kaiming", [])).toBe(true);
-        expect(matchesPeopleSearch(row, "nobody", [])).toBe(false);
-    });
-
-    it("matches on a paper title", () => {
-        const row = buildPeopleRows(SCHOLARLY, AUTHORS).find((r) => r.id === "kaiming")!;
-        const titles = paperTitlesForAuthor("kaiming", AUTHORS, PAPERS);
-        expect(matchesPeopleSearch(row, "mask r-cnn", titles)).toBe(true);
-        expect(matchesPeopleSearch(row, "fast r-cnn", titles)).toBe(false);
-    });
-
-    it("an empty needle always matches", () => {
-        const row = buildPeopleRows(SCHOLARLY, AUTHORS).find((r) => r.id === "kaiming")!;
-        expect(matchesPeopleSearch(row, "", [])).toBe(true);
+    it("puts the filtered domain first so the row shows why it matched", () => {
+        expect(domainBadges(["a", "b", "c"], "c")).toEqual({ shown: ["c", "a"], more: 1 });
+        expect(domainBadges(["a", "b", "c"], "zzz")).toEqual({ shown: ["a", "b"], more: 1 });
     });
 });
 
-describe("paperTitlesForAuthor", () => {
-    it("returns titles for every paper credited to the author", () => {
-        expect(paperTitlesForAuthor("ross", AUTHORS, PAPERS)).toEqual(["Fast R-CNN"]);
-    });
-
-    it("returns an empty array for an unknown author", () => {
-        expect(paperTitlesForAuthor("nobody", AUTHORS, PAPERS)).toEqual([]);
-    });
-});
-
-describe("groupPeopleByDomain", () => {
-    it("groups rows by main domain in chip order, dropping empty domains", () => {
-        const rows = sortPeopleRows(buildPeopleRows(SCHOLARLY, AUTHORS), "reach");
-        const chips = computeDomainChips(rows);
-        const groups = groupPeopleByDomain(rows, chips);
-        expect(groups.map((g) => g.domain)).toEqual(["detection", "segmentation", NOT_YET_CITED_DOMAIN]);
-        expect(groups.find((g) => g.domain === "segmentation")!.rows.map((r: PeopleRow) => r.id)).toEqual(["kaiming"]);
-    });
-});
-
-describe("domainLabel", () => {
-    it("labels the not-yet-cited sentinel and known domains", () => {
-        expect(domainLabel(NOT_YET_CITED_DOMAIN)).toBe("Not yet cited");
-        expect(domainLabel("segmentation")).toBe("Segmentation");
+describe("formatYears", () => {
+    it("collapses a single year", () => {
+        expect(formatYears(2015, 2021)).toBe("2015–2021");
+        expect(formatYears(2020, 2020)).toBe("2020");
     });
 });

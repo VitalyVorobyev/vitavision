@@ -35,7 +35,6 @@ export function Legend({ isPhone }: LegendProps) {
                             {g.label}
                         </span>
                     ))}
-                    <span className="text-fg-muted pt-0.5">Node size = Atlas pages · edge = shared papers</span>
                 </div>
             )}
         </div>

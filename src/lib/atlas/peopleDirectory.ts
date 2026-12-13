@@ -1,151 +1,128 @@
 /**
- * Pure derivations for the Atlas People directory (`/atlas?view=people`).
+ * Pure derivations for the Atlas People table (`/atlas?view=people`).
  *
- * Combines the scholarly index (domains/pageCount/first-last year — see
- * `scholarlyTypes.ts`) with the authors index (display name/orcid/paper
- * count — `../../generated/authors-index.ts`) into flat, sortable,
- * searchable, groupable rows. No React, no fetching — `AtlasPeopleView.tsx`
- * and its `directory/**` pieces call these over already-loaded index data.
+ * Combines the scholarly index (domains / page counts / first-last year — see
+ * `scholarlyTypes.ts`) with the authors index (display name / paper count) and the
+ * papers index (titles, for search) into flat, filterable, sortable rows. No React,
+ * no fetching — `AtlasPeopleView.tsx` calls these over already-loaded index data.
  */
 import type { ScholarlyIndex } from "./scholarlyTypes.ts";
 import type { AuthorsIndex } from "../../generated/authors-index.ts";
 import type { PapersById } from "./paperRefTypes.ts";
 import { authorSortKey } from "./authorStats.ts";
-import { domainLabels } from "../../components/algorithms/domainLabels.ts";
-import type { Domain } from "../content/schema.ts";
-
-/** Sentinel "domain" for a person whose papers reach no published Atlas page. */
-export const NOT_YET_CITED_DOMAIN = "__not-yet-cited__";
-
-export function domainLabel(domain: string): string {
-    return domain === NOT_YET_CITED_DOMAIN ? "Not yet cited" : (domainLabels[domain as Domain] ?? domain);
-}
+import { eraIntersects, type Era } from "./peopleNetwork.ts";
+import { directed, type TableOrder } from "./tableOrder.ts";
+import { domainOptions } from "./domainOptions.ts";
+import { normalizeSearchText, searchHaystack } from "./searchText.ts";
 
 export interface PeopleRow {
     id: string;
     name: string;
-    orcid?: string;
+    /** Registry papers credited to the person. */
     papers: number;
+    /** Distinct published Atlas pages citing any of their papers. */
     pages: number;
+    /** Pages for which one of their papers is the primary source. */
+    primary: number;
     /** Every domain reached, largest-page-count first (raw domain keys). */
     domains: string[];
-    /** `domains[0]`, or `NOT_YET_CITED_DOMAIN` when the person reaches no page. */
-    mainDomain: string;
     firstYear: number;
     lastYear: number;
     /** Surname-first collation key — `authorStats.ts#authorSortKey`. */
     sortKey: string;
+    /** Normalized name + paper titles, the haystack of the search box. */
+    search: string;
 }
 
-/** Every canonical author in the scholarly index (already alias-resolved by
- *  the build), enriched with display name/orcid/paper count. */
-export function buildPeopleRows(scholarly: ScholarlyIndex, authorsIndex: AuthorsIndex): PeopleRow[] {
+/** Every canonical author in the scholarly index (already alias-resolved by the build). */
+export function buildPeopleRows(
+    scholarly: ScholarlyIndex,
+    authorsIndex: AuthorsIndex,
+    papersById: PapersById,
+): PeopleRow[] {
     return Object.entries(scholarly.authors).map(([id, author]) => {
         const ref = authorsIndex.authors[id];
         const name = ref?.name ?? id;
+        const titles = (ref?.papers ?? []).map((p) => papersById[p]?.title).filter((t): t is string => Boolean(t));
         return {
             id,
             name,
-            ...(ref?.orcid ? { orcid: ref.orcid } : {}),
             papers: ref?.papers.length ?? 0,
             pages: author.pageCount,
+            primary: author.primaryPages.length,
             domains: author.domains.map((d) => d.domain),
-            mainDomain: author.domains[0]?.domain ?? NOT_YET_CITED_DOMAIN,
             firstYear: author.firstYear,
             lastYear: author.lastYear,
             sortKey: authorSortKey(name),
+            search: searchHaystack([name, ...titles]),
         };
     });
 }
 
-export interface DomainChip {
+/** Domains reached by at least one person, in the Atlas's canonical domain order. */
+export function peopleDomainOptions(rows: PeopleRow[]): { value: string; label: string }[] {
+    return domainOptions(rows.flatMap((r) => r.domains));
+}
+
+export interface PeopleFilter {
+    query: string;
+    /** `""` = any domain. */
     domain: string;
-    label: string;
-    count: number;
+    era: Era;
 }
 
-/** One chip per main domain reached by at least one person, largest group
- *  first; "Not yet cited" always sorts last regardless of size. */
-export function computeDomainChips(rows: PeopleRow[]): DomainChip[] {
-    const counts = new Map<string, number>();
-    for (const row of rows) counts.set(row.mainDomain, (counts.get(row.mainDomain) ?? 0) + 1);
-    const chips = [...counts.entries()].map(([domain, count]) => ({
-        domain,
-        label: domainLabel(domain),
-        count,
-    }));
-    chips.sort((a, b) => {
-        if (a.domain === NOT_YET_CITED_DOMAIN) return 1;
-        if (b.domain === NOT_YET_CITED_DOMAIN) return -1;
-        return b.count - a.count || a.label.localeCompare(b.label);
-    });
-    return chips;
+/** Name or paper-title search, ANY-domain match, and era-overlap filter, ANDed. */
+export function filterPeopleRows(rows: PeopleRow[], { query, domain, era }: PeopleFilter): PeopleRow[] {
+    const needle = normalizeSearchText(query.trim());
+    return rows.filter(
+        (r) =>
+            (!needle || r.search.includes(needle)) &&
+            (!domain || r.domains.includes(domain)) &&
+            eraIntersects(era, r.firstYear, r.lastYear),
+    );
 }
 
-export type PeopleSort = "reach" | "name" | "earliest";
+export const PEOPLE_SORT_KEYS = ["name", "years", "papers", "primary", "pages"] as const;
+export type PeopleSortKey = (typeof PEOPLE_SORT_KEYS)[number];
+export type PeopleOrder = TableOrder<PeopleSortKey>;
 
-function comparePeopleRows(sort: PeopleSort): (a: PeopleRow, b: PeopleRow) => number {
-    switch (sort) {
-        case "name":
-            return (a, b) => a.sortKey.localeCompare(b.sortKey) || a.id.localeCompare(b.id);
-        case "earliest":
-            return (a, b) =>
-                a.firstYear - b.firstYear || a.sortKey.localeCompare(b.sortKey) || a.id.localeCompare(b.id);
-        case "reach":
-        default:
-            return (a, b) =>
-                b.pages - a.pages ||
-                b.papers - a.papers ||
-                a.sortKey.localeCompare(b.sortKey) ||
-                a.id.localeCompare(b.id);
-    }
+/** The order with no header sort in the URL: Primary desc (ties: Pages desc, then name). The
+ *  table shows it on the Primary header. */
+export const PEOPLE_DEFAULT_ORDER: PeopleOrder = { key: "primary", direction: "descending" };
+
+/** Primary desc, then Pages desc, then name. */
+function byDefault(a: PeopleRow, b: PeopleRow): number {
+    return b.primary - a.primary || b.pages - a.pages || a.sortKey.localeCompare(b.sortKey) || a.id.localeCompare(b.id);
 }
 
-/** Stable-sorted copy — never mutates the input. */
-export function sortPeopleRows(rows: PeopleRow[], sort: PeopleSort): PeopleRow[] {
-    return [...rows].sort(comparePeopleRows(sort));
+const ASCENDING: Record<PeopleSortKey, (a: PeopleRow, b: PeopleRow) => number> = {
+    name: (a, b) => a.sortKey.localeCompare(b.sortKey),
+    years: (a, b) => a.firstYear - b.firstYear || a.lastYear - b.lastYear,
+    papers: (a, b) => a.papers - b.papers,
+    primary: (a, b) => a.primary - b.primary,
+    pages: (a, b) => a.pages - b.pages,
+};
+
+/** Stable-sorted copy by the header order; ties fall back to the default order. Never mutates the input. */
+export function sortPeopleRows(rows: PeopleRow[], order: PeopleOrder): PeopleRow[] {
+    const cmp = directed(ASCENDING[order.key], order.direction);
+    return [...rows].sort((a, b) => cmp(a, b) || byDefault(a, b));
 }
 
-/** Diacritic-insensitive, lowercased comparison key, e.g. "Hervé Jégou" and
- *  "herve jegou" both normalize to "herve jegou". */
-export function normalizeSearchText(s: string): string {
-    return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+export interface DomainBadges {
+    shown: string[];
+    /** Domains beyond `shown`. */
+    more: number;
 }
 
-/** Every registry paper title credited to an author, for the "name or a
- *  paper title" search — titles come from the papers index, not the
- *  scholarly/authors indexes, so this needs `papersById` too. */
-export function paperTitlesForAuthor(authorId: string, authorsIndex: AuthorsIndex, papersById: PapersById): string[] {
-    const ref = authorsIndex.authors[authorId];
-    if (!ref) return [];
-    return ref.papers.map((p) => papersById[p]?.title).filter((t): t is string => Boolean(t));
+/** The two domains a row shows as badges, plus the "+n" for the rest. A domain the table is
+ *  filtered by comes first, so the badge that explains why the row is listed is always visible. */
+export function domainBadges(domains: string[], preferred = "", limit = 2): DomainBadges {
+    const ordered =
+        preferred && domains.includes(preferred) ? [preferred, ...domains.filter((d) => d !== preferred)] : domains;
+    return { shown: ordered.slice(0, limit), more: Math.max(0, ordered.length - limit) };
 }
 
-/** True when `row.name` or any of `paperTitles` contains the (already
- *  normalized) search needle. An empty needle always matches. */
-export function matchesPeopleSearch(row: PeopleRow, needle: string, paperTitles: string[]): boolean {
-    if (!needle) return true;
-    if (normalizeSearchText(row.name).includes(needle)) return true;
-    return paperTitles.some((t) => normalizeSearchText(t).includes(needle));
-}
-
-export interface PeopleDomainGroup {
-    domain: string;
-    label: string;
-    rows: PeopleRow[];
-}
-
-/** Groups (already-sorted) rows by main domain; group order follows the
- *  domain-chip order (largest group first, "Not yet cited" last). Domains
- *  with no matching row (e.g. after a search) are omitted. */
-export function groupPeopleByDomain(rows: PeopleRow[], chips: DomainChip[]): PeopleDomainGroup[] {
-    const byDomain = new Map<string, PeopleRow[]>();
-    for (const row of rows) {
-        const list = byDomain.get(row.mainDomain) ?? [];
-        list.push(row);
-        byDomain.set(row.mainDomain, list);
-    }
-    return chips
-        .filter((c) => byDomain.has(c.domain))
-        .map((c) => ({ domain: c.domain, label: c.label, rows: byDomain.get(c.domain)! }));
+export function formatYears(first: number, last: number): string {
+    return first === last ? String(first) : `${first}–${last}`;
 }

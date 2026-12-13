@@ -1,0 +1,891 @@
+{
+  "slug": "wang2019-nocs",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "3f42495cc9ccf82bb6a520c457093243b1263771e0a54c6a4cfb7190d420a4bd",
+  "sources": [
+    {
+      "id": "wang2019-nocs",
+      "cacheFile": "docs/papers/.cache/wang2019-nocs.txt",
+      "cacheHash": "c6c24b44b7465cb6026f93ef42b24e5f58f673363e1849046c03906a68fe6f82"
+    },
+    {
+      "id": "wang2019-nocs",
+      "cacheFile": "docs/papers/.cache/wang2019-nocs.html",
+      "cacheHash": "a73c88423360e3bbcdada11f642c2bdf4f8cb18a06b01a4d1220afe91f96640c"
+    },
+    {
+      "id": "wang2019-nocs",
+      "cacheFile": "docs/papers/.cache/wang2019-nocs.pdf",
+      "cacheHash": "d99c86f41430df0e41c7375cd4bf561405bed1d971303f39ffc2c11e21053931"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 83,
+    "derived": 4,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "title, authors, year 2019",
+      "sourceQuote": "Normalized Object Coordinate Space for Category-Level",
+      "sourceLocator": "title block, p. 1",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The task is 3 rotation, 3 translation and 3 scale (dimension) parameters per instance; the solution can be visualized as a tight oriented bounding box",
+      "sourceQuote": "translation, and 3 scale parameters (dimensions) of object",
+      "sourceLocator": "§3 Category-Level 6D Object Pose and Size Estimation, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "no exact CAD model of the test instance is available at training or test time",
+      "sourceQuote": "our problem assumes that no exact object CAD models are",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Inputs: an RGB image plus a depth map aligned to it using the camera intrinsics and extrinsics (§5.2)",
+      "sourceQuote": "intrinsics and extrinsics to align the depth image to color",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The CNN itself sees only RGB; the paper does not feed depth to it so as to reuse RGB-only datasets such as COCO (§3)",
+      "sourceQuote": "depth map in the CNN because we would like to exploit",
+      "sourceLocator": "§3 Method Overview, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Network input resolution is 640x360 (Appendix A)",
+      "sourceQuote": "Our network takes images with a resolution of 640×360",
+      "sourceLocator": "Appendix A, p. 9",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Outputs per detected object: class label, instance mask, NOCS map (CNN, §5.1), then metric 6D pose and 3 scales (pose fitting, §5.2)",
+      "sourceQuote": "A CNN that jointly predicts class label, instance mask,",
+      "sourceLocator": "§1 contributions, p. 2",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Six hand-scale tabletop categories: bottle, bowl, camera, can, laptop, mug, plus a distractor category (§4.1)",
+      "sourceQuote": "bottle, bowl, camera, can, laptop, and mug",
+      "sourceLocator": "§4.1 Synthetic Objects, p. 4",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "NOCS: a unit cube {x, y, z} in [0, 1] (§3)",
+      "sourceQuote": "NOCS is defined as a 3D space contained within a unit cube",
+      "sourceLocator": "§3, p. 3; ar5iv LaTeX \\{x,y,z\\}\\in[0,1]",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "CAD instances are uniformly scaled so the diagonal of the tight bounding box has length 1, centred in the cube",
+      "sourceQuote": "size by uniformly scaling the object such that the diagonal",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "consistently oriented across the category; ShapeNetCore models already canonicalized for scale, position, and orientation",
+      "sourceQuote": "align the object center and orientation consistently across",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Each object vertex becomes an (x, y, z) tuple in the NOCS, visualised as an RGB colour",
+      "sourceQuote": "be represented as a tuple (x, y, z) within",
+      "sourceLocator": "§3, p. 3; Fig. 2 caption",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "CNN predicts the 2D perspective projection of the colour-coded coordinates: a NOCS map, interpretable as dense pixel-to-NOCS correspondences or as a shape reconstruction of the visible part",
+      "sourceQuote": "Our CNN predicts the 2D perspective projection of the",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "instance mask applied to the depth map gives a metric 3D point cloud P_m; the NOCS map gives a normalised 3D point set P_n",
+      "sourceQuote": "image. We then apply the predicted object mask to obtain a",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "scale, rotation and translation mapping P_n to P_m (7 DoF) estimated with the Umeyama algorithm, with RANSAC for outlier removal (§5.2)",
+      "sourceQuote": "We use the Umeyama algorithm [47] for this",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Soft L1 loss: L(y, y*) = (1/n) * { 5 (y - y*)^2 if |y - y*| <= 0.1 ; |y - y*| - 0.05 if |y - y*| > 0.1 }",
+      "sourceQuote": "following soft L1 loss function for regression which makes",
+      "sourceLocator": "§5.1.1 Loss Function, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "y in R^3 the ground-truth NOCS pixel value, y* the predicted value, n the number of mask pixels inside the ROI",
+      "sourceQuote": "of mask pixels inside the ROI, I and Ip are the ground truth",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The paper writes the domain as for all y in N, y* in N_p and then defines I and I_p as the ground-truth and predicted NOCS maps; the symbols N and I are used inconsistently",
+      "sourceQuote": "y∗ is the predicted NOCS map pixel value, n is the number",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Symmetric loss L_s = min_{i=1..|theta|} L(y~_i, y*)",
+      "sourceQuote": "We then define our symmetric loss function, Ls as",
+      "sourceLocator": "§5.1.1 Object Symmetry, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "{y~_1, ..., y~_|theta|} are ground-truth NOCS maps rotated |theta| times about the symmetry axis",
+      "sourceQuote": "metric categories. We generate ground truth NOCS maps,",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C1: 'Normalized Object Coordinate Space (NOCS), a uni-' (fied) shared space",
+      "sourceQuote": "Normalized Object Coordinate Space (NOCS), a",
+      "sourceLocator": "§1 contribution bullet 1, p. 2",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C2: 'A CNN that jointly predicts class label, instance mask,'",
+      "sourceQuote": "A CNN that jointly predicts class label, instance mask,",
+      "sourceLocator": "§1 bullet 2, p. 2",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C2: 'Our main contribution is the addition of 3 head architec-' tures to Mask R-CNN",
+      "sourceQuote": "Our main contribution is the addition of 3 head",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C3: 'Datasets: A spatially context-aware mixed reality'",
+      "sourceQuote": "Datasets: A spatially context-aware mixed reality",
+      "sourceLocator": "§1 bullet 3, p. 2",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C4: 'is the first approach to solve the category-level 6D pose and' size estimation problem",
+      "sourceQuote": "is the first approach to solve the category-level 6D pose and",
+      "sourceLocator": "§6 Limitations and Future Work, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Hard: test objects belong to categories seen in training (§3)",
+      "sourceQuote": "come from known object categories (e.g., camera) for",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Hard: the paper relies on ShapeNetCore's canonicalisation (§3)",
+      "sourceQuote": "We use models from ShapeNetCore [8]",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Hard: depth is available and registered; the paper lists reliance on depth as a limitation",
+      "sourceQuote": "affect the results. Second, our approach rely on the depth",
+      "sourceLocator": "§6 Limitations, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "pose estimation is conditioned on region proposals and the category prediction, which could be incorrect",
+      "sourceQuote": "estimation is conditioned on the region proposals and",
+      "sourceLocator": "§6 Limitations, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "symmetry handled only through a hand-defined symmetry axis and |theta| <= 6 discrete rotations; NOCS representation itself does not take symmetries into account (§5.1.1)",
+      "sourceQuote": "representation does not take symmetries into account which",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Soft: synthetic objects are placed on detected supporting planes; planar tabletop scenes",
+      "sourceQuote": "Our focus is on tabletop scenes since the majority of",
+      "sourceLocator": "§4.1 Real Scenes, p. 4",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Without the symmetry loss, pose accuracy degrades significantly, particularly for 6D pose",
+      "sourceQuote": "shows that the pose accuracy degrades significantly,",
+      "sourceLocator": "§6.2 Symmetry Loss, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "REAL275 (5 deg, 5 cm) mAP 1.3 without vs 8.1 with (Table 2, regression network)",
+      "sourceQuote": "Reg. w/o Sym. 82.7 73.8 1.3 9.1 9.3",
+      "sourceLocator": "Table 2, REAL275 rows, p. 8 (checked on rendered page)",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "REAL275 (5 deg, 5 cm) mAP 3.4 (CAMERA* only) vs 8.1 (full mixture), Table 1 rows 1 and 6",
+      "sourceQuote": "C 51.7 36.7 3.4 20.4 21.7",
+      "sourceLocator": "Table 1, p. 7 (rendered)",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "10.2 mAP at (5 deg, 5 cm) on REAL275 for the final network (§6.1), against 40.9 on CAMERA25 (§6.1)",
+      "sourceQuote": "3D IoU at 50%, an mAP 10.2% for the",
+      "sourceLocator": "§6.1, p. 7",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Failure modes on real data: missing detection, wrong classification, inconsistency in predicted coordinate maps (Appendix C)",
+      "sourceQuote": "on real data, including missing detection, wrong",
+      "sourceLocator": "Appendix C, p. 9",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "32 bins is best for pose estimation while 128 bins is better on detections (§6.2)",
+      "sourceQuote": "Using 32 bins is best for pose estimation",
+      "sourceLocator": "§6.2 Classification vs. Regression, p. 7",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "B = 32 bins beat direct regression; 'Our experiments revealed that pixel classifica' 'tion with B = 32 performed better than direct regression.'",
+      "sourceQuote": "with B = 32 performed better than direct regression.",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Soft-L1 constants 5, 0.1, 0.05 (§5.1.1)",
+      "sourceQuote": "|y − y∗ | − 0.05, |y − y∗ | > 0.1",
+      "sourceLocator": "§5.1.1 Loss Function, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "RANSAC thresholds and iteration counts are not stated in the main paper (? checked §5.2 and Appendix A; none given)",
+      "sourceQuote": "RANSAC [16] for outlier removal.",
+      "sourceLocator": "§5.2, p. 6; Appendices A-D, p. 9",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Use when: unseen instance of a known category, no CAD model at test time, RGB-D sensor available",
+      "sourceQuote": "Our method uses input from a commodity RGB-D",
+      "sourceLocator": "§1, p. 2; §3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Don't use when depth is unavailable (future work should investigate estimating 6D pose and size directly from RGB images)",
+      "sourceQuote": "Future work should investigate estimating 6D pose and size",
+      "sourceLocator": "§6 Limitations, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Compared against: the paper's own baseline Mask RCNN + ICP alignment and PoseCNN [51] on Occluded LINEMOD (§6.3)",
+      "sourceQuote": "the baseline algorithm (Mask RCNN + ICP",
+      "sourceLocator": "§6.1, p. 7; §6.3, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "CAMERA25, CNN trained on CAMERA* only: 83.9 / 40.9",
+      "sourceQuote": "mean average precision (mAP) of 83.9% for 3D IoU at 50%",
+      "sourceLocator": "§6.1, p. 7",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "REAL275, best network: 76.4 / 10.2 / 23.1 (§6.1)",
+      "sourceQuote": "In the real test set, we achieved an mAP of 76.4% for",
+      "sourceLocator": "§6.1, p. 7",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "REAL275 baseline (Mask R-CNN + ICP): 43.8 / 0.8 / 0.8",
+      "sourceQuote": "achieves an mAP of 43.8% for 3D IoU at 50%,and",
+      "sourceLocator": "§6.1, p. 7",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 1 row C + COCO + REAL* (regression): 79.6, 72.4, 8.1, 23.4, 23.7",
+      "sourceQuote": "C X X 79.6 72.4 8.1 23.4 23.7",
+      "sourceLocator": "Table 1, p. 7 (rendered page)",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table 2 REAL275, Reg.: 79.6, 72.4, 8.1, 23.4, 23.1",
+      "sourceQuote": "Reg. 79.6 72.4 8.1 23.4 23.1",
+      "sourceLocator": "Table 2, p. 8 (rendered page)",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 2 REAL275, 32 bins: 84.8, 78.0, 10.0, 25.2, 25.8",
+      "sourceQuote": "REAL275 32 bins 84.8 78.0 10.0 25.2 25.8",
+      "sourceLocator": "Table 2, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Table 2 REAL275, 128 bins: 84.9, 80.5, 9.5, 26.7, 26.7",
+      "sourceQuote": "128 bins 84.9 80.5 9.5 26.7 26.7",
+      "sourceLocator": "Table 2, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table 2 REAL275, Reg. w/o Sym.: 82.7, 73.8, 1.3, 9.1, 9.3",
+      "sourceQuote": "Reg. w/o Sym. 82.7 73.8 1.3 9.1 9.3",
+      "sourceLocator": "Table 2, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table 2 CAMERA25, 32 bins: 91.1, 83.9, 40.9, 64.6, 65.1",
+      "sourceQuote": "CAMERA25 32 bins 91.1 83.9 40.9 64.6 65.1",
+      "sourceLocator": "Table 2, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table 2 CAMERA25, Reg. w/o Sym.: 86.6, 79.9, 14.7, 38.5, 40.0",
+      "sourceQuote": "Reg. w/o Sym. 86.6 79.9 14.7 38.5 40.0",
+      "sourceLocator": "Table 2, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Occluded LINEMOD, 32-bin network: 94.7% / 88.4 / 13.9 / 33.5",
+      "sourceQuote": "rate of 94.7%, an mAP of 88.4% for 3D IoU at",
+      "sourceLocator": "§6.3, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "PoseCNN on Occluded LINEMOD, no iterative refinement (as reported in [30]): mAP 1.7%",
+      "sourceQuote": "mAP of 1.7% without iterative pose refinement (reported in",
+      "sourceLocator": "§6.3, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "2D projection metric at 5 pixels, ours vs PoseCNN (reported in [30]): 30.2% vs 17.2%",
+      "sourceQuote": "which reported 17.2% mAP on 2D",
+      "sourceLocator": "§6.3, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Network inference / Umeyama alignment time 210 ms / 34 ms",
+      "sourceQuote": "time of 210 ms for neural network inference and 34 ms for",
+      "sourceLocator": "Appendix A, p. 9",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "(a) Table 1 (best row) gives 23.7 in the last column (10 deg, 10 cm) while Table 2 (REAL275, Reg.) gives 23.1 for what is presumably the same regression network",
+      "sourceQuote": "C X X 79.6 72.4 8.1 23.4 23.7",
+      "sourceLocator": "Table 1 p. 7; Table 2 p. 8 (rendered)",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "The Table 1 caption writes 3D25 twice where 3D25 and 3D50 are meant",
+      "sourceQuote": "and 3D25 represent 3D IoU at 25% and 50%, respectively.",
+      "sourceLocator": "Table 1 caption, p. 7",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Runtime 210 ms + 34 ms, about 4 fps (Appendix A), versus the Related Work's '(0.5 s per frame)' (§2); inconsistent",
+      "sourceQuote": "at interactive frame rates (0.5 s per frame), which is",
+      "sourceLocator": "§2 Category-Level 4 DoF, p. 2; Appendix A, p. 9",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation feeds_into nocs, authored on mask-rcnn (confidence medium)",
+      "sourceQuote": "Our CNN is built upon the Mask R-CNN framework [23]",
+      "sourceLocator": "§3, p. 3; §5.1, §5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "no relation to posecnn (Rule B), confidence medium",
+      "sourceQuote": "Contrary to “instance-level” 6D pose estimation tasks,",
+      "sourceLocator": "Abstract, p. 1; §6.3, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "no relation to icp-registration (baseline only), high",
+      "sourceQuote": "We align (using ICP [4]) the masked point",
+      "sourceLocator": "§6 Baselines, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "RANSAC used as a component of the pose fit; no atlas edge",
+      "sourceQuote": "RANSAC [16] for outlier removal.",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Umeyama has no page and no registered paper id (? not checked in docs/papers/index.yaml)",
+      "sourceQuote": "We use the Umeyama algorithm [47] for this",
+      "sourceLocator": "§5.2, p. 6; ref [47]",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "positioning quotes on template matching / object-coordinate methods (§2)",
+      "sourceQuote": "inspired by object coordinate regression techniques, it also",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "4 DoF category-level methods quote; cited works [20, 42, 19, 35, 7]",
+      "sourceQuote": "First, these algorithms constrain the rotation prediction to",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Builds on: he2016-resnet (ResNet50 backbone, §5.1.1; the registered paper id was not checked, use the page `resnet`)",
+      "sourceQuote": "We use a ResNet50 [25] backbone",
+      "sourceLocator": "§5.1.1, p. 5; ref [25]",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "project page https://hughw19.github.io/NOCS_CVPR2019 (§1 footnote)",
+      "sourceQuote": "https://hughw19.github.io/NOCS_CVPR2019",
+      "sourceLocator": "§1 footnote, p. 1",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Mask R-CNN with ResNet50 + FPN, three NOCS heads (x, y, z) with 28x28xN output per ROI",
+      "sourceQuote": "the output of a head is of size 28×28×N,",
+      "sourceLocator": "§5.1.1, p. 5; Fig. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Training: COCO init; batch size 2, lr 0.001, SGD momentum 0.9, weight decay 1e-4",
+      "sourceQuote": "We use a batch size of 2, initial learning rate of 0.001, and",
+      "sourceLocator": "§5.1.1 Training Protocol, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "three stages 10K / 3K / 70K iterations; learning rate divided by 10 at each stage switch",
+      "sourceQuote": "stage, we decrease the learning rate by a factor of 10.",
+      "sourceLocator": "§5.1.1, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Mixed minibatch sampling 60% CAMERA*, 20% COCO, 20% REAL*; 20K COCO images",
+      "sourceQuote": "with a probability of 60% for CAMERA*, 20% for COCO,",
+      "sourceLocator": "§6.1, p. 7",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "CAMERA 300K composited images, 25K for validation",
+      "sourceQuote": "In total, we render 300K composited images, of which",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "1085 ShapeNetCore instances, 184 held out",
+      "sourceQuote": "consists of 1085 individual object instances of which",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "real data 8K frames (4300 / 950 / 2750), 18 scenes (7/5/6), 42 instances, 6 categories, Structure Sensor",
+      "sourceQuote": "We captured 8K RGB-D frames (4300 for training, 950",
+      "sourceLocator": "§4.2, p. 5; Appendix B",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "31 backgrounds, 553 images, 4 validation scenes",
+      "sourceQuote": "31 scenes, 4 of which were set aside for validation.",
+      "sourceLocator": "§4.1 Real Scenes, p. 4",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "UPDATE pose-estimation: category-level 6D pose and size defined in §3 as 3 rotation, 3 translation and 3 scale parameters of unseen instances with no CAD model at test time",
+      "sourceQuote": "translation, and 3 scale parameters (dimensions) of object",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "UPDATE mask-rcnn: NOCS adds three coordinate heads to Mask R-CNN (28x28xN outputs per ROI)",
+      "sourceQuote": "to Mask R-CNN for predicting the x, y, z components",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "UPDATE icp-registration: ICP baseline aligning a masked point cloud to a randomly chosen category model reaches 43.8 mAP at 3D IoU 50% and 0.8 at (5 deg, 5 cm) on REAL275",
+      "sourceQuote": "cloud to one randomly chosen model from the correspond-",
+      "sourceLocator": "§6 Baselines, p. 6; §6.1, p. 7",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "symmetry example theta in {0, 90, 180, 270} deg for a square-topped cuboid",
+      "sourceQuote": "a cuboid with a square top has a vertical symmetry",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "metrics: 3D IoU 50%, m cm and n deg thresholds, detection threshold 10% box overlap",
+      "sourceQuote": "of 10% bounding box overlap between prediction and",
+      "sourceLocator": "§6 Metrics, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Appendix A: Keras/TensorFlow on Matterport's Mask R-CNN; Intel Xeon Gold 5122 and a Titan Xp",
+      "sourceQuote": "an Intel Xeon Gold 5122 CPU @ 3.60GHz desktop with a",
+      "sourceLocator": "Appendix A, p. 9",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "The recovered scale is the metric size (note's inference: because the NOCS box diagonal is 1, the fitted scale gives the metric diagonal of the instance's box; the paper states only that the fit yields 'scales, rotation, and translation')",
+      "sourceQuote": "estimate the scales, rotation, and translation that transforms",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "Inference is consistent with §3 (unit diagonal) and correctly labelled. Open point: the paper never says how the three per-axis dimensions are obtained from Umeyama's single uniform scale (presumably the extent of P_n times the scale); a page should not state a mechanism."
+    },
+    {
+      "id": "c043",
+      "claim": "The two branches meet at |y - y*| = 0.1: 5 * 0.1^2 = 0.05 equals 0.1 - 0.05",
+      "sourceQuote": "|y − y∗ | − 0.05, |y − y∗ | > 0.1",
+      "sourceLocator": "§5.1.1, p. 5",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "Check: 5 x 0.01 = 0.05 and 0.1 - 0.05 = 0.05, continuous. The slopes also agree (d/de 5e^2 = 10e = 1 at e = 0.1, slope of e - 0.05 is 1), so the loss is C1. Correct."
+    },
+    {
+      "id": "c045",
+      "claim": "NOCS coordinates lie in [0, 1], so the regression error scale is relative to the object's bounding-box diagonal (note's inference from §3)",
+      "sourceQuote": "size by uniformly scaling the object such that the diagonal",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "Correct consequence of the unit-diagonal normalisation; labelled as inference."
+    },
+    {
+      "id": "c075",
+      "claim": "The paper does not mention DenseFusion, PVNet or CosyPose",
+      "sourceQuote": "pose estimation problem [37, 46, 27, 51, 6, 28] where",
+      "sourceLocator": "§1, p. 1; References [1]-[55]",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "Checked: case-insensitive grep of the .txt for densefusion/pvnet/cosypose returns 0 hits, and none is in the reference list. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c032",
+      "claim": "Whether a mug is treated as symmetric depends on handle visibility, using an external handle-detection method for CAMERA data and manual annotation for real data (§6, Metrics)",
+      "location": "# Assumptions 5",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "perform special processing for the mug category by making",
+      "sourceLocator": "§6 Metrics, p. 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "Placed under the symmetry-loss assumption, the sentence reads as a training rule; the paper states the mug handling only in the evaluation Metrics paragraph ('making it symmetric when the handle is not visible'; [52] detects handle visibility on CAMERA, manual annotation on real). Scope it to evaluation.",
+      "proposedFix": "Whether a mug is treated as symmetric depends on handle visibility → Whether a mug is treated as symmetric in evaluation depends on handle visibility",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c041",
+      "claim": "B = 128, 256 are described as adding parameters that make training even more challenging than direct regression (paraphrase)",
+      "location": "# Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "of classes (e.g., B = 128, 256) could introduce more",
+      "sourceLocator": "§5.1.1, p. 5; Table 2, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "The paper hedges ('could introduce more parameters making training even more challenging'); it is an a-priori concern, and Table 2 shows 128 bins beating regression on every column (REAL275 84.9/80.5/9.5/26.7/26.7 vs 79.6/72.4/8.1/23.4/23.1; CAMERA25 91.4/85.3/38.8/61.7/62.2 vs 89.3/80.9/29.2/53.7/54.5).",
+      "proposedFix": "and B = 128, 256 are described as adding parameters that make training even more challenging than direct regression (paraphrase) → and B = 128, 256 could introduce more parameters making training even more challenging than direct regression (the paper's a-priori concern; in Table 2, 128 bins still beats regression)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "Don't use when an exact CAD model exists and instance-level accuracy is the aim (the paper reports a competitive instance-level result only on Occluded LINEMOD, §6.3)",
+      "location": "# Applicability",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "while also achieving state-of-the-art performance on",
+      "sourceLocator": "Abstract, p. 1; §6.3, p. 8",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "The 'don't use' guidance is the note's own judgement, not the paper's, and 'competitive' understates the claim: the paper says it 'can also achieve state-of-the-art performance on standard 6D pose estimation benchmarks' (§6.3), against PoseCNN without refinement as reported in [30].",
+      "proposedFix": "an exact CAD model exists and instance-level accuracy is the aim (the paper reports a competitive instance-level result only on Occluded LINEMOD, §6.3) → an exact CAD model exists and instance-level accuracy is the aim (note's inference; the paper's only instance-level test is Occluded LINEMOD, where it claims state-of-the-art results against PoseCNN without refinement, §6.3)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "(b) the §6.1 text quotes 23.1 for (10 deg, 5 cm) while Tables 1 and 2 give 23.4 in that column",
+      "location": "# Applicability, discrepancies",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "and an mAP of 23.1% for",
+      "sourceLocator": "§6.1, p. 7; Tables 1-2",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "Framing is wrong: §6.1 does not say its 'best performing model' is the regression network, and all three §6.1 REAL275 figures (76.4 at 3D50, 10.2 at (5°, 5 cm), 23.1 at (10°, 5 cm)) match no table row. Regression row: 72.4 / 8.1 / 23.4; 32-bin row: 78.0 / 10.0 / 25.2; 128-bin row: 80.5 / 9.5 / 26.7. The 23.1 coincides only with Table 2's Reg. (10°, 10 cm) cell.",
+      "proposedFix": "(b) the §6.1 text quotes 23.1 for (10 deg, 5 cm) while Tables 1 and 2 give 23.4 in that column. → (b) the §6.1 REAL275 figures for the best network (76.4, 10.2, 23.1 at 3D50, (5 deg, 5 cm), (10 deg, 5 cm)) match no row of Table 1 or 2 (regression row 72.4, 8.1, 23.4; 32-bin row 78.0, 10.0, 25.2), and §6.1 does not say whether that network regresses or classifies.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c077",
+      "claim": "Builds on: ... fischler-bolles-ransac (§5.2)",
+      "location": "# Connections",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "RANSAC [16] for outlier removal.",
+      "sourceLocator": "§5.2, p. 6; ref [16]",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "'fischler-bolles-ransac' is an Atlas slug, not a paper id; the registered id for ref [16] is fischler1981-ransac (the other ids he2017-maskrcnn, lin2017-fpn, besl1992-icp, xiang2018-posecnn all exist).",
+      "proposedFix": "fischler-bolles-ransac (§5.2) → fischler1981-ransac (§5.2; page `fischler-bolles-ransac`)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "Cache: arXiv v2 (23 Jun 2019), 9 pages plus supplement",
+      "location": "# Provenance, Cache",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "arXiv:1901.02970v2 [cs.CV] 23 Jun 2019",
+      "sourceLocator": "PDF metadata; pp. 8-12",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true,
+      "note": "Version and date match. The cached PDF has 12 pages: main text ends on p. 8 (Conclusion), and Appendices A-D, Figures 10-13 and the references fill pp. 9-12.",
+      "proposedFix": "9 pages plus supplement → 12 PDF pages (main text pp. 1-8; Appendices A-D, Figs. 10-13 and references pp. 9-12)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Evaluation treats bottle, bowl and can as symmetric: the predicted 3D box may rotate freely about the vertical axis with no penalty. Every n° m cm number the note quotes depends on this rule; the note mentions only the mug rule.",
+      "location": "# Assumptions, item 5 (end)",
+      "sourceQuote": "For symmetric object categories (bottle, bowl,",
+      "sourceLocator": "§6 Metrics, p. 6",
+      "sourceId": "wang2019-nocs",
+      "proposedFix": "Append to Assumption 5: 'In evaluation, the predicted box of bottle, bowl and can may rotate freely about the vertical axis with no penalty (§6, Metrics).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Conditions of the instance-level comparison: OccludedLINEMOD has 9 instances with CAD models and 1214 images; following [46, 27] the network is trained on a random 15% of it plus 15000 synthetic images generated by the §4 technique. PoseCNN's figures are taken from [30] (DeepIM), without refinement, not re-run.",
+      "location": "# Applicability, after the numbers table (before 'Paper-internal discrepancies')",
+      "sourceQuote": "select 15% of the dataset as training images.",
+      "sourceLocator": "§6.3, p. 8",
+      "sourceId": "wang2019-nocs",
+      "proposedFix": "Add: 'Occluded LINEMOD conditions (§6.3): 9 instances with CAD models, 1214 images; trained on a random 15% (protocol of [46, 27]) plus 15000 synthetic images from the §4 technique; PoseCNN figures are quoted from [30], not re-run.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "COCO images contribute no NOCS loss: they give weak supervision to the class, box and mask heads only.",
+      "location": "# Atlas update plan, NEW nocs, Training bullet",
+      "sourceQuote": "truth NOCS maps, we do not use NOCS loss during",
+      "sourceLocator": "§6.1, p. 7",
+      "sourceId": "wang2019-nocs",
+      "proposedFix": "Append to the Training bullet: 'COCO images carry no NOCS loss (weak supervision, §6.1).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wang2019-nocs.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 part 2 first pass; fixes then applied as dictated, not re-read"
+}

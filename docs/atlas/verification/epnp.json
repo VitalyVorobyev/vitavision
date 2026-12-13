@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "017bc1b25ef8b607db4b4e5590c0d87e0fe3cae9a251949be1901273452fb428",
+  "pageHash": "a5c269350e82c90f595c2bf44d86950a5b13c884942271a6479626d7098483de",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -426,5 +426,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to a wave 6 page added, judged by that page's verifier); body not re-read"
+  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 6 pages added, each judged by that page's verifier); body not re-read"
 }

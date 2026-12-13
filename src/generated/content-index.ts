@@ -663,6 +663,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "relations": [
         {
           "type": "feeds_into",
+          "target": "dope",
+          "confidence": "medium",
+          "caution": "DOPE recovers pose with 'a standard perspective-n-point (PnP) algorithm' (cited as EPnP) on the detected cuboid vertices; no RANSAC or refinement is stated."
+        },
+        {
+          "type": "feeds_into",
           "target": "pvnet",
           "confidence": "medium",
           "caution": "EPnP only initialises PVNet's PnP from the four lowest-trace keypoints; the final pose is LM on the Mahalanobis objective."
@@ -3800,6 +3806,64 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "cosypose",
+    "frontmatter": {
+      "title": "CosyPose",
+      "summary": "Multi-view, multi-object 6D pose from RGB images with unknown cameras: a DeepIM-style render-and-compare refiner gives per-view candidates, RANSAC-style matching of candidate pairs recovers relative camera poses and groups candidates into objects, and an object-level bundle adjustment refines the whole scene.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "advanced",
+      "readingTimeMinutes": 16,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "bundle-adjustment",
+        "ransac",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "megapose",
+          "confidence": "medium",
+          "caution": "MegaPose extends CosyPose's detect/coarse/render-and-compare pipeline to objects unseen in training, with a new coarse classifier, a 4-view rendered refiner and data."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "pose-estimation",
+        "robust-estimation",
+        "optimization"
+      ],
+      "domain": "geometry",
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "labbe2020-cosypose",
+        "references": [
+          "xiang2018-posecnn",
+          "peng2019-pvnet",
+          "hodan2018-bop",
+          "schonberger2016-colmap",
+          "ren2015-faster",
+          "lin2017-retinanet"
+        ],
+        "notes": "Setting and stages: Sections 3.1-3.4 (Fig. 2). Eqs. 1-2: Section 3.2. Eqs. 3-4: Section 3.3 A. Eqs. 5-6: Section 3.4.\nPose update, rotation parametrisation, network, loss (Eqs. 7-17), training data and schedule: Appendix A. Scene-refinement initialisation: Appendix C.\nMetrics (Eqs. 18-19): Appendix D.2. Results: Tables 1-3 (Sections 4.1, 4.2); COLMAP comparison and runtime: Section 4.2. Limitations: Appendix E.3.\nCache is the arXiv v1 preprint (2008.08465v1); the page follows the preprint.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/yannlabb/cosypose",
+          "commit": "c90a04f434b1e89f02341cc03899eb63ea8facba",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2020
+    }
+  },
+  {
     "slug": "deeplab-semantic-segmentation",
     "frontmatter": {
       "title": "DeepLab",
@@ -4345,6 +4409,51 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-08-23",
       "year": 2025
+    }
+  },
+  {
+    "slug": "dope",
+    "frontmatter": {
+      "title": "DOPE",
+      "summary": "Single-RGB-image 6-DoF pose estimation of known household objects: a six-stage fully convolutional network predicts belief maps for the projected 3D bounding-cuboid vertices and centroid plus vertex-to-centroid vector fields, PnP recovers the pose, and training uses only synthetic domain-randomised and photorealistic images.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 10,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "pose-estimation",
+        "keypoint-detection",
+        "dense-prediction"
+      ],
+      "domain": "geometry",
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "tremblay2018-dope",
+        "references": [
+          "xiang2018-posecnn",
+          "lepetit2009-epnp",
+          "simonyan2014-vgg"
+        ],
+        "notes": "Two-step design, network (first ten VGG-19 layers, 512 to 256 to 128 reduction, six stages, 9 belief maps, 16 vector-field channels, 153 = 128 + 16 + 9, w/8 x h/8 outputs): Sections 2, 2.1.\nPeak extraction, greedy vertex-to-centroid assignment, PnP with at least four vertices: Section 2.2. Synthetic data: Section 2.3. Loss, ground-truth maps, augmentation, schedule: Section 3.2.\nPer-object ADD AUC: Fig. 2 legends (PDF p. 6), Section 3.3. Stage ablation: Fig. 4 (PDF p. 7). Dataset-size ablation: Section 3.5. Robot trials: Section 3.6. Limitations: Sections 3.3, 5.\nCache is the arXiv v1 preprint (1809.10790v1, CoRL 2018).\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/NVlabs/Deep_Object_Pose",
+          "commit": "035f8e75d6ab20a33425c5364a8a3481a6c99bc6",
+          "framework": "pytorch",
+          "license": "NVIDIA Source Code License (non-commercial: research or evaluation only)"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2018
     }
   },
   {
@@ -4898,6 +5007,47 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "foundationpose",
+    "frontmatter": {
+      "title": "FoundationPose",
+      "summary": "Unified RGB-D 6D pose estimation and tracking for novel objects from either a CAD model or about 16 posed reference images: a neural object field renders the object when no CAD model exists, a transformer refiner updates each of 504 initial hypotheses, and a hierarchical ranker trained with a pose-conditioned triplet loss picks the output; trained on synthetic data only.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "advanced",
+      "readingTimeMinutes": 14,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "pose-estimation"
+      ],
+      "domain": "geometry",
+      "arch_family": "hybrid",
+      "sources": {
+        "primary": "wen2024-foundationpose",
+        "references": [
+          "xiang2018-posecnn",
+          "labbe2022-megapose"
+        ],
+        "notes": "Setups and tasks: §1, §4.1. Neural object field: §3.2, Eqs. 1-7; constants in Suppl. \"Neural Object Field\". Hypotheses: §3.3 and Suppl. \"Pose Hypothesis Generation\". Refiner: §3.3, Eqs. 8-10, Suppl. §5.3. Ranker: §3.4, Eqs. 11-14, Suppl. \"Pose Selection\".\nTraining data: §3.1, Suppl. \"Synthetic Data\", Suppl. §5.2. Results: Tables 1-6, §4.3-4.5. Runtime: §4.5. Limitations: Suppl. §5.4, Fig. 11.\nCache is the arXiv preprint (2312.08344) with supplementary material; the page follows it, not the CVPR 2024 camera-ready.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/NVlabs/FoundationPose",
+          "commit": "a1b694b83e633c2cb6115b9063d940a687759392",
+          "framework": "pytorch",
+          "license": "NVIDIA Source Code License (non-commercial: research or evaluation only)"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2024
+    }
+  },
+  {
     "slug": "googlenet",
     "frontmatter": {
       "title": "GoogLeNet",
@@ -5216,6 +5366,12 @@ export const modelPages: ModelIndexEntry[] = [
       "relations": [
         {
           "type": "feeds_into",
+          "target": "nocs",
+          "confidence": "high",
+          "caution": "NOCS keeps Mask R-CNN's class, box and mask heads and adds three NOCS-map heads; pose and size come from a separate Umeyama + RANSAC fit."
+        },
+        {
+          "type": "feeds_into",
           "target": "pointrend",
           "confidence": "medium",
           "caution": "PointRend replaces Mask R-CNN's mask head for instance segmentation; it also plugs into DeepLabV3/SemanticFPN for semantic segmentation."
@@ -5509,6 +5665,57 @@ export const modelPages: ModelIndexEntry[] = [
       },
       "date": "2026-05-02",
       "year": 2016
+    }
+  },
+  {
+    "slug": "megapose",
+    "frontmatter": {
+      "title": "MegaPose",
+      "summary": "6D pose of objects unseen in training from a CAD model given only at test time: a coarse network scores rendered pose hypotheses, a render-and-compare refiner fed with four rendered views of the CAD model updates the best one, both trained on 2 million synthetic images; RGB or RGB-D input.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "advanced",
+      "readingTimeMinutes": 14,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "foundationpose",
+          "confidence": "medium",
+          "caution": "FoundationPose needs RGB-D; it beats MegaPose-RGBD 83.3 vs 58.6 mean AR on LM-O, T-LESS, YCB-V (Mask R-CNN detections). MegaPose also runs on RGB alone, so not a generalisation."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "pose-estimation"
+      ],
+      "domain": "geometry",
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "labbe2022-megapose",
+        "references": [
+          "labbe2020-cosypose",
+          "drost2010-ppf",
+          "hodan2018-bop",
+          "wen2024-foundationpose"
+        ],
+        "notes": "Setting, coarse model, refiner, network: §3, §3.1, Fig. 2. Training data and perturbation: §3.2. Pose update: App. A. Loss: App. B. Depth normalisation: App. C.\nHypothesis generation: App. D. Training hardware: App. E. Results: Tables 1-4 (§4.2, §4.3, App. F). Runtimes: §4.2, §4.4, App. F. Failure modes: §4.4, App. H, App. I.\nCache is the arXiv v1 preprint (2212.06870v1, CoRL 2022); the page follows it.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/megapose6d/megapose6d",
+          "commit": "f3b8e1247f133f3d098833a251b8f2d744c03e1f",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2022
     }
   },
   {
@@ -5822,6 +6029,51 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "nocs",
+    "frontmatter": {
+      "title": "NOCS",
+      "summary": "Category-level 6D pose and size estimation of unseen object instances from one RGB-D image: a Mask R-CNN network with three added heads predicts a Normalized Object Coordinate Space (NOCS) map per instance, and a similarity fit (Umeyama with RANSAC) between that map and the masked depth points gives rotation, translation and scale.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "ransac"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "pose-estimation",
+        "dense-prediction"
+      ],
+      "domain": "geometry",
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "wang2019-nocs",
+        "references": [
+          "he2017-maskrcnn",
+          "lin2017-fpn",
+          "xiang2018-posecnn",
+          "fischler1981-ransac"
+        ],
+        "notes": "NOCS definition: §3. Soft-L1 loss and symmetric loss L_s: §5.1.1. Pose fitting: §5.2.\nCAMERA and REAL data: §4.1, §4.2, Appendix B. Metrics and baseline: §6. Tables 1 and 2: pp. 7-8.\nOccluded LINEMOD: §6.3. Runtime: Appendix A.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/hughw19/NOCS_CVPR2019",
+          "commit": "dd58dbf68feede04c3d7bbafeb9212af1a43422f",
+          "framework": "tensorflow",
+          "license": "MIT"
+        }
+      ],
+      "date": "2026-12-13",
+      "year": 2019
+    }
+  },
+  {
     "slug": "patchcore",
     "frontmatter": {
       "title": "PatchCore",
@@ -5944,7 +6196,7 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "draft": false,
       "difficulty": "intermediate",
-      "readingTimeMinutes": 14,
+      "readingTimeMinutes": 18,
       "access": "public",
       "prerequisites": [
         "pose-estimation",
@@ -5952,6 +6204,18 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "compared_with",
+          "target": "dope",
+          "confidence": "medium",
+          "caution": "DOPE's PoseCNN figures, on five YCB-Video objects, agree with PoseCNN's colour-only results without ICP; DOPE trains on synthetic data only."
+        },
+        {
+          "type": "compared_with",
+          "target": "cosypose",
+          "confidence": "medium",
+          "caution": "On YCB-Video CosyPose refines PoseCNN's own detections and coarse poses, so Table 1a measures the added refiner; its 61.3 is PoseCNN's Table II averaged under ADD(-S)."
+        },
         {
           "type": "compared_with",
           "target": "densefusion",
@@ -5977,7 +6241,9 @@ export const modelPages: ModelIndexEntry[] = [
         "primary": "xiang2018-posecnn",
         "references": [
           "wang2019-densefusion",
-          "peng2019-pvnet"
+          "peng2019-pvnet",
+          "tremblay2018-dope",
+          "labbe2020-cosypose"
         ],
         "notes": "Eq. 1 pinhole projection of T; Eq. 2 per-pixel target (unit direction to the centre, Tz) (§III-C).\nEq. 3 PLoss and Eq. 4 SLoss, each with 1/(2m) (§III-D). Eq. 5 ADD and Eq. 6 ADD-S, each with 1/m (§V-B).\nYCB-Video statistics: Table I, §IV-B, §V-A. Table II (YCB-Video AUC, ADD / ADD-S) p. 7; Table III (OccludedLINEMOD) p. 8.\nColour-only comparison with Tekin et al. [29]: Fig. 8(b), §V-G.\n"
       },
@@ -6002,7 +6268,7 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "draft": false,
       "difficulty": "intermediate",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
         "pose-estimation",
@@ -6010,6 +6276,14 @@ export const modelPages: ModelIndexEntry[] = [
         "pinhole-camera-model"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "cosypose",
+          "confidence": "medium",
+          "caution": "CosyPose's Table 1a compares only its single-view refiner, started from PoseCNN's coarse poses, with PVNet; its multi-view stages have no PVNet counterpart."
+        }
+      ],
       "tags": [
         "deep-learning",
         "pose-estimation",
@@ -6024,7 +6298,8 @@ export const modelPages: ModelIndexEntry[] = [
           "fischler1981-ransac",
           "lepetit2009-epnp",
           "he2016-resnet",
-          "xiang2018-posecnn"
+          "xiang2018-posecnn",
+          "labbe2020-cosypose"
         ],
         "notes": "Eq. 1 (unit vector), Eq. 2 (voting score, theta = 0.99), Eqs. 3-4 (weighted mean and covariance), FPS keypoints: Section 3.1.\nEq. 5 (Mahalanobis objective), EPnP initialisation, Levenberg-Marquardt: Section 3.2. Architecture, Eq. 6, data, schedule: Sections 4, 4.1.\nMetrics: Section 5.2. Results: Tables 1-7 (Sections 5.3, 5.4); runtime: Section 5.5.\nCache is the arXiv v1 preprint (1812.11788v1); the page follows the preprint.\n"
       },
@@ -6878,6 +7153,12 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "dope",
+          "confidence": "medium",
+          "caution": "DOPE's image features are the first ten layers of ImageNet-pretrained VGG-19, reduced 512→256→128 before six belief-map stages."
+        },
         {
           "type": "feeds_into",
           "target": "posecnn",

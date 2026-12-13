@@ -1,9 +1,9 @@
 {
   "slug": "mask-rcnn",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
+  "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "40538e8070714780a2037fc90d360392f7f3fe5e46d20706decba3525acd4d28",
+  "pageHash": "828f4fc1f59c87c5dbb909baeac673350ba6c77244cbe9c121c759faf737ef66",
   "sources": [
     {
       "id": "he2017-maskrcnn",
@@ -453,5 +453,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to nocs added, judged by that page's verifier); body not re-read"
 }

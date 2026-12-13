@@ -14,6 +14,10 @@ prerequisites: [convolutional-neural-network]
 failureModes: []
 relations:
   - type: feeds_into
+    target: dope
+    confidence: medium
+    caution: "DOPE's image features are the first ten layers of ImageNet-pretrained VGG-19, reduced 512→256→128 before six belief-map stages."
+  - type: feeds_into
     target: posecnn
     confidence: medium
     caution: "PoseCNN's first stage and the first two FC layers of its rotation branch are VGG16's, initialised from ImageNet weights."

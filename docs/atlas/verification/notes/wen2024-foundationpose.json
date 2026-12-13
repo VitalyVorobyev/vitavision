@@ -1,0 +1,865 @@
+{
+  "slug": "wen2024-foundationpose",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "33fa100cfef171f1ed08c155bef0b09650d4c39c9d56a427b0675c707aa0fa9b",
+  "sources": [
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.txt",
+      "cacheHash": "9f25673eb3a1ba5a0a1f8ae592a08449293c350e376ff5bf36882aaad675b065",
+      "reason": "source_version_mismatch: Cache is the arXiv 2312.08344 preprint with supplementary material ('will be released on the project page upon acceptance'); index entry cites the CVPR 2024 version (doi 10.1109/cvpr52733.2024.01692). All claims judged against the arXiv text."
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.html",
+      "cacheHash": "7720848a45fa89b9d7a921465b8ae97b3e6ed3c0767aa10bcdc22fcd579fb4dd",
+      "reason": "source_version_mismatch: Cache is the arXiv 2312.08344 preprint with supplementary material ('will be released on the project page upon acceptance'); index entry cites the CVPR 2024 version (doi 10.1109/cvpr52733.2024.01692). All claims judged against the arXiv text."
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.pdf",
+      "cacheHash": "2f02b05d5c6ac8ca0b0828bce7d6ffeabfa1fea5f61934a5716acdb348fecebc",
+      "reason": "source_version_mismatch: Cache is the arXiv 2312.08344 preprint with supplementary material ('will be released on the project page upon acceptance'); index entry cites the CVPR 2024 version (doi 10.1109/cvpr52733.2024.01692). All claims judged against the arXiv text."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 78,
+    "derived": 5,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Two test-time setups: model-based (a textured 3D CAD model is given) and model-free (a small set of posed reference images, about 16, is given).",
+      "sourceQuote": "test time: model-based, where a textured 3D CAD model of",
+      "sourceLocator": "§1 para 3; ~16 references in §1 para 5 and Suppl. 'Creating Reference Images'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Two tasks: single-frame pose estimation and video pose tracking. Four task combinations in total (§4.1).",
+      "sourceQuote": "ing), resulting in 4 tasks in total.",
+      "sourceLocator": "§4.1",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "a 2D detection/mask of the object from an off-the-shelf detector (Mask R-CNN or CNOS, §3.3)",
+      "sourceQuote": "CNN [18] or CNOS [47]. We initialize the translation using",
+      "sourceLocator": "§3.3 Pose Initialization",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Output: a pose [R|t] in SE(3) in the camera frame (§3.3).",
+      "sourceQuote": "The input coarse pose [R | t] ∈ SE(3) is then updated",
+      "sourceLocator": "§3.3, before Eq. 8",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Pose estimation: about 1.3 s per object; tracking about 32 Hz (§4.5, 'Running time').",
+      "sourceQuote": "GPU. The pose estimation takes about 1.3 s for one ob-",
+      "sourceLocator": "§4.5 Running time",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "For model-free input, a per-object neural field (SDF geometry + colour, hash-encoded) is fitted in seconds from the reference images (§3.2).",
+      "sourceQuote": "be efficiently performed within seconds. The neural field",
+      "sourceLocator": "§3.2 Field Learning",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Pose hypotheses are initialised from a uniform icosphere of viewpoints times in-plane rotations around the median-depth translation (§3.3).",
+      "sourceQuote": "sample Ns viewpoints from an icosphere centered on the",
+      "sourceLocator": "§3.3 Pose Initialization",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "each is refined by a network that compares a rendering at the hypothesis against a pose-conditioned crop of the observation and predicts a disentangled translation update Δt and rotation update ΔR (Eqs. 8–10).",
+      "sourceQuote": "homogeneous pose update, this disentangled representation",
+      "sourceLocator": "§3.3 Pose Refinement, Eqs. 8–9",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "A hierarchical ranking network embeds each refined hypothesis, runs self-attention over all K embeddings, and outputs scores S in R^K; the highest-scoring pose is returned (§3.4).",
+      "sourceQuote": "with the highest score is selected as the final estimate.",
+      "sourceLocator": "§3.4",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Tracking reuses only the refinement network, seeded with the previous frame's pose (Suppl. 'Pose Tracking').",
+      "sourceQuote": "and the rendering using the previous pose to the pose refine-",
+      "sourceLocator": "Suppl. §5.2 Pose Tracking",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Training data are about 1.2M synthetic images with LLM-prompted diffusion texture augmentation (§3.1, Suppl. 'Synthetic Data').",
+      "sourceQuote": "has about 600K scenes and 1.2M images. The dataset will",
+      "sourceLocator": "Suppl. §5.2 Synthetic Data",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Neural field: geometry Ω: x ↦ s, x ∈ R^3, s ∈ R (signed distance); appearance Φ: (f_Ω(x), n, d) ↦ c, c ∈ R^3_+; surface S = {x | Ω(x)=0} (unnumbered).",
+      "sourceQuote": "outputs a signed distance value s ∈ R. Second, the appear-",
+      "sourceLocator": "§3.2 Field Representation (checked in .html LaTeX)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 1: c(r)=∫_{z(r)-λ}^{z(r)+0.5λ} w(x_i) Φ(f_Ω(x_i), n(x_i), d(x_i)) dt, z(r) the depth from the depth image, λ the truncation distance.",
+      "sourceQuote": "&c(r)=\\int _{z(r)-\\lambda }^{z(r)+0.5\\lambda } w(x_i)\\Phi (f_{\\Omega (x_i)},n(x_i),d(x_i))\\,dt,",
+      "sourceLocator": "§3.2 Eq. 1",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 2: w(x_i) = 1/(1+e^{-αΩ(x_i)}) · 1/(1+e^{αΩ(x_i)}), bell-shaped density peaking at the surface; α sets softness.",
+      "sourceQuote": "\\frac {1}{1+e^{-\\alpha \\Omega (x_i)}}\\frac {1}{1+e^{\\alpha \\Omega (x_i)}},",
+      "sourceLocator": "§3.2 Eq. 2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 3: L_c = 1/|R| Σ_r ||c(r) - c̄(r)||_2.",
+      "sourceQuote": "\\sum _{r\\in \\mathcal {R}}\\left \\| c(r)-\\bar {c}(r) \\right \\|_2, (3)",
+      "sourceLocator": "§3.2 Eq. 3",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 4: L_e = 1/|X_e| Σ |Ω(x) - λ| (empty-space loss; Eqs. 4–6 introduced together with eikonal regularization to the near-surface SDF).",
+      "sourceQuote": "\\sum _{x\\in \\mathcal {X}_{\\textit {e}}} | \\Omega (x)-\\lambda |,",
+      "sourceLocator": "§3.2 Eq. 4",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 5: L_s = 1/|X_s| Σ (Ω(x) + d_x - d_D)^2; d_x, d_D distances from ray origin to the sample point and to the observed depth point.",
+      "sourceQuote": "\\left (\\Omega (x) +d_x - d_D \\right )^2,",
+      "sourceLocator": "§3.2 Eq. 5",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 6: L_eik = 1/|X_s| Σ (||∇Ω(x)||_2 - 1)^2.",
+      "sourceQuote": "( \\left \\|\\nabla \\Omega (x)\\right \\|_2-1 )^2,",
+      "sourceLocator": "§3.2 Eq. 6",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 7: L = w_c L_c + w_e L_e + w_s L_s + w_eik L_eik.",
+      "sourceQuote": "\\mathcal {L}=w_{c}\\mathcal {L}_{c}+w_{\\textit {e}}\\mathcal {L}_{\\textit {e}}+w_{\\textit {s}}\\mathcal {L}_{\\textit {s}}+w_{\\textit {eik}}\\mathcal {L}_{\\textit {eik}}.",
+      "sourceLocator": "§3.2 Eq. 7",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eqs. 8–9: t+ = t + Δt, R+ = ΔR ⊗ R, ⊗ 'update on SO(3)'.",
+      "sourceQuote": "\\boldsymbol {R}^{+}=\\Delta \\boldsymbol {R}\\otimes \\boldsymbol {R}, (9)",
+      "sourceLocator": "§3.3 Eqs. 8–9",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Rotation parameterised as axis-angle (a 6D representation 'achieves similar results', §3.3).",
+      "sourceQuote": "terized in axis-angle representation. We also experimented",
+      "sourceLocator": "§3.3",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 10: L_refine = w1 ||Δt - Δt̄||_2 + w2 ||ΔR - ΔR̄||_2.",
+      "sourceQuote": "w_1\\left \\| \\Delta \\boldsymbol {t}-\\Delta \\bar {\\boldsymbol {t}} \\right \\|_2 + w_2\\left \\| \\Delta \\boldsymbol {R}-\\Delta \\bar {\\boldsymbol {R}} \\right \\|_2,",
+      "sourceLocator": "§3.3 Eq. 10",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Pose ranking: embedding F ∈ R^512 per hypothesis; stacked F = [F_0,…,F_{K-1}]^T ∈ R^{K×512}; scores S ∈ R^K (unnumbered).",
+      "sourceQuote": "average pooling to output a feature embedding F ∈ R512",
+      "sourceLocator": "§3.4 Hierarchical Comparison (checked in .html)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 11: L(i+, i-) = max(S(i-) - S(i+) + α, 0), margin α (reused symbol; distinct from the softness α of Eq. 2).",
+      "sourceQuote": "\\text {max}(\\mathbf {S}(i^{-})-\\mathbf {S}(i^{+})+\\alpha , 0), (11)",
+      "sourceLocator": "§3.4 Eq. 11",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eqs. 12–14: V+ = {i : D(R_i, R̄) < d}, V- = {0,…,K-1}, L_rank = Σ L(i+, i-) over i+ ∈ V+, i- ∈ V-, i+ ≠ i-; D geodesic rotation distance, d a threshold.",
+      "sourceQuote": "\\mathbb {V}^+ &=\\{i \\,:\\, D(\\boldsymbol {R}_i, \\bar {\\boldsymbol {R}})<d \\}",
+      "sourceLocator": "§3.4 Eqs. 12–14 (Eq. 12 also checked in .html: D(\\boldsymbol{R}_{i},\\bar{\\boldsymbol{R}})&lt;d)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 15: i* = argmax_{i∈S_t, i∉S_r} (min_{j∈S_r} D(R_i, R_j)), greedy farthest-rotation selection from the training split S_t, starting from the image with the largest mask.",
+      "sourceQuote": "\\left ( \\min _{j \\in \\mathbb {S}_r} D(\\boldsymbol {R}_i, \\boldsymbol {R}_j) \\right ), (15)",
+      "sourceLocator": "Suppl. 'Creating Reference Images', Eq. 15",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Suppl. §5.3 contrast: homogeneous update x' = ΔT x = ΔR x + Δt, translation applied in the rotated local frame; disentangled form keeps both updates in the camera frame.",
+      "sourceQuote": "applied based on the updated local coordinate system of the",
+      "sourceLocator": "Suppl. §5.3, Fig. 10",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C1: 'We present a unified framework for both pose estimation' ... 'bridges the gap between the two setups' (§1, bullet 1).",
+      "sourceQuote": "We present a unified framework for both pose estimation",
+      "sourceLocator": "§1 contributions bullet 1",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C2: 'We propose a LLM-aided synthetic data generation' pipeline (§1 bullet 2; §3.1).",
+      "sourceQuote": "We propose a LLM-aided synthetic data generation",
+      "sourceLocator": "§1 contributions bullet 2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C3: transformer-based architectures and contrastive learning formulation 'leads to strong generalization when trained solely on synthetic data' (§1 bullet 3; line-wrapped in the cache).",
+      "sourceQuote": "tures and contrastive learning formulation leads to strong",
+      "sourceLocator": "§1 contributions bullet 3",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C4: outperforms existing methods specialized for each task by a large margin; 'It even achieves comparable results to instance-' level methods (§1 bullet 4; Abstract).",
+      "sourceQuote": "Our method outperforms existing methods specialized",
+      "sourceLocator": "§1 contributions bullet 4",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Rendering speeds significantly faster than 'previous render-and-compare' methods [32, 36, 67]; no timing comparison against those methods appears in the paper's tables; only FoundationPose's own timing (§4.5).",
+      "sourceQuote": "nificantly faster than previous render-and-compare meth-",
+      "sourceLocator": "§1 para 5; §4.5 Running time",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Hard: an RGBD sensor ... No RGB-only mode is presented; Fig. 1 marks the method as RGBD.",
+      "sourceQuote": "model-free setups, using RGBD images. As seen in Fig. 1,",
+      "sourceLocator": "§1 para 4; Fig. 1 caption ('× indicates RGBD, like ours')",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Hard: an external 2D detection or mask; Mask R-CNN and CNOS named; 'external 2D detection' as a limitation (Suppl. §5.4).",
+      "sourceQuote": "external 2D detection, which is obtained from methods such",
+      "sourceLocator": "Suppl. §5.4 Limitations",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Model-free needs reference images with ground-truth poses; 'applications in the wild': off-the-shelf SLAM can supply poses; supplemental video not in the cache.",
+      "sourceQuote": "pose is not readily available, we can leverage off-the-shelf",
+      "sourceLocator": "Suppl. 'Creating Reference Images'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Translation initialised from the 3D point at median depth inside the detected box; refinement trained with translation noise up to 0.02/0.02/0.05 m and rotation noise up to 20 degrees (note's inference about coarser inits labelled).",
+      "sourceQuote": "under the magnitude of 0.02m, 0.02m, 0.05m for XYZ axis",
+      "sourceLocator": "Suppl. Pose Hypothesis Generation; §3.3",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Objects normalised into the volume [-1,1] for the neural field.",
+      "sourceQuote": "neural volume bound of [−1, 1]. The",
+      "sourceLocator": "Suppl. Neural Object Field",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Rigid single objects only: state estimation 'beyond single rigid object' is left to future work (§5).",
+      "sourceQuote": "estimation beyond single rigid object will be of interest.",
+      "sourceLocator": "§5",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "False or missing detections frequently bottleneck 6D pose estimation (Suppl. §5.4).",
+      "sourceQuote": "missing detection frequently bottlenecks the 6D pose esti-",
+      "sourceLocator": "Suppl. §5.4",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Fig. 11: texture-less, severely occluded, limited edge cues; method 'fails to estimate the correct orientation'.",
+      "sourceQuote": "fails to estimate the correct orientation.",
+      "sourceLocator": "Suppl. Fig. 11 caption",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 1 (model-free, YCB-Video, ADD): 007_tuna_fish_can 73.7, 025_mug 75.8, 010_potted_meat_can 82.3, 004_sugar_box 87.2, mean ADD 91.5.",
+      "sourceQuote": "025_mug 84.8 29.5 47.3 23.6 86.5 39.2 96.2 75.8",
+      "sourceLocator": "Table 1 (PDF p. 6), Ours ADD column",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Reliance on correspondences 'becomes fragile when applied to textureless objects or under severe occlusion' (§2, OnePose/OnePose++/FS6D).",
+      "sourceQuote": "respondences becomes fragile when applied to textureless",
+      "sourceLocator": "§2 Few-shot Model-free",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Ablation: ADD 91.52 to 89.05 without hierarchical comparison (Table 6).",
+      "sourceQuote": "W/o hierarchical comparison 89.05 96.67",
+      "sourceLocator": "Table 6",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Truncation distance λ = 1 cm over a normalised [-1,1] volume; units of λ relative to the normalised volume not spelled out (?).",
+      "sourceQuote": "truncation distance λ is set to 1 cm. In the training loss,",
+      "sourceLocator": "Suppl. Neural Object Field",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "weights w_e=1, w_s=1000, w_c=100.",
+      "sourceQuote": "we = 1, ws = 1000, wc = 100. Training takes about 2k",
+      "sourceLocator": "Suppl. Neural Object Field",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Depth denoising by erosion and bilateral filtering (Warp) (Suppl. §5.2).",
+      "sourceQuote": "erosion and bilateral filtering. The pose-conditioned crop-",
+      "sourceLocator": "Suppl. §5.2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Network inputs cropped and resized to 160x160.",
+      "sourceQuote": "sized into 160×160 before sending to the network. In the",
+      "sourceLocator": "Suppl. Pose Hypothesis Generation",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Crop size derived from the projected, slightly enlarged object diameter (§3.3).",
+      "sourceQuote": "then project the slightly enlarged object diameter (the max-",
+      "sourceLocator": "§3.3",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 1 (model-free, YCB-Video, AUC mean ADD-S / ADD): PREDATOR 71.0 / 24.3; LoFTR 52.5 / 26.2; FS6D-DPM 88.4 / 42.1; Ours 97.4 / 91.5; all 16 refs; FS6D-DPM fine-tuned, Ours not.",
+      "sourceQuote": "MEAN 71.0 24.3 52.5 26.2 88.4 42.1 97.4 91.5",
+      "sourceLocator": "Table 1 (PDF p. 6)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table 2 (model-free, LINEMOD, ADD-0.1d avg): OnePose 63.6 (200); OnePose++ 76.9 (200); LatentFusion 87.1 (16); FS6D 88.9 (16); FS6D + ICP 91.5 (16); Ours 99.9 (16).",
+      "sourceQuote": "FS6D [22] + ICP RGBD ✗ 16 78.0 88.5 91.0 89.5 97.5 92.0 75.5 99.5 99.5 96.0 87.5 97.0 97.5 91.5",
+      "sourceLocator": "Table 2 (PDF p. 7)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 3 (model-based, BOP AR, LM-O / T-LESS / YCB-V / mean): SurfEmb + ICP 75.8 / 82.8 / 80.6 / 79.7; MegaPose-RGBD 58.3 / 54.3 / 63.3 / 58.6; GCPose 65.2 / 67.9 / - / -; Ours 78.8 / 83.0 / 88.0 / 83.3; OSOP + ICP 48.2 / - / 57.2 / -; (PPF, Sift) + Zephyr 59.8 / - / 51.6 / -; OVE6D 49.6 / 52.3 / - / -.",
+      "sourceQuote": "MegaPose-RGBD [32] ✓ 58.3 54.3 63.3 58.6",
+      "sourceLocator": "Table 3 (PDF p. 7)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Tracking, YCBInEOAT (Table 4, 'All', ADD-S / ADD): se(3)-TrackNet 95.53 / 92.66; RGF 39.90 / 29.98; Bundle-Track 92.53 / 87.34; BundleSDF 93.77 / 86.95; Wüthrich 89.18 / 78.28; Ours 96.42 / 93.09; Ours† (estimated initial pose) 96.40 / 93.22.",
+      "sourceQuote": "ADD 92.66 29.98 87.34 86.95 78.28 93.09 93.22",
+      "sourceLocator": "Table 4 (PDF p. 7)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Tracking, YCB-Video (Table 5, 'All Frames', ADD / ADD-S): DeepIM 82.3 / 91.9; se(3)-TrackNet 93.0 / 95.7; PoseRBPF 87.5 / 95.2; Wüthrich 78.0 / 90.2; RGF 59.2 / 74.3; ICG 86.4 / 96.5; Ours 96.0 / 97.9; Ours† (model-free) 93.7 / 97.5.",
+      "sourceQuote": "All Frames 82.3 91.9 93.0 95.7 87.5 95.2 78.0 90.2 59.2 74.3 86.4 96.5 96.0 97.9 93.7 97.5",
+      "sourceLocator": "Table 5 (PDF p. 8)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table 6 (YCB-Video model-free 16 refs, ADD / ADD-S): proposed 91.52 / 97.40; w/o LLM 90.83 / 97.38; w/o transformer 90.77 / 97.33; w/o hierarchical 89.05 / 96.67; InfoNCE 89.39 / 97.29.",
+      "sourceQuote": "Ours-InfoNCE 89.39 97.29",
+      "sourceLocator": "Table 6 (PDF p. 8); setup in §4.5 Ablation Study",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Fig. 6: 'saturates at 12 images'; with 4 images exceeds FS6D with 16. Fig. 7: 'The gain saturates around 1M'.",
+      "sourceQuote": "and saturates at 12 images for both metrics. Notably, even",
+      "sourceLocator": "§4.5",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "BOP leaderboard '6D localization of unseen objects': ranked first at the time of submission, 0.03 ahead of the previous best on the ARCore column (Suppl. §5.1, Fig. 8).",
+      "sourceQuote": "considerable margin of 0.03 on ARCore , setting a new benchmark record on the leaderboard.",
+      "sourceLocator": "Suppl. Fig. 8 caption; §5.1",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Stated relation: MegaPose (labbe2022-megapose, [32]) — 'which renders multiple views around' the coarse pose; a single view suffices; proposed type none (no page), confidence low.",
+      "sourceQuote": "like MegaPose [32], which renders multiple views around",
+      "sourceLocator": "§3.3 Pose Refinement; also §3.4 ('similarity scalar as typically done [2, 32, 46]'); Table 3",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "FS6D row: FS6D 'requires fine-' tuning on the target dataset (§4.3); its texture augmentation 'yields artifacts such as seams' due to 'random UV mapping' (§3.1).",
+      "sourceQuote": "depth. Among RGBD methods, FS6D [22] requires fine-",
+      "sourceLocator": "§4.3; §3.1",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Gen6D 'requires fine-tuning'; 'reliance on correspondences becomes fragile...' (§2); type none.",
+      "sourceQuote": "ties with out-of-distribution test set, it requires fine-tuning.",
+      "sourceLocator": "§2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "NeRF-Pose / NeRF row: 'Differently, we' 'introduce the neural object field' on an SDF; 'Compared to NeRF [44], the SDF representation' gives higher-quality depth rendering and removes the density threshold (§3.2); type none.",
+      "sourceQuote": "to NeRF [44], the SDF representation",
+      "sourceLocator": "§2; §3.2 Field Representation",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "BundleSDF row: 'the volumetric rendering over truncated near-surface regions [71]'; 'we adopt the hybrid SDF model [71]'; 'We do not use the uncertain free-space loss [71]'; type none, confidence high; BundleSDF also a Table 4 baseline.",
+      "sourceQuote": "tively. We do not use the uncertain free-space loss [71], as",
+      "sourceLocator": "§3.2 Field Learning; Table 4",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "PoseCNN row: cited for 'direct regression [37, 73]' (§2), for ADD / ADD-S and YCB-Video (§4.1, §4.2); PoseRBPF's initial pose in Table 5 is 'PoseCNN'; type none, confidence high.",
+      "sourceQuote": "pose is often solved by direct regression [37, 73], or con-",
+      "sourceLocator": "§2; §4.1–4.2; Table 5",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "DenseFusion, PVNet: not cited by name; instance-level group [20, 21, 31, 50, 68] are PVN3D, FFB6D, CosyPose, Pix2Pose, [68].",
+      "sourceQuote": "ods [20, 21, 31, 50, 68] are known as instance-level because",
+      "sourceLocator": "§1 para 1; reference list",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "CosyPose (labbe2020-cosypose, [31]): grouped with instance-level methods needing a textured CAD model at training time (§1); type none, confidence low.",
+      "sourceQuote": "they only work on the specific object instance determined at",
+      "sourceLocator": "§1 para 1; §2 ('Instance-level pose estimation methods [20, 21, 31, 50] assume a textured CAD model')",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "ICP, PPF row: ICP only as refinement added to baselines; own result 'without fine-tuning on the target dataset or ICP refinement' (§4.3); '(PPF, Sift) + Zephyr [48]' is a Table 3 row; type none.",
+      "sourceQuote": "(PPF, Sift) + Zephyr [48] ✓ 59.8 - 51.6 -",
+      "sourceLocator": "Table 3; §4.3",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "DeepIM, se(3)-TrackNet, PoseRBPF need training on the same instances; Wüthrich, RGF, ICG and the method apply to novel objects given a CAD model (§4.4).",
+      "sourceQuote": "DeepIM [36], se(3)-TrackNet [67] and PoseRBPF [8] need",
+      "sourceLocator": "§4.4",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Builds on: labbe2022-megapose, he2017-maskrcnn, he2016-resnet, dosovitskiy2020-vit, vaswani2017-attention, xiang2018-posecnn (ResNet-34 ResBlock in Fig. 9; patches after ViT [9]; transformer encoder [62]).",
+      "sourceQuote": "refinement and selection networks. The ResBlock is from ResNet-34 [17].",
+      "sourceLocator": "Suppl. Fig. 9; §3.3 ('tokenized by dividing into patches [9]', 'transformer encoder [62]')",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Hypothesis generation Ns=42 viewpoints x Ni=12 in-plane rotations.",
+      "sourceQuote": "tion, Ns = 42, Ni = 12. To train the refinement network,",
+      "sourceLocator": "Suppl. Pose Hypothesis Generation",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Training data: about 600K scenes / 1.2M images, Objaverse-LVIS (40K+ objects, 1156 categories) and GSO, LLM-prompted TexFusion texture augmentation, Isaac Sim path tracing.",
+      "sourceQuote": "LVIS subset that consists of more than 40K objects belong-",
+      "sourceLocator": "§3.1; Suppl. Synthetic Data",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "'Code and data developed in this work will be released' (§1).",
+      "sourceQuote": "Code and data developed in this work will be released.",
+      "sourceLocator": "§1",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Geometry MLP 2 layers hidden 64, feature dim 16; appearance MLP 3 layers hidden 64 sigmoid; hash 4 levels, 16 to 128 feature vectors, level dim 2, table 2^22; ray batch 2048; ~2k steps.",
+      "sourceQuote": "encoding [45] in CUDA and simplify to 4 levels, with num-",
+      "sourceLocator": "Suppl. Neural Object Field",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Refiner: transformer embedding 512, 4 heads, feed-forward 512; 50 epochs; iterations 1 training, 5 estimation / 1 tracking; w1 = w2 = 1.",
+      "sourceQuote": "individual training stage takes 50 epochs. The refinement",
+      "sourceLocator": "Suppl. Pose Hypothesis Generation",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Ranker: α=0.1 margin, d=10 degrees, K=5, 25 epochs, end-to-end fine-tune 5 epochs.",
+      "sourceQuote": "network. In the training loss (Eq. 11), α is set to 0.1. The",
+      "sourceLocator": "Suppl. Pose Selection; §5.2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Training about a week on 4 NVIDIA V100 GPUs.",
+      "sourceQuote": "conducted over synthetic data which takes about a week on",
+      "sourceLocator": "Suppl. §5.2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Synthetic data: 70 to 90 objects per scene, scale 5 to 30 cm, platform 1 to 1.5 m, 0 to 5 lights, Nc=2 cameras radius 0.2 to 3.0 m, 662 HDR backgrounds, 3 to 5 texture seeds.",
+      "sourceQuote": "the background from 662 HDR images obtained from Poly",
+      "sourceLocator": "Suppl. Synthetic Data",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Metrics: AUC of ADD and ADD-S, ADD-0.1d, BOP AR of VSD, MSSD, MSPD (§4.2).",
+      "sourceQuote": "Average recall (AR) of VSD, MSSD and MSPD metrics",
+      "sourceLocator": "§4.2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Running time: i9-10980XE + RTX 3090; ~1.3 s (init 4 ms, refinement 0.88 s, selection 0.42 s); tracking ~32 Hz.",
+      "sourceQuote": "ject, where pose initialization takes 4 ms, refinement takes",
+      "sourceLocator": "§4.5 Running time",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Datasets LINEMOD, Occluded-LINEMOD, YCB-Video, T-LESS, YCBInEOAT (§4.1).",
+      "sourceQuote": "We consider 5 datasets: LINEMOD [23], Occluded-",
+      "sourceLocator": "§4.1",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "Camera intrinsics are needed for projecting the object origin and cropping (§3.3; ?, intrinsics are implicit in 'project the object origin to the image space').",
+      "sourceQuote": "origin to the image space to determine the crop center.",
+      "sourceLocator": "§3.3 Pose Refinement",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "Answer to `?`: the paper never lists intrinsics as an input; projection of the object origin and diameter, and back-projecting the median-depth point to a 3D translation, require them. The only explicit mention is that synthetic data store 'camera parameters' (Suppl. 'Synthetic Data'). The note's inference is correct and correctly marked as implicit."
+    },
+    {
+      "id": "c039",
+      "claim": "Tracking assumes the previous-frame pose is close enough for one refinement pass (Suppl. 'Pose Tracking'; 1 iteration at test time).",
+      "sourceQuote": "set to 5 for pose estimation and 1 for tracking. The com-",
+      "sourceLocator": "Suppl. Pose Hypothesis Generation",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "The iteration count is stated; 'assumes ... close enough' is the note's inference (the paper states no such assumption), consistent with the 1-iteration setting and the training perturbation magnitudes. Label it as inference like Assumption 5."
+    },
+    {
+      "id": "c052",
+      "claim": "Precision (fp16/fp32) is not stated.",
+      "sourceQuote": "applied to the real world data and runs on one NVIDIA RTX",
+      "sourceLocator": "Suppl. §5.2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "Absence check: grep of .txt/.html for fp16, fp32, half, precision, mixed returns no numeric-precision statement. Correct."
+    },
+    {
+      "id": "c075",
+      "claim": "Product 504 is the note's arithmetic; test-time K not stated (?); K=5 is the training value.",
+      "sourceQuote": "rotations, resulting in Ns · Ni global pose initializations",
+      "sourceLocator": "§3.3; §3.4; Suppl. Pose Selection ('number of pose hypotheses K = 5')",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "42 × 12 = 504, correct. Answer to `?`: no test-time K is printed. §3.3 sends all Ns·Ni initializations to the refiner and §3.4 ranks 'a list of refined pose hypotheses' with self-attention that 'naturally generalizes to varying lengths of K', so K = 504 at test time is implied but never stated; keep the `?` but it can say 'implied Ns·Ni = 504'."
+    },
+    {
+      "id": "c086",
+      "claim": "Atlas slugs named: pose-estimation, densefusion, posecnn, pvnet, icp-registration, point-pair-feature-matching, mask-rcnn, transformer, resnet, vit; new slug foundationpose.",
+      "sourceQuote": "We present FoundationPose, a unified foundation model",
+      "sourceLocator": "Abstract (repo check, not a paper claim)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "Filesystem check: all ten slugs exist (concepts/pose-estimation, concepts/transformer, models/densefusion, models/posecnn, models/pvnet, models/mask-rcnn, models/resnet, models/vit, algorithms/icp-registration, algorithms/point-pair-feature-matching). No content/{algorithms,models,concepts}/foundationpose.md exists; the slug is free (only the /papers/wen2024-foundationpose register entry uses the name). megapose, cosypose, bundlesdf, nerf pages do not exist, as the note says. Paper ids labbe2022-megapose, labbe2020-cosypose and the six 'Builds on' ids are registered."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c044",
+      "claim": "Tracking with an estimated start pose and with the model-free object (Ours†) is slightly below the model-based GT-initialised result on YCB-Video (93.7 vs 96.0 ADD, 'All Frames', Table 5).",
+      "location": "# Failure regime 4",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Initial pose GT GT PoseCNN GT GT GT GT GT",
+      "sourceLocator": "Table 5 (PDF p. 8) header rows; caption: 'Ours† represents our method under the model-free setup with reference images'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "In Table 5 Ours† is GT-initialised (Initial pose = GT, no re-initialization); only the setup differs (model-free vs model-based). The estimated-initial-pose Ours† is Table 4 (YCBInEOAT). Numbers 93.7 vs 96.0 are correct.",
+      "proposedFix": "'Tracking with an estimated start pose and with the model-free object (Ours†) is slightly below the model-based GT-initialised result' → 'Tracking the model-free object (Ours†, reference images, GT initial pose) is slightly below the model-based result, also GT-initialised,'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c062",
+      "claim": "MegaPose is also described in the paper as a rendering-based novel-object method [32, 55] (§2).",
+      "location": "# Stated relations, MegaPose row, notes",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "tion, recent efforts [32, 55] aim for instant pose estimation",
+      "sourceLocator": "§2 CAD Model-based Object Pose Estimation; §1 para 5; §3.4",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "§2 says [32, 55] (MegaPose, OSOP) aim for instant pose estimation of arbitrary novel objects given a CAD model at test time — it does not call them rendering-based (OSOP is not). The render-and-compare label is §1's '[32, 36, 67]'. The note also misses §3.4's contrast with MegaPose's absolute similarity scoring.",
+      "proposedFix": "'MegaPose is also described in the paper as a rendering-based novel-object method [32, 55] (§2).' → 'MegaPose is grouped with OSOP as instant novel-object methods that need a CAD model at test time [32, 55] (§2), listed among \"previous render-and-compare methods [32, 36, 67]\" (§1), and its per-hypothesis similarity scoring (\"as typically done [2, 32, 46]\") is what the hierarchical ranker replaces (§3.4).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "NeuS/VolSDF-style weighting is cited as [65] (Eq. 2 'bell-shaped probability density function [65]').",
+      "location": "# Stated relations, NeRF row, notes",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "where w(xi ) is the bell-shaped probability density function",
+      "sourceLocator": "§3.2 after Eq. 2; reference [65]",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "[65] is NeuS (Wang et al. 2021). VolSDF is not cited anywhere in the paper ([74] is Yariv et al. 2020, IDR).",
+      "proposedFix": "'NeuS/VolSDF-style weighting is cited as [65]' → 'NeuS-style weighting is cited as [65] (NeuS)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "How triplet positives/negatives are defined: within each pair i+ and i- are labelled by the ADD metric against ground truth; V+ only filters pairs to those whose positive is within rotation d of ground truth; unlike a standard triplet loss the anchor is not shared because each hypothesis has its own pose-conditioned crop.",
+      "location": "# Core idea, Equations, Eqs. 12–14 bullet (append)",
+      "sourceQuote": "which are determined by computing the ADD metric [73]",
+      "sourceLocator": "§3.4 after Eq. 11",
+      "sourceId": "wen2024-foundationpose",
+      "proposedFix": "Append to the Eqs. 12–14 bullet: 'Within a pair, $i^+$ and $i^-$ are labelled by the ADD metric against ground truth [73]; unlike a standard triplet loss the anchor is not shared, since each hypothesis has its own pose-conditioned crop (§3.4).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Table 1 protocol: all methods receive the perturbed ground-truth bounding box as 2D detection, and baseline numbers are adopted from FS6D [22]; the Table 1 result is not with a real detector.",
+      "location": "# Applicability, Table 1 bullet (append)",
+      "sourceQuote": "lowing [22], all methods are given the perturbed ground-",
+      "sourceLocator": "§4.3 Model-free",
+      "sourceId": "wen2024-foundationpose",
+      "proposedFix": "Append to the Table 1 bullet: 'All methods are given the perturbed ground-truth bounding box as 2D detection; baseline numbers are taken from [22] (§4.3).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Table 3 detections: all methods use Mask R-CNN 2D detections (the BOP leaderboard entry instead uses CNOS, Suppl. §5.1).",
+      "location": "# Applicability, Table 3 bullet (append)",
+      "sourceQuote": "LESS [25]. All methods use Mask R-CNN [18] for 2D de-",
+      "sourceLocator": "§4.3 Model-based; Suppl. §5.1",
+      "sourceId": "wen2024-foundationpose",
+      "proposedFix": "Append to the Table 3 bullet: 'All methods use Mask R-CNN detections (§4.3); the BOP leaderboard entry uses CNOS (Suppl. §5.1).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Table 4 setup label missing: YCBInEOAT tracking is reported under the model-based setup, with GT initial pose for all methods except Ours†.",
+      "location": "# Applicability, Table 4 bullet",
+      "sourceQuote": "der the model-based setup are presented in Table 4. Our",
+      "sourceLocator": "§4.4",
+      "sourceId": "wen2024-foundationpose",
+      "proposedFix": "'Tracking, YCBInEOAT (Table 4, \"All\", ADD-S / ADD)' → 'Tracking, YCBInEOAT (Table 4, model-based, GT initial pose except Ours†, \"All\", ADD-S / ADD)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "Tracking protocol: no re-initialization on tracking loss unless specified; in Table 5 DeepIM was re-initialised 290 times and PoseRBPF (column 'PoseRBPF + SDF', PoseCNN-initialised) 2 times, which qualifies the comparison.",
+      "location": "# Applicability, Table 5 bullet (append)",
+      "sourceQuote": "Re-initialization Yes (290) No Yes (2) No No No No No",
+      "sourceLocator": "Table 5 header; §4.4 ('no re-initialization is applied to the evaluated methods in the case of tracking lost')",
+      "sourceId": "wen2024-foundationpose",
+      "proposedFix": "Append to the Table 5 bullet: 'No re-initialization after tracking loss except DeepIM (290) and PoseRBPF + SDF (2, PoseCNN-initialised); all others GT-initialised (Table 5, §4.4).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o006",
+      "description": "Training mixes neural-field renderings (from fields pretrained on a random number of synthetic reference images) with model-based OpenGL renderings, which is how one network covers both setups.",
+      "location": "# Core idea, after the training-data sentence",
+      "sourceQuote": "ral object field with a random number of synthetic reference",
+      "sourceLocator": "Suppl. §5.2 Implementation Details",
+      "sourceId": "wen2024-foundationpose",
+      "proposedFix": "Add after 'Training data are about 1.2M synthetic images ... (§3.1, Suppl. \"Synthetic Data\").': 'During training, renderings from per-asset neural fields (pretrained on a random number of synthetic reference images) are mixed with OpenGL model-based renderings so one network covers both setups (Suppl. §5.2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o007",
+      "description": "The eikonal weight w_eik in Eq. 7 has no value in the paper; the note lists w_e, w_s, w_c only, without saying w_eik is unstated.",
+      "location": "# Numerical sensitivity, neural-field bullet",
+      "sourceQuote": "we = 1, ws = 1000, wc = 100. Training takes about 2k",
+      "sourceLocator": "Suppl. Neural Object Field",
+      "sourceId": "wen2024-foundationpose",
+      "proposedFix": "'weights $w_e=1$, $w_s=1000$, $w_c=100$ (Suppl. \"Neural Object Field\")' → 'weights $w_e=1$, $w_s=1000$, $w_c=100$ (Suppl. \"Neural Object Field\"); $w_{eik}$ is not given'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/wen2024-foundationpose.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 6 part 2 first pass; fixes then applied as dictated, not re-read"
+}

@@ -30,8 +30,8 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 
 ## Current state (2026-12-12)
 
-154 published pages (59 algorithms · 59 models · 36 concepts) · 13 narratives · 180 registered
-sources (178 papers, 2 repos) · 166 research notes (55 v2, 111 v1) · 44 notes with no page of their
+158 published pages (62 algorithms · 59 models · 37 concepts) · 13 narratives · 187 registered
+sources (185 papers, 2 repos) · 169 research notes (58 v2, 111 v1) · 44 notes with no page of their
 own. Per-field coverage: `docs/atlas/coverage.md`.
 
 ## Workstream status
@@ -64,7 +64,7 @@ Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-st
 - **Unverifiable findings** (178): mostly licence, checkpoint size and repo facts that need the
   implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
   cache the repos where a page states repo facts.
-- **Note ledgers:** 22 of 166 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
+- **Note ledgers:** 25 of 169 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
   at ingestion (rule above); whether to backfill existing notes — status to confirm.
 
 ### I — Coverage waves
@@ -86,7 +86,10 @@ ingest → verify notes → pages → verify pages → one PR.
   `image-based-visual-servoing`, `hybrid-2-5d-visual-servoing`, `photometric-visual-servoing`. Nine
   verified notes. Open: position-based servoing (Wilson 1996 has no open copy), the learning-based
   and grasping rows, ViSP as a `repo:` source.
-- **Wave 3 — hand-eye & robot-camera calibration.**
+- **Wave 3 — hand-eye & robot-camera calibration:** first pass done. Pages: `hand-eye-calibration`
+  (survey concept), `horaud-dornaika-handeye`, `dornaika-robot-world-handeye`, `andreff-sfm-handeye`;
+  `tsai-lenz-handeye` re-verified. Three verified notes. Open: six papers with no open copy (Shiu–Ahmad
+  1989, Chou–Kamel 1991, Park–Martin 1994, Zhuang 1994, Daniilidis 1999, Strobl–Hirzinger 2006).
 - Later waves by field, in the order listed in `coverage.md`.
 - Carried over from the previous plan and folded into the waves: survey concept
   `multi-scale-feature-fusion` (FPN, U-Net, HRNet, DeepLab/ASPP, SegFormer, DPT) — segmentation wave;
@@ -97,7 +100,7 @@ ingest → verify notes → pages → verify pages → one PR.
 
 ### H — Note v2 migration
 
-111 of 166 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
+111 of 169 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
 `# Stated relations`), so relations on most pages cannot be confirmed against the counterpart's note.
 Method: paper-ingest **Refresh mode** (insert-only sections, one Sonnet agent per note, `git diff` shows
 insertions only), then a per-page relation audit — each edge *supported* / *unsupported* / *new

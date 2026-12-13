@@ -7,7 +7,7 @@ domain: calibration
 tasks: [hand-eye-calibration]
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: []
+prerequisites: [hand-eye-calibration]
 failureModes: []
 sources:
   primary: daniilidis1999-hand-eye

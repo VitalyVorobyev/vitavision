@@ -1,0 +1,535 @@
+{
+  "slug": "horaud-dornaika-handeye",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "b2ff6594016b3d950d82377b5a8694277babf02488e04821703126568d17028a",
+  "sources": [
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.txt",
+      "cacheHash": "356882ff0a2dd8f7ea098113dbcd672ffbb9551c490a7383dae89f2206e7ff81"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.pdf",
+      "cacheHash": "aec3cc7a3970ec159497f0fc5f3111a22d40b1a006d8da1dd0de9ccb28d77d60"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.txt",
+      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
+      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+    },
+    {
+      "id": "andreff2001-sfm",
+      "cacheFile": "docs/papers/.cache/andreff2001-sfm.txt",
+      "cacheHash": "fcef5471a98653c8cf05af9d9845155e58f522de3741557bfc8cb7a159238be5"
+    },
+    {
+      "id": "andreff2001-sfm",
+      "cacheFile": "docs/papers/.cache/andreff2001-sfm.pdf",
+      "cacheHash": "b96802692a4d615c1d3133c71a896e530e8b2e207acd9b5c58d3097d9290fdc7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 48,
+    "derived": 5,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "A_i — transform that maps coordinates from the calibration frame to the camera frame at position i",
+      "sourceQuote": "from the calibration frame to the camera frame in its two",
+      "sourceLocator": "Sec. 2.1, p.2",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "X — hand-eye transform that maps coordinates from the hand frame to the sensor frame (classical formulation)",
+      "sourceQuote": "between the hand frame and the sensor frame",
+      "sourceLocator": "Sec. 2.1, p.2",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Y — transform that maps coordinates from the hand frame to the calibration frame at position 1 (new formulation); X = A_1 Y",
+      "sourceQuote": "the hand frame to the calibration frame, when the hand-eye",
+      "sourceLocator": "Sec. 2.2, Eq. 6, p.3",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "A = A_2 A_1^{-1} and B = B_2^{-1} B_1 — camera motion and hand motion between two positions; B comes from the robot's kinematic model",
+      "sourceQuote": "B = B2−1 B1",
+      "sourceLocator": "Eqs. 3-4, p.2",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "M_i = C A_i — the 3x4 perspective matrix, written M_i = [N_i n_i] with N_i its 3x3 block; C — camera intrinsic matrix",
+      "sourceQuote": "where Ni is a 3×3 matrix and ni is a 3-vector",
+      "sourceLocator": "Eq. 5, Sec. 4, p.4",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The second formulation takes M_i and returns Y, so the camera's intrinsic and extrinsic parameters need not be separated",
+      "sourceQuote": "the extrinsic and intrinsic parameters of the camera need not be made explicit",
+      "sourceLocator": "Abstract / Sec. 1",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "AX = XB splits into n_A = R_X n_B and (R_A - I) t_X = R_X t_B - t_A",
+      "sourceQuote": "(RA − I)tX = RX tB − tA",
+      "sourceLocator": "Eqs. 16, 18, p.4",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Substituting X = A_1 Y and premultiplying by C gives M_2 Y = M_1 Y B",
+      "sourceQuote": "M2 Y = M 1 Y B",
+      "sourceLocator": "Eq. 7, p.3",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "With N = N_1^{-1} N_2 and t_N = N_1^{-1}(n_2 - n_1): n_N = R_Y n_B, (N - I) t_Y = R_Y t_B - t_N",
+      "sourceQuote": "(N − I)tY = RY tB − tN",
+      "sourceLocator": "Eqs. 22-24, p.5",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "With more than two positions every equation is written against position 1, M_i Y = M_1 Y B_1i, so N = N_1^{-1} N_i and t_N = N_1^{-1}(n_i - n_1); the classical formulation instead uses consecutive motions A_{i-1,i} X = X B_{i-1,i}",
+      "sourceQuote": "Mi Y = M1 Y B1i",
+      "sourceLocator": "Eqs. 13-14, Sec. 2.3, p.3",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Common structure v'_i = R v_i, (K_i - I) t = R p_i - p'_i; classical (n_B, n_A, R_X, R_A, t_B, t_A, t_X); perspective (n_B, n_N, R_Y, N, t_B, t_N, t_Y); one solver serves both",
+      "sourceQuote": "(K − I)t = Rp − p′",
+      "sourceLocator": "Eqs. 25-26, p.5",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "f1(R) = sum ||v'_i - R v_i||^2 = q^T A q, A = sum A_i, A_i = (Q(v'_i) - W(v_i))^T (Q(v'_i) - W(v_i))",
+      "sourceQuote": "Ai = (Q(vi′ ) − W (vi ))T (Q(vi′ ) − W (vi ))",
+      "sourceLocator": "Eqs. 27, 29, Sec. 5.1, pp.5-6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Q(.), W(.) are the 4x4 matrices of left and right quaternion multiplication, the 3-vectors being pure-imaginary quaternions",
+      "sourceQuote": "r ∗ q = Q(r)q = W (q)r",
+      "sourceLocator": "Appendix A, p.11",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "f2(R, t) = sum ||R p_i - (K_i - I) t - p'_i||^2",
+      "sourceQuote": "∥Rpi − (Ki − I)t − p′i ∥2",
+      "sourceLocator": "Eq. 28, p.5",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Joint criterion min lambda1 f1 + lambda2 f2 + lambda (1 - q^T q)^2 with seven unknowns (four for q, three for t)",
+      "sourceQuote": "min(f (q, t) + λ(1 − q T q)2 )",
+      "sourceLocator": "Eq. 30, p.6; 'be estimated is 7 (4 for the unit quaternion and 3 for the' (Sec. 5.2)",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "lambda1 = lambda2 = 1 and lambda = 2 x 10^6",
+      "sourceQuote": "λ = 2 × 106",
+      "sourceLocator": "Sec. 5.2, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The rotation matrix follows from v' = q v q̄ (quaternion product with the conjugate q̄)",
+      "sourceQuote": "v′ = q∗v∗q",
+      "sourceLocator": "Eq. 34, Appendix A, p.12",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Input: at least three hand positions (two independent motions)",
+      "sourceQuote": "In order to estimate R and t at least two",
+      "sourceLocator": "Sec. 4, p.5",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Closed-form variant: q is the eigenvector of A for its smallest eigenvalue",
+      "sourceQuote": "eigenvector of A associated with its smallest (positive)",
+      "sourceLocator": "Sec. 5.1, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Closed-form variant: with R fixed, solve the linear least-squares problem (K_i - I) t = R p_i - p'_i stacked over all motions",
+      "sourceQuote": "squares problem that can be easily solved using standard",
+      "sourceLocator": "Sec. 5.1, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Joint variant: minimise the joint criterion with Levenberg-Marquardt",
+      "sourceQuote": "the Levenberg-Marquardt non linear minimization method as",
+      "sourceLocator": "Sec. 5.2, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The authors were unable to solve the joint problem in closed form",
+      "sourceQuote": "We have been unable to solve this problem in closed form.",
+      "sourceLocator": "Sec. 5.2, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Convert q to the rotation matrix (Appendix A); in the joint variant the penalty only keeps ||q|| close to 1, so normalising q first is an implementation convention",
+      "sourceQuote": "for λ insure that the module of q is closed to 1",
+      "sourceLocator": "Sec. 5.2, p.6; R(q) in Appendix A",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Rust qmul is the Hamilton product with (w,x,y,z) ordering",
+      "sourceQuote": "r ∗ q = Q(r)q = W (q)r",
+      "sourceLocator": "Appendix A, p.11",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "rotate(q, v) = q v conj(q), v embedded as a pure quaternion",
+      "sourceQuote": "v′ = q∗v∗q",
+      "sourceLocator": "Eq. 34, p.12",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "criterion: f2 computed as sum_r (rotate(q,p) - (K - I)t - p')_r^2 plus lambda (1 - q^T q)^2, with 3x3 K_i",
+      "sourceQuote": "and λ(1 − q T q)2 is a penalty function that guarantees that",
+      "sourceLocator": "Eq. 30, Sec. 5.2, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Doc comment '/// f1 + f2 + lambda (1 - q^T q)^2 for x = (q, t); lambda1 = lambda2 = 1 (Eq. 30).', f1 loop over (v, v'), return f1 + f2 + penalty; intro 'The criterion of Eq. (30) that Levenberg-Marquardt minimises in the joint variant'",
+      "sourceQuote": "min(f (q, t) + λ(1 − q T q)2 )",
+      "sourceLocator": "Eq. 30, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The perspective formulation assumes the intrinsic parameters are constant during calibration; the paper calls this assumption not very realistic and says it may cause problems in practice",
+      "sourceQuote": "this assumption is not very realistic",
+      "sourceLocator": "Sec. 8, p.11",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Linear, decoupled solutions degrade when errors are present: the geometric properties that justify linearising the rotation equation do not hold under noise",
+      "sourceQuote": "properties allowing the linearization of the rotation equation",
+      "sourceLocator": "Sec. 3, p.4",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "In the paper's simulations the closed-form method behaves almost like the linear Tsai-Lenz method, while the joint non-linear method is more accurate; the paper concludes that decoupling rotation and translation introduces a bias",
+      "sourceQuote": "and closed-form method have almost the same behaviour",
+      "sourceLocator": "Sec. 6, p.7",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Data set 3 (classical): rotation measure 0.014 (Tsai-Lenz) and 0.036 (closed-form) against 0.258 (non-linear); translation measure 0.058 against 0.23 and 0.223",
+      "sourceQuote": "Non-linear optimization 0.258 0.058 0.21",
+      "sourceLocator": "Table 3, p.9",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "the authors attribute this to an imperfectly calibrated robot kinematic chain",
+      "sourceQuote": "chain is not perfectly calibrated and therefore there are",
+      "sourceLocator": "Sec. 7, p.10",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The paper nonetheless states a preference for the non-linear technique",
+      "sourceQuote": "practice we prefer the non-linear technique.",
+      "sourceLocator": "Sec. 7, p.11",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "data set 1 supplied only extrinsic parameters, so the comparison of MY = M'YB with AX = XB rests on data sets 2 and 3 (7 and 6 positions)",
+      "sourceQuote": "For the first set only the extrinsic",
+      "sourceLocator": "Sec. 7, p.10",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "On those, the paper reports the new formulation as giving a better estimate than the classical one",
+      "sourceQuote": "the new formulation provides a better estimation of the",
+      "sourceLocator": "Sec. 7, p.10",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The cost of evaluating the criterion does not grow with the number of motions, since the sums collapse into fixed 4x4 matrices and vectors",
+      "sourceQuote": "terms of this error function is constant with respect to n,",
+      "sourceLocator": "Sec. 5.2, Eq. 32, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Frontmatter notes locators: AX = XB (Eq. 1), A = A2 A1^-1 (Eq. 3), B = B2^-1 B1 (Eq. 4), MY = M'YB (Eq. 2, 7), M_i = C A_i (Eq. 5), X = A1 Y (Eq. 6), Eqs. 25, 26, 29, 30, 34",
+      "sourceQuote": "M Y = M ′Y B (2)",
+      "sourceLocator": "Sec. 1-5, App. A",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "[Andreff et al. 2001] needs no calibration target",
+      "sourceQuote": "No calibration rig will be allowed.",
+      "sourceLocator": "Sec. 1, p.1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "camera motions come from structure-from-motion, known only up to one global scale, which is estimated alongside the hand-eye transform",
+      "sourceQuote": "scale factor is a global scale factor associated with the fact",
+      "sourceLocator": "Sec. 2.3, p.3",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "This method instead needs the calibration frame and per-position camera poses or perspective matrices",
+      "sourceQuote": "A is obtained by calibrating the camera twice with respect",
+      "sourceLocator": "Sec. 2.1-2.2, pp.2-3",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "the closed-form variant is linear with the rotation fitted first, whereas the non-linear variant fits rotation and translation simultaneously",
+      "sourceQuote": "Rotation is estimated first by minimizing",
+      "sourceLocator": "Sec. 5, p.5",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Andreff et al. solve linearly and orthogonalise the rotation afterwards",
+      "sourceQuote": "and, then, by proceeding to an orthogonalization step to",
+      "sourceLocator": "Sec. 4.4, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Andreff et al. benchmark the 1995 non-linear method as their M3",
+      "sourceQuote": "(M2), non-linear minimization (Horaud and Dornaika",
+      "sourceLocator": "Sec. 5, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "which they attribute to the small amount of data",
+      "sourceQuote": "behavior of the non linear minimization method, probably",
+      "sourceLocator": "Sec. 5.3.2, p.11",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Their paper also analyses which parts of the transform singular motions leave undetermined",
+      "sourceQuote": "determined the parts of the hand-eye transformation that",
+      "sourceLocator": "Sec. 6, p.12; Sec. 4, Table 1",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Reference 3: N. Andreff, R. Horaud, B. Espiau. Robot hand-eye calibration using structure-from-motion. IJRR 20(3), 2001",
+      "sourceQuote": "The International Journal of Robotics Research, 2001, 20(3)",
+      "sourceLocator": "running header",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Reference 1: Horaud & Dornaika, The International Journal of Robotics Research 14(3), 1995",
+      "sourceQuote": "The International Journal of Robotics Research, 1995, 14(3)",
+      "sourceLocator": "running header",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Reference 2: Tsai & Lenz, IEEE Transactions on Robotics and Automation 5(3):345–358, 1989",
+      "sourceQuote": "IEEE TRANSACTIONS ON ROBOTICS AND AUTOMATION, VOL. 5, NO. 3, JUNE 1989",
+      "sourceLocator": "page headers pp.345-358",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c023",
+      "claim": "the paper does not specify a starting point",
+      "sourceQuote": "the Levenberg-Marquardt non linear minimization method as",
+      "sourceLocator": "Sec. 5.2, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true,
+      "note": "Checked Sec. 5.2, 6, 7: no initialisation is stated anywhere. Correct."
+    },
+    {
+      "id": "c029",
+      "claim": "At least two independent hand-eye motions (three positions) are required, because a single motion leaves the rotation axis equation and the translation equation rank-deficient",
+      "sourceQuote": "It is easy to notice that eq. (19) is rank deficient and hence,",
+      "sourceLocator": "Sec. 3, p.4",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true,
+      "note": "The paper states rank deficiency for eq. (19) (Tsai-Lenz's form of the axis equation). For the translation equation: R_A has an eigenvalue 1 ('matrix is that is has one of its eigenvalues equal to 1'), so R_A - I is singular (rank 2, checked numerically). Derivation correct."
+    },
+    {
+      "id": "c033",
+      "claim": "Choosing between this method and Tsai–Lenz: see [When to choose Tsai-Lenz over Horaud-Dornaika](/atlas/tsai-lenz-handeye#when-to-choose-tsai-lenz-over-horaud-dornaika).",
+      "sourceQuote": "for the classical linear method developed by",
+      "sourceLocator": "Abstract / Sec. 1",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true,
+      "note": "Repository check: content/algorithms/tsai-lenz-handeye.md now has '## When to choose Tsai-Lenz over Horaud-Dornaika' (line 207), whose slug matches the anchor. Host choice follows the older-paper tiebreaker (1989 hosts). The section's content is checked by another verifier."
+    },
+    {
+      "id": "c040",
+      "claim": "The unit-norm penalty weight and the starting point of the optimiser are not analysed; the paper reports no convergence study",
+      "sourceQuote": "for λ insure that the module of q is closed to 1",
+      "sourceLocator": "Sec. 5.2, p.6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true,
+      "note": "λ is stated without analysis; no initialisation or convergence study in Secs. 5-7. Correct."
+    },
+    {
+      "id": "c051",
+      "claim": "They tested only the non-linear method, not the closed-form quaternion one",
+      "sourceQuote": "(M2), non-linear minimization (Horaud and Dornaika",
+      "sourceLocator": "Sec. 5, p.9",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "The compared methods are M1 Tsai-Lenz, M2 dual quaternion, M3 Horaud-Dornaika non-linear, M4, M5; no closed-form quaternion method is listed. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c048",
+      "claim": "In their simulation it is more accurate in translation than their linear method at higher noise",
+      "location": "When to choose Horaud-Dornaika over Andreff",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "method (M3) when the noise level increases.",
+      "sourceLocator": "Sec. 5.2.3, Figs. 9-10, p.9-10",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "True only of the first simulation series (two motions, up to 1 m / 180 deg; Fig. 9 right: M1/M4 above M3 beyond ~0.15 noise). In the second series with small motions (2 cm / 10 deg) 'our linear formulation is less sensitive to this reduction than the other methods' (Fig. 10: M3 worst in rotation and translation at every noise level), and with 2-15 small motions Fig. 11 again favours the linear method. Stating only the favourable series is selective. Note also the simulated linear method is M4 (pose-based), not the self-calibration M5.",
+      "proposedFix": "Old: 'In their simulation it is more accurate in translation than their linear method at higher noise;' -> New: 'In their simulation with two large motions it is more accurate in translation than their linear method at higher noise, but with small motions (2 cm, 10 deg) their linear method is the less noise-sensitive one;'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/horaud-dornaika-handeye.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c049",
+      "claim": "in their second real experiment (four positions) M3 shows rotation error 1.82 against about $10^{-5}$ for the others",
+      "location": "When to choose Horaud-Dornaika over Andreff",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "M5 2.8.10−4 0.20",
+      "sourceLocator": "Table 3, p.12",
+      "sourceId": "andreff2001-sfm",
+      "quoteVerified": true,
+      "note": "Table 3 (confirmed on PDF p.12): M1 2.7e-5, M2 2.8e-5, M3 1.82, M4 2.3e-5, M5 2.8e-4. M5 (the self-calibration method this section is about) is 10^-4, not 'about 10^-5'. Four positions: 'Four positions were defined' ✓. Translation errors (1.01 vs 0.17-0.22) are not given. Also, in Experiment 1 (Table 2) M3 has the largest rotation error of the pose-based methods (9.77e-5 vs 1.10e-5, 1.61e-5, 0.06e-5).",
+      "proposedFix": "Old: 'M3 shows rotation error 1.82 against about $10^{-5}$ for the others' -> New: 'M3 shows rotation error 1.82 (translation 1.01) against $2.3$–$2.8 \\times 10^{-5}$ (translation 0.17–0.22) for the pose-based methods and $2.8 \\times 10^{-4}$ (0.20) for their self-calibration'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/horaud-dornaika-handeye.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The Andreff comparison omits that structure-from-motion self-calibration needs known camera intrinsics (Euclidean reconstruction assumes a calibrated camera), whereas this method's perspective formulation avoids decomposing intrinsics altogether. Without it 'needs no calibration target' reads as 'needs no calibration', which inverts one real selection criterion.",
+      "location": "When to choose Horaud-Dornaika over Andreff, first sentence",
+      "sourceQuote": "(i.e. the camera intrinsic parameters are known). From this",
+      "sourceLocator": "Sec. 2.3, p.3",
+      "sourceId": "andreff2001-sfm",
+      "proposedFix": "Old: 'needs no calibration target: camera motions come from structure-from-motion,' -> New: 'needs no calibration target, though it does need the camera intrinsics (Euclidean structure-from-motion assumes a calibrated camera): camera motions come from structure-from-motion,'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/horaud-dornaika-handeye.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 3: re-check after fixes incl. the Andreff comparison section; c048, c049, o001 then fixed as dictated, not re-read; ledger refreshed after a frontmatter-only edit (hand-eye-calibration added to prerequisites)"
+}

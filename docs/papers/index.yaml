@@ -2330,3 +2330,96 @@
   pdf: collewet2011-photometric.pdf
   cites:
   - horn1981-horn-schunck
+
+- id: chou1991-finding
+  title: "Finding the Position and Orientation of a Sensor on a Robot Manipulator Using Quaternions"
+  authors: ["J. C. K. Chou", "M. S. Kamel"]
+  authorIds: [A5017816005, A5039318050]
+  year: 1991
+  venue: The International Journal of Robotics Research
+  url: https://doi.org/10.1177/027836499101000305
+  doi: "10.1177/027836499101000305"
+  pdf: chou1991-finding.pdf
+
+- id: park1994-axxb
+  title: "Robot sensor calibration: solving AX=XB on the Euclidean group"
+  authors: ["F. C. Park", "B. Martin"]
+  authorIds: [A5009036246, A5108193928]
+  year: 1994
+  venue: IEEE Transactions on Robotics and Automation
+  url: https://doi.org/10.1109/70.326576
+  doi: "10.1109/70.326576"
+  pdf: park1994-axxb.pdf
+  cites:
+  - shiu1989-calibration
+
+- id: zhuang1994-axyb
+  title: "Simultaneous robot/world and tool/flange calibration by solving homogeneous transformation equations of the form AX=YB"
+  authors: ["H. Zhuang", "Z. S. Roth", "R. Sudhakar"]
+  authorIds: [A5026298167, A5059259271, A5013391395]
+  year: 1994
+  venue: IEEE Transactions on Robotics and Automation
+  url: https://doi.org/10.1109/70.313105
+  doi: "10.1109/70.313105"
+  pdf: zhuang1994-axyb.pdf
+  cites:
+  - shiu1989-calibration
+  - tsai1989-handeye
+
+- id: horaud1995-hand-eye
+  title: "Hand-Eye Calibration"
+  authors: ["R. Horaud", "F. Dornaika"]
+  authorIds: [A5078307335, A5081042741]
+  year: 1995
+  venue: The International Journal of Robotics Research
+  url: https://arxiv.org/pdf/2311.12655
+  doi: "10.1177/027836499501400301"
+  pdf: horaud1995-hand-eye.pdf
+  cites:
+  - shiu1989-calibration
+  - tsai1987-versatile
+  - tsai1989-handeye
+  - espiau1992-visual-servoing
+
+- id: dornaika1998-robot-world
+  title: "Simultaneous robot-world and hand-eye calibration"
+  authors: ["F. Dornaika", "R. Horaud"]
+  authorIds: [A5081042741, A5078307335]
+  year: 1998
+  venue: IEEE Transactions on Robotics and Automation
+  url: https://arxiv.org/pdf/2311.11818
+  doi: "10.1109/70.704233"
+  pdf: dornaika1998-robot-world.pdf
+  cites:
+  - shiu1989-calibration
+  - tsai1989-handeye
+
+- id: andreff2001-sfm
+  title: "Robot Hand-Eye Calibration Using Structure-from-Motion"
+  authors: ["N. Andreff", "R. Horaud", "B. Espiau"]
+  authorIds: [A5000816393, A5078307335, A5001827841]
+  year: 2001
+  venue: The International Journal of Robotics Research
+  url: https://arxiv.org/pdf/2311.11808
+  doi: "10.1177/02783640122067372"
+  pdf: andreff2001-sfm.pdf
+  cites:
+  - shiu1989-calibration
+  - tsai1989-handeye
+  - espiau1992-visual-servoing
+
+- id: strobl2006-optimal
+  title: "Optimal Hand-Eye Calibration"
+  authors: ["K. H. Strobl", "G. Hirzinger"]
+  authorIds: [A5048485071, A5111425451]
+  year: 2006
+  venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+  url: https://doi.org/10.1109/iros.2006.282250
+  doi: "10.1109/iros.2006.282250"
+  pdf: strobl2006-optimal.pdf
+  cites:
+  - shiu1989-calibration
+  - daniilidis1999-hand-eye
+  - tsai1989-handeye
+  - zhang2000-flexible
+

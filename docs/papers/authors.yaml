@@ -175,6 +175,10 @@
   name: "Axel J. Pinz"
   orcid: "0000-0001-7914-619X"
 
+- id: A5108193928
+  name: "B.J. Martin"
+  orcid: "0000-0003-1398-091X"
+
 - id: A5101666011
   name: "Baining Guo"
   orcid: "0000-0001-8349-8868"
@@ -575,6 +579,10 @@
   name: "Ezio Malis"
   orcid: "0000-0002-6584-6790"
 
+- id: A5081042741
+  name: "Fadi Dornaika"
+  orcid: "0000-0001-6581-9680"
+
 - id: A5092005408
   name: "Federico Lebrón"
 
@@ -611,6 +619,10 @@
 
 - id: A5120752431
   name: "Francois Porcher"
+
+- id: A5009036246
+  name: "Frank C. Park"
+  orcid: "0000-0002-0293-6975"
 
 - id: A5079874359
   name: "Frank Moosmann"
@@ -650,6 +662,9 @@
 
 - id: A5048011872
   name: "Gerald Schweighofer"
+
+- id: A5111425451
+  name: "Gerd Hirzinger"
 
 - id: A5059260582
   name: "Girish Sastry"
@@ -699,6 +714,10 @@
 - id: A5081273414
   name: "Hannes Hofmann"
   orcid: "0000-0003-0778-6141"
+
+- id: A5026298167
+  name: "Hanqi Zhuang"
+  orcid: "0000-0002-6739-111X"
 
 - id: A5021948346
   name: "Hanzi Mao"
@@ -770,6 +789,9 @@
 - id: A5001584002
   name: "Ivan De Boi"
   orcid: "0000-0003-3060-262X"
+
+- id: A5017816005
+  name: "Jack C. K. Chou"
 
 - id: A5031107879
   name: "Jack Clark"
@@ -994,6 +1016,10 @@
 - id: A5060719444
   name: "Kilian Batzner"
 
+- id: A5048485071
+  name: "Klaus H. Strobl"
+  orcid: "0000-0001-8123-0606"
+
 - id: A5005404030
   name: "Konrad Schindler"
   orcid: "0000-0002-3172-9246"
@@ -1208,6 +1234,10 @@
 - id: A5110774377
   name: "Mingxing Tan"
 
+- id: A5039318050
+  name: "Mohamed S. Kamel"
+  orcid: "0000-0001-6173-8082"
+
 - id: A5043355670
   name: "Mohammad Gheshlaghi Azar"
 
@@ -1234,6 +1264,10 @@
 
 - id: A5068878643
   name: "Neil Houlsby"
+
+- id: A5000816393
+  name: "Nicolas Andreff"
+  orcid: "0000-0001-5687-5533"
 
 - id: A5057065873
   name: "Nicolas Ballas"
@@ -1433,8 +1467,16 @@
 - id: A5110192522
   name: "R. Lenz"
 
+- id: A5013391395
+  name: "R. Sudhakar"
+  orcid: "0000-0002-0982-5282"
+
 - id: A5113435866
   name: "R. Tsai"
+
+- id: A5078307335
+  name: "Radu Horaud"
+  orcid: "0000-0001-5232-024X"
 
 - id: A5065975557
   name: "Rahul Raguram"
@@ -2083,3 +2125,6 @@
 
 - id: A5099137433
   name: "Zilong Huang"
+
+- id: A5059259271
+  name: "Zvi S. Roth"

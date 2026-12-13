@@ -225,6 +225,24 @@ export const searchRecords: SearchRecord[] = [
     "venue": "IEEE TPAMI"
   },
   {
+    "slug": "dornaika-robot-world-handeye",
+    "path": "/atlas/dornaika-robot-world-handeye",
+    "type": "algorithm",
+    "title": "Dornaika-Horaud Simultaneous Robot-World and Hand-Eye Calibration",
+    "summary": "Solve AX = ZB for the hand-eye transform X and the robot-world transform Z together, either in closed form with unit quaternions (two rotations from one 4x4 eigenproblem, then linear translations) or by non-linear constrained minimisation.",
+    "tags": [
+      "linear-algebra",
+      "optimization"
+    ],
+    "domain": "calibration",
+    "headings": [],
+    "authors": [
+      "F. Dornaika",
+      "R. Horaud"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
     "slug": "epnp",
     "path": "/atlas/epnp",
     "type": "algorithm",
@@ -504,6 +522,27 @@ export const searchRecords: SearchRecord[] = [
     "venue": "ICCV"
   },
   {
+    "slug": "andreff-sfm-handeye",
+    "path": "/atlas/andreff-sfm-handeye",
+    "type": "algorithm",
+    "title": "Hand-Eye Calibration from Structure-from-Motion (Andreff)",
+    "summary": "Calibrate the camera-to-end-effector transform from known robot motions and structure-from-motion camera motions that carry one unknown global scale, by a linear Kronecker-product system whose rotation block is solved by a null space and then orthogonalised.",
+    "tags": [
+      "linear-algebra",
+      "classical"
+    ],
+    "domain": "calibration",
+    "headings": [
+      "Singular motions"
+    ],
+    "authors": [
+      "N. Andreff",
+      "R. Horaud",
+      "B. Espiau"
+    ],
+    "venue": "The International Journal of Robotics Research"
+  },
+  {
     "slug": "harris-corner-detector",
     "path": "/atlas/harris-corner-detector",
     "type": "algorithm",
@@ -564,6 +603,26 @@ export const searchRecords: SearchRecord[] = [
       "B. Triggs"
     ],
     "venue": "CVPR"
+  },
+  {
+    "slug": "horaud-dornaika-handeye",
+    "path": "/atlas/horaud-dornaika-handeye",
+    "type": "algorithm",
+    "title": "Horaud-Dornaika Hand-Eye Calibration",
+    "summary": "Recover the rigid transform between a hand-mounted sensor and the robot hand from AX=XB or from perspective matrices (MY=M'YB), by a closed-form unit-quaternion rotation step or a simultaneous non-linear fit of rotation and translation.",
+    "tags": [
+      "classical",
+      "linear-algebra"
+    ],
+    "domain": "calibration",
+    "headings": [
+      "When to choose Horaud-Dornaika over Andreff"
+    ],
+    "authors": [
+      "R. Horaud",
+      "F. Dornaika"
+    ],
+    "venue": "The International Journal of Robotics Research"
   },
   {
     "slug": "horn-schunck",
@@ -1127,7 +1186,8 @@ export const searchRecords: SearchRecord[] = [
     ],
     "domain": "calibration",
     "headings": [
-      "When to choose Tsai-Lenz over Daniilidis"
+      "When to choose Tsai-Lenz over Daniilidis",
+      "When to choose Tsai-Lenz over Horaud-Dornaika"
     ],
     "authors": [
       "R. Y. Tsai",
@@ -2825,6 +2885,29 @@ export const searchRecords: SearchRecord[] = [
       "J. Revaud"
     ],
     "venue": "CVPR 2024 (arXiv 2023)"
+  },
+  {
+    "slug": "hand-eye-calibration",
+    "path": "/atlas/hand-eye-calibration",
+    "type": "concept",
+    "title": "Hand-Eye Calibration",
+    "summary": "Estimating the fixed rigid transform between a camera mounted on a robot hand and the hand itself from pairs of robot and camera motions, with the AX = XB, AX = ZB and unknown-scale variants, their solution structure and motion degeneracies.",
+    "tags": [
+      "linear-algebra"
+    ],
+    "domain": "calibration",
+    "headings": [
+      "Frame conventions",
+      "Problem statements",
+      "Common solution structure",
+      "Motion requirements and degeneracies",
+      "What the experiments support"
+    ],
+    "authors": [
+      "R. Horaud",
+      "F. Dornaika"
+    ],
+    "venue": "The International Journal of Robotics Research"
   },
   {
     "slug": "hessian-saddle-response",
@@ -8597,7 +8680,7 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5001827841",
     "type": "author",
     "title": "Bernard Espiau",
-    "summary": "1 paper",
+    "summary": "2 papers",
     "tags": [],
     "headings": []
   },
@@ -8714,6 +8797,114 @@ export const searchRecords: SearchRecord[] = [
     "path": "/authors/A5091068796",
     "type": "author",
     "title": "Christophe Collewet",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5017816005",
+    "path": "/authors/A5017816005",
+    "type": "author",
+    "title": "Jack C. K. Chou",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5039318050",
+    "path": "/authors/A5039318050",
+    "type": "author",
+    "title": "Mohamed S. Kamel",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5009036246",
+    "path": "/authors/A5009036246",
+    "type": "author",
+    "title": "Frank C. Park",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5108193928",
+    "path": "/authors/A5108193928",
+    "type": "author",
+    "title": "B.J. Martin",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5026298167",
+    "path": "/authors/A5026298167",
+    "type": "author",
+    "title": "Hanqi Zhuang",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5059259271",
+    "path": "/authors/A5059259271",
+    "type": "author",
+    "title": "Zvi S. Roth",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5013391395",
+    "path": "/authors/A5013391395",
+    "type": "author",
+    "title": "R. Sudhakar",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5078307335",
+    "path": "/authors/A5078307335",
+    "type": "author",
+    "title": "Radu Horaud",
+    "summary": "3 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5081042741",
+    "path": "/authors/A5081042741",
+    "type": "author",
+    "title": "Fadi Dornaika",
+    "summary": "2 papers",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5000816393",
+    "path": "/authors/A5000816393",
+    "type": "author",
+    "title": "Nicolas Andreff",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5048485071",
+    "path": "/authors/A5048485071",
+    "type": "author",
+    "title": "Klaus H. Strobl",
+    "summary": "1 paper",
+    "tags": [],
+    "headings": []
+  },
+  {
+    "slug": "A5111425451",
+    "path": "/authors/A5111425451",
+    "type": "author",
+    "title": "Gerd Hirzinger",
     "summary": "1 paper",
     "tags": [],
     "headings": []
@@ -12072,5 +12263,121 @@ export const searchRecords: SearchRecord[] = [
       "É. Marchand"
     ],
     "venue": "IEEE Transactions on Robotics"
+  },
+  {
+    "slug": "paper:chou1991-finding",
+    "path": "/papers/chou1991-finding",
+    "type": "paper",
+    "title": "Finding the Position and Orientation of a Sensor on a Robot Manipulator Using Quaternions",
+    "summary": "The International Journal of Robotics Research 1991",
+    "tags": [
+      "finding"
+    ],
+    "headings": [],
+    "authors": [
+      "J. C. K. Chou",
+      "M. S. Kamel"
+    ],
+    "venue": "The International Journal of Robotics Research"
+  },
+  {
+    "slug": "paper:park1994-axxb",
+    "path": "/papers/park1994-axxb",
+    "type": "paper",
+    "title": "Robot sensor calibration: solving AX=XB on the Euclidean group",
+    "summary": "IEEE Transactions on Robotics and Automation 1994",
+    "tags": [
+      "axxb"
+    ],
+    "headings": [],
+    "authors": [
+      "F. C. Park",
+      "B. Martin"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
+    "slug": "paper:zhuang1994-axyb",
+    "path": "/papers/zhuang1994-axyb",
+    "type": "paper",
+    "title": "Simultaneous robot/world and tool/flange calibration by solving homogeneous transformation equations of the form AX=YB",
+    "summary": "IEEE Transactions on Robotics and Automation 1994",
+    "tags": [
+      "axyb"
+    ],
+    "headings": [],
+    "authors": [
+      "H. Zhuang",
+      "Z. S. Roth",
+      "R. Sudhakar"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
+    "slug": "paper:horaud1995-hand-eye",
+    "path": "/papers/horaud1995-hand-eye",
+    "type": "paper",
+    "title": "Hand-Eye Calibration",
+    "summary": "The International Journal of Robotics Research 1995",
+    "tags": [
+      "hand",
+      "eye"
+    ],
+    "headings": [],
+    "authors": [
+      "R. Horaud",
+      "F. Dornaika"
+    ],
+    "venue": "The International Journal of Robotics Research"
+  },
+  {
+    "slug": "paper:dornaika1998-robot-world",
+    "path": "/papers/dornaika1998-robot-world",
+    "type": "paper",
+    "title": "Simultaneous robot-world and hand-eye calibration",
+    "summary": "IEEE Transactions on Robotics and Automation 1998",
+    "tags": [
+      "robot",
+      "world"
+    ],
+    "headings": [],
+    "authors": [
+      "F. Dornaika",
+      "R. Horaud"
+    ],
+    "venue": "IEEE Transactions on Robotics and Automation"
+  },
+  {
+    "slug": "paper:andreff2001-sfm",
+    "path": "/papers/andreff2001-sfm",
+    "type": "paper",
+    "title": "Robot Hand-Eye Calibration Using Structure-from-Motion",
+    "summary": "The International Journal of Robotics Research 2001",
+    "tags": [
+      "sfm"
+    ],
+    "headings": [],
+    "authors": [
+      "N. Andreff",
+      "R. Horaud",
+      "B. Espiau"
+    ],
+    "venue": "The International Journal of Robotics Research"
+  },
+  {
+    "slug": "paper:strobl2006-optimal",
+    "path": "/papers/strobl2006-optimal",
+    "type": "paper",
+    "title": "Optimal Hand-Eye Calibration",
+    "summary": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2006",
+    "tags": [
+      "optimal"
+    ],
+    "headings": [],
+    "authors": [
+      "K. H. Strobl",
+      "G. Hirzinger"
+    ],
+    "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
   }
 ];

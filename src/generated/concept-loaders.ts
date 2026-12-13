@@ -14,6 +14,7 @@ export const conceptHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModul
   "feature-descriptors": () => import("./content/concepts/feature-descriptors.ts"),
   "feature-matching": () => import("./content/concepts/feature-matching.ts"),
   "feed-forward-3d-reconstruction": () => import("./content/concepts/feed-forward-3d-reconstruction.ts"),
+  "hand-eye-calibration": () => import("./content/concepts/hand-eye-calibration.ts"),
   "hessian-saddle-response": () => import("./content/concepts/hessian-saddle-response.ts"),
   "homography": () => import("./content/concepts/homography.ts"),
   "image-gradient": () => import("./content/concepts/image-gradient.ts"),

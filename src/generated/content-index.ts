@@ -459,7 +459,9 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
       "access": "public",
-      "prerequisites": [],
+      "prerequisites": [
+        "hand-eye-calibration"
+      ],
       "failureModes": [],
       "tags": [
         "linear-algebra"
@@ -518,6 +520,40 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-12",
       "year": 2010
+    }
+  },
+  {
+    "slug": "dornaika-robot-world-handeye",
+    "frontmatter": {
+      "title": "Dornaika-Horaud Simultaneous Robot-World and Hand-Eye Calibration",
+      "summary": "Solve AX = ZB for the hand-eye transform X and the robot-world transform Z together, either in closed form with unit quaternions (two rotations from one 4x4 eigenproblem, then linear translations) or by non-linear constrained minimisation.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 11,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "hand-eye-calibration"
+      ],
+      "failureModes": [],
+      "tags": [
+        "linear-algebra",
+        "optimization"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "hand-eye-calibration"
+      ],
+      "sources": {
+        "primary": "dornaika1998-robot-world",
+        "references": [
+          "zhuang1994-axyb",
+          "tsai1989-handeye"
+        ],
+        "notes": "Page tracks Dornaika & Horaud 1998 §II-§VI. Problem AX = ZB (Eq. 1) split into\nR_A R_X = R_Z R_B and R_A t_X + t_A = R_Z t_B + t_Z (Eq. 2, 3). Closed form:\nq_A * q_X = q_Z * q_B (Eq. 4), S_i = [[I, C_i],[C_i^T, I]] (Eq. 9), C = sum C_i,\nC^T C q_Z = (l - n)^2 q_Z (Eq. 15), l = n +/- sqrt(alpha_i) smallest positive.\nNon-linear: 24 parameters, weights mu = (1, 1, 1e6, 1e6), Levenberg-Marquardt.\nSufficient condition: two motions with distinct rotation axes. Real-data results\nfrom Tables I and II.\n"
+      },
+      "date": "2026-12-13",
+      "year": 1998
     }
   },
   {
@@ -1011,6 +1047,54 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "andreff-sfm-handeye",
+    "frontmatter": {
+      "title": "Hand-Eye Calibration from Structure-from-Motion (Andreff)",
+      "summary": "Calibrate the camera-to-end-effector transform from known robot motions and structure-from-motion camera motions that carry one unknown global scale, by a linear Kronecker-product system whose rotation block is solved by a null space and then orthogonalised.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 10,
+      "access": "public",
+      "prerequisites": [
+        "svd-null-space",
+        "pose-estimation",
+        "hand-eye-calibration"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "tsai-lenz-handeye",
+          "confidence": "medium",
+          "caution": "Same two-step AX=XB solve, rotation as a 9-vector null space; the SfM variant also estimates the unknown translation scale."
+        },
+        {
+          "type": "compared_with",
+          "target": "horaud-dornaika-handeye",
+          "confidence": "low",
+          "caution": "Compared only against the 1995 non-linear simultaneous fit, not the closed-form quaternion method."
+        }
+      ],
+      "tags": [
+        "linear-algebra",
+        "classical"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "hand-eye-calibration"
+      ],
+      "sources": {
+        "primary": "andreff2001-sfm",
+        "references": [
+          "tsai1989-handeye"
+        ],
+        "notes": "Page tracks Andreff, Horaud, Espiau 2001 (IJRR 20(3)). SfM motions A_i(lambda) with\ntranslation lambda*u_a (Eqs. 5-6); hand-eye equations R_a R_x = R_x R_b (Eq. 8) and\nR_a t_x + lambda u_a = R_x t_b + t_x (Eq. 9); row-wise vec and Kronecker identity\nvec(CDE) = (C kron E^T) vec(D) (Eq. 11); stacked 12n x 13 system (Eq. 14). Two-step\nsolver: null space of the 9n x 9 rotation system (Eq. 42, with the 9x9 identity I_9 of\nEq. 26), R_x = sign(det V)/|det V|^(1/3) V (Eq. 30), orthogonalisation, then 3n x 4\nleast squares for (t_x, lambda) (Eq. 43). Singular motions: Props. 1-5, Lemmas 1-2,\nTable 1. Experiments: Sec. 5, Tables 2-3.\n"
+      },
+      "date": "2026-12-13",
+      "year": 2001
+    }
+  },
+  {
     "slug": "harris-corner-detector",
     "frontmatter": {
       "title": "Harris Corner Detector",
@@ -1156,6 +1240,40 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-12",
       "year": 2005
+    }
+  },
+  {
+    "slug": "horaud-dornaika-handeye",
+    "frontmatter": {
+      "title": "Horaud-Dornaika Hand-Eye Calibration",
+      "summary": "Recover the rigid transform between a hand-mounted sensor and the robot hand from AX=XB or from perspective matrices (MY=M'YB), by a closed-form unit-quaternion rotation step or a simultaneous non-linear fit of rotation and translation.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 9,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "hand-eye-calibration"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "linear-algebra"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "hand-eye-calibration"
+      ],
+      "sources": {
+        "primary": "horaud1995-hand-eye",
+        "references": [
+          "tsai1989-handeye",
+          "andreff2001-sfm"
+        ],
+        "notes": "Page tracks Horaud & Dornaika 1995 (authors' manuscript; locators are\nmanuscript section and equation numbers). Classical AX = XB (Eq. 1) with A = A2 A1^-1 (Eq. 3),\nB = B2^-1 B1 (Eq. 4); new MY = M'YB (Eq. 2, 7) with M_i = C A_i (Eq. 5), X = A1 Y (Eq. 6).\nUnified form v' = R v (Eq. 25), (K - I) t = R p - p' (Eq. 26). Closed-form rotation:\nf1(q) = q^T A q, A = sum A_i (Eq. 29), smallest eigenvector. Simultaneous fit:\nmin f(q,t) + lambda (1 - q^T q)^2 (Eq. 30), f = lambda1 f1 + lambda2 f2, lambda1 = lambda2 = 1,\nlambda = 2e6, Levenberg-Marquardt (section 5.2). Quaternion rotation v' = q v conj(q) (Eq. 34).\n"
+      },
+      "date": "2026-12-13",
+      "year": 1995
     }
   },
   {
@@ -2236,16 +2354,24 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Recover the constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper) by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 10,
       "access": "public",
-      "prerequisites": [],
+      "prerequisites": [
+        "hand-eye-calibration"
+      ],
       "failureModes": [],
       "relations": [
         {
           "type": "alternative_formulation_of",
           "target": "daniilidis-dual-quaternion-handeye",
           "confidence": "high",
-          "caution": "Daniilidis's dual-quaternion solver couples rotation and translation simultaneously; both methods remain in practitioner use."
+          "caution": "Daniilidis's dual-quaternion solver estimates rotation and translation simultaneously."
+        },
+        {
+          "type": "compared_with",
+          "target": "horaud-dornaika-handeye",
+          "confidence": "medium",
+          "caution": "Horaud and Dornaika's own simulation and 3-data-set comparison; their non-linear method was not always better in rotation on real data."
         }
       ],
       "tags": [
@@ -6959,6 +7085,38 @@ export const conceptPages: ConceptIndexEntry[] = [
       },
       "date": "2026-06-27",
       "year": 2023
+    }
+  },
+  {
+    "slug": "hand-eye-calibration",
+    "frontmatter": {
+      "title": "Hand-Eye Calibration",
+      "summary": "Estimating the fixed rigid transform between a camera mounted on a robot hand and the hand itself from pairs of robot and camera motions, with the AX = XB, AX = ZB and unknown-scale variants, their solution structure and motion degeneracies.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 21,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "tags": [
+        "linear-algebra"
+      ],
+      "domain": "calibration",
+      "sources": {
+        "primary": "horaud1995-hand-eye",
+        "references": [
+          "dornaika1998-robot-world",
+          "andreff2001-sfm",
+          "tsai1989-handeye"
+        ],
+        "notes": "Survey of the hand-eye problem family from three verified research notes\n(Horaud-Dornaika 1995, Dornaika-Horaud 1998, Andreff-Horaud-Espiau 2001)\nand the published pages tsai-lenz-handeye and daniilidis-dual-quaternion-handeye.\nStatements about Tsai-Lenz and Daniilidis are those of their own pages. Locators\nfor the three papers are section, equation and table numbers of the authors'\nmanuscripts, as recorded in the notes.\n"
+      },
+      "date": "2026-12-13",
+      "year": 1995
     }
   },
   {

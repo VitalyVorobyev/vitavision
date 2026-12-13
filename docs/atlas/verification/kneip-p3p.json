@@ -1,0 +1,688 @@
+{
+  "slug": "kneip-p3p",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "40846b0b6a79c26d3b797cdb6e988a3cd4c15f605c3a37ffc5e26c5110dddaed",
+  "sources": [
+    {
+      "id": "kneip2011-p3p",
+      "cacheFile": "docs/papers/.cache/kneip2011-p3p.txt",
+      "cacheHash": "7ba22e3c58305bbd9c205c653932f7920131aa9f6fc554069eea128450b9e51a"
+    },
+    {
+      "id": "kneip2011-p3p",
+      "cacheFile": "docs/papers/.cache/kneip2011-p3p.pdf",
+      "cacheHash": "4a25d8a40c8689be24461c9b436692a62eb330a8452a662764f4a7e9084cc41b"
+    },
+    {
+      "id": "persson2018-lambda-twist",
+      "cacheFile": "docs/papers/.cache/persson2018-lambda-twist.txt",
+      "cacheHash": "7ed9a684830f7acaef4c9d86cfa41272908e576083eb475e336a1f10143ef99e"
+    },
+    {
+      "id": "persson2018-lambda-twist",
+      "cacheFile": "docs/papers/.cache/persson2018-lambda-twist.pdf",
+      "cacheHash": "0ce91dd93d618e2f323da21c4b80d0cbe999d3d15e67851468c22febfe6e3b26"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 57,
+    "derived": 8,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary: two intermediate frames reduce the relative pose to two angles, found from a quartic in cos θ and back-substituted directly into the camera centre and rotation",
+      "sourceQuote": "entation using only two parameters. The projection of a",
+      "sourceLocator": "Abstract",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Up to four solutions are returned; a fourth correspondence is needed to select among them",
+      "sourceQuote": "tions that can then be disambiguated using a fourth point.",
+      "sourceLocator": "Abstract",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "[R|C] is computed directly, without first recovering the distances ||CP_i|| and then aligning two point sets by a quaternion or SVD step",
+      "sourceQuote": "P3P problem, which computes the aligning transformation",
+      "sourceLocator": "Abstract; Sec. 1",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Intrinsics known, so each unit bearing vector f_i follows from its pixel",
+      "sourceQuote": "known. Hence, we can assume that the unitary vectors f~1",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "d12 = ||P1P2||, β the angle between f1 and f2 with cos β = f1·f2",
+      "sourceQuote": "the distance d12 between P1 and P2 , and the angle β be-",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "α ∈ [0, π] is the angle ∠P2P1C",
+      "sourceQuote": "free parameter α ∈ [0; π] as the angle ∠P2 P1 C",
+      "sourceLocator": "Sec. 2, after Eq. 3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Π is the half-plane containing P1, P2, C; θ is its rotation about n_x",
+      "sourceQuote": "the rotation θ of Π around ~nx",
+      "sourceLocator": "Sec. 2, before Eq. 5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "α and θ are the only free parameters of the relative pose between the two intermediate frames",
+      "sourceQuote": "entation using only two parameters",
+      "sourceLocator": "Abstract",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "τ: t_x = f1, t_z = f1×f2/||f1×f2||, t_y = t_z×t_x; T = [t_x,t_y,t_z]^T; f_i^τ = T f_i",
+      "sourceQuote": "f~iτ = T · f~i",
+      "sourceLocator": "Eq. 1, Sec. 2 (PDF p.2)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "η: n_x = P1P2/||P1P2||, n_z = n_x×P1P3/||...||, n_y = n_z×n_x; N = [n_x,n_y,n_z]^T; P_i^η = N(P_i − P1)",
+      "sourceQuote": "Piη = N · (Pi − P1 )",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "η exists only if P1, P2, P3 are not collinear, checked by P1P2 × P1P3 ≠ 0; P3^η = (p1, p2, 0)^T",
+      "sourceQuote": "existance of η is that P1 , P2 , and P3 are not colinear. This",
+      "sourceLocator": "Sec. 2; before Eq. 7",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "b = cot β = ±sqrt(1/(1 − (f1·f2)^2) − 1), sign of b equal to sign of cos β",
+      "sourceQuote": "The sign of b is given by the sign of cos β.",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Sine law: ||CP1||/d12 = sin(π − α − β)/sin β",
+      "sourceQuote": "sine-law, we obtain",
+      "sourceLocator": "Sec. 2, before Eq. 4 (PDF p.2)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "C^Π(α) = (d12 cos α (sin α b + cos α), d12 sin α (sin α b + cos α), 0)^T",
+      "sourceQuote": "d12 cos α(sin α · b + cos α)",
+      "sourceLocator": "Eq. 4",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "C^η = R_θ C^Π with R_θ = [[1,0,0],[0,cos θ,−sin θ],[0,sin θ,cos θ]]",
+      "sourceQuote": "Rθ · C Π",
+      "sourceLocator": "Eq. 5; R_θ before it (PDF p.4)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Q(α,θ) = [R_θ (t_x^Π t_y^Π t_z^Π)]^T with t_x^Π = (−cos α, −sin α, 0), t_y^Π = (sin α, −cos α, 0), t_z^Π = (0,0,1)",
+      "sourceQuote": "t~xΠ = (− cos α, − sin α, 0)T , t~yΠ = (sin α, − cos α, 0)T ,",
+      "sourceLocator": "Eq. 6 and text before Eq. 5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "P3^τ = Q(α,θ)(P3^η − C^η(α,θ)); its direction must equal f3^τ",
+      "sourceQuote": "P3τ = Q(α, θ) · (P3η − C η (α, θ))",
+      "sourceLocator": "Eq. 7",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "φ1 = f^τ_{3,x}/f^τ_{3,z}, φ2 = f^τ_{3,y}/f^τ_{3,z}",
+      "sourceQuote": "the third point P3η into τ , and imposing that the direction of",
+      "sourceLocator": "Eq. 8 (PDF p.4)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "cot α = (φ1/φ2 p1 + cos θ p2 − d12 b) / (φ1/φ2 cos θ p2 − p1 + d12)",
+      "sourceQuote": "φ2 cos θ · p2 − p1 + d12",
+      "sourceLocator": "Eq. 9 (PDF p.4)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Quartic a4 cos^4θ + a3 cos^3θ + a2 cos^2θ + a1 cos θ + a0 = 0",
+      "sourceQuote": "a4 ·cos4 θ+a3 ·cos3 θ+a2 ·cos2 θ+a1 ·cos θ+a0 = 0",
+      "sourceLocator": "Eq. 11",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "a4 = −φ2^2 p2^4 − φ1^2 p2^4 − p2^4",
+      "sourceQuote": "−φ22 p42 − φ21 p42 − p42",
+      "sourceLocator": "Eq. 11 (PDF p.5)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "a3 = 2p2^3 d12 b + 2φ2^2 p2^3 d12 b − 2φ1φ2 p2^3 d12",
+      "sourceQuote": "2p32 d12 b + 2φ22 p32 d12 b − 2φ1 φ2 p32 d12",
+      "sourceLocator": "Eq. 11 (PDF p.5)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "a2 (11 terms as printed on the page)",
+      "sourceQuote": "−φ22 p21 p22 − φ22 p22 d212 b2 − φ22 p22 d212 + φ22 p42",
+      "sourceLocator": "Eq. 11 (PDF p.5)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "a1 = 2p1^2 p2 d12 b + 2φ1φ2 p2^3 d12 − 2φ2^2 p2^3 d12 b − 2p1 p2 d12^2 b",
+      "sourceQuote": "2p21 p2 d12 b + 2φ1 φ2 p32 d12",
+      "sourceLocator": "Eq. 11 (PDF p.5)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "a0 (9 terms), including both φ2^2 p2^2 d12^2 and φ2^2 p2^2 d12^2 b^2",
+      "sourceQuote": "−2φ1 φ2 p1 p22 d12 b + φ22 p22 d212 + 2p31 d12",
+      "sourceLocator": "Eq. 11 (PDF p.5)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "θ ∈ [0, π] if f^τ_{3,z} < 0 and θ ∈ [−π, 0] if f^τ_{3,z} > 0, because f3 and P3 lie on the same side of Π",
+      "sourceQuote": "and θ ∈ [−π; 0] if",
+      "sourceLocator": "Sec. 2, before Eq. 5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Restricted domains let every trigonometric form of α and θ be derived from cot α and cos θ without evaluating trigonometric functions",
+      "sourceQuote": "cludes the use of any computationally expensive trigono-",
+      "sourceLocator": "Sec. 2, after Eq. 13",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "With noise a root can be complex with a small imaginary part; the real part is retained",
+      "sourceQuote": "get complex solutions with small imaginary parts instead of",
+      "sourceLocator": "Sec. 2, after Eq. 13",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Procedure steps 1-4 (T, f3^τ; N, P3^η, d12; b; φ1, φ2)",
+      "sourceQuote": "compute the transformation matrix T and the feature",
+      "sourceLocator": "Sec. 2 procedure summary",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Step 7: C = P1 + N^T C^η, R = N^T Q^T T",
+      "sourceQuote": "R = N T · QT · T.",
+      "sourceLocator": "Eqs. 12-13",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Step 8: disambiguate the up to four candidates by back-projecting a fourth point",
+      "sourceQuote": "backproject a fourth point for disambiguation",
+      "sourceLocator": "Sec. 2 procedure summary",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Rust quartic_coeffs returns [a4..a0] of the quartic in cos θ",
+      "sourceQuote": "−φ22 p42 − φ21 p42 − p42",
+      "sourceLocator": "Eq. 11 (PDF p.5)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Remaining steps closed-form: Ferrari, cot α from the root, matrix products for C and R",
+      "sourceQuote": "simply applying Ferrari’s closed form solution for finding",
+      "sourceLocator": "Sec. 2, after Eq. 11",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Closed-form solver; each root gives exactly one cot α",
+      "sourceQuote": "(9), each value for cos θ will then also lead to exactly one",
+      "sourceLocator": "Sec. 2, after Eq. 11",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Up to four solutions; the fourth correspondence disambiguates; three points alone cannot select one",
+      "sourceQuote": "tions that can then be disambiguated using a fourth point.",
+      "sourceLocator": "Abstract",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Standard pipeline: P3P in RANSAC to remove outliers, PnP on the inliers, optional nonlinear refinement; the minimal solver is a hypothesis generator",
+      "sourceQuote": "consists of first using P3P in a RANSAC scheme [10]—in",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Compared with Gao's P3P extended by the authors with an SVD alignment so both return absolute pose",
+      "sourceQuote": "has been extended by Arun’s method [3] to find the aligning",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Setup: 640×480, f = 800 px, principal point (320,240), triplets from 1'000 points uniform in 4×4×4, camera at (0,0,6) looking down",
+      "sourceQuote": "using a virtual calibrated camera with resolution 640×480,",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "About 15 times faster, 2 µs per solve on a 2.8 GHz dual-core laptop (Sec. 3.2)",
+      "sourceQuote": "The proposed solution is 15 times faster than Gao’s solu-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "50'000 noise-free runs: error distribution more concentrated near the smallest errors, on a 1e-13 scale (Sec. 3.1, Fig. 5)",
+      "sourceQuote": "rithm, we perform 50’000 runs without any noise added to",
+      "sourceLocator": "Sec. 3.1, Fig. 5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "0-5 px noise, 1'000 runs per level: comparable accuracy and precision; Gao's translation shows occasional single high-error outliers (Sec. 3.3, Fig. 7)",
+      "sourceQuote": "This behavior is caused by single outlier results with",
+      "sourceLocator": "Sec. 3.3, Fig. 7",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The only head-to-head evidence is the benchmark of Persson and Nordberg, the authors of Lambda Twist (Table 1)",
+      "sourceQuote": "of-the-art P3P solver by Ke et al. [6], and the P3P solver Kneip et al. [8].",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "10^7 synthetic samples",
+      "sourceQuote": "The resulting data set consists of 107 samples, and the same set is used in all experi-",
+      "sourceLocator": "Sec. 4.1; Table 1 caption (PDF p.12)",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Samples are noise-free",
+      "sourceQuote": "is no coherent interpretation of adding noise to the observations.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "A failure is an error above the paper's threshold",
+      "sourceQuote": "10−6 simply indicate failure. The numerical ranking of the algorithms does not change",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "One machine and one set of compiler flags",
+      "sourceQuote": "piled with gcc using the same optimization settings as part of the same program. The",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Kneip's public C++ implementation was benchmarked",
+      "sourceQuote": "available C++ implementations of the two state-of-the-art methods have been used.",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Post-processing discards invalid solutions; its 40 ns is included in Kneip's time",
+      "sourceQuote": "sample. This cost is included in the timings since this step must always be performed",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table row Kneip P3P: mean time 1042 ns, failures 5027, unique solutions 16,909,306",
+      "sourceQuote": "Kneip et al.           1042    9994973    5027     16909306",
+      "sourceLocator": "Table 1 (PDF p.12)",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table row Lambda Twist: mean time 278 ns, failures 32, unique solutions 16,934,510",
+      "sourceQuote": "Lambda Twist            278    9999968    32       16934510",
+      "sourceLocator": "Table 1 (PDF p.12)",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "No comparison on noisy data is reported there",
+      "sourceQuote": "is no coherent interpretation of adding noise to the observations.",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Kneip's own paper evaluates under image noise, but against Gao's solver",
+      "sourceQuote": "formed for different Gaussian noise levels ranging from 0",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Kneip's solver: a single quartic solved in closed form with no iterative refinement",
+      "sourceQuote": "simply applying Ferrari’s closed form solution for finding",
+      "sourceLocator": "Sec. 2, after Eq. 11",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Lambda Twist uses Newton–Raphson for a cubic root plus Gauss–Newton steps",
+      "sourceQuote": "We find the diagonalizing γ as a root of the cubic in Eqn (9) by using Newton-Raphson’s",
+      "sourceLocator": "Sec. 3.8",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Kneip's solver computes the camera pose directly, without an intermediate triangulation and alignment step",
+      "sourceQuote": "P3P problem, which computes the aligning transformation",
+      "sourceLocator": "Abstract",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation compared_with lambda-twist-p3p (confidence medium); caution: 'Evidence is Persson & Nordberg's own benchmark on 10^7 noise-free samples: Lambda Twist is faster with fewer failures; no comparison under image noise is reported.'",
+      "sourceQuote": "table support that failures are significantly less likely with our method.",
+      "sourceLocator": "Sec. 4.2-4.3; Table 1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Reference 1: Kneip, Scaramuzza, Siegwart, CVPR 2011",
+      "sourceQuote": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition. pp. 4546–",
+      "sourceLocator": "Persson & Nordberg ref. [8]",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "Output C in the world frame and R mapping camera-frame vectors to the world frame, so that f_i ∝ R^T(P_i − C)",
+      "sourceQuote": "R = N T · QT · T.",
+      "sourceLocator": "Eq. 13, Sec. 2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Numerical check (scratchpad wave8/kneip_page_check_r2, Rust, page method steps 1-7 implemented from the page text, quartic_coeffs copied verbatim, Ferrari in complex arithmetic + 2 Newton polish steps; 20000 random poses, camera-to-world R, points 1-10 m in front of the camera): for every candidate matching ground truth, unit(R^T(P_i − C)) equals f_i for all i (0 mismatches); R = N^T Q^T T is camera-to-world. Correct."
+    },
+    {
+      "id": "c021",
+      "claim": "sin^2θ φ2^2 p2^2 = sin^2α (p1 − cot α cos θ p2)^2 (page writes φ2 where the paper prints f2)",
+      "sourceQuote": "sin2 θ · f22 p22 = sin2 α(p1 − cot α cos θ · p2 )2",
+      "sourceLocator": "Eq. 10 (PDF p.4)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "The paper prints f2, which is not defined anywhere. Squaring the second line of the system before Eq. 9, (sin θ/sin α) p2 = (p1 − cot α cos θ p2)/(−φ2), gives exactly the page's φ2 form. Numerical check (scratchpad wave8/kneip_page_check_r2, Rust, page method steps 1-7 implemented from the page text, quartic_coeffs copied verbatim, Ferrari in complex arithmetic + 2 Newton polish steps; 20000 random poses, camera-to-world R, points 1-10 m in front of the camera): the φ2 form holds at the true (cos θ, cot α) with max relative residual 1.1e-8 over 20000 poses. Correct; intended deviation."
+    },
+    {
+      "id": "c022",
+      "claim": "(1 − cos^2θ)(1 + cot^2α) φ2^2 p2^2 = p1^2 − 2 cot α cos θ p1 p2 + cot^2α cos^2θ p2^2",
+      "sourceQuote": "(1 − cos2 θ)(1 + cot2 α)f22 p22",
+      "sourceLocator": "Eq. 10 second line",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Expansion of the previous line with sin^2θ = 1 − cos^2θ and 1/sin^2α = 1 + cot^2α is correct; φ2 for f2 as above."
+    },
+    {
+      "id": "c034",
+      "claim": "Step 5 safeguard: clamp to [−1,1], labelled as not stated in the paper, since the real part of a complex root can lie outside that interval and sin θ would be undefined",
+      "sourceQuote": "real ones. In this case, it is better to retain the real part of",
+      "sourceLocator": "Sec. 2, after Eq. 13",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Correctly labelled as the page's own safeguard. Numerical check (scratchpad wave8/kneip_page_check_r2, Rust, page method steps 1-7 implemented from the page text, quartic_coeffs copied verbatim, Ferrari in complex arithmetic + 2 Newton polish steps; 20000 random poses, camera-to-world R, points 1-10 m in front of the camera): 9014 real parts outside [−1,1] in 20000 noise-free poses, all from complex roots, confirming the stated reason. Clamping changed neither the noise-free result (20000/20000) nor the noisy error statistics (median best error identical; p99 4.49 vs 4.61 at 5 px-equivalent noise)."
+    },
+    {
+      "id": "c035",
+      "claim": "Step 6: sin α = 1/sqrt(1 + cot^2α) (non-negative as α ∈ [0,π]), cos α = cot α sin α, sin θ = ±sqrt(1 − cos^2θ) with the sign rule",
+      "sourceQuote": "ing simple trigonometric relationships. Furthermore, dur-",
+      "sourceLocator": "Sec. 2, after Eq. 13",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Identities correct for α ∈ [0, π] (sin α ≥ 0, sign of cos α carried by cot α). Numerical check (scratchpad wave8/kneip_page_check_r2, Rust, page method steps 1-7 implemented from the page text, quartic_coeffs copied verbatim, Ferrari in complex arithmetic + 2 Newton polish steps; 20000 random poses, camera-to-world R, points 1-10 m in front of the camera): these formulas recover 20000/20000 poses (median error 9e-15, p99 9.5e-12)."
+    },
+    {
+      "id": "c042",
+      "claim": "Fails when P1, P2, P3 are collinear (η undefined) and when f1 ∥ f2 (t_z and b undefined)",
+      "sourceQuote": "existance of η is that P1 , P2 , and P3 are not colinear. This",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Collinearity: stated. f1 ∥ f2: follows from t_z = f1×f2/||f1×f2|| and b = ±sqrt(1/(1 − cos^2β) − 1), both dividing by zero. Correct. See o002 for the further failure reported by Persson & Nordberg."
+    },
+    {
+      "id": "c049",
+      "claim": "Experiments are synthetic only; no real images, planar configurations or outlier data",
+      "sourceQuote": "oughly tested by means of synthetic data, and compared to",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Sec. 3 contains only the three synthetic experiments (3.1-3.3) on a non-planar 4×4×4 cloud without outliers. Correct reading."
+    },
+    {
+      "id": "c066",
+      "claim": "This page's inference: prefer Lambda Twist where speed and failure counts matter, Kneip where a refinement-free closed form is wanted; neither tested on noisy data",
+      "sourceQuote": "table support that failures are significantly less likely with our method.",
+      "sourceLocator": "Sec. 4.2; Table 1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "Correctly labelled as the page's inference and consistent with Table 1 and with the absence of noisy experiments. It understates Lambda Twist by leaving out the per-sample accuracy result (o001), and the Kneip half rests on a property no source shows to be beneficial; suggested wording: \"prefer Lambda Twist where the benchmark's speed, failure counts and per-sample accuracy matter, and Kneip's solver only where a closed form with no iterative step is wanted for its own sake; no tested benefit of that property is reported, and neither solver has been compared with the other on noisy data.\""
+    }
+  ],
+  "findings": [
+    {
+      "id": "c033",
+      "claim": "Step 5: solve the quartic for cos θ in closed form (Ferrari); keep the real parts of the roots",
+      "location": "## Procedure step 5",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": "find the real roots of the polynomial (values for cos θ)",
+      "sourceLocator": "Sec. 2 procedure summary; text after Eq. 11",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Page keeps the real part of every root. The paper keeps the real roots ('Up to four real solutions for cos θ') and retains the real part only of complex roots with small imaginary parts that arise from noise. Numerical check (scratchpad wave8/kneip_page_check_r2, Rust, page method steps 1-7 implemented from the page text, quartic_coeffs copied verbatim, Ferrari in complex arithmetic + 2 Newton polish steps; 20000 random poses, camera-to-world R, points 1-10 m in front of the camera): noise-free, the quartic has on average 1.87 complex roots per pose, 93% of them with |Im| > 0.1; keeping every real part (with the clamp) yields exactly four candidates for every pose (mean 4.000), against 3.55 when out-of-range values are dropped. These extra candidates are spurious and are removed only by the fourth-point check. Accuracy is unaffected (20000/20000 recovered either way).",
+      "proposedFix": "Old: \"keep the real parts of the roots and, as an implementation safeguard not stated in the paper, clamp each to $[-1, 1]$\" -> New: \"keep the real roots, and the real parts of complex roots whose imaginary part is small (the paper gives no threshold); as an implementation safeguard not stated in the paper, clamp each kept value to $[-1, 1]$\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/kneip-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "Kneip's solver always returns four solutions",
+      "location": "## When to choose, para 1",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "The implementations by Ke and by Kneip always output four solutions, not all",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "Persson & Nordberg attribute this to the public implementations, not the solver: Kneip's paper states 'Up to four real solutions for cos θ' and the page's own Goal says 'Up to four solutions are returned'. As written the sentence contradicts the Goal.",
+      "proposedFix": "Old: \"Kneip's solver always returns four solutions, so the benchmark authors added\" -> New: \"Kneip's public implementation always outputs four solutions, not all of them valid, so the benchmark authors added\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/kneip-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "Framing of the two structural points as 'In favour of Kneip's solver'",
+      "location": "## When to choose, para 2",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "We believe that the main strength of our algorithm is the relative numerical stability",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "No listed source tests either point as an advantage, and the only comparative source argues the reverse on both: (a) quartic solving 'requires complex arithmetics and root polishing', quartic root accuracy 'decrease[s] severely with increasing root multiplicity' and duplicates are common, whereas one iteratively found cubic root is more stable; (b) 'triangulating methods have a potential advantage in terms of numerical complexity and accuracy' and can apply feasibility before computing the pose, while direct methods must do it in post-processing. Lambda Twist's alignment is the closed form R = Y X^-1 (Alg. 1 l.12-16), not the SVD/quaternion least-squares alignment that Kneip's speed argument (Sec. 3.2, vs Gao+Arun) was made against; in this benchmark Kneip is 3.7× slower. Presenting these as points in Kneip's favour is one-sided.",
+      "proposedFix": "Old: \"In favour of Kneip's solver: a single quartic solved in closed form with no iterative refinement, whereas Lambda Twist uses Newton–Raphson for a cubic root plus Gauss–Newton steps; and it computes the camera pose directly, without an intermediate triangulation and alignment step.\" -> New: \"Structural differences, which the benchmark does not test separately: Kneip's solver solves one quartic in closed form (Ferrari), with no iterative step described in its paper, whereas Lambda Twist finds one real root of a cubic by Newton–Raphson and refines the three depths with a few Gauss–Newton steps; and Kneip's solver computes the pose directly, without first solving for the three depths, whereas Lambda Twist solves for the depths and then obtains the rotation in closed form as $\\mathbf{R} = \\mathbf{Y}\\mathbf{X}^{-1}$, not by an SVD or quaternion alignment. Persson and Nordberg argue that a single iteratively found cubic root is numerically more stable than the roots of a quartic, whose accuracy degrades at the repeated roots that duplicate solutions produce.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/kneip-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "Reference 2: Persson, Nordberg, ECCV 2018",
+      "location": "# References",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "PDF p.1 watermark",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": null,
+      "note": "Title and authors match the cache. The venue appears only in the CVF watermark on PDF p.1 ('This ECCV 2018 paper, provided here by the Computer Vision Foundation'), which is not in the text layer, so no greppable quote exists. Correct on the rendered page.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "venue as registered in docs/papers/index.yaml; the cached PDF carries it only in the watermark",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The comparison section omits Persson & Nordberg's accuracy results, which favour Lambda Twist: on every sample its error was lower than Kneip's, and every sample on which Lambda Twist failed was also a failure for Kneip's solver. With only time, failures and unique counts shown, and a paragraph listing points in Kneip's favour, the section under-reports the evidence on one side.",
+      "location": "## When to choose Kneip P3P over Lambda Twist, after the table",
+      "sourceQuote": "we note that for every single sample our error is lower than the errors of both Ke and",
+      "sourceLocator": "Sec. 4.2; Sec. 4.4 ('we are never worse')",
+      "sourceId": "persson2018-lambda-twist",
+      "proposedFix": "Add after the table: \"The same paper reports that on every sample Lambda Twist's error was lower than Kneip's, and that every sample on which Lambda Twist failed was also a failure for Kneip's solver (Sec. 4.2, 4.4).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/kneip-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "A failure mode reported for Kneip's solver is missing: Persson & Nordberg found that a rare cancellation of terms can cause a division by zero in a nondegenerate configuration, and that the implementation occasionally returns NaN, whereas the Lambda Twist and Ke failures all lie near known degenerate cases. The Remarks list of failure conditions (collinear points, f1 ∥ f2) reads as complete without it.",
+      "location": "# Remarks, bullet 3 (\"The solver fails when ...\"); optionally also the comparison section",
+      "sourceQuote": "cancellation of terms causing a division by zero can occur in a nondegenerate case.",
+      "sourceLocator": "Sec. 4.4; NaN: Sec. 4.2",
+      "sourceId": "persson2018-lambda-twist",
+      "proposedFix": "Append to Remarks bullet 3: \"In the benchmark of Persson and Nordberg, the public implementation also failed through a rare cancellation of terms that causes a division by zero in a nondegenerate configuration, and occasionally returned NaN (Lambda Twist paper, Sec. 4.2, 4.4).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/kneip-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The context the paper gives for the Unique column and for the post-processing cost is missing. The gap in unique solutions is 'largely, but not entirely' due to samples on which the other solvers find no accurate solution, so it does not mean Kneip misses valid solutions in general (fairness to Kneip). Excluding the 40 ns post-processing does not change the ranking (fairness to Lambda Twist).",
+      "location": "## When to choose Kneip P3P over Lambda Twist, after the table",
+      "sourceQuote": "This is largely, but not entirely, due to the samples for which the other algorithms do not",
+      "sourceLocator": "Sec. 4.4; ranking: Sec. 4.3",
+      "sourceId": "persson2018-lambda-twist",
+      "proposedFix": "Add after the table: \"The paper attributes the difference in unique solutions largely, but not entirely, to samples on which Kneip's solver finds no accurate solution, and states that excluding the post-processing time does not change the ranking (Sec. 4.3, 4.4).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/kneip-p3p.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 8: full re-verification against Kneip et al. and Persson & Nordberg after the comparison section was added; seven dictated fixes then applied, not re-read; method implemented from the page text and checked numerically"
+}

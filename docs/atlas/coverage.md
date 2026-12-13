@@ -18,12 +18,12 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 194 — 75 algorithms · 82 models · 37 concepts (0 drafts) |
+| Published pages | 198 — 79 algorithms · 82 models · 37 concepts (0 drafts) |
 | Narratives | 13 published (+ `example-draft`) |
-| Registered sources | 231 — 229 papers · 2 repos · 0 docs |
-| Research notes | 206 (95 v2 · 111 v1); every note has an index entry |
+| Registered sources | 236 — 234 papers · 2 repos · 0 docs |
+| Research notes | 211 (100 v2 · 111 v1); every note has an index entry |
 | Registered, no note | 9 |
-| Note, but not `sources.primary` of any page ("note-only") | 41 (39 papers · 2 repos) |
+| Note, but not `sources.primary` of any page ("note-only") | 42 (40 papers · 2 repos) |
 | Cited ids missing from the index | 0 |
 | Concept pages without a `sources:` block | 3 — `scale-space`, `image-gradient`, `structure-tensor` |
 
@@ -116,24 +116,28 @@ Coverage: 19 page / 4 note-only / 1 registered / 0 missing. Gaps: a fiducial-mar
 | Longuet-Higgins 1981, eight-point | page | `longuet-higgins-eight-point` (historical) |
 | Fischler & Bolles 1981, RANSAC | page | `fischler-bolles-ransac` |
 | Hartley 1997, normalised eight-point | page | `fundamental-matrix-eight-point` |
-| Lu, Hager, Mjolsness 2000, orthogonal-iteration pose (TPAMI) | missing | |
-| Triggs et al. 2000, bundle adjustment — a modern synthesis | missing | (concept `bundle-adjustment` cites zhang2000) |
+| Hartley & Sturm 1997, triangulation (CVIU) | page | `hartley-sturm-triangulation` |
+| Lu, Hager, Mjolsness 2000, orthogonal-iteration pose (TPAMI) | page | `lu-orthogonal-iteration` |
+| Triggs et al. 2000, bundle adjustment — a modern synthesis | note | `triggs2000-bundle-adjustment` (reference of concept `bundle-adjustment`; primary there is still zhang2000) |
 | Hartley & Zisserman 2003, Multiple View Geometry (2nd ed.) | missing | |
-| Gao et al. 2003, P3P solution classification (TPAMI) | missing | |
+| Gao et al. 2003, P3P solution classification (TPAMI) | missing, no open copy | |
 | Chum, Matas, Kittler 2003, LO-RANSAC | page | `lo-ransac` |
-| Nistér 2004, five-point relative pose (TPAMI) | registered | |
-| Schweighofer & Pinz 2006, robust pose from a planar target (TPAMI) | registered | |
+| Nistér 2004, five-point relative pose (TPAMI) | registered, no open copy | `nister2004-five-point` |
+| Schweighofer & Pinz 2006, robust pose from a planar target (TPAMI) | registered, no open copy | `schweighofer2006-planar-pose` |
 | Lepetit, Moreno-Noguer, Fua 2009, EPnP | page | `epnp` |
-| Kneip, Scaramuzza, Siegwart 2011, P3P parametrisation (CVPR) | missing | |
+| Kneip, Scaramuzza, Siegwart 2011, P3P parametrisation (CVPR) | page | `kneip-p3p` |
 | Raguram et al. 2013, USAC | page | `raguram-usac` |
 | Schönberger & Frahm 2016, COLMAP SfM | page | `colmap` |
+| Persson & Nordberg 2018, Lambda Twist P3P (ECCV) | page | `lambda-twist-p3p` |
 | Barath, Matas, Noskova 2019, MAGSAC | page | `barath-magsac` |
 
 Concepts: `epipolar-geometry`, `homography`, `dlt-normalisation`, `svd-null-space`, `ransac`,
 `pose-estimation`, `bundle-adjustment`.
 
-Coverage: 8 page / 0 note-only / 7 missing. Gaps: minimal solvers (P3P, five-point — BL-026 waits on
-P3P), planar pose ambiguity (Schweighofer–Pinz), BA reference (Triggs), the MVG textbook itself.
+Coverage: 12 page / 1 note-only / 2 registered / 2 missing. Gaps: five-point relative pose (Nistér),
+planar pose ambiguity (Schweighofer–Pinz) and Gao's P3P classification — none has an open copy; the MVG
+textbook; also without open copies: Kukelova 2008 (minimal-solver generator), Stewénius 2006 (relative
+orientation). A `triangulation` concept and a P3P survey concept wait for a third source each.
 
 ### Hand-eye and robot-camera calibration
 
@@ -547,7 +551,7 @@ blending and seams, post-APAP warps.
 | Field | page | note-only | registered | missing |
 |---|---|---|---|---|
 | Camera calibration & targets | 13 | 4 | 1 | 6 |
-| Multi-view geometry & pose | 8 | 0 | 0 | 7 |
+| Multi-view geometry & pose | 12 | 1 | 2 | 2 |
 | Hand-eye & robot-camera | 2 | 0 | 1 | 7 |
 | Visual servoing & robot guidance | 0 | 0 | 0 | 14 |
 | Features, matching & tracking | 9 | 1 | 0 | 6 |
@@ -718,7 +722,7 @@ Links gained: the two hand-eye pages, wave-2 servoing pages, `pose-estimation`, 
 5. Camera calibration & targets extension (fiducial markers, circular/ring targets, Scheimpflug, Mei)
 6. Object pose estimation (6-DoF)
 7. Vision-language and vision-language-action models
-8. Multi-view geometry & pose (P3P, BA, remaining solvers)
+8. Multi-view geometry & pose (P3P, BA, remaining solvers) — done for the open-access sources
 9. SLAM / visual odometry
 10. Stereo, MVS, NeRF and 3D Gaussian splatting
 11. Features, matching & tracking

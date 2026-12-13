@@ -207,6 +207,8 @@ The full $\mathbf{M}$ is the vertical stack of `build_m_rows` over all $n$ corre
 - Planar reference-point configurations require three control points. The $2n \times 9$ system has only three pairwise distance constraints (not six); relinearisation is required for $N \geq 3$.
 - Tilted planar reference points carry an inherent pose ambiguity. The closed-form solution does not arbitrate between the ambiguous poses, and the Gauss-Newton step on inter-control-point distances cannot break the ambiguity either.
 - Wrap EPnP in [Fischler–Bolles RANSAC](/atlas/fischler-bolles-ransac) for outlier-robust pose estimation; the original real-image experiment uses sample size 7 and runs EPnP on the resulting inlier set for final pose refinement.
+- For the choice between EPnP and the iterative Lu–Hager–Mjolsness method, see [When to choose Orthogonal Iteration over EPnP](/atlas/lu-orthogonal-iteration#when-to-choose-orthogonal-iteration-over-epnp).
+
 # References
 
 1. V. Lepetit, F. Moreno-Noguer, P. Fua. *EPnP: An Accurate O(n) Solution to the PnP Problem.* International Journal of Computer Vision, 2009. [hdl/2117/10327](http://hdl.handle.net/2117/10327)

@@ -143,6 +143,16 @@ ingest → verify notes → pages → verify pages → one PR.
 - **N1 extension** ("what is normal" lens on `foundation-models-for-vision`): status to confirm — the
   narrative already has an `anomaly` area; the debt pages below remain.
 
+- **Wave 8 — multi-view geometry and pose:** done for the sources with an open copy. Pages: `kneip-p3p`,
+  `lambda-twist-p3p`, `lu-orthogonal-iteration`, `hartley-sturm-triangulation`; `bundle-adjustment`
+  revised from Triggs et al. 2000 (now a reference; the primary source is unchanged and remains an
+  owner decision). Five verified notes. Every page's method was implemented from the page text and
+  checked numerically by the verifier; equations that the papers misprint are given in the verified
+  form. Relations: `lu-orthogonal-iteration` `compared_with` `epnp` (high), `kneip-p3p`
+  `compared_with` `lambda-twist-p3p` (medium), each with a `## When to choose` section on the older
+  page. Not ingested for lack of an open copy: Gao 2003, Nistér 2004, Schweighofer–Pinz 2006,
+  Kukelova 2008, Stewénius 2006.
+
 ### H — Note v2 migration
 
 111 of 206 notes predate the structured-ingestion pivot (no `# Claimed contributions` /

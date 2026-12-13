@@ -777,6 +777,10 @@
 - id: A5042149832
   name: "Eric Mintun"
 
+- id: A5088981910
+  name: "Eric Mjolsness"
+  orcid: "0000-0002-9085-9171"
+
 - id: A5002613601
   name: "Erickson R. Nascimento"
   orcid: "0000-0003-2973-2232"
@@ -1433,6 +1437,9 @@
 - id: A5060719444
   name: "Kilian Batzner"
 
+- id: A5075929754
+  name: "Klas Nordberg"
+
 - id: A5082808731
   name: "Klaus Greff"
   orcid: "0000-0001-6982-0937"
@@ -1488,6 +1495,10 @@
 
 - id: A5057441223
   name: "Laura Smith"
+
+- id: A5044711470
+  name: "Laurent Kneip"
+  orcid: "0000-0001-6727-6608"
 
 - id: A5005858438
   name: "Lawrence R. Chen"
@@ -1729,6 +1740,10 @@
 - id: A5065928015
   name: "Miguel Alemán-Flores"
   orcid: "0000-0002-9258-0086"
+
+- id: A5129755611
+  name: "Mikael Persson"
+  orcid: "0000-0002-5931-9396"
 
 - id: A5048416373
   name: "Mikołaj Bińkowski"
@@ -1992,6 +2007,9 @@
 
 - id: A5103477370
   name: "Peter J. Burt"
+
+- id: A5053086201
+  name: "Philip F. McLauchlan"
 
 - id: A5041583196
   name: "Philipp Fischer"

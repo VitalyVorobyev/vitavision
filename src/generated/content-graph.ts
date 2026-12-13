@@ -280,6 +280,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/hartley-projective-rectification",
       "draft": false
     },
+    "hartley-sturm-triangulation": {
+      "slug": "hartley-sturm-triangulation",
+      "type": "algorithm",
+      "title": "Hartley–Sturm Optimal Two-View Triangulation",
+      "summary": "Triangulate a point from one noisy correspondence in two views with a known fundamental matrix: find the globally optimal corrected image points by minimising a one-variable rational function whose stationary points are the roots of a degree-6 polynomial.",
+      "path": "/atlas/hartley-sturm-triangulation",
+      "draft": false
+    },
     "heikkila-four-step-calibration": {
       "slug": "heikkila-four-step-calibration",
       "type": "algorithm",
@@ -352,12 +360,28 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/kannala-brandt-model",
       "draft": false
     },
+    "kneip-p3p": {
+      "slug": "kneip-p3p",
+      "type": "algorithm",
+      "title": "Kneip P3P: Direct Perspective-Three-Point Solver",
+      "summary": "Closed-form minimal solver for absolute camera pose from three 2D-3D correspondences: two intermediate frames reduce the relative pose to two angles, which are found from a quartic in cos θ and back-substituted directly into the camera centre and rotation.",
+      "path": "/atlas/kneip-p3p",
+      "draft": false
+    },
     "kumar-generalized-rac": {
       "slug": "kumar-generalized-rac",
       "type": "algorithm",
       "title": "Kumar-Ahuja Generalized Radial Alignment Constraint",
       "summary": "Extend Tsai's radial alignment constraint to a non-frontal sensor by modelling lens–sensor tilt as a 2-DoF rotation, projecting observations onto a hypothesized frontal sensor, and solving a seven-parameter linear system for the extrinsic rotation and tilt.",
       "path": "/atlas/kumar-generalized-rac",
+      "draft": false
+    },
+    "lambda-twist-p3p": {
+      "slug": "lambda-twist-p3p",
+      "type": "algorithm",
+      "title": "Lambda Twist: Cubic-Based Perspective-Three-Point Solver",
+      "summary": "Minimal solver for absolute camera pose from three 2D-3D correspondences: eliminate the pose to leave the three ray distances, diagonalise a pencil of two quadratic forms through one real root of a cubic, and recover up to four geometrically feasible poses without ever solving a quartic.",
+      "path": "/atlas/lambda-twist-p3p",
       "draft": false
     },
     "lin-sva-stitching": {
@@ -446,6 +470,14 @@ export const contentGraph: ContentGraph = {
       "title": "ORB: Oriented FAST and Rotated BRIEF",
       "summary": "Detects rotation-invariant oriented keypoints by running FAST-9 on a √2 image pyramid, ranking by Harris cornerness, and assigning orientation from the intensity centroid; describes each keypoint with a 256-bit rBRIEF binary string formed by greedy selection of low-correlation, high-variance pairwise pixel-intensity tests on a smoothed 31×31 patch.",
       "path": "/atlas/orb",
+      "draft": false
+    },
+    "lu-orthogonal-iteration": {
+      "slug": "lu-orthogonal-iteration",
+      "type": "algorithm",
+      "title": "Orthogonal Iteration: Globally Convergent PnP",
+      "summary": "Iterative solver for calibrated Perspective-n-Point pose from n ≥ 3 correspondences: minimise an object-space collinearity error by alternating a closed-form translation with an SVD absolute-orientation update that keeps the rotation exactly orthogonal.",
+      "path": "/atlas/lu-orthogonal-iteration",
       "draft": false
     },
     "trujillo-partial-area-edge": {
@@ -1284,7 +1316,7 @@ export const contentGraph: ContentGraph = {
       "slug": "bundle-adjustment",
       "type": "concept",
       "title": "Bundle Adjustment",
-      "summary": "Joint nonlinear least-squares refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises the total reprojection error.",
+      "summary": "Joint refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises a cost on the reprojection errors, classically their sum of squares.",
       "path": "/atlas/bundle-adjustment",
       "draft": false
     },
@@ -1801,6 +1833,13 @@ export const contentGraph: ContentGraph = {
           "target": "pvnet",
           "confidence": "medium",
           "caution": "EPnP only initialises PVNet's PnP from the four lowest-trace keypoints; the final pose is LM on the Mahalanobis objective."
+        },
+        {
+          "type": "compared_with",
+          "target": "lu-orthogonal-iteration",
+          "confidence": "high",
+          "caution": "Evidence is EPnP's own MATLAB tests: EPnP is about 10–30× faster; this method beats unrefined EPnP on well-spread points but fails more often off-centre, from its weak-perspective start.",
+          "mirrored": true
         }
       ]
     },
@@ -2109,6 +2148,15 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "hartley-sturm-triangulation": {
+      "prerequisites": [
+        "epipolar-geometry",
+        "pinhole-camera-model",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "heikkila-four-step-calibration": {
       "prerequisites": [
         "pinhole-camera-model",
@@ -2241,12 +2289,43 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "kneip-p3p": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "lambda-twist-p3p",
+          "confidence": "medium",
+          "caution": "Evidence is Persson & Nordberg's own benchmark on 10^7 noise-free samples: Lambda Twist is faster with fewer failures; no comparison under image noise is reported."
+        }
+      ]
+    },
     "kumar-generalized-rac": {
       "prerequisites": [
         "camera-distortion-models"
       ],
       "failureModes": [],
       "relations": []
+    },
+    "lambda-twist-p3p": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "kneip-p3p",
+          "confidence": "medium",
+          "caution": "Evidence is Persson & Nordberg's own benchmark on 10^7 noise-free samples: Lambda Twist is faster with fewer failures; no comparison under image noise is reported.",
+          "mirrored": true
+        }
+      ]
     },
     "lin-sva-stitching": {
       "prerequisites": [
@@ -2463,6 +2542,22 @@ export const contentGraph: ContentGraph = {
           "target": "surf",
           "confidence": "high",
           "mirrored": true
+        }
+      ]
+    },
+    "lu-orthogonal-iteration": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "epnp",
+          "confidence": "high",
+          "caution": "Evidence is EPnP's own MATLAB tests: EPnP is about 10–30× faster; this method beats unrefined EPnP on well-spread points but fails more often off-centre, from its weak-perspective start."
         }
       ]
     },
@@ -5686,6 +5781,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "hartley-sturm-triangulation": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "heikkila-four-step-calibration": {
       "usedBy": [],
       "affects": [],
@@ -5776,7 +5879,23 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "kneip-p3p": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "kumar-generalized-rac": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "lambda-twist-p3p": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -5913,6 +6032,14 @@ export const contentGraph: ContentGraph = {
           "caution": "XFeat targets ORB-class deployment budgets (mobile, real-time, low-power CPU) and replaces ORB's hand-crafted oFAST + rBRIEF binary pipeline with a learned 64-D float descriptor."
         }
       ]
+    },
+    "lu-orthogonal-iteration": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
     },
     "trujillo-partial-area-edge": {
       "usedBy": [],
@@ -7536,6 +7663,7 @@ export const contentGraph: ContentGraph = {
         "fundamental-matrix-eight-point",
         "fusiello-compact-rectification",
         "hartley-projective-rectification",
+        "hartley-sturm-triangulation",
         "longuet-higgins-eight-point",
         "loop-zhang-rectification",
         "mast3r",
@@ -7808,10 +7936,14 @@ export const contentGraph: ContentGraph = {
         "fusiello-compact-rectification",
         "geometric-bev",
         "hand-eye-calibration",
+        "hartley-sturm-triangulation",
         "heikkila-four-step-calibration",
         "hybrid-2-5d-visual-servoing",
         "image-based-visual-servoing",
         "kannala-brandt-model",
+        "kneip-p3p",
+        "lambda-twist-p3p",
+        "lu-orthogonal-iteration",
         "mei-rives-omni-calibration",
         "midas",
         "monocular-depth-estimation",
@@ -7851,7 +7983,10 @@ export const contentGraph: ContentGraph = {
         "hand-eye-calibration",
         "horaud-dornaika-handeye",
         "hybrid-2-5d-visual-servoing",
+        "kneip-p3p",
+        "lambda-twist-p3p",
         "longuet-higgins-eight-point",
+        "lu-orthogonal-iteration",
         "mast3r",
         "megapose",
         "nocs",
@@ -7982,8 +8117,10 @@ export const contentGraph: ContentGraph = {
         "fundamental-matrix-eight-point",
         "gao-dual-homography-stitching",
         "hand-eye-calibration",
+        "hartley-sturm-triangulation",
         "homography",
-        "longuet-higgins-eight-point"
+        "longuet-higgins-eight-point",
+        "lu-orthogonal-iteration"
       ],
       "affects": [],
       "generalises": [],
@@ -8118,6 +8255,7 @@ export const contentGraph: ContentGraph = {
     "andreff-sfm-handeye": 3,
     "harris-corner-detector": 3,
     "hartley-projective-rectification": 4,
+    "hartley-sturm-triangulation": 3,
     "camera-distortion-models": 1,
     "heikkila-four-step-calibration": 2,
     "hog-descriptor": 3,
@@ -8128,7 +8266,9 @@ export const contentGraph: ContentGraph = {
     "icp-registration": 0,
     "klt-tracker": 4,
     "kannala-brandt-model": 2,
+    "kneip-p3p": 2,
     "kumar-generalized-rac": 2,
+    "lambda-twist-p3p": 2,
     "lin-sva-stitching": 3,
     "duda-radon-corners": 2,
     "lo-ransac": 1,
@@ -8141,6 +8281,7 @@ export const contentGraph: ContentGraph = {
     "ocpad": 2,
     "image-pyramid": 0,
     "orb": 3,
+    "lu-orthogonal-iteration": 2,
     "trujillo-partial-area-edge": 2,
     "photometric-visual-servoing": 4,
     "point-pair-feature-matching": 0,

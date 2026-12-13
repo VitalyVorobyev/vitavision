@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a5c269350e82c90f595c2bf44d86950a5b13c884942271a6479626d7098483de",
+  "pageHash": "699e9927a0dc543f7930bba432a9ab7446fdb463564e071e9c5ce5a79a38ea6c",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -426,5 +426,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 6 pages added, each judged by that page's verifier); body not re-read"
+  "runNote": "verdicts of 2026-12-12 re-recorded on 2026-12-13 after a pointer bullet to the Orthogonal Iteration comparison section was added to Remarks (judged by that page's verifier) and compared_with was mirrored from that page; rest of the body not re-read"
 }

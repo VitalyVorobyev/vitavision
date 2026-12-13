@@ -1,0 +1,738 @@
+{
+  "slug": "lambda-twist-p3p",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "bf62846f0d8f916ea7cb0594f2971ad2a6b1cf96b6b2fea9eee6b182ad97f24d",
+  "sources": [
+    {
+      "id": "persson2018-lambda-twist",
+      "cacheFile": "docs/papers/.cache/persson2018-lambda-twist.txt",
+      "cacheHash": "7ed9a684830f7acaef4c9d86cfa41272908e576083eb475e336a1f10143ef99e"
+    },
+    {
+      "id": "persson2018-lambda-twist",
+      "cacheFile": "docs/papers/.cache/persson2018-lambda-twist.pdf",
+      "cacheHash": "0ce91dd93d618e2f323da21c4b80d0cbe999d3d15e67851468c22febfe6e3b26"
+    },
+    {
+      "id": "kneip2011-p3p",
+      "cacheFile": "docs/papers/.cache/kneip2011-p3p.txt",
+      "cacheHash": "7ba22e3c58305bbd9c205c653932f7920131aa9f6fc554069eea128450b9e51a"
+    },
+    {
+      "id": "kneip2011-p3p",
+      "cacheFile": "docs/papers/.cache/kneip2011-p3p.pdf",
+      "cacheHash": "4a25d8a40c8689be24461c9b436692a62eb330a8452a662764f4a7e9084cc41b"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 57,
+    "derived": 14,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Minimal solver for absolute camera pose from three 2D-3D correspondences: eliminate the pose to leave the three ray distances, diagonalise a pencil of two quadratic forms through one real root of a cubic, and recover up to four geometrically feasible poses without ever solving a quartic.",
+      "sourceQuote": "This diagonalization requires a single real root of a cubic which is then used to",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "sources.notes equation map: distance constraints Eqs. 2-4 (M_ij), D1, D2 Eqs. 5-7, cubic Eqs. 8-10, eigendecomposition Eqs. 11-12 + Alg. 2, lambda1 = w0 lambda2 + w1 lambda3 Eq. 13, quadratic in tau Eqs. 14-15, lambda2 Eq. 16, pose Eqs. 17-22, Gauss-Newton Sec. 3.8, Tables 1-2, 10^7 noise-free synthetic samples (Sec. 4).",
+      "sourceQuote": "The resulting data set consists of 107 samples, and the same set is used in all experi-",
+      "sourceLocator": "Sec. 4.1, p. 11 (equation numbers checked on rendered PDF pp. 4-9)",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "lambda_i y_i = R x_i + t, i in {1,2,3}; y_i ~ (u_i, v_i, 1)^T scaled to ||y_i|| = 1",
+      "sourceQuote": "λi y i = Rxi + t, i ∈ {1, 2, 3},",
+      "sourceLocator": "Sec. 2, Eq. (1), p. 3",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "three non-collinear world points ... with the image points non-collinear as well",
+      "sourceQuote": "ther the 3D points nor the 2D points are collinear[5]",
+      "sourceLocator": "Sec. 2.1, p. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Output: up to four poses (R_k, t_k) ... and all three signed distances lambda_i positive and real",
+      "sourceQuote": "and λ3 are required to be positive and real. This is a geometric feasibility condition on",
+      "sourceLocator": "Sec. 2.1, p. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The defining property is that the method never finds the roots of a quartic. It needs one real root of a cubic, ... discards geometrically invalid solutions before they are fully computed, so it does not produce duplicate or infeasible solutions.",
+      "sourceQuote": "never computes geometrically invalid or duplicate solutions.",
+      "sourceLocator": "Abstract, p. 1; Sec. 1, p. 2",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The paper targets latency- and accuracy-critical use (odometry, AR/VR on low-power hardware), where the 3D points are often close together and near-degenerate configurations are common.",
+      "sourceQuote": "We are concerned with the latency and accuracy critical scenarios of odometry on",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The sibling page Kneip P3P describes a direct quartic-based solver for the same problem.",
+      "sourceQuote": "To our knowledge, all direct methods, including state-of-the-art [6,8], are based on",
+      "sourceLocator": "Sec. 1, p. 2 ([8] = Kneip et al. 2011)",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "a_ij = ||x_i - x_j||^2 and b_ij = y_i^T y_j",
+      "sourceQuote": "angle between the projection rays of image point i and j, and aij is the squared distance",
+      "sourceLocator": "Sec. 3.1 Eq. (3) and Sec. 3.2, pp. 4-5",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Lambda^T M_ij Lambda = a_ij with M12 = [[1,-b12,0],[-b12,1,0],[0,0,0]], M13 = [[1,0,-b13],[0,0,0],[-b13,0,1]], M23 = [[0,0,0],[0,1,-b23],[0,-b23,1]]",
+      "sourceQuote": "Λ⊤ M12 Λ = a12 ,",
+      "sourceLocator": "Sec. 3.2, Eq. (4) and matrices, pp. 4-5",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Each equation is an elliptic cylinder centred on a coordinate axis of the lambda-space, and Lambda and -Lambda both satisfy all three.",
+      "sourceQuote": "an equation in (4) forms an elliptic cylinder centered on each of the three axes in the",
+      "sourceLocator": "Sec. 3.2, p. 5",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "D1 = M12 a23 - M23 a12, D2 = M13 a23 - M23 a13, Lambda^T D_i Lambda = 0",
+      "sourceQuote": "D1 = M12 a23 − M23 a12",
+      "sourceLocator": "Sec. 3.3, Eqs. (5)-(7), p. 5",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "These are two elliptic double cones that intersect in at most four lines through the origin. Once a direction Lambda is found, its scale is restored by substituting back into one of the distance constraints.",
+      "sourceQuote": "in the lambda-space. These two cones intersect along, at most, four lines. This is true for",
+      "sourceLocator": "Sec. 3.4, p. 5; scale: Sec. 3.3, p. 5",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "A member D0 = D1 + gamma D2 of the pencil that is rank 2 is a pair of planes, each containing two of the four lines. It is found from det(D1 + gamma D2) = 0, a cubic in gamma",
+      "sourceQuote": "case of such a double cone is a pair of planes, where each plane intersects with two of",
+      "sourceLocator": "Sec. 3.4, Eqs. (8)-(9), pp. 5-6",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Only one real root gamma_0 is needed. The paper states that the other roots correspond to the other ways of splitting the four lines into two planes and give additional constraints, but that one degenerate member is sufficient to find all P3P solutions (Sec. 3.4).",
+      "sourceQuote": "Λ, we will in the next step see that one case of D0 is sufficient for finding all solutions",
+      "sourceLocator": "Sec. 3.4, p. 6",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "When c3 ~ 0 the cubic is numerically unstable; the paper then solves for the root of the inverse polynomial in mu = 1/gamma, and calls such cases near non-existent.",
+      "sourceQuote": "In practice these are near non-existent cases and the polynomial is well",
+      "sourceLocator": "Sec. 3.4, p. 6",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "D0 is symmetric, rank 2 and indefinite, so it has one zero eigenvalue and two nonzero eigenvalues of opposite sign.",
+      "sourceQuote": "there is more than one they have opposite sign, is a general observation. This property",
+      "sourceLocator": "Sec. 3.5, p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "E = (e0,...,e8) the orthogonal matrix of eigenvectors (entries in row-major order, columns e1 = (e0, e3, e6)^T, e2 = (e1, e4, e7)^T)",
+      "sourceQuote": "D0 = ESE⊤ , where E =",
+      "sourceLocator": "Sec. 3.5, Eq. (11), p. 6",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "sigma1, sigma2 are the signed nonzero eigenvalues as returned by the paper's Algorithm 2",
+      "sourceQuote": "if |σ1 | > |σ2 | then",
+      "sourceLocator": "Algorithm 2, lines 16-19, p. 10; Sec. 3.5, p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "lambda1 = w0 lambda2 + w1 lambda3, w0 = (e3 - s e4)/(s e1 - e0), w1 = (e6 - s e7)/(s e1 - e0)",
+      "sourceQuote": "e1 Λ − se2 Λ = 0, =⇒",
+      "sourceLocator": "Sec. 3.6, Eq. (13), p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Set lambda3 = tau lambda2 with tau > 0.",
+      "sourceQuote": "Next let: λ3 = τ λ2 . This implies τ > 0 since we only seek the solutions where",
+      "sourceLocator": "Sec. 3.6, p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "a = (a13 - a12) w1^2 + 2 a12 b13 w1 - a12; b = 2 a12 b13 w0 - 2 a13 b12 w1 - 2 w0 w1 (a12 - a13)",
+      "sourceQuote": "b = (2a12 b13 w0 − 2a13 b12 w1 − 2w0 w1 (a12 − a13 )),",
+      "sourceLocator": "Sec. 3.6, Eq. (15), p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Each sign of s gives up to two roots, hence up to four candidates Lambda_k. Complex and negative tau are discarded.",
+      "sourceQuote": "Complex and negative τ are discarded at this point since",
+      "sourceLocator": "Sec. 3.6, pp. 7-8",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Any Lambda_k with lambda_1k < 0 is discarded, which leaves only geometrically feasible candidates.",
+      "sourceQuote": "then Λk is discarded. This ensures that the remaining Λk are geometrically feasible.",
+      "sourceLocator": "Sec. 3.6, p. 8",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Each remaining Lambda_k is refined by a few Gauss-Newton steps on the sum of squares of the three distance constraints; the paper reports that accuracy rarely improves after 2 iterations (Sec. 3.8).",
+      "sourceQuote": "Newton optimization on the sum of squares of Eqn (4). A similar refinement is used in",
+      "sourceLocator": "Sec. 3.8, p. 9",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "z1 = lambda1 y1 - lambda2 y2, z2 = lambda2 y2 - lambda3 y3; Y = (z1, z2, z1 x z2), X = (x1 - x2, x2 - x3, (x1 - x2) x (x2 - x3)); R = Y X^-1, t = lambda_i y_i - R x_i",
+      "sourceQuote": "where z 1 = λ1 y 1 − λ2 y 2 and z 2 = λ2 y 2 − λ3 y 3 .",
+      "sourceLocator": "Sec. 3.7, Eqs. (17)-(22), p. 8",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Taking the cross product of the two difference correspondences lifts the rank-2 system to rank 3.",
+      "sourceQuote": "equations are of rank two. To increase the rank, we can take the cross product of the",
+      "sourceLocator": "Sec. 3.7, p. 8",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The same R results from any two independent difference vectors with their cross product on both sides, for example (x1 - x2, x1 - x3) paired with (lambda1 y1 - lambda2 y2, lambda1 y1 - lambda3 y3), as in the paper's Algorithm 1.",
+      "sourceQuote": "Xinv = (mix(x1 − x2 , x1 − x3 ))−1",
+      "sourceLocator": "Algorithm 1, lines 12 and 15, p. 9",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The closed form R = Y X^-1 yields a rotation only for exact correspondences, which is the setting of the minimal problem. The paper also gives a variant that extracts a unit quaternion directly from the two difference correspondences (Appendix A.2).",
+      "sourceQuote": "This solution only provides R ∈ SO(3) if the correspondences are exact. This is guar-",
+      "sourceLocator": "Sec. 3.7, p. 8; Appendix A.2, p. 14",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "find one real root gamma_0 of the cubic (Newton-Raphson from a simple heuristic initialisation, which the paper does not specify)",
+      "sourceQuote": "method initialized using a simple heuristic.",
+      "sourceLocator": "Sec. 3.8, p. 9; Sec. 1, p. 2",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Procedure steps 1-7 (D1, D2 -> cubic root -> Alg. 2 -> w0, w1, tau quadratic -> lambda2, lambda3, lambda1 with lambda1 < 0 discarded -> Gauss-Newton -> R_k = Y X^-1, t_k = lambda1 y1 - R_k x1)",
+      "sourceQuote": "Compute Λk according to Eqn (16), λ3k = τk λ2k and Eqn (13), λ1k > 0",
+      "sourceLocator": "Algorithm 1, lines 3-18, p. 9",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Degeneracy of the two homogeneous equations (the case D1 = D2) requires b12 = b13 = b23 = 0 and a23 = 0, and the paper notes that a23 = 0 implies the 3D points are collinear (Appendix A.1).",
+      "sourceQuote": "This means that degeneracy requires a23 = 0, which in turn implies that the 3D points",
+      "sourceLocator": "Appendix A.1, Eq. (23), p. 14",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The paper reports that the solver never computes geometrically invalid or duplicate solutions, in contrast to direct quartic solvers, where the accuracy of quartic roots degrades with multiplicity and duplicate solutions are common (Sec. 1, Sec. 4.4).",
+      "sourceQuote": "Note that the numeric accuracy of quartic solver roots decrease severely with increasing",
+      "sourceLocator": "Sec. 1, p. 2; Sec. 4.4, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Experiments (Sec. 4; Intel Core i7-6700 3.40 GHz, gcc 4.4, Ubuntu 14.04, -O3 -march=native).",
+      "sourceQuote": "and the code compiled using gcc 4.4 on ubuntu 14.04 with the compile options: -O3",
+      "sourceLocator": "Sec. 4, p. 10",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Synthetic data (Sec. 4.1): rotation from a normalised isotropic Gaussian 4-vector (uniform in SO(3)), t Gaussian with sigma = 1, normalised image coordinates uniform in [-1, 1], depth uniform in [0.1, 10], x_i = R^T(y_i z - t)",
+      "sourceQuote": "as xi = RT (y i z − t) for a uniform random positive depth z ∈ [0.1, 10].",
+      "sourceLocator": "Sec. 4.1, p. 11",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "exactly collinear samples removed, near-degenerate samples kept; 10^7 noise-free samples",
+      "sourceQuote": "degenerate cases, i.e. exactly collinear samples, are removed. It is worth pointing out",
+      "sourceLocator": "Sec. 4.1, p. 11",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The compared solvers are Lambda Twist, the solver of Ke and Roumeliotis (the OpenCV implementation, with 2 and with 10 refinement iterations), and Kneip, Scaramuzza and Siegwart (the public C++ implementation)",
+      "sourceQuote": "method by Ke et al. [6] is available as part of OpenCV[10] and the method by Kneip et",
+      "sourceLocator": "Sec. 4, p. 9; Table 1; Sec. 4.4; refs [6], [8]",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "A failure is a total pose error ||t_gen - t_k||_L1 + ||R_gen - R_k||_L1 above 10^-6 for the solution closest to the generating pose; NaN outputs are scored as error 1.",
+      "sourceQuote": "is the number of samples with an error ≤ 10−6",
+      "sourceLocator": "Sec. 4.2, p. 11",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Because the Ke and Kneip solvers always output four solutions, the authors added post-processing that discards lambda_i <= 0, NaN, and non-rotation outputs; its cost, 40 ns per sample, is included in their timings.",
+      "sourceQuote": "| det(R) − 1| < 10−6 and |RT R − I|L1 < 10−6 . This step takes a total of 40ns per",
+      "sourceLocator": "Sec. 4, p. 10",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 1: Lambda Twist | 278 | 9 999 968 | 32 | 16 934 510",
+      "sourceQuote": "Lambda Twist            278    9999968    32       16934510",
+      "sourceLocator": "Table 1, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Table 1: Ke et al., 2 iterations | 342 | 9 995 790 | 4 210 | 16 924 141",
+      "sourceQuote": "Ke et al. 2 iters      342     9995790    4210     16924141",
+      "sourceLocator": "Table 1, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table 1: Ke et al., 10 iterations | 435 | 9 996 105 | 3 895 | 16 925 025",
+      "sourceQuote": "Ke et al. 10 iters     435     9996105    3895     16925025",
+      "sourceLocator": "Table 1, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table 1: Kneip et al. | 1 042 | 9 994 973 | 5 027 | 16 909 306",
+      "sourceQuote": "Kneip et al.           1042    9994973    5027     16909306",
+      "sourceLocator": "Table 1, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Repeating the timing 1 000 times (Table 2): Lambda Twist median 277 ns (min 271, max 289); Ke et al., 2 iterations, median 341 ns (min 335, max 353); Kneip et al. is not in Table 2.",
+      "sourceQuote": "Ke et al. 2 iters       341   335      353",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "The paper reads Table 1 as fewer than one hundredth the failures of the other solvers",
+      "sourceQuote": "First and foremost, Table 1 shows that we have less than one hundredth the number",
+      "sourceLocator": "Sec. 4.4, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "every sample on which Lambda Twist fails is also a failure for both other methods",
+      "sourceQuote": "for our method, results in a failure for both other methods, i.e. we are never worse.",
+      "sourceLocator": "Sec. 4.4, p. 13",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Its failures, like those of the Ke solver, lie near known degenerate configurations, whereas a failure of Kneip's solver can arise in a nondegenerate case through a cancellation that causes a division by zero. The Kneip implementation occasionally returns NaN.",
+      "sourceQuote": "degenerate cases. This is not the case for the algorithm by Kneip et al where a rare",
+      "sourceLocator": "Sec. 4.4, p. 13; NaN: Sec. 4.2, p. 11",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "On average there are about 1.7 unique valid solutions per sample.",
+      "sourceQuote": "before the result can be used. Table 1 shows that there is approximately 1.7 unique",
+      "sourceLocator": "Sec. 4, p. 10",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "The duplicate statistics reported (Sec. 4.4) concern the Ke solver only: about 0.3 % duplicates and 36 % incorrect solutions at two iterations.",
+      "sourceQuote": "unlike Ke et al. Their algorithm finds about 0.3% duplicates and 36% incorrect solu-",
+      "sourceLocator": "Sec. 4.4, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "M. Persson, K. Nordberg. Lambda Twist: An Accurate Fast Robust Perspective Three Point (P3P) Solver. ECCV 2018. CVF open access link.",
+      "sourceQuote": "Lambda Twist: An Accurate Fast Robust",
+      "sourceLocator": "Title page, p. 1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "[for planned kneip-p3p <-> lambda-twist-p3p compared_with] Persson-Nordberg class Kneip's solver as a direct, quartic-based state-of-the-art method whose feasibility test must come after solving",
+      "sourceQuote": "To our knowledge, all direct methods, including state-of-the-art [6,8], are based on",
+      "sourceLocator": "Sec. 1, p. 2",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "[planned relation] Kneip and Ke output R in SO(3); a quaternion would need careful conversion",
+      "sourceQuote": "and Ke output R ∈ SO(3), which if unit quaternion representation is desired requires",
+      "sourceLocator": "Sec. 1, p. 2",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "[planned relation] Kneip's public C++ implementation always outputs four solutions; the authors added post-processing (lambda_i > 0, NaN, rotation check) costing 40 ns, included in Kneip's time; excluding it does not change the ranking",
+      "sourceQuote": "The implementations by Ke and by Kneip always output four solutions, not all of",
+      "sourceLocator": "Sec. 4, p. 10; Sec. 4.3, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "[planned relation] Kneip in Table 1: 1042 ns mean, 9,994,973 successes, 5,027 failures, 16,909,306 unique solutions over 10^7 noise-free samples; slowest of the four; not in Table 2",
+      "sourceQuote": "the method by Ke et al., and that both methods are substantially faster than the method",
+      "sourceLocator": "Table 1 and Sec. 4.3, p. 12",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "[planned relation] Respect in which Kneip is not worse: Kneip has fewer extreme (outright) failures than Ke",
+      "sourceQuote": "other two. In particular its interesting to note that Kneip’s algorithm has fewer extreme",
+      "sourceLocator": "Sec. 4.2, p. 11",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "[planned relation] Kneip-specific failure modes: occasional NaN instead of any correct solution; rare cancellation causing division by zero in a nondegenerate case; Lambda Twist's error is lower than Kneip's on every sample",
+      "sourceQuote": "we note that for every single sample our error is lower than the errors of both Ke and",
+      "sourceLocator": "Sec. 4.2, p. 11; Sec. 4.4, p. 13",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "[planned relation] Respects in which Kneip is not shown worse: no duplicate statistic is reported for Kneip (duplicates reported only for Ke); Kneip's solver is a single-stage closed-form computation (Ferrari quartic) with no iterative step, while Lambda Twist uses Newton-Raphson for its cubic root plus Gauss-Newton refinement; Kneip's paper also evaluates noise sensitivity, whereas Lambda Twist is evaluated only on noise-free data",
+      "sourceQuote": "simply applying Ferrari’s closed form solution for finding",
+      "sourceLocator": "kneip2011-p3p Sec. 2 (Ferrari), Abstract ('directly in a single stage, without the intermediate deriva-'), Sec. 3.3 ('This last experiment evaluates the effects of noise on the'); persson2018-lambda-twist Sec. 4.4 ('we do not find duplicate solutions, unlike Ke et al.'), Sec. 3.8",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "R_k in SO(3) mapping world coordinates to camera coordinates, t_k the world origin expressed in the camera frame",
+      "sourceQuote": "λi y i = Rxi + t, i ∈ {1, 2, 3},",
+      "sourceLocator": "Sec. 2, Eq. (1), p. 3",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "From Eq. (1): R x_i + t is the camera-frame point (lambda_i y_i); x = 0 maps to t, so t is the world origin in the camera frame. Correct. The numerical test used exactly this convention and recovered the generating (R, t)."
+    },
+    {
+      "id": "c011",
+      "claim": "Distance constraints: lambda_i^2 + lambda_j^2 - 2 b_ij lambda_i lambda_j = a_ij, (i,j) in {(1,2),(1,3),(2,3)}",
+      "sourceQuote": "λ2i + λ2j − 2bij = aij ,",
+      "sourceLocator": "Sec. 3.1, Eq. (3), p. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "PDF p. 4 prints Eq. (3) as lambda_i^2 + lambda_j^2 - 2 b_ij = a_ij (the lambda_i lambda_j factor is missing - a misprint). Derivation from Eq. (2): |lambda_i y_i - lambda_j y_j|^2 = lambda_i^2 |y_i|^2 + lambda_j^2 |y_j|^2 - 2 lambda_i lambda_j y_i^T y_j = lambda_i^2 + lambda_j^2 - 2 b_ij lambda_i lambda_j. The page's form is correct and is also what the paper's own M_ij (Eq. 4) encode."
+    },
+    {
+      "id": "c017",
+      "claim": "c3 = det D2; c2 = d11^T(d22 x d23) + d12^T(d23 x d21) + d13^T(d21 x d22); c1 = d21^T(d12 x d13) + d22^T(d13 x d11) + d23^T(d11 x d12); c0 = det D1",
+      "sourceQuote": "dT21 (d12 ×d13 ) + dT22 (d13 ×d11 ) + dT23 (d11 ×d12 )",
+      "sourceLocator": "Sec. 3.4, Eq. (10), p. 6",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "PDF p. 6 prints Eq. (10) with c2 = d21^T(d12xd13) + d22^T(d13xd11) + d23^T(d11xd12) and c1 = d11^T(d22xd23) + d12^T(d23xd21) + d13^T(d21xd22), i.e. c2 and c1 swapped relative to the page. Derivation: det is multilinear in columns; the gamma^2 term takes two columns from D2 and one from D1, giving d11.(d22xd23) + d21.(d12xd23) + d21.(d22xd13) = page's c2 by cyclic triple-product identities; the gamma^1 term (one column from D2) = page's c1. Numerically, the page's polynomial equals det(D1 + gamma D2) to 5e-11 relative over 6,000 random (instance, gamma) evaluations; using the printed order in the full solver gives 0 % correct poses (5,000 instances). The page's order is correct."
+    },
+    {
+      "id": "c021",
+      "claim": "A numerical check (not a claim of the paper) running the full method from every real root of the cubic gave the same set of unique solutions as using one root.",
+      "sourceQuote": "Λ, we will in the next step see that one case of D0 is sufficient for finding all solutions",
+      "sourceLocator": "Sec. 3.4, p. 6",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "Reproduced independently: page-derived solver on 20,000 noise-free instances, running from every real root gives mean 1.68895 unique poses per instance, identical to the single-root run (1.68895). The statement is correct; it is the page's own experiment, so it adds nothing beyond the paper's Sec. 3.4 statement and could be dropped without loss."
+    },
+    {
+      "id": "c024",
+      "claim": "S = diag(sigma1, sigma2, 0), sigma1, sigma2 the signed nonzero eigenvalues; sigma1 p1^2 + sigma2 p2^2 = 0 gives p1 = s p2, s = +-sqrt(-sigma2/sigma1), real because sigma1 and sigma2 have opposite signs",
+      "sourceQuote": "and σ1 > 0, σ2 ≥ 0. The fact that there is at least one non-zero eigenvalue, and that if",
+      "sourceLocator": "Sec. 3.5 Eq. (12), p. 7; Sec. 3.6, p. 7; Alg. 1 line 9 and Alg. 2 line 13, pp. 9-10",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "PDF p. 7 prints Eq. (12) as S = diag(sigma1, -sigma2, 0) with sigma1 > 0, sigma2 >= 0, yet Sec. 3.6 gives s = +-sqrt(-sigma2/sigma1), which under Eq. (12)'s convention is imaginary (the consistent pair would be s = +-sqrt(sigma2/sigma1)). Algorithm 1 line 9 uses s = +-sqrt(-sigma2/sigma1) with sigma1, sigma2 the signed roots of Algorithm 2 line 13. The page adopts the signed convention throughout: sigma1 p1^2 + sigma2 p2^2 = 0 => p1^2 = (-sigma2/sigma1) p2^2. Correct and internally consistent. Numerically: page convention 99.9 % correct (no refinement); Eq. (12) reading with s = +-sqrt(-sigma2/sigma1) returns no solution at all."
+    },
+    {
+      "id": "c025",
+      "claim": "Algorithm 2: sigma1, sigma2 are the two roots of sigma^2 + p1 sigma + p0 = 0 with p1 = -(m1 + m5 + m9), p0 = m1 m5 + m1 m9 + m5 m9 - m2^2 - m3^2 - m6^2 (m column-major entries of D0)",
+      "sourceQuote": "p 1 = m1 − m 5 − m 9",
+      "sourceLocator": "Algorithm 2, lines 10-13, p. 10",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "PDF p. 10 prints p1 = m1 - m5 - m9 and p0 = -m2^2 - m3^2 - m6^2 + m1 m5 + m9 + m5 m9 (misprints: sign of m1 and a missing m1 factor on m9). For symmetric D0 (m4 = m2, m7 = m3, m8 = m6) with det = 0 the characteristic polynomial is sigma(sigma^2 - tr sigma + E2), tr = m1 + m5 + m9, E2 = m1m5 + m1m9 + m5m9 - m2^2 - m3^2 - m6^2. The page's p1, p0 are correct. Numerically, substituting the printed p1, p0 gives 0 % correct poses."
+    },
+    {
+      "id": "c026",
+      "claim": "(The nonzero eigenvalues of a symmetric matrix with a zero eigenvalue solve sigma^2 - tr(D0) sigma + E2 = 0, where E2 is the sum of the principal 2x2 minors.)",
+      "sourceQuote": "[σ1 , σ2 ] as the roots of σ 2 + p1 σ + p0 = 0",
+      "sourceLocator": "Algorithm 2, line 13, p. 10",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "det(sigma I - D0) = sigma^3 - tr sigma^2 + E2 sigma - det; with det = 0 the nonzero roots solve sigma^2 - tr sigma + E2 = 0. Correct."
+    },
+    {
+      "id": "c027",
+      "claim": "The eigenvectors follow from the first two rows of (D0 - sigma I) v = 0 with v3 = 1, and the third from the cross product of two columns of D0 (Algorithm 2).",
+      "sourceQuote": "a1 = (rm3 + m2 m6 − m3 m5 )/c",
+      "sourceLocator": "Algorithm 2, lines 1-9, p. 10",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "Cramer's rule on rows 1-2 of (D0 - rI)(a1, a2, 1)^T = 0 gives c = (m1 - r)(m5 - r) - m2^2, a1 = (r m3 + m2 m6 - m3 m5)/c, a2 = (r m6 + m2 m3 - m1 m6)/c, exactly Alg. 2 lines 2-4; b3 = M(:,2) x M(:,3) (line 8). Correct, but Alg. 2 line 6 then returns v/|v|, a step the page omits (see o001; essential)."
+    },
+    {
+      "id": "c032",
+      "claim": "c = (a13 - a12) w0^2 - 2 a13 b12 w0 + a13",
+      "sourceQuote": "c = ((a13 + a13 − a12 )w02 − 2a13 b12 w0 ).",
+      "sourceLocator": "Sec. 3.6, Eq. (15), p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "PDF p. 7 prints c = ((a13 + a13 - a12) w0^2 - 2 a13 b12 w0) - a misprint. The constant term of the expansion in c031's note is (a13 - a12) w0^2 - 2 a13 b12 w0 + a13, the page's form. Numerically the printed c gives 0 % correct poses; the page's gives 99.9 % (1e-6) without refinement."
+    },
+    {
+      "id": "c035",
+      "claim": "lambda_2k = sqrt(a23 / (tau_k^2 - 2 b23 tau_k + 1)), lambda_3k = tau_k lambda_2k, from Lambda^T M23 Lambda = a23",
+      "sourceQuote": "use ΛT M23 ΛT = a12 because it does not depend on λ1 . The result is",
+      "sourceLocator": "Sec. 3.6, Eq. (16), p. 8",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "PDF p. 8 prints the text 'Λ^T M23 Λ^T = a12' (should be a23) and the solution λ2k = sqrt(a23/(τk(b23 + τk) + 1)) (should be τk^2 - 2 b23 τk + 1). Eq. (16)'s own matrix form, (1, τ)[[1, -b23],[-b23, 1]](1, τ)^T = 1 - 2 b23 τ + τ^2, gives the page's form. Numerically the printed denominator gives 0 % correct poses; the page's gives 99.9 %."
+    },
+    {
+      "id": "c036",
+      "claim": "The denominator is positive for |b23| < 1.",
+      "sourceQuote": "a23 > 0 and (τk (b23 + τk ) + 1) > 0 since |b23 | ≤ 1.",
+      "sourceLocator": "Sec. 3.6, p. 8",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "tau^2 - 2 b23 tau + 1 = (tau - b23)^2 + 1 - b23^2 > 0 for |b23| < 1. The page's strict inequality is the correct one (at |b23| = 1 the expression vanishes at tau = b23); the paper's ≤ refers to its misprinted denominator."
+    },
+    {
+      "id": "c045",
+      "claim": "fn tau_quadratic(a12, a13, b12, b13, w0, w1) -> [a, b, c] with a = (a13 - a12)*w1*w1 + 2*a12*b13*w1 - a12; b = 2*a12*b13*w0 - 2*a13*b12*w1 - 2*w0*w1*(a12 - a13); c = (a13 - a12)*w0*w0 - 2*a13*b12*w0 + a13",
+      "sourceQuote": "b = (2a12 b13 w0 − 2a13 b12 w1 − 2w0 w1 (a12 − a13 )),",
+      "sourceLocator": "Sec. 3.6, Eq. (15), p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "Traced: the three lines equal the page's (correct) a, b, c; a and b match the paper, c is the corrected form (see c032). These exact lines were used in the page-derived solver of c067."
+    },
+    {
+      "id": "c065",
+      "claim": "All reported numbers come from the authors' own benchmark on one machine and compiler.",
+      "sourceQuote": "piled with gcc using the same optimization settings as part of the same program. The",
+      "sourceLocator": "Sec. 4, p. 9-10",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "Follows from Sec. 4: one program, one CPU, one compiler, the authors' own dataset."
+    },
+    {
+      "id": "c067",
+      "claim": "Page-executability test: the complete solver implemented strictly from the page (definitions, cubic c3..c0, Algorithm 2 p1/p0 and v3 = 1 eigenvectors, s = +-sqrt(-sigma2/sigma1), w0/w1, tau quadratic from the Rust snippet, lambda2 formula, lambda1 < 0 rejection, Gauss-Newton on the three distance residuals, R = Y X^-1, t = lambda1 y1 - R x1)",
+      "sourceQuote": "as xi = RT (y i z − t) for a uniform random positive depth z ∈ [0.1, 10].",
+      "sourceLocator": "Sec. 4.1, p. 11 (data generation reused); Sec. 4.2 error metric",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "Script /private/tmp/claude-501/s/925774808380/scratchpad/wave8/lt_page_check/page_solver.py (written from the page only). 20,000 noise-free instances (uniform random rotation via normalised Gaussian quaternion, t ~ N(0, I), (u,v) uniform in [-1,1], depth uniform [0.1,10], unit bearings, convention lambda y = R x + t), success = min over returned poses of ||R - R_gen||_L1 + ||t - t_gen||_L1 below threshold. Without Gauss-Newton: 99.90 % at 1e-6, 98.69 % at 1e-9, median error 5.4e-14. With 2 GN steps: 100.00 % at 1e-6, 99.995 % at 1e-9, median 1.0e-14; 5 steps identical to 2. Mean 1.689 returned poses per instance, all distinct (no duplicates, no infeasible poses). All 20 unrefined failures returned a pose that was merely inaccurate (1e-6..2e-3), never a missed solution, and GN brought each below 4.2e-9. Root choice (first/last/largest real root, or all roots) and eigenvalue order do not change results; numpy eigh in place of Algorithm 2 gives 99.93 % / 99.08 %. Bisection of the printed paper forms: substituting any one of the printed Eq. (10) c2/c1 order, Alg. 2 p1/p0, Eq. (12) sign convention, Eq. (15) c, or Eq. (16) denominator drops success to 0 %. Only two places needed a guess: eigenvector normalisation (essential, o001) and the eigenvalue order (immaterial, o002). Verdict: the page, as written, is a correct and implementable description."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c020",
+      "claim": "If D1 and D2 are semi-definite or have a zero eigenvalue, D0 is taken as D1 or D2.",
+      "location": "# Algorithm, after cubic definition",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "In the special case that either of D1 or D2 are semi-definite, or indefinite with one",
+      "sourceLocator": "Sec. 3.4, p. 6",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "Page says 'D1 and D2' (both); paper says 'either of D1 or D2', and the consequence is c0 = 0 (take D0 = D1, gamma = 0) or c3 = 0 (take D0 = D2, gamma = infinity), so it is the singular one that is taken.",
+      "proposedFix": "Replace 'If $\\mathbf{D}_1$ and $\\mathbf{D}_2$ are semi-definite or have a zero eigenvalue, $\\mathbf{D}_0$ is taken as $\\mathbf{D}_1$ or $\\mathbf{D}_2$.' with 'If either $\\mathbf{D}_1$ or $\\mathbf{D}_2$ is semi-definite, or indefinite with a zero eigenvalue, then $c_0 = 0$ or $c_3 = 0$ and $\\mathbf{D}_0$ is simply taken as that matrix.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lambda-twist-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c033",
+      "claim": "The same roots tau result from restricting D1 (or any member of the pencil) to the plane p1 = s p2.",
+      "location": "## From the linear relation to the distances, :::definition[Quadratic in tau]",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Eqn (13) in e.g. ΛD1 Λ = 0 gives",
+      "sourceLocator": "Sec. 3.6, Eq. (14), p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "On the plane, D0 = D1 + gamma0 D2 vanishes identically, so every pencil member except D0 restricts to a multiple of the D1 restriction, and the elimination quadratic is the restriction of a23(a13 M12 - a12 M13) = a13 D1 - a12 D2, a pencil member. Numerically the D1 restriction is proportional to the page's (a, b, c) (max relative deviation 1.7e-6 over 2,000 instances). But 'any member' includes D0 itself, which restricts to 0 = 0 and gives no roots.",
+      "proposedFix": "Replace '(or any member of the pencil)' with '(or any member of the pencil other than $\\mathbf{D}_0$, which vanishes identically on that plane)'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lambda-twist-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "The remaining steps are closed-form: the cubic root, the eigendecomposition of Algorithm 2, the two roots of the quadratic, and the matrix products for R and t.",
+      "location": "# Implementation, last paragraph",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "We find the diagonalizing γ as a root of the cubic in Eqn (9) by using Newton-Raphson’s",
+      "sourceLocator": "Sec. 3.8, p. 9",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true,
+      "note": "The page's own Procedure step 2 and the paper find the cubic root iteratively (Newton-Raphson), and the list also omits the Gauss-Newton refinement (step 6). Calling the remaining steps 'closed-form' contradicts both.",
+      "proposedFix": "Replace 'The remaining steps are closed-form: the cubic root, the eigendecomposition of Algorithm 2, the two roots of the quadratic, and the matrix products for $\\mathbf{R}$ and $\\mathbf{t}$.' with 'The remaining steps are one real root of the cubic (Newton–Raphson in the paper), the closed-form eigendecomposition of Algorithm 2, the two roots of the quadratic, a few Gauss–Newton steps on $\\boldsymbol\\Lambda$, and the matrix products for $\\mathbf{R}$ and $\\mathbf{t}$.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lambda-twist-p3p.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The eigenvectors must be normalised to unit length after solving with v3 = 1 (Algorithm 2 returns v/|v|). The page's recipe stops at v3 = 1; only the word 'orthogonal' implies normalisation. Without it sigma1 p1^2 + sigma2 p2^2 = 0 no longer describes D0 on the plane and the solver fails completely (page-derived solver without normalisation: 0 % correct poses on 5,000 instances, median error 1.7).",
+      "location": "## Diagonalising the degenerate cone, sentence 'The eigenvectors follow from the first two rows ...'",
+      "sourceQuote": "Return v/|v|",
+      "sourceLocator": "Algorithm 2, line 6, p. 10",
+      "sourceId": "persson2018-lambda-twist",
+      "proposedFix": "Replace 'The eigenvectors follow from the first two rows of $(\\mathbf{D}_0 - \\sigma\\mathbf{I})\\mathbf{v} = \\mathbf{0}$ with $v_3 = 1$, and the third from the cross product of two columns of $\\mathbf{D}_0$ (Algorithm 2).' with 'The eigenvectors follow from the first two rows of $(\\mathbf{D}_0 - \\sigma\\mathbf{I})\\mathbf{v} = \\mathbf{0}$ with $v_3 = 1$, normalised to unit length (the normalisation is essential: $s$ below assumes orthonormal $\\mathbf{e}_1, \\mathbf{e}_2$), and the third from the cross product of two columns of $\\mathbf{D}_0$ (Algorithm 2).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lambda-twist-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The page says sigma1, sigma2 are 'as returned by the paper's Algorithm 2' but never states that order; an implementer must guess. Algorithm 2 returns the larger-magnitude eigenvalue first while Sec. 3.5 says the reverse; numerically either order works as long as e1 is sigma1's eigenvector.",
+      "location": "## Diagonalising the degenerate cone, 'where sigma1, sigma2 are the signed nonzero eigenvalues as returned by the paper's Algorithm 2'",
+      "sourceQuote": "if |σ1 | > |σ2 | then",
+      "sourceLocator": "Algorithm 2, lines 16-19, p. 10; Sec. 3.5, p. 7",
+      "sourceId": "persson2018-lambda-twist",
+      "proposedFix": "Replace 'where $\\sigma_1, \\sigma_2$ are the signed nonzero eigenvalues as returned by the paper's Algorithm 2.' with 'where $\\sigma_1, \\sigma_2$ are the signed nonzero eigenvalues and $\\mathbf{e}_1, \\mathbf{e}_2$ their eigenvectors; Algorithm 2 lists the eigenvalue of larger magnitude first, and the solution set does not depend on the order as long as each eigenvector stays paired with its eigenvalue.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lambda-twist-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The paper specifies 'a few verified steps of Gauss-Newton'; the page drops 'verified', so the reader is not told that refinement steps are checked (the paper does not define the check). In noise-free tests plain steps sufficed, but the qualifier is the paper's.",
+      "location": "## From the linear relation to the distances, last paragraph",
+      "sourceQuote": "dard praxis[13]. Specifically, we refine the solution using a few verified steps of Gauss-",
+      "sourceLocator": "Sec. 3.8, p. 9",
+      "sourceId": "persson2018-lambda-twist",
+      "proposedFix": "Replace 'Each remaining $\\boldsymbol\\Lambda_k$ is refined by a few Gauss–Newton steps on the sum of squares of the three distance constraints;' with 'Each remaining $\\boldsymbol\\Lambda_k$ is refined by a few verified Gauss–Newton steps on the sum of squares of the three distance constraints (the paper does not spell out the verification);'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lambda-twist-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Notation clash: Algorithm 2's polynomial coefficients are named p1, p0 and two paragraphs later p1, p2 are the components of p = E^T Lambda (the paper has the same clash). Implementing from the page, the two p1 are easily confused.",
+      "location": "## Diagonalising the degenerate cone, Algorithm 2 display",
+      "sourceQuote": "[σ1 , σ2 ] as the roots of σ 2 + p1 σ + p0 = 0",
+      "sourceLocator": "Algorithm 2, line 13, p. 10",
+      "sourceId": "persson2018-lambda-twist",
+      "proposedFix": "In the Algorithm 2 sentence and display, rename the coefficients: replace '$\\sigma^2 + p_1\\sigma + p_0 = 0$ with' by '$\\sigma^2 + q_1\\sigma + q_0 = 0$ with' and 'p_1 = -(m_1 + m_5 + m_9), \\qquad p_0 =' by 'q_1 = -(m_1 + m_5 + m_9), \\qquad q_0 =' (the paper calls them $p_1, p_0$).",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/lambda-twist-p3p.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 8 first pass; seven dictated fixes applied, not re-read; a pointer bullet to the Kneip comparison added and \"solvers\" corrected to \"implementations\" from kneip-p3p finding c056; solver implemented from the page text and checked numerically by the verifier"
+}

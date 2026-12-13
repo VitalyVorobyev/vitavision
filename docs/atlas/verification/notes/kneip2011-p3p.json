@@ -1,0 +1,609 @@
+{
+  "slug": "kneip2011-p3p",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "669c7e2741bc03b092e5fc17a22921e8d705a4d0baeb31904c5a83eb73b12d42",
+  "sources": [
+    {
+      "id": "kneip2011-p3p",
+      "cacheFile": "docs/papers/.cache/kneip2011-p3p.txt",
+      "cacheHash": "7ba22e3c58305bbd9c205c653932f7920131aa9f6fc554069eea128450b9e51a"
+    },
+    {
+      "id": "kneip2011-p3p",
+      "cacheFile": "docs/papers/.cache/kneip2011-p3p.pdf",
+      "cacheHash": "4a25d8a40c8689be24461c9b436692a62eb330a8452a662764f4a7e9084cc41b"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 56,
+    "derived": 6,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "P3P: absolute camera pose from three 2D-3D correspondences with known intrinsics (§1, §2)",
+      "sourceQuote": "thermore assume that the intrinsic camera parameters are",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the three unit bearing vectors f1, f2, f3 in the camera frame, \"pointing towards the three considered feature points from the camera frame\" (§2, p.2)",
+      "sourceQuote": "pointing towards the three considered feature",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Outputs: camera centre C and orientation matrix R in the world frame, up to four solutions, disambiguated with a fourth point",
+      "sourceQuote": "that can then be disambiguated using a fourth point",
+      "sourceLocator": "Abstract; §2 procedure list p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "P3P inside RANSAC to remove outliers, then PnP on inliers, optionally nonlinear refinement (§1, p.2)",
+      "sourceQuote": "consists of first using P3P in a RANSAC scheme",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "All earlier P3P solvers first recover the distances ||CPi|| ... then align the two point sets with a closed-form step (quaternions or SVD) (§1, p.2)",
+      "sourceQuote": "All existing P3P algorithms cited above first estimate the",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "tau = (C, t_x, t_y, t_z): t_x = f1, t_z = (f1 x f2)/||f1 x f2||, t_y = t_z x t_x; T = [t_x, t_y, t_z]^T; f_i^tau = T f_i (Eq. 1)",
+      "sourceQuote": "Via the transformation matrix T = [~tx , ~ty , ~tz ]T , feature",
+      "sourceLocator": "§2, p.2 (unnumbered) and Eq. (1) p.3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "eta = (P1, n_x, n_y, n_z): n_x = P1P2/||P1P2||, n_z = n_x x P1P3/||n_x x P1P3||, n_y = n_z x n_x; N = [n_x, n_y, n_z]^T; P_i^eta = N (P_i - P1) (Eq. 2)",
+      "sourceQuote": "Piη = N · (Pi − P1 ).",
+      "sourceLocator": "§2, p.3, Eq. (2)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Existence of eta requires P1, P2, P3 not collinear (§2, p.3)",
+      "sourceQuote": "existance of η is that P1 , P2 , and P3 are not colinear. This",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "alpha in [0, pi], the angle angle(P2 P1 C), and theta, the rotation of the half-plane Pi (containing P1, P2, C) about n_x",
+      "sourceQuote": "free parameter α ∈ [0; π] as the angle ∠P2 P1 C. Using the",
+      "sourceLocator": "§2, p.3; Fig. 4 p.4",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "triangle (P1, P2, C) has known side d12 and apex angle beta (cos beta = f1 . f2); b = cot beta (Eq. 3), sign of b equal to the sign of cos beta",
+      "sourceQuote": "The sign of b is given by the sign of cos β. We define the",
+      "sourceLocator": "§2, p.3, Eq. (3)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "sine law: ||CP1||/d12 = sin(pi - alpha - beta)/sin beta (p.3)",
+      "sourceQuote": "sin(π − α − β)",
+      "sourceLocator": "§2, p.3 (unnumbered)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C^Pi(alpha) = (d12 cos(alpha)(sin(alpha) b + cos(alpha)), d12 sin(alpha)(sin(alpha) b + cos(alpha)), 0)^T (Eq. 4)",
+      "sourceQuote": "d12 sin α(sin α · b + cos α)",
+      "sourceLocator": "§2, p.4, Eq. (4)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C^eta(alpha, theta) = R_theta C^Pi (Eq. 5), R_theta = [[1,0,0],[0,cos(theta),-sin(theta)],[0,sin(theta),cos(theta)]] (p.4)",
+      "sourceQuote": "C η (α, θ) = Rθ · C Π",
+      "sourceLocator": "§2, p.4, Eq. (5)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Q(alpha, theta) = [R_theta (t_x^Pi t_y^Pi t_z^Pi)]^T (Eq. 6), t_x^Pi = (-cos(alpha), -sin(alpha), 0)^T, t_y^Pi = (sin(alpha), -cos(alpha), 0)^T, t_z^Pi = (0,0,1)^T",
+      "sourceQuote": "t~xΠ = (− cos α, − sin α, 0)T , t~yΠ = (sin α, − cos α, 0)T ,",
+      "sourceLocator": "§2, p.4, Eq. (6)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "P3^eta = (p1, p2, 0)^T: P3^tau = Q (P3^eta - C^eta) (Eq. 7)",
+      "sourceQuote": "P3τ = Q(α, θ) · (P3η − C η (α, θ))",
+      "sourceLocator": "§2, p.4, Eq. (7)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "phi1 = f3,x^tau / f3,z^tau and phi2 = f3,y^tau / f3,z^tau (Eq. 8)",
+      "sourceQuote": "φ1 = τ and φ 2 = τ ,",
+      "sourceLocator": "§2, p.4, Eq. (8)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "cot(alpha) = (phi1/phi2 p1 + cos(theta) p2 - d12 b) / (phi1/phi2 cos(theta) p2 - p1 + d12) (Eq. 9)",
+      "sourceQuote": "φ2 cos θ · p2 − p1 + d12",
+      "sourceLocator": "§2, p.4, Eq. (9)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Substituting into the second condition (Eq. 10) and expanding yields a quartic in cos(theta) (Eq. 11)",
+      "sourceQuote": "a4 ·cos4 θ+a3 ·cos3 θ+a2 ·cos2 θ+a1 ·cos θ+a0 = 0, (11)",
+      "sourceLocator": "§2, p.4, Eqs. (10)-(11)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "a4 = -phi2^2 p2^4 - phi1^2 p2^4 - p2^4",
+      "sourceQuote": "a4 = −φ22 p42 − φ21 p42 − p42",
+      "sourceLocator": "§2, p.5, Eq. (11) coefficients",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "a3 = 2 p2^3 d12 b + 2 phi2^2 p2^3 d12 b - 2 phi1 phi2 p2^3 d12",
+      "sourceQuote": "2p32 d12 b + 2φ22 p32 d12 b − 2φ1 φ2 p32 d12",
+      "sourceLocator": "§2, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "a2 = -phi2^2 p1^2 p2^2 - phi2^2 p2^2 d12^2 b^2 - phi2^2 p2^2 d12^2 + phi2^2 p2^4 + phi1^2 p2^4 + 2 p1 p2^2 d12 + 2 phi1 phi2 p1 p2^2 d12 b - phi1^2 p1^2 p2^2 + 2 phi2^2 p1 p2^2 d12 - p2^2 d12^2 b^2 - 2 p1^2 p2^2",
+      "sourceQuote": "−φ21 p21 p22 + 2φ22 p1 p22 d12 − p22 d212 b2 − 2p21 p22",
+      "sourceLocator": "§2, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "a1 = 2 p1^2 p2 d12 b + 2 phi1 phi2 p2^3 d12 - 2 phi2^2 p2^3 d12 b - 2 p1 p2 d12^2 b",
+      "sourceQuote": "−2φ22 p32 d12 b − 2p1 p2 d212 b",
+      "sourceLocator": "§2, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "a0 = -2 phi1 phi2 p1 p2^2 d12 b + phi2^2 p2^2 d12^2 + 2 p1^3 d12 - p1^2 d12^2 + phi2^2 p1^2 p2^2 - p1^4 - 2 phi2^2 p1 p2^2 d12 + phi1^2 p1^2 p2^2 + phi2^2 p2^2 d12^2 b^2; both phi2^2 p2^2 d12^2 and phi2^2 p2^2 d12^2 b^2 appear, as printed",
+      "sourceQuote": "−p21 d212 + φ22 p21 p22 − p41 − 2φ22 p1 p22 d12",
+      "sourceLocator": "§2, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Up to four real cos(theta) roots by Ferrari's closed form; each gives exactly one cot(alpha) via Eq. 9",
+      "sourceQuote": "simply applying Ferrari’s closed form solution for finding",
+      "sourceLocator": "§2, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C = P1 + N^T C^eta (Eq. 12)",
+      "sourceQuote": "C = P1 + N T · C η (12)",
+      "sourceLocator": "§2, p.5, Eq. (12)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "R = N^T Q^T T (Eq. 13)",
+      "sourceQuote": "R = N T · QT · T. (13)",
+      "sourceLocator": "§2, p.5, Eq. (13)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Sign condition on theta (p.4): theta in [0, pi] if f3,z^tau < 0, and theta in [-pi, 0] if f3,z^tau > 0 — \"f3 and P3 need to lie on the same side of Pi\"",
+      "sourceQuote": "Note that θ ∈ [0; π] if f3,z < 0, and θ ∈ [−π; 0] if",
+      "sourceLocator": "§2, p.4",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "all trigonometric forms ... derived from cot(alpha) and cos(theta) \"using the restricted domains\"; complex roots with small imaginary parts: retain the real part (p.5)",
+      "sourceQuote": "get complex solutions with small imaginary parts instead of",
+      "sourceLocator": "§2, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C1: first direct computation of [R|t]: \"To the best of our knowledge, this\" ... \"is the first work in this endeavor\"; \"as a function of the image coordinates and the coordinates of the reference points in the world frame\" (§1, p.2)",
+      "sourceQuote": "is the first work in this endeavor. The performance of the",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C2: relative pose expressed \"using only two parameters\" (Abstract), quartic, up to four solutions",
+      "sourceQuote": "entation using only two parameters. The projection of a",
+      "sourceLocator": "Abstract",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C3: \"15 times faster\" than Gao's solver, 2 microseconds on a 2.8 GHz dual-core laptop (§1; §3.2, p.6)",
+      "sourceQuote": "The proposed solution is 15 times faster than Gao’s solu-",
+      "sourceLocator": "§3.2, p.6; §1 p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C4: accuracy and precision comparable to Gao's under pixel noise (§3.3, Fig. 7)",
+      "sourceQuote": "behave in a very similar way, and increase almost linearly",
+      "sourceLocator": "§3.3, p.6; Fig. 7 p.7",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C5: improved numerical stability and robustness to degenerate configurations relative to Gao's (§3.1, §3.3; Conclusion)",
+      "sourceQuote": "more, the algorithm has improved numerical stability, and",
+      "sourceLocator": "§4 Conclusion, p.6",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C6: well suited to RANSAC hypothesis generation (Abstract; §3.2; Conclusion)",
+      "sourceQuote": "ticularly suitable for any RANSAC-outlier-rejection step,",
+      "sourceLocator": "§4 Conclusion, p.6",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "A1: Calibrated camera: intrinsics known, bearing vectors f1, f2, f3 are unit vectors (§2, p.2)",
+      "sourceQuote": "known. Hence, we can assume that the unitary vectors f~1 ,",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "A2: P1, P2, P3 not collinear, checked by P1P2 x P1P3 != 0 (§2, p.3)",
+      "sourceQuote": "can be easily avoided by verifying that P1 P2 × P1 P3 is not",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "A3: A fourth correspondence is needed to select among up to four solutions (Abstract; procedure list p.5)",
+      "sourceQuote": "• backproject a fourth point for disambiguation",
+      "sourceLocator": "§2 procedure list, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "A4: single-viewpoint (central) camera; a different approach for non-single-viewpoint cameras by Nister and Stewenius (§1, p.2)",
+      "sourceQuote": "for non-single-viewpoint cameras—was proposed by Nis-",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Collinear world points: frame eta does not exist (§2, p.3)",
+      "sourceQuote": "existance of η is that P1 , P2 , and P3 are not colinear. This",
+      "sourceLocator": "§2, p.3",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Noise: complex roots with small imaginary parts occur; paper keeps the real part rather than discarding (§2, p.5)",
+      "sourceQuote": "real ones. In this case, it is better to retain the real part of",
+      "sourceLocator": "§2, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Gao's baseline shows occasional single high-error outliers, visible as peaks in translation mean and std. dev. at higher noise (§3.3, Fig. 7) ... \"single outlier results with very high error\" ... \"more stable in degenerate configurations\" (§3.3)",
+      "sourceQuote": "els. This behavior is caused by single outlier results with",
+      "sourceLocator": "§3.3, p.6; Fig. 7 p.7",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Experiments use random triplets from a cloud in a 4x4x4 volume viewed from a downlooking camera at distance 6 (§3); no tests with real images, planar configurations or outliers (note's inference)",
+      "sourceQuote": "uniformly distributed in a volume of 4×4×4, centered",
+      "sourceLocator": "§3, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "50'000 noise-free runs; more concentrated near smallest errors; Fig. 5 x-axis on a 10^-13 scale; peak \"lies around 8'000\"; x-axis \"error in x\" (position)",
+      "sourceQuote": "tual peak value for our new solution lies around 8’000. The",
+      "sourceLocator": "§3.1, p.6; Fig. 5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Noise test: 1'000 runs per noise level, 0 to 5 px; mean and std. dev. of position and roll/pitch/yaw errors grow almost linearly with noise for both methods (§3.3, Fig. 7)",
+      "sourceQuote": "lational and rotational errors. 1’000 runs have been per-",
+      "sourceLocator": "§3.3, p.6; Fig. 7 p.7",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Use when: minimal solver needed inside RANSAC, calibrated camera, three known 3D points (§1, Conclusion)",
+      "sourceQuote": "ticularly suitable for any RANSAC-outlier-rejection step,",
+      "sourceLocator": "§4 Conclusion",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Compared against: Gao et al. 2003 extended with Arun's SVD alignment (§3); Gao's implementation \"one of the most popular and robust P3P solvers\" (§1); not compared against EPnP or iterative methods",
+      "sourceQuote": "has been extended by Arun’s method [3] to find the aligning",
+      "sourceLocator": "§3, p.5; §1 p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Stated relation: Gao et al. 2003 — none (no page; would be compared_with if a Gao page existed), medium",
+      "sourceQuote": "superior numerical stability and robustness with respect to",
+      "sourceLocator": "§1, p.2; Abstract",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Stated relation: fischler1981-ransac / fischler-bolles-ransac — none, high",
+      "sourceQuote": "consists of first using P3P in a RANSAC scheme",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Stated relation: lepetit2009-epnp / epnp — none, medium",
+      "sourceQuote": "It is important to remark here that P3P is the most basic",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Stated relation: Arun 1987, Horn 1987/1988, Umeyama — none, high",
+      "sourceQuote": "tion using quaternions [18] or singular value decomposition",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Stated relation: Grunert 1841, Finsterwalder 1903, Haralick 1991, Quan-Lan 1999 — none, high",
+      "sourceQuote": "In contrast to all previous approaches, in this paper we",
+      "sourceLocator": "§1, pp.1-2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Metadata: CVPR 2011, DOI 10.1109/cvpr.2011.5995464; cache proceedings-version PDF, 8 pages; title/authors/year/url in frontmatter",
+      "sourceQuote": "Computation of Absolute Camera Position and Orientation",
+      "sourceLocator": "title, p.1",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Experimental constants: 1'000 points uniform in 4x4x4 centred at origin; C = (0,0,6)^T; R = diag(1,-1,-1) perfectly downlooking; 640x480, principal point (320,240), f_u = f_v = 800; noise 0-5 px; reprojected on the unit sphere",
+      "sourceQuote": "using a virtual calibrated camera with resolution 640×480,",
+      "sourceLocator": "§3, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "§3.1: 50'000 noise-free runs. §3.2: 1'000 runs of 1'000 evaluations each; 15x; 2 microseconds; Fig. 6 axes ~1.5-3 x 10^-6 s (proposed) and ~3-5 x 10^-5 s (Gao). §3.3: 1'000 runs per noise level",
+      "sourceQuote": "prises 1’000 evaluations of the same set of 3D world points.",
+      "sourceLocator": "§3.1-3.3, p.6; Fig. 6",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Historical remarks: P3P first investigated in 1841 by Grunert and in 1903 by Finsterwalder, \"up to four solutions\"",
+      "sourceQuote": "Grunert [14] and in 1903 by Finsterwalder [8], who noticed",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Section/page map: frames and Eq. 1 p.2-3; Eq. 2 p.3; Eq. 3 and sine law p.3; Eq. 4 p.3-4; R_theta, Eqs. 5-6, theta sign p.4; Eqs. 7-10 p.4; Eq. 11 and coefficients p.4-5; Eqs. 12-13 p.5; procedure list p.5",
+      "sourceQuote": "Replacing (9) in (10), expanding, and collecting then",
+      "sourceLocator": "§2, pp.2-5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c029",
+      "claim": "Eq. 10 as printed uses \"f_2\" where the surrounding equations use phi2 ... looks like a notation slip for phi2; the printed coefficients a4..a0 are consistent with phi-based notation ... Not independently re-derived here.",
+      "sourceQuote": "⇔ sin2 θ · f22 p22 = sin2 α(p1 − cot α cos θ · p2 )2",
+      "sourceLocator": "§2, p.4, Eq. (10)",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Printed: both lines of Eq. 10 show italic f_2^2 (rendered p.4 at 250 dpi: 'sin²θ · f₂²p₂² = sin²α(p1 − cotα cosθ·p2)²' and '(1 − cos²θ)(1 + cot²α) f₂²p₂² = p1² − 2cotα cosθ·p1p2 + cot²α cos²θ·p2²'). Required: the line starts from φ2 = P^τ_{3,y}/P^τ_{3,z}; with Eq. 7, −sinθ·p2·φ2 = sinα·p1 − cosα cosθ·p2, squaring and dividing by sin²α (sin²α = 1/(1+cot²α)) gives Eq. 10 with φ2², not f_2². No f_2 is defined anywhere (f⃗2 is a unit bearing vector). Checks: (a) substituting Eq. 9 into Eq. 10 with φ2² and multiplying by the square of Eq. 9's denominator gives a quartic whose coefficients equal the printed a4..a0 exactly (scale exactly 1 for arbitrary random inputs, i.e. an algebraic identity; on 20000 geometric instances median rel. diff 1e-15, max 2e-8); (b) replacing φ2² by (f^τ_{2,y})² or by 1 never recovers the true pose (0/20000). The note's inference is correct; 'Not independently re-derived here' is now outdated."
+    },
+    {
+      "id": "c030",
+      "claim": "Numerical sanity check of the note's full formula chain (Eqs. 1-13, printed a4..a0, theta sign rule, alpha in [0, pi])",
+      "sourceQuote": "R = N T · QT · T. (13)",
+      "sourceLocator": "§2, pp.2-5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Script /private/tmp/claude-501/s/925774808380/scratchpad/wave8/kneip_scripts/p3p_check.py: 20000 random poses (random rotation, centre ~N(0,9)), three points 2-8 units in front of the camera, exact unit bearings f_i = R^T(P_i − C)/||·||. Running the note's chain (T, N, p1, p2, d12, b with sign of cos β, φ1, φ2, printed a4..a0, numpy roots keeping real parts with |c|≤1, sinθ sign from the f3z^τ rule, sinα = 1/sqrt(1+cot²α), cosα = cotα·sinα, C^η, Q, Eq. 12, Eq. 13): one of the ≤4 solutions reproduces (C, R) to < 1e-6 in 20000/20000 trials. Flipping the θ sign rule: 0/20000. The recovered R is world-from-camera (columns are the camera axes in world coordinates; f_i ∝ R^T(P_i − C)), which the note does not state."
+    },
+    {
+      "id": "c041",
+      "claim": "A5: f1, f2 non-parallel so t_z is defined (note's inference)",
+      "sourceQuote": "||f~1 × f~2 ||",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Correct: t_z divides by ||f1 × f2||, and b = cot β in Eq. 3 is infinite when (f1·f2)² = 1. Properly labelled as the note's inference."
+    },
+    {
+      "id": "c047",
+      "claim": "No precision (float vs double) recommendation is given in the paper",
+      "sourceQuote": "parison, both algorithms have been implemented in C++.",
+      "sourceLocator": "§3.2, p.6",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Absence claim, checked against the full text: no float/double statement anywhere."
+    },
+    {
+      "id": "c050",
+      "claim": "Don't use when: more than three points and a single non-minimal estimate is wanted (standard practice P3P-RANSAC then PnP on inliers, §1); collinear points",
+      "sourceQuote": "order to remove the outliers—and then PnP on all remain-",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Reasonable reading of the paper's standard-pipeline statement plus the collinearity condition."
+    },
+    {
+      "id": "c060",
+      "claim": "no existing page covers P3P",
+      "sourceQuote": "In this paper, we address the particular case of PnP for",
+      "sourceLocator": "§1",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "Checked: no content/** page mentions kneip or a P3P solver page; pose-estimation only names P3P in passing. Repo-state claim, correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c057",
+      "claim": "Builds on: [fischler1981-ransac, lepetit2009-epnp] (context only; ...)",
+      "location": "# Connections",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Ansar and Daniilidis (2003) [2], and Lepetit et",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "The paper cites EPnP only as one of many arbitrary-n PnP methods and RANSAC only as the outer loop; neither is a building block of the solver. Listing them under 'Builds on' contradicts the note's own relations table (both 'none') and invites a feeds_into edge Rule C forbids.",
+      "proposedFix": "Replace \"- Builds on: [fischler1981-ransac, lepetit2009-epnp] (context only; the paper cites both but its construction is its own;\" → \"- Builds on: none (the paper cites fischler1981-ransac for the RANSAC loop and lepetit2009-epnp as a PnP method; neither is a component of its construction;\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kneip2011-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "Enables: [persson2018-lambda-twist] (note's inference ...)",
+      "location": "# Connections",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": null,
+      "note": "Lambda Twist (2018) postdates this paper, which cannot state any relation to it; 'Enables' reads as lineage. Lambda Twist is a peer P3P solver (same problem, same output): if any edge, compared_with hosted on this older page by the tiebreaker, sourced from the Lambda Twist paper's comparison with both notes present. Lu–Hager–Mjolsness orthogonal iteration (lu2000-orthogonal-iteration, an iterative n-point method) is not cited here either; this paper gives no basis for an edge to it.",
+      "proposedFix": "Replace \"- Enables: [persson2018-lambda-twist] (note's inference: the sibling wave-8 note cites this family as the baseline; verify in that note, not asserted by this paper)\" → \"- Enables: none stated (persson2018-lambda-twist is a later peer P3P solver; any compared_with edge must be sourced from that paper, not this one)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kneip2011-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c059",
+      "claim": "Algorithm: ... back-substitution (Eqs. 12-13), 8-step summary (p.5)",
+      "location": "# Atlas update plan, NEW: kneip-p3p",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "The full procedure may be summarized as follows:",
+      "sourceLocator": "§2, p.5",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true,
+      "note": "The procedure list on p.5 has 12 bullets (T and f3τ; N and P3η; p1, p2; d12 and b; φ1, φ2; a4..a0; real roots; cot α; trigonometric forms; C^η and Q; C and R; fourth point), not 8.",
+      "proposedFix": "Replace \"8-step summary (p.5)\" → \"12-step procedure list (p.5)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kneip2011-p3p.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c061",
+      "claim": "UPDATE: pose-estimation — Section: Mathematical Description (line \"The minimal calibrated absolute-pose solver is P3P\")",
+      "location": "# Atlas update plan, UPDATE: pose-estimation",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": null,
+      "note": "Repo check: the quoted sentence is at content/concepts/pose-estimation.md line 74 in the '**Minimal vs overdetermined solvers.**' paragraph under '# Numerical Concerns', not under '# Mathematical Description'. (No paper source applies; quote null.)",
+      "proposedFix": "Replace \"Section: Mathematical Description (line \\\"The minimal calibrated absolute-pose solver is P3P\\\")\" → \"Section: Numerical Concerns (paragraph \\\"Minimal vs overdetermined solvers\\\", line \\\"The minimal calibrated absolute-pose solver is P3P\\\")\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kneip2011-p3p.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 8 first pass; fixes applied as dictated, not re-read"
+}

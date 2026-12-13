@@ -1,0 +1,963 @@
+{
+  "slug": "triggs2000-bundle-adjustment",
+  "kind": "note",
+  "verifiedAt": "2026-12-13",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "c8de77669937a94d9963a63665f77ba4c0d5871287dc212ee404287917208f4b",
+  "sources": [
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.txt",
+      "cacheHash": "9de1b8c35fc60d0105aecab94bcc1968c7f6fa77197bbcec71076a3214217017",
+      "reason": "printed_sign_inconsistency: Printed eq (8)-(9) and the Glossary normal equations hold for Δz = z(x) - z̲, contradicting the paper's stated Δz = z̲ - z(x) (and its own least-squares form below eq 9); eq (10)'s g_i inherits this. Judged against the rendered PDF. The HAL copy has one cover page, not two (PDF page = printed + 1)."
+    },
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.pdf",
+      "cacheHash": "57d7c3f0784e4c166d076905cb74251ca536f1876ce35618b6c42e2c7e323856",
+      "reason": "printed_sign_inconsistency: Printed eq (8)-(9) and the Glossary normal equations hold for Δz = z(x) - z̲, contradicting the paper's stated Δz = z̲ - z(x) (and its own least-squares form below eq 9); eq (10)'s g_i inherits this. Judged against the rendered PDF. The HAL copy has one cover page, not two (PDF page = printed + 1)."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 87,
+    "derived": 1,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "Bundle adjustment is \"refining a visual reconstruction to produce jointly optimal\" (§1, p.1)",
+      "sourceQuote": "Bundle adjustment is the problem of refining a visual reconstruction to produce jointly optimal",
+      "sourceLocator": "§1, p.1 (also Abstract)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Initial estimates supplied by another method: \"We will not discuss initialization methods for\" (§1 General references, p.4)",
+      "sourceQuote": "We will not discuss initialization methods for",
+      "sourceLocator": "§1 General references, p.4",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Projection models \"do not affect the general structure of the adjustment network\" (§2.1, p.5)",
+      "sourceQuote": "do not affect the general structure of the adjustment network",
+      "sourceLocator": "§2.1, p.5",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Lens distortion is mentioned only as a class of \"additional parameters\" (§2.1, p.4; Glossary, p.61)",
+      "sourceQuote": "aberrations such as radial distortion",
+      "sourceLocator": "§2.1, p.4; Glossary 'Additional parameters', p.61",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The cost is a sum of opaque contributions: \"we will not assume a least squares / quadratic cost model\" (§1, p.2)",
+      "sourceQuote": "we will not assume a least squares / quadratic cost model",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "ML is naturally robust if the total (inlier + outlier) distribution is modelled; poor robustness comes from unrealistic assumptions such as Gaussian tails (§3.1, p.9-10)",
+      "sourceQuote": "naturally robust provided that the total observation distribution including both inliers and outliers is",
+      "sourceLocator": "§3.1, p.10",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "eq (1): Δx_ip(C_c, P_i, X_p) ≡ x̲_ip - x(C_c, P_i, X_p), p.5",
+      "sourceQuote": "be used to derive a feature prediction error:",
+      "sourceLocator": "§2.1 eq (1), p.5 (PDF p.6)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "eq (2): f(x) ≡ 1/2 Σ_i Δz_i(x)^T W_i Δz_i(x), Δz_i(x) ≡ z̲_i - z_i(x); W_i SPD approximating inverse covariance, p.10",
+      "sourceQuote": "weighted Sum of Squared Error (SSE) cost function:",
+      "sourceLocator": "§3.2 eq (2), p.10 (PDF p.11)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Weighted SSE coincides with the negative log likelihood for zero-mean Gaussian noise of covariance W_i^-1 (§3.2, p.10)",
+      "sourceQuote": "with the negative log likelihood for observations",
+      "sourceLocator": "§3.2, p.10",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "eq (3): f_i(x) ≡ 1/2 ρ_i(Δz_i^T W_i Δz_i); ρ_i increasing, ρ_i(0) = 0, ρ_i'(0) = 1; f vanishes and d²f_i/dz_i² = W_i at Δz_i = 0, p.12",
+      "sourceQuote": "can be any increasing function with",
+      "sourceLocator": "§3.3 eq (3), p.12 (PDF p.13)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Robust 'radial' costs use a sublinear ρ_i",
+      "sourceQuote": "often tending to a constant at",
+      "sourceLocator": "§3.3, p.12",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Observations are 'irreducible groups' accepted, down-weighted or rejected as a unit; 'single layer' model (§3.3, p.11)",
+      "sourceQuote": "We will adopt a ‘single layer’ robustness model, in which the observations are partitioned into",
+      "sourceLocator": "§3.3, p.11",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Gaussian-plus-uniform example: f(x) = -log(exp(-1/2 χ²_ip) + ε) instead of 1/2 χ²_ip; ε parametrises outlier frequency; χ²_ip = Δx_ip^T W_ip Δx_ip (p.12)",
+      "sourceQuote": "parametrizes the frequency of outliers",
+      "sourceLocator": "§3.3, p.12 (unnumbered)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "eq (5): f(x+δx) ≈ f(x) + g^T δx + 1/2 δx^T H δx, g ≡ df/dx, H ≡ d²f/dx², p.14",
+      "sourceQuote": "The reference for all local models is the quadratic Taylor series one:",
+      "sourceLocator": "§4.1 eq (5), p.14",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "eq (6): δx = -H^-1 g, p.15",
+      "sourceQuote": "δx = −H−1 g",
+      "sourceLocator": "§4.1 eq (6), p.15",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "eq (7): (H + λW) δx = -g, p.16",
+      "sourceQuote": "(H + λ W) δx = −g",
+      "sourceLocator": "§4.2 eq (7), p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Damping interpolates toward gradient descent as λ -> ∞ (§4.2, p.16)",
+      "sourceQuote": "so λ → ∞ becomes gradient descent δx ∝ −g). λ can be chosen to limit the step to a dynamically",
+      "sourceLocator": "§4.2, p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "eq (8) as printed: g ≡ df/dx = Δz^T W J; H ≡ d²f/dx² = J^T W J + Σ_i (Δz^T W)_i d²z_i/dx², J ≡ dz/dx, p.16",
+      "sourceQuote": "of the Jacobian or design matrix of the predictive model, J ≡ dz",
+      "sourceLocator": "§4.3 eq (8), p.16 (PDF p.17, rendered at 300 dpi)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "eq (9) as printed: (J^T W J) δx = -J^T W Δz, p.16",
+      "sourceQuote": "(J> W J) δx = −J> W 4z",
+      "sourceLocator": "§4.3 eq (9), p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "eq (10): g_i = ρ_i' J_i^T W_i Δz_i; H_i ≈ J_i^T (ρ_i' W_i + 2 ρ_i'' (W_i Δz_i)(W_i Δz_i)^T) J_i, p.17",
+      "sourceQuote": "evaluation point, we have a robustified Gauss-Newton approximation:",
+      "sourceLocator": "§4.3 eq (10), p.17 (PDF p.18)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Robustified Gauss-Newton keeps the exact ρ'' and first-order z(x) (§4.3, p.17)",
+      "sourceQuote": "robustifiers ρi (·), while retaining only the first order Gauss-Newton approximation for the predicted",
+      "sourceLocator": "§4.3, p.17",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "eq (11): α ≡ RootOf(1/2 α² - α - (ρ_i''/ρ_i') ||Δz_i||²), δz̄_i ≡ sqrt(ρ_i')/(1-α) Δz_i(x), J̄_i ≡ sqrt(ρ_i') (1 - α Δz_i Δz_i^T/||Δz_i||²) J_i, W_i reduced to 1, p.17",
+      "sourceQuote": "Then minimizing the effective squared error",
+      "sourceLocator": "§4.3 eq (11), p.17",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "eq (12)-(13) constrained Newton / SQP step; eq (14)-(15) constraint elimination, p.18",
+      "sourceQuote": "Combining these gives the Sequential Quadratic",
+      "sourceLocator": "§4.4, p.18",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "eq (16)-(18): Schur complement D̄ ≡ D - C A^-1 B; block inverse; Woodbury (A ± B D^-1 C)^-1 = A^-1 ∓ A^-1 B (D ± C A^-1 B)^-1 C A^-1, p.21",
+      "sourceQuote": "Equating upper left blocks gives the Woodbury formula:",
+      "sourceLocator": "§6.1 eq (16)-(18), p.21",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "eq (19): D̄ x_2 = b̄_2, b̄_2 ≡ b_2 - C A^-1 b_1, A x_1 = b_1 - B x_2, p.22",
+      "sourceQuote": "Hence we can use Schur complement and",
+      "sourceLocator": "§6.1 eq (19), p.22",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "eq (20): reduced camera system H̄_CC x_C = ḡ_C, H̄_CC = H_CC - Σ_p H_Cp H_pp^-1 H_pC, ḡ_C = g_C - Σ_p H_Cp H_pp^-1 g_p, p.22",
+      "sourceQuote": "we get the reduced camera system",
+      "sourceLocator": "§6.1 eq (20), p.22",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Primary structure: structure blocks block diagonal, couple only to camera blocks (§5, p.20)",
+      "sourceQuote": "is block diagonal: 3D features couple only to cameras, not to other features.",
+      "sourceLocator": "§5, p.20",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "eq (21)-(24): block LDU and forward/diagonal/back substitution, p.22",
+      "sourceQuote": "implicitly implement multiplication by",
+      "sourceLocator": "§6.2, p.22",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "eq (27): x_{k+1} = x_k - H_a^-1 g(x_k) ≈ (1 - H_a^-1 H) x_k ≈ (1 - H_a^-1 H)^{k+1} x_0; linear rate ||1 - H_a^-1 H||_2, p.29",
+      "sourceQuote": "the method converges ‘linearly’ (i.e. exponentially) at rate",
+      "sourceLocator": "§7.2 eq (27), p.29",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "eq (28)-(29): d(x+δx) ≈ d(x) + D δx, x(y+δy) ≈ x(y) + Y δy; D Y = 0, p.39",
+      "sourceQuote": "Compatibility between the two gauge specification methods requires d(x(y)) = 0 for all y, and hence",
+      "sourceLocator": "§9.2 eq (28)-(29), p.39",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "eq (30)-(34): V_G ≡ Y (Y^T H Y)^-1 Y^T = V H V = V - G (D G)^-1 B^-1 (D G)^-T G^T, V ≡ (H + D^T B D)^-1; P_G ≡ 1 - G (D G)^-1 D = Y (Y^T H Y)^-1 Y^T H = V H = V_G H; P_G G = 0, P_G Y = Y, D P_G = D V_G = 0; g^T P_G = g^T, H P_G = H, V_G g = V g, p.39",
+      "sourceQuote": "These relations can be summarized by saying that VG is the G-supported generalized inverse of H",
+      "sourceLocator": "§9.2 eq (30)-(34), p.39 (PDF p.40, 300 dpi)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "eq (35)-(36): δx_G = -(V_G g + G (D G)^-1 d), λ = 0, p.40",
+      "sourceQuote": "Enforcing the gauge constraints d(x + δxG ) = 0 with Lagrange multipliers λ",
+      "sourceLocator": "§9.2 eq (35)-(36), p.40",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "eq (37): (Y^T H Y) δy = -Y^T g, δx_G = Y δy = -V_G g, p.40",
+      "sourceQuote": "and find δxG afterwards if necessary:",
+      "sourceLocator": "§9.2 eq (37), p.40",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "eq (38): inner constraints D δx = 0, D ≡ G^T W, p.41",
+      "sourceQuote": "by the inner constraints [87, 89, 6, 22, 25]",
+      "sourceLocator": "§9.3 eq (38), p.41",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "eq (39): δf(x_0) ≈ f_+(x_+) - f_-(x_-) + ν, ν ~ O(||δg||/sqrt(n_z - n_x)), <ν> ~ 0, p.44",
+      "sourceQuote": "asymptotically an unbiased and accurate estimate of",
+      "sourceLocator": "§10.1 eq (39), p.44",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "eq (40): f_+(x_+) - f_-(x_-) ≈ δf(x_±) ± 1/2 δg(x_±)^T H_∓^-1 δg(x_±), p.44",
+      "sourceQuote": "implies a change in fitted residual of:",
+      "sourceLocator": "§10.1 eq (40), p.44",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "eq (41)-(42): α ≤? 2(f(x_+) - f(x_-)) ≈ 2 δf(x_±) ± δg^T H_∓^-1 δg ≈ Δz_i^T (W_i ± W_i J_i H_∓^-1 J_i^T W_i) Δz_i, p.45",
+      "sourceQuote": "the typical one-sided significance test is:",
+      "sourceLocator": "§10.2 eq (41)-(42), p.45",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "eq (43): α ≤? 2 δf(x_0) ≈ Δz(x_0)^T W Δz(x_0), p.46",
+      "sourceQuote": "minimum detectable gross error is simply:",
+      "sourceLocator": "§10.2 eq (43), p.46",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "eq (44)-(45): bounds on state perturbation from a declared-inlying observation, p.46",
+      "sourceQuote": "the maximum state perturbation due to a declared-inlying observation",
+      "sourceLocator": "§10.3 eq (44)-(45), p.46",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "eq (46)-(47): masking factor m_i, p.47",
+      "sourceQuote": "we would like the following masking factor to be small",
+      "sourceLocator": "§10.4 eq (46)-(47), p.47",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "eq (48)-(49): 2(f(x_s) - f(x_g)) ≈ c(x_g)^T (C H^-1 C^T)^-1 c(x_g) and ≈ h^T (B - A H^-1 A^T)^-1 h, p.48",
+      "sourceQuote": "A straightforward Lagrange multiplier calculation gives:",
+      "sourceLocator": "§10.5 eq (48)-(49), p.48",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Gauge: H G = 0, rank deficiency, 'gauge deficiency' (§9.2, p.38); covariances gauge dependent",
+      "sourceQuote": "rank deficiency ng and null space G. This is called gauge deficiency.",
+      "sourceLocator": "§9.2, p.38",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "3 + 3 + 1 = 7 dimensional similarity gauge for Euclidean, 15-dimensional for projective reconstruction (§9.1, p.37)",
+      "sourceQuote": "In visual reconstruction, the principal gauge groups are the 3 + 3 + 1 = 7 dimensional group",
+      "sourceLocator": "§9.1, p.37",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Covariance is gauge dependent",
+      "sourceQuote": "So covariance matrices are gauge-dependent and",
+      "sourceLocator": "§9.1, p.38",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "\"there are no absolute uncertainties. The best we can do is relative ones.\" (§9.2, p.40)",
+      "sourceQuote": "there are no absolute uncertainties. The best we can do is relative ones.",
+      "sourceLocator": "§9.2 Gauged covariance, p.40",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Newton: quadratic convergence, 'at most about log2 (16) + 1 ≈' 5-6 iterations (§4.1, p.15)",
+      "sourceQuote": "at most about log2 (16) + 1 ≈",
+      "sourceLocator": "§4.1, p.15",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Linear methods need log(10^-16)/log(1-γ) = 16, 350, 3700 iterations for γ = 0.9, 0.1, 0.01 (§7, p.27)",
+      "sourceQuote": "respectively log 10−16 / log(1 − γ) = 16, 350, 3700 iterations for reduction γ = 0.9, 0.1, 0.01 per",
+      "sourceLocator": "§7, p.27",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "QR relative error O(Cε) vs O(C²ε) for normal equations (§4.3 fn 6, p.16; §B.2, p.57)",
+      "sourceQuote": "The QR method gives the solution to a relative error of about",
+      "sourceLocator": "§4.3 footnote 6, p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Accuracy 1:10^6; normal equations safe for c(J) ≲ 10^5, QR up to c(J) ≲ 10^10 (§B.2, p.57)",
+      "sourceQuote": "whereas the QR method is safe up to",
+      "sourceLocator": "§B.2, p.57",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "\"In practice, the Gauss-Newton / normal equation approach is used in most\" (§B.2, p.57); QR up to a factor of two slower (§4.3 p.16)",
+      "sourceQuote": "In practice, the Gauss-Newton / normal equation approach is used in most",
+      "sourceLocator": "§B.2, p.57",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Symmetric (LDL^T / Cholesky) variants are 1.5-2 times faster than LDU / LU (§6.2 p.23; §B.1 p.55; §12 p.50)",
+      "sourceQuote": "LDL> / Cholesky are 1.5–2 times faster than LDU /",
+      "sourceLocator": "§B.1, p.55",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Globally minimising fill-in is NP complete (§6.3, p.24); profile storage efficient at about 30% non-zeros (§6.3.3, p.26)",
+      "sourceQuote": "long as about 30% or more of the stored elements are actually non-zero. Orderings for this case aim",
+      "sourceLocator": "§6.3.3, p.26",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Fig. 5: Gauss-Newton 11 steps / 1.2e+06 flops; diag-preconditioned CG 12 / 7.5e+06; resection-intersection 71 / 3.3e+06 with line search, 200 / 1.1e+07 without (p.29)",
+      "sourceQuote": "Gauss−Newton 11 steps 1.2e+06 flops",
+      "sourceLocator": "Fig. 5 legend, p.29",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Fig. 6 weak-geometry strip: Resect-Intersect 941 steps vs 5.7 for sparse Gauss-Newton (p.32)",
+      "sourceQuote": "Resect-Intersect (941 steps)",
+      "sourceLocator": "Fig. 6 legend, p.32",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Resection-intersection 'slower even than dense' Cholesky and fails to converge after 3000 iterations for 16 or more images (§7.4, p.31)",
+      "sourceQuote": "3000 iterations. The sparse Cholesky methods continue to perform reasonably well, with the natural,",
+      "sourceLocator": "§7.4, p.31",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Suppressing off-diagonal blocks overestimates stiffness; ripples propagate one feature-camera-feature step per iteration (§7.2, p.30)",
+      "sourceQuote": "camera-feature step per iteration",
+      "sourceLocator": "§7.2, p.30",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Focal length / camera distance and depth / baseline (bas-relief) strongly correlated under weak perspective (§7.2, p.30)",
+      "sourceQuote": "and camera baseline ones (bas-relief), are both strongly correlated whenever the perspective is",
+      "sourceLocator": "§7.2, p.30",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Network design: at least four images per feature; two images give little redundancy; 30-45° half-angle cone with 90° rotations for self-calibration (§11, p.49)",
+      "sourceQuote": "a 30–45◦ half-angle cone centred on the object, with 90◦ optical axis rotations between views.",
+      "sourceLocator": "§11, p.49",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "\"For batch problems use a second order Gauss-Newton method\" with sparse factorisation (§12, p.50)",
+      "sourceQuote": "For batch problems use a second order Gauss-Newton method",
+      "sourceLocator": "§12, p.50",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Alternation of resection and intersection preferable only for medium/large dense strong-geometry problems, where SOR or CG likely better (§12, p.50)",
+      "sourceQuote": "alternation of resection and intersection may be preferable to a second order method",
+      "sourceLocator": "§12, p.50",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Appendix A calls the first-order and approximate bundle algorithms \"mainly of historical interest\" (App. A, p.53)",
+      "sourceQuote": "These methods are mainly of historical interest.",
+      "sourceLocator": "App. A 'First order & approximate bundle algorithms', p.53",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Kalman filtering is \"only the first half-iteration\" of a full nonlinear method (§12, p.50; §8.2, p.35)",
+      "sourceQuote": "only the first half-iteration",
+      "sourceLocator": "§12, p.50",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Nuance bullet: the paper never names Huber or a truncated quadratic; it names Cauchy / α-densities, inlier/outlier mixtures, constant-outlier-region densities (§3.1 p.10, fn 3) and the Gaussian-plus-uniform example (§3.3 p.12)",
+      "sourceQuote": "should be replaced with more realistic long-tailed ones such as: mixtures of a narrow ‘inlier’ and a",
+      "sourceLocator": "§3.1, p.10",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Nuance bullet: the paper recommends modelling the total distribution; explicit outlier rejection is the non-robust route; repeated detect-remove-refit is 'a roundabout way of simulating a robust cost function' (§10.2, p.45); robust Gauss-Newton needs ρ'' (eq 10-11)",
+      "sourceQuote": "a roundabout way of simulating a robust cost function",
+      "sourceLocator": "§10.2, p.45",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Nuance bullet: 'near-quadratic for small-residual problems' — GN accurate for well-parametrised, outlier-free, small-residual problems near the minimum; convergence 'greatly reduced' when discarded terms not negligible; fails for robust costs; second-order convergence is Newton's property",
+      "sourceQuote": "model evaluated near the cost minimum, the Gauss-Newton approximation is usually very accurate.",
+      "sourceLocator": "§4.3, p.16-17; §4.1, p.15",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Nuance bullet: Rodrigues — paper presents quaternion (||q||² = 1) and local perturbation (δR = I + [δr]×, Rodriguez formula, local Euler angles) as equally acceptable, recommends residual parametrisation; does not say the Rodrigues vector 'keeps the nine matrix entries consistent'; R(1 + [r]×) 'will not in general give an exact rotation matrix'",
+      "sourceQuote": "and regions of uneven coverage. Rotations should be parametrized using either quaternions subject to",
+      "sourceLocator": "§2.2, p.6-7; §12, p.49",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Nuance bullet: 'With a known calibration target ... gauge freedom does not arise' not stated; closest is outer gauges 'locked to predefined external reference' features giving fixed network adjustment (§9.4, p.42)",
+      "sourceQuote": "Gauges can be divided roughly into outer gauges, which are locked to predefined external reference",
+      "sourceLocator": "§9.4, p.42",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Nuance bullet: scale-only gauge statement incomplete; gauge group 7-dim (3+3+1) Euclidean, 15-dim projective (§9.1, p.37); rank deficiency at least n_g (§9.2, p.38)",
+      "sourceQuote": "rank deficiency ng and null space G. This is called gauge deficiency.",
+      "sourceLocator": "§9.1, p.37; §9.2, p.38",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Nuance bullet: Schur fill-in 'whenever two cameras share a point' consistent with eq (20); paper treats fill-in via variable ordering (§6.3)",
+      "sourceQuote": "are shared only between neighbouring images, and images couple in the reduced camera subsystem",
+      "sourceLocator": "App. A, p.52-53; §6.1 eq (20), p.22",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Supports: Iterative (PCG) solve for very large problems: §12, p.50; §7.3, p.31",
+      "sourceQuote": "iterative linear system solvers such as Conjugate Gradient for the Newton step, or related nonlinear",
+      "sourceLocator": "§12, p.50; §7.3, p.31",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Supports: variable scaling example list 'error on a nearby point, a unit of error on a very distant one, a camera rotation error, a radial distortion' (§4.5, p.19)",
+      "sourceQuote": "error on a nearby point, a unit of error on a very distant one, a camera rotation error, a radial distortion",
+      "sourceLocator": "§4.5, p.19",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Frontmatter: the paper is reference [1] in the page body and registered in index.yaml but absent from the page's sources.references",
+      "sourceQuote": "Bundle Adjustment — A Modern Synthesis",
+      "sourceLocator": "title, p.1; content/concepts/bundle-adjustment.md frontmatter and References",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Stated relations: no relation proposed to any Atlas page (initialisation methods are data-flow, not lineage; paper never discusses Zhang, Tsai, Weng or calibration targets)",
+      "sourceQuote": "bundle adjustment in detail, but appropriate reconstruction methods are plentiful and well-known in",
+      "sourceLocator": "§1 General references, p.4",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Independent model methods: \"They are always less accurate than bundle\" (App. A, p.53)",
+      "sourceQuote": "They are always less accurate than bundle",
+      "sourceLocator": "App. A, p.53",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "C4: predicts bundle adjustment 'will predominate over alternative adjustment methods in much the same way as it has in photogrammetry' (§1, p.3)",
+      "sourceQuote": "will predominate over alternative adjustment methods in much the same way as it has in",
+      "sourceLocator": "§1, p.3",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Connections: Brown 1958 [16, 19], self-calibration [19]; Meissl and Baarda [87, 89, 6]; reliability [7, 8, 33, 34, 49, 50]; Hartley & Zisserman [62] 'an excellent recent textbook'; none registered in index.yaml",
+      "sourceQuote": "an emphasis on surveying. Hartley & Zisserman [62] is an excellent recent textbook covering vision",
+      "sourceLocator": "§1 p.4; App. A p.51-54",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "History: Brown 1957-59 calibrated bundle adjustment; self-calibration discussed around 1964, implemented by 1968; Gyer and Brown recursive partitioning 1967 (App. A, p.51-53)",
+      "sourceQuote": "during bundle adjustment) was first discussed around 1964 and implemented by 1968",
+      "sourceLocator": "App. A, p.52",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Intensity-based costs reduce locally to feature costs with W_u = H_u (§3.4, p.13); implicit models eq (4) (§3.5, p.13-14)",
+      "sourceQuote": "with effective weight (inverse covariance) matrix",
+      "sourceLocator": "§3.4, p.13; §3.5 eq (4), p.14",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Assumption 5: GN accurate for well-parametrised outlier-free problems because feature errors are 'at most a few pixels'; does not extend to robust costs (§4.3, p.17)",
+      "sourceQuote": "at most a few pixels",
+      "sourceLocator": "§4.3, p.17",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Assumption 3: asymptotic ML properties; 'Non-asymptotically, the dispersion is not necessarily a good approximation for the covariance of' (§3.1, p.8)",
+      "sourceQuote": "Non-asymptotically, the dispersion is not necessarily a good approximation for the covariance of",
+      "sourceLocator": "§3.1, p.8",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Downdating potentially ill-conditioned; updating stable (§8.1, p.33)",
+      "sourceQuote": "up of round-off error. Updating (adding observations) itself is numerically stable, but downdating",
+      "sourceLocator": "§8.1, p.33",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Covariance calculation is expensive; needed blocks from filled positions via eq (53) (§B.4, p.58)",
+      "sourceQuote": "Covariance calculation is expensive",
+      "sourceLocator": "§B.4, p.58",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Work in a cheap (trivial / subset-selection) gauge and project with P_G later (§9.5, p.43; §12, p.51)",
+      "sourceQuote": "convenient, low cost gauge",
+      "sourceLocator": "§9.5, p.43",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Distant points: homogeneous (X Y Z W) rather than affine (X Y Z 1); affine 'disastrous' for distant points (§2.2, p.6)",
+      "sourceQuote": "it artificially cuts away half of the",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Model selection: correlation > 0.9 heuristic (§10.5, p.48); sensitivity numbers sum to n_x, redundancy numbers r_i = n_i - s_i sum to n_z - n_x (§10.4, p.47)",
+      "sourceQuote": "correlation coefficient greater than",
+      "sourceLocator": "§10.5, p.48; §10.4, p.47",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Reduced camera system as Brown's 1958 method; reduce camera parameters instead when they outnumber structure ones (§6.1, p.22); Brown's method 'rapidly becomes inefficient for the large sparse ones' (App. A, p.52)",
+      "sourceQuote": "rapidly becomes inefficient for the large sparse ones",
+      "sourceLocator": "App. A, p.52",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Variable-ordering recommendations (§12, p.50-51)",
+      "sourceQuote": "If the problem has 2D structure",
+      "sourceLocator": "§12, p.50",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c021",
+      "claim": "Note's inference (marked ?): with Δz = z̲ - z(x) and J = dz/dx, df/dx = -Δz^T W J and the second-derivative term carries a minus sign; printed eq (8) and (9) are 'not mutually consistent with the stated residual sign convention'; a page should use its own explicit convention, e.g. r = prediction - observation",
+      "sourceQuote": "error 4z(x) = z − z(x) and weight matrix W. Differentiation gives the gradient and Hessian in terms",
+      "sourceLocator": "§4.3, p.16; Glossary 'Gauss-Newton method', p.63",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "Check: f = 1/2 Δz^T W Δz with dΔz/dx = -J gives g^T = -Δz^T W J and H = J^T W J - Σ_i (W Δz)_i d²z_i/dx². Newton H δx = -g with H ≈ J^T W J gives (J^T W J) δx = +J^T W Δz. So printed (8) and (9) are consistent WITH EACH OTHER, and both are correct for the opposite convention Δz = z(x) - z̲; they conflict with the stated Δz = z̲ - z(x). The paper's own linear least-squares problem two lines below (9), min_δx 1/2 (J δx - Δz)^T W (J δx - Δz), yields +J^T W Δz (consistent with the stated convention), and the Glossary prints (J^T W J) δx = -(J W Δz) [J for J^T]. Eq (10)'s gradient g_i = ρ_i' J_i^T W_i Δz_i inherits the same sign slip; its H_i is sign-independent. Safe page form: r(x) = z(x) - z̲ (prediction - observation), J = dr/dx = dz/dx, g = J^T W r, H = J^T W J + Σ_i (W r)_i d²z_i/dx², Gauss-Newton (J^T W J) δx = -J^T W r, damped (J^T W J + λD) δx = -J^T W r. The page's current form (J = ∂r/∂θ, (J^T J + λD) δ = -J^T r) is self-consistent for any residual sign, so it is safe."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "The HAL copy is a 72-page PDF with a two-page cover/authorization front matter and no .html",
+      "location": "Locator convention (line 11); also Provenance line 201",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Submitted on 20 Dec 2010",
+      "sourceLocator": "PDF page 1 (HAL cover)",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "Rendered PDF: 72 pages, but only ONE front page (the HAL cover, which carries the 'HAL Authorization' notice at its foot). PDF page 2 is printed p.1, consistent with the note's own 'PDF page = printed + 1'; two front pages would give +2.",
+      "proposedFix": "Line 11: 'with a two-page cover/authorization front matter' -> 'with a one-page HAL cover (carrying the HAL Authorization notice)'. Line 201: 'the HAL copy has a cover page with a \"HAL Authorization\" page before the paper' -> 'the HAL copy has a single HAL cover page (with the HAL Authorization notice) before the paper'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "Stated relations row 3 note: \"the paper defines alternation as resection-intersection over structure and cameras\"",
+      "location": "Stated relations, row 'resection-intersection / alternation'",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Alternation: Another simple approach is alternation: partition the variables into groups and cycle",
+      "sourceLocator": "§7.1, p.27; Glossary 'Alternation', p.61",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "The paper defines alternation GENERALLY ('partition the variables into groups and cycle through the groups optimizing over each in turn, with the other groups held fixed'), and gives resection-intersection only as 'a natural and often-rediscovered alternation for the bundle problem'. The Glossary calls the general family 'simplistic and largely outdated'. Its slow-convergence argument (§7.2: approximations that suppress off-diagonal coupling converge linearly, slowly when blocks are strongly coupled) applies to any parameter-group alternation, not only structure/camera.",
+      "proposedFix": "Replace 'the paper defines alternation as resection-intersection over structure and cameras.' with 'the paper defines alternation generally (cycling through groups of variables with the others held fixed, §7.1, p.27; Glossary, p.61) and names resection-intersection as its bundle instance; it does not discuss alternation between groups of intrinsic parameters specifically.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "Nuance bullet: \"the paper's alternation is resection-intersection between structure and cameras and is called 'mainly of historical interest' (App. A, p.53), 'largely outdated' (Glossary 'Alternation', p.61), and slow on weakly connected networks\"",
+      "location": "Atlas update plan / Contradicts or needs nuance, Weng bullet (line 160)",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "A family of simplistic and largely outdated strategies",
+      "sourceLocator": "Glossary 'Alternation', p.61; §7.1, p.27",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "'largely outdated' is the Glossary's verdict on alternation in general, not on resection-intersection only; the general definition covers parameter-group alternation such as Weng's. The bullet's conclusion (do not present parameter-group alternation as endorsed) is right, but its premise is not. PAGE: the sentence 'Weng alternates between the distortion and non-distortion parameter groups, and Tsai refines only $f$, $T_z$, $\\kappa_1$ — restricted or alternating forms of the same idea, all seeded by a linear estimate.' The Weng attribution rests on weng1992 (cited on the page), not on this paper. Suggested page replacement: 'Weng alternates between the distortion and non-distortion parameter groups and Tsai refines only $f$, $T_z$, $\\kappa_1$, both restricted forms seeded by a linear estimate; Triggs et al. note that alternating over coupled parameter groups converges only linearly and slowly when the groups are strongly correlated (§7.1–7.2).'",
+      "proposedFix": "Replace 'the paper's alternation is resection-intersection between structure and cameras and is called' with 'the paper defines alternation generally (cycling through groups of variables, §7.1, p.27), names resection-intersection as the bundle instance, and calls the family'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "Nuance bullet: LM 'D is typically diag(J^T J)' and the λ update rule — eq (7) uses a general positive definite W 'often the identity'; λ chosen by trust region or 'manipulated more heuristically'; Glossary: λD with 'some positive definite weight matrix D'. 'The diag(J^T J) choice and the raise / lower λ schedule are not stated in this paper.'",
+      "location": "Atlas update plan / nuance bullet (line 156)",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Levenberg-Marquardt uses a simple rescaling based heuristic for setting λ, while",
+      "sourceLocator": "§4.2, p.16; Glossary 'Levenberg-Marquardt', p.63",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "diag(J^T J) is indeed absent (the paper neither gives nor rejects it). But the λ schedule is partly stated: §4.2 says λ is 'manipulated more heuristically, to shorten the step if the prediction is poor (Levenberg-Marquardt methods)' and the Glossary says L-M 'uses a simple rescaling based heuristic for setting λ, while trust region methods use a more sophisticated step-length based one'. The raise-λ half is in the paper; the lower-λ-on-accept half is not spelled out. PAGE sentences: 'where $\\lambda > 0$ is the damping parameter and $D$ is typically $\\mathrm{diag}(J^\\top J)$.' -> 'where $\\lambda > 0$ is the damping parameter and $D$ a positive definite weight matrix, often the identity (Triggs et al. §4.2); Marquardt's scaled form takes $D = \\mathrm{diag}(J^\\top J)$ [needs its own citation].' and 'The algorithm raises $\\lambda$ when a step fails to decrease the cost and lowers it when a step is accepted,' -> 'Levenberg-Marquardt adjusts $\\lambda$ by a simple rescaling heuristic, increasing it to shorten the step when the quadratic model predicts the cost poorly and decreasing it when the prediction is good; trust-region methods instead bound the step length directly,'.",
+      "proposedFix": "Replace 'The diag(J^T J) choice and the raise / lower λ schedule are not stated in this paper.' with 'The diag(J^T J) choice is not stated (neither given nor rejected). The schedule is stated only qualitatively: λ is \"manipulated more heuristically, to shorten the step if the prediction is poor\" (§4.2, p.16), by \"a simple rescaling based heuristic\" (Glossary, p.63); lowering λ after an accepted step is not spelled out.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "Supports: Definition 'bundles' of rays: Triggs §1, p.1",
+      "location": "Atlas update plan / Supports, first bullet (line 142)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "variations. The name refers to the ‘bundles’ of light rays leaving each 3D feature and converging on",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "The joint-refinement definition is on p.1, but the 'bundles' of light rays sentence is on printed p.2.",
+      "proposedFix": "Replace '\"bundles\" of rays: Triggs §1, p.1.' with '\"bundles\" of rays: Triggs §1, p.1-2.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "c076",
+      "claim": "Supports: Damped Gauss-Newton / LM: eq (7), (9), §4.2-4.3, p.16; \"all current bundle implementations use it.\" Gauss-Newton (§4.3, p.16)",
+      "location": "Atlas update plan / Supports, LM bullet (line 144)",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "all current bundle implementations use it. Its main advantage is simplicity: the second derivatives of",
+      "sourceLocator": "§4.3, p.16; §4.2, p.16",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "quoteVerified": true,
+      "note": "The quote drops 'practically' (source: 'practically all current bundle implementations use it') and it refers to the Gauss-Newton APPROXIMATION, not to Levenberg-Marquardt. The paper names L-M only as one heuristic damping option beside trust-region methods. So the page's 'The standard solver is Levenberg-Marquardt, a damped Gauss-Newton method.' is supported only as 'a damped Gauss-Newton method'; 'LM is the standard' may rest on Zhang (primary source), not on this paper. Suggested page replacement: 'The standard solver is damped Gauss-Newton: practically all bundle implementations use the Gauss-Newton approximation (Triggs et al. §4.3), with step control by a trust region or by Levenberg-Marquardt damping.'",
+      "proposedFix": "Replace '\"all current bundle implementations use it.\" Gauss-Newton (§4.3, p.16).' with 'Gauss-Newton: \"practically all current bundle implementations use it\" (§4.3, p.16); Levenberg-Marquardt is named only as one heuristic damping choice beside trust-region methods (§4.2, p.16; Glossary, p.63), so the page's \"standard solver is Levenberg-Marquardt\" is not stated by this paper.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Eq (10)'s printed gradient g_i = ρ_i' J_i^T W_i Δz_i carries the same sign slip as eq (8) (with the stated Δz = z̲ - z(x) it should be -ρ_i' J_i^T W_i Δz_i); only H_i is sign-independent. The note flags the slip for (8)-(9) but transcribes (10) without comment, so a page could copy it.",
+      "location": "Key equations, after the eq (10) bullet",
+      "sourceQuote": "evaluation point, we have a robustified Gauss-Newton approximation:",
+      "sourceLocator": "§4.3 eq (10), p.17",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Append to the eq (10) bullet: '(As with eq (8), the printed g_i holds for Δz = z(x) - z̲; with the stated Δz = z̲ - z(x) it is -ρ_i' J_i^T W_i Δz_i. H_i is unaffected.)'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The paper does describe a truncated-quadratic-shaped cost without naming it: densities with a central inlier peak and a constant 'outlier' region (fn 3: a hard inlier/outlier rule under which outliers have no influence) and ρ_i 'often tending to a constant at ∞'. Without this the plan over-corrects the page's 'truncated quadratic'.",
+      "location": "Atlas update plan, nuance bullet on Huber / truncated quadratic (line 154)",
+      "sourceQuote": "have sublinear ρi , often tending to a constant at ∞ so that distant outliers are entirely ignored. The",
+      "sourceLocator": "§3.3, p.12; §3.1 fn 3, p.10",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Append: 'The truncated-quadratic shape (not the name) is supported: a constant outlier region (§3.1 fn 3) and ρ_i \"tending to a constant at ∞\" (§3.3, p.12). Only Huber lacks support here.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "On outlier rejection the paper also states that in practice observations are repeatedly scanned for outliers, removed and refitted (non-robust models), and §12 says a robust cost 'helps, but' results must still be checked for outlier sensitivity. The plan cites only the 'roundabout' remark, so a page fix might drop post-fit checking altogether.",
+      "location": "Atlas update plan, nuance bullet on outlier rejection (line 155)",
+      "sourceQuote": "Quality control and network design: (§10) A robust cost function helps, but for overall system",
+      "sourceLocator": "§10.2, p.45; §12, p.51",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Append: 'The paper also notes that \"in practice, the observations are repeatedly scanned for outliers\" and refitted when the cost is non-robust (§10.2, p.45), and that even with a robust cost the results should be checked afterwards for outlier sensitivity (§12, p.51).'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "'Mainly of historical interest' needs its counterweight: resection-intersection is 'a competitive method for larger problems' on strongly convergent, fully visible geometry (§7.4, spherical cloud), and alternations 'can sometimes compete for smaller highly connected ones' (§7.1).",
+      "location": "Applicability (line 107) and Stated relations row 3",
+      "sourceQuote": "rapidly. Resection-intersection is a competitive method for larger problems owing to its low cost per",
+      "sourceLocator": "§7.4, p.31; §7.1, p.28",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Add to Applicability line 107: 'Exception: on strongly convergent geometry with all points seen in all images, resection-intersection is \"a competitive method for larger problems\" (§7.4, p.31); the paper adds that such geometry is atypical of large-scale bundle problems.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "The plan's Supports list misses that the page's 'for very large problems an iterative (preconditioned-conjugate-gradient) solve of the reduced system is used' is only half supported: the paper backs iterative CG for the Newton step when exact sparse factorisation is impractical, but not specifically on the reduced camera system (its CG preconditions the full Hessian with Cholesky factors of the diagonal blocks). This may rest on schonberger2016-colmap (not checked here).",
+      "location": "Atlas update plan, Contradicts or needs nuance (new bullet)",
+      "sourceQuote": "by an iterative conjugate gradient linear system solver, preconditioned using the Cholesky factors",
+      "sourceLocator": "§7.4, p.31; §12, p.50",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Add bullet: '`iterative (preconditioned-conjugate-gradient) solve of the reduced system`: this paper supports CG for the Newton step when exact sparse factorisation is impractical (§12, p.50; §7.3, p.31) but not specifically on the reduced camera system (its CG preconditions the full Hessian by Cholesky factors of its diagonal blocks, §7.4). Cite another source for the reduced-system form or drop \"of the reduced system\".'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o006",
+      "description": "The paper explicitly does not restrict bundle adjustment to least squares (Glossary: 'Any refinement method for visual reconstructions that aims to produce jointly optimal structure and camera estimates'; §1: 'we will not assume a least squares / quadratic cost model'), but the page's Definition and summary define it as 'joint nonlinear least-squares refinement'. The plan does not flag this.",
+      "location": "Atlas update plan, Contradicts or needs nuance (new bullet)",
+      "sourceQuote": "Bundle adjustment: Any refinement method for visual reconstructions that aims to produce jointly optimal",
+      "sourceLocator": "Glossary, p.61; §1, p.2",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Add bullet: '`Bundle adjustment is the joint nonlinear least-squares refinement of all camera parameters ...` (Definition; also the frontmatter summary): the paper defines bundle adjustment by joint optimality under some cost, not by least squares (Glossary, p.61; §1, p.2); least squares is the classical special case. Suggested page wording: \"Bundle adjustment is the joint refinement of all camera parameters ... and ... all 3-D point positions, minimising a cost on the image reprojection errors — classically their (weighted) sum of squares, in robust variants a heavier-tailed negative log-likelihood.\"'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o007",
+      "description": "Scaling: the paper states Newton(-like) steps are invariant to linear rescaling of the parameters, and that scaling matters only indirectly through damping / step control, pivoting and gauge choice; it advises choosing scalings from an 'ideal' Hessian or weight matrix. The page's 'Marquardt damping with D = diag(J^T J) normalises each parameter direction to its own curvature' is not stated by this paper, and the plan does not flag it.",
+      "location": "Atlas update plan, Contradicts or needs nuance (new bullet)",
+      "sourceQuote": "under linear transformations of x (e.g., damping makes the step more like the non-invariant gradient",
+      "sourceLocator": "§4.5 and fn 9, p.19",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Add bullet: '`Marquardt damping with D = diag(J^T J) normalises each parameter direction to its own curvature` (Jacobian conditioning): not in this paper. It says Newton steps are invariant to linear rescaling and scaling acts only through damping, pivoting and gauge choice (§4.5, fn 9, p.19), and advises scalings from an \"ideal\" Hessian or weight matrix. Suggested page wording: \"Newton and Gauss-Newton steps are invariant to a linear rescaling of the parameters, but damping, pivot choice and gauge choice are not (Triggs et al. §4.5); choose parameter scalings that make unit errors comparable across parameter types.\" A diag(J^T J) sentence needs its own citation.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "id": "o008",
+      "description": "The page frames LM as 'robust gradient descent far from the minimum'; the paper says Newton-like methods 'generally do require significantly fewer iterations than first order ones, even far from the minimum', and calls plain gradient descent 'spectacularly inefficient' unless well preconditioned. The plan's LM bullet does not mention this.",
+      "location": "Atlas update plan, nuance bullet on LM (line 156)",
+      "sourceQuote": "said that Newton-like methods generally do require significantly fewer iterations than first order",
+      "sourceLocator": "§4.1, p.15; §7.1, p.27",
+      "sourceId": "triggs2000-bundle-adjustment",
+      "proposedFix": "Append to the LM bullet: 'The paper does not present gradient descent as the robust regime far from the minimum: Newton-like methods \"generally do require significantly fewer iterations than first order ones, even far from the minimum\" (§4.1, p.15). Large λ just shortens the step toward the gradient direction.'",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/triggs2000-bundle-adjustment.md",
+        "date": "2026-12-13"
+      }
+    }
+  ],
+  "runNote": "wave 8 first pass; fixes applied as dictated, not re-read"
+}

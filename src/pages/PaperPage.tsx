@@ -88,7 +88,7 @@ export default function PaperPage() {
     const host = paperUrlHost(paper.url);
 
     return (
-        <div className={CONTAINER}>
+        <div key={id} className={CONTAINER}>
             <SeoHead
                 title={paper.title}
                 description={paperSeoDescription(paper, primaryPages.length)}

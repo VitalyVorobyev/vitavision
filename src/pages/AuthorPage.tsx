@@ -91,7 +91,7 @@ export default function AuthorPage() {
     const description = authorSeoDescription(author.name, authorPaperIds.length, scholarlyAuthor?.pageCount ?? 0);
 
     return (
-        <div className={CONTAINER}>
+        <div key={id} className={CONTAINER}>
             <SeoHead title={author.name} description={description} url={`/authors/${id}`} ogType="profile" />
 
             <RegisterHeader

@@ -23,7 +23,12 @@ function CopyButton({ text }: { text: string }) {
             size="sm"
             className="self-start"
             icon={copied ? <Check /> : <Copy />}
-            onClick={() => void navigator.clipboard?.writeText(text).then(() => setCopied(true))}
+            onClick={() =>
+                void navigator.clipboard
+                    ?.writeText(text)
+                    .then(() => setCopied(true))
+                    .catch(() => {})
+            }
         >
             {copied ? "Copied" : "Copy"}
         </Button>

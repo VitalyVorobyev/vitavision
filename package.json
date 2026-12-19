@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.61.12",
-    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@vitavision/calib-targets": "^0.18.0",
     "@vitavision/chess-corners": "^2.1.1",
     "@vitavision/forms": "^0.9.2",

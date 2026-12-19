@@ -6,81 +6,76 @@
  * turn `ScholarlyPaper` + `PapersById` + `AuthorsIndex` records into the
  * exact rows the UI renders.
  */
-import { domainLabels } from "../../components/algorithms/domainLabels.ts";
-import type { ScholarlyPageMeta, ScholarlyPaper } from "./scholarlyTypes.ts";
-import type { PapersById } from "../../generated/papers-index.ts";
+import type { ScholarlyPageMeta, ScholarlyPaper, ScholarlyUse } from "./scholarlyTypes.ts";
+import type { PaperRef, PapersById } from "./paperRefTypes.ts";
+import { groupPagesByDomain, type PageGroup } from "./pageGroups.ts";
 
-// ── Stats strip ──────────────────────────────────────────────────────────────
+// ── Readout ──────────────────────────────────────────────────────────────────
 
-export interface PaperStat {
-    value: number;
-    label: string;
-}
-
-function pluralize(value: number, singular: string, plural: string): string {
-    return value === 1 ? singular : plural;
-}
-
-/** The four-stat strip under the header. `paper` is `undefined` for a
- *  registry paper the scholarly build dropped entirely (no page cites it at
- *  all, directly or as a reference) — every count is then 0. */
-export function computePaperStats(paper: ScholarlyPaper | undefined): PaperStat[] {
-    const primary = paper?.primaryPages.length ?? 0;
-    const citing = paper?.citingPages.length ?? 0;
-    const narratives = paper?.narratives.length ?? 0;
-    const citedBy = paper?.citedBy.length ?? 0;
+/** Primary · Citing · Narratives · Cited by; a zero count is `undefined` (the strip skips it).
+ *  `paper` is `undefined` for a registry paper the scholarly index carries nothing for. */
+export function paperReadout(paper: ScholarlyPaper | undefined): { label: string; value: number | undefined }[] {
+    const count = (n: number | undefined) => (n ? n : undefined);
     return [
-        { value: primary, label: pluralize(primary, "page built on it", "pages built on it") },
-        { value: citing, label: pluralize(citing, "more page cites it", "more pages cite it") },
-        { value: narratives, label: pluralize(narratives, "narrative", "narratives") },
-        { value: citedBy, label: pluralize(citedBy, "registry paper cites it", "registry papers cite it") },
+        { label: "Primary", value: count(paper?.primaryPages.length) },
+        { label: "Citing", value: count(paper?.citingPages.length) },
+        { label: "Narratives", value: count(paper?.narratives.length) },
+        { label: "Cited by", value: count(paper?.citedBy.length) },
     ];
 }
 
-// ── "In the Atlas" — citing pages grouped by domain ─────────────────────────
+// ── Citing pages, grouped by domain ─────────────────────────────────────────
 
-export interface DomainGroupEntry {
-    slug: string;
-    title: string;
-    kind: ScholarlyPageMeta["kind"];
-}
-
-export interface DomainGroup {
-    domain: string;
-    label: string;
-    entries: DomainGroupEntry[];
-}
-
-/** Groups `citingPages` (reference-only pages, i.e. `ScholarlyPaper.citingPages`)
- *  by their `domain`, sorted by group size descending then label A–Z; entries
- *  within a group are sorted by title. Pages missing from `pages` (should not
- *  happen — the scholarly build only lists slugs it also has meta for) are
- *  skipped defensively. Domain-less pages fall into an "Other" bucket. */
+/** `citingPages` (reference-only pages) grouped by domain — see `groupPagesByDomain`. */
 export function groupCitingPagesByDomain(
     citingPages: readonly string[],
     pages: Record<string, ScholarlyPageMeta>,
-): DomainGroup[] {
-    const byDomain = new Map<string, DomainGroupEntry[]>();
-    for (const slug of citingPages) {
-        const meta = pages[slug];
-        if (!meta) continue;
-        const domain = meta.domain ?? "other";
-        const list = byDomain.get(domain) ?? [];
-        list.push({ slug, title: meta.title, kind: meta.kind });
-        byDomain.set(domain, list);
-    }
-
-    const groups: DomainGroup[] = [...byDomain.entries()].map(([domain, entries]) => ({
-        domain,
-        label: domain === "other" ? "Other" : (domainLabels[domain as keyof typeof domainLabels] ?? domain),
-        entries: entries.slice().sort((a, b) => a.title.localeCompare(b.title)),
-    }));
-
-    groups.sort((a, b) => b.entries.length - a.entries.length || a.label.localeCompare(b.label));
-    return groups;
+): PageGroup[] {
+    return groupPagesByDomain(
+        citingPages.flatMap((slug) => {
+            const meta = pages[slug];
+            return meta ? [{ slug, title: meta.title, isPrimary: false }] : [];
+        }),
+        pages,
+    );
 }
 
-// ── "Same authors, also in the Atlas" (right rail) ──────────────────────────
+// ── Used in ──────────────────────────────────────────────────────────────────
+
+const USE_PATH: Record<ScholarlyUse["kind"], string> = { lab: "/labs", post: "/blog", demo: "/demos" };
+const USE_LABEL: Record<ScholarlyUse["kind"], string> = { lab: "Lab", post: "Post", demo: "Demo" };
+
+/** A lab, post or demo as a link: its route and its kind's label. */
+export function usedInLink(use: ScholarlyUse): { href: string; kindLabel: string } {
+    return { href: `${USE_PATH[use.kind]}/${use.slug}`, kindLabel: USE_LABEL[use.kind] };
+}
+
+// ── Header ───────────────────────────────────────────────────────────────────
+
+/** The host a paper URL points at, without "www." — the label of the link to the paper.
+ *  `undefined` when the URL does not parse. */
+export function paperUrlHost(url: string): string | undefined {
+    try {
+        return new URL(url).hostname.replace(/^www\./, "") || undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+// ── Cite ─────────────────────────────────────────────────────────────────────
+
+/** "Venue Year" — the venue alone when it already names the year. */
+export function venueYear(paper: Pick<PaperRef, "venue" | "year">, separator = " "): string {
+    if (paper.venue.includes(String(paper.year))) return paper.venue;
+    return [paper.venue, paper.year].filter(Boolean).join(separator);
+}
+
+/** "Authors. Title. Venue Year." */
+export function citeLine(paper: Pick<PaperRef, "authors" | "title" | "venue" | "year">): string {
+    return `${paper.authors.join(", ")}. ${paper.title}. ${venueYear(paper)}.`;
+}
+
+// ── "Also by" (rail) ─────────────────────────────────────────────────────────
 
 export interface SameAuthorPaper {
     id: string;
@@ -94,10 +89,9 @@ interface AuthorsLike {
     authors: Record<string, { papers: string[] }>;
 }
 
-/** Every other registry paper (co-)authored by any of `authorIds`, oldest
- *  first — the right-rail "Same authors, also in the Atlas" list. A paper
- *  reachable through more than one subject author is listed once, with
- *  `authorIds` naming every subject author credited on it. */
+/** Every other registry paper (co-)authored by any of `authorIds`, newest first — the rail's
+ *  "Also by" list. A paper reachable through more than one subject author is listed once,
+ *  with `authorIds` naming every subject author credited on it. */
 export function sameAuthorsPapers(
     currentPaperId: string,
     authorIds: readonly string[],
@@ -130,7 +124,7 @@ export function sameAuthorsPapers(
         ];
     });
 
-    rows.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
+    rows.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
     return rows;
 }
 
@@ -158,11 +152,11 @@ export function paperNicknameTags(id: string): string[] {
     return tokens.slice(yearIdx + 1);
 }
 
-// ── Short author list for lineage rows ──────────────────────────────────────
+// ── Short author list ────────────────────────────────────────────────────────
 
 /** "Surname, Surname et al." — every surname for up to 3 authors, else the
  *  first two plus "et al.". A tighter truncation than `authorsShortSegments`
- *  (which keeps 4), sized for the lineage list's narrow row. */
+ *  (which keeps 4), sized for a table byline. */
 export function shortAuthorList(authors: readonly string[]): string {
     const lastNames = authors.map((a) => a.trim().split(/\s+/).pop() ?? a);
     if (lastNames.length <= 3) return lastNames.join(", ");

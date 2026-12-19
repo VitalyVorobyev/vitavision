@@ -1,83 +1,78 @@
-import { Link } from "react-router";
-import type { PaperRef } from "../../generated/papers-index.ts";
+import { useEffect, useState } from "react";
+import { Button } from "@vitavision/ui";
+import { Check, Copy } from "lucide-react";
 import type { SameAuthorPaper } from "../../lib/atlas/paperView.ts";
+import { LinkList, RegisterSection } from "../scholarly/Register.tsx";
 
 export interface RailAuthor {
-    id: string | undefined;
+    id: string;
     name: string;
-    /** Registry papers credited to this author (undefined when the id didn't resolve). */
-    paperCount?: number;
-    /** Distinct Atlas pages citing any of this author's papers. */
-    pageCount?: number;
+    papers: number;
+    pages: number;
+}
+
+function CopyButton({ text }: { text: string }) {
+    const [copied, setCopied] = useState(false);
+    useEffect(() => {
+        if (!copied) return;
+        const timer = setTimeout(() => setCopied(false), 1500);
+        return () => clearTimeout(timer);
+    }, [copied]);
+    return (
+        <Button
+            size="sm"
+            className="self-start"
+            icon={copied ? <Check /> : <Copy />}
+            onClick={() =>
+                void navigator.clipboard
+                    ?.writeText(text)
+                    .then(() => setCopied(true))
+                    .catch(() => {})
+            }
+        >
+            {copied ? "Copied" : "Copy"}
+        </Button>
+    );
 }
 
 interface PaperRailProps {
-    paper: PaperRef;
     authors: RailAuthor[];
-    sameAuthorPapers: SameAuthorPaper[];
-    /** Display name for each subject author id, for the "which of the authors" line. */
-    nameOf: (authorId: string) => string;
+    alsoBy: SameAuthorPaper[];
+    cite: string;
 }
 
-function citeLine(paper: PaperRef): string {
-    const authorsPart = paper.authors.join(", ");
-    const venueYear = paper.venue.includes(String(paper.year)) ? paper.venue : `${paper.venue} ${paper.year}`;
-    return `${authorsPart}. ${paper.title}. ${venueYear}.`;
-}
-
-const labelClass = "m-0 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-fg-muted";
-
-export default function PaperRail({ paper, authors, sameAuthorPapers, nameOf }: PaperRailProps) {
+/** Authors with their registry footprint, their other registry papers, and a citation. */
+export default function PaperRail({ authors, alsoBy, cite }: PaperRailProps) {
     return (
-        <aside className="flex flex-col gap-7">
+        <aside className="flex min-w-0 flex-col gap-10" aria-label="Authors and citation">
             {authors.length > 0 && (
-                <section className="flex flex-col gap-2 rounded-panel border border-line bg-surface p-4">
-                    <h2 className={labelClass}>Authors</h2>
-                    {authors.map((author) => (
-                        <div key={author.id ?? author.name} className="border-t border-line pt-0">
-                            {author.id ? (
-                                <Link
-                                    to={`/authors/${author.id}`}
-                                    className="flex min-h-9 items-center justify-between gap-2 py-1.5 no-underline"
-                                >
-                                    <span className="text-[14px] font-medium text-fg">{author.name}</span>
-                                    <span className="whitespace-nowrap font-mono text-[11.5px] text-fg-muted">
-                                        {author.paperCount ?? 0} paper{(author.paperCount ?? 0) === 1 ? "" : "s"} ·{" "}
-                                        {author.pageCount ?? 0} page{(author.pageCount ?? 0) === 1 ? "" : "s"}
-                                    </span>
-                                </Link>
-                            ) : (
-                                <div className="flex min-h-9 items-center py-1.5">
-                                    <span className="text-[14px] font-medium text-fg">{author.name}</span>
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </section>
+                <RegisterSection title="Authors">
+                    <LinkList
+                        items={authors.map((a) => ({
+                            key: a.id,
+                            to: `/authors/${a.id}`,
+                            label: a.name,
+                            meta: [
+                                `${a.papers} ${a.papers === 1 ? "paper" : "papers"}`,
+                                a.pages > 0 && `${a.pages} ${a.pages === 1 ? "page" : "pages"}`,
+                            ]
+                                .filter(Boolean)
+                                .join(" · "),
+                        }))}
+                    />
+                </RegisterSection>
             )}
-
-            {sameAuthorPapers.length > 0 && (
-                <section className="flex flex-col gap-2">
-                    <h2 className={labelClass}>Same authors, also in the Atlas</h2>
-                    {sameAuthorPapers.map((row) => (
-                        <Link
-                            key={row.id}
-                            to={`/papers/${row.id}`}
-                            className="flex flex-col gap-px border-t border-line py-[7px] no-underline"
-                        >
-                            <span className="font-serif text-[14.5px] leading-[1.3] text-fg">{row.title}</span>
-                            <span className="font-mono text-[11px] text-fg-muted">
-                                {row.year} · {row.authorIds.map(nameOf).join(", ")}
-                            </span>
-                        </Link>
-                    ))}
-                </section>
+            {alsoBy.length > 0 && (
+                <RegisterSection title="Also by" count={alsoBy.length}>
+                    <LinkList
+                        items={alsoBy.map((p) => ({ key: p.id, to: `/papers/${p.id}`, label: p.title, meta: p.year }))}
+                    />
+                </RegisterSection>
             )}
-
-            <section className="flex flex-col gap-1.5">
-                <h2 className={labelClass}>Cite</h2>
-                <p className="m-0 font-mono text-[11.5px] leading-[1.6] text-fg">{citeLine(paper)}</p>
-            </section>
+            <RegisterSection title="Cite">
+                <p className="m-0 font-mono text-xs leading-relaxed break-words text-fg">{cite}</p>
+                <CopyButton text={cite} />
+            </RegisterSection>
         </aside>
     );
 }

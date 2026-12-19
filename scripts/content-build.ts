@@ -52,7 +52,12 @@ import {
 } from "./build/atlas-entries.ts";
 import { makePrimaryYearResolver, makePrimaryDisplayResolver, collectUsedPrimaryIds } from "./build/primary-source.ts";
 import { buildScholarlyIndex, emitScholarlyIndex } from "./build/scholarly.ts";
-import type { ScholarlyPageInput, ScholarlyPaperInput, ScholarlyNarrativeInput } from "./build/scholarly.ts";
+import type {
+    ScholarlyPageInput,
+    ScholarlyPaperInput,
+    ScholarlyNarrativeInput,
+    ScholarlyUseInput,
+} from "./build/scholarly.ts";
 
 import { buildContentGraph, emitContentGraph } from "./content-graph.ts";
 import {
@@ -266,7 +271,13 @@ async function main(): Promise<void> {
     const toScholarlyPageInput = (
         entries: {
             slug: string;
-            frontmatter: { title: string; domain?: string; sources?: { primary?: string; references?: string[] } };
+            frontmatter: {
+                title: string;
+                domain?: string;
+                sources?: { primary?: string; references?: string[] };
+                relatedPosts?: string[];
+                relatedDemos?: string[];
+            };
         }[],
         kind: "algorithm" | "model" | "concept",
     ): ScholarlyPageInput[] =>
@@ -276,6 +287,8 @@ async function main(): Promise<void> {
             kind,
             domain: e.frontmatter.domain,
             sources: e.frontmatter.sources,
+            relatedPosts: e.frontmatter.relatedPosts,
+            relatedDemos: e.frontmatter.relatedDemos,
         }));
 
     const scholarlyPages: ScholarlyPageInput[] = [
@@ -294,12 +307,36 @@ async function main(): Promise<void> {
         pageSlugs: e.narrative.nodes.filter((n): n is NarrativePageNode => n.kind === "page").map((n) => n.slug),
         paperIds: e.narrative.nodes.filter((n): n is NarrativePaperNode => n.kind === "paper").map((n) => n.paperId),
     }));
+    // Labs, posts and demos naming Atlas pages; drafts are left out even under INCLUDE_DRAFTS,
+    // since a paper page links to them.
+    const published = (e: { frontmatter: { draft?: boolean } }) => e.frontmatter.draft !== true;
+    const scholarlyUses: ScholarlyUseInput[] = [
+        ...labPages.filter(published).map((e) => ({
+            kind: "lab" as const,
+            slug: e.slug,
+            title: e.frontmatter.title,
+            pages: e.frontmatter.relatedAtlas ?? [],
+        })),
+        ...blogPosts.filter(published).map((e) => ({
+            kind: "post" as const,
+            slug: e.slug,
+            title: e.frontmatter.title,
+            pages: e.frontmatter.relatedAlgorithms ?? [],
+        })),
+        ...demoPages.filter(published).map((e) => ({
+            kind: "demo" as const,
+            slug: e.slug,
+            title: e.frontmatter.title,
+            pages: e.frontmatter.relatedAlgorithms ?? [],
+        })),
+    ];
     emitScholarlyIndex(
         buildScholarlyIndex({
             pages: scholarlyPages,
             papers: scholarlyPapers,
             authorsIndex,
             narratives: scholarlyNarratives,
+            uses: scholarlyUses,
         }),
     );
 

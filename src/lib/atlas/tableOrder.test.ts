@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { directed, formatOrder, parseOrder } from "./tableOrder.ts";
+import { directed, formatOrder, orderOf, parseOrder } from "./tableOrder.ts";
 
 describe("parseOrder / formatOrder", () => {
     const keys = ["name", "pages"] as const;
@@ -33,5 +33,17 @@ describe("directed", () => {
         const cmp = (a: number, b: number) => a - b;
         expect([3, 1, 2].sort(directed(cmp, "ascending"))).toEqual([1, 2, 3]);
         expect([3, 1, 2].sort(directed(cmp, "descending"))).toEqual([3, 2, 1]);
+    });
+});
+
+describe("orderOf", () => {
+    it("narrows a header sort to the known keys", () => {
+        const keys = ["name", "pages"] as const;
+        expect(orderOf({ key: "pages", direction: "descending" }, keys)).toEqual({
+            key: "pages",
+            direction: "descending",
+        });
+        expect(orderOf({ key: "year", direction: "ascending" }, keys)).toBeNull();
+        expect(orderOf(null, keys)).toBeNull();
     });
 });

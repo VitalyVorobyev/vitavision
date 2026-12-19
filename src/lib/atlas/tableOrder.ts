@@ -31,3 +31,12 @@ export function formatOrder(order: TableOrder | null, fallback: TableOrder | nul
 export function directed<T>(cmp: (a: T, b: T) => number, direction: OrderDirection): (a: T, b: T) => number {
     return direction === "ascending" ? cmp : (a, b) => cmp(b, a);
 }
+
+/** A header sort narrowed to `keys`; `null` for no sort or a key outside `keys`. */
+export function orderOf<K extends string>(
+    sort: { key: string; direction: OrderDirection } | null,
+    keys: readonly K[],
+): TableOrder<K> | null {
+    const key = sort ? keys.find((k) => k === sort.key) : undefined;
+    return sort && key ? { key, direction: sort.direction } : null;
+}

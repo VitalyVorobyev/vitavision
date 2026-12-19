@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -88,9 +88,24 @@ const scholarly: ScholarlyIndex = {
             cites: [],
             citedBy: [],
             narratives: [{ slug: "n1", title: "Where Did the Inductive Bias Go?", via: "page" }],
+            usedIn: [],
         },
-        maskrcnn2017: { primaryPages: ["mask-rcnn"], citingPages: [], cites: [], citedBy: [], narratives: [] },
-        groupnorm2018: { primaryPages: [], citingPages: ["mask-rcnn"], cites: [], citedBy: [], narratives: [] },
+        maskrcnn2017: {
+            primaryPages: ["mask-rcnn"],
+            citingPages: [],
+            cites: [],
+            citedBy: [],
+            narratives: [],
+            usedIn: [],
+        },
+        groupnorm2018: {
+            primaryPages: [],
+            citingPages: ["mask-rcnn"],
+            cites: [],
+            citedBy: [],
+            narratives: [],
+            usedIn: [],
+        },
     },
     authors: {
         he: {
@@ -137,73 +152,90 @@ function renderAt(url: string) {
 }
 
 describe("AuthorPage", () => {
-    it("renders the name, ORCID/OpenAlex links, and the two-sentence summary", () => {
+    it("renders the name, the readout and the ORCID / OpenAlex / Network links", () => {
         renderAt("/authors/he");
 
-        expect(screen.getByRole("heading", { name: "Kaiming He" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { level: 1, name: "Kaiming He" })).toBeInTheDocument();
         expect(screen.getByRole("link", { name: /ORCID/ })).toHaveAttribute(
             "href",
             "https://orcid.org/0000-0001-2345-6789",
         );
         expect(screen.getByRole("link", { name: /OpenAlex/ })).toHaveAttribute("href", "https://openalex.org/he");
-
-        expect(screen.getByText(/3 papers in the Atlas registry, 2016–2018\./)).toBeInTheDocument();
-        expect(screen.getByText("2 Atlas pages")).toBeInTheDocument();
-    });
-
-    it("groups contribution chips by domain and links them to the atlas page", () => {
-        renderAt("/authors/he");
-
-        expect(screen.getByRole("link", { name: "ResNet" })).toHaveAttribute("href", "/atlas/resnet");
-        // Mask R-CNN appears both as a contribution chip and a papers-table tag.
-        expect(screen.getAllByRole("link", { name: "Mask R-CNN" })[0]).toHaveAttribute("href", "/atlas/mask-rcnn");
-    });
-
-    it("renders the narratives list", () => {
-        renderAt("/authors/he");
-        expect(screen.getByRole("link", { name: /Where Did the Inductive Bias Go\?/ })).toHaveAttribute(
+        expect(screen.getByRole("link", { name: "Network" })).toHaveAttribute(
             "href",
-            "/atlas/narratives/n1",
+            "/atlas?view=people&mode=network&person=he",
         );
+        expect(screen.getByText("2016–2018")).toBeInTheDocument();
     });
 
-    it("renders the papers table newest first with page tags", () => {
+    it("lists the papers newest first, marks first authorship, links page badges, dashes papers without a page", () => {
         renderAt("/authors/he");
-        const table = within(screen.getByTestId("author-papers-table"));
-        const paperLinks = table.getAllByRole("link");
+        const table = within(screen.getByRole("table", { name: "Papers" }));
+        const paperLinks = table.getAllByRole("link").filter((a) => a.getAttribute("href")?.startsWith("/papers/"));
         expect(paperLinks.map((a) => a.getAttribute("href"))).toEqual([
             "/papers/groupnorm2018",
             "/papers/maskrcnn2017",
             "/papers/resnet2016",
         ]);
-        expect(table.getByText("No page yet")).toBeInTheDocument();
-        expect(table.queryByText("not yet cited")).not.toBeInTheDocument();
+        // He is listed first on ResNet and Mask R-CNN, second on Group Normalization.
+        expect(table.getAllByText("1st")).toHaveLength(2);
+        expect(table.getByRole("link", { name: "ResNet" })).toHaveAttribute("href", "/atlas/resnet");
+        expect(table.getByText("—")).toBeInTheDocument();
     });
 
-    it("renders the co-author list with shared paper titles", () => {
+    it("sorts the papers table by a header click", () => {
         renderAt("/authors/he");
-        const list = within(screen.getByTestId("author-coauthor-list"));
-        expect(list.getByRole("link", { name: /Jian Sun/ })).toHaveAttribute("href", "/authors/sun");
-        expect(list.getByText("1 shared paper")).toBeInTheDocument();
-        expect(list.getByRole("link", { name: /Deep Residual Learning/ })).toHaveAttribute(
+        const table = within(screen.getByRole("table", { name: "Papers" }));
+        fireEvent.click(table.getByRole("button", { name: /Paper/ }));
+        const titles = table
+            .getAllByRole("link")
+            .filter((a) => a.getAttribute("href")?.startsWith("/papers/"))
+            .map((a) => a.textContent);
+        expect(titles).toEqual(["Deep Residual Learning for Image Recognition", "Group Normalization", "Mask R-CNN"]);
+    });
+
+    it("groups the pages by domain", () => {
+        renderAt("/authors/he");
+        const section = within(screen.getByRole("region", { name: "Pages by domain" }));
+        expect(section.getByText("Segmentation")).toBeInTheDocument();
+        expect(section.getByRole("link", { name: "Mask R-CNN" })).toHaveAttribute("href", "/atlas/mask-rcnn");
+    });
+
+    it("renders the co-authors table with shared counts and shared paper links", () => {
+        renderAt("/authors/he");
+        const table = within(screen.getByRole("table", { name: "Co-authors" }));
+        expect(table.getByRole("link", { name: "Jian Sun" })).toHaveAttribute("href", "/authors/sun");
+        expect(table.getByRole("link", { name: /Deep Residual Learning/ })).toHaveAttribute(
             "href",
             "/papers/resnet2016",
         );
     });
 
+    it("renders the narratives list", () => {
+        renderAt("/authors/he");
+        expect(screen.getByRole("link", { name: "Where Did the Inductive Bias Go?" })).toHaveAttribute(
+            "href",
+            "/atlas/narratives/n1",
+        );
+    });
+
+    it("omits every empty section for an author whose one paper has no page", () => {
+        renderAt("/authors/ghost");
+        expect(screen.getByRole("heading", { level: 1, name: "Ghost Host" })).toBeInTheDocument();
+        expect(screen.getByRole("table", { name: "Papers" })).toBeInTheDocument();
+        expect(screen.queryByRole("link", { name: /ORCID/ })).not.toBeInTheDocument();
+        for (const name of ["Pages by domain", "Co-authors", "Narratives"]) {
+            expect(screen.queryByRole("heading", { name: new RegExp(`^${name}`) })).not.toBeInTheDocument();
+        }
+    });
+
     it("redirects a merged alias id to the canonical author", () => {
         renderAt("/authors/old-he-id");
-        expect(screen.getByRole("heading", { name: "Kaiming He" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { level: 1, name: "Kaiming He" })).toBeInTheDocument();
     });
 
     it("renders NotFound for an unknown author id", () => {
         renderAt("/authors/does-not-exist");
         expect(screen.getByText("404")).toBeInTheDocument();
-    });
-
-    it("omits the Atlas-footprint sentence entirely when the author's papers underpin no page yet", () => {
-        renderAt("/authors/ghost");
-        expect(screen.getByText("1 paper in the Atlas registry, 2021.")).toBeInTheDocument();
-        expect(screen.queryByText(/Their work underpins/)).not.toBeInTheDocument();
     });
 });

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -55,7 +55,7 @@ const papers: PapersById = {
         url: "https://example.com/maskrcnn",
     },
     ...Object.fromEntries(
-        Array.from({ length: 8 }, (_, i) => {
+        Array.from({ length: 9 }, (_, i) => {
             const id = `citer${2017 + i}-paper${i}`;
             return [
                 id,
@@ -72,7 +72,7 @@ const papers: PapersById = {
     ),
 };
 
-const citedByIds = Array.from({ length: 8 }, (_, i) => `citer${2017 + i}-paper${i}`);
+const citedByIds = Array.from({ length: 9 }, (_, i) => `citer${2017 + i}-paper${i}`);
 
 const authorsIndex: AuthorsIndex = {
     authors: {
@@ -101,6 +101,10 @@ const scholarly: ScholarlyIndex = {
             cites: ["krizhevsky2012-alexnet", "simonyan2014-vgg"],
             citedBy: citedByIds,
             narratives: [{ slug: "n1", title: "Where Did the Inductive Bias Go?", via: "page" }],
+            usedIn: [
+                { kind: "lab", slug: "calib-lab", title: "calib-lab" },
+                { kind: "post", slug: "a-post", title: "A Post" },
+            ],
         },
         "krizhevsky2012-alexnet": {
             primaryPages: [],
@@ -108,6 +112,7 @@ const scholarly: ScholarlyIndex = {
             cites: [],
             citedBy: ["he2016-resnet"],
             narratives: [],
+            usedIn: [],
         },
         "simonyan2014-vgg": {
             primaryPages: [],
@@ -115,12 +120,20 @@ const scholarly: ScholarlyIndex = {
             cites: [],
             citedBy: ["he2016-resnet"],
             narratives: [],
+            usedIn: [],
         },
-        "he2017-maskrcnn": { primaryPages: [], citingPages: [], cites: [], citedBy: [], narratives: [] },
+        "he2017-maskrcnn": { primaryPages: [], citingPages: [], cites: [], citedBy: [], narratives: [], usedIn: [] },
         ...Object.fromEntries(
             citedByIds.map((id) => [
                 id,
-                { primaryPages: [], citingPages: [], cites: ["he2016-resnet"], citedBy: [], narratives: [] },
+                {
+                    primaryPages: [],
+                    citingPages: [],
+                    cites: ["he2016-resnet"],
+                    citedBy: [],
+                    narratives: [],
+                    usedIn: [],
+                },
             ]),
         ),
     },
@@ -165,57 +178,82 @@ function renderAt(url: string) {
 }
 
 describe("PaperPage", () => {
-    it("renders title, author links, and the four-stat strip", () => {
+    it("renders the title, linked authors, venue and year, the readout and the link to the paper", () => {
         renderAt("/papers/he2016-resnet");
 
         expect(
-            screen.getByRole("heading", { name: "Deep Residual Learning for Image Recognition" }),
+            screen.getByRole("heading", { level: 1, name: "Deep Residual Learning for Image Recognition" }),
         ).toBeInTheDocument();
-
-        expect(screen.getByRole("link", { name: "Kaiming He" })).toHaveAttribute("href", "/authors/he");
-        expect(screen.getByRole("link", { name: "Xiangyu Zhang" })).toHaveAttribute("href", "/authors/zhang");
-
-        expect(screen.getByText("page built on it")).toBeInTheDocument();
-        expect(screen.getByText("more pages cite it")).toBeInTheDocument();
-        expect(screen.getByText("narrative")).toBeInTheDocument();
-        expect(screen.getByText("registry papers cite it")).toBeInTheDocument();
+        const header = within(screen.getByRole("banner"));
+        expect(header.getByRole("link", { name: "Kaiming He" })).toHaveAttribute("href", "/authors/he");
+        expect(header.getByRole("link", { name: "Xiangyu Zhang" })).toHaveAttribute("href", "/authors/zhang");
+        expect(header.getByText("CVPR · 2016")).toBeInTheDocument();
+        expect(header.getByText("Cited by")).toBeInTheDocument();
+        expect(header.getByRole("link", { name: "arxiv.org" })).toHaveAttribute(
+            "href",
+            "https://arxiv.org/pdf/1512.03385",
+        );
     });
 
-    it("links the primary-source card to the atlas page", () => {
+    it("lists the primary page as a card and the citing pages under their domain", () => {
         renderAt("/papers/he2016-resnet");
-
-        const primaryLink = screen.getByRole("link", { name: /Primary source of/ });
-        expect(primaryLink).toHaveAttribute("href", "/atlas/resnet");
-        expect(screen.getByText("ResNet")).toBeInTheDocument();
+        const pages = within(screen.getByRole("region", { name: /^Pages/ }));
+        expect(pages.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+            "/atlas/resnet",
+            "/atlas/alpha-model",
+            "/atlas/beta-concept",
+        ]);
+        expect(pages.getByText("Detection")).toBeInTheDocument();
     });
 
-    it("renders the narratives grid", () => {
+    it("shows the newest 8 'built upon by' papers and the rest on 'All'", () => {
         renderAt("/papers/he2016-resnet");
-
-        const narrativeLink = screen.getByRole("link", { name: /Where Did the Inductive Bias Go\?/ });
-        expect(narrativeLink).toHaveAttribute("href", "/atlas/narratives/n1");
+        const lineage = within(screen.getByRole("region", { name: "Lineage" }));
+        expect(lineage.getByText("A Citing Paper 7")).toBeInTheDocument();
+        expect(lineage.queryByText("A Citing Paper 0")).not.toBeInTheDocument();
+        fireEvent.click(lineage.getByRole("button", { name: "All 9" }));
+        expect(lineage.getByText("A Citing Paper 0")).toBeInTheDocument();
     });
 
-    it("shows the first 7 'built upon by' rows and expands the rest on 'Show all'", () => {
+    it("links the papers it builds on", () => {
         renderAt("/papers/he2016-resnet");
-
-        expect(screen.getByText("A Citing Paper 0")).toBeInTheDocument();
-        expect(screen.getByText("A Citing Paper 6")).toBeInTheDocument();
-        expect(screen.queryByText("A Citing Paper 7")).not.toBeInTheDocument();
-
-        fireEvent.click(screen.getByRole("button", { name: /Show all 8/ }));
-
-        expect(screen.getByText("A Citing Paper 7")).toBeInTheDocument();
+        expect(
+            screen.getByRole("link", { name: "ImageNet Classification with Deep Convolutional Neural Networks" }),
+        ).toHaveAttribute("href", "/papers/krizhevsky2012-alexnet");
     });
 
-    it("renders the 'builds on' list with a short author list", () => {
+    it("lists the labs, posts and demos using it, with their kind", () => {
         renderAt("/papers/he2016-resnet");
+        const usedIn = within(screen.getByRole("region", { name: /^Used in/ }));
+        expect(usedIn.getByRole("link", { name: "calib-lab" })).toHaveAttribute("href", "/labs/calib-lab");
+        expect(usedIn.getByRole("link", { name: "A Post" })).toHaveAttribute("href", "/blog/a-post");
+        expect(usedIn.getByText("Lab")).toBeInTheDocument();
+    });
 
-        const link = screen.getByRole("link", {
-            name: /ImageNet Classification with Deep Convolutional Neural Networks/,
-        });
-        expect(link).toHaveAttribute("href", "/papers/krizhevsky2012-alexnet");
-        expect(screen.getByText("Krizhevsky, Sutskever, Hinton")).toBeInTheDocument();
+    it("renders the narratives, the authors, 'Also by' and the citation in the rail", () => {
+        renderAt("/papers/he2016-resnet");
+        expect(screen.getByRole("link", { name: "Where Did the Inductive Bias Go?" })).toHaveAttribute(
+            "href",
+            "/atlas/narratives/n1",
+        );
+        const rail = within(screen.getByRole("complementary"));
+        expect(rail.getByRole("link", { name: "Mask R-CNN" })).toHaveAttribute("href", "/papers/he2017-maskrcnn");
+        expect(
+            rail.getByText("K. He, X. Zhang. Deep Residual Learning for Image Recognition. CVPR 2016."),
+        ).toBeInTheDocument();
+        expect(rail.getByRole("button", { name: "Copy" })).toBeInTheDocument();
+    });
+
+    it("omits every empty section for a paper with no page, no lineage and no narrative", () => {
+        renderAt("/papers/he2017-maskrcnn");
+        expect(screen.getByRole("heading", { level: 1, name: "Mask R-CNN" })).toBeInTheDocument();
+        for (const name of ["Pages", "Lineage", "Used in", "Narratives"]) {
+            expect(screen.queryByRole("heading", { name: new RegExp(`^${name}`) })).not.toBeInTheDocument();
+        }
+        expect(screen.getByRole("heading", { name: "Cite" })).toBeInTheDocument();
+        // No readout strip when every count is zero, and no "0 pages" beside an author.
+        expect(screen.queryByText("Primary")).not.toBeInTheDocument();
+        expect(screen.queryByText(/0 pages/)).not.toBeInTheDocument();
     });
 
     it("renders NotFound for an unknown paper id", () => {

@@ -4,7 +4,7 @@
  * Everything else the site paints comes from @vitavision/ui's tokens (ground, surface,
  * raised, line, fg, signal, ... in `@vitavision/ui/styles.css`). What is left here is what
  * the instrument system has no name for: the reading colours of the article pages, and the
- * category palettes of the Atlas graph, the paper lineage strip and the article blocks.
+ * category palettes of the Atlas graph and the article blocks.
  *
  * - Chrome is defined in terms of ui tokens, so it follows the system when it changes.
  * - Data (a relation type, an entry kind, a block family) is a literal colour: a category
@@ -53,10 +53,6 @@
     --graph-kind-accent-algorithm: hsl(191 70% 44%);
     --graph-kind-accent-model: hsl(263 60% 60%);
     --graph-kind-accent-concept: hsl(36 78% 48%);
-
-    /* ── Paper lineage strip: built-upon-by (filled) vs builds-on (hollow) ── */
-    --lineage-out: hsl(214 58% 45%);
-    --lineage-in: hsl(215 15% 35%);
 
     /* ── Article blocks (article.css): rule, tint and title per family ───── */
     --vv-formal-rule: hsl(215 60% 55%);
@@ -140,9 +136,6 @@
     --graph-kind-accent-algorithm: hsl(191 65% 52%);
     --graph-kind-accent-model: hsl(263 65% 70%);
     --graph-kind-accent-concept: hsl(38 78% 56%);
-
-    --lineage-out: hsl(213 70% 68%);
-    --lineage-in: hsl(215 20% 62%);
 
     --vv-formal-rule: hsl(215 45% 55%);
     --vv-formal-rule-soft: hsl(215 35% 55%);

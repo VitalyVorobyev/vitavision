@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
-    computePaperStats,
+    citeLine,
     firstSentence,
     groupCitingPagesByDomain,
     paperNicknameTags,
+    paperReadout,
+    paperUrlHost,
+    venueYear,
     sameAuthorsPapers,
     shortAuthorList,
+    usedInLink,
 } from "./paperView.ts";
 import type { ScholarlyPageMeta, ScholarlyPaper } from "./scholarlyTypes.ts";
 import type { PapersById } from "../../generated/papers-index.ts";
@@ -17,47 +21,75 @@ function paper(overrides: Partial<ScholarlyPaper> = {}): ScholarlyPaper {
         cites: [],
         citedBy: [],
         narratives: [],
+        usedIn: [],
         ...overrides,
     };
 }
 
-describe("computePaperStats", () => {
-    it("singularizes each label at count 1 and pluralizes otherwise", () => {
-        const stats = computePaperStats(
+describe("paperReadout", () => {
+    it("counts primary pages, citing pages, narratives and citing registry papers", () => {
+        const readout = paperReadout(
             paper({
                 primaryPages: ["resnet"],
-                citingPages: ["fpn"],
+                citingPages: ["fpn", "fcn"],
                 narratives: [{ slug: "n1", title: "N1", via: "page" }],
-                citedBy: ["a"],
+                citedBy: ["a", "b", "c"],
             }),
         );
-        expect(stats).toEqual([
-            { value: 1, label: "page built on it" },
-            { value: 1, label: "more page cites it" },
-            { value: 1, label: "narrative" },
-            { value: 1, label: "registry paper cites it" },
+        expect(readout).toEqual([
+            { label: "Primary", value: 1 },
+            { label: "Citing", value: 2 },
+            { label: "Narratives", value: 1 },
+            { label: "Cited by", value: 3 },
         ]);
     });
 
-    it("pluralizes at 0 and >1, and defaults every count to 0 when the paper is undefined", () => {
-        const stats = computePaperStats(undefined);
-        expect(stats).toEqual([
-            { value: 0, label: "pages built on it" },
-            { value: 0, label: "more pages cite it" },
-            { value: 0, label: "narratives" },
-            { value: 0, label: "registry papers cite it" },
+    it("skips zero counts, and every count when the scholarly index carries nothing for the paper", () => {
+        expect(paperReadout(paper({ citedBy: ["a"] })).map((f) => f.value)).toEqual([
+            undefined,
+            undefined,
+            undefined,
+            1,
         ]);
+        expect(paperReadout(undefined).map((f) => f.value)).toEqual([undefined, undefined, undefined, undefined]);
+    });
+});
 
-        const many = computePaperStats(
-            paper({
-                primaryPages: ["a", "b"],
-                citingPages: ["c", "d"],
-                citedBy: ["e", "f"],
-            }),
-        );
-        expect(many[0]).toEqual({ value: 2, label: "pages built on it" });
-        expect(many[1]).toEqual({ value: 2, label: "more pages cite it" });
-        expect(many[3]).toEqual({ value: 2, label: "registry papers cite it" });
+describe("usedInLink", () => {
+    it("routes labs, posts and demos and names their kind", () => {
+        expect(usedInLink({ kind: "lab", slug: "radsym", title: "radsym" })).toEqual({
+            href: "/labs/radsym",
+            kindLabel: "Lab",
+        });
+        expect(usedInLink({ kind: "post", slug: "01-x", title: "X" })).toEqual({
+            href: "/blog/01-x",
+            kindLabel: "Post",
+        });
+        expect(usedInLink({ kind: "demo", slug: "d", title: "D" })).toEqual({ href: "/demos/d", kindLabel: "Demo" });
+    });
+});
+
+describe("paperUrlHost", () => {
+    it("returns the host without www., or undefined for a URL that does not parse", () => {
+        expect(paperUrlHost("https://arxiv.org/pdf/1512.03385")).toBe("arxiv.org");
+        expect(paperUrlHost("https://www.cv-foundation.org/x.pdf")).toBe("cv-foundation.org");
+        expect(paperUrlHost("not a url")).toBeUndefined();
+    });
+});
+
+describe("venueYear", () => {
+    it("joins venue and year, or keeps a venue that already names the year", () => {
+        expect(venueYear({ venue: "CVPR", year: 2016 }, " · ")).toBe("CVPR · 2016");
+        expect(venueYear({ venue: "BMVC 2024", year: 2024 }, " · ")).toBe("BMVC 2024");
+        expect(venueYear({ venue: "", year: 2024 })).toBe("2024");
+    });
+});
+
+describe("citeLine", () => {
+    it("joins authors, title, venue and year; the venue alone when it names the year", () => {
+        const base = { authors: ["K. He", "J. Sun"], title: "Deep Residual Learning", year: 2016 };
+        expect(citeLine({ ...base, venue: "CVPR" })).toBe("K. He, J. Sun. Deep Residual Learning. CVPR 2016.");
+        expect(citeLine({ ...base, venue: "CVPR 2016" })).toBe("K. He, J. Sun. Deep Residual Learning. CVPR 2016.");
     });
 });
 
@@ -88,7 +120,7 @@ describe("groupCitingPagesByDomain", () => {
             {
                 domain: "other",
                 label: "Other",
-                entries: [{ slug: "noDomain", title: "No Domain Page", kind: "concept" }],
+                entries: [{ slug: "noDomain", title: "No Domain Page", isPrimary: false }],
             },
         ]);
     });
@@ -142,9 +174,9 @@ describe("sameAuthorsPapers", () => {
         },
     };
 
-    it("unions papers across subject authors, excludes the current paper, sorts oldest first", () => {
+    it("unions papers across subject authors, excludes the current paper, sorts newest first", () => {
         const rows = sameAuthorsPapers("he2016-resnet", ["he", "zhang", "ren", "sun"], authorsIndex, papers);
-        expect(rows.map((r) => r.id)).toEqual(["ren2015-faster", "lin2017-fpn", "he2017-maskrcnn"]);
+        expect(rows.map((r) => r.id)).toEqual(["lin2017-fpn", "he2017-maskrcnn", "ren2015-faster"]);
     });
 
     it("lists which subject authors are credited on each row, in subject order", () => {

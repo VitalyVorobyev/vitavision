@@ -34,6 +34,13 @@ export interface ScholarlyNarrativeRef {
     via: "paper" | "page";
 }
 
+/** A lab, blog post or demo linking to an Atlas page. */
+export interface ScholarlyUse {
+    kind: "lab" | "post" | "demo";
+    slug: string;
+    title: string;
+}
+
 export interface ScholarlyPaper {
     /** Published pages whose `sources.primary` is this paper, sorted by title. */
     primaryPages: string[];
@@ -45,6 +52,10 @@ export interface ScholarlyPaper {
     citedBy: string[];
     /** Narratives the paper reaches, directly or through its pages; `paper` entries first, then by title. */
     narratives: ScholarlyNarrativeRef[];
+    /** Published labs, posts and demos linked to one of its primary pages — from their side
+     *  (lab `relatedAtlas`, post/demo `relatedAlgorithms`) or the page's (`relatedPosts`,
+     *  `relatedDemos`). Labs, then posts, then demos; by title within each. */
+    usedIn: ScholarlyUse[];
 }
 
 export interface ScholarlyAuthor {

@@ -29,6 +29,7 @@ import type {
     ScholarlyNetworkNode,
     ScholarlyPageMeta,
     ScholarlyPaper,
+    ScholarlyUse,
 } from "../../src/lib/atlas/scholarlyTypes.ts";
 import { groupOfDomain } from "../../src/lib/atlas/scholarlyGroups.ts";
 import { normalizeSourceId } from "../lib/source-ref.ts";
@@ -46,6 +47,10 @@ export interface ScholarlyPageInput {
         primary?: string;
         references?: string[];
     };
+    /** Blog post slugs the page links to. */
+    relatedPosts?: string[];
+    /** Demo slugs the page links to. */
+    relatedDemos?: string[];
 }
 
 /** One registry (`kind: paper`) entry, projected to the fields the builder needs. */
@@ -72,11 +77,18 @@ export interface ScholarlyNarrativeInput {
     paperIds: string[];
 }
 
+/** One published lab, blog post or demo, projected to the Atlas slugs it links to
+ *  (lab `relatedAtlas`, post/demo `relatedAlgorithms`). */
+export interface ScholarlyUseInput extends ScholarlyUse {
+    pages: string[];
+}
+
 export interface BuildScholarlyIndexInput {
     pages: ScholarlyPageInput[];
     papers: ScholarlyPaperInput[];
     authorsIndex: ScholarlyAuthorsInput;
     narratives: ScholarlyNarrativeInput[];
+    uses: ScholarlyUseInput[];
 }
 
 // ── Small pure helpers ──────────────────────────────────────────────────────
@@ -98,7 +110,7 @@ function round1(n: number): number {
 // ── Pure builder ─────────────────────────────────────────────────────────────
 
 export function buildScholarlyIndex(input: BuildScholarlyIndexInput): ScholarlyIndex {
-    const { pages, papers, authorsIndex, narratives } = input;
+    const { pages, papers, authorsIndex, narratives, uses } = input;
 
     const paperIdSet = new Set(papers.map((p) => p.id));
     const yearById = new Map(papers.map((p) => [p.id, p.year]));
@@ -174,6 +186,18 @@ export function buildScholarlyIndex(input: BuildScholarlyIndexInput): ScholarlyI
         return [...direct, ...viaPage];
     }
 
+    // ---- usedIn: labs/posts/demos per page, linked from either side ----
+    const usesByPage = usesPerPage(pages, uses);
+    const usedInOf = (primarySet: Set<string>): ScholarlyUse[] => {
+        const byKey = new Map<string, ScholarlyUse>();
+        for (const slug of primarySet) {
+            for (const use of usesByPage.get(slug) ?? []) byKey.set(`${use.kind}:${use.slug}`, use);
+        }
+        return [...byKey.values()].sort(
+            (a, b) => USE_KIND_ORDER[a.kind] - USE_KIND_ORDER[b.kind] || a.title.localeCompare(b.title),
+        );
+    };
+
     // ---- papers ----
     const papersOut: Record<string, ScholarlyPaper> = {};
     for (const p of papers) {
@@ -185,6 +209,7 @@ export function buildScholarlyIndex(input: BuildScholarlyIndexInput): ScholarlyI
             cites: sortPaperIds(p.cites.filter((c) => paperIdSet.has(c) && c !== p.id)),
             citedBy: sortPaperIds(citedByMap.get(p.id) ?? []),
             narratives: narrativeRefsForPaper(p.id, primarySet, citingSet),
+            usedIn: usedInOf(primarySet),
         };
     }
 
@@ -265,6 +290,35 @@ export function buildScholarlyIndex(input: BuildScholarlyIndexInput): ScholarlyI
         coauthorPapers,
         network,
     };
+}
+
+const USE_KIND_ORDER: Record<ScholarlyUse["kind"], number> = { lab: 0, post: 1, demo: 2 };
+
+/** Every use linked to each page slug: the use names the page, or the page names the use
+ *  (`relatedPosts` / `relatedDemos`). A slug naming no published use is ignored. */
+function usesPerPage(pages: ScholarlyPageInput[], uses: ScholarlyUseInput[]): Map<string, ScholarlyUse[]> {
+    const out = new Map<string, Map<string, ScholarlyUse>>();
+    const link = (pageSlug: string, use: ScholarlyUseInput) => {
+        let row = out.get(pageSlug);
+        if (!row) {
+            row = new Map();
+            out.set(pageSlug, row);
+        }
+        row.set(`${use.kind}:${use.slug}`, { kind: use.kind, slug: use.slug, title: use.title });
+    };
+    const byKey = new Map(uses.map((u) => [`${u.kind}:${u.slug}`, u]));
+    for (const use of uses) for (const slug of use.pages) link(slug, use);
+    for (const page of pages) {
+        for (const slug of page.relatedPosts ?? []) {
+            const use = byKey.get(`post:${slug}`);
+            if (use) link(page.slug, use);
+        }
+        for (const slug of page.relatedDemos ?? []) {
+            const use = byKey.get(`demo:${slug}`);
+            if (use) link(page.slug, use);
+        }
+    }
+    return new Map([...out].map(([slug, row]) => [slug, [...row.values()]]));
 }
 
 // ── Network layout ───────────────────────────────────────────────────────────

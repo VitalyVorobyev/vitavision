@@ -52,9 +52,6 @@
 
     --color-orcid-green: var(--orcid-green);
 
-    --color-lineage-out: var(--lineage-out);
-    --color-lineage-in: var(--lineage-in);
-
     --color-graph-icon-tint-algorithm: var(--graph-icon-tint-algorithm);
     --color-graph-icon-tint-model: var(--graph-icon-tint-model);
     --color-graph-icon-tint-concept: var(--graph-icon-tint-concept);

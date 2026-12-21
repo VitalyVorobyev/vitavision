@@ -16,6 +16,7 @@ const KIND_LABELS: Record<string, string> = {
     circle_candidate: "Circle candidates",
     ringgrid: "Ring markers",
     ringgrid_decoded: "Decoded markers",
+    ringgrid_undecoded: "Undecoded markers",
     ringgrid_proposal: "Marker proposals",
     radsym_proposal: "Proposals",
 };
@@ -121,7 +122,12 @@ function sortByBoardCoords(features: Feature[]): Feature[] {
 }
 
 function sortFeaturesForDisplay(key: string, features: Feature[]): Feature[] {
-    if (key === "algo:ringgrid_decoded" || key === "algo:ringgrid_proposal" || key === "type:ring_marker") {
+    if (
+        key === "algo:ringgrid_decoded" ||
+        key === "algo:ringgrid_undecoded" ||
+        key === "algo:ringgrid_proposal" ||
+        key === "type:ring_marker"
+    ) {
         return sortByBoardCoords(features);
     }
 

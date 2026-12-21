@@ -2,6 +2,7 @@ import type { AlgorithmDefinition, DiagnosticEntry } from "../types";
 import type { PuzzleBoardDetectResult } from "../../../../lib/types";
 import { detectPuzzleboardWasm } from "../../../../lib/wasm/wasmWorkerProxy";
 import { createConfigForm } from "../createConfigForm";
+import { detectionQualitySummary } from "../calibrationTargets/shared";
 import { initialConfig, presets } from "./config";
 import { schema } from "./schema";
 import { ui } from "./ui";
@@ -81,6 +82,7 @@ export const puzzleboardAlgorithm: AlgorithmDefinition = {
             { label: "Mean confidence", value: `${(r.summary.mean_confidence * 100).toFixed(1)}%` },
             { label: "Bit error rate", value: `${(r.summary.bit_error_rate * 100).toFixed(1)}%` },
             { label: "Master origin", value: `(${r.summary.master_origin[0]}, ${r.summary.master_origin[1]})` },
+            ...detectionQualitySummary(r.quality),
             { label: "Runtime", value: `${r.summary.runtime_ms.toFixed(2)} ms` },
         ];
     },

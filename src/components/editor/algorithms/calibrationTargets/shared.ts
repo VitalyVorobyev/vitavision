@@ -1,4 +1,5 @@
 import type {
+    CalibrationDetectionQuality,
     CalibrationCircleCandidate,
     CalibrationCircleMatch,
     CalibrationMarker,
@@ -15,10 +16,29 @@ const averagePoint = (points: Array<{ x: number; y: number }>): { x: number; y: 
     };
 };
 
+/**
+ * The detection-quality rows a practitioner reads first: the leave-one-out corner residual
+ * and, for a chessboard, the grid cell size. Shared with PuzzleBoard (same `quality` block).
+ */
+export const detectionQualitySummary = (
+    quality: CalibrationDetectionQuality | null,
+    cellSize: number | null = null,
+): Array<{ label: string; value: string }> => {
+    const rows: Array<{ label: string; value: string }> = [];
+    if (quality?.local_residual_rms_px != null) {
+        rows.push({ label: "Residual RMS", value: `${quality.local_residual_rms_px.toFixed(2)} px` });
+    }
+    if (cellSize !== null) {
+        rows.push({ label: "Cell size", value: `${cellSize.toFixed(1)} px` });
+    }
+    return rows;
+};
+
 export const calibrationSummary = (result: CalibrationTargetResult): Array<{ label: string; value: string }> => {
     const summary = [
         { label: "Kind", value: result.detection.kind },
         { label: "Corners", value: `${result.summary.corner_count}` },
+        ...detectionQualitySummary(result.quality, result.cell_size),
         { label: "Runtime", value: `${result.summary.runtime_ms.toFixed(2)} ms` },
     ];
 

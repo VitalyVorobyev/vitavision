@@ -1076,6 +1076,48 @@ for (const [id, [algo, file, run]] of Object.entries(algos)) {
 process.exit(0);
 `,
     },
+    {
+        name: "editor results carry what the detectors report (real worker handlers)",
+        code: `
+// The fields the run summary and the feature inspector read, produced by the REAL worker
+// handlers on the sample images: ringgrid's joined diagnostics and the board detectors'
+// quality block.
+const { PNG } = await import('pngjs');
+const { readFileSync } = await import('fs');
+const W = ${JSON.stringify(fileURLToPath(new URL("../src/lib/wasm/worker/", import.meta.url)))};
+const A = ${JSON.stringify(ADAPTERS_DIR)};
+const image = (file) => {
+    const png = PNG.sync.read(readFileSync('public/' + file));
+    return [new Uint8Array(png.data), png.width, png.height];
+};
+
+// 1. ringgrid: detect_with_diagnostics joined 1:1 onto the detections.
+const { handleRinggrid } = await import(W + 'ringgrid.ts');
+const { ringgridAlgorithm } = await import(A + 'ringgrid/adapter.ts');
+const rg = await handleRinggrid(...image('ringgrid.png'), ringgridAlgorithm.sampleDefaults.ringgrid);
+const decoded = rg.markers.find((m) => m.decode !== null);
+if (!decoded || typeof decoded.decode.rotation !== 'number')
+    throw new Error('ringgrid: no decoded marker with a rotation on public/ringgrid.png');
+if (decoded.decode.best_id !== decoded.id)
+    throw new Error('ringgrid: diagnostics are misaligned (decode.best_id ' + decoded.decode.best_id + ' vs id ' + decoded.id + ')');
+if (rg.markers.some((m) => m.decode !== null && m.decode.best_id !== m.id))
+    throw new Error('ringgrid: a decode belongs to another marker');
+const feature = ringgridAlgorithm.toFeatures(rg, 'run').find((f) => f.meta.kind === 'ringgrid_decoded');
+if (typeof feature?.meta.rotation !== 'number') throw new Error('ringgrid: a decoded marker feature lacks a rotation');
+if (!rg.summary.ransac || typeof rg.summary.ransac.mean_err_px !== 'number' || typeof rg.summary.board_complete !== 'boolean')
+    throw new Error('ringgrid: summary lacks RANSAC statistics or board completeness: ' + JSON.stringify(rg.summary));
+console.log('PASS: ringgrid decoded ' + rg.summary.decoded_count + '/' + rg.summary.marker_count + ' (marker ' + decoded.id + ' rotation ' + decoded.decode.rotation + ' sectors), RANSAC ' + rg.summary.ransac.n_inliers + '/' + rg.summary.ransac.n_candidates + ', mean ' + rg.summary.ransac.mean_err_px.toFixed(2) + ' px, board complete ' + rg.summary.board_complete);
+
+// 2. chessboard: quality and cell_size pass through the worker.
+const { handleCalibTarget } = await import(W + 'calibTargets.ts');
+const { chessboardAlgorithm } = await import(A + 'calibrationTargets/chessboardAdapter.ts');
+const cb = await handleCalibTarget('chessboard', ...image('chessboard.png'), chessboardAlgorithm.initialConfig);
+if (!cb.quality || typeof cb.quality.local_residual_rms_px !== 'number' || !(cb.cell_size > 0))
+    throw new Error('chessboard: quality or cell_size missing: ' + JSON.stringify({ quality: cb.quality, cell_size: cb.cell_size }));
+console.log('PASS: chessboard quality.local_residual_rms_px ' + cb.quality.local_residual_rms_px.toFixed(3) + ' px, cell_size ' + cb.cell_size.toFixed(2) + ' px');
+process.exit(0);
+`,
+    },
 ];
 
 let passed = 0;

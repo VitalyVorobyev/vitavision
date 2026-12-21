@@ -8,6 +8,7 @@ import {
     alignmentFromWasm,
     mergeConfig,
     unwrapMaps,
+    qualityFromWasm,
     mapTargetBundle,
     type TargetBundle,
     type RawTargetBundle,
@@ -53,6 +54,8 @@ export function adaptCalibTargetResult(
             alignment: null,
             circle_candidates: null,
             circle_matches: null,
+            quality: null,
+            cell_size: null,
         };
     }
 
@@ -162,12 +165,14 @@ export function adaptCalibTargetResult(
         alignment,
         circle_candidates: circleCandidates,
         circle_matches: circleMatches,
+        quality: qualityFromWasm(r.quality),
+        cell_size: typeof r.cell_size === "number" ? r.cell_size : null,
     };
 }
 
 /** Shape of `diagnose_marker_board` after `unwrapMaps`. */
 export interface MarkerBoardDiagnosis {
-    result?: { corners: unknown[]; alignment: unknown } | null | undefined;
+    result?: { corners: unknown[]; alignment: unknown; quality?: unknown } | null | undefined;
     diagnostics?:
         | {
               circle_candidates: unknown[];
@@ -209,6 +214,7 @@ export function adaptMarkerBoardDiagnosis(withDiag: MarkerBoardDiagnosis) {
     return {
         detection: { kind: "checkerboard_marker", corners: withDiag.result.corners },
         alignment: withDiag.result.alignment,
+        quality: withDiag.result.quality,
         circle_candidates: diag?.circle_candidates ?? [],
         circle_matches: diag?.circle_matches ?? [],
         alignment_inliers: diag?.alignment_inliers ?? null,
@@ -265,12 +271,18 @@ export async function handleCalibTarget(
         const raw = mod.detect_chessboard(width, height, gray, chess, params) as {
             corners: unknown[];
             cell_size: number | null;
+            quality: unknown;
         } | null;
-        // 0.10.1 flattened ChessboardDetectionResult to { corners, cell_size } —
-        // the `target`/`detection` wrapper is gone entirely. Re-wrap into the
-        // internal { detection: { kind, corners } } shape adaptCalibTargetResult
-        // and the rest of the app expect. `cell_size` has no current consumer.
-        result = raw ? { detection: { kind: "chessboard", corners: raw.corners } } : null;
+        // 0.18 returns { corners, cell_size, quality }. Re-wrap into the internal
+        // { detection: { kind, corners } } shape adaptCalibTargetResult and the rest
+        // of the app expect.
+        result = raw
+            ? {
+                  detection: { kind: "chessboard", corners: raw.corners },
+                  cell_size: raw.cell_size,
+                  quality: raw.quality,
+              }
+            : null;
     } else if (algorithm === "charuco") {
         // The defaults depend on the board (marker size, dictionary), so they are asked for
         // with the board the config describes.
@@ -288,13 +300,15 @@ export async function handleCalibTarget(
             corners: unknown[];
             markers: unknown[];
             alignment: unknown;
+            quality: unknown;
         } | null;
-        // 0.10.1 flattened CharucoDetectionResult to { corners, markers, alignment }.
+        // 0.18 returns { corners, markers, alignment, quality }.
         result = raw
             ? {
                   detection: { kind: "charuco", corners: raw.corners },
                   markers: raw.markers,
                   alignment: raw.alignment,
+                  quality: raw.quality,
               }
             : null;
     } else {

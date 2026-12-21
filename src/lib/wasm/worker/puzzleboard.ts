@@ -1,4 +1,13 @@
-import { generateId, toPoint, toPointOrNull, gridFromWasm, alignmentFromWasm, mergeConfig, unwrapMaps } from "./util";
+import {
+    generateId,
+    toPoint,
+    toPointOrNull,
+    gridFromWasm,
+    alignmentFromWasm,
+    mergeConfig,
+    unwrapMaps,
+    qualityFromWasm,
+} from "./util";
 import { getCalibModule } from "./modules";
 
 export function adaptPuzzleboardResult(
@@ -40,6 +49,7 @@ export function adaptPuzzleboardResult(
                 master_origin_col: 0,
             },
             observed_edges: [],
+            quality: null,
         };
     }
 
@@ -112,6 +122,7 @@ export function adaptPuzzleboardResult(
         alignment,
         decode,
         observed_edges: observedEdges,
+        quality: qualityFromWasm(r.quality),
     };
 }
 
@@ -145,7 +156,7 @@ export async function handlePuzzleboard(
     // and re-raise ourselves, so a failed decode stays a surfaced error rather
     // than a quiet empty-but-successful result.
     const withDiag = unwrapMaps(mod.diagnose_puzzleboard(width, height, gray, null, merged)) as {
-        result?: { corners: unknown[]; alignment: unknown; decode: unknown } | null;
+        result?: { corners: unknown[]; alignment: unknown; decode: unknown; quality?: unknown } | null;
         diagnostics?: { observed_edges?: unknown[] };
     };
     if (withDiag?.result == null) {
@@ -155,6 +166,7 @@ export async function handlePuzzleboard(
         detection: { kind: "puzzleboard", corners: withDiag.result.corners },
         alignment: withDiag.result.alignment,
         decode: withDiag.result.decode,
+        quality: withDiag.result.quality,
         observed_edges: withDiag.diagnostics?.observed_edges ?? [],
     };
     const runtimeMs = performance.now() - t0;

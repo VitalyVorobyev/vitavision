@@ -36,6 +36,43 @@ describe("adaptCalibTargetResult", () => {
         expect(result.summary.corner_count).toBe(1);
     });
 
+    it("passes quality and cell_size through, absent numbers as null", () => {
+        // The shape detect_chessboard returns on calib-targets 0.18 for /chessboard.png.
+        const raw = {
+            detection: { kind: "chessboard", corners: [] },
+            cell_size: 41.13,
+            quality: {
+                noise_sigma: null,
+                covariance_coverage: 0,
+                median_sigma_px: undefined,
+                p95_sigma_px: null,
+                local_residual_count: 45,
+                local_residual_rms_px: 0.32,
+                variance_factor_count: 0,
+                variance_factor: null,
+            },
+        };
+        const result = adaptCalibTargetResult(raw, "chessboard", 10, 10, 1);
+        expect(result.cell_size).toBe(41.13);
+        expect(result.quality).toEqual({
+            noise_sigma: null,
+            covariance_coverage: 0,
+            median_sigma_px: null,
+            p95_sigma_px: null,
+            local_residual_count: 45,
+            local_residual_rms_px: 0.32,
+            variance_factor_count: 0,
+            variance_factor: null,
+        });
+    });
+
+    it("reports no quality and no cell size when nothing was detected or the kind has none", () => {
+        expect(adaptCalibTargetResult(null, "chessboard", 10, 10, 1)).toMatchObject({ quality: null, cell_size: null });
+        const charuco = adaptCalibTargetResult({ detection: { kind: "charuco", corners: [] } }, "charuco", 10, 10, 1);
+        expect(charuco.cell_size).toBeNull();
+        expect(charuco.quality).toBeNull();
+    });
+
     it("falls back corner_id to array index when neither input_index nor id is present", () => {
         const raw = { detection: { kind: "chessboard", corners: [{ position: [0, 0], grid: null, score: 0 }] } };
         const result = adaptCalibTargetResult(raw, "chessboard", 10, 10, 1);

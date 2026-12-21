@@ -174,6 +174,24 @@ export interface CalibrationCircleMatch {
     offset_cells: { di: number; dj: number } | null;
 }
 
+/**
+ * `quality` of a calib-targets detection (`DetectionQuality`, calib-targets-core 0.18): how
+ * well the delivered corners are localized. The covariance figures are null unless the
+ * ChESS front-end computes position covariances (`uncertainty` is `off` in the editor).
+ */
+export interface CalibrationDetectionQuality {
+    noise_sigma: number | null;
+    covariance_coverage: number;
+    median_sigma_px: number | null;
+    p95_sigma_px: number | null;
+    /** Corners with enough grid neighbours for the leave-one-out prediction. */
+    local_residual_count: number;
+    /** RMS of each corner's distance from the position its grid neighbours predict, px. */
+    local_residual_rms_px: number | null;
+    variance_factor_count: number;
+    variance_factor: number | null;
+}
+
 export interface CalibrationTargetResult {
     status: "success";
     key: string;
@@ -209,6 +227,10 @@ export interface CalibrationTargetResult {
     } | null;
     circle_candidates: CalibrationCircleCandidate[] | null;
     circle_matches: CalibrationCircleMatch[] | null;
+    /** Null when nothing was detected. */
+    quality: CalibrationDetectionQuality | null;
+    /** Grid cell size in pixels (median edge length of the labelled grid); only the chessboard detector reports it. */
+    cell_size: number | null;
 }
 
 // ── Ringgrid ────────────────────────────────────────────────────────────────
@@ -221,19 +243,36 @@ export interface RinggridEllipse {
     angle: number;
 }
 
+/**
+ * `diagnostics.markers[i].decode` of `detect_with_diagnostics` (ringgrid 0.20 `DecodeMetrics`).
+ * It carries no codeword distance or margin.
+ */
 export interface RinggridDecodeMetrics {
+    observed_word: number;
     best_id: number;
-    best_rotation: number;
-    best_dist: number;
-    margin: number;
-    decode_confidence: number;
+    /**
+     * Rotation of the printed code in sectors of 16, in `[0, 16)`, with a sub-sector fraction:
+     * sector `j` starts at parametric angle `(j + rotation) · 2π/16` on the outer ellipse, from its major axis.
+     */
+    rotation: number;
 }
 
+/** The slice of `diagnostics.markers[i].fit` the editor keeps. */
 export interface RinggridFitMetrics {
     rms_residual_outer: number | null;
     rms_residual_inner: number | null;
     ransac_inlier_ratio_outer: number | null;
     ransac_inlier_ratio_inner: number | null;
+    h_reproj_err_px: number | null;
+}
+
+/** `diagnostics.ransac`: the board homography fit, present when one was fitted. */
+export interface RinggridRansacStats {
+    n_candidates: number;
+    n_inliers: number;
+    threshold_px: number;
+    mean_err_px: number;
+    p95_err_px: number;
 }
 
 export interface RinggridDetectedMarker {
@@ -243,6 +282,7 @@ export interface RinggridDetectedMarker {
     center: FramePoint;
     ellipse_outer: RinggridEllipse;
     ellipse_inner: RinggridEllipse;
+    /** Null for a marker labelled without reading its code (e.g. added by completion). */
     decode: RinggridDecodeMetrics | null;
     fit: RinggridFitMetrics | null;
     board_xy_mm: FramePoint | null;
@@ -256,6 +296,11 @@ export interface RinggridDetectResult {
     image_height: number;
     summary: {
         marker_count: number;
+        /** Markers whose code was read (a `decode` block). */
+        decoded_count: number;
+        ransac: RinggridRansacStats | null;
+        /** `board_frame.complete`: every target cell was found. Null when no board frame was labelled. */
+        board_complete: boolean | null;
         runtime_ms: number;
     };
     markers: RinggridDetectedMarker[];
@@ -354,6 +399,8 @@ export interface PuzzleBoardDetectResult {
     alignment: GridAlignment;
     decode: PuzzleBoardDecodeInfo;
     observed_edges: PuzzleBoardObservedEdge[];
+    /** Null when nothing was detected. */
+    quality: CalibrationDetectionQuality | null;
 }
 
 // ── Radsym ──────────────────────────────────────────────────────────────────

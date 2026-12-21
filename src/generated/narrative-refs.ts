@@ -444,6 +444,12 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Foundation Models for Vision"
     }
   ],
+  "siglip-2": [
+    {
+      "slug": "foundation-models-for-vision",
+      "title": "Foundation Models for Vision"
+    }
+  ],
   "sam": [
     {
       "slug": "foundation-models-for-vision",

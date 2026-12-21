@@ -80,7 +80,7 @@ nodes:
     role: "milestone"
     takeaway: "Contrastive image–text pretraining on 400M pairs makes natural language the interface to visual representations: classification by prompt, not by taxonomy."
   - id: siglip2
-    paper: tschannen2025-siglip2
+    page: siglip-2
     area: language
     label: "SigLIP 2"
     role: "frontier"

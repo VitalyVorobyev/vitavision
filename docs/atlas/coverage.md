@@ -630,6 +630,40 @@ or reword it.
 | `mate-checkerboard-detector` | `donne2016-mate` | obtain the PDF, then `atlas-verify`; page also still `quality: stub` (BL-002) |
 | `daniilidis-dual-quaternion-handeye` | `daniilidis1999-hand-eye` | obtain the PDF, then `atlas-verify` |
 
+### PDFs needed from the owner
+
+No usable open copy could be fetched (2026-12-21). Save each file as `docs/papers/.cache/<id>.pdf`
+(the cache is gitignored); the catch-up wave then runs `paper-ingest` on it. The last four are not
+registered yet: any file name will do, the id is assigned at registration.
+
+| Id | Paper | Unblocks |
+|---|---|---|
+| `donne2016-mate` | Donné et al. 2016, MATE (Sensors) | verify and de-stub `mate-checkerboard-detector` |
+| `daniilidis1999-hand-eye` | Daniilidis 1999, Hand-eye calibration using dual quaternions (IJRR) | verify `daniilidis-dual-quaternion-handeye` |
+| `lindeberg1994-scale-space` | Lindeberg 1994, Scale-space theory: a basic tool… (J. Applied Statistics) | `scale-space` sources |
+| `burt1983-laplacian-pyramid` | Burt & Adelson 1983, The Laplacian pyramid as a compact image code | `image-pyramid`, stitching |
+| `nister2004-five-point` | Nistér 2004, five-point relative pose (TPAMI) | `epipolar-geometry`, `pose-estimation`; page |
+| `schweighofer2006-planar-pose` | Schweighofer & Pinz 2006, Robust pose estimation from a planar target (TPAMI) | `pose-estimation`, `epnp` |
+| `wilson1996-relative-control` | Wilson et al. 1996, position-based visual servo control (T-RA); the cached copy is unusable | position-based servoing page |
+| `shiu1989-calibration` | Shiu & Ahmad 1989, AX = XB (T-RA) | hand-eye survey |
+| `chou1991-finding` | Chou & Kamel 1991, quaternion hand-eye (IJRR) | hand-eye survey |
+| `park1994-axxb` | Park & Martin 1994, AX = XB on the Euclidean group (T-RA) | page |
+| `zhuang1994-axyb` | Zhuang et al. 1994, AX = YB (T-RA) | page; `dornaika-robot-world-handeye` |
+| `strobl2006-optimal` | Strobl & Hirzinger 2006, Optimal hand-eye calibration (IROS) | page |
+| `kasa1976-circle-fit` | Kåsa 1976, circle fitting (T-IM) | page |
+| `tabatabai1984-subpixel-edge` | Tabatabai & Mitchell 1984, subpixel edge location (TPAMI) | page |
+| `steger1998-curvilinear` | Steger 1998, unbiased detector of curvilinear structures (TPAMI) | page |
+| `steger2001-similarity` | Steger 2001, similarity measures for occlusion, clutter and illumination (DAGM) | shape-based matching page |
+| `halir1998-ellipse` | Halíř & Flusser 1998, numerically stable ellipse fitting (only PostScript is open) | `fitzgibbon-direct-ellipse-fit` |
+| `devernay1995-subpixel-nms` | Devernay 1995, INRIA RR-2724 (the cached copy has 8 of 20 pages) | page |
+| `ballard1981-generalized-hough` | Ballard 1981, Pattern Recognition article (the cached copy is the 1979 technical report) | page; `hough-transform` |
+| `lucchese2003-saddle` | Lucchese & Mitra 2002, saddle points for subpixel feature detection (APCCAS) | X-corner pages |
+| `hinterstoisser2012-linemod` | Hinterstoisser et al. 2012, LINEMOD (ACCV) | page; object-pose survey |
+| — | Gao et al. 2003, Complete solution classification for P3P (TPAMI) | page; `kneip-p3p` lineage |
+| — | Kukelova et al. 2008, Automatic generator of minimal problem solvers (ECCV) | minimal-solver page |
+| — | Stewénius et al. 2006, Recent developments on direct relative orientation (ISPRS J.) | five-point page |
+| — | Nistér et al. 2004, Visual odometry (CVPR) | SLAM survey |
+
 ### Open mismatches (owner decision)
 
 | Page | Finding | Issue |

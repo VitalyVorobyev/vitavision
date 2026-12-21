@@ -8,6 +8,8 @@ mode: external
 links:
   repo: "https://github.com/VitalyVorobyev/vision-guidance"
   docs: "https://vitalyvorobyev.github.io/vision-guidance/"
+builtOn: [etendue, vision-metrology]
+relatedAtlas: [visual-servoing, image-based-visual-servoing, hybrid-2-5d-visual-servoing, icp-registration]
 cover: images/labs/vision-guidance.webp
 ---
 

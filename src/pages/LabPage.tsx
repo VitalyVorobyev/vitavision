@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ButtonLink, cn, focusRing } from "@vitavision/ui";
 import { algorithmPages, blogPosts, conceptPages, labPages, modelPages } from "../generated/content-index.ts";
@@ -11,6 +11,7 @@ import LoadingIndicator from "../components/shared/LoadingIndicator.tsx";
 import { proseClasses } from "../lib/prose-classes";
 import { useStaticContent } from "../lib/content/ssr-content.tsx";
 import { labCoverAlt, labCoverSrc } from "../lib/content/labGroups.ts";
+import { buildLabGraph } from "../lib/content/labGraph.ts";
 import type { LabFrontmatter } from "../lib/content/schema.ts";
 import { buildEditorLink } from "../lib/editorLink.ts";
 import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
@@ -79,10 +80,9 @@ function resolvePost(slug: string): RelatedLink | null {
     return post && !post.frontmatter.draft ? { to: `/blog/${slug}`, title: post.frontmatter.title } : null;
 }
 
-function RelatedSection({ heading, items }: { heading: string; items: RelatedLink[] }) {
-    if (items.length === 0) return null;
+function RelatedList({ heading, items }: { heading: string; items: RelatedLink[] }) {
     return (
-        <section className="mt-12 border-t border-line pt-6">
+        <section>
             <h2 className={sectionHeading}>{heading}</h2>
             <ul className="space-y-1.5">
                 {items.map((item) => (
@@ -97,10 +97,34 @@ function RelatedSection({ heading, items }: { heading: string; items: RelatedLin
     );
 }
 
+function RelatedSection({ heading, items }: { heading: string; items: RelatedLink[] }) {
+    if (items.length === 0) return null;
+    return (
+        <div className="mt-12 border-t border-line pt-6">
+            <RelatedList heading={heading} items={items} />
+        </div>
+    );
+}
+
+/** The libraries this one is built on and the ones built on it, side by side; each half omitted when empty. */
+function DependencySection({ builtOn, usedBy }: { builtOn: RelatedLink[]; usedBy: RelatedLink[] }) {
+    if (builtOn.length === 0 && usedBy.length === 0) return null;
+    return (
+        <div className="mt-12 grid gap-8 border-t border-line pt-6 sm:grid-cols-2">
+            {builtOn.length > 0 && <RelatedList heading="Built on" items={builtOn} />}
+            {usedBy.length > 0 && <RelatedList heading="Used by" items={usedBy} />}
+        </div>
+    );
+}
+
 export default function LabPage() {
     const { slug } = useParams<{ slug: string }>();
     const lab = labPages.find((entry) => entry.slug === slug);
     const isAdmin = useIsAdmin();
+    const graph = useMemo(
+        () => buildLabGraph(labPages.filter((entry) => isAdmin || !entry.frontmatter.draft)),
+        [isAdmin],
+    );
     const staticContent = useStaticContent();
 
     // Prerendered HTML is available synchronously from the SSR context; on the client the loader runs.
@@ -149,6 +173,12 @@ export default function LabPage() {
     });
     const atlas = (frontmatter.relatedAtlas ?? []).map(resolveAtlas).filter((item) => item !== null);
     const posts = (frontmatter.relatedPosts ?? []).map(resolvePost).filter((item) => item !== null);
+    const resolveLab = (other: string): RelatedLink => ({
+        to: `/labs/${other}`,
+        title: graph.labs.get(other)?.frontmatter.title ?? other,
+    });
+    const builtOn = (graph.builtOn.get(slug) ?? []).map(resolveLab);
+    const usedBy = (graph.usedBy.get(slug) ?? []).map(resolveLab);
 
     return (
         <div className="mx-auto w-full max-w-[760px] animate-in fade-in px-4 py-12 sm:px-8">
@@ -221,6 +251,7 @@ export default function LabPage() {
                 </ul>
             </nav>
 
+            <DependencySection builtOn={builtOn} usedBy={usedBy} />
             <RelatedSection heading="In the Atlas" items={atlas} />
             <RelatedSection heading="From the blog" items={posts} />
         </div>

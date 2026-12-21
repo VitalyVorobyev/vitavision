@@ -10,6 +10,7 @@ links:
   docs: "https://vitalyvorobyev.github.io/corrmatch-rs/"
   crates: "https://crates.io/crates/corrmatch"
   pypi: "https://pypi.org/project/corrmatch/"
+relatedAtlas: [fast-normalized-cross-correlation, integral-image, image-pyramid]
 cover: images/labs/corrmatch-rs.webp
 ---
 

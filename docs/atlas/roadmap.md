@@ -48,7 +48,7 @@ and narrative update in the same pull request.
 | M | Goal | State | Next action |
 |---|---|---|---|
 | M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **done** (#279, narratives PR) | follow-up: wave 4, 5 and 8 pages into narratives (below) |
-| M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **next** | lab schema (`stage`, `feeds`), `relatedAtlas` for the six labs without it; design proposal with screenshots first |
+| M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (map PR) | owner call on two lab → Atlas links (below) |
 | M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | planned | M3a: deepen the four native labs, one PR per library |
 | M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | waits for PDFs | ingest the papers in `coverage.md` § PDFs needed from the owner |
 | M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | after M2 | — |
@@ -78,9 +78,18 @@ and narrative update in the same pull request.
 
 ### M2 — Ecosystem map
 
-Lab frontmatter gains `stage` (capture → detect → calibrate → measure / guide → tooling) and `feeds`;
-a pipeline map heads `/labs`; a lab page lists its Atlas pages and an Atlas page implemented by a
-library links the library and its lab (reuse the `usedIn` build field, `scripts/build/scholarly.ts`).
+Done. Lab frontmatter carries `builtOn` (code dependencies read from the libraries' manifests; a
+validator rule rejects unknown slugs, self-reference and cycles). `/labs` opens with the dependency
+map (ten libraries in five layers; stacked chips below 1024 px); a lab page lists "Built on" and
+"Used by"; an Atlas page named in a lab's `relatedAtlas` shows the library under "Libraries".
+`relatedAtlas` was filled from evidence in each library's repository (five labs had none; viva-genicam
+keeps none). A `stage` field was dropped: the dependency layers already give the order.
+
+Open for the owner: `calib-targets → geiger-chessboard-detector` and
+`ringgrid → loy-fast-radial-symmetry` have no support in the library repositories (calib-targets never
+names Geiger; ringgrid votes with radsym's RSD, which has no Atlas page). Both links are kept until
+decided. An RSD page (Barnes 2008) and a position-based servoing page would close two gaps the map
+exposed.
 
 ### M3 — Portal hosts the demos
 

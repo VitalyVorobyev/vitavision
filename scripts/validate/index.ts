@@ -30,6 +30,7 @@ import { imagesRule } from "./rules/images.ts";
 import { linksRule } from "./rules/links.ts";
 import { crossRefsRule } from "./rules/cross-refs.ts";
 import { labsRule } from "./rules/labs.ts";
+import { labGraphRule } from "./rules/lab-graph.ts";
 import { authorsRule } from "./rules/authors.ts";
 
 export type { ValidateContentOptions };
@@ -61,6 +62,7 @@ export async function validateContent(options?: ValidateContentOptions): Promise
     all.push(...crossRefsRule(ctx)); // Rule 15: relatedPosts/relatedDemos/relatedAlgorithms
     all.push(...authorsRule(ctx)); // Rule 16: author registry integrity
     all.push(...labsRule(ctx)); // Rule 17: lab editor-algorithm ids
+    all.push(...labGraphRule(ctx)); // Rule 18: lab builtOn graph + published relatedAtlas targets
 
     const errors = all.filter((d) => d.level === "error").map((d) => d.message);
     const warnings = all.filter((d) => d.level === "warning").map((d) => d.message);

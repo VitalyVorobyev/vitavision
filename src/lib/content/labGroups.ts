@@ -10,6 +10,16 @@ export const LAB_GROUPS: readonly { id: LabGroup; label: string }[] = [
     { id: "tooling", label: "Tooling" },
 ];
 
+/** Each group's accent on the ecosystem map, from the editorial inks: an SVG fill and a CSS background. */
+export const LAB_GROUP_ACCENT: Readonly<Record<LabGroup, { fill: string; bg: string }>> = {
+    "detection-targets": { fill: "fill-ink-blue", bg: "bg-ink-blue" },
+    calibration: { fill: "fill-ink-green", bg: "bg-ink-green" },
+    "metrology-matching": { fill: "fill-ink-amber", bg: "bg-ink-amber" },
+    "guidance-optics": { fill: "fill-ink-violet", bg: "bg-ink-violet" },
+    cameras: { fill: "fill-ink-slate", bg: "bg-ink-slate" },
+    tooling: { fill: "fill-ink-slate", bg: "bg-ink-slate" },
+};
+
 const LANGUAGE_LABELS: Readonly<Record<string, string>> = {
     rust: "Rust",
     python: "Python",

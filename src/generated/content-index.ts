@@ -10564,7 +10564,7 @@ export const narrativePages: NarrativeIndexEntry[] = [
     "stats": {
       "nodes": 21,
       "steps": 7,
-      "debt": 4
+      "debt": 3
     },
     "areas": [
       {

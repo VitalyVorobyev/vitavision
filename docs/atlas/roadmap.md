@@ -5,7 +5,7 @@
 > (user decision, 2026-08-23). Page-quality and tech-debt rows live in `docs/atlas/backlog.md`;
 > field coverage and the ingestion order live in `docs/atlas/coverage.md`.
 >
-> Last refreshed 2026-12-13, after wave 9 (SLAM).
+> Last refreshed 2026-12-21, after the state review (milestones M1–M5).
 
 ## Session protocol
 
@@ -23,33 +23,85 @@
    `bun run lint` · `npx vitest run` · `bun run content:validate` (published-only, as CI) ·
    `bun run narratives:debt` (narrative PRs) · `bun run ds:validate` (if DS-exported components
    touched) · devtools touch emulation for interactive-canvas changes.
-5. At session end: update Workstream status and, for lasting decisions, the Decisions log.
+5. At session end: update the Milestones table and, for lasting decisions, the Decisions log.
 
 **PR policy (user mandate, 2026-08-23):** Claude opens and merges PRs itself, no codex review;
 strictly one PR at a time; PRs must be substantial — every main commit triggers a production deploy.
 
-## Current state (2026-12-13)
+## Current state (2026-12-21)
 
 209 published pages (89 algorithms · 83 models · 37 concepts) · 13 narratives · 248 registered
-sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1) · 44 notes with no page of their
-own. Per-field coverage: `docs/atlas/coverage.md`.
+sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1). Verification: 103 pages
+`verified`, 104 with open findings (297 findings), 2 unverified for lack of a PDF; 79 note ledgers.
+Per-field coverage: `docs/atlas/coverage.md`.
 
-## Workstream status
+Review of 2026-12-21: the nine waves added 68 verified pages, none of which is in a narrative and
+most of which have no survey concept; the older pages carry the open findings; `/labs` lists the
+ecosystem but does not show how the libraries fit together, and only four libraries run on the site.
 
-| WS | Goal | State | Next action |
+## Milestones
+
+Order: M1 → M2 → M3a → M5; M4 pull requests are slotted in as PDFs arrive, M3b as packages publish.
+Coverage waves stay paused until M1 and M4 are done; each future wave ships with its survey concept
+and narrative update in the same pull request.
+
+| M | Goal | State | Next action |
 |---|---|---|---|
-| V — Verification | Every page and note checked claim-by-claim against its sources | **pages done** for 141 of 143; residuals open | reference debt (wave 0); 2 blocked pages; 2 open mismatches; note ledgers |
-| I — Coverage waves | Systematic field coverage per `coverage.md` | **paused after wave 9** (owner decision, 2026-12-13) | resume with wave 0 (reference debt) when ingestion restarts |
-| H — Note v2 migration | Every relation rests on a note with `# Stated relations` | in progress — 46 of 157 notes v2 | batch 2 (status to confirm) |
-| U — Atlas UI/UX | One page shell, ui controls, narrative and graph navigation | **next** (waves paused) | page shell, People and Papers views; owner review of the items below |
-| J — Quality tiers | Canonical rollout per domain; second audit pass | planned | `atlas-audit` batch 2 over BL-001's remainder |
+| M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **next** | PR 1: survey concepts for object pose, visual SLAM, vision-language models |
+| M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | planned | lab schema (`stage`, `feeds`), `relatedAtlas` for the six labs without it; design proposal with screenshots first |
+| M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | planned | M3a: deepen the four native labs, one PR per library |
+| M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | waits for PDFs | ingest the papers in `coverage.md` § PDFs needed from the owner |
+| M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | after M2 | — |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
 
-### V — Verification residuals
+### M1 — Integrate the waves
 
-Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-status`. At 2026-12-12:
-36 pages `verified`, 105 `open-findings`, 2 `unverified`. The 311 open findings are 178
-`unverifiable`, 131 `not-in-source`, 2 `mismatch`.
+- **PR 1 — survey concepts:** object pose estimation, visual SLAM, vision-language models
+  (`concept-page`; ≥3 surveyed methods, ≥800 words, decision table; every surveyed page lists the
+  concept in `prerequisites`; ledgers refreshed). Decide first whether `pose-estimation` hosts the
+  object-pose survey.
+- **PR 2 — narratives, geometry:** SLAM from filters to learned bundle adjustment; object pose from
+  point-pair features to foundation models.
+- **PR 3 — narratives, robots:** from vision-language models to robot policies; hand-eye calibration
+  and visual servoing. Extend `calibration-changed-the-target` with the wave 5 pages where the
+  authored relations support it.
+
+### M2 — Ecosystem map
+
+Lab frontmatter gains `stage` (capture → detect → calibrate → measure / guide → tooling) and `feeds`;
+a pipeline map heads `/labs`; a lab page lists its Atlas pages and an Atlas page implemented by a
+library links the library and its lab (reuse the `usedIn` build field, `scripts/build/scholarly.ts`).
+
+### M3 — Portal hosts the demos
+
+- **M3a** — deepen the four native labs: chess-corners (Radon strategy, covariance ellipses, response
+  heatmap), calib-targets (PuzzlePole, `detect_*_best`), ringgrid (diagnostics, proposal heatmap,
+  sparse targets), radsym (`detect_circles`, gradient field); generator → editor round trip.
+- **M3b** — new native labs once the WASM packages are on npm (none is, 2026-12-21):
+  vision-metrology, corrmatch-rs, calibration-rs.
+- **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page
+  (a change in the library repository).
+
+### M4 — Verification debt
+
+PDF catch-up (wave 0, hand-eye, metrology, multi-view remainders); the two blocked pages; the
+`not-in-source` findings by domain (register the source or reword); `unverifiable` triage; the two
+open mismatches; then canonical rollout for calibration and targets. A v1 note is refreshed to v2
+when its page's findings are resolved — the note migration (formerly WS-H) is not a separate
+workstream. Details below.
+
+### M5 — Atlas UI
+
+Done: People and Papers views as sortable tables (#271); author and paper pages, papers linked to
+labs, posts and demos (#272). Remaining: one page shell for `AlgorithmPost` / `ModelPost` /
+`ConceptPost`; narrative prev/next strip (BL-024); `@vitavision/ui` controls across
+`src/components/atlas/**`; People network labels on phones (BL-038); whole-Atlas graph overview.
+
+### Verification residuals (M4)
+
+Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-status`. At 2026-12-21:
+103 pages `verified`, 104 `open-findings` (297 findings), 2 `unverified`. At the 2026-12-12 count the
+open findings were 178 `unverifiable`, 131 `not-in-source`, 2 `mismatch`.
 
 - **Blocked pages** (PDF not fetchable): `mate-checkerboard-detector` (`donne2016-mate`, also still a
   stub, BL-002), `daniilidis-dual-quaternion-handeye` (`daniilidis1999-hand-eye`). Obtain the PDFs,
@@ -64,10 +116,12 @@ Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-st
 - **Unverifiable findings** (178): mostly licence, checkpoint size and repo facts that need the
   implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
   cache the repos where a page states repo facts.
-- **Note ledgers:** 62 of 206 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
-  at ingestion (rule above); whether to backfill existing notes — status to confirm.
+- **Note ledgers:** 79 of 223 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
+  at ingestion (rule above); an older note gets one when it is refreshed to v2 under M4.
+- **PDFs:** the papers with no usable open copy are listed in `coverage.md` § PDFs needed from the
+  owner; the owner supplies them (decision 2026-12-21).
 
-### I — Coverage waves
+### Coverage waves (paused)
 
 Fed by `docs/atlas/coverage.md` (target map per field, waves of 8–10 sources, one field per wave):
 ingest → verify notes → pages → verify pages → one PR.
@@ -166,42 +220,12 @@ ingest → verify notes → pages → verify pages → one PR.
   `droid-slam` ↔ `orb-slam3`; `ptam` → `kinectfusion`; `shi-tomasi-corner-detector` → `monoslam` /
   `vins-mono`. The seven VLA pages moved to the new `robot-guidance` domain; `bundle-adjustment` now has
   `triggs2000-bundle-adjustment` as primary source. Not ingested for lack of an open copy: Nistér 2004
-  visual odometry. Ingestion waves are paused; Atlas UI/UX work (WS-U: page shell, People and Papers
-  views) is next.
+  visual odometry. Ingestion waves are paused (see Milestones).
 
-### H — Note v2 migration
+### Long-term
 
-111 of 206 notes predate the structured-ingestion pivot (no `# Claimed contributions` /
-`# Stated relations`), so relations on most pages cannot be confirmed against the counterpart's note.
-Method: paper-ingest **Refresh mode** (insert-only sections, one Sonnet agent per note, `git diff` shows
-insertions only), then a per-page relation audit — each edge *supported* / *unsupported* / *new
-proposal* / *no edge*. Progress: `bun run notes:status`.
-
-- **Batch 2 (status to confirm):** vit, resnet, dinov2, then the top of `notes:status`
-  (zhang2000-flexible, lowe2004-sift, vaswani2017-attention, krizhevsky2012-alexnet, wang2023-dust3r) —
-  mostly classical papers: expect empty Stated-relations sections with a one-line reason. The v2 count
-  rose from 24 to 34 since batch 1, largely through the #180 anomaly-detection ingest; whether any of
-  batch 2 is done is not evident from the repo.
-- The verification programme has since checked page relations against sources directly; decide whether
-  WS-H stays a separate workstream or folds into wave work (new notes are v2 by construction).
-
-### U — Atlas UI/UX (proposal pending owner review)
-
-Nothing here is approved; each item needs an owner decision before planning.
-
-1. **One page shell:** merge `AlgorithmPost` / `ModelPost` / `ConceptPost` (`src/pages/`, dispatched
-   by `AtlasPost`) into one Atlas page shell with kind-specific sections.
-2. **`@vitavision/ui` in Atlas components:** adopt ui controls across `src/components/atlas/**`
-   (today only a few graph components import them).
-3. **Narrative reading strip:** prev/next strip on pages reached via `?narrative=` (BL-024).
-4. **Whole-Atlas graph overview** alongside the current ego view.
-5. **People / Papers on phones:** label collisions in the People network (BL-038); paper ↔ lab ↔ blog
-   links.
-
-### J, K — Long-term
-
-- **J:** canonical rollout per domain (5 canonical pages today), MATE stub (BL-002), second
-  `atlas-audit` pass over BL-001's remainder, failure-mode pages once candidates reach 3+ referrers.
+- MATE stub (BL-002), second `atlas-audit` pass over BL-001's remainder, failure-mode pages once
+  candidates reach 3+ referrers.
 - **K:** paper-level citation lineage overlay in the graph explorer; author→author influence edges
   derived from `cites`.
 
@@ -211,17 +235,19 @@ Maintained via `bun run narratives:debt` after narrative changes. Paper-only nod
 
 | paper | node | narrative | note | wave |
 |---|---|---|---|---|
-| `darcet2023-registers` — Vision Transformers Need Registers | registers | foundation-models-for-vision | yes | 1 |
-| `zhou2023-anomalyclip` — AnomalyCLIP | anomalyclip | foundation-models-for-vision | yes | 1 |
+| `darcet2023-registers` — Vision Transformers Need Registers | registers | foundation-models-for-vision | yes | concept needs ≥3 sources |
 | `jeong2023-winclip` — WinCLIP | winclip | foundation-models-for-vision | no | anomaly |
 | `liu2023-simplenet` — SimpleNet | simplenet | foundation-models-for-vision | no | anomaly |
-| `tschannen2025-siglip2` — SigLIP 2 | siglip2 | foundation-models-for-vision | no | representation / VLM |
 
 ## Decisions log
 
 Standing decisions not recorded elsewhere. Rules already in `.claude/CLAUDE.md` or the skills are not
 repeated.
 
+- 2026-12-21 — Priorities after the state review (owner): integrate the waves first; the portal is
+  the one demo site for the libraries (native labs, repository demos become redirects); an ecosystem
+  map on `/labs`; the owner supplies PDFs for papers with no open copy; the blog-plan draft (#237)
+  stays open. Pull requests are fewer and larger: one per milestone step, not one per day's batch.
 - 2026-12-12 — **Verification before merge** for every new or edited note and page (session protocol
   step 3). Verifier is Opus only, checks against the page's cited and related sources, and derives the
   page verdict from claim verdicts (#242). Ledger is committed, never deployed; no frontmatter field,

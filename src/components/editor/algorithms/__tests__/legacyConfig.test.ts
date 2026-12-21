@@ -139,25 +139,59 @@ function expectSameWasmValues(id: string, config: unknown, oldWasmSnapshot: unkn
     }
 }
 
+/**
+ * Algorithms whose stored configs were redefined after the snapshot, so its entries are no longer
+ * the current initialConfig and presets. radsym used to draw proposal centres and now draws
+ * circles: its start and presets are tuned for that, and the editor sets the score cut, the radius
+ * hint and the refinement itself. An old link still migrates, and still reaches WASM with every
+ * value it expressed.
+ */
+const REDEFINED = new Set(["radsym"]);
+
+/** The radsym fields an old link never set and the current editor decides itself. */
+function withoutEditorDecided(oldWasm: unknown): unknown {
+    const old = oldWasm as { algorithm: string; config: Record<string, unknown> };
+    const { min_score: _score, radius_hint: _hint, ...config } = old.config;
+    const { refinement: _refinement, ...advanced } = config.advanced as Record<string, unknown>;
+    return { ...old, config: { ...config, advanced } };
+}
+
 describe.each(Object.entries(snapshot.algorithms))("%s", (id, entries) => {
-    it("snapshots every old initialConfig, preset and sampleDefault", async () => {
+    const redefined = REDEFINED.has(id);
+
+    it.skipIf(redefined)("snapshots every old initialConfig, preset and sampleDefault", async () => {
         const algo = await loadAlgorithm(id);
         const expected = 1 + (algo.presets?.length ?? 0) + Object.keys(algo.sampleDefaults ?? {}).length;
         expect(entries as Entry[]).toHaveLength(expected);
     });
 
-    it.each(entries as Entry[])("$kind $label: migrating the old config gives the new one", async (entry) => {
-        const algo = await loadAlgorithm(id);
-        expect(isLegacyConfig(id, entry.old)).toBe(true);
-        expect(migrateLegacyConfig(id, entry.old)).toEqual(currentConfig(algo, entry));
-    });
+    it.skipIf(redefined).each(entries as Entry[])(
+        "$kind $label: migrating the old config gives the new one",
+        async (entry) => {
+            const algo = await loadAlgorithm(id);
+            expect(isLegacyConfig(id, entry.old)).toBe(true);
+            expect(migrateLegacyConfig(id, entry.old)).toEqual(currentConfig(algo, entry));
+        },
+    );
 
-    it.each(entries as Entry[])("$kind $label: reaches WASM with the values the old adapter sent", async (entry) => {
-        const algo = await loadAlgorithm(id);
-        expect(expectSameWasmValues(id, currentConfig(algo, entry), entry.oldWasm)).toEqual([]);
-        // ...and so does the migrated link.
-        expect(expectSameWasmValues(id, migrateLegacyConfig(id, entry.old), entry.oldWasm)).toEqual([]);
-    });
+    it.skipIf(redefined).each(entries as Entry[])(
+        "$kind $label: reaches WASM with the values the old adapter sent",
+        async (entry) => {
+            const algo = await loadAlgorithm(id);
+            expect(expectSameWasmValues(id, currentConfig(algo, entry), entry.oldWasm)).toEqual([]);
+            // ...and so does the migrated link.
+            expect(expectSameWasmValues(id, migrateLegacyConfig(id, entry.old), entry.oldWasm)).toEqual([]);
+        },
+    );
+
+    it.runIf(redefined).each(entries as Entry[])(
+        "$kind $label: an old link migrates and reaches WASM with every value it set",
+        (entry) => {
+            expect(isLegacyConfig(id, entry.old)).toBe(true);
+            const migrated = migrateLegacyConfig(id, entry.old);
+            expect(expectSameWasmValues(id, migrated, withoutEditorDecided(entry.oldWasm))).toEqual([]);
+        },
+    );
 
     it("leaves a current config alone", async () => {
         const algo = await loadAlgorithm(id);
@@ -408,7 +442,7 @@ describe("an old ?config= deep link", () => {
             const old = (entries as Entry[])[0]!.old;
             const state = readDeepLink(new URLSearchParams({ algo: id, config: b64(old) }));
             expect(state.algorithmId).toBe(id);
-            expect(state.config).toEqual(algo.initialConfig);
+            expect(state.config).toEqual(REDEFINED.has(id) ? migrateLegacyConfig(id, old) : algo.initialConfig);
         },
     );
 

@@ -274,30 +274,27 @@ describe("toTargetDetection: ringgrid and radsym", () => {
         ]);
     });
 
-    it("radsym: proposals are loose corners with their score", () => {
-        const proposal: Feature = {
+    it("radsym: circles are left to the circle overlay", () => {
+        const circle: Feature = {
             ...algo,
             id: "r1",
-            type: "point",
+            type: "circle",
             algorithmId: "radsym",
             x: 395,
             y: 338,
-            meta: { kind: "radsym_proposal", score: 0.7 },
+            radius: 22,
+            score: 0.9,
+            meta: { kind: "radsym_circle" },
         };
-        const detection = toTargetDetection("radsym", [proposal]);
-        expect(detection.kind).toBe("corners");
-        expect(detection.corners).toEqual([
-            { id: "r1", x: 395, y: 338, score: 0.7, i: undefined, j: undefined, label: undefined },
-        ]);
+        expect(isDetectionFeature(circle)).toBe(true);
+        expect(toTargetDetection("radsym", [circle])).toEqual({ kind: "corners" });
     });
 });
 
 describe("toTargetDetection: features read from a file", () => {
-    it("draws a bare circle as a ring of its radius", () => {
+    it("leaves a bare circle to the circle overlay", () => {
         const circle: Feature = { id: "c", type: "circle", source: "manual", x: 5, y: 6, radius: 7 };
-        expect(toTargetDetection(null, [circle]).rings).toEqual([
-            { id: "c", x: 5, y: 6, outer: { rx: 7, ry: 7, angle: 0 } },
-        ]);
+        expect(toTargetDetection(null, [circle])).toEqual({ kind: "corners" });
     });
 
     it("ignores hand-drawn annotations", () => {

@@ -16,7 +16,12 @@ import { hiddenPaths as markerboardHidden, ui as markerboardUi } from "../calibr
 import { hiddenPaths as puzzleboardHidden, ui as puzzleboardUi } from "../puzzleboard/ui";
 import { hiddenPaths as puzzlepoleHidden, ui as puzzlepoleUi } from "../puzzlepole/ui";
 import { hiddenPaths as ringgridHidden, ui as ringgridUi } from "../ringgrid/ui";
-import { hiddenPaths as radsymHidden, ui as radsymUi } from "../radsym/ui";
+import {
+    hiddenPaths as radsymHidden,
+    hiddenPathsWithoutAlpha as radsymHiddenWithoutAlpha,
+    ui as radsymUi,
+    uiWithoutAlpha as radsymUiWithoutAlpha,
+} from "../radsym/ui";
 import { schema as chessCornersSchema } from "../chessCorners/schema";
 import { schema as chessboardSchema } from "../calibrationTargets/chessboard/schema";
 import { schema as charucoSchema } from "../calibrationTargets/charuco/schema";
@@ -188,6 +193,33 @@ describe.each(CASES)("$id form", ({ id }) => {
     });
 });
 
+describe("radsym form without Alpha (frst_fused, rsd, rsd_fused)", () => {
+    const CASE: Omit<Case, "id"> = {
+        schema: radsymSchema,
+        ui: radsymUiWithoutAlpha,
+        hiddenPaths: radsymHiddenWithoutAlpha,
+    };
+
+    it("accounts for every field of the schema and names only paths it has", () => {
+        expect(strayPaths(CASE)).toEqual([]);
+        expect(unknownPaths(CASE)).toEqual([]);
+    });
+
+    it("shows Alpha for frst only", async () => {
+        const algo = await loadAlgorithm("radsym");
+        const Form = algo.ConfigComponent;
+        const config = algo.initialConfig as Record<string, unknown>;
+        const frst = render(<Form config={config} onChange={() => {}} disabled={false} />);
+        expect(frst.queryByText("Alpha")).not.toBeNull();
+        frst.unmount();
+        const rsd = render(
+            <Form config={{ ...config, algorithm: "rsd_fused" }} onChange={() => {}} disabled={false} />,
+        );
+        expect(rsd.queryByText("Alpha")).toBeNull();
+        expect(rsd.queryByText("Min score")).not.toBeNull();
+    });
+});
+
 describe("chess-corners Radon form", () => {
     it("accounts for every field of the schema and names only paths it has", () => {
         expect(strayPaths(RADON_CASE)).toEqual([]);
@@ -257,13 +289,13 @@ describe("editing", () => {
         const Form = algo.ConfigComponent;
         const onChange = vi.fn();
         render(<Form config={algo.initialConfig} onChange={onChange} disabled={false} />);
-        expect(screen.getByRole("spinbutton", { name: "Min radius" })).toHaveValue(5);
+        expect(screen.getByRole("spinbutton", { name: "Min radius" })).toHaveValue(20);
         const max = screen.getByRole("spinbutton", { name: "Max radius" });
-        expect(max).toHaveValue(40);
+        expect(max).toHaveValue(25);
         fireEvent.focus(max);
-        fireEvent.change(max, { target: { value: "12" } });
+        fireEvent.change(max, { target: { value: "27" } });
         const next = onChange.mock.calls[0]![0] as { config: { radii: number[] } };
-        expect(next.config.radii).toEqual([5, 6, 7, 8, 9, 10, 11, 12]);
+        expect(next.config.radii).toEqual([20, 21, 22, 23, 24, 25, 26, 27]);
     });
 
     it("radsym: a radii list that is not a range is left to the form's JSON control", async () => {

@@ -13,6 +13,7 @@ import { Button } from "@vitavision/ui";
 import { useShallow } from "zustand/react/shallow";
 
 import AnnotationLayer from "./annotations/AnnotationLayer";
+import CircleOverlay from "./overlay/CircleOverlay";
 import { isDetectionFeature, detectionGroups, hasLatticeOverlay, toTargetDetection } from "./overlay/targetDetection";
 import FeatureTooltip, { type DirectedPointTooltipState } from "./canvas/FeatureTooltip";
 import CanvasControlsPopover from "./canvas/CanvasControlsPopover";
@@ -21,7 +22,12 @@ import { usePixelSampler } from "./hooks/usePixelSampler";
 import { useDrawing } from "./hooks/useDrawing";
 import { useRadsymHeatmap } from "./algorithms/radsym/useRadsymHeatmap";
 import { isFeatureVisible } from "../../store/editor/featureGroups";
-import { useEditorStore, type Feature, type OverlayVisibilityKey } from "../../store/editor/useEditorStore";
+import {
+    useEditorStore,
+    type CircleFeature,
+    type Feature,
+    type OverlayVisibilityKey,
+} from "../../store/editor/useEditorStore";
 import useViewportMode from "../../hooks/useViewportMode";
 
 /** The stage toolbar's 28 px buttons grow to finger size on touch (its own buttons, the layers trigger and the zoom menu). */
@@ -107,9 +113,17 @@ export default function CanvasWorkspace() {
         () => (overlayVisibility.annotations ? visibleGroups.filter((feature) => !isDetectionFeature(feature)) : []),
         [visibleGroups, overlayVisibility.annotations],
     );
+    // Circles are drawn at their radius by `CircleOverlay`; the target overlay takes the rest.
+    const circles = useMemo(
+        () => visible.filter((feature): feature is CircleFeature => feature.type === "circle"),
+        [visible],
+    );
     const detections = useMemo(
         () =>
-            detectionGroups(visible, lastAlgorithmResult).map((group) => ({
+            detectionGroups(
+                visible.filter((feature) => feature.type !== "circle"),
+                lastAlgorithmResult,
+            ).map((group) => ({
                 key: group.key,
                 detection: toTargetDetection(group.algorithmId, group.features, group.result),
             })),
@@ -274,6 +288,8 @@ export default function CanvasWorkspace() {
                             layerIdPrefix={`det-${key}`}
                         />
                     ))}
+
+                    <CircleOverlay circles={circles} selectedIds={selection} layerIdPrefix="det" />
 
                     <AnnotationLayer
                         tool={activeTool}

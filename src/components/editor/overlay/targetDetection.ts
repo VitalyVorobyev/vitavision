@@ -12,7 +12,6 @@ import {
 import type { PuzzleBoardDetectResult } from "../../../lib/types";
 import type {
     ArUcoMarkerFeature,
-    CircleFeature,
     DirectedPointFeature,
     Feature,
     LabeledPointFeature,
@@ -132,16 +131,12 @@ function ringOf(feature: RingMarkerFeature): TargetRing {
     };
 }
 
-/** A detected circle with a radius and no printed polarity: its fitted outline, at its centre. */
-function radiusRingOf(feature: CircleFeature): TargetRing {
-    return { id: feature.id, x: feature.x, y: feature.y, outer: { rx: feature.radius, ry: feature.radius, angle: 0 } };
-}
-
 /**
  * The detection an algorithm's features make.
  *
  * @param algorithmId - The algorithm that produced the features, or `null` for features read from a file.
- * @param features - The features to draw (already filtered to the visible ones); annotations are ignored.
+ * @param features - The features to draw (already filtered to the visible ones); annotations are
+ *   ignored, and so are `circle` features, which `CircleOverlay` draws at their radius.
  * @param result - The algorithm's last result, when the features come from that run. PuzzleBoard
  *   needs it for the decoded edge bits, which no feature carries.
  * @returns The detection `TargetOverlay` takes. Every id is a feature id.
@@ -174,9 +169,6 @@ export function toTargetDetection(
                 break;
             case "ring_marker":
                 rings.push(ringOf(feature));
-                break;
-            case "circle":
-                rings.push(radiusRingOf(feature));
                 break;
             default:
                 break;

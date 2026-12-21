@@ -122,25 +122,25 @@
   },
   "radsym": {
     "sample": "ringgrid",
-    "total": 50,
+    "total": 115,
     "kinds": {
-      "point": 50
+      "circle": 115
     },
     "firstPositions": [
       {
-        "type": "point",
-        "x": 395,
-        "y": 338
+        "type": "circle",
+        "x": 435.2837829589844,
+        "y": 487.01214599609375
       },
       {
-        "type": "point",
-        "x": 370,
-        "y": 489
+        "type": "circle",
+        "x": 497.9565734863281,
+        "y": 482.10540771484375
       },
       {
-        "type": "point",
-        "x": 492,
-        "y": 483
+        "type": "circle",
+        "x": 691.3552856445312,
+        "y": 189.80697631835938
       }
     ]
   },

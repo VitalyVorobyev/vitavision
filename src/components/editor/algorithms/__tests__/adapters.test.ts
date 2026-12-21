@@ -195,6 +195,9 @@ function mockRadsymResult(count: number): RadsymResult {
             y: 150 + i * 30,
             radius: 8 + i * 3,
             score: 0.9 - i * 0.05,
+            ringness: 0.95,
+            coverage: 0.8,
+            status: "Converged",
         })),
     };
 }
@@ -551,12 +554,16 @@ describe("radsymAlgorithm", () => {
         );
     });
 
-    it("toFeatures maps proposals to point features", () => {
+    it("toFeatures maps detections to circle features at their radius", () => {
         const result = mockRadsymResult(4);
         const features = radsymAlgorithm.toFeatures(result, "run-1");
         expect(features).toHaveLength(4);
+        features.forEach((f, i) => {
+            expect(f.type === "circle" && f.radius).toBe(result.circles[i]!.radius);
+        });
         for (const f of features) {
-            expect(f.type).toBe("point");
+            expect(f.type).toBe("circle");
+            expect(f.meta?.kind).toBe("radsym_circle");
             expect(f.source).toBe("algorithm");
             expect(f.algorithmId).toBe("radsym");
             expect(f.readonly).toBe(true);
@@ -566,20 +573,21 @@ describe("radsymAlgorithm", () => {
     it("keeps the detector's own coordinates (no half-pixel offset)", () => {
         const result = mockRadsymResult(1);
         const features = radsymAlgorithm.toFeatures(result, "run-1");
-        expect(features[0]!.type === "point" && features[0].x).toBe(result.circles[0]!.x);
+        expect(features[0]!.type === "circle" && features[0].x).toBe(result.circles[0]!.x);
     });
 
-    it("preserves score in meta", () => {
+    it("carries score, ringness, coverage and status for the inspector", () => {
         const result = mockRadsymResult(1);
-        const features = radsymAlgorithm.toFeatures(result, "run-1");
-        expect(features[0]!.meta?.score).toBe(result.circles[0]!.score);
+        const [feature] = radsymAlgorithm.toFeatures(result, "run-1");
+        expect(feature!.type === "circle" && feature.score).toBe(result.circles[0]!.score);
+        expect(feature!.meta).toMatchObject({ ringness: 0.95, coverage: 0.8, status: "Converged" });
     });
 
     it("summary returns count and runtime", () => {
         const result = mockRadsymResult(7);
         const summary = radsymAlgorithm.summary(result);
         expect(summary).toEqual([
-            { label: "Proposals", value: "7" },
+            { label: "Circles", value: "7" },
             { label: "Runtime", value: "18.70 ms" },
         ]);
     });

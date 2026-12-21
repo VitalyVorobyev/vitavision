@@ -38,6 +38,9 @@ const baseFeatureSchema = z.object({
             polarity: z.string().optional(),
             contrast: z.number().optional(),
             offsetCells: z.object({ di: z.number(), dj: z.number() }).nullable().optional(),
+            ringness: z.number().optional(),
+            coverage: z.number().optional(),
+            status: z.string().optional(),
         })
         .optional(),
 });

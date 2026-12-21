@@ -56,6 +56,10 @@ function buildDetailMeta(meta: FeatureMeta): MetaRow[] {
         meta.offsetCells !== undefined && meta.offsetCells !== null
             ? { label: "Offset", value: `di=${meta.offsetCells.di}, dj=${meta.offsetCells.dj}` }
             : null,
+        // Fractions in [0, 1]: three decimals throughout, 1 included.
+        meta.ringness !== undefined ? { label: "Ringness", value: meta.ringness.toFixed(3) } : null,
+        meta.coverage !== undefined ? { label: "Coverage", value: meta.coverage.toFixed(3) } : null,
+        meta.status !== undefined ? { label: "Status", value: meta.status } : null,
     ];
     return rows.filter((r): r is MetaRow => r !== null);
 }
@@ -68,6 +72,7 @@ function featureXY(feature: Feature): { x: number; y: number } | null {
     if (
         feature.type === "bbox" ||
         feature.type === "ellipse" ||
+        feature.type === "circle" ||
         feature.type === "ring_marker" ||
         feature.type === "aruco_marker"
     ) {
@@ -173,7 +178,8 @@ function SelectedFeatureCard({
     const score =
         meta?.score ??
         (feature.type === "directed_point" ? feature.score : null) ??
-        (feature.type === "labeled_point" ? feature.score : null);
+        (feature.type === "labeled_point" ? feature.score : null) ??
+        (feature.type === "circle" ? (feature.score ?? null) : null);
     const detailRows = meta ? buildDetailMeta(meta) : [];
 
     // labeled_point (puzzleboard / charuco corners) carries its grid + target-board
@@ -214,6 +220,12 @@ function SelectedFeatureCard({
                         <dd className="font-medium tabular-nums text-right">
                             {fmtCoord(xy.x)}, {fmtCoord(xy.y)}
                         </dd>
+                    </>
+                )}
+                {feature.type === "circle" && (
+                    <>
+                        <dt className="text-fg-muted">Radius</dt>
+                        <dd className="font-medium tabular-nums text-right">{fmtCoord(feature.radius)}</dd>
                     </>
                 )}
                 {score !== null && (

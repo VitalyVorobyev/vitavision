@@ -467,12 +467,18 @@ export interface PuzzlePoleDetectResult {
 
 // ── Radsym ──────────────────────────────────────────────────────────────────
 
+/** One circle of `detect_circles_detailed_with`. */
 export interface RadsymCircle {
     id: string;
     x: number;
     y: number;
     radius: number;
+    /** Support score: 0.6 · ringness + 0.4 · coverage. */
     score: number;
+    ringness: number;
+    coverage: number;
+    /** Refinement status: Converged, MaxIterations, Degenerate or OutOfBounds. */
+    status: string;
 }
 
 export interface RadsymResult {

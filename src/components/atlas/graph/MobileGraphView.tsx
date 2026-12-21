@@ -3,6 +3,7 @@
 // GraphExplorer.tsx.
 
 import { useMemo } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ChevronLeft } from "lucide-react";
 import { ButtonLink, IconButton } from "@vitavision/ui";
@@ -76,9 +77,11 @@ export interface MobileGraphViewProps {
     current: string;
     onBack: () => void;
     onNavigate: (slug: string) => void;
+    /** The way back to the domain map, above the trail. */
+    mapLink?: ReactNode;
 }
 
-export function MobileGraphView({ history, current, onBack, onNavigate }: MobileGraphViewProps) {
+export function MobileGraphView({ history, current, onBack, onNavigate, mapLink }: MobileGraphViewProps) {
     const node = contentGraph.nodes[current];
     const entry = getFocusEntry(current);
     const kind = entry?.kind ?? "concept";
@@ -128,6 +131,8 @@ export function MobileGraphView({ history, current, onBack, onNavigate }: Mobile
 
     return (
         <div className="flex flex-col min-h-0">
+            {mapLink && <div className="mb-2 flex">{mapLink}</div>}
+
             {/* Trail breadcrumb */}
             {history.length > 0 && (
                 <div className="flex items-center gap-1.5 px-4 py-2 text-[11px] text-fg-muted overflow-x-auto shrink-0 bg-raised border border-line rounded-panel mb-3">

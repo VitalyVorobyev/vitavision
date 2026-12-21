@@ -395,9 +395,12 @@ export function buildParams(filters: AlgorithmsFilters, current?: URLSearchParam
         if (filters.person) p.set("person", filters.person);
         if (filters.era !== DEFAULTS.era) p.set("era", filters.era);
     }
-    // The People and Papers tables share the domain filter and the header sort.
-    if (filters.view === "people" || filters.view === "papers") {
+    // The People and Papers tables share the domain filter and the header sort; the Graph view's
+    // domain map keeps the same `domain` as its selected domain.
+    if (filters.view === "people" || filters.view === "papers" || filters.view === "graph") {
         if (filters.domain !== DEFAULTS.domain) p.set("domain", filters.domain);
+    }
+    if (filters.view === "people" || filters.view === "papers") {
         if (filters.order !== DEFAULTS.order) p.set("order", filters.order);
     }
     if (filters.view === "papers" && filters.pageFilter !== "all") {

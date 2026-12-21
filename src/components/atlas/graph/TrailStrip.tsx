@@ -1,6 +1,7 @@
 // TrailStrip — full-width back/forward + breadcrumb trail bar above the
 // desktop graph canvas. Extracted from GraphExplorer.tsx.
 
+import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button, IconButton, Kbd } from "@vitavision/ui";
 import { contentGraph } from "../../../generated/content-graph.ts";
@@ -14,9 +15,11 @@ export interface TrailStripProps {
     onBack: () => void;
     onForward: () => void;
     onJump: (i: number) => void;
+    /** A control before back/forward (the way back to the domain map). */
+    leading?: ReactNode;
 }
 
-export function TrailStrip({ history, current, future, onBack, onForward, onJump }: TrailStripProps) {
+export function TrailStrip({ history, current, future, onBack, onForward, onJump, leading }: TrailStripProps) {
     const max = GG.trailMaxVisible;
 
     const histHidden = Math.max(0, history.length - max);
@@ -32,6 +35,12 @@ export function TrailStrip({ history, current, future, onBack, onForward, onJump
 
     return (
         <div className="flex items-center gap-2 h-10 px-4 border-y border-line bg-surface shrink-0">
+            {leading && (
+                <>
+                    {leading}
+                    <span className="w-px h-4 bg-line mx-1.5" />
+                </>
+            )}
             <IconButton
                 label="Back"
                 shortcut="⌘["

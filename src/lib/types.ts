@@ -7,6 +7,8 @@
  * is now client-side via WASM.
  */
 
+import type { PositionCovariance } from "./covariance";
+
 export type StorageMode = "r2" | "local";
 export type ConfidenceLevel = "low" | "medium" | "high";
 export type CalibrationTargetAlgorithm = "chessboard" | "charuco" | "markerboard";
@@ -62,6 +64,11 @@ export interface ChessCornerFeature {
     axes: [ChessCornerAxis, ChessCornerAxis];
     confidence: number;
     confidence_level: ConfidenceLevel;
+    /**
+     * Position covariance, px² (`ChessDetector.positionCovariance()`); present only under the
+     * `propagated` uncertainty and for a corner the library reports one for.
+     */
+    covariance?: PositionCovariance | undefined;
 }
 
 export interface ChessCornersResult {
@@ -84,6 +91,10 @@ export interface ChessCornersResult {
         response_mean: number | null;
         confidence_min: number | null;
         confidence_max: number | null;
+        /** Median 1σ major semi-axis of the corners' position covariance, px; null without one. */
+        median_sigma_px: number | null;
+        /** Image noise σ in grey levels the covariance was propagated from (`noiseSigma()`); null without one. */
+        noise_sigma: number | null;
         runtime_ms: number;
     };
     corners: ChessCornerFeature[];
@@ -477,8 +488,6 @@ export interface RadsymCircle {
     score: number;
     ringness: number;
     coverage: number;
-    /** Refinement status: Converged, MaxIterations, Degenerate or OutOfBounds. */
-    status: string;
 }
 
 export interface RadsymResult {

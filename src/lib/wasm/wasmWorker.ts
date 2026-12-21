@@ -11,7 +11,7 @@
  */
 
 import type { CommandRequest, DetectionRequest, WorkerCommand, WorkerRequest, WorkerResponse } from "./worker/protocol";
-import { handleChessCorners } from "./worker/chessCorners";
+import { handleChessCorners, handleChessCornersHeatmap } from "./worker/chessCorners";
 import {
     handleCalibTarget,
     handleRenderTargetBundle,
@@ -23,6 +23,7 @@ import { handlePuzzleboard, handlePuzzleboardGenPng } from "./worker/puzzleboard
 import { handlePuzzlepole } from "./worker/puzzlepole";
 import {
     handleRinggrid,
+    handleRinggridHeatmap,
     handleRenderRinggridBundle,
     handleRinggridPageSize,
     handleRinggridTarget,
@@ -31,6 +32,7 @@ import {
 import { handleRadsym, handleRadsymHeatmap } from "./worker/radsym";
 import { createCameraSimulator, workerPngCodec, type SimulateCameraRequest } from "./worker/camsim";
 import type { RingGridConfig } from "../../components/targetgen/types";
+import type { HeatmapColormap } from "../heatmap";
 
 export type { AlgorithmType, WorkerCommand, WorkerRequest, WorkerResponse } from "./worker/protocol";
 
@@ -61,6 +63,16 @@ const commandTable: Record<WorkerCommand, (req: CommandRequest) => Promise<Dispa
             req.height,
             req.config as Record<string, unknown>,
         );
+        return { result: heatmap, transfer: [heatmap.rgba.buffer] };
+    },
+    "chess-corners-heatmap": async (req) => {
+        const { config, colormap } = req.config as { config: Record<string, unknown>; colormap: HeatmapColormap };
+        const heatmap = await handleChessCornersHeatmap(req.pixels, req.width, req.height, config, colormap);
+        return { result: heatmap, transfer: [heatmap.rgba.buffer] };
+    },
+    "ringgrid-heatmap": async (req) => {
+        const { config, colormap } = req.config as { config: Record<string, unknown>; colormap: HeatmapColormap };
+        const heatmap = await handleRinggridHeatmap(req.pixels, req.width, req.height, config, colormap);
         return { result: heatmap, transfer: [heatmap.rgba.buffer] };
     },
     "puzzleboard-gen-png": async (req) => {

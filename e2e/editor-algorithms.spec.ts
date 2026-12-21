@@ -4,7 +4,14 @@ import { fileURLToPath } from "node:url";
 
 import { expect, test } from "@playwright/test";
 
-import { ALGORITHM_SAMPLES, exportFeatures, openEditor, runAlgorithm, type ExportedFeature } from "./helpers/editor";
+import {
+    ALGORITHM_SAMPLES,
+    canvas,
+    exportFeatures,
+    openEditor,
+    runAlgorithm,
+    type ExportedFeature,
+} from "./helpers/editor";
 
 // Behavioural regression test for the editor's algorithm runs, renderer-agnostic.
 //
@@ -122,4 +129,39 @@ test.describe("editor algorithm runs", () => {
             });
         });
     }
+});
+
+test("chess-corners with position uncertainty and the response heatmap", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await openEditor(page, { algo: "chess-corners", sample: "chessboard" });
+
+    const uncertainty = page.getByRole("switch", { name: "Uncertainty" });
+    await expect(uncertainty).not.toBeChecked();
+    await uncertainty.click();
+    await expect(uncertainty).toBeChecked();
+    await runAlgorithm(page, "ChESS Corners");
+
+    // Each summary row is a label span followed by its value.
+    const row = (label: string) => page.getByText(label, { exact: true }).locator("xpath=following-sibling::*[1]");
+    const median = Number.parseFloat(await row("Median σ").innerText());
+    expect(median).toBeGreaterThan(0.03);
+    expect(median).toBeLessThan(0.3);
+    expect(Number.parseFloat(await row("Noise σ").innerText())).toBeGreaterThan(0);
+
+    // The corners carry their covariance into the export, and the ellipses are a canvas layer.
+    const features = await exportFeatures(page);
+    expect(features.length).toBeGreaterThan(0);
+    expect(features.every((f) => typeof (f.covariance as { xx?: unknown } | undefined)?.xx === "number")).toBe(true);
+    await page.getByRole("button", { name: "Layers" }).click();
+    await expect(page.getByRole("menuitemcheckbox", { name: "Uncertainty ×50" })).toBeChecked();
+    await page.keyboard.press("Escape");
+
+    await expect(page.getByText("Response Heatmap", { exact: true })).toBeVisible();
+    const show = page.getByRole("switch", { name: "Show heatmap" });
+    await show.click();
+    await expect(show).toBeChecked();
+    // The stage's heatmap image, loaded: the map was computed on demand and placed on the image.
+    await expect(canvas(page).locator("img[data-heatmap][data-ready]")).toBeVisible({ timeout: 30_000 });
+    expect(errors).toEqual([]);
 });

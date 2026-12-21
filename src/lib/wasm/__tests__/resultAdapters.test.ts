@@ -70,6 +70,8 @@ function mockChessCornersResult(cornerCount: number): ChessCornersResult {
             response_mean: cornerCount > 0 ? 0.5 + ((cornerCount - 1) * 0.1) / 2 : null,
             confidence_min: cornerCount > 0 ? 0 : null,
             confidence_max: cornerCount > 0 ? 1 : null,
+            median_sigma_px: null,
+            noise_sigma: null,
             runtime_ms: 42.5,
         },
         corners,

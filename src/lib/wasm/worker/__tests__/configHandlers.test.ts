@@ -42,7 +42,12 @@ vi.mock("../modules", () => ({
             ChessDetector: {
                 withConfig: (cfg: unknown) => {
                     mocks.chess.withConfig(cfg);
-                    return { detect_rgba: () => new Float32Array(0), free: mocks.chess.detectorFree };
+                    return {
+                        detect_rgba: () => new Float32Array(0),
+                        positionCovariance: () => new Float32Array(0),
+                        noiseSigma: () => undefined,
+                        free: mocks.chess.detectorFree,
+                    };
                 },
             },
         }),
@@ -153,12 +158,12 @@ describe("handleChessCorners", () => {
 
 describe("handleRadsym", () => {
     const config = { algorithm: "rsd_fused", config: { radii: [5, 6, 7], polarity: "Dark" } };
-    // The library defaults, the document over them, the derived hint and the one-step refinement.
+    // The library defaults, the document over them, the derived hint and the refinement without its centre step.
     const sent = {
         radii: [5, 6, 7],
         polarity: "Dark",
         radius_hint: 6,
-        advanced: { refinement: { max_iterations: 10, convergence_tol: 1000, max_center_drift: 1 } },
+        advanced: { refinement: { max_iterations: 10, convergence_tol: 0.1, max_center_drift: 1e-6 } },
     };
 
     it("builds the processor from the defaults and the document, and detects with the chosen algorithm", async () => {

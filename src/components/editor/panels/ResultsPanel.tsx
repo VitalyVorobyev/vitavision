@@ -8,6 +8,7 @@ import { getLoadedAlgorithm } from "../algorithms/registry";
 import type { AlgorithmSummaryEntry, DiagnosticEntry } from "../algorithms/types";
 import { choiceProps, type ChoiceOption } from "../../../lib/fieldBindings";
 import useTruthSummary from "./useTruthSummary";
+import type { HeatmapColormap } from "../../../lib/heatmap";
 
 function SummaryStrip({ entries }: { entries: AlgorithmSummaryEntry[] }) {
     if (entries.length === 0) return null;
@@ -49,8 +50,6 @@ function DiagnosticsList({ entries }: { entries: DiagnosticEntry[] }) {
     );
 }
 
-type HeatmapColormap = "magma" | "jet" | "hot";
-
 const COLORMAP_OPTIONS: ChoiceOption<HeatmapColormap>[] = [
     { value: "magma", label: "Magma" },
     { value: "jet", label: "Jet" },
@@ -61,7 +60,6 @@ export default function ResultsPanel() {
     const {
         lastAlgorithmResult,
         setPanelMode,
-        heatmapData,
         heatmapVisible,
         setHeatmapVisible,
         heatmapOpacity,
@@ -72,7 +70,6 @@ export default function ResultsPanel() {
         useShallow((s) => ({
             lastAlgorithmResult: s.lastAlgorithmResult,
             setPanelMode: s.setPanelMode,
-            heatmapData: s.heatmapData,
             heatmapVisible: s.heatmapVisible,
             setHeatmapVisible: s.setHeatmapVisible,
             heatmapOpacity: s.heatmapOpacity,
@@ -121,9 +118,9 @@ export default function ResultsPanel() {
                 </Panel>
             )}
 
-            {/* Heatmap overlay controls (radsym only) */}
-            {lastAlgorithmResult?.algorithmId === "radsym" && heatmapData && (
-                <Panel title="FRST Heatmap" bodyClassName="flex flex-col gap-2.5">
+            {/* Heatmap overlay controls, for an algorithm that has one */}
+            {algo?.heatmap && (
+                <Panel title={algo.heatmap.title} bodyClassName="flex flex-col gap-2.5">
                     <Switch label="Show heatmap" checked={heatmapVisible} onCheckedChange={setHeatmapVisible} />
                     {heatmapVisible && (
                         <>

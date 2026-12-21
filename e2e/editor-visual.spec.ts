@@ -23,7 +23,7 @@ for (const [algo, { sample, title }] of Object.entries(ALGORITHM_SAMPLES)) {
         await openEditor(page, { algo, sample });
         await runAlgorithm(page, title);
         if (algo === "radsym") {
-            // The FRST heatmap is computed after the run; its controls appear once it is on the canvas.
+            // The FRST heatmap's controls come with the results; the map itself is off until shown.
             await expect(page.getByText("FRST Heatmap", { exact: true })).toBeVisible();
         }
 

@@ -113,6 +113,12 @@ exposed.
   expects); feature files are version 3 and state `frame: image_px_center`. PuzzlePole has no camera
   view (not planar) and still no real photo: the PuzzlePoles paper (arXiv:2511.19448) publishes none
   that decodes.
+  Done fifth (overlays PR), which closes M3a: chess-corners position uncertainty (σ per corner, 1σ
+  ellipses drawn ×50); one heatmap mechanism for chess-corners (ChESS response, Radon map), ringgrid
+  (proposal map) and radsym. radsym now skips the radial-centre step altogether: against the ringgrid
+  detector's centres on the sample the proposals are 0.8 px off and one refinement step made that
+  2.1 px. `detect_*_best` sweeps were measured and not shipped: over ~1,300 simulated views and
+  degraded samples only ChArUco ever changed, gaining one steep view and losing corners in others.
 - **M3b** — new native labs once the WASM packages are on npm (none is, 2026-12-21):
   vision-metrology, corrmatch-rs, calibration-rs.
 - **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page

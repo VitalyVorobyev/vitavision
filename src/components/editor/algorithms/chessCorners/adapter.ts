@@ -1,8 +1,9 @@
 import type { AlgorithmDefinition, AlgorithmSummaryEntry, DiagnosticEntry } from "../types";
 import type { DirectedPointFeature, Feature } from "../../../../store/editor/useEditorStore";
 import type { ChessCornersResult } from "../../../../lib/types";
-import { detectChessCornersWasm } from "../../../../lib/wasm/wasmWorkerProxy";
+import { detectChessCornersWasm, generateChessCornersHeatmap } from "../../../../lib/wasm/wasmWorkerProxy";
 
+import { runConfigOf, keepRunConfig } from "../runConfig";
 import { initialConfig, presets } from "./config";
 import { StrategyConfigForm } from "./StrategyConfigForm";
 
@@ -15,14 +16,27 @@ const toDiagnostics = (result: ChessCornersResult): DiagnosticEntry[] => {
             detail: "Try lowering the threshold or check that the image contains X-junctions.",
         });
     }
+    // Uncertainty was asked for but no corner has one: the library reports none on upscaled input.
+    const uncertainty = runConfigOf(result).uncertainty;
+    if (
+        uncertainty !== undefined &&
+        uncertainty !== "off" &&
+        result.summary.count > 0 &&
+        result.summary.median_sigma_px == null
+    ) {
+        entries.push({ level: "info", message: "No position uncertainty", detail: "Not reported on upscaled input." });
+    }
     return entries;
 };
 
 const toSummary = (result: ChessCornersResult): AlgorithmSummaryEntry[] => {
-    return [
-        { label: "Corners", value: `${result.summary.count}` },
-        { label: "Runtime", value: `${result.summary.runtime_ms.toFixed(2)} ms` },
-    ];
+    const { count, median_sigma_px, noise_sigma, runtime_ms } = result.summary;
+    const rows: AlgorithmSummaryEntry[] = [{ label: "Corners", value: `${count}` }];
+    // Present only when the run propagated a position uncertainty (results saved before it have neither).
+    if (median_sigma_px != null) rows.push({ label: "Median σ", value: `${median_sigma_px.toFixed(3)} px` });
+    if (noise_sigma != null) rows.push({ label: "Noise σ", value: noise_sigma.toFixed(2) });
+    rows.push({ label: "Runtime", value: `${runtime_ms.toFixed(2)} ms` });
+    return rows;
 };
 
 const toFeatures = (result: ChessCornersResult, runId: string): Feature[] => {
@@ -54,6 +68,7 @@ const toFeatures = (result: ChessCornersResult, runId: string): Feature[] => {
         ],
         score: corner.confidence,
         label: `corner ${corner.id.slice(0, 8)}`,
+        ...(corner.covariance && { covariance: corner.covariance }),
     }));
 
     return features;
@@ -69,8 +84,14 @@ export const chessCornersAlgorithm: AlgorithmDefinition = {
     executionModes: ["wasm"],
     ConfigComponent: StrategyConfigForm,
     run: () => Promise.reject(new Error("ChESS corner detection is only available via client-side WASM.")),
-    runWasm: ({ pixels, width, height, config }) => detectChessCornersWasm(pixels, width, height, config),
+    runWasm: async ({ pixels, width, height, config }) =>
+        keepRunConfig(await detectChessCornersWasm(pixels, width, height, config), config),
     toFeatures: (result, runId) => toFeatures(result as ChessCornersResult, runId),
     summary: (result) => toSummary(result as ChessCornersResult),
     diagnostics: (result) => toDiagnostics(result as ChessCornersResult),
+    heatmap: {
+        title: "Response Heatmap",
+        generate: ({ pixels, width, height, result, colormap }) =>
+            generateChessCornersHeatmap(pixels, width, height, runConfigOf(result), colormap),
+    },
 };

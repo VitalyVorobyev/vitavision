@@ -279,9 +279,32 @@ describe("editing", () => {
         // Off by default: the library's own center-of-mass localizer is used, and its radius is offered.
         expect(screen.getByRole("spinbutton", { name: "Center-of-mass radius" })).toHaveValue(2);
         expect(screen.getByText("Image refiner")).toBeInTheDocument();
-        fireEvent.click(screen.getByRole("switch"));
+        fireEvent.click(screen.getByRole("switch", { name: "Image refiner" }));
         const next = onChange.mock.calls[0]![0] as { refiner: Record<string, unknown> };
         expect(next.refiner).toEqual(SADDLE_POINT_REFINER);
+    });
+
+    it("chess-corners: the Uncertainty switch turns the propagated covariance on and off, and survives a strategy switch", async () => {
+        const algo = await loadAlgorithm("chess-corners");
+        const Form = algo.ConfigComponent;
+        const onChange = vi.fn();
+        const { rerender } = render(<Form config={algo.initialConfig} onChange={onChange} disabled={false} />);
+        const toggle = screen.getByRole("switch", { name: "Uncertainty" });
+        expect(toggle).not.toBeChecked();
+        fireEvent.click(toggle);
+        const on = onChange.mock.calls[0]![0] as Record<string, unknown>;
+        expect(on).toEqual({ ...(algo.initialConfig as object), uncertainty: { propagated: { noise: "estimate" } } });
+
+        rerender(<Form config={on} onChange={onChange} disabled={false} />);
+        expect(screen.getByRole("switch", { name: "Uncertainty" })).toBeChecked();
+        fireEvent.click(screen.getByRole("radio", { name: "Radon" }));
+        const radon = onChange.mock.calls[1]![0] as Record<string, unknown>;
+        expect(radon.strategy).toHaveProperty("radon");
+        expect(radon.uncertainty).toEqual({ propagated: { noise: "estimate" } });
+
+        rerender(<Form config={on} onChange={onChange} disabled={false} />);
+        fireEvent.click(screen.getByRole("switch", { name: "Uncertainty" }));
+        expect((onChange.mock.calls[2]![0] as Record<string, unknown>).uncertainty).toBe("off");
     });
 
     it("radsym: the radius range is edited as a minimum and a maximum", async () => {

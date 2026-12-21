@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 
 import type { Feature, SampleId } from "../../../store/editor/useEditorStore";
+import type { HeatmapColormap, HeatmapImage } from "../../../lib/heatmap";
 
 export interface AlgorithmSummaryEntry {
     label: string;
@@ -34,6 +35,20 @@ export interface AlgorithmConfigFormProps<TConfig = unknown> {
     modal?: boolean;
 }
 
+/** A response map an algorithm can draw under its overlay, computed on demand for its last run. */
+export interface AlgorithmHeatmap {
+    /** The title of its controls in the results panel. */
+    title: string;
+    /** The map of a run: `result` is what `runWasm` returned, `pixels` the image it ran on. */
+    generate: (args: {
+        pixels: Uint8Array;
+        width: number;
+        height: number;
+        result: unknown;
+        colormap: HeatmapColormap;
+    }) => Promise<HeatmapImage>;
+}
+
 export interface AlgorithmDefinition {
     id: string;
     title: string;
@@ -51,6 +66,7 @@ export interface AlgorithmDefinition {
     summary: (result: unknown) => AlgorithmSummaryEntry[];
     diagnostics?: (result: unknown) => DiagnosticEntry[];
     presets?: AlgorithmPreset[];
+    heatmap?: AlgorithmHeatmap;
 }
 
 export interface AlgorithmRunResult {

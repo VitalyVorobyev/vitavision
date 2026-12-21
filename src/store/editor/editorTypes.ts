@@ -56,7 +56,6 @@ export interface FeatureMeta {
     offsetCells?: CellOffset | null | undefined;
     ringness?: number | undefined;
     coverage?: number | undefined;
-    status?: string | undefined;
 }
 
 export interface BaseFeature {
@@ -127,6 +126,8 @@ export interface DirectedPointFeature extends BaseFeature {
     score: number;
     contrast?: number | undefined;
     fitRms?: number | undefined;
+    /** Position covariance, px² (chess-corners under the `propagated` uncertainty). */
+    covariance?: { xx: number; xy: number; yy: number } | undefined;
 }
 
 export interface RingMarkerEllipse {
@@ -200,7 +201,7 @@ export type PanelMode = "configure" | "results";
  * The canvas layers the Layers menu switches: the `image` itself, the `features` a detector found,
  * the manual `annotations`, and the target's `algorithmOverlay` (lattice edges and labels).
  */
-export type OverlayVisibilityKey = "image" | "features" | "annotations" | "algorithmOverlay";
+export type OverlayVisibilityKey = "image" | "features" | "annotations" | "algorithmOverlay" | "uncertainty";
 
 export interface OverlayToggles {
     edges: boolean;

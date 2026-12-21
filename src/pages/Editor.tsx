@@ -68,6 +68,32 @@ function EditorPhoneNotice() {
     );
 }
 
+/** Revoke the editor's blob: URLs and take them out of the store (the gallery and the open image). */
+function scrubBlobUrls() {
+    const state = useEditorStore.getState();
+    for (const img of state.galleryImages) {
+        if (img.src.startsWith("blob:")) {
+            URL.revokeObjectURL(img.src);
+        }
+    }
+    if (state.imageSrc?.startsWith("blob:")) {
+        URL.revokeObjectURL(state.imageSrc);
+    }
+    useEditorStore.setState({
+        galleryImages: state.galleryImages.filter((img) => !img.src.startsWith("blob:")),
+        ...(state.imageSrc?.startsWith("blob:")
+            ? {
+                  imageSrc: null,
+                  imageName: null,
+                  imageWidth: 0,
+                  imageHeight: 0,
+                  imageSampleId: "upload" as const,
+                  simulation: null,
+              }
+            : {}),
+    });
+}
+
 export default function Editor() {
     const {
         activeTool,
@@ -101,30 +127,17 @@ export default function Editor() {
 
     // Revoke blob: URLs and scrub them from the store when the user leaves /editor.
     // Editor stays mounted across galleryMode toggles, so this only fires on route navigation.
+    // The scrub waits a task and skips when the editor is mounted again by then: React's
+    // StrictMode (dev) unmounts and remounts every component once on mount, and scrubbing there
+    // revoked a blob: URL handed over before the editor mounted (the generator's camera view).
+    const mountedRef = useRef(false);
     useEffect(() => {
+        mountedRef.current = true;
         return () => {
-            const state = useEditorStore.getState();
-            for (const img of state.galleryImages) {
-                if (img.src.startsWith("blob:")) {
-                    URL.revokeObjectURL(img.src);
-                }
-            }
-            if (state.imageSrc?.startsWith("blob:")) {
-                URL.revokeObjectURL(state.imageSrc);
-            }
-            useEditorStore.setState({
-                galleryImages: state.galleryImages.filter((img) => !img.src.startsWith("blob:")),
-                ...(state.imageSrc?.startsWith("blob:")
-                    ? {
-                          imageSrc: null,
-                          imageName: null,
-                          imageWidth: 0,
-                          imageHeight: 0,
-                          imageSampleId: "upload" as const,
-                          simulation: null,
-                      }
-                    : {}),
-            });
+            mountedRef.current = false;
+            setTimeout(() => {
+                if (!mountedRef.current) scrubBlobUrls();
+            }, 0);
         };
     }, []);
 

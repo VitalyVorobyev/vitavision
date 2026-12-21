@@ -20,11 +20,13 @@ import CanvasControlsPopover from "./canvas/CanvasControlsPopover";
 import { useCursorReadout } from "./hooks/useCursorReadout";
 import { usePixelSampler } from "./hooks/usePixelSampler";
 import { useDrawing } from "./hooks/useDrawing";
-import { useRadsymHeatmap } from "./algorithms/radsym/useRadsymHeatmap";
+import { useAlgorithmHeatmap } from "./algorithms/useAlgorithmHeatmap";
+import UncertaintyOverlay, { UNCERTAINTY_SCALE } from "./overlay/UncertaintyOverlay";
 import { isFeatureVisible } from "../../store/editor/featureGroups";
 import {
     useEditorStore,
     type CircleFeature,
+    type DirectedPointFeature,
     type Feature,
     type OverlayVisibilityKey,
 } from "../../store/editor/useEditorStore";
@@ -94,7 +96,7 @@ export default function CanvasWorkspace() {
     const setCursorPixel = useCursorReadout((s) => s.setPixel);
     useEffect(() => () => setCursorPixel(null), [setCursorPixel]);
 
-    useRadsymHeatmap();
+    useAlgorithmHeatmap();
 
     const drawing = useDrawing(activeTool, toolVersion, addFeature);
 
@@ -132,6 +134,16 @@ export default function CanvasWorkspace() {
     const selection = useMemo(() => (selectedFeatureId === null ? [] : [selectedFeatureId]), [selectedFeatureId]);
     const gridOverlay = overlayVisibility.algorithmOverlay;
 
+    // Corners that carry a position covariance (chess-corners with Uncertainty on).
+    const uncertain = useMemo(
+        () =>
+            visible.filter(
+                (feature): feature is DirectedPointFeature =>
+                    feature.type === "directed_point" && feature.covariance !== undefined,
+            ),
+        [visible],
+    );
+
     const image = useMemo(() => ({ width: imageWidth, height: imageHeight }), [imageWidth, imageHeight]);
     const hasLattice = lastAlgorithmResult ? hasLatticeOverlay(lastAlgorithmResult.algorithmId) : false;
 
@@ -140,8 +152,19 @@ export default function CanvasWorkspace() {
     const layers = useMemo<StageLayer[]>(
         () => [
             { id: "image", label: "Image", visible: overlayVisibility.image },
+            // Once a map has been computed (the results panel's "Show heatmap"), not before: an
+            // unrequested map would leave the menu reporting a hidden layer after every run.
             ...(heatmapData ? [{ id: "heatmap", label: "Heatmap", visible: heatmapVisible }] : []),
             { id: "features", label: "Detected features", visible: overlayVisibility.features },
+            ...(uncertain.length > 0
+                ? [
+                      {
+                          id: "uncertainty",
+                          label: `Uncertainty ×${UNCERTAINTY_SCALE}`,
+                          visible: overlayVisibility.uncertainty,
+                      },
+                  ]
+                : []),
             { id: "annotations", label: "Manual annotations", visible: overlayVisibility.annotations },
             {
                 id: "algorithmOverlay",
@@ -150,7 +173,7 @@ export default function CanvasWorkspace() {
                 disabled: !hasLattice,
             },
         ],
-        [overlayVisibility, heatmapData, heatmapVisible, hasLattice],
+        [overlayVisibility, heatmapData, heatmapVisible, uncertain.length, hasLattice],
     );
     const onLayerVisible = useCallback(
         (id: string, next: boolean) => {
@@ -272,6 +295,7 @@ export default function CanvasWorkspace() {
                             rgba={heatmapData.rgba}
                             width={heatmapData.width}
                             height={heatmapData.height}
+                            rect={heatmapData.rect}
                             opacity={heatmapOpacity}
                             visible={heatmapVisible}
                         />
@@ -290,6 +314,8 @@ export default function CanvasWorkspace() {
                     ))}
 
                     <CircleOverlay circles={circles} selectedIds={selection} layerIdPrefix="det" />
+
+                    {overlayVisibility.uncertainty && <UncertaintyOverlay corners={uncertain} />}
 
                     <AnnotationLayer
                         tool={activeTool}

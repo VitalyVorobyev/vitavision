@@ -1035,7 +1035,7 @@ for (const [label, config] of storedConfigs(radsymAlgorithm)) {
 console.log('PASS: ' + n + ' stored configs round-trip through with_config_json');
 
 // 3. What the worker builds from a stored config (library defaults, the document, the derived
-// radius_hint and the one-step refinement) is a valid document, read back unchanged.
+// radius_hint and the refinement without its centre step) is a valid document, read back unchanged.
 const W = ${JSON.stringify(fileURLToPath(new URL("../src/lib/wasm/worker/", import.meta.url)))};
 const { radsymDetectionConfig, handleRadsym } = await import(W + 'radsym.ts');
 const defaults = JSON.parse(mod.default_config_json());
@@ -1056,6 +1056,21 @@ if (start.circles.length < 60) throw new Error('radsym starting config: ' + star
 const outside = radii.filter((r) => !(r >= 18 && r <= 27));
 if (outside.length) throw new Error('radsym starting config: radii outside 18..27: ' + outside.slice(0, 5).join(', '));
 console.log('PASS: radsym starting config on ringgrid.png -> ' + start.circles.length + ' circles, radius ' + Math.min(...radii).toFixed(1) + '..' + Math.max(...radii).toFixed(1));
+// The centres against the ringgrid detector's on the same image: the median distance of the
+// matched circles stays below 1.2 px (0.8 px measured; 2.1 px with one radial-centre step).
+const rg = await import('@vitavision/ringgrid');
+await rg.default();
+const rgDetector = new rg.RinggridDetector(rg.default_board_json());
+const rgCentres = JSON.parse(rgDetector.detect_rgba(pixels, png.width, png.height)).detected_markers.map((m) => m.center);
+rgDetector.free();
+const centreErrors = start.circles
+    .map((c) => Math.min(...rgCentres.map(([x, y]) => Math.hypot(x - c.x, y - c.y))))
+    .filter((d) => d < 8)
+    .sort((a, b) => a - b);
+const medianError = centreErrors[Math.floor(centreErrors.length / 2)];
+if (centreErrors.length < 60 || !(medianError < 1.2))
+    throw new Error('radsym centres vs ringgrid: ' + centreErrors.length + ' matched, median ' + medianError + ' px, expected >= 60 and < 1.2');
+console.log('PASS: radsym centres agree with ringgrid centres: ' + centreErrors.length + ' matched, median ' + medianError.toFixed(2) + ' px');
 for (const [label, config] of storedConfigs(radsymAlgorithm)) {
     const result = await handleRadsym(pixels, png.width, png.height, config);
     if (result.circles.length === 0) throw new Error('radsym ' + label + ': no circles on ringgrid.png');
@@ -1168,6 +1183,119 @@ const cb = await handleCalibTarget('chessboard', ...image('chessboard.png'), che
 if (!cb.quality || typeof cb.quality.local_residual_rms_px !== 'number' || !(cb.cell_size > 0))
     throw new Error('chessboard: quality or cell_size missing: ' + JSON.stringify({ quality: cb.quality, cell_size: cb.cell_size }));
 console.log('PASS: chessboard quality.local_residual_rms_px ' + cb.quality.local_residual_rms_px.toFixed(3) + ' px, cell_size ' + cb.cell_size.toFixed(2) + ' px');
+process.exit(0);
+`,
+    },
+    {
+        name: "position uncertainty and response heatmaps (real worker handlers)",
+        code: `
+const { PNG } = await import('pngjs');
+const { readFileSync } = await import('fs');
+const SRC = ${JSON.stringify(fileURLToPath(new URL("../src/", import.meta.url)))};
+const W = SRC + 'lib/wasm/worker/';
+const { handleChessCorners, handleChessCornersHeatmap, radonHeatmapOffset, upscaleFactor } = await import(W + 'chessCorners.ts');
+const { handleRinggridHeatmap } = await import(W + 'ringgrid.ts');
+const { fieldRect } = await import(SRC + 'lib/heatmap.ts');
+const { initialConfig, radonConfig } = await import(SRC + 'components/editor/algorithms/chessCorners/config.ts');
+const { PROPAGATED_UNCERTAINTY } = await import(SRC + 'components/editor/algorithms/chessCorners/ui.ts');
+const mod = await import('@vitavision/chess-corners');
+await mod.default();
+const load = (name) => { const png = PNG.sync.read(readFileSync('public/' + name)); return { px: () => new Uint8Array(png.data), w: png.width, h: png.height }; };
+const board = load('chessboard.png');
+
+// 1. positionCovariance(): 3 floats per corner, finite with the propagated uncertainty, NaN with it
+//    off, on both strategies; none on upscaled input. Through the worker handler, every corner
+//    carries one and the summary has the median σ and the noise σ.
+for (const [label, base] of [['ChESS (editor start)', initialConfig], ['Radon', radonConfig]]) {
+    for (const on of [false, true]) {
+        const cfg = mod.DetectorConfig.fromJson(JSON.stringify({ ...base, uncertainty: on ? PROPAGATED_UNCERTAINTY : 'off' }));
+        const det = mod.ChessDetector.withConfig(cfg);
+        cfg.free();
+        const n = det.detect_rgba(board.px(), board.w, board.h).length / 7;
+        const cov = det.positionCovariance();
+        const finite = Array.from(cov).filter(Number.isFinite).length;
+        const sigma = det.noiseSigma();
+        det.free();
+        if (cov.length !== 3 * n) throw new Error(label + ': covariance length ' + cov.length + ', expected 3 x ' + n);
+        if (on && (finite !== cov.length || !(sigma > 0))) throw new Error(label + ' propagated: ' + finite + '/' + cov.length + ' finite, noise ' + sigma);
+        if (!on && (finite !== 0 || sigma !== undefined)) throw new Error(label + ' off: ' + finite + ' finite values, noise ' + sigma);
+    }
+    const result = await handleChessCorners(board.px(), board.w, board.h, { ...base, uncertainty: PROPAGATED_UNCERTAINTY });
+    const carried = result.corners.filter((c) => c.covariance).length;
+    if (carried !== result.corners.length || !(result.summary.median_sigma_px > 0.03 && result.summary.median_sigma_px < 0.3) || !(result.summary.noise_sigma > 0))
+        throw new Error(label + ' handler: ' + carried + '/' + result.corners.length + ' corners with a covariance, median σ ' + result.summary.median_sigma_px + ', noise ' + result.summary.noise_sigma);
+    console.log('PASS: ' + label + ': covariance 3 x ' + result.corners.length + ' finite (NaN when off), median σ ' + result.summary.median_sigma_px.toFixed(3) + ' px, noise σ ' + result.summary.noise_sigma.toFixed(3));
+}
+{
+    const result = await handleChessCorners(board.px(), board.w, board.h, { ...initialConfig, upscale: { fixed: 2 }, uncertainty: PROPAGATED_UNCERTAINTY });
+    if (result.corners.some((c) => c.covariance) || result.summary.median_sigma_px !== null)
+        throw new Error('upscaled input now reports a covariance: revisit the "No position uncertainty" diagnostic');
+    console.log('PASS: upscaled input reports no covariance (' + result.corners.length + ' corners), as the diagnostic says');
+}
+
+// 2. The heatmaps' sizes and placement. The ChESS response is one value per image pixel; the Radon
+//    heatmap is at its working scale, and its maxima sit on the detected corners once placed
+//    (parabolic peak of the raw map, mapped through the same offset the handler uses).
+{
+    const map = await handleChessCornersHeatmap(board.px(), board.w, board.h, initialConfig, 'magma');
+    if (map.width !== board.w || map.height !== board.h || map.rgba.length !== 4 * board.w * board.h || map.rect !== undefined)
+        throw new Error('ChESS response heatmap: ' + map.width + 'x' + map.height + ', rect ' + JSON.stringify(map.rect));
+    console.log('PASS: ChESS response heatmap is ' + map.width + 'x' + map.height + ', one value per image pixel');
+}
+const peak = (a, w, h, hx, hy, r) => {
+    let bx = -1, by = -1, bv = -Infinity;
+    for (let y = Math.max(1, Math.round(hy) - r); y <= Math.min(h - 2, Math.round(hy) + r); y++)
+        for (let x = Math.max(1, Math.round(hx) - r); x <= Math.min(w - 2, Math.round(hx) + r); x++) {
+            const v = a[y * w + x];
+            if (v > bv) { bv = v; bx = x; by = y; }
+        }
+    const fit = (l, c, r2) => { const d = l - 2 * c + r2; return d < 0 ? (0.5 * (l - r2)) / d : 0; };
+    return [bx + fit(a[by * w + bx - 1], bv, a[by * w + bx + 1]), by + fit(a[(by - 1) * w + bx], bv, a[(by + 1) * w + bx])];
+};
+for (const upscale of [1, 2]) {
+    const config = { ...radonConfig, ...(upscale > 1 && { upscale: { fixed: upscale } }) };
+    const cfg = mod.DetectorConfig.fromJson(JSON.stringify(config));
+    const det = mod.ChessDetector.withConfig(cfg);
+    cfg.free();
+    const raw = det.detect_rgba(board.px(), board.w, board.h);
+    const field = det.diagnostics_radon_heatmap_rgba(board.px(), board.w, board.h);
+    const fw = det.diagnostics_radon_heatmap_width(), fh = det.diagnostics_radon_heatmap_height(), scale = det.diagnostics_radon_heatmap_scale();
+    det.free();
+    const offset = radonHeatmapOffset(upscaleFactor(config));
+    let dx = 0, dy = 0, k = 0;
+    for (let i = 0; i < raw.length / 7; i++) {
+        const [x, y] = [raw[7 * i], raw[7 * i + 1]];
+        const [px, py] = peak(field, fw, fh, (x - offset) * scale, (y - offset) * scale, Math.ceil(scale));
+        dx += px / scale + offset - x; dy += py / scale + offset - y; k++;
+    }
+    [dx, dy] = [dx / k, dy / k];
+    if (fw !== board.w * scale || Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05)
+        throw new Error('Radon heatmap (upscale ' + upscale + '): ' + fw + 'x' + fh + ' at scale ' + scale + ', mean peak offset ' + dx.toFixed(3) + ',' + dy.toFixed(3) + ' px from the corners');
+    const map = await handleChessCornersHeatmap(board.px(), board.w, board.h, config, 'jet');
+    const expected = fieldRect({ scale, offset }, fw, fh, 1);
+    if (map.width !== fw || map.height !== fh || JSON.stringify(map.rect) !== JSON.stringify(expected))
+        throw new Error('Radon heatmap handler (upscale ' + upscale + '): ' + map.width + 'x' + map.height + ' rect ' + JSON.stringify(map.rect) + ', expected ' + JSON.stringify(expected));
+    console.log('PASS: Radon heatmap (upscale ' + upscale + ') ' + fw + 'x' + fh + ' at scale ' + scale + ', placed at ' + JSON.stringify(map.rect) + '; maxima vs corners mean offset ' + dx.toFixed(3) + ',' + dy.toFixed(3) + ' px over ' + k + ' corners');
+}
+
+// 3. ringgrid's proposal heatmap: image-sized, and every proposal sits on an integer maximum of it.
+{
+    const rg = await import('@vitavision/ringgrid');
+    await rg.default();
+    const img = load('ringgrid.png');
+    const boardJson = rg.default_board_json();
+    const det = rg.RinggridDetector.with_config(boardJson, rg.default_config_json(boardJson));
+    const proposals = JSON.parse(det.propose_with_heatmap_rgba(img.px(), img.w, img.h)).proposals;
+    const field = det.heatmap_f32();
+    const [fw, fh] = [det.heatmap_width(), det.heatmap_height()];
+    det.free();
+    const off = proposals.filter((p) => Math.abs(field[p.y * fw + p.x] - p.score) > 1e-3 * p.score).length;
+    if (fw !== img.w || fh !== img.h || field.length !== fw * fh || proposals.length < 60 || off > 0)
+        throw new Error('ringgrid heatmap ' + fw + 'x' + fh + ' (' + field.length + '), ' + proposals.length + ' proposals, ' + off + ' not on their map value');
+    const map = await handleRinggridHeatmap(img.px(), img.w, img.h, { board: JSON.parse(boardJson) }, 'hot');
+    if (map.width !== img.w || map.height !== img.h || map.rect !== undefined) throw new Error('ringgrid heatmap handler: ' + map.width + 'x' + map.height);
+    console.log('PASS: ringgrid proposal heatmap ' + fw + 'x' + fh + ', ' + proposals.length + ' proposals each on its map value');
+}
 process.exit(0);
 `,
     },

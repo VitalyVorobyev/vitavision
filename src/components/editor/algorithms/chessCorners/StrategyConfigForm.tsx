@@ -1,10 +1,10 @@
 import { SchemaValueForm } from "@vitavision/forms";
-import { Field, SegmentedControl, byDensity, useDensity } from "@vitavision/ui";
+import { Field, SegmentedControl, Switch, byDensity, useDensity } from "@vitavision/ui";
 
 import type { AlgorithmConfigFormProps } from "../types";
 import { initialConfig, radonConfig } from "./config";
 import { schema } from "./schema";
-import { radonUi, strategyOf, ui, type DetectorStrategy } from "./ui";
+import { PROPAGATED_UNCERTAINTY, radonUi, strategyOf, uncertaintyOn, ui, type DetectorStrategy } from "./ui";
 
 const STRATEGIES: { value: DetectorStrategy; label: string }[] = [
     { value: "chess", label: "ChESS" },
@@ -16,15 +16,18 @@ const STRATEGIES: { value: DetectorStrategy; label: string }[] = [
  * strategy. The two read some knobs differently (`threshold` is an absolute response floor for
  * ChESS and a fraction of the frame maximum for Radon), so switching loads that strategy's whole
  * default document rather than carrying values across: the editor's ChESS start
- * (`initialConfig`) or the library's `DetectorConfig.radon()`.
+ * (`initialConfig`) or the library's `DetectorConfig.radon()`. The one exception is the
+ * uncertainty switch, which means the same for both and is kept.
  */
 export function StrategyConfigForm({ config, onChange, disabled, modal }: AlgorithmConfigFormProps<unknown>) {
     const strategy = strategyOf(config);
     const size = byDensity(useDensity(), "md", "sm");
 
+    const document = config as Record<string, unknown>;
     const choose = (next: string) => {
         if (next === strategy) return;
-        onChange(structuredClone(next === "radon" ? radonConfig : initialConfig));
+        const start = structuredClone(next === "radon" ? radonConfig : initialConfig);
+        onChange(uncertaintyOn(config) ? { ...start, uncertainty: document.uncertainty } : start);
     };
 
     return (
@@ -39,6 +42,14 @@ export function StrategyConfigForm({ config, onChange, disabled, modal }: Algori
                     disabled={disabled}
                 />
             </Field>
+            <Switch
+                label="Uncertainty"
+                checked={uncertaintyOn(config)}
+                onCheckedChange={(on) =>
+                    onChange({ ...document, uncertainty: on ? structuredClone(PROPAGATED_UNCERTAINTY) : "off" })
+                }
+                disabled={disabled}
+            />
             <SchemaValueForm
                 key={strategy}
                 schema={schema}

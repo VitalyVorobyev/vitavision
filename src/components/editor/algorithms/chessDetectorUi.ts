@@ -17,8 +17,9 @@ import { hidden, hideContainers } from "./schemaTools";
  * The subpixel stage is two controls: the ChESS center of mass (`strategy.chess.center_of_mass`,
  * the detector's own localizer) and the optional image refiner (`refiner`, none by default,
  * or the saddle-point fit, which replaces the center of mass). `strategy.chess.on_refiner_reject`
- * (what happens to a corner the refiner rejects) and `uncertainty` (position covariance) are
- * not offered: the library default applies.
+ * (what happens to a corner the refiner rejects) is not offered: the library default applies.
+ * `uncertainty` (position covariance) is not a schema field either: the chess-corners form offers
+ * it as its own switch, and the board detectors keep the library default (off).
  */
 
 const at = (prefix: string, path: string): string => (prefix === "" ? path : `${prefix}.${path}`);

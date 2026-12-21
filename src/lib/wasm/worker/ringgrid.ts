@@ -1,5 +1,6 @@
 import { mapTargetBundle, mergeConfig, type TargetBundle, type RinggridScreenBundle } from "./util";
 import { getRinggridModule } from "./modules";
+import { fieldHeatmap, type HeatmapColormap, type HeatmapImage } from "../../heatmap";
 import { ringgridCountErrors } from "../../../components/targetgen/ringgridTarget";
 import type { RingGridConfig } from "../../../components/targetgen/types";
 
@@ -104,7 +105,7 @@ export function adaptRinggridResult(jsonStr: string, width: number, height: numb
 }
 
 /**
- * Run the ring-grid detector. `config` is `{ board, config }`: a target spec
+ * The ring-grid detector of a stored config. `config` is `{ board, config }`: a target spec
  * (`schemas/target_spec.json`) and a detection config (`schemas/detect_config.json`).
  *
  * The board goes in whole (it is a complete document; merging a default `hex` lattice into
@@ -113,12 +114,7 @@ export function adaptRinggridResult(jsonStr: string, width: number, height: numb
  * the fields the library derives from the board (the schema's `readOnly` ones) come from
  * there too. The config's `scale` selects the detection strategy; the detector just calls `detect`.
  */
-export async function handleRinggrid(
-    pixels: Uint8Array,
-    width: number,
-    height: number,
-    config: Record<string, unknown>,
-) {
+async function createRinggridDetector(config: Record<string, unknown>) {
     const mod = await getRinggridModule();
 
     const board =
@@ -135,7 +131,17 @@ export async function handleRinggrid(
         ...("scale" in overrides ? { scale: overrides.scale } : {}),
     };
 
-    const detector = mod.RinggridDetector.with_config(boardJson, JSON.stringify(detectConfig));
+    return mod.RinggridDetector.with_config(boardJson, JSON.stringify(detectConfig));
+}
+
+/** Run the ring-grid detector of `config` (see `createRinggridDetector`). */
+export async function handleRinggrid(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: Record<string, unknown>,
+) {
+    const detector = await createRinggridDetector(config);
     try {
         const t0 = performance.now();
         // The diagnostics variant returns the same detections plus per-marker fit/decode metrics
@@ -144,6 +150,34 @@ export async function handleRinggrid(
         const runtimeMs = performance.now() - t0;
 
         return adaptRinggridResult(resultJson, width, height, runtimeMs);
+    } finally {
+        detector.free();
+    }
+}
+
+/**
+ * The proposal stage's vote map, coloured: `propose_with_heatmap_rgba`, then `heatmap_f32()`
+ * (`heatmap_width()` × `heatmap_height()`, the image's size; ringgrid 0.20's proposals sit on its
+ * integer maxima, so pixel (i, j) is the image pixel (i, j)).
+ */
+export async function handleRinggridHeatmap(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: Record<string, unknown>,
+    colormap: HeatmapColormap,
+): Promise<HeatmapImage> {
+    const detector = await createRinggridDetector(config);
+    try {
+        detector.propose_with_heatmap_rgba(pixels, width, height);
+        const field = {
+            values: detector.heatmap_f32(),
+            width: detector.heatmap_width(),
+            height: detector.heatmap_height(),
+            scale: 1,
+            offset: 0,
+        };
+        return fieldHeatmap(field, colormap);
     } finally {
         detector.free();
     }

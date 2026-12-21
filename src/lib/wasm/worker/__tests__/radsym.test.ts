@@ -45,13 +45,13 @@ describe("radsymDetectionConfig", () => {
         expect(radsymDetectionConfig(RADSYM_DEFAULTS, { radii: [] }).radius_hint).toBe(RADSYM_DEFAULTS.radius_hint);
     });
 
-    it("fixes the refinement to one step, over the rest of the refinement defaults", () => {
+    it("switches the centre step off, over the rest of the refinement defaults", () => {
         const config = radsymDetectionConfig(RADSYM_DEFAULTS, {
             advanced: { refinement: { convergence_tol: 0.1, max_center_drift: 0.5, max_iterations: 4 } },
         });
         const refinement = refinementOf(config);
-        expect(refinement.convergence_tol).toBe(1000);
-        expect(refinement.max_center_drift).toBe(1);
+        expect(refinement.convergence_tol).toBe(0.1);
+        expect(refinement.max_center_drift).toBe(1e-6);
         expect(refinement.max_iterations).toBe(4);
         expect(refinement.advanced).toEqual(refinementOf(RADSYM_DEFAULTS).advanced);
     });
@@ -79,35 +79,25 @@ describe("radsymDetectionConfig", () => {
             advanced: {
                 frst: { smoothing_factor: 0.2 },
                 nms: { radius: 15, max_detections: 150 },
-                refinement: { convergence_tol: 1000, max_center_drift: 1 },
+                refinement: { max_center_drift: 1e-6 },
             },
         });
     });
 });
 
 describe("adaptRadsymDetailedResult", () => {
-    it("maps a stride-8 buffer into circles with radius, scores and status", () => {
+    it("maps a stride-8 buffer into circles with radius and scores", () => {
         const raw = makeRaw([{ x: 10, y: 20, r: 22.5, score: 0.9, ringness: 0.95, coverage: 0.82, status: 0 }]);
         const result = adaptRadsymDetailedResult(raw, 100, 100, 4);
         expect(result.status).toBe("success");
         expect(result.circles).toHaveLength(1);
         const circle = result.circles[0]!;
-        expect(circle).toMatchObject({ x: 10, y: 20, radius: 22.5, status: "Converged" });
+        expect(circle).toMatchObject({ x: 10, y: 20, radius: 22.5 });
         expect(circle.score).toBeCloseTo(0.9);
         expect(circle.ringness).toBeCloseTo(0.95);
         expect(circle.coverage).toBeCloseTo(0.82);
         expect(typeof circle.id).toBe("string");
         expect(result.summary).toEqual({ count: 1, runtime_ms: 4 });
-    });
-
-    it("names every refinement status", () => {
-        const raw = makeRaw([0, 1, 2, 3].map((status) => ({ x: status, y: 0, r: 5, score: 1 - status / 10, status })));
-        expect(adaptRadsymDetailedResult(raw, 10, 10, 1).circles.map((c) => c.status)).toEqual([
-            "Converged",
-            "MaxIterations",
-            "Degenerate",
-            "OutOfBounds",
-        ]);
     });
 
     it("sorts circles by score descending", () => {

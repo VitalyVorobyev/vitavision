@@ -167,5 +167,29 @@
         "y": 43.84812927246094
       }
     ]
+  },
+  "puzzlepole": {
+    "sample": "puzzlepole",
+    "total": 88,
+    "kinds": {
+      "labeled_point": 88
+    },
+    "firstPositions": [
+      {
+        "type": "labeled_point",
+        "x": 129.82742309570312,
+        "y": 161.2419891357422
+      },
+      {
+        "type": "labeled_point",
+        "x": 165.4668426513672,
+        "y": 165.5337677001953
+      },
+      {
+        "type": "labeled_point",
+        "x": 210.00411987304688,
+        "y": 168.314208984375
+      }
+    ]
   }
 }

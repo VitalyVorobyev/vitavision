@@ -144,6 +144,15 @@ export async function detectPuzzleboardWasm(
     return postDetection("puzzleboard", pixels, width, height, config);
 }
 
+export async function detectPuzzlepoleWasm(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: unknown,
+): Promise<unknown> {
+    return postDetection("puzzlepole", pixels, width, height, config);
+}
+
 export async function generatePuzzleboardPngWasm(
     rows: number,
     cols: number,

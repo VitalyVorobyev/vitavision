@@ -16,7 +16,7 @@ export type FeatureType =
     | "circle"
     | "labeled_point";
 export type FeatureSource = "manual" | "algorithm";
-export type SampleId = "chessboard" | "charuco" | "markerboard" | "ringgrid" | "puzzleboard" | "upload";
+export type SampleId = "chessboard" | "charuco" | "markerboard" | "ringgrid" | "puzzleboard" | "puzzlepole" | "upload";
 
 export interface Point2D {
     x: number;

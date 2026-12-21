@@ -14,7 +14,7 @@ links:
   npm: "https://www.npmjs.com/package/@vitavision/ringgrid"
 algorithms: [ringgrid]
 builtOn: [radsym]
-relatedAtlas: [loy-fast-radial-symmetry, fitzgibbon-direct-ellipse-fit, fischler-bolles-ransac, homography]
+relatedAtlas: [fitzgibbon-direct-ellipse-fit, fischler-bolles-ransac, homography]
 cover: images/labs/ringgrid.webp
 ---
 

@@ -3,10 +3,8 @@ import type { DirectedPointFeature, Feature } from "../../../../store/editor/use
 import type { ChessCornersResult } from "../../../../lib/types";
 import { detectChessCornersWasm } from "../../../../lib/wasm/wasmWorkerProxy";
 
-import { createConfigForm } from "../createConfigForm";
 import { initialConfig, presets } from "./config";
-import { schema } from "./schema";
-import { ui } from "./ui";
+import { StrategyConfigForm } from "./StrategyConfigForm";
 
 const toDiagnostics = (result: ChessCornersResult): DiagnosticEntry[] => {
     const entries: DiagnosticEntry[] = [];
@@ -69,7 +67,7 @@ export const chessCornersAlgorithm: AlgorithmDefinition = {
     initialConfig,
     presets,
     executionModes: ["wasm"],
-    ConfigComponent: createConfigForm({ schema, ui }),
+    ConfigComponent: StrategyConfigForm,
     run: () => Promise.reject(new Error("ChESS corner detection is only available via client-side WASM.")),
     runWasm: ({ pixels, width, height, config }) => detectChessCornersWasm(pixels, width, height, config),
     toFeatures: (result, runId) => toFeatures(result as ChessCornersResult, runId),

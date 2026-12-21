@@ -48,7 +48,7 @@ and narrative update in the same pull request.
 | M | Goal | State | Next action |
 |---|---|---|---|
 | M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **done** (#279, narratives PR) | follow-up: wave 4, 5 and 8 pages into narratives (below) |
-| M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (map PR) | owner call on two lab → Atlas links (below) |
+| M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (#286) | — |
 | M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | planned | M3a: deepen the four native labs, one PR per library |
 | M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | waits for PDFs | ingest the papers in `coverage.md` § PDFs needed from the owner |
 | M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | after M2 | — |
@@ -85,10 +85,8 @@ map (ten libraries in five layers; stacked chips below 1024 px); a lab page list
 `relatedAtlas` was filled from evidence in each library's repository (five labs had none; viva-genicam
 keeps none). A `stage` field was dropped: the dependency layers already give the order.
 
-Open for the owner: `calib-targets → geiger-chessboard-detector` and
-`ringgrid → loy-fast-radial-symmetry` have no support in the library repositories (calib-targets never
-names Geiger; ringgrid votes with radsym's RSD, which has no Atlas page). Both links are kept until
-decided. An RSD page (Barnes 2008) and a position-based servoing page would close two gaps the map
+The owner removed two links with no support in the library repositories (2026-12-21):
+`calib-targets → geiger-chessboard-detector` and `ringgrid → loy-fast-radial-symmetry`. An RSD page (Barnes 2008) and a position-based servoing page would close two gaps the map
 exposed.
 
 ### M3 — Portal hosts the demos
@@ -100,8 +98,10 @@ exposed.
   held back — most radii were unrefined on the sample and three algorithms take the radius from the
   hidden `radius_hint`), chess-corners covariance and response / Radon heatmaps, ringgrid proposal
   heatmap, `detect_*_best` sweeps, a PuzzlePole detector (the generator prints a target the editor
-  cannot detect), and the generator → editor round trip (no channel for the image today). Exposing the
-  Radon strategy is the owner's call: the form hides it on purpose.
+  cannot detect), and the generator → editor round trip (no channel for the image today).
+  Done second (Radon and PuzzlePole PR): a ChESS | Radon switch on chess-corners that loads each
+  strategy's library defaults; `puzzlepole` as the eighth editor algorithm, sampled on the rendered
+  cylinder view from the calib-targets test data (no real pole photo exists yet).
 - **M3b** — new native labs once the WASM packages are on npm (none is, 2026-12-21):
   vision-metrology, corrmatch-rs, calibration-rs.
 - **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page

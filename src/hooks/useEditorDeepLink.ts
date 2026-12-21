@@ -21,6 +21,7 @@ const VALID_SAMPLE_IDS = new Set<SampleId>([
     "markerboard",
     "ringgrid",
     "puzzleboard",
+    "puzzlepole",
     "upload",
 ]);
 

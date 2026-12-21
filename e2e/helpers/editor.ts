@@ -20,6 +20,7 @@ export const ALGORITHM_SAMPLES: Record<string, { sample: string; title: string }
     ringgrid: { sample: "ringgrid", title: "Ring Grid" },
     radsym: { sample: "ringgrid", title: "Radial Symmetry" },
     puzzleboard: { sample: "puzzleboard", title: "PuzzleBoard" },
+    puzzlepole: { sample: "puzzlepole", title: "PuzzlePole" },
 };
 
 export const canvas = (page: Page): Locator => page.getByTestId("editor-canvas");

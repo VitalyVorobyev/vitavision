@@ -12,9 +12,9 @@ links:
   crates: "https://crates.io/crates/calib-targets"
   pypi: "https://pypi.org/project/calib-targets/"
   npm: "https://www.npmjs.com/package/@vitavision/calib-targets"
-algorithms: [chessboard, charuco, markerboard, puzzleboard]
+algorithms: [chessboard, charuco, markerboard, puzzleboard, puzzlepole]
 builtOn: [chess-corners]
-relatedAtlas: [puzzleboard, topological-grid-recovery, shu-topological-grid, geiger-chessboard-detector, aruco-fiducial-markers, apriltag, homography]
+relatedAtlas: [puzzleboard, topological-grid-recovery, shu-topological-grid, aruco-fiducial-markers, apriltag, homography]
 relatedPosts: [02-topological-grid-reconstruction]
 cover: images/labs/calib-targets.webp
 ---

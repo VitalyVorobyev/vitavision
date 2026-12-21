@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -27,6 +27,7 @@ const fixtures = vi.hoisted(() => ({
                     crates: "https://crates.io/crates/native",
                 },
                 algorithms: ["chessboard", "charuco"],
+                builtOn: ["external-lab"],
                 relatedAtlas: ["some-algorithm"],
                 relatedPosts: ["a-post"],
                 cover: "images/labs/native-lab.webp",
@@ -54,6 +55,7 @@ const fixtures = vi.hoisted(() => ({
                 order: 1,
                 languages: ["python"],
                 links: { repo: "https://github.com/example/draft", demo: "https://example.github.io/draft/" },
+                builtOn: ["native-lab"],
                 draft: true,
             },
         },
@@ -125,6 +127,30 @@ describe("LabsIndex", () => {
         expect(screen.queryByRole("heading", { name: "Tooling" })).not.toBeInTheDocument();
     });
 
+    it("maps the labs that build on one another, leaving drafts off", () => {
+        renderAt("/labs");
+        const map = screen.getByRole("navigation", { name: "Library map" });
+        const [native] = within(map).getAllByRole("link", { name: "Native lab" });
+        expect(native).toHaveAttribute("href", "/labs/native-lab");
+        expect(within(map).getAllByRole("link", { name: "External lab" }).length).toBeGreaterThan(0);
+        expect(within(map).queryByText("Draft lab")).not.toBeInTheDocument();
+    });
+
+    it("emphasises a node on the first tap and leaves the page only on the second", () => {
+        renderAt("/labs");
+        const map = screen.getByRole("navigation", { name: "Library map" });
+        const chip = within(map)
+            .getAllByRole("link", { name: "Native lab" })
+            .find((link) => link.closest("svg") === null)!;
+        fireEvent.pointerDown(chip, { pointerType: "touch" });
+        fireEvent.click(chip);
+        expect(screen.getByRole("heading", { level: 1, name: "Labs" })).toBeInTheDocument();
+        expect(chip).toHaveClass("underline");
+        fireEvent.pointerDown(chip, { pointerType: "touch" });
+        fireEvent.click(chip);
+        expect(screen.queryByRole("heading", { level: 1, name: "Labs" })).not.toBeInTheDocument();
+    });
+
     it("gives a cover a text alternative", () => {
         renderAt("/labs");
         expect(screen.getByAltText(/Native lab detector running on a sample image/)).toHaveAttribute(
@@ -158,6 +184,9 @@ describe("LabPage", () => {
 
         expect(screen.getByRole("link", { name: "Some algorithm" })).toHaveAttribute("href", "/atlas/some-algorithm");
         expect(screen.getByRole("link", { name: "A post" })).toHaveAttribute("href", "/blog/a-post");
+        expect(screen.getByRole("heading", { name: "Built on" })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: "External lab" })).toHaveAttribute("href", "/labs/external-lab");
+        expect(screen.queryByRole("heading", { name: "Used by" })).not.toBeInTheDocument();
     });
 
     it("offers an external lab's book as its primary action and no editor link", async () => {
@@ -169,6 +198,9 @@ describe("LabPage", () => {
         expect(book).toHaveAttribute("target", "_blank");
         expect(screen.queryByRole("link", { name: /workbench/ })).not.toBeInTheDocument();
         expect(screen.queryByRole("heading", { name: "In the Atlas" })).not.toBeInTheDocument();
+        // The draft lab built on native-lab stays hidden; native-lab is built on this one.
+        expect(screen.getByRole("link", { name: "Native lab" })).toHaveAttribute("href", "/labs/native-lab");
+        expect(screen.queryByRole("heading", { name: "Built on" })).not.toBeInTheDocument();
     });
 
     it("renders the not-found state for an unknown or draft lab", () => {

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { demoPages, labPages } from "../generated/content-index.ts";
 import SeoHead from "../components/seo/SeoHead.tsx";
 import LabCard from "../components/labs/LabCard.tsx";
+import EcosystemMap from "../components/labs/EcosystemMap.tsx";
 import DemoCard from "../components/demos/DemoCard.tsx";
 import { groupLabs } from "../lib/content/labGroups.ts";
 import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
@@ -10,7 +11,8 @@ const sectionHeading = "text-sm font-semibold uppercase tracking-wider text-fg-m
 
 export default function LabsIndex() {
     const isAdmin = useIsAdmin();
-    const groups = useMemo(() => groupLabs(labPages.filter((lab) => isAdmin || !lab.frontmatter.draft)), [isAdmin]);
+    const visible = useMemo(() => labPages.filter((lab) => isAdmin || !lab.frontmatter.draft), [isAdmin]);
+    const groups = useMemo(() => groupLabs(visible), [visible]);
     const explainers = demoPages.filter((demo) => isAdmin || !demo.frontmatter.draft);
 
     return (
@@ -19,12 +21,9 @@ export default function LabsIndex() {
                 title="Labs"
                 description="Open-source computer vision libraries, each with a page and a live demo: detection, calibration, metrology, guidance and cameras."
             />
-            <header className="space-y-4">
+            <header className="space-y-8">
                 <h1 className="text-4xl font-bold tracking-tight">Labs</h1>
-                <p className="max-w-[68ch] text-lg text-fg-muted">
-                    The open-source libraries behind this site. Those marked &ldquo;Runs here&rdquo; open in the editor
-                    with a sample image loaded; the others link to the library&rsquo;s own demo or book.
-                </p>
+                <EcosystemMap labs={visible} />
             </header>
 
             {groups.map((group) => (

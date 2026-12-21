@@ -11,6 +11,7 @@ interface RelationshipSidebarProps {
     result: RelationDisplayResult;
     supersededBy?: string | undefined;
     sectionsOpen: boolean;
+    libraries: ResolvedLink[];
     resolvedNarratives: ResolvedLink[];
     resolvedPosts: ResolvedLink[];
     resolvedDemos: ResolvedLink[];
@@ -20,16 +21,18 @@ export default function RelationshipSidebar({
     result,
     supersededBy,
     sectionsOpen,
+    libraries,
     resolvedNarratives,
     resolvedPosts,
     resolvedDemos,
 }: RelationshipSidebarProps) {
-    const hasAlsoSee = resolvedPosts.length + resolvedDemos.length + resolvedNarratives.length > 0;
+    const hasAlsoSee = libraries.length + resolvedPosts.length + resolvedDemos.length + resolvedNarratives.length > 0;
     if (!result.hasGraphContent && !hasAlsoSee && !result.hasSuccessor) return null;
 
     // Determine which "Also see" section renders first (gets the border-top separator).
-    const narrativesFirst = resolvedNarratives.length > 0;
-    const postsFirst = !narrativesFirst && resolvedPosts.length > 0;
+    const librariesFirst = libraries.length > 0;
+    const narrativesFirst = !librariesFirst && resolvedNarratives.length > 0;
+    const postsFirst = !librariesFirst && !narrativesFirst && resolvedPosts.length > 0;
 
     return (
         <div className="border border-line rounded-[10px] bg-surface p-[18px]">
@@ -53,6 +56,13 @@ export default function RelationshipSidebar({
                 defaultOpen={sectionsOpen}
             />
             <LinkSection
+                heading="Libraries"
+                items={libraries}
+                icon="◇"
+                defaultOpen={sectionsOpen}
+                borderTop={librariesFirst}
+            />
+            <LinkSection
                 heading="Narratives"
                 items={resolvedNarratives}
                 icon="✦"
@@ -71,7 +81,7 @@ export default function RelationshipSidebar({
                 items={resolvedDemos}
                 icon="▶"
                 defaultOpen={sectionsOpen}
-                borderTop={!narrativesFirst && !postsFirst && resolvedDemos.length > 0}
+                borderTop={!librariesFirst && !narrativesFirst && !postsFirst && resolvedDemos.length > 0}
             />
         </div>
     );

@@ -3718,10 +3718,27 @@ export const labPages: LabIndexEntry[] = [
         "crates": "https://crates.io/crates/vision-calibration",
         "pypi": "https://pypi.org/project/vision-calibration/"
       },
+      "builtOn": [
+        "chess-corners",
+        "calib-targets",
+        "ringgrid",
+        "vision-metrology"
+      ],
       "relatedAtlas": [
         "zhang-planar-calibration",
+        "hand-eye-calibration",
         "tsai-lenz-handeye",
+        "daniilidis-dual-quaternion-handeye",
+        "pinhole-camera-model",
         "camera-distortion-models",
+        "kannala-brandt-model",
+        "homography",
+        "dlt-normalisation",
+        "fischler-bolles-ransac",
+        "kneip-p3p",
+        "epnp",
+        "fundamental-matrix-eight-point",
+        "stereo-rectification",
         "bundle-adjustment"
       ],
       "cover": "images/labs/calibration-rs.webp",
@@ -3800,6 +3817,16 @@ export const labPages: LabIndexEntry[] = [
         "repo": "https://github.com/VitalyVorobyev/vision-guidance",
         "docs": "https://vitalyvorobyev.github.io/vision-guidance/"
       },
+      "builtOn": [
+        "etendue",
+        "vision-metrology"
+      ],
+      "relatedAtlas": [
+        "visual-servoing",
+        "image-based-visual-servoing",
+        "hybrid-2-5d-visual-servoing",
+        "icp-registration"
+      ],
       "cover": "images/labs/vision-guidance.webp",
       "readingTimeMinutes": 1
     }
@@ -3823,6 +3850,15 @@ export const labPages: LabIndexEntry[] = [
         "crates": "https://crates.io/crates/vision-metrology",
         "pypi": "https://pypi.org/project/vision-metrology/"
       },
+      "builtOn": [
+        "corrmatch-rs"
+      ],
+      "relatedAtlas": [
+        "fitzgibbon-direct-ellipse-fit",
+        "lucas-kanade",
+        "ransac",
+        "image-pyramid"
+      ],
       "cover": "images/labs/vision-metrology.webp",
       "readingTimeMinutes": 1
     }
@@ -3865,6 +3901,13 @@ export const labPages: LabIndexEntry[] = [
         "repo": "https://github.com/VitalyVorobyev/calib-light",
         "docs": "https://vitalyvorobyev.github.io/calib-light/"
       },
+      "builtOn": [
+        "etendue"
+      ],
+      "relatedAtlas": [
+        "pinhole-camera-model",
+        "camera-distortion-models"
+      ],
       "cover": "images/labs/calib-light.webp",
       "readingTimeMinutes": 1
     }
@@ -3897,11 +3940,17 @@ export const labPages: LabIndexEntry[] = [
         "markerboard",
         "puzzleboard"
       ],
+      "builtOn": [
+        "chess-corners"
+      ],
       "relatedAtlas": [
         "puzzleboard",
         "topological-grid-recovery",
         "shu-topological-grid",
-        "geiger-chessboard-detector"
+        "geiger-chessboard-detector",
+        "aruco-fiducial-markers",
+        "apriltag",
+        "homography"
       ],
       "relatedPosts": [
         "02-topological-grid-reconstruction"
@@ -3928,6 +3977,11 @@ export const labPages: LabIndexEntry[] = [
         "crates": "https://crates.io/crates/corrmatch",
         "pypi": "https://pypi.org/project/corrmatch/"
       },
+      "relatedAtlas": [
+        "fast-normalized-cross-correlation",
+        "integral-image",
+        "image-pyramid"
+      ],
       "cover": "images/labs/corrmatch-rs.webp",
       "readingTimeMinutes": 1
     }
@@ -3947,6 +4001,12 @@ export const labPages: LabIndexEntry[] = [
         "repo": "https://github.com/VitalyVorobyev/etendue",
         "docs": "https://vitalyvorobyev.github.io/etendue/"
       },
+      "builtOn": [
+        "calibration-rs"
+      ],
+      "relatedAtlas": [
+        "hand-eye-calibration"
+      ],
       "cover": "images/labs/etendue.webp",
       "readingTimeMinutes": 1
     }
@@ -3995,8 +4055,14 @@ export const labPages: LabIndexEntry[] = [
       "algorithms": [
         "ringgrid"
       ],
+      "builtOn": [
+        "radsym"
+      ],
       "relatedAtlas": [
-        "loy-fast-radial-symmetry"
+        "loy-fast-radial-symmetry",
+        "fitzgibbon-direct-ellipse-fit",
+        "fischler-bolles-ransac",
+        "homography"
       ],
       "cover": "images/labs/ringgrid.webp",
       "readingTimeMinutes": 1
@@ -4028,7 +4094,8 @@ export const labPages: LabIndexEntry[] = [
       ],
       "relatedAtlas": [
         "loy-fast-radial-symmetry",
-        "ni-generalized-fast-radial-symmetry"
+        "ni-generalized-fast-radial-symmetry",
+        "fitzgibbon-direct-ellipse-fit"
       ],
       "cover": "images/labs/radsym.webp",
       "readingTimeMinutes": 1

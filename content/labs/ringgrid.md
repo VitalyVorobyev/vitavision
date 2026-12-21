@@ -13,7 +13,8 @@ links:
   pypi: "https://pypi.org/project/ringgrid/"
   npm: "https://www.npmjs.com/package/@vitavision/ringgrid"
 algorithms: [ringgrid]
-relatedAtlas: [loy-fast-radial-symmetry]
+builtOn: [radsym]
+relatedAtlas: [loy-fast-radial-symmetry, fitzgibbon-direct-ellipse-fit, fischler-bolles-ransac, homography]
 cover: images/labs/ringgrid.webp
 ---
 

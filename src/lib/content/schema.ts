@@ -307,6 +307,8 @@ export const labFrontmatterSchema = z
             })
             .strict(),
         algorithms: z.array(z.string().min(1)).optional(),
+        /** Lab slugs this library depends on in code (its manifest's dependencies). */
+        builtOn: z.array(z.string().min(1)).optional(),
         relatedAtlas: z.array(z.string().min(1)).optional(),
         relatedPosts: z.array(z.string().min(1)).optional(),
         cover: z

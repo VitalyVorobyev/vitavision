@@ -2,6 +2,7 @@ import { useState } from "react";
 import { blogPosts, demoPages } from "../../generated/content-index.ts";
 import { narrativeRefs } from "../../generated/narrative-refs.ts";
 import { useIsAdmin } from "../../lib/auth/useIsAdmin.ts";
+import { labsForAtlasPage } from "../../lib/content/atlasLabs.ts";
 import { buildRelationDisplay, hasRawGraphEdges } from "../../lib/atlas/relationDisplay.ts";
 import type { TypedRelation } from "../../lib/atlas/relationDisplay.ts";
 import RelationshipSidebar from "./relationship/RelationshipSidebar.tsx";
@@ -44,7 +45,10 @@ export default function RelationshipPanel({
         href: `/atlas/narratives/${ref.slug}`,
     }));
 
-    if (!hasRawGraphEdges(slug) && resolvedNarratives.length === 0) return null;
+    // Libraries whose lab page lists this page.
+    const libraries = labsForAtlasPage(slug);
+
+    if (!hasRawGraphEdges(slug) && resolvedNarratives.length === 0 && libraries.length === 0) return null;
 
     const result = buildRelationDisplay(slug, { supersededBy, showDrafts: isAdmin });
 
@@ -77,6 +81,7 @@ export default function RelationshipPanel({
                 result={result}
                 supersededBy={supersededBy}
                 sectionsOpen={sectionsOpen}
+                libraries={libraries}
                 resolvedNarratives={resolvedNarratives}
                 resolvedPosts={resolvedPosts}
                 resolvedDemos={resolvedDemos}
@@ -84,5 +89,5 @@ export default function RelationshipPanel({
         );
     }
 
-    return <RelationshipBlock result={result} supersededBy={supersededBy} />;
+    return <RelationshipBlock result={result} supersededBy={supersededBy} libraries={libraries} />;
 }

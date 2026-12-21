@@ -11,6 +11,8 @@ links:
   docs: "https://vitalyvorobyev.github.io/vision-metrology/book/"
   crates: "https://crates.io/crates/vision-metrology"
   pypi: "https://pypi.org/project/vision-metrology/"
+builtOn: [corrmatch-rs]
+relatedAtlas: [fitzgibbon-direct-ellipse-fit, lucas-kanade, ransac, image-pyramid]
 cover: images/labs/vision-metrology.webp
 ---
 

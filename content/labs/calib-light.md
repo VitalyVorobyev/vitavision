@@ -8,6 +8,8 @@ mode: external
 links:
   repo: "https://github.com/VitalyVorobyev/calib-light"
   docs: "https://vitalyvorobyev.github.io/calib-light/"
+builtOn: [etendue]
+relatedAtlas: [pinhole-camera-model, camera-distortion-models]
 cover: images/labs/calib-light.webp
 ---
 

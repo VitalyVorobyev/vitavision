@@ -13,7 +13,7 @@ links:
   pypi: "https://pypi.org/project/radsym/"
   npm: "https://www.npmjs.com/package/@vitavision/radsym"
 algorithms: [radsym]
-relatedAtlas: [loy-fast-radial-symmetry, ni-generalized-fast-radial-symmetry]
+relatedAtlas: [loy-fast-radial-symmetry, ni-generalized-fast-radial-symmetry, fitzgibbon-direct-ellipse-fit]
 cover: images/labs/radsym.webp
 ---
 

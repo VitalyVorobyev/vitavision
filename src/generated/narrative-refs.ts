@@ -30,6 +30,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Calibration Changed the Target"
     },
     {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    },
+    {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
     }
@@ -64,6 +68,66 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Calibration Changed the Target"
     }
   ],
+  "hand-eye-calibration": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "tsai-lenz-handeye": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "horaud-dornaika-handeye": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "dornaika-robot-world-handeye": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "daniilidis-dual-quaternion-handeye": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "andreff-sfm-handeye": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "visual-servoing": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "image-based-visual-servoing": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "hybrid-2-5d-visual-servoing": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
+  "photometric-visual-servoing": [
+    {
+      "slug": "closing-the-loop-with-a-camera",
+      "title": "Closing the Loop with a Camera"
+    }
+  ],
   "monocular-depth-estimation": [
     {
       "slug": "depth-becomes-general-geometry",
@@ -90,6 +154,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "foundation-models-for-vision",
       "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
     },
     {
       "slug": "where-did-the-inductive-bias-go",
@@ -400,6 +468,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Foundation Models for Vision"
     },
     {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    },
+    {
       "slug": "where-did-the-inductive-bias-go",
       "title": "Where Did the Inductive Bias Go?"
     }
@@ -442,6 +514,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "foundation-models-for-vision",
       "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
     }
   ],
   "siglip-2": [
@@ -528,6 +604,78 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Four Answers to Rectification"
     }
   ],
+  "siglip": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "blip": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "flamingo": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "blip-2": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "llava": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "rt-1": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "palm-e": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "rt-2": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "diffusion-policy": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "octo": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "openvla": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
+  "pi0": [
+    {
+      "slug": "from-seeing-to-acting",
+      "title": "From Seeing to Acting"
+    }
+  ],
   "optical-flow": [
     {
       "slug": "local-versus-global-motion",
@@ -538,6 +686,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "local-versus-global-motion",
       "title": "Local Versus Global Motion"
+    },
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
     }
   ],
   "horn-schunck": [
@@ -556,6 +708,102 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "local-versus-global-motion",
       "title": "Local Versus Global Motion"
+    },
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "object-pose-estimation": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "icp-registration": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    },
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "fpfh-sac-ia": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "point-pair-feature-matching": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "epnp": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "dope": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "pvnet": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "mask-rcnn": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    },
+    {
+      "slug": "segmentation-from-energy-to-prompt",
+      "title": "Segmentation, from Energy to Prompt"
+    }
+  ],
+  "posecnn": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "densefusion": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "nocs": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "cosypose": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "megapose": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "foundationpose": [
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
     }
   ],
   "spatially-varying-image-stitching": [
@@ -624,12 +872,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Segmentation, from Energy to Prompt"
     }
   ],
-  "mask-rcnn": [
-    {
-      "slug": "segmentation-from-energy-to-prompt",
-      "title": "Segmentation, from Energy to Prompt"
-    }
-  ],
   "segformer": [
     {
       "slug": "segmentation-from-energy-to-prompt",
@@ -664,6 +906,102 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Vision Under a Latency Budget"
     }
   ],
+  "fast-corner-detector": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    },
+    {
+      "slug": "vision-under-a-latency-budget",
+      "title": "Vision Under a Latency Budget"
+    }
+  ],
+  "monoslam": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "msckf": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "ptam": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "kinectfusion": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "orb": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
+    },
+    {
+      "slug": "vision-under-a-latency-budget",
+      "title": "Vision Under a Latency Budget"
+    }
+  ],
+  "lsd-slam": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "svo": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "orb-slam": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "orb-slam2": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "dso": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "vins-mono": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "orb-slam3": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "droid-slam": [
+    {
+      "slug": "slam-from-filters-to-learned-bundle-adjustment",
+      "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
   "feature-matching": [
     {
       "slug": "the-geometry-pipeline-collapses",
@@ -690,16 +1028,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "where-did-the-inductive-bias-go",
       "title": "Where Did the Inductive Bias Go?"
-    }
-  ],
-  "orb": [
-    {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
-    },
-    {
-      "slug": "vision-under-a-latency-budget",
-      "title": "Vision Under a Latency Budget"
     }
   ],
   "superpoint": [
@@ -752,12 +1080,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
-    }
-  ],
-  "fast-corner-detector": [
-    {
-      "slug": "vision-under-a-latency-budget",
-      "title": "Vision Under a Latency Budget"
     }
   ],
   "brief": [

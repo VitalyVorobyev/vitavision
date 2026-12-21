@@ -14,8 +14,9 @@ import { defineConfig, devices } from "@playwright/test";
 //              renderer migration must not move a pixel. Reduced motion is emulated, so
 //              entrance animations render settled.
 //
-//   e2e        Behavioural specs: the editor (editor-algorithms, editor-drawing, targetgen-camera-view) and the
-//              Atlas narrative reading strip (narrative-strip). The editor specs assert on
+//   e2e        Behavioural specs: the editor (editor-algorithms, editor-drawing, targetgen-camera-view), the
+//              Atlas narrative reading strip (narrative-strip) and the Graph view's domain map
+//              (domain-map). The editor specs assert on
 //              exported feature data and on-screen readouts, never on pixels or renderer
 //              internals, so the same specs pass before and after a canvas-renderer change.
 //                bun run test:e2e
@@ -48,6 +49,7 @@ export default defineConfig({
                 "editor-drawing.spec.ts",
                 "targetgen-camera-view.spec.ts",
                 "narrative-strip.spec.ts",
+                "domain-map.spec.ts",
             ],
         },
         {

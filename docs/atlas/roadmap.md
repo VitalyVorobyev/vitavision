@@ -51,7 +51,7 @@ and narrative update in the same pull request.
 | M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (#286) | — |
 | M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | planned | M3a: deepen the four native labs, one PR per library |
 | M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | waits for PDFs | ingest the papers in `coverage.md` § PDFs needed from the owner |
-| M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | after M2 | — |
+| M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | done | — |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
 
 ### M1 — Integrate the waves
@@ -138,7 +138,9 @@ Done: People and Papers views as sortable tables (#271); author and paper pages,
 labs, posts and demos (#272); one page shell (`AtlasPageShell`) for the three page kinds, the
 narrative reading strip on pages opened from a narrative (`?narrative=<slug>`), narrative canvases
 that open fitted, `@vitavision/ui` buttons across the Atlas, People network labels placed by
-measured size (shell PR). Remaining: whole-Atlas graph overview.
+measured size (shell PR); a domain map as the Graph view's opening screen (one cluster per domain
+sized by page count, the strongest cross-domain links, a page list per domain; `?focus=` still opens
+the focused graph). M5 is done.
 
 ### Verification residuals (M4)
 

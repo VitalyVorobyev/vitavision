@@ -30,6 +30,7 @@ import { EdgesLayer } from "./graph/EdgesLayer.tsx";
 import { CenterCard } from "./graph/CenterCard.tsx";
 import { NeighborCard } from "./graph/NeighborCard.tsx";
 import { MobileGraphView } from "./graph/MobileGraphView.tsx";
+import { MapLink } from "./graph/MapLink.tsx";
 
 export interface GraphExplorerProps {
     focusSlug?: string;
@@ -90,7 +91,15 @@ export default function GraphExplorer({ focusSlug }: GraphExplorerProps) {
     // ── Mobile branch — focused-entry hero + grouped neighbor lists ────────────
 
     if (!isDesktop) {
-        return <MobileGraphView history={history} current={current} onBack={back} onNavigate={navigate} />;
+        return (
+            <MobileGraphView
+                history={history}
+                current={current}
+                onBack={back}
+                onNavigate={navigate}
+                mapLink={<MapLink slug={current} className="-ml-2" />}
+            />
+        );
     }
 
     // ── Desktop — visual graph canvas ──────────────────────────────────────────
@@ -113,6 +122,7 @@ export default function GraphExplorer({ focusSlug }: GraphExplorerProps) {
                 onBack={back}
                 onForward={forward}
                 onJump={jumpToHistory}
+                leading={<MapLink slug={current} className="-ml-2" />}
             />
 
             {/* Two-column row: viewport + right rail */}

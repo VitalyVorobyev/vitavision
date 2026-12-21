@@ -6,6 +6,15 @@ import type { AlgorithmsView } from "../../hooks/useAlgorithmsFilters.ts";
 // Code-split: the graph explorer is only needed when the reader picks the
 // graph view, so it ships as its own chunk.
 const GraphExplorer = lazy(() => import("../atlas/GraphExplorer.tsx"));
+const DomainMap = lazy(() => import("../atlas/DomainMap.tsx"));
+
+/** No page focused: the domain map. A focus (even one that does not resolve) is the focused graph. */
+function GraphBody({ focusParam, isDesktop }: { focusParam: string | undefined; isDesktop: boolean }) {
+    if (focusParam === undefined) return <DomainMap wide={isDesktop} />;
+    // key remounts on external ?focus= change so the graph re-centers; internal trail nav never
+    // touches ?focus=, so it does not trigger a remount.
+    return <GraphExplorer key={focusParam} focusSlug={focusParam} />;
+}
 
 // Same box as GraphExplorer's own root container, so the Suspense fallback
 // doesn't cause a layout jump while the chunk loads.
@@ -38,14 +47,8 @@ export default function AtlasGraphView({ isDesktop, view, setView, focusParam }:
                         <h1 className="text-[22px] font-bold -tracking-[0.4px]">Atlas</h1>
                         <AtlasViewTabs view={view} onChange={setView} />
                     </div>
-                    {/* key remounts on external ?focus= change so the
-                        graph re-centers; internal trail nav never touches
-                        ?focus=, so it does not trigger a remount. */}
                     <Suspense fallback={<GraphFallback />}>
-                        <GraphExplorer
-                            key={focusParam ?? ""}
-                            {...(focusParam !== undefined && { focusSlug: focusParam })}
-                        />
+                        <GraphBody focusParam={focusParam} isDesktop={isDesktop} />
                     </Suspense>
                 </main>
             </div>
@@ -64,7 +67,7 @@ export default function AtlasGraphView({ isDesktop, view, setView, focusParam }:
             </div>
 
             <Suspense fallback={<GraphFallback />}>
-                <GraphExplorer key={focusParam ?? ""} {...(focusParam !== undefined && { focusSlug: focusParam })} />
+                <GraphBody focusParam={focusParam} isDesktop={isDesktop} />
             </Suspense>
         </div>
     );

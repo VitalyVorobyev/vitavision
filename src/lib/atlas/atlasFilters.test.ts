@@ -117,10 +117,19 @@ describe("buildParams / parseFiltersFromParams round-trip", () => {
         expect(params.get("era")).toBe("2012plus");
         expect(params.get("order")).toBe("pages:desc");
         expect(parseFiltersFromParams(params)).toEqual(filters);
-        const elsewhere = buildParams({ ...filters, view: "graph" });
+        const elsewhere = buildParams({ ...filters, view: "grid" });
         expect(elsewhere.get("domain")).toBeNull();
         expect(elsewhere.get("era")).toBeNull();
         expect(elsewhere.get("order")).toBeNull();
+    });
+
+    it("keeps the domain on the Graph view (the domain map's selection) and drops the table sort", () => {
+        const filters = baseFilters({ view: "graph", domain: "calibration", order: "pages:desc" });
+        const params = buildParams(filters, new URLSearchParams("focus=homography"));
+        expect(params.get("domain")).toBe("calibration");
+        expect(params.get("order")).toBeNull();
+        expect(params.get("focus")).toBe("homography");
+        expect(parseFiltersFromParams(params).domain).toBe("calibration");
     });
 
     it("round-trips the Papers table filters (domain, page, order); era is People-only", () => {

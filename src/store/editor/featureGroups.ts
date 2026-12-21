@@ -18,7 +18,7 @@ const KIND_LABELS: Record<string, string> = {
     ringgrid_decoded: "Decoded markers",
     ringgrid_undecoded: "Undecoded markers",
     ringgrid_proposal: "Marker proposals",
-    radsym_proposal: "Proposals",
+    radsym_circle: "Circles",
 };
 
 const TYPE_LABELS: Record<string, string> = {
@@ -132,7 +132,7 @@ function sortFeaturesForDisplay(key: string, features: Feature[]): Feature[] {
         return sortByBoardCoords(features);
     }
 
-    if (key === "type:directed_point" || key === "type:point" || key === "algo:radsym_proposal") {
+    if (key === "type:directed_point" || key === "type:point" || key === "algo:radsym_circle") {
         return sortByPosition(features);
     }
 

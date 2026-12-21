@@ -44,11 +44,21 @@ export const radiusRange = (min: number, max: number): number[] =>
 
 const base = (config: ConfigDocument): ConfigDocument => ({ algorithm: "frst", config });
 
-/** The app searches radii 5..40 and keeps the 50 strongest proposals (library: 3..11 px, 1000). */
+/*
+ * The editor's start is tuned on its sample, `public/ringgrid.png`: circles on the outer edge of
+ * the dark rings (outer radius 20–25 px). The band is narrow on purpose: `frst` picks each
+ * circle's radius from its scale map, which favours the smallest radius in the range, and the
+ * other algorithms draw every circle at the middle of the range, so a narrow range is what keeps
+ * the drawn radius honest. A support score of 0.85 keeps the rings (≥ 0.86) and drops the
+ * background (≈ 0.65–0.75). The worker derives `radius_hint` and fixes the refinement
+ * (`radsymDetectionConfig`).
+ */
 export const initialConfig: ConfigDocument = base(
     mergeConfig(RADSYM_DEFAULTS, {
-        radii: radiusRange(5, 40),
-        advanced: { nms: { max_detections: 50 } },
+        radii: radiusRange(20, 25),
+        polarity: "Dark",
+        min_score: 0.85,
+        advanced: { frst: { smoothing_factor: 0.2 }, nms: { radius: 15, max_detections: 150 } },
     }),
 );
 
@@ -58,25 +68,15 @@ const withConfig = (overrides: ConfigDocument, algorithm?: string): ConfigDocume
 });
 
 export const presets: AlgorithmPreset[] = [
-    { label: "Default", description: "Balanced detection for general use", config: structuredClone(initialConfig) },
+    { label: "Ring outer edge", description: "Dark rings, radius 20–25 px", config: structuredClone(initialConfig) },
     {
-        label: "Small features",
-        description: "Detect small features (1-15px)",
-        config: withConfig({ radii: radiusRange(1, 15), advanced: { nms: { radius: 3 } } }),
-    },
-    {
-        label: "Large features",
-        description: "Detect large features (20-100px)",
-        config: withConfig({ radii: radiusRange(20, 100), advanced: { nms: { radius: 15 } } }),
-    },
-    {
-        label: "Dark only",
-        description: "Only dark centers on bright background",
-        config: withConfig({ polarity: "Dark" }),
+        label: "Ring centre disc",
+        description: "Bright centres, radius 9–12 px",
+        config: withConfig({ radii: radiusRange(9, 12), polarity: "Bright", advanced: { nms: { radius: 12 } } }),
     },
     {
         label: "Fast (RSD)",
-        description: "RSD fused algorithm, ~2× faster",
+        description: "RSD fused on the outer edge",
         config: withConfig({}, "rsd_fused"),
     },
 ];

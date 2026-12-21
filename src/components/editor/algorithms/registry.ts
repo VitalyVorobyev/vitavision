@@ -38,7 +38,7 @@ export const ALGORITHM_MANIFEST: AlgorithmManifestEntry[] = [
     {
         id: "radsym",
         title: "Radial Symmetry",
-        description: "Detect radial symmetry centers via response map voting (FRST / RSD).",
+        description: "Detect circles by radial-symmetry voting (FRST / RSD), support scoring and refinement.",
     },
     {
         id: "puzzleboard",

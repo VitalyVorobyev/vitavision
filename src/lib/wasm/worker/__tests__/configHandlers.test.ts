@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
         cfgFree: vi.fn(),
         detectorFree: vi.fn(),
     },
-    radsym: { withConfigJson: vi.fn(), free: vi.fn(), extract: vi.fn(), heatmap: vi.fn() },
+    radsym: { withConfigJson: vi.fn(), free: vi.fn(), detect: vi.fn(), heatmap: vi.fn() },
     ringgrid: { withConfig: vi.fn(), free: vi.fn() },
     calib: {
         detectChessboard: vi.fn(),
@@ -48,12 +48,19 @@ vi.mock("../modules", () => ({
         }),
     getRadsymModule: () =>
         Promise.resolve({
+            default_config_json: () =>
+                JSON.stringify({
+                    radii: [3, 5],
+                    polarity: "Both",
+                    radius_hint: 10,
+                    advanced: { refinement: { max_iterations: 10, convergence_tol: 0.1, max_center_drift: 0.5 } },
+                }),
             RadSymProcessor: {
                 with_config_json: (json: string) => {
                     mocks.radsym.withConfigJson(json);
                     return {
-                        extract_proposals: (...args: unknown[]) => {
-                            mocks.radsym.extract(...args);
+                        detect_circles_detailed_with: (...args: unknown[]) => {
+                            mocks.radsym.detect(...args);
                             return new Float32Array(0);
                         },
                         response_heatmap: (...args: unknown[]) => {
@@ -146,23 +153,30 @@ describe("handleChessCorners", () => {
 
 describe("handleRadsym", () => {
     const config = { algorithm: "rsd_fused", config: { radii: [5, 6, 7], polarity: "Dark" } };
+    // The library defaults, the document over them, the derived hint and the one-step refinement.
+    const sent = {
+        radii: [5, 6, 7],
+        polarity: "Dark",
+        radius_hint: 6,
+        advanced: { refinement: { max_iterations: 10, convergence_tol: 1000, max_center_drift: 1 } },
+    };
 
-    it("builds the processor from the config document and runs the chosen proposal algorithm", async () => {
+    it("builds the processor from the defaults and the document, and detects with the chosen algorithm", async () => {
         await handleRadsym(pixels, 2, 2, config);
-        expect(JSON.parse(mocks.radsym.withConfigJson.mock.calls[0]![0] as string)).toEqual(config.config);
-        expect(mocks.radsym.extract).toHaveBeenCalledWith(pixels, 2, 2, "rsd_fused");
+        expect(JSON.parse(mocks.radsym.withConfigJson.mock.calls[0]![0] as string)).toEqual(sent);
+        expect(mocks.radsym.detect).toHaveBeenCalledWith(pixels, 2, 2, "rsd_fused");
         expect(mocks.radsym.free).toHaveBeenCalledTimes(1);
     });
 
-    it("computes the heatmap from the same document and algorithm", async () => {
+    it("computes the heatmap from the same config and algorithm", async () => {
         await handleRadsymHeatmap(pixels, 2, 2, { ...config, colormap: "jet" });
-        expect(JSON.parse(mocks.radsym.withConfigJson.mock.calls[0]![0] as string)).toEqual(config.config);
+        expect(JSON.parse(mocks.radsym.withConfigJson.mock.calls[0]![0] as string)).toEqual(sent);
         expect(mocks.radsym.heatmap).toHaveBeenCalledWith(pixels, 2, 2, "rsd_fused", "jet");
     });
 
     it("defaults the algorithm to frst", async () => {
         await handleRadsym(pixels, 2, 2, { config: {} });
-        expect(mocks.radsym.extract).toHaveBeenCalledWith(pixels, 2, 2, "frst");
+        expect(mocks.radsym.detect).toHaveBeenCalledWith(pixels, 2, 2, "frst");
     });
 });
 

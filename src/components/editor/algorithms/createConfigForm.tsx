@@ -9,11 +9,12 @@ import type { AlgorithmConfigFormProps } from "./types";
  * The editor rail hands every algorithm the same four props; this binds them to the
  * algorithm's schema and its `UiSchema` (the grouping, labels and units the schema cannot
  * carry). One column in the rail, two in the roomier configuration dialog (`modal`).
- * `renderField` is the escape hatch for a field no `UiSchema` entry can express.
+ * `renderField` is the escape hatch for a field no `UiSchema` entry can express. `ui` may be a
+ * function of the config, for a form whose fields depend on a choice inside it.
  */
 export function createConfigForm(options: {
     schema: JsonSchema;
-    ui: UiSchema;
+    ui: UiSchema | ((config: unknown) => UiSchema);
     renderField?: RenderField;
 }): ComponentType<AlgorithmConfigFormProps<unknown>> {
     const { schema, ui, renderField } = options;
@@ -24,7 +25,7 @@ export function createConfigForm(options: {
                 schema={schema}
                 value={config}
                 onValueChange={onChange}
-                ui={ui}
+                ui={typeof ui === "function" ? ui(config) : ui}
                 columns={modal ? 2 : 1}
                 disabled={disabled}
                 renderField={renderField}

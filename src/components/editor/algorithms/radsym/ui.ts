@@ -3,14 +3,16 @@ import type { UiGroup, UiSchema } from "@vitavision/forms";
 import { hidden, hideContainers } from "../schemaTools";
 import { schema } from "./schema";
 
-const groups: UiGroup[] = [
+const ALPHA = "config.advanced.frst.alpha";
+
+const groupsWith = (detection: string[]): UiGroup[] => [
     { id: "algorithm", title: "Response algorithm", fields: ["algorithm"] },
     { id: "radius", title: "Radius range", fields: ["config.radii"] },
     {
         id: "detection",
         title: "Detection",
         fields: [
-            "config.advanced.frst.alpha",
+            ...detection,
             "config.advanced.frst.gradient_threshold",
             "config.advanced.frst.smoothing_factor",
             "config.polarity",
@@ -21,74 +23,98 @@ const groups: UiGroup[] = [
         title: "Post-processing",
         fields: [
             "config.advanced.nms.radius",
-            "config.advanced.nms.threshold",
+            "config.min_score",
             "config.advanced.nms.max_detections",
             "config.gradient_operator",
         ],
     },
 ];
 
+const groups = groupsWith([ALPHA]);
+/** Alpha is the orientation exponent of the multi-radius FRST; the fused FRST and both RSDs do not read it. */
+const groupsWithoutAlpha = groupsWith([]);
+
 /**
- * Fields deliberately not offered; the schema's other fields are all in a group. The editor
- * runs the proposal stage (`extract_proposals`) only. These fields belong to the later
- * stages of a full circle detection (support scoring, refinement, region of interest) and
- * have no effect on a proposal run; verified by changing each and comparing the proposals.
+ * Fields deliberately not offered; the schema's other fields are all in a group.
+ *
+ * - `radius_hint` and `advanced.refinement`: the worker derives the hint from the radius range
+ *   and fixes the refinement (`radsymDetectionConfig`), whatever the document holds.
+ * - `advanced.nms.threshold`: a cut in raw response units, which mean nothing on screen;
+ *   `min_score` is the cut the form offers.
+ * - `advanced.scoring` and `roi`: library defaults.
  */
 export const hiddenPaths: string[] = [
     "config.radius_hint",
-    "config.min_score",
     "config.roi",
+    "config.advanced.nms.threshold",
     "config.advanced.scoring",
     "config.advanced.refinement",
 ];
 
-export const ui: UiSchema = {
-    groups,
-    fields: {
-        algorithm: {
-            label: "Algorithm",
-            hint: "Voting algorithm for the response map. FRST uses orientation; RSD uses magnitude only (~2× faster).",
-            widget: "select",
-            enumLabels: {
-                frst: "FRST (multi-radius)",
-                frst_fused: "FRST fused (faster)",
-                rsd: "RSD (magnitude-only)",
-                rsd_fused: "RSD fused (fastest)",
-            },
+/** The hidden fields while an algorithm other than `frst` is selected. */
+export const hiddenPathsWithoutAlpha: string[] = [...hiddenPaths, ALPHA];
+
+const fields: UiSchema["fields"] = {
+    algorithm: {
+        label: "Algorithm",
+        hint: "Voting algorithm for the response map. FRST uses orientation; RSD uses magnitude only (~2× faster).",
+        widget: "select",
+        enumLabels: {
+            frst: "FRST (multi-radius)",
+            frst_fused: "FRST fused (faster)",
+            rsd: "RSD (magnitude-only)",
+            rsd_fused: "RSD fused (fastest)",
         },
-        "config.radii": { span: 2 },
-        "config.advanced.frst.alpha": {
-            label: "Alpha",
-            hint: "Radial strictness exponent. Higher = stricter radial symmetry. Only affects FRST.",
-        },
-        "config.advanced.frst.gradient_threshold": {
-            label: "Gradient threshold",
-            hint: "Minimum gradient magnitude to cast votes. 0 = no threshold.",
-        },
-        "config.advanced.frst.smoothing_factor": {
-            label: "Smoothing",
-            hint: "Gaussian smoothing factor (kn). Higher = smoother vote maps.",
-        },
-        "config.polarity": {
-            label: "Polarity",
-            hint: "Detect bright centers, dark centers, or both.",
-            widget: "segmented",
-        },
-        "config.advanced.nms.radius": { label: "NMS radius", hint: "Non-maximum suppression radius in pixels." },
-        "config.advanced.nms.threshold": {
-            label: "NMS threshold",
-            hint: "Minimum score to keep after NMS. 0 = keep all.",
-        },
-        "config.advanced.nms.max_detections": {
-            label: "Max proposals",
-            hint: "Maximum number of proposals to return.",
-        },
-        "config.gradient_operator": {
-            label: "Gradient",
-            hint: "Gradient operator for edge detection.",
-            widget: "segmented",
-        },
-        ...hidden(...hiddenPaths),
-        ...hideContainers(schema, groups),
+    },
+    "config.radii": { span: 2 },
+    [ALPHA]: {
+        label: "Alpha",
+        hint: "Radial strictness exponent. Higher = stricter radial symmetry.",
+    },
+    "config.advanced.frst.gradient_threshold": {
+        label: "Gradient threshold",
+        hint: "Minimum gradient magnitude to cast votes. 0 = no threshold.",
+    },
+    "config.advanced.frst.smoothing_factor": {
+        label: "Smoothing",
+        hint: "Gaussian smoothing factor (kn). Higher = smoother vote maps.",
+    },
+    "config.polarity": {
+        label: "Polarity",
+        hint: "Detect bright centers, dark centers, or both.",
+        widget: "segmented",
+    },
+    "config.advanced.nms.radius": { label: "NMS radius", hint: "Non-maximum suppression radius in pixels." },
+    "config.min_score": { label: "Min score" },
+    "config.advanced.nms.max_detections": {
+        label: "Max proposals",
+        hint: "Maximum number of proposals to return.",
+    },
+    "config.gradient_operator": {
+        label: "Gradient",
+        hint: "Gradient operator for edge detection.",
+        widget: "segmented",
     },
 };
+
+/** The form while `frst` is selected. */
+export const ui: UiSchema = {
+    groups,
+    fields: { ...fields, ...hidden(...hiddenPaths), ...hideContainers(schema, groups) },
+};
+
+/** The form while `frst_fused`, `rsd` or `rsd_fused` is selected: no Alpha. */
+export const uiWithoutAlpha: UiSchema = {
+    groups: groupsWithoutAlpha,
+    fields: {
+        ...fields,
+        ...hidden(...hiddenPathsWithoutAlpha),
+        ...hideContainers(schema, groupsWithoutAlpha),
+    },
+};
+
+/** The form for a stored config: Alpha only where the selected algorithm reads it. */
+export function uiFor(config: unknown): UiSchema {
+    const algorithm = (config as { algorithm?: unknown } | null)?.algorithm ?? "frst";
+    return algorithm === "frst" ? ui : uiWithoutAlpha;
+}

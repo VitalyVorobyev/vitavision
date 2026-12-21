@@ -1029,31 +1029,48 @@ let n = 0;
 for (const [label, config] of storedConfigs(radsymAlgorithm)) {
     const p = mod.RadSymProcessor.with_config_json(JSON.stringify(config.config));
     assertSame('radsym ' + label + ' read back', config.config, JSON.parse(p.config_json()));
-    const proposals = p.extract_proposals(pixels, png.width, png.height, config.algorithm);
-    if (proposals.length % 3 !== 0) throw new Error('extract_proposals stride is not 3');
     p.free();
     n++;
 }
-console.log('PASS: ' + n + ' stored configs round-trip through with_config_json and run extract_proposals');
+console.log('PASS: ' + n + ' stored configs round-trip through with_config_json');
 
-// 3. Same config as before: what the old setter calls (set_radii, set_alpha, ...) left in the
-// processor is what the stored config loads to now.
-for (const entry of snapshot.algorithms.radsym) {
-    const config = entry.kind === 'initial' ? radsymAlgorithm.initialConfig : radsymAlgorithm.presets.find((p) => p.label === entry.label).config;
-    assertSame('radsym ' + entry.label, config, entry.oldWasm);
+// 3. What the worker builds from a stored config (library defaults, the document, the derived
+// radius_hint and the one-step refinement) is a valid document, read back unchanged.
+const W = ${JSON.stringify(fileURLToPath(new URL("../src/lib/wasm/worker/", import.meta.url)))};
+const { radsymDetectionConfig, handleRadsym } = await import(W + 'radsym.ts');
+const defaults = JSON.parse(mod.default_config_json());
+for (const [label, config] of storedConfigs(radsymAlgorithm)) {
+    const built = radsymDetectionConfig(defaults, config.config);
+    const p = mod.RadSymProcessor.with_config_json(JSON.stringify(built));
+    assertSame('radsym ' + label + ' detection config read back', built, JSON.parse(p.config_json()));
+    p.free();
 }
-console.log('PASS: initialConfig and the presets equal the processor state the old setters produced');
+console.log('PASS: the detection config the worker builds round-trips for every stored config');
 
-// 4. All four proposal algorithms and the heatmap run from one config.
-const cfg = radsymAlgorithm.initialConfig.config;
+// 4. The starting config, through the real worker handler on the editor's radsym sample, draws
+// circles on the outer ring edges (outer radius 20-25 px): at least 60 circles, every radius in
+// 18..27. Then every stored config (all four algorithms) and the heatmap run.
+const start = await handleRadsym(pixels, png.width, png.height, radsymAlgorithm.initialConfig);
+const radii = start.circles.map((c) => c.radius);
+if (start.circles.length < 60) throw new Error('radsym starting config: ' + start.circles.length + ' circles on ringgrid.png, expected >= 60');
+const outside = radii.filter((r) => !(r >= 18 && r <= 27));
+if (outside.length) throw new Error('radsym starting config: radii outside 18..27: ' + outside.slice(0, 5).join(', '));
+console.log('PASS: radsym starting config on ringgrid.png -> ' + start.circles.length + ' circles, radius ' + Math.min(...radii).toFixed(1) + '..' + Math.max(...radii).toFixed(1));
+for (const [label, config] of storedConfigs(radsymAlgorithm)) {
+    const result = await handleRadsym(pixels, png.width, png.height, config);
+    if (result.circles.length === 0) throw new Error('radsym ' + label + ': no circles on ringgrid.png');
+    console.log('  ' + label + ' (' + config.algorithm + '): ' + result.circles.length + ' circles');
+}
+const cfg = radsymDetectionConfig(defaults, radsymAlgorithm.initialConfig.config);
 for (const algorithm of ['frst', 'frst_fused', 'rsd', 'rsd_fused']) {
     const p = mod.RadSymProcessor.with_config_json(JSON.stringify(cfg));
-    p.extract_proposals(new Uint8Array(32 * 32 * 4).fill(128), 32, 32, algorithm);
+    const detailed = p.detect_circles_detailed_with(new Uint8Array(32 * 32 * 4).fill(128), 32, 32, algorithm);
+    if (detailed.length % 8 !== 0) throw new Error('detect_circles_detailed_with stride is not 8 for ' + algorithm);
     const hm = p.response_heatmap(new Uint8Array(32 * 32 * 4).fill(128), 32, 32, algorithm, 'magma');
     if (!(hm instanceof Uint8Array) || hm.length !== 32 * 32 * 4) throw new Error('response_heatmap wrong output for ' + algorithm);
     p.free();
 }
-console.log('PASS: extract_proposals and response_heatmap run for frst, frst_fused, rsd, rsd_fused');
+console.log('PASS: detect_circles_detailed_with and response_heatmap run for frst, frst_fused, rsd, rsd_fused');
 
 // 5. The radius range the form edits is the list the document holds.
 if (JSON.stringify(radiusRange(5, 8)) !== '[5,6,7,8]') throw new Error('radiusRange');

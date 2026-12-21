@@ -54,6 +54,9 @@ export interface FeatureMeta {
     polarity?: string | undefined;
     contrast?: number | undefined;
     offsetCells?: CellOffset | null | undefined;
+    ringness?: number | undefined;
+    coverage?: number | undefined;
+    status?: string | undefined;
 }
 
 export interface BaseFeature {

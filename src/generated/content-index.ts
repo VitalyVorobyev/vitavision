@@ -10397,6 +10397,74 @@ export const narrativePages: NarrativeIndexEntry[] = [
     }
   },
   {
+    "slug": "closing-the-loop-with-a-camera",
+    "title": "Closing the Loop with a Camera",
+    "summary": "Guiding a robot with a camera rests on hand-eye calibration and on visual servoing, and the methods of each differ in what they must know or estimate: a calibration object or structure from motion for the first; depths, a 3-D model, a homography or one coarse depth for the second.",
+    "tagline": "Where the camera sits on the robot, and how an image error becomes a motion.",
+    "date": "2026-12-21",
+    "stats": {
+      "nodes": 11,
+      "steps": 6,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "handeye",
+        "label": "Hand-eye calibration"
+      },
+      {
+        "id": "servoing",
+        "label": "Visual servoing"
+      }
+    ],
+    "preview": {
+      "tsai-lenz-handeye": [
+        0,
+        0
+      ],
+      "hand-eye-calibration": [
+        0.11089681774349086,
+        0
+      ],
+      "horaud-dornaika-handeye": [
+        0.22179363548698167,
+        0
+      ],
+      "dornaika-robot-world-handeye": [
+        0.34040501446480237,
+        0
+      ],
+      "daniilidis-dual-quaternion-handeye": [
+        0.437801350048216,
+        0
+      ],
+      "andreff-sfm-handeye": [
+        0.5342333654773386,
+        0
+      ],
+      "image-based-visual-servoing": [
+        0.06943105110896818,
+        1
+      ],
+      "hybrid-2-5d-visual-servoing": [
+        0.41658630665380914,
+        1
+      ],
+      "visual-servoing": [
+        0.6875602700096433,
+        1
+      ],
+      "photometric-visual-servoing": [
+        0.8891031822565091,
+        1
+      ],
+      "q-tolerance": [
+        1,
+        1
+      ]
+    }
+  },
+  {
     "slug": "depth-becomes-general-geometry",
     "title": "Depth Becomes General Geometry",
     "summary": "How monocular depth estimation stopped improving through architecture and started improving through the training signal: a scale-invariant loss, pseudo-labelled unlabelled images, synthetic labels with a large teacher, and finally a depth-and-ray target that any number of views can share.",
@@ -10934,6 +11002,102 @@ export const narrativePages: NarrativeIndexEntry[] = [
     }
   },
   {
+    "slug": "from-seeing-to-acting",
+    "title": "From Seeing to Acting",
+    "summary": "Some robot policies start from the stack that image-text pretraining built and others do not; vision-language-action models differ in action representation, backbone, action horizon and training data.",
+    "tagline": "Image-text encoders, bridges to language models, and the robot policies that do or do not build on them.",
+    "date": "2026-12-21",
+    "stats": {
+      "nodes": 16,
+      "steps": 6,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "encoders",
+        "label": "Image encoders"
+      },
+      {
+        "id": "bridges",
+        "label": "Bridges to language models"
+      },
+      {
+        "id": "policies",
+        "label": "Policies without a VLM"
+      },
+      {
+        "id": "vla",
+        "label": "Language-model policies"
+      }
+    ],
+    "preview": {
+      "vit": [
+        0,
+        0
+      ],
+      "clip": [
+        0.1287793952967525,
+        0
+      ],
+      "dinov2": [
+        0.257558790593505,
+        0
+      ],
+      "siglip": [
+        0.387458006718925,
+        0
+      ],
+      "blip": [
+        0.24188129899216126,
+        0.3333333333333333
+      ],
+      "flamingo": [
+        0.35498320268757,
+        0.3333333333333333
+      ],
+      "blip-2": [
+        0.46808510638297873,
+        0.3333333333333333
+      ],
+      "llava": [
+        0.58006718924972,
+        0.3333333333333333
+      ],
+      "rt-1": [
+        0.4031354983202688,
+        0.6666666666666666
+      ],
+      "diffusion-policy": [
+        0.5319148936170213,
+        0.6666666666666666
+      ],
+      "octo": [
+        0.7737961926091825,
+        0.6666666666666666
+      ],
+      "palm-e": [
+        0.48376259798432253,
+        1
+      ],
+      "rt-2": [
+        0.6125419932810751,
+        1
+      ],
+      "openvla": [
+        0.7413213885778276,
+        1
+      ],
+      "pi0": [
+        0.8712206047032476,
+        1
+      ],
+      "q1": [
+        1,
+        1
+      ]
+    }
+  },
+  {
     "slug": "local-versus-global-motion",
     "title": "Local Versus Global Motion",
     "summary": "Brightness constancy leaves optical flow underdetermined at every pixel, so each method is a choice of where the missing constraint comes from: a local window, a global smoothness prior, a robust version of both, and finally a learned update operator that may or may not still be imposing a prior at all.",
@@ -10980,6 +11144,102 @@ export const narrativePages: NarrativeIndexEntry[] = [
         1
       ],
       "q-smoothness-prior": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "object-pose-from-registration-to-novel-objects",
+    "title": "Object Pose: From Registration to Novel Objects",
+    "summary": "Object pose estimation kept a geometric back-end while the networks stopped being trained per object, first for a fixed object set, then for a category, then for any object given as a CAD model or a few reference images at test time.",
+    "tagline": "The geometry stayed; the network went from one object set, to a category, to any object described at test time.",
+    "date": "2026-12-21",
+    "stats": {
+      "nodes": 15,
+      "steps": 7,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "survey",
+        "label": "Survey"
+      },
+      {
+        "id": "registration",
+        "label": "Registration"
+      },
+      {
+        "id": "keypoints",
+        "label": "Keypoints and PnP"
+      },
+      {
+        "id": "dense",
+        "label": "Direct and dense"
+      },
+      {
+        "id": "render",
+        "label": "Render-and-compare"
+      }
+    ],
+    "preview": {
+      "icp-registration": [
+        0,
+        0.25
+      ],
+      "epnp": [
+        0.1153846153846154,
+        0.5
+      ],
+      "fpfh-sac-ia": [
+        0.1153846153846154,
+        0.25
+      ],
+      "point-pair-feature-matching": [
+        0.2307692307692308,
+        0.25
+      ],
+      "mask-rcnn": [
+        0.3151709401709402,
+        0.75
+      ],
+      "object-pose-estimation": [
+        0.4230769230769231,
+        0
+      ],
+      "dope": [
+        0.4230769230769231,
+        0.5
+      ],
+      "posecnn": [
+        0.4230769230769231,
+        0.75
+      ],
+      "pvnet": [
+        0.5384615384615385,
+        0.5
+      ],
+      "densefusion": [
+        0.5384615384615385,
+        0.75
+      ],
+      "nocs": [
+        0.6538461538461539,
+        0.75
+      ],
+      "cosypose": [
+        0.6538461538461539,
+        1
+      ],
+      "megapose": [
+        0.7692307692307692,
+        1
+      ],
+      "foundationpose": [
+        0.8846153846153846,
+        1
+      ],
+      "q-supplied": [
         1,
         1
       ]
@@ -11128,6 +11388,122 @@ export const narrativePages: NarrativeIndexEntry[] = [
         1
       ],
       "q-click-meaning": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "slam-from-filters-to-learned-bundle-adjustment",
+    "title": "SLAM from Filters to Learned Bundle Adjustment",
+    "summary": "Visual SLAM moved work out of the per-frame loop, from one filter to threaded keyframe bundle adjustment, photometric windows and inertial fusion, and the learned system at the end keeps bundle adjustment at its core.",
+    "tagline": "From one EKF to a learned system that still solves bundle adjustment",
+    "date": "2026-12-21",
+    "stats": {
+      "nodes": 19,
+      "steps": 6,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "foundations",
+        "label": "Foundations"
+      },
+      {
+        "id": "filters",
+        "label": "Filtering"
+      },
+      {
+        "id": "indirect",
+        "label": "Indirect keyframe SLAM"
+      },
+      {
+        "id": "direct",
+        "label": "Direct and semi-direct"
+      },
+      {
+        "id": "inertial",
+        "label": "Inertial fusion"
+      },
+      {
+        "id": "dense",
+        "label": "Dense and learned"
+      }
+    ],
+    "preview": {
+      "lucas-kanade": [
+        0,
+        0
+      ],
+      "icp-registration": [
+        0.08925619834710745,
+        0
+      ],
+      "bundle-adjustment": [
+        0.1785123966942149,
+        0
+      ],
+      "fast-corner-detector": [
+        0.23801652892561984,
+        0.4
+      ],
+      "monoslam": [
+        0.32727272727272727,
+        0.2
+      ],
+      "msckf": [
+        0.41652892561983473,
+        0.8
+      ],
+      "ptam": [
+        0.32727272727272727,
+        0.4
+      ],
+      "kinectfusion": [
+        0.44628099173553726,
+        1
+      ],
+      "orb": [
+        0.44628099173553726,
+        0.4
+      ],
+      "lsd-slam": [
+        0.5239669421487604,
+        0.6
+      ],
+      "svo": [
+        0.61900826446281,
+        0.6
+      ],
+      "orb-slam": [
+        0.5950413223140496,
+        0.4
+      ],
+      "orb-slam2": [
+        0.684297520661157,
+        0.4
+      ],
+      "dso": [
+        0.7438016528925621,
+        0.6
+      ],
+      "vins-mono": [
+        0.7438016528925621,
+        0.8
+      ],
+      "raft": [
+        0.7975206611570248,
+        1
+      ],
+      "orb-slam3": [
+        0.8925619834710745,
+        0.4
+      ],
+      "droid-slam": [
+        0.8925619834710745,
+        1
+      ],
+      "q-ba-core": [
         1,
         1
       ]

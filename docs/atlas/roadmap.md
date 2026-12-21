@@ -30,7 +30,7 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 
 ## Current state (2026-12-21)
 
-213 published pages (89 algorithms · 83 models · 41 concepts) · 13 narratives · 248 registered
+213 published pages (89 algorithms · 83 models · 41 concepts) · 17 narratives · 248 registered
 sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1). Verification: 107 pages
 `verified`, 104 with open findings (297 findings), 2 unverified for lack of a PDF; 79 note ledgers.
 Per-field coverage: `docs/atlas/coverage.md`.
@@ -47,8 +47,8 @@ and narrative update in the same pull request.
 
 | M | Goal | State | Next action |
 |---|---|---|---|
-| M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | in progress — survey concepts done | PR 2: narratives for SLAM and object pose |
-| M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | planned | lab schema (`stage`, `feeds`), `relatedAtlas` for the six labs without it; design proposal with screenshots first |
+| M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **done** (#279, narratives PR) | follow-up: wave 4, 5 and 8 pages into narratives (below) |
+| M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **next** | lab schema (`stage`, `feeds`), `relatedAtlas` for the six labs without it; design proposal with screenshots first |
 | M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | planned | M3a: deepen the four native labs, one PR per library |
 | M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | waits for PDFs | ingest the papers in `coverage.md` § PDFs needed from the owner |
 | M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | after M2 | — |
@@ -61,11 +61,20 @@ and narrative update in the same pull request.
   verified notes and verified claim by claim against the papers (495 claims, 19 corrections on the
   first pass, none open). Every surveyed page lists its concept in `prerequisites`. `pose-estimation`
   stays the camera-pose concept and is a prerequisite of the object-pose survey.
-- **PR 2 — narratives, geometry:** SLAM from filters to learned bundle adjustment; object pose from
-  point-pair features to foundation models.
-- **PR 3 — narratives, robots:** from vision-language models to robot policies; hand-eye calibration
-  and visual servoing. Extend `calibration-changed-the-target` with the wave 5 pages where the
-  authored relations support it.
+- **Narratives:** done, four in one pull request. `slam-from-filters-to-learned-bundle-adjustment`
+  (19 nodes), `object-pose-from-registration-to-novel-objects` (15), `from-seeing-to-acting` (16),
+  `closing-the-loop-with-a-camera` (11). Every edge rests on an authored relation or prerequisite (two
+  bridges on a note or page line); each essay passed the quote audit and an independent Opus fact-check
+  against the pages (10, 11, 19 and 14 corrections, mostly overstated causation and dropped
+  conditions). The survey concepts are linked in prose, not as nodes, where their primary source is
+  newer than the methods.
+- **Still outside every narrative:** the wave 4 metrology pages (`hough-transform`,
+  `fast-normalized-cross-correlation`, `fitzgibbon-direct-ellipse-fit`, `trujillo-partial-area-edge`), the
+  wave 5 pages (`apriltag`, `aruco-fiducial-markers`, `heikkila-four-step-calibration`,
+  `mei-rives-omni-calibration`, `steger-tilt-lens-camera-model`), the wave 8 solvers (`kneip-p3p`,
+  `lambda-twist-p3p`, `lu-orthogonal-iteration`, `hartley-sturm-triangulation`) and the wave 1 pages.
+  Candidates: extend `calibration-changed-the-target` with the wave 5 pages; a pose-solver narrative
+  once the Gao and Nistér PDFs are ingested; a metrology narrative after the metrology PDFs.
 
 ### M2 — Ecosystem map
 

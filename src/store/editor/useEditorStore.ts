@@ -12,6 +12,7 @@ import type {
 } from "./editorTypes";
 import { normalizeFeature, normalizeImportedFeatures, isReadonlyFeature } from "./features";
 import { SAMPLE_GALLERY_IMAGES } from "./galleryImages";
+import type { SimulatedView } from "../../lib/camsim/view";
 
 // Re-export everything that used to live directly in this file so existing
 // importers (types and helpers alike) keep working unchanged.
@@ -69,6 +70,8 @@ interface EditorState {
     imageSampleId: SampleId;
     imageWidth: number;
     imageHeight: number;
+    /** Set when the image is a simulated camera view of a generated target; null otherwise. */
+    simulation: SimulatedView | null;
 
     activeTool: ToolType;
     toolVersion: number;
@@ -95,6 +98,10 @@ interface EditorState {
     heatmapColormap: "magma" | "jet" | "hot";
 
     setImage: (src: string, width: number, height: number, name?: string, sampleId?: SampleId) => void;
+    /** Open a simulated camera view: `setImage` plus the view it was rendered from. */
+    setSimulatedImage: (src: string, width: number, height: number, name: string, simulation: SimulatedView) => void;
+    /** Swap in a re-rendered view of the same size: keeps the stage view and manual features, drops results. */
+    replaceSimulatedImage: (src: string, simulation: SimulatedView) => void;
     setActiveTool: (tool: ToolType) => void;
     setSelectedFeatureId: (id: string | null) => void;
 
@@ -126,12 +133,51 @@ interface EditorState {
     setHeatmapColormap: (colormap: "magma" | "jet" | "hot") => void;
 }
 
+/** Everything `setImage` resets: a new image starts with no features, results or overlays. */
+const freshImageState = (
+    src: string,
+    width: number,
+    height: number,
+    name?: string,
+    sampleId?: SampleId,
+): Partial<EditorState> => ({
+    view: null,
+    imageSrc: src,
+    imageName: name ?? null,
+    imageSampleId: sampleId ?? "upload",
+    imageWidth: width,
+    imageHeight: height,
+    simulation: null,
+    features: [],
+    selectedFeatureId: null,
+    lastAlgorithmResult: null,
+    runHistory: [],
+    overlayVisibility: DEFAULT_OVERLAY_VISIBILITY,
+    featureGroupVisibility: {},
+    overlayToggles: DEFAULT_OVERLAY_TOGGLES,
+    panelMode: "configure",
+    heatmapData: null,
+    heatmapVisible: false,
+    heatmapOpacity: 0.5,
+    heatmapColormap: "magma",
+});
+
+/** What a re-rendered simulated view drops: the results of the image it replaces. */
+const RESULTS_RESET: Partial<EditorState> = {
+    lastAlgorithmResult: null,
+    runHistory: [],
+    panelMode: "configure",
+    heatmapData: null,
+    heatmapVisible: false,
+};
+
 export const useEditorStore = create<EditorState>((set) => ({
     imageSrc: null,
     imageName: null,
     imageSampleId: "upload",
     imageWidth: 0,
     imageHeight: 0,
+    simulation: null,
 
     activeTool: "SELECT",
     toolVersion: 0,
@@ -140,26 +186,21 @@ export const useEditorStore = create<EditorState>((set) => ({
 
     view: null,
 
-    setImage: (src, width, height, name, sampleId) =>
-        set({
-            view: null,
-            imageSrc: src,
-            imageName: name ?? null,
-            imageSampleId: sampleId ?? "upload",
-            imageWidth: width,
-            imageHeight: height,
-            features: [],
-            selectedFeatureId: null,
-            lastAlgorithmResult: null,
-            runHistory: [],
-            overlayVisibility: DEFAULT_OVERLAY_VISIBILITY,
-            featureGroupVisibility: {},
-            overlayToggles: DEFAULT_OVERLAY_TOGGLES,
-            panelMode: "configure",
-            heatmapData: null,
-            heatmapVisible: false,
-            heatmapOpacity: 0.5,
-            heatmapColormap: "magma",
+    setImage: (src, width, height, name, sampleId) => set(freshImageState(src, width, height, name, sampleId)),
+    setSimulatedImage: (src, width, height, name, simulation) =>
+        set({ ...freshImageState(src, width, height, name), simulation }),
+    replaceSimulatedImage: (src, simulation) =>
+        set((state) => {
+            const features = state.features.filter((feature) => feature.source !== "algorithm");
+            return {
+                imageSrc: src,
+                simulation,
+                features,
+                selectedFeatureId: features.some((f) => f.id === state.selectedFeatureId)
+                    ? state.selectedFeatureId
+                    : null,
+                ...RESULTS_RESET,
+            };
         }),
     setActiveTool: (tool) =>
         set((state) => ({

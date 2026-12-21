@@ -3,11 +3,16 @@ import type { Feature } from "./editorTypes";
 /**
  * The feature file format. Version 1 (a bare JSON array, no `version`) stored coordinates with the
  * corner of pixel 0 at 0 and its centre at 0.5, because the editor painted the image at (0, 0) and
- * the adapters added 0.5 to every detector position. Version 2
- * (`{ version: 2, features: [...] }`) stores coordinates with the centre of pixel `i` at `i`:
+ * the adapters added 0.5 to every detector position. Versions 2 and 3
+ * (`{ version, frame, features: [...] }`) store coordinates with the centre of pixel `i` at `i`:
  * the detectors' own frame (`image_px_center`) and the one `@vitavision/stage2d` draws in.
+ * Version 2 files written between the stage2d move and version 3 still carry PuzzleBoard
+ * detections 0.5 px right and down (its worker added 0.5); version 3 removes that.
  */
-export const FEATURE_FILE_VERSION = 2;
+export const FEATURE_FILE_VERSION = 3;
+
+/** The coordinate frame a version 3 file declares. */
+export const FEATURE_FILE_FRAME = "image_px_center";
 
 /** What a version 1 coordinate adds to a version 2 one (corner-of-pixel-0 origin to centre-of-pixel-0 origin). */
 const V1_TO_V2_SHIFT = -0.5;
@@ -20,17 +25,10 @@ function shiftFlat<T extends readonly number[]>(points: T): { -readonly [K in ke
 }
 
 /**
- * Detections a version 1 file already stored in the detector's own frame: the PuzzleBoard
- * adapter never added the 0.5, so its features need no shift.
- */
-const NATIVE_IN_V1 = new Set(["puzzleboard"]);
-
-/**
  * Move one version 1 feature into the version 2 frame: its pixel coordinates shift by -0.5.
  * Lengths (radii, widths, heights), angles, directions, scores and board millimetres do not.
  */
 function migrateFeatureV1(feature: Feature): Feature {
-    if (feature.algorithmId !== undefined && NATIVE_IN_V1.has(feature.algorithmId)) return feature;
     switch (feature.type) {
         case "point":
         case "bbox":
@@ -63,4 +61,16 @@ function migrateFeatureV1(feature: Feature): Feature {
  */
 export function migrateFeaturesV1(features: readonly Feature[]): Feature[] {
     return features.map(migrateFeatureV1);
+}
+
+/**
+ * The features of a version 2 file, as version 3 features: PuzzleBoard detections (the only ones
+ * the version 2 writer left 0.5 px right and down) shift by -0.5. Everything else is unchanged.
+ */
+export function migrateFeaturesV2(features: readonly Feature[]): Feature[] {
+    return features.map((feature) =>
+        feature.algorithmId === "puzzleboard" && (feature.type === "labeled_point" || feature.type === "point")
+            ? { ...feature, x: shift(feature.x), y: shift(feature.y) }
+            : feature,
+    );
 }

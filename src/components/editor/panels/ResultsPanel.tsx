@@ -7,6 +7,7 @@ import { useShallow } from "zustand/react/shallow";
 import { getLoadedAlgorithm } from "../algorithms/registry";
 import type { AlgorithmSummaryEntry, DiagnosticEntry } from "../algorithms/types";
 import { choiceProps, type ChoiceOption } from "../../../lib/fieldBindings";
+import useTruthSummary from "./useTruthSummary";
 
 function SummaryStrip({ entries }: { entries: AlgorithmSummaryEntry[] }) {
     if (entries.length === 0) return null;
@@ -86,10 +87,11 @@ export default function ResultsPanel() {
         return getLoadedAlgorithm(lastAlgorithmResult.algorithmId);
     }, [lastAlgorithmResult]);
 
+    const truthRows = useTruthSummary();
     const summaryEntries = useMemo((): AlgorithmSummaryEntry[] => {
         if (!lastAlgorithmResult || !algo) return [];
-        return algo.summary(lastAlgorithmResult.result);
-    }, [lastAlgorithmResult, algo]);
+        return [...algo.summary(lastAlgorithmResult.result), ...truthRows];
+    }, [lastAlgorithmResult, algo, truthRows]);
 
     const diagnosticEntries = useMemo((): DiagnosticEntry[] => {
         if (!lastAlgorithmResult || !algo?.diagnostics) return [];

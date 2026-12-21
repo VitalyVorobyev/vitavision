@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Download, Archive, Maximize } from "lucide-react";
+import { Download, Archive, Maximize, Camera } from "lucide-react";
 import JSZip from "jszip";
-import { Button, Callout } from "@vitavision/ui";
+import { Button, Callout, toast } from "@vitavision/ui";
+import { supportsCameraView } from "../../../lib/camsim/targetGeometry";
 import { rasterizeSvgToPng } from "../pngRasterizer";
 import { screenDownloadBase } from "../screenTarget";
 import FullscreenTarget from "./FullscreenTarget";
@@ -150,16 +151,25 @@ function ScreenDownloads({ state }: { state: TargetGeneratorState }) {
  */
 export type DxfGenerator = (target: TargetConfig, page: PageConfig) => Promise<string>;
 
+/**
+ * Opens the editor on a simulated camera view of the target. Injected for the same reason as
+ * `DxfGenerator`: it renders through the WASM worker and navigates. Without it the action is
+ * not shown.
+ */
+export type OpenInEditor = (target: TargetConfig, page: PageConfig) => Promise<void>;
+
 interface Props {
     state: TargetGeneratorState;
     generateDxf?: DxfGenerator | undefined;
+    openInEditor?: OpenInEditor | undefined;
 }
 
-export default function DownloadBar({ state, generateDxf }: Props) {
+export default function DownloadBar({ state, generateDxf, openInEditor }: Props) {
     const hasErrors = state.validation.errors.length > 0;
     const svg = state.previewSvg;
     const [generatingDxf, setGeneratingDxf] = useState(false);
     const [zipping, setZipping] = useState(false);
+    const [opening, setOpening] = useState(false);
 
     const handleSvg = () => {
         if (!svg) return;
@@ -217,6 +227,20 @@ export default function DownloadBar({ state, generateDxf }: Props) {
         }
     };
 
+    const handleOpenInEditor = async () => {
+        if (!openInEditor) return;
+        setOpening(true);
+        try {
+            await openInEditor(state.target, state.page);
+        } catch (error) {
+            setOpening(false);
+            toast({
+                title: `Could not open the camera view: ${error instanceof Error ? error.message : String(error)}`,
+                tone: "error",
+            });
+        }
+    };
+
     if (state.medium === "screen") return <ScreenDownloads state={state} />;
 
     const disabled = hasErrors || !svg || generatingDxf || zipping;
@@ -255,6 +279,18 @@ export default function DownloadBar({ state, generateDxf }: Props) {
             >
                 {zipping ? "Bundling…" : "Download All (ZIP)"}
             </Button>
+            {openInEditor && supportsCameraView(state.target) && (
+                <Button
+                    className="w-full"
+                    onClick={() => void handleOpenInEditor()}
+                    disabled={disabled || opening}
+                    loading={opening}
+                    title="See the target through a camera and detect it in the editor"
+                    icon={<Camera />}
+                >
+                    Open in editor
+                </Button>
+            )}
         </div>
     );
 }

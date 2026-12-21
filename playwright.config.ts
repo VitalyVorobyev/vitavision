@@ -14,7 +14,7 @@ import { defineConfig, devices } from "@playwright/test";
 //              renderer migration must not move a pixel. Reduced motion is emulated, so
 //              entrance animations render settled.
 //
-//   e2e        Behavioural editor specs (editor-algorithms, editor-drawing). They assert on
+//   e2e        Behavioural editor specs (editor-algorithms, editor-drawing, targetgen-camera-view). They assert on
 //              exported feature data and on-screen readouts, never on pixels or renderer
 //              internals, so the same specs pass before and after a canvas-renderer change.
 //                bun run test:e2e
@@ -42,7 +42,7 @@ export default defineConfig({
         },
         {
             name: "e2e",
-            testMatch: ["editor-algorithms.spec.ts", "editor-drawing.spec.ts"],
+            testMatch: ["editor-algorithms.spec.ts", "editor-drawing.spec.ts", "targetgen-camera-view.spec.ts"],
         },
         {
             name: "e2e-touch",

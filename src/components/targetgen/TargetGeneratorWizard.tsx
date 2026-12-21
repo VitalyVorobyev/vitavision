@@ -7,6 +7,7 @@ import TargetConfigPanel from "./panels/TargetConfigPanel";
 import TargetPreview from "./TargetPreview";
 import type { TargetGeneratorAction, TargetGeneratorState, TargetType } from "./types";
 import type { PuzzlepolePeriod } from "./puzzlepole/geometry";
+import type { OpenInEditor } from "./panels/DownloadBar";
 import { presetsForType } from "./presets";
 // Imported here, not in DownloadBar/TargetConfigPanel: both of those are synced
 // to the design system and must not reach the WASM worker proxy at runtime.
@@ -111,10 +112,13 @@ export default function TargetGeneratorWizard({
     isPhone,
     puzzlepolePeriods,
     arucoDictionaries,
+    openInEditor,
 }: {
     state: TargetGeneratorState;
     dispatch: React.Dispatch<TargetGeneratorAction>;
     isPhone: boolean;
+    /** From `useOpenInEditor`; handed to the synced config panel as a prop. */
+    openInEditor?: OpenInEditor | undefined;
     /** From `useTargetGenerator`; handed to the synced config panel as a prop. */
     puzzlepolePeriods?: readonly PuzzlepolePeriod[] | undefined;
     arucoDictionaries?: readonly string[] | undefined;
@@ -267,6 +271,7 @@ export default function TargetGeneratorWizard({
                                 dispatch={dispatch}
                                 sections={["validation", "downloads"]}
                                 generateDxf={generateDxf}
+                                openInEditor={openInEditor}
                             />
                         </WizardStepCard>
                     )}

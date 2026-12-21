@@ -19,7 +19,7 @@ describe("adaptPuzzleboardResult", () => {
         expect(result.detection.corners).toHaveLength(0);
     });
 
-    it("applies the +0.5px pixel-center-to-pixel-corner offset to corner coordinates", () => {
+    it("passes corner positions through in image_px_center", () => {
         const raw = {
             detection: {
                 kind: "puzzleboard",
@@ -37,13 +37,13 @@ describe("adaptPuzzleboardResult", () => {
         };
         const result = adaptPuzzleboardResult(raw, 3, 100, 100, {});
         const c = result.detection.corners[0]!;
-        expect(c.x).toBe(10.5);
-        expect(c.y).toBe(20.5);
+        expect(c.x).toBe(10);
+        expect(c.y).toBe(20);
         expect(c.grid).toEqual({ i: 1, j: 2 });
         expect(c.master_id).toBe(5);
     });
 
-    it("does not apply an offset to score-less/null target_position corners, and null target_position maps to null", () => {
+    it("defaults a missing score to 0, and a null target_position maps to null", () => {
         const raw = {
             detection: { kind: "puzzleboard", corners: [{ position: [0, 0], grid: null, target_position: null }] },
             decode: {},

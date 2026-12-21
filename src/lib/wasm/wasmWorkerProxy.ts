@@ -7,6 +7,7 @@
 
 import type { AlgorithmType, WorkerCommand, WorkerResponse } from "./worker/protocol";
 import type { RingGridConfig } from "../../components/targetgen/types";
+import type { SimulateCameraRequest, SimulateCameraResult } from "./worker/camsim";
 
 let worker: Worker | null = null;
 let nextId = 0;
@@ -243,4 +244,9 @@ export async function renderRinggridScreenTargetWasm(
         targetJson,
         optionsJson,
     }) as Promise<{ png: Uint8Array; json: string; metadata: unknown }>;
+}
+
+/** The camera view of a generated target (rendered page warped through the simulated camera) and its ground truth. */
+export async function simulateCameraWasm(request: SimulateCameraRequest): Promise<SimulateCameraResult> {
+    return postCommand("simulate-camera", new Uint8Array(0), 0, 0, request) as Promise<SimulateCameraResult>;
 }

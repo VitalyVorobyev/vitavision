@@ -1171,6 +1171,113 @@ console.log('PASS: chessboard quality.local_residual_rms_px ' + cb.quality.local
 process.exit(0);
 `,
     },
+    {
+        name: "camera view: generated targets through the simulated camera (real renderers, real worker handlers)",
+        code: `
+// Each generator kind: render the page with the library, warp it through the simulated camera
+// (the worker's own createCameraSimulator), detect it with the REAL worker handler and the config
+// the generator hands to the editor (editorDetectionFor), and compare with the ground truth.
+const { PNG } = await import('pngjs');
+const SRC = ${JSON.stringify(fileURLToPath(new URL("../src/", import.meta.url)))};
+const { INITIAL_STATE, defaultConfigForType } = await import(SRC + 'components/targetgen/reducer.ts');
+const { editorDetectionFor } = await import(SRC + 'components/targetgen/editorHandoff.ts');
+const { createCameraSimulator } = await import(SRC + 'lib/wasm/worker/camsim.ts');
+const { truthError } = await import(SRC + 'lib/camsim/truth.ts');
+const { projectBoardPoint, DEFAULT_POSE, DEFAULT_EFFECTS } = await import(SRC + 'lib/camsim/camera.ts');
+const { handleCalibTarget } = await import(SRC + 'lib/wasm/worker/calibTargets.ts');
+const { handlePuzzleboard } = await import(SRC + 'lib/wasm/worker/puzzleboard.ts');
+const { handleRinggrid, handleRinggridTarget } = await import(SRC + 'lib/wasm/worker/ringgrid.ts');
+const simulate = createCameraSimulator({
+    async decodePng(png) {
+        const img = PNG.sync.read(Buffer.from(png));
+        const gray = new Uint8Array(img.width * img.height);
+        for (let i = 0; i < gray.length; i++) gray[i] = img.data[i * 4];
+        return { gray, width: img.width, height: img.height };
+    },
+    async encodePng(gray, width, height) {
+        const p = new PNG({ width, height });
+        for (let i = 0; i < gray.length; i++) { p.data[i * 4] = p.data[i * 4 + 1] = p.data[i * 4 + 2] = gray[i]; p.data[i * 4 + 3] = 255; }
+        return new Uint8Array(PNG.sync.write(p));
+    },
+});
+const FLAT = { tiltXDeg: 0, tiltYDeg: 0, rollDeg: 0, fillPct: 70 };
+const MODERATE = { tiltXDeg: 25, tiltYDeg: -20, rollDeg: 8, fillPct: 70 };
+async function detect(kind, target, page, pose, effects = DEFAULT_EFFECTS) {
+    const d = editorDetectionFor(target, kind === 'ringgrid' ? await handleRinggridTarget(target.config) : undefined);
+    const view = await simulate({ target, page, pose, effects });
+    const img = PNG.sync.read(Buffer.from(view.png));
+    const px = new Uint8Array(img.data);
+    const result = d.algorithmId === 'puzzleboard' ? await handlePuzzleboard(px, img.width, img.height, d.config)
+        : d.algorithmId === 'ringgrid' ? await handleRinggrid(px, img.width, img.height, d.config)
+        : await handleCalibTarget(d.algorithmId, px, img.width, img.height, d.config);
+    return { view, result, error: truthError(view.truth, result) };
+}
+const med = (e) => e.errorsPx[(e.errorsPx.length - 1) >> 1];
+// The worker's raw positions minus the pixel-centre truth, averaged: the worker's pixel convention.
+function rawBias(kind, view, result) {
+    if (kind === 'chessboard') {
+        // no target positions: the nearest truth corner
+        const truth = view.truth.points.map(([x, y]) => projectBoardPoint(view.truth.model, x, y));
+        let sx = 0, sy = 0;
+        for (const c of result.detection.corners) {
+            const q = truth.reduce((a, b) => (Math.hypot(c.x - a[0], c.y - a[1]) <= Math.hypot(c.x - b[0], c.y - b[1]) ? a : b));
+            sx += c.x - q[0]; sy += c.y - q[1];
+        }
+        return [sx / result.detection.corners.length, sy / result.detection.corners.length];
+    }
+    const obs = kind === 'ringgrid' ? result.markers.map((m) => [m.center, m.board_xy_mm]) : result.detection.corners.map((c) => [c, c.target_position]);
+    const [mx, my] = view.truth.masterOffsetMm;
+    let sx = 0, sy = 0, n = 0;
+    for (const [p, t] of obs) {
+        if (!t) continue;
+        const q = projectBoardPoint(view.truth.model, t.x - mx, t.y - my);
+        sx += p.x - q[0]; sy += p.y - q[1]; n++;
+    }
+    return [sx / n, sy / n];
+}
+for (const kind of ['chessboard', 'charuco', 'markerboard', 'puzzleboard', 'ringgrid']) {
+    const target = { targetType: kind, config: defaultConfigForType(kind) };
+    // 1. Fronto-parallel, effect-free: the truth is exact, so the error is the detector's alone
+    //    (measured 0.02-0.13 px median, depending on the detector and the board's scale).
+    const flat = await detect(kind, target, INITIAL_STATE.page, FLAT);
+    if (flat.error.matched !== flat.error.expected || med(flat.error) > 0.2)
+        throw new Error(kind + ' fronto-parallel: matched ' + flat.error.matched + '/' + flat.error.expected + ', median ' + med(flat.error));
+    const [bx, by] = rawBias(kind, flat.view, flat.result);
+    if (Math.abs(bx) > 0.05 || Math.abs(by) > 0.05)
+        throw new Error(kind + ' worker convention moved: raw bias ' + bx.toFixed(3) + ',' + by.toFixed(3) + ' vs the pixel-centre truth');
+    const convention = ', worker raw bias ' + bx.toFixed(2) + ',' + by.toFixed(2) + ' px';
+    // 2. The moderate pose the brief names, and the default pose the generator opens with.
+    const moderate = await detect(kind, target, INITIAL_STATE.page, MODERATE);
+    if (moderate.error.matched < 0.95 * moderate.error.expected || med(moderate.error) >= 0.5)
+        throw new Error(kind + ' moderate pose: matched ' + moderate.error.matched + '/' + moderate.error.expected + ', median ' + med(moderate.error));
+    const dflt = await detect(kind, target, INITIAL_STATE.page, DEFAULT_POSE);
+    if (dflt.error.matched !== dflt.error.expected || med(dflt.error) >= 0.5)
+        throw new Error(kind + ' default pose: matched ' + dflt.error.matched + '/' + dflt.error.expected + ', median ' + med(dflt.error));
+    const fmt = (e) => e.matched + '/' + e.expected + ' median ' + med(e).toFixed(2) + ' max ' + e.errorsPx.at(-1).toFixed(2);
+    console.log('PASS: ' + kind + ' fronto-parallel ' + fmt(flat.error) + convention + '; default ' + fmt(dflt.error) + '; moderate (25/-20/8) ' + fmt(moderate.error));
+}
+// 3. Placement on another page: Letter portrait (the board is centred there too).
+{
+    const page = { ...INITIAL_STATE.page, sizeKind: 'letter', orientation: 'portrait' };
+    const target = { targetType: 'chessboard', config: { ...defaultConfigForType('chessboard'), innerRows: 9, innerCols: 6 } };
+    // Centring leaves the board 0.05 mm off the 10 px/mm grid here; the render page is padded so it is not.
+    const r = await detect('chessboard', target, page, FLAT);
+    const [bx, by] = rawBias('chessboard', r.view, r.result);
+    if (r.error.matched !== r.error.expected || Math.abs(bx) > 0.05 || Math.abs(by) > 0.05)
+        throw new Error('chessboard on Letter portrait: matched ' + r.error.matched + '/' + r.error.expected + ', mean offset ' + bx + ',' + by);
+    console.log('PASS: a 9x6 chessboard on Letter portrait is placed where the truth says (mean offset ' + bx.toFixed(3) + ',' + by.toFixed(3) + ' px, median ' + med(r.error).toFixed(3) + ' px)');
+}
+// 4. Every effect on: blur, noise, barrel distortion.
+{
+    const target = { targetType: 'chessboard', config: defaultConfigForType('chessboard') };
+    const r = await detect('chessboard', target, INITIAL_STATE.page, MODERATE, { blurSigmaPx: 1, noiseSigma: 3, k1: -0.15 });
+    if (r.error.matched !== r.error.expected || med(r.error) >= 0.5)
+        throw new Error('chessboard with blur, noise and k1: matched ' + r.error.matched + '/' + r.error.expected + ', median ' + med(r.error));
+    console.log('PASS: chessboard at the moderate pose with blur 1, noise 3, k1 -0.15: ' + r.error.matched + '/' + r.error.expected + ' median ' + med(r.error).toFixed(2) + ' px');
+}
+process.exit(0);
+`,
+    },
 ];
 
 let passed = 0;

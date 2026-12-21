@@ -7,12 +7,14 @@ import { useTargetGenerator } from "../components/targetgen/useTargetGenerator";
 // Injected into the synced config panel (it must not import the WASM-backed
 // generator itself); without it the DXF and ZIP buttons stay disabled.
 import { generateDxf } from "../components/targetgen/dxf";
+import useOpenInEditor from "../components/targetgen/useOpenInEditor";
 import { DensityProvider } from "@vitavision/ui";
 import useViewportMode from "../hooks/useViewportMode";
 
 export default function TargetGenerator() {
     const { state, dispatch, puzzlepolePeriods, arucoDictionaries } = useTargetGenerator();
     const { isTouchPrimary, isPhone } = useViewportMode();
+    const openInEditor = useOpenInEditor();
 
     return (
         <>
@@ -29,6 +31,7 @@ export default function TargetGenerator() {
                     isPhone={isPhone}
                     puzzlepolePeriods={puzzlepolePeriods}
                     arucoDictionaries={arucoDictionaries}
+                    openInEditor={openInEditor}
                 />
             ) : (
                 <div className="flex h-[calc(100vh-64px)] overflow-hidden animate-in fade-in">
@@ -48,6 +51,7 @@ export default function TargetGenerator() {
                                 state={state}
                                 dispatch={dispatch}
                                 generateDxf={generateDxf}
+                                openInEditor={openInEditor}
                                 puzzlepolePeriods={puzzlepolePeriods}
                                 arucoDictionaries={arucoDictionaries}
                             />

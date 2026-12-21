@@ -30,7 +30,8 @@ export type WorkerCommand =
     | "render-ringgrid-bundle"
     | "ringgrid-page-size"
     | "render-screen-target"
-    | "render-ringgrid-screen-target";
+    | "render-ringgrid-screen-target"
+    | "simulate-camera";
 
 /** Runs one of the eight registered algorithms against real pixel data. A
  * missing `command` (the common case) is equivalent to `"detect"`. */

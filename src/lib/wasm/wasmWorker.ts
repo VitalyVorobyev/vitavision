@@ -29,6 +29,7 @@ import {
     handleRenderRinggridScreenTarget,
 } from "./worker/ringgrid";
 import { handleRadsym, handleRadsymHeatmap } from "./worker/radsym";
+import { createCameraSimulator, workerPngCodec, type SimulateCameraRequest } from "./worker/camsim";
 import type { RingGridConfig } from "../../components/targetgen/types";
 
 export type { AlgorithmType, WorkerCommand, WorkerRequest, WorkerResponse } from "./worker/protocol";
@@ -44,6 +45,8 @@ async function runDetection(req: DetectionRequest): Promise<unknown> {
     if (algorithm === "puzzlepole") return handlePuzzlepole(pixels, width, height, config);
     return handleCalibTarget(algorithm, pixels, width, height, config);
 }
+
+const simulateCamera = createCameraSimulator(workerPngCodec);
 
 interface Dispatched {
     result: unknown;
@@ -95,6 +98,10 @@ const commandTable: Record<WorkerCommand, (req: CommandRequest) => Promise<Dispa
         const { targetJson, optionsJson } = req.config as { targetJson: string; optionsJson: string };
         const bundle = await handleRenderRinggridScreenTarget(targetJson, optionsJson);
         return { result: bundle, transfer: [bundle.png.buffer] };
+    },
+    "simulate-camera": async (req) => {
+        const view = await simulateCamera(req.config as SimulateCameraRequest);
+        return { result: view, transfer: [view.png.buffer] };
     },
 };
 

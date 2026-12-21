@@ -1,6 +1,11 @@
 import { toast } from "@vitavision/ui";
 import { featuresArraySchema } from "../../store/editor/featureSchema";
-import { FEATURE_FILE_VERSION, migrateFeaturesV1 } from "../../store/editor/featureMigration";
+import {
+    FEATURE_FILE_FRAME,
+    FEATURE_FILE_VERSION,
+    migrateFeaturesV1,
+    migrateFeaturesV2,
+} from "../../store/editor/featureMigration";
 import { normalizeImportedFeatures, type Feature } from "../../store/editor/useEditorStore";
 
 /** Internal fields stripped from JSON export. */
@@ -65,11 +70,12 @@ function migrateLegacyFeatures(parsed: unknown): unknown {
 /** The exported document: the features with the file format version they are written in. */
 export interface FeatureFile {
     version: typeof FEATURE_FILE_VERSION;
+    frame: typeof FEATURE_FILE_FRAME;
     features: Record<string, unknown>[];
 }
 
 export function serializeFeatures(features: Feature[]): FeatureFile {
-    return { version: FEATURE_FILE_VERSION, features: features.map(stripForExport) };
+    return { version: FEATURE_FILE_VERSION, frame: FEATURE_FILE_FRAME, features: features.map(stripForExport) };
 }
 
 export function exportFeaturesAsJson(features: Feature[]) {
@@ -89,7 +95,9 @@ export type ReadFeatureFileResult = { ok: true; features: Feature[] } | { ok: fa
  *
  * A bare array, or an object without `version`, is a version 1 file: its coordinates have the
  * corner of pixel 0 at the origin, so every one is shifted by -0.5 (see `migrateFeaturesV1`).
- * `{ version: 2, features }` is read as it is. Any other version is refused rather than guessed at.
+ * A version 2 file is in the same frame except that its PuzzleBoard detections are 0.5 px too large
+ * (see `migrateFeaturesV2`). `{ version: 3, features }` is read as it is. Any other version is
+ * refused rather than guessed at.
  */
 export function readFeatureFile(parsed: unknown): ReadFeatureFileResult {
     let version = 1;
@@ -100,7 +108,7 @@ export function readFeatureFile(parsed: unknown): ReadFeatureFileResult {
             return { ok: false, message: "Invalid feature file: expected a list of features." };
         }
         if (record.version !== undefined) {
-            if (record.version !== FEATURE_FILE_VERSION) {
+            if (record.version !== 1 && record.version !== 2 && record.version !== FEATURE_FILE_VERSION) {
                 return { ok: false, message: `Unsupported feature file version: ${JSON.stringify(record.version)}.` };
             }
             version = record.version;
@@ -113,7 +121,9 @@ export function readFeatureFile(parsed: unknown): ReadFeatureFileResult {
         return { ok: false, message: `Invalid feature file: ${result.error.issues[0]?.message ?? "unknown error"}` };
     }
     const features = normalizeImportedFeatures(result.data);
-    return { ok: true, features: version < FEATURE_FILE_VERSION ? migrateFeaturesV1(features) : features };
+    // Version 1 stored every detector, PuzzleBoard included, 0.5 px too large: one shift fixes all.
+    if (version === 1) return { ok: true, features: migrateFeaturesV1(features) };
+    return { ok: true, features: version === 2 ? migrateFeaturesV2(features) : features };
 }
 
 export function promptFeatureImport({

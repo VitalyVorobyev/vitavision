@@ -6,7 +6,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 // working when the stage is swapped out.
 
 /** The exported feature file's format version: coordinates have the centre of pixel `i` at `i`. */
-export const FEATURE_FILE_VERSION = 2;
+export const FEATURE_FILE_VERSION = 3;
 
 /** One exported feature: the app's JSON export strips ids and internal flags, keeps the rest. */
 export type ExportedFeature = Record<string, unknown> & { type: string };

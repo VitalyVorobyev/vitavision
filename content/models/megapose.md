@@ -7,7 +7,7 @@ domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: cnn
-prerequisites: [pose-estimation]
+prerequisites: [object-pose-estimation, pose-estimation]
 failureModes: []
 relations:
   - type: compared_with

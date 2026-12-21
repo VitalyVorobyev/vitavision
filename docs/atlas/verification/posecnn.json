@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "3cc4117559d7719dbe06a17f36da5fe9100124ff4f08b2cff7f3f5e3d7b331d3",
+  "pageHash": "7817849c59a5e247759924de837304e6298c3d0e825f63c905ca18b7c1cb0c64",
   "sources": [
     {
       "id": "xiang2018-posecnn",
@@ -1240,5 +1240,5 @@
       }
     }
   ],
-  "runNote": "wave 6 part 2: full re-verification against five papers after the DOPE and CosyPose comparison sections were added; five dictated fixes (incl. the cosypose caution) then applied, not re-read"
+  "runNote": "wave 6 part 2: full re-verification against five papers after the DOPE and CosyPose comparison sections were added; five dictated fixes (incl. the cosypose caution) then applied, not re-read; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

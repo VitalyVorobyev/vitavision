@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "3de06948e409389e0f058d1c94769465ad3980c4e7773be80d25390188ed8e90",
+  "pageHash": "848da1e2e8874bfe23c5f8a98c8ed960b4376eb0461f1d773683b4312c071801",
   "sources": [
     {
       "id": "peng2019-pvnet",
@@ -914,5 +914,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 6 part 2: full re-verification against both papers after the CosyPose comparison section was added; two dictated wording fixes and a blank line before the section heading then applied, not re-read"
+  "runNote": "wave 6 part 2: full re-verification against both papers after the CosyPose comparison section was added; two dictated wording fixes and a blank line before the section heading then applied, not re-read; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

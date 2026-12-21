@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "03d43bf2557257103626bcada6427936e28a6f233c6d25d9b32586a743eacdea",
+  "pageHash": "5c249771de362354ed8928a494ab46b740446e15fbb96554698b2175e5b6bcc6",
   "sources": [
     {
       "id": "forster2014-svo",
@@ -693,5 +693,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9 first pass; fixes applied as dictated"
+  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

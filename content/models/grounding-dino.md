@@ -9,7 +9,7 @@ difficulty: advanced
 arch_family: hybrid
 params: "172M (Swin-T), 341M (Swin-L)"
 flops: "464 GFLOPs (Swin-T)"
-prerequisites: [detr, transformer, attention-mechanism]
+prerequisites: [vision-language-models, detr, transformer, attention-mechanism]
 failureModes: []
 sources:
   primary: liu2024-grounding-dino

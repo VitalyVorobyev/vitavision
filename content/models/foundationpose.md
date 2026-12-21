@@ -7,7 +7,7 @@ domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
-prerequisites: [pose-estimation]
+prerequisites: [object-pose-estimation, pose-estimation]
 failureModes: []
 sources:
   primary: wen2024-foundationpose

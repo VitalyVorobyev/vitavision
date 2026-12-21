@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "f11f67750954ecc7e471c9016b0f9c9b9b82efaa3dacb06a6b631de314e40b8c",
+  "pageHash": "32a86c02a4717364af7df2f32983a47ed88ab03392d8277430a19bc6322a4988",
   "sources": [
     {
       "id": "labbe2022-megapose",
@@ -896,5 +896,5 @@
       }
     }
   ],
-  "runNote": "wave 6 part 2: full re-verification against both papers after the FoundationPose comparison section was added; five dictated fixes then applied, not re-read"
+  "runNote": "wave 6 part 2: full re-verification against both papers after the FoundationPose comparison section was added; five dictated fixes then applied, not re-read; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

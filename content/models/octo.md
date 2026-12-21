@@ -8,7 +8,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
 params: "27M (Octo-Small); 93M (Octo-Base)"
-prerequisites: [transformer, attention-mechanism, vit]
+prerequisites: [vision-language-action-models, transformer, attention-mechanism, vit]
 failureModes: []
 relations:
   - type: compared_with

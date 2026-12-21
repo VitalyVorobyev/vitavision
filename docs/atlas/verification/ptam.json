@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "dd5fc4ce17ff6acf23c33e233fc8ed1b2fa39981d70a31486f780902023172a3",
+  "pageHash": "d1e432f7cae3d931b5c983897926c5526d2993cd0b4a549af9d7d6b93a6fc9c6",
   "sources": [
     {
       "id": "klein2007-ptam",
@@ -877,5 +877,5 @@
       }
     }
   ],
-  "runNote": "wave 9 first pass; fixes applied as dictated"
+  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

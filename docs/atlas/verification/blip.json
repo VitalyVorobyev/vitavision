@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "68c3357f9fb896e400469578554a211a9af9c93aaf3ed5385de6cbfbd41c0ca8",
+  "pageHash": "ede1868ef9ff5c24f77e3d6a72e91a52c4e71d08675db94cf3bd882daddb6e7b",
   "sources": [
     {
       "id": "li2022-blip",
@@ -828,5 +828,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; a feeds_into link to blip-2 added to the frontmatter as two page verifiers advised"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; a feeds_into link to blip-2 added to the frontmatter as two page verifiers advised; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

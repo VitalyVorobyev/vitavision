@@ -8,7 +8,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
 params: "12B / 84B / 562B"
-prerequisites: [transformer, attention-mechanism, vit]
+prerequisites: [vision-language-action-models, transformer, attention-mechanism, vit]
 failureModes: []
 noPublicImpl: true
 relations:

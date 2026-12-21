@@ -7,7 +7,7 @@ domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: intermediate
 arch_family: hybrid
-prerequisites: [pose-estimation]
+prerequisites: [object-pose-estimation, pose-estimation]
 failureModes: []
 sources:
   primary: wang2019-densefusion

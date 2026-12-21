@@ -1,0 +1,1240 @@
+{
+  "slug": "vision-language-action-models",
+  "kind": "concept",
+  "verifiedAt": "2026-12-21",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "363f7a50e8aa3cb003d3820cb348c4772532044a9fc19da891ae3622489ff78e",
+  "sources": [
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.txt",
+      "cacheHash": "f4f87c23a8eb3076b838cc06c02f7eff9fad37d95da486ba8b06be7db1b2daf2"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.html",
+      "cacheHash": "33831f087e01eb5d67d4e9000725e82780ee4b0e99a99f11a0c69403f376f347"
+    },
+    {
+      "id": "brohan2023-rt2",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt2.pdf",
+      "cacheHash": "0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.txt",
+      "cacheHash": "76293e6a6971f8ac1099f44bf058352fdcd0dbd467448c10c4ed3bc389964841"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.html",
+      "cacheHash": "5de0be0479a2d886fdd0855a20549b84e300c9621fcea3c6899962758f8e20ab"
+    },
+    {
+      "id": "brohan2023-rt1",
+      "cacheFile": "docs/papers/.cache/brohan2023-rt1.pdf",
+      "cacheHash": "81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767"
+    },
+    {
+      "id": "driess2023-palme",
+      "cacheFile": "docs/papers/.cache/driess2023-palme.txt",
+      "cacheHash": "06f0cb69f9f42f39f9fd9503dc5ad965a1f33b753eba40611cfddb8d9f15cdb4"
+    },
+    {
+      "id": "driess2023-palme",
+      "cacheFile": "docs/papers/.cache/driess2023-palme.html",
+      "cacheHash": "5f14ade1577243adf84f1fb8c725b4e22d93dab3bedc88cde75ddaf16bd0179c"
+    },
+    {
+      "id": "driess2023-palme",
+      "cacheFile": "docs/papers/.cache/driess2023-palme.pdf",
+      "cacheHash": "535cc3c7fe1ae7428b9ac7d6a3738a0529975aadc372b2229ea0cb2ce724576a"
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.txt",
+      "cacheHash": "5f51239d4159ab51794f5bd60c82c46cf67cdb90b7a80b8991fbe4ee296af9e7",
+      "reason": "source_version_mismatch: Cache is arXiv 2303.04137v5 (14 Mar 2024), the extended journal version (adds e.g. bimanual/teleoperation sections 7.x); the index entry cites the RSS 2023 version. Claims were judged against the v5 text, including the §3.4 (10 steps) vs App. A.4/Tables 7-8 (16 steps) inconsistency.; other: The .txt cache contains 752 NUL bytes, so plain grep treats it as binary and prints no matching lines; quote checks on this file need grep -a (or NUL stripping)."
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.html",
+      "cacheHash": "2f37659b791286d0c54c870e4662fc6bc71adbd63829ba78f6e2b08b18216b3c",
+      "reason": "source_version_mismatch: Cache is arXiv 2303.04137v5 (14 Mar 2024), the extended journal version (adds e.g. bimanual/teleoperation sections 7.x); the index entry cites the RSS 2023 version. Claims were judged against the v5 text, including the §3.4 (10 steps) vs App. A.4/Tables 7-8 (16 steps) inconsistency.; other: The .txt cache contains 752 NUL bytes, so plain grep treats it as binary and prints no matching lines; quote checks on this file need grep -a (or NUL stripping)."
+    },
+    {
+      "id": "chi2023-diffusion-policy",
+      "cacheFile": "docs/papers/.cache/chi2023-diffusion-policy.pdf",
+      "cacheHash": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f",
+      "reason": "source_version_mismatch: Cache is arXiv 2303.04137v5 (14 Mar 2024), the extended journal version (adds e.g. bimanual/teleoperation sections 7.x); the index entry cites the RSS 2023 version. Claims were judged against the v5 text, including the §3.4 (10 steps) vs App. A.4/Tables 7-8 (16 steps) inconsistency.; other: The .txt cache contains 752 NUL bytes, so plain grep treats it as binary and prints no matching lines; quote checks on this file need grep -a (or NUL stripping)."
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.txt",
+      "cacheHash": "0355d97cc29353e15d4f1efffe38c613425bc52ac475efd0905ee2393ea17468"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.html",
+      "cacheHash": "90ae9df3235461d1138b849729dd6c8c6db76c3cccde514ed060d34a7a33cc94"
+    },
+    {
+      "id": "octo2024-octo",
+      "cacheFile": "docs/papers/.cache/octo2024-octo.pdf",
+      "cacheHash": "73bff297cfafe523319162124e6b7f96919c0930e0a380f307255c4c7464ac93"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.txt",
+      "cacheHash": "886906a28a65c545dda0e426cc1f2d05801815327a6321c0d0421b72dd468938"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.html",
+      "cacheHash": "9b9620029a3ad1b9f34495d081cf0c56bf2721951ba1ff39cad68cf09015a4d4"
+    },
+    {
+      "id": "kim2024-openvla",
+      "cacheFile": "docs/papers/.cache/kim2024-openvla.pdf",
+      "cacheHash": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be"
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.txt",
+      "cacheHash": "04a30cae659e05ba6c62a8cf9f7ae55d21adaf5c7750f5c9ef9a63f2d7b69c60"
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.html",
+      "cacheHash": "7b1d699ac425c0d214d85331062267afedb3f87c8fd48079c99e4ea62e2434ed"
+    },
+    {
+      "id": "black2024-pi0",
+      "cacheFile": "docs/papers/.cache/black2024-pi0.pdf",
+      "cacheHash": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 134,
+    "derived": 4,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "RT-1 formalises the setting as a policy pi(. | i, {x_j}_{j=0..t}) over actions given an instruction i and an image history",
+      "sourceQuote": "distribution π(· | i, {xj }tj=0 ) and applying those actions to the robot",
+      "sourceLocator": "RT-1 §3 Preliminaries",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "learned by behavioural cloning on demonstrations (RT-1, §3)",
+      "sourceQuote": "We learn π using behavioral cloning (Pomerleau, 1988), which optimizes π by",
+      "sourceLocator": "RT-1 §3 Imitation learning",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The term 'vision-language-action (VLA) model' is introduced by the RT-2 paper (§1) for a vision-language model that emits actions as text tokens",
+      "sourceQuote": "output text-encoded actions. We refer to this category of models as vision-language-action (VLA)",
+      "sourceLocator": "RT-2 §1 Introduction",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The Octo paper calls its model a generalist robot policy",
+      "sourceQuote": "Octo: An Open-Source Generalist Robot Policy",
+      "sourceLocator": "Octo title",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the pi0 paper states that Octo is not a VLA",
+      "sourceQuote": "smaller 93M parameter model. While Octo is not a VLA, it",
+      "sourceLocator": "pi0 §VI (out-of-box evaluation baselines)",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The PaLM-E paper describes a model whose output is a textual plan executed by a separate low-level policy",
+      "sourceQuote": "we assume that there exists a low-level policy or planner that",
+      "sourceLocator": "PaLM-E §3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The Diffusion Policy paper describes a visuomotor policy whose vision encoder is trained from scratch",
+      "sourceQuote": "standard ResNet-18 (without pretraining) as the encoder with",
+      "sourceLocator": "Diffusion Policy §3.2 Visual Encoder",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "RT-1 inputs: history of 6 RGB images (300 x 300)",
+      "sourceQuote": "tokenization of images and language instruction. RT-1 tokenizes a history of 6 images by passing",
+      "sourceLocator": "RT-1 §5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "RT-1 instruction embedded with the Universal Sentence Encoder",
+      "sourceQuote": "Figure 3: The architecture diagram of RT-1. The instruction is transformed into a USE embedding",
+      "sourceLocator": "RT-1 Fig. 3 caption",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "RT-1 backbone: ImageNet-pretrained EfficientNet-B3 with FiLM conditioning, TokenLearner",
+      "sourceQuote": "images through an ImageNet pretrained EfficientNet-B3 (Tan & Le, 2019) model, which takes 6",
+      "sourceLocator": "RT-1 §5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "RT-1: 8-layer decoder-only Transformer",
+      "sourceQuote": "RT-1. The Transformer is a decoder-only sequence model with 8 self-attention layers and 19M total",
+      "sourceLocator": "RT-1 §5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "RT-1: 35M parameters",
+      "sourceQuote": "its size (35M parameters), it does this at 3 Hz",
+      "sourceLocator": "RT-1 Fig. 1 caption",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "RT-1: cross-entropy loss",
+      "sourceQuote": "Loss. We use a standard categorical cross-entropy entropy objective and causal masking that was",
+      "sourceLocator": "RT-1 §5.1 Loss",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "RT-1 data: about 130k demonstrations, 13 robots, 17 months",
+      "sourceQuote": "∼130k robot demonstrations, collected with a fleet of 13 robots over the course of 17 months. We",
+      "sourceLocator": "RT-1 §5.2",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "RT-1 data: 744 instructions",
+      "sourceQuote": "Trained on 130k tele-operation demonstrations over 13 robots and 744 tasks.",
+      "sourceLocator": "RT-1 appendix model card; Table 1 total 744",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "RT-1 rate: at least 3 Hz, inference under 100 ms (budget)",
+      "sourceQuote": "3Hz control frequency and the resulting inference time budget for the model, given other latencies",
+      "sourceLocator": "RT-1 §5.1 Inference speed",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "PaLM-E inputs: multimodal sentences: text interleaved with embeddings of images, object-centric scene representations or state vectors",
+      "sourceQuote": "multimodal sentences, i.e. sequences of tokens where inputs from arbitrary modalities",
+      "sourceLocator": "PaLM-E abstract",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "PaLM-E: 12B, 84B and 562B variants",
+      "sourceQuote": "12B, similarly a 62B LLM + 22B ViT as PaLM-E-84B, and",
+      "sourceLocator": "PaLM-E §5",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "PaLM-E encoders: state MLP, ViT (with a learned affine projection), object-centric ViT, OSRT",
+      "sourceQuote": "being a learned affine transformation.",
+      "sourceLocator": "PaLM-E §4",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "PaLM-E backbone: pretrained PaLM decoder-only LLM",
+      "sourceQuote": "(Chowdhery et al., 2022) as the pre-trained language model,",
+      "sourceLocator": "PaLM-E §3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "PaLM-E action representation: text output, a plan of low-level skills executed by a separate low-level policy",
+      "sourceQuote": "E can be understood as a high-level policy that sequences",
+      "sourceLocator": "PaLM-E §3 Embodying the output",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "PaLM-E: embodied data is 8.9% of the full mixture",
+      "sourceQuote": "set such that only 8.9% of the full mixture is embodied data,",
+      "sourceLocator": "PaLM-E §6",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "PaLM-E: language subgoals at 1 Hz; the low-level policy used in §6.3 outputs actions at 5 Hz",
+      "sourceQuote": "at 1 Hz to the policies from Lynch et al. (2022), that output",
+      "sourceLocator": "PaLM-E §6.3 (Language-Table, real robot results)",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "the low-level policy in its mobile-manipulation experiments is RT-1",
+      "sourceQuote": "The low-level policies are from",
+      "sourceLocator": "PaLM-E §6.4",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "RT-2 inputs: one robot camera image and a text task description in VQA format",
+      "sourceQuote": "VLM model fine-tuning, where our inputs include robot camera image and textual task description",
+      "sourceLocator": "RT-2 §3.2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "RT-2 backbone: pretrained PaLI-X (5B, 55B) or PaLM-E 12B, co-fine-tuned",
+      "sourceQuote": "55B PaLI-X (Chen et al., 2023a), and (2) RT-2-PaLM-E is built from 12B PaLM-E (Driess et al., 2023).",
+      "sourceLocator": "RT-2 §4",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "RT-2: no new parameters",
+      "sourceQuote": "with already-amortized significant compute investment, are trained without any new parameters to",
+      "sourceLocator": "RT-2 §1",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "RT-2: string of 8 integers, 256 bins per continuous dimension",
+      "sourceQuote": "can be represented using ordinals of the discrete bins as 8 integer numbers. In order to use these",
+      "sourceLocator": "RT-2 §3.2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "RT-2: PaLI-X has a token for each integer up to 1000, so bins map to those tokens",
+      "sourceQuote": "different tokenizations. For PaLI-X, integers up to 1000 each have a unique token, so we simply",
+      "sourceLocator": "RT-2 §3.2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "RT-2: PaLM-E has no such tokens, so the 256 least frequently used tokens are overwritten",
+      "sourceQuote": "which does not provide this convenient representation of numbers, we simply overwrite the 256 least",
+      "sourceLocator": "RT-2 §3.2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "RT-2 follows the RT-1 action encoding: all continuous dimensions are discretised into 256 uniform bins",
+      "sourceQuote": "the discrete termination command) are discretized into 256 bins uniformly. Thus, the robot action",
+      "sourceLocator": "RT-2 §3.2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "RT-2 target string 'terminate dpos_x dpos_y dpos_z drot_x drot_y drot_z gripper_extension' with space-separated integer values",
+      "sourceQuote": "tokens for each dimension with a space character:",
+      "sourceLocator": "RT-2 §3.2",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "RT-2: sampling is restricted to valid action tokens when the prompt is a robot-action task",
+      "sourceQuote": "valid action tokens when the model is prompted with a robot-action task, whereas the model is still",
+      "sourceLocator": "RT-2 §3.2 Output Constraint",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "RT-2 training data: RT-1 demonstration set plus original web data",
+      "sourceQuote": "which was collected with 13 robots over 17 months in an office kitchen environment.",
+      "sourceLocator": "RT-2 §4",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "RT-2: robot data about 50% (PaLI-X) of the mixture",
+      "sourceQuote": "RT-2-PaLI-X weights the robotics dataset such that it makes up about 50% of the training mixture",
+      "sourceLocator": "RT-2 Appendix B",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "RT-2: robot data about 66% (PaLM-E) of the mixture",
+      "sourceQuote": "for co-fine-tuning. RT-2-PaLM-E weights the robotics dataset to be about 66% of the training mixture.",
+      "sourceLocator": "RT-2 Appendix B",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "RT-2 trains on robot data together with the original web data ('co-fine-tuning')",
+      "sourceQuote": "that improves robot performance is co-fine-tuning robotics data with the original web data instead of",
+      "sourceLocator": "RT-2 §3.2 Co-Fine-Tuning",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "RT-2: 55B model 1-3 Hz, 5B model about 5 Hz",
+      "sourceQuote": "can run at a frequency of 1-3 Hz. The smaller version of that model, consisting of 5B parameters, can",
+      "sourceLocator": "RT-2 §3.3",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "RT-2: served from a cloud TPU service",
+      "sourceQuote": "robots by deploying them in a multi-TPU cloud service and querying this service over the network.",
+      "sourceLocator": "RT-2 §3.3",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "RT-2 states that high-frequency control may become a major bottleneck",
+      "sourceQuote": "control, real-time inference may become a major bottleneck. An exciting direction for future research",
+      "sourceLocator": "RT-2 §6 Limitations",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "RT-2 states that next-token prediction on action tokens corresponds to the behaviour-cloning loss",
+      "sourceQuote": "next token prediction objective, which corresponds to the behavior cloning loss in robot learning. For",
+      "sourceLocator": "RT-2 Appendix (training details)",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "RT-2 emits one action string that is de-tokenized into an end-effector command",
+      "sourceQuote": "trained together with Internet-scale vision-language datasets. During inference, the text tokens are de-tokenized",
+      "sourceLocator": "RT-2 Fig. 1 caption",
+      "sourceId": "brohan2023-rt2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Diffusion Policy inputs: latest T_o observation steps",
+      "sourceQuote": "latest To steps of observation data Ot as input and predicts",
+      "sourceLocator": "Diffusion Policy §2.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Diffusion Policy inputs: images, optionally proprioception",
+      "sourceQuote": "truth pose of the T block, both with proprioception for end-",
+      "sourceLocator": "Diffusion Policy §5 benchmark description (Push-T)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Diffusion Policy backbone: ResNet-18 trained from scratch with a 1D temporal CNN or a time-series transformer denoiser",
+      "sourceQuote": "CNN-based Diffusion Policy We adopt the 1D temporal",
+      "sourceLocator": "Diffusion Policy §3.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Diffusion Policy: conditional DDPM over a sequence of T_p future actions, T_a executed",
+      "sourceQuote": "Tp steps of actions, of which Ta steps of actions are executed",
+      "sourceLocator": "Diffusion Policy §2.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Diffusion Policy data: human teleoperated demonstrations, or a scripted oracle for one benchmark",
+      "sourceQuote": "generated by a scripted oracle with access to groundtruth",
+      "sourceLocator": "Diffusion Policy §5 (Block Push); App. A.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Diffusion Policy predicts at 10 Hz",
+      "sourceQuote": "predicts robot commands at 10 Hz and these commands then",
+      "sourceLocator": "Diffusion Policy §6 real-world Push-T (UR5)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Diffusion Policy: DDIM with 16 inference steps in the real-world setup",
+      "sourceQuote": "the inference denoising iterations to 16 therefore reducing",
+      "sourceLocator": "Diffusion Policy App. A.4; Tables 7-8 (D-Iters Eval = 16 for Real tasks)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Diffusion Policy writes p(A_t | O_t)",
+      "sourceQuote": "approximate the conditional distribution p(At |Ot ) instead of",
+      "sourceLocator": "Diffusion Policy §2.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Diffusion Policy distinguishes the observation horizon T_o, the prediction horizon T_p and the executed horizon T_a",
+      "sourceQuote": "on the robot without re-planning. Here, we define To as",
+      "sourceLocator": "Diffusion Policy §2.3",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Starting from Gaussian noise A^K_t, a noise-prediction network eps_theta conditioned on the observations is applied K times",
+      "sourceQuote": "drawn from Gaussian noise, the output of noise-prediction network εθ is subtracted, repeating K times to get At0 , the denoised",
+      "sourceLocator": "Diffusion Policy Fig. 2 caption",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "A^{k-1}_t = alpha(A^k_t - gamma eps_theta(O_t, A^k_t, k) + N(0, sigma^2 I)) (Diffusion Policy, Eq. 4)",
+      "sourceQuote": "Atk−1 = α(Atk − γεθ (Ot , Atk , k) + N 0, σ 2 I )",
+      "sourceLocator": "Diffusion Policy Eq. 4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "L = MSE(eps^k, eps_theta(O_t, A^0_t + eps^k, k)) (Diffusion Policy, Eq. 5)",
+      "sourceQuote": "L = MSE(ε k , εθ (Ot , At0 + ε k , k))",
+      "sourceLocator": "Diffusion Policy Eq. 5",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Because observations are conditioning and not part of the denoised variable, the vision encoder runs once per policy inference and not once per denoising iteration",
+      "sourceQuote": "the policy extracts the visual representation once",
+      "sourceLocator": "Diffusion Policy §1 contributions (Visual conditioning)",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Diffusion Policy uses T_o = 2, T_a = 8 and T_p = 16 for most CNN-based tasks",
+      "sourceQuote": "Lift            Pos    2   8   16   2x84x84   2x76x76   256             22          1e-4 1e-6       100            100",
+      "sourceLocator": "Diffusion Policy Table 7",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Diffusion Policy reports that too long an action horizon reduces performance through slow reaction",
+      "sourceQuote": "performance due to slow reaction time. Our experiment",
+      "sourceLocator": "Diffusion Policy §5 'The tradeoff in action horizon'",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Diffusion Policy normalises each action dimension to [-1,1] by min-max scaling",
+      "sourceQuote": "of each action dimension independently to [−1, 1] works well",
+      "sourceLocator": "Diffusion Policy App. A.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "DDPM clips the prediction to [-1,1] at each iteration",
+      "sourceQuote": "for most tasks. Since DDPMs clip prediction to [−1, 1] at",
+      "sourceLocator": "Diffusion Policy App. A.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "zero-mean unit-variance normalisation would leave part of the action space inaccessible",
+      "sourceQuote": "action space to be inaccessible. When the data variance is",
+      "sourceLocator": "Diffusion Policy App. A.1",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Diffusion Policy uses iDDPM with 100 training and 100 inference iterations in simulation",
+      "sourceQuote": "Nichol and Dhariwal (2021) with the same 100 denoising",
+      "sourceLocator": "Diffusion Policy App. A.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Its Sec. 3.4 states 10 inference iterations, which disagrees with the appendix tables",
+      "sourceQuote": "using DDIM with 100 training iterations and 10 inference",
+      "sourceLocator": "Diffusion Policy §3.4",
+      "sourceId": "chi2023-diffusion-policy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Octo inputs: language instruction or goal image, plus a sequence of RGB images (third-person and/or wrist)",
+      "sourceQuote": "observations o (e.g., wrist and third-person camera streams)",
+      "sourceLocator": "Octo §III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Octo backbone: transformer pretrained on robot data only",
+      "sourceQuote": "Octo is a transformer-based policy pretrained on 800k",
+      "sourceLocator": "Octo Fig. 1 caption",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Octo: pretrained t5-base language encoder",
+      "sourceQuote": "We use the t5-base (111M)",
+      "sourceLocator": "Octo §III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Octo: 27M (Small) and 93M (Base) parameters",
+      "sourceQuote": "provide pretrained Octo model checkpoints with 27M and 93M",
+      "sourceLocator": "Octo §I; Table V",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Octo: chunk of continuous actions from a conditional diffusion head",
+      "sourceQuote": "This action head predicts a “chunk\" of several",
+      "sourceLocator": "Octo §III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Octo: 20 diffusion steps",
+      "sourceQuote": "introduced by [34] with a cosine noise schedule [66] and 20",
+      "sourceLocator": "Octo App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Octo data: 25 datasets of Open X-Embodiment, 800k trajectories",
+      "sourceQuote": "800k trajectories from the Open X-Embodiment dataset, the",
+      "sourceLocator": "Octo abstract",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Octo makes one backbone forward pass per action prediction; denoising runs inside the head",
+      "sourceQuote": "only one forward pass of the transformer backbone is performed",
+      "sourceLocator": "Octo §III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "x^{k-1} = alpha(x^k - gamma eps_theta(x^k, e, k) + N(0, sigma^2 I)) (Octo, Eq. 1), with readout embedding e as conditioning",
+      "sourceQuote": "xk−1 = α(xk − γϵθ (xk , e, k) + N 0, σ 2 I ).",
+      "sourceLocator": "Octo Eq. 1",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "alpha, gamma and sigma are noise-schedule hyperparameters, with a cosine schedule",
+      "sourceQuote": "schedule: we use the standard cosine schedule from [66]. We",
+      "sourceLocator": "Octo §III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Octo head described as a 3-layer MLP with hidden dimension 256",
+      "sourceQuote": "with a hidden dimension of 256, residual connections, and",
+      "sourceLocator": "Octo App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "The Octo paper refers to Chi et al. for a detailed explanation of diffusion policy training",
+      "sourceQuote": "of diffusion policy training, see Chi et al. [17]. We list all",
+      "sourceLocator": "Octo §III-C",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Octo tokenises images with a shallow convolution stack followed by 16 x 16 patches",
+      "sourceQuote": "16 × 16. This results in 256 tokens for the 3rd person camera",
+      "sourceLocator": "Octo App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Octo: block-wise attention mask in which learned readout tokens attend to observation and task tokens but are not attended to by them",
+      "sourceQuote": "task tokens before it in the sequence, but is not attended to by",
+      "sourceLocator": "Octo §III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Octo zero-pads missing camera channels",
+      "sourceQuote": "the mixture. Finally, we zero-pad any missing camera channels",
+      "sourceLocator": "Octo §III-B",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Octo masks missing language or goal tokens",
+      "sourceQuote": "Tokens corresponding to non-existing observations are fully",
+      "sourceLocator": "Octo §III-A",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "The Octo paper notes that RT-1-X and RT-2-X were trained on a restricted subset of 350K OXE episodes, against 800k for Octo",
+      "sourceQuote": "restricted subset of 350K episodes (compared to 800k episodes",
+      "sourceLocator": "Octo §IV",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "In the Octo paper, a discretised head produced decisive policies lacking precision that often missed the grasp",
+      "sourceQuote": "yet they lacked precision and often missed the grasp.",
+      "sourceLocator": "Octo App. E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "while an MSE head produced hedging policies",
+      "sourceQuote": "head with a simple L2 loss led to “hedging” policies that",
+      "sourceLocator": "Octo App. E",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Octo: designed to be fine-tuned to new observation and action spaces",
+      "sourceQuote": "finetuned to new observation and action spaces.",
+      "sourceLocator": "Octo Fig. 1 caption",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "OpenVLA inputs: one 224 x 224 third-person RGB image and a language instruction",
+      "sourceQuote": "while the latter takes 3x longer to train. We thus opt for a resolution of 224 × 224px for the",
+      "sourceLocator": "OpenVLA §3.4",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "OpenVLA backbone: Prismatic-7B: SigLIP and DinoV2 encoders, 2-layer MLP projector, Llama 2 7B",
+      "sourceQuote": "ture described above, with a 600M-parameter visual encoder, a small 2-layer MLP projector, and a",
+      "sourceLocator": "OpenVLA §3.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "OpenVLA fine-tunes Prismatic-7B",
+      "sourceQuote": "To train OpenVLA, we fine-tune a pretrained Prismatic-7B VLM backbone for robot action prediction",
+      "sourceLocator": "OpenVLA §3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Prismatic's visual encoder concatenates SigLIP and DinoV2 patch features channel-wise before a 2-layer MLP projector",
+      "sourceQuote": "separately through both encoders and the resulting feature vectors are concatenated channel-wise. In",
+      "sourceLocator": "OpenVLA §3.1",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "OpenVLA states that it follows Brohan et al. in discretising each dimension into 256 bins",
+      "sourceQuote": "used by the language model’s tokenizer. Following Brohan et al. [7], we discretize each dimension of",
+      "sourceLocator": "OpenVLA §3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "OpenVLA sets the bin edges to uniformly divide the interval between the 1st and 99th quantile",
+      "sourceQuote": "to uniformly divide the interval between the 1st and 99th quantile of the actions in the training data.",
+      "sourceLocator": "OpenVLA §3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "so outlier actions are ignored",
+      "sourceQuote": "Using quantiles instead of the min-max bounds Brohan et al. [7] used allows us to ignore outlier",
+      "sourceLocator": "OpenVLA §3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "OpenVLA: the 256 least-used Llama tokenizer tokens are overwritten with action tokens",
+      "sourceQuote": "Brohan et al. [7]’s approach by simply overwriting the 256 least used tokens in the Llama tokenizer’s",
+      "sourceLocator": "OpenVLA §3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "OpenVLA: the loss is cross-entropy on the predicted action tokens only",
+      "sourceQuote": "objective, evaluating the cross-entropy loss on the predicted action tokens only. We discuss key",
+      "sourceLocator": "OpenVLA §3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "OpenVLA: 7 dimensions; emits one 7-dimensional end-effector action",
+      "sourceQuote": "predicts 7-dimensional robot control actions. The architecture consists of three key components: (1) a vision",
+      "sourceLocator": "OpenVLA Fig. 2 caption",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "OpenVLA data: 970k real-robot trajectories curated from Open X-Embodiment",
+      "sourceQuote": "on 970k robot demonstrations from the Open X-Embodiment dataset [1]. There are many, largely",
+      "sourceLocator": "OpenVLA §3.3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "OpenVLA: about 6 Hz on one RTX 4090, bfloat16, 15 GB, without compilation or speculative decoding",
+      "sourceQuote": "6Hz on one NVIDIA RTX 4090 GPU (without compilation, speculative decoding, or other inference",
+      "sourceLocator": "OpenVLA §3.5",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "OpenVLA reports 8-bit inference at 1.2 Hz on an A5000 with degraded success",
+      "sourceQuote": "1.2Hz, which significantly changes the system dynamics compared to the training dataset for the",
+      "sourceLocator": "OpenVLA §5.3",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "OpenVLA reports that demonstrations containing all-zero actions led the policy to predict all-zero actions and freeze, and filters them",
+      "sourceQuote": "preprocessing led to a policy that frequently predicted all-zero actions and froze during evaluations.",
+      "sourceLocator": "OpenVLA App. C",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "pi0 inputs: 2 or 3 RGB images per robot, language tokens, joint angles",
+      "sourceQuote": "(with 2 or 3 images per robot), ℓt is a sequence of language",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "pi0: PaliGemma (3B) plus an action expert of about 300M parameters initialised from scratch",
+      "sourceQuote": "for the action expert (which is initialized from scratch) for a",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "pi0: conditional flow matching over a chunk of H = 50 actions",
+      "sourceQuote": "chunk of future actions (we use H = 50 for our tasks), and ot",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "pi0: 10 Euler steps, delta = 0.1",
+      "sourceQuote": "steps (corresponding to δ = 0.1) in our experiments. Note",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "pi0 data: about 10,000 hours of own demonstrations plus Open X-Embodiment data",
+      "sourceQuote": "larger dataset, with about 10,000 hours of demonstrations,",
+      "sourceLocator": "pi0 §II",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "pi0: control rates up to 50 Hz claimed",
+      "sourceQuote": "at frequencies of up to 50 Hz for dexterous tasks such as",
+      "sourceLocator": "pi0 §I",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "pi0: 73 ms total on-board on an RTX 4090 with 3 images",
+      "sourceQuote": "total on-board inference   73 ms",
+      "sourceLocator": "pi0 Table I; App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "pi0 breaks its 73 ms on-board latency into image encoders 14 ms, observation forward pass 32 ms and 10-step action forward pass 27 ms",
+      "sourceQuote": "observation forward pass     32 ms",
+      "sourceLocator": "pi0 Table I",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "pi0 writes p(A_t | o_t)",
+      "sourceQuote": "Formally, we want to model the data distribution p(At |ot ),",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "o_t = [I_t^1, ..., I_t^n, l_t, q_t] (images, language tokens, joint angles)",
+      "sourceQuote": "state, such that ot = [I1t , ..., Int , ℓt , qt ], where Iit is ith image",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "A_t = [a_t, a_{t+1}, ..., a_{t+H-1}]",
+      "sourceQuote": "where At = [at , at+1 , ..., at+H−1 ] corresponds to an action",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "A_t^tau = tau A_t + (1 - tau) eps (Black et al., §IV)",
+      "sourceQuote": "the “noisy actions” Aτt = τ At + (1 − τ )ϵ, and then training",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "u(A_t^tau | A_t) = A_t - eps",
+      "sourceQuote": "field u(Aτt |At ) = At − ϵ. The action expert uses a full",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "At inference, the learned field is integrated from tau = 0 (noise) to tau = 1",
+      "sourceQuote": "learned vector field from τ = 0 to τ = 1, starting with random",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "A_t^{tau+delta} = A_t^tau + delta v_theta(A_t^tau, o_t) (forward Euler)",
+      "sourceQuote": "Aτt +δ = Aτt + δvθ (Aτt , ot ),",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "The keys and values of the observation prefix are cached, and only the action-token suffix is recomputed at each integration step",
+      "sourceQuote": "the attention keys and values for the prefix ot and only",
+      "sourceLocator": "pi0 §IV",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c114",
+      "claim": "pi0 uses a separate set of transformer weights, the action expert, for state and noisy-action tokens; images and language go to the larger VLM weights, interacting only through self-attention",
+      "sourceQuote": "weights interact only through the transformer’s self-attention",
+      "sourceLocator": "pi0 App. B Action expert",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c115",
+      "claim": "The pi0 paper states that OpenVLA does not support action chunking or high-frequency control",
+      "sourceQuote": "for OpenVLA, which does not support action chunking or",
+      "sourceLocator": "pi0 §VI (out-of-box evaluation baselines)",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c116",
+      "claim": "pi0 samples tau from a shifted beta distribution with cutoff s = 0.999",
+      "sourceQuote": "not sample timesteps at all above a cutoff value s. We use",
+      "sourceLocator": "pi0 App. B, Fig. 14",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c117",
+      "claim": "emphasising noisier actions",
+      "sourceQuote": "lower timesteps (corresponding to noisier actions), and does",
+      "sourceLocator": "pi0 Fig. 14 caption",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c118",
+      "claim": "states that this allows delta > 1/1000, i.e. up to 1,000 integration steps",
+      "sourceQuote": "or up to 1,000 integration steps.",
+      "sourceLocator": "pi0 App. B",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c119",
+      "claim": "pi0 pads state and action vectors to the dimension of the largest robot in the data, 18",
+      "sourceQuote": "dimensionality of the largest robot in the dataset (18 in our",
+      "sourceLocator": "pi0 §V-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c120",
+      "claim": "pi0 masks missing image slots",
+      "sourceQuote": "three images, we also mask out the missing image slots.",
+      "sourceLocator": "pi0 §V-A",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c121",
+      "claim": "The pi0 paper notes that OpenVLA and Octo were trained for fewer steps than its main model and adds a compute-parity variant",
+      "sourceQuote": "constraints, we were unable to train OpenVLA and Octo for",
+      "sourceLocator": "pi0 §VI",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c122",
+      "claim": "pi0 executes chunks open-loop",
+      "sourceQuote": "instead execute action chunks open-loop. For the 20Hz UR5e",
+      "sourceLocator": "pi0 App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c123",
+      "claim": "pi0 reports that temporal ensembling hurt performance and is not used",
+      "sourceQuote": "temporal ensembling [57] early on and found that it hurt",
+      "sourceLocator": "pi0 App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c124",
+      "claim": "the 20 Hz UR5e and Franka robots run inference every 0.8 s after executing 16 actions, and all other robots run at 50 Hz and infer every 0.5 s after 25 actions",
+      "sourceQuote": "50Hz, we run inference every 0.5 seconds (after executing 25",
+      "sourceLocator": "pi0 App. D",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true
+    },
+    {
+      "id": "c125",
+      "claim": "RT-1 is trained by minimising the negative log-likelihood of actions given images and instruction",
+      "sourceQuote": "minimizing the negative log-likelihood of actions at given the images and language instructions.",
+      "sourceLocator": "RT-1 §3",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c126",
+      "claim": "RT-1 uses 256 uniform bins per dimension within each variable's bounds and trains with categorical cross-entropy and causal masking",
+      "sourceQuote": "bins are uniformly distributed within the bounds of each variable.",
+      "sourceLocator": "RT-1 §5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c129",
+      "claim": "The RT-1 paper reports that replacing the discretised head with a continuous multivariate-normal head (MSE) loses accuracy",
+      "sourceQuote": "stead), (3) using a continuous instead of discrete action space (using an MSE loss and multivariate",
+      "sourceLocator": "RT-1 App. D ablations",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c130",
+      "claim": "and attributes this to a Gaussian capturing a single mode while per-dimension discretisation can represent multi-modal distributions",
+      "sourceQuote": "cretization allows our model to represent complex multi-modal distributions, while the Gaussian",
+      "sourceLocator": "RT-1 App. D",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c131",
+      "claim": "RT-1 emits one action per step",
+      "sourceQuote": "a natural language instruction as input and outputs an action for the robot at each time step. To",
+      "sourceLocator": "RT-1 §4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c132",
+      "claim": "The RT-1 paper reports that autoregressive conditioning on previous action tokens gave about a 2x slow-down with no clear gain, and its final model does not use it",
+      "sourceQuote": "biggest slow-down is caused by including auto-regressive actions (∼2x slow-down), and since this",
+      "sourceLocator": "RT-1 App. D",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c133",
+      "claim": "RT-1 conditions an ImageNet-pretrained EfficientNet-B3 on the instruction through FiLM layers and compresses the image features with TokenLearner",
+      "sourceQuote": "on a pretrained embedding of the instruction via FiLM (Perez et al., 2018), followed by a Token",
+      "sourceLocator": "RT-1 §4",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c134",
+      "claim": "PaLM-E injects continuous observations into the language embedding space of a pretrained decoder-only LLM",
+      "sourceQuote": "space of a pre-trained language model. This is realized by",
+      "sourceLocator": "PaLM-E §3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c135",
+      "claim": "Text tokens embedded as x_i = gamma(w_i); an observation O_j contributes x_i = phi_j(O_j)_i (PaLM-E, Eq. 3)",
+      "sourceQuote": "φj (Oj )i if i corresponds to observation Oj .",
+      "sourceLocator": "PaLM-E Eq. 3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c136",
+      "claim": "placed among the text embeddings within the surrounding text",
+      "sourceQuote": "but instead placed dynamically within the surrounding text.",
+      "sourceLocator": "PaLM-E §3",
+      "sourceId": "driess2023-palme",
+      "quoteVerified": true
+    },
+    {
+      "id": "c137",
+      "claim": "Octo tokenises images with a shallow convolution stack",
+      "sourceQuote": "The images are passed through a shallow convolution stack,",
+      "sourceLocator": "Octo App. D",
+      "sourceId": "octo2024-octo",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c013",
+      "claim": "RT-1: 256 uniform bins per dimension; 11 dimensions (7 arm, 3 base, 1 mode)",
+      "sourceQuote": "for the arm movement (x, y, z, roll, pitch, yaw, opening of the gripper), three variables for base",
+      "sourceLocator": "RT-1 §5.1 Action tokenization",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Source lists seven arm variables, three base variables and one discrete mode variable, each mapped to one of 256 uniformly distributed bins; 7+3+1 = 11. Correct."
+    },
+    {
+      "id": "c138",
+      "claim": "Octo backbone: not initialised from a vision-language model",
+      "sourceQuote": "language action (VLA) models, which use pre-trained VLMs",
+      "sourceLocator": "pi0 §II Related work; §VI ('While Octo is not a VLA')",
+      "sourceId": "black2024-pi0",
+      "quoteVerified": true,
+      "note": "pi0 defines VLA models as those that use pretrained VLMs and states 'While Octo is not a VLA'. Together these imply Octo is not built on a pretrained VLM. Octo itself (§III-A) describes a transformer with shallow CNN patch encoders, a pretrained t5-base encoder only for language, and no VLM initialisation. Deduction is sound."
+    },
+    {
+      "id": "c127",
+      "claim": "The bounds are not given in the paper (RT-1 does not state the bounds)",
+      "sourceQuote": "bins are uniformly distributed within the bounds of each variable.",
+      "sourceLocator": "RT-1 §5.1",
+      "sourceId": "brohan2023-rt1",
+      "quoteVerified": true,
+      "note": "Checked: 'bounds' occurs only in this sentence in the RT-1 cache and no numeric ranges are given. (OpenVLA §3.2 describes the RT-2 paper's bins as using 'min-max bounds', which is about RT-2, not RT-1.) Correct."
+    },
+    {
+      "id": "c128",
+      "claim": "The resolution of a discretised dimension equals its range divided by 256",
+      "sourceQuote": "to uniformly divide the interval between the 1st and 99th quantile of the actions in the training data.",
+      "sourceLocator": "OpenVLA §3.2",
+      "sourceId": "kim2024-openvla",
+      "quoteVerified": true,
+      "note": "256 uniform bins over an interval of width R give bin width R/256 (RT-1 and RT-2 also use 256 uniform bins). Correct."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "M1 survey concept; first pass 1 mismatch and 1 not-in-source, fixed as dictated, targeted re-check of the fix diff"
+}

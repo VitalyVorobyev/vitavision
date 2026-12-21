@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "8eeaedb1f851dc4c6cfadd6302f68625b3411bb224bce617d120ac404bbb416f",
+  "pageHash": "16cf0b331b1738fc147b7d02ca7edf33756defb5d1afc171951a7f253dbb43be",
   "sources": [
     {
       "id": "zhai2023-siglip",
@@ -753,5 +753,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; relations to clip, siglip-2 and (wave 7 part 2) openvla added to the frontmatter as the page verifiers advised"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; relations to clip, siglip-2 and (wave 7 part 2) openvla added to the frontmatter as the page verifiers advised; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

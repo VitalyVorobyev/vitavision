@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "7c5d228abea643cb79757148afd45ed25c01c2b080f9ce912305b21f819e680a",
+  "pageHash": "814b35992bb23e47c601ee92f0c5165b2e7546333125c3ddedd15a38c8317de7",
   "sources": [
     {
       "id": "tschannen2025-siglip2",
@@ -998,5 +998,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

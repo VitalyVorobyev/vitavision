@@ -6,7 +6,7 @@ tags: ["classical", "optimization", "probabilistic", "pose-estimation", "real-ti
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [bundle-adjustment, pose-estimation, image-pyramid, epipolar-geometry]
+prerequisites: [visual-slam, bundle-adjustment, pose-estimation, image-pyramid, epipolar-geometry]
 failureModes: []
 sources:
   primary: engel2018-dso

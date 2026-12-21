@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "580805216fb7ca4a4a6278337aaf745b476ffaef9bf9c7149bc6480904917b31",
+  "pageHash": "94a607543fea4463b462f47bae1f29ceb2e34e4af1c15290aa32309503c3bb46",
   "sources": [
     {
       "id": "mourikis2007-msckf",
@@ -714,5 +714,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9 first pass; fixes applied as dictated"
+  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

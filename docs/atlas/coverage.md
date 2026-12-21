@@ -253,7 +253,8 @@ line (Brox, TV-L1), the CNN line before RAFT (FlowNet, PWC-Net), transformer flo
 | Campos et al. 2021, ORB-SLAM3 (IEEE T-RO) | page | `orb-slam3` |
 | Teed & Deng 2021, DROID-SLAM (NeurIPS) | page | `droid-slam` |
 
-Coverage: 12 page / 0 note-only / 0 registered / 1 missing (Nistér 2004, no open copy). Gaps: dense and
+Coverage: 12 page / 0 note-only / 0 registered / 1 missing (Nistér 2004, no open copy), plus the survey
+concept `visual-slam`. Gaps: dense and
 neural-field SLAM, loop-closure place recognition (DBoW2), stereo/event-camera VO. Anchors gaining links:
 `orb`, `bundle-adjustment`, `lucas-kanade`, `fast-corner-detector`, `icp-registration`, `raft`.
 
@@ -313,8 +314,8 @@ and streaming variants, feed-forward Gaussian splatting. Field is well anchored;
 | Labbé et al. 2022, MegaPose (CoRL) | page | `megapose` |
 | Wen et al. 2024, FoundationPose (CVPR) | page | `foundationpose` |
 
-Coverage: 11 page / 1 note-only / 1 registered / 0 missing. Gaps: LINEMOD (no usable copy), an
-object-pose concept page (eleven method notes and the BOP note now exist to draw on), DeepIM (the
+Coverage: 11 page / 1 note-only / 1 registered / 0 missing, plus the survey concept
+`object-pose-estimation` (BOP is its primary source). Gaps: LINEMOD (no usable copy), DeepIM (the
 render-and-compare refiner CosyPose and MegaPose build on), and Horn's absolute orientation (the
 registration step inside ICP).
 
@@ -527,7 +528,8 @@ Coverage: 0 page / 0 note-only / 12 missing. Gap: whole field. Few existing page
 | Kim et al. 2024, OpenVLA (CoRL) | page | `openvla` |
 | Black et al. 2024, π0 | page | `pi0` |
 
-Coverage: 16 page / 0 note-only / 0 registered / 0 missing. Methods the pages lean on that have no
+Coverage: 16 page / 0 note-only / 0 registered / 0 missing, plus the survey concepts
+`vision-language-models` and `vision-language-action-models`. Methods the pages lean on that have no
 page or registered paper: ALBEF, LiT, GLIP, the DETR-family DINO detector, Perceiver; PaliGemma,
 Prismatic, PaLI-X, ACT, Open X-Embodiment (RT-X), EfficientNet, DDPM/DDIM and flow matching. The
 seven VLA pages are filed under the `robot-guidance` domain.

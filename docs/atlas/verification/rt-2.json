@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "ea9e92f28c8b9c57737e2e7747e052ac566221d835b55c961f9abdf841cc95a9",
+  "pageHash": "201b20dcd909103468c56cf874f633910c86bacd878aea7abad73e6481f147d1",
   "sources": [
     {
       "id": "brohan2023-rt2",
@@ -631,5 +631,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; an extended_by link to openvla added to the frontmatter as the OpenVLA page verifier advised; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; an extended_by link to openvla added to the frontmatter as the OpenVLA page verifier advised; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged; 2026-12-21: frontmatter only, survey concept vision-language-action-models added to prerequisites, body unchanged, pageHash refreshed"
 }

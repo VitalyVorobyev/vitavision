@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e239142d1ac22cf8ffc7ef790e673de860f2606d50185a3da8f63ceae1624674",
+  "pageHash": "a367dee3b90771194b5ac3d8beb58957f7486e45ab0dfe0928aefa3e62430b3b",
   "sources": [
     {
       "id": "minderer2022-owlvit",
@@ -1027,5 +1027,5 @@
       }
     }
   ],
-  "runNote": "wave 7: full re-verification against five papers after the Grounding DINO comparison section was added; four dictated fixes then applied, plus the verifier's two optional wordings (parameter count attributed; guidance labelled as inference), not re-read"
+  "runNote": "wave 7: full re-verification against five papers after the Grounding DINO comparison section was added; four dictated fixes then applied, plus the verifier's two optional wordings (parameter count attributed; guidance labelled as inference), not re-read; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

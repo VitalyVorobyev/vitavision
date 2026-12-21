@@ -7,7 +7,7 @@ domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: intermediate
 arch_family: cnn
-prerequisites: [pose-estimation, ransac]
+prerequisites: [object-pose-estimation, pose-estimation, ransac]
 failureModes: []
 sources:
   primary: wang2019-nocs

@@ -8,7 +8,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
 params: "7B (Llama 2 backbone) with a 600M-parameter visual encoder"
-prerequisites: [transformer, attention-mechanism, vit, siglip, dinov2]
+prerequisites: [vision-language-action-models, transformer, attention-mechanism, vit, siglip, dinov2]
 failureModes: []
 relations:
   - type: compared_with

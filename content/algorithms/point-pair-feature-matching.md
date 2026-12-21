@@ -6,7 +6,7 @@ tags: ["classical", "voting", "pose-estimation"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: []
+prerequisites: [object-pose-estimation]
 failureModes: []
 sources:
   primary: drost2010-ppf

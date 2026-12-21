@@ -30,8 +30,8 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 
 ## Current state (2026-12-21)
 
-209 published pages (89 algorithms · 83 models · 37 concepts) · 13 narratives · 248 registered
-sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1). Verification: 103 pages
+213 published pages (89 algorithms · 83 models · 41 concepts) · 13 narratives · 248 registered
+sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1). Verification: 107 pages
 `verified`, 104 with open findings (297 findings), 2 unverified for lack of a PDF; 79 note ledgers.
 Per-field coverage: `docs/atlas/coverage.md`.
 
@@ -47,7 +47,7 @@ and narrative update in the same pull request.
 
 | M | Goal | State | Next action |
 |---|---|---|---|
-| M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **next** | PR 1: survey concepts for object pose, visual SLAM, vision-language models |
+| M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | in progress — survey concepts done | PR 2: narratives for SLAM and object pose |
 | M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | planned | lab schema (`stage`, `feeds`), `relatedAtlas` for the six labs without it; design proposal with screenshots first |
 | M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | planned | M3a: deepen the four native labs, one PR per library |
 | M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | waits for PDFs | ingest the papers in `coverage.md` § PDFs needed from the owner |
@@ -56,10 +56,11 @@ and narrative update in the same pull request.
 
 ### M1 — Integrate the waves
 
-- **PR 1 — survey concepts:** object pose estimation, visual SLAM, vision-language models
-  (`concept-page`; ≥3 surveyed methods, ≥800 words, decision table; every surveyed page lists the
-  concept in `prerequisites`; ledgers refreshed). Decide first whether `pose-estimation` hosts the
-  object-pose survey.
+- **PR 1 — survey concepts:** done. `visual-slam` (12 methods), `object-pose-estimation` (11),
+  `vision-language-models` (9), `vision-language-action-models` (7). Each was drafted from the
+  verified notes and verified claim by claim against the papers (495 claims, 19 corrections on the
+  first pass, none open). Every surveyed page lists its concept in `prerequisites`. `pose-estimation`
+  stays the camera-pose concept and is a prerequisite of the object-pose survey.
 - **PR 2 — narratives, geometry:** SLAM from filters to learned bundle adjustment; object pose from
   point-pair features to foundation models.
 - **PR 3 — narratives, robots:** from vision-language models to robot policies; hand-eye calibration

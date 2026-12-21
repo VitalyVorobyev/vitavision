@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "2b9bd6c5304cfdc0f8836a1cdd4888bba82bc8c1713e20cb75bbcd8e2b112ec9",
+  "pageHash": "214f16a34557f070443c3e14d42a3d71365a59f6f4eabcfbc33feaf74e606956",
   "sources": [
     {
       "id": "wang2019-nocs",
@@ -969,5 +969,5 @@
       }
     }
   ],
-  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read"
+  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

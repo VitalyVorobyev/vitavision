@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "24415b4746adffb5a59715c9a25968501452d41cd4d5f851f9a3e0195ae9dd58",
+  "pageHash": "867a043ad36da96412239d388a2e6dd555acfb6e2ad274b864ede61f454fed88",
   "sources": [
     {
       "id": "wen2024-foundationpose",
@@ -1196,5 +1196,5 @@
       }
     }
   ],
-  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; pointer line(s) to the comparison section(s) on the older page(s) added afterwards"
+  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; pointer line(s) to the comparison section(s) on the older page(s) added afterwards; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

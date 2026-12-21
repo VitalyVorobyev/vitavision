@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "1200ae25e3984bea50be11e7b5f6cedf6c3253f098f12f77d86921a685b3d061",
+  "pageHash": "3afa4ba76871ee7f88bdcb6e9a95069cc2a738b612200f81263c8f8ed9623ebd",
   "sources": [
     {
       "id": "engel2014-lsd-slam",
@@ -585,5 +585,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9; full re-verification after the comparison section and relations were added; fixes applied as dictated"
+  "runNote": "wave 9; full re-verification after the comparison section and relations were added; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

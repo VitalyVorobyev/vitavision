@@ -1,0 +1,1421 @@
+{
+  "slug": "visual-slam",
+  "kind": "concept",
+  "verifiedAt": "2026-12-21",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "08f503e33e3d2c72d0eba5a1ef8124c426ae3f374a523f9fb67972e5b489752c",
+  "sources": [
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.txt",
+      "cacheHash": "d8954f2eb71f116f112f4a79870d02ab4dc02126a685b256aee8904911656031"
+    },
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.html",
+      "cacheHash": "d27d4ce2d9441a65fbcc41bd309973d4cea7ab3eabec8c689dfc518f272e8133"
+    },
+    {
+      "id": "campos2021-orb-slam3",
+      "cacheFile": "docs/papers/.cache/campos2021-orb-slam3.pdf",
+      "cacheHash": "4d119517be7565c9651fbf1e36a330d605b7a534d738558858c96feca7b99156"
+    },
+    {
+      "id": "davison2007-monoslam",
+      "cacheFile": "docs/papers/.cache/davison2007-monoslam.txt",
+      "cacheHash": "f5e86673372c78bd66b3930441c6f597e02dc4d3a91388ca370c9781383a4dee"
+    },
+    {
+      "id": "davison2007-monoslam",
+      "cacheFile": "docs/papers/.cache/davison2007-monoslam.pdf",
+      "cacheHash": "52ca797a45cef58c6512ea097056b1c8ad610d2bb25f34d59e74b541fcf81b96"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.txt",
+      "cacheHash": "d6a8f6abf452b712108414a98ccfbedf87d182b1c1894970eeb105a12bddb6e9"
+    },
+    {
+      "id": "klein2007-ptam",
+      "cacheFile": "docs/papers/.cache/klein2007-ptam.pdf",
+      "cacheHash": "aeb4e421192c47336ef837f18b25c515578c34c5adf23faaad68c06f6d4de40d"
+    },
+    {
+      "id": "mourikis2007-msckf",
+      "cacheFile": "docs/papers/.cache/mourikis2007-msckf.txt",
+      "cacheHash": "f314c5d71859bac0de636a5331c259a354c1933d7d9b727389af64148922e496"
+    },
+    {
+      "id": "mourikis2007-msckf",
+      "cacheFile": "docs/papers/.cache/mourikis2007-msckf.pdf",
+      "cacheHash": "33bb09e1624ceea7fde6a64dddb038774cddceac8ace5758563a35b42c4c3566"
+    },
+    {
+      "id": "newcombe2011-kinectfusion",
+      "cacheFile": "docs/papers/.cache/newcombe2011-kinectfusion.txt",
+      "cacheHash": "3d2a30909ca6b8f83e2c5d716ad35d39e1885dafbe6d580dad809ef537c48d94"
+    },
+    {
+      "id": "newcombe2011-kinectfusion",
+      "cacheFile": "docs/papers/.cache/newcombe2011-kinectfusion.pdf",
+      "cacheHash": "19ebf6d57456eb5321ebde55bd324451ea65ad7348e5f70fc26b1ffff113d1b0"
+    },
+    {
+      "id": "engel2014-lsd-slam",
+      "cacheFile": "docs/papers/.cache/engel2014-lsd-slam.txt",
+      "cacheHash": "ce418dfedd8f8a99ad7c6b5183932342b41589df14fba0f385f77bca91129d47"
+    },
+    {
+      "id": "engel2014-lsd-slam",
+      "cacheFile": "docs/papers/.cache/engel2014-lsd-slam.pdf",
+      "cacheHash": "9d39989b15d1847d51432e90ba02cf5c7ae2b04da478214cf3fa050d2c39c64a"
+    },
+    {
+      "id": "forster2014-svo",
+      "cacheFile": "docs/papers/.cache/forster2014-svo.txt",
+      "cacheHash": "3a49c9d2bb44f4cbec679f1944ad11f8b611b18e9754dbc6fccc734359be4a4d"
+    },
+    {
+      "id": "forster2014-svo",
+      "cacheFile": "docs/papers/.cache/forster2014-svo.pdf",
+      "cacheHash": "0f0b223d8dfbb11db1623144b748cd5156450e6baed023a54e31706dcafcdb41"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.txt",
+      "cacheHash": "9924ec726dfe6d3f4205ef698c00583718c160fe9047c902d5c229abb33b57e9"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.html",
+      "cacheHash": "7c918af075100ed7e07b3f19c7a17400ad05c6b5848ab49dd4bdb73c1bc271f4"
+    },
+    {
+      "id": "murartal2015-orb-slam",
+      "cacheFile": "docs/papers/.cache/murartal2015-orb-slam.pdf",
+      "cacheHash": "442bcef21b04c007628c452e21b3122296e76fee727b1fc766e7d2b666ec3634"
+    },
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.txt",
+      "cacheHash": "a467d644350cbc5a05012379915c0f97e8dcd3977b1a52e010ece509d01834c4"
+    },
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.html",
+      "cacheHash": "fffd513920d3196bdebf8d3f63837ec812970f758b14c28aa9caa3e46bc9d107"
+    },
+    {
+      "id": "murartal2017-orb-slam2",
+      "cacheFile": "docs/papers/.cache/murartal2017-orb-slam2.pdf",
+      "cacheHash": "2b94552a20378d6dfbe863ba7317d4a86874fe54e43ca8b918abefcbdc64ce24"
+    },
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.txt",
+      "cacheHash": "fdca89f42b524aaf2db749747e6ef021d198c198dc1f74365be6e35af651f778"
+    },
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.html",
+      "cacheHash": "29ede85cff42dd4eb3595d4fc0a90ad133f4776faa2eb0ee2ef2961bc68c0f4a"
+    },
+    {
+      "id": "engel2018-dso",
+      "cacheFile": "docs/papers/.cache/engel2018-dso.pdf",
+      "cacheHash": "cd85260a38b0b5d0e82c85c37c3540c498a953e39a501d9af5192a35b8284223"
+    },
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.txt",
+      "cacheHash": "fe230dc799151f50983d520eb15e112460a64825189503b079f78714a663daa2"
+    },
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.html",
+      "cacheHash": "64e3d9aa075d9db7bfebcbf5b64c0922564e0c8d57821cfc58208bec6d0217f6"
+    },
+    {
+      "id": "qin2018-vins-mono",
+      "cacheFile": "docs/papers/.cache/qin2018-vins-mono.pdf",
+      "cacheHash": "1f44f92f057cbb05a6570f14d2fe5cae2b9736198a8eeca7c93438adbc38a087"
+    },
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.txt",
+      "cacheHash": "cfa5e3628a0970bed85e6d3fe6bca484c77057e9546c2d765b499dcd494cce6d"
+    },
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.html",
+      "cacheHash": "1dd594d0c870edff8f9f4f68c487b9364e084a884946e1dec8bb5e6a0ffe70b3"
+    },
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.pdf",
+      "cacheHash": "0e15f20bff5f7ceac468c2899baafc8c114a3018c7a7b213eed7c402e5ccec90"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 156,
+    "derived": 0,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The ORB-SLAM3 paper states the goal as using on-board sensors to build a map of the environment and compute in real time the pose of the agent in that map",
+      "sourceQuote": "on-board a mobile agent to build a map of the environment",
+      "sourceLocator": "Sec. I, p.1",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "[ORB-SLAM3] distinguishes it from visual odometry, which focuses on ego-motion and does not build a map",
+      "sourceQuote": "ego-motion, not on building a map",
+      "sourceLocator": "Sec. I, p.1",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The DSO paper describes its own method as pure visual odometry, with no loop closure and no relocalisation",
+      "sourceQuote": "Note that DSO is designed as a pure visual adometry",
+      "sourceLocator": "Sec. 4.1 (comparison with ORB-SLAM)",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The ORB-SLAM and DROID-SLAM papers write a camera pose as an element of SE(3)",
+      "sourceQuote": "\\mathbf{T}_{iw}\\in\\mathrm{SE}(3)",
+      "sourceLocator": "Appendix (ar5iv LaTeX)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the MonoSLAM paper stores position, an orientation quaternion, and linear and angular velocity",
+      "sourceQuote": "3D position vector rW , orientation quaternion qRW , velocity",
+      "sourceLocator": "Sec. 3.1, Eq. (2)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Map elements: sparse 3D points (MonoSLAM, PTAM, ORB family, SVO, DSO), semi-dense inverse depth maps per keyframe (LSD-SLAM), dense per-pixel inverse depth per frame (DROID-SLAM), truncated signed distance volume (KinectFusion)",
+      "sourceQuote": "in the vicinity of sufficiently large intensity gradient, hence semi-dense. Edges",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "MSCKF keeps no feature positions in its state",
+      "sourceQuote": "without including the feature position in the filter state vector.",
+      "sourceLocator": "Sec. III-D",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "MonoSLAM input: monocular, calibrated; small known target at start-up",
+      "sourceQuote": "a known target placed in front of the camera. This provides",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "MonoSLAM map: sparse 3D points in one Gaussian state with a joint covariance",
+      "sourceQuote": "parameters is approximated as a single multivariate",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "MonoSLAM error term: innovation between predicted and measured feature position",
+      "sourceQuote": "of the uncertainty in the prediction of the feature image",
+      "sourceLocator": "Sec. 3.5, Eq. (11)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "MonoSLAM back-end: EKF with a single full covariance",
+      "sourceQuote": "single, full covariance EKF approach to",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "MonoSLAM: correlations in the covariance carry loop closure",
+      "sourceQuote": "positions simultaneously thanks to the correlations stored in",
+      "sourceLocator": "Sec. 4 (loop closure, Fig. 10 discussion)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "MonoSLAM: relocalisation needs a different process",
+      "sourceQuote": "a different process would be needed to",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "PTAM input: monocular, calibrated; user-assisted stereo initialisation",
+      "sourceQuote": "User cooperation is required: the user first places the",
+      "sourceLocator": "Sec. 6.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "PTAM map: keyframes and textured point patches",
+      "sourceQuote": "planar textured patch in the world",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "PTAM error term: reprojection error with a Tukey estimator (Tukey biweight in place of the Huber cost)",
+      "sourceQuote": "is the Tukey biweight objective function",
+      "sourceLocator": "Sec. 5.4, Eq. (8)-(9)",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "PTAM back-end: tracker and mapper in two threads; global and local bundle adjustment",
+      "sourceQuote": "Tracking and Mapping are separated, and run in two parallel",
+      "sourceLocator": "Sec. 1; Sec. 6.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "PTAM: relocalisation method of Williams, Klein and Reid implemented",
+      "sourceQuote": "ery method of [30]. After this method has produced a pose estimate",
+      "sourceLocator": "Sec. 5.6",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "PTAM: not designed to close large loops",
+      "sourceQuote": "Finally, the system is not designed to close large loops in the",
+      "sourceLocator": "Sec. 8.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "MSCKF input: IMU and a calibrated camera with known extrinsics",
+      "sourceQuote": "which are known. This camera pose estimate is appended",
+      "sourceLocator": "Sec. III-C, Eq. (14)-(15)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "MSCKF map: no feature positions in the state; sliding window of camera poses",
+      "sourceQuote": "evolving IMU state, XIMU , and (ii) a history of up to Nmax",
+      "sourceLocator": "Sec. III",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "MSCKF error term: reprojection residual projected onto the left nullspace of the feature Jacobian; back-end EKF",
+      "sourceQuote": "the left nullspace of the matrix Hf . Specifically, if we let",
+      "sourceLocator": "Sec. III-D, Eq. (23)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "MSCKF: none; drift accumulates without loop closure",
+      "sourceQuote": "is remarkable, given that the algorithm does not utilize loop",
+      "sourceLocator": "Sec. IV",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "KinectFusion input: depth stream of a Kinect; no colour",
+      "sourceQuote": "only depth data it is completely robust to indoor lighting",
+      "sourceLocator": "Sec. 4 (end)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "KinectFusion map: truncated signed distance volume",
+      "sourceQuote": "the scene model maintained with a volumetric, truncated signed",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "KinectFusion error term: point-to-plane residual against a raycast model",
+      "sourceQuote": "Utilising the surface prediction, the global point-plane energy,",
+      "sourceLocator": "Sec. 3.5, Eq. (16)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "KinectFusion back-end: multi-scale ICP on a 6x6 normal system; no global optimisation",
+      "sourceQuote": "to the parameter vector x and setting to zero, a 6 × 6 symmetric",
+      "sourceLocator": "Sec. 3.5, Eq. (24)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "KinectFusion: no explicit loop-closure detection or global optimisation (local loops close implicitly through frame-to-model tracking)",
+      "sourceQuote": "trajectories containing local loop closures without requiring explicit",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "KinectFusion: interactive relocalisation",
+      "sourceQuote": "Relocalisation Our current implementation uses an interactive",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "LSD-SLAM input monocular; map: keyframe pose graph, semi-dense inverse depth map and variance per keyframe",
+      "sourceQuote": "The map is represented as a pose graph of keyframes: Each keyframe Ki consists",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "LSD-SLAM error term: variance-normalised photometric error; plus an inverse-depth residual for sim(3) keyframe alignment",
+      "sourceQuote": "se(3) of a new image Ij is computed by minimizing the variance-normalized",
+      "sourceLocator": "Sec. 3.3, Eq. (12)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c156",
+      "claim": "LSD-SLAM adds an inverse-depth residual for sim(3) keyframe alignment",
+      "sourceQuote": "penalizes deviations in inverse depth between keyframes",
+      "sourceLocator": "Sec. 3.5, Eq. (17)-(19)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "LSD-SLAM back-end: se(3) tracking, depth map filtering, sim(3) pose-graph optimisation",
+      "sourceQuote": "which operates on sim(3), thereby explicitly detecting scale-drift, and",
+      "sourceLocator": "Abstract",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "LSD-SLAM: appearance-based loop-closure candidate; sim(3) edges represent scale drift",
+      "sourceQuote": "ten keyframes, as well as a suitable candidate proposed by an appearance-based",
+      "sourceLocator": "Sec. 3.5 (Constraint Search)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "SVO input: monocular, calibrated; intended for micro aerial vehicles",
+      "sourceQuote": "The algorithm is applied to micro-aerial-vehicle state-",
+      "sourceLocator": "Abstract",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "SVO map: sparse points seeded by probabilistic depth filters",
+      "sourceQuote": "In the mapping thread, a probabilistic depth-filter is ini",
+      "sourceLocator": "Sec. II",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "SVO error term: photometric error in sparse alignment, then reprojection error",
+      "sourceQuote": "is found through minimizing the photometric error between",
+      "sourceLocator": "Sec. II",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "SVO back-end: two threads; motion-only, structure-only and optional local bundle adjustment",
+      "sourceQuote": "only BA). Finally, it is possible to apply local BA, in which",
+      "sourceLocator": "Sec. IV-C",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "SVO: loop closure not described; the paper presents a visual odometry pipeline",
+      "sourceQuote": "SVO: Fast Semi-Direct Monocular Visual Odometry",
+      "sourceLocator": "Title",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "ORB-SLAM back-end: three threads",
+      "sourceQuote": "B. Three Threads: Tracking, Local Mapping and Loop Closing",
+      "sourceLocator": "Sec. III-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "ORB-SLAM error term: reprojection error with Huber cost",
+      "sourceQuote": "is the Huber robust cost function and",
+      "sourceLocator": "Appendix, Eq. (7)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "ORB-SLAM map: sparse ORB map points, keyframes, covisibility graph",
+      "sourceQuote": "the use of a covisibility graph, tracking and mapping is",
+      "sourceLocator": "Sec. I",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "ORB-SLAM: bag-of-words loop detection with Sim(3) validation; relocalisation; motion-only, local and full BA; Sim(3) pose graph",
+      "sourceQuote": "using the method of Horn [42]. If we find a similarity Sil with",
+      "sourceLocator": "Sec. VII-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "ORB-SLAM2 input: monocular, rectified stereo or RGB-D",
+      "sourceQuote": "be done very efficiently assuming stereo rectified images,",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "ORB-SLAM2 map: monocular, close stereo and far stereo keypoints; reprojection error with a stereo coordinate",
+      "sourceQuote": "A. Monocular, Close Stereo and Far Stereo Keypoints",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "ORB-SLAM2: three threads and a fourth for full bundle adjustment",
+      "sourceQuote": "a fourth thread to perform full BA after the pose-graph",
+      "sourceLocator": "Sec. III",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "ORB-SLAM2 uses rigid-body transformations rather than similarities in loop validation and pose-graph optimisation, because depth makes scale observable; stereo or RGB-D gives metric scale",
+      "sourceQuote": "with scale drift and are based on rigid body transformations",
+      "sourceLocator": "Sec. III-D",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "ORB-SLAM2: loop closing, relocalisation, map reuse, localization mode",
+      "sourceQuote": "loops, relocalize, and reuse its map in real-time on standard CPUs with high",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "ORB-SLAM3 input: monocular, stereo or RGB-D; pin-hole or fisheye; optional IMU",
+      "sourceQuote": "with monocular, stereo and RGB-D cameras, using pin-hole and",
+      "sourceLocator": "Abstract",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "ORB-SLAM3 map: Atlas, a set of disconnected maps",
+      "sourceQuote": "of disconnected maps. There is an active map where",
+      "sourceLocator": "Sec. III",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "ORB-SLAM3 error term: reprojection error; inertial residual in visual-inertial mode",
+      "sourceQuote": "including the inertial residuals in the optimization. When",
+      "sourceLocator": "Sec. III",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "ORB-SLAM3 back-end: MAP-estimation initialisation; local bundle adjustment; welding-window bundle adjustment",
+      "sourceQuote": "3) Welding bundle adjustment. A local BA is performed",
+      "sourceLocator": "Sec. VI-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "ORB-SLAM3: place recognition with geometric check; map merging; relocalisation",
+      "sourceQuote": "candidate keyframes are first checked for geometrical",
+      "sourceLocator": "Sec. I",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "DSO input: monocular; photometric calibration used when available",
+      "sourceQuote": "If no photometric calibration is available, we set ti = 1 and",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "DSO map: sparse points with inverse depth in a host keyframe, window of active keyframes",
+      "sourceQuote": "approaches, i.e., 3D points are represented as inverse depth",
+      "sourceLocator": "Sec. 1.2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "DSO error term: photometric error over an 8-pixel pattern",
+      "sourceQuote": "Our experiments have shown that 8 pixels, arranged in a",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "DSO back-end: Gauss-Newton sliding window with Schur-complement marginalisation",
+      "sourceQuote": "tion using the Schur complement. Similar to [17], we drop",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "VINS-Mono map: sparse features with inverse depth in a window; keyframe pose graph",
+      "sourceQuote": "sliding window. λl is the inverse depth of the lth feature from",
+      "sourceLocator": "Sec. VI-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "VINS-Mono error term: visual residual on the unit sphere; IMU pre-integration residual",
+      "sourceQuote": "firstly undistorted and then projected to a unit sphere after",
+      "sourceLocator": "Sec. IV-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "VINS-Mono back-end: tightly coupled sliding window; 4-DOF pose graph",
+      "sourceQuote": "tionally perform four degrees-of-freedom pose graph optimiza-",
+      "sourceLocator": "Abstract",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "VINS-Mono: loop detection with relocalisation; failure returns to initialisation",
+      "sourceQuote": "same initialization module is also used for failure recovery.",
+      "sourceLocator": "Sec. I",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "DROID-SLAM input: monocular, stereo or RGB-D; trained with monocular input",
+      "sourceQuote": "trained only with monocular input, can directly use",
+      "sourceLocator": "Sec. 1 (contributions)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "DROID-SLAM map: per-frame dense inverse depth and pose; frame graph",
+      "sourceQuote": "We adopt a frame-graph (V, E) to represent co-visibility between frames.",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "DROID-SLAM error term: flow-revision residual weighted by a learned confidence",
+      "sourceQuote": "is the Mahalanobis distance which weights the error terms based on the confidence",
+      "sourceLocator": "Sec. 3.1, Eq. (4)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "DROID-SLAM back-end: recurrent update operator with a differentiable dense bundle adjustment layer; frontend and backend",
+      "sourceQuote": "The Dense Bundle Adjustment Layer (DBA) maps the set",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "DROID-SLAM: backend global bundle adjustment and loop closure",
+      "sourceQuote": "long range connections in the graph to perform loop closure.",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "PTAM separates tracking and mapping into two parallel threads: the tracker estimates the camera pose at frame rate, and the mapper refines the map with batch bundle adjustment",
+      "sourceQuote": "batch techniques (Bundle Adjustment).",
+      "sourceLocator": "Sec. 1 (summary points)",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "SVO uses two threads, motion estimation and mapping",
+      "sourceQuote": "uses two parallel threads (as in [16]), one for estimating",
+      "sourceLocator": "Sec. II",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "DROID-SLAM runs a frontend (tracking, keyframe selection, local bundle adjustment) and a backend (global bundle adjustment)",
+      "sourceQuote": "keyframes, and performs local bundle adjustment. The backend thread simultaneously performs",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "MonoSLAM and MSCKF are single filters in which prediction and update are sequential steps on one state",
+      "sourceQuote": "predict-measure-update tracking sequence without",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "e_{i,j}=x_{i,j}-\\pi_i(T_{iw},X_{w,j})",
+      "sourceQuote": "\\mathbf{e}_{i,j}=\\mathbf{x}_{i,j}-\\pi_{i}(\\mathbf{T}_{iw},\\mathbf{X}_{w,j})",
+      "sourceLocator": "Appendix, Eq. (6) (ar5iv LaTeX)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "C=\\sum_{i,j}\\rho_h(e_{i,j}^T\\Omega^{-1}_{i,j}e_{i,j})",
+      "sourceQuote": "C=\\sum_{i,j}\\rho_{h}(\\mathbf{e}_{i,j}^{T}\\mathbf{\\Omega}^{-1}_{i,j}\\mathbf{e}_{i,j})",
+      "sourceLocator": "Appendix, Eq. (7) (ar5iv LaTeX)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "rho_h is the Huber cost and Omega_{i,j}=sigma^2_{i,j} I_{2x2} is the covariance associated with the scale at which the keypoint was detected",
+      "sourceQuote": "is the covariance matrix associated to the scale",
+      "sourceLocator": "Appendix, after Eq. (7)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "The same paper uses three variants: full BA, local BA, and motion-only BA with points held fixed",
+      "sourceQuote": "pose optimization, or motion-only BA, (see section V) all",
+      "sourceLocator": "Appendix",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "PTAM residual e_j = (\\hat u_j, \\hat v_j)^T - CamProj(exp(mu) E_CW p_j)",
+      "sourceQuote": "where ej is the reprojection error vector:",
+      "sourceLocator": "Sec. 5.4, Eq. (9)",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "PTAM local BA covers the newest keyframe and the four keyframes nearest to it, with other keyframes that observe the affected points held fixed",
+      "sourceQuote": "the newest keyframe and the four other keyframes nearest to it in",
+      "sourceLocator": "Sec. 6.3, Eq. (11)",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "\\pi_s([X,Y,Z]^T)=[f_x X/Z+c_x, f_y Y/Z+c_y, f_x (X-b)/Z+c_x]^T",
+      "sourceQuote": "f_{x}\\frac{X-b}{Z}+c_{x}",
+      "sourceLocator": "Sec. III-C, Eq. (3) (ar5iv LaTeX)",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "u_R = u_L - f_x b / d",
+      "sourceQuote": "u_{R}=u_{L}-\\frac{f_{x}b}{d}",
+      "sourceLocator": "Sec. III-A, Eq. (1) (ar5iv LaTeX)",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "so that stereo and RGB-D keypoints are handled identically",
+      "sourceQuote": "from stereo and RGB-D input are handled equally by the rest",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "murartal2017-orb-slam2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "E_pj = sum_{p in N_p} w_p || (I_j[p'] - b_j) - (t_j e^{a_j})/(t_i e^{a_i}) (I_i[p] - b_i) ||_gamma",
+      "sourceQuote": "\\frac{t_{j}e^{a_{j}}}{t_{i}e^{a_{i}}}",
+      "sourceLocator": "Sec. 2.2, Eq. (4) (ar5iv LaTeX)",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "N_p is a residual pattern of 8 pixels, ||.||_gamma is the Huber norm, t_i exposure times, a_i, b_i affine brightness parameters",
+      "sourceQuote": "exposure times of the images Ii , Ij ; and k · kγ the Huber",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Camera intrinsics, poses, brightness parameters and all inverse depths are optimised jointly",
+      "sourceQuote": "parameters (camera intrinsics, camera extrinsics, and in-",
+      "sourceLocator": "Sec. 1.2",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "r_p(p, xi_ji) := I_i(p) - I_j(omega(p, D_i(p), xi_ji))",
+      "sourceQuote": "with rp (p, ξ ji ) := Ii (p) − Ij (ω(p, Di (p), ξ ji ))",
+      "sourceLocator": "Sec. 3.3, Eq. (13)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "[LSD-SLAM] normalises it by a variance that propagates the keyframe's inverse-depth variance V_i through the residual",
+      "sourceQuote": "using covariance propagation as described in Sec. 2.3, and utilizing the inverse",
+      "sourceLocator": "Sec. 3.3, Eq. (14)",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "SVO: sparse model-based image alignment over 4x4 patches for relative pose, feature alignment against a reference patch, then motion-only and structure-only BA",
+      "sourceQuote": "patches of 4 × 4 pixels around the feature point with the",
+      "sourceLocator": "Sec. IV-A to IV-C",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "KinectFusion point-to-plane energy E(T_{g,k}) = sum_{u in U, Omega_k(u) != null} || (T_{g,k} dotV_k(u) - hatV^g_{k-1}(hat u))^T hatN^g_{k-1}(hat u) ||_2",
+      "sourceQuote": "Utilising the surface prediction, the global point-plane energy,",
+      "sourceLocator": "Sec. 3.5, Eq. (16), PDF p.6",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "[KinectFusion] solves a linearised small-angle problem as one 6x6 system per iteration",
+      "sourceQuote": "to the parameter vector x and setting to zero, a 6 × 6 symmetric",
+      "sourceLocator": "Sec. 3.5, Eq. (18)-(24)",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "E(G',d') = sum_{(i,j) in E} || p*_ij - Pi_c(G'_ij o Pi_c^{-1}(p_i, d'_i)) ||^2_{Sigma_ij}, Sigma_ij = diag w_ij",
+      "sourceQuote": "\\Sigma_{ij}=\\operatorname{diag}\\mathbf{w}_{ij}",
+      "sourceLocator": "Sec. 3.1, Eq. (4) (ar5iv LaTeX)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "p*_ij is the correspondence field corrected by a recurrent network",
+      "sourceQuote": "term predicted by the network to correct errors in the dense correspondence field",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "[DROID-SLAM] solves it by Gauss-Newton with a Schur complement over the per-pixel depth variables",
+      "sourceQuote": "efficiently using the Schur complement with the pixelwise damping factor λ added to the depth block",
+      "sourceLocator": "Sec. 3.1, Eq. (5)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "The camera state has 13 parameters",
+      "sourceQuote": "(13 parameters):",
+      "sourceLocator": "Sec. 3.1, Eq. (2)",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "[MonoSLAM] cost is O(N^2) in the number of features and bounds real-time operation to around 100 features at 30 Hz",
+      "sourceQuote": "current 30 Hz implementation.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "MSCKF keeps the current IMU state and up to N_max past camera poses, error-state dimension xi = 6N + 15",
+      "sourceQuote": "where ξ = 6N +15 is the dimension of the covariance matrix.",
+      "sourceLocator": "Sec. III-E, after Eq. (31)",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "r^{(j)} ≃ H_X^{(j)} X~ + H_f^{(j)} ^G p~_{f_j} + n^{(j)}",
+      "sourceQuote": "of all Mj measurements of this feature, we obtain:",
+      "sourceLocator": "Sec. III-D, Eq. (22), PDF p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "r_o^{(j)} = A^T (z^{(j)} - z^^{(j)}) ≃ A^T H_X^{(j)} X~ + A^T n^{(j)}",
+      "sourceQuote": "A denote the unitary matrix whose columns form the basis",
+      "sourceLocator": "Sec. III-D, Eq. (23), PDF p.4",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "The projected residual has dimension 2M_j - 3",
+      "sourceQuote": "left nullspace is of dimension 2Mj − 3. Therefore, ro is",
+      "sourceLocator": "Sec. III-D",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "[the projected residual] is used in a standard EKF update",
+      "sourceQuote": "the errors in the feature coordinates, and thus EKF updates",
+      "sourceLocator": "Sec. III-D",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "The [MSCKF] paper states that the computational complexity is only linear in the number of features",
+      "sourceQuote": "computational complexity only linear in the number of features,",
+      "sourceLocator": "Abstract",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "DSO Schur marginalisation: Ĥ_aa = H_aa - H_ab H_bb^{-1} H_ba",
+      "sourceQuote": "\\mathbf{H}_{\\alpha\\alpha}-\\mathbf{H}_{\\alpha\\beta}\\mathbf{H}_{\\beta\\beta}^{-1}\\mathbf{H}_{\\beta\\alpha}",
+      "sourceLocator": "Sec. 2.3, Eq. (16) (ar5iv LaTeX)",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "[DSO uses] a window of up to N_f active keyframes",
+      "sourceQuote": "Our method always keeps a window of up to Nf active",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "The VINS-Mono cost combines a marginalisation prior, Mahalanobis-weighted IMU pre-integration residuals and Huber-robustified visual residuals",
+      "sourceQuote": "minimize the sum of prior and the Mahalanobis norm of",
+      "sourceLocator": "Sec. VI-A, Eq. (22)",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "ORB-SLAM3 VI problem: min_{S_0..S_k, X} [ sum_{i=1}^k ||r_I(i-1,i)||^2_{Sigma_I^{-1}} + sum_{j=0}^{l-1} sum_{i in K^j} rho_Hub(||r_ij||_{Sigma_ij^{-1}}) ]",
+      "sourceQuote": "\\sum_{j=0}^{l-1}\\sum_{i\\in\\mathcal{K}^{j}}\\rho_{\\text{Hub}}",
+      "sourceLocator": "Sec. V-A, Eq. (4) (ar5iv LaTeX)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "with the Huber kernel on reprojection residuals only",
+      "sourceQuote": "bust Huber kernel ρHub to reduce the influence of spurious",
+      "sourceLocator": "Sec. V-A",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "The ORB-SLAM3 paper also cites the statement that keyframe-based techniques are more accurate than filtering for the same cost",
+      "sourceQuote": "Keyframe-based techniques are more accurate than filtering for",
+      "sourceLocator": "Sec. II-A",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "PTAM synthetic comparison: standard deviation from ground truth 6 mm against 135 mm",
+      "sourceQuote": "cally, the standard deviation from ground truth is 135mm for EKF-",
+      "sourceLocator": "Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "[PTAM comparison:] 600-frame sequence with an 18.2 m camera path",
+      "sourceQuote": "ward the corner, then along the next wall, for a total of 600 frames",
+      "sourceLocator": "Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "the comparator is the EKF-SLAM implementation of reference [30], built on Davison's SceneLib library with JCBB",
+      "sourceQuote": "up-to-date enhancements such as JCBB",
+      "sourceLocator": "Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "the sequence includes that system's initialisation target",
+      "sourceQuote": "two textured walls at right angles, plus the initialisation target for",
+      "sourceLocator": "Sec. 7.3",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "e_{i,j}=log_{Sim(3)}(S_ij S_jw S_iw^{-1})",
+      "sourceQuote": "\\mathbf{e}_{i,j}=\\log_{\\mathrm{Sim}(3)}(\\mathbf{S}_{ij}\\,\\mathbf{S}_{jw}\\,\\mathbf{S}^{-1}_{iw})",
+      "sourceLocator": "Appendix, Eq. (8) (ar5iv LaTeX)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "where the loop edge is computed with Horn's method",
+      "sourceQuote": "relative transformation is computed with the method of",
+      "sourceLocator": "Appendix, after Eq. (8)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "LSD-SLAM uses a pose graph of keyframes with sim(3) edges, which represents changing scale",
+      "sourceQuote": "elegantly incorporating changing scale of the environment and allowing to detect",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "VINS-Mono optimises a 4-DOF graph (position and yaw) because roll and pitch are observable with an IMU",
+      "sourceQuote": "pose graph, and thanks to the observable roll and pitch angles",
+      "sourceLocator": "Sec. I",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "A monocular camera leaves scale unobservable",
+      "sourceQuote": "the world is not observable.",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "a known target of typically four features fixes metric scale in MonoSLAM",
+      "sourceQuote": "several features (typically four) with known positions and",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c114",
+      "claim": "PTAM assumes a 10 cm translation between the initialisation views",
+      "sourceQuote": "by assuming that the camera translated 10cm between the stereo",
+      "sourceLocator": "Sec. 6.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c115",
+      "claim": "LSD-SLAM rescales each keyframe depth map to mean inverse depth 1 and carries the factor in its sim(3) pose",
+      "sourceQuote": "this scaling factor is directly incorporated into the sim(3) camera pose.",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c116",
+      "claim": "ORB-SLAM compares trajectories after a similarity (7DoF) alignment",
+      "sourceQuote": "system and the ground truth with a similarity transformation.",
+      "sourceLocator": "Sec. VIII-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c117",
+      "claim": "ORB-SLAM3 recovers metric scale from the IMU or from stereo or RGB-D input",
+      "sourceQuote": "in the case of monocular systems, make scale observable.",
+      "sourceLocator": "Sec. II-B",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c118",
+      "claim": "VINS-Mono recovers it from the IMU; acceleration excitation is needed, so the estimator cannot start from a stationary condition",
+      "sourceQuote": "is needed to make metric scale observable. This implies that",
+      "sourceLocator": "Sec. I",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c119",
+      "claim": "The MonoSLAM covariance grows as O(N^2) with the number of features",
+      "sourceQuote": "where N is the number of features and the complete SLAM",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c120",
+      "claim": "MSCKF Kalman update cost is max(O(r^2 d), O(xi^3)); neither A nor Q_1 is formed explicitly (Givens rotations)",
+      "sourceQuote": "using Givens rotations in O(r2 d) operations, without the",
+      "sourceLocator": "Sec. III-E",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c121",
+      "claim": "MonoSLAM inserts a new feature as a ray with depth hypotheses and converts it to a Gaussian point when sigma_depth/depth drops below 0.3",
+      "sourceQuote": "estimate drops below a threshold (currently 0.3), the",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c122",
+      "claim": "The [MonoSLAM] paper reports that inverse-depth reparametrisation was later shown to permit more straightforward and efficient initialisation",
+      "sourceQuote": "[47] have shown that a reparametrization in terms of inverse",
+      "sourceLocator": "Sec. 3.6",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c123",
+      "claim": "MSCKF and DSO both parametrise features by inverse depth",
+      "sourceQuote": "inverse-depth parametrization of the feature position [25]. In",
+      "sourceLocator": "Appendix",
+      "sourceId": "mourikis2007-msckf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c124",
+      "claim": "The DSO paper states that a linearisation of the image is valid only in a 1-2 pixel radius, so all parameters entering the projection must be initialised to within that error",
+      "sourceQuote": "I is only valid in a 1-2 pixel radius; hence all parame-",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c125",
+      "claim": "LSD-SLAM reports a limited convergence radius of direct alignment and uses a coarsest pyramid level of 20 x 15 pixels",
+      "sourceQuote": "of only 20 × 15 pixels – much smaller than usually done – already helps to",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c126",
+      "claim": "The DSO paper calls its energy highly non-convex",
+      "sourceQuote": "for optimizing the highly non-convex energy function",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c127",
+      "claim": "the LSD-SLAM paper attributes the limited convergence radius to the inherent non-convexity of direct alignment",
+      "sourceQuote": "rect image alignment lies in the inherent non-convexity of the problem, and hence",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "engel2014-lsd-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c128",
+      "claim": "First-estimate Jacobians: required to keep the non-linear null-spaces (absolute pose and scale) uncorrupted when linearising around different evaluation points",
+      "sourceQuote": "ergy (in our formulation absolute pose and scale), adding",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c129",
+      "claim": "DSO noise study: the indirect model is much more robust to geometric noise and the direct model to photometric noise",
+      "sourceQuote": "significantly more robust to geometric noise in the data. In",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c130",
+      "claim": "rolling shutter and inaccurate intrinsics are the cases in which the direct method deteriorates",
+      "sourceQuote": "eled) rolling shutter or inaccurate geometric camera cal-",
+      "sourceLocator": "Sec. 4.3, Eq. (21)",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c131",
+      "claim": "KinectFusion reports that a planar scene leaves three of the six degrees of freedom unconstrained and causes drift or failure",
+      "sourceQuote": "6DOF motion unconstrained in the linear sys",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c132",
+      "claim": "The ORB-SLAM paper refuses to initialise when the planar twofold ambiguity is detected",
+      "sourceQuote": "safe operation, we refrain from initializing if the solution has",
+      "sourceLocator": "Sec. II-B",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c133",
+      "claim": "choosing between a homography and a fundamental matrix by a score ratio",
+      "sourceQuote": "and select the homography if RH > 0.45, which",
+      "sourceLocator": "Sec. IV, step 4",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c134",
+      "claim": "The ORB-SLAM paper also reports bundle adjustment convergence problems before loop closure",
+      "sourceQuote": "clearly show that before loop closure, the solution is so far",
+      "sourceLocator": "Sec. VIII-E",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c135",
+      "claim": "[ORB-SLAM] sets the Sim(3) edge information matrix to the identity, and describes the pose-graph optimisation as a rough approximation of full bundle adjustment that converges faster and better than it",
+      "sourceQuote": "this method is a rough approximation of a full BA, we",
+      "sourceLocator": "Appendix, after Eq. (9)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c136",
+      "claim": "ORB-SLAM3 updates scale as s^new = s^old exp(δs) to keep it positive",
+      "sourceQuote": "s^{\\text{new}}=s^{\\text{old}}\\exp{(\\delta s)}",
+      "sourceLocator": "Sec. V-B, Eq. (10) (ar5iv LaTeX)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c137",
+      "claim": "[ORB-SLAM3] updates the gravity rotation by two angles, since rotation about gravity does not change gravity",
+      "sourceQuote": "Since rotation around gravity direction does not suppose",
+      "sourceLocator": "Sec. V-B, Eq. (9)",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c138",
+      "claim": "VINS-Mono refines gravity on a 2-DOF tangent plane because its norm is known",
+      "sourceQuote": "gravity vector is known. This results in only 2 DOF remaining",
+      "sourceLocator": "Sec. V-B",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c139",
+      "claim": "[VINS-Mono] ignores accelerometer bias in initialisation",
+      "sourceQuote": "we choose to ignore accelerometer bias terms in the initial",
+      "sourceLocator": "Sec. V-A",
+      "sourceId": "qin2018-vins-mono",
+      "quoteVerified": true
+    },
+    {
+      "id": "c140",
+      "claim": "PTAM and ORB-SLAM differ in the estimator (Tukey and Huber); both weight residuals by the pyramid level of the measurement",
+      "sourceQuote": "have measurement noise of σ 2 = 22l times the 2×2 identity matrix",
+      "sourceLocator": "Sec. 5.4",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c141",
+      "claim": "DROID-SLAM adds a learned, softplus-positive damping to the diagonal depth block of the Schur system",
+      "sourceQuote": "pixel-wise damping factor λ. We use the softplus operator to ensure that the damping term is positive.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c142",
+      "claim": "Memory is the [DROID-SLAM] paper's stated main limitation",
+      "sourceQuote": "requirements are currently the biggest limitation of our system, we believe these can be drastically",
+      "sourceLocator": "Sec. 4 (Timing and Memory)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c143",
+      "claim": "training without the dense bundle adjustment layer yields an unstable and failure-prone system",
+      "sourceQuote": "SLAM system is unstable and prone to failure if the DBA is not used during training.",
+      "sourceLocator": "Appendix B (Ablations)",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c144",
+      "claim": "The MonoSLAM paper states that clutter-induced mismatches can potentially lead to catastrophic failure",
+      "sourceQuote": "this can potentially lead to catastrophic failure. Note,",
+      "sourceLocator": "Sec. 3.7",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c145",
+      "claim": "The PTAM paper states that repeated structure produces outliers in the map",
+      "sourceQuote": "structure in particular still produces large numbers of outliers in the",
+      "sourceLocator": "Sec. 8.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c146",
+      "claim": "and that a keyframe inserted after tracking falls into a local minimum could corrupt the whole map",
+      "sourceQuote": "minimum and a keyframe is then inserted, the whole map could be",
+      "sourceLocator": "Sec. 8.1",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c147",
+      "claim": "The PTAM paper gives a practical limit around 6000 points and 150 keyframes",
+      "sourceQuote": "remains well usable is around 6000 points and 150 keyframes.",
+      "sourceLocator": "Sec. 7.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c148",
+      "claim": "[PTAM] reports that global bundle adjustment cannot keep up beyond about 100 keyframes",
+      "sourceQuote": "yond 100 keyframes, global bundle adjustment cannot keep up with",
+      "sourceLocator": "Sec. 7.2",
+      "sourceId": "klein2007-ptam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c149",
+      "claim": "KinectFusion's volume is fixed in size and its paper states that building-scale scenes would require too much memory",
+      "sourceQuote": "umetric representation would require too much memory and more",
+      "sourceLocator": "Sec. 6",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c150",
+      "claim": "PnP and five-point solvers appear in relocalisation and initialisation (ORB-SLAM, PTAM, VINS-Mono)",
+      "sourceQuote": "pose using the PnP algorithm [41]. If we find a camera",
+      "sourceLocator": "Sec. V-C (relocalisation)",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c151",
+      "claim": "epipolar-line search for new points (PTAM, DSO)",
+      "sourceQuote": "the epipolar line, minimizing the photometric error (4).",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "engel2018-dso",
+      "quoteVerified": true
+    },
+    {
+      "id": "c152",
+      "claim": "orb-slam: indirect keyframe SLAM with covisibility graph, Essential Graph and Sim(3) loop closure",
+      "sourceQuote": "pose graph that we call the Essential Graph. It is built",
+      "sourceLocator": "Sec. I",
+      "sourceId": "murartal2015-orb-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c153",
+      "claim": "orb-slam3: improved place recognition",
+      "sourceQuote": "on a new place recognition method with improved recall. Thanks",
+      "sourceLocator": "Abstract",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c154",
+      "claim": "monoslam: gated active search, ray-based depth initialisation",
+      "sourceQuote": "within gated search regions, maximizing efficiency and",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "davison2007-monoslam",
+      "quoteVerified": true
+    },
+    {
+      "id": "c155",
+      "claim": "RANSAC: model selection and outlier rejection in initialisation and loop validation",
+      "sourceQuote": "RANSAC the transformation Tam that better aligns the",
+      "sourceLocator": "Sec. VI-A, step 3",
+      "sourceId": "campos2021-orb-slam3",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [],
+  "findings": [],
+  "omissions": [],
+  "runNote": "M1 survey concept; first pass 4 mismatches and 1 omission, fixed as dictated, targeted re-check of the fix diff; PTAM reference number replaced by the authors' names"
+}

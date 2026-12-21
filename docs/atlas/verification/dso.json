@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c1f0551a5a547383e2e93de774b935add62b179e80d2d6e5fddf1c73905d9f66",
+  "pageHash": "43f0380acb2349bf68b5c469170fbf4b41747918e6404d6af903925b25049d8c",
   "sources": [
     {
       "id": "engel2018-dso",
@@ -860,5 +860,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9 first pass; fixes applied as dictated"
+  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

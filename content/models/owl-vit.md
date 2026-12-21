@@ -7,7 +7,7 @@ domain: detection
 author: "Vitaly Vorobyev"
 difficulty: intermediate
 arch_family: vit
-prerequisites: [vit, clip, detr, transformer]
+prerequisites: [vision-language-models, vit, clip, detr, transformer]
 failureModes: []
 relations:
   - type: compared_with

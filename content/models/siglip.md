@@ -8,7 +8,7 @@ tasks: [image-classification]
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: vit
-prerequisites: [clip, vit, transformer]
+prerequisites: [vision-language-models, clip, vit, transformer]
 failureModes: []
 relations:
   - type: alternative_formulation_of

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "9dd6158283e96ec2c10fc1ef692fa036e5608e767a9670d8f9592982afb2c58a",
+  "pageHash": "e809c54ae183a4b18491324a647310e3ef4e59a63c338f28e55d61041767a85e",
   "sources": [
     {
       "id": "black2024-pi0",
@@ -744,5 +744,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; two pointer lines to the comparison sections on the Octo and OpenVLA pages added afterwards; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; two pointer lines to the comparison sections on the Octo and OpenVLA pages added afterwards; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged; 2026-12-21: frontmatter only, survey concept vision-language-action-models added to prerequisites, body unchanged, pageHash refreshed"
 }

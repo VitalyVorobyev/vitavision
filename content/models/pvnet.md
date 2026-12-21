@@ -7,7 +7,7 @@ domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: intermediate
 arch_family: cnn
-prerequisites: [pose-estimation, ransac, pinhole-camera-model]
+prerequisites: [object-pose-estimation, pose-estimation, ransac, pinhole-camera-model]
 failureModes: []
 relations:
   - type: compared_with

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a39cb544535cacf028d4db2eb011777457e67d619310bc4b613bc4dee1d04706",
+  "pageHash": "78d74d4a061df3670cc128c53b3b4306d6626bc76f1b80c9329adfa4d30653fa",
   "sources": [
     {
       "id": "murartal2015-orb-slam",
@@ -973,5 +973,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9; full re-verification after the comparison section and relations were added; fixes applied as dictated"
+  "runNote": "wave 9; full re-verification after the comparison section and relations were added; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

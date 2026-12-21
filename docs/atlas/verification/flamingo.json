@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "6e73f308943e4edba8bbc3c7362d106fadd2a00d4ead0cb2760df808115e59b7",
+  "pageHash": "44bf293773224bf7af3e5f596ba3aba8c45c9179126e28733cea8235109e839f",
   "sources": [
     {
       "id": "alayrac2022-flamingo",
@@ -927,5 +927,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 7: full re-verification against four papers after the BLIP-2 comparison section was added; six dictated fixes (incl. the blip-2 caution) then applied, not re-read"
+  "runNote": "wave 7: full re-verification against four papers after the BLIP-2 comparison section was added; six dictated fixes (incl. the blip-2 caution) then applied, not re-read; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

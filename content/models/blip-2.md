@@ -8,7 +8,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
 params: "Q-Former 188M; trainable 108M, total 12.1B (ViT-g FlanT5-XXL, zero-shot setting, Table 2)"
-prerequisites: [transformer, attention-mechanism, vit, clip]
+prerequisites: [vision-language-models, transformer, attention-mechanism, vit, clip]
 failureModes: []
 relations:
   - type: compared_with

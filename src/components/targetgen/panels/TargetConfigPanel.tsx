@@ -9,7 +9,7 @@ import PaperConfig from "./PaperConfig";
 import ScreenConfig, { MediumSwitch } from "./ScreenConfig";
 import ScreenGeometryPanel from "./ScreenGeometryPanel";
 import { isScreenSupported, screenUnsupportedMessage } from "../screenTarget";
-import DownloadBar, { type DxfGenerator } from "./DownloadBar";
+import DownloadBar, { type DxfGenerator, type OpenInEditor } from "./DownloadBar";
 import type { TargetGeneratorState, TargetGeneratorAction } from "../types";
 import type { PuzzlepolePeriod } from "../puzzlepole/geometry";
 
@@ -21,6 +21,8 @@ interface Props {
     sections?: TargetConfigSection[];
     /** Forwarded to DownloadBar; see DxfGenerator for why it is injected. */
     generateDxf?: DxfGenerator | undefined;
+    /** Forwarded to DownloadBar; injected for the same reason (see OpenInEditor). */
+    openInEditor?: OpenInEditor | undefined;
     /**
      * The library's supported PuzzlePole periods, forwarded to
      * PuzzlepoleGenConfig. Injected for the same reason as `generateDxf`: they
@@ -41,6 +43,7 @@ export default function TargetConfigPanel({
     dispatch,
     sections = ALL_SECTIONS,
     generateDxf,
+    openInEditor,
     puzzlepolePeriods,
     arucoDictionaries,
 }: Props) {
@@ -118,7 +121,9 @@ export default function TargetConfigPanel({
             )}
 
             {/* Download bar */}
-            {visibleSections.has("downloads") && <DownloadBar state={state} generateDxf={generateDxf} />}
+            {visibleSections.has("downloads") && (
+                <DownloadBar state={state} generateDxf={generateDxf} openInEditor={openInEditor} />
+            )}
         </div>
     );
 }

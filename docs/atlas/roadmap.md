@@ -106,6 +106,13 @@ exposed.
   (`detect_circles_detailed_with`, `radius_hint` derived from the radius range). It carries a one-step
   refinement workaround for a radsym 0.5.0 defect (`refine/radial_center.rs` constrains the centre to the
   tangent line, and the FRST scale map picks the smallest radius); remove it when the crate is fixed.
+  Done fourth (camera view PR): the target generator opens a generated planar target in the editor as
+  a simulated camera image (`src/lib/camsim/`: pinhole pose, optional blur, noise and k1), and the run
+  summary reports detection error against the known truth. The same PR removed a stale +0.5 px shift
+  from the PuzzleBoard worker (every detector returns pixel-centre coordinates, which the canvas
+  expects); feature files are version 3 and state `frame: image_px_center`. PuzzlePole has no camera
+  view (not planar) and still no real photo: the PuzzlePoles paper (arXiv:2511.19448) publishes none
+  that decodes.
 - **M3b** — new native labs once the WASM packages are on npm (none is, 2026-12-21):
   vision-metrology, corrmatch-rs, calibration-rs.
 - **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page

@@ -121,6 +121,7 @@ export default function Editor() {
                           imageWidth: 0,
                           imageHeight: 0,
                           imageSampleId: "upload" as const,
+                          simulation: null,
                       }
                     : {}),
             });

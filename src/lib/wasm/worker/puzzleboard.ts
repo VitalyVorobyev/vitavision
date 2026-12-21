@@ -67,9 +67,8 @@ export function adaptPuzzleboardResult(
         const tp = toPointOrNull(c.target_position);
         return {
             id: generateId(),
-            // +0.5: corner detector uses pixel-center coords; canvas expects pixel-corner coords
-            x: pos.x + 0.5,
-            y: pos.y + 0.5,
+            x: pos.x,
+            y: pos.y,
             score: (c.score as number) ?? 0,
             grid,
             master_id: (c.id as number) ?? null,

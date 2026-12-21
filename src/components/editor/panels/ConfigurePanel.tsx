@@ -25,6 +25,8 @@ import useAlgorithmRunner, { stageLabel } from "../algorithms/useAlgorithmRunner
 import { useDeepLinkSync } from "../../../hooks/useEditorDeepLink";
 import useEditorLab from "../../../hooks/useEditorLab";
 import { mergeConfig } from "../../../lib/wasm/worker/util";
+import CameraPanel from "./CameraPanel";
+import useTruthSummary from "./useTruthSummary";
 
 type ConfigEntry = { value: unknown; sampleId: SampleId };
 
@@ -113,6 +115,8 @@ export default function ConfigurePanel() {
         imageName,
         imageSampleId,
         galleryImages,
+        simulation,
+        hasResult,
         selectedAlgorithmId,
         replaceAlgorithmFeatures,
         setSelectedFeatureId,
@@ -126,6 +130,8 @@ export default function ConfigurePanel() {
             imageName: s.imageName,
             imageSampleId: s.imageSampleId,
             galleryImages: s.galleryImages,
+            simulation: s.simulation,
+            hasResult: s.lastAlgorithmResult !== null,
             selectedAlgorithmId: s.selectedAlgorithmId,
             replaceAlgorithmFeatures: s.replaceAlgorithmFeatures,
             setSelectedFeatureId: s.setSelectedFeatureId,
@@ -243,8 +249,11 @@ export default function ConfigurePanel() {
         });
     };
 
+    const truthRows = useTruthSummary();
+
     const handleRun = async () => {
         if (!algorithm) return;
+        const imageAtRun = useEditorStore.getState().imageSrc;
         const output = await runner.runAlgorithm({
             algorithm,
             config,
@@ -252,7 +261,8 @@ export default function ConfigurePanel() {
             imageName,
         });
 
-        if (!output) return;
+        // A camera view re-rendered while the run was in flight: the result belongs to the old image.
+        if (!output || useEditorStore.getState().imageSrc !== imageAtRun) return;
 
         try {
             const mappedFeatures = algorithm.toFeatures(output.result, output.runId);
@@ -298,6 +308,8 @@ export default function ConfigurePanel() {
             ) : (
                 hasHint && <HintCard image={activeGalleryImage} onSelectAlgorithm={handleSelectAlgorithm} />
             )}
+
+            {simulation && <CameraPanel disabled={runner.isRunning} />}
 
             {/* Section 2: Algorithm selector */}
             <Panel title="Algorithm" bodyClassName="space-y-2">
@@ -379,7 +391,12 @@ export default function ConfigurePanel() {
 
             {/* Section 5: Run + status + summary */}
             <Panel title="Run">
-                <RunSection runner={runner} canRun={canRun} onRun={() => void handleRun()} />
+                <RunSection
+                    runner={runner}
+                    canRun={canRun}
+                    onRun={() => void handleRun()}
+                    summary={hasResult ? [...runner.summary, ...truthRows] : []}
+                />
             </Panel>
         </>
     );
@@ -387,7 +404,7 @@ export default function ConfigurePanel() {
 
 // --- Sub-components to keep ConfigurePanel render body under 40 lines ---
 
-import type { AlgorithmPreset } from "../algorithms/types";
+import type { AlgorithmPreset, AlgorithmSummaryEntry } from "../algorithms/types";
 
 function PresetPicker({ presets, onSelect }: { presets: AlgorithmPreset[]; onSelect: (config: unknown) => void }) {
     return (
@@ -462,10 +479,13 @@ function RunSection({
     runner,
     canRun,
     onRun,
+    summary,
 }: {
     runner: ReturnType<typeof useAlgorithmRunner>;
     canRun: boolean;
     onRun: () => void;
+    /** The last run's summary rows; empty once its result is gone (a new image, cleared features). */
+    summary: AlgorithmSummaryEntry[];
 }) {
     return (
         <div className="space-y-2.5">
@@ -495,14 +515,14 @@ function RunSection({
                 </Callout>
             )}
 
-            {runner.summary.length > 0 && (
+            {summary.length > 0 && (
                 <div className="space-y-1.5">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
                         Last Run
                     </span>
                     <div className="rounded-panel border border-line bg-raised px-3 py-2">
                         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
-                            {runner.summary.map((entry) => (
+                            {summary.map((entry) => (
                                 <div key={entry.label} className="flex items-baseline gap-1.5">
                                     <span className="text-[11px] text-fg-muted">{entry.label}</span>
                                     <span className="text-sm font-semibold text-fg tabular-nums">{entry.value}</span>

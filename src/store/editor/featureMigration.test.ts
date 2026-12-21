@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { migrateFeaturesV1 } from "./featureMigration";
+import { migrateFeaturesV1, migrateFeaturesV2 } from "./featureMigration";
 import type { Feature } from "./editorTypes";
 
 const base = { source: "manual" as const };
@@ -81,7 +81,7 @@ describe("migrateFeaturesV1", () => {
         });
     });
 
-    it("leaves PuzzleBoard detections alone: version 1 already stored them native", () => {
+    it("shifts PuzzleBoard detections like every other algorithm's", () => {
         const corner: Feature = {
             id: "p",
             type: "point",
@@ -92,7 +92,7 @@ describe("migrateFeaturesV1", () => {
             runId: "run-1",
             readonly: true,
         };
-        expect(migrateOne(corner)).toEqual(corner);
+        expect(migrateOne(corner)).toMatchObject({ x: 11.75, y: 40.25 });
     });
 
     it("shifts an ArUco marker's centre and all four corners", () => {
@@ -159,5 +159,27 @@ describe("migrateFeaturesV1", () => {
         ]);
         expect(migrated.map((f) => f.id)).toEqual(["1", "2"]);
         expect(migrated.map((f) => (f.type === "point" ? f.x : NaN))).toEqual([0.5, 1.5]);
+    });
+});
+
+describe("migrateFeaturesV2", () => {
+    const algo = (algorithmId: string): Feature => ({
+        id: algorithmId,
+        type: "point",
+        x: 10.5,
+        y: 20.5,
+        source: "algorithm",
+        algorithmId,
+        runId: "run-1",
+        readonly: true,
+    });
+
+    it("shifts PuzzleBoard detections by -0.5", () => {
+        expect(migrateFeaturesV2([algo("puzzleboard")])[0]).toMatchObject({ x: 10, y: 20 });
+    });
+
+    it("leaves every other feature alone", () => {
+        const features: Feature[] = [algo("chessboard"), { ...base, id: "m", type: "point", x: 10.5, y: 20.5 }];
+        expect(migrateFeaturesV2(features)).toEqual(features);
     });
 });

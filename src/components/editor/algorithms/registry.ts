@@ -46,6 +46,11 @@ export const ALGORITHM_MANIFEST: AlgorithmManifestEntry[] = [
         description: "Self-identifying checkerboard with absolute (u,v) grid via embedded edge-bit pattern.",
         blogSlug: "puzzleboard",
     },
+    {
+        id: "puzzlepole",
+        title: "PuzzlePole",
+        description: "PuzzleBoard pattern wrapped round a cylinder: absolute corner ids from any side.",
+    },
 ];
 
 export const DEFAULT_ALGORITHM_ID = "chess-corners";
@@ -59,6 +64,7 @@ const LOADERS: Record<string, () => Promise<AlgorithmDefinition>> = {
     ringgrid: () => import("./ringgrid/adapter").then((m) => m.ringgridAlgorithm),
     radsym: () => import("./radsym/adapter").then((m) => m.radsymAlgorithm),
     puzzleboard: () => import("./puzzleboard/adapter").then((m) => m.puzzleboardAlgorithm),
+    puzzlepole: () => import("./puzzlepole/adapter").then((m) => m.puzzlepoleAlgorithm),
 };
 
 // Promise cache — guarantees each adapter module is loaded at most once.

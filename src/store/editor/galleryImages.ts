@@ -41,4 +41,12 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         description: "Self-identifying checkerboard with embedded edge-bit pattern for absolute (u,v) grid.",
         recommendedAlgorithms: ["PuzzleBoard"],
     },
+    {
+        id: "sample-puzzlepole",
+        src: "/puzzlepole.png",
+        name: "PuzzlePole (rendered)",
+        sampleId: "puzzlepole",
+        description: "Rendered camera view of a 24 × 12 PuzzlePole on a 153 mm cylinder.",
+        recommendedAlgorithms: ["PuzzlePole"],
+    },
 ];

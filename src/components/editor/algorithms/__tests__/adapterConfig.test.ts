@@ -11,6 +11,7 @@ vi.mock("../../../../lib/wasm/wasmWorkerProxy", () => ({
     detectRinggridWasm: vi.fn().mockResolvedValue({}),
     detectRadsymWasm: vi.fn().mockResolvedValue({}),
     detectPuzzleboardWasm: vi.fn().mockResolvedValue({}),
+    detectPuzzlepoleWasm: vi.fn().mockResolvedValue({}),
 }));
 
 const DETECT: Record<string, keyof typeof proxy> = {
@@ -21,6 +22,7 @@ const DETECT: Record<string, keyof typeof proxy> = {
     ringgrid: "detectRinggridWasm",
     radsym: "detectRadsymWasm",
     puzzleboard: "detectPuzzleboardWasm",
+    puzzlepole: "detectPuzzlepoleWasm",
 };
 
 describe("the stored config is the WASM document", () => {

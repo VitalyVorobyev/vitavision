@@ -29,6 +29,7 @@ const TYPE_LABELS: Record<string, string> = {
     bbox: "Bounding boxes",
     ellipse: "Ellipses",
     directed_point: "Directed points",
+    labeled_point: "Corners",
     ring_marker: "Ring markers",
     aruco_marker: "ArUco markers",
 };

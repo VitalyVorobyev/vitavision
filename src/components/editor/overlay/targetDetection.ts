@@ -37,6 +37,9 @@ const ALGORITHM_KINDS: Readonly<Record<string, TargetKind>> = {
     ringgrid: "ringgrid",
     radsym: "corners",
     puzzleboard: "puzzleboard",
+    // The overlay has no pole kind: a pole is drawn as a PuzzleBoard lattice, without edge bits
+    // (as @vitavision/overlays' own calib-targets mapping draws it).
+    puzzlepole: "puzzleboard",
 };
 
 /** The detection kind of an algorithm's features; features with no algorithm (an imported file) are loose corners. */

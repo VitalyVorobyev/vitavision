@@ -35,6 +35,17 @@ const detectorConfig = (threshold: number): ConfigDocument => ({
 /** `default_detector_config_json()` of @vitavision/chess-corners. */
 export const CHESS_CORNERS_DEFAULTS: ConfigDocument = detectorConfig(30);
 
+/**
+ * `DetectorConfig.radon().toJson()` of @vitavision/chess-corners: the Radon (Duda-Frese) strategy
+ * with its own tuning, a relative threshold (a fraction of the frame maximum) and the wider NMS
+ * radius of the Radon presets. Checked against the live value like the two above.
+ */
+export const RADON_DEFAULTS: ConfigDocument = {
+    ...detectorConfig(0.28),
+    strategy: { radon: { ray_radius: 4, image_upsample: 2, response_blur_radius: 1, peak_fit: "gaussian" } },
+    detection: { nms_radius: 4, min_cluster_size: 2 },
+};
+
 /** `default_chess_config()` of @vitavision/calib-targets. */
 export const CALIB_CHESS_DEFAULTS: ConfigDocument = {
     ...detectorConfig(15),

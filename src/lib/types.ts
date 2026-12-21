@@ -403,6 +403,68 @@ export interface PuzzleBoardDetectResult {
     quality: CalibrationDetectionQuality | null;
 }
 
+// ── PuzzlePole ──────────────────────────────────────────────────────────────
+
+/** `PuzzlePoleSpec`: which strip of the master pattern is wrapped round the cylinder. */
+export interface PuzzlePoleSpec {
+    circumference_squares: number;
+    start_row: number;
+    axial_start_col: number;
+    axial_squares: number;
+    cell_size_mm: number;
+}
+
+export interface PuzzlePoleCorner {
+    id: string;
+    /** Detector frame: the centre of pixel `i` at `i`, as calib-targets reports it. */
+    x: number;
+    y: number;
+    score: number;
+    /** `grid {u, v}`: `i` runs along the axis, `j` round the circumference. */
+    grid: { i: number; j: number } | null;
+    /** The corner's id on the pole (`j * axial corner columns + i`). */
+    master_id: number | null;
+    /** `surface_position`: the corner on the unrolled strip, mm (axial, around). */
+    surface_position: FramePoint | null;
+    /** `object_position`: the corner on the cylinder, mm, in the pole's frame. */
+    object_position: [number, number, number] | null;
+}
+
+export interface PuzzlePoleDecodeInfo {
+    edges_observed: number;
+    edges_matched: number;
+    mean_confidence: number;
+    bit_error_rate: number;
+}
+
+export interface PuzzlePoleDetectResult {
+    status: "success";
+    key: string;
+    storage_mode: StorageMode;
+    image_width: number;
+    image_height: number;
+    frame: {
+        name: "image_px_center";
+        origin: "top_left";
+        x_axis: "right";
+        y_axis: "down";
+        units: "pixels";
+    };
+    summary: {
+        corner_count: number;
+        /** Distinct circumference rows (`grid.v`) with a decoded corner. */
+        rings_seen: number;
+        runtime_ms: number;
+    };
+    detection: { kind: "puzzlepole"; corners: PuzzlePoleCorner[] };
+    /** Null when no pole was decoded. */
+    decode: PuzzlePoleDecodeInfo | null;
+    /** The pole the detection was decoded against; null when none was. */
+    spec: PuzzlePoleSpec | null;
+    /** Null when nothing was detected. */
+    quality: CalibrationDetectionQuality | null;
+}
+
 // ── Radsym ──────────────────────────────────────────────────────────────────
 
 export interface RadsymCircle {

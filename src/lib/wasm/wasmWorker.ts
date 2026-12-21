@@ -20,6 +20,7 @@ import {
     handleRenderScreenTarget,
 } from "./worker/calibTargets";
 import { handlePuzzleboard, handlePuzzleboardGenPng } from "./worker/puzzleboard";
+import { handlePuzzlepole } from "./worker/puzzlepole";
 import {
     handleRinggrid,
     handleRenderRinggridBundle,
@@ -40,6 +41,7 @@ async function runDetection(req: DetectionRequest): Promise<unknown> {
     if (algorithm === "ringgrid") return handleRinggrid(pixels, width, height, config);
     if (algorithm === "radsym") return handleRadsym(pixels, width, height, config);
     if (algorithm === "puzzleboard") return handlePuzzleboard(pixels, width, height, config);
+    if (algorithm === "puzzlepole") return handlePuzzlepole(pixels, width, height, config);
     return handleCalibTarget(algorithm, pixels, width, height, config);
 }
 

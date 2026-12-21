@@ -3,11 +3,18 @@ import Ajv2020 from "ajv/dist/2020";
 import type { JsonSchema, UiSchema } from "@vitavision/forms";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { hiddenPaths as chessCornersHidden, ui as chessCornersUi } from "../chessCorners/ui";
+import {
+    hiddenPaths as chessCornersHidden,
+    radonHiddenPaths as chessCornersRadonHidden,
+    radonUi as chessCornersRadonUi,
+    ui as chessCornersUi,
+} from "../chessCorners/ui";
+import { initialConfig as chessCornersInitial, radonConfig as chessCornersRadon } from "../chessCorners/config";
 import { hiddenPaths as chessboardHidden, ui as chessboardUi } from "../calibrationTargets/chessboard/ui";
 import { hiddenPaths as charucoHidden, ui as charucoUi } from "../calibrationTargets/charuco/ui";
 import { hiddenPaths as markerboardHidden, ui as markerboardUi } from "../calibrationTargets/markerboard/ui";
 import { hiddenPaths as puzzleboardHidden, ui as puzzleboardUi } from "../puzzleboard/ui";
+import { hiddenPaths as puzzlepoleHidden, ui as puzzlepoleUi } from "../puzzlepole/ui";
 import { hiddenPaths as ringgridHidden, ui as ringgridUi } from "../ringgrid/ui";
 import { hiddenPaths as radsymHidden, ui as radsymUi } from "../radsym/ui";
 import { schema as chessCornersSchema } from "../chessCorners/schema";
@@ -15,11 +22,24 @@ import { schema as chessboardSchema } from "../calibrationTargets/chessboard/sch
 import { schema as charucoSchema } from "../calibrationTargets/charuco/schema";
 import { schema as markerboardSchema } from "../calibrationTargets/markerboard/schema";
 import { schema as puzzleboardSchema } from "../puzzleboard/schema";
+import { schema as puzzlepoleSchema } from "../puzzlepole/schema";
 import { schema as ringgridSchema } from "../ringgrid/schema";
 import { schema as radsymSchema } from "../radsym/schema";
 import { loadAlgorithm } from "../registry";
 import { SADDLE_POINT_REFINER } from "../legacyConfig";
 import { readOnlyPaths, walkFields } from "../schemaTools";
+
+// The PuzzlePole form reads the library's period table through the worker; a slice of the real
+// `puzzlepole_periods()` stands in for it.
+vi.mock("../../../targetgen/puzzlepole/periods", () => ({
+    loadPuzzlepolePeriods: () =>
+        Promise.resolve([
+            [12, 73],
+            [12, 118],
+            [24, 75],
+            [24, 242],
+        ]),
+}));
 
 interface Case {
     id: string;
@@ -36,6 +56,7 @@ const CASES: Case[] = [
     { id: "ringgrid", schema: ringgridSchema, ui: ringgridUi, hiddenPaths: ringgridHidden },
     { id: "radsym", schema: radsymSchema, ui: radsymUi, hiddenPaths: radsymHidden },
     { id: "puzzleboard", schema: puzzleboardSchema, ui: puzzleboardUi, hiddenPaths: puzzleboardHidden },
+    { id: "puzzlepole", schema: puzzlepoleSchema, ui: puzzlepoleUi, hiddenPaths: puzzlepoleHidden },
 ];
 
 const isUnder = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}.`);
@@ -46,6 +67,37 @@ function validator(schema: JsonSchema) {
     const ajv = new Ajv2020({ strict: false, allErrors: true, validateFormats: false });
     return ajv.compile(schema as object);
 }
+
+/** Leaves of the schema the form neither groups nor hides. */
+function strayPaths({ schema, ui, hiddenPaths }: Omit<Case, "id">): string[] {
+    const listed = (ui.groups ?? []).flatMap((group) => group.fields);
+    const stray: string[] = [];
+    walkFields(schema, (path, _node, shape) => {
+        const leaf = !["object", "tagged", "external"].includes(shape.kind);
+        if (!leaf) return true;
+        const accounted = listed.some((p) => isUnder(path, p)) || hiddenPaths.some((p) => isUnder(path, p));
+        if (!accounted) stray.push(path);
+        return true;
+    });
+    return stray;
+}
+
+/** Paths the form's groups and hidden fields name that the schema does not have. */
+function unknownPaths({ schema, ui, hiddenPaths }: Omit<Case, "id">): string[] {
+    const known = new Set<string>();
+    walkFields(schema, (path) => {
+        known.add(path);
+    });
+    const named = [...(ui.groups ?? []).flatMap((group) => group.fields), ...hiddenPaths];
+    return named.filter((path) => !known.has(path));
+}
+
+// The chess-corners form while the Radon strategy is selected: its own groups over the same schema.
+const RADON_CASE: Omit<Case, "id"> = {
+    schema: chessCornersSchema,
+    ui: chessCornersRadonUi,
+    hiddenPaths: chessCornersRadonHidden,
+};
 
 describe.each(CASES)("$id config", ({ id, schema, ui, hiddenPaths }) => {
     it("validates, as initialConfig, every preset and every sample default, against the package schema", async () => {
@@ -65,27 +117,11 @@ describe.each(CASES)("$id config", ({ id, schema, ui, hiddenPaths }) => {
     });
 
     it("accounts for every field of the schema: in a group, or deliberately hidden", () => {
-        const groups = ui.groups ?? [];
-        const listed = groups.flatMap((group) => group.fields);
-        const stray: string[] = [];
-        walkFields(schema, (path, _node, shape) => {
-            const leaf = !["object", "tagged", "external"].includes(shape.kind);
-            if (!leaf) return true;
-            const accounted = listed.some((p) => isUnder(path, p)) || hiddenPaths.some((p) => isUnder(path, p));
-            if (!accounted) stray.push(path);
-            return true;
-        });
-        expect(stray).toEqual([]);
+        expect(strayPaths({ schema, ui, hiddenPaths })).toEqual([]);
     });
 
     it("names, in its groups and hidden fields, only paths the schema has", () => {
-        const known = new Set<string>();
-        walkFields(schema, (path) => {
-            known.add(path);
-        });
-        const named = [...(ui.groups ?? []).flatMap((group) => group.fields), ...hiddenPaths];
-        const unknown = named.filter((path) => !known.has(path));
-        expect(unknown).toEqual([]);
+        expect(unknownPaths({ schema, ui, hiddenPaths })).toEqual([]);
     });
 
     it("hides every field the schema marks readOnly", () => {
@@ -149,6 +185,38 @@ describe.each(CASES)("$id form", ({ id }) => {
         const inputs = container.querySelectorAll("input[type=number], input[type=text]");
         expect(inputs.length).toBeGreaterThan(0);
         for (const input of inputs) expect(input).toBeDisabled();
+    });
+});
+
+describe("chess-corners Radon form", () => {
+    it("accounts for every field of the schema and names only paths it has", () => {
+        expect(strayPaths(RADON_CASE)).toEqual([]);
+        expect(unknownPaths(RADON_CASE)).toEqual([]);
+    });
+
+    it("validates its default document against the package schema", () => {
+        const validate = validator(chessCornersSchema);
+        expect(validate(chessCornersRadon), JSON.stringify(validate.errors?.slice(0, 3))).toBe(true);
+    });
+
+    it("switching to Radon loads the Radon default document, and back loads the ChESS start", async () => {
+        const algo = await loadAlgorithm("chess-corners");
+        const Form = algo.ConfigComponent;
+        const onChange = vi.fn();
+        const { rerender } = render(<Form config={algo.initialConfig} onChange={onChange} disabled={false} />);
+        fireEvent.click(screen.getByRole("radio", { name: "Radon" }));
+        expect(onChange).toHaveBeenLastCalledWith(chessCornersRadon);
+
+        rerender(<Form config={chessCornersRadon} onChange={onChange} disabled={false} />);
+        // The Radon knobs, with the Radon reading of the threshold; the ChESS ring is gone.
+        expect(screen.getByRole("radio", { name: "Radon" })).toBeChecked();
+        expect(screen.getByRole("spinbutton", { name: "Relative threshold" })).toHaveValue(0.28);
+        expect(screen.getByRole("spinbutton", { name: "Supersampling" })).toHaveValue(2);
+        expect(screen.queryByRole("spinbutton", { name: "Response threshold" })).toBeNull();
+        expect(screen.queryByText("Detector ring")).toBeNull();
+
+        fireEvent.click(screen.getByRole("radio", { name: "ChESS" }));
+        expect(onChange).toHaveBeenLastCalledWith(chessCornersInitial);
     });
 });
 
@@ -250,6 +318,15 @@ describe("editing", () => {
         ).toEqual(["fixed", "adaptive"]);
         expect(within(picker).getByRole("radio", { name: "Adaptive" })).toBeChecked();
         expect(screen.getByRole("spinbutton", { name: "Diameter hint" })).toHaveValue(null);
+    });
+
+    it("puzzlepole: around and seam row are pickers over the library's periods", async () => {
+        const algo = await loadAlgorithm("puzzlepole");
+        const Form = algo.ConfigComponent;
+        render(<Form config={algo.initialConfig} onChange={() => {}} disabled={false} />);
+        expect(await screen.findByRole("combobox", { name: "Around" })).toHaveTextContent("24");
+        expect(screen.getByRole("combobox", { name: "Seam row" })).toHaveTextContent("242");
+        expect(screen.getByRole("spinbutton", { name: "Along" })).toHaveValue(12);
     });
 
     it("charuco: dictionaries carry the labels the form always had", async () => {

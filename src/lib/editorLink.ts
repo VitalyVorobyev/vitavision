@@ -13,6 +13,7 @@ export const EDITOR_ALGORITHM_SAMPLES: Readonly<Record<string, SampleId>> = {
     ringgrid: "ringgrid",
     radsym: "ringgrid",
     puzzleboard: "puzzleboard",
+    puzzlepole: "puzzlepole",
 };
 
 /**

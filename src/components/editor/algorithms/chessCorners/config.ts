@@ -1,5 +1,5 @@
 import { mergeConfig } from "../../../../lib/wasm/worker/util";
-import { CHESS_CORNERS_DEFAULTS } from "../chessDetectorDefaults";
+import { CHESS_CORNERS_DEFAULTS, RADON_DEFAULTS } from "../chessDetectorDefaults";
 import type { AlgorithmPreset, ConfigDocument } from "../types";
 
 /**
@@ -10,6 +10,9 @@ import type { AlgorithmPreset, ConfigDocument } from "../types";
 export const initialConfig: ConfigDocument = mergeConfig(CHESS_CORNERS_DEFAULTS, {
     multiscale: { pyramid: { levels: 4, min_size: 128, refinement_radius: 3 } },
 });
+
+/** What switching the form to Radon loads: the library's `DetectorConfig.radon()`, unchanged. */
+export const radonConfig: ConfigDocument = RADON_DEFAULTS;
 
 export const presets: AlgorithmPreset[] = [
     {

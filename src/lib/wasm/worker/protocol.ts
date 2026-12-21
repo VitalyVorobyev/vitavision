@@ -3,7 +3,7 @@
  * Web Worker (`wasmWorker.ts`).
  *
  * `WorkerRequest` is a discriminated union: a `DetectionRequest` runs one of
- * the seven registered algorithms and carries `algorithm`; a `CommandRequest`
+ * the eight registered algorithms and carries `algorithm`; a `CommandRequest`
  * selects a non-detection operation (render/generate/measure) by `command`
  * alone and never carries `algorithm` — the worker dispatch never reads it
  * for those, so earlier revisions that filled it with a placeholder value
@@ -17,7 +17,8 @@ export type AlgorithmType =
     | "markerboard"
     | "ringgrid"
     | "radsym"
-    | "puzzleboard";
+    | "puzzleboard"
+    | "puzzlepole";
 
 export type WorkerCommand =
     | "radsym-heatmap"
@@ -31,7 +32,7 @@ export type WorkerCommand =
     | "render-screen-target"
     | "render-ringgrid-screen-target";
 
-/** Runs one of the seven registered algorithms against real pixel data. A
+/** Runs one of the eight registered algorithms against real pixel data. A
  * missing `command` (the common case) is equivalent to `"detect"`. */
 export interface DetectionRequest {
     id: number;

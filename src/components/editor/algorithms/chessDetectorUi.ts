@@ -8,10 +8,11 @@ import { hidden, hideContainers } from "./schemaTools";
  * document. Its labels, hints and paths live here once; each algorithm's UiSchema places
  * them under its own prefix ("" for chess-corners, "chess" for the board detectors).
  *
- * The detector `strategy` (ChESS or Radon) is not offered: Radon reads `threshold` as a
- * fraction of the frame maximum instead of an absolute response floor, so every hint and
- * default here would be wrong for it. The ChESS knobs inside `strategy.chess` are listed
- * leaf by leaf, and the selector itself is hidden.
+ * The schema's own `strategy` selector is always hidden: the ChESS knobs inside
+ * `strategy.chess` are listed leaf by leaf. Radon reads `threshold` as a fraction of the frame
+ * maximum instead of an absolute response floor, so it gets its own labels and hints
+ * (`radonDetectorFields`), and only the chess-corners form offers it, through its own strategy
+ * switch (`chessCorners/StrategyConfigForm.tsx`); the board detectors' `chess` block stays ChESS.
  *
  * The subpixel stage is two controls: the ChESS center of mass (`strategy.chess.center_of_mass`,
  * the detector's own localizer) and the optional image refiner (`refiner`, none by default,
@@ -147,9 +148,79 @@ export function chessDetectorFields(prefix: string): Record<string, FieldUi> {
     return Object.fromEntries(entries.map(([path, ui]) => [at(prefix, path), ui]));
 }
 
+/** The paths of the Radon detector's primary knobs (top-level form only). */
+export const radonDetectionPaths = (): string[] => [
+    "threshold",
+    "detection.nms_radius",
+    "detection.min_cluster_size",
+    "strategy.radon.image_upsample",
+];
+
+/** The paths of the Radon detector's tuning knobs, behind "Advanced". */
+export const radonAdvancedPaths = (): string[] => [
+    "upscale",
+    "refiner",
+    "strategy.radon.ray_radius",
+    "strategy.radon.response_blur_radius",
+    "strategy.radon.peak_fit",
+    "orientation_method",
+    "merge_radius",
+];
+
 /**
- * The detector strategy selector and the position-uncertainty switch, which are not offered
- * (see the note at the top).
+ * Labels and hints of the standalone detector running the Radon (Duda-Frese) strategy: the
+ * shared knobs keep the ChESS wording, the ones whose meaning differs are restated.
+ *
+ * Every top-level knob reaches the Radon branch (`dispatch_strategy` in
+ * chess-corners-2.1.1/src/multiscale.rs builds the Radon run from `cfg.refiner`,
+ * `cfg.orientation_method` and `cfg.merge_radius`; `radon_detector_params` in
+ * chess-corners-2.1.1/src/config/detection.rs takes `detection.*` and `threshold`).
+ */
+export function radonDetectorFields(): Record<string, FieldUi> {
+    return {
+        ...chessDetectorFields(""),
+        // A fraction of the per-frame maximum response, in [0, 1]: `threshold_rel` of
+        // `RadonDetectorParams` (chess-corners-core-2.1.1/src/detect/radon/response.rs).
+        threshold: {
+            label: "Relative threshold",
+            hint: "Fraction of the strongest response in the frame that a corner must reach. Lower values detect more corners but may increase false positives.",
+            max: 1,
+            step: 0.01,
+        },
+        "detection.nms_radius": {
+            label: "NMS radius",
+            hint: "Non-maximum suppression radius, in working-resolution pixels (after supersampling). Prevents duplicate detections.",
+        },
+        // `1` or `2`; the core clamps larger factors to 2 (`MAX_IMAGE_UPSAMPLE`,
+        // chess-corners-core-2.1.1/src/detect/radon/response.rs).
+        "strategy.radon.image_upsample": {
+            label: "Supersampling",
+            unit: "×",
+            hint: "1 runs on the input pixel grid. 2, the paper's setting, upsamples the image first for sub-pixel ray positions: more accurate on low-resolution images, and slower.",
+        },
+        refiner: {
+            label: "Image refiner",
+            hint: "Optional saddle-point refinement on the image patch (a quadratic surface fit), run on top of the peak fit. A corner it does not refine keeps its peak-fit position.",
+        },
+        "strategy.radon.ray_radius": {
+            label: "Ray radius",
+            hint: "Half-length of each Radon ray, in working-resolution pixels. Shorter rays are faster; longer rays are more discriminating but may cross into neighbouring cells.",
+        },
+        "strategy.radon.response_blur_radius": {
+            label: "Response blur radius",
+            hint: "Half-size of the box blur applied to the response map, in working-resolution pixels. 0 turns it off; 1 is a 3×3 box.",
+        },
+        "strategy.radon.peak_fit": {
+            label: "Peak fit",
+            hint: "The subpixel localizer: a 3-point fit of the response peak, on the log response (Gaussian, the paper's setting) or on the raw response (Parabolic).",
+            enumLabels: { gaussian: "Gaussian", parabolic: "Parabolic" },
+        },
+    };
+}
+
+/**
+ * The schema's detector strategy selector and the position-uncertainty switch, which are not
+ * offered as schema fields (see the note at the top).
  */
 export const chessDetectorHidden = (prefix: string): string[] => [at(prefix, "strategy"), at(prefix, "uncertainty")];
 

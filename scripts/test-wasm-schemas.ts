@@ -119,6 +119,28 @@ const expected = { ...CHESS_CORNERS_DEFAULTS, multiscale: { pyramid: { ...preset
 assertSame('initialConfig', chessCornersAlgorithm.initialConfig, expected);
 console.log('PASS: initialConfig = library defaults + the chessMultiscale() pyramid at 4 levels');
 
+// 3b. The Radon strategy: what the form's ChESS | Radon switch loads is the live
+// DetectorConfig.radon(), it round-trips, and it finds corners on the editor's chessboard sample.
+{
+    const { RADON_DEFAULTS } = await import(A + 'chessDetectorDefaults.ts');
+    const { radonConfig } = await import(A + 'chessCorners/config.ts');
+    const live = mod.DetectorConfig.radon();
+    assertSame('RADON_DEFAULTS', RADON_DEFAULTS, JSON.parse(live.toJson()));
+    live.free();
+    const cfg = mod.DetectorConfig.fromJson(JSON.stringify(radonConfig));
+    assertSame('chess-corners radonConfig after a round trip', radonConfig, JSON.parse(cfg.toJson()));
+    const det = mod.ChessDetector.withConfig(cfg);
+    cfg.free();
+    const { PNG } = await import('pngjs');
+    const { readFileSync } = await import('fs');
+    const png = PNG.sync.read(readFileSync('public/chessboard.png'));
+    const raw = det.detect_rgba(new Uint8Array(png.data), png.width, png.height);
+    det.free();
+    if (raw.length % 7 !== 0 || raw.length / 7 < 50)
+        throw new Error('Radon config found ' + raw.length / 7 + ' corners on public/chessboard.png, expected the board (~78)');
+    console.log('PASS: radonConfig = DetectorConfig.radon(), accepted, ' + raw.length / 7 + ' corners on public/chessboard.png');
+}
+
 // 4. chess-corners 2.0 replaced the ChessRefiner class (center_of_mass / forstner / saddle_point)
 // with ChESS's own center of mass (strategy.chess.center_of_mass) plus an OPTIONAL image refiner
 // (top-level \`refiner\`, saddle point only). Nothing in the type-checker sees a stale class here
@@ -704,11 +726,13 @@ const adapters = {
     charuco: (await import(A + 'calibrationTargets/charucoAdapter.ts')).charucoAlgorithm,
     markerboard: (await import(A + 'calibrationTargets/markerboardAdapter.ts')).markerboardAlgorithm,
     puzzleboard: (await import(A + 'puzzleboard/adapter.ts')).puzzleboardAlgorithm,
+    puzzlepole: (await import(A + 'puzzlepole/adapter.ts')).puzzlepoleAlgorithm,
 };
 const reference = (name, c) =>
     name === 'chessboard' ? { chess: mod.default_chess_config(), params: mod.default_chessboard_params() }
     : name === 'charuco' ? mod.default_charuco_params(c.board.rows, c.board.cols, c.board.marker_size_rel, c.board.dictionary)
     : name === 'markerboard' ? mod.default_marker_board_params()
+    : name === 'puzzlepole' ? mod.default_puzzlepole_params(c.pole.circumference_squares, c.pole.axial_squares, c.pole.cell_size_mm)
     : mod.default_puzzleboard_params(c.board.rows, c.board.cols);
 let checked = 0;
 for (const [name, algo] of Object.entries(adapters)) {
@@ -722,7 +746,7 @@ for (const [name, algo] of Object.entries(adapters)) {
         checked++;
     }
 }
-console.log('PASS: ' + checked + ' stored configs (initialConfig + presets + samples, 4 board detectors) state only keys present in the library defaults');
+console.log('PASS: ' + checked + ' stored configs (initialConfig + presets + samples, 5 board detectors) state only keys present in the library defaults');
 
 // The chessboard params and ChESS config the other three embed are the same documents the
 // standalone chessboard config pairs: the defaults they share are the live ones.
@@ -740,6 +764,16 @@ const { PUZZLEBOARD_DEFAULTS } = await import(A + 'puzzleboard/config.ts');
 {
     const { board: _b, ...rest } = mod.default_puzzleboard_params(10, 10);
     assertSame('PUZZLEBOARD_DEFAULTS', PUZZLEBOARD_DEFAULTS, rest);
+}
+const { PUZZLEPOLE_DEFAULTS, initialConfig: puzzlepoleInitial } = await import(A + 'puzzlepole/config.ts');
+{
+    // The pole-independent part is the same for every pole; the editor's config is the
+    // library default for the sample's pole, unchanged.
+    for (const [c, a, mm] of [[12, 8, 10], [48, 40, 30]]) {
+        const { pole: _p, ...rest } = mod.default_puzzlepole_params(c, a, mm);
+        assertSame('PUZZLEPOLE_DEFAULTS (' + c + 'x' + a + ')', PUZZLEPOLE_DEFAULTS, rest);
+    }
+    assertSame('puzzlepole initialConfig', puzzlepoleInitial, mod.default_puzzlepole_params(24, 12, 20));
 }
 console.log('PASS: the snapshotted library defaults the board configs are written against equal the live default_*_params()');
 
@@ -1043,6 +1077,7 @@ const expected = JSON.parse(readFileSync('e2e/fixtures/editor-algorithm-counts.j
 const { handleChessCorners } = await import(W + 'chessCorners.ts');
 const { handleCalibTarget } = await import(W + 'calibTargets.ts');
 const { handlePuzzleboard } = await import(W + 'puzzleboard.ts');
+const { handlePuzzlepole } = await import(W + 'puzzlepole.ts');
 const { handleRinggrid } = await import(W + 'ringgrid.ts');
 const { handleRadsym } = await import(W + 'radsym.ts');
 const algos = {
@@ -1053,6 +1088,7 @@ const algos = {
     ringgrid: [(await import(A + 'ringgrid/adapter.ts')).ringgridAlgorithm, 'ringgrid.png', (p, w, h, c) => handleRinggrid(p, w, h, c)],
     radsym: [(await import(A + 'radsym/adapter.ts')).radsymAlgorithm, 'ringgrid.png', (p, w, h, c) => handleRadsym(p, w, h, c)],
     puzzleboard: [(await import(A + 'puzzleboard/adapter.ts')).puzzleboardAlgorithm, 'author_like_oblique.png', (p, w, h, c) => handlePuzzleboard(p, w, h, c)],
+    puzzlepole: [(await import(A + 'puzzlepole/adapter.ts')).puzzlepoleAlgorithm, 'puzzlepole.png', (p, w, h, c) => handlePuzzlepole(p, w, h, c)],
 };
 let n = 0;
 for (const [id, [algo, file, run]] of Object.entries(algos)) {

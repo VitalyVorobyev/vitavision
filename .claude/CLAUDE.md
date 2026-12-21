@@ -257,7 +257,7 @@ All algorithms run client-side via WASM (`executionModes: ["wasm"]`). Add a new 
 2. Registering in `src/components/editor/algorithms/registry.ts`
 3. Adding WASM handler in `src/lib/wasm/wasmWorker.ts` — **always start from WASM module defaults and deep-merge user overrides** to avoid missing required fields.
 
-Currently registered: `chess-corners`, `chessboard`, `charuco`, `markerboard`, `ringgrid`, `radsym`, `puzzleboard`.
+Currently registered: `chess-corners`, `chessboard`, `charuco`, `markerboard`, `ringgrid`, `radsym`, `puzzleboard`, `puzzlepole`.
 
 WASM config schema validation: run `bun run scripts/test-wasm-schemas.ts` to verify config shapes are accepted by real WASM modules.
 

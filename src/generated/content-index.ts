@@ -3938,7 +3938,8 @@ export const labPages: LabIndexEntry[] = [
         "chessboard",
         "charuco",
         "markerboard",
-        "puzzleboard"
+        "puzzleboard",
+        "puzzlepole"
       ],
       "builtOn": [
         "chess-corners"
@@ -3947,7 +3948,6 @@ export const labPages: LabIndexEntry[] = [
         "puzzleboard",
         "topological-grid-recovery",
         "shu-topological-grid",
-        "geiger-chessboard-detector",
         "aruco-fiducial-markers",
         "apriltag",
         "homography"
@@ -4059,7 +4059,6 @@ export const labPages: LabIndexEntry[] = [
         "radsym"
       ],
       "relatedAtlas": [
-        "loy-fast-radial-symmetry",
         "fitzgibbon-direct-ellipse-fit",
         "fischler-bolles-ransac",
         "homography"

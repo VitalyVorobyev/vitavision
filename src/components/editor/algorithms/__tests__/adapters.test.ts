@@ -8,7 +8,7 @@ import type {
     RadsymResult,
     PuzzleBoardDetectResult,
 } from "../../../../lib/types";
-import type { LabeledPointFeature } from "../../../../store/editor/useEditorStore";
+import type { DirectedPointFeature, LabeledPointFeature } from "../../../../store/editor/useEditorStore";
 import { chessCornersAlgorithm } from "../chessCorners/adapter";
 import { chessboardAlgorithm } from "../calibrationTargets/chessboardAdapter";
 import { charucoAlgorithm } from "../calibrationTargets/charucoAdapter";
@@ -36,6 +36,8 @@ function mockChessCornersResult(count: number): ChessCornersResult {
             response_mean: count > 0 ? 0.5 : null,
             confidence_min: count > 0 ? 0.2 : null,
             confidence_max: count > 0 ? 1.0 : null,
+            median_sigma_px: null,
+            noise_sigma: null,
             runtime_ms: 12.5,
         },
         corners: Array.from({ length: count }, (_, i) => ({
@@ -273,6 +275,35 @@ describe("chessCornersAlgorithm", () => {
             { label: "Corners", value: "10" },
             { label: "Runtime", value: "12.50 ms" },
         ]);
+    });
+
+    it("summary adds the median σ and the noise σ when the run propagated an uncertainty", () => {
+        const result = mockChessCornersResult(10);
+        result.summary.median_sigma_px = 0.1176;
+        result.summary.noise_sigma = 0.2464;
+        expect(chessCornersAlgorithm.summary(result)).toEqual([
+            { label: "Corners", value: "10" },
+            { label: "Median σ", value: "0.118 px" },
+            { label: "Noise σ", value: "0.25" },
+            { label: "Runtime", value: "12.50 ms" },
+        ]);
+    });
+
+    it("toFeatures carries a corner's covariance", () => {
+        const result = mockChessCornersResult(2);
+        result.corners[0]!.covariance = { xx: 0.0128, xy: 1.8e-5, yy: 0.0127 };
+        const [first, second] = chessCornersAlgorithm.toFeatures(result, "run-1") as DirectedPointFeature[];
+        expect(first!.covariance).toEqual({ xx: 0.0128, xy: 1.8e-5, yy: 0.0127 });
+        expect(second!.covariance).toBeUndefined();
+    });
+
+    it("diagnostics notes a requested uncertainty the detector did not report", () => {
+        const result = {
+            ...mockChessCornersResult(5),
+            _heatmapConfig: { uncertainty: { propagated: { noise: "estimate" } } },
+        };
+        const diags = chessCornersAlgorithm.diagnostics!(result);
+        expect(diags).toEqual([expect.objectContaining({ level: "info", message: "No position uncertainty" })]);
     });
 
     it("diagnostics warns on zero corners", () => {
@@ -576,11 +607,11 @@ describe("radsymAlgorithm", () => {
         expect(features[0]!.type === "circle" && features[0].x).toBe(result.circles[0]!.x);
     });
 
-    it("carries score, ringness, coverage and status for the inspector", () => {
+    it("carries score, ringness and coverage for the inspector", () => {
         const result = mockRadsymResult(1);
         const [feature] = radsymAlgorithm.toFeatures(result, "run-1");
         expect(feature!.type === "circle" && feature.score).toBe(result.circles[0]!.score);
-        expect(feature!.meta).toMatchObject({ ringness: 0.95, coverage: 0.8, status: "Converged" });
+        expect(feature!.meta).toMatchObject({ ringness: 0.95, coverage: 0.8 });
     });
 
     it("summary returns count and runtime", () => {

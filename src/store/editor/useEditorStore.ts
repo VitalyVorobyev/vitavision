@@ -13,6 +13,7 @@ import type {
 import { normalizeFeature, normalizeImportedFeatures, isReadonlyFeature } from "./features";
 import { SAMPLE_GALLERY_IMAGES } from "./galleryImages";
 import type { SimulatedView } from "../../lib/camsim/view";
+import type { HeatmapColormap, HeatmapImage } from "../../lib/heatmap";
 
 // Re-export everything that used to live directly in this file so existing
 // importers (types and helpers alike) keep working unchanged.
@@ -62,6 +63,7 @@ const DEFAULT_OVERLAY_VISIBILITY: Record<OverlayVisibilityKey, boolean> = {
     features: true,
     annotations: true,
     algorithmOverlay: true,
+    uncertainty: true,
 };
 
 interface EditorState {
@@ -92,10 +94,10 @@ interface EditorState {
     featureGroupVisibility: Record<string, boolean>;
     overlayToggles: OverlayToggles;
 
-    heatmapData: { rgba: Uint8Array; width: number; height: number } | null;
+    heatmapData: HeatmapImage | null;
     heatmapVisible: boolean;
     heatmapOpacity: number;
-    heatmapColormap: "magma" | "jet" | "hot";
+    heatmapColormap: HeatmapColormap;
 
     setImage: (src: string, width: number, height: number, name?: string, sampleId?: SampleId) => void;
     /** Open a simulated camera view: `setImage` plus the view it was rendered from. */
@@ -127,10 +129,10 @@ interface EditorState {
     setOverlayVisibility: (key: OverlayVisibilityKey, visible: boolean) => void;
     setOverlayToggle: (key: keyof OverlayToggles, value: boolean) => void;
 
-    setHeatmapData: (data: { rgba: Uint8Array; width: number; height: number } | null) => void;
+    setHeatmapData: (data: HeatmapImage | null) => void;
     setHeatmapVisible: (visible: boolean) => void;
     setHeatmapOpacity: (opacity: number) => void;
-    setHeatmapColormap: (colormap: "magma" | "jet" | "hot") => void;
+    setHeatmapColormap: (colormap: HeatmapColormap) => void;
 }
 
 /** Everything `setImage` resets: a new image starts with no features, results or overlays. */

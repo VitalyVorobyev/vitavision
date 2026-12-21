@@ -1,9 +1,10 @@
 import type { AlgorithmDefinition, AlgorithmSummaryEntry, DiagnosticEntry } from "../types";
 import type { Feature, RingMarkerFeature } from "../../../../store/editor/useEditorStore";
 import type { RinggridDetectResult } from "../../../../lib/types";
-import { detectRinggridWasm } from "../../../../lib/wasm/wasmWorkerProxy";
+import { detectRinggridWasm, generateRinggridHeatmap } from "../../../../lib/wasm/wasmWorkerProxy";
 
 import { createConfigForm } from "../createConfigForm";
+import { runConfigOf, keepRunConfig } from "../runConfig";
 import { initialConfig } from "./config";
 import { schema } from "./schema";
 import { ui } from "./ui";
@@ -96,8 +97,14 @@ export const ringgridAlgorithm: AlgorithmDefinition = {
     executionModes: ["wasm"],
     ConfigComponent: createConfigForm({ schema, ui }),
     run: () => Promise.reject(new Error("Ring Grid detection is only available via client-side WASM.")),
-    runWasm: ({ pixels, width, height, config }) => detectRinggridWasm(pixels, width, height, config),
+    runWasm: async ({ pixels, width, height, config }) =>
+        keepRunConfig(await detectRinggridWasm(pixels, width, height, config), config),
     toFeatures: (result, runId) => toFeatures(result as RinggridDetectResult, runId),
     summary: (result) => toSummary(result as RinggridDetectResult),
     diagnostics: (result) => toDiagnostics(result as RinggridDetectResult),
+    heatmap: {
+        title: "Proposal Heatmap",
+        generate: ({ pixels, width, height, result, colormap }) =>
+            generateRinggridHeatmap(pixels, width, height, runConfigOf(result), colormap),
+    },
 };

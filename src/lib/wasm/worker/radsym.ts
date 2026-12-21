@@ -2,23 +2,23 @@ import { generateId, mergeConfig } from "./util";
 import { getRadsymModule } from "./modules";
 import type { RadsymCircle } from "../../types";
 
-/** The refinement `status` codes of `detect_circles_detailed_with`, by value. */
-const RADSYM_STATUS = ["Converged", "MaxIterations", "Degenerate", "OutOfBounds"] as const;
-
-/** Values per circle in `detect_circles_detailed_with`: x, y, r, score, ringness, coverage, degenerate, status. */
+/** Values per circle in `detect_circles_detailed_with`: x, y, r, score, ringness, coverage, degenerate, status (the last two unread). */
 const DETAILED_STRIDE = 8;
 
 /**
- * Refinement as exactly one radial-centre step and one radius re-estimate, which then reports
- * Converged (the shift is always below a tolerance of 1000 px).
+ * Refinement with the radial-centre step switched off: a drift limit this small stops the
+ * refinement before the centre moves, so a circle keeps its proposal centre and its radius from
+ * the scale map or the hint.
  *
  * radsym 0.5.0's radial-centre step is biased: `refine/radial_center.rs` minimises the distance
  * to the line through each sample perpendicular to its gradient (the tangent line) instead of
- * the line along it, so on rings that are not perfectly symmetric the steps compound, overshoot
- * the drift limit and come back OutOfBounds. One step stays within a pixel or two of the centre.
+ * the line along it. On the ring-grid sample, against the ringgrid detector's centres, the
+ * proposals are 0.8 px off (median); one step of the refinement makes that 2.1 px, the library
+ * default (ten steps) more, and no patch radius from 2 to 64 px does better than the proposals.
+ * Every circle then reports OutOfBounds, so the status is not read.
  * Remove this override (back to the library defaults) once radsym fixes the step.
  */
-const ONE_STEP_REFINEMENT = { convergence_tol: 1000, max_center_drift: 1 } as const;
+const NO_CENTRE_STEP = { max_center_drift: 1e-6 } as const;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     value !== null && typeof value === "object" && !Array.isArray(value);
@@ -29,7 +29,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
  *
  * - `radius_hint` is the middle of the voting radii. `frst_fused`, `rsd` and `rsd_fused` draw
  *   every circle at this radius; `frst` uses it only where its scale map is empty.
- * - `advanced.refinement` takes `ONE_STEP_REFINEMENT`.
+ * - `advanced.refinement` takes `NO_CENTRE_STEP`.
  *
  * @param defaults - `default_config_json()` of @vitavision/radsym.
  * @param document - The stored config document (`config` of the editor's radsym config).
@@ -47,7 +47,7 @@ export function radsymDetectionConfig(
     return {
         ...merged,
         ...(radii.length > 0 && { radius_hint: (Math.min(...radii) + Math.max(...radii)) / 2 }),
-        advanced: { ...advanced, refinement: { ...refinement, ...ONE_STEP_REFINEMENT } },
+        advanced: { ...advanced, refinement: { ...refinement, ...NO_CENTRE_STEP } },
     };
 }
 
@@ -62,7 +62,6 @@ export function adaptRadsymDetailedResult(raw: Float32Array, width: number, heig
         const radius = raw[i + 2] ?? NaN;
         if (!Number.isFinite(x) || !Number.isFinite(y) || !(radius > 0)) continue;
 
-        const status = raw[i + 7] ?? NaN;
         circles.push({
             id: generateId(),
             x,
@@ -71,7 +70,6 @@ export function adaptRadsymDetailedResult(raw: Float32Array, width: number, heig
             score: raw[i + 3] ?? NaN,
             ringness: raw[i + 4] ?? NaN,
             coverage: raw[i + 5] ?? NaN,
-            status: RADSYM_STATUS[status] ?? String(status),
         });
     }
 

@@ -1,9 +1,10 @@
 import type { AlgorithmDefinition, AlgorithmSummaryEntry, DiagnosticEntry } from "../types";
 import type { CircleFeature, Feature } from "../../../../store/editor/useEditorStore";
 import type { RadsymResult } from "../../../../lib/types";
-import { detectRadsymWasm } from "../../../../lib/wasm/wasmWorkerProxy";
+import { detectRadsymWasm, generateRadsymHeatmap } from "../../../../lib/wasm/wasmWorkerProxy";
 
 import { createConfigForm } from "../createConfigForm";
+import { runConfigOf } from "../runConfig";
 import { initialConfig, presets } from "./config";
 import { renderRadsymField } from "./RadiusRange";
 import { schema } from "./schema";
@@ -33,7 +34,7 @@ const toFeatures = (result: RadsymResult, runId: string): Feature[] => {
         y: c.y,
         radius: c.radius,
         score: c.score,
-        meta: { kind: "radsym_circle", ringness: c.ringness, coverage: c.coverage, status: c.status },
+        meta: { kind: "radsym_circle", ringness: c.ringness, coverage: c.coverage },
     }));
 };
 
@@ -56,4 +57,10 @@ export const radsymAlgorithm: AlgorithmDefinition = {
     toFeatures: (result, runId) => toFeatures(result as RadsymResult, runId),
     summary: (result) => toSummary(result as RadsymResult),
     diagnostics: (result) => toDiagnostics(result as RadsymResult),
+    heatmap: {
+        title: "FRST Heatmap",
+        // radsym colours its own response (`response_heatmap`), with the same three colour maps.
+        generate: ({ pixels, width, height, result, colormap }) =>
+            generateRadsymHeatmap(pixels, width, height, { ...runConfigOf(result), colormap }),
+    },
 };

@@ -22,6 +22,8 @@ export type AlgorithmType =
 
 export type WorkerCommand =
     | "radsym-heatmap"
+    | "chess-corners-heatmap"
+    | "ringgrid-heatmap"
     | "puzzleboard-gen-png"
     | "render-target-bundle"
     | "puzzlepole-periods"

@@ -101,6 +101,7 @@ const directedPointFeatureSchema = baseFeatureSchema.extend({
     score: z.number(),
     contrast: z.number().optional(),
     fitRms: z.number().optional(),
+    covariance: z.object({ xx: z.number(), xy: z.number(), yy: z.number() }).optional(),
 });
 
 const ringMarkerEllipseSchema = z.object({

@@ -18,6 +18,7 @@ import {
 import { useShallow } from "zustand/react/shallow";
 import { useFeatureNav } from "../hooks/useFeatureNav";
 import { fmtCoord, fmtScore } from "./formatNumber";
+import { covarianceEllipse } from "../../../lib/covariance";
 
 /* ── helpers ─────────────────────────────────────────────────── */
 
@@ -59,9 +60,19 @@ function buildDetailMeta(meta: FeatureMeta): MetaRow[] {
         // Fractions in [0, 1]: three decimals throughout, 1 included.
         meta.ringness !== undefined ? { label: "Ringness", value: meta.ringness.toFixed(3) } : null,
         meta.coverage !== undefined ? { label: "Coverage", value: meta.coverage.toFixed(3) } : null,
-        meta.status !== undefined ? { label: "Status", value: meta.status } : null,
     ];
     return rows.filter((r): r is MetaRow => r !== null);
+}
+
+/** The 1σ semi-axes of a corner's position covariance, in px. */
+function uncertaintyRows(feature: Feature): MetaRow[] {
+    const ellipse =
+        feature.type === "directed_point" && feature.covariance ? covarianceEllipse(feature.covariance) : null;
+    if (!ellipse) return [];
+    return [
+        { label: "σ major", value: `${ellipse.sigmaMajor.toFixed(3)} px` },
+        { label: "σ minor", value: `${ellipse.sigmaMinor.toFixed(3)} px` },
+    ];
 }
 
 /** Extract (x, y) from any spatial feature. */
@@ -180,7 +191,7 @@ function SelectedFeatureCard({
         (feature.type === "directed_point" ? feature.score : null) ??
         (feature.type === "labeled_point" ? feature.score : null) ??
         (feature.type === "circle" ? (feature.score ?? null) : null);
-    const detailRows = meta ? buildDetailMeta(meta) : [];
+    const detailRows = [...(meta ? buildDetailMeta(meta) : []), ...uncertaintyRows(feature)];
 
     // labeled_point (puzzleboard / charuco corners) carries its grid + target-board
     // info directly on the feature, not inside meta — surface it here.

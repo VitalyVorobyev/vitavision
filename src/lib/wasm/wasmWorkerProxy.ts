@@ -8,6 +8,7 @@
 import type { AlgorithmType, WorkerCommand, WorkerResponse } from "./worker/protocol";
 import type { RingGridConfig } from "../../components/targetgen/types";
 import type { SimulateCameraRequest, SimulateCameraResult } from "./worker/camsim";
+import type { HeatmapColormap, HeatmapImage } from "../heatmap";
 
 let worker: Worker | null = null;
 let nextId = 0;
@@ -214,12 +215,30 @@ export async function generateRadsymHeatmap(
     width: number,
     height: number,
     config: unknown,
-): Promise<{ rgba: Uint8Array; width: number; height: number }> {
-    return postCommand("radsym-heatmap", pixels, width, height, config) as Promise<{
-        rgba: Uint8Array;
-        width: number;
-        height: number;
-    }>;
+): Promise<HeatmapImage> {
+    return postCommand("radsym-heatmap", pixels, width, height, config) as Promise<HeatmapImage>;
+}
+
+/** The response map of a chess-corners config (ChESS response or Radon heatmap), coloured and placed. */
+export async function generateChessCornersHeatmap(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: unknown,
+    colormap: HeatmapColormap,
+): Promise<HeatmapImage> {
+    return postCommand("chess-corners-heatmap", pixels, width, height, { config, colormap }) as Promise<HeatmapImage>;
+}
+
+/** The proposal vote map of a ring-grid config, coloured. */
+export async function generateRinggridHeatmap(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: unknown,
+    colormap: HeatmapColormap,
+): Promise<HeatmapImage> {
+    return postCommand("ringgrid-heatmap", pixels, width, height, { config, colormap }) as Promise<HeatmapImage>;
 }
 
 /** Render a chessboard / ChArUco / PuzzleBoard as a native-resolution screen PNG

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { adaptChessCornersResult } from "../chessCorners";
+import { adaptChessCornersResult, radonHeatmapOffset, upscaleFactor } from "../chessCorners";
 
 /** Build a synthetic stride-7 `detect_rgba` output: x, y, response,
  * axis0_angle, axis0_fitStdError, axis1_angle, axis1_fitStdError per corner. */
@@ -77,5 +77,48 @@ describe("adaptChessCornersResult", () => {
     it("stamps runtime_ms into the summary", () => {
         const result = adaptChessCornersResult(new Float32Array(0), 10, 10, 42.5);
         expect(result.summary.runtime_ms).toBe(42.5);
+    });
+
+    it("attaches each corner's covariance by detector index, skipping corners without one", () => {
+        const raw = makeRaw([
+            { x: NaN, y: 0, response: 10 },
+            { x: 1, y: 1, response: 30 },
+            { x: 2, y: 2, response: 20 },
+        ]);
+        // Corner 0 is dropped (non-finite), corner 1 has a covariance, corner 2 has NaN (none).
+        const covariance = new Float32Array([0.01, 0, 0.01, 0.04, 0, 0.01, NaN, NaN, NaN]);
+        const result = adaptChessCornersResult(raw, 10, 10, 1, { covariance, noiseSigma: 1.5 });
+        const [first, second] = result.corners;
+        expect(first!.x).toBe(1);
+        expect(first!.covariance?.xx).toBeCloseTo(0.04);
+        expect(first!.covariance?.yy).toBeCloseTo(0.01);
+        expect(second!.covariance).toBeUndefined();
+        expect(result.summary.median_sigma_px).toBeCloseTo(0.2);
+        expect(result.summary.noise_sigma).toBe(1.5);
+    });
+
+    it("reports no σ without a covariance (uncertainty off: all NaN, noise undefined)", () => {
+        const raw = makeRaw([{ x: 1, y: 1, response: 30 }]);
+        const result = adaptChessCornersResult(raw, 10, 10, 1, {
+            covariance: new Float32Array([NaN, NaN, NaN]),
+            noiseSigma: undefined,
+        });
+        expect(result.corners[0]!.covariance).toBeUndefined();
+        expect(result.summary.median_sigma_px).toBeNull();
+        expect(result.summary.noise_sigma).toBeNull();
+    });
+});
+
+describe("Radon heatmap placement", () => {
+    it("reads the integer upscale factor of a DetectorConfig", () => {
+        expect(upscaleFactor({ upscale: "disabled" })).toBe(1);
+        expect(upscaleFactor({ upscale: { fixed: 3 } })).toBe(3);
+        expect(upscaleFactor({})).toBe(1);
+    });
+
+    it("shifts the map by -(u - 1) / 2u under upscale u (measured on chess-corners 2.1.1)", () => {
+        expect(radonHeatmapOffset(1)).toBeCloseTo(0);
+        expect(radonHeatmapOffset(2)).toBeCloseTo(-0.25);
+        expect(radonHeatmapOffset(3)).toBeCloseTo(-1 / 3);
     });
 });

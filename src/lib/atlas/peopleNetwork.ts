@@ -330,7 +330,8 @@ export interface LabelCandidate {
      *  live zoom scale), so this is NOT a content-space unit; see `layoutLabels`'s
      *  `contentPerScreenPx` param for how it's converted for collision math. */
     fontSize: number;
-    /** Mandatory labels (the focus node + its co-authors) are always placed, best-effort. */
+    /** The focus node and its labelled co-authors: rendered bold, and may move one placed
+     *  label aside to find room (see `layoutLabels`). Still hidden when no position works. */
     mandatory?: boolean;
 }
 
@@ -345,250 +346,246 @@ export interface PlacedLabel {
     mandatory: boolean;
 }
 
-type Box = [number, number, number, number];
+/** An axis-aligned box `[minX, minY, maxX, maxY]`. */
+export type Box = [number, number, number, number];
+
+/**
+ * Width in screen px of `text` set at `fontSize` px and `weight` in the labels' font. The
+ * People network passes a canvas `measureText` over the rendered font; tests and the first
+ * paint before the webfont loads fall back to `estimateTextWidth`.
+ */
+export type MeasureText = (text: string, fontSize: number, weight: number) => number;
 
 // Per-character width as a multiple of font size — a deliberately generous
-// estimate (real IBM Plex Sans glyphs average narrower) since this only feeds
-// collision math: overestimating wastes a little placement margin,
+// estimate (real IBM Plex Sans glyphs average narrower) used until the real
+// font can be measured: overestimating wastes a little placement margin,
 // underestimating lets two labels render close enough to visually touch.
 const CHAR_WIDTH_FACTOR = 0.62;
 
-function textWidth(text: string, fontSize: number): number {
-    return text.length * fontSize * CHAR_WIDTH_FACTOR;
+export const estimateTextWidth: MeasureText = (text, fontSize) => text.length * fontSize * CHAR_WIDTH_FACTOR;
+
+/** Font weight a label renders at (NetworkNodes): ties and the focus bold, context labels medium. */
+export function labelWeight(mandatory: boolean): number {
+    return mandatory ? 600 : 500;
 }
+
+// A label's box around its glyphs, in screen px: ascent / descent in em, and a pad that
+// covers the 3.5 px surface-coloured halo (1.75 px each side) plus a hairline of air.
+const LABEL_ASCENT_EM = 0.8;
+const LABEL_DESCENT_EM = 0.25;
+const LABEL_PAD_PX = 2.5;
+/** Screen px between a node's circle and the nearest edge of its label. */
+const LABEL_NODE_GAP_PX = 3;
+/** Rings of positions tried around a node: tier k sits k × 0.6 label-heights further out. */
+const LABEL_TIERS = 3;
 
 function boxesOverlap(a: Box, b: Box): boolean {
-    return !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
+    return !(a[2] <= b[0] || a[0] >= b[2] || a[3] <= b[1] || a[1] >= b[3]);
 }
 
-function labelBox(x: number, y: number, w: number, h: number): Box {
-    return [x - 2, y - h, x + w + 2, y + 4];
+/** A label's box size in content units: measured width and font height, plus the pad. */
+function labelSize(
+    text: string,
+    fontSize: number,
+    mandatory: boolean,
+    contentPerScreenPx: number,
+    measure: MeasureText,
+): { w: number; h: number } {
+    const screenW = measure(text, fontSize, labelWeight(mandatory)) + 2 * LABEL_PAD_PX;
+    const screenH = fontSize * (LABEL_ASCENT_EM + LABEL_DESCENT_EM) + 2 * LABEL_PAD_PX;
+    return { w: screenW * contentPerScreenPx, h: screenH * contentPerScreenPx };
+}
+
+/** The text anchor (left end of the baseline) for a label whose box starts at `box`. */
+function anchorOfBox(box: Box, fontSize: number, contentPerScreenPx: number): { x: number; y: number } {
+    return {
+        x: box[0] + LABEL_PAD_PX * contentPerScreenPx,
+        y: box[1] + (LABEL_PAD_PX + fontSize * LABEL_ASCENT_EM) * contentPerScreenPx,
+    };
+}
+
+/** The box (content units) a placed label occupies — the solver's own collision box. */
+export function placedLabelBox(
+    label: Pick<PlacedLabel, "x" | "y" | "text" | "fontSize" | "mandatory">,
+    contentPerScreenPx = 1,
+    measure: MeasureText = estimateTextWidth,
+): Box {
+    const { w, h } = labelSize(label.text, label.fontSize, label.mandatory, contentPerScreenPx, measure);
+    const minX = label.x - LABEL_PAD_PX * contentPerScreenPx;
+    const minY = label.y - (LABEL_PAD_PX + label.fontSize * LABEL_ASCENT_EM) * contentPerScreenPx;
+    return [minX, minY, minX + w, minY + h];
+}
+
+const DIAG = Math.SQRT1_2;
+/** Unit directions around a node: right, left, below, above, then the diagonals. */
+const DIRECTIONS: readonly (readonly [number, number])[] = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+    [DIAG, -DIAG],
+    [DIAG, DIAG],
+    [-DIAG, -DIAG],
+    [-DIAG, DIAG],
+];
+
+/**
+ * Candidate boxes for a label of size `w × h` around a node, nearest first. Each box touches
+ * the circle of radius `reach` (node radius plus the gap, pushed out tier by tier) at one of
+ * eight directions; within a tier the directions are tried in order of how closely they point
+ * along `outward` (away from the crowd), right first when there is no outward direction.
+ */
+function labelPositions(
+    cx: number,
+    cy: number,
+    reach: number,
+    w: number,
+    h: number,
+    outward: { x: number; y: number } | null,
+): Box[] {
+    const dirs =
+        outward === null
+            ? DIRECTIONS
+            : [...DIRECTIONS]
+                  .map((d, i) => ({ d, i, score: -(d[0] * outward.x + d[1] * outward.y) }))
+                  .sort((a, b) => a.score - b.score || a.i - b.i)
+                  .map((e) => e.d);
+    const boxes: Box[] = [];
+    for (let tier = 0; tier < LABEL_TIERS; tier++) {
+        const d = reach + tier * h * 0.6;
+        for (const [ux, uy] of dirs) {
+            // The box sits on the side the direction points to, its near edge(s) at distance d.
+            const px = cx + ux * d;
+            const py = cy + uy * d;
+            const minX = ux > 0.1 ? px : ux < -0.1 ? px - w : px - w / 2;
+            const minY = uy > 0.1 ? py : uy < -0.1 ? py - h : py - h / 2;
+            boxes.push([minX, minY, minX + w, minY + h]);
+        }
+    }
+    return boxes;
 }
 
 /**
- * Greedy label placement with bounding-box collision rejection — the same
- * approach as the approved design mockup (`mockgen.ts` `peopleNetwork`).
- * Candidates are placed in the given order, so callers sort by priority
- * (focus node, then strongest ties, then by page count). Four anchors are
- * tried per candidate — right of the node, left, below, above — in that
- * order; the first that both stays inside `canvas` and doesn't collide with
- * an already-placed (or `reserved`) box wins. `mandatory` candidates are
- * always placed even when every anchor collides — falling back to whichever
- * anchor overlaps the fewest already-placed boxes (ties broken by staying
- * inside `canvas`), rather than blindly the first; a final pass then nudges
- * any mandatory labels that STILL collide with each other directly apart
- * (see `nudgeApartMandatoryOverlaps`) until clear — since every co-author
- * must be labelled once a person is focused, two of them must never render
- * on top of each other. Optional candidates are dropped instead of ever forced.
+ * Label placement aware of each label's measured size. Candidates come in priority order
+ * (the focus node, then its co-authors by tie strength, then context labels by page count);
+ * each tries a ring of positions around its node — eight directions, three distances; right of
+ * the node first, or, given an `origin` (the focused person), pointing away from it first so
+ * a co-author ring labels outwards — and takes the first that stays inside `canvas`
+ * and clear of the `reserved` overlay boxes, every labelled node's circle and every label
+ * already placed. A `mandatory` candidate that finds no free position gets one repair step:
+ * a single placed label that blocks one of its positions moves to another free position of
+ * its own, if it has one. A candidate that still cannot be placed is hidden, so no two shown
+ * labels ever overlap and a lower-priority label is the one that gives way.
  *
- * `contentPerScreenPx` (content units per screen px, i.e. `1 / scale`)
- * converts each candidate's screen-px `fontSize` and the small fixed gaps
- * (4px node clearance, 2px box padding) into `canvas`'s coordinate space —
- * labels render screen-constant, but collision math happens in content
- * space, so it needs to reason in screen-equivalent sizes there too.
+ * `contentPerScreenPx` (content units per screen px, i.e. `1 / scale`) converts the labels'
+ * screen-constant sizes into `canvas`'s coordinate space; `measure` gives the real text width.
  */
 export function layoutLabels(
     candidates: LabelCandidate[],
     canvas: ViewportBounds,
     reserved: Box[] = [],
     contentPerScreenPx = 1,
+    { measure = estimateTextWidth, origin }: { measure?: MeasureText; origin?: { x: number; y: number } } = {},
 ): PlacedLabel[] {
-    const px = (n: number) => n * contentPerScreenPx;
-    const boxes: Box[] = [...reserved];
-    const placed: PlacedLabel[] = [];
+    const nodeBoxes = candidates.map((c): Box => [c.x - c.radius, c.y - c.radius, c.x + c.radius, c.y + c.radius]);
 
-    const inCanvas = (box: Box) =>
-        box[0] >= canvas.minX && box[2] <= canvas.maxX && box[1] >= canvas.minY && box[3] <= canvas.maxY;
+    const inCanvas = (b: Box) =>
+        b[0] >= canvas.minX && b[2] <= canvas.maxX && b[1] >= canvas.minY && b[3] <= canvas.maxY;
+    /** Clear of the frame, the overlays and every labelled node but the candidate's own. */
+    const fixedFree = (b: Box, own: number) =>
+        inCanvas(b) &&
+        !reserved.some((r) => boxesOverlap(b, r)) &&
+        !nodeBoxes.some((n, i) => i !== own && boxesOverlap(b, n));
 
-    for (const c of candidates) {
-        const w = textWidth(c.text, px(c.fontSize));
-        const h = px(c.fontSize);
-        const gap = px(4);
-        const anchors: { x: number; y: number }[] = [
-            { x: c.x + c.radius + gap, y: c.y + h * 0.35 }, // right
-            { x: c.x - c.radius - gap - w, y: c.y + h * 0.35 }, // left
-            { x: c.x - w / 2, y: c.y + c.radius + h }, // below
-            { x: c.x - w / 2, y: c.y - c.radius - gap }, // above
-        ];
-
-        let chosen: { x: number; y: number } | null = null;
-        for (const a of anchors) {
-            const box = labelBox(a.x, a.y, w, h);
-            if (!inCanvas(box)) continue;
-            if (boxes.some((q) => boxesOverlap(box, q))) continue;
-            chosen = a;
-            boxes.push(box);
-            break;
-        }
-
-        if (!chosen && c.mandatory) {
-            let bestScore = Infinity;
-            for (const a of anchors) {
-                const box = labelBox(a.x, a.y, w, h);
-                const overlapCount = boxes.reduce((n, q) => n + (boxesOverlap(box, q) ? 1 : 0), 0);
-                const score = overlapCount * 2 + (inCanvas(box) ? 0 : 1);
-                if (score < bestScore) {
-                    bestScore = score;
-                    chosen = a;
-                }
-            }
-            // A mandatory label is always placed even when its best anchor still
-            // falls outside `canvas` — clamp it back in rather than let it render
-            // clipped by the frame (the ring spacing `computeRingLayout` gives
-            // mandatory candidates is what should make this rare, not a license
-            // to hang labels off the edge when it isn't quite enough).
-            chosen = clampAnchorToCanvas(chosen!, w, h, canvas);
-            boxes.push(labelBox(chosen.x, chosen.y, w, h));
-        }
-
-        if (chosen) {
-            placed.push({
-                id: c.id,
-                x: chosen.x,
-                y: chosen.y,
-                text: c.text,
-                fontSize: c.fontSize,
-                mandatory: !!c.mandatory,
-            });
-        }
+    interface Slot {
+        index: number;
+        positions: Box[];
+        box: Box;
     }
+    const placed: Slot[] = [];
+    const freeOfPlaced = (b: Box, except?: Slot) => !placed.some((p) => p !== except && boxesOverlap(b, p.box));
 
-    nudgeApartMandatoryOverlaps(placed, contentPerScreenPx, canvas);
+    candidates.forEach((c, index) => {
+        const { w, h } = labelSize(c.text, c.fontSize, Boolean(c.mandatory), contentPerScreenPx, measure);
+        const len = origin ? Math.hypot(c.x - origin.x, c.y - origin.y) : 0;
+        const outward = origin && len > 1e-6 ? { x: (c.x - origin.x) / len, y: (c.y - origin.y) / len } : null;
+        const reach = c.radius + LABEL_NODE_GAP_PX * contentPerScreenPx;
+        const positions = labelPositions(c.x, c.y, reach, w, h, outward).filter((b) => fixedFree(b, index));
 
-    return placed;
+        const free = positions.find((b) => freeOfPlaced(b));
+        if (free) {
+            placed.push({ index, positions, box: free });
+            return;
+        }
+        if (!c.mandatory) return;
+
+        // Repair: make room by moving the one label that blocks a position, if it can go elsewhere.
+        for (const b of positions) {
+            const blockers = placed.filter((p) => boxesOverlap(b, p.box));
+            const blocker = blockers.length === 1 ? blockers[0] : undefined;
+            if (!blocker) continue;
+            const alt = blocker.positions.find(
+                (q) => q !== blocker.box && !boxesOverlap(q, b) && freeOfPlaced(q, blocker),
+            );
+            if (!alt) continue;
+            blocker.box = alt;
+            placed.push({ index, positions, box: b });
+            return;
+        }
+    });
+
+    return placed
+        .sort((a, b) => a.index - b.index)
+        .map(({ index, box }) => {
+            const c = candidates[index]!;
+            const { x, y } = anchorOfBox(box, c.fontSize, contentPerScreenPx);
+            return { id: c.id, x, y, text: c.text, fontSize: c.fontSize, mandatory: Boolean(c.mandatory) };
+        });
 }
 
-function clampAnchorToCanvas(
-    a: { x: number; y: number },
-    w: number,
-    h: number,
-    canvas: ViewportBounds,
-): { x: number; y: number } {
-    let x = a.x;
-    let y = a.y;
-    if (x - 2 < canvas.minX) x = canvas.minX + 2;
-    if (x + w + 2 > canvas.maxX) x = canvas.maxX - w - 2;
-    if (y - h < canvas.minY) y = canvas.minY + h;
-    if (y + 4 > canvas.maxY) y = canvas.maxY - 4;
-    return { x, y };
+/** The camera `useViewport.fitBounds` sets to frame `box` (plus `padding`) in a `vp`-sized viewport. */
+export function fitCamera(
+    box: ViewportBounds,
+    vp: { w: number; h: number },
+    padding: number,
+    minScale: number,
+    maxScale: number,
+): { x: number; y: number; scale: number } {
+    const minX = box.minX - padding;
+    const minY = box.minY - padding;
+    const bboxW = box.maxX - box.minX + 2 * padding;
+    const bboxH = box.maxY - box.minY + 2 * padding;
+    const scale = Math.min(maxScale, Math.max(minScale, Math.min(vp.w / bboxW, vp.h / bboxH)));
+    return { x: (vp.w - bboxW * scale) / 2 - minX * scale, y: (vp.h - bboxH * scale) / 2 - minY * scale, scale };
 }
 
-/**
- * Final polish pass: repeatedly finds any two MANDATORY placed labels whose
- * boxes still overlap (the anchor fallback above minimizes but doesn't
- * guarantee zero collisions in a crowded ring) and nudges them directly
- * apart — along the vector between their box centers — a few content-px per
- * iteration. That direction (rather than each label's fixed ring tangent)
- * is what actually separates them regardless of collision geometry: same-
- * ring neighbors' centers are already roughly tangential to each other, but
- * a collision between an inner-ring and an outer-ring label (different tiers,
- * so their fixed tangents point in unrelated directions) needs the real
- * geometric separating direction, not a tangent that may barely help or even
- * push them further into each other. Each label's total displacement is
- * capped at roughly two label-heights (its own `fontSize`, converted to
- * content space) so a label never drifts far from its node: once a label
- * hits its budget it stops moving (the OTHER label in a still-colliding pair
- * may keep moving if it has budget left), and the ring spacing from
- * `computeRingLayout` — not this pass — is what should make room in the
- * first place. A three-(or more-)way jam needs more passes than a simple
- * pairwise nudge to fully untangle (resolving A-B can re-touch A-C), hence
- * the relatively generous iteration count below — each pass is cheap
- * (bounded by the small mandatory-label count, never the full ring).
- */
-function nudgeApartMandatoryOverlaps(placed: PlacedLabel[], contentPerScreenPx: number, canvas: ViewportBounds): void {
-    const step = 4 * contentPerScreenPx;
-    const boxOf = (p: PlacedLabel) => {
-        const px = p.fontSize * contentPerScreenPx;
-        return labelBox(p.x, p.y, textWidth(p.text, px), px);
-    };
-    const centerOf = (box: Box) => ({ x: (box[0] + box[2]) / 2, y: (box[1] + box[3]) / 2 });
-    const budget = new Map(placed.map((p) => [p.id, 4 * p.fontSize * contentPerScreenPx]));
-
-    for (let iter = 0; iter < 50; iter++) {
-        let movedAny = false;
-        for (let i = 0; i < placed.length; i++) {
-            const a = placed[i];
-            if (!a?.mandatory) continue;
-            for (let j = i + 1; j < placed.length; j++) {
-                const b = placed[j];
-                if (!b?.mandatory) continue;
-                const boxA = boxOf(a);
-                const boxB = boxOf(b);
-                if (!boxesOverlap(boxA, boxB)) continue;
-
-                const ca = centerOf(boxA);
-                const cb = centerOf(boxB);
-                let dx = cb.x - ca.x;
-                let dy = cb.y - ca.y;
-                const len = Math.hypot(dx, dy);
-                if (len < 0.01) {
-                    // Exactly co-located (rare) — pick an arbitrary direction.
-                    dx = 1;
-                    dy = 0;
-                } else {
-                    dx /= len;
-                    dy /= len;
-                }
-
-                const aBudget = budget.get(a.id)!;
-                const bBudget = budget.get(b.id)!;
-                const aStep = Math.min(step, aBudget);
-                const bStep = Math.min(step, bBudget);
-                if (aStep > 0) {
-                    a.x -= dx * aStep;
-                    a.y -= dy * aStep;
-                    budget.set(a.id, aBudget - aStep);
-                    movedAny = true;
-                }
-                if (bStep > 0) {
-                    b.x += dx * bStep;
-                    b.y += dy * bStep;
-                    budget.set(b.id, bBudget - bStep);
-                    movedAny = true;
-                }
-            }
-        }
-        if (!movedAny) break;
-    }
-
-    // Nudging can push a label past the frame even though its original anchor
-    // didn't — clamp back in as a last step (never re-introduces overlap with
-    // itself; a residual overlap with a neighbor here is the rare, accepted
-    // trade-off once both the ring spacing and the nudge budget are spent).
-    for (const p of placed) {
-        if (!p.mandatory) continue;
-        const px = p.fontSize * contentPerScreenPx;
-        const w = textWidth(p.text, px);
-        const clamped = clampAnchorToCanvas({ x: p.x, y: p.y }, w, px, canvas);
-        p.x = clamped.x;
-        p.y = clamped.y;
-    }
+export interface LabelFrame {
+    /** Where labels may go: the visible viewport under the fitted camera, inset a little. */
+    canvas: ViewportBounds;
+    /** The overlays (legend, minimap, zoom controls, details card) as content-space boxes. */
+    reserved: Box[];
+    /** Content units per screen px at the fitted camera — labels render screen-constant. */
+    contentPerScreenPx: number;
 }
 
 /**
- * Corner rectangles reserved for the legend / minimap / focus-card overlays.
- * Those overlays have a FIXED screen-pixel footprint, so their content-space
- * size depends on the current fit scale — `contentPerScreenPx` (content
- * units per screen px, i.e. `1 / scale`) converts the (roughly estimated)
- * on-screen footprint of each overlay into `canvas`'s coordinate space. A
- * canvas-fraction approach would drastically over-reserve a small focus box
- * and under-reserve the full network's wide overview box.
+ * The label solver's frame for a camera fitted to `fitBox`: the viewport in content units
+ * and the overlays' rendered rects (`overlays`, screen px relative to the viewport) mapped
+ * into the same space, so labels are laid out at the size they will render and never under
+ * an overlay or past the edge.
  */
-export function reservedLabelBoxes(canvas: ViewportBounds, focused: boolean, contentPerScreenPx = 1): Box[] {
-    const px = (n: number) => n * contentPerScreenPx;
-    const boxes: Box[] = [
-        // Bottom-left legend (~210x150 screen px).
-        [canvas.minX, canvas.maxY - px(150), canvas.minX + px(210), canvas.maxY],
-        // Top-left minimap (desktop only, but reserving it costs nothing on phones; ~180x120 screen px).
-        [canvas.minX, canvas.minY, canvas.minX + px(180), canvas.minY + px(120)],
-    ];
-    if (focused) {
-        // Top-right focus card (~300x230 screen px rendered size, padded a
-        // little further so a label's anchor point doesn't sit right at the
-        // card's edge and get partly occluded by its opaque background).
-        boxes.push([canvas.maxX - px(340), canvas.minY, canvas.maxX, canvas.minY + px(260)]);
-    }
-    return boxes;
+export function labelFrame(
+    fitBox: ViewportBounds,
+    vp: { w: number; h: number },
+    overlays: readonly Box[],
+    camera: { padding: number; minScale: number; maxScale: number },
+    marginPx = 10,
+): LabelFrame {
+    if (vp.w === 0 || vp.h === 0) return { canvas: fitBox, reserved: [], contentPerScreenPx: 1 };
+    const { x, y, scale } = fitCamera(fitBox, vp, camera.padding, camera.minScale, camera.maxScale);
+    const toContent = (b: Box): Box => [(b[0] - x) / scale, (b[1] - y) / scale, (b[2] - x) / scale, (b[3] - y) / scale];
+    const [minX, minY, maxX, maxY] = toContent([marginPx, marginPx, vp.w - marginPx, vp.h - marginPx]);
+    return { canvas: { minX, minY, maxX, maxY }, reserved: overlays.map(toContent), contentPerScreenPx: 1 / scale };
 }
 
 export interface LabelPerson {
@@ -734,40 +731,23 @@ export function selectFocusLabelCandidates(
 }
 
 /**
- * Best-effort anchor for an on-demand single label — the hover/tap reveal
- * for a tie the label budget left unlabelled. Tries the same four anchors as
- * `layoutLabels` against the ALREADY-PLACED labels (so it won't cover one),
- * but — unlike a fresh `layoutLabels` candidate — always returns a position
- * (falling back to the first anchor) since the user explicitly asked to see
- * this one name.
+ * Best-effort anchor for an on-demand single label — the hover/tap reveal for a tie the
+ * layout left unlabelled. Tries the same positions as `layoutLabels` against the
+ * already-placed labels (so it won't cover one) but always returns a position — the nearest
+ * one when every position is taken — since the reader asked to see this name.
  */
 export function hoverLabelAnchor(
     node: { id: string; x: number; y: number; radius: number; name: string },
     existing: PlacedLabel[],
     contentPerScreenPx = 1,
     fontSize = 12.5,
+    measure: MeasureText = estimateTextWidth,
 ): PlacedLabel {
-    const px = (n: number) => n * contentPerScreenPx;
-    const w = textWidth(node.name, px(fontSize));
-    const h = px(fontSize);
-    const gap = px(4);
-    type Pt = { x: number; y: number };
-    const anchors: [Pt, Pt, Pt, Pt] = [
-        { x: node.x + node.radius + gap, y: node.y + h * 0.35 },
-        { x: node.x - node.radius - gap - w, y: node.y + h * 0.35 },
-        { x: node.x - w / 2, y: node.y + node.radius + h },
-        { x: node.x - w / 2, y: node.y - node.radius - gap },
-    ];
-    const existingBoxes = existing.map((p) => {
-        const epx = p.fontSize * contentPerScreenPx;
-        return labelBox(p.x, p.y, textWidth(p.text, epx), epx);
-    });
-
-    for (const a of anchors) {
-        const box = labelBox(a.x, a.y, w, h);
-        if (!existingBoxes.some((q) => boxesOverlap(box, q))) {
-            return { id: node.id, x: a.x, y: a.y, text: node.name, fontSize, mandatory: true };
-        }
-    }
-    return { id: node.id, x: anchors[0].x, y: anchors[0].y, text: node.name, fontSize, mandatory: true };
+    const { w, h } = labelSize(node.name, fontSize, true, contentPerScreenPx, measure);
+    const reach = node.radius + LABEL_NODE_GAP_PX * contentPerScreenPx;
+    const positions = labelPositions(node.x, node.y, reach, w, h, null);
+    const existingBoxes = existing.map((p) => placedLabelBox(p, contentPerScreenPx, measure));
+    const box = positions.find((b) => !existingBoxes.some((q) => boxesOverlap(b, q))) ?? positions[0]!;
+    const { x, y } = anchorOfBox(box, fontSize, contentPerScreenPx);
+    return { id: node.id, x, y, text: node.name, fontSize, mandatory: true };
 }

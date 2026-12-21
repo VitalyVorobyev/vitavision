@@ -18,12 +18,7 @@ import {
     scaleLensCoords,
     yearRulerTicks,
 } from "../../lib/narratives/narrativeLayout.ts";
-import {
-    NARRATIVE_MIN_LEGIBLE_SCALE,
-    NARRATIVE_STEP_MAX_SCALE,
-    planInitialCamera,
-    unionBox,
-} from "../../lib/narratives/initialCamera.ts";
+import { NARRATIVE_MIN_LEGIBLE_SCALE, NARRATIVE_STEP_MAX_SCALE, unionBox } from "../../lib/narratives/initialCamera.ts";
 import NarrativeLegend from "./NarrativeLegend.tsx";
 
 /** How long the chips take to slide to a new lens's coordinates. */
@@ -31,6 +26,12 @@ const LENS_TRANSITION_MS = 380;
 
 /** Padding (content px) kept around whatever box the camera frames — matches `useViewport`'s call below. */
 const CAMERA_FIT_PADDING = 48;
+
+/**
+ * Lowest camera scale, for fitting and for zooming out: low enough that the widest lens fits a
+ * 1024 px desktop canvas whole, which the shared 0.3 floor does not (BL-039).
+ */
+const CAMERA_MIN_SCALE = 0.1;
 
 interface NarrativeCanvasProps {
     narrative: ResolvedNarrative;
@@ -43,13 +44,6 @@ interface NarrativeCanvasProps {
     walkthrough?: "focus" | "reveal";
     /** Union of every focus set from step 0 through the active step; `null` when not stepping. */
     revealedIds?: string[] | null;
-    /**
-     * The walkthrough's first step's focus ids, if it has one — used only to
-     * pick what the initial (pre-walkthrough) camera frames when the whole
-     * lens doesn't fit at a legible scale. `null`/omitted when the narrative
-     * has no steps.
-     */
-    firstStepFocusIds?: string[] | null;
 }
 
 // ── Node chip ───────────────────────────────────────────────────────────────
@@ -157,7 +151,6 @@ export default function NarrativeCanvas({
     onSelect,
     walkthrough = "focus",
     revealedIds = null,
-    firstStepFocusIds = null,
 }: NarrativeCanvasProps) {
     const lens = useMemo(
         () => narrative.lenses.find((l) => l.id === lensId) ?? narrative.lenses[0],
@@ -196,7 +189,13 @@ export default function NarrativeCanvas({
         onPointerMove,
         onPointerUp,
         onPointerCancel,
-    } = useViewport({ bounds, refitKey: lens?.id ?? "", fitPadding: CAMERA_FIT_PADDING });
+    } = useViewport({
+        bounds,
+        refitKey: lens?.id ?? "",
+        fitPadding: CAMERA_FIT_PADDING,
+        fitScaleMin: CAMERA_MIN_SCALE,
+        zoomScaleMin: CAMERA_MIN_SCALE,
+    });
 
     /** Union bbox (edge-geometry `Box` → `fitBounds`'s `ViewportBounds`) for a set of node ids, or null if none laid out. */
     const focusBoxFor = (ids: readonly string[]): ViewportBounds | null => {
@@ -209,11 +208,10 @@ export default function NarrativeCanvas({
     };
 
     // Camera: while a walkthrough step is active, frame its focused chips
-    // (never below the legibility floor — BL-034). Otherwise (initial load,
-    // a lens switch, or leaving the walkthrough) default to the whole lens,
-    // but if the whole lens wouldn't be legible at that scale, frame the
-    // walkthrough's first step instead, or — with no steps to anchor on —
-    // the earliest slice of the lens, both floored the same way.
+    // (never below the legibility floor — BL-034). Otherwise — on open, after
+    // a resize, on a lens switch — the hook's own auto-fit frames the whole
+    // constellation, the same view as the fit-to-view control (BL-039); on
+    // leaving the walkthrough, animate back to it.
     const hadFocusRef = useRef(false);
     useEffect(() => {
         if (vp.w === 0 || vp.h === 0) return;
@@ -226,19 +224,12 @@ export default function NarrativeCanvas({
             return;
         }
 
-        const leavingWalkthrough = hadFocusRef.current;
-        hadFocusRef.current = false;
-
-        const plan = planInitialCamera(bounds, vp, CAMERA_FIT_PADDING, focusBoxFor(firstStepFocusIds ?? []));
-        if (plan) {
-            fitBounds(plan.box, true, plan.maxScale, plan.minScale);
-        } else if (leavingWalkthrough) {
+        if (hadFocusRef.current) {
+            hadFocusRef.current = false;
             fitView(true);
         }
-        // else: the whole lens already fits legibly — the hook's own
-        // mount/resize/lens-switch effect has already fit it; nothing to override.
-        // oxlint-disable-next-line react/exhaustive-deps -- keyed on the values the camera depends on (vp.w/vp.h, layout, focus ids); focusBoxFor/vp are per-render closures over them and would refit on every render
-    }, [focusIds, layout, vp.w, vp.h, bounds, firstStepFocusIds, fitBounds, fitView]);
+        // oxlint-disable-next-line react/exhaustive-deps -- keyed on the values the camera depends on (vp.w/vp.h, layout, focus ids); focusBoxFor is a per-render closure over them and would refit on every render
+    }, [focusIds, layout, vp.w, vp.h, fitBounds, fitView]);
 
     // Chips slide to their new coordinates on a lens switch; the bezier edges
     // can't tween their `d`, so they fade out and back in around the move

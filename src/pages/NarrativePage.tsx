@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { narrativePages } from "../generated/content-index.ts";
 import { narrativeLoaders, type GeneratedNarrativeModule } from "../generated/narrative-loaders.ts";
+import { narrativeTrails } from "../generated/narrative-refs.ts";
+import { linkPagesToNarrative } from "../lib/narratives/narrativeTrail.ts";
 import SeoHead from "../components/seo/SeoHead.tsx";
 import ErrorBoundary from "../components/ui/ErrorBoundary";
 import NarrativeCanvas from "../components/narratives/NarrativeCanvas.tsx";
@@ -65,7 +67,24 @@ export default function NarrativePage() {
         };
     }, [slug, isDraftBlocked]);
 
-    const html = isDraftBlocked ? null : (mod?.html ?? syncHtml);
+    // Prose links to pages on this narrative's trail carry `?narrative=`, so the page opens with
+    // the reading strip. Only the client-loaded module is rewritten: the prerendered essay keeps
+    // plain links.
+    const trailSlugs = useMemo(
+        () => new Set((slug ? narrativeTrails[slug]?.pages : undefined)?.map((p) => p.slug) ?? []),
+        [slug],
+    );
+    const linked = useMemo(() => {
+        if (!mod || !slug) return null;
+        return {
+            html: linkPagesToNarrative(mod.html, slug, trailSlugs),
+            chapters: Object.fromEntries(
+                Object.entries(mod.chapters).map(([k, v]) => [k, linkPagesToNarrative(v, slug, trailSlugs)]),
+            ),
+        };
+    }, [mod, slug, trailSlugs]);
+
+    const html = isDraftBlocked ? null : (linked?.html ?? syncHtml);
 
     useMermaid(articleRef, [html]);
     useArticleIllustrations(articleRef, [html]);
@@ -140,7 +159,6 @@ export default function NarrativePage() {
     const nodesById = useMemo(() => new Map((narrative?.nodes ?? []).map((n) => [n.id, n])), [narrative]);
 
     const focusIds = stepIndex === null ? null : (steps[stepIndex]?.focus ?? null);
-    const firstStepFocusIds = steps[0]?.focus ?? null;
     const selectedNode = selectedId ? (nodesById.get(selectedId) ?? null) : null;
     const walkthrough = mod?.walkthrough ?? "focus";
     const revealedIds = useMemo(
@@ -224,13 +242,13 @@ export default function NarrativePage() {
                                 onSelect={setSelected}
                                 walkthrough={walkthrough}
                                 revealedIds={revealedIds}
-                                firstStepFocusIds={firstStepFocusIds}
                             />
                         </div>
                         <aside className="flex flex-col gap-3">
                             {selectedNode && (
                                 <NodeInspector
                                     node={selectedNode}
+                                    narrativeSlug={entry.slug}
                                     areas={narrative.areas}
                                     onClose={() => setSelected(null)}
                                 />
@@ -238,7 +256,7 @@ export default function NarrativePage() {
                             <StoryRail
                                 steps={steps}
                                 index={stepIndex}
-                                chapters={mod?.chapters ?? {}}
+                                chapters={linked?.chapters ?? {}}
                                 nodesById={nodesById}
                                 areas={narrative.areas}
                                 onStep={setStep}
@@ -248,7 +266,13 @@ export default function NarrativePage() {
                     </div>
                 </section>
             ) : (
-                <MobileNarrativeView narrative={narrative} steps={steps} chapters={mod?.chapters ?? {}} />
+                <MobileNarrativeView
+                    narrative={narrative}
+                    narrativeSlug={entry.slug}
+                    steps={steps}
+                    chapters={linked?.chapters ?? {}}
+                    initialStep={stepIndex}
+                />
             )}
 
             {/* Full essay */}

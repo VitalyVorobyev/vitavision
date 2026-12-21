@@ -14,13 +14,12 @@ import { useScholarlyIndex } from "../../../lib/atlas/useScholarlyIndex.ts";
 import { useAuthorsIndex } from "../../../lib/atlas/useAuthorsIndex.ts";
 import useMediaQuery from "../../../hooks/useMediaQuery.ts";
 import { useViewport } from "../../../lib/graph/useViewport.ts";
-import type { ViewportBounds } from "../../../lib/graph/useViewport.ts";
 import {
     cameraFitBounds,
     FOCUS_LABEL_BUDGET,
     hoverLabelAnchor,
+    labelFrame,
     layoutLabels,
-    reservedLabelBoxes,
     selectFocusLabelCandidates,
     selectOverviewLabelCandidates,
     type CoauthorTie,
@@ -28,6 +27,8 @@ import {
     type LabelMode,
 } from "../../../lib/atlas/peopleNetwork.ts";
 import { useNetworkLayout } from "./useNetworkLayout.ts";
+import { useLabelMeasure } from "./useLabelMeasure.ts";
+import { useOverlayRects } from "./useOverlayRects.ts";
 import { NetworkCanvas } from "./NetworkCanvas.tsx";
 import { NetworkToolbar } from "./NetworkToolbar.tsx";
 import { FocusCard } from "./FocusCard.tsx";
@@ -46,6 +47,8 @@ export interface PeopleNetworkProps {
 }
 
 const FOCUS_MAX_SCALE = 3;
+const FIT_PADDING = 64;
+const FIT_SCALE_MIN = 0.25;
 
 export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: PeopleNetworkProps) {
     const { index: scholarly, status } = useScholarlyIndex();
@@ -86,9 +89,8 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
     // does all the fitting — animated on a focus transition, instant on
     // resize. This (rather than a second effect calling `fitBounds`
     // manually) avoids a race between two effects fighting over view state.
-    // Label placement below deliberately keeps using the UNBIASED
-    // `cameraBounds` so labels never drift into the phantom space the bias
-    // adds — which is exactly where the overlay ends up on screen.
+    // Label placement below works in the frame of this same fitted camera and
+    // keeps clear of the overlays' rendered rects.
     const viewportFitBounds = useMemo(
         () => cameraFitBounds(cameraBounds, isPhone, Boolean(activeFocusId)),
         [cameraBounds, isPhone, activeFocusId],
@@ -111,42 +113,28 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
     } = useViewport({
         bounds: viewportBounds,
         refitKey: activeFocusId ?? "overview",
-        fitScaleMin: 0.25,
+        fitPadding: FIT_PADDING,
+        fitScaleMin: FIT_SCALE_MIN,
         fitScaleMax,
         zoomScaleMin: 0.2,
         zoomScaleMax: 4,
     });
 
-    // Overlays (legend, minimap, focus card) have a FIXED screen-pixel size,
-    // but label placement works in content units — so convert using the fit
-    // scale this camera box will render at (mirrors `useViewport.fitBounds`'s
-    // own `min(vpW/bboxW, vpH/bboxH)`, clamped the same way) rather than a
-    // fraction of the box, which would drastically over/under-reserve space
-    // between the overview's wide box and a focused person's tight one.
-    const contentPerScreenPx = useMemo(() => {
-        if (vp.w === 0 || vp.h === 0) return 1;
-        const bboxW = viewportFitBounds.maxX - viewportFitBounds.minX + 128;
-        const bboxH = viewportFitBounds.maxY - viewportFitBounds.minY + 128;
-        const approxScale = Math.min(fitScaleMax, Math.max(0.25, Math.min(vp.w / bboxW, vp.h / bboxH)));
-        return 1 / approxScale;
-    }, [vp, viewportFitBounds, fitScaleMax]);
+    const measure = useLabelMeasure(viewportRef);
+    const overlayRects = useOverlayRects(viewportRef, planeRef);
 
-    // The label CANVAS (bounds candidates are constrained to) recomputes only
-    // on focus/era/labelMode/scale changes — cheap and correct, since a
-    // hover/tap doesn't change any of those. The one-off hover/tap "reveal a
-    // name" label below is kept OUT of this memo so hovering never re-runs
-    // the full collision layout for the whole ring.
-    const { labels, unlabelledTies } = useMemo(() => {
-        // Inset the placement canvas a little further than the fitted camera
-        // box so labels don't land right at the edge the viewport clips to.
-        const margin = 10 * contentPerScreenPx;
-        const canvas: ViewportBounds = {
-            minX: cameraBounds.minX + margin,
-            minY: cameraBounds.minY + margin,
-            maxX: cameraBounds.maxX - margin,
-            maxY: cameraBounds.maxY - margin,
-        };
-        const reserved = reservedLabelBoxes(canvas, Boolean(activeFocusId), contentPerScreenPx);
+    // Labels render at a constant screen size, so they are laid out in the frame of the camera
+    // fitted to this box (the same fit `useViewport` applies), with the overlays' rendered
+    // rects kept clear. It recomputes only on focus/era/labelMode/viewport/overlay changes —
+    // a hover/tap doesn't change any of those. The one-off hover/tap "reveal a name" label
+    // below is kept OUT of this memo so hovering never re-runs the layout.
+    const { labels, unlabelledTies, contentPerScreenPx } = useMemo(() => {
+        const frame = labelFrame(viewportFitBounds, vp, overlayRects, {
+            padding: FIT_PADDING,
+            minScale: FIT_SCALE_MIN,
+            maxScale: fitScaleMax,
+        });
+        const { canvas, reserved } = frame;
         if (activeFocusId) {
             // A phone's narrow canvas has far less room per label than
             // desktop — shrink both the mandatory-tie budget and the
@@ -154,7 +142,7 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
             // many competing labels into the same small frame.
             const tieBudget = isPhone ? 6 : FOCUS_LABEL_BUDGET;
             const extraLimit = isPhone ? 2 : 8;
-            const { candidates, unlabelledTies: unlabelled } = selectFocusLabelCandidates(
+            const { candidates } = selectFocusLabelCandidates(
                 labelPeople,
                 activeFocusId,
                 ties,
@@ -162,17 +150,38 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
                 extraLimit,
                 tieBudget,
             );
+            const focus = labelPeople.find((p) => p.id === activeFocusId);
+            const placed = layoutLabels(candidates, canvas, reserved, frame.contentPerScreenPx, {
+                measure,
+                ...(focus && { origin: focus }),
+            });
+            // Every tie without a label — over budget, or hidden for want of room — is
+            // revealed on hover / tap instead.
+            const placedIds = new Set(placed.map((l) => l.id));
             return {
-                labels: layoutLabels(candidates, canvas, reserved, contentPerScreenPx),
-                unlabelledTies: unlabelled,
+                labels: placed,
+                unlabelledTies: ties.filter((t) => !placedIds.has(t.id)),
+                contentPerScreenPx: frame.contentPerScreenPx,
             };
         }
         const candidates = selectOverviewLabelCandidates(labelPeople, labelMode);
         return {
-            labels: layoutLabels(candidates, canvas, reserved, contentPerScreenPx),
+            labels: layoutLabels(candidates, canvas, reserved, frame.contentPerScreenPx, { measure }),
             unlabelledTies: [] as CoauthorTie[],
+            contentPerScreenPx: frame.contentPerScreenPx,
         };
-    }, [labelPeople, activeFocusId, ties, labelMode, cameraBounds, contentPerScreenPx, isPhone]);
+    }, [
+        labelPeople,
+        activeFocusId,
+        ties,
+        labelMode,
+        viewportFitBounds,
+        vp,
+        overlayRects,
+        fitScaleMax,
+        isPhone,
+        measure,
+    ]);
 
     // Hover (mouse) / tap-reveal (touch, first tap) shows an unlabelled tie's
     // name without re-running the full layout above.
@@ -181,8 +190,8 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
         if (!hoveredId || !unlabelledTieIds.has(hoveredId)) return null;
         const node = renderNodes.find((n) => n.id === hoveredId);
         if (!node) return null;
-        return hoverLabelAnchor(node, labels, contentPerScreenPx);
-    }, [hoveredId, unlabelledTieIds, renderNodes, labels, contentPerScreenPx]);
+        return hoverLabelAnchor(node, labels, contentPerScreenPx, undefined, measure);
+    }, [hoveredId, unlabelledTieIds, renderNodes, labels, contentPerScreenPx, measure]);
     const canvasLabels = useMemo(() => (hoverLabel ? [...labels, hoverLabel] : labels), [labels, hoverLabel]);
 
     const nameOf = useCallback((id: string) => authorsIdx.authors[id]?.name ?? id, [authorsIdx]);

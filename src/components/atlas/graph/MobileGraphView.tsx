@@ -4,7 +4,8 @@
 
 import { useMemo } from "react";
 import { Link } from "react-router";
-import { ButtonLink } from "@vitavision/ui";
+import { ChevronLeft } from "lucide-react";
+import { ButtonLink, IconButton } from "@vitavision/ui";
 import { contentGraph } from "../../../generated/content-graph.ts";
 import { entryMeta, getFocusEntry } from "../../../lib/atlas/focusEntry.ts";
 import { shortTitle } from "../../../lib/atlas/graphNeighbors.ts";
@@ -130,27 +131,14 @@ export function MobileGraphView({ history, current, onBack, onNavigate }: Mobile
             {/* Trail breadcrumb */}
             {history.length > 0 && (
                 <div className="flex items-center gap-1.5 px-4 py-2 text-[11px] text-fg-muted overflow-x-auto shrink-0 bg-raised border border-line rounded-panel mb-3">
-                    <button
-                        type="button"
+                    <IconButton
+                        label="Back"
+                        icon={<ChevronLeft />}
+                        size="sm"
                         onClick={onBack}
                         disabled={history.length === 0}
-                        className={`w-7 h-7 grid place-items-center rounded shrink-0 ${
-                            history.length > 0 ? "text-fg active:bg-raised" : "text-fg-muted/60"
-                        }`}
-                    >
-                        <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <polyline points="15 18 9 12 15 6" />
-                        </svg>
-                    </button>
+                        className="shrink-0 text-fg"
+                    />
                     <span className="font-mono uppercase tracking-wider text-[9px] text-fg-muted/60 mr-1 shrink-0">
                         Trail
                     </span>

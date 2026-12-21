@@ -1,7 +1,8 @@
 // TrailStrip — full-width back/forward + breadcrumb trail bar above the
 // desktop graph canvas. Extracted from GraphExplorer.tsx.
 
-import { Kbd } from "@vitavision/ui";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button, IconButton, Kbd } from "@vitavision/ui";
 import { contentGraph } from "../../../generated/content-graph.ts";
 import { shortTitle } from "../../../lib/atlas/graphNeighbors.ts";
 import { GG } from "../../../lib/atlas/graphLayout.ts";
@@ -31,51 +32,22 @@ export function TrailStrip({ history, current, future, onBack, onForward, onJump
 
     return (
         <div className="flex items-center gap-2 h-10 px-4 border-y border-line bg-surface shrink-0">
-            {/* Back button */}
-            <button
+            <IconButton
+                label="Back"
+                shortcut="⌘["
+                icon={<ChevronLeft />}
+                size="sm"
                 onClick={onBack}
                 disabled={history.length === 0}
-                className={`w-7 h-7 grid place-items-center rounded ${
-                    history.length > 0 ? "text-fg hover:bg-line/60" : "text-fg-muted/60 cursor-default"
-                }`}
-                title="Back (⌘[)"
-            >
-                <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                >
-                    <polyline points="15 18 9 12 15 6" />
-                </svg>
-            </button>
-
-            {/* Forward button */}
-            <button
+            />
+            <IconButton
+                label="Forward"
+                shortcut="⌘]"
+                icon={<ChevronRight />}
+                size="sm"
                 onClick={onForward}
                 disabled={future.length === 0}
-                className={`w-7 h-7 grid place-items-center rounded ${
-                    future.length > 0 ? "text-fg hover:bg-line/60" : "text-fg-muted/60 cursor-default"
-                }`}
-                title="Forward (⌘])"
-            >
-                <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                >
-                    <polyline points="9 18 15 12 9 6" />
-                </svg>
-            </button>
+            />
 
             <span className="w-px h-4 bg-line mx-1.5" />
 
@@ -96,12 +68,14 @@ export function TrailStrip({ history, current, future, onBack, onForward, onJump
                 )}
                 {histVisible.map((s, i) => (
                     <span key={`h-${s}-${histStart + i}`} className="contents">
-                        <button
+                        <Button
+                            variant="ghost"
+                            size="sm"
                             onClick={() => onJump(histStart + i)}
-                            className="text-fg hover:underline truncate text-[11.5px]"
+                            className="h-6 min-w-0 shrink px-1.5 text-[11.5px] text-fg"
                         >
-                            {nodeTitle(s)}
-                        </button>
+                            <span className="truncate">{nodeTitle(s)}</span>
+                        </Button>
                         <span className="text-fg-muted/60">›</span>
                     </span>
                 ))}

@@ -135,9 +135,10 @@ workstream. Details below.
 ### M5 — Atlas UI
 
 Done: People and Papers views as sortable tables (#271); author and paper pages, papers linked to
-labs, posts and demos (#272). Remaining: one page shell for `AlgorithmPost` / `ModelPost` /
-`ConceptPost`; narrative prev/next strip (BL-024); `@vitavision/ui` controls across
-`src/components/atlas/**`; People network labels on phones (BL-038); whole-Atlas graph overview.
+labs, posts and demos (#272); one page shell (`AtlasPageShell`) for the three page kinds, the
+narrative reading strip on pages opened from a narrative (`?narrative=<slug>`), narrative canvases
+that open fitted, `@vitavision/ui` buttons across the Atlas, People network labels placed by
+measured size (shell PR). Remaining: whole-Atlas graph overview.
 
 ### Verification residuals (M4)
 

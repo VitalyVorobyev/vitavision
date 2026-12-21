@@ -1,0 +1,162 @@
+{
+  "source": "Ross Girshick (A5049246408) focused in the People network at a 390 px viewport; positions from the scholarly index, overlay rects and text widths measured in the browser",
+  "font": "\"IBM Plex Sans Variable\", ui-sans-serif, system-ui, sans-serif",
+  "vp": {
+    "w": 356,
+    "h": 501
+  },
+  "overlays": [
+    [12, 446, 91, 489],
+    [300, 344, 344, 489],
+    [8, 255, 348, 493]
+  ],
+  "fitBox": {
+    "minX": -276.4308714352985,
+    "minY": -147.03087143529854,
+    "maxX": 794.8308714352986,
+    "maxY": 1459.861742870597
+  },
+  "camera": {
+    "padding": 64,
+    "minScale": 0.25,
+    "maxScale": 3
+  },
+  "origin": {
+    "x": 259.20000000000005,
+    "y": 388.6
+  },
+  "candidates": [
+    {
+      "id": "A5049246408",
+      "x": 259.2,
+      "y": 388.6,
+      "radius": 7.948623679425842,
+      "text": "Ross Girshick",
+      "fontSize": 14,
+      "mandatory": true
+    },
+    {
+      "id": "A5100700361",
+      "x": 287.36,
+      "y": 277.45,
+      "radius": 9.23145600891813,
+      "text": "Kaiming He",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5057866698",
+      "x": 231.04,
+      "y": 499.75,
+      "radius": 7.0069390943299865,
+      "text": "Piotr Dollár",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5018369948",
+      "x": 303.46,
+      "y": 213.93,
+      "radius": 5.561862178478973,
+      "text": "Yuxin Wu",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5033942765",
+      "x": 444.88,
+      "y": 290.13,
+      "radius": 4.267766952966369,
+      "text": "Laura Gustafson",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5042149832",
+      "x": 477.53,
+      "y": 424.01,
+      "radius": 4.267766952966369,
+      "text": "Eric Mintun",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5043279771",
+      "x": 382.29,
+      "y": 537.15,
+      "radius": 4.267766952966369,
+      "text": "Chloe Rolland",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5045356290",
+      "x": 214.94,
+      "y": 563.27,
+      "radius": 4.267766952966369,
+      "text": "Nikhila Ravi",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5052768778",
+      "x": 73.52,
+      "y": 487.07,
+      "radius": 6.035533905932738,
+      "text": "Tsung-Yi Lin",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5101930471",
+      "x": 40.87,
+      "y": 353.19,
+      "radius": 6.25,
+      "text": "Alexander Kirillov",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5102416863",
+      "x": 136.11,
+      "y": 240.05,
+      "radius": 5,
+      "text": "Saining Xie",
+      "fontSize": 12.5,
+      "mandatory": true
+    },
+    {
+      "id": "A5022416424",
+      "x": 867.4,
+      "y": 397.9,
+      "radius": 8.090169943749475,
+      "text": "Jakob Uszkoreit",
+      "fontSize": 11.5,
+      "mandatory": false
+    },
+    {
+      "id": "A5100362465",
+      "x": 314,
+      "y": 429.8,
+      "radius": 7.948623679425842,
+      "text": "Xiangyu Zhang",
+      "fontSize": 11.5,
+      "mandatory": false
+    }
+  ],
+  "widths": {
+    "600 14 Ross Girshick": 87.59,
+    "600 12.5 Kaiming He": 66.37,
+    "600 12.5 Piotr Dollár": 65.78,
+    "600 12.5 Yuxin Wu": 54.48,
+    "600 12.5 Laura Gustafson": 94.62,
+    "600 12.5 Eric Mintun": 65.58,
+    "600 12.5 Chloe Rolland": 80.24,
+    "600 12.5 Nikhila Ravi": 68.89,
+    "600 12.5 Tsung-Yi Lin": 69.96,
+    "600 12.5 Alexander Kirillov": 103.35,
+    "600 12.5 Saining Xie": 64.57,
+    "500 11.5 Jakob Uszkoreit": 84,
+    "500 11.5 Xiangyu Zhang": 77.56
+  }
+}

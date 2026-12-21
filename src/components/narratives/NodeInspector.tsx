@@ -1,10 +1,14 @@
 import { Link } from "react-router";
 import { X } from "lucide-react";
+import { IconButton } from "@vitavision/ui";
 import type { NarrativeNode } from "../../lib/content/schema.ts";
 import { areaColor } from "../../lib/narratives/narrativeLayout.ts";
+import { atlasPathInNarrative } from "../../lib/narratives/narrativeTrail.ts";
 
 interface NodeInspectorProps {
     node: NarrativeNode;
+    /** The narrative this node belongs to: a page link carries it so the page shows the reading strip. */
+    narrativeSlug: string;
     areas: { id: string; label: string }[];
     onClose: () => void;
 }
@@ -14,20 +18,19 @@ interface NodeInspectorProps {
  * atlas; paper nodes ("page debt") render a compact citation with an external
  * link, mirroring SourceCard's shape without needing the papers index.
  */
-export default function NodeInspector({ node, areas, onClose }: NodeInspectorProps) {
+export default function NodeInspector({ node, narrativeSlug, areas, onClose }: NodeInspectorProps) {
     const areaIds = areas.map((a) => a.id);
     const areaLabel = areas.find((a) => a.id === node.area)?.label ?? node.area;
 
     return (
         <div className="relative rounded-panel border border-line bg-surface p-3.5">
-            <button
-                type="button"
+            <IconButton
+                label="Close node details"
+                icon={<X />}
+                size="sm"
                 onClick={onClose}
-                aria-label="Close node details"
-                className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded text-fg-muted hover:bg-line/60 hover:text-fg transition-colors"
-            >
-                <X size={13} />
-            </button>
+                className="absolute right-1.5 top-1.5"
+            />
 
             <div className="flex items-center gap-1.5 pr-7 text-[9.5px] uppercase tracking-[0.12em] text-fg-muted">
                 <span
@@ -68,7 +71,7 @@ export default function NodeInspector({ node, areas, onClose }: NodeInspectorPro
 
             {node.kind === "page" && (
                 <Link
-                    to={node.path}
+                    to={atlasPathInNarrative(node.slug, narrativeSlug)}
                     className="mt-3 inline-flex h-8 items-center justify-center rounded-control border border-line bg-raised px-3 text-[12px] font-medium text-fg no-underline transition-colors hover:bg-surface"
                 >
                     Open page →

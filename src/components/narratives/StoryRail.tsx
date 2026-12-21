@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@vitavision/ui";
+import { Button, IconButton } from "@vitavision/ui";
 import type { NarrativeNode } from "../../lib/content/schema.ts";
 import type { NarrativeStep } from "../../lib/narratives/types.ts";
 import { proseClasses } from "../../lib/prose-classes.ts";
@@ -48,34 +48,35 @@ export default function StoryRail({ steps, index, chapters, nodesById, areas, on
         <div className="rounded-panel border border-line bg-surface">
             {/* Stepper — navigation only */}
             <div className="flex items-center gap-2 border-b border-line px-3 py-2">
-                <button
-                    type="button"
+                <IconButton
+                    label="Previous step"
+                    shortcut="←"
+                    icon={<ChevronLeft />}
+                    variant="secondary"
+                    size="sm"
                     onClick={() => onStep(clamped - 1)}
                     disabled={clamped === 0}
-                    aria-label="Previous step"
-                    className="grid h-7 w-7 place-items-center rounded border border-line text-fg-muted transition-colors enabled:hover:bg-line/60 enabled:hover:text-fg disabled:opacity-40"
-                >
-                    <ChevronLeft size={14} />
-                </button>
-                <button
-                    type="button"
+                />
+                <IconButton
+                    label="Next step"
+                    shortcut="→"
+                    icon={<ChevronRight />}
+                    variant="secondary"
+                    size="sm"
                     onClick={() => onStep(clamped + 1)}
                     disabled={clamped === steps.length - 1}
-                    aria-label="Next step"
-                    className="grid h-7 w-7 place-items-center rounded border border-line text-fg-muted transition-colors enabled:hover:bg-line/60 enabled:hover:text-fg disabled:opacity-40"
-                >
-                    <ChevronRight size={14} />
-                </button>
+                />
                 <span className="font-mono text-[10.5px] tabular-nums text-fg-muted">
                     Step {clamped + 1}/{steps.length}
                 </span>
-                <button
-                    type="button"
+                <Button
+                    variant="ghost"
+                    size="sm"
                     onClick={() => onStep(null)}
-                    className="ml-auto text-[11px] text-fg-muted transition-colors hover:text-fg"
+                    className="-mr-1.5 ml-auto h-6 px-1.5 text-[11px]"
                 >
                     Exit
-                </button>
+                </Button>
             </div>
 
             {/* Progress bar */}

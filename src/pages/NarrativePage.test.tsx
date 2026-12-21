@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter, Route, Routes } from "react-router";
+import { TooltipProvider } from "@vitavision/ui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import NarrativePage from "./NarrativePage";
 
@@ -35,9 +36,11 @@ function renderAt(url: string) {
     return render(
         <HelmetProvider>
             <MemoryRouter initialEntries={[url]}>
-                <Routes>
-                    <Route path="/atlas/narratives/:slug" element={<NarrativePage />} />
-                </Routes>
+                <TooltipProvider>
+                    <Routes>
+                        <Route path="/atlas/narratives/:slug" element={<NarrativePage />} />
+                    </Routes>
+                </TooltipProvider>
             </MemoryRouter>
         </HelmetProvider>,
     );

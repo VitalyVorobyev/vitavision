@@ -67,7 +67,13 @@ import {
     emitContentSearch,
 } from "./content-search.ts";
 import type { SearchEntry } from "./content-search.ts";
-import { resolveNarrative, sliceChapters, buildNarrativeRefs, emitNarrativeRefs } from "./narrative-build.ts";
+import {
+    resolveNarrative,
+    sliceChapters,
+    buildNarrativeRefs,
+    buildNarrativeTrails,
+    emitNarrativeRefs,
+} from "./narrative-build.ts";
 import type { PaperLookup } from "./narrative-build.ts";
 import { emitAuthorsIndex } from "./authors-build.ts";
 
@@ -249,6 +255,14 @@ async function main(): Promise<void> {
     emitNarrativeRefs(
         buildNarrativeRefs(
             publishedNarratives.map((e) => ({ slug: e.slug, title: e.frontmatter.title, narrative: e.narrative })),
+        ),
+        buildNarrativeTrails(
+            publishedNarratives.map((e) => ({
+                slug: e.slug,
+                title: e.frontmatter.title,
+                narrative: e.narrative,
+                steps: e.frontmatter.steps,
+            })),
         ),
         GENERATED_DIR,
     );

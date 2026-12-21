@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
+import { TooltipProvider } from "@vitavision/ui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import GraphExplorer from "./GraphExplorer";
 
@@ -28,7 +29,9 @@ beforeAll(() => {
 function renderExplorer(focusSlug: string) {
     return render(
         <MemoryRouter>
-            <GraphExplorer focusSlug={focusSlug} />
+            <TooltipProvider>
+                <GraphExplorer focusSlug={focusSlug} />
+            </TooltipProvider>
         </MemoryRouter>,
     );
 }

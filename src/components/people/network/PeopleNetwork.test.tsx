@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
+import { TooltipProvider } from "@vitavision/ui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import PeopleNetwork from "./PeopleNetwork.tsx";
 import { AuthorsProvider } from "../../../lib/atlas/authorsIndex.tsx";
@@ -65,7 +66,9 @@ function renderNetwork(focusId: string | undefined, onFocusChange = vi.fn()) {
         <AuthorsProvider initial={authorsIndex}>
             <ScholarlyProvider initial={scholarly}>
                 <MemoryRouter>
-                    <PeopleNetwork focusId={focusId} onFocusChange={onFocusChange} era="all" domain="" />
+                    <TooltipProvider>
+                        <PeopleNetwork focusId={focusId} onFocusChange={onFocusChange} era="all" domain="" />
+                    </TooltipProvider>
                 </MemoryRouter>
             </ScholarlyProvider>
         </AuthorsProvider>,

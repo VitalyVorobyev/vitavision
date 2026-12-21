@@ -3,6 +3,7 @@
 
 import { Link } from "react-router";
 import { ArrowRight, X } from "lucide-react";
+import { IconButton } from "@vitavision/ui";
 import type { CoauthorTie } from "../../../lib/atlas/peopleNetwork.ts";
 
 export interface FocusCardProps {
@@ -44,14 +45,7 @@ export function FocusCard({
         >
             <div className="flex items-start justify-between gap-2">
                 <span className="text-[10px] uppercase tracking-wide text-fg-muted">Focused</span>
-                <button
-                    type="button"
-                    onClick={onClose}
-                    aria-label="Clear focus"
-                    className="w-8 h-8 -m-1.5 grid place-items-center rounded-control text-fg-muted hover:text-fg hover:bg-line/60"
-                >
-                    <X size={16} />
-                </button>
+                <IconButton label="Clear focus" icon={<X />} size="md" onClick={onClose} className="-m-1.5" />
             </div>
             <span className="text-lg font-bold text-fg leading-tight">{name}</span>
             <span className="text-xs text-fg-muted">

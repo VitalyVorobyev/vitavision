@@ -7,9 +7,11 @@ import {
     eraIntersects,
     focusBounds,
     focusHalfExtent,
+    labelFrame,
     layoutLabels,
     matchesQuery,
     nodeRadius,
+    placedLabelBox,
     resolveAuthorId,
     ringRadius,
     ringRadiusScale,
@@ -19,6 +21,8 @@ import {
     splitFocusTieLabels,
 } from "./peopleNetwork.ts";
 import type { ScholarlyNetworkNode } from "./scholarlyTypes.ts";
+import type { Box, LabelCandidate, MeasureText, PlacedLabel } from "./peopleNetwork.ts";
+import girshick390 from "./__tests__/fixtures/people-network-girshick-390.json";
 
 // ── alias resolution ─────────────────────────────────────────────────────────
 
@@ -230,14 +234,49 @@ describe("layoutLabels", () => {
         expect(placed[0]?.x).toBeGreaterThan(100);
     });
 
-    it("drops an optional candidate that collides with an already-placed label", () => {
-        // Two nodes at (almost) the same spot force a collision on every anchor.
+    // A strip one label high: only the positions right of a node fit inside it.
+    const strip = { minX: 0, minY: 0, maxX: 240, maxY: 40 };
+
+    it("drops an optional candidate when every position collides with an already-placed label", () => {
         const candidates = [
-            { id: "a", x: 100, y: 100, radius: 5, text: "Alpha Alphaton", fontSize: 14 },
-            { id: "b", x: 101, y: 100, radius: 5, text: "Beta Betaton", fontSize: 14 },
+            { id: "a", x: 60, y: 20, radius: 5, text: "Alpha Alphaton", fontSize: 14 },
+            { id: "b", x: 61, y: 20, radius: 5, text: "Beta Betaton", fontSize: 14 },
+        ];
+        const placed = layoutLabels(candidates, strip);
+        expect(placed.map((p) => p.id)).toEqual(["a"]);
+    });
+
+    it("tries positions further out and on other sides before giving up", () => {
+        // The old four-anchor greedy dropped "b" here; the left side is free.
+        const candidates = [
+            { id: "a", x: 300, y: 300, radius: 5, text: "Alpha Alphaton", fontSize: 14 },
+            { id: "b", x: 301, y: 300, radius: 5, text: "Beta Betaton", fontSize: 14 },
         ];
         const placed = layoutLabels(candidates, canvas);
-        expect(placed.map((p) => p.id)).toEqual(["a"]);
+        expect(placed.map((p) => p.id)).toEqual(["a", "b"]);
+        expectNoPairwiseOverlap(placed);
+    });
+
+    it("moves one placed label aside to make room for a mandatory one", () => {
+        // "a" takes the spot right of its node first. "b" (mandatory) has room only on its left,
+        // where "a"'s label sits — so "a" moves to its own left and both fit.
+        const narrow = { minX: 0, minY: 0, maxX: 190, maxY: 40 };
+        const candidates = [
+            { id: "a", x: 100, y: 20, radius: 5, text: "Alpha", fontSize: 14 },
+            { id: "b", x: 170, y: 20, radius: 5, text: "Bo", fontSize: 14, mandatory: true },
+        ];
+        const placed = layoutLabels(candidates, narrow);
+        expect(placed.map((p) => p.id)).toEqual(["a", "b"]);
+        expect(placed[0]!.x).toBeLessThan(100);
+        expect(placed[1]!.x).toBeLessThan(170);
+        expectNoPairwiseOverlap(placed);
+    });
+
+    it("measures labels with the given text measure", () => {
+        const candidate = { id: "a", x: 100, y: 20, radius: 5, text: "Ada", fontSize: 12 };
+        const tooWide = () => 500;
+        expect(layoutLabels([candidate], strip)).toHaveLength(1);
+        expect(layoutLabels([candidate], strip, [], 1, { measure: tooWide })).toHaveLength(0);
     });
 
     it("always places mandatory candidates even under collision", () => {
@@ -263,20 +302,20 @@ describe("layoutLabels", () => {
         expect(a.x).not.toBeCloseTo(b.x, 0);
     });
 
-    it("drops a candidate whose only anchors fall outside the canvas", () => {
+    it("drops a candidate whose every position falls outside the canvas", () => {
         const placed = layoutLabels(
-            [{ id: "a", x: 998, y: 998, radius: 5, text: "Way Too Long A Name Here", fontSize: 14 }],
-            canvas,
+            [{ id: "a", x: 50, y: 50, radius: 5, text: "Way Too Long A Name Here", fontSize: 14 }],
+            { minX: 0, minY: 0, maxX: 100, maxY: 100 },
         );
         expect(placed).toHaveLength(0);
     });
 
     it("respects earlier priority order — first candidate wins the contested spot", () => {
         const candidates = [
-            { id: "first", x: 100, y: 100, radius: 5, text: "First Person", fontSize: 14 },
-            { id: "second", x: 100.5, y: 100, radius: 5, text: "Second Person", fontSize: 14 },
+            { id: "first", x: 60, y: 20, radius: 5, text: "First Person", fontSize: 14 },
+            { id: "second", x: 60.5, y: 20, radius: 5, text: "Second Person", fontSize: 14 },
         ];
-        const placed = layoutLabels(candidates, canvas);
+        const placed = layoutLabels(candidates, strip);
         expect(placed.map((p) => p.id)).toEqual(["first"]);
     });
 
@@ -381,8 +420,8 @@ describe("layoutLabels", () => {
         expectNoPairwiseOverlap(placed);
 
         for (const p of placed) {
-            const w = p.text.length * p.fontSize * 0.62;
-            const box = { minX: p.x - 2, minY: p.y - p.fontSize, maxX: p.x + w + 2, maxY: p.y + 4 };
+            const [minX, minY, maxX, maxY] = placedLabelBox(p);
+            const box = { minX, minY, maxX, maxY };
 
             // No label clipped by the canvas frame.
             expect(box.minX).toBeGreaterThanOrEqual(canvas.minX - 0.01);
@@ -404,22 +443,67 @@ describe("layoutLabels", () => {
     });
 });
 
-/** Asserts no two placed labels' boxes overlap — shared by several dense-ring tests. */
-function expectNoPairwiseOverlap(placed: { x: number; y: number; text: string; fontSize: number }[]): void {
-    const boxOf = (p: (typeof placed)[number]) => {
-        const w = p.text.length * p.fontSize * 0.62;
-        const h = p.fontSize;
-        return [p.x - 2, p.y - h, p.x + w + 2, p.y + 4] as const;
-    };
-    for (let i = 0; i < placed.length; i++) {
-        for (let j = i + 1; j < placed.length; j++) {
-            const a = boxOf(placed[i]!);
-            const b = boxOf(placed[j]!);
-            const overlaps = !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
-            expect(overlaps).toBe(false);
+/** Asserts no two placed labels' boxes (the solver's own, halo included) overlap. */
+function expectNoPairwiseOverlap(placed: PlacedLabel[], contentPerScreenPx = 1, measure?: MeasureText): void {
+    const boxes = placed.map((p) => placedLabelBox(p, contentPerScreenPx, measure));
+    for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i]!;
+            const b = boxes[j]!;
+            const overlaps = a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+            expect(overlaps, `${placed[i]!.text} / ${placed[j]!.text}`).toBe(false);
         }
     }
 }
+
+describe("layoutLabels — the Girshick case at 390 px (BL-038)", () => {
+    // Real data: Ross Girshick focused (42 co-authors) on a phone; positions from the
+    // scholarly index, the overlays' rects and every label's width measured in the browser
+    // in the rendered font (see the fixture's `source`).
+    const fixture = girshick390 as unknown as {
+        vp: { w: number; h: number };
+        overlays: Box[];
+        fitBox: { minX: number; minY: number; maxX: number; maxY: number };
+        camera: { padding: number; minScale: number; maxScale: number };
+        origin: { x: number; y: number };
+        candidates: LabelCandidate[];
+        widths: Record<string, number>;
+    };
+    const measure: MeasureText = (text, fontSize, weight) => {
+        const w = fixture.widths[`${weight} ${fontSize} ${text}`];
+        if (w === undefined) throw new Error(`no measured width for ${weight} ${fontSize} ${text}`);
+        return w;
+    };
+    const frame = labelFrame(fixture.fitBox, fixture.vp, fixture.overlays, fixture.camera);
+    const placed = layoutLabels(fixture.candidates, frame.canvas, frame.reserved, frame.contentPerScreenPx, {
+        measure,
+        origin: fixture.origin,
+    });
+
+    it("shows no two labels overlapping", () => {
+        expect(placed.length).toBeGreaterThan(1);
+        expectNoPairwiseOverlap(placed, frame.contentPerScreenPx, measure);
+    });
+
+    it("keeps every label inside the viewport and clear of the overlays", () => {
+        for (const p of placed) {
+            const b = placedLabelBox(p, frame.contentPerScreenPx, measure);
+            expect(b[0]).toBeGreaterThanOrEqual(frame.canvas.minX);
+            expect(b[2]).toBeLessThanOrEqual(frame.canvas.maxX);
+            expect(b[1]).toBeGreaterThanOrEqual(frame.canvas.minY);
+            expect(b[3]).toBeLessThanOrEqual(frame.canvas.maxY);
+            for (const r of frame.reserved) {
+                expect(b[0] < r[2] && r[0] < b[2] && b[1] < r[3] && r[1] < b[3], p.text).toBe(false);
+            }
+        }
+    });
+
+    it("places the focus and every labelled co-author", () => {
+        const mandatory = fixture.candidates.filter((c) => c.mandatory).map((c) => c.id);
+        const shown = new Set(placed.map((p) => p.id));
+        expect(mandatory.filter((id) => !shown.has(id))).toEqual([]);
+    });
+});
 
 describe("selectOverviewLabelCandidates", () => {
     const people = Array.from({ length: 25 }, (_, i) => ({

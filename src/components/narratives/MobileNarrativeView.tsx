@@ -1,16 +1,20 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ButtonLink } from "@vitavision/ui";
 import type { NarrativeNode, ResolvedNarrative } from "../../lib/content/schema.ts";
 import type { NarrativeStep } from "../../lib/narratives/types.ts";
 import { areaColor } from "../../lib/narratives/narrativeLayout.ts";
+import { atlasPathInNarrative } from "../../lib/narratives/narrativeTrail.ts";
 import { proseClasses } from "../../lib/prose-classes.ts";
 import NarrativeLegend from "./NarrativeLegend.tsx";
 
 interface MobileNarrativeViewProps {
     narrative: ResolvedNarrative;
+    narrativeSlug: string;
     steps: NarrativeStep[];
     chapters: Record<string, string>;
+    /** Step (0-based) to scroll to on open — `?step=` from a page's reading strip; `null` for the top. */
+    initialStep: number | null;
 }
 
 /**
@@ -18,7 +22,20 @@ interface MobileNarrativeViewProps {
  * a stepped reading list — each step is a section with its chapter prose and
  * its focused nodes as tappable cards. Mirrors MobileGraphView's structure.
  */
-export default function MobileNarrativeView({ narrative, steps, chapters }: MobileNarrativeViewProps) {
+export default function MobileNarrativeView({
+    narrative,
+    narrativeSlug,
+    steps,
+    chapters,
+    initialStep,
+}: MobileNarrativeViewProps) {
+    const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+    const initialStepRef = useRef(initialStep);
+    useEffect(() => {
+        const i = initialStepRef.current;
+        if (i !== null && i > 0) sectionRefs.current[i]?.scrollIntoView({ block: "start" });
+    }, []);
+
     const nodesById = new Map(narrative.nodes.map((n) => [n.id, n]));
     const areaIds = narrative.areas.map((a) => a.id);
     const edgeTypes = [...new Set(narrative.edges.map((e) => e.type))];
@@ -43,7 +60,13 @@ export default function MobileNarrativeView({ narrative, steps, chapters }: Mobi
             {steps.map((step, i) => {
                 const chapter = chapters[step.anchor];
                 return (
-                    <section key={step.anchor} className="mt-5">
+                    <section
+                        key={step.anchor}
+                        ref={(el) => {
+                            sectionRefs.current[i] = el;
+                        }}
+                        className="mt-5 scroll-mt-20"
+                    >
                         <div className="mb-1.5 flex items-baseline gap-2">
                             <span className="font-mono text-[10px] tabular-nums text-fg-muted">
                                 {String(i + 1).padStart(2, "0")}
@@ -69,7 +92,14 @@ export default function MobileNarrativeView({ narrative, steps, chapters }: Mobi
                             {step.focus.map((id) => {
                                 const node = nodesById.get(id);
                                 if (!node) return null;
-                                return <MobileNodeCard key={id} node={node} areaIds={areaIds} />;
+                                return (
+                                    <MobileNodeCard
+                                        key={id}
+                                        node={node}
+                                        areaIds={areaIds}
+                                        narrativeSlug={narrativeSlug}
+                                    />
+                                );
                             })}
                         </div>
                     </section>
@@ -79,7 +109,15 @@ export default function MobileNarrativeView({ narrative, steps, chapters }: Mobi
     );
 }
 
-function MobileNodeCard({ node, areaIds }: { node: NarrativeNode; areaIds: string[] }) {
+function MobileNodeCard({
+    node,
+    areaIds,
+    narrativeSlug,
+}: {
+    node: NarrativeNode;
+    areaIds: string[];
+    narrativeSlug: string;
+}) {
     const [open, setOpen] = useState(false);
     const accent = areaColor(areaIds, node.area);
 
@@ -128,7 +166,7 @@ function MobileNodeCard({ node, areaIds }: { node: NarrativeNode; areaIds: strin
                     )}
                     {node.kind === "page" && (
                         <ButtonLink variant="primary" asChild className="mt-2.5 h-9 w-full no-underline">
-                            <Link to={node.path}>Open page →</Link>
+                            <Link to={atlasPathInNarrative(node.slug, narrativeSlug)}>Open page →</Link>
                         </ButtonLink>
                     )}
                     {node.kind === "paper" && (

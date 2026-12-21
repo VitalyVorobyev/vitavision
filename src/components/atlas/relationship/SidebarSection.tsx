@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { Button } from "@vitavision/ui";
 import { contentGraph } from "../../../generated/content-graph.ts";
 import type { GraphNode } from "../../../generated/content-graph.ts";
 import CollapsibleSection from "./CollapsibleSection.tsx";
@@ -58,13 +59,14 @@ export default function SidebarSection({
                 ))}
             </ul>
             {(overflow > 0 || expanded) && nodes.length > limit && (
-                <button
-                    type="button"
+                <Button
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setExpanded((v) => !v)}
-                    className="mt-1 text-[11px] font-mono text-fg-muted hover:text-fg transition-colors"
+                    className="-ml-1.5 mt-1 h-6 px-1.5 font-mono text-[11px]"
                 >
                     {expanded ? "Show fewer" : `+${overflow} more`}
-                </button>
+                </Button>
             )}
         </CollapsibleSection>
     );

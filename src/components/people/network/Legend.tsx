@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { Button } from "@vitavision/ui";
 import { GROUPS } from "../../../lib/atlas/scholarlyGroups.ts";
 
 export interface LegendProps {
@@ -17,15 +18,20 @@ export function Legend({ isPhone }: LegendProps) {
     return (
         <div className="absolute left-3 bottom-3 max-w-[calc(100%-5rem)] rounded-control border border-line bg-surface/95 backdrop-blur px-3 py-2 text-[11px] shadow-sm">
             {isPhone && (
-                <button
-                    type="button"
+                <Button
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setExpanded((v) => !v)}
-                    className="flex items-center gap-1 text-fg-muted font-medium"
                     aria-expanded={expanded}
+                    className="-mx-1.5 h-6 gap-1 px-1.5 text-[11px] font-medium"
                 >
                     Legend
-                    {expanded ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
-                </button>
+                    {expanded ? (
+                        <ChevronDown size={12} aria-hidden="true" />
+                    ) : (
+                        <ChevronUp size={12} aria-hidden="true" />
+                    )}
+                </Button>
             )}
             {open && (
                 <div className="flex flex-col gap-1 mt-1 first:mt-0">

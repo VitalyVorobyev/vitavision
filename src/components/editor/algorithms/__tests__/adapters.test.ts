@@ -65,6 +65,18 @@ function mockChessCornersResult(count: number): ChessCornersResult {
     };
 }
 
+/** A calib-targets `quality` block as 0.18 reports it with covariances off. */
+const QUALITY = {
+    noise_sigma: null,
+    covariance_coverage: 0,
+    median_sigma_px: null,
+    p95_sigma_px: null,
+    local_residual_count: 45,
+    local_residual_rms_px: null,
+    variance_factor_count: 0,
+    variance_factor: null,
+};
+
 function mockCalibResult(
     algorithm: CalibrationTargetAlgorithm,
     cornerCount: number,
@@ -130,6 +142,8 @@ function mockCalibResult(
         alignment: null,
         circle_candidates: null,
         circle_matches: null,
+        quality: cornerCount > 0 ? { ...QUALITY, local_residual_rms_px: 0.32 } : null,
+        cell_size: algorithm === "chessboard" && cornerCount > 0 ? 41.13 : null,
     };
 }
 
@@ -140,19 +154,26 @@ function mockRinggridResult(markerCount: number): RinggridDetectResult {
         storage_mode: "local",
         image_width: 800,
         image_height: 600,
-        summary: { marker_count: markerCount, runtime_ms: 33.1 },
+        summary: {
+            marker_count: markerCount,
+            decoded_count: markerCount,
+            ransac: null,
+            board_complete: null,
+            runtime_ms: 33.1,
+        },
         markers: Array.from({ length: markerCount }, (_, i) => ({
             id: i,
             confidence: 0.95,
             center: { x: 100 + i * 40, y: 200 + i * 30 },
             ellipse_outer: { cx: 100 + i * 40, cy: 200 + i * 30, a: 20, b: 18, angle: 0.1 },
             ellipse_inner: { cx: 100 + i * 40, cy: 200 + i * 30, a: 10, b: 9, angle: 0.1 },
-            decode: { best_id: i, best_rotation: 0, best_dist: 0, margin: 1, decode_confidence: 0.9 },
+            decode: { observed_word: 6792, best_id: i, rotation: 3.5 },
             fit: {
                 rms_residual_outer: 0.5,
                 rms_residual_inner: 0.3,
                 ransac_inlier_ratio_outer: 0.95,
                 ransac_inlier_ratio_inner: 0.9,
+                h_reproj_err_px: 0.54,
             },
             board_xy_mm: { x: i * 8, y: 0 },
         })),
@@ -296,6 +317,18 @@ describe("chessboardAlgorithm", () => {
         expect(summary.find((e) => e.label === "Runtime")?.value).toContain("ms");
     });
 
+    it("summary reports the corner residual and the cell size", () => {
+        const summary = chessboardAlgorithm.summary(mockCalibResult("chessboard", 77));
+        expect(summary.find((e) => e.label === "Residual RMS")?.value).toBe("0.32 px");
+        expect(summary.find((e) => e.label === "Cell size")?.value).toBe("41.1 px");
+    });
+
+    it("summary leaves the quality rows out when there is no quality", () => {
+        const labels = chessboardAlgorithm.summary(mockCalibResult("chessboard", 0)).map((e) => e.label);
+        expect(labels).not.toContain("Residual RMS");
+        expect(labels).not.toContain("Cell size");
+    });
+
     it("diagnostics error on zero corners", () => {
         const result = mockCalibResult("chessboard", 0);
         const diags = chessboardAlgorithm.diagnostics!(result);
@@ -342,6 +375,12 @@ describe("charucoAlgorithm", () => {
         const result = mockCalibResult("charuco", 30, 5);
         const summary = charucoAlgorithm.summary(result);
         expect(summary.find((e) => e.label === "Markers")?.value).toBe("5");
+    });
+
+    it("summary reports the corner residual but no cell size", () => {
+        const labels = charucoAlgorithm.summary(mockCalibResult("charuco", 30, 5));
+        expect(labels.find((e) => e.label === "Residual RMS")?.value).toBe("0.32 px");
+        expect(labels.some((e) => e.label === "Cell size")).toBe(false);
     });
 
     it("diagnostics warns when no markers detected", () => {
@@ -419,13 +458,46 @@ describe("ringgridAlgorithm", () => {
         }
     });
 
-    it("summary returns marker count and runtime", () => {
+    it("summary returns marker and decoded counts and runtime", () => {
         const result = mockRinggridResult(12);
+        result.summary.decoded_count = 10;
         const summary = ringgridAlgorithm.summary(result);
         expect(summary).toEqual([
             { label: "Markers", value: "12" },
+            { label: "Decoded", value: "10 / 12" },
             { label: "Runtime", value: "33.10 ms" },
         ]);
+    });
+
+    it("summary adds the RANSAC fit and board completeness when reported", () => {
+        const result = mockRinggridResult(81);
+        result.summary.ransac = {
+            n_candidates: 81,
+            n_inliers: 78,
+            threshold_px: 5,
+            mean_err_px: 1.697,
+            p95_err_px: 3.9,
+        };
+        result.summary.board_complete = false;
+        const summary = ringgridAlgorithm.summary(result);
+        expect(summary).toContainEqual({ label: "RANSAC inliers", value: "78 / 81" });
+        expect(summary).toContainEqual({ label: "Mean reproj. error", value: "1.70 px" });
+        expect(summary).toContainEqual({ label: "Board complete", value: "no" });
+    });
+
+    it("puts the decoded rotation (in degrees) on a decoded marker and no Hamming distance", () => {
+        const features = ringgridAlgorithm.toFeatures(mockRinggridResult(1), "run-1");
+        expect(features[0]!.meta?.rotation).toBeCloseTo(3.5 * 22.5, 9);
+        expect(features[0]!.meta?.hamming).toBeUndefined();
+    });
+
+    it("leaves rotation empty for a marker labelled without a decode", () => {
+        const result = mockRinggridResult(1);
+        result.markers[0]!.decode = null;
+        const features = ringgridAlgorithm.toFeatures(result, "run-1");
+        expect(features[0]!.meta?.kind).toBe("ringgrid_undecoded");
+        expect(features[0]!.meta?.rotation).toBeUndefined();
+        expect(features[0]!.meta?.hamming).toBeUndefined();
     });
 
     it("diagnostics warns on zero markers", () => {
@@ -450,6 +522,7 @@ describe("ringgridAlgorithm", () => {
     it("assigns ringgrid_proposal kind to unidentified markers", () => {
         const result = mockRinggridResult(1);
         result.markers[0]!.id = null;
+        result.markers[0]!.decode = null;
         const features = ringgridAlgorithm.toFeatures(result, "run-1");
         expect(features[0]!.meta?.kind).toBe("ringgrid_proposal");
     });
@@ -567,6 +640,7 @@ function mockPuzzleboardResult(cornerCount: number, bitErrorRate = 0.05): Puzzle
             master_origin_col: 2,
         },
         observed_edges: [],
+        quality: null,
     };
 }
 
@@ -614,6 +688,14 @@ describe("puzzleboardAlgorithm", () => {
         expect(summary[2]!.label).toBe("Bit error rate");
         expect(summary[3]).toEqual({ label: "Master origin", value: "(3, 2)" });
         expect(summary[4]!.label).toBe("Runtime");
+    });
+
+    it("summary adds the corner residual when the detection reports one", () => {
+        const result = mockPuzzleboardResult(10);
+        result.quality = { ...QUALITY, local_residual_count: 289, local_residual_rms_px: 0.153 };
+        const summary = puzzleboardAlgorithm.summary(result);
+        expect(summary).toContainEqual({ label: "Residual RMS", value: "0.15 px" });
+        expect(summary.at(-1)!.label).toBe("Runtime");
     });
 
     it("diagnostics warns on high bit error rate paired with low confidence", () => {

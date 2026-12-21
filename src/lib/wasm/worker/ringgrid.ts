@@ -3,61 +3,88 @@ import { getRinggridModule } from "./modules";
 import { ringgridCountErrors } from "../../../components/targetgen/ringgridTarget";
 import type { RingGridConfig } from "../../../components/targetgen/types";
 
-export function adaptRinggridResult(jsonStr: string, width: number, height: number, runtimeMs: number) {
-    const raw = JSON.parse(jsonStr) as Record<string, unknown>;
-    const detectedMarkers = (raw.detected_markers as Array<Record<string, unknown>> | undefined) ?? [];
+type Json = Record<string, unknown>;
 
-    const markers = detectedMarkers.map((m) => {
+const numOrNull = (v: unknown): number | null => (typeof v === "number" ? v : null);
+
+function ellipseFromWasm(e: Json) {
+    return { cx: e.cx as number, cy: e.cy as number, a: e.a as number, b: e.b as number, angle: e.angle as number };
+}
+
+function decodeFromWasm(raw: unknown) {
+    if (raw == null) return null;
+    const d = raw as Json;
+    return { observed_word: d.observed_word as number, best_id: d.best_id as number, rotation: d.rotation as number };
+}
+
+function fitFromWasm(raw: unknown) {
+    if (raw == null) return null;
+    const f = raw as Json;
+    return {
+        rms_residual_outer: numOrNull(f.rms_residual_outer),
+        rms_residual_inner: numOrNull(f.rms_residual_inner),
+        ransac_inlier_ratio_outer: numOrNull(f.ransac_inlier_ratio_outer),
+        ransac_inlier_ratio_inner: numOrNull(f.ransac_inlier_ratio_inner),
+        h_reproj_err_px: numOrNull(f.h_reproj_err_px),
+    };
+}
+
+function ransacFromWasm(raw: unknown) {
+    if (raw == null) return null;
+    const r = raw as Json;
+    return {
+        n_candidates: r.n_candidates as number,
+        n_inliers: r.n_inliers as number,
+        threshold_px: r.threshold_px as number,
+        mean_err_px: r.mean_err_px as number,
+        p95_err_px: r.p95_err_px as number,
+    };
+}
+
+/**
+ * Adapt the JSON of `detect_with_diagnostics[_rgba]`: `{ result, diagnostics }`, where
+ * `result` is the slim `DetectionResult` and `diagnostics.markers[i]` describes
+ * `result.detected_markers[i]` (positional, 1:1; checked on ringgrid 0.20 against the
+ * sample: 81 markers each side, ids and centres identical to `detect_rgba`).
+ *
+ * Fit and decode metrics live only in the diagnostics. A marker whose code was read has a
+ * `decode` block; one labelled from the lattice without reading its code (source
+ * `completion`) keeps its `id` and has `decode: null`.
+ */
+export function adaptRinggridResult(jsonStr: string, width: number, height: number, runtimeMs: number) {
+    const raw = JSON.parse(jsonStr) as { result?: Json; diagnostics?: Json };
+    const result = raw.result ?? {};
+    const diagnostics = raw.diagnostics ?? {};
+    const detectedMarkers = (result.detected_markers as Json[] | undefined) ?? [];
+    const markerDiagnostics = (diagnostics.markers as Json[] | undefined) ?? [];
+    if (markerDiagnostics.length !== detectedMarkers.length) {
+        throw new Error(
+            `ringgrid diagnostics describe ${markerDiagnostics.length} markers, the result has ${detectedMarkers.length}`,
+        );
+    }
+
+    const markers = detectedMarkers.map((m, index) => {
         const center = m.center as number[];
-        const ellipseOuter = m.ellipse_outer as Record<string, number>;
-        const ellipseInner = m.ellipse_inner as Record<string, number> | undefined;
-        const decode = m.decode as Record<string, unknown> | null;
-        const fit = m.fit as Record<string, unknown> | null;
-        const boardXy = m.board_xy_mm as number[] | null;
+        const ellipseInner = m.ellipse_inner as Json | undefined;
+        const boardXy = m.board_xy_mm as number[] | null | undefined;
+        const diag = markerDiagnostics[index];
 
         return {
-            // ringgrid reports the identified codeword as top-level `id` (null when the
-            // marker is not identified); it has never emitted a `decode` block, which
-            // is kept only as a fallback for older payloads.
-            id: typeof m.id === "number" ? m.id : decode ? (decode.best_id as number) : null,
+            // The codebook index on coded targets; null on plain targets.
+            id: typeof m.id === "number" ? m.id : null,
             confidence: (m.confidence as number) ?? 0,
-            center: { x: center[0], y: center[1] },
-            ellipse_outer: {
-                cx: ellipseOuter.cx,
-                cy: ellipseOuter.cy,
-                a: ellipseOuter.a,
-                b: ellipseOuter.b,
-                angle: ellipseOuter.angle,
-            },
+            center: { x: center[0] ?? NaN, y: center[1] ?? NaN },
+            ellipse_outer: ellipseFromWasm(m.ellipse_outer as Json),
             ellipse_inner: ellipseInner
-                ? {
-                      cx: ellipseInner.cx,
-                      cy: ellipseInner.cy,
-                      a: ellipseInner.a,
-                      b: ellipseInner.b,
-                      angle: ellipseInner.angle,
-                  }
-                : { cx: center[0], cy: center[1], a: 0, b: 0, angle: 0 },
-            decode: decode
-                ? {
-                      best_id: decode.best_id as number,
-                      best_rotation: decode.best_rotation as number,
-                      best_dist: decode.best_dist as number,
-                      margin: decode.margin as number,
-                      decode_confidence: decode.confidence as number,
-                  }
-                : null,
-            fit: fit
-                ? {
-                      rms_residual_outer: (fit.rms_residual_outer as number) ?? null,
-                      rms_residual_inner: (fit.rms_residual_inner as number) ?? null,
-                      ransac_inlier_ratio_outer: (fit.ransac_inlier_ratio_outer as number) ?? null,
-                      ransac_inlier_ratio_inner: (fit.ransac_inlier_ratio_inner as number) ?? null,
-                  }
-                : null,
-            board_xy_mm: boardXy ? { x: boardXy[0], y: boardXy[1] } : null,
+                ? ellipseFromWasm(ellipseInner)
+                : { cx: center[0] ?? NaN, cy: center[1] ?? NaN, a: 0, b: 0, angle: 0 },
+            decode: decodeFromWasm(diag?.decode),
+            fit: fitFromWasm(diag?.fit),
+            board_xy_mm: boardXy ? { x: boardXy[0] ?? NaN, y: boardXy[1] ?? NaN } : null,
         };
     });
+
+    const boardFrame = result.board_frame as { complete?: unknown } | null | undefined;
 
     return {
         status: "success" as const,
@@ -67,6 +94,9 @@ export function adaptRinggridResult(jsonStr: string, width: number, height: numb
         image_height: height,
         summary: {
             marker_count: markers.length,
+            decoded_count: markers.filter((m) => m.decode !== null).length,
+            ransac: ransacFromWasm(diagnostics.ransac),
+            board_complete: typeof boardFrame?.complete === "boolean" ? boardFrame.complete : null,
             runtime_ms: runtimeMs,
         },
         markers,
@@ -108,7 +138,9 @@ export async function handleRinggrid(
     const detector = mod.RinggridDetector.with_config(boardJson, JSON.stringify(detectConfig));
     try {
         const t0 = performance.now();
-        const resultJson = detector.detect_rgba(pixels, width, height);
+        // The diagnostics variant returns the same detections plus per-marker fit/decode metrics
+        // and the homography RANSAC statistics, at no measurable extra cost on the sample.
+        const resultJson = detector.detect_with_diagnostics_rgba(pixels, width, height);
         const runtimeMs = performance.now() - t0;
 
         return adaptRinggridResult(resultJson, width, height, runtimeMs);

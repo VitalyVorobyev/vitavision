@@ -214,6 +214,8 @@ function mockCalibTargetResult(
         alignment: null,
         circle_candidates: null,
         circle_matches: null,
+        quality: null,
+        cell_size: algorithm === "chessboard" ? 41.13 : null,
     };
 }
 
@@ -357,18 +359,13 @@ function mockRinggridWasmResult(markerCount: number) {
         center: { x: 100 + i * 50, y: 200 + i * 30 },
         ellipse_outer: { cx: 100 + i * 50, cy: 200 + i * 30, a: 20, b: 19, angle: 0.1 },
         ellipse_inner: { cx: 100 + i * 50, cy: 200 + i * 30, a: 12, b: 11.5, angle: 0.1 },
-        decode: {
-            best_id: i,
-            best_rotation: 0,
-            best_dist: 1,
-            margin: 3,
-            decode_confidence: 0.9,
-        },
+        decode: { observed_word: 6792, best_id: i, rotation: 3.5 },
         fit: {
             rms_residual_outer: 0.5,
             rms_residual_inner: 0.4,
             ransac_inlier_ratio_outer: 0.95,
             ransac_inlier_ratio_inner: 0.93,
+            h_reproj_err_px: 0.54,
         },
         board_xy_mm: { x: i * 8.0, y: 0 },
     }));
@@ -381,6 +378,9 @@ function mockRinggridWasmResult(markerCount: number) {
         image_height: 1080,
         summary: {
             marker_count: markerCount,
+            decoded_count: markerCount,
+            ransac: null,
+            board_complete: null,
             runtime_ms: 250.0,
         },
         markers,
@@ -415,7 +415,7 @@ describe("Ringgrid WASM result shape", () => {
         const marker = result.markers[0]!;
         expect(marker.decode).not.toBeNull();
         expect(marker.decode.best_id).toBe(0);
-        expect(typeof marker.decode.decode_confidence).toBe("number");
+        expect(typeof marker.decode.rotation).toBe("number");
         expect(marker.fit).not.toBeNull();
         expect(typeof marker.fit.rms_residual_outer).toBe("number");
     });

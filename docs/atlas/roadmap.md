@@ -93,9 +93,15 @@ exposed.
 
 ### M3 — Portal hosts the demos
 
-- **M3a** — deepen the four native labs: chess-corners (Radon strategy, covariance ellipses, response
-  heatmap), calib-targets (PuzzlePole, `detect_*_best`), ringgrid (diagnostics, proposal heatmap,
-  sparse targets), radsym (`detect_circles`, gradient field); generator → editor round trip.
+- **M3a** — deepen the four native labs. Done first (editor reports PR): ringgrid reads the diagnostics
+  call (decoded count, RANSAC inliers, mean reprojection error, board-complete flag, per-marker
+  rotation — the fields were empty before); board detectors show residual RMS and cell size. Remaining,
+  from the package audit of 2026-12-21: radsym circles with radius (`detect_circles_detailed_with`;
+  held back — most radii were unrefined on the sample and three algorithms take the radius from the
+  hidden `radius_hint`), chess-corners covariance and response / Radon heatmaps, ringgrid proposal
+  heatmap, `detect_*_best` sweeps, a PuzzlePole detector (the generator prints a target the editor
+  cannot detect), and the generator → editor round trip (no channel for the image today). Exposing the
+  Radon strategy is the owner's call: the form hides it on purpose.
 - **M3b** — new native labs once the WASM packages are on npm (none is, 2026-12-21):
   vision-metrology, corrmatch-rs, calibration-rs.
 - **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page

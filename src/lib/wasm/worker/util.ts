@@ -4,6 +4,8 @@
  * file imports cleanly under vitest/jsdom and under bun scripts alike.
  */
 
+import type { CalibrationDetectionQuality } from "../../types";
+
 /** UUID generation with fallback for non-secure contexts (HTTP via --host). */
 export function generateId(): string {
     if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -67,6 +69,27 @@ export function alignmentFromWasm(raw: unknown): {
     const al = raw as { matrix: [[number, number], [number, number]]; translation: [number, number] };
     const [[a, b], [c, d]] = al.matrix;
     return { transform: { a, b, c, d }, translation: [al.translation[0], al.translation[1]] };
+}
+
+/**
+ * A calib-targets detection's `quality` block (`DetectionQuality`), or null when absent.
+ * Rust `None` crosses the boundary as `undefined` on some calls and `null` on others
+ * (seen on 0.18 for the chessboard and marker-board results), so absent numbers become null.
+ */
+export function qualityFromWasm(raw: unknown): CalibrationDetectionQuality | null {
+    if (raw == null || typeof raw !== "object") return null;
+    const q = raw as Record<string, unknown>;
+    const num = (v: unknown): number | null => (typeof v === "number" ? v : null);
+    return {
+        noise_sigma: num(q.noise_sigma),
+        covariance_coverage: num(q.covariance_coverage) ?? 0,
+        median_sigma_px: num(q.median_sigma_px),
+        p95_sigma_px: num(q.p95_sigma_px),
+        local_residual_count: num(q.local_residual_count) ?? 0,
+        local_residual_rms_px: num(q.local_residual_rms_px),
+        variance_factor_count: num(q.variance_factor_count) ?? 0,
+        variance_factor: num(q.variance_factor),
+    };
 }
 
 // ── Config merging ───────────────────────────────────────────────────────────

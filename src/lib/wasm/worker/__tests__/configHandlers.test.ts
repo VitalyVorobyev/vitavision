@@ -79,7 +79,8 @@ vi.mock("../modules", () => ({
                 with_config: (board: string, config: string) => {
                     mocks.ringgrid.withConfig(board, config);
                     return {
-                        detect_rgba: () => JSON.stringify({ detected_markers: [] }),
+                        detect_with_diagnostics_rgba: () =>
+                            JSON.stringify({ result: { detected_markers: [] }, diagnostics: { markers: [] } }),
                         free: mocks.ringgrid.free,
                     };
                 },

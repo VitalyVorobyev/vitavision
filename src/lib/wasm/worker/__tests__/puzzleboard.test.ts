@@ -84,6 +84,20 @@ describe("adaptPuzzleboardResult", () => {
         expect(result.observed_edges).toEqual([{ row: 1, col: 2, orientation: "horizontal", bit: 1, confidence: 0.7 }]);
     });
 
+    it("passes the quality block through", () => {
+        const raw = {
+            detection: { kind: "puzzleboard", corners: [] },
+            decode: {},
+            observed_edges: [],
+            quality: { covariance_coverage: 0, local_residual_count: 289, local_residual_rms_px: 0.153 },
+        };
+        const result = adaptPuzzleboardResult(raw, 1, 10, 10, {});
+        expect(result.quality?.local_residual_rms_px).toBe(0.153);
+        expect(result.quality?.local_residual_count).toBe(289);
+        expect(result.quality?.median_sigma_px).toBeNull();
+        expect(adaptPuzzleboardResult(null, 1, 10, 10, {}).quality).toBeNull();
+    });
+
     it("defaults the alignment to identity when the raw result carries none", () => {
         const raw = { detection: { kind: "puzzleboard", corners: [] }, decode: {}, observed_edges: [] };
         const result = adaptPuzzleboardResult(raw, 1, 10, 10, {});

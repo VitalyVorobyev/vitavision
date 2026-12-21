@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "366f567dcd6462b417fb6eca1183ad1073ae02e9cbe5813678488262e7e9fb3f",
+  "pageHash": "203bc2a402813eb86ed7e39d088dad7758a6c5320537e276d47a7b59ff89767b",
   "sources": [
     {
       "id": "teed2021-droid-slam",
@@ -734,5 +734,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9 first pass; fixes applied as dictated; five display equations then re-wrapped onto separate lines to render (no symbol changed)"
+  "runNote": "wave 9 first pass; fixes applied as dictated; five display equations then re-wrapped onto separate lines to render (no symbol changed); 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

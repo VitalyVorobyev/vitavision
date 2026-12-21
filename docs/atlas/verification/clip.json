@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a6a6105bfa92944ce6166f333f4cc4ec83a1fa01ff8ee13ae1038ba3d6c75cf7",
+  "pageHash": "111c17ed875d0f2fd119e450a670af46e02fec1acf88a272065c418927ef2637",
   "sources": [
     {
       "id": "radford2021-clip",
@@ -866,5 +866,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
+  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

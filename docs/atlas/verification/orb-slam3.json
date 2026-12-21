@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "4f61a76d0fc15804cf8921e0cd2ca74947cac433fa11202f13db8690065b1543",
+  "pageHash": "c8c26b4d0b4fba691d6fd586345e49f8fcb2400740b2df0a402e915e445a7898",
   "sources": [
     {
       "id": "campos2021-orb-slam3",
@@ -921,5 +921,5 @@
       }
     }
   ],
-  "runNote": "wave 9 first pass; fixes applied as dictated"
+  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

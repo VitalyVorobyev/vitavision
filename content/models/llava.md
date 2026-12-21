@@ -7,7 +7,7 @@ domain: representation-learning
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
-prerequisites: [transformer, attention-mechanism, vit, clip]
+prerequisites: [vision-language-models, transformer, attention-mechanism, vit, clip]
 failureModes: []
 sources:
   primary: liu2023-llava

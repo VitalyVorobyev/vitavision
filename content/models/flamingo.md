@@ -8,7 +8,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
 params: "3.2B / 9.3B / 80B total (3B / 9B / 80B models)"
-prerequisites: [transformer, attention-mechanism, self-supervised-learning, clip]
+prerequisites: [vision-language-models, transformer, attention-mechanism, self-supervised-learning, clip]
 failureModes: []
 noPublicImpl: true
 relations:

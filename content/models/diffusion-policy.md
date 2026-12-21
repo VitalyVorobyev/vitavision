@@ -8,7 +8,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: diffusion
 params: "CNN denoiser 256M (most simulation tasks), 67M (real-world tasks); transformer denoiser 9M (robomimic, Push-T, Block Push), 80M (Kitchen, real Push-T)"
-prerequisites: [transformer, attention-mechanism, convolutional-neural-network, normalization]
+prerequisites: [vision-language-action-models, transformer, attention-mechanism, convolutional-neural-network, normalization]
 failureModes: []
 relations:
   - type: feeds_into

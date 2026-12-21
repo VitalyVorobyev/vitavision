@@ -8,7 +8,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
 params: "3.3B total (PaliGemma 3B + about 300M action expert)"
-prerequisites: [transformer, attention-mechanism, vit]
+prerequisites: [vision-language-action-models, transformer, attention-mechanism, vit]
 failureModes: []
 sources:
   primary: black2024-pi0

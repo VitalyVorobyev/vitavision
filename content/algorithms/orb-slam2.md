@@ -6,7 +6,7 @@ tags: ["classical", "optimization", "stereo", "real-time"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [orb, bundle-adjustment, stereo-rectification, pose-estimation]
+prerequisites: [visual-slam, orb, bundle-adjustment, stereo-rectification, pose-estimation]
 failureModes: []
 relations:
   - type: generalized_by

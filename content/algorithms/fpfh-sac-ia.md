@@ -6,7 +6,7 @@ tags: ["local-descriptors", "robust-estimation", "classical"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: intermediate
-prerequisites: [feature-descriptors, ransac]
+prerequisites: [object-pose-estimation, feature-descriptors, ransac]
 failureModes: []
 sources:
   primary: rusu2009-fpfh

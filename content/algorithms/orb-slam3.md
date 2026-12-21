@@ -6,7 +6,7 @@ tags: ["classical", "optimization", "graph-based", "real-time"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [orb-slam, orb-slam2, bundle-adjustment, pose-estimation, feature-matching, orb, kannala-brandt-model, pinhole-camera-model]
+prerequisites: [visual-slam, orb-slam, orb-slam2, bundle-adjustment, pose-estimation, feature-matching, orb, kannala-brandt-model, pinhole-camera-model]
 failureModes: []
 sources:
   primary: campos2021-orb-slam3

@@ -6,7 +6,7 @@ tags: ["classical", "optimization", "linear-algebra"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: intermediate
-prerequisites: []
+prerequisites: [object-pose-estimation]
 failureModes: []
 relations:
   - type: feeds_into

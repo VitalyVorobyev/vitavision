@@ -24,6 +24,7 @@ export const conceptHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModul
   "monocular-depth-estimation": () => import("./content/concepts/monocular-depth-estimation.ts"),
   "non-maximum-suppression": () => import("./content/concepts/non-maximum-suppression.ts"),
   "normalization": () => import("./content/concepts/normalization.ts"),
+  "object-pose-estimation": () => import("./content/concepts/object-pose-estimation.ts"),
   "optical-flow": () => import("./content/concepts/optical-flow.ts"),
   "pinhole-camera-model": () => import("./content/concepts/pinhole-camera-model.ts"),
   "pose-estimation": () => import("./content/concepts/pose-estimation.ts"),
@@ -37,6 +38,9 @@ export const conceptHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModul
   "svd-null-space": () => import("./content/concepts/svd-null-space.ts"),
   "topological-grid-recovery": () => import("./content/concepts/topological-grid-recovery.ts"),
   "transformer": () => import("./content/concepts/transformer.ts"),
+  "vision-language-models": () => import("./content/concepts/vision-language-models.ts"),
+  "vision-language-action-models": () => import("./content/concepts/vision-language-action-models.ts"),
   "visual-anomaly-detection": () => import("./content/concepts/visual-anomaly-detection.ts"),
   "visual-servoing": () => import("./content/concepts/visual-servoing.ts"),
+  "visual-slam": () => import("./content/concepts/visual-slam.ts"),
 };

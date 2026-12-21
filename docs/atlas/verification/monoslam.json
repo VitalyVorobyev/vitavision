@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e304eef14925dde97f2702a16d4e40e19971714adbf14b82d04934edf7d94ab8",
+  "pageHash": "9dc5dbf66921ede34cec6b36627437b0553271c4d33a9c79f946b124ccd492c8",
   "sources": [
     {
       "id": "davison2007-monoslam",
@@ -852,5 +852,5 @@
       }
     }
   ],
-  "runNote": "wave 9 first pass; fixes applied as dictated"
+  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

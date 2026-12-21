@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "e98b7e41a532b25eae95be8aeac6692cdfedaff17251f63909e92aa91f78ddf0",
+  "pageHash": "f494515fc0d57965a26073c9276392f028ca7196cc4cf662a412f7267d6dfe63",
   "sources": [
     {
       "id": "tremblay2018-dope",
@@ -841,5 +841,5 @@
       }
     }
   ],
-  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; pointer line(s) to the comparison section(s) on the older page(s) added afterwards"
+  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; pointer line(s) to the comparison section(s) on the older page(s) added afterwards; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

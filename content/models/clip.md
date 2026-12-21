@@ -9,7 +9,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: vit
 params: "Text encoder 63M; image encoders RN50–RN50x64 and ViT-B/32–ViT-L/14@336px (default)"
-prerequisites: [transformer, attention-mechanism, self-supervised-learning]
+prerequisites: [vision-language-models, transformer, attention-mechanism, self-supervised-learning]
 failureModes: []
 sources:
   primary: radford2021-clip

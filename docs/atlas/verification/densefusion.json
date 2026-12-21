@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "891e86b2dc441618003a242d4117ce5fb75bce3bbb105081478f20e0ebf27601",
+  "pageHash": "b57a39b0ba6ca41fbd41d783e718b86a5382b6ebec3404ad8e5ed9c251fe6139",
   "sources": [
     {
       "id": "wang2019-densefusion",
@@ -665,5 +665,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 6 first pass; text fixes then applied as dictated, not re-read; a one-line pointer to the PoseCNN comparison section was added afterwards"
+  "runNote": "wave 6 first pass; text fixes then applied as dictated, not re-read; a one-line pointer to the PoseCNN comparison section was added afterwards; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

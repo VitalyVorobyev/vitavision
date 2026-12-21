@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d56713be496eea4362dd406806aa4c5a0e1d501ebd74d3ec23e95147270a825b",
+  "pageHash": "d0a0df9e6ae831559bad65d913cf0711c914f71febaa8b36403ce493ce7d47ff",
   "sources": [
     {
       "id": "qin2018-vins-mono",
@@ -1037,5 +1037,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9; full re-verification after the comparison section and relations were added; fixes applied as dictated"
+  "runNote": "wave 9; full re-verification after the comparison section and relations were added; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

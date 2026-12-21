@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "b395d5c3b7f6c6178e0fdc3a9e21b183d7fb242fc2911d24090e6b1e2e9cab7d",
+  "pageHash": "1b1f6b0551b36acaf42d4ac13ac7dbece7f87b3af6cddf1f1889330f5ca2fe4d",
   "sources": [
     {
       "id": "driess2023-palme",
@@ -874,5 +874,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; the Limitations label was turned into a heading during the verifier's run (it judged the new form); a feeds_into link to rt-2 added to the frontmatter as two page verifiers advised; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; the Limitations label was turned into a heading during the verifier's run (it judged the new form); a feeds_into link to rt-2 added to the frontmatter as two page verifiers advised; 2026-12-13 hash refreshed without re-verification: frontmatter domain changed from representation-learning to robot-guidance (new domain, owner's decision); body unchanged; 2026-12-21: frontmatter only, survey concept vision-language-action-models added to prerequisites, body unchanged, pageHash refreshed"
 }

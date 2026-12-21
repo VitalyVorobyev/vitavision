@@ -654,6 +654,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 18,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "bundle-adjustment",
         "pose-estimation",
         "image-pyramid",
@@ -923,6 +924,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "feature-descriptors",
         "ransac"
       ],
@@ -1669,7 +1671,9 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "difficulty": "intermediate",
       "readingTimeMinutes": 16,
       "access": "public",
-      "prerequisites": [],
+      "prerequisites": [
+        "object-pose-estimation"
+      ],
       "failureModes": [],
       "relations": [
         {
@@ -1785,6 +1789,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 14,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "icp-registration",
         "pose-estimation"
       ],
@@ -2116,6 +2121,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "image-pyramid",
         "pose-estimation",
         "optical-flow"
@@ -2282,6 +2288,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 18,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "pinhole-camera-model",
         "camera-distortion-models",
         "pose-estimation",
@@ -2325,6 +2332,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 14,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "pose-estimation",
         "pinhole-camera-model",
         "epipolar-geometry",
@@ -2439,6 +2447,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 18,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "orb",
         "bundle-adjustment",
         "pose-estimation",
@@ -2493,6 +2502,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "orb",
         "bundle-adjustment",
         "stereo-rectification",
@@ -2536,6 +2546,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 18,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "orb-slam",
         "orb-slam2",
         "bundle-adjustment",
@@ -2722,7 +2733,9 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
       "access": "public",
-      "prerequisites": [],
+      "prerequisites": [
+        "object-pose-estimation"
+      ],
       "failureModes": [],
       "tags": [
         "classical",
@@ -2780,6 +2793,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "bundle-adjustment",
         "pose-estimation",
         "feature-matching",
@@ -3255,6 +3269,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "lucas-kanade",
         "bundle-adjustment",
         "pose-estimation",
@@ -3457,6 +3472,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 21,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "bundle-adjustment",
         "pose-estimation",
         "epipolar-geometry",
@@ -4275,6 +4291,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -4325,6 +4342,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "vit",
@@ -4495,6 +4513,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "self-supervised-learning"
@@ -4594,6 +4613,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 16,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "bundle-adjustment",
         "ransac",
@@ -4768,6 +4788,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation"
       ],
       "failureModes": [],
@@ -5036,6 +5057,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 15,
       "access": "public",
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "convolutional-neural-network",
@@ -5284,6 +5306,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "pinhole-camera-model"
       ],
@@ -5405,6 +5428,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
+        "visual-slam",
         "bundle-adjustment",
         "optical-flow",
         "pose-estimation",
@@ -5872,6 +5896,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "self-supervised-learning",
@@ -5969,6 +5994,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 14,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation"
       ],
       "failureModes": [],
@@ -6085,6 +6111,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "detr",
         "transformer",
         "attention-mechanism"
@@ -6240,6 +6267,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "vit",
@@ -6716,6 +6744,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 14,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation"
       ],
       "failureModes": [],
@@ -7077,6 +7106,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "ransac"
       ],
@@ -7121,6 +7151,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 13,
       "access": "public",
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -7181,6 +7212,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit",
@@ -7238,6 +7270,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 13,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "vit",
         "clip",
         "detr",
@@ -7290,6 +7323,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -7449,6 +7483,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 18,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "pinhole-camera-model"
       ],
@@ -7521,6 +7556,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "ransac",
         "pinhole-camera-model"
@@ -7913,6 +7949,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism"
       ],
@@ -7967,6 +8004,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 7,
       "access": "public",
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -8188,6 +8226,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "clip",
         "vit",
         "transformer"
@@ -8252,6 +8291,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
+        "vision-language-models",
         "siglip",
         "clip",
         "vit",
@@ -9042,6 +9082,7 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -9700,6 +9741,49 @@ export const conceptPages: ConceptIndexEntry[] = [
     }
   },
   {
+    "slug": "object-pose-estimation",
+    "frontmatter": {
+      "title": "Object Pose Estimation (6-DoF)",
+      "summary": "Estimating the rigid pose of an object in the camera frame: instance-level, category-level and novel-object settings, input modalities, pose-error metrics and symmetry handling, and the registration, keypoint-PnP, dense-correspondence and render-and-compare back-ends of eleven methods.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 20,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model",
+        "ransac",
+        "feature-descriptors",
+        "bundle-adjustment"
+      ],
+      "failureModes": [],
+      "tags": [
+        "pose-estimation",
+        "survey"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "hodan2018-bop",
+        "references": [
+          "besl1992-icp",
+          "rusu2009-fpfh",
+          "drost2010-ppf",
+          "xiang2018-posecnn",
+          "peng2019-pvnet",
+          "wang2019-densefusion",
+          "tremblay2018-dope",
+          "wang2019-nocs",
+          "labbe2020-cosypose",
+          "labbe2022-megapose",
+          "wen2024-foundationpose"
+        ],
+        "notes": "Survey of eleven object-pose methods, drafted from the verified research notes of their\npapers; the BOP benchmark paper supplies the pose-error metrics. Each statement about a\nmethod is that method's own paper's. Accuracy figures are left to the method pages.\n"
+      },
+      "date": "2026-12-21",
+      "year": 2018
+    }
+  },
+  {
     "slug": "optical-flow",
     "frontmatter": {
       "title": "Optical Flow",
@@ -10050,6 +10134,81 @@ export const conceptPages: ConceptIndexEntry[] = [
     }
   },
   {
+    "slug": "vision-language-models",
+    "frontmatter": {
+      "title": "Vision-Language Models",
+      "summary": "Models that pair images with text: dual encoders trained with a contrastive loss, bridges from a frozen image encoder to a language model, and detectors queried by text, with what each of nine methods trains and what it keeps frozen.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 14,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "self-supervised-learning",
+        "knowledge-distillation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "survey"
+      ],
+      "domain": "representation-learning",
+      "sources": {
+        "primary": "radford2021-clip",
+        "references": [
+          "zhai2023-siglip",
+          "tschannen2025-siglip2",
+          "li2022-blip",
+          "li2023-blip2",
+          "alayrac2022-flamingo",
+          "liu2023-llava",
+          "minderer2022-owlvit",
+          "liu2024-grounding-dino"
+        ],
+        "notes": "Survey of nine vision-language methods, drafted from the verified research notes of the\neight papers after CLIP and, for CLIP, from the published clip page. Each statement about\na method is that method's own paper's; cross-method statements are attributed to the\npaper that makes them.\n"
+      },
+      "date": "2026-12-21",
+      "year": 2021
+    }
+  },
+  {
+    "slug": "vision-language-action-models",
+    "frontmatter": {
+      "title": "Vision-Language-Action Models",
+      "summary": "Policies that map camera images, a language instruction and optionally proprioception to robot actions, described by action representation (discretised tokens, diffusion denoising, flow matching, text plans), backbone, action-chunk horizon, training data and control rate.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 16,
+      "access": "public",
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vision-language-models"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "survey"
+      ],
+      "domain": "robot-guidance",
+      "sources": {
+        "primary": "brohan2023-rt2",
+        "references": [
+          "brohan2023-rt1",
+          "driess2023-palme",
+          "chi2023-diffusion-policy",
+          "octo2024-octo",
+          "kim2024-openvla",
+          "black2024-pi0"
+        ],
+        "notes": "Survey of seven robot-policy papers, drafted from their verified research notes. Success\nrates and task counts are left to the method pages; this page describes mechanisms.\nCross-method statements are attributed to the paper that makes them.\n"
+      },
+      "date": "2026-12-21",
+      "year": 2023
+    }
+  },
+  {
     "slug": "visual-anomaly-detection",
     "frontmatter": {
       "title": "Visual Anomaly Detection",
@@ -10113,6 +10272,53 @@ export const conceptPages: ConceptIndexEntry[] = [
       },
       "date": "2026-12-13",
       "year": 2006
+    }
+  },
+  {
+    "slug": "visual-slam",
+    "frontmatter": {
+      "title": "Visual SLAM and Visual Odometry",
+      "summary": "Estimating camera poses and a map from images: reprojection, photometric and depth error models, filtering, sliding-window and keyframe optimisation, pose graphs, scale and sensor handling, with twelve methods from MonoSLAM to DROID-SLAM in one table.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 19,
+      "access": "public",
+      "prerequisites": [
+        "pose-estimation",
+        "bundle-adjustment",
+        "feature-matching",
+        "epipolar-geometry",
+        "optical-flow",
+        "image-pyramid",
+        "pinhole-camera-model",
+        "ransac"
+      ],
+      "failureModes": [],
+      "tags": [
+        "optimization",
+        "real-time",
+        "survey"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "campos2021-orb-slam3",
+        "references": [
+          "davison2007-monoslam",
+          "klein2007-ptam",
+          "mourikis2007-msckf",
+          "newcombe2011-kinectfusion",
+          "engel2014-lsd-slam",
+          "forster2014-svo",
+          "murartal2015-orb-slam",
+          "murartal2017-orb-slam2",
+          "engel2018-dso",
+          "qin2018-vins-mono",
+          "teed2021-droid-slam"
+        ],
+        "notes": "Survey of twelve SLAM and visual-odometry methods, drafted from the verified research\nnotes of their papers. Each equation is in its own paper's notation; each statement\nabout a method is that method's own paper's.\n"
+      },
+      "date": "2026-12-21",
+      "year": 2021
     }
   }
 ];

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "a3753647d03b8755adcbe396b580bb1092998ce91121b39ad5f75696c06fb47e",
+  "pageHash": "366e4609957f703c1889707bc773eb35114beafef8c1deb389f285b31b40aea6",
   "sources": [
     {
       "id": "newcombe2011-kinectfusion",
@@ -629,5 +629,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9 first pass; fixes applied as dictated"
+  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
 }

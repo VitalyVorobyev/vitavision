@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c0bb2f0272f23257453a0c4adf436b0b2f99bf31e843f7ac0dc987e070cd1174",
+  "pageHash": "87c99acab3f368686fc039daf731e7365049f8f6c13ab269b294f217cc74270b",
   "sources": [
     {
       "id": "labbe2020-cosypose",
@@ -705,5 +705,5 @@
       }
     }
   ],
-  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; pointer line(s) to the comparison section(s) on the older page(s) added afterwards; an extended_by link to megapose (judged by the MegaPose page verifier) added to the frontmatter"
+  "runNote": "wave 6 part 2 first pass; text fixes then applied as dictated, not re-read; pointer line(s) to the comparison section(s) on the older page(s) added afterwards; an extended_by link to megapose (judged by the MegaPose page verifier) added to the frontmatter; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

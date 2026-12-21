@@ -9,7 +9,7 @@ author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: vit
 params: "ViT-B 86M, L 303M, So400m 400M, g 1B"
-prerequisites: [siglip, clip, vit, transformer, self-supervised-learning, knowledge-distillation]
+prerequisites: [vision-language-models, siglip, clip, vit, transformer, self-supervised-learning, knowledge-distillation]
 failureModes: []
 sources:
   primary: tschannen2025-siglip2

@@ -1,0 +1,1025 @@
+{
+  "slug": "vision-language-models",
+  "kind": "concept",
+  "verifiedAt": "2026-12-21",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "6a61335196cb9a5f1401345b3e9fad9f883801b65900c9c000e4553fa4b7996a",
+  "sources": [
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "zhai2023-siglip",
+      "cacheFile": "docs/papers/.cache/zhai2023-siglip.txt",
+      "cacheHash": "2ce74ec8563ce842e53d7fe3fc839bc0d6fc9e86cbce134345923067d2eca748",
+      "reason": "other: zhai2023-siglip.html is effectively empty (187 chars); the .txt is usable but equations are garbled, so SigLIP equations were checked on the rendered PDF page 3."
+    },
+    {
+      "id": "zhai2023-siglip",
+      "cacheFile": "docs/papers/.cache/zhai2023-siglip.html",
+      "cacheHash": "2763489235028a2e0b95d07dfe6304ab59a0d05402131b77e21d9095745765fe",
+      "reason": "other: zhai2023-siglip.html is effectively empty (187 chars); the .txt is usable but equations are garbled, so SigLIP equations were checked on the rendered PDF page 3."
+    },
+    {
+      "id": "zhai2023-siglip",
+      "cacheFile": "docs/papers/.cache/zhai2023-siglip.pdf",
+      "cacheHash": "2efade8de3baeffe9eba759aab9f510ea8f8ac3c365f02f0da75d9baf9ffa2db",
+      "reason": "other: zhai2023-siglip.html is effectively empty (187 chars); the .txt is usable but equations are garbled, so SigLIP equations were checked on the rendered PDF page 3."
+    },
+    {
+      "id": "tschannen2025-siglip2",
+      "cacheFile": "docs/papers/.cache/tschannen2025-siglip2.txt",
+      "cacheHash": "85d2a6be12f637b185a333362b8a7faece1bc490223323162acea307f5c343e1"
+    },
+    {
+      "id": "tschannen2025-siglip2",
+      "cacheFile": "docs/papers/.cache/tschannen2025-siglip2.html",
+      "cacheHash": "5ae6f86eee9e6c8f0dbf862f9bbc6c58bd62c63b2d7a687865ab350b21eefd27"
+    },
+    {
+      "id": "tschannen2025-siglip2",
+      "cacheFile": "docs/papers/.cache/tschannen2025-siglip2.pdf",
+      "cacheHash": "b840240c075aad94d46f739712c594cb6848d0bf0e5b516da5d8da7586ad6bb9"
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.txt",
+      "cacheHash": "2b90ce6edd26289bdcba0802f9ce8ee86d74e51b827f9afc77fc21ab74cf6ee9"
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.html",
+      "cacheHash": "0f461bb803609cd79f74e165516b739ae229eaa47d2c1ccc5d21af402cc3f597"
+    },
+    {
+      "id": "li2022-blip",
+      "cacheFile": "docs/papers/.cache/li2022-blip.pdf",
+      "cacheHash": "d957b2efb56f8b0a5b7bb630c7a93bc045f45c96e86f20e00f4b4e9f3040a2b0"
+    },
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.txt",
+      "cacheHash": "a050d22716641c67eba7af5b5e36869b84cf5cad84e4cad2edfb017e96a1c569"
+    },
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.html",
+      "cacheHash": "001c8b70b54c0cd3f2842f2d70dbb3396bb548be3372bdf72cbde09f6304c030"
+    },
+    {
+      "id": "li2023-blip2",
+      "cacheFile": "docs/papers/.cache/li2023-blip2.pdf",
+      "cacheHash": "d59913d16edf1dc7e661ca3510c6efaa2b001146840d2e464a7fde980d088dd2"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.txt",
+      "cacheHash": "7645da209dd96389df5b2ecbfd613b8785434a6d31290e85e0a0f8789e08fa4e"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.html",
+      "cacheHash": "9d41717a416842afa33ed6fb77dc8ce252393f098104a4fd2c4f948dc45e67de"
+    },
+    {
+      "id": "alayrac2022-flamingo",
+      "cacheFile": "docs/papers/.cache/alayrac2022-flamingo.pdf",
+      "cacheHash": "27af622bf50987fd98a03451a27a670adfaeefd5218a3e990b37abc326ba63f0"
+    },
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.txt",
+      "cacheHash": "a30a43f590b9d667a72e06fd54c87cd3b496ad3e22c1bca3935e3f88ae14f552"
+    },
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.html",
+      "cacheHash": "3443fe2fb143328058d6400b4bbef82c41e268043fed8f7589ea3bb7f12298cf"
+    },
+    {
+      "id": "liu2023-llava",
+      "cacheFile": "docs/papers/.cache/liu2023-llava.pdf",
+      "cacheHash": "dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf"
+    },
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.txt",
+      "cacheHash": "0ea2828b30e07ae161233c7ccda8d7f1e49eaed3583b67f10cd969123ded150b"
+    },
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.html",
+      "cacheHash": "e67ade69b9c64203d396512272ba0556765c6f1c446d7f25cf22526c516c51c6"
+    },
+    {
+      "id": "minderer2022-owlvit",
+      "cacheFile": "docs/papers/.cache/minderer2022-owlvit.pdf",
+      "cacheHash": "3d38f1ae5c64a45203c51e3dda842dfc866228e744952d52547de55f284cd23d"
+    },
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.txt",
+      "cacheHash": "8a8b19816c92321decd14ba680f4d0f8f8f74a05f9c55b9a8483d8b2217faebe"
+    },
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.html",
+      "cacheHash": "5ce343430b6b83d08364509d8d1383c664df6acb82c70a8f5525b06e7c9e853e"
+    },
+    {
+      "id": "liu2024-grounding-dino",
+      "cacheFile": "docs/papers/.cache/liu2024-grounding-dino.pdf",
+      "cacheHash": "ba1c64ec2ac4fedeb50b269eadc994456a8428dbe64a8dba2673f22df0fa20b3"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 100,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Open-vocabulary detectors (OWL-ViT, Grounding DINO) replace the fixed classification layer of a detector by embeddings of free-text queries.",
+      "sourceQuote": "we follow prior work and use text embeddings, rather than",
+      "sourceLocator": "Sec. 3.1 Open-vocabulary object detection",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Training data are image-text pairs, interleaved web pages or, for the two detectors, detection data in addition (Grounding DINO also grounding and caption data).",
+      "sourceQuote": "grounding data, and caption data, and",
+      "sourceLocator": "Abstract",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "CLIP components: image encoder (modified ResNet or ViT) and Transformer text encoder",
+      "sourceQuote": "# image_encoder - ResNet or Vision Transformer",
+      "sourceLocator": "Fig. 3 / Sec. 2.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "CLIP training objective: symmetric contrastive cross-entropy over in-batch pairings",
+      "sourceQuote": "mize a symmetric cross entropy loss over these similarity",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "CLIP training data: 400 million (image, text) pairs scraped from the internet",
+      "sourceQuote": "text) pairs collected form a variety of publicly available",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "CLIP output: image and text embeddings; zero-shot classifier built from class-name strings",
+      "sourceQuote": "of a linear classifier based on the text specifying the visual",
+      "sourceLocator": "Sec. 3.1.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "SigLIP components: ViT image tower, Transformer text tower",
+      "sourceQuote": "adopt the vision transformer architecture [17] for images",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "SigLIP: both trained (SigLIP) or locked image tower with precomputed embeddings (SigLiT)",
+      "sourceQuote": "Following [59], we use the same precomputed embed-",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "SigLIP objective: independent pairwise sigmoid loss with learnable temperature and bias",
+      "sourceQuote": "introduce an additional learnable bias term b similar to the",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "SigLIP data: WebLI; multilingual variant on 100 languages",
+      "sourceQuote": "100 languages from the WebLI dataset [13]. With multi-",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "SigLIP output: image and text embeddings for zero-shot transfer and retrieval",
+      "sourceQuote": "sults on the ImageNet dataset [14] and zero-shot retrieval",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "SigLIP 2 components: SigLIP architecture; MAP pooling head; decoder used during pretraining only; decoder not released; both towers trained",
+      "sourceQuote": "is not part of the model release.",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "SigLIP 2 objective: SigLIP loss plus decoder loss, self-distillation and masked prediction",
+      "sourceQuote": "and masked prediction as in the DINO line",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "SigLIP 2 data: WebLI, 10 billion images and 12 billion alt-texts in 109 languages",
+      "sourceQuote": "billion images and 12 billion alt-texts covering",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "SigLIP 2 output: released checkpoints at four sizes; NaFlex variable-resolution variant",
+      "sourceQuote": "release model checkpoints at four sizes: ViT-B (86M), L (303M), So400m (400M), and g (1B).",
+      "sourceLocator": "Abstract",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "BLIP components: ViT image encoder and BERT-style text transformer used as unimodal encoder, image-grounded encoder or image-grounded decoder",
+      "sourceQuote": "operate in one of the three functionalities:",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "BLIP objective: image-text contrastive, image-text matching and language-modeling losses",
+      "sourceQuote": "We jointly optimize three objectives during pre-training,",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "BLIP data: web pairs plus COCO and Visual Genome, bootstrapped by a captioner and a filter (CapFilt)",
+      "sourceQuote": "(COCO and Visual Genome (Krishna et al., 2017)), and",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "BLIP output: retrieval scores, captions, VQA answers",
+      "sourceQuote": "of vision-language tasks, such as image-text re-",
+      "sourceLocator": "Abstract",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "BLIP-2 components: frozen image encoder, Q-Former, frozen LLM; Q-Former only trained (image encoder also finetuned for retrieval)",
+      "sourceQuote": "w/o LLM. Specifically, we finetune the image encoder to-",
+      "sourceLocator": "Abstract; Sec. 4.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "BLIP-2 objective: stage 1: contrastive, image-grounded generation and matching; stage 2: language modeling on the LLM",
+      "sourceQuote": "we jointly optimize three pre-training objectives that share",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "BLIP-2 data: 129M images with CapFilt captions",
+      "sourceQuote": "BLIP with 129M images in total, including COCO (Lin",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "BLIP-2 output: generated text; image-text similarity from stage 1",
+      "sourceQuote": "ation, we directly finetune the first-stage-pretrained model",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Flamingo components: frozen NFNet-F6, Perceiver Resampler, gated cross-attention blocks inside a frozen Chinchilla LM",
+      "sourceQuote": "Free ResNet (NFNet) [10] – we use the F6 model. We pretrain the vision encoder using a contrastive",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Flamingo: Resampler and gated blocks trained",
+      "sourceQuote": "we maintain a fixed-size frozen vision encoder and trainable Perceiver Resampler across the different",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Flamingo objective: autoregressive text likelihood given interleaved images",
+      "sourceQuote": "Flamingo models the likelihood of text 𝑦 conditioned on interleaved images and videos 𝑥 as follows:",
+      "sourceLocator": "Sec. 2, Eq. (1)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Flamingo data: interleaved web pages (M3W), ALIGN and LTIP image-text pairs, video-text pairs (VTP)",
+      "sourceQuote": "for training: M3W, ALIGN, LTIP and VTP with weights 𝜆𝑚 of 1.0, 0.2, 0.2 and 0.03 respectively.",
+      "sourceLocator": "App. B.1.2",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Flamingo output: free-form text from few-shot prompts",
+      "sourceQuote": "Once Flamingo is trained, we use it to tackle a visual task by conditioning it on a multimodal",
+      "sourceLocator": "Sec. 2.5",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "LLaVA components: frozen CLIP ViT-L/14, linear projection, Vicuna LLM; stage 1: projection; stage 2: projection and LLM",
+      "sourceQuote": "Stage 2: Fine-tuning End-to-End. We always keep the visual encoder weights frozen, and continue",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "LLaVA objective: autoregressive likelihood on assistant tokens",
+      "sourceQuote": "<STOP> = ###. The model is trained to predict the assistant answers and where to stop, and thus",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "LLaVA data: filtered CC3M captions; GPT-generated instruction data",
+      "sourceQuote": "and training efficiency, we filter CC3M to 595K image-text pairs. Please see Appendix for details",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "LLaVA output: free-form text answers about one image",
+      "sourceQuote": "For an input image Xv , we consider the pre-trained CLIP visual encoder ViT-L/14 [40], which",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "OWL-ViT components: ViT with pooling removed, per-token box and class-embedding heads, text encoder; no decoder, no fusion",
+      "sourceQuote": "no fusion between image and text encoders. Although early fusion seems intu-",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "OWL-ViT: both encoders fine-tuned end-to-end",
+      "sourceQuote": "matching loss [6]. Both the image and the text model are fine-tuned end-to-end.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "OWL-ViT objective: bipartite matching with focal sigmoid cross-entropy",
+      "sourceQuote": "therefore use focal sigmoid cross-entropy [48] instead of softmax cross-entropy",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "OWL-ViT data: contrastive pretraining on image-text pairs, then detection datasets",
+      "sourceQuote": "contrastively using image-text pairs, similar to CLIP [33], ALIGN [19], and LiT [44].",
+      "sourceLocator": "Sec. 1 / Fig. 1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "OWL-ViT output: one box and per-query probability for every image token",
+      "sourceQuote": "model then becomes to predict, for each object, a bounding box and a probability",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Grounding DINO components: Swin image backbone, BERT text backbone, feature enhancer, cross-modality decoder",
+      "sourceQuote": "leveraged BERT-base [8] from Hugging Face [49] as text backbones. As we focus",
+      "sourceLocator": "Sec. 4 implementation details",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Grounding DINO objective: L1 and GIoU box losses; contrastive loss between objects and language tokens",
+      "sourceQuote": "contrastive loss between predicted objects and language tokens for classification.",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Grounding DINO data: detection, grounding and caption data",
+      "sourceQuote": "grounding data, and caption data, and",
+      "sourceLocator": "Abstract",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Grounding DINO output: boxes with phrases from the input text",
+      "sourceQuote": "grounded pre-training, which can detect arbitrary objects with human",
+      "sourceLocator": "Abstract",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "CLIP projects each representation by one linear map and l2-normalises it; no non-linear projection head is used.",
+      "sourceQuote": "We instead use only a linear projection to map from each en-",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "For a minibatch of N pairs the model predicts which N of the N x N pairings co-occurred.",
+      "sourceQuote": "predict which of the N × N possible (image, text) pairings",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "logits = I_e T_e^T exp(t), L = 1/2 (L_i + L_t)",
+      "sourceQuote": "logits = np.dot(I_e, T_e.T) * np.exp(t)",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "L_i and L_t are cross-entropy along the two axes of the logit matrix.",
+      "sourceQuote": "loss_i = cross_entropy_loss(logits, labels, axis=0)",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The temperature t is learned, initialised to the equivalent of tau_0 = 0.07, and clipped so that logits are never scaled by more than 100.",
+      "sourceQuote": "τ was initialized to the equivalent of 0.07 from (Wu et al.,",
+      "sourceLocator": "Sec. 2.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "At inference the text encoder acts as a hypernetwork; class-name strings yield the weights of a classifier with L2-normalised inputs and weights, no bias and temperature scaling.",
+      "sourceQuote": "L2-normalized inputs, L2-normalized weights, no bias, and",
+      "sourceLocator": "Sec. 3.1.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The template 'A photo of a {label}.' instead of a bare class name improves ImageNet accuracy by 1.3%.",
+      "sourceQuote": "accuracy on ImageNet by 1.3%.",
+      "sourceLocator": "Sec. 3.1.4",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "SigLIP softmax loss: -1/(2|B|) sum_i ( log e^{t x_i.y_i}/sum_j e^{t x_i.y_j} + log e^{t x_i.y_i}/sum_j e^{t x_j.y_i} ), x_i=f(I_i)/||f(I_i)||, y_i=g(T_i)/||g(T_i)||, t=exp(t')",
+      "sourceQuote": "is independently performed two times: across images and",
+      "sourceLocator": "Sec. 3.1 (checked on PDF p.3)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Sigmoid loss: -1/|B| sum_i sum_j log 1/(1+e^{z_ij(-t x_i.y_j + b)}), z_ij = 1 for matching pairs and -1 otherwise",
+      "sourceQuote": "equals 1 if they are paired and −1 otherwise. At initial-",
+      "sourceLocator": "Sec. 3.2 (checked on PDF p.3)",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "t' and b are initialised to log 10 and -10.",
+      "sourceQuote": "temperature t. We initialize t0 and b to log 10 and −10 re-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "No global normalisation is needed, so the loss can be computed in chunks across devices, reducing the pairwise-similarity memory from |B|^2 to b^2 for per-device batch size b.",
+      "sourceQuote": "duced from |B|2 to b2 (for sum C). Usually b is constant as",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "The SigLIP paper states that the sigmoid loss performs significantly better than softmax when the batch size is smaller than 16 k and that the gap closes as the batch grows.",
+      "sourceQuote": "16 k. As the train batch size grows, the gap closes. Impor-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "The 16 k threshold comes from the SigLiT setting (locked precomputed image embeddings); in the from-scratch comparison against a softmax CLIP baseline on WebLI, SigLIP is ahead below 32 k.",
+      "sourceQuote": "32 k batch size, SigLIP outperforms CLIP (WebLI) base-",
+      "sourceLocator": "Sec. 4.1 (SigLiT) and Sec. 4.2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "SigLIP 2 keeps the SigLIP architecture and sigmoid loss and adds three ingredients in a staged recipe.",
+      "sourceQuote": "a single run we follow a staged approach as",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "A transformer decoder with cross-attention on the un-pooled vision features is trained on captioning, referring-expression prediction and grounded captioning, with its loss added to the SigLIP loss at equal weight.",
+      "sourceQuote": "ing the two losses with equal weight. Unlike",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Self-distillation and masked prediction are added for the last 20% of training",
+      "sourceQuote": "We add these losses at 80% of training com-",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "masked prediction replaces 50% of embedded patches with mask tokens",
+      "sourceQuote": "objective from [38]. We replace 50% of the em-",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "For the smallest models a final stage selects 32k batches from a super-batch by active data curation, and trains with the sigmoid loss only.",
+      "sourceQuote": "select an optimal batch of size 32k from a larger",
+      "sourceLocator": "Sec. 2.5",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "BLIP pre-trains one model with three objectives, one per functionality: ITC with a momentum encoder, ITM with hard-negative mining, and autoregressive LM loss with label smoothing 0.1.",
+      "sourceQuote": "text in an autoregressive manner. We apply a label smooth-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "CapFilt finetunes a captioner and a filter from the same pre-trained model",
+      "sourceQuote": "and the filter are initialized from the same pre-trained MED",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "the captioner generates one synthetic caption per web image by nucleus sampling with threshold p=0.9",
+      "sourceQuote": "p = {0.85, 0.9, 0.95} give similar pre-training results,",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "the filter discards texts that the matching head predicts as unmatched",
+      "sourceQuote": "as unmatched to the image. Finally, we combine the filtered",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "p(y|x) = prod_{l=1}^{L} p(y_l | y_<l, x_<=l), where x_<=l is the set of images and videos preceding token y_l",
+      "sourceQuote": "of images/videos preceding token 𝑦ℓ in the interleaved sequence and 𝑝 is parametrized by a Flamingo",
+      "sourceLocator": "Sec. 2, Eq. (1)",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "LLaVA trains the standard autoregressive likelihood over the answer tokens only.",
+      "sourceQuote": "Table 2. We perform instruction-tuning of the LLM on the prediction tokens, using its original",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "BLIP-2 stage 1 uses image-grounded text generation beside contrastive and matching losses, and stage 2 uses a language-modeling loss for decoder LLMs and a prefix language-modeling loss for encoder-decoder LLMs.",
+      "sourceQuote": "encoder-decoder-based LLMs, we pre-train with the prefix",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "SigLIP 2 [adds a] generative loss to a contrastive stage",
+      "sourceQuote": "SigLIP [71] with LocCa [62] by simply combin-",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "LLaVA projects grid features Z_v = g(X_v) of the frozen CLIP ViT-L/14 into the word-embedding space of the LLM by one trainable matrix: H_v = W . Z_v",
+      "sourceQuote": "Hv = W · Zv , with Zv = g(Xv )",
+      "sourceLocator": "Sec. 4.1, Eq. (1)",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Stage 1 trains W alone on 595K filtered caption pairs; stage 2 trains W and the LLM on 158K generated instruction samples.",
+      "sourceQuote": "frozen, and maximize the likelihood of (3) with trainable parameters θ = W (the projection matrix)",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "The LLaVA paper names the gated cross-attention of Flamingo and the Q-Former of BLIP-2 as richer connectors left to future work.",
+      "sourceQuote": "in Flamingo [2] and Q-former in BLIP-2 [28]. We leave exploring possibly more effective and",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "liu2023-llava",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "BLIP-2 inserts a Q-Former of 188M parameters between a frozen image encoder and a frozen LLM.",
+      "sourceQuote": "initialized. In total, Q-Former contains 188M parameters.",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "It holds 32 learnable queries of dimension 768 that self-attend and cross-attend to the frozen image features.",
+      "sourceQuote": "In our experiments, we use 32 queries where each query",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "A fully-connected layer projects the query outputs to the LLM embedding dimension, and the projected queries are prepended to the LLM input as soft visual prompts.",
+      "sourceQuote": "text embeddings. They function as soft visual prompts that",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "The BLIP-2 paper observes that without stage 1 the Q-Former is similar to the Perceiver Resampler in Flamingo.",
+      "sourceQuote": "Perceiver Resampler in Flamingo",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Flamingo maps a variable number of visual features to 64 visual tokens with a Perceiver Resampler, then inserts gated cross-attention and feed-forward blocks between frozen language-model blocks.",
+      "sourceQuote": "visual outputs (64), reducing the computational complexity of the vision-text cross-attention. Similar",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Each gate is tanh(alpha) with alpha a learned scalar per layer initialised to 0, so the model equals the original language model at initialisation",
+      "sourceQuote": "connection, where 𝛼 is a layer-specific learnable scalar initialized to 0 [4]. Thus, at initialization, the",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "y = y + tanh(alpha_xattn) * attention(q=y, kv=x)",
+      "sourceQuote": "y = y + tanh(alpha_xattn) * attention(q=y, kv=x)",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Image-causal masking restricts each text token to the visual tokens of the single image that most recently preceded it.",
+      "sourceQuote": "token, the model attends to the visual tokens of the image that appeared just before it in the interleaved",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "OWL-ViT removes the final token pooling and projection of a ViT, projects every output token to a class embedding, predicts a box for every token with a small MLP, and replaces the fixed classification weights by text-query embeddings.",
+      "sourceQuote": "To adapt the image encoder for detection, we remove the token pooling and final",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Queries are encoded independently of the image, so a query embedding can also be image-derived.",
+      "sourceQuote": "can supply image- instead of text-derived embeddings as queries to the classifi-",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "The paper states that its setup is simplified relative to DETR in that it uses no decoder.",
+      "sourceQuote": "Our work also simplifies DETR, in that we do not use a decoder. Compared",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Training uses DETR's bipartite matching loss with focal sigmoid cross-entropy and per-image positive, negative and pseudo-negative queries.",
+      "sourceQuote": "add them as “pseudo-negatives” to have at least 50 negatives per image [47].",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Grounding DINO fuses language in the neck, query initialisation and head of a DETR-family detector.",
+      "sourceQuote": "interact with language information easily. Under this principle, we design three",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "I_{N_q} = Top_{N_q}( Max^{(-1)}( X_I X_T^T ) ), with the maximum taken over the last dimension; picks the N_q image tokens most similar to any text token",
+      "sourceQuote": "The function Max(−1) executes the max operation along the −1 dimension, and",
+      "sourceLocator": "Sec. 3.2, Eq. (1)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Each decoder layer adds a text cross-attention layer to the DINO decoder layer.",
+      "sourceQuote": "decoder layer. Each decoder layer has an extra text cross-attention layer compared",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Attention masks block attention between unrelated category names in a concatenated prompt.",
+      "sourceQuote": "unwanted word interactions, we introduce attention masks to block attentions",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Classification is a contrastive loss between predicted objects and language tokens.",
+      "sourceQuote": "contrastive loss between predicted objects and language tokens for classification.",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "CLIP clips the learned temperature so logits are scaled by at most 100, which was found necessary to prevent training instability.",
+      "sourceQuote": "than 100 which we found necessary to prevent training in-",
+      "sourceLocator": "Sec. 2.5",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "with b=0 and t'=log 1 the ImageNet zero-shot score drops to 53.7 against 63.0 in the paper's ablation.",
+      "sourceQuote": "0            log 1         53.7      73.2           53.8",
+      "sourceLocator": "Table 4",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "SigLIP lowers the Adam and AdaFactor beta2 to 0.95 for large-batch stability.",
+      "sourceQuote": "AdaFactor from its default 0.999 to 0.95 (which was sug-",
+      "sourceLocator": "Sec. 4.7 Stabilizing large-batch training",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "That paper reports that, in the SigLiT setting, performance saturates around 32 k for both losses; for SigLIP the sigmoid loss peaks at 32 k and the softmax loss at 98 k.",
+      "sourceQuote": "size 32 k, whereas the softmax loss required 98 k for optimal",
+      "sourceLocator": "Fig. 2 caption; Sec. 4.2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Flamingo reports that training without the zero-initialised tanh gating was unstable.",
+      "sourceQuote": "to training instabilities. Next, we ablate different conditioning architectures in row (iv). VANILLA",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "alayrac2022-flamingo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "BLIP-2 converts the frozen image encoder and LLM to FP16 (BFloat16 for FlanT5) with no performance degradation compared with 32-bit models.",
+      "sourceQuote": "we use BFloat16. We found no performance degradation",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "li2023-blip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "OWL-ViT fine-tunes the text encoder with a learning rate 100x lower than the image encoder, and reports that freezing it yields poor results.",
+      "sourceQuote": "terestingly, freezing the text encoder completely yields poor results. Second, we",
+      "sourceLocator": "Sec. 4.5 Stabilizing Optimization",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "SigLIP 2 interpolates its NaFlex variant between training resolutions but reports that it does not extrapolate well.",
+      "sourceQuote": "training resolutions, but does not extrapolate well (not shown).",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "Grounding DINO uses N_q = 900 queries and a maximum of 256 text tokens; 1200 and 1500 queries give marginal changes.",
+      "sourceQuote": "By default, we use 900 queries in our model following DINO. We set the",
+      "sourceLocator": "Sec. 4.1 / App. (Table 15)",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "When BLIP's captioner and filter share parameters, the noise ratio is 8% against 25% for decoupled finetuning; the paper attributes the drop to confirmation bias.",
+      "sourceQuote": "indicated by the lower noise ratio (8% compared to 25%).",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "owl-vit: image tower from vit, matching loss from detr",
+      "sourceQuote": "We use the bipartite matching loss introduced by DETR [6], but adapt it",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "minderer2022-owlvit",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "The BLIP paper interprets CapFilt as a way to perform knowledge distillation in vision-language pre-training",
+      "sourceQuote": "tions as the teacher, our proposed CapFilt can be interpreted",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "SigLIP 2 describes its small-model stage as implicit distillation via active data curation.",
+      "sourceQuote": "distillation via active data curation.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "CLIP trains on 400 million (image, text) pairs with no per-image class label at any point.",
+      "sourceQuote": "this, we constructed a new dataset of 400 million (image,",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true,
+      "note": "400 million matches. 'No per-image class label' is not stated in those words; it follows from the training set being (image, text) pairs and training from scratch ('We train CLIP from scratch without initializing the image encoder with ImageNet weights'). Correct as a deduction."
+    },
+    {
+      "id": "c005",
+      "claim": "CLIP: no cross-modal fusion; both towers trained",
+      "sourceQuote": "logits = np.dot(I_e, T_e.T) * np.exp(t)",
+      "sourceLocator": "Fig. 3 pseudocode",
+      "sourceId": "radford2021-clip",
+      "quoteVerified": true,
+      "note": "The pseudocode shows two separate encoders interacting only through the dot product of their projected embeddings, and both encoders are trained from scratch; 'no cross-modal fusion' follows."
+    },
+    {
+      "id": "c019",
+      "claim": "BLIP: all trained",
+      "sourceQuote": "the text transformer is initialized from BERTbase (Devlin",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Image transformer initialised from ImageNet ViT and text transformer from BERT-base, then the whole MED is pre-trained; no component is described as frozen. Correct."
+    },
+    {
+      "id": "c042",
+      "claim": "Grounding DINO: trained",
+      "sourceQuote": "ities fusion. We first pre-train Grounding DINO on large-scale datasets,",
+      "sourceLocator": "Abstract",
+      "sourceId": "liu2024-grounding-dino",
+      "quoteVerified": true,
+      "note": "The paper pre-trains the whole detector and never describes a frozen component; 'trained' is a fair reading, though the paper does not state explicitly whether the backbones are updated."
+    },
+    {
+      "id": "c056",
+      "claim": "The equation above is the paper's printed form; Algorithm 1 uses the opposite sign of b, logits = dot(zimg, ztxt.T) * t + b.",
+      "sourceQuote": "9 logits = dot(zimg, ztxt.T) * t + b",
+      "sourceLocator": "Algorithm 1 vs Eq. in Sec. 3.2",
+      "sourceId": "zhai2023-siglip",
+      "quoteVerified": true,
+      "note": "Check: Algorithm 1 computes -log_sigmoid(z*(t x·y + b)) = log(1+e^{z(-t x·y - b)}); the printed equation (PDF p.3) has e^{z(-t x·y + b)}, i.e. logit t x·y - b. The sign difference is real and the page now labels the display as the printed form. Correct."
+    },
+    {
+      "id": "c066",
+      "claim": "The [BLIP] paper describes no equations.",
+      "sourceQuote": "which trains the model to maximize the likelihood of the",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "li2022-blip",
+      "quoteVerified": true,
+      "note": "Checked the full cache text: the objectives are described in prose only and no numbered or display equation appears. Correct."
+    },
+    {
+      "id": "c100",
+      "claim": "SigLIP and SigLIP 2 state no precision settings.",
+      "sourceQuote": "Unless noted otherwise, we use the Adam opti-",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "tschannen2025-siglip2",
+      "quoteVerified": true,
+      "note": "Searched both cache texts (zhai2023-siglip.txt, tschannen2025-siglip2.txt) for precision, FP16, float, bfloat: no hits. Correct as a statement about the cached papers."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "M1 survey concept; first pass 4 mismatches and 2 omissions, fixed, targeted re-check of the fix diff"
+}

@@ -7,7 +7,7 @@ domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
-prerequisites: [bundle-adjustment, optical-flow, pose-estimation, convolutional-neural-network, pinhole-camera-model]
+prerequisites: [visual-slam, bundle-adjustment, optical-flow, pose-estimation, convolutional-neural-network, pinhole-camera-model]
 failureModes: []
 implementations:
   - role: official

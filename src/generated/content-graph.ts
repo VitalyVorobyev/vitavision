@@ -1576,6 +1576,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/normalization",
       "draft": false
     },
+    "object-pose-estimation": {
+      "slug": "object-pose-estimation",
+      "type": "concept",
+      "title": "Object Pose Estimation (6-DoF)",
+      "summary": "Estimating the rigid pose of an object in the camera frame: instance-level, category-level and novel-object settings, input modalities, pose-error metrics and symmetry handling, and the registration, keypoint-PnP, dense-correspondence and render-and-compare back-ends of eleven methods.",
+      "path": "/atlas/object-pose-estimation",
+      "draft": false
+    },
     "optical-flow": {
       "slug": "optical-flow",
       "type": "concept",
@@ -1680,6 +1688,22 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/transformer",
       "draft": false
     },
+    "vision-language-models": {
+      "slug": "vision-language-models",
+      "type": "concept",
+      "title": "Vision-Language Models",
+      "summary": "Models that pair images with text: dual encoders trained with a contrastive loss, bridges from a frozen image encoder to a language model, and detectors queried by text, with what each of nine methods trains and what it keeps frozen.",
+      "path": "/atlas/vision-language-models",
+      "draft": false
+    },
+    "vision-language-action-models": {
+      "slug": "vision-language-action-models",
+      "type": "concept",
+      "title": "Vision-Language-Action Models",
+      "summary": "Policies that map camera images, a language instruction and optionally proprioception to robot actions, described by action representation (discretised tokens, diffusion denoising, flow matching, text plans), backbone, action-chunk horizon, training data and control rate.",
+      "path": "/atlas/vision-language-action-models",
+      "draft": false
+    },
     "visual-anomaly-detection": {
       "slug": "visual-anomaly-detection",
       "type": "concept",
@@ -1694,6 +1718,14 @@ export const contentGraph: ContentGraph = {
       "title": "Visual Servoing",
       "summary": "Closed-loop control of a camera or robot motion by regulating an error between current and desired visual features, built on the interaction matrix that maps camera velocity to feature velocity.",
       "path": "/atlas/visual-servoing",
+      "draft": false
+    },
+    "visual-slam": {
+      "slug": "visual-slam",
+      "type": "concept",
+      "title": "Visual SLAM and Visual Odometry",
+      "summary": "Estimating camera poses and a map from images: reprojection, photometric and depth error models, filtering, sliding-window and keyframe optimisation, pose graphs, scale and sensor handling, with twelve methods from MonoSLAM to DROID-SLAM in one table.",
+      "path": "/atlas/visual-slam",
       "draft": false
     }
   },
@@ -1911,6 +1943,7 @@ export const contentGraph: ContentGraph = {
     },
     "dso": {
       "prerequisites": [
+        "visual-slam",
         "bundle-adjustment",
         "pose-estimation",
         "image-pyramid",
@@ -2048,6 +2081,7 @@ export const contentGraph: ContentGraph = {
     },
     "fpfh-sac-ia": {
       "prerequisites": [
+        "object-pose-estimation",
         "feature-descriptors",
         "ransac"
       ],
@@ -2372,7 +2406,9 @@ export const contentGraph: ContentGraph = {
       ]
     },
     "icp-registration": {
-      "prerequisites": [],
+      "prerequisites": [
+        "object-pose-estimation"
+      ],
       "failureModes": [],
       "relations": [
         {
@@ -2417,6 +2453,7 @@ export const contentGraph: ContentGraph = {
     },
     "kinectfusion": {
       "prerequisites": [
+        "visual-slam",
         "icp-registration",
         "pose-estimation"
       ],
@@ -2557,6 +2594,7 @@ export const contentGraph: ContentGraph = {
     },
     "lsd-slam": {
       "prerequisites": [
+        "visual-slam",
         "image-pyramid",
         "pose-estimation",
         "optical-flow"
@@ -2655,6 +2693,7 @@ export const contentGraph: ContentGraph = {
     },
     "monoslam": {
       "prerequisites": [
+        "visual-slam",
         "pinhole-camera-model",
         "camera-distortion-models",
         "pose-estimation",
@@ -2672,6 +2711,7 @@ export const contentGraph: ContentGraph = {
     },
     "msckf": {
       "prerequisites": [
+        "visual-slam",
         "pose-estimation",
         "pinhole-camera-model",
         "epipolar-geometry",
@@ -2724,6 +2764,7 @@ export const contentGraph: ContentGraph = {
     },
     "orb-slam": {
       "prerequisites": [
+        "visual-slam",
         "orb",
         "bundle-adjustment",
         "pose-estimation",
@@ -2755,6 +2796,7 @@ export const contentGraph: ContentGraph = {
     },
     "orb-slam2": {
       "prerequisites": [
+        "visual-slam",
         "orb",
         "bundle-adjustment",
         "stereo-rectification",
@@ -2772,6 +2814,7 @@ export const contentGraph: ContentGraph = {
     },
     "orb-slam3": {
       "prerequisites": [
+        "visual-slam",
         "orb-slam",
         "orb-slam2",
         "bundle-adjustment",
@@ -2854,7 +2897,9 @@ export const contentGraph: ContentGraph = {
       "relations": []
     },
     "point-pair-feature-matching": {
-      "prerequisites": [],
+      "prerequisites": [
+        "object-pose-estimation"
+      ],
       "failureModes": [],
       "relations": []
     },
@@ -2883,6 +2928,7 @@ export const contentGraph: ContentGraph = {
     },
     "ptam": {
       "prerequisites": [
+        "visual-slam",
         "bundle-adjustment",
         "pose-estimation",
         "feature-matching",
@@ -3165,6 +3211,7 @@ export const contentGraph: ContentGraph = {
     },
     "svo": {
       "prerequisites": [
+        "visual-slam",
         "lucas-kanade",
         "bundle-adjustment",
         "pose-estimation",
@@ -3254,6 +3301,7 @@ export const contentGraph: ContentGraph = {
     },
     "vins-mono": {
       "prerequisites": [
+        "visual-slam",
         "bundle-adjustment",
         "pose-estimation",
         "epipolar-geometry",
@@ -3440,6 +3488,7 @@ export const contentGraph: ContentGraph = {
     },
     "blip": {
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -3456,6 +3505,7 @@ export const contentGraph: ContentGraph = {
     },
     "blip-2": {
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "vit",
@@ -3542,6 +3592,7 @@ export const contentGraph: ContentGraph = {
     },
     "clip": {
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "self-supervised-learning"
@@ -3601,6 +3652,7 @@ export const contentGraph: ContentGraph = {
     },
     "cosypose": {
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "bundle-adjustment",
         "ransac",
@@ -3684,6 +3736,7 @@ export const contentGraph: ContentGraph = {
     },
     "densefusion": {
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation"
       ],
       "failureModes": [],
@@ -3792,6 +3845,7 @@ export const contentGraph: ContentGraph = {
     },
     "diffusion-policy": {
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "convolutional-neural-network",
@@ -3904,6 +3958,7 @@ export const contentGraph: ContentGraph = {
     },
     "dope": {
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "pinhole-camera-model"
       ],
@@ -3957,6 +4012,7 @@ export const contentGraph: ContentGraph = {
     },
     "droid-slam": {
       "prerequisites": [
+        "visual-slam",
         "bundle-adjustment",
         "optical-flow",
         "pose-estimation",
@@ -4169,6 +4225,7 @@ export const contentGraph: ContentGraph = {
     },
     "flamingo": {
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "self-supervised-learning",
@@ -4212,6 +4269,7 @@ export const contentGraph: ContentGraph = {
     },
     "foundationpose": {
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation"
       ],
       "failureModes": [],
@@ -4260,6 +4318,7 @@ export const contentGraph: ContentGraph = {
     },
     "grounding-dino": {
       "prerequisites": [
+        "vision-language-models",
         "detr",
         "transformer",
         "attention-mechanism"
@@ -4338,6 +4397,7 @@ export const contentGraph: ContentGraph = {
     },
     "llava": {
       "prerequisites": [
+        "vision-language-models",
         "transformer",
         "attention-mechanism",
         "vit",
@@ -4541,6 +4601,7 @@ export const contentGraph: ContentGraph = {
     },
     "megapose": {
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation"
       ],
       "failureModes": [],
@@ -4653,6 +4714,7 @@ export const contentGraph: ContentGraph = {
     },
     "nocs": {
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "ransac"
       ],
@@ -4661,6 +4723,7 @@ export const contentGraph: ContentGraph = {
     },
     "octo": {
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -4690,6 +4753,7 @@ export const contentGraph: ContentGraph = {
     },
     "openvla": {
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit",
@@ -4722,6 +4786,7 @@ export const contentGraph: ContentGraph = {
     },
     "owl-vit": {
       "prerequisites": [
+        "vision-language-models",
         "vit",
         "clip",
         "detr",
@@ -4739,6 +4804,7 @@ export const contentGraph: ContentGraph = {
     },
     "palm-e": {
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -4791,6 +4857,7 @@ export const contentGraph: ContentGraph = {
     },
     "posecnn": {
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "pinhole-camera-model"
       ],
@@ -4824,6 +4891,7 @@ export const contentGraph: ContentGraph = {
     },
     "pvnet": {
       "prerequisites": [
+        "object-pose-estimation",
         "pose-estimation",
         "ransac",
         "pinhole-camera-model"
@@ -5009,6 +5077,7 @@ export const contentGraph: ContentGraph = {
     },
     "rt-1": {
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism"
       ],
@@ -5030,6 +5099,7 @@ export const contentGraph: ContentGraph = {
     },
     "rt-2": {
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -5140,6 +5210,7 @@ export const contentGraph: ContentGraph = {
     },
     "siglip": {
       "prerequisites": [
+        "vision-language-models",
         "clip",
         "vit",
         "transformer"
@@ -5167,6 +5238,7 @@ export const contentGraph: ContentGraph = {
     },
     "siglip-2": {
       "prerequisites": [
+        "vision-language-models",
         "siglip",
         "clip",
         "vit",
@@ -5513,6 +5585,7 @@ export const contentGraph: ContentGraph = {
     },
     "pi0": {
       "prerequisites": [
+        "vision-language-action-models",
         "transformer",
         "attention-mechanism",
         "vit"
@@ -5684,6 +5757,17 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "object-pose-estimation": {
+      "prerequisites": [
+        "pose-estimation",
+        "pinhole-camera-model",
+        "ransac",
+        "feature-descriptors",
+        "bundle-adjustment"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "optical-flow": {
       "prerequisites": [
         "image-gradient",
@@ -5774,6 +5858,25 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "vision-language-models": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "self-supervised-learning",
+        "knowledge-distillation"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
+    "vision-language-action-models": {
+      "prerequisites": [
+        "transformer",
+        "attention-mechanism",
+        "vision-language-models"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "visual-anomaly-detection": {
       "prerequisites": [
         "convolutional-neural-network"
@@ -5785,6 +5888,20 @@ export const contentGraph: ContentGraph = {
       "prerequisites": [
         "pinhole-camera-model",
         "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
+    "visual-slam": {
+      "prerequisites": [
+        "pose-estimation",
+        "bundle-adjustment",
+        "feature-matching",
+        "epipolar-geometry",
+        "optical-flow",
+        "image-pyramid",
+        "pinhole-camera-model",
+        "ransac"
       ],
       "failureModes": [],
       "relations": []
@@ -8051,6 +8168,8 @@ export const contentGraph: ContentGraph = {
         "swin",
         "transformer",
         "vggt",
+        "vision-language-action-models",
+        "vision-language-models",
         "vit"
       ],
       "affects": [],
@@ -8069,6 +8188,7 @@ export const contentGraph: ContentGraph = {
         "feed-forward-3d-reconstruction",
         "mei-rives-omni-calibration",
         "msckf",
+        "object-pose-estimation",
         "orb-slam",
         "orb-slam2",
         "orb-slam3",
@@ -8078,6 +8198,7 @@ export const contentGraph: ContentGraph = {
         "tsai-versatile-calibration",
         "vggt",
         "vins-mono",
+        "visual-slam",
         "zhang-planar-calibration"
       ],
       "affects": [],
@@ -8220,7 +8341,8 @@ export const contentGraph: ContentGraph = {
         "stereo-rectification",
         "svo",
         "vggt",
-        "vins-mono"
+        "vins-mono",
+        "visual-slam"
       ],
       "affects": [],
       "generalises": [],
@@ -8235,6 +8357,7 @@ export const contentGraph: ContentGraph = {
         "fpfh-sac-ia",
         "hog-descriptor",
         "mast3r",
+        "object-pose-estimation",
         "orb",
         "sift"
       ],
@@ -8255,7 +8378,8 @@ export const contentGraph: ContentGraph = {
         "orb-slam3",
         "ptam",
         "sift",
-        "superglue"
+        "superglue",
+        "visual-slam"
       ],
       "affects": [],
       "generalises": [],
@@ -8389,7 +8513,8 @@ export const contentGraph: ContentGraph = {
         "retinanet",
         "sift",
         "surf",
-        "svo"
+        "svo",
+        "visual-slam"
       ],
       "affects": [],
       "generalises": [],
@@ -8417,7 +8542,8 @@ export const contentGraph: ContentGraph = {
         "dino",
         "dinov2",
         "dinov3",
-        "siglip-2"
+        "siglip-2",
+        "vision-language-models"
       ],
       "affects": [],
       "generalises": [],
@@ -8466,6 +8592,26 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "object-pose-estimation": {
+      "usedBy": [
+        "cosypose",
+        "densefusion",
+        "dope",
+        "foundationpose",
+        "fpfh-sac-ia",
+        "icp-registration",
+        "megapose",
+        "nocs",
+        "point-pair-feature-matching",
+        "posecnn",
+        "pvnet"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "optical-flow": {
       "usedBy": [
         "black-anandan-robust-flow",
@@ -8475,7 +8621,8 @@ export const contentGraph: ContentGraph = {
         "lsd-slam",
         "lucas-kanade",
         "photometric-visual-servoing",
-        "raft"
+        "raft",
+        "visual-slam"
       ],
       "affects": [],
       "generalises": [],
@@ -8513,6 +8660,7 @@ export const contentGraph: ContentGraph = {
         "monocular-depth-estimation",
         "monoslam",
         "msckf",
+        "object-pose-estimation",
         "orb-slam3",
         "pose-estimation",
         "posecnn",
@@ -8525,6 +8673,7 @@ export const contentGraph: ContentGraph = {
         "svo",
         "tsai-versatile-calibration",
         "visual-servoing",
+        "visual-slam",
         "zhang-planar-calibration"
       ],
       "affects": [],
@@ -8565,6 +8714,7 @@ export const contentGraph: ContentGraph = {
         "monoslam",
         "msckf",
         "nocs",
+        "object-pose-estimation",
         "orb-slam",
         "orb-slam2",
         "orb-slam3",
@@ -8575,7 +8725,8 @@ export const contentGraph: ContentGraph = {
         "svo",
         "vggt",
         "vins-mono",
-        "visual-servoing"
+        "visual-servoing",
+        "visual-slam"
       ],
       "affects": [],
       "generalises": [],
@@ -8611,12 +8762,14 @@ export const contentGraph: ContentGraph = {
         "lin-sva-stitching",
         "lo-ransac",
         "nocs",
+        "object-pose-estimation",
         "orb-slam",
         "ptam",
         "pvnet",
         "raguram-usac",
         "spatially-varying-image-stitching",
         "vins-mono",
+        "visual-slam",
         "zhang-planar-calibration"
       ],
       "affects": [],
@@ -8645,7 +8798,8 @@ export const contentGraph: ContentGraph = {
         "dino",
         "dinov2",
         "flamingo",
-        "siglip-2"
+        "siglip-2",
+        "vision-language-models"
       ],
       "affects": [],
       "generalises": [],
@@ -8747,7 +8901,44 @@ export const contentGraph: ContentGraph = {
         "rt-2",
         "siglip",
         "siglip-2",
-        "swin"
+        "swin",
+        "vision-language-action-models",
+        "vision-language-models"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "vision-language-models": {
+      "usedBy": [
+        "blip",
+        "blip-2",
+        "clip",
+        "flamingo",
+        "grounding-dino",
+        "llava",
+        "owl-vit",
+        "siglip",
+        "siglip-2",
+        "vision-language-action-models"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "vision-language-action-models": {
+      "usedBy": [
+        "diffusion-policy",
+        "octo",
+        "openvla",
+        "palm-e",
+        "pi0",
+        "rt-1",
+        "rt-2"
       ],
       "affects": [],
       "generalises": [],
@@ -8774,6 +8965,27 @@ export const contentGraph: ContentGraph = {
         "hybrid-2-5d-visual-servoing",
         "image-based-visual-servoing",
         "photometric-visual-servoing"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "visual-slam": {
+      "usedBy": [
+        "droid-slam",
+        "dso",
+        "kinectfusion",
+        "lsd-slam",
+        "monoslam",
+        "msckf",
+        "orb-slam",
+        "orb-slam2",
+        "orb-slam3",
+        "ptam",
+        "svo",
+        "vins-mono"
       ],
       "affects": [],
       "generalises": [],
@@ -8821,14 +9033,16 @@ export const contentGraph: ContentGraph = {
     "fitzgibbon-direct-ellipse-fit": 1,
     "dornaika-robot-world-handeye": 3,
     "image-pyramid": 0,
-    "dso": 3,
+    "visual-slam": 4,
+    "dso": 5,
     "epnp": 2,
     "fast-corner-detector": 2,
     "fast-normalized-cross-correlation": 1,
     "loy-fast-radial-symmetry": 2,
     "felzenszwalb-graph-segmentation": 0,
     "fischler-bolles-ransac": 1,
-    "fpfh-sac-ia": 3,
+    "object-pose-estimation": 3,
+    "fpfh-sac-ia": 4,
     "stereo-rectification": 3,
     "fusiello-compact-rectification": 4,
     "gao-dual-homography-stitching": 3,
@@ -8851,10 +9065,10 @@ export const contentGraph: ContentGraph = {
     "horn-schunck": 4,
     "hough-transform": 1,
     "image-based-visual-servoing": 3,
-    "icp-registration": 0,
+    "icp-registration": 4,
     "klt-tracker": 4,
     "kannala-brandt-model": 2,
-    "kinectfusion": 2,
+    "kinectfusion": 5,
     "kneip-p3p": 2,
     "kumar-generalized-rac": 2,
     "lambda-twist-p3p": 2,
@@ -8863,24 +9077,24 @@ export const contentGraph: ContentGraph = {
     "lo-ransac": 1,
     "longuet-higgins-eight-point": 3,
     "loop-zhang-rectification": 4,
-    "lsd-slam": 4,
+    "lsd-slam": 5,
     "lucas-kanade": 4,
     "barath-magsac": 1,
     "mei-rives-omni-calibration": 2,
-    "monoslam": 4,
-    "msckf": 3,
+    "monoslam": 5,
+    "msckf": 5,
     "fundamental-matrix-eight-point": 3,
     "ocpad": 2,
     "orb": 3,
-    "orb-slam": 4,
-    "orb-slam2": 4,
-    "orb-slam3": 5,
+    "orb-slam": 5,
+    "orb-slam2": 5,
+    "orb-slam3": 6,
     "lu-orthogonal-iteration": 2,
     "trujillo-partial-area-edge": 2,
     "photometric-visual-servoing": 4,
-    "point-pair-feature-matching": 0,
+    "point-pair-feature-matching": 4,
     "pollefeys-polar-rectification": 4,
-    "ptam": 4,
+    "ptam": 5,
     "puzzleboard": 3,
     "pyramidal-blur-aware-xcorner": 2,
     "rochade": 3,
@@ -8907,47 +9121,49 @@ export const contentGraph: ContentGraph = {
     "normalization": 0,
     "transformer": 2,
     "self-supervised-learning": 1,
-    "clip": 3,
+    "knowledge-distillation": 0,
+    "vision-language-models": 3,
+    "clip": 4,
     "vit": 2,
-    "anomalyclip": 4,
+    "anomalyclip": 5,
     "asymmetric-student-teacher": 3,
     "bisenet": 2,
-    "blip": 3,
-    "blip-2": 4,
+    "blip": 4,
+    "blip-2": 5,
     "ccdn-checkerboard-detector": 2,
     "ccs-camera-calibration": 3,
-    "cosypose": 2,
+    "cosypose": 4,
     "deeplab-semantic-segmentation": 0,
-    "knowledge-distillation": 0,
     "deit": 3,
-    "densefusion": 2,
+    "densefusion": 4,
     "monocular-depth-estimation": 1,
     "depth-anything": 3,
     "feed-forward-3d-reconstruction": 3,
     "depth-anything-3": 4,
     "depth-anything-v2": 3,
     "detr": 2,
-    "diffusion-policy": 3,
+    "vision-language-action-models": 4,
+    "diffusion-policy": 5,
     "dino": 3,
     "dinov2": 3,
     "dinov3": 4,
-    "dope": 2,
+    "dope": 4,
     "dpt": 3,
-    "droid-slam": 4,
+    "droid-slam": 5,
     "dust3r": 4,
     "efficientad": 3,
     "fast-scnn": 2,
     "faster-rcnn": 0,
     "fcn-semantic-segmentation": 0,
     "fpn": 2,
-    "flamingo": 4,
+    "flamingo": 5,
     "focalclick": 0,
-    "foundationpose": 2,
+    "foundationpose": 4,
     "googlenet": 2,
-    "grounding-dino": 3,
+    "grounding-dino": 4,
     "hrnet": 2,
     "lightglue": 4,
-    "llava": 4,
+    "llava": 5,
     "loftr": 4,
     "mae": 2,
     "mask-rcnn": 0,
@@ -8955,32 +9171,32 @@ export const contentGraph: ContentGraph = {
     "maskformer": 3,
     "mast3r": 4,
     "mate-checkerboard-detector": 2,
-    "megapose": 2,
+    "megapose": 4,
     "midas": 2,
     "mnasnet": 2,
     "mobilenetv2": 2,
     "mobilenetv3": 2,
     "sam": 2,
     "mobilesam": 3,
-    "nocs": 2,
-    "octo": 3,
-    "siglip": 4,
-    "openvla": 5,
-    "owl-vit": 4,
-    "palm-e": 3,
+    "nocs": 4,
+    "octo": 5,
+    "siglip": 5,
+    "openvla": 6,
+    "owl-vit": 5,
+    "palm-e": 5,
     "patchcore": 3,
     "pointrend": 2,
-    "posecnn": 2,
-    "pvnet": 2,
+    "posecnn": 4,
+    "pvnet": 4,
     "raft": 4,
     "resnet": 2,
     "retinanet": 2,
     "rf-detr": 2,
     "ritm-interactive-segmentation": 0,
-    "rt-1": 3,
-    "rt-2": 3,
+    "rt-1": 5,
+    "rt-2": 5,
     "segformer": 2,
-    "siglip-2": 5,
+    "siglip-2": 6,
     "superglue": 4,
     "superpoint": 2,
     "swin": 3,
@@ -8991,6 +9207,6 @@ export const contentGraph: ContentGraph = {
     "wu-deep-checkerboard-detector": 3,
     "xfeat": 2,
     "yolo-v1": 0,
-    "pi0": 3
+    "pi0": 5
   }
 };

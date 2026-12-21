@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "acc1d856371c6dbbbb33f4c2d2bf340a41ff3d8887eeaecc3252884322445260",
+  "pageHash": "252f7e94bda72ed53e38f38e3363574866b257e1420a643c8977b0bdbde293f2",
   "sources": [
     {
       "id": "rusu2009-fpfh",
@@ -498,5 +498,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 6 first pass; verifier's compiled replacement snippet and text fixes then applied as dictated; snippet rebuilt and run (example and scale invariance pass), page not re-read"
+  "runNote": "wave 6 first pass; verifier's compiled replacement snippet and text fixes then applied as dictated; snippet rebuilt and run (example and scale invariance pass), page not re-read; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

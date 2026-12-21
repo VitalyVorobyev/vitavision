@@ -6,7 +6,7 @@ tags: ["classical", "optimization", "real-time", "multi-scale"]
 domain: depth
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [icp-registration, pose-estimation]
+prerequisites: [visual-slam, icp-registration, pose-estimation]
 failureModes: []
 sources:
   primary: newcombe2011-kinectfusion

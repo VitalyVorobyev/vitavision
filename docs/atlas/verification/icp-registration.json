@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "d327550d64946d0095e343173619074e08c97ba3df7deecc390b7f63897a1aec",
+  "pageHash": "eab6f4ba52a47dd4062dfbe824437a2375a87e6f3bc9c0ca37cf00551ea541b6",
   "sources": [
     {
       "id": "besl1992-icp",
@@ -703,5 +703,5 @@
       }
     }
   ],
-  "runNote": "wave 6 first pass (PDF page images); text fixes and the verifier's compiled centred snippet then applied as dictated; snippet rebuilt and run, page not re-read; 2026-12-13 hash refreshed without re-verification: feeds_into kinectfusion (medium, with caution) added to the frontmatter as the KinectFusion page verifier advised; body unchanged"
+  "runNote": "wave 6 first pass (PDF page images); text fixes and the verifier's compiled centred snippet then applied as dictated; snippet rebuilt and run, page not re-read; 2026-12-13 hash refreshed without re-verification: feeds_into kinectfusion (medium, with caution) added to the frontmatter as the KinectFusion page verifier advised; body unchanged; 2026-12-21: frontmatter only, survey concept object-pose-estimation added to prerequisites, body unchanged, pageHash refreshed"
 }

@@ -1,0 +1,946 @@
+{
+  "slug": "object-pose-estimation",
+  "kind": "concept",
+  "verifiedAt": "2026-12-21",
+  "verifier": "claude-opus-5-5",
+  "pageHash": "ba4de1b1e75c20df33649818ac55c6fcea7924e4c4737ccbcccc343df7ecbace",
+  "sources": [
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.txt",
+      "cacheHash": "f3861e9e29f1e3d61b70f97aa0318120eada436b3315f2c710cf37b19afaa24e"
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.html",
+      "cacheHash": "67f9ebae1cf494e71359f2e087c472529e237d30dd3bb9452f4237ac888742f1"
+    },
+    {
+      "id": "hodan2018-bop",
+      "cacheFile": "docs/papers/.cache/hodan2018-bop.pdf",
+      "cacheHash": "172781ddcbabfdf1716d080d1878fbdc7a7ab602b184c2941cfe316397726b2c"
+    },
+    {
+      "id": "besl1992-icp",
+      "cacheFile": "docs/papers/.cache/besl1992-icp.txt",
+      "cacheHash": "ffceeaaa05a5e910c9cdf97acfb036a5fbbdef1342ad00132bcacaf08ac5d988"
+    },
+    {
+      "id": "besl1992-icp",
+      "cacheFile": "docs/papers/.cache/besl1992-icp.pdf",
+      "cacheHash": "e6bc4e9f932ec348c90b8be2e793f8eccffe1e864d860c804bdc4002a047e6ec"
+    },
+    {
+      "id": "rusu2009-fpfh",
+      "cacheFile": "docs/papers/.cache/rusu2009-fpfh.txt",
+      "cacheHash": "14a6339f8587cbe0bd8fcf04d1b7c61c5f28b237b751786799a8184e2d9eaf98"
+    },
+    {
+      "id": "rusu2009-fpfh",
+      "cacheFile": "docs/papers/.cache/rusu2009-fpfh.pdf",
+      "cacheHash": "8a393fe09f4061d67cd76645dfa80e9176ec6c56cc72c8ee5d7eab61d80218a8"
+    },
+    {
+      "id": "drost2010-ppf",
+      "cacheFile": "docs/papers/.cache/drost2010-ppf.txt",
+      "cacheHash": "6051c37e12210f4a49b69bff0b5e80cd67cbfbb732bf0a14756e85e96e34746c"
+    },
+    {
+      "id": "drost2010-ppf",
+      "cacheFile": "docs/papers/.cache/drost2010-ppf.pdf",
+      "cacheHash": "83baf7a81edc8b8c2df470b92a0223991cfe5f890e29a56262b5b11acdc57e73"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.txt",
+      "cacheHash": "21c7a70aa6145b983665add7882074f5e2d4b5ee7ef8080d084d4891fa49f0a0"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.html",
+      "cacheHash": "66b48d469233f63a82638456c4042a3c9dca7a402a83cc24f1b8677a22e0966d"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.pdf",
+      "cacheHash": "d19a33a45655a713e8028f6be0538fcbf7f7365a80e12dbc68e1f651b639b421"
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.txt",
+      "cacheHash": "3c55d5c79e8d20cee9505cd8ec4ba23f7a3d88278977636fbbe84fdd7e8d6e75"
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.html",
+      "cacheHash": "83d25ba6733dfe69a33ab6f302c1d02312f03d6f9f8f582e314f1c795014609c"
+    },
+    {
+      "id": "peng2019-pvnet",
+      "cacheFile": "docs/papers/.cache/peng2019-pvnet.pdf",
+      "cacheHash": "1fa219dedf1bb34a8cc236f45e3dad7c16aaffe38ca60da0e32ca98c05430d76"
+    },
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.txt",
+      "cacheHash": "c516fa8f0168a458799766490977ba6576e7c03198d4315c61c8bb331b1b1429"
+    },
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.html",
+      "cacheHash": "9537bf52f9d7972065e9f4c993a5369d2abdfc7e528fa7d134119f301f9e400c"
+    },
+    {
+      "id": "wang2019-densefusion",
+      "cacheFile": "docs/papers/.cache/wang2019-densefusion.pdf",
+      "cacheHash": "e04a4c884ee00ccbbc22470ab002717f1c98bfb089a02cfc195f200da200acef"
+    },
+    {
+      "id": "tremblay2018-dope",
+      "cacheFile": "docs/papers/.cache/tremblay2018-dope.txt",
+      "cacheHash": "cf7dd7a6b91121b761982f40f361d8905424310b424d72c7c31365c2aa0c93db"
+    },
+    {
+      "id": "tremblay2018-dope",
+      "cacheFile": "docs/papers/.cache/tremblay2018-dope.html",
+      "cacheHash": "4151296f2a0c9c89843fc3502f4b50408c08c6a478c2723103eb153ac11a320b"
+    },
+    {
+      "id": "tremblay2018-dope",
+      "cacheFile": "docs/papers/.cache/tremblay2018-dope.pdf",
+      "cacheHash": "c4ed60dca816021d67a6d44f5fd124ac16db5dbb9c664f71cfae71b0c956d321"
+    },
+    {
+      "id": "wang2019-nocs",
+      "cacheFile": "docs/papers/.cache/wang2019-nocs.txt",
+      "cacheHash": "c6c24b44b7465cb6026f93ef42b24e5f58f673363e1849046c03906a68fe6f82"
+    },
+    {
+      "id": "wang2019-nocs",
+      "cacheFile": "docs/papers/.cache/wang2019-nocs.html",
+      "cacheHash": "a73c88423360e3bbcdada11f642c2bdf4f8cb18a06b01a4d1220afe91f96640c"
+    },
+    {
+      "id": "wang2019-nocs",
+      "cacheFile": "docs/papers/.cache/wang2019-nocs.pdf",
+      "cacheHash": "d99c86f41430df0e41c7375cd4bf561405bed1d971303f39ffc2c11e21053931"
+    },
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.txt",
+      "cacheHash": "9aa0d5c99a618f505abe930f7ece82d6a1e15508b87431bd26b7df680f2e39d4"
+    },
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.html",
+      "cacheHash": "792665bfdb9722619ab1b1842f784e18914082c3457bd4d580859caa1f915057"
+    },
+    {
+      "id": "labbe2020-cosypose",
+      "cacheFile": "docs/papers/.cache/labbe2020-cosypose.pdf",
+      "cacheHash": "dea7d071c24cfc42eb6174838091b40a8c6ee4924ccafaa9f1ed6bee41da2ef4"
+    },
+    {
+      "id": "labbe2022-megapose",
+      "cacheFile": "docs/papers/.cache/labbe2022-megapose.txt",
+      "cacheHash": "12043d4ae1eb899656b08d83dfb1c5d6376031a921a93f9a2006f27410f2351d"
+    },
+    {
+      "id": "labbe2022-megapose",
+      "cacheFile": "docs/papers/.cache/labbe2022-megapose.html",
+      "cacheHash": "b4cb71d1837b1213894d4ae8bb6ba9c401a4409142c4523915eb85e197896b8d"
+    },
+    {
+      "id": "labbe2022-megapose",
+      "cacheFile": "docs/papers/.cache/labbe2022-megapose.pdf",
+      "cacheHash": "b3fae7874a49074eb0070136d77235540adf3fe4ff8526943535c12b230d95dd"
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.txt",
+      "cacheHash": "9f25673eb3a1ba5a0a1f8ae592a08449293c350e376ff5bf36882aaad675b065"
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.html",
+      "cacheHash": "7720848a45fa89b9d7a921465b8ae97b3e6ed3c0767aa10bcdc22fcd579fb4dd"
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.pdf",
+      "cacheHash": "2f02b05d5c6ac8ca0b0828bce7d6ffeabfa1fea5f61934a5716acdb348fecebc"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 89,
+    "derived": 5,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Here the quantity of interest is the pose of the object in the camera frame, an $SE(3)$ element.",
+      "sourceQuote": "The rigid transformation here consists of an SE(3) transform",
+      "sourceLocator": "Sec. III (problem statement)",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Instance-level, known model. A 3D model of each object is available, and the set of objects is fixed (PoseCNN, PVNet, DenseFusion, CosyPose).",
+      "sourceQuote": "that the 3D model of the object is available and the object",
+      "sourceLocator": "Sec. III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "DOPE requires only the dimensions of each object's 3D bounding cuboid at test time.",
+      "sourceQuote": "bounding box, the camera intrinsics, and the object dimensions to recover the final translation and",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Category-level. The test instance is unseen, no CAD model of it is available at training or test time, and only the category is known (NOCS). The output includes the object's size.",
+      "sourceQuote": "our problem assumes that no exact object CAD models are",
+      "sourceLocator": "Abstract",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Novel objects. The object was not seen in training and is specified at inference by a CAD model (MegaPose)",
+      "sourceQuote": "proposed method enables generalization to novel objects not seen during training, requiring novel",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "or by a CAD model or about 16 reference images with ground-truth poses (FoundationPose).",
+      "sourceQuote": "with the ground-truth annotation of the object pose, follow-",
+      "sourceLocator": "Sec. 4.1 (setup); Sec. 1 '(~16) of reference images'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Geometric registration. No learning is involved: a model shape and a scene or data shape are aligned from geometry alone (ICP, point-pair-feature matching).",
+      "sourceQuote": "which requires only a procedure to find the closest point on a",
+      "sourceLocator": "Abstract",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "FPFH with SAC-IA aligns two overlapping partial views of a scene and so gives a rigid transform between views, not a pose of a named object.",
+      "sourceQuote": "In this paper we tackle the problem of consistently aligning",
+      "sourceLocator": "Sec. I",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "RGB or RGB-D (MegaPose)",
+      "sourceQuote": "Our method can consume either RGB or RGB-D images depending on the input modalities that are available.",
+      "sourceLocator": "Sec. 4.1 footnote 1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Decision table, ICP row: data points; model as points, segments, triangles, or implicit/parametric curve or surface; model shape with a closest-point procedure; alternating closest-point matching and closed-form least-squares rigid motion (unit quaternion); output rigid motion, local minimum of the mean-square distance.",
+      "sourceQuote": "converges monotonically to the nearest local minimum of a mean-",
+      "sourceLocator": "Abstract; Sec. I list of representations; Sec. III-B (unit quaternion)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Decision table, FPFH with SAC-IA row: two point clouds with estimated surface normals; FPFH histograms of Darboux-frame angles, sample consensus over descriptor-similar correspondences, Huber penalty, Levenberg-Marquardt refinement; output rough rigid transform.",
+      "sourceQuote": "tion is applied using a Levenberg-Marquardt algorithm [8].",
+      "sourceLocator": "Sec. V (SAC-IA), Eq. 5",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Decision table, point-pair feature row: model and scene as oriented point sets; hash table of quantised point-pair features; voting in a 2D (model reference point, angle) accumulator; pose clustering; one or more rigid poses.",
+      "sourceQuote": "For the voting scheme, a two-dimensional accumulator",
+      "sourceLocator": "Sec. 3.3-3.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Decision table, PoseCNN row: RGB; depth only in optional ICP refinement; fixed class set with 3D models; known intrinsics; per-pixel centre direction and depth with Hough voting for the 2D centre and T_z; quaternion per class from RoI-pooled features; backbone, three branches; real images plus 80,000 synthetic images.",
+      "sourceQuote": "addition, we generate 80,000 synthetic images for training on",
+      "sourceLocator": "Sec. III-A..D, Sec. V-A, V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Decision table, PVNet row: RGB; 3D model with keypoints chosen by farthest point sampling; per-pixel unit vectors to keypoints, RANSAC-like voting, uncertainty-weighted PnP; output (R; t).",
+      "sourceQuote": "kepoints using the farthest point sampling (FPS) algorithm.",
+      "sourceLocator": "Sec. 3.1-3.2",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Decision table, PVNet training data: real training images plus, per object, 10000 rendered and 10000 \"Cut and Paste\" images",
+      "sourceQuote": "To prevent overfitting, we add synthetic images to the",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Decision table, DenseFusion row: RGB-D and intrinsics; masks from a segmentation network; 3D models; per-pixel fusion, one pose and confidence per pixel, learned refinement; YCB-Video videos plus PoseCNN's synthetic images; LineMOD without synthetic data; [R|t] per instance.",
+      "sourceQuote": "clude the same 80,000 synthetic images released by [40]",
+      "sourceLocator": "Sec. 3.2-3.6, Sec. 4.1",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Decision table, DOPE row: RGB; dimensions of the 3D bounding cuboid; known intrinsics; belief maps of projected cuboid vertices and centroid, vector fields, EPnP; synthetic only: domain-randomised and photorealistic; translation and rotation per instance.",
+      "sourceQuote": "There are nine belief maps, one for each of the projected 8 vertices of",
+      "sourceLocator": "Sec. 2.1-2.3, ref. [12] (EPnP)",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Decision table, NOCS row: RGB for the network; depth for the fit; category only; per-pixel coordinates in a normalised category frame, then Umeyama alignment inside RANSAC; Mask R-CNN with three coordinate heads; mixed-reality CAMERA set, COCO, REAL; class, mask, 6D pose and size.",
+      "sourceQuote": "tures to Mask R-CNN for predicting the x, y, z components",
+      "sourceLocator": "Sec. 3, 5.1.1, 5.2, 6",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Decision table, CosyPose row: one or more RGB views, camera poses unknown; 3D model of each object; known intrinsics; render-and-compare refiner per view, cross-view candidate matching, object-level global refinement; output object poses and relative camera poses.",
+      "sourceQuote": "eters of camera Ca associated to image Ia are known as is usually the case in",
+      "sourceLocator": "Sec. 3.2-3.4",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Decision table, CosyPose training data: real training images plus one million synthetic images per dataset",
+      "sourceQuote": "Fifth, in addition to the real training images supplied with both dataset, we",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Decision table, MegaPose row: RGB or RGB-D, a 2D detection; CAD model supplied at inference; classification of pose hypotheses for the coarse stage, render-and-compare refiner; ResNet-34 each; 2 million photorealistic synthetic images; 6D pose.",
+      "sourceQuote": "Network architecture. Both the coarse and refiner networks consists of a ResNet-34 backbone",
+      "sourceLocator": "Sec. 3.1-3.2",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Decision table, FoundationPose: neural object field (model-free setup only) ... Learned parts: refiner, ranker; field fitted per object when no CAD model is given",
+      "sourceQuote": "For the model-free setup, when the 3D CAD model is un-",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Decision table, FoundationPose training data: about 600K synthetic scenes, 1.2M images",
+      "sourceQuote": "has about 600K scenes and 1.2M images. The dataset will",
+      "sourceLocator": "Appendix (Synthetic Data)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Decision table, FoundationPose output: rigid pose; tracking by the refiner alone",
+      "sourceQuote": "and the rendering using the previous pose to the pose refine-",
+      "sourceLocator": "Appendix (Pose Tracking)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The BOP benchmark writes a pose as a 4x4 matrix P = [R, t; 0, 1] ... It maps a homogeneous model point x_m to the camera frame: x_c = P x_m.",
+      "sourceQuote": "P = [R, t; 0, 1], where R is a 3 × 3 rotation matrix and t is a 3 × 1 translation",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "PoseCNN states the same transform as the rigid SE(3) transform from the object frame O to the camera frame C, with T the coordinate of the origin of O in C.",
+      "sourceQuote": "of the origin of O in the camera coordinate system C. In the",
+      "sourceLocator": "Sec. III",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "MegaPose writes it T_CO.",
+      "sourceQuote": "the pose TCO (the pose of object frame O expressed in camera frame C composed of 3D rotation",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "c_x = f_x T_x/T_z + p_x, c_y = f_y T_y/T_z + p_y",
+      "sourceQuote": "where fx and fy denote the focal lengths of the camera, and",
+      "sourceLocator": "Eq. (1), Sec. III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "PoseCNN estimates (c_x, c_y) and T_z separately and recovers T_x, T_y from these equations; the centre regression target is a unit vector toward the centre because the paper reports a unit vector as scale-invariant and easier to train.",
+      "sourceQuote": "which is scale-invariant and therefore easier to be trained (as",
+      "sourceLocator": "Sec. III-C",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "PoseCNN states two distances (Eqs. 5 and 6 of that paper), adopting ADD from Hinterstoisser et al. and using its closest-point form ADD-S for symmetric objects",
+      "sourceQuote": "We adopt the average distance (ADD) metric as proposed",
+      "sourceLocator": "Sec. V-B, Eqs. (5)-(6); ref. [13] Hinterstoisser et al.",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "ADD = (1/m) sum_{x in M} ||(R x + T) - (R~ x + T~)||",
+      "sourceQuote": "the average distance computes the mean of the pairwise",
+      "sourceLocator": "Eq. (5)",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "ADD-S = (1/m) sum_{x1} min_{x2} ||(R x1 + T) - (R~ x2 + T~)||. ADD-S is used for symmetric objects.",
+      "sourceQuote": "of the 3D model diameter. For symmetric objects such as the",
+      "sourceLocator": "Eq. (6)",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The BOP paper describes the corresponding errors of the earlier LINEMOD work as e_ADD (distance to the same vertex) and e_ADI (distance to the closest vertex), with the correctness criterion that the error is at most theta_AD = 0.1 d, with d the object diameter.",
+      "sourceQuote": "correct if e ≤ θAD = 0.1d, where e is eADD or eADI , and d is the object diameter,",
+      "sourceLocator": "Sec. 2.2 'Comparison to Hinterstoisser et al.'",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "BOP states that e_ADI can be unintuitively low because of many-to-one vertex matching.",
+      "sourceQuote": "Error eADI can be un-intuitively low because of many-to-one vertex match-",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "BOP uses the Visible Surface Discrepancy e_VSD of earlier work by Hodaň et al. in a revised form with a binary per-pixel cost.",
+      "sourceQuote": "Definition (1) is different from the original definition in [17] where the pixel-",
+      "sourceLocator": "Sec. 2.2; ref. [17] Hodaň, Matas, Obdržálek 2016",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "e_VSD = avg_{p in V^ u V-} { 0 if p in V^ n V- and |S^(p) - S-(p)| < tau; 1 otherwise }, with distance maps S^, S- rendered at estimated and ground-truth poses and visibility masks from the test-image distance map.",
+      "sourceQuote": "tolerance τ , the error is calculated as:",
+      "sourceLocator": "Eq. (1), Sec. 2.2",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "A pose is correct if e_VSD < theta; the benchmark's default for robotic manipulation is tau = 20 mm and theta = 0.3.",
+      "sourceQuote": "θ need to be low, e.g. τ = 20 mm, θ = 0.3, which is the default setting in the",
+      "sourceLocator": "Sec. 2.2 'Criterion of Correctness'",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The error is computed over the visible part of the surface only, so poses that cannot be distinguished are treated as equivalent.",
+      "sourceQuote": "and thus the indistinguishable poses are treated as equivalent. This is a desirable",
+      "sourceLocator": "Sec. 2.2 'Properties of eVSD'",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "BOP reports recall, the fraction of test targets with a correct pose, averaged over datasets.",
+      "sourceQuote": "fraction of test targets for which a correct object pose was estimated. Recall",
+      "sourceLocator": "Sec. 5 'Performance Score'",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "PoseCNN ... report[s] the area under the accuracy-threshold curve of ADD or ADD-S, with a maximum threshold of 10 cm (PoseCNN)",
+      "sourceQuote": "threshold is set to 10cm.",
+      "sourceLocator": "Sec. V-F",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "DenseFusion report[s] the area under the accuracy-threshold curve of ADD or ADD-S, with a maximum threshold of ... 0.1 m (DenseFusion).",
+      "sourceQuote": "threshold of AUC to be 0.1m. We also report the percent-",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "PVNet reports a 2D projection accuracy (correct below 5 pixels) and ADD(-S) with a threshold of 10% of the model diameter.",
+      "sourceQuote": "ered as correct if the distance is less than 5 pixels.",
+      "sourceLocator": "Sec. 5 metrics",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "NOCS reports mean average precision at 3D IoU thresholds of 25% and 50% and at joint n degrees, m cm thresholds, since it estimates size.",
+      "sourceQuote": "and 3D25 represent 3D IoU at 25% and 50%, respectively.",
+      "sourceLocator": "Sec. 6, Table 1 caption",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "MegaPose ... report[s] BOP average recall on the BOP core datasets.",
+      "sourceQuote": "Table 1: Results on the BOP challenge datasets. We report the AR score on each of the 7 datasets considered",
+      "sourceLocator": "Sec. 4.1, Table 1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "MegaPose reports BOP average recall on the seven BOP core datasets; FoundationPose reports it on three of them (LM-O, YCB-V, T-LESS) for the CAD-model setup and AUC of ADD/ADD-S or ADD-0.1d recall for the reference-image setup.",
+      "sourceQuote": "sults among RGBD methods on 3 core datasets from",
+      "sourceLocator": "Sec. 4.2-4.3, Table 3 (model-based AR); Table 1 (model-free AUC); Sec. 4.2 metric list (ADD-0.1d)",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "PoseCNN uses ShapeMatch-Loss, a closest-point rotation loss that does not penalise rotations equivalent under shape symmetry and needs no symmetry specification.",
+      "sourceQuote": "function that does not require the specification of symmetries.",
+      "sourceLocator": "Sec. III-D, Eq. (4)",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "PVNet uses a canonical pose in training for symmetric objects, following BB8.",
+      "sourceQuote": "ambiguities, we rotate the symmetric object to a canonical",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "NOCS takes the minimum of its coordinate loss over a set of rotations about a symmetry axis, L_s = min_i L(y~_i, y*) with |theta| <= 6.",
+      "sourceQuote": "We found that a |θ| ≤ 6 is enough to handle most sym-",
+      "sourceLocator": "Sec. 5.1 'Object Symmetry'",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "CosyPose defines the symmetry set S(l) of an object, discretising infinite symmetries into 64 rotation angles around each symmetry axis",
+      "sourceQuote": "using 64 rotation angles around each symmetry axis, similar to [9].",
+      "sourceLocator": "Sec. 3.2, Eq. (1)-(2)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "and uses the symmetric distance D_l below in its loss and in cross-view matching, and a symmetry-aware reprojection loss in global refinement.",
+      "sourceQuote": "candidate reprojection loss accounting for symmetries. We define the loss for a",
+      "sourceLocator": "Sec. 3.4, Eq. (5); Sec. 3.3 Eq. (4); Appendix Eq. (15)-(17)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "MegaPose scores hypotheses by classification, so several poses can be scored as correct and symmetry knowledge is not needed in training.",
+      "sourceQuote": "classification, our method can implicitly handle object symmetries, as multiple poses can be classified",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The DOPE paper states no mechanism for symmetric objects and lists it as further research.",
+      "sourceQuote": "number of objects, handling symmetry, and incorporating closed-loop refinement to increase grasp",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "D_l(T1,T2) = min_{S in S(l)} (1/|X_l|) sum_{x in X_l} ||T1 S x - T2 x||_2",
+      "sourceQuote": "distance Dl which measures the distance between two 6D poses represented by",
+      "sourceLocator": "Eq. (2)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "f(q) = (1/N_p) sum_i ||x_i - R(q_R) p_i - q_T||^2 over registration state q = [q_R | q_T]^T",
+      "sourceQuote": "mean square objective function to be minimized is",
+      "sourceLocator": "Eq. (22), p. 243 (checked on the PDF page)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Each iteration pairs closest-point matching with this closed-form step, and the error sequence converges monotonically to a local minimum; global matching runs ICP from a set of initial rotations.",
+      "sourceQuote": "given an adequate set of initial rotations and translations for",
+      "sourceLocator": "Abstract; Sec. IV-V",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "F(m1, m2) = (||d||_2, angle(n1, d), angle(n2, d), angle(n1, n2)), d = m2 - m1",
+      "sourceQuote": "mals n1 and n2 , we set d = m2 −m1 and define the feature",
+      "sourceLocator": "Sec. 3.1, Eq. (1)",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "stores all model pairs in a hash table keyed by the quantised feature, and lets scene reference points vote for a model reference point and a rotation angle about its normal, which reduces six degrees of freedom to three per reference point.",
+      "sourceQuote": "three degrees of freedom (one for the rotation angle α and",
+      "sourceLocator": "Sec. 3.2-3.3",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "FPFH with SAC-IA uses, instead of a hash table and voting, a histogram descriptor and a sample-consensus search; it needs estimated normals and reports no pose of a named object.",
+      "sourceQuote": "estimated surface normals hnx, ny, nzi, but are extensible",
+      "sourceLocator": "Sec. II; Sec. V (SAC-IA)",
+      "sourceId": "rusu2009-fpfh",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "v_k(p) = (x_k - p) / ||x_k - p||_2",
+      "sourceQuote": "The vector vk (p) is defined as",
+      "sourceLocator": "Eq. (1)",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Hypotheses from pairs of pixels are scored by a RANSAC-like vote with cosine threshold theta = 0.99 and kept as a weighted mean and covariance per keypoint",
+      "sourceQuote": "(0.99 in all experiments), and p ∈ O means that the pixel",
+      "sourceLocator": "Sec. 3.1, Eq. (2)-(4)",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "the pose then minimises a Mahalanobis distance, initialised by EPnP on the four keypoints with the smallest covariance traces.",
+      "sourceQuote": "the smallest traces. Then, we solve (5) using the Levenberg-",
+      "sourceLocator": "Sec. 3.2, Eq. (5)",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "DOPE predicts the eight projected cuboid vertices and the centroid as belief maps, assigns vertices to centroids with vector fields, and calls EPnP when at least four vertices are found.",
+      "sourceQuote": "at least the minimum number (four) are detected.",
+      "sourceLocator": "Sec. 2.2; ref. [12] EPnP",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Because the networks predict image coordinates, DOPE's authors argue the method can run on a camera with different intrinsics without retraining.",
+      "sourceQuote": "the estimated pose, and our use of PnP allows the method to operate on different camera intrinsics",
+      "sourceLocator": "Sec. 4 (related work)",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "NOCS ... a unit cube in which instances of a category are scaled so that the diagonal of the tight bounding box has length 1.",
+      "sourceQuote": "size by uniformly scaling the object such that the diagonal",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "The metric depth points of the mask and the predicted normalised points are aligned by a 7-DoF similarity (scale, rotation, translation) estimated with the Umeyama algorithm inside RANSAC.",
+      "sourceQuote": "the Pn to Pm . We use the Umeyama algorithm [47] for this",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "wang2019-nocs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "CosyPose, MegaPose and FoundationPose refine a pose by rendering the object at the current estimate and predicting an update from the rendering and the image crop.",
+      "sourceQuote": "rendering of the object conditioned on the coarse pose, and",
+      "sourceLocator": "Sec. 3.3 (FoundationPose); CosyPose Sec. 3.2; MegaPose Sec. 3.1",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "x^{k+1} = (v_x/f^C_x + x^k/z^k) z^{k+1}, y^{k+1} = (v_y/f^C_y + y^k/z^k) z^{k+1}, z^{k+1} = v_z z^k, R^{k+1} = R R^k",
+      "sourceQuote": "space (in pixels) for the center of the rendered object and a relative displacement",
+      "sourceLocator": "Appendix Eq. (7)-(10)",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "MegaPose states that it reuses this update and the CosyPose loss",
+      "sourceQuote": "as DeepIM [20] and CosyPose [4] which disentangles rotation and translation prediction. Crucially",
+      "sourceLocator": "Sec. 3.1; Sec. 3.2 'Following [4, 20] we use a loss that disentangles'",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "and extends the approach to objects unseen at training time with a new coarse model, a new refiner and new training data.",
+      "sourceQuote": "approaches for the coarse model, the refiner and the training data. Our approach can accept either",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "MegaPose's refiner receives four rendered views",
+      "sourceQuote": "along with 3 additional viewpoints",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "FoundationPose states that a single rendered view at the current pose suffices and predicts translation and rotation updates applied separately in the camera frame.",
+      "sourceQuote": "dering a single view corresponding to the coarse pose suf-",
+      "sourceLocator": "Sec. 3.3 'Pose Refinement'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "CosyPose adds multi-view matching and a global refinement that is an object-level analogue of bundle adjustment: the unknowns are object and camera poses and the measurements are single-view candidate poses.",
+      "sourceQuote": "setting, we introduce a reconstruction loss that operates at the level of objects.",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "ICP converges to a local minimum of the starting basin, and a fixed set of initial rotations does not guarantee the global one.",
+      "sourceQuote": "For any given fixed initial set of rotations, the global",
+      "sourceLocator": "Sec. VI (conclusions)",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "PoseCNN states that its ShapeMatch-Loss shares ICP's tendency toward local minima in pose space",
+      "sourceQuote": "that the SL OSS sometimes results in local minimums in the",
+      "sourceLocator": "Sec. VI",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "and that its ICP refinement is not robust to local minima, so several perturbed poses are refined and the best is selected.",
+      "sourceQuote": "ICP is not robust to local minimums, we refinement multiple",
+      "sourceLocator": "Sec. V-D",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "MegaPose names inaccurate initial pose estimates as its most common failure; the refiner can fail if the initial error is too large.",
+      "sourceQuote": "is due to inaccurate initial pose estimates from the coarse model. The refiner model is trained to",
+      "sourceLocator": "Sec. 4.4",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Its coarse model classifies whether a hypothesis lies within the refiner's basin of attraction, with 5 x 104 = 520 hypotheses at test time.",
+      "sourceQuote": "5 ∗ 104 = 520 pose hypotheses.",
+      "sourceLocator": "Appendix D; Sec. 3.1",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "CosyPose states that single-view methods treat objects independently and suffer from depth ambiguity.",
+      "sourceQuote": "are noisy as they suffer from depth ambiguities inherent to single view methods.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "MegaPose reports that a CAD model of incorrect scale gives a wrong depth.",
+      "sourceQuote": "to an incorrect estimation of the depth of the object due to the object scale/depth ambiguity in RGB",
+      "sourceLocator": "Appendix H",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "MegaPose clips observed and rendered depth to [0, z^k_O + 1] and centres it as D/z^k_O - 1 so that the network becomes invariant to absolute depth.",
+      "sourceQuote": "to become invariant to the absolute depth values of the inputs, we normalize both observed and",
+      "sourceLocator": "Appendix C, Eq. (18)-(19)",
+      "sourceId": "labbe2022-megapose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "CosyPose relates two views only through at least three object candidates seen in both: two pairs hypothesise the relative camera pose and a third verifies it.",
+      "sourceQuote": "Note that we discard the hypothesis which have fewer than three inliers.",
+      "sourceLocator": "Sec. 3.3 A",
+      "sourceId": "labbe2020-cosypose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "PVNet quotes PoseCNN on YCB-Video as 61.0 ADD(-S) AUC, obtained from another paper",
+      "sourceQuote": "PoseCNN were obtained from Oberweger [30].",
+      "sourceLocator": "Sec. 5, Table 7",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "while PoseCNN's own colour-only Table II gives 53.7 for ADD and 75.9 for ADD-S.",
+      "sourceQuote": "ALL 15.1 29.8 53.7 75.9",
+      "sourceLocator": "Table II, RGB PoseCNN columns",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "BOP reports that raising tau from 20 to 80 mm raises scores only slightly for most methods.",
+      "sourceQuote": "of τ and θ. If the misalignment tolerance τ is increased from 20 mm to 80 mm,",
+      "sourceLocator": "Sec. 5, Fig. 4",
+      "sourceId": "hodan2018-bop",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "PoseCNN notes that ground-truth accuracy on YCB-Video is limited by rolling shutter, model inaccuracies, RGB-depth asynchrony and uncertain intrinsics and extrinsics.",
+      "sourceQuote": "from several sources of error, including the rolling shutter",
+      "sourceLocator": "Sec. IV-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "the poses from the accumulator are approximate and are improved by clustering and averaging.",
+      "sourceQuote": "retrieved poses will only approximate the ground truth due",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "posecnn — ... introduces ShapeMatch-Loss and the YCB-Video dataset.",
+      "sourceQuote": "We contribute a large scale RGB-D video dataset for",
+      "sourceLocator": "Sec. I contributions",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "densefusion — RGB-D pose by per-pixel fusion and learned refinement in place of ICP.",
+      "sourceQuote": "estimation is further refined with a differentiable iterative",
+      "sourceLocator": "Sec. 3, 3.6",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "ICP assumes all data points lie on the model, so outliers and points from other objects must be removed first (Besl-McKay treat outlier removal as preprocessing).",
+      "sourceQuote": "The proposed registration algorithm is definitely nor useful",
+      "sourceLocator": "Sec. V-C 'Local Shape Matching'; Sec. I",
+      "sourceId": "besl1992-icp",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "Decision table, PVNet learned parts: encoder-decoder",
+      "sourceQuote": "We use a pretrained ResNet-18 [16] as the backbone",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "peng2019-pvnet",
+      "quoteVerified": true,
+      "note": "The paper describes a ResNet-18 backbone followed by repeated skip connection, convolution and upsampling back to H x W; 'encoder-decoder' is a correct summary though the paper does not use the term."
+    },
+    {
+      "id": "c019",
+      "claim": "Decision table, DOPE learned parts: six-stage fully convolutional network",
+      "sourceQuote": "The remaining five stages are identical to the first stage, except that they receive a 153-",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "tremblay2018-dope",
+      "quoteVerified": true,
+      "note": "First stage + five remaining stages = 6 stages; 'one-shot fully convolutional deep neural network' stated. Correct."
+    },
+    {
+      "id": "c024",
+      "claim": "Decision table, FoundationPose: 504 initial hypotheses",
+      "sourceQuote": "tion, Ns = 42, Ni = 12. To train the refinement network,",
+      "sourceLocator": "Appendix (Pose Hypothesis Generation); Sec. 3.3 'Ns · Ni global pose initializations'",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true,
+      "note": "Ns * Ni = 42 * 12 = 504. Correct."
+    },
+    {
+      "id": "c050",
+      "claim": "DenseFusion uses the closest point in the loss for symmetric objects, which must be identified before training.",
+      "sourceQuote": "Therefore, for symmetric objects, we instead minimize the",
+      "sourceLocator": "Sec. 3.5, Eq. (2)",
+      "sourceId": "wang2019-densefusion",
+      "quoteVerified": true,
+      "note": "The paper switches the loss per object to the closest-point form for symmetric objects, which presupposes the symmetric objects are known; it does not state 'must be identified before training' in words. Inference is sound."
+    },
+    {
+      "id": "c090",
+      "claim": "Point-pair feature matching quantises angles into steps of 2pi/30 = 12 degrees and distances in steps of 0.05 of the model diameter by default",
+      "sourceQuote": "to 0.05. This makes the parameter independent from the",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "drost2010-ppf",
+      "quoteVerified": true,
+      "note": "Paper: tau_d = 0.05 (ddist = tau_d diam(M)), n_angle = 30, 'up to 12°' variation. 360/30 = 12, so 2pi/30 = 12° is consistent."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "M1 survey concept; first pass 8 mismatches, 1 not-in-source, 1 omission, fixed as dictated, targeted re-check of the fix diff"
+}

@@ -6,7 +6,7 @@ tags: ["classical", "probabilistic", "pose-estimation", "real-time"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [pose-estimation, pinhole-camera-model, epipolar-geometry, bundle-adjustment, svd-null-space]
+prerequisites: [visual-slam, pose-estimation, pinhole-camera-model, epipolar-geometry, bundle-adjustment, svd-null-space]
 failureModes: []
 relations:
   - type: alternative_formulation_of

@@ -6,7 +6,7 @@ tags: ["classical", "optimization", "graph-based", "probabilistic", "pose-estima
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [image-pyramid, pose-estimation, optical-flow]
+prerequisites: [visual-slam, image-pyramid, pose-estimation, optical-flow]
 failureModes: []
 relations:
   - type: feeds_into

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "bb7d2fd88d95c4b822eee70d719fa1c993712cbc1d9efaebf9b89af376ee638c",
+  "pageHash": "161658a97f99d321c999339bd187e9f12223dbba6df23d07411455006b1774d4",
   "sources": [
     {
       "id": "liu2024-grounding-dino",
@@ -957,5 +957,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; a pointer line to the comparison section on the OWL-ViT page added afterwards"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; a pointer line to the comparison section on the OWL-ViT page added afterwards; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

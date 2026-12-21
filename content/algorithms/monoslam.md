@@ -6,7 +6,7 @@ tags: ["classical", "probabilistic", "real-time", "pose-estimation"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [pinhole-camera-model, camera-distortion-models, pose-estimation, feature-matching]
+prerequisites: [visual-slam, pinhole-camera-model, camera-distortion-models, pose-estimation, feature-matching]
 failureModes: []
 relations:
   - type: compared_with

@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "cd7498373d9ba0d6eba8493818b0d3bc34c81efa902f9be1913c5808bd63fdb7",
+  "pageHash": "45c02b3a9c416563785874a2b5474f9086ec94cd7b958b70644a7a6ce23c3377",
   "sources": [
     {
       "id": "liu2023-llava",
@@ -794,5 +794,5 @@
       }
     }
   ],
-  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; a pointer line to the comparison section on the BLIP-2 page added afterwards"
+  "runNote": "wave 7 first pass; text fixes then applied as dictated, not re-read; a pointer line to the comparison section on the BLIP-2 page added afterwards; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

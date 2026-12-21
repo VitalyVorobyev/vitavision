@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "ff30dbe359faf8e533276041790f12b86892404c872d962e5dc2fa59a285ea08",
+  "pageHash": "924025dd9cf444cdbbed1db8015def427acf8c364fd7c679aca658d9fa7c31e9",
   "sources": [
     {
       "id": "li2023-blip2",
@@ -1013,5 +1013,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 7: full re-verification against five papers after the LLaVA comparison section was added; six dictated fixes then applied, not re-read"
+  "runNote": "wave 7: full re-verification against five papers after the LLaVA comparison section was added; six dictated fixes then applied, not re-read; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
 }

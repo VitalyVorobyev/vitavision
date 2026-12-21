@@ -6,7 +6,7 @@ tags: ["classical", "optimization", "pose-estimation", "real-time"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [bundle-adjustment, pose-estimation, epipolar-geometry, ransac, lucas-kanade]
+prerequisites: [visual-slam, bundle-adjustment, pose-estimation, epipolar-geometry, ransac, lucas-kanade]
 failureModes: []
 relations:
   - type: compared_with

@@ -2565,7 +2565,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "generalized_by",
           "target": "fundamental-matrix-eight-point",
-          "confidence": "high"
+          "confidence": "high",
+          "caution": "Hartley normalises the coordinates and estimates only F, from uncalibrated views; Longuet-Higgins goes on from the calibrated Q to rotation, unit-length translation and depth."
         }
       ]
     },
@@ -3283,6 +3284,12 @@ export const contentGraph: ContentGraph = {
           "type": "generalized_by",
           "target": "zhang-planar-calibration",
           "confidence": "high"
+        },
+        {
+          "type": "generalized_by",
+          "target": "kumar-generalized-rac",
+          "confidence": "medium",
+          "caution": "gRAC adds lens–sensor tilt and reduces to RAC at zero tilt, but its linear stage needs non-coplanar points and takes the pixel sizes as known, so it does not recover Tsai's scale factor."
         },
         {
           "type": "feeds_into",
@@ -6401,7 +6408,13 @@ export const contentGraph: ContentGraph = {
     "kumar-generalized-rac": {
       "usedBy": [],
       "affects": [],
-      "generalises": [],
+      "generalises": [
+        {
+          "slug": "tsai-versatile-calibration",
+          "confidence": "medium",
+          "caution": "gRAC adds lens–sensor tilt and reduces to RAC at zero tilt, but its linear stage needs non-coplanar points and takes the pixel sizes as known, so it does not recover Tsai's scale factor."
+        }
+      ],
       "extending": [],
       "fedBy": [],
       "hasLearnedAlternative": []
@@ -6522,7 +6535,8 @@ export const contentGraph: ContentGraph = {
       "generalises": [
         {
           "slug": "longuet-higgins-eight-point",
-          "confidence": "high"
+          "confidence": "high",
+          "caution": "Hartley normalises the coordinates and estimates only F, from uncalibrated views; Longuet-Higgins goes on from the calibrated Q to rotation, unit-length translation and depth."
         }
       ],
       "extending": [],

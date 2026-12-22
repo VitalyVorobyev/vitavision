@@ -1,9 +1,9 @@
 {
   "slug": "kumar-generalized-rac",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "c26a92a39fc24c6fa1abe9aed53caf05718f9cdffb5ba510bc6ffa5d6c14ae37",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a5c490d3456eead49ffb42717dac06eed8a1121e0d9698f36d7f9a0cecabb00a",
   "sources": [
     {
       "id": "kumar2014-grac",
@@ -42,9 +42,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 46,
+    "match": 49,
     "derived": 12,
-    "mismatch": 1,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 1
   },
@@ -370,6 +370,14 @@
       "quoteVerified": true
     },
     {
+      "id": "c053",
+      "claim": "The paper compares gRAC with Tsai's RAC on the same real data",
+      "sourceQuote": "by using RAC and gRAC and then refine them via non-",
+      "sourceLocator": "Sec. VI-B, p. 6 (also Sec. VI intro: 'on synthetic distorted and real data with traditional RAC [4]')",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
       "id": "c054",
       "claim": "CoD estimate (Sec. V-C) by iterative image-plane sampling scored by self-consistency E = |I0 - I0*| + |J0 - J0*| against a residual-RAC minimisation - extends Lenz-Tsai's CoD search to the non-frontal case",
       "sourceQuote": "(Eq. 6) is known. Later, we will show a technique similar",
@@ -414,6 +422,22 @@
       "claim": "The recovery of P and of the relative sign of (rho, sigma) uses r11 = cos(sigma) > 0 and r22 = cos(rho) > 0.",
       "sourceQuote": "in Eq. 27 is always positive (cos ρ > 0). The ambiguity",
       "sourceLocator": "Sec. V-A, Eq. 22 and after Eq. 30",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "from a camera whose sensor is tilted by about 4°",
+      "sourceQuote": "Marlin F-033C camera with sensor tilted ≈ 3-4 degrees and",
+      "sourceLocator": "Sec. VI-B, p. 6; Table I row sigma: 3.81 (analytical), 4.23 (non-linear)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "after the non-linear stage the re-projection error (no unit stated) is 0.0571 with gRAC, which also fits the tilt, and 0.0821 with RAC, which does not (Table I).",
+      "sourceQuote": "obtained from gRAC leads to smaller re-projection error as",
+      "sourceLocator": "Sec. VI-B; Table I last row, non-linear columns, PDF p. 6",
       "sourceId": "kumar2014-grac",
       "quoteVerified": true
     }
@@ -530,20 +554,6 @@
   ],
   "findings": [
     {
-      "id": "c053",
-      "claim": "Tsai's 1987 RAC targets frontal-sensor calibration; Kumar gRAC targets tilted-optics calibration. The two address different problem classes and are not directly comparable.",
-      "location": "Remarks bullet 6 (and the absence of any relations[] entry to tsai-rac)",
-      "verdict": "mismatch",
-      "category": "relation",
-      "sourceQuote": "Alignment Constraint (gRAC) to handle the more generic",
-      "sourceLocator": "Sec. I; Sec. VI and Table I",
-      "sourceId": "kumar2014-grac",
-      "quoteVerified": true,
-      "note": "The source frames gRAC as a generalisation of RAC to the more generic non-frontal case (gRAC with R = I reduces to RAC, as the page's own preceding bullet states), and compares the two head-to-head on the same synthetic and real data ('present and compare the results of proposed analytical solution to gRAC ... with traditional RAC [4]', Sec. VI; Table I: reprojection error 0.082064 RAC vs 0.057119 gRAC). Same problem class (calibration of a perspective camera with radial distortion), with gRAC strictly more general. Note: the project's CLAUDE.md uses this pair as its Rule B worked example, so this is a source-vs-editorial-policy conflict for the editor to resolve.",
-      "proposedFix": "Drop the 'not comparable' bullet; state that gRAC generalises RAC (reduces to it at R = I). Consider a relations[] entry on the Tsai page of type generalized_by -> kumar-generalized-rac, confidence medium, with a caution that RAC remains the practical choice for frontal sensors.",
-      "resolution": null
-    },
-    {
       "id": "c055",
       "claim": "A. Kumar and N. Ahuja. Generalized Radial Alignment Constraint for Camera Calibration. ICPR, 2014.",
       "location": "References 1",
@@ -559,5 +569,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "Targeted re-verification of the 2026-12-22 relation and caution edits; other items carried over."
 }

@@ -1411,20 +1411,44 @@ process.exit(0);
 let passed = 0;
 let failed = 0;
 
-for (const test of tests) {
-    console.log(`\n=== ${test.name} ===`);
+/** Every test is its own subprocess, so they run a few at a time; output stays in test order. */
+const POOL_SIZE = 4;
+
+async function runTest(test: (typeof tests)[number]): Promise<{ stdout: string; error?: string }> {
     try {
-        const result = await $`bun -e ${test.code}`.text();
-        console.log(result.trim());
-        const lines = result.trim().split("\n");
-        passed += lines.filter((l) => l.startsWith("PASS:")).length;
+        return { stdout: (await $`bun -e ${test.code}`.quiet().text()).trim() };
     } catch (e: unknown) {
-        const err = e as { stderr?: { toString(): string } };
-        console.error(`  FAIL: ${test.name} crashed`);
-        if (err.stderr) console.error(`  ${err.stderr.toString().trim()}`);
-        failed++;
+        const err = e as { stdout?: { toString(): string }; stderr?: { toString(): string } };
+        return {
+            stdout: err.stdout?.toString().trim() ?? "",
+            error: err.stderr?.toString().trim() || String(e),
+        };
     }
 }
+
+const outcomes: Awaited<ReturnType<typeof runTest>>[] = [];
+let next = 0;
+await Promise.all(
+    Array.from({ length: POOL_SIZE }, async () => {
+        while (next < tests.length) {
+            const index = next++;
+            outcomes[index] = await runTest(tests[index]!);
+        }
+    }),
+);
+
+tests.forEach((test, index) => {
+    const { stdout, error } = outcomes[index]!;
+    console.log(`\n=== ${test.name} ===`);
+    if (stdout) console.log(stdout);
+    if (error !== undefined) {
+        console.error(`  FAIL: ${test.name} crashed`);
+        console.error(`  ${error}`);
+        failed++;
+        return;
+    }
+    passed += stdout.split("\n").filter((line) => line.startsWith("PASS:")).length;
+});
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

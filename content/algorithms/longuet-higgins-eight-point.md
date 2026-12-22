@@ -12,6 +12,7 @@ relations:
   - type: generalized_by
     target: fundamental-matrix-eight-point
     confidence: high
+    caution: "Hartley normalises the coordinates and estimates only F, from uncalibrated views; Longuet-Higgins goes on from the calibrated Q to rotation, unit-length translation and depth."
 prerequisites: [epipolar-geometry, svd-null-space, pose-estimation]
 failureModes: []
 sources:

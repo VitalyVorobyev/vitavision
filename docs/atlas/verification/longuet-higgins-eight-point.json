@@ -1,9 +1,9 @@
 {
   "slug": "longuet-higgins-eight-point",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "247cd9705515bbe9b87059453d493a82a0d69e608ad5b8cc125075ff6057689f",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "d195c7cb258c9db15e118596d93539439750cc9cf9738bead92d20f9bddb8256",
   "sources": [
     {
       "id": "longuet-higgins1981-eight-point",
@@ -32,7 +32,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 29,
+    "match": 32,
     "derived": 0,
     "mismatch": 1,
     "not-in-source": 0,
@@ -270,6 +270,30 @@
       "sourceLocator": "p.134, last paragraph",
       "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Hartley normalises the coordinates",
+      "sourceQuote": "challenges that view, by showing that by preceding the",
+      "sourceLocator": "Hartley, Abstract (continues: 'algorithm with a very simple normalization (translation and scaling) of the coordinates')",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Hartley estimates only F, from uncalibrated views",
+      "sourceQuote": "The fundamental matrix is a basic tool in the anal-",
+      "sourceLocator": "Hartley, Abstract; Secs. 2-3 (algorithm output is F)",
+      "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Longuet-Higgins goes on from the calibrated Q to rotation, unit-length translation and depth",
+      "sourceQuote": "the matrix R, we can at last find the three-dimensional coor-",
+      "sourceLocator": "p. 134, Eqs. 17, 27, 31-32; steps (3)-(5)",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
     }
   ],
   "derived": [],
@@ -290,7 +314,7 @@
     },
     {
       "id": "c034",
-      "claim": "relation generalized_by fundamental-matrix-eight-point (confidence high)",
+      "claim": "relation generalized_by fundamental-matrix-eight-point (confidence high), caution: \"Hartley normalises the coordinates and estimates only F, from uncalibrated views; Longuet-Higgins goes on from the calibrated Q to rotation, unit-length translation and depth.\"",
       "location": "frontmatter relations[0] (with quality: historical)",
       "verdict": "mismatch",
       "category": "relation",
@@ -298,11 +322,15 @@
       "sourceLocator": "Hartley, Abstract; Sec. 1",
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": true,
-      "note": "Target's primary source taken to be hartley1997-eight-point (the resolver listed no separate related source for it). Hartley positions his method as the same 8-point algorithm 'preceded' by a normalisation (translation and scaling): that is an improvement of the same method, i.e. extended_by, not a generalisation. Rule A's strong form requires B to recover everything A recovers: Hartley computes F only and has none of LH's recovery of T and R (Eqs 14-27), structure (Eqs 28-32) or sign/cheirality resolution. The E-to-F step predates Hartley ('it has become customary to refer to the matrix so derived as the fundamental matrix'), so it is not his generalisation. generalized_by with confidence high (and the historical supersession it licenses) is not earned by the cached sources.",
-      "proposedFix": "Use { type: extended_by, target: fundamental-matrix-eight-point, confidence: high } with a caution that normalisation improves the linear solve while LH's decomposition is unaffected; reconsider quality: historical (or at least lower confidence to medium with a caution).",
-      "resolution": null
+      "note": "Type and confidence only; the caution's facts are correct (c036-c038) and now disclose the gap. Hartley presents the same 8-point algorithm preceded by a normalisation, for F. Rule A's strong form requires the target to recover everything this method recovers; it does not recover T, R (Eqs. 14-27) or structure (Eqs. 28-32). The step from calibrated to uncalibrated views predates Hartley ('it has become customary to refer to the matrix so derived as the fundamental matrix'). What the sources do support is that the normalised linear solve replaces the raw one. The owner has decided to keep historical + generalized_by/high.",
+      "proposedFix": "No change of type (owner decision). Caution wording: \"Hartley normalises the coordinates and estimates only F, from uncalibrated views; Longuet-Higgins goes on from the calibrated Q to rotation, unit-length translation and depth.\" - the current 'this paper' is also shown on the target (Hartley) page, where it points to the wrong paper.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "owner decision 2026-12-22",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "Targeted re-verification of the 2026-12-22 relation and caution edits; other items carried over."
 }

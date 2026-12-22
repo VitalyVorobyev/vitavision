@@ -1,9 +1,9 @@
 {
   "slug": "lightglue",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "d86f188a81d4c8e3f06527bf52131c35b753a29a52fd60c4e2351821f154ab0a",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "6b660262ada4d6475a7be1dd1bf53a140123f808fd541f2ad3d3706e879397cd",
   "sources": [
     {
       "id": "lindenberger2023-lightglue",
@@ -80,7 +80,7 @@
   "counts": {
     "match": 48,
     "derived": 3,
-    "mismatch": 0,
+    "mismatch": 1,
     "not-in-source": 0,
     "unverifiable": 2
   },
@@ -510,9 +510,13 @@
       "sourceLocator": "App. C.2",
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": null,
-      "note": "The paper trains SuperPoint, SIFT and DISK models only (App. C.2: 'We train LightGlue with three popular local feature detectors and descriptors'). ALIKED and DoGHardNet checkpoints are repository facts that no cached source covers; needs the cvg/LightGlue README at the pinned commit.",
-      "proposedFix": "Attribute ALIKED/DoGHardNet weights to the official repository rather than the paper.",
-      "resolution": null
+      "note": "Resolved: README: \"We release pretrained weights of LightGlue with SuperPoint, DISK, ALIKED and SIFT\". lightglue/lightglue.py lists separate weights \"superpoint_lightglue\", \"disk_lightglue\", \"aliked_lightglue\", \"sift_lightglue\", \"doghardnet_lightglue\"; release v0.1_arxiv holds the matching .pth files.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "lightglue/lightglue.py at cvg/LightGlue@edb2b83; release v0.1_arxiv",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c043",
@@ -524,11 +528,33 @@
       "sourceLocator": "Sec. 1 (permissive licence promise only)",
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": null,
-      "note": "The paper only says the model 'will be released publicly with a permissive license' and that it uses 'the official, open-sourced version of SuperPoint from MagicLeap' (App. C.2). Licence terms of the repo, the SuperPoint weights, DISK, ALIKED and the SuperGlue release need the cvg/LightGlue README / LICENSE at the pinned commit.",
+      "note": "Resolved: README License: \"The pre-trained weights of LightGlue and the code provided in this repository are released under the Apache-2.0 license. DISK follows this license as well but SuperPoint follows a different, restrictive license (this includes its pre-trained weights and its inference file). ALIKED was published under a BSD-3-Clause license.\" SuperGlue LICENSE: \"ACADEMIC OR NON-PROFIT ORGANIZATION NONCOMMERCIAL RESEARCH USE ONLY\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README, LICENSE at cvg/LightGlue@edb2b83; LICENSE at magicleap/SuperGluePretrainedNetwork@ddcf11f",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "the released matcher checkpoints",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: Release v0.1_arxiv now holds six *_lightglue.pth files: aliked, disk, doghardnet, raco_aliked, sift, superpoint.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "release v0.1_arxiv at cvg/LightGlue",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

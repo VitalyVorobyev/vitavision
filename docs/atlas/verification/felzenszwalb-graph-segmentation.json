@@ -1,8 +1,8 @@
 {
   "slug": "felzenszwalb-graph-segmentation",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "a01c06e2c8704818509fa8c78e4130cf5ddfeadce24d304f2101e6b2bbf1c3d8",
   "sources": [
     {
@@ -313,11 +313,15 @@
       "sourceLocator": "title, p. 1",
       "sourceId": "felzenszwalb2004-graph-segm",
       "quoteVerified": true,
-      "note": "Title and authors match the cache; the cached preprint carries no venue, volume or page numbers, so IJCV 59(2):167-181 cannot be checked from it.",
+      "note": "Resolved: Crossref: \"Efficient Graph-Based Image Segmentation\", Felzenszwalb, Huttenlocher, International Journal of Computer Vision 59(2):167-181, 2004-09",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1023/b:visi.0000022288.19776.77",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 6 verdict re-recorded after a frontmatter-only edit: relations[] gained feeds_into -> apriltag (medium), which was verified against both papers in the apriltag ledger (item c083)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-13 (claude-opus-5-5)"
 }

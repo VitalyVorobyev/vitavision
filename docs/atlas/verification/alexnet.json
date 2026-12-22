@@ -1,9 +1,9 @@
 {
   "slug": "alexnet",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "13157dd06893304fb3d881cc5a66063700fba425287863c930bd31ecab8e1f4b",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "8184890bc0b4c04b0fc9ceab6b47f1a8cf39dd2132dfdcb6dd070c32d0ab6b81",
   "sources": [
     {
       "id": "krizhevsky2012-alexnet",
@@ -467,7 +467,7 @@
   "findings": [
     {
       "id": "c052",
-      "claim": "Caffe Model Zoo release and widely-used PyTorch torchvision port; both are community redistributions.",
+      "claim": "A replication bundled with Caffe (`models/bvlc_alexnet`) and a PyTorch implementation in torchvision, which follows the later \"One weird trick\" variant of the network (arXiv 1404.5997); both are community reimplementations with their own trained weights.",
       "location": "Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -475,13 +475,17 @@
       "sourceLocator": null,
       "sourceId": "krizhevsky2012-alexnet",
       "quoteVerified": null,
-      "note": "Repo facts: no cached source. The 'Official' contradiction is gone.",
+      "note": "Resolved: models/bvlc_alexnet/readme.md at BVLC/caffe@eeebdab: \"This model is a replication of the model described in the AlexNet publication ... trained by Evan Shelhamer\". torchvision/models/alexnet.py at pytorch/vision@336d36e: \"Our implementation is based instead on the \\\"One weird trick\\\" paper above.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "models/bvlc_alexnet/readme.md at BVLC/caffe@eeebdab; torchvision/models/alexnet.py at pytorch/vision@336d36e",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c053",
-      "claim": "implementations[0]: pytorch/vision @ 336d36e, BSD-3-Clause, weights alexnet-owt-7be5be79.pth, weights_license BSD-3-Clause",
+      "claim": "weights_license: \"not stated (see the torchvision README on pre-trained models)\"",
       "location": "frontmatter implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -489,9 +493,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Repo, commit, licence and weights facts: no cached source.",
+      "note": "Resolved: pytorch/vision@336d36e exists; LICENSE \"BSD 3-Clause License\"; torchvision/models/alexnet.py lists https://download.pytorch.org/models/alexnet-owt-7be5be79.pth; URL returns 200. README, \"Pre-trained Model License\": \"The pre-trained models provided in this library may have their own licenses or terms and conditions derived from the dataset used for training.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README (Pre-trained Model License) and torchvision/models/alexnet.py at pytorch/vision@336d36e",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c054",
@@ -503,11 +511,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Repo, commit, licence and weights facts: no cached source.",
+      "note": "Resolved: BVLC/caffe@eeebdab exists; README \"Caffe is released under the BSD 2-Clause license\"; models/bvlc_alexnet/readme.md: \"caffemodel: bvlc_alexnet.caffemodel\", \"caffemodel_url: http://dl.caffe.berkeleyvision.org/bvlc_alexnet.caffemodel\", \"license: unrestricted\", \"This model is released for unrestricted use.\"; URL returns 200.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE and models/bvlc_alexnet/readme.md at BVLC/caffe@eeebdab",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

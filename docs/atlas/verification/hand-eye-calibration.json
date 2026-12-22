@@ -1,9 +1,9 @@
 {
   "slug": "hand-eye-calibration",
   "kind": "concept",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "1d152e6e93fa68100f615a5c1987e8b7bb01c28ada80bab6267e208c584470c4",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "378718a9c46765fc78b17656956e599c43b62f1a41a1ab602bc5362f41f024b3",
   "sources": [
     {
       "id": "horaud1995-hand-eye",
@@ -805,7 +805,7 @@
       "sourceLocator": "published page, Algorithm input",
       "sourceId": "daniilidis-dual-quaternion-handeye",
       "quoteVerified": false,
-      "note": "Downgraded from derived by the orchestrator check (derived quote not found in the cached source text). derived: Daniilidis 1999 has no cache; per the task the statement was checked against the published daniilidis-dual-quaternion-handeye page (quote is from that page, not a cache) and says no more than the page.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Downgraded from derived by the orchestrator check (derived quote not found in the cached source text). derived: Daniilidis 1999 has no cache; per the task the statement was checked against the published daniilidis-dual-quaternion-handeye page (quote is from that page, not a cache) and says no more than the page.",
       "proposedFix": null,
       "resolution": {
         "status": "accepted",
@@ -823,7 +823,7 @@
       "sourceLocator": "published page, Goal",
       "sourceId": "daniilidis-dual-quaternion-handeye",
       "quoteVerified": false,
-      "note": "Downgraded from derived by the orchestrator check (derived quote not found in the cached source text). derived: Daniilidis 1999 has no cache; per the task the statement was checked against the published daniilidis-dual-quaternion-handeye page (quote is from that page, not a cache) and says no more than the page.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Downgraded from derived by the orchestrator check (derived quote not found in the cached source text). derived: Daniilidis 1999 has no cache; per the task the statement was checked against the published daniilidis-dual-quaternion-handeye page (quote is from that page, not a cache) and says no more than the page.",
       "proposedFix": null,
       "resolution": {
         "status": "accepted",
@@ -859,7 +859,7 @@
       "sourceLocator": "published page, Remarks",
       "sourceId": "daniilidis-dual-quaternion-handeye",
       "quoteVerified": false,
-      "note": "Downgraded from derived by the orchestrator check (derived quote not found in the cached source text). derived: Daniilidis 1999 has no cache; per the task the statement was checked against the published daniilidis-dual-quaternion-handeye page (quote is from that page, not a cache) and says no more than the page.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Downgraded from derived by the orchestrator check (derived quote not found in the cached source text). derived: Daniilidis 1999 has no cache; per the task the statement was checked against the published daniilidis-dual-quaternion-handeye page (quote is from that page, not a cache) and says no more than the page.",
       "proposedFix": null,
       "resolution": {
         "status": "accepted",
@@ -869,7 +869,7 @@
     },
     {
       "id": "c066",
-      "claim": "The Daniilidis page states that the method degenerates when all motions share a common screw axis (planar or pure-rotation trajectories), where the null space grows beyond two dimensions.",
+      "claim": "The Daniilidis page states that the method degenerates when all screw axes are mutually parallel, as in planar motion, where the rank of the stacked system falls from 6 to 5.",
       "location": "Motion requirements",
       "verdict": "unverifiable",
       "category": "other",
@@ -877,15 +877,15 @@
       "sourceLocator": "published page, Remarks",
       "sourceId": "daniilidis-dual-quaternion-handeye",
       "quoteVerified": false,
-      "note": "Downgraded from derived by the orchestrator check (derived quote not found in the cached source text). derived: Daniilidis 1999 has no cache; per the task the statement was checked against the published daniilidis-dual-quaternion-handeye page (quote is from that page, not a cache) and says no more than the page.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Resolved: Daniilidis 1999: \"If all axes b are mutually parallel, then the rank of the matrix is 5\"",
       "proposedFix": null,
       "resolution": {
-        "status": "accepted",
-        "ref": "states only what the published daniilidis-dual-quaternion-handeye page states; Daniilidis 1999 has no readable copy",
-        "date": "2026-12-13"
+        "status": "fixed",
+        "ref": "daniilidis1999-hand-eye p. 292",
+        "date": "2026-12-22"
       }
     }
   ],
   "omissions": [],
-  "runNote": "wave 3: re-check after fixes; c037 (a misplaced sentence) then fixed as dictated, not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-13 (claude-opus-5-5)"
 }

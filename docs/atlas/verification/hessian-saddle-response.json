@@ -1,8 +1,8 @@
 {
   "slug": "hessian-saddle-response",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "cc247f8f1b53879112850bc766489a7192048efc6c24e5d7b7db4c64b76ef162",
   "sources": [
     {
@@ -499,9 +499,13 @@
       "sourceLocator": null,
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": null,
-      "note": "Now explicitly labelled 'Implementation advice (not from the sources)'; acceptable as labelled.",
+      "note": "Resolved: Label: \"Implementation advice (not from the sources)\". With S = I_xy² − I_xx I_yy a saddle is a maximum, with det H = −S a minimum; a detector for the other sign keeps no saddle.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; derivation",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c043",
@@ -513,11 +517,15 @@
       "sourceLocator": null,
       "sourceId": "chen2005-xcorner",
       "quoteVerified": null,
-      "note": "Now explicitly labelled 'Implementation advice (not from the sources)'; the wrong 'underflow' wording was removed. Acceptable as labelled.",
+      "note": "Resolved: Label: \"Implementation advice (not from the sources)\". Second differences of 8-bit data rounded to integers carry an error of the order of one grey level, comparable to the signal at low contrast; float32 (24-bit significand) represents them without that rounding.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; derivation",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

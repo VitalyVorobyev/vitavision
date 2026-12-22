@@ -54,7 +54,7 @@ implementations:
     repo: https://github.com/ChaoningZhang/MobileSAM
     commit: f706ad9c4eb7f219c00d9050e46328518ffb65d2
     framework: pytorch
-    license: Apache-2.0
+    license: "Apache-2.0 (bundled Ultralytics code in MobileSAMv2: AGPL-3.0)"
 draft: false
 ---
 
@@ -139,7 +139,7 @@ The mask-decoder phase speeds up by at least 16× versus the 32×32 grid and mor
 
 # Implementations
 
-Official PyTorch repository from MobileSAM's first author Chaoning Zhang covers both v1 and v2; weights for the distilled TinyViT encoder and the YOLOv8-style object-aware detector are bundled in the same release.
+Official PyTorch repository from MobileSAM's first author Chaoning Zhang covers both v1 and v2; the distilled v1 weights (`mobile_sam.pt`) are in the repository, while the weights of the v2 object-aware detector are not: the README points to an external download. The v2 folder includes Ultralytics YOLO code marked AGPL-3.0.
 
 # Assessment
 

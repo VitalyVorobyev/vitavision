@@ -3,358 +3,196 @@ paper_id: donne2016-mate
 title: "MATE: Machine Learning for Adaptive Calibration Template Detection"
 authors: ["S. Donné", "J. De Vylder", "B. Goossens", "W. Philips"]
 year: 2016
-url: https://www.mdpi.com/1424-8220/16/11/1858/pdf
+url: https://biblio.ugent.be/publication/8132952/file/8132956.pdf
 created: 2026-05-01
-relevant_atlas_pages: [ccdn-checkerboard-detector]
+refreshed: 2026-12-22
+relevant_atlas_pages: [mate-checkerboard-detector, ccdn-checkerboard-detector, ccs-camera-calibration, wu-deep-checkerboard-detector, chessboard-x-corner-detection, chess-corners]
 ---
-
-> **Note on paper availability.** The MDPI PDF (doi:10.3390/s16111858) returns HTTP 403 to
-> automated fetchers; no cached copy is available at `docs/papers/.cache/donne2016-mate.*`.
-> All claims below are derived from (a) the index.yaml entry notes, (b) the `chen2023-ccdn`
-> research note, which cites and quotes specific sections and tables of the CCDN paper
-> (ICIRA 2018) comparing CCDN against MATE, and (c) the public CCDN atlas page which
-> directly states MATE's parameter count, architecture, and loss. Claims derived via these
-> secondary sources are marked `[via CCDN §ref]` where the CCDN paper is the proximate
-> source. Direct reading of the MATE paper was not possible.
->
-> If/when the MATE PDF becomes accessible, re-read and extend this note against the
-> original text before applying the Atlas update plan below.
 
 # Setting
 
-**Problem class.** Per-pixel detection of inner corners (X-corners, saddle points) of a
-planar checkerboard calibration pattern in greyscale images using a learned convolutional
-model. MATE is positioned as the first machine-learning approach to checkerboard corner
-detection, replacing the hand-crafted gradient, threshold, and saddle-fitting pipelines of
-classical detectors (ROCHADE, ChESS, OCamCalib).
+**Problem class.** Per-pixel detection of the inner corners of a planar checkerboard, as the
+correspondence step of camera calibration. The detector is a small convolutional network
+trained on annotated checkerboard images.
 
-**Paper venue.** MDPI Sensors 16(11):1858, 2016. Open access.
+**Inputs.** Grayscale image; the first layer extends to $C > 1$ input channels (Eq. 4). Board
+dimensions are not an input. The first kernel has to cover the corner under focal blur, which
+ties the method to image scale: the 4000 × 3000 GoPro images are processed at half resolution
+for this reason (§3.2).
 
-**Inputs.** Single-channel greyscale images. Pattern dimensions $(r \times c)$ are not
-required as a prior — MATE produces a per-pixel response map that is independent of
-the board geometry. The specific spatial resolution used during training is not recorded in
-the available secondary sources; the CCDN paper (§2.1) states that CCDN uses VGA
-(640 × 480) training images and notes that the 9 × 9 first-layer kernel size is tied to
-MATE's own analysis of the spatial-support radius trade-off [via CCDN §2.1].
-
-**Outputs.** A per-pixel response map over the same spatial extent as the input, where
-high values correspond to checkerboard X-corner locations. Post-processing converts
-the map to a sparse corner set by applying a fixed threshold of 0.5 [via CCDN §2.2 /
-Assessment Novelty bullet].
-
-**Architecture summary.** A three-convolutional-layer CNN with 2,939 parameters
-[via CCDN page Complexity / index.yaml notes]. The network produces a per-pixel output
-but — in contrast to CCDN — does not enforce stride-1 on every layer's max-pooling,
-which causes the output to be defined on a subsampled grid rather than at the input
-resolution [via CCDN Assessment Novelty bullet].
+**Outputs.** A single-channel response map $L_3(X)$, one value per pixel. Non-maximum
+suppression and a threshold of 0.5 turn it into integer-pixel corner candidates (§3.1, §3.3).
+Sub-pixel refinement (the paper points to ROCHADE and Lucchese–Mitra, §3) and checkerboard
+construction are separate steps outside the paper's evaluation.
 
 # Core idea
 
-MATE introduces a supervised CNN that regresses a per-pixel corner score from a
-greyscale image. The core mechanism: convolve the input through three learned layers,
-apply ReLU non-linearities, and output a single-channel response map. Ground-truth
-labels are per-pixel binary masks marking corner locations at subpixel accuracy (the
-annotation procedure mirrors CCDN's: outer corners are annotated manually, inner
-corners interpolated, then converged to saddle points).
+Three convolutions with a ReLU after each (§2, Fig. 3):
 
-The loss used during training is mean-squared error (MSE) between the predicted
-response map and the ground-truth binary mask [via CCDN §2.1, which explicitly
-contrasts MSE with CCDN's cross-entropy]. The MSE formulation treats corner
-detection as a regression-to-0/1 target, which imposes no explicit positive/negative
-class balancing. On checkerboard images at VGA, the positive-label fraction is
-approximately $10^{-4}$; without per-class normalisation, the MSE gradient is dominated
-by the background class and converges slowly or to a near-zero output. The CCDN paper
-reports that MSE "started out much more slowly for the first 150 epochs" compared to
-cross-entropy [via CCDN §2.1 / Fig. 4 citation in the CCDN note].
+$$
+\begin{aligned}
+L_{1,i}(X) &= \max(W_{1,i} * X + b_{1,i}, 0), & i &= 1 \ldots 16 & \text{(1)} \\
+L_{2,j}(X) &= \max\Bigl(\textstyle\sum_{i=1}^{16} a_{i,j} L_{1,i}(X) + b_{2,j}, 0\Bigr), & j &= 1 \ldots 8 & \text{(2)} \\
+L_3(X) &= \max\Bigl(\textstyle\sum_{j=1}^{8} W_{3,j} * L_{2,j}(X) + b_3, 0\Bigr) & & & \text{(3)}
+\end{aligned}
+$$
 
-Post-processing: a fixed threshold of 0.5 is applied to the output map to obtain a binary
-corner mask [via CCDN §2.2]. The threshold is scene-independent, which creates a
-failure mode when the network's ReLU output can take values higher than 1 (the
-threshold is then already below the true-corner response values, and border or low-
-contrast corners whose response falls below 0.5 are missed).
+$W_{1,i}$ is 13 × 13 (radius 6), the second layer is pointwise, and $W_{3,j}$ is 3 × 3. There is no
+pooling and no stride; the output is dense. The parameter count is
+$16(Cd^2 + 1) + 8(16 + 1) + (8 \cdot 3^2 + 1)$; with $C = 1$, $d = 13$ this is
+2720 + 136 + 73 = 2929 (§2). A 640 × 480 image has 291,716 effective samples after border
+pixels are discounted, which equals 626 × 466, i.e. a 7-pixel margin and a 15 × 15 receptive
+field (the factorisation is arithmetic, not stated in the paper).
 
-The spatial support of the first convolutional kernel is described in CCDN (§2.1) as
-informing CCDN's own 9 × 9 kernel choice: "a larger radius may lose some recall of the
-real corners while a smaller may falsely detect background pixels as checkerboard
-corners." MATE's first-layer kernel is cited as having a 7 × 7 size or equivalent (the
-CCDN note records this indirectly via the parameter count comparison) [via CCDN §2.1,
-param count 2,939 vs. CCDN's 16,301].
+The loss is a one-sided squared difference (Eq. 5), weighted by class frequency (Eq. 6):
+
+$$
+\Phi(\vec p) = \sum_{(x,y) \in \Omega}
+\begin{cases}
+\frac{1}{N_P} \max(1 - L_3(X)(x,y), 0)^2 & G(x,y) = 1 \\
+\frac{1}{N_N} \max(L_3(X)(x,y), 0)^2 & G(x,y) = 0
+\end{cases}
+$$
+
+$G$ is the binary corner mask, $N_P$ and $N_N$ the numbers of positive and negative ground-truth
+pixels. Corner responses above 1 are not penalised; the paper compares the margin to a support
+vector machine. Pixels near the image border and near a ground-truth corner are ignored, which
+makes training tolerant to small annotation errors; non-maximum suppression later selects one
+candidate per peak (§3.1).
+
+The network is motivated as a generalisation of circular-boundary detectors: ChESS's sum,
+difference, neighbour-mean and local-mean terms can be implemented by the first layer, its
+sum-, difference- and mean-responses by the second (with doubled channels, so that ReLUs form
+absolute values), and its final score by the third (§2.2).
+
+**Training data (§3.1).** 85 captured images (Logitech C930e Pro at full HD, resized to
+960 × 540) with cluttered backgrounds and varied board orientation; their 90/180/270° rotations,
+half of them intensity-inverted. Together: $P_\text{clean}$. $P_\text{full}$ adds radial and tangential
+distortion (five parameters, uniform in [0, 0.1]) and Gaussian noise (standard deviation 0.1).
+MATE* is trained on $P_\text{clean}$, MATE on $P_\text{full}$ (§3.2). Ground truth: four outer corners
+marked by hand, inner corners interpolated, local convergence to the saddle point, manual check.
+
+**Optimisation.** SGD with a momentum term (§3.1). The side studies use batches of 500,000
+backpropagations, about one image: up to 1,000 iterations in the training-set-size study (Fig. 9)
+and 10,000 in the kernel-radius study (§3.5). Learning rate, momentum coefficient,
+initialisation and the iteration count of the two main networks are not stated.
+
+# Claimed contributions
+
+- C1: A corner detector that is "a convolutional neural network (CNN) trained on a large set of example chessboard images, which generalizes several existing solutions" (Abstract).
+- C2: "The trained network that we evaluate is as accurate as existing techniques while offering improved execution time and increased adaptability to specific situations with little effort" (Abstract). Calibration against the tables: the time advantage holds only against ROCHADE; ChESS is faster in all four tables.
+- C3: Robustness to lens distortion and sensor noise, and to perspective deformation that is not explicitly in the training set at extreme angles (Abstract; §3.3, Fig. 8).
+- C4: Adaptivity: the same architecture retrained for a CMYK hexagonal calibration board (§3.6, Fig. 13; qualitative only).
+
+The paper does not claim to be the first learned checkerboard-corner detector.
 
 # Assumptions
 
-1. (hard) Input is greyscale. The model was trained on single-channel images; colour
-   input must be converted.
-2. (hard) Fixed output threshold of 0.5 is appropriate for all input images. CCDN identifies
-   this as MATE's primary operational limitation: "responses of the ground-truth corner
-   locations are often higher than 1, even some false positives may get a value closing
-   to 1, for neither cross entropy or mean square error sets any constrains on the output"
-   [via CCDN §2.2]. This means a corner whose response is, say, 2.3 is correctly detected,
-   but the threshold makes no use of the dynamic range — and a corner at 0.4 is missed.
-3. (soft) The positive-label count per image is small enough that the MSE gradient is not
-   too dominated by the background class. In practice, the extreme imbalance
-   ($\sim 10^{-4}$ positive fraction) causes slow convergence and potentially under-trained
-   positive-class responses [via CCDN §2.1 loss discussion].
-4. (soft) Three convolutional layers suffice to learn the checkerboard X-corner pattern.
-   CCDN's ablation implied that six layers with the residual spatial connections are needed
-   for consistent false-positive suppression.
-5. (hard) Pattern dimensions $(r \times c)$ are not required, in contrast to ROCHADE
-   and OCamCalib. This is MATE's primary design advantage over classical pattern-aware
-   detectors.
+1. (hard) The first kernel covers the blurred corner. Radius 6 is "more than sufficient" for the evaluated scenes (§2); larger blur or resolution needs a larger kernel or down-sampling.
+2. (hard) The training set is representative of the input images; robustness to noise and distortion comes from including them in training (§2.2).
+3. (soft) A single threshold suits all images. 0.5 is the default and can be moved to trade precision against recall (§3.1, Fig. 12).
+4. (soft) Downstream board construction tolerates false positives. The authors use MATE rather than MATE* because their construction algorithms cope with the increase (§3.3).
 
 # Failure regime
 
-- **Fixed 0.5 threshold failure under response value > 1.** ReLU is unbounded from above.
-  When the network's output at a corner location exceeds 1, the fixed threshold of 0.5
-  still correctly detects that corner. However, when a corner's response falls below 0.5
-  (low-contrast image, distant camera, strong blur), it is missed with no recourse — the
-  threshold cannot be adapted per image. CCDN addresses this with an adaptive $0.5 \times
-  \max$ threshold [via CCDN §2.2].
-- **Double detections under lens distortion.** On the GoPro dataset (strong radial
-  distortion, 2000 × 1500 images): MATE produces 4.556 % double detections and 389
-  false positives, versus CCDN's zero doubles and zero FPs [via CCDN Table 2 /
-  chen2023-ccdn note Provenance]. The likely cause: MATE's three-layer network lacks
-  sufficient receptive field to suppress repeated response peaks near a single corner under
-  distortion, and the fixed-threshold post-processing has no NMS or spatial clustering to
-  remove them.
-- **False positives in complex backgrounds.** MATE: 492 FPs on uEye vs. CCDN's 93 [via
-  CCDN Table 1]. The absence of NMS and spatial clustering means every supra-threshold
-  pixel is emitted as a corner candidate. In structured backgrounds (floor tiles, grids),
-  this inflates the FP count substantially.
-- **Slow convergence under MSE with extreme class imbalance.** The positive-fraction
-  at VGA is $\sim 10^{-4}$, making the per-positive gradient contribution tiny under
-  MSE compared to the aggregate background gradient. CCDN's Fig. 4 shows CE
-  "drove down the cost rapidly" while MSE "started out much more slowly for the first
-  150 epochs" [via CCDN note Provenance §2.1 / Fig. 4].
-- **Subsampled output grid vs. full resolution.** Unlike CCDN, MATE does not enforce
-  stride-1 on max-pooling, so the output map is spatially coarser than the input. This
-  imposes a minimum localisation error floor equal to the pooling stride, which in turn
-  limits the sub-pixel accuracy achievable without external refinement.
-- **Partial-pattern visibility.** MATE, like CCDN, does not require knowing $(r \times c)$
-  and could in principle operate on partially visible patterns. However, without a spatial
-  clustering post-processing step (which CCDN adds), the output is a raw response map
-  with no mechanism to link detected corners into a geometric grid — so the caller must
-  implement their own post-processing to handle partial patterns.
+- **False positives and double detections of the distortion- and noise-trained network.** MATE has the highest count of both among the five methods in Tables 1–4: 40, 40, 492 and 389 false positives; 2.444, 4.147, 0.809 and 4.556 % double detections. The paper describes this as the price of fewer false negatives (§3.3).
+- **Clean-trained network under distortion and noise.** MATE* misses 10.556 % of corners on GoPro, against 4.556 % for MATE (Table 4). The text says that MATE* "does not lose much accuracy over MATE on the GoPro dataset", but the table gives 1.323 px against 0.835 px.
+- **Extreme skew.** MATE detects the full board at 70° and misses some corners at 80°; MATE* loses corners from 60° (Fig. 8, read from the plot).
+- **Small first kernels.** Radii of 2 and 3 pixels give "an exorbitant number of false positives", up to several hundred per frame for radius 2 on GoPro (§3.5).
+- **Noise-free images with known board size.** OCamCalib is better on uEye and GoPro (Tables 3–4); it needs the board dimensions and a white border (§3.3).
 
 # Numerical sensitivity
 
-- **Fixed threshold 0.5.** Hard-coded; any image where the minimum true-corner response
-  is below 0.5 will have missed detections. The threshold is calibrated to the training
-  distribution and cannot be adapted at inference time without modifying the detector.
-- **MSE with extreme imbalance.** The per-positive gradient contribution is $\sim 10^4 \times$
-  smaller than per-negative if not normalised. This can cause the model to converge
-  to a nearly-zero output map, making all thresholds ineffective. Whether MATE addresses
-  this with data augmentation or explicit reweighting is not available in the secondary
-  sources.
-- **Three-layer capacity (2,939 parameters).** The network is extremely compact. On the
-  one hand this is computationally efficient; on the other, a three-layer CNN with a small
-  receptive field may produce spatially diffuse corner responses that, combined with the
-  fixed threshold, yield multiple supra-threshold pixels near a single corner (double
-  detections) or produce responses too faint for corners under strong distortion.
-- **Kernel size / receptive field.** CCDN cites MATE's analysis of the radius trade-off
-  for the first-layer kernel: too-small radius causes false detections on background pixels;
-  too-large loses recall on corners. MATE's own kernel size choice (informing CCDN's
-  9 × 9 / radius-4 choice) is not directly accessible from secondary sources.
+- **Kernel radius.** Larger radii suppress false positives and lose some recall (Fig. 10); in the threshold sweep, radii 6 and 9 dominate radius 2 (Fig. 12). Processing time grows with the square of the kernel size, roughly doubling between radii 6 and 9 (Fig. 11, read from the plot).
+- **Class imbalance.** 48 positives per image in the authors' training set, against 291,716 samples in the paper's 640 × 480 example; handled by the $1/N_P$, $1/N_N$ weights (§2, Eq. 6).
+- **Training-set size.** More training images raise recall and admit more false positives; few images over-fit, with fewer false positives and lower recall (§3.4, Fig. 9).
+- **Cost.** $(16d^2 + 191)N$ additions and multiplications and $25N$ comparisons for $N$ pixels (§2.1).
 
 # Applicability
 
-- Use when: checkerboard corner detection is needed without requiring pattern dimensions
-  as input — MATE pioneered this pattern-agnostic design.
-- Use when: a minimal-parameter neural baseline is needed for benchmarking or as a
-  prior-work comparison.
-- Don't use when: false-positive count and double-detection rate must be low. CCDN
-  (2,939 → 16,301 parameters, MSE → CE, fixed → adaptive threshold) provides strictly
-  better metrics on the ROCHADE benchmark datasets.
-- Don't use when: sub-pixel calibration accuracy is critical. Neither MATE nor CCDN
-  includes a saddle-point refinement step; ROCHADE with cone-filter refinement achieves
-  tighter localisation when pattern dimensions are known.
-- Don't use when: the image background contains many corner-like structures. Without
-  NMS or spatial clustering post-processing, MATE emits false positives for every
-  supra-threshold pixel.
-- Compared against (benchmark data from CCDN Table 1 uEye / Table 2 GoPro):
-  - **CCDN (chen2023-ccdn)** — direct successor. uEye: MATE 1.009 px / 3.065 %
-    missed / 0.809 % doubles / 492 FP vs. CCDN 0.812 / 1.169 % / 0 % / 93 FP.
-    GoPro: MATE 0.835 / 4.566 % / 4.556 % / 389 FP vs. CCDN 0.576 / 0.907 % / 0 % / 0.
-  - **ChESS (bennett2013-chess)** — classical per-pixel detector; MATE uses a learned
-    response instead of a hand-crafted circularity score.
-  - **ROCHADE (placht2014-rochade)** — classical with saddle refinement; better sub-pixel
-    accuracy when pattern dimensions are known.
-  - **OCamCalib (rufli2008-blurred)** — best accuracy when dimensions are known;
-    requires wide white border.
+- Use when: corner candidates are needed without the board dimensions, under lens distortion, noise or strong skew, and a later stage removes false positives.
+- Use when: a non-standard target needs a corner detector and training images can be annotated.
+- Don't use when: the board dimensions are known, the board has a white border and images are noise-free; OCamCalib is more accurate there.
+- Don't use when: false positives cannot be filtered downstream; MATE* or ChESS give far fewer on uEye.
+- Compared against (accuracy px / complete boards / missed % / double % / false positives / ms):
+
+| Method | uEye (Table 3) | GoPro (Table 4) |
+|---|---|---|
+| MATE* | 0.886 / 181 of 206 / 3.497 / 0.009 / 12 / 531 | 1.323 / 81 of 100 / 10.556 / 0.000 / 12 / 1209 |
+| MATE | 1.009 / 186 of 206 / 3.065 / 0.809 / 492 / 529 | 0.835 / 86 of 100 / 4.556 / 4.556 / 389 / 1205 |
+| ChESS | 0.946 / 175 of 206 / 3.398 / 0.000 / 11 / 473 | 1.389 / 80 of 100 / 5.481 / 0.222 / 56 / 1080 |
+| ROCHADE | 1.510 / 186 of 206 / 2.895 / 0.000 / 1 / 6753 | 1.807 / 80 of 100 / 5.593 / 0.000 / 3 / 6688 |
+| OCamCalib | 0.319 / 206 of 206 / 0.000 / 0.000 / 0 / 261 | 0.458 / 100 of 100 / 0.537 / 0.000 / 0 / 533 |
+
+Training sets, same columns:
+
+| Method | $P_\text{clean}$ (Table 1) | $P_\text{full}$ (Table 2) |
+|---|---|---|
+| MATE* | 1.009 / 104 of 104 / 0.000 / 0.000 / 0 / 246 | 0.810 / 66 of 104 / 1.162 / 0.020 / 0 / 242 |
+| MATE | 1.160 / 103 of 104 / 0.020 / 2.444 / 40 / 264 | 0.999 / 81 of 104 / 0.62 / 4.147 / 40 / 246 |
+| ChESS | 1.094 / 104 of 104 / 0.000 / 0.280 / 10 / 212 | 1.042 / 73 of 104 / 0.842 / 0.902 / 15 / 209 |
+| ROCHADE | 1.130 / 104 of 104 / 0.000 / 0.000 / 0 / 6458 | 0.423 / 38 of 104 / 54.899 / 0.000 / 0 / 6642 |
+| OCamCalib | 0.758 / 52 of 52 / 1.202 / 0.000 / 0 / 160 | 1.084 / 52 of 52 / 30.967 / 0.000 / 1 / 243 |
+
+Evaluation protocol (§3.3): raw detections, linked to the closest ground-truth corner, correct
+below 5 px. OCamCalib runs only on the non-inverted half of the training sets and self-reports
+complete boards. ChESS was re-implemented in Quasar. Timing hardware is not stated.
+
+# Stated relations
+
+| target (paper-id or slug) | paper's claim (quote + §) | proposed type | confidence | notes |
+|---|---|---|---|---|
+| chess-corners | "the approach from [20] can be directly mapped onto the proposed network" (§2.2) | learned_alternative_of | high | ChESS is also a baseline in Tables 1–4 and Fig. 8. |
+| rochade | "the trained neural network is able to match or outperform other, hand-designed, corner-point detectors in all tested scenarios" (§3.3) | none | — | Baseline and source of the uEye and GoPro sets. Full board detector, wider scope than MATE. |
+| rufli2008-blurred | "it is hard to beat the performance of OCamCalib, which uses higher-level info" (§3.3) | none | — | Baseline that uses board-level information; no edge proposed. |
+| lucchese2003-saddle | corner candidates "can be refined using sub-pixel precision approaches such as those from [14,37]" (§3) | none | — | Data flow only. |
+| rosten2006-fast | FAST "is built upon machine learning foundations" (Existing Methods) | none | — | Cited as earlier use of machine learning for corner detection. |
 
 # Connections
 
-- Builds on:
-  - `placht2014-rochade` — cited in MATE's references (index.yaml cites field); ROCHADE's
-    test datasets (uEye 1280×1024, GoPro) are the benchmark MATE is evaluated on.
-  - `rosten2006-fast` — cited in MATE's references (index.yaml); general-purpose corner
-    detection baseline against which the learned approach is motivated.
-  - `lucchese2003-saddle` — cited in MATE's references (index.yaml); saddle-fitting
-    subpixel refinement method. MATE's output likely feeds a saddle-point localiser or
-    uses the saddle concept to define ground-truth corner locations.
-  - `bennett2013-chess` — cited in MATE's references (index.yaml); ChESS is the
-    hand-crafted chessboard-specific baseline that MATE's learned approach supersedes.
-  - `rufli2008-blurred` — cited in MATE's references (index.yaml); OCamCalib is the
-    pattern-aware classical detector used as benchmark.
-- Enables (in the atlas):
-  - `chen2023-ccdn` — CCDN is MATE's direct architectural successor. Every design
-    choice in CCDN (six vs three layers, CE vs MSE, adaptive vs fixed threshold, NMS +
-    k-means++ post-processing) is a direct response to a limitation identified in MATE.
-    CCDN is presented as a replacement for MATE, not a complement.
-- Refutes / supersedes:
-  - The design refutes classical hand-crafted X-corner detectors (ChESS, ROCHADE,
-    OCamCalib) for the pattern-agnostic use case (no prior on board dimensions). MATE
-    is the first work to show that a shallow CNN can learn the checkerboard X-corner
-    signature from data without explicit geometric programming.
+- Builds on: [bennett2013-chess, placht2014-rochade, rufli2008-blurred, rosten2006-fast, lucchese2003-saddle]
+- Enables: [chen2023-ccdn, zhang2022-learning-based, wu2021-highly]
+- Refutes / supersedes: none. CCDN (chen2023-ccdn) quotes the MATE rows of Tables 3–4 rather than retraining the network, because "the training details and the hyper parameters of MATE are not available" (CCDN §4).
 
 # Atlas update plan
 
-## NEW: mate-checkerboard-detector
-Type: model
-Category: calibration-learning
-Primary source: donne2016-mate
+## UPDATE: mate-checkerboard-detector
 
-**Rationale for new page.** MATE is the first deep-learning checkerboard X-corner
-detector and is the direct predecessor cited by CCDN. It satisfies the model-page
-criterion: (a) it introduces a novel ML method — a three-layer FCN for per-pixel
-corner response — not covered by any existing page; (b) it is already referenced in
-`sources.references` of `ccdn-checkerboard-detector`; (c) it is the natural host for
-the `## When to choose MATE over CCDN` comparison (MATE is older, 2016 vs 2023;
-the older page hosts per comparison policy). A stub page with `quality: "stub"` is
-appropriate given the unavailability of the full paper text.
+Section: Architecture
+- Three convolutions (13 × 13 × 16, 1 × 1 × 8, 3 × 3 × 1), no pooling, dense output, 2,929 parameters.
+- Loss: class-balanced one-sided squared difference (Eq. 6). Read-out: non-maximum suppression, then threshold 0.5.
 
-**Note: the full paper PDF could not be fetched (MDPI 403).** The page should be
-authored at `quality: "stub"` until the PDF is read directly. The secondary-source
-evidence is sufficient to establish the page structure and historical position.
+Section: Assessment
+- Keep MATE and MATE* apart: MATE is the variant with many false positives, MATE* the one with few.
+- State the timing result as measured: faster than ROCHADE, slower than ChESS.
+- Do not state that MATE is the first learned checkerboard detector; the paper does not say so.
 
-Proposed slug: `mate-checkerboard-detector`
-
-**Goal**
-- Detect inner corners of a planar checkerboard pattern per-pixel from a greyscale
-  image using a three-layer CNN, without requiring the pattern's square count as prior.
-- Primary use case: calibration-image corner detection as a learned alternative to
-  ROCHADE, ChESS, and OCamCalib in the regime where pattern dimensions are
-  unavailable.
-
-**Architecture**
-- Family: fully-convolutional CNN. 2,939 parameters. Three convolutional layers with
-  ReLU. Input: greyscale image. Output: per-pixel response map.
-- First-layer kernel: radius analysis trades recall vs. background false detections;
-  the 7 × 7 size (implied by parameter count differential with CCDN's 16,301) is
-  chosen as the trade-off point.
-- Post-processing: fixed threshold at 0.5. No NMS, no spatial clustering. This is the
-  key operational limitation addressed by CCDN.
-- The max-pool layers are not stride-1, so the output map is spatially coarser than the
-  input. Localisation accuracy is bounded by the pooling stride.
-
-**Training**
-- Loss: mean-squared error (MSE) between predicted response and ground-truth corner
-  mask. No positive/negative class balancing — the extreme imbalance ($\sim 10^{-4}$
-  positive fraction) causes slow convergence relative to CCDN's weighted CE.
-- Ground truth: outer corners annotated manually; inner corners interpolated and
-  converged to saddle points. Augmentation details not available from secondary sources.
-
-**Assessment — Novelty**
-- First machine-learning method for checkerboard X-corner detection. Prior work
-  (ROCHADE, ChESS, OCamCalib) was entirely hand-crafted.
-- Demonstrated that a minimal three-layer CNN (2,939 params) can learn the
-  checkerboard X-corner signature.
-- Pattern-agnostic: does not require $(r \times c)$ as input — a design property CCDN inherits.
-
-**Assessment — Limitations (to carry on the page for historical accuracy)**
-- Fixed 0.5 threshold is scene-independent; fails when ReLU responses fall below 0.5
-  for low-contrast or distant corners.
-- No NMS or spatial clustering: high false-positive count (492 on uEye) and double
-  detections (4.556 % on GoPro) vs CCDN's improved post-processing.
-- MSE loss with extreme class imbalance: slow convergence, likely weak positive-class
-  gradient.
-- No sub-pixel refinement; output grid is coarser than input due to non-unit-stride
-  max-pooling.
-
-**References**
-- Primary: donne2016-mate (Sensors 2016)
-- Supplementary: chen2023-ccdn (CCDN — direct successor), placht2014-rochade
-  (benchmark datasets), bennett2013-chess (ChESS baseline), rufli2008-blurred (OCamCalib
-  baseline)
-
-**Comparison: when to choose MATE over CCDN**
-(MATE is 2016 < CCDN 2018/2023, so MATE hosts the comparison per the older-hosts rule.)
-
-MATE is strictly dominated by CCDN on all four evaluation metrics on both benchmark
-datasets. There is no regime where MATE outperforms CCDN as currently reported. The
-only practical reason to choose MATE over CCDN would be:
-- Extreme parameter budget: 2,939 vs 16,301 params. On deeply embedded hardware
-  with kilobyte-level flash, MATE's $5.5 \times$ smaller weight count may matter.
-- Simplicity of post-processing: the fixed-0.5 threshold is trivially implementable
-  without k-means++ or NMS infrastructure.
-- Historical comparison baseline: reproducing MATE's numbers for a paper comparing
-  multiple generations of learned checkerboard detectors.
-
-For production calibration use, CCDN supersedes MATE.
+Section: When to choose MATE over CCDN
+- MATE figures come from this paper's Tables 3–4; CCDN figures from the CCDN paper, which did not rerun MATE.
 
 ## UPDATE: ccdn-checkerboard-detector
 
-Section: Motivation (add historical context)
-- Add: "CCDN directly extends MATE (Donné et al., Sensors 2016), the first
-  three-layer CNN for checkerboard corner detection. CCDN doubles the layer count
-  to six, replaces MATE's MSE loss with positive-negative-balanced cross-entropy,
-  and introduces a three-stage post-processing pipeline (adaptive threshold, NMS,
-  k-means++) that addresses MATE's fixed-threshold failure modes and double-detection
-  rate under lens distortion."
-- Note: this historical framing is currently absent from the page; the page acknowledges
-  MATE's parameter count but not its position as the pioneer work.
+- Class balancing and non-maximum suppression are already in MATE. CCDN's changes are depth, cross-entropy, the image-relative threshold and cluster pruning.
 
-Section: Architecture — Architecture (kernel size rationale)
-- Add to the first-layer 9×9 kernel discussion: "CCDN's 9×9 choice extends MATE's
-  own analysis of the first-layer spatial-support radius trade-off [§2.1]: a too-small
-  radius admits background false detections; a too-large radius loses recall on true
-  corners. MATE's analysis established the radius-4 target; CCDN adopts it."
+## UPDATE: chessboard-x-corner-detection
 
-Section: Assessment — Novelty
-- Add: "MATE (2016) established the pattern-agnostic CNN baseline. CCDN's novelty
-  is specifically in the loss (CE vs MSE), the post-processing pipeline (adaptive threshold
-  + NMS + clustering vs fixed threshold), and the increased depth (six vs three layers).
-  The stride-1 max-pool constraint that preserves full spatial resolution is CCDN's
-  architectural departure from MATE's subsampled grid output."
+- MATE's output is dense; its read-out is non-maximum suppression and a fixed threshold.
 
 # Provenance
 
-**Primary.** MATE paper (Donné, De Vylder, Goossens, Philips; Sensors 2016,
-doi:10.3390/s16111858) was not directly accessible during this ingestion (MDPI 403).
+Source: `docs/papers/.cache/donne2016-mate.pdf` (17 pages, Ghent University repository copy).
 
-**Secondary sources used (all traceable):**
+- §2, p. 3–4: layer descriptions, radius 6, Fig. 3, Eq. (1)–(3), parameter formula, 2929 parameters, 291,716 samples. P. 5: 48 positives, Eq. (4).
+- §2.1, p. 5: operation counts. §2.2, p. 5: mapping of ChESS onto the layers.
+- §3.1, p. 5–7: SGD and momentum, 85 images, augmentation, annotation, Eq. (5)–(6), threshold 0.5, ignored pixels, Quasar.
+- §3.2, p. 7–8: definition of MATE and MATE*, uEye 1280 × 1024, GoPro 4000 × 3000 at half resolution.
+- §3.3, p. 8–11: protocol, Tables 1–4, Fig. 8, discussion of OCamCalib.
+- §3.4, p. 11–12: training-set size, Fig. 9. §3.5, p. 12–14: kernel radius, Fig. 10–12. §3.6, p. 14: hexagonal board, Fig. 13.
 
-1. `docs/papers/index.yaml` entry for `donne2016-mate`: "Direct antecedent to CCDN:
-   three-convolutional-layer CNN for checkerboard corner detection with mean-squared-error
-   loss and fixed 0.5 threshold, 2939 parameters. CCDN extends MATE to six layers, swaps
-   MSE for weighted cross-entropy, and adds threshold/NMS/clustering post-processing."
+Inconsistencies inside the paper:
 
-2. `docs/research/notes/chen2023-ccdn.md`:
-   - §2.1 param count: "our net has 16301 parameters to train, which are a little more
-     than MATE (only 2939 parameters)."
-   - §2.1 loss: "the loss is a positive-negative-balanced cross-entropy (Eq. 4) rather than
-     MATE's MSE."
-   - §2.1 convergence: "CE 'drove down the cost rapidly while MSV of network with MSE
-     started out much more slowly for the first 150 epochs'" (via CCDN Fig. 4 reference).
-   - §2.2 threshold: "responses of the ground-truth corner locations are often higher than
-     1, even some false positives may get a value closing to 1, for neither cross entropy
-     or mean square error sets any constrains on the output."
-   - §2.2: "Swaps MATE's fixed $0.5$ decision threshold for an adaptive $0.5 \times$
-     per-image maximum."
-   - Assessment Novelty: "Extends MATE's three-convolution corner network to six
-     convolutions, producing a per-pixel response map that preserves input resolution via
-     stride-1 max-pools, contrasting with MATE's subsampled-grid output."
-   - Table 1 (uEye): MATE: 1.009 px / 3.065 % missed / 0.809 % doubles / 492 FP.
-   - Table 2 (GoPro): MATE: 0.835 px / 4.566 % missed / 4.556 % doubles / 389 FP.
-   - Connections: "donne2016-mate — CCDN's direct architectural predecessor (3-conv FCN
-     → 6-conv FCN); the loss function switch from MSE to cross-entropy and the
-     post-processing pipeline are the two key changes."
+- §2 calls radius 6 "slightly larger than the radius in [20]" (ChESS); §3.5 says that ChESS "has the same spatial radius".
+- Tables 1–2 count 104 checkerboards, while §3.1 gives 85 captured images; the relation is not explained.
+- §1 says one network is trained on distorted images "with nearly no noise" and the other also on noisy images; §3.1–3.2 train MATE* on the clean set, without added distortion.
 
-3. `content/models/ccdn-checkerboard-detector.md`:
-   - Complexity: "16,301 trainable parameters on a 640 × 480 input — $\sim 5.5 \times$
-     the 2,939 parameters of the MATE antecedent."
-   - Assessment Novelty bullets citing MATE's subsampled output, MSE loss, fixed threshold.
-   - References entry 2: confirms title, authors, Sensors 16(11):1858, 2016.
-
-4. `docs/papers/index.yaml` cites field for donne2016-mate:
-   - `placht2014-rochade`, `rosten2006-fast`, `lucchese2003-saddle`, `bennett2013-chess`,
-     `rufli2008-blurred`.
+Misquotes in CCDN (chen2023-ccdn): 2939 parameters (§2.1), against 2929 here; GoPro missed rate 4.566 % (Table 2), against 4.556 % in Table 4 here.

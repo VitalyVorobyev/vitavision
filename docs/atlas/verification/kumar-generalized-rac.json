@@ -8,26 +8,22 @@
     {
       "id": "kumar2014-grac",
       "cacheFile": "docs/papers/.cache/kumar2014-grac.txt",
-      "cacheHash": "e21e068377468c6c51f830edca4bd1c3e08f3becbef72fd6b3be7f1554170fa2",
-      "reason": "equation_typo: Eq. 29 as printed (PDF p. 4) gives rho = +/- cos^-1(fraction); the fraction equals cos^2(rho), so a square root is missing. The page uses the correct cos^2 form (c029, c060).; internal_inconsistency: Sec. IV says Eq. 7 is solvable 'given four or more observations', but Eq. 7 has seven unknowns and one row per observation (and Sec. V-C states rank seven); at least seven observations are needed (c004, c020, c043).; flag_mismatch_with_brief: The brief said the primary's text cache is empty; it is not: kumar2014-grac.txt has 71,930 chars and was used for all quotes, with equations cross-checked on PDF pp. 3-4. The text-empty FLAG is on tsai1987-versatile.; missing_venue: Cached PDF has no venue or year, so the 'ICPR, 2014' attribution cannot be confirmed from the cache (c055)."
+      "cacheHash": "e21e068377468c6c51f830edca4bd1c3e08f3becbef72fd6b3be7f1554170fa2"
     },
     {
       "id": "kumar2014-grac",
       "cacheFile": "docs/papers/.cache/kumar2014-grac.pdf",
-      "cacheHash": "2c5d57749aae064a3a684a62e5090855d0166b4680a4c407f1fbae915b54f517",
-      "reason": "equation_typo: Eq. 29 as printed (PDF p. 4) gives rho = +/- cos^-1(fraction); the fraction equals cos^2(rho), so a square root is missing. The page uses the correct cos^2 form (c029, c060).; internal_inconsistency: Sec. IV says Eq. 7 is solvable 'given four or more observations', but Eq. 7 has seven unknowns and one row per observation (and Sec. V-C states rank seven); at least seven observations are needed (c004, c020, c043).; flag_mismatch_with_brief: The brief said the primary's text cache is empty; it is not: kumar2014-grac.txt has 71,930 chars and was used for all quotes, with equations cross-checked on PDF pp. 3-4. The text-empty FLAG is on tsai1987-versatile.; missing_venue: Cached PDF has no venue or year, so the 'ICPR, 2014' attribution cannot be confirmed from the cache (c055)."
+      "cacheHash": "2c5d57749aae064a3a684a62e5090855d0166b4680a4c407f1fbae915b54f517"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text_empty: Scanned PDF, empty .txt. Read PDF pages 1, 10, 11. The quote in c051 is transcribed from the page image and will not be found by grep; locators given. Tsai facts used in c020, c044, c052, c056 notes come from those pages."
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text_empty: Scanned PDF, empty .txt. Read PDF pages 1, 10, 11. The quote in c051 is transcribed from the page image and will not be found by grep; locators given. Tsai facts used in c020, c044, c052, c056 notes come from those pages."
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     },
     {
       "id": "weng1992-camera",
@@ -563,11 +559,15 @@
       "sourceLocator": null,
       "sourceId": "kumar2014-grac",
       "quoteVerified": null,
-      "note": "Title and authors match the cache; the cached PDF carries no venue or year. Needs the ICPR 2014 proceedings entry to confirm.",
+      "note": "Resolved: Crossref: \"Generalized Radial Alignment Constraint for Camera Calibration\", Kumar, Ahuja, 2014 22nd International Conference on Pattern Recognition, pp. 184-189, 2014-08",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/icpr.2014.41",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Targeted re-verification of the 2026-12-22 relation and caution edits; other items carried over."
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

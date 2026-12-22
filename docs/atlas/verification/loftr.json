@@ -1,9 +1,9 @@
 {
   "slug": "loftr",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "881c6ec4e430a15aec31bf821df0f15b3555affba151e9da24e64681671f8d47",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "d5fd25bb9791f2646242d3b3c4240d5541cb357ad6d3f173ce4406800d7dc69c",
   "sources": [
     {
       "id": "sun2021-loftr",
@@ -115,7 +115,7 @@
   "counts": {
     "match": 45,
     "derived": 6,
-    "mismatch": 0,
+    "mismatch": 2,
     "not-in-source": 0,
     "unverifiable": 2
   },
@@ -548,13 +548,17 @@
       "sourceLocator": null,
       "sourceId": "sun2021-loftr",
       "quoteVerified": null,
-      "note": "No parameter count appears in the cached main text (the ablation only mentions 'a comparable number of parameters'); the supplementary material, to which the paper defers training and timing details, is not cached.",
+      "note": "Resolved: Neither the cached paper nor the supplementary PDF (https://zju3dv.github.io/loftr/files/LoFTR-suppmat.pdf, 5 pages) gives a parameter count; the only hits are \"a comparable number of parameters\" (paper, ablation) and training hyperparameters (supplement).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LoFTR-suppmat.pdf from the project page; sun2021-loftr",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c036",
-      "claim": "implementations[0]: official repo https://github.com/zju3dv/LoFTR @ df7ca80, pytorch, license Apache-2.0, weights_url Google Drive, weights_license Apache-2.0; 'Official PyTorch release with Apache-2.0 code and Apache-2.0 pretrained weights'; 'Apache-2.0 code and weights license — commercial deployment is unrestricted.'",
+      "claim": "Official PyTorch release under Apache-2.0; the README links the pretrained weights without stating a separate license for them.",
       "location": "frontmatter implementations; # Implementations; # Assessment Strengths",
       "verdict": "unverifiable",
       "category": "other",
@@ -562,11 +566,51 @@
       "sourceLocator": null,
       "sourceId": "sun2021-loftr",
       "quoteVerified": null,
-      "note": "The paper says only 'Code is available at our project page: https://zju3dv.github.io/loftr/'. Repo URL, commit, framework, licences and weights URL are not covered by any cached source.",
+      "note": "Resolved: zju3dv/LoFTR@df7ca80 exists, not a fork; LICENSE \"Apache License Version 2.0\"; README \"Copyright SenseTime. All Rights Reserved. Licensed under the Apache License, Version 2.0\"; \"We provide the download link to ... 4 pretrained models of indoor-ds, indoor-ot, outdoor-ds and outdoor-ot\"; no licence is stated for the weights. For LoFTR-OT: \"We use the code from SuperGluePretrainedNetwork for optimal transport. However, we can't provide the code directly due its strict LICENSE requirements.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at zju3dv/LoFTR@df7ca80",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "weights_license: \"not stated separately (repository: Apache-2.0)\"",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: zju3dv/LoFTR@df7ca80 exists, not a fork; LICENSE \"Apache License Version 2.0\"; README \"Copyright SenseTime. All Rights Reserved. Licensed under the Apache License, Version 2.0\"; \"We provide the download link to ... 4 pretrained models of indoor-ds, indoor-ot, outdoor-ds and outdoor-ot\"; no licence is stated for the weights. For LoFTR-OT: \"We use the code from SuperGluePretrainedNetwork for optimal transport. However, we can't provide the code directly due its strict LICENSE requirements.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at zju3dv/LoFTR@df7ca80",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-2",
+      "claim": "- Apache-2.0 repository license. The LoFTR-OT variant additionally needs SuperGlue's optimal-transport code, which the repository omits because of its strict license.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: zju3dv/LoFTR@df7ca80 exists, not a fork; LICENSE \"Apache License Version 2.0\"; README \"Copyright SenseTime. All Rights Reserved. Licensed under the Apache License, Version 2.0\"; \"We provide the download link to ... 4 pretrained models of indoor-ds, indoor-ot, outdoor-ds and outdoor-ot\"; no licence is stated for the weights. For LoFTR-OT: \"We use the code from SuperGluePretrainedNetwork for optimal transport. However, we can't provide the code directly due its strict LICENSE requirements.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at zju3dv/LoFTR@df7ca80",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after the relations decisions"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

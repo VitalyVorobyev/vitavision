@@ -1,27 +1,24 @@
 {
   "slug": "midas",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "b6e5989d6af3b18634b666f796eb861c06fe09a3d3732d4a4144ad8e3097e389",
   "sources": [
     {
       "id": "ranftl2019-midas",
       "cacheFile": "docs/papers/.cache/ranftl2019-midas.txt",
-      "cacheHash": "87e573c57c74e6d3891a37b8d8a82b6a40d15cc882daeccd87738d2657f3fb17",
-      "reason": "html-conversion-failed: ranftl2019-midas.html is an ar5iv fatal-error stub ('Conversion to HTML had a Fatal error'); no LaTeX available. Equations were confirmed on PDF page 6 instead."
+      "cacheHash": "87e573c57c74e6d3891a37b8d8a82b6a40d15cc882daeccd87738d2657f3fb17"
     },
     {
       "id": "ranftl2019-midas",
       "cacheFile": "docs/papers/.cache/ranftl2019-midas.html",
-      "cacheHash": "3e579d14087b9a673b2d99bf7e14caca11b9d5dd2552b201a35d23167c05b1f4",
-      "reason": "html-conversion-failed: ranftl2019-midas.html is an ar5iv fatal-error stub ('Conversion to HTML had a Fatal error'); no LaTeX available. Equations were confirmed on PDF page 6 instead."
+      "cacheHash": "3e579d14087b9a673b2d99bf7e14caca11b9d5dd2552b201a35d23167c05b1f4"
     },
     {
       "id": "ranftl2019-midas",
       "cacheFile": "docs/papers/.cache/ranftl2019-midas.pdf",
-      "cacheHash": "91c30c3e45b2bd70f3670090828cc245526ab6b9a09a959100965cad946890eb",
-      "reason": "html-conversion-failed: ranftl2019-midas.html is an ar5iv fatal-error stub ('Conversion to HTML had a Fatal error'); no LaTeX available. Equations were confirmed on PDF page 6 instead."
+      "cacheHash": "91c30c3e45b2bd70f3670090828cc245526ab6b9a09a959100965cad946890eb"
     },
     {
       "id": "ranftl2021-dpt",
@@ -503,9 +500,13 @@
       "sourceLocator": null,
       "sourceId": "ranftl2019-midas",
       "quoteVerified": null,
-      "note": "No cached source states the licence or framework. The paper says only 'Our models are freely available at https://github.com/intel-isl/MiDaS.' Depth Anything (§3.1) says 'MiDaS did not release its code', so the release appears to be models and inference code, not training code. Needs the repo LICENSE file.",
+      "note": "Resolved: LICENSE: \"MIT License / Copyright (c) 2019 Intel ISL\"; README links the weights as release assets of the same repository (github.com/isl-org/MiDaS/releases/download/...) and ends \"### License / MIT License\", with no separate weights licence.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, README.md at isl-org/MiDaS@4545977",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c042",
@@ -517,11 +518,15 @@
       "sourceLocator": null,
       "sourceId": "ranftl2019-midas",
       "quoteVerified": null,
-      "note": "The paper names https://github.com/intel-isl/MiDaS (the org has since been renamed; not checkable from cache). Commit, framework and licences are repo facts no cached source covers.",
+      "note": "Resolved: Commit exists (2024-08-23), not a fork, now archived; README: \"This repository contains code to compute depth from a single image. It accompanies our paper\"; LICENSE \"MIT License\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, README.md at isl-org/MiDaS@4545977",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

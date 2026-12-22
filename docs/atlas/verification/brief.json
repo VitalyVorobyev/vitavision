@@ -1,8 +1,8 @@
 {
   "slug": "brief",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "3d34998b71b381380be9e14d8ef39ef31e43274e34a0e327a464b1b5be63ad2f",
   "sources": [
     {
@@ -440,11 +440,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as an implementation convention, which is accurate (the paper's only clamp rule is to the patch edge, for G III: 'Test locations outside the patch are clamped to the edge of the patch'). No further fix needed.",
+      "note": "Resolved: Label: \"Border clamp is an implementation convention, not specified by the paper.\" calonder2010-brief: \"Test locations outside the patch are clamped to the edge of the patch\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; calonder2010-brief §3",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

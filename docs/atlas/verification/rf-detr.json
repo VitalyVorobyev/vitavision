@@ -1,9 +1,9 @@
 {
   "slug": "rf-detr",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "d7f9242e5c3dbf34f032cb1b8231ef00af9853aa9d163492f4d1e59a152762b9",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "c19423d176b823ad2d5978ee47dd166a701d3bd3c171aa9e8c74fa1b7c7b616d",
   "sources": [
     {
       "id": "robinson2025-rf-detr",
@@ -55,7 +55,7 @@
   "counts": {
     "match": 45,
     "derived": 1,
-    "mismatch": 0,
+    "mismatch": 2,
     "not-in-source": 0,
     "unverifiable": 3
   },
@@ -443,9 +443,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Paper says only 'Our code is available on GitHub' (authors at Roboflow); no URL or commit in the cached source and no repo cache listed.",
-      "proposedFix": "Needs a repo cache (bun sources:fetch-repo) to verify.",
-      "resolution": null
+      "note": "Resolved: roboflow/rf-detr@6e1620e exists, not a fork; README \"RF-DETR is a real-time transformer architecture ... developed by Roboflow\", badge links arXiv 2511.09554.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "README at roboflow/rf-detr@6e1620e",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c037",
@@ -457,13 +461,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Paper does not state the training framework of its own code (it uses PyTorch only to time non-TensorRT baselines and FlopCounterMode for FLOPs).",
+      "note": "Resolved: pyproject.toml at 6e1620e: \"torch>=2.2.0\", # core tensor ops and model forward pass; \"pytorch_lightning>=2.6\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "pyproject.toml at roboflow/rf-detr@6e1620e",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c038",
-      "claim": "license Apache-2.0; N/S/M/L weights Apache-2.0, XL/2XL weights proprietary PML 1.0",
+      "claim": "N/S/M/L detection weights and all segmentation weights under Apache-2.0, XL/2XL detection weights under the proprietary PML 1.0 license.",
       "location": "implementations[0]; Implementations; Limitations bullet 1; frontmatter notes",
       "verdict": "unverifiable",
       "category": "other",
@@ -471,11 +479,51 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No licence information in the cached paper; no repo cache.",
-      "proposedFix": "Needs repo LICENSE / README cache.",
-      "resolution": null
+      "note": "Resolved: README at 6e1620e, License: \"The open-source `rfdetr` package and Apache-designated model weights are licensed under Apache License 2.0\"; \"RF-DETR-XL / RF-DETR-2XL detection models, are licensed under PML 1.0\"; the segmentation table lists RFDETRSegXLarge and RFDETRSeg2XLarge as \"Apache 2.0\". LICENSE: Apache 2.0.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README (License, Segmentation table) and LICENSE at roboflow/rf-detr@6e1620e",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "- RF-DETR-XL and RF-DETR-2XL detection weights (2XL is the first to exceed 60 AP; XL reaches 58.6 AP) are released under PML 1.0, a proprietary license; the N/S/M/L detection weights and all segmentation weights are Apache-2.0.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: As c038: PML 1.0 covers the \"RF-DETR-XL / RF-DETR-2XL detection models\"; segmentation N to 2XL are \"Apache 2.0\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README (License, Segmentation table) at roboflow/rf-detr@6e1620e",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-2",
+      "claim": "XL/2XL detection weights PML 1.0.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: As c038.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README (License) at roboflow/rf-detr@6e1620e",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

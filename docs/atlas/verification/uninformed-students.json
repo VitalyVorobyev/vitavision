@@ -1,9 +1,9 @@
 {
   "slug": "uninformed-students",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "88dcfe92730b448a34e5b3e8f68a8c0692c38cbe61848aad88f57a7f416a120e",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "09c8f4dbbe6441ce7520a47f4b77b6436d9f35f4ec03061c6c63dd3b4ef791b6",
   "sources": [
     {
       "id": "bergmann2020-uninformed-students",
@@ -65,7 +65,7 @@
   "counts": {
     "match": 50,
     "derived": 7,
-    "mismatch": 0,
+    "mismatch": 1,
     "not-in-source": 0,
     "unverifiable": 1
   },
@@ -539,7 +539,7 @@
   "findings": [
     {
       "id": "c057",
-      "claim": "MVTec released no official code. The most-used third-party reimplementation carries no LICENSE file ...; the only permissively licensed alternative is unmaintained and low-traction.",
+      "claim": "No implementation is cited: the paper links no code, the third-party reimplementation `taikiinoue45/STAD` carries no LICENSE file, and the MIT-licensed `LuyaooChen/uninformed-students-pytorch` has had no commits since January 2022.",
       "location": "frontmatter notes; Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -547,11 +547,33 @@
       "sourceLocator": null,
       "sourceId": "batzner2023-efficientad",
       "quoteVerified": null,
-      "note": "Repository and licence facts are not covered by any cached source. Weak support only: the paper gives no code link, and EfficientAD (App. B.7) says 'We implement the original multi-scale Student–Teacher (S–T) method' while using official implementations where available. Needs a repo check.",
+      "note": "Resolved: The cached paper contains no code link (no \"github\"). taikiinoue45/STAD@3ff1b23: description \"Uninformed Students: Student-Teacher Anomaly Detection with Discriminative Latent Embeddings\", no LICENSE file in the root, GitHub licence null, 89 stars. LuyaooChen/uninformed-students-pytorch@3c5661e: LICENSE \"MIT License / Copyright (c) 2020 LuyaooChen\", last commit 2022-01-10, 36 stars.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "root listing of taikiinoue45/STAD@3ff1b23; LICENSE at LuyaooChen/uninformed-students-pytorch@3c5661e",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "The paper links no code. The third-party reimplementation taikiinoue45/STAD carries no LICENSE file at all, so its licence field cannot be populated; the MIT-licensed LuyaooChen/uninformed-students-pytorch has had no commits since January 2022.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: The cached paper contains no code link (no \"github\"). taikiinoue45/STAD@3ff1b23: description \"Uninformed Students: Student-Teacher Anomaly Detection with Discriminative Latent Embeddings\", no LICENSE file in the root, GitHub licence null, 89 stars. LuyaooChen/uninformed-students-pytorch@3c5661e: LICENSE \"MIT License / Copyright (c) 2020 LuyaooChen\", last commit 2022-01-10, 36 stars.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "root listing of taikiinoue45/STAD@3ff1b23; LICENSE at LuyaooChen/uninformed-students-pytorch@3c5661e",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

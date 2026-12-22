@@ -1,9 +1,9 @@
 {
   "slug": "vggt",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "9fa6ab5024135094056a587d0624816393006271621b133d000929c38094f59f",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "c5f2b67f4d3a5026e60ff3cd5f0abbc8ac2a8498f78b6987eab498436e903422",
   "sources": [
     {
       "id": "wang2025-vggt",
@@ -115,7 +115,7 @@
   "counts": {
     "match": 79,
     "derived": 5,
-    "mismatch": 0,
+    "mismatch": 2,
     "not-in-source": 0,
     "unverifiable": 2
   },
@@ -803,7 +803,7 @@
   "findings": [
     {
       "id": "c064",
-      "claim": "license / weights_license: VGGT License v1 (non-commercial research); all code and weights are distributed under the VGGT License v1 for non-commercial research use only; prohibits commercial deployment",
+      "claim": "license: \"VGGT License v1 (custom; commercial use permitted, military use excluded)\" weights_license: \"CC-BY-NC-4.0 (VGGT-1B); commercial use permitted for the separate VGGT-1B-Commercial checkpoint\"",
       "location": "frontmatter implementations; Implementations; Assessment > Limitations",
       "verdict": "unverifiable",
       "category": "other",
@@ -811,13 +811,17 @@
       "sourceLocator": null,
       "sourceId": "wang2025-vggt",
       "quoteVerified": null,
-      "note": "The paper only says code and models are publicly available. No repo cache of facebookresearch/vggt at a288dd0 exists to check the LICENSE file. Checking needs the repo's LICENSE and any weights or model-card terms at the pinned commit.",
+      "note": "Resolved: README at a288dd0: \"[July 29, 2025] We've updated the license for VGGT to permit commercial use (excluding military applications). All code in this repository is now under a commercial-use-friendly license. However, only the newly released checkpoint VGGT-1B-Commercial is licensed for commercial usage — the original checkpoint remains non-commercial.\" LICENSE.txt: \"VGGT License / v1 Last Updated: July 29, 2025\", no non-commercial clause. Hugging Face card facebook/VGGT-1B: \"license: cc-by-nc-4.0\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md, LICENSE.txt at facebookresearch/vggt@a288dd0",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c087",
-      "claim": "and VGGT's license is non-commercial",
+      "claim": "DA3's paper reports no BA or tracking comparison. The original VGGT-1B and the DA3-Giant checkpoints are both non-commercial; VGGT-1B-Commercial permits commercial use.",
       "location": "## When to choose VGGT over Depth Anything 3, closing paragraph",
       "verdict": "unverifiable",
       "category": "other",
@@ -825,11 +829,51 @@
       "sourceLocator": null,
       "sourceId": "wang2025-vggt",
       "quoteVerified": null,
-      "note": "Same as c064: the paper says only that code and models are released; no cached LICENSE for facebookresearch/vggt to confirm the non-commercial terms.",
+      "note": "Resolved: README at a288dd0: \"[July 29, 2025] We've updated the license for VGGT to permit commercial use (excluding military applications). All code in this repository is now under a commercial-use-friendly license. However, only the newly released checkpoint VGGT-1B-Commercial is licensed for commercial usage — the original checkpoint remains non-commercial.\" DA3 README model table: DA3-GIANT \"CC BY-NC 4.0\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at facebookresearch/vggt@a288dd0; README.md at ByteDance-Seed/Depth-Anything-3@4173623",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "the code is distributed under the VGGT License v1, which permits commercial use but excludes military applications. The original VGGT-1B checkpoint is non-commercial; the separate VGGT-1B-Commercial checkpoint is licensed for commercial use.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: README at a288dd0: \"[July 29, 2025] We've updated the license for VGGT to permit commercial use (excluding military applications). All code in this repository is now under a commercial-use-friendly license. However, only the newly released checkpoint VGGT-1B-Commercial is licensed for commercial usage — the original checkpoint remains non-commercial.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at facebookresearch/vggt@a288dd0",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-2",
+      "claim": "The original VGGT-1B checkpoint is licensed for non-commercial use only; commercial deployment requires the separate VGGT-1B-Commercial checkpoint.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: README at a288dd0: \"[July 29, 2025] We've updated the license for VGGT to permit commercial use (excluding military applications). All code in this repository is now under a commercial-use-friendly license. However, only the newly released checkpoint VGGT-1B-Commercial is licensed for commercial usage — the original checkpoint remains non-commercial.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at facebookresearch/vggt@a288dd0",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

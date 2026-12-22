@@ -226,7 +226,7 @@ or on `vit` until confirmed.
   lr $= 0.0005 \times \text{batchsize}/512$, cosine LR decay, weight decay
   0.05, 5 warmup epochs, label smoothing $\varepsilon=0.1$, no dropout,
   stochastic depth 0.1, repeated augmentation on, no gradient clipping,
-  RandAugment (magnitude 9, prob 0.5), Mixup prob 0.8, CutMix prob 1.0,
+  RandAugment 9/0.5 (magnitude 9, magnitude std 0.5; `rand-m9-mstd0.5-inc1` in the official code), Mixup prob 0.8, CutMix prob 1.0,
   random erasing prob 0.25 (§6, Table 9, p.16).
 - **Distillation**: both loss formulas (Eq. 2 soft, Eq. 3 hard, §4 above);
   distillation-token mechanism (Fig. 2); finding that hard distillation beats

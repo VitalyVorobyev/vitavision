@@ -1,9 +1,9 @@
 {
   "slug": "deeplab-semantic-segmentation",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "46a31447f4886b70dccd37351a21f4ce1c66397757c4f7b6ff76706c090fec2a",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f605656ba7e89adb660dc415099803b5fec1873fd96986d1d080071128a26922",
   "sources": [
     {
       "id": "chen2018-deeplab",
@@ -80,7 +80,7 @@
   "counts": {
     "match": 45,
     "derived": 1,
-    "mismatch": 0,
+    "mismatch": 1,
     "not-in-source": 1,
     "unverifiable": 2
   },
@@ -460,7 +460,7 @@
   "findings": [
     {
       "id": "c034",
-      "claim": "Official Caffe v2 release on Bitbucket (aquariusjay/deeplab-public-ver2, commit 071ef5a, BSD-2-Clause)",
+      "claim": "The official Caffe v2 release was published on Bitbucket and is no longer available there; the same commit is preserved in the GitHub mirror `jay-mahadeokar/deeplab-public-ver2`.",
       "location": "frontmatter implementations[0]; Implementations; Limitations bullet 4",
       "verdict": "unverifiable",
       "category": "other",
@@ -468,13 +468,17 @@
       "sourceLocator": "§1 ('We share our code and models at a companion web site')",
       "sourceId": "chen2018-deeplab",
       "quoteVerified": null,
-      "note": "The paper confirms a Caffe implementation and public code ('extending the Caffe framework [41]') but points to liangchiehchen.com/projects/DeepLab.html. The Bitbucket URL, commit and licence are not in any cached source. Note: §3.1 also mentions a TensorFlow implementation of atrous convolution.",
+      "note": "Resolved: The project page liangchiehchen.com/projects/DeepLab.html links bitbucket.org/aquariusjay/deeplab-public-ver2, which now answers HTTP 410 (web, API). A 2026-07 Wayback snapshot shows head 071ef5a. GitHub mirror at the same hash (\"This repo was mirrored from here: https://bitbucket.org/aquariusjay/deeplab-public-ver2\"): commit 2016-07-29 by Liang-Chieh Chen; LICENSE with the two BSD conditions; README \"built on top of Caffe\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE at jay-mahadeokar/deeplab-public-ver2@071ef5a (mirror of the Bitbucket repository)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
-      "claim": "kazuto1011/deeplab-pytorch (MIT, commit 4219467) — the most widely used PyTorch reimplementation, reproduces the v2 results with VOC/COCO/Cityscapes pre-trained weights",
+      "claim": "The unofficial PyTorch reimplementation `kazuto1011/deeplab-pytorch` covers the ResNet-101 model with trained weights for PASCAL VOC 2012 and COCO-Stuff, and reports 77.93% val mIoU with CRF on VOC 2012 against 77.69% for the official model.",
       "location": "frontmatter implementations[1]; Implementations; Limitations bullet 4",
       "verdict": "unverifiable",
       "category": "other",
@@ -482,13 +486,17 @@
       "sourceLocator": null,
       "sourceId": "chen2018-deeplab",
       "quoteVerified": null,
-      "note": "No cached source covers the community repo, its licence, its popularity or what it reproduces.",
+      "note": "Resolved: README: \"This is an unofficial PyTorch implementation of DeepLab v2 with a ResNet-101 backbone. COCO-Stuff dataset and PASCAL VOC dataset are supported.\"; VOC val mIoU official 76.35 / 77.69 with CRF, this repo 76.65 / 77.93. No mention of Cityscapes in README or tree. LICENSE: \"MIT License\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at kazuto1011/deeplab-pytorch@4219467",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c044",
-      "claim": "Instance-level distinctions impossible: semantic segmentation only — two adjacent same-class instances cannot be separated.",
+      "claim": "two adjacent same-class instances cannot be separated. The paper treats instance segmentation as a separate line of research (§2).",
       "location": "Assessment > Limitations bullet 2",
       "verdict": "not-in-source",
       "category": "other",
@@ -496,11 +504,33 @@
       "sourceLocator": null,
       "sourceId": "chen2018-deeplab",
       "quoteVerified": null,
-      "note": "The Mask R-CNN / Panoptic FPN recommendation was removed. What remains is a definitional task-scope remark that no source states; the paper treats instance segmentation as a separate line of work ([49], [73]). Acceptable as editorial.",
-      "proposedFix": "None required (definitional). Optionally add: 'the paper treats instance segmentation as a separate line of work (§2)'.",
-      "resolution": null
+      "note": "Resolved: chen2018-deeplab.txt lines 179-181: \"In another line of research, [49], [73] pursue instance segmentation, jointly tackling object detection and semantic segmentation.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "chen2018-deeplab §2",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "the paper authors' release (BSD-2-Clause) is a Caffe fork; PyTorch integration relies on community ports such as the MIT-licensed `kazuto1011/deeplab-pytorch`.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: Same README and LICENSE as c035; nothing there supports a usage claim.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at kazuto1011/deeplab-pytorch@4219467",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

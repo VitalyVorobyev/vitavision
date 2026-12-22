@@ -108,7 +108,7 @@ The MLP takes the two 64-D coarse descriptors, never high-resolution features; r
 
 **Training.** Data: MegaDepth + synthetically warped MS-COCO pairs in a 6:4 ratio, resized to $800 \times 600$ (§B). Loss is a weighted sum (Eq. 7) of the dual-softmax descriptor loss $\mathcal{L}_{ds}$ above, an $L_1$ reliability loss $\mathcal{L}_{rel}$ supervised by the per-row maxima of the dual-softmax probabilities (Eq. 4), an NLL fine-offset loss $\mathcal{L}_{fine}$ on the $8 \times 8$ offset logits (Eq. 5), and an NLL keypoint loss $\mathcal{L}_{kp}$ supervised by **knowledge distillation from ALIKE-tiny's keypoint positions** (Eq. 6). Optimiser: Adam, learning rate $3 \times 10^{-4}$ with exponential decay factor $0.5$ per $30{,}000$ gradient updates, batch size 10 image pairs, 160,000 iterations to convergence (§B). Reported results on Megadepth-1500 relative pose: $\text{AUC}@5° = 42.6$ / $56.4$ / $67.7$ at thresholds $\{5°, 10°, 20°\}$ for XFeat sparse (4,096 keypoints) and $50.2$ / $65.4$ / $77.1$ for XFeat* semi-dense (10,000 keypoints) at $27.1$ and $19.2$ frames per second on an Intel i5-1135G7 CPU at VGA resolution (Table 1). HPatches homography MHA on the viewpoint split at $\{3, 5, 7\}$-pixel thresholds: $68.6$ / $81.1$ / $86.1$ (Table 3).
 
-**Complexity.** Descriptors are 64-D at $H/8 \times W/8$ spatial resolution; 23 convolutional layers in the backbone (§B). The paper does not report a parameter count or FLOPs figure; the released PyTorch checkpoint at the pinned commit is $6.0\,\mathrm{MB}$ on disk. Training peaked at $6.5\,\mathrm{GB}$ VRAM on a single NVIDIA RTX 4090 (§B).
+**Complexity.** Descriptors are 64-D at $H/8 \times W/8$ spatial resolution; 23 convolutional layers in the backbone (§B). The paper does not report a parameter count or FLOPs figure; the released PyTorch checkpoint at the pinned commit is $6.2\,\mathrm{MB}$ on disk. Training peaked at $6.5\,\mathrm{GB}$ VRAM on a single NVIDIA RTX 4090 (§B).
 
 # Implementations
 
@@ -133,7 +133,7 @@ Official PyTorch release with Apache-2.0 code and Apache-2.0 weights shipped in-
 **Limitations.**
 
 - As a local descriptor, XFeat is less robust than transformer-based matchers under aggressive viewpoint change and highly ambiguous pairs (Supp. §F, Table 6: LoFTR $68.3$ vs XFeat* $50.2$ AUC@5°).
-- The paper reports neither parameter count nor FLOPs, and no inference-memory budget beyond the $6.5\,\mathrm{GB}$ training footprint — exact deployment sizing requires measuring the $6.0\,\mathrm{MB}$ checkpoint against the target device.
+- The paper reports neither parameter count nor FLOPs, and no inference-memory budget beyond the $6.5\,\mathrm{GB}$ training footprint — exact deployment sizing requires measuring the $6.2\,\mathrm{MB}$ checkpoint against the target device.
 - Compact $64$-D descriptors reach AUC@5° $42.6$ against DISK's $53.8$ on Megadepth-1500 (sparse setting, Table 1) ; the paper attributes weaker results at strict thresholds to interpolating descriptors and predicting offsets at coarser resolution (§4.1).
 - Training used a $6.5\,\mathrm{GB}$-VRAM RTX 4090 for 36 hours on a 6:4 MegaDepth/synthetic-COCO mix; the paper states the low memory usage enables training on entry-level hardware, and that XFeat* can be trained on a single 8 GB GPU (Supp. §F).
 - Compared with SuperPoint: see [When to choose SuperPoint over XFeat](/atlas/superpoint#when-to-choose-superpoint-over-xfeat) on the SuperPoint page, which hosts the comparison per the older-paper-hosts rule.

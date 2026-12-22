@@ -73,14 +73,14 @@ implementations:
     framework: pytorch
     license: BSD-3-Clause
     weights_url: https://download.pytorch.org/models/vgg16-397923af.pth
-    weights_license: BSD-3-Clause
+    weights_license: "not stated (see the torchvision README on pre-trained models)"
   - role: community
     repo: https://github.com/keras-team/keras
     commit: b7f0905d8ae5076ec501fe58f8b8c85fa7d22d43
     framework: tensorflow
     license: Apache-2.0
     weights_url: https://storage.googleapis.com/tensorflow/keras-applications/vgg16/vgg16_weights_tf_dim_ordering_tf_kernels.h5
-    weights_license: Apache-2.0
+    weights_license: "CC-BY-4.0 (ported from the Oxford VGG release)"
 ---
 
 # Motivation
@@ -145,7 +145,7 @@ classifier = nn.Sequential(
 
 # Implementations
 
-Original Caffe model files were released by the authors at the Oxford VGG group page; PyTorch torchvision and Keras Applications are the widely used modern reimplementations.
+Original Caffe model files were released by the authors at the Oxford VGG group page; PyTorch torchvision and Keras Applications provide community reimplementations.
 
 # Assessment
 

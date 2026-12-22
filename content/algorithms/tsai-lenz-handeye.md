@@ -198,11 +198,11 @@ fn solve_handeye(pairs: &[(Matrix3<f64>, Vector3<f64>,
 |---|---|---|
 | Stages | two (rotation, then translation) | one (rotation + translation jointly via dual quaternions) |
 | Rotation parametrisation | modified Rodrigues vector | dual quaternion (unit norm + perpendicularity constraint) |
-| Translation handling | second linear solve, biased by Stage 1 rotation error | jointly optimised; residuals shared across rotation and translation |
+| Translation handling | second linear solve, biased by Stage 1 rotation error | solved together with the rotation from the same SVD null space |
 | Min stations | 3 (two motion pairs) | 3 (two motion pairs) |
-| Singular configurations | hand-eye rotation $\theta_{cg} = \pi$ requires explicit branch handling | dual-quaternion parametrisation is singularity-free |
+| Singular configurations | hand-eye rotation $\theta_{cg} = \pi$ requires explicit branch handling | no special case for $\theta_{cg} = \pi$; a motion without rotation has no screw axis |
 
-Editorial judgement, not from the Tsai-Lenz paper: choose Tsai-Lenz when (1) you want a clean two-stage decomposition where rotation and translation can be inspected separately — useful for diagnosing which component is the dominant error source; (2) the implementation simplicity of the modified Rodrigues parametrisation matters more than singularity safety; (3) the hand-eye rotation angle $\theta_{cg}$ is not near $\pi$. Choose Daniilidis when (1) the hand-eye rotation angle $\theta_{cg}$ can reach $\pi$; (2) you need a singularity-free parametrisation throughout the rotation domain.
+Editorial judgement, not from the Tsai-Lenz paper: choose Tsai-Lenz when (1) you want a clean two-stage decomposition where rotation and translation can be inspected separately — useful for diagnosing which component is the dominant error source; (2) the implementation simplicity of the modified Rodrigues parametrisation matters more than singularity safety; (3) the hand-eye rotation angle $\theta_{cg}$ is not near $\pi$. Choose Daniilidis when (1) $\theta_{cg}$ can reach $\pi$; (2) more than two motions are available, especially if their rotation axes vary little. In Daniilidis's simulations the dual-quaternion solver had lower error than a two-step solver (Chou and Kamel's, not Tsai-Lenz). As the axes became less varied its rotation error did not grow, although its translation error did. With only two motions he reports the same behaviour for both.
 
 ## When to choose Tsai-Lenz over Horaud-Dornaika
 

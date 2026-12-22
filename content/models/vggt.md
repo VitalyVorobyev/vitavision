@@ -27,8 +27,8 @@ implementations:
     repo: https://github.com/facebookresearch/vggt
     commit: a288dd0f14786c93483e45524328726ab7b1b4ce
     framework: pytorch
-    license: "VGGT License v1 (non-commercial research)"
-    weights_license: "VGGT License v1 (non-commercial research)"
+    license: "VGGT License v1 (custom; commercial use permitted, military use excluded)"
+    weights_license: "CC-BY-NC-4.0 (VGGT-1B); commercial use permitted for the separate VGGT-1B-Commercial checkpoint"
 ---
 
 # Motivation
@@ -78,7 +78,7 @@ Training runs for 160 K iterations with AdamW (peak LR $2 \times 10^{-4}$, cosin
 
 # Implementations
 
-Official PyTorch release from Facebook Research; all code and weights are distributed under the VGGT License v1 for non-commercial research use only.
+Official PyTorch release from Facebook Research; the code is distributed under the VGGT License v1, which permits commercial use but excludes military applications. The original VGGT-1B checkpoint is non-commercial; the separate VGGT-1B-Commercial checkpoint is licensed for commercial use.
 
 # Assessment
 
@@ -100,7 +100,7 @@ Official PyTorch release from Facebook Research; all code and weights are distri
 - Memory scales with frame count: 200-frame inference requires ~40.6 GB on an H100 (Table 9); deployments with hundreds of views need careful batching of the DPT head (inter-frame reasoning is completed in the backbone, so the dense head can be run per-frame).
 - Pinhole-only assumption with principal point fixed at image center (§3.1, §5 Limitations); fisheye and panoramic cameras are not supported.
 - Performance drops under extreme input rotations, and the model fails under substantial non-rigid deformation (§5).
-- The non-commercial VGGT License v1 prohibits commercial deployment, restricting practical adoption in product contexts.
+- The original VGGT-1B checkpoint is licensed for non-commercial use only; commercial deployment requires the separate VGGT-1B-Commercial checkpoint.
 - Subsequently surpassed on the any-view 3D geometry benchmark by Depth Anything 3 (average +35.7% camera-pose accuracy and +23.6% geometric accuracy on DA3's visual-geometry benchmark); VGGT was the prior SOTA at CVPR 2025 publication.
 
 ## When to choose VGGT over Depth Anything 3
@@ -113,7 +113,7 @@ VGGT (2025) is the older paper; this page hosts the comparison. Only DA3's paper
 - **Pose input.** DA3 accepts known poses through a camera token; VGGT takes images only.
 - **Cost.** DA3-Giant (1.10 B) is smaller than VGGT (1.19 B) but needs 128 H100 GPUs for about 10 days to train.
 
-Choose DA3 when accuracy on the any-view benchmark or pose-conditioned input matters. Choose VGGT when its tracking head, or VGGT+BA (IMC AUC@10° 84.91%, VGGT paper Appendix C), is needed; DA3's paper reports no BA or tracking comparison, and VGGT's license is non-commercial.
+Choose DA3 when accuracy on the any-view benchmark or pose-conditioned input matters. Choose VGGT when its tracking head, or VGGT+BA (IMC AUC@10° 84.91%, VGGT paper Appendix C), is needed; DA3's paper reports no BA or tracking comparison. The original VGGT-1B and the DA3-Giant checkpoints are both non-commercial; VGGT-1B-Commercial permits commercial use.
 
 # References
 

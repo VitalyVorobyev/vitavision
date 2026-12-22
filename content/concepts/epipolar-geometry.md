@@ -117,4 +117,4 @@ Four algorithm pages now build directly on this constraint via [stereo rectifica
 1. R. Hartley, A. Zisserman. *Multiple View Geometry in Computer Vision.* 2nd ed. Cambridge University Press, 2004. Chapters 9–11 give the definitive treatment of the fundamental matrix, essential matrix, and estimation algorithms.
 2. H. C. Longuet-Higgins. "A Computer Algorithm for Reconstructing a Scene from Two Projections." *Nature* 293, 1981. Introduces the essential matrix and the 8-point algorithm for calibrated cameras.
 3. R. Hartley. "In Defense of the Eight-Point Algorithm." *IEEE TPAMI* 19(6), 1997. Establishes data normalization as the key fix that makes the 8-point algorithm reliable.
-4. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. §11.1–11.3 cover stereo and two-view geometry with implementation notes.
+4. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. Chapter 11 covers structure from motion and SLAM, Chapter 12 depth estimation.

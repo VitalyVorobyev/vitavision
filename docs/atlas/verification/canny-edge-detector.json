@@ -1,9 +1,9 @@
 {
   "slug": "canny-edge-detector",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "0b4e137019cd13db4f12f53f9a36cdfd7d8df1f7a1248944849257aaff674434",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "d25f74bed13bf9e6a72e08865f2ba69f60a230391e9c295b8a69dc2e9b94c9e0",
   "sources": [
     {
       "id": "canny1986-edge",
@@ -434,7 +434,7 @@
   "findings": [
     {
       "id": "c003",
-      "claim": "tags: [\"keypoint-detection\"]",
+      "claim": "tags: [\"classical\"]",
       "location": "frontmatter tags",
       "verdict": "not-in-source",
       "category": "other",
@@ -442,11 +442,15 @@
       "sourceLocator": null,
       "sourceId": "canny1986-edge",
       "quoteVerified": null,
-      "note": "The paper is an edge detector (title: 'A Computational Approach to Edge Detection'); nothing in the source positions it as keypoint detection. Tag vocabulary issue rather than a sourced claim.",
-      "proposedFix": "Use an edge-detection tag if the taxonomy has one.",
-      "resolution": null
+      "note": "Resolved: content/tags.yaml: keypoint-detection = \"Localises sparse interest points — corners, junctions, saddle points.\"; classical = \"Hand-designed (non-learned) method — closed-form, geometric, or hand-tuned.\" canny1986-edge title: \"A Computational Approach to Edge Detection\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/tags.yaml",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

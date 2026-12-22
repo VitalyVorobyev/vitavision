@@ -34,11 +34,11 @@ sources:
     Benchmarks: Table 1 (uEye, 1280×1024: 0.812 px / 1.169 % / 0 % / 93 FP);
     Table 2 (GoPro, 2000×1500 down-sampled: 0.576 px / 0.907 % / 0 % / 0 FP).
 implementations:
-  - role: community
-    repo: https://github.com/AnkaChan/new_chessboards_test
-    commit: 2674d8760146ceb0aaa6e8c7055ed6520a913f32
+  - role: official
+    repo: https://github.com/benchen4395/CCDN_code
+    commit: b4ae43626e2f8423755eae6c3931b763ef5e74f3
     framework: tensorflow
-    license: unlicensed
+    license: MIT
 ---
 
 # Motivation
@@ -71,31 +71,30 @@ Inference appends three post-processing stages applied in order (§2.2): (i) dro
 
 **Training.** Dataset: 8,900 grayscale VGA (640 × 480) images captured with 7×7 / 6×9 / 7×11 / 9×9 / 12×13 inner-corner checkerboards and synthetically augmented with $90/180/270°$ rotations, intensity inversion, Gaussian noise, and radial + tangential distortion (§3). Split: 8,000 train / 900 validation. Objective: the weighted cross-entropy + $L_2$ loss above. Optimiser: SGD with momentum $0.9$, batch size 20, initial learning rate $v_0 = 0.01$ on a staircase exponential schedule $v_i = v_0 \gamma^{\lfloor i / \tau \rfloor}$ (Eq. 6). Reported benchmarks on ROCHADE's external sets: mean corner-location error 0.812 px / missed rate 1.169 % on uEye (Table 1), 0.576 px / 0.907 % on GoPro (Table 2); zero double detections on both and zero false positives on GoPro.
 
-**Complexity.** 16,301 trainable parameters on a 640 × 480 input — $\sim 5.5 \times$ the 2,939 parameters of the MATE antecedent. FLOPs and inference memory not reported by the paper.
+**Complexity.** 16,301 trainable parameters on a 640 × 480 input — $\sim 5.6 \times$ the 2,929 parameters of the MATE antecedent. FLOPs and inference memory not reported by the paper.
 
 # Implementations
 
-One public community TensorFlow implementation (the paper states only that its own implementation uses TensorFlow, §2.1). Its licence status is not from the paper — see Limitations.
+TensorFlow training and inference scripts published by the paper's first author under the MIT license; the repository contains no trained weights.
 
 # Assessment
 
 **Novelty.**
 
-- Extends MATE's three-convolution corner network to six convolutions, producing a per-pixel response map that preserves input resolution via stride-1 max-pools, contrasting with MATE's subsampled-grid output.
-- Replaces MATE's mean-squared-error objective with a positive-negative-normalised cross-entropy to handle the $\sim 10^{-4}$ label imbalance (§2.1).
-- Swaps MATE's fixed $0.5$ decision threshold for an adaptive $0.5 \times$ per-image maximum, composed with 4×4 NMS and $k$-means++ cluster pruning as a three-stage false-positive filter (§2.2).
+- Extends MATE's three-convolution corner network to six convolutions, adding two stride-1 max-pools and zero-padding, so the per-pixel response map keeps the full input size.
+- Replaces MATE's one-sided squared error with cross-entropy (§2.1). Both losses are normalised by the positive and negative counts to handle the $\sim 10^{-4}$ label imbalance.
+- Swaps MATE's fixed $0.5$ decision threshold for an adaptive $0.5 \times$ per-image maximum and adds $k$-means++ cluster pruning after non-maximum suppression, which MATE also applies (§2.2).
 
 **Strengths.**
 
 - Accepts arbitrary input size and does not require the checkerboard's square count as a prior — unlike OCamCalib and ROCHADE which consume pattern dimensions (§4).
 - On the ROCHADE uEye set reduces mean corner-location error from 1.009 px (MATE) and 0.946 px (ChESS) to 0.812 px, and cuts the false-positive count from 492 (MATE) to 93 (Table 1).
-- On the ROCHADE GoPro set achieves 0 double detections and 0 false positives under strong lens distortion, with 0.576 px mean accuracy against MATE's 0.835 px (Table 2). MATE figures in both tables are MATE's own best published results, not a re-run (§4).
+- On the ROCHADE GoPro set achieves 0 double detections and 0 false positives under strong lens distortion, with 0.576 px mean accuracy against MATE's 0.835 px (Table 2). MATE figures in both tables are quoted from the MATE paper, not a re-run (§4), and belong to its variant trained on distorted and noisy images; the variant trained on clean images has 12 false positives on uEye.
 
 **Limitations.**
 
 - Corners are localised at pixel resolution (per-pixel response map + NMS); sub-pixel refinement is not part of the model and must be bolted on from a separate saddle-point or gradient method (§4). The 5-pixel radius in the accuracy metric is the gate for counting a detection as a true corner, not a precision limit.
 - OCamCalib reaches 0.319 px / 0 % missed on the same uEye set by exploiting known pattern dimensions; CCDN trades that precision for pattern-agnosticism (Table 1).
-- The public community TensorFlow implementation is listed as unlicensed (not from the paper) — downstream use requires resolving the licensing question.
 - The cluster-pruning rule (drop clusters with $N_i \le 2$) and the fixed $k = 10$ in k-means++ are fixed constants in the paper; sparse partial checkerboards with only a few visible corners at the image border may be pruned as outliers (an inference from the clustering rule, not discussed in the paper).
 
 ## When to choose CCDN over CCS
@@ -109,7 +108,7 @@ CCS and CCDN address related but distinct problems. CCDN is a standalone per-pix
 | Sub-pixel refinement | SVD-based 2D Gaussian surface fit (§III-B) | None built in; requires separate saddle-point or gradient step |
 | Distortion correction | CNN stage corrects radial distortion before detection | None; detector handles distorted inputs via training augmentation |
 | Parameter estimation | Built-in RANSAC + Zhang calibration | Not included |
-| Framework / license | PyTorch / MIT (per repo README) | TensorFlow |
+| Framework / license | PyTorch / MIT (per repo LICENSE) | TensorFlow / MIT (per repo LICENSE) |
 | Published detection accuracy (Table III synthetic) | 0.78 / 0.51 / 0.71 px (noise / lighting / distortion) | Not benchmarked by CCS (the 0.93 / 1.21 / 0.94 px baseline is Chen et al. 2021) |
 | Published $E_{IP}$ (Table I distortion level 1 / 2) | 0.60 px / 1.12 px | Not benchmarked by CCS (Table I baseline is Chen et al. 2021) |
 
@@ -117,7 +116,7 @@ Editorial comparison (neither paper evaluates the other): choose CCS when the go
 
 # Remarks
 
-- Compared with MATE: see [When to choose MATE over CCDN](/atlas/mate-checkerboard-detector#when-to-choose-mate-over-ccdn) on the [MATE](/atlas/mate-checkerboard-detector) page, which hosts the comparison per the older-paper-hosts rule. CCDN doubles MATE's depth (six vs three convolutions), replaces MSE with positive-negative-balanced cross-entropy, enforces stride-1 max-pools to preserve input resolution, and adds adaptive-threshold + NMS + k-means++ post-processing.
+- Compared with MATE: see [When to choose MATE over CCDN](/atlas/mate-checkerboard-detector#when-to-choose-mate-over-ccdn) on the [MATE](/atlas/mate-checkerboard-detector) page, which hosts the comparison per the older-paper-hosts rule. CCDN doubles MATE's depth (six vs three convolutions), replaces the class-balanced squared error with class-balanced cross-entropy, adds two stride-1 max-pools, and extends the threshold + NMS read-out with an image-relative threshold and k-means++ cluster pruning.
 
 # References
 

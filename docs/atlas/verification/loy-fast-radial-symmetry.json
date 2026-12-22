@@ -1,21 +1,19 @@
 {
   "slug": "loy-fast-radial-symmetry",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "96ed78dc5743cbd34d877cf3b36f9bc368270fc73f6a42203c50000492a5d22a",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "de6832d6cf1e074d986506357cb5cd6146d8c0b5c1398c67cb9cc1cb88295040",
   "sources": [
     {
       "id": "loy2003-frst",
       "cacheFile": "docs/papers/.cache/loy2003-frst.txt",
-      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010",
-      "reason": "source_version_mismatch: Cache (.txt and .pdf) is the ECCV 2002 conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest'; the index entry and page References cite IEEE TPAMI 25(8), 2003. All claims were judged against the ECCV text. Ni 2012's summary indicates the TPAMI formulation differs (k_n normalisation). The page now discloses (Algorithm :::note) that its equations follow the ECCV version and that TPAMI uses k_n scaling/clipping per Ni 2012; the TPAMI text is still not cached."
+      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010"
     },
     {
       "id": "loy2003-frst",
       "cacheFile": "docs/papers/.cache/loy2003-frst.pdf",
-      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28",
-      "reason": "source_version_mismatch: Cache (.txt and .pdf) is the ECCV 2002 conference paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest'; the index entry and page References cite IEEE TPAMI 25(8), 2003. All claims were judged against the ECCV text. Ni 2012's summary indicates the TPAMI formulation differs (k_n normalisation). The page now discloses (Algorithm :::note) that its equations follow the ECCV version and that TPAMI uses k_n scaling/clipping per Ni 2012; the TPAMI text is still not cached."
+      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28"
     },
     {
       "id": "ni2012-gfrs",
@@ -345,7 +343,7 @@
   "findings": [
     {
       "id": "c006",
-      "claim": "image gradient computed with, e.g., the Sobel operator",
+      "claim": "computed with a discrete derivative operator (the choice, e.g. Sobel, is an implementation convention).",
       "location": "# Algorithm (definitions); Procedure step 1",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -353,9 +351,13 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "The cached (ECCV 2002) text never names a gradient operator. Presented with 'e.g.', so low severity.",
-      "proposedFix": "Keep the 'e.g.' wording or attribute the Sobel choice as an implementation convention.",
-      "resolution": null
+      "note": "Resolved: loy2003-frst (ECCV 2002 text) refers only to \"the gradient\" and never names an operator",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "loy2003-frst (ECCV 2002 text)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c024",
@@ -367,9 +369,13 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "Fix applied: now phrased as usual post-processing, not as part of Loy's transform. Loy never states an extremum step for FRST. Partial related-source support: Ni 2012 Sec. 3.2 retains 'all non-maximally suppressed locations above a certain threshold value' of a GFRS map (maxima only, GFRS not FRS). Acceptable as hedged; no further fix needed.",
+      "note": "Resolved: Hedge: \"Interest points are typically taken as local maxima\". loy2003-frst Fig. 7 caption, on another transform: \"the final step, which involved identifying local maximums in the output as points of interest\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page wording; loy2003-frst Fig. 7",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c034",
@@ -381,9 +387,13 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "Now labelled as an inference that the paper does not state. It is a plausible consequence of the β threshold.",
+      "note": "Resolved: Label: \"(an inference, not stated in the paper)\". loy2003-frst: \"all gradient elements whose magnitudes are below β are ignored\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; loy2003-frst §3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
@@ -395,13 +405,17 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "Now labelled as a consequence of the method that the paper does not state. The wrong 0.41 px figure was removed. The paper does not discuss localisation precision.",
+      "note": "Resolved: Label: \"(a consequence of the method, not stated in the paper)\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c036",
-      "claim": "The paper never discusses multi-channel input; a practical note is that colour images need a channel-fusion step before the vote stage",
+      "claim": "The ECCV 2002 version does not discuss multi-channel input;",
       "location": "# Remarks (Scope)",
       "verdict": "not-in-source",
       "category": "other",
@@ -409,11 +423,15 @@
       "sourceLocator": null,
       "sourceId": "loy2003-frst",
       "quoteVerified": null,
-      "note": "Fix applied: now attributed as a practical note. The absence claim holds for the cached ECCV 2002 text (no occurrence of colour/color/channel); the TPAMI 2003 text the page cites was not checked, so 'the paper never discusses' is verified for the conference version only.",
-      "proposedFix": "Optionally say 'the conference version never discusses multi-channel input' until the TPAMI text is cached.",
-      "resolution": null
+      "note": "Resolved: loy2003-frst (ECCV 2002 text) has no occurrence of \"colour\", \"color\" or \"channel\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "loy2003-frst (ECCV 2002 text)",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 1, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

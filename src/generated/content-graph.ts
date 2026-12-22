@@ -1092,7 +1092,7 @@ export const contentGraph: ContentGraph = {
       "slug": "mate-checkerboard-detector",
       "type": "model",
       "title": "MATE",
-      "summary": "First learned per-pixel checkerboard X-corner detector: a three-convolutional-layer CNN with 2,939 parameters trained with mean-squared-error loss against a binary corner mask and post-processed with a fixed 0.5 threshold.",
+      "summary": "Three-layer convolutional network with 2,929 parameters that maps a grayscale image to a dense checkerboard-corner response map; trained with a class-balanced one-sided squared loss and read out by non-maximum suppression and a 0.5 threshold.",
       "path": "/atlas/mate-checkerboard-detector",
       "draft": false
     },
@@ -2372,8 +2372,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "parallel_foundation_with",
           "target": "lucas-kanade",
-          "confidence": "high",
-          "caution": "Dense variational vs sparse local LSQ — co-founded optical flow in 1981; pick by problem (dense flow field vs sparse displacement of features)."
+          "confidence": "medium",
+          "caution": "Both 1981: dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points."
         },
         {
           "type": "extended_by",
@@ -2655,8 +2655,8 @@ export const contentGraph: ContentGraph = {
         {
           "type": "parallel_foundation_with",
           "target": "horn-schunck",
-          "confidence": "high",
-          "caution": "Dense variational vs sparse local LSQ — co-founded optical flow in 1981; pick by problem (dense flow field vs sparse displacement of features).",
+          "confidence": "medium",
+          "caution": "Both 1981: dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points.",
           "mirrored": true
         }
       ]
@@ -3591,7 +3591,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "mate-checkerboard-detector",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "Different scope: MATE is a detector, CCS is a full calibration pipeline; comparison is at the corner-detection level.",
           "mirrored": true
         }
@@ -4589,7 +4589,7 @@ export const contentGraph: ContentGraph = {
         {
           "type": "compared_with",
           "target": "ccs-camera-calibration",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "Different scope: MATE is a detector, CCS is a full calibration pipeline; comparison is at the corner-detection level."
         },
         {
@@ -5131,12 +5131,14 @@ export const contentGraph: ContentGraph = {
         {
           "type": "learned_alternative_of",
           "target": "grabcut-iterative-segmentation",
-          "confidence": "medium"
+          "confidence": "medium",
+          "caution": "The SAM papers do not compare with GrabCut; the shared task is box-prompted foreground extraction of a single object."
         },
         {
           "type": "learned_alternative_of",
           "target": "graph-cut-segmentation",
-          "confidence": "medium"
+          "confidence": "medium",
+          "caution": "The SAM papers do not compare with graph cuts; the shared task is segmentation from foreground/background marks."
         },
         {
           "type": "compared_with",
@@ -6229,7 +6231,8 @@ export const contentGraph: ContentGraph = {
         },
         {
           "slug": "sam",
-          "confidence": "medium"
+          "confidence": "medium",
+          "caution": "The SAM papers do not compare with GrabCut; the shared task is box-prompted foreground extraction of a single object."
         }
       ]
     },
@@ -6247,7 +6250,8 @@ export const contentGraph: ContentGraph = {
         },
         {
           "slug": "sam",
-          "confidence": "medium"
+          "confidence": "medium",
+          "caution": "The SAM papers do not compare with graph cuts; the shared task is segmentation from foreground/background marks."
         }
       ]
     },

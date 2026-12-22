@@ -54,7 +54,7 @@ sources:
     due to gradient switching, footnote 6); FCN-32s → FCN-16s (+3.0 mean IU) → FCN-8s (+0.3 mean
     IU). §4.3 staged learning: ~3 days on a single Tesla K40c for
     FCN-32s, then ~1 day each for FCN-16s and FCN-8s; SGD momentum 0.9,
-    weight decay 5×10^-4 (or 2×10^-4), lr 10^-4 for FCN-VGG16,
+    weight decay printed as 5^-4 or 2^-4 (5×10^-4 in the released solvers), lr 10^-4 for FCN-VGG16,
     minibatch 20 images, no class weighting. Bilinear-init deconvolution
     layers; pool3/pool4 1×1 prediction layers zero-initialised; learning
     rate decreased 100× when adding each skip. Headline numbers — Table
@@ -146,7 +146,7 @@ $$
 where $\Omega$ is the set of unmasked (labelled) spatial positions. Whole-image training computes this loss over the full image in a single forward pass; Section 3.4 and Figure 5 of the paper show it is equivalent in expectation to patchwise training but faster in wall clock.
 :::
 
-**Training.** Dataset: PASCAL VOC 2011 segmentation training set — 1112 images native, extended to 8498 training images with Hariharan et al. extra annotations (Section 4.3). Loss: per-pixel multinomial logistic (softmax cross-entropy), summed over unmasked positions. Whole-image training with no patch sampling. SGD, momentum 0.9, weight decay $5 \times 10^{-4}$ (or $2 \times 10^{-4}$), learning rate $10^{-4}$ for FCN-VGG16 (Section 4.3). Minibatch: 20 images. Staged fine-tuning: FCN-32s first (~3 days on a single Tesla K40c), then FCN-16s (~1 day), then FCN-8s (~1 day). Bilinear initialisation for all deconvolution layers; skip-stream 1×1 prediction layers zero-initialised; learning rate decreased 100× when each skip stage is added.
+**Training.** Dataset: PASCAL VOC 2011 segmentation training set — 1112 images native, extended to 8498 training images with Hariharan et al. extra annotations (Section 4.3). Loss: per-pixel multinomial logistic (softmax cross-entropy), summed over unmasked positions. Whole-image training with no patch sampling. SGD, momentum 0.9, weight decay printed as "$5^{-4}$ or $2^{-4}$" ($5 \times 10^{-4}$ in the authors' released solver files), learning rate $10^{-4}$ for FCN-VGG16 (Section 4.3). Minibatch: 20 images. Staged fine-tuning: FCN-32s first (~3 days on a single Tesla K40c), then FCN-16s (~1 day), then FCN-8s (~1 day). Bilinear initialisation for all deconvolution layers; skip-stream 1×1 prediction layers zero-initialised; learning rate decreased 100× when each skip stage is added.
 
 Headline metrics: PASCAL VOC 2011 test mean IU = **62.7** (FCN-8s, Table 3), a 20% relative gain over the prior SOTA SDS at 52.6 (Table 3). PASCAL VOC 2012 test mean IU = **62.2** (FCN-8s, Table 3). NYUDv2 RGB-HHA late fusion mean IU = **34.0** (FCN-16s, Table 4). SIFT Flow geometric pixel accuracy = **94.3**, mean IU = **39.5**, pixel accuracy = **85.2** (FCN-16s, Table 5). Inference time approximately **175 ms** per image on Tesla K40c (Table 3, abstract).
 

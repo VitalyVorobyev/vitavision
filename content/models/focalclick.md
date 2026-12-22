@@ -143,7 +143,7 @@ where $L_{\mathrm{bce}}$ is binary cross-entropy on the boundary head, $L_{\math
 
 # Implementations
 
-Official Apache-2.0 release `XavierCHEN34/ClickSEG` bundles training, evaluation, and pretrained weights for all six variants (HRNet18s-S1/S2, HRNet32-S2, B0-S1/S2, B3-S2).
+Official release `XavierCHEN34/ClickSEG` contains training and evaluation code and links pretrained weights for all six variants (HRNet18s-S1/S2, HRNet32-S2, B0-S1/S2, B3-S2). Its LICENSE file is Apache-2.0, while its README states the MIT License.
 
 # Assessment
 

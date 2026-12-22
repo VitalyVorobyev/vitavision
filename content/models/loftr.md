@@ -49,7 +49,7 @@ implementations:
     framework: pytorch
     license: Apache-2.0
     weights_url: https://drive.google.com/drive/folders/1DOcOPZb3-5cWxLqn256AhwUVjBPifhuf?usp=sharing
-    weights_license: Apache-2.0
+    weights_license: "not stated separately (repository: Apache-2.0)"
 ---
 
 # Motivation
@@ -120,7 +120,7 @@ class LinearAttention(nn.Module):
 
 # Implementations
 
-Official PyTorch release with Apache-2.0 code and Apache-2.0 pretrained weights. Indoor and outdoor weights are distributed separately.
+Official PyTorch release under Apache-2.0; the README links the pretrained weights without stating a separate license for them. Indoor and outdoor weights are distributed separately.
 
 # Assessment
 
@@ -134,7 +134,7 @@ Official PyTorch release with Apache-2.0 code and Apache-2.0 pretrained weights.
 
 - On MegaDepth outdoor relative pose estimation, LoFTR improves AUC@10° by 13% over SuperGlue and by 61% over DRC-Net (§4.2, Table 3). On HPatches homography estimation, LoFTR-DS achieves state-of-the-art AUC at @3 px, @5 px, and @10 px corner-error thresholds (§4.1).
 - Strong in precisely the scenarios where detector-based methods fail: low-texture surfaces, wide-baseline indoor scenes (ScanNet), and outdoor landmark scenes with illumination variation (MegaDepth).
-- Apache-2.0 code and weights license — commercial deployment is unrestricted.
+- Apache-2.0 repository license. The LoFTR-OT variant additionally needs SuperGlue's optimal-transport code, which the repository omits because of its strict license.
 
 **Limitations.**
 

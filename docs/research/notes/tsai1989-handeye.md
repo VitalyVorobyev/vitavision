@@ -145,7 +145,7 @@ Section: Remarks — add subsection
   - **Same data minimum.** Both methods require $M \geq 2$ non-parallel-axis station pairs (three stations). There is no practical data-requirement advantage for either method.
   - **When rotation is the primary output.** Tsai-Lenz solves rotation independently of translation; if only $R_{cg}$ is needed (e.g., for workspace orientation registration), the translation step can be skipped entirely.
   - **Interstation translation is not a selection criterion.** The coupling term $R_{cg} T_{c_{ij}}$ in Eq. 15 is proportional to $|T_{c_{ij}}|$. Large interstation gripper displacement does not favour accuracy: the paper's Observation 4 and step 4 say to minimise the robot-arm centre distance between stations, because the $|T_{g_1} - T_{g_2}|$ terms add much of the translation error.
-  - **Daniilidis estimates rotation and translation jointly** (unverified here; no cached source). The short-baseline preference is not supported by the Tsai paper.
+  - **Daniilidis estimates rotation and translation jointly** (Daniilidis 1999, §1 and §6). The short-baseline preference is not supported by the Tsai paper.
   - **Both methods degenerate on planar or single-axis trajectories.** Neither solver is superior under the parallel-axes failure regime — the same non-collinear-axis requirement applies to both.
 
 ## UPDATE: daniilidis-dual-quaternion-handeye

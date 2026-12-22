@@ -1,10 +1,20 @@
 {
   "slug": "scale-space",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "ff71e5015583438dcf264b085f00d59d8b081836ef71a81f2fbc61512c23ad43",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a793b3682fa2a9075296c93fb3482f6fe9d9655c3db15b9326b6fe2b9184b55f",
   "sources": [
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.txt",
+      "cacheHash": "318b30d3fe74a0821c354fe2537221d47a22ce294daa2252fa873ccd40e6dd68"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.pdf",
+      "cacheHash": "41af9e475ede93837ba7198f21cd9c1dca97e2d7ed2b605111815cf7f7a72add"
+    },
     {
       "id": "lowe2004-sift",
       "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
@@ -14,6 +24,21 @@
       "id": "lowe2004-sift",
       "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
       "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.txt",
+      "cacheHash": "391e084826cfb212a2c8daebf890138d043597f7fc144404d6ddfac49648813e"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.html",
+      "cacheHash": "504a447ab88e2e8ef4ce2d0d9f9f53be2cf7ebffebe796ab4e422bf025464e57"
+    },
+    {
+      "id": "abeles2021-pyramidal",
+      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.pdf",
+      "cacheHash": "828b2333421935e6a65f1396207c13c401a8c38b1ea1c6d5cbc5faf8a05e1b13"
     },
     {
       "id": "canny1986-edge",
@@ -39,21 +64,6 @@
       "id": "bennett2013-chess",
       "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
       "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
-    },
-    {
-      "id": "abeles2021-pyramidal",
-      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.txt",
-      "cacheHash": "391e084826cfb212a2c8daebf890138d043597f7fc144404d6ddfac49648813e"
-    },
-    {
-      "id": "abeles2021-pyramidal",
-      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.html",
-      "cacheHash": "504a447ab88e2e8ef4ce2d0d9f9f53be2cf7ebffebe796ab4e422bf025464e57"
-    },
-    {
-      "id": "abeles2021-pyramidal",
-      "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.pdf",
-      "cacheHash": "828b2333421935e6a65f1396207c13c401a8c38b1ea1c6d5cbc5faf8a05e1b13"
     }
   ],
   "status": "verified-with-findings",
@@ -417,13 +427,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Correct as textbook mathematics: non-enhancement holds in any dimension, non-creation only in 1-D. The wording now agrees with the axiom list. No cached source states it (Lindeberg is not cached).",
+      "note": "Resolved: lindeberg1994-scale-space Sec. 4.8: \"x0 is a local maximum ... then its value must not increase when the scale parameter increases. Analogously, if a point is a local minimum then its value must not decrease\", \"closely related to the maximum principle for parabolic differential equations\"; Sec. 4.1: \"new local extrema cannot be created in this family\" (1-D); Sec. 4.4: \"The property that new local extrema can be created with increasing scale is inherent in two and higher dimensions.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "lindeberg1994-scale-space Secs. 4.1, 4.4, 4.8",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c010",
-      "claim": "The γ-normalized n-th order derivative is (general form after Lindeberg; Lowe 2004 uses only the n = 2, γ = 1 case, σ²∇²G): L_σ-norm = σ^{nγ} ∂^n L / ∂x^n.",
+      "claim": "(general form after Lindeberg 1998, Eq. 9, whose scale parameter is $\\sigma^2$, not the $t$ above; Lowe 2004",
       "location": "Mathematical Description > Scale-normalized derivatives",
       "verdict": "not-in-source",
       "category": "equation",
@@ -431,9 +445,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now labelled as Lindeberg's general form. The n = 2, γ = 1 case matches Lowe. The general form is in no cached source.",
+      "note": "Resolved: Lindeberg, \"Feature Detection with Automatic Scale Selection\" (KTH report cvap198, IJCV version), Eq. 9: \"∂_{ξ,γ−norm} = t^{γ/2} ∂_x\"; applied n times with t = σ² this is σ^{nγ}∂_x^n. Crossref 10.1023/A:1008045108935: IJCV 30(2):79-116, 1998. The 1994 paper listed on the page (now cached) has no γ-normalisation.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "doi:10.1023/A:1008045108935, Eq. 9",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c032",
@@ -445,9 +463,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The numeric range was removed. What remains is generic advice that no cached source states.",
-      "proposedFix": "Keep the text (low stakes) or remove it.",
-      "resolution": null
+      "note": "Resolved: Derivation: rounding each blurred image to integers adds an error of up to 1/2 grey level per image, so up to 1 grey level in D = L(kσ) − L(σ), while |D| itself is small because the two levels are nearly equal; floating point removes the rounding.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "derivation",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c046",
@@ -459,13 +481,17 @@
       "sourceLocator": null,
       "sourceId": "lowe2004-sift",
       "quoteVerified": null,
-      "note": "The cache is the author preprint and has no venue, volume or issue. The registry entry (venue IJCV, DOI 10.1023/B:VISI.0000029664.99615.94) confirms the journal; 60(2) is not confirmed by any cache.",
-      "proposedFix": "Keep the text. Better: add 'sources: { primary: lowe2004-sift }' to the frontmatter so the page has a registered source.",
-      "resolution": null
+      "note": "Resolved: Crossref 10.1023/b:visi.0000029664.99615.94: \"Distinctive Image Features from Scale-Invariant Keypoints\", Lowe, International Journal of Computer Vision, 2004-11, vol. 60, issue 2, pp. 91-110.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1023/B:VISI.0000029664.99615.94",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c047",
-      "claim": "R. Szeliski. Computer Vision: Algorithms and Applications. 2nd ed. Springer, 2022. Covers Gaussian pyramids, scale space and SIFT.",
+      "claim": "Chapter 3 covers image processing.",
       "location": "References item 4",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -473,9 +499,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The section numbers were removed. The book is not registered or cached.",
-      "proposedFix": "Keep the text (generic description).",
-      "resolution": null
+      "note": "Resolved: Crossref 10.1007/978-3-030-34372-9 (Springer, 2022) and chapter 10.1007/978-3-030-34372-9_3 \"Image Processing\", pp. 85-151. The section-level contents could not be read.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "doi:10.1007/978-3-030-34372-9_3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c050",
@@ -487,11 +517,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Trimmed by the fix round and now labelled as an implementation choice. No cached source discusses it.",
+      "note": "Resolved: Label: \"is an implementation choice\". The support of a Gaussian truncated at a fixed multiple of σ grows linearly with σ while the image size is fixed, so at coarse scales it reaches the image size.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; derivation",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

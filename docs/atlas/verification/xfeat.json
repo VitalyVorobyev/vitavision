@@ -1,9 +1,9 @@
 {
   "slug": "xfeat",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "35680967cc1988ff0b4a25cd22afb802d862f5ffd47e707a575c6cecf1dcb194",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "35a3d8c5497923694e1460e65e46c5fd04b2ba2ece56c60e02a3902bdae56f89",
   "sources": [
     {
       "id": "potje2024-xfeat",
@@ -40,7 +40,7 @@
   "counts": {
     "match": 52,
     "derived": 3,
-    "mismatch": 0,
+    "mismatch": 1,
     "not-in-source": 0,
     "unverifiable": 3
   },
@@ -494,7 +494,7 @@
   "findings": [
     {
       "id": "c037",
-      "claim": "the released PyTorch checkpoint at the pinned commit is 6.0 MB on disk",
+      "claim": "checkpoint at the pinned commit is $6.2\\,\\mathrm{MB}$ on disk",
       "location": "Architecture > Complexity; Limitations bullet 2",
       "verdict": "unverifiable",
       "category": "figure",
@@ -502,9 +502,13 @@
       "sourceLocator": null,
       "sourceId": "potje2024-xfeat",
       "quoteVerified": null,
-      "note": "Repo not cached; needs the repo tree at the pinned commit.",
+      "note": "Resolved: tree at 65ae30b: \"weights/xfeat.pt 6247949\" bytes = 6.25 MB (5.96 MiB).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "weights/xfeat.pt at verlab/accelerated_features@65ae30b",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c041",
@@ -516,9 +520,13 @@
       "sourceLocator": null,
       "sourceId": "potje2024-xfeat",
       "quoteVerified": null,
-      "note": "The paper states only that code and weights are available; licence needs the repo LICENSE at the pinned commit.",
+      "note": "Resolved: LICENSE: \"Apache License Version 2.0, January 2004\"; README License section: Apache_2.0 badge; weights/xfeat.pt is in the same tree, with no separate weights licence.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, README.md at verlab/accelerated_features@65ae30b",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c042",
@@ -530,11 +538,33 @@
       "sourceLocator": "Abstract, p. 1",
       "sourceId": "potje2024-xfeat",
       "quoteVerified": true,
-      "note": "The paper points to verlab.dcc.ufmg.br/descriptors/xfeat_cvpr24, not the GitHub URL; repo/commit not cached.",
+      "note": "Resolved: README: \"XFeat: Accelerated Features for Lightweight Image Matching\", paper authors listed, project page www.verlab.dcc.ufmg.br/descriptors/xfeat_cvpr24 (the URL in the paper). Commit exists (2024-06-22), not a fork; weights/ holds xfeat.pt.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README.md at verlab/accelerated_features@65ae30b",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "measuring the $6.2\\,\\mathrm{MB}$ checkpoint",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: tree at 65ae30b: \"weights/xfeat.pt 6247949\" bytes = 6.25 MB (5.96 MiB).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "weights/xfeat.pt at verlab/accelerated_features@65ae30b",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after the relations decisions"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

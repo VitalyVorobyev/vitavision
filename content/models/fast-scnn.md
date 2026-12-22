@@ -114,7 +114,7 @@ class FeatureFusionModule(nn.Module):
 
 # Implementations
 
-No official author repository has been publicly released; community PyTorch reimplementations exist, including `Tramac/Fast-SCNN-pytorch` and the `fast_scnn` configuration within `open-mmlab/mmsegmentation`, both under the Apache-2.0 license.
+The paper links no author repository; community PyTorch reimplementations exist, including `Tramac/Fast-SCNN-pytorch` and the `fast_scnn` configuration within `open-mmlab/mmsegmentation`, both under the Apache-2.0 license.
 
 # Assessment
 
@@ -134,7 +134,7 @@ No official author repository has been publicly released; community PyTorch reim
 
 - The single $\tfrac{1}{8}$-resolution skip is the sole boundary-recovery path; ablation shows that zeroing it drops Cityscapes val mIoU from 69.22% to 64.30% (§4.2), a ~5 pp loss — small objects and fine structures are particularly sensitive.
 - Accuracy ceiling: ~3.4 pp below BiSeNet on Cityscapes test (68.0% vs 71.4%, Table 4); the 71.4% is BiSeNet's accuracy-oriented entry, while its real-time 105.8 FPS setting scores 68.4% (BiSeNet Table 6).
-- No official code was released, so the paper's results cannot be reproduced from author code; community reimplementations exist.
+- The paper links no author code; the available implementations are community reimplementations.
 
 # References
 

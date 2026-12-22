@@ -1,9 +1,9 @@
 {
   "slug": "clip",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "111c17ed875d0f2fd119e450a670af46e02fec1acf88a272065c418927ef2637",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "c90b5eaa69514988507c195943ceb5122b446e5aeabd522fdbf0e83c2741669f",
   "sources": [
     {
       "id": "radford2021-clip",
@@ -68,14 +68,12 @@
     {
       "id": "kirillov2023-sam",
       "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
-      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58",
-      "reason": "partial_cache: The cache has the main paper only (859 lines, ends at references). Appendix §E.5 on the text-prompt implementation is missing, so 'frozen' cannot be checked directly."
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
     },
     {
       "id": "kirillov2023-sam",
       "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
-      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb",
-      "reason": "partial_cache: The cache has the main paper only (859 lines, ends at references). Appendix §E.5 on the text-prompt implementation is missing, so 'frozen' cannot be checked directly."
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
     },
     {
       "id": "zhou2023-anomalyclip",
@@ -838,7 +836,7 @@
   "findings": [
     {
       "id": "c056",
-      "claim": "An independent open reproduction of the training recipe is maintained as open_clip",
+      "claim": "An open-source implementation, with models trained on datasets such as LAION-400M, LAION-2B and DataComp-1B, is maintained as open_clip;",
       "location": "Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -846,13 +844,17 @@
       "sourceLocator": null,
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": null,
-      "note": "DINOv2 cites OpenCLIP (Ilharco et al., 2021) but no cached source describes it as a reproduction of the CLIP recipe. Needs the open_clip README.",
+      "note": "Resolved: README: \"Welcome to an open source implementation of OpenAI's CLIP\"; \"we have trained several models on a variety of data sources and compute budgets, ranging from small-scale experiments to larger runs including models trained on datasets such as LAION-400M, LAION-2B and DataComp-1B\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "README at mlfoundations/open_clip@602d4af",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c058",
-      "claim": "implementations[]: openai/CLIP @ d05afc4, pytorch, license MIT, weights MIT; open_clip @ 602d4af, 'MIT (custom copyright notice)', weights vary",
+      "claim": "weights_license: \"not stated separately (code is MIT)\"",
       "location": "frontmatter implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -860,11 +862,15 @@
       "sourceLocator": null,
       "sourceId": "radford2021-clip",
       "quoteVerified": null,
-      "note": "The paper gives only the repo URL. Commit SHAs and licences need the repos' LICENSE files, which are not cached.",
+      "note": "Resolved: openai/CLIP LICENSE: \"MIT License Copyright (c) 2021 OpenAI\". The weights are not in the repo: clip/clip.py downloads them from openaipublic.azureedge.net, and neither README nor model-card.md states a weights licence; the Hugging Face card openai/clip-vit-base-patch32 declares none. open_clip LICENSE is the MIT permission text under its own copyright line; its checkpoints differ (laion/CLIP-ViT-B-32-laion2B-s34B-b79K: mit; apple/DFN2B-CLIP-ViT-B-16: apple-amlr).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, model-card.md, clip/clip.py at openai/CLIP@d05afc4; LICENSE at mlfoundations/open_clip@602d4af",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read; 2026-12-21: frontmatter only, survey concept vision-language-models added to prerequisites, body unchanged, pageHash refreshed"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

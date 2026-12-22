@@ -1,21 +1,19 @@
 {
   "slug": "fusiello-compact-rectification",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "e12b7fc88617d8509777e3247953a0f3107453e4e77d78a11af8c09bffbd849d",
   "sources": [
     {
       "id": "fusiello2000-compact-rectification",
       "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.txt",
-      "cacheHash": "22490f0853ad528112b86241ab5f6bd53f276450805ca5ba848e77c2f99ae27f",
-      "reason": "author_manuscript: Cache is the 'Machine Vision and Applications manuscript' (author version), not the typeset journal article; volume/issue/pages/DOI cannot be checked against it. Content appears to be the accepted text."
+      "cacheHash": "22490f0853ad528112b86241ab5f6bd53f276450805ca5ba848e77c2f99ae27f"
     },
     {
       "id": "fusiello2000-compact-rectification",
       "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.pdf",
-      "cacheHash": "c7338ce3f6c87a5e61362286aa8623fbc5907ef6bdb9685d3f25922722045d1f",
-      "reason": "author_manuscript: Cache is the 'Machine Vision and Applications manuscript' (author version), not the typeset journal article; volume/issue/pages/DOI cannot be checked against it. Content appears to be the accepted text."
+      "cacheHash": "c7338ce3f6c87a5e61362286aa8623fbc5907ef6bdb9685d3f25922722045d1f"
     },
     {
       "id": "hartley1999-projective-rectification",
@@ -382,11 +380,15 @@
       "sourceLocator": "title page",
       "sourceId": "fusiello2000-compact-rectification",
       "quoteVerified": null,
-      "note": "Authors and title match the cache, and it is a Machine Vision and Applications manuscript (received 1999, accepted 2 March 2000), but the cache is the author manuscript: volume, issue, pages and DOI are not present. Needs the publisher's version.",
+      "note": "Resolved: Crossref: \"A compact algorithm for rectification of stereo pairs\", Fusiello, Trucco, Verri, Machine Vision and Applications 12(1):16-22, 2000-07-01",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1007/s001380050120",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

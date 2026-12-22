@@ -1,9 +1,9 @@
 {
   "slug": "swin",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "9719cde58c0aad8368818dc307cc8fab4ad91b8ddca420242c9dc644d61f6cf8",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "46a337119253358dd6ba10a14416e5e1eb7268b376de9693f0cdc4ce9543cd43",
   "sources": [
     {
       "id": "liu2021-swin",
@@ -559,7 +559,7 @@
   "findings": [
     {
       "id": "c039",
-      "claim": "license: MIT; weights_license: MIT; commit f82860b...; 'ships training code, configs, and pretrained classification and dense-prediction checkpoints under MIT'",
+      "claim": "ships training code, configs, and pretrained classification checkpoints under MIT. Detection and segmentation code and checkpoints are linked from its README and live in separate `SwinTransformer` repositories (Apache-2.0).",
       "location": "frontmatter implementations; # Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -567,11 +567,15 @@
       "sourceLocator": null,
       "sourceId": "liu2021-swin",
       "quoteVerified": null,
-      "note": "No cached source covers the repo's licence, commit or contents. The paper says only 'code and models are publicly available'. Checking needs the repo at the pinned commit.",
+      "note": "Resolved: LICENSE: \"MIT License Copyright (c) Microsoft Corporation.\"; README: \"This repo is the official implementation\"; \"Image Classification: Included in this repo\"; \"Object Detection and Instance Segmentation: See Swin Transformer for Object Detection\"; \"Semantic Segmentation: See Swin Transformer for Semantic Segmentation\". Both of those SwinTransformer/* repositories carry an Apache-2.0 LICENSE. Checkpoints are hosted in SwinTransformer/storage, LICENSE \"MIT License Copyright (c) 2021 SwinTransformer\". Tree has main.py and configs/swin/*.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README at microsoft/Swin-Transformer@f82860b; LICENSE at SwinTransformer/storage",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

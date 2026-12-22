@@ -147,7 +147,7 @@ Here $t_x(\alpha)$ denotes $t_x$ determined up to an unknown height $\alpha$ alo
 - Pure rotations: two with non-parallel axes give $R_x$ and $t_x/\lambda$ in decoupled form (Proposition 3); if the camera motion came from pose computation, $\lambda$ is known and $t_x$ is fully recovered.
 - Planar motions (a shared rotation axis): two planar motions give $R_x$ and $\lambda$ if they are two linearly independent pure translations, if one of them is a non-zero pure translation, or if both contain a non-identity rotation and $(I - R_{b_2}) t_{b_1} - (I - R_{b_1}) t_{b_2} \ne 0$; in the last two cases $t_x$ is determined only up to a height $\alpha$ along the normal to the plane of motion, and in the first it is not observable (Proposition 4).
 - Two pure rotations with parallel axes do not determine the solution.
-- The Daniilidis page states that the method degenerates when all motions share a common screw axis (planar or pure-rotation trajectories), where the null space grows beyond two dimensions.
+- The Daniilidis page states that the method degenerates when all screw axes are mutually parallel, as in planar motion, where the rank of the stacked system falls from 6 to 5.
 
 Horaud and Dornaika add a noise-related caution: in the presence of errors the linear problem becomes ill-conditioned, because the geometric properties that allow linearising the rotation equation do not hold under noise.
 

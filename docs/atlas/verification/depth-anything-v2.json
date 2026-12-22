@@ -1,9 +1,9 @@
 {
   "slug": "depth-anything-v2",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "34ff8b73a423677cc0fdbf354a8fd567626db38b1eb97c8fa08bb9e714bff748",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "c2e302d26831a7427953a684a20c75862f20a60384874814ab845c993f7c2976",
   "sources": [
     {
       "id": "yang2024-depth-anything-v2",
@@ -100,7 +100,7 @@
   "counts": {
     "match": 49,
     "derived": 3,
-    "mismatch": 0,
+    "mismatch": 2,
     "not-in-source": 0,
     "unverifiable": 1
   },
@@ -530,7 +530,7 @@
   "findings": [
     {
       "id": "c035",
-      "claim": "Official PyTorch release under Apache-2.0 code; ViT-S weights Apache-2.0, ViT-B/L/G weights CC-BY-NC-4.0 (implementations[] repo, commit a561b849, framework pytorch, license, weights_license)",
+      "claim": "restricting commercial use (stated in the repository README, not in the paper). The README lists the ViT-G checkpoint as \"Coming soon\".",
       "location": "frontmatter implementations[]; # Implementations; # Assessment, Limitations bullet 2",
       "verdict": "unverifiable",
       "category": "other",
@@ -538,11 +538,51 @@
       "sourceLocator": null,
       "sourceId": "yang2024-depth-anything-v2",
       "quoteVerified": null,
-      "note": "The paper gives only the project page URL and states no licence, framework or repository commit. No repo README is cached. The page itself says this split comes from the README.",
+      "note": "Resolved: DepthAnything/Depth-Anything-V2@a561b84 exists, not a fork; LICENSE \"Apache License Version 2.0\"; README: \"Depth-Anything-V2-Small model is under the Apache-2.0 license. Depth-Anything-V2-Base/Large/Giant models are under the CC-BY-NC-4.0 license.\"; model table: \"Depth-Anything-V2-Giant | 1.3B | Coming soon\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at DepthAnything/Depth-Anything-V2@a561b84",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "a ViT-G student is announced, but the repository lists its checkpoint as \"Coming soon\")",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: DepthAnything/Depth-Anything-V2@a561b84 exists, not a fork; LICENSE \"Apache License Version 2.0\"; README: \"Depth-Anything-V2-Small model is under the Apache-2.0 license. Depth-Anything-V2-Base/Large/Giant models are under the CC-BY-NC-4.0 license.\"; model table: \"Depth-Anything-V2-Giant | 1.3B | Coming soon\". Paper: \"We will release four student models, based on DINOv2 small, base, large, and giant\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at DepthAnything/Depth-Anything-V2@a561b84",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-2",
+      "claim": "This split is stated in the GitHub repository README only, not in the paper.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: DepthAnything/Depth-Anything-V2@a561b84 exists, not a fork; LICENSE \"Apache License Version 2.0\"; README: \"Depth-Anything-V2-Small model is under the Apache-2.0 license. Depth-Anything-V2-Base/Large/Giant models are under the CC-BY-NC-4.0 license.\"; model table: \"Depth-Anything-V2-Giant | 1.3B | Coming soon\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at DepthAnything/Depth-Anything-V2@a561b84",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

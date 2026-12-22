@@ -1,9 +1,9 @@
 {
   "slug": "convolution",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "00e863dab67ca5b4f30991ec83e3e38c8b4b651b13bd9dbd4878ef5979064c17",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "77300059a711688305468c0e8ba928c5a8c16610c614a56d7e0b417fe6692619",
   "sources": [
     {
       "id": "canny1986-edge",
@@ -39,6 +39,26 @@
       "id": "simonyan2014-vgg",
       "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
       "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.txt",
+      "cacheHash": "318b30d3fe74a0821c354fe2537221d47a22ce294daa2252fa873ccd40e6dd68"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.pdf",
+      "cacheHash": "41af9e475ede93837ba7198f21cd9c1dca97e2d7ed2b605111815cf7f7a72add"
+    },
+    {
+      "id": "lewis1995-fast-ncc",
+      "cacheFile": "docs/papers/.cache/lewis1995-fast-ncc.txt",
+      "cacheHash": "4adf288ff03d26f4d7df9eac806e895a1f5844b8e1c3829f2d8f5cf1daa7a4e4"
+    },
+    {
+      "id": "lewis1995-fast-ncc",
+      "cacheFile": "docs/papers/.cache/lewis1995-fast-ncc.pdf",
+      "cacheHash": "267daa17927ea94707d27ca8cbc5617755b4479e69ce1dce9c1259c08281ff1c"
     }
   ],
   "status": "verified-with-findings",
@@ -322,9 +342,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Correct arithmetic for an odd width-k kernel; no cited source discusses image borders. Acceptable as uncited textbook material.",
+      "note": "Resolved: Derivation: with odd width k the kernel support is |u| ≤ ⌊k/2⌋, so (I∗h)(x) = Σ I(x−u)h(u) reads samples outside the image exactly when x is closer than ⌊k/2⌋ pixels to the border.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "derivation from the page's definition",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c014",
@@ -336,13 +360,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not in any cited source, but now explicitly labelled as implementation convention and reduced to correct definitions; the overstated reflect-padding claim is gone.",
+      "note": "Resolved: Label: \"Common implementation conventions (not from the cited papers)\". Definitions are the standard ones; e.g. scikit-image v0.24.0 filters take mode='constant' (cval=0), 'nearest' and 'reflect'.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; scikit-image@v0.24.0 filter modes",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c015",
-      "claim": "By the convolution theorem, spatial-domain convolution equals pointwise multiplication in the frequency domain, F{I * h} = F{I} . F{h}.",
+      "claim": "By the convolution theorem (Lindeberg 1994, Eqs. 22–23; Lewis 1995, Sec. 1), spatial-domain convolution",
       "location": "## Convolution theorem and FFT evaluation, line 59",
       "verdict": "not-in-source",
       "category": "equation",
@@ -350,9 +378,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Textbook-correct, but no cited source states it. The fixer removed the uncached Gonzalez & Woods and Szeliski references; they were never registered sources, so no verified claim lost support, but this theorem (and the LSI characterisation, c003) now rests on no listed reference.",
-      "proposedFix": "Optional: register a textbook (e.g. Szeliski 2022) in docs/papers/index.yaml and cite it for the convolution theorem.",
-      "resolution": null
+      "note": "Resolved: lindeberg1994-scale-space Sec. 4.5.1, Eqs. 22-23: \"L(·; t) = h(·; t) ∗ f. In the Fourier domain, this can be written L̂(ω; t) = ĥ(ω; t) f̂(ω)\"; lewis1995-fast-ncc Sec. 1: \"Textbook presentations of correlation describe the convolution theorem and the attendant possibility of efficiently computing correlation in the frequency domain using the fast Fourier transform.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "lindeberg1994-scale-space Eqs. 22-23; lewis1995-fast-ncc Sec. 1",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c016",
@@ -364,9 +396,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Correct arithmetic (k^2 multiply-adds per output pixel); not stated in a cited source. The FFT-cost sentence was removed: O(N log N) FFT convolution is true (with zero-padding against circular wrap) but was uncited; removal is acceptable.",
+      "note": "Resolved: lewis1995-fast-ncc: \"When M is much larger than N the complexity of the direct 'spatial' computation (3) is approximately N²M² multiplications/additions\" (M² search area, N² feature). Also k² products per output pixel times N pixels.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "lewis1995-fast-ncc, transform-domain section",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c027",
@@ -378,9 +414,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Labelled as convention; ceil now correctly retains +/-3 sigma (sigma = 1.5: width 2*5+1 = 11, half-width 5 >= 4.5). Renormalisation is correct textbook practice. The unsupported +/-2 sigma ringing claim was removed.",
+      "note": "Resolved: Label: \"a common implementation convention (not from the cited papers)\". Truncation drops positive tails, so the remaining weights sum to less than 1 and the page's own rule (smoothing kernels sum to 1) requires renormalising; half-width ⌈3σ⌉ ≥ 3σ gives width 2⌈3σ⌉+1.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; derivation",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c029",
@@ -392,9 +432,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not in any cited source; plausible and no longer overclaims (old '16-bit ... amplifies; 32-bit float is the safe choice' removed).",
+      "note": "Resolved: Derivation: rounding the horizontal pass adds an error e with |e| ≤ 1/2 quantum per sample; by linearity the second pass outputs h₂ ∗ (g + e) = h₂ ∗ g + h₂ ∗ e, so the error is inherited.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "derivation (linearity)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
@@ -406,9 +450,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "True for linear derivative filters; no cited source (image-gradient has no primary source). Kernel names removed.",
+      "note": "Resolved: A finite-difference stencil Σ d(k) I(x+k) is linear and shift-invariant; lindeberg1994-scale-space Sec. 4.5.1: \"any linear and shift-invariant operator can be expressed as a convolution operator\" (kernel d(−k)).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "lindeberg1994-scale-space Sec. 4.5.1",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c036",
@@ -420,9 +468,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Correct definition; no cited/related source (scale-space has no primary source). The removed SIFT/SURF clause: the SURF part was wrong (box-filter Hessian, not DoG), but the SIFT part (DoG approximating the scale-normalised Laplacian) was correct and could be restored citing the registered lowe2004-sift.",
-      "proposedFix": "Optional: add 'SIFT approximates the scale-normalised Laplacian by differences of Gaussians' with lowe2004-sift in sources.references.",
-      "resolution": null
+      "note": "Resolved: lindeberg1994-scale-space Sec. 4: \"signals constructed by convolution with a one-parameter family of Gaussian kernels of increasing width\", Eq. 7 L(·; t) = g(·; t) ∗ f.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "lindeberg1994-scale-space Eq. 7",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c041",
@@ -434,11 +486,15 @@
       "sourceLocator": null,
       "sourceId": "krizhevsky2012-alexnet",
       "quoteVerified": null,
-      "note": "Title and authors match the cache; the cached text carries no venue or year. Needs the index entry or proceedings front matter.",
+      "note": "Resolved: papers.nips.cc record c399862d3b9d6b76c8436e924a68c45b: \"ImageNet Classification with Deep Convolutional Neural Networks\", \"Advances in Neural Information Processing Systems 25 (NIPS 2012)\"; index entry: venue NeurIPS, year 2012.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "papers.nips.cc 2012 proceedings record",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

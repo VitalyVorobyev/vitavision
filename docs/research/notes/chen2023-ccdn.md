@@ -40,7 +40,8 @@ is enforced by setting stride = 1 on every convolution and every max-pool, combi
 with zero-padding (§2.1). The first layer uses a 9 × 9 kernel (spatial support radius 4 px)
 to suppress local blur and noise; all subsequent layers use 3 × 3 kernels.
 
-The loss is a positive-negative-balanced cross-entropy (Eq. 4) rather than MATE's MSE.
+The loss is a positive-negative-balanced cross-entropy (Eq. 4) rather than MATE's squared error
+(one-sided, and balanced the same way: MATE Eq. 6).
 Balancing is necessary because the positive label fraction is approximately $10^{-4}$
 (49–156 corner pixels in a 640 × 480 image). Without per-class normalisation, the
 unweighted gradient pushes all outputs toward zero. The output $L_6(X)(x,y)$ is clipped
@@ -115,10 +116,10 @@ corner-like locations.
   0.319 px / 0 % missed on uEye and 0.458 px / 0.537 % missed on GoPro — both
   better than CCDN — by exploiting the known pattern size. CCDN's advantage is
   specifically the no-prior-knowledge regime.
-- **No trained weights distributed.** The only public implementation is an unlicensed
-  TensorFlow repository from 2018 (github.com/AnkaChan/new_chessboards_test)
-  with no trained model files. Any deployment requires retraining from scratch with a
-  compatible dataset and augmentation pipeline.
+- **No weights in the official repository.** The first author's MIT-licensed TensorFlow
+  repository (github.com/benchen4395/CCDN_code) holds training and inference scripts but no
+  trained model. An earlier copy (github.com/AnkaChan/new_chessboards_test) does include
+  checkpoints but carries no licence.
 
 # Numerical sensitivity
 
@@ -179,8 +180,8 @@ corner-like locations.
 
 - Builds on:
   - `donne2016-mate` — CCDN's direct architectural predecessor (3-conv FCN → 6-conv FCN);
-    the loss function switch from MSE to cross-entropy and the post-processing pipeline
-    are the two key changes.
+    the loss function switch from squared error to cross-entropy and the added image-relative
+    threshold and cluster pruning are the other key changes.
   - `harris1988-corner`, `rosten2006-fast` — cited as classical hand-crafted baselines
     that "do not generally work well on chessboard pattern" (§1), motivating the learned approach.
   - `bennett2013-chess` — ChESS; cited as the classical chessboard-specific baseline
@@ -270,7 +271,7 @@ bullets identify gaps, corrections, and extensions relative to the actual paper 
 **Section: Assessment — Novelty**
 
 - Current bullets are correct. Add: the 9×9 first-layer kernel size is itself a design
-  contribution relative to MATE's 7×7 (based on the MATE paper's radius analysis),
+  contribution relative to MATE's 13×13 (based on the MATE paper's radius analysis),
   explicitly chosen for the blur/noise suppression trade-off.
 
 **Section: Assessment — Strengths**
@@ -330,7 +331,8 @@ is also ingested.
   To make a tradeoff between recall and precision, here we choose the spatial support
   radius of four pixels." Direct motivation for 9×9.
 - §2.1 Parameter count (p. 4): "our net has 16301 parameters to train, which are a
-  little more than MATE (only 2939 parameters)."
+  little more than MATE (only 2939 parameters)." The MATE paper gives 2929 (its §2), which
+  matches its layers: 2720 + 136 + 73.
 - §2.1 Loss function (p. 4): Eq. (4) weighted CE + L2; Eq. (5) asymmetric clipping.
   "only few true positives (49, 54, 81, and 156 for our training set) of all effective
   input samples" — justification for $N_p$/$N_N$ normalisation.
@@ -360,7 +362,7 @@ is also ingested.
   Table 1 (uEye): CCDN 0.812 px / 1.169 % / 0 % / 93 FP; MATE 1.009 / 3.065 /
   0.809 / 492; ChESS 0.946 / 3.398 / 0 / 11; ROCHADE 1.510 / 2.895 / 0 / 1;
   OCamCalib 0.319 / 0 / 0 / 0.
-  Table 2 (GoPro): CCDN 0.576 / 0.907 / 0 / 0; MATE 0.835 / 4.566 / 4.556 / 389;
+  Table 2 (GoPro): CCDN 0.576 / 0.907 / 0 / 0; MATE 0.835 / 4.566 (MATE's own Table 4: 4.556) / 4.556 / 389;
   ChESS 1.389 / 5.481 / 0.222 / 56; ROCHADE 1.807 / 5.593 / 0 / 3;
   OCamCalib 0.458 / 0.537 / 0 / 0.
 - §4 (p. 9): "OCamCalib performs the best on the two datasets, but it requires the

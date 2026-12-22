@@ -7,6 +7,13 @@ author: "Vitaly Vorobyev"
 domain: features
 difficulty: intermediate
 prerequisites: [convolution]
+sources:
+  references:
+    - harris1988-corner
+    - canny1986-edge
+    - lowe2004-sift
+    - placht2014-rochade
+    - dalal2005-hog
 ---
 
 # Definition
@@ -53,7 +60,7 @@ k_y = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}.
 $$
 :::
 
-The Scharr kernel is a 3×3 optimised variant of Sobel with improved rotational isotropy. The Prewitt kernel is the same structure with uniform row weights $[1, 1, 1]$ instead of $[1, 2, 1]$.
+The 3×3 Scharr kernel has better rotational symmetry than Sobel (Placht et al. 2014, Sec. 2.1). The Prewitt kernel is the same structure with uniform row weights $[1, 1, 1]$ instead of $[1, 2, 1]$.
 
 ## Gradient of a Gaussian
 
@@ -83,7 +90,7 @@ $$
 $$
 :::
 
-An edge gradient points perpendicular to the edge, and its sign depends on which side is brighter, so some methods (e.g. HOG) take the direction modulo $\pi$ (unsigned orientation); others keep the signed direction, e.g. SIFT uses an orientation histogram covering the full 360° (Lowe 2004, §5).
+An edge gradient points perpendicular to the edge, and its sign depends on which side is brighter, so some methods (e.g. HOG; Dalal and Triggs 2005, Sec. 6.3) take the direction modulo $\pi$ (unsigned orientation); others keep the signed direction, e.g. SIFT uses an orientation histogram covering the full 360° (Lowe 2004, §5).
 
 ## Separability and the structure tensor
 
@@ -91,7 +98,7 @@ The outer product $\nabla I \, (\nabla I)^T$ is a $2\times 2$ rank-1 matrix whos
 
 # Numerical Concerns
 
-**Discretization error.** No 3×3 kernel exactly recovers the continuous derivative of the underlying scene radiance. Sobel's $[1, 2, 1]$ smoothing factor is flat at low frequency and rolls off at high frequency; its derivative factor approximates $i\omega$ only at low frequency. The Scharr kernel minimises the angular error in the frequency domain. The central difference is more accurate than the forward difference ($O(h^2)$ versus $O(h)$); it is the same derivative stencil as Sobel's but without the perpendicular smoothing.
+**Discretization error.** No 3×3 kernel exactly recovers the continuous derivative of the underlying scene radiance. Sobel's $[1, 2, 1]$ smoothing factor is flat at low frequency and rolls off at high frequency; its derivative factor approximates $i\omega$ only at low frequency. Scharr's filters are optimised in the frequency domain, for criteria such as isotropy and rotation invariance (Scharr 2000). The central difference is more accurate than the forward difference ($O(h^2)$ versus $O(h)$); it is the same derivative stencil as Sobel's but without the perpendicular smoothing.
 
 **Pre-smoothing is recommended before differentiation.** Differentiating a raw image amplifies high-frequency noise quadratically in the derivative power spectrum. For noisy images, computing $\nabla(G_\sigma * I)$ is the usual preprocessing. Skipping pre-smoothing produces gradient maps dominated by sensor noise rather than scene structure.
 
@@ -122,7 +129,9 @@ The image gradient is the lowest-level quantity on which feature detection and i
 # References
 
 - C. Harris, M. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988. Defines the structure tensor directly from image partial derivatives.
-- D. Forsyth, J. Ponce. *Computer Vision: A Modern Approach.* 2nd ed. Prentice Hall, 2011. §5 covers linear filtering and discrete differentiation.
-- R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. §3.2 covers image gradients; §3.3 covers Gaussian blur and scale-space.
+- D. Forsyth, J. Ponce. *Computer Vision: A Modern Approach.* 2nd ed. Prentice Hall, 2011. Chapter 4 covers linear filters and convolution; Chapter 5 covers the image gradient and derivative-of-Gaussian filters.
+- R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. Chapter 3 covers image processing.
+- S. Placht et al. "ROCHADE: Robust Checkerboard Advanced Detection for Camera Calibration." *ECCV*, 2014. Uses the 3×3 Scharr kernel for its rotational symmetry.
+- N. Dalal, B. Triggs. "Histograms of Oriented Gradients for Human Detection." *IEEE CVPR*, 2005. Compares signed and unsigned gradient orientation.
 - J. Prewitt. "Object Enhancement and Extraction." *Picture Processing and Psychopictorics*, 1970. Original Prewitt kernel.
-- H. Scharr. *Optimale Operatoren in der Digitalen Bildverarbeitung.* Dissertation, Universität Heidelberg, 2000. Derivation of the Scharr kernel as the isotropy-optimal 3×3 derivative filter.
+- H. Scharr. *Optimale Operatoren in der Digitalen Bildverarbeitung.* Dissertation, Universität Heidelberg, 2000. Optimal choice of filter operators in the frequency domain, for criteria such as isotropy and rotation invariance.

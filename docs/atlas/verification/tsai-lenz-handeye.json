@@ -1,9 +1,9 @@
 {
   "slug": "tsai-lenz-handeye",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "d0699a505ec170e4dcb695ee838bd285b454bea27533c688961ed0127e5fa9e5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "7b65ca8234e4be913e320a39688d485e2ce5dfa5234f3eefeb099383ccb2bfd9",
   "sources": [
     {
       "id": "tsai1989-handeye",
@@ -19,25 +19,17 @@
       "id": "shiu1989-calibration",
       "cacheFile": null,
       "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/shiu1989-calibration.txt, docs/papers/.cache/shiu1989-calibration.pdf); cache_missing: no .txt/.pdf cache"
+      "reason": "no cache file present (expected docs/papers/.cache/shiu1989-calibration.txt, docs/papers/.cache/shiu1989-calibration.pdf)"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text_empty: scanned PDF, empty text layer; no page claim rests on it beyond the reference entry"
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text_empty: scanned PDF, empty text layer; no page claim rests on it beyond the reference entry"
-    },
-    {
-      "id": "daniilidis1999-hand-eye",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/daniilidis1999-hand-eye.txt, docs/papers/.cache/daniilidis1999-hand-eye.pdf); cache_missing: related source for relations[0] and the Daniilidis section"
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     },
     {
       "id": "horaud1995-hand-eye",
@@ -48,6 +40,16 @@
       "id": "horaud1995-hand-eye",
       "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.pdf",
       "cacheHash": "aec3cc7a3970ec159497f0fc5f3111a22d40b1a006d8da1dd0de9ccb28d77d60"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
+      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
+      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4"
     }
   ],
   "status": "verified-with-findings",
@@ -380,9 +382,13 @@
       "sourceLocator": null,
       "sourceId": "shiu1989-calibration",
       "quoteVerified": null,
-      "note": "shiu1989-calibration has no cache; Tsai 1989 cites only the 1987 conference version.",
+      "note": "Resolved: Crossref: \"Calibration of wrist-mounted robotic sensors by solving homogeneous transform equations of the form AX=XB\", Shiu, Ahmad, IEEE Transactions on Robotics and Automation 5(1):16-29, 1989",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/70.88014",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c030",
@@ -394,13 +400,17 @@
       "sourceLocator": null,
       "sourceId": "daniilidis1999-hand-eye",
       "quoteVerified": null,
-      "note": "daniilidis1999-hand-eye has no cache.",
+      "note": "Resolved: \"facilitates a new simultaneous solution for the hand-eye rotation\" (Abstract); SVD, Sect. 1",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "daniilidis1999-hand-eye Abstract, Sect. 1",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c031",
-      "claim": "Comparison table, Daniilidis column (parametrisation, joint translation, min stations, singularity-free)",
+      "claim": "Daniilidis column: solved together with the rotation from the same SVD null space; no special case for theta_cg = pi; a motion without rotation has no screw axis",
       "location": "comparison table",
       "verdict": "unverifiable",
       "category": "other",
@@ -408,13 +418,17 @@
       "sourceLocator": null,
       "sourceId": "daniilidis1999-hand-eye",
       "quoteVerified": null,
-      "note": "Daniilidis cache missing.",
+      "note": "Resolved: Eq. 31-32; \"minimal data for hand-eye calibration are two motions with\" (Sect. 5)",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "daniilidis1999-hand-eye Sect. 4-6",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c032",
-      "claim": "Editorial judgement ... choose Tsai-Lenz / Daniilidis (theta_cg near pi; two-stage inspection; singularity safety)",
+      "claim": "Choose Daniilidis when (1) $\\theta_{cg}$ can reach $\\pi$; (2) more than two motions are available, especially if their rotation axes vary little. In Daniilidis's simulations the dual-quaternion solver had lower error than a two-step solver (Chou and Kamel's, not Tsai-Lenz). As the axes became less varied its rotation error did not grow, although its translation error did. With only two motions he reports the same behaviour for both.",
       "location": "## When to choose Tsai-Lenz over Daniilidis",
       "verdict": "not-in-source",
       "category": "other",
@@ -422,9 +436,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Labelled editorial; Tsai side consistent with Lemma X; Daniilidis side unverifiable. Acceptable as labelled; no change needed.",
+      "note": "Resolved: \"The dual-quaternion approach exhibits the best behavior, fol-\"; \"solutions in the case of just two motions. This is plausible,\" (p. 293); \"method as described by Chou and Kamel (1991). The first\" (p. 292)",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "daniilidis1999-hand-eye Sect. 7",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c033",
@@ -436,9 +454,13 @@
       "sourceLocator": null,
       "sourceId": "daniilidis1999-hand-eye",
       "quoteVerified": null,
-      "note": "Target source not cached; Tsai 1989 and Horaud 1995 predate it. Caution's 'both methods remain in practitioner use' is in no source.",
+      "note": "Resolved: same problem, different formulation: \"This is the first algorithm in the literature simultaneously\" (p. 287)",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "daniilidis1999-hand-eye Sect. 1",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
@@ -478,5 +500,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 3: full re-verification after adding the Horaud-Dornaika comparison; c017, c022, c035, c039 then fixed as dictated, not re-read; ledger refreshed after a frontmatter-only edit (hand-eye-calibration added to prerequisites)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-13 (claude-opus-5-5)"
 }

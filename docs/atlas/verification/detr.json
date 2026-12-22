@@ -1,8 +1,8 @@
 {
   "slug": "detr",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "18193f1002517b327fafa0e374d35661f661392fe1d77998f96b1bc579bbe5c1",
   "sources": [
     {
@@ -660,11 +660,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers the repository's licence, commit or the specific checkpoint list; the paper only says code and pretrained models are released.",
+      "note": "Resolved: README: \"PyTorch training code and pretrained models for DETR\"; checkpoints detr-r50-e632da11.pth, detr-r101-2c7b67e5.pth, detr-r50-dc5-f0fb7ef5.pth, detr-r101-dc5-a2e86def.pth, \"COCO panoptic val5k models\" detr-r50-panoptic-00ce5173.pth; \"DETR is released under the Apache 2.0 license.\" Commit exists (2024-03-12), not a fork, now archived.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README.md, LICENSE at facebookresearch/detr@29901c5",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

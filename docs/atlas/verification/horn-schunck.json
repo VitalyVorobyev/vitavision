@@ -1,9 +1,9 @@
 {
   "slug": "horn-schunck",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "8d6426746bd44ce492656210cac57b8b276090d401637bc8d91ce37fac2250ea",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "e774b476298be3ccc7c107aa83a2afb64500dd63346efce2772f8123e89e331b",
   "sources": [
     {
       "id": "horn1981-horn-schunck",
@@ -37,9 +37,18 @@
     },
     {
       "id": "teed2020-raft",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/teed2020-raft.txt, docs/papers/.cache/teed2020-raft.html, docs/papers/.cache/teed2020-raft.pdf); missing_cache: related source for the RAFT remark; no txt/html/pdf cached"
+      "cacheFile": "docs/papers/.cache/teed2020-raft.txt",
+      "cacheHash": "ed6f0f2a658a8745f3409f6a8f3267e841a83e5fb8095f7200163f22840427ae"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.html",
+      "cacheHash": "e73a5945f553e9147ce592bba5346a546f3775026fd425170cf9dca6bcdc050e"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.pdf",
+      "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
     }
   ],
   "status": "verified-with-findings",
@@ -340,7 +349,7 @@
   "findings": [
     {
       "id": "c032",
-      "claim": "RAFT is a learned alternative that keeps this algorithm's single-flow-field, iteratively-refined structure but replaces the analytic data term and gradient-descent step with a learned update operator querying an all-pairs correlation volume.",
+      "claim": "hand-derived relaxation update",
       "location": "# Remarks bullet 8",
       "verdict": "unverifiable",
       "category": "other",
@@ -348,13 +357,17 @@
       "sourceLocator": null,
       "sourceId": "teed2020-raft",
       "quoteVerified": null,
-      "note": "The teed2020-raft cache is MISSING (no txt/html/pdf), so this cannot be checked. Also, HS's update is a Jacobi relaxation of the Euler-Lagrange equations, not 'gradient descent'. Whether RAFT describes it that way needs the RAFT source.",
-      "proposedFix": "Fetch teed2020-raft (bun run papers:fetch teed2020-raft) and re-verify.",
-      "resolution": null
+      "note": "Resolved: teed2020-raft §2: \"Such continuous formulations maintain a single estimate of optical flow which is refined at each iteration\"; \"Like continuous methods, we maintain a single estimate of optical flow\"; \"instead of using a subpixel Taylor approximation of the data term, our update operator learns to propose the descent direction\". horn1981-horn-schunck §12: \"Iterative methods, such as the Gauss-Seidel\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "teed2020-raft §2; horn1981-horn-schunck §12",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
-      "claim": "relation parallel_foundation_with lucas-kanade (confidence high); caution: \"Dense variational vs sparse local LSQ — co-founded optical flow in 1981; pick by problem (dense flow field vs sparse displacement of features).\"",
+      "claim": "- type: parallel_foundation_with target: lucas-kanade confidence: medium caution: \"Both 1981: dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points.\"",
       "location": "frontmatter relations[0]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -362,11 +375,15 @@
       "sourceLocator": "Black & Anandan 1996 Table 2 (HS: density 100%; LK: density 35.1%); §2.1 eq. (3)-(4)",
       "sourceId": "black1996-robust",
       "quoteVerified": true,
-      "note": "Neither primary source positions the other method: HS does not cite LK, and LK 1981 presents itself as an image registration technique for stereo, mentioning 'motion analysis' only as an application. So 'co-founded optical flow' is not supported by the cited sources. The related source Black-Anandan treats the two as alternative gradient-based flow techniques: the local LK constraint reduces to the HS constraint as the region shrinks to a point, and Table 2 benchmarks them side by side (HS 100% density vs LK 35.1%). That supports a peer practitioner choice (compared_with) and the dense-vs-sparse caution, not a 'founded the field together' lineage. The 'pick by problem' wording of the caution is itself compared_with semantics.",
-      "proposedFix": "Change to compared_with, confidence medium; reword the caution to 'Dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points'. Or keep parallel_foundation_with at medium with a source that frames both as founding optical-flow methods.",
-      "resolution": null
+      "note": "Resolved: black1996-robust Table 2: \"Horn and Schunck [27] 32.43° 30.28° 100\"; \"Lucas and Kanade [34] 4.10° 9.58° 35.1\"; §2.1: \"becomes the gradient-based constraint used in the Horn and Schunck algorithm\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "black1996-robust §2.1, Table 2",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

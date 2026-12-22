@@ -1,8 +1,8 @@
 {
   "slug": "patchcore",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "c7b4fe123dbdda178c0aff86c81681ff9744ac5fcaf5bef86097e8361fb803a2",
   "sources": [
     {
@@ -563,9 +563,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Licence and commit are repo facts no cached source covers.",
+      "note": "Resolved: amazon-science/patchcore-inspection@fcaa92f exists, not a fork; LICENSE \"Apache License Version 2.0\"; README \"This repository contains the implementation for `PatchCore` as proposed in Roth et al. (2021)\", \"This project is licensed under the Apache-2.0 License.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE and README at amazon-science/patchcore-inspection@fcaa92f",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c036",
@@ -577,11 +581,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "EfficientAD cites 'the Intel anomalib [1]' but no cached source states that Anomalib contains a PatchCore implementation, its repo location or licence.",
+      "note": "Resolved: open-edge-platform/anomalib@091ca6a exists, not a fork; LICENSE \"Apache License Version 2.0\"; src/anomalib/models/image/patchcore/README.md \"This is the implementation of the PatchCore paper.\"; torch_model.py \"Copyright (C) 2022-2025 Intel Corporation\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE and src/anomalib/models/image/patchcore at open-edge-platform/anomalib@091ca6a",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

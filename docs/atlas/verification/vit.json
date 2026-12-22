@@ -1,8 +1,8 @@
 {
   "slug": "vit",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "9739309192171ef3c116ecb971f03ab1a0398ecba805af0db6416adacc39e4f6",
   "sources": [
     {
@@ -632,11 +632,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Softened to a bare description of frontmatter implementations[1]. Low severity. Still no cached source (no repo: entry) covers timm; the maintainer, 'de-facto' and weights claims are removed.",
-      "proposedFix": "Register the timm repo as a repo: source, or accept it as a description of the implementations[] entry.",
-      "resolution": null
+      "note": "Resolved: tree at 08fa5cd: \"timm/models/vision_transformer.py 211888\"; LICENSE \"Apache License Version 2.0\"; repo not a fork; name pytorch-image-models.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "README.md, timm/models/vision_transformer.py at huggingface/pytorch-image-models@08fa5cd",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12; verdicts re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

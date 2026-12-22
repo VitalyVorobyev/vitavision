@@ -20,8 +20,8 @@ sources:
     q′ = (1/2) t ⊗ q (screw form q̂ = cos(θ̂/2) + sin(θ̂/2) l̂ with
     θ̂ = θ + εd, l̂ = l + εm). Screw congruence: corresponding hand and
     eye motions share (θ, d); the scalar parts of â and b̂ coincide and
-    cancel from the constraint â x̂ = x̂ b̂. Remaining imaginary-part
-    equations stack into the 6×8 system (Eq. 31)
+    cancel from the constraint â x̂ = x̂ b̂. The screw-axis line
+    equations (Eq. 30) stack into the 6×8 system (Eq. 31)
         | a − b   [a+b]_×    0   0_{3×3} |
         | a′ − b′ [a′+b′]_×  a−b [a+b]_× |
     per motion pair. SVD of the stacked ≥6M×8 matrix T yields a
@@ -32,7 +32,7 @@ sources:
 
 # Goal
 
-Given $N \geq 2$ motion pairs $(A_i, B_i)$ of rigid transforms — $A_i \in SE(3)$ the gripper-to-gripper displacement between two robot stations and $B_i \in SE(3)$ the camera-to-camera displacement observed at the same pair of stations — compute the constant camera-to-gripper transform $X \in SE(3)$ that satisfies $A_i X = X B_i$ for every $i$. Rotation and translation are solved jointly in a single SVD, without the two-stage decoupling used by Tsai-Lenz.
+Given $N \geq 2$ motion pairs $(A_i, B_i)$ of rigid transforms — $A_i \in SE(3)$ the gripper-to-gripper displacement between two robot stations and $B_i \in SE(3)$ the camera-to-camera displacement observed at the same pair of stations — compute the constant camera-to-gripper transform $X \in SE(3)$ that satisfies $A_i X = X B_i$ for every $i$. Rotation and translation are solved jointly in a single SVD, without the two-stage decoupling used by Tsai-Lenz. Daniilidis assigns the letters the other way round, $A$ to the camera motion and $B$ to the hand motion, so his $X$ is the inverse of the one computed here.
 
 # Algorithm
 
@@ -52,7 +52,7 @@ where $t = (0, t_x, t_y, t_z)$ is the translation as a pure quaternion.
 :::
 
 :::definition[Screw form]
-A compact equivalent representation in which the dual angle $\hat\theta$ and dual axis $\hat\ell$ are Study's dual-number extensions of the real angle and axis.
+A compact equivalent representation in which the dual angle $\hat\theta$ and dual axis $\hat\ell$ are dual-number extensions of the real angle and axis.
 
 $$
 \hat q = \cos\tfrac{\hat\theta}{2} + \sin\tfrac{\hat\theta}{2}\,\hat\ell,
@@ -69,14 +69,14 @@ $$
 $$
 
 :::definition[Screw congruence]
-Corresponding hand and eye motions share the same screw angle and pitch; $X$ rotates the hand screw axis into the eye screw axis and offsets its moment.
+Corresponding hand and eye motions share the same screw angle and pitch; $X$ rotates the eye screw axis into the hand screw axis and offsets its moment.
 
 $$
 \theta_a = \theta_b, \qquad d_a = d_b.
 $$
 :::
 
-The scalar parts of $\hat a$ and $\hat b$ coincide because they encode $\cos(\hat\theta/2)$. Split each quaternion into scalar and vector imaginary parts: $q = (q_0, \mathbf q)$, and write $\hat a = (a_0, \mathbf a) + \varepsilon(a_0', \mathbf a')$, similarly for $\hat b$. Subtracting $\hat x \hat b$ from $\hat a \hat x$ and keeping only the imaginary parts yields six scalar equations per motion pair, linear in the eight unknowns $(q_0, \mathbf q, q_0', \mathbf q')$.
+The scalar parts of $\hat a$ and $\hat b$ coincide because they encode $\cos(\hat\theta/2)$. If $\theta \neq 0$, the common factor $\sin(\hat\theta/2)$ divides out of the vector parts and only the screw-axis lines remain. Let $\mathbf a$ and $\mathbf a'$ be the direction and moment of the screw axis of $A$, and $\mathbf b$, $\mathbf b'$ those of $B$. For a motion with rotation angle $\theta$, unit axis $\mathbf a$ and translation $t$, the moment is $\mathbf a' = \tfrac{1}{2}\bigl(t \times \mathbf a + \cot\tfrac{\theta}{2}\;\mathbf a \times (t \times \mathbf a)\bigr)$. Then $(0, \mathbf a + \varepsilon \mathbf a')\,\hat x = \hat x\,(0, \mathbf b + \varepsilon \mathbf b')$, and the rotation angle and pitch play no further part. Split $q = (q_0, \mathbf q)$ and $q' = (q'_0, \mathbf q')$. The scalar equations are redundant, and the vector parts yield six scalar equations per motion pair, linear in the eight unknowns $(q_0, \mathbf q, q_0', \mathbf q')$.
 
 :::definition[Hand-eye constraint matrix]
 For each motion pair $(A_i, B_i)$, the 6 × 8 matrix below annihilates the unknown dual quaternion of $X$.
@@ -94,7 +94,7 @@ S_i \begin{pmatrix} q_0 \\ \mathbf q \\ q'_0 \\ \mathbf q' \end{pmatrix} = \math
 $$
 :::
 
-Stacking $M$ motion pairs gives a $6M \times 8$ system $T = [S_1^\top \ldots S_M^\top]^\top$ with $T\,\hat x = 0$. Each pair contributes a rank-6 block in generic position; two pairs with non-parallel screw axes are enough to cut the null space of $T$ down to two dimensions. The two vectors $v_7, v_8$ spanning that null space are the right singular vectors of $T$ associated with the two zero singular values.
+Stacking $M$ motion pairs gives a $6M \times 8$ system $T = [S_1^\top \ldots S_M^\top]^\top$ with $T\,\hat x = 0$. Without noise each pair contributes a block of rank 4, since two of its six equations are redundant; two pairs with non-parallel screw axes raise the rank of $T$ to its maximum of 6 and leave a two-dimensional null space. The two vectors $v_7, v_8$ spanning that null space are the right singular vectors of $T$ associated with the two zero singular values.
 
 The physical solution is a linear combination $\hat x = \lambda_1 v_7 + \lambda_2 v_8$ subject to the two dual-quaternion unit constraints:
 
@@ -108,15 +108,15 @@ $$
 (u_1 \cdot w_1)\,s^2 + (u_1 \cdot w_2 + u_2 \cdot w_1)\,s + (u_2 \cdot w_2) = 0.
 $$
 
-Of its two real roots, pick the one that maximises $s^2\,|u_1|^2 + 2s\,u_1 \cdot u_2 + |u_2|^2$; the reciprocal square root of that value fixes $\lambda_2$, and $\lambda_1 = s\,\lambda_2$ follows.
+This assumes $u_1 \cdot w_1 \neq 0$, so that $\lambda_2 \neq 0$. Of its two real roots, pick the one that maximises $s^2\,|u_1|^2 + 2s\,u_1 \cdot u_2 + |u_2|^2$; the reciprocal square root of that value fixes $\lambda_2$, and $\lambda_1 = s\,\lambda_2$ follows.
 
 :::algorithm[Daniilidis dual-quaternion hand-eye]
 ::input[Motion pairs $\{(A_i, B_i)\}_{i=1}^{M}$ with $M \geq 2$ and non-parallel screw axes across pairs.]
 ::output[Camera-to-gripper transform $X = \begin{bmatrix} R_X & t_X \\ 0 & 1 \end{bmatrix}$.]
 
-1. Convert each $A_i$, $B_i$ to its unit dual quaternion $\hat a_i = (a_{0,i}, \mathbf a_i) + \varepsilon(a'_{0,i}, \mathbf a'_i)$ and $\hat b_i$.
-2. Assemble $S_i$ from the imaginary parts $(\mathbf a_i, \mathbf a'_i, \mathbf b_i, \mathbf b'_i)$ and stack into $T \in \mathbb{R}^{6M \times 8}$.
-3. Compute the SVD $T = U \Sigma V^\top$; take $v_7, v_8$ as the last two columns of $V$.
+1. Convert each $A_i$, $B_i$ to its unit dual quaternion $\hat a_i$, $\hat b_i$, check that the two scalar parts are equal, and extract the direction and moment of each screw axis.
+2. Assemble $S_i$ from the axis directions $\mathbf a_i, \mathbf b_i$ and moments $\mathbf a'_i, \mathbf b'_i$ and stack into $T \in \mathbb{R}^{6M \times 8}$.
+3. Compute the SVD $T = U \Sigma V^\top$; check that only two singular values are close to zero and take $v_7, v_8$ as the last two columns of $V$.
 4. Split each $v_k$ into $u_k, w_k \in \mathbb{R}^4$. Solve the quadratic $(u_1 \cdot w_1) s^2 + (u_1 \cdot w_2 + u_2 \cdot w_1) s + (u_2 \cdot w_2) = 0$ for $s$.
 5. Choose the root maximising $s^2 |u_1|^2 + 2 s\,u_1 \cdot u_2 + |u_2|^2$; set $\lambda_2 = (s^2 |u_1|^2 + 2 s\,u_1 \cdot u_2 + |u_2|^2)^{-1/2}$, $\lambda_1 = s\,\lambda_2$.
 6. Assemble $q = \lambda_1 u_1 + \lambda_2 u_2$ and $q' = \lambda_1 w_1 + \lambda_2 w_2$; recover $R_X = R(q)$ and $t_X = 2\,(q' \otimes q^*)_{\text{vec}}$.
@@ -126,7 +126,7 @@ Of its two real roots, pick the one that maximises $s^2\,|u_1|^2 + 2s\,u_1 \cdot
 
 # Implementation
 
-The per-pair block $S_i$ of Eq. 31 in Rust. A stacked $T \in \mathbb{R}^{6M \times 8}$ is filled by calling `fill_block` for every motion pair.
+The per-pair block $S_i$ of Eq. 31 in Rust. A stacked $T \in \mathbb{R}^{6M \times 8}$ is filled by calling `fill_block` for every motion pair, with the axis directions `a`, `b` and moments `ap`, `bp`.
 
 ```rust
 use nalgebra::{DMatrix, Matrix3, Vector3};
@@ -187,9 +187,9 @@ The rigid transform is then $R_X = R(q)$ and $t_X = 2\,(q' \otimes q^*)_{\text{v
 # Remarks
 
 - Joint rotation-and-translation solution avoids the error propagation of two-stage decoupled solvers: any bias in the rotation estimate of Tsai-Lenz feeds directly into the translation residual through the $R_X T_{c_{ij}}$ term, while here rotation and translation are co-estimated from the same null space.
-- Minimum two motion pairs; uniqueness requires the screw axes of the two (or more) pairs to be non-parallel. Degenerates when all motions share a common screw axis (planar or pure-rotation trajectories) — $T$ loses rank and the null space grows beyond two dimensions.
+- Minimum two motion pairs; uniqueness requires the screw axes of the two (or more) pairs to be non-parallel. Degenerates when all screw axes are mutually parallel, as in planar motion: the rank of $T$ falls to 5 and the unit constraints no longer fix the solution. A motion without rotation has no screw axis and must be excluded.
 - Computational cost is dominated by one SVD of a $6M \times 8$ matrix, $O(M)$ in the number of motion pairs.
-- The root-selection step is a standard dual-quaternion trick: of the two real roots of the quadratic in $s$, only one yields a non-degenerate $|q|^2$ under the $|q|^2 = 1$ normalisation. A purely imaginary or negative value flags either a sign flip on one of the input quaternions or ill-conditioned motions.
+- Without noise, one of the two roots makes the expression maximised in step 5 vanish: it belongs to the kernel vector $(0, q)$, which is not a rigid motion. Taking the root with the larger value of that expression avoids it.
 - Unit dual quaternions are a double cover of $SE(3)$: $\hat x$ and $-\hat x$ represent the same rigid transform. The solver returns whichever sign the SVD produces; downstream code should canonicalise by requiring $q_0 \geq 0$.
 - Compared with Tsai-Lenz: see [When to choose Tsai-Lenz over Daniilidis](/atlas/tsai-lenz-handeye#when-to-choose-tsai-lenz-over-daniilidis) on the Tsai-Lenz page, which hosts the comparison per the older-paper-hosts rule.
 

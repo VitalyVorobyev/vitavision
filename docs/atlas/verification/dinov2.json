@@ -1,8 +1,8 @@
 {
   "slug": "dinov2",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "385f0b1d38abbab8f960f81ddd9707fdd33903ae0eb9c9911035c4d2e02364f5",
   "sources": [
     {
@@ -745,11 +745,15 @@
       "sourceLocator": null,
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": null,
-      "note": "No cached source covers repository commit history.",
+      "note": "Resolved: facebookresearch/dinov2@7764ea0f912e53c92e82eb78a2a1631e92725fc8 exists (2026-06-03), not a fork. README: \"DINOv2 code and model weights are released under the Apache License 2.0\"; LICENSE Apache 2.0; ViT-S/B/L/g checkpoints linked and dinov2/train plus configs in the tree.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "commit and README at facebookresearch/dinov2@7764ea0",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12; verdicts re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

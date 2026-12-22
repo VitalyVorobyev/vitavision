@@ -1,9 +1,9 @@
 {
   "slug": "superpoint",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "97f23b16d34e87c90d02f617c573d0a3171439993193b8c6aeb1853758066436",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "cceef9b42d6de677484e0400311a3c1ad29620cd30ac9e317a3e0f4918c6b5a3",
   "sources": [
     {
       "id": "detone2018-superpoint",
@@ -725,7 +725,7 @@
   "findings": [
     {
       "id": "c034",
-      "claim": "implementations[]: official magicleap/SuperPointPretrainedNetwork @1fda796, pytorch, license noncommercial-research-only, weights superpoint_v1.pth noncommercial-research-only",
+      "claim": "and a demo script (`demo_superpoint.py`);",
       "location": "frontmatter implementations; # Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -733,9 +733,13 @@
       "sourceLocator": null,
       "sourceId": "detone2018-superpoint",
       "quoteVerified": null,
-      "note": "No cached repo source; the paper does not name the repository, commit or licence (it states training was done in PyTorch, §6).",
+      "note": "Resolved: LICENSE: \"ACADEMIC OR NON-PROFIT ORGANIZATION NONCOMMERCIAL RESEARCH USE ONLY\"; README: \"The repo contains two core files (1) a PyTorch weights file and (2) a python deployment script\"; tree has superpoint_v1.pth and demo_superpoint.py, and no notebook.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README, tree at magicleap/SuperPointPretrainedNetwork@1fda796",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
@@ -747,9 +751,13 @@
       "sourceLocator": null,
       "sourceId": "detone2018-superpoint",
       "quoteVerified": null,
-      "note": "Licence facts need the repo LICENSE at the pinned commit; not cached.",
+      "note": "Resolved: LICENSE: \"ACADEMIC OR NON-PROFIT ORGANIZATION NONCOMMERCIAL RESEARCH USE ONLY\"; \"license to use the Software for noncommercial research purposes\". The weights file superpoint_v1.pth sits in the repo under that LICENSE; the LightGlue README confirms the licence \"includes its pre-trained weights\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE at magicleap/SuperPointPretrainedNetwork@1fda796; README at cvg/LightGlue@edb2b83",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c069",
@@ -761,11 +769,15 @@
       "sourceLocator": null,
       "sourceId": "detone2018-superpoint",
       "quoteVerified": null,
-      "note": "Cache is arXiv:1712.07629v4. Authors match; the CVPRW venue is not stated in the cache.",
+      "note": "Resolved: Crossref: \"SuperPoint: Self-Supervised Interest Point Detection and Description\", 2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), 2018-06; Daniel DeTone, Tomasz Malisiewicz, Andrew Rabinovich.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/CVPRW.2018.00060",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after the relations decisions"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

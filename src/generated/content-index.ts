@@ -352,7 +352,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       ],
       "failureModes": [],
       "tags": [
-        "keypoint-detection"
+        "classical"
       ],
       "domain": "features",
       "sources": {
@@ -518,7 +518,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Solve the hand-eye equation AX=XB jointly for rotation and translation by parametrising rigid motions as unit dual quaternions and extracting X from the right null space of a single linear system.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
         "hand-eye-calibration"
@@ -537,7 +537,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "tsai1989-handeye",
           "shiu1989-calibration"
         ],
-        "notes": "Page tracks Daniilidis 1999 §3–§6. Rigid motion encoded as unit dual\nquaternion q̂ = q + εq′ with q = (cos θ/2, sin(θ/2) n) and\nq′ = (1/2) t ⊗ q (screw form q̂ = cos(θ̂/2) + sin(θ̂/2) l̂ with\nθ̂ = θ + εd, l̂ = l + εm). Screw congruence: corresponding hand and\neye motions share (θ, d); the scalar parts of â and b̂ coincide and\ncancel from the constraint â x̂ = x̂ b̂. Remaining imaginary-part\nequations stack into the 6×8 system (Eq. 31)\n    | a − b   [a+b]_×    0   0_{3×3} |\n    | a′ − b′ [a′+b′]_×  a−b [a+b]_× |\nper motion pair. SVD of the stacked ≥6M×8 matrix T yields a\ntwo-dim null space span{v₇, v₈}; the physical x̂ = λ₁ v₇ + λ₂ v₈\nis fixed by |q|² = 1 and q·q′ = 0 (a quadratic in s = λ₁/λ₂).\nRecover R from q and t = 2 q′ q*.\n"
+        "notes": "Page tracks Daniilidis 1999 §3–§6. Rigid motion encoded as unit dual\nquaternion q̂ = q + εq′ with q = (cos θ/2, sin(θ/2) n) and\nq′ = (1/2) t ⊗ q (screw form q̂ = cos(θ̂/2) + sin(θ̂/2) l̂ with\nθ̂ = θ + εd, l̂ = l + εm). Screw congruence: corresponding hand and\neye motions share (θ, d); the scalar parts of â and b̂ coincide and\ncancel from the constraint â x̂ = x̂ b̂. The screw-axis line\nequations (Eq. 30) stack into the 6×8 system (Eq. 31)\n    | a − b   [a+b]_×    0   0_{3×3} |\n    | a′ − b′ [a′+b′]_×  a−b [a+b]_× |\nper motion pair. SVD of the stacked ≥6M×8 matrix T yields a\ntwo-dim null space span{v₇, v₈}; the physical x̂ = λ₁ v₇ + λ₂ v₈\nis fixed by |q|² = 1 and q·q′ = 0 (a quadratic in s = λ₁/λ₂).\nRecover R from q and t = 2 q′ q*.\n"
       },
       "date": "2026-04-20",
       "year": 1999
@@ -1568,8 +1568,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         {
           "type": "parallel_foundation_with",
           "target": "lucas-kanade",
-          "confidence": "high",
-          "caution": "Dense variational vs sparse local LSQ — co-founded optical flow in 1981; pick by problem (dense flow field vs sparse displacement of features)."
+          "confidence": "medium",
+          "caution": "Both 1981: dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points."
         },
         {
           "type": "extended_by",
@@ -4156,7 +4156,7 @@ export const modelPages: ModelIndexEntry[] = [
           "framework": "pytorch",
           "license": "BSD-3-Clause",
           "weights_url": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
-          "weights_license": "BSD-3-Clause"
+          "weights_license": "not stated (see the torchvision README on pre-trained models)"
         },
         {
           "role": "community",
@@ -4502,11 +4502,11 @@ export const modelPages: ModelIndexEntry[] = [
       },
       "implementations": [
         {
-          "role": "community",
-          "repo": "https://github.com/AnkaChan/new_chessboards_test",
-          "commit": "2674d8760146ceb0aaa6e8c7055ed6520a913f32",
+          "role": "official",
+          "repo": "https://github.com/benchen4395/CCDN_code",
+          "commit": "b4ae43626e2f8423755eae6c3931b763ef5e74f3",
           "framework": "tensorflow",
-          "license": "unlicensed"
+          "license": "MIT"
         }
       ],
       "date": "2026-04-18",
@@ -4660,7 +4660,7 @@ export const modelPages: ModelIndexEntry[] = [
           "commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
           "framework": "pytorch",
           "license": "MIT",
-          "weights_license": "MIT"
+          "weights_license": "not stated separately (code is MIT)"
         },
         {
           "role": "community",
@@ -4742,7 +4742,7 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "draft": false,
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [],
       "failureModes": [],
@@ -4781,7 +4781,7 @@ export const modelPages: ModelIndexEntry[] = [
       "implementations": [
         {
           "role": "official",
-          "repo": "https://bitbucket.org/aquariusjay/deeplab-public-ver2",
+          "repo": "https://github.com/jay-mahadeokar/deeplab-public-ver2",
           "commit": "071ef5a59aad8d9e6e1f5b8dff3d7a5c984a3d3a",
           "framework": "caffe",
           "license": "BSD-2-Clause"
@@ -4982,7 +4982,7 @@ export const modelPages: ModelIndexEntry[] = [
           "commit": "41736238f5bced4debf3f2a12375d2466874866d",
           "framework": "pytorch",
           "license": "Apache-2.0",
-          "weights_license": "Apache-2.0"
+          "weights_license": "varies by checkpoint: CC-BY-NC-4.0 (Nested, Giant, Large); Apache-2.0 (Base, Small, Metric-Large, Mono-Large)"
         }
       ],
       "date": "2026-06-27",
@@ -5634,7 +5634,7 @@ export const modelPages: ModelIndexEntry[] = [
           "bergmann2022-mvtec-loco",
           "roth2022-patchcore"
         ],
-        "notes": "Headline accuracy figures are the clean-protocol ones (98.8 %\nEfficientAD-S / 99.1 % EfficientAD-M on MVTec AD, Table 2). The paper's\n99.8 % figure comes from the early-stopping protocol it criticises in\nSimpleNet and is not comparable to its own tables; it appears on the\npage only with that caveat attached.\n\nThe autoencoder branch is NOT a U-Net. §3.3 describes \"a standard\nconvolutional autoencoder comprising strided convolutions in the\nencoder and bilinear upsampling in the decoder\", and its layer table\nhas no skip connections. The U-Net attribution in the paper belongs to\nthe GCAD baseline from MVTec LOCO.\n\nThe \"24x latency reduction vs AST\" claim is attributed to this paper's\nown conclusion, not presented as independently verified: AST reports no\nend-to-end throughput of its own, only student-only inference on a\ndifferent GPU (rudolph2023-ast note, Table 6).\n\nNo relations authored here. The compared_with edge to patchcore is\nauthored on the patchcore page (symmetric, one side only); the\nextended_by edge is authored on uninformed-students; the feeds_into\nedge is authored on resnet.\n"
+        "notes": "Headline accuracy figures are the clean-protocol ones (98.8 %\nEfficientAD-S / 99.1 % EfficientAD-M on MVTec AD, Table 2). The paper's\n99.8 % figure comes from the early-stopping protocol it criticises in\nSimpleNet and is not comparable to its own tables; it appears on the\npage only with that caveat attached.\n\nThe autoencoder branch is NOT a U-Net. §3.3 describes \"a standard\nconvolutional autoencoder comprising strided convolutions in the\nencoder and bilinear upsampling in the decoder\", and its layer table\nhas no skip connections. The U-Net attribution in the paper belongs to\nthe GCAD baseline from MVTec LOCO.\n\nThe \"24x latency reduction vs AST\" claim is attributed to this paper's\nown conclusion, not presented as independently verified: AST reports no\nthroughput of its own, only per-configuration inference times on MVT3D\non a different GPU (RTX 1080 Ti; rudolph2023-ast, Table 6).\n\nNo relations authored here. The compared_with edge to patchcore is\nauthored on the patchcore page (symmetric, one side only); the\nextended_by edge is authored on uninformed-students; the feeds_into\nedge is authored on resnet.\n"
       },
       "implementations": [
         {
@@ -5866,7 +5866,7 @@ export const modelPages: ModelIndexEntry[] = [
         "references": [
           "he2016-resnet"
         ],
-        "notes": "§3.1 fully convolutional reinterpretation: fc6/fc7 of VGG-16 become\n7×7 and 1×1 convs of width 4096/4096; the 1000-way classifier becomes a\n21-channel 1×1 conv (PASCAL VOC). Total stride 32 (Table 1, five\nstride-2 max-pools). §4.1 backbone comparison — VGG-16 best:\nFCN-VGG16 mean IU 56.0 vs FCN-AlexNet 39.8\nand FCN-GoogLeNet 42.5 on PASCAL VOC 2011 val (Table 1); 59.4 with\nextra data is on the 736-image non-intersecting val subset (§4.1,\nfootnote 7). §4.2 skip\narchitecture (Figure 3): pool3 + pool4 + conv7 score maps fused via\nelement-wise sum (max fusion was tried and made learning difficult\ndue to gradient switching, footnote 6); FCN-32s → FCN-16s (+3.0 mean IU) → FCN-8s (+0.3 mean\nIU). §4.3 staged learning: ~3 days on a single Tesla K40c for\nFCN-32s, then ~1 day each for FCN-16s and FCN-8s; SGD momentum 0.9,\nweight decay 5×10^-4 (or 2×10^-4), lr 10^-4 for FCN-VGG16,\nminibatch 20 images, no class weighting. Bilinear-init deconvolution\nlayers; pool3/pool4 1×1 prediction layers zero-initialised; learning\nrate decreased 100× when adding each skip. Headline numbers — Table\n3: FCN-8s 62.7 / 62.2 / ~175 ms on PASCAL VOC 2011 / 2012 test;\n20% relative gain over SDS at 52.6. Table 4: NYUDv2 RGB-HHA late\nfusion mean IU 34.0 (FCN-16s). Table 5: SIFT Flow geometric pixel\naccuracy 94.3, mean IU 39.5. Table 1: 134 M parameters, receptive\nfield 404 px, ~210 ms forward pass at 500×500 on K40c. §5: ~286×\ninference speedup over SDS (overall pipeline) and ~114× (convnet\nonly).\n"
+        "notes": "§3.1 fully convolutional reinterpretation: fc6/fc7 of VGG-16 become\n7×7 and 1×1 convs of width 4096/4096; the 1000-way classifier becomes a\n21-channel 1×1 conv (PASCAL VOC). Total stride 32 (Table 1, five\nstride-2 max-pools). §4.1 backbone comparison — VGG-16 best:\nFCN-VGG16 mean IU 56.0 vs FCN-AlexNet 39.8\nand FCN-GoogLeNet 42.5 on PASCAL VOC 2011 val (Table 1); 59.4 with\nextra data is on the 736-image non-intersecting val subset (§4.1,\nfootnote 7). §4.2 skip\narchitecture (Figure 3): pool3 + pool4 + conv7 score maps fused via\nelement-wise sum (max fusion was tried and made learning difficult\ndue to gradient switching, footnote 6); FCN-32s → FCN-16s (+3.0 mean IU) → FCN-8s (+0.3 mean\nIU). §4.3 staged learning: ~3 days on a single Tesla K40c for\nFCN-32s, then ~1 day each for FCN-16s and FCN-8s; SGD momentum 0.9,\nweight decay printed as 5^-4 or 2^-4 (5×10^-4 in the released solvers), lr 10^-4 for FCN-VGG16,\nminibatch 20 images, no class weighting. Bilinear-init deconvolution\nlayers; pool3/pool4 1×1 prediction layers zero-initialised; learning\nrate decreased 100× when adding each skip. Headline numbers — Table\n3: FCN-8s 62.7 / 62.2 / ~175 ms on PASCAL VOC 2011 / 2012 test;\n20% relative gain over SDS at 52.6. Table 4: NYUDv2 RGB-HHA late\nfusion mean IU 34.0 (FCN-16s). Table 5: SIFT Flow geometric pixel\naccuracy 94.3, mean IU 39.5. Table 1: 134 M parameters, receptive\nfield 404 px, ~210 ms forward pass at 500×500 on K40c. §5: ~286×\ninference speedup over SDS (overall pipeline) and ~114× (convnet\nonly).\n"
       },
       "implementations": [
         {
@@ -5948,7 +5948,7 @@ export const modelPages: ModelIndexEntry[] = [
           "license": "Apache-2.0"
         },
         {
-          "role": "community",
+          "role": "port",
           "repo": "https://github.com/facebookresearch/detectron2",
           "commit": "d1e04565d3bec8719335b88be9e9b961bf3ec464",
           "framework": "pytorch",
@@ -6148,7 +6148,7 @@ export const modelPages: ModelIndexEntry[] = [
           "krizhevsky2012-alexnet",
           "simonyan2014-vgg"
         ],
-        "notes": "Paper §1 design target: 1.5 billion multiply-adds at inference;\n12× fewer parameters than AlexNet as stated in §1 (7M vs ~60M is\n≈9×, so the two do not reconcile). §3 motivation:\nHebbian principle + Arora et al. 2013 theorem on approximating\nsparse network topologies via correlation clustering. §4 Inception\nmodule: parallel 1×1, 3×3, 5×5 convs and 3×3 max-pool concatenated\non channel axis (Figure 2a naïve, Figure 2b with 1×1 reduction\nbottlenecks before 3×3/5×5 and 1×1 projection after pool). 1×1\nconvolutions sourced from Lin et al. Network-in-Network 2013. §5 /\nTable 1: full layer-by-layer architecture, 22 weight layers (27\nwith pooling), 9 Inception modules (3a, 3b, 4a–4e, 5a, 5b), stem\n7×7/2 conv → 3×3/2 max-pool → 1×1/64 reduce → 3×3/1 conv (192) →\n3×3/2 max-pool before Inception modules (Table 1, Figure 3). Global average pooling before final softmax\n(improves top-1 by ~0.6% over FC layers, although dropout (40%,\nTable 1) remained essential even after removing the FC layers). Auxiliary classifiers at Inception\n(4a) and (4d): 5×5 avg-pool stride 3 → 1×1/128 conv → FC-1024 +\nReLU → dropout 0.7 → FC-1000 softmax; auxiliary loss weight 0.3\nat training, discarded at inference. §6 training: DistBelief\ndistributed system, async SGD momentum 0.9, fixed schedule decreasing\nLR by 4% every 8 epochs, Polyak averaging for inference. Augmentation:\naspect-ratio sampling area 8%–100%, ratio ∈ [3/4, 4/3], photometric\ndistortions, random interpolation. §7 / Table 2 / Table 3 ILSVRC\n2014 classification: ensemble top-5 6.67% (7 models × 144 crops),\nsingle model 7.9% (vs single VGG-19 / config E 7.0%). 56.5% relative reduction\nvs SuperVision 2012 with ImageNet-22k external data (15.3%); ≈59%\nvs its no-external-data 16.4% entry. §8 / Table 4 / Table 5\nILSVRC 2014 detection: 6-net ensemble mAP 43.9%, single model\n38.02%; uses Selective Search proposals combined with multibox proposals; no bounding-box regression\n\"due to lack of time\". §7 test-time: 4 scales × 3 squares × 6 crops\n× 2 mirrors = 144 crops per image, softmax averaged. Torchvision\nInception block (336d36e): branches 1×1, 1×1→3×3, 1×1→3×3 (known\nbug, paper specifies 5×5), 3×3 maxpool→1×1; see pytorch/vision#906.\nTorchvision weights trained by maintainers, not the original BVLC\nGoogLeNet weights (which achieve 68.7% top-1 / 88.9% top-5 single\ncentre crop per BVLC model zoo readme).\n"
+        "notes": "Paper §1 design target: 1.5 billion multiply-adds at inference;\n12× fewer parameters than AlexNet as stated in §1 (7M vs ~60M is\n≈9×, so the two do not reconcile). §3 motivation:\nHebbian principle + Arora et al. 2013 theorem on approximating\nsparse network topologies via correlation clustering. §4 Inception\nmodule: parallel 1×1, 3×3, 5×5 convs and 3×3 max-pool concatenated\non channel axis (Figure 2a naïve, Figure 2b with 1×1 reduction\nbottlenecks before 3×3/5×5 and 1×1 projection after pool). 1×1\nconvolutions sourced from Lin et al. Network-in-Network 2013. §5 /\nTable 1: full layer-by-layer architecture, 22 weight layers (27\nwith pooling), 9 Inception modules (3a, 3b, 4a–4e, 5a, 5b), stem\n7×7/2 conv → 3×3/2 max-pool → 1×1/64 reduce → 3×3/1 conv (192) →\n3×3/2 max-pool before Inception modules (Table 1, Figure 3). Global average pooling before final softmax\n(improves top-1 by ~0.6% over FC layers, although dropout (40%,\nTable 1) remained essential even after removing the FC layers). Auxiliary classifiers at Inception\n(4a) and (4d): 5×5 avg-pool stride 3 → 1×1/128 conv → FC-1024 +\nReLU → dropout 0.7 → FC-1000 softmax; auxiliary loss weight 0.3\nat training, discarded at inference. §6 training: DistBelief\ndistributed system, async SGD momentum 0.9, fixed schedule decreasing\nLR by 4% every 8 epochs, Polyak averaging for inference. Augmentation:\naspect-ratio sampling area 8%–100%, ratio ∈ [3/4, 4/3], photometric\ndistortions, random interpolation. §7 / Table 2 / Table 3 ILSVRC\n2014 classification: ensemble top-5 6.67% (7 models × 144 crops),\nsingle model 7.9% (vs single VGG-19 / config E 7.0%). 56.5% relative reduction\nvs SuperVision 2012 with ImageNet-22k external data (15.3%); ≈59%\nvs its no-external-data 16.4% entry. §8 / Table 4 / Table 5\nILSVRC 2014 detection: 6-net ensemble mAP 43.9%, single model\n38.02%; uses Selective Search proposals combined with multibox proposals; no bounding-box regression\n\"due to lack of time\". §7 test-time: 4 scales × 3 squares × 6 crops\n× 2 mirrors = 144 crops per image, softmax averaged. Torchvision\nInception block (336d36e): branches 1×1, 1×1→3×3, 1×1→3×3 (known\nbug, paper specifies 5×5), 3×3 maxpool→1×1; see pytorch/vision#906.\nTorchvision weights are ported from the original paper, not trained\nfrom scratch (torchvision classification README). BVLC GoogLeNet\nweights achieve 68.7% top-1 / 88.9% top-5 single centre crop (BVLC\nmodel zoo readme).\n"
       },
       "implementations": [
         {
@@ -6158,7 +6158,7 @@ export const modelPages: ModelIndexEntry[] = [
           "framework": "pytorch",
           "license": "BSD-3-Clause",
           "weights_url": "https://download.pytorch.org/models/googlenet-1378be20.pth",
-          "weights_license": "BSD-3-Clause"
+          "weights_license": "not stated separately (torchvision README: pre-trained models may have their own licenses)"
         },
         {
           "role": "community",
@@ -6431,7 +6431,7 @@ export const modelPages: ModelIndexEntry[] = [
           "framework": "pytorch",
           "license": "Apache-2.0",
           "weights_url": "https://drive.google.com/drive/folders/1DOcOPZb3-5cWxLqn256AhwUVjBPifhuf?usp=sharing",
-          "weights_license": "Apache-2.0"
+          "weights_license": "not stated separately (repository: Apache-2.0)"
         }
       ],
       "date": "2026-05-10",
@@ -6609,14 +6609,16 @@ export const modelPages: ModelIndexEntry[] = [
           "repo": "https://github.com/facebookresearch/Mask2Former",
           "commit": "9b0651c6c1d5b3af2e6da0589b719c514ec0d69a",
           "framework": "pytorch",
-          "license": "MIT"
+          "license": "MIT",
+          "weights_license": "CC-BY-NC-4.0"
         },
         {
           "role": "official",
           "repo": "https://github.com/facebookresearch/MaskFormer",
           "commit": "da3e60d85fdeedcb31476b5edd7d328826ce56cc",
           "framework": "pytorch",
-          "license": "CC-BY-NC-4.0"
+          "license": "CC-BY-NC-4.0",
+          "weights_license": "CC-BY-NC-4.0"
         }
       ],
       "date": "2026-05-27",
@@ -6752,16 +6754,15 @@ export const modelPages: ModelIndexEntry[] = [
     "slug": "mate-checkerboard-detector",
     "frontmatter": {
       "title": "MATE",
-      "summary": "First learned per-pixel checkerboard X-corner detector: a three-convolutional-layer CNN with 2,939 parameters trained with mean-squared-error loss against a binary corner mask and post-processed with a fixed 0.5 threshold.",
+      "summary": "Three-layer convolutional network with 2,929 parameters that maps a grayscale image to a dense checkerboard-corner response map; trained with a class-balanced one-sided squared loss and read out by non-maximum suppression and a 0.5 threshold.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
       "failureModes": [],
-      "quality": "stub",
       "relations": [
         {
           "type": "compared_with",
@@ -6771,7 +6772,7 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "compared_with",
           "target": "ccs-camera-calibration",
-          "confidence": "high",
+          "confidence": "medium",
           "caution": "Different scope: MATE is a detector, CCS is a full calibration pipeline; comparison is at the corner-detection level."
         },
         {
@@ -6790,7 +6791,7 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "noPublicImpl": true,
       "arch_family": "cnn",
-      "params": "2,939",
+      "params": "2,929",
       "sources": {
         "primary": "donne2016-mate",
         "references": [
@@ -6800,7 +6801,7 @@ export const modelPages: ModelIndexEntry[] = [
           "bennett2013-chess",
           "rufli2008-blurred"
         ],
-        "notes": "Stub page authored from secondary sources only — the MDPI PDF for\nDonné et al. 2016 (doi:10.3390/s16111858) returned HTTP 403 to\nautomated fetchers and could not be cached. All claims are derived\nfrom the chen2023-ccdn research note, the existing CCDN page\n(`content/models/ccdn-checkerboard-detector.md`), and the\nindex.yaml `donne2016-mate` notes. Architecture: 3 conv\nlayers + ReLU; per-pixel response map; max-pool with stride > 1\n(output spatially coarser than input). Loss: MSE between predicted\nresponse and binary corner mask (no positive/negative balancing).\nPost-processing: fixed 0.5 threshold; no NMS, no clustering.\nBenchmarks (via CCDN Tables 1–2): uEye 1.009 px / 3.065 % missed /\n0.809 % doubles / 492 FP; GoPro 0.835 px / 4.566 % / 4.556 % / 389 FP.\nPromote past stub when the paper PDF becomes accessible and the\narchitectural specifics (kernel sizes, channel counts, max-pool\nstrides, training hyperparameters) can be verified against the\nprimary text.\n"
+        "notes": "Architecture: §2, Fig. 3, Eq. (1)-(3) — 13x13 conv (16 channels), 1x1\nconv (8 channels), 3x3 conv (1 channel), ReLU after each, no pooling.\nParameters: 16(d^2+1) + 8(16+1) + (8*3^2+1) = 2720 + 136 + 73 = 2929 at\nd = 13 (§2). Cost: §2.1, (16d^2+191)N additions and multiplications,\n25N comparisons. Multi-channel first layer: Eq. (4).\nLoss: Eq. (5) one-sided squared difference, Eq. (6) with 1/N_P and 1/N_N\nweights; borders and corner neighbourhoods are ignored (§3.1).\nRead-out: non-maximum suppression, then threshold 0.5 (§3.1, §3.3).\nData: 85 captured images, rotations and intensity inversion (P_clean),\nadded lens distortion and noise (P_full) (§3.1). MATE* = trained on\nP_clean, MATE = trained on P_full (§3.2).\nBenchmarks: Table 3 (uEye), Table 4 (GoPro at half resolution); Tables\n1-2 are the training sets. Skew: Fig. 8. Kernel radius: §3.5, Fig. 10-12.\nCCDN Table 2 prints the MATE GoPro missed rate as 4.566; MATE Table 4\nhas 4.556. CCDN §2.1 prints 2939 parameters; MATE §2 has 2929.\n"
       },
       "date": "2026-05-02",
       "year": 2016
@@ -7161,7 +7162,7 @@ export const modelPages: ModelIndexEntry[] = [
           "repo": "https://github.com/ChaoningZhang/MobileSAM",
           "commit": "f706ad9c4eb7f219c00d9050e46328518ffb65d2",
           "framework": "pytorch",
-          "license": "Apache-2.0"
+          "license": "Apache-2.0 (bundled Ultralytics code in MobileSAMv2: AGPL-3.0)"
         }
       ],
       "date": "2026-05-27",
@@ -7834,7 +7835,7 @@ export const modelPages: ModelIndexEntry[] = [
           "framework": "pytorch",
           "license": "BSD-3-Clause",
           "weights_url": "https://download.pytorch.org/models/resnet50-0676ba61.pth",
-          "weights_license": "BSD-3-Clause"
+          "weights_license": "not stated separately (torchvision README: pre-trained models may have their own licenses)"
         }
       ],
       "date": "2026-05-13",
@@ -7933,7 +7934,7 @@ export const modelPages: ModelIndexEntry[] = [
           "carion2020-detr",
           "dosovitskiy2020-vit"
         ],
-        "notes": "Weight-sharing NAS (OFA-inspired, first end-to-end for detection/segmentation):\none base net trained once on the target dataset; each step samples a random\nsub-net config (resolution, patch size, windows; decoder depth and queries vary only at inference); after training, 6,468 configs grid-searched on val to trace the\naccuracy-latency Pareto frontier with no retraining. Five tunable knobs: image\nresolution (11 values 320-960), ViT patch size (7 values {8,10,12,16,20,24,32},\nFlexiViT-style interpolation), decoder layers (<=6, each supervised independently so\ntruncatable), query tokens ({50,100,200,300}, lowest-confidence dropped), windows per\nwindowed-attention block ({1,2,4}). Backbone: DINOv2 ViT-S/B replacing\nLW-DETR's CAEv2; layer-norm projector (not batch norm) for consumer-GPU training.\nNMS-free set prediction. lr 1e-4 (vs 4e-4 LW-DETR), per-layer backbone decay 0.8,\ngrad clip 0.1, scheduler-free + minimal aug. Results (T4, TensorRT, FP-16): nano\n48.0 AP @ 2.3 ms / 30.5M (+5.3 AP over D-FINE nano @ 2.1 ms); 2x-large 60.1 AP @\n17.2 ms / 126.9M (first real-time >60 AP on COCO); 2XL fine-tuned 63.5 AP on\nRF100-VL vs GroundingDINO tiny +1.2 AP at ~20x lower latency (15.6 vs 309.9 ms).\nRF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1). Code Apache-2.0; XL/2XL\nweights PML 1.0.\n"
+        "notes": "Weight-sharing NAS (OFA-inspired, first end-to-end for detection/segmentation):\none base net trained once on the target dataset; each step samples a random\nsub-net config (resolution, patch size, windows; decoder depth and queries vary only at inference); after training, 6,468 configs grid-searched on val to trace the\naccuracy-latency Pareto frontier with no retraining. Five tunable knobs: image\nresolution (11 values 320-960), ViT patch size (7 values {8,10,12,16,20,24,32},\nFlexiViT-style interpolation), decoder layers (<=6, each supervised independently so\ntruncatable), query tokens ({50,100,200,300}, lowest-confidence dropped), windows per\nwindowed-attention block ({1,2,4}). Backbone: DINOv2 ViT-S/B replacing\nLW-DETR's CAEv2; layer-norm projector (not batch norm) for consumer-GPU training.\nNMS-free set prediction. lr 1e-4 (vs 4e-4 LW-DETR), per-layer backbone decay 0.8,\ngrad clip 0.1, scheduler-free + minimal aug. Results (T4, TensorRT, FP-16): nano\n48.0 AP @ 2.3 ms / 30.5M (+5.3 AP over D-FINE nano @ 2.1 ms); 2x-large 60.1 AP @\n17.2 ms / 126.9M (first real-time >60 AP on COCO); 2XL fine-tuned 63.5 AP on\nRF100-VL vs GroundingDINO tiny +1.2 AP at ~20x lower latency (15.6 vs 309.9 ms).\nRF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1). Code Apache-2.0; XL/2XL\ndetection weights PML 1.0.\n"
       },
       "implementations": [
         {
@@ -7988,7 +7989,7 @@ export const modelPages: ModelIndexEntry[] = [
       "tasks": [
         "image-segmentation"
       ],
-      "arch_family": "encoder-decoder",
+      "arch_family": "cnn",
       "params": "10.03M",
       "flops": "30.80 GFLOPs @ 400×400",
       "sources": {
@@ -8126,12 +8127,14 @@ export const modelPages: ModelIndexEntry[] = [
         {
           "type": "learned_alternative_of",
           "target": "grabcut-iterative-segmentation",
-          "confidence": "medium"
+          "confidence": "medium",
+          "caution": "The SAM papers do not compare with GrabCut; the shared task is box-prompted foreground extraction of a single object."
         },
         {
           "type": "learned_alternative_of",
           "target": "graph-cut-segmentation",
-          "confidence": "medium"
+          "confidence": "medium",
+          "caution": "The SAM papers do not compare with graph cuts; the shared task is segmentation from foreground/background marks."
         },
         {
           "type": "compared_with",
@@ -8706,7 +8709,7 @@ export const modelPages: ModelIndexEntry[] = [
           "bergmann2019-mvtec-ad",
           "batzner2023-efficientad"
         ],
-        "notes": "noPublicImpl is deliberate, not an omission. MVTec released no official\ncode. The most-used third-party reimplementation carries no LICENSE\nfile at all, so its licence field cannot be populated; the only\npermissively licensed alternative is unmaintained and low-traction.\nCiting either would put an unverifiable or dead implementation on a\nreference page.\n\nNot to be confused with anomalib's `stfpm` model, which implements\nWang et al., \"Student-Teacher Feature Pyramid Matching\" (BMVC 2021) —\na descendant of this paper, not an implementation of it.\n\nThis paper never uses the term \"AU-PRO\". It reports \"normalized area\nunder the PRO-curve\" up to a 30% per-pixel false-positive rate. The\npage uses the paper's own wording.\n\nPredictive variance (Eq. 10) is transcribed in the paper's own\nnotation, verified against the ar5iv MathML source. The constant\nper-component covariance s does not appear in Eq. 10 and cancels under\nthe Eq. 11 normalisation.\n"
+        "notes": "noPublicImpl is deliberate, not an omission. The paper links no\ncode. The third-party reimplementation taikiinoue45/STAD carries no LICENSE\nfile at all, so its licence field cannot be populated; the MIT-licensed\nLuyaooChen/uninformed-students-pytorch has had no commits since January 2022.\nCiting either would put an unverifiable or dead implementation on a\nreference page.\n\nNot to be confused with anomalib's `stfpm` model, which implements\nWang et al., \"Student-Teacher Feature Pyramid Matching\" (BMVC 2021) —\na descendant of this paper, not an implementation of it.\n\nThis paper never uses the term \"AU-PRO\". It reports \"normalized area\nunder the PRO-curve\" up to a 30% per-pixel false-positive rate. The\npage uses the paper's own wording.\n\nPredictive variance (Eq. 10) is transcribed in the paper's own\nnotation, verified against the ar5iv MathML source. The constant\nper-component covariance s does not appear in Eq. 10 and cancels under\nthe Eq. 11 normalisation.\n"
       },
       "date": "2026-08-06",
       "year": 2020
@@ -8783,7 +8786,7 @@ export const modelPages: ModelIndexEntry[] = [
           "framework": "pytorch",
           "license": "BSD-3-Clause",
           "weights_url": "https://download.pytorch.org/models/vgg16-397923af.pth",
-          "weights_license": "BSD-3-Clause"
+          "weights_license": "not stated (see the torchvision README on pre-trained models)"
         },
         {
           "role": "community",
@@ -8792,7 +8795,7 @@ export const modelPages: ModelIndexEntry[] = [
           "framework": "tensorflow",
           "license": "Apache-2.0",
           "weights_url": "https://storage.googleapis.com/tensorflow/keras-applications/vgg16/vgg16_weights_tf_dim_ordering_tf_kernels.h5",
-          "weights_license": "Apache-2.0"
+          "weights_license": "CC-BY-4.0 (ported from the Oxford VGG release)"
         }
       ],
       "date": "2026-05-12",
@@ -8848,8 +8851,8 @@ export const modelPages: ModelIndexEntry[] = [
           "repo": "https://github.com/facebookresearch/vggt",
           "commit": "a288dd0f14786c93483e45524328726ab7b1b4ce",
           "framework": "pytorch",
-          "license": "VGGT License v1 (non-commercial research)",
-          "weights_license": "VGGT License v1 (non-commercial research)"
+          "license": "VGGT License v1 (custom; commercial use permitted, military use excluded)",
+          "weights_license": "CC-BY-NC-4.0 (VGGT-1B); commercial use permitted for the separate VGGT-1B-Commercial checkpoint"
         }
       ],
       "date": "2026-06-27",
@@ -9131,7 +9134,7 @@ export const modelPages: ModelIndexEntry[] = [
           "framework": "other",
           "license": "Public Domain (Darknet LICENSE v2)",
           "weights_url": "https://data.pjreddie.com/files/yolov1/yolov1.weights",
-          "weights_license": "Public Domain (Darknet LICENSE v2)"
+          "weights_license": "not stated separately (code is public domain)"
         },
         {
           "role": "community",
@@ -9262,7 +9265,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Mathematical models for departures from the ideal pinhole projection — radial barrel/pincushion, tangential decentering, thin-prism — and the historical lineage from Brown's photogrammetric polynomial through Tsai's one-term radial, Weng's radial + decentering + thin-prism model, and Zhang's two-term planar formulation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 14,
+      "readingTimeMinutes": 15,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
@@ -9278,7 +9281,8 @@ export const conceptPages: ConceptIndexEntry[] = [
           "zhang2000-flexible",
           "kumar2014-grac",
           "zhang2022-learning-based",
-          "kannala2006-generic"
+          "kannala2006-generic",
+          "heikkila1997-four-step"
         ]
       },
       "date": "2026-05-02"
@@ -9291,7 +9295,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Fifteen-plus years of methods for finding the inner corners of a planar checkerboard calibration target — from Harris-on-thresholded-images through hand-crafted ring/quadrant/Hessian responses (ChESS, Geiger, Shu, Laureano, ROCHADE) to learned per-pixel CNNs (MATE, CCDN) and learned heatmap pipelines (CCS), grouped by the four design axes that drive the trade-off: per-pixel response operator, multi-scale strategy, structure recovery, and subpixel refinement.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
         "image-gradient"
@@ -9340,7 +9344,9 @@ export const conceptPages: ConceptIndexEntry[] = [
         "primary": "canny1986-edge",
         "references": [
           "krizhevsky2012-alexnet",
-          "simonyan2014-vgg"
+          "simonyan2014-vgg",
+          "lindeberg1994-scale-space",
+          "lewis1995-fast-ncc"
         ]
       },
       "date": "2026-05-16",
@@ -9382,7 +9388,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "A two-line similarity transform — translate the point centroid to the origin, isotropically scale so the average distance is √2 — that conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, Moving DLT) — by ~10⁸ in Hartley's F-matrix experiment — and is the difference between unusable and reliable linear solutions.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "ransac",
@@ -9395,7 +9401,8 @@ export const conceptPages: ConceptIndexEntry[] = [
       "sources": {
         "references": [
           "hartley1997-eight-point",
-          "zaragoza2013-apap"
+          "zaragoza2013-apap",
+          "zhang2000-flexible"
         ]
       },
       "date": "2026-05-02"
@@ -9614,7 +9621,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "An invertible projective transformation of the plane, represented by a 3×3 matrix defined up to a non-zero scalar, mapping points between two images of a planar surface or capturing a pure camera rotation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
         "ransac",
@@ -9627,7 +9634,11 @@ export const conceptPages: ConceptIndexEntry[] = [
       "sources": {
         "references": [
           "hartley1997-eight-point",
-          "zhang2000-flexible"
+          "zhang2000-flexible",
+          "hartley1999-projective-rectification",
+          "loop1999-rectifying-homographies",
+          "fusiello2000-compact-rectification",
+          "zaragoza2013-apap"
         ]
       },
       "date": "2026-04-30"
@@ -9649,6 +9660,15 @@ export const conceptPages: ConceptIndexEntry[] = [
         "keypoint-detection"
       ],
       "domain": "features",
+      "sources": {
+        "references": [
+          "harris1988-corner",
+          "canny1986-edge",
+          "lowe2004-sift",
+          "placht2014-rochade",
+          "dalal2005-hog"
+        ]
+      },
       "date": "2026-04-30"
     }
   },
@@ -9767,7 +9787,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Reducing a dense response map or a set of overlapping detections to a sparse set of local maxima by discarding every element that is not strongest in its neighbourhood.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [],
       "tags": [
@@ -9780,7 +9800,10 @@ export const conceptPages: ConceptIndexEntry[] = [
           "harris1988-corner",
           "rosten2006-fast",
           "redmon2016-yolo",
-          "shi-tomasi1994-features"
+          "shi-tomasi1994-features",
+          "devernay1995-subpixel-nms",
+          "felzenszwalb2010-detection",
+          "ren2015-faster"
         ]
       },
       "date": "2026-05-16",
@@ -9920,7 +9943,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Recovery of the 6-DOF rigid transformation — rotation and translation — relating a camera to a scene, an object, or a second camera.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
@@ -9933,7 +9956,8 @@ export const conceptPages: ConceptIndexEntry[] = [
         "primary": "lepetit2009-epnp",
         "references": [
           "longuet-higgins1981-eight-point",
-          "zhang2000-flexible"
+          "zhang2000-flexible",
+          "triggs2000-bundle-adjustment"
         ]
       },
       "date": "2026-05-16",
@@ -10009,7 +10033,15 @@ export const conceptPages: ConceptIndexEntry[] = [
         "multi-scale"
       ],
       "domain": "image-formation",
-      "date": "2026-04-30"
+      "sources": {
+        "primary": "lindeberg1994-scale-space",
+        "references": [
+          "lowe2004-sift",
+          "abeles2021-pyramidal"
+        ]
+      },
+      "date": "2026-04-30",
+      "year": 1994
     }
   },
   {
@@ -10121,6 +10153,12 @@ export const conceptPages: ConceptIndexEntry[] = [
         "linear-algebra"
       ],
       "domain": "features",
+      "sources": {
+        "references": [
+          "harris1988-corner",
+          "shi-tomasi1994-features"
+        ]
+      },
       "date": "2026-04-30"
     }
   },

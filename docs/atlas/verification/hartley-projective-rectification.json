@@ -1,21 +1,19 @@
 {
   "slug": "hartley-projective-rectification",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "51df62c0dd9b472a8996073924df7193618f9233d689bc16e75df9216ee099f6",
   "sources": [
     {
       "id": "hartley1999-projective-rectification",
       "cacheFile": "docs/papers/.cache/hartley1999-projective-rectification.txt",
-      "cacheHash": "facd5e5ff923ed6c3394605009061b758b2e264581e9300d3209493ab03582d1",
-      "reason": "source_version_mismatch: Cache is an undated G.E. CRD (Schenectady) preprint with DARPA footnote, not the typeset IJCV 1999 article the index cites; theorem/equation numbers (4.5, 4.6, 5.7) were judged against the preprint."
+      "cacheHash": "facd5e5ff923ed6c3394605009061b758b2e264581e9300d3209493ab03582d1"
     },
     {
       "id": "hartley1999-projective-rectification",
       "cacheFile": "docs/papers/.cache/hartley1999-projective-rectification.pdf",
-      "cacheHash": "81b9ca09af5bb28edf35e4ecd1ddd469a5cfa689c53474b0fa829fc8d99ee7d4",
-      "reason": "source_version_mismatch: Cache is an undated G.E. CRD (Schenectady) preprint with DARPA footnote, not the typeset IJCV 1999 article the index cites; theorem/equation numbers (4.5, 4.6, 5.7) were judged against the preprint."
+      "cacheHash": "81b9ca09af5bb28edf35e4ecd1ddd469a5cfa689c53474b0fa829fc8d99ee7d4"
     },
     {
       "id": "longuet-higgins1981-eight-point",
@@ -548,9 +546,13 @@
       "sourceLocator": "Title page, p.1",
       "sourceId": "hartley1999-projective-rectification",
       "quoteVerified": null,
-      "note": "The cached text is an undated G.E. CRD preprint with the same title; it names no venue or year. Venue/year would need the IJCV 1999 version.",
+      "note": "Resolved: Crossref: title \"Theory and Practice of Projective Rectification\", author Hartley, International Journal of Computer Vision 35(2):115-127, issued 1999-11",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1023/A:1008115206617",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c049",
@@ -562,11 +564,15 @@
       "sourceLocator": null,
       "sourceId": "hartley1999-projective-rectification",
       "quoteVerified": null,
-      "note": "Loop-Zhang's cache carries '0-7695-0149-4/99$10.00 0 1999 IEEE' (CVPR 1999). The Hartley cache is an undated G.E. CRD preprint (see source_issues), so its 1999 date rests on the index entry (IJCV 1999) only; same limitation as c044. Needs the typeset IJCV article.",
+      "note": "Resolved: Crossref 10.1023/A:1008115206617: issued 1999-11 (IJCV 35(2)). Loop-Zhang, 10.1109/CVPR.1999.786928: container \"Proceedings. 1999 IEEE Computer Society Conference on Computer Vision and Pattern Recognition\", pp. 125-131",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1023/A:1008115206617; doi:10.1109/CVPR.1999.786928",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

@@ -48,7 +48,7 @@ implementations:
     framework: pytorch
     license: BSD-3-Clause
     weights_url: https://download.pytorch.org/models/alexnet-owt-7be5be79.pth
-    weights_license: BSD-3-Clause
+    weights_license: "not stated (see the torchvision README on pre-trained models)"
   - role: community
     repo: https://github.com/BVLC/caffe
     commit: eeebdab16155d34ff8f5f42137da7df4d1c7eab0
@@ -116,7 +116,7 @@ Unlike the paper, this port has no LRN, applies dropout to the inputs of FC6/FC7
 
 # Implementations
 
-Caffe Model Zoo release and widely-used PyTorch torchvision port; both are community redistributions. The authors' original code is the cuda-convnet release cited in the paper (footnote 1).
+A replication bundled with Caffe (`models/bvlc_alexnet`) and a PyTorch implementation in torchvision, which follows the later "One weird trick" variant of the network (arXiv 1404.5997); both are community reimplementations with their own trained weights. The authors' original code is the cuda-convnet release cited in the paper (footnote 1).
 
 # Assessment
 
@@ -137,7 +137,7 @@ Caffe Model Zoo release and widely-used PyTorch torchvision port; both are commu
 
 - GoogLeNet (Szegedy et al. 2015) reached 6.67% top-5 on ILSVRC-2014 — a 56.5% relative reduction from AlexNet's 15.3% (external-data ensemble) on ILSVRC-2012 — with approximately $12\times$ fewer parameters, demonstrating that architectural efficiency rather than raw parameter count drives ImageNet classification accuracy.
 - Superseded for practical classification by VGG and GoogLeNet, which outperform AlexNet on ImageNet classification.
-- The two-GPU split of the 2012 architecture is an artefact of 3 GB GTX 580 GPU memory constraints and is not a principled design choice; the torchvision port collapses the split, producing a topology that diverges from the paper's Section 3.5 figures.
+- The two-GPU split of the 2012 architecture is an artefact of 3 GB GTX 580 GPU memory constraints and is not a principled design choice; the torchvision implementation follows the later "One weird trick" variant, whose channel widths differ from the paper's Section 3.5.
 
 # References
 

@@ -1,9 +1,9 @@
 {
   "slug": "dpt",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "34a4fb2a87067e0c648d55d7b515d0a4a1d668b778fb7c96a87108af130aa6b9",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "184375ea921416ac9e240b05bfcb398a68fc3bcf03f3db126a7ca2c9ebc4d975",
   "sources": [
     {
       "id": "ranftl2021-dpt",
@@ -600,7 +600,7 @@
   "findings": [
     {
       "id": "c042",
-      "claim": "Official implementation repo https://github.com/isl-org/DPT, commit cd3fe90..., PyTorch, MIT license; 'no weights license has been verified'",
+      "claim": "the repository states no separate license for the weights.",
       "location": "frontmatter implementations[]; # Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -608,9 +608,13 @@
       "sourceLocator": "Abstract",
       "sourceId": "ranftl2021-dpt",
       "quoteVerified": null,
-      "note": "Paper gives 'https://github.com/intel-isl/DPT' (the pre-rename organisation); the isl-org URL, commit SHA, framework and MIT licence are not covered by any cached source.",
+      "note": "Resolved: isl-org/DPT@cd3fe90 exists (not a fork, archived); README \"This repository contains code and models for our paper\" (Ranftl, Bochkovskiy, Koltun), download links on github.com/intel-isl/DPT; LICENSE \"MIT License / Copyright (c) 2021 Intel ISL (Intel Intelligent Systems Lab)\"; README licence section says only \"MIT License\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at isl-org/DPT@cd3fe90",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c053",
@@ -622,11 +626,15 @@
       "sourceLocator": "header",
       "sourceId": "ranftl2019-midas",
       "quoteVerified": null,
-      "note": "Cache is arXiv v3 (Aug 2020) with header 'IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE, VOL. XX, NO. XX, 2020'; DPT cites it as TPAMI, 2020. The 2022 publication year needs the final TPAMI version.",
+      "note": "Resolved: Crossref 10.1109/tpami.2020.3019967: \"Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-Shot Cross-Dataset Transfer\", IEEE TPAMI, volume 44, issue 3, pages 1623-1637, issued 2022-03-01, authors Ranftl, Lasinger, Hafner, Schindler, Koltun.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/TPAMI.2020.3019967",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

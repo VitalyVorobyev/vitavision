@@ -1,9 +1,9 @@
 {
   "slug": "ritm-interactive-segmentation",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "fdc53806eb42b4fcec310a167dd5a30d0b66773cd97ddfffc6a2d53633750b43",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "bd8f77768ea36af066b07e6435e2850c0764dba4477a295d0cf968b671db5b4b",
   "sources": [
     {
       "id": "sofiiuk2021-ritm",
@@ -490,7 +490,7 @@
   "findings": [
     {
       "id": "c040",
-      "claim": "arch_family: encoder-decoder",
+      "claim": "arch_family: cnn",
       "location": "frontmatter arch_family (body and summary no longer say encoder-decoder)",
       "verdict": "not-in-source",
       "category": "other",
@@ -498,13 +498,17 @@
       "sourceLocator": null,
       "sourceId": "sofiiuk2021-ritm",
       "quoteVerified": null,
-      "note": "Remaining in frontmatter only. RITM never calls HRNet+OCR encoder-decoder; it describes HRNet as 'specially designed to produce high-resolution output'. Taxonomy field; low severity.",
+      "note": "Resolved: RITM §3: HRNet \"was specially designed to produce high-resolution output\"; the paper never calls HRNet+OCR encoder-decoder. The schema allows cnn, and the hrnet page uses arch_family: cnn.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "sofiiuk2021-ritm §3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c049",
-      "claim": "The original Samsung AI Center Moscow release (saic-vul/ritm_interactive_segmentation) has been withdrawn; the maintained MIT-licensed Supervisely fork preserves the original Samsung copyright / original repository and weights 404",
+      "claim": "is no longer available on GitHub; the MIT-licensed Supervisely copy below, packaged as an app for its platform, keeps the original Samsung copyright notice and mirrors the pretrained weights.",
       "location": "Implementations; Limitations bullet 3; frontmatter implementations[]",
       "verdict": "unverifiable",
       "category": "other",
@@ -512,11 +516,15 @@
       "sourceLocator": null,
       "sourceId": "sofiiuk2021-ritm",
       "quoteVerified": null,
-      "note": "The paper only gives the original URL (github.com/saic-vul/ritm_interactive_segmentation). Repo status, licence, commit and fork provenance are not covered by any cached source; needs a repo check.",
+      "note": "Resolved: github.com/saic-vul/ritm_interactive_segmentation and its v1.0 weight asset return 404 (also under SamsungLabs), checked 2026-12-22. Supervisely LICENSE: \"The MIT License Copyright (c) 2021 Samsung Electronics Co., Ltd.\"; its README keeps the original text. GitHub does not mark the repo as a fork. Commits listed from 2025-12 to 2026-03 are app packaging and dependency updates; load_model.py loads weights from its own v0.1 release (200).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README, supervisely/src/load_model.py at supervisely-ecosystem/ritm-interactive-segmentation@55fec41; HTTP 404 for saic-vul/ritm_interactive_segmentation",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

@@ -1,9 +1,9 @@
 {
   "slug": "unet-segmentation",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "b518d30b13020655909270c7c864ad272e3c0deab201ab12165f46489a0b043d",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "1055593971f4e8ef84167388f1e64251dc68018b44185acf181dbfbbe4ccfcb0",
   "sources": [
     {
       "id": "ronneberger2015-unet",
@@ -476,7 +476,7 @@
   "findings": [
     {
       "id": "c004",
-      "claim": "params: \"~31M (milesial PyTorch port at v4.0, 1-channel input, 2-class)\"; Complexity: milesial/Pytorch-UNet at v4.0 reports approximately 31M parameters",
+      "claim": "at v4.0 has approximately 31M parameters in",
       "location": "frontmatter params; # Architecture > Complexity",
       "verdict": "unverifiable",
       "category": "figure",
@@ -484,9 +484,13 @@
       "sourceLocator": null,
       "sourceId": "ronneberger2015-unet",
       "quoteVerified": null,
-      "note": "The paper gives no parameter count and no cached source covers the milesial repo. Also internally inconsistent: params cites v4.0 while weights_url points at the v3.0 release and the pinned commit is not identified as v4.0. Needs the milesial repo cache.",
-      "proposedFix": "Cache the milesial repo (sources:fetch-repo) and confirm the figure and version, or drop the number.",
-      "resolution": null
+      "note": "Resolved: Tag v4.0 points to bf69aa7, the pinned commit. Neither README nor code states a parameter count; summing the layers in unet/unet_model.py and unet/unet_parts.py (bilinear=False) gives 31,036,546 parameters for 1 input channel and 2 classes.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "unet/unet_model.py, unet/unet_parts.py at milesial/Pytorch-UNet@bf69aa7 (tag v4.0)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c056",
@@ -498,13 +502,17 @@
       "sourceLocator": null,
       "sourceId": "ronneberger2015-unet",
       "quoteVerified": null,
-      "note": "The paper points to http://lmb.informatik.uni-freiburg.de/people/ronneber/u-net, not this GitHub repo; repo, commit, licence and Fiji/ImageJ plugin are not covered by any cached source.",
-      "proposedFix": "Cache the repo to confirm licence and the Fiji plugin claim.",
-      "resolution": null
+      "note": "Resolved: README: \"This is the source of the U-Net Segmentation plugin for Fiji\"; it needs \"a special variant of caffe (caffe_unet)\"; project page at lmb.informatik.uni-freiburg.de, the lab of the paper. COPYING.txt: \"GNU GENERAL PUBLIC LICENSE Version 3\". Commit exists (2022-10-15).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "README, COPYING.txt at lmb-freiburg/Unet-Segmentation@870e503",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c057",
-      "claim": "community milesial/Pytorch-UNet @bf69aa7, PyTorch, GPL-3.0; weights v3.0 GPL-3.0; 'widely-used PyTorch port ... de-facto reference for modern training'; Carvana pretrained weights for car silhouettes",
+      "claim": "`milesial/Pytorch-UNet` is a widely used PyTorch port with weights trained on the Carvana car-masking dataset.",
       "location": "frontmatter implementations[1]; # Implementations; # Assessment > Limitations bullet 4",
       "verdict": "unverifiable",
       "category": "other",
@@ -512,13 +520,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers the milesial repo; licence, weights, Carvana dataset and 'de-facto reference' status cannot be checked.",
-      "proposedFix": "Cache the repo (sources:fetch-repo) or soften 'de-facto reference'.",
-      "resolution": null
+      "note": "Resolved: LICENSE: \"GNU GENERAL PUBLIC LICENSE Version 3\"; README: \"Customized implementation of the U-Net in PyTorch for Kaggle's Carvana Image Masking Challenge\" and \"A pretrained model is available for the Carvana dataset\", linking release v3.0 of the same repo (two unet_carvana_*.pth assets). GitHub shows 11,808 stars and 2,768 forks.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README at milesial/Pytorch-UNet@bf69aa7; release v3.0",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c058",
-      "claim": "Both verified public implementations ... carry GPL-3.0 licenses; integrating either into a proprietary pipeline requires a clean-room reimplementation",
+      "claim": "distributing a product that incorporates either one brings it under the GPL-3.0 terms.",
       "location": "# Assessment > Limitations bullet 3",
       "verdict": "unverifiable",
       "category": "other",
@@ -526,11 +538,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Licence facts not covered by any cached source; the paper says nothing about licensing.",
+      "note": "Resolved: Both repositories carry the GNU General Public License version 3 text (COPYING.txt; LICENSE). GPL-3.0 section 5(c) requires a conveyed work based on the program to be licensed as a whole under it; it does not prescribe a clean-room rewrite.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "COPYING.txt at lmb-freiburg/Unet-Segmentation@870e503; LICENSE at milesial/Pytorch-UNet@bf69aa7",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

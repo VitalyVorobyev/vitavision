@@ -5,7 +5,7 @@
 > (user decision, 2026-08-23). Page-quality and tech-debt rows live in `docs/atlas/backlog.md`;
 > field coverage and the ingestion order live in `docs/atlas/coverage.md`.
 >
-> Last refreshed 2026-12-22 (M3b and M4 unblocked).
+> Last refreshed 2026-12-22 (M4 findings resolved).
 
 ## Session protocol
 
@@ -31,17 +31,17 @@ strictly one PR at a time; PRs must be substantial — every main commit trigger
 ## Current state (2026-12-22)
 
 213 published pages (89 algorithms · 83 models · 41 concepts) · 17 narratives · 248 registered
-sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1). Verification: 107 pages
-`verified`, 104 with open findings (294 findings), 2 unverified for lack of a PDF; 79 note ledgers.
+sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1). Verification: all 213 pages
+`verified` with no open finding; 81 note ledgers.
 Per-field coverage: `docs/atlas/coverage.md`.
 
 Review of 2026-12-21: the nine waves added 68 verified pages, none of which is in a narrative and
-most of which have no survey concept; the older pages carry the open findings; `/labs` lists the
+most of which have no survey concept; the older pages carried the open findings (resolved 2026-12-22); `/labs` lists the
 ecosystem but does not show how the libraries fit together, and only four libraries run on the site.
 
 ## Milestones
 
-Order: M3b, then M4 (its pull requests are independent of M3b and can go first), then M3c.
+Order: M3b, then M3c, then the canonical rollout of M4.
 Coverage waves stay paused until M1 and M4 are done; each future wave ships with its survey concept
 and narrative update in the same pull request.
 
@@ -50,7 +50,7 @@ and narrative update in the same pull request.
 | M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **done** (#279, narratives PR) | follow-up: wave 4, 5 and 8 pages into narratives (below) |
 | M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (#286) | — |
 | M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | M3a done; M3b in progress | M3b: publish `@vitavision/corrmatch` and `@vitavision/vision-metrology`, then their labs |
-| M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | next | resolve the open findings by domain; only two pages wait for a PDF |
+| M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | findings and blocked pages done | canonical rollout for calibration and targets |
 | M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | done | — |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
 
@@ -130,12 +130,10 @@ exposed.
 
 ### M4 — Verification debt
 
-Most of this needs no PDF. Of the 294 open findings, 171 are `unverifiable` (about 99 state
-repository or licence facts, checkable at the pinned commit) and 123 are `not-in-source` (register the
-source or reword; 44 carry a proposed fix). Order: calibration, features, geometry and image formation
-first, the learned models second. The two blocked pages and the future pages of the PDF list wait for
-their papers. Then the canonical rollout for calibration and targets. A v1 note is refreshed to v2 when
-its page's findings are resolved. Details below.
+The 294 open findings of 2026-12-22 are resolved and the two blocked pages (MATE, Daniilidis) are
+rewritten or corrected against their papers, which turned out to have open copies. Each decision has
+its evidence in the ledger; edits were checked by a second, independent verifier. Left: the canonical
+rollout for calibration and targets. A v1 note is refreshed to v2 when its page is next revised.
 
 ### M5 — Atlas UI
 
@@ -149,20 +147,14 @@ the focused graph). M5 is done.
 
 ### Verification residuals (M4)
 
-Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-status`. At 2026-12-22:
-107 pages `verified`, 104 `open-findings`, 2 `unverified`.
+Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-status`.
 
-- **Blocked pages** (PDF not fetchable): `mate-checkerboard-detector` (`donne2016-mate`, also still a
-  stub, BL-002), `daniilidis-dual-quaternion-handeye` (`daniilidis1999-hand-eye`). Obtain the PDFs,
-  then verify.
-- **Reference debt:** ~65 `not-in-source` statements rest on unregistered textbooks and classics;
-  three concept pages (`scale-space`, `image-gradient`, `structure-tensor`) have no `sources:`;
-  five cached sources are the wrong edition. Full list and actions: `coverage.md` § Reference debt.
-  Becomes coverage wave 0.
-- **Unverifiable findings** (171): mostly licence, checkpoint size and repo facts that need the
-  implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
-  cache the repos where a page states repo facts.
-- **Note ledgers:** 79 of 223 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
+- **Licences:** a model's weights often have another licence than its code. State the weights licence
+  only if the repository or model card gives one; otherwise write "not stated separately".
+- **Prose-only sources:** `structure-tensor` cites Förstner–Gülch 1987, Bigün–Granlund 1987 and
+  Weickert 1998, and `scale-space` cites Lindeberg 1998, without a registered source. Open copies
+  exist; register them when those pages are next revised.
+- **Note ledgers:** 81 of 223 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
   at ingestion (rule above); an older note gets one when it is refreshed to v2 under M4.
 - **PDFs:** the papers with no usable open copy are listed in `coverage.md` § PDFs needed from the
   owner; the owner supplies them (decision 2026-12-21).
@@ -177,7 +169,7 @@ ingest → verify notes → pages → verify pages → one PR.
   Gonzalez–Woods), Nistér five-point, Schweighofer–Pinz, DeepLabV3/V3+, 3D U-Net, nnU-Net; re-fetch the
   five mismatched editions. Closes BL-010 and BL-016 (DeepLabV3/V3+ prose references).
   Done so far: DeepLabV3, DeepLabV3+ and 3D U-Net ingested with verified notes; Lindeberg 1994,
-  Burt–Adelson, Nistér and Schweighofer–Pinz registered but not ingested (no open PDF could be fetched).
+  Burt–Adelson, Nistér and Schweighofer–Pinz registered but not ingested (open copies found 2026-12-22, `coverage.md`).
 - **Wave 1 — notes without pages:** done. Pages: retinanet, maskformer, klt-tracker,
   asymmetric-student-teacher, anomalyclip, rufli-blurred-checkerboard-detection,
   wu-deep-checkerboard-detector. Verified notes kept as references: chen2005 X-corner, Weng 1992,
@@ -208,7 +200,7 @@ ingest → verify notes → pages → verify pages → one PR.
   `compared_with` `densefusion` and `pvnet` (medium, both hosted on the PoseCNN page). Rejected on the
   papers' evidence: `resnet` → `densefusion`; `posecnn` → `pvnet` or `densefusion` as lineage; any edge
   from `hough-transform` or `icp-registration` to these pages; FPFH ↔ point-pair features. A link
-  Horn 1987 → ICP would be supported once an absolute-orientation page exists. LINEMOD needs a PDF.
+  Horn 1987 → ICP would be supported once an absolute-orientation page exists. LINEMOD can be ingested (open copy found 2026-12-22).
 - **Wave 6 — object pose (6-DoF), part 2:** done. Pages: `dope`, `nocs`, `cosypose`, `megapose`,
   `foundationpose`. Five verified notes. Relations: `vgg` and `epnp` `feeds_into` `dope` (medium);
   `mask-rcnn` `feeds_into` `nocs` (high); `cosypose` `extended_by` `megapose` (medium);
@@ -270,7 +262,7 @@ ingest → verify notes → pages → verify pages → one PR.
 
 ### Long-term
 
-- MATE stub (BL-002), second `atlas-audit` pass over BL-001's remainder, failure-mode pages once
+- Second `atlas-audit` pass over BL-001's remainder, failure-mode pages once
   candidates reach 3+ referrers.
 - **K:** paper-level citation lineage overlay in the graph explorer; author→author influence edges
   derived from `cites`.

@@ -1,8 +1,8 @@
 {
   "slug": "raft",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "6e809424127af10c61f71367cab4aecb623f9814e62b85b37f0c98873b7ead64",
   "sources": [
     {
@@ -359,9 +359,13 @@
       "sourceLocator": "title page",
       "sourceId": "teed2020-raft",
       "quoteVerified": null,
-      "note": "Title and authors match the cache (arXiv:2003.12039v3, 25 Aug 2020, the camera-ready version with appendices); the cache does not state the ECCV venue. This is the cited paper, not a version mismatch.",
+      "note": "Resolved: Crossref: title \"RAFT: Recurrent All-Pairs Field Transforms for Optical Flow\"; authors Teed, Deng; container \"Computer Vision – ECCV 2020\" (LNCS); issued 2020.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1007/978-3-030-58536-5_24",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c040",
@@ -373,11 +377,15 @@
       "sourceLocator": null,
       "sourceId": "teed2020-raft",
       "quoteVerified": null,
-      "note": "Licence and commit are repo facts that no cached source covers. The prose now points to the frontmatter commit (fixed the dangling 'verified below').",
+      "note": "Resolved: Commit exists (2025-08-24), not a fork; LICENSE: \"BSD 3-Clause License / Copyright (c) 2020, princeton-vl\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE at princeton-vl/RAFT@2888e15",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check; 2026-12-13 hash refreshed without re-verification: feeds_into droid-slam (high) added to the frontmatter as the DROID-SLAM page verifier advised; body unchanged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

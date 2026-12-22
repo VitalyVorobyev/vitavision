@@ -1,8 +1,8 @@
 {
   "slug": "depth-anything",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "28eb557df38d1ea4701e38ba4697e008a0b9510eae25a74fa6f5dbb657d16fad",
   "sources": [
     {
@@ -573,11 +573,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The paper only says 'Our models are released here' and links depth-anything.github.io; repository URL, commit, framework and licences are not covered by any cached source.",
+      "note": "Resolved: Commit 1d03336 exists, not a fork, owner account name \"Lihe Yang\" (first author); LICENSE \"Apache License Version 2.0, January 2004\"; README \"**CVPR 2024** ... This work presents Depth Anything\", loads checkpoints with PyTorch (`torch.load(f'./checkpoints/depth_anything_{encoder}14.pth')`). The README links the checkpoints to the Hugging Face Space LiheYoung/Depth-Anything, whose card declares license: apache-2.0; the model cards LiheYoung/depth-anything-{small,base,large}-hf also declare license: apache-2.0.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE at LiheYoung/Depth-Anything@1d03336; HF cards LiheYoung/depth-anything-large-hf@27ccb09, Space LiheYoung/Depth-Anything@7f1457e",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

@@ -30,7 +30,7 @@ sources:
     17.2 ms / 126.9M (first real-time >60 AP on COCO); 2XL fine-tuned 63.5 AP on
     RF100-VL vs GroundingDINO tiny +1.2 AP at ~20x lower latency (15.6 vs 309.9 ms).
     RF-DETR (M) loses 0.1 AP from FP-32 to FP-16 (Table 1). Code Apache-2.0; XL/2XL
-    weights PML 1.0.
+    detection weights PML 1.0.
 implementations:
   - role: official
     repo: https://github.com/roboflow/rf-detr
@@ -64,7 +64,7 @@ Architecture augmentation — the diversity of configurations sampled during tra
 
 # Implementations
 
-Official Roboflow PyTorch release; N/S/M/L weights under Apache-2.0, XL/2XL weights under the proprietary PML 1.0 license.
+Official Roboflow PyTorch release; N/S/M/L detection weights and all segmentation weights under Apache-2.0, XL/2XL detection weights under the proprietary PML 1.0 license.
 
 # Assessment
 
@@ -83,7 +83,7 @@ Official Roboflow PyTorch release; N/S/M/L weights under Apache-2.0, XL/2XL weig
 
 **Limitations.**
 
-- RF-DETR-XL and RF-DETR-2XL weights (2XL is the first to exceed 60 AP; XL reaches 58.6 AP) are released under PML 1.0, a proprietary license; only the N/S/M/L weights are Apache-2.0.
+- RF-DETR-XL and RF-DETR-2XL detection weights (2XL is the first to exceed 60 AP; XL reaches 58.6 AP) are released under PML 1.0, a proprietary license; the N/S/M/L detection weights and all segmentation weights are Apache-2.0.
 - Latency figures are T4 / TensorRT 10.4 measurements (200 ms buffering); the Pareto search must be re-run for other hardware.
 - Closed-vocabulary specialist detector: open-vocabulary or zero-shot detection requires GroundingDINO or comparable vision-language models at roughly 20× higher latency (GroundingDINO's 309.9 ms is a PyTorch measurement, RF-DETR's a TensorRT one).
 - DINOv2 initialisation is what makes it work on small datasets: it beats a CAEv2 backbone by about 2 AP (Table 6).

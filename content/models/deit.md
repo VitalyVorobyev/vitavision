@@ -60,7 +60,7 @@ $$
 \text{lr}_\text{scaled} = \frac{\text{lr}}{512} \times \text{batchsize}, \qquad \text{lr} = 0.0005
 $$
 
-The augmentation stack: RandAugment at magnitude 9 and probability 0.5, Mixup at probability 0.8, CutMix at probability 1.0, random erasing at probability 0.25. Repeated augmentation uses 3 repetitions, so a nominal epoch covers roughly one third of the unique images; the reported 300 epochs are 100 true passes × 3 repeats, kept at 300 for comparability with non-repeated runs.
+The augmentation stack: RandAugment at 9/0.5 (magnitude 9 with magnitude standard deviation 0.5 in the official code), Mixup at probability 0.8, CutMix at probability 1.0, random erasing at probability 0.25. Repeated augmentation uses 3 repetitions, so a nominal epoch covers roughly one third of the unique images; the reported 300 epochs are 100 true passes × 3 repeats, kept at 300 for comparability with non-repeated runs.
 
 Weight decay is 0.05 against ViT-B's reported 0.3 — the ViT value is reported to hurt convergence in this setting. The searched grid is $\text{lr} \in \{5\times10^{-4}, 3\times10^{-4}, 5\times10^{-5}\}$ and weight decay $\in \{0.03, 0.04, 0.05\}$. Initialization is truncated normal; several other schemes failed to converge.
 

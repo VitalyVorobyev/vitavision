@@ -1,9 +1,9 @@
 {
   "slug": "non-maximum-suppression",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "cb3d1d28bf85d9ab8bbfd2f0598a2f6d1fc59fc79147bac8626ef3d5249e086d",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "6aa225bcde73580c9bf58b1f82b407e5f437239835d59f2cd097630ea42b9283",
   "sources": [
     {
       "id": "canny1986-edge",
@@ -59,6 +59,41 @@
       "id": "shi-tomasi1994-features",
       "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
       "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "devernay1995-subpixel-nms",
+      "cacheFile": "docs/papers/.cache/devernay1995-subpixel-nms.txt",
+      "cacheHash": "8b026ba61193dda38461339f637bca1465116eca57698cde47b3da835e647dc0"
+    },
+    {
+      "id": "devernay1995-subpixel-nms",
+      "cacheFile": "docs/papers/.cache/devernay1995-subpixel-nms.pdf",
+      "cacheHash": "cedab9cddaf77274537507a1d1fc01cf205488629c39ef68412a487c3269f4a1"
+    },
+    {
+      "id": "felzenszwalb2010-detection",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2010-detection.txt",
+      "cacheHash": "1073cea5a075ea8f8144f12c7382dfdf5804c9e42c8bacf99fdb2715c046b345"
+    },
+    {
+      "id": "felzenszwalb2010-detection",
+      "cacheFile": "docs/papers/.cache/felzenszwalb2010-detection.pdf",
+      "cacheHash": "0b8fad8932f71d65f1839d541a2027a899c46a2e6c62483cb907b889b4e1c056"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.html",
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2"
+    },
+    {
+      "id": "ren2015-faster",
+      "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
     }
   ],
   "status": "verified-with-findings",
@@ -258,7 +293,7 @@
   "findings": [
     {
       "id": "c010",
-      "claim": "As an implementation convention (not Canny's), n is typically quantised to one of four or eight cardinal directions ...; sub-pixel implementations bilinearly interpolate the gradient-magnitude map along n",
+      "claim": "$\\hat{n}$ is either quantised to one of four orientations and the two neighbours compared directly, or the gradient magnitude at the two points along $\\hat{n}$ is linearly interpolated between the closest pixels of the $3 \\times 3$ neighbourhood (Devernay 1995, Sec. 2.1).",
       "location": "Mathematical Description / Gradient-direction suppression",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -266,13 +301,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as an implementation convention, as proposed; still unsourced but no longer presented as Canny's.",
+      "note": "Resolved: devernay1995-subpixel-nms Sec. 2.1 (PDF p. 8, read on the page): \"Usually for step 4 the neighborhood is taken to be 3 x 3 and the values of the magnitude are linearly interpolated between the closest points in the neighborhood\". opencv/opencv@86f1d8e0622676ed184af2de1350410e7fdc7935 doc/tutorials/imgproc/imgtrans/canny_detector/canny_detector.markdown L61: \"The direction is rounded to one of four possible angles (namely 0, 45, 90 or 135)\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "devernay1995-subpixel-nms Sec. 2.1; OpenCV canny tutorial L61",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c011",
-      "claim": "Greedy suppression, as commonly implemented (an implementation convention; YOLO does not specify the procedure or a threshold): sort by score; keep b*; discard boxes with IoU > theta_NMS; repeat",
+      "claim": "Greedy suppression (the procedure of Felzenszwalb et al. 2010, Sec. 7.2, here with IoU as the overlap measure, as in Faster R-CNN; YOLO does not specify the procedure or a threshold) proceeds:",
       "location": "Mathematical Description / Greedy overlap-based suppression",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -280,9 +319,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now attributed as an implementation convention and the YOLO disclaimer is accurate (YOLO Sec. 2.3 gives neither procedure nor threshold).",
+      "note": "Resolved: felzenszwalb2010-detection Sec. 7.2: \"We use a greedy procedure for eliminating repeated detections via non-maximum suppression.\" \"We sort the detections in D by score, and greedily select the highest scoring ones while skipping detections with bounding boxes that are at least 50% covered by a bounding box of a previously selected detection.\" ren2015-faster Sec. 3.3: \"we adopt non-maximum suppression (NMS) on the proposal regions based on their cls scores. We fix the IoU threshold for NMS at 0.7\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "felzenszwalb2010-detection Sec. 7.2; ren2015-faster Sec. 3.3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c013",
@@ -294,13 +337,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Correct as textbook reasoning (each kept box compared to all remaining: worst case N(N-1)/2 IoU evaluations), but no listed source states it.",
-      "proposedFix": "Keep as derived reasoning or cite.",
-      "resolution": null
+      "note": "Resolved: Derivation. Cost: each kept box is compared with the boxes still in the list, at most N(N-1)/2 IoU evaluations. Not optimal: a box with score 0.9 overlapping two mutually disjoint boxes with score 0.8 is kept and removes both (total 0.9), while the best non-overlapping subset is the two boxes (total 1.6).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "derivation (pair count; three-box counterexample)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c021",
-      "claim": "A lower theta_NMS suppresses more boxes — higher precision, lower recall in crowded scenes; a higher threshold retains duplicates.",
+      "claim": "generally suppresses more boxes — typically higher precision, lower recall in crowded scenes; a higher threshold retains more duplicates.",
       "location": "Numerical Concerns / IoU threshold",
       "verdict": "not-in-source",
       "category": "derivation",
@@ -308,9 +355,13 @@
       "sourceLocator": null,
       "sourceId": "redmon2016-yolo",
       "quoteVerified": null,
-      "note": "PASCAL 0.5 and soft-NMS removed. Remaining reasoning is correct (lower threshold removes more overlapping boxes: fewer duplicate false positives, but true overlapping objects suppressed) but unsourced.",
+      "note": "Resolved: Derivation: the direction holds for each kept box, but not strictly for the whole run. Boxes A > B > C, D in score, A-B overlap 0.3, B-C and B-D overlap 0.5, all others 0: theta = 0.4 keeps {A, B}, theta = 0.2 removes B and keeps {A, C, D}.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "derivation (four-box counterexample)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c022",
@@ -322,13 +373,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Downgraded from derived by the orchestrator check (derived verdict carried no quote). Correct by definition: on a plateau every pixel equals its plateau neighbours, so >= holds for all and > fails for all (interior). No source input; textbook.",
+      "note": "Resolved: By definition: on a connected plateau of at least two equal maximal pixels every pixel has a plateau neighbour q with R(p) = R(q), so R(p) >= R(q) holds for all of them and R(p) > R(q) fails for each.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "definition of the rule on equal scores",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c023",
-      "claim": "morphological thinning after suppression, or a strict criterion with a small additive margin, is a common implementation practice",
+      "claim": "Neither is correct, and a strict criterion with an added margin also keeps none; reducing each connected plateau to one representative pixel gives a single response.",
       "location": "Numerical Concerns / Plateau handling",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -336,11 +391,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now attributed as implementation practice; unsourced.",
+      "note": "Resolved: Derivation: on a plateau R(p) = R(q), so R(p) > R(q) + eps with eps > 0 fails as well; a margin makes the strict rule stricter and still keeps no plateau pixel. Choosing one pixel per connected plateau yields one response by construction.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "derivation: R(p) > R(q) + eps fails when R(p) = R(q)",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

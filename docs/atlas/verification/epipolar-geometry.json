@@ -1,21 +1,19 @@
 {
   "slug": "epipolar-geometry",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "420d68988be419d9fe50b04a2e1e7c457109fb03e51c759881858a472541c028",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "3ad73bd67d21db28819a94c776f457d41d30d9ba3c16dc4103f79a594b76627e",
   "sources": [
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
-      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
-      "reason": "source_version_mismatch: Cache is the ICCV 1995 conference paper 'In Defence of the 8-point Algorithm' (index url .../ICCV-final/fundamental.pdf); the index entry and page reference 3 cite IEEE TPAMI 19(6) 1997 'In Defense of the Eight-Point Algorithm'. All claims attributed to it were judged against the ICCV text."
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c"
     },
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
-      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
-      "reason": "source_version_mismatch: Cache is the ICCV 1995 conference paper 'In Defence of the 8-point Algorithm' (index url .../ICCV-final/fundamental.pdf); the index entry and page reference 3 cite IEEE TPAMI 19(6) 1997 'In Defense of the Eight-Point Algorithm'. All claims attributed to it were judged against the ICCV text."
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d"
     },
     {
       "id": "longuet-higgins1981-eight-point",
@@ -434,7 +432,7 @@
   "findings": [
     {
       "id": "c045",
-      "claim": "Refs 1, 4: Hartley-Zisserman 2nd ed. 2004 Ch. 9-11, Szeliski 2nd ed. 2022 §11.1-11.3 (unsourced further reading)",
+      "claim": "Chapter 11 covers structure from motion and SLAM, Chapter 12 depth estimation.",
       "location": "# References, items 1 and 5",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -442,11 +440,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not registered; chapter and section numbers cannot be checked. No body statement names them. Kept as further reading, which is acceptable.",
+      "note": "Resolved: Authors' contents PDF (robots.ox.ac.uk/~vgg/hzbook/hzbook2/HZcontents.pdf): \"9 Epipolar Geometry and the Fundamental Matrix\", \"10 3D Reconstruction of Cameras and Structure\", \"11 Computation of the Fundamental Matrix F\" - reference 1 is right. Crossref for Szeliski 2nd ed.: 10.1007/978-3-030-34372-9_11 \"Structure from motion and SLAM\" (543-594); _12 \"Depth Estimation\" (595-638).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "HZcontents.pdf ch. 9-11; doi:10.1007/978-3-030-34372-9_11, _12",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

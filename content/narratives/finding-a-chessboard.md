@@ -90,13 +90,12 @@ nodes:
     page: mate-checkerboard-detector
     area: learned
     role: origin
-    takeaway: "First learned X-corner detector: a 2,939-parameter, three-convolution CNN trained with MSE against a binary corner mask; no NMS or clustering, so a fixed 0.5 threshold yields 492 false positives on the uEye set."
-    remark: "The page is still a stub: every architectural claim is sourced through the CCDN note and the registry, not the primary text."
+    takeaway: "A 2,929-parameter, three-convolution CNN trained with a class-balanced squared loss against a binary corner mask. Read out by NMS and a fixed 0.5 threshold; the variant trained on distorted, noisy images gives 492 false positives on the uEye set."
   - id: ccdn-checkerboard-detector
     page: ccdn-checkerboard-detector
     area: learned
     role: correction
-    takeaway: Doubles MATE's depth to six convolutions, swaps MSE for balanced cross-entropy, and adds adaptive-threshold plus NMS plus k-means++ post-processing — cuts uEye false positives from 492 to 93.
+    takeaway: Doubles MATE's depth to six convolutions, swaps the squared loss for cross-entropy, and adds an image-relative threshold and k-means++ cluster pruning to NMS — 93 uEye false positives against MATE's published 492.
   - id: ccs-camera-calibration
     page: ccs-camera-calibration
     area: learned
@@ -175,7 +174,7 @@ edges:
   - from: mate-checkerboard-detector
     to: ccdn-checkerboard-detector
     type: evolution
-    label: deeper, thresholded
+    label: deeper, clustered
   - from: ccdn-checkerboard-detector
     to: ccs-camera-calibration
     type: contrast
@@ -331,7 +330,7 @@ steps:
       - gp-checkerboard-enhancement
   - title: Detectors that learn the response
     anchor: detectors-that-learn-the-response
-    claim: MATE replaces the hand-crafted response with a tiny trained CNN; CCDN doubles its depth and fixes its false-positive rate; CCS wraps a learned heatmap detector inside a full calibration pipeline with distortion correction and RANSAC.
+    claim: MATE replaces the hand-crafted response with a tiny trained CNN; CCDN doubles its depth and cuts its false positives; CCS wraps a learned heatmap detector inside a full calibration pipeline with distortion correction and RANSAC.
     focus:
       - chess-corners
       - mate-checkerboard-detector
@@ -377,7 +376,7 @@ Topology filtering assumes the candidate graph is roughly right; it does not rep
 
 ## Detectors that learn the response
 
-A fifth move replaces the hand-crafted response function itself with one learned from data. [MATE](/atlas/mate-checkerboard-detector) is the first such detector: a three-convolution CNN with 2,939 parameters, trained by mean-squared error between the predicted response map and a binary corner mask, and the atlas marks it a learned alternative to ChESS's hand-crafted ring score. Its post-processing is minimal — a fixed 0.5 threshold, no non-maximum suppression, no clustering — and on the ROCHADE uEye benchmark that produces 492 false positives. [CCDN](/atlas/ccdn-checkerboard-detector) doubles MATE's depth to six convolutional layers, replaces the mean-squared error with a weighted cross-entropy loss, and stacks an adaptive threshold, non-maximum suppression, and k-means++ clustering on top; the same benchmark's false-positive count drops from 492 (MATE) to 93.
+A fifth move replaces the hand-crafted response function itself with one learned from data. [MATE](/atlas/mate-checkerboard-detector) is the earliest such detector here: a three-convolution CNN with 2,929 parameters, trained by a class-balanced squared loss between the predicted response map and a binary corner mask, and the atlas marks it a learned alternative to ChESS's hand-crafted ring score. Its post-processing is minimal — non-maximum suppression and a fixed 0.5 threshold — and on the ROCHADE uEye benchmark the variant trained on distorted and noisy images produces 492 false positives. [CCDN](/atlas/ccdn-checkerboard-detector) doubles MATE's depth to six convolutional layers, replaces the squared loss with a weighted cross-entropy, makes the threshold relative to the image maximum, and adds k-means++ clustering after non-maximum suppression; its paper reports 93 false positives on the same benchmark.
 
 [CCS](/atlas/ccs-camera-calibration) widens the scope from detector to pipeline. It embeds a UNet 2D-Gaussian heatmap detector, extracts the subpixel mean by an SVD-based surface fit, and wraps the result in a CNN distortion-correction stage upstream and a RANSAC-stabilised Zhang calibration downstream, reaching 0.37 px real-data reprojection error against a MATLAB Zhang baseline's 0.45 px. The distinction from CCDN is one of scope, not of accuracy alone: CCDN is a standalone per-pixel corner detector, where CCS is a complete calibration pipeline. Three papers, three answers, but the same substitution at their core: a trained function stands in for the ring score, the quadrant convolution, or the centreline graph that came before it.
 

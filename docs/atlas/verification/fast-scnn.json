@@ -1,9 +1,9 @@
 {
   "slug": "fast-scnn",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "68d76f588abb8e6bf302c373cce10d88ade901cd76e2e7e36a04c207c68f8ddf",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "82e45fc38b203d64efa28b0f5c0e52b746f2d303990e62234e7fa9947e0938ce",
   "sources": [
     {
       "id": "poudel2019-fast-scnn",
@@ -399,7 +399,7 @@
   "findings": [
     {
       "id": "c037",
-      "claim": "No official code was released, so the paper's results cannot be reproduced from author code; community reimplementations exist",
+      "claim": "The paper links no author code; the available implementations are community reimplementations.",
       "location": "Limitations bullet 3",
       "verdict": "unverifiable",
       "category": "other",
@@ -407,13 +407,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Fixed the false 'rest on community reproductions' claim. Whether author code was released is not covered by any cached source (the paper gives no code link).",
+      "note": "Resolved: The paper contains no code link. mmsegmentation configs/fastscnn/README.md leaves its \"Official Repo\" link empty (<a href=\"\">Official Repo</a>). That no author release exists anywhere cannot be shown.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "poudel2019-fast-scnn; configs/fastscnn/README.md at open-mmlab/mmsegmentation@b040e14",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c041",
-      "claim": "Implementations: no official author repository; Tramac/Fast-SCNN-pytorch and mmsegmentation fast_scnn, both Apache-2.0",
+      "claim": "The paper links no author repository; community",
       "location": "Implementations; frontmatter implementations[]",
       "verdict": "unverifiable",
       "category": "other",
@@ -421,9 +425,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Repo existence, commit SHAs and licences are not covered by any cached source.",
+      "note": "Resolved: The paper contains no code link. mmsegmentation configs/fastscnn/README.md leaves its \"Official Repo\" link empty (<a href=\"\">Official Repo</a>). That no author release exists anywhere cannot be shown. Tramac LICENSE and mmsegmentation LICENSE: \"Apache License Version 2.0, January 2004\". Tramac README: \"A PyTorch implementation of Fast-SCNN\"; mmsegmentation tree has configs/fastscnn/fast_scnn_8xb4-160k_cityscapes-512x1024.py.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE at Tramac/Fast-SCNN-pytorch@0638517 and open-mmlab/mmsegmentation@b040e14",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c044",
@@ -435,11 +443,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Still no cached source positions the two methods together: SegFormer never mentions Fast-SCNN (its real-time comparison is against ICNet and MobileNetV2-based FCN/PSPNet/DeepLabV3+), and Fast-SCNN predates SegFormer. Each paper does present itself as a real-time Cityscapes segmenter, and the caution states the gap accurately, so confidence low is appropriate; no further change proposed.",
+      "note": "Resolved: Label: confidence low, caution \"Both real-time Cityscapes options; never benchmarked together in either paper.\" Fast-SCNN abstract: \"an above real-time semantic segmentation model\"; SegFormer reports \"real-time approaches\" on ADE20K and Cityscapes, and its text never mentions Fast-SCNN.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; relation caution; poudel2019-fast-scnn abstract; xie2021-segformer",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

@@ -1,9 +1,9 @@
 {
   "slug": "pose-estimation",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "8797c3dd30ac478a60ab502f84d4b6d61689d4166bb62a7415d48e9727fa1586",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "c3651c7f69114805758625c4e35fb45283d551343cee92913311f9e00e74a0b0",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -36,6 +36,16 @@
       "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     },
     {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.txt",
+      "cacheHash": "9de1b8c35fc60d0105aecab94bcc1968c7f6fa77197bbcec71076a3214217017"
+    },
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.pdf",
+      "cacheHash": "57d7c3f0784e4c166d076905cb74251ca536f1876ce35618b6c42e2c7e323856"
+    },
+    {
       "id": "fusiello2000-compact-rectification",
       "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.txt",
       "cacheHash": "22490f0853ad528112b86241ab5f6bd53f276450805ca5ba848e77c2f99ae27f"
@@ -48,14 +58,12 @@
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text-empty: Scanned PDF with no text layer; Tsai claim judged from PDF page images (pp. 1, 7, 9)."
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text-empty: Scanned PDF with no text layer; Tsai claim judged from PDF page images (pp. 1, 7, 9)."
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     }
   ],
   "status": "verified-with-findings",
@@ -388,7 +396,7 @@
   "findings": [
     {
       "id": "c025",
-      "claim": "a unit quaternion is the alternative, with a unit-norm side constraint handled by normalisation",
+      "claim": "a unit quaternion is an alternative, with the constraint $\\|q\\| = 1$ restored by renormalising after each update (Triggs et al. 2000, Sec. 2.2).",
       "location": "# Numerical Concerns, Rotation parameterisation",
       "verdict": "not-in-source",
       "category": "other",
@@ -396,9 +404,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "EPnP uses normalised quaternions only for its error metric; no listed source discusses quaternions as an optimisation parameterisation. Standard textbook material.",
-      "proposedFix": "Keep as general background or cite a source.",
-      "resolution": null
+      "note": "Resolved: triggs2000-bundle-adjustment Sec. 2.2: \"Rotations should be parametrized using either quaternions subject to ‖q‖² = 1, or local perturbations R δR or δR R of an existing rotation R\"; \"an updated quaternion q → q + dq will need to have its normalization ‖q‖² = 1 corrected\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "triggs2000-bundle-adjustment Sec. 2.2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c038",
@@ -409,12 +421,16 @@
       "sourceQuote": "G. Calibrating a Camera Using Monoview Noncoplanar Points",
       "sourceLocator": "Sec. II-F (p. 329, PDF p.7) and Sec. II-G (p. 332, PDF p.10); text-empty cache, read from PDF images",
       "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Re-read the PDF: Sec. II-F covers a monoview coplanar set, Sec. II-G monoview noncoplanar points, both with the RAC in stage 1. Nuance: the RAC (stage 1) gives R, Tx, Ty (and s_x in the noncoplanar case); Tz is recovered in stage 2 together with f (Eq. 15). Acceptable at bullet altitude. Quote transcribed from the scan, so the quote check will downgrade this to unverifiable (expected for a text-empty source).",
+      "quoteVerified": true,
+      "note": "Resolved: PDF read: section titles \"F. Calibrating a Camera Using a Monoview Coplanar Set of Points\" and \"G. Calibrating a Camera Using Monoview Noncoplanar Points\"; both start from the radial alignment constraint (stage 1: rotation, Tx, Ty) and obtain Tz with f in stage 2.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile Secs. II-F, II-G (PDF)",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

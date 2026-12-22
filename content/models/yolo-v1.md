@@ -53,7 +53,7 @@ implementations:
     framework: other
     license: "Public Domain (Darknet LICENSE v2)"
     weights_url: https://data.pjreddie.com/files/yolov1/yolov1.weights
-    weights_license: "Public Domain (Darknet LICENSE v2)"
+    weights_license: "not stated separately (code is public domain)"
   - role: community
     repo: https://github.com/abeardear/pytorch-YOLO-v1
     commit: 823c45185a4af4f895d53ca466f725a1edbcfec0
@@ -140,7 +140,7 @@ Learning rate schedule: warmup 10⁻³→10⁻² over the first epochs, then 10�
 
 # Implementations
 
-Official Darknet (C/CUDA) release by the paper authors; a widely-used PyTorch community port exists for research use.
+Official Darknet (C/CUDA) release by the paper authors; the community PyTorch version is experimental and differs from the paper: it uses a ResNet-50 backbone and drops the fully connected layers.
 
 # Assessment
 

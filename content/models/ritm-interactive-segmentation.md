@@ -7,7 +7,7 @@ domain: segmentation
 tasks: [image-segmentation]
 author: "Vitaly Vorobyev"
 difficulty: intermediate
-arch_family: encoder-decoder
+arch_family: cnn
 params: "10.03M"
 flops: "30.80 GFLOPs @ 400×400"
 prerequisites: []
@@ -114,7 +114,7 @@ Schedule: Adam ($\beta_1{=}0.9$, $\beta_2{=}0.999$), initial learning rate $5\ti
 
 # Implementations
 
-The original Samsung AI Center Moscow release (`saic-vul/ritm_interactive_segmentation`) has been withdrawn; the maintained MIT-licensed Supervisely fork below preserves the original Samsung copyright and tracks ongoing fixes.
+The original Samsung AI Center Moscow release (`saic-vul/ritm_interactive_segmentation`) is no longer available on GitHub; the MIT-licensed Supervisely copy below, packaged as an app for its platform, keeps the original Samsung copyright notice and mirrors the pretrained weights.
 
 # Assessment
 

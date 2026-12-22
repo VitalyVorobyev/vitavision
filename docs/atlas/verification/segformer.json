@@ -1,9 +1,9 @@
 {
   "slug": "segformer",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "b7a07361bf02b2fd2affb8b5bb875a58be229e25cf0caa7bccf9e6bf16bd4eac",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f017ad22cd89c91fa1ecd65018c34f5979aa67607f151a0b025c05e7d38caa82",
   "sources": [
     {
       "id": "xie2021-segformer",
@@ -504,7 +504,7 @@
   "findings": [
     {
       "id": "c044",
-      "claim": "Official NVlabs code and weights are under the NVIDIA Source Code License, research/evaluation only; commercial use requires reimplementing and retraining",
+      "claim": "The restriction extends to derivative works, and the README directs business use to NVIDIA Research Licensing; the HuggingFace Transformers and MMSegmentation Apache-2.0 ports do not change the weights' license.",
       "location": "Limitations; frontmatter implementations license fields",
       "verdict": "unverifiable",
       "category": "other",
@@ -512,13 +512,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached repo/licence source; the paper only gives the repo URL.",
+      "note": "Resolved: NVlabs/SegFormer@65fa8cf LICENSE \"NVIDIA Source Code License for SegFormer\", §3.3: \"The Work and any derivative works thereof only may be used or intended for use non-commercially ... “non-commercially” means for research or evaluation purposes only.\"; README: \"For business inquiries, please visit our website and submit the form: NVIDIA Research Licensing\". HF card nvidia/segformer-b0-finetuned-ade-512-512: \"license: other\", linking to that LICENSE.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE §3.3 and README at NVlabs/SegFormer@65fa8cf; HF card nvidia/segformer-b0-finetuned-ade-512-512@489d5cd",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c049",
-      "claim": "Community ports: HuggingFace Transformers and MMSegmentation (Apache-2.0)",
+      "claim": "with community ports in HuggingFace Transformers and MMSegmentation.",
       "location": "frontmatter implementations[1,2]; Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -526,11 +530,15 @@
       "sourceLocator": null,
       "sourceId": "xie2021-segformer",
       "quoteVerified": null,
-      "note": "The paper says it was built on the mmsegmentation codebase (Sec. 4.1); HF port, commits and licences are not in any cached source.",
+      "note": "Resolved: huggingface/transformers@c2820c9 LICENSE Apache 2.0, src/transformers/models/segformer/modeling_segformer.py present; open-mmlab/mmsegmentation@c685fe6 LICENSE Apache 2.0, mmseg/models/backbones/mit.py and configs/segformer/README.md present.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE at huggingface/transformers@c2820c9 and open-mmlab/mmsegmentation@c685fe6",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

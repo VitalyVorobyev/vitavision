@@ -41,7 +41,7 @@ sources:
     Titan X / 0.5 s CRF per image (§1). Trainaug 10,582 images (§4.1).
 implementations:
   - role: official
-    repo: https://bitbucket.org/aquariusjay/deeplab-public-ver2
+    repo: https://github.com/jay-mahadeokar/deeplab-public-ver2
     commit: 071ef5a59aad8d9e6e1f5b8dff3d7a5c984a3d3a
     framework: caffe
     license: BSD-2-Clause
@@ -129,7 +129,7 @@ The bilateral appearance kernel (bandwidth $\sigma_\alpha$ for position, $\sigma
 
 # Implementations
 
-Official Caffe v2 release on Bitbucket; the most widely used PyTorch reimplementation is `kazuto1011/deeplab-pytorch`, which reproduces the v2 results with VOC/COCO/Cityscapes pre-trained weights.
+The official Caffe v2 release was published on Bitbucket and is no longer available there; the same commit is preserved in the GitHub mirror `jay-mahadeokar/deeplab-public-ver2`. The unofficial PyTorch reimplementation `kazuto1011/deeplab-pytorch` covers the ResNet-101 model with trained weights for PASCAL VOC 2012 and COCO-Stuff, and reports 77.93% val mIoU with CRF on VOC 2012 against 77.69% for the official model.
 
 # Assessment
 
@@ -149,9 +149,9 @@ Official Caffe v2 release on Bitbucket; the most widely used PyTorch reimplement
 **Limitations.**
 
 - **Delicate structures** (e.g. bicycle and chair parts; §4.5): the DCNN unary term is not confident enough there, and the dense CRF cannot recover them. The authors suggest an encoder-decoder structure as a possible remedy.
-- **Instance-level distinctions impossible**: semantic segmentation only — two adjacent same-class instances cannot be separated.
+- **Instance-level distinctions impossible**: semantic segmentation only — two adjacent same-class instances cannot be separated. The paper treats instance segmentation as a separate line of research (§2).
 - **Decoupled CRF and DCNN training**: CRF parameters are cross-validated against a fixed DCNN on 100 VOC val images; end-to-end joint training of unary and pairwise terms is left to contemporaneous work (CRF-as-RNN).
-- **Caffe-only official build**: the paper authors' Bitbucket release (BSD-2-Clause) is a Caffe fork; modern users typically run the `kazuto1011/deeplab-pytorch` MIT-licensed community port for PyTorch integration. Both licenses are permissive — this is a portability caveat, not a license restriction.
+- **Caffe-only official build**: the paper authors' release (BSD-2-Clause) is a Caffe fork; PyTorch integration relies on community ports such as the MIT-licensed `kazuto1011/deeplab-pytorch`. Both licenses are permissive — this is a portability caveat, not a license restriction.
 
 # References
 

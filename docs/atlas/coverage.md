@@ -25,7 +25,7 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 | Registered, no note | 25 |
 | Note, but not `sources.primary` of any page ("note-only") | 44 |
 | Cited ids missing from the index | 0 |
-| Concept pages without a `sources:` block | 3 — `scale-space`, `image-gradient`, `structure-tensor` |
+| Concept pages without a `sources:` block | 0 (since 2026-12-22) |
 
 Pages by `domain`:
 
@@ -102,7 +102,7 @@ Targets and target detectors:
 | Stelldinger et al. 2024, PuzzleBoard | page | `puzzleboard` |
 | Olson 2011, AprilTag (ICRA) | page | `apriltag` |
 | Garrido-Jurado et al. 2014, ArUco markers (Pattern Recognition) | page | `aruco-fiducial-markers` |
-| Deep checkerboard corners (MATE 2016, CCDN 2023) | page | `mate-checkerboard-detector` (stub), `ccdn-checkerboard-detector` |
+| Deep checkerboard corners (MATE 2016, CCDN 2023) | page | `mate-checkerboard-detector`, `ccdn-checkerboard-detector` |
 | Wu & Wan 2021, deep checkerboard corner detector | page | `wu-deep-checkerboard-detector` |
 
 Further pages in the field: `ocpad`, `laureano-topological-chessboard`, `shu-topological-grid`,
@@ -623,48 +623,47 @@ or reword it.
 | `zhang2000-flexible` | MSR-TR-98-71 | fetch the TPAMI 2000 paper; re-verify `zhang-planar-calibration`, `pinhole-camera-model`, `bundle-adjustment` |
 | `loy2003-frst` | ECCV 2002 version | fetch the TPAMI 2003 paper; re-verify `loy-fast-radial-symmetry` |
 | `zhang2022-learning-based` | arXiv v3, different title | fetch the cited published edition; reconcile title in `index.yaml` |
-| `tsai1987-versatile` | scan without text layer | OCR or obtain a text PDF; re-verify `tsai-versatile-calibration` |
-
-### Blocked pages
-
-| Page | Source | Action |
-|---|---|---|
-| `mate-checkerboard-detector` | `donne2016-mate` | obtain the PDF, then `atlas-verify`; page also still `quality: stub` (BL-002) |
-| `daniilidis-dual-quaternion-handeye` | `daniilidis1999-hand-eye` | obtain the PDF, then `atlas-verify` |
+| `tsai1987-versatile`, `park1994-axxb` | scans without text layer | on a fresh cache: `pdftoppm -r 300`, `tesseract`, save as `<id>.txt` |
 
 ### PDFs needed from the owner
 
-No usable open copy could be fetched (2026-12-21). Save each file as `docs/papers/.cache/<id>.pdf`
-(the cache is gitignored); the catch-up wave then runs `paper-ingest` on it. The last four are not
-registered yet: any file name will do, the id is assigned at registration.
+No open copy of the published edition was found (searched 2026-12-22). Save each file as
+`docs/papers/.cache/<id>.pdf` (the cache is gitignored); a coverage wave then runs `paper-ingest`
+on it. The last one is not registered yet: any file name will do. Other editions exist for
+`shiu1989-calibration` (Purdue TR-EE 88-7), `steger1998-curvilinear` (TU München FGBV-96-03) and
+`ballard1981-generalized-hough` (the cached Rochester TR 55).
 
 | Id | Paper | Unblocks |
 |---|---|---|
-| `donne2016-mate` | Donné et al. 2016, MATE (Sensors) | verify and de-stub `mate-checkerboard-detector` |
-| `daniilidis1999-hand-eye` | Daniilidis 1999, Hand-eye calibration using dual quaternions (IJRR) | verify `daniilidis-dual-quaternion-handeye` |
-| `lindeberg1994-scale-space` | Lindeberg 1994, Scale-space theory: a basic tool… (J. Applied Statistics) | `scale-space` sources |
-| `burt1983-laplacian-pyramid` | Burt & Adelson 1983, The Laplacian pyramid as a compact image code | `image-pyramid`, stitching |
-| `nister2004-five-point` | Nistér 2004, five-point relative pose (TPAMI) | `epipolar-geometry`, `pose-estimation`; page |
-| `schweighofer2006-planar-pose` | Schweighofer & Pinz 2006, Robust pose estimation from a planar target (TPAMI) | `pose-estimation`, `epnp` |
 | `wilson1996-relative-control` | Wilson et al. 1996, position-based visual servo control (T-RA); the cached copy is unusable | position-based servoing page |
 | `shiu1989-calibration` | Shiu & Ahmad 1989, AX = XB (T-RA) | hand-eye survey |
 | `chou1991-finding` | Chou & Kamel 1991, quaternion hand-eye (IJRR) | hand-eye survey |
-| `park1994-axxb` | Park & Martin 1994, AX = XB on the Euclidean group (T-RA) | page |
 | `zhuang1994-axyb` | Zhuang et al. 1994, AX = YB (T-RA) | page; `dornaika-robot-world-handeye` |
-| `strobl2006-optimal` | Strobl & Hirzinger 2006, Optimal hand-eye calibration (IROS) | page |
 | `kasa1976-circle-fit` | Kåsa 1976, circle fitting (T-IM) | page |
 | `tabatabai1984-subpixel-edge` | Tabatabai & Mitchell 1984, subpixel edge location (TPAMI) | page |
 | `steger1998-curvilinear` | Steger 1998, unbiased detector of curvilinear structures (TPAMI) | page |
-| `steger2001-similarity` | Steger 2001, similarity measures for occlusion, clutter and illumination (DAGM) | shape-based matching page |
-| `halir1998-ellipse` | Halíř & Flusser 1998, numerically stable ellipse fitting (only PostScript is open) | `fitzgibbon-direct-ellipse-fit` |
+| `halir1998-ellipse` | Halíř & Flusser 1998, numerically stable ellipse fitting (open as PostScript at library.utia.cas.cz/prace/980026.ps; convert with ps2pdf) | `fitzgibbon-direct-ellipse-fit` |
 | `devernay1995-subpixel-nms` | Devernay 1995, INRIA RR-2724 (the cached copy has 8 of 20 pages) | page |
 | `ballard1981-generalized-hough` | Ballard 1981, Pattern Recognition article (the cached copy is the 1979 technical report) | page; `hough-transform` |
 | `lucchese2003-saddle` | Lucchese & Mitra 2002, saddle points for subpixel feature detection (APCCAS) | X-corner pages |
-| `hinterstoisser2012-linemod` | Hinterstoisser et al. 2012, LINEMOD (ACCV) | page; object-pose survey |
 | — | Gao et al. 2003, Complete solution classification for P3P (TPAMI) | page; `kneip-p3p` lineage |
-| — | Kukelova et al. 2008, Automatic generator of minimal problem solvers (ECCV) | minimal-solver page |
-| — | Stewénius et al. 2006, Recent developments on direct relative orientation (ISPRS J.) | five-point page |
-| — | Nistér et al. 2004, Visual odometry (CVPR) | SLAM survey |
+
+**Open copies found 2026-12-22, ready to ingest** (URL to fetch; author or repository copies, some
+through the Internet Archive because the author page is gone):
+
+| Id | Copy | Edition |
+|---|---|---|
+| `lindeberg1994-scale-space` | people.kth.se/~tony/papers/scsptheory-review.jas94.pdf | author version |
+| `burt1983-laplacian-pyramid` | web.archive.org/web/20100703133150id_/http://persci.mit.edu/pub_pdfs/pyramid83.pdf | journal scan |
+| `nister2004-five-point` | web.archive.org/web/20100612101656id_/http://vis.uky.edu/~dnister/Publications/2004/5pointJournal/SINGLES2.pdf | manuscript of the TPAMI paper |
+| `schweighofer2006-planar-pose` | web.archive.org/web/20130515074237id_/http://www.emt.tugraz.at/~pinz/onlinepapers/TPAMI-0247-0505-reprint.pdf | reprint |
+| `park1994-axxb` | web.archive.org/web/20170829185547id_/http://robotics.snu.ac.kr/fcp/files/_pdf_files_publications/7_c/robot_sensor_calibration.pdf | journal scan without text layer; needs OCR |
+| `strobl2006-optimal` | web.archive.org/web/20240420091633id_/https://www.robotic.dlr.de/fileadmin/robotic/stroblk/publications/strobl_2006iros.pdf | proceedings |
+| `steger2001-similarity` | mv.in.tum.de/_media/members/steger/publications/2001/dagm-2001-steger.pdf | author version |
+| `hinterstoisser2012-linemod` | web.archive.org/web/20230802000529id_/https://campar.in.tum.de/pub/hinterstoisser2012accv/hinterstoisser2012accv.pdf | author version |
+| not registered | cmp.felk.cvut.cz/~kukelova/webthesis/publications/Kukelova-etal-ECCV-2008.pdf | Kukelova 2008, minimal problem solvers |
+| not registered | web.archive.org/web/20060827141151id_/http://www.vis.uky.edu:80/%7Estewe/publications/stewenius_engels_nister_5pt_isprs.pdf | Stewénius 2006, preprint |
+| not registered | web.archive.org/web/20100612113952id_/http://vis.uky.edu/~dnister/Publications/2004/VisualOdometry/nister_d_146.pdf | Nistér 2004, visual odometry |
 
 ## Ingestion order
 

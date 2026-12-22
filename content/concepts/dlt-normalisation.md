@@ -11,6 +11,7 @@ sources:
   references:
     - hartley1997-eight-point
     - zaragoza2013-apap
+    - zhang2000-flexible
 ---
 
 # Definition
@@ -59,8 +60,8 @@ Hartley's §6.2 tested an alternative non-isotropic normalisation — translate 
 ## What normalisation is *not*
 
 - **Not a choice of solver (Cholesky, QR, SVD).** Those factor the same system; Hartley normalisation changes the data so the resulting linear system is well-conditioned regardless of solver.
-- **Not RANSAC.** RANSAC handles **outliers** by sampling. Normalisation handles **noise** by conditioning. In practice (not stated in the cited sources), use both: RANSAC sample → normalise inliers → DLT-solve → denormalise.
-- **Not iterative refinement.** The normalised linear DLT is *almost* the gold-standard estimator. For higher accuracy, a nonlinear refinement can follow, initialised from the normalised DLT result (an implementation practice, not from the cited sources).
+- **Not RANSAC.** RANSAC handles **outliers** by sampling. Normalisation handles **noise** by conditioning. Use both, as APAP does: RANSAC removes the mismatches first (Zaragoza 2013, §3); the data are normalised before the DLT and the estimate is denormalised after it (§2.1).
+- **Not iterative refinement.** The normalised linear DLT is *almost* the gold-standard estimator. For higher accuracy, a nonlinear refinement can follow, initialised from the normalised DLT result, as Zhang (2000, App. A) does for the plane-to-image homography with Levenberg–Marquardt.
 
 # Numerical Concerns
 
@@ -85,5 +86,6 @@ Hartley's §6.2 tested an alternative non-isotropic normalisation — translate 
 
 # References
 
-1. R. Hartley. *In Defense of the Eight-Point Algorithm.* IEEE TPAMI 19(6):580–593, 1997. [pdf](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf) (The original normalisation argument; §5 specifically on why F-matrix entries are differentially perturbed.)
+1. R. Hartley. *In Defense of the Eight-Point Algorithm.* IEEE TPAMI 19(6):580–593, 1997. [pdf, ICCV 1995 version](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf) (The original normalisation argument; §5 specifically on why F-matrix entries are differentially perturbed.)
 2. J. Zaragoza, T.-J. Chin, M. S. Brown, D. Suter. *As-Projective-As-Possible Image Stitching with Moving DLT.* IEEE CVPR 2013. (Hartley normalisation before the DLT, §2.1; per-cell carry-over is an inference.)
+3. Z. Zhang. *A Flexible New Technique for Camera Calibration.* IEEE TPAMI 22(11):1330–1334, 2000. (App. A: normalised linear estimate, then Levenberg–Marquardt refinement.)

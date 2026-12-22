@@ -36,7 +36,7 @@ Takes a single RGB image and produces a dense affine-invariant inverse depth map
 
 # Architecture
 
-**Family & shape.** DINOv2-pretrained ViT encoders — ViT-S (25M params), ViT-B, ViT-L (335M), and ViT-G (1.3B, the teacher; a ViT-G student is also released) — coupled to a [DPT](/atlas/dpt) depth decoder inherited from V1. Input: single RGB image, shorter side resized to 518 during training (518 = 37 × 14 patches, matching DINOv2's patch size); aspect-ratio preserved and random-cropped to 518×518. Output: dense disparity map $d = 1/t$, normalised per image by scale and shift to remove absolute depth ambiguity — the same affine-invariant formulation as MiDaS and V1.
+**Family & shape.** DINOv2-pretrained ViT encoders — ViT-S (25M params), ViT-B, ViT-L (335M), and ViT-G (1.3B, the teacher; a ViT-G student is announced, but the repository lists its checkpoint as "Coming soon") — coupled to a [DPT](/atlas/dpt) depth decoder inherited from V1. Input: single RGB image, shorter side resized to 518 during training (518 = 37 × 14 patches, matching DINOv2's patch size); aspect-ratio preserved and random-cropped to 518×518. Output: dense disparity map $d = 1/t$, normalised per image by scale and shift to remove absolute depth ambiguity — the same affine-invariant formulation as MiDaS and V1.
 
 **Blocks.** The encoder is a standard DINOv2 ViT with 14-pixel patch embeddings and no architectural modification. The DPT decoder fuses multi-scale encoder features into a dense prediction head. The decoder and encoder family are unchanged from V1; the gains come from the data recipe plus scaling the teacher to ViT-G.
 
@@ -61,7 +61,7 @@ flowchart LR
 
 # Implementations
 
-Official PyTorch release under Apache-2.0 code; note the weights-license split: ViT-S weights are Apache-2.0, while ViT-B, ViT-L, and ViT-G weights are CC-BY-NC-4.0, restricting commercial use (stated in the repository README, not in the paper — verify directly before use).
+Official PyTorch release under Apache-2.0 code; note the weights-license split: ViT-S weights are Apache-2.0, while ViT-B, ViT-L, and ViT-G weights are CC-BY-NC-4.0, restricting commercial use (stated in the repository README, not in the paper). The README lists the ViT-G checkpoint as "Coming soon".
 
 # Assessment
 
@@ -80,7 +80,7 @@ Official PyTorch release under Apache-2.0 code; note the weights-license split: 
 **Limitations.**
 
 - The base model outputs relative affine-invariant depth; absolute metric depth requires a separate fine-tuning step on domain-specific data (Hypersim / VKITTI2).
-- ViT-B, ViT-L, and ViT-G pretrained weights are licensed **CC-BY-NC-4.0**, prohibiting commercial deployment; only ViT-S carries an Apache-2.0 weights license. This split is stated in the GitHub repository README only, not in the paper — confirm before use (?).
+- ViT-B, ViT-L, and ViT-G pretrained weights are licensed **CC-BY-NC-4.0**, prohibiting commercial deployment; only ViT-S carries an Apache-2.0 weights license. This split is stated in the GitHub repository README only, not in the paper.
 - Sky and human-head depth are failure cases of the synthetic-only DINOv2-G teacher; pseudo-labeled real images are the paper's fix (Figure 6, §4). §D lists other limitations: training on 62M images is computationally heavy, and the synthetic sets are not diverse enough.
 - On the conventional zero-shot benchmarks (KITTI, NYU-D, Sintel, ETH3D, DIODE) V2 is only comparable to V1, slightly worse on two datasets (§7.2, Table 2); its advantage shows on DA-2K and in qualitative detail. DA-2K figures are relative-order accuracy on 2K pixel pairs, selected partly by disagreement among four models, and do not replace dense benchmarks (§6.2).
 - Later generalised by Depth Anything 3, which follows DA2's teacher–student recipe with a new, larger synthetic-trained teacher and surpasses it on monocular depth benchmarks while extending to any-view geometry.

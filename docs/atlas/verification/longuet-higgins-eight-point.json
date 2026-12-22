@@ -3,31 +3,27 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-22",
   "verifier": "claude-opus-5-6",
-  "pageHash": "d195c7cb258c9db15e118596d93539439750cc9cf9738bead92d20f9bddb8256",
+  "pageHash": "f85589346822314344f423350a7e03d99bf92298db6278d778bf0544f3a6ed78",
   "sources": [
     {
       "id": "longuet-higgins1981-eight-point",
       "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.txt",
-      "cacheHash": "b5ef782994c6118cc9e8a5f52caa24028f22f6800036d3eed841096a704dc9ea",
-      "reason": "ocr_text_garbled: The .txt is OCR of a scanned Nature page: subscripts, Greek and equations are mangled; equations were confirmed on the PDF pages 1-2. The cache also contains the neighbouring unrelated Nature articles."
+      "cacheHash": "b5ef782994c6118cc9e8a5f52caa24028f22f6800036d3eed841096a704dc9ea"
     },
     {
       "id": "longuet-higgins1981-eight-point",
       "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.pdf",
-      "cacheHash": "be313a97e6fc02f73e454c905f20d2acc086a09e840b992c69e94d786c9a5208",
-      "reason": "ocr_text_garbled: The .txt is OCR of a scanned Nature page: subscripts, Greek and equations are mangled; equations were confirmed on the PDF pages 1-2. The cache also contains the neighbouring unrelated Nature articles."
+      "cacheHash": "be313a97e6fc02f73e454c905f20d2acc086a09e840b992c69e94d786c9a5208"
     },
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
-      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
-      "reason": "source_version_mismatch: Cache is 'In Defence of the 8-point Algorithm' (R. Hartley, GE-Corporate R&D), the ICCV 1995 conference version; the index cites IEEE TPAMI 19(6):580-593, 1997."
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c"
     },
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
-      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
-      "reason": "source_version_mismatch: Cache is 'In Defence of the 8-point Algorithm' (R. Hartley, GE-Corporate R&D), the ICCV 1995 conference version; the index cites IEEE TPAMI 19(6):580-593, 1997."
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d"
     }
   ],
   "status": "verified-with-findings",
@@ -300,7 +296,7 @@
   "findings": [
     {
       "id": "c032",
-      "claim": "R. I. Hartley. In Defense of the Eight-Point Algorithm. IEEE Transactions on Pattern Analysis and Machine Intelligence 19(6):580–593, 1997.",
+      "claim": "[pdf, ICCV 1995 version](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf)",
       "location": "References item 2; Historical context ('Hartley's 1997')",
       "verdict": "unverifiable",
       "category": "attribution",
@@ -308,9 +304,13 @@
       "sourceLocator": null,
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": null,
-      "note": "The cache is 'In Defence of the 8-point Algorithm' (GE-CRD affiliation, 8 short sections), i.e. the ICCV 1995 conference version, not the TPAMI 1997 journal paper; bibliographic details and any TPAMI-only content cannot be checked. All Hartley claims above were judged against the conference version.",
-      "proposedFix": "Cache the TPAMI 1997 version.",
-      "resolution": null
+      "note": "Resolved: Crossref 10.1109/34.601246: \"In defense of the eight-point algorithm\", Hartley, IEEE TPAMI 19(6):580-593, 1997-06. Crossref 10.1109/ICCV.1995.466816: \"In defence of the 8-point algorithm\", Hartley, Proceedings of IEEE International Conference on Computer Vision, pp. 1064-1070. The linked PDF (path ICCV-final) is headed \"In Defence of the 8-point Algorithm\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "doi:10.1109/34.601246; doi:10.1109/ICCV.1995.466816",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c034",
@@ -332,5 +332,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Targeted re-verification of the 2026-12-22 relation and caution edits; other items carried over."
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

@@ -23,7 +23,7 @@ implementations:
     commit: 41736238f5bced4debf3f2a12375d2466874866d
     framework: pytorch
     license: Apache-2.0
-    weights_license: Apache-2.0
+    weights_license: "varies by checkpoint: CC-BY-NC-4.0 (Nested, Giant, Large); Apache-2.0 (Base, Small, Metric-Large, Mono-Large)"
 ---
 
 # Motivation
@@ -68,7 +68,7 @@ Supervision transitions from ground-truth labels to teacher pseudo-labels at ste
 
 # Implementations
 
-Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights licenses.
+Official PyTorch release from ByteDance Seed; the code is Apache-2.0. Weights licenses vary by checkpoint: the repository README lists the Nested, Giant, and Large any-view models as CC BY-NC 4.0, and the Base, Small, Metric-Large, and Mono-Large models as Apache 2.0.
 
 # Assessment
 

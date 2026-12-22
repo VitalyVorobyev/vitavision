@@ -1,33 +1,29 @@
 {
   "slug": "pinhole-camera-model",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "de2dd5c68be0da20916343bd228c5955e9d95ca8af85767fc364dc4f1533a5d9",
   "sources": [
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: cache is Microsoft Research technical report MSR-TR-98-71 (last updated 2008); index cites the TPAMI 2000 article. Claims were judged against the TR."
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: cache is Microsoft Research technical report MSR-TR-98-71 (last updated 2008); index cites the TPAMI 2000 article. Claims were judged against the TR."
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text-empty: scanned PDF with no text layer; Tsai claims were read from PDF pages 5, 6, 8-10 and their quotes cannot be grepped."
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text-empty: scanned PDF with no text layer; Tsai claims were read from PDF pages 5, 6, 8-10 and their quotes cannot be grepped."
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     },
     {
       "id": "sturm2003-plane-based",
@@ -452,10 +448,14 @@
       "sourceQuote": "We simply take the apparent center of the computer image frame buffer to be the center.",
       "sourceLocator": "Sec. II-F, 'Issues concerning image origin', p. 330 (PDF p. 8)",
       "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Read from the PDF page (cache text-empty), so the quote cannot be grepped; expect downgrade to unverifiable. Weng also states Tsai [13] treats the principal point as known.",
+      "quoteVerified": true,
+      "note": "Resolved: docs/papers/.cache/tsai1987-versatile.pdf PDF p.8 (journal p. 330), Sec. II-F i): \"we do not include the image center (C_x, C_y) in the list of camera parameters to be calibrated. We simply take the apparent center of the computer image frame buffer to be the center.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile p. 330 (PDF p. 8)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c008",
@@ -467,9 +467,13 @@
       "sourceLocator": "Sec. II-B Step 4, p. 328 (PDF p. 6)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Tsai: s_x accommodates hardware timing mismatch / TV scanning imprecision. PDF-page quote; expect downgrade to unverifiable.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Resolved: docs/papers/.cache/tsai1987-versatile.pdf PDF p.6 (journal p. 328): \"an additional uncertainty parameter has to be introduced. This is due to [...] slight hardware timing mismatch between image acquisition hardware and camera scanning hardware, or the imprecision of the timing of TV scanning itself. [...] an unknown parameter s_x in (6a) is introduced to accommodate this uncertainty\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile p. 328 (PDF p. 6)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c013",
@@ -481,9 +485,13 @@
       "sourceLocator": "Sec. II-B Step 1, p. 327; Sec. II-F eq. (14a), p. 331 (PDF pp. 5, 9)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Tsai mentions yaw/pitch/roll when defining R and computes r1..r9 directly (eqs. 10-14). PDF-page quote (text-empty cache); expect downgrade to unverifiable.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Resolved: docs/papers/.cache/tsai1987-versatile.pdf PDF p.5 (journal p. 327): rotation \"defined as three separate rotations-yaw, pitch, and roll\"; PDF p.8, step b), eq. (10): \"Compute the five unknowns T_y^-1 r_1, T_y^-1 r_2, T_y^-1 T_x, T_y^-1 r_4, T_y^-1 r_5\" from a linear system.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile p. 327, 330 eq. 10 (PDF p. 5, 8)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c043",
@@ -495,9 +503,13 @@
       "sourceLocator": "Sec. II-B Step 2, p. 327 (PDF p. 5)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Plus s_x (Step 4). PDF-page quote; expect downgrade to unverifiable.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Resolved: docs/papers/.cache/tsai1987-versatile.pdf PDF p.7 (journal p. 329), intrinsic parameters: \"f effective focal length, or image plane to projective center distance\"; \"s_x uncertainty scale factor for x, due to TV camera scanning and acquisition timing error\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile p. 329 (PDF p. 7)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c048",
@@ -509,11 +521,15 @@
       "sourceLocator": null,
       "sourceId": "zhang2000-flexible",
       "quoteVerified": null,
-      "note": "Cache is the MSR-TR-98-71 technical report; the TPAMI volume/pages cannot be checked against it.",
+      "note": "Resolved: Crossref 10.1109/34.888718: \"A flexible new technique for camera calibration\", IEEE TPAMI 22(11):1330-1334, 2000, Zhang.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/34.888718",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

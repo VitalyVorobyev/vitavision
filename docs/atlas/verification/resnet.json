@@ -1,9 +1,9 @@
 {
   "slug": "resnet",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "3ab7574c34873f0c06a98bf0a27c4b2e1b3fbae7b67e652605dee6804820e977",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "43ba37c301d9060f00392ae72a2b12c458d2b7334e4362ab436d5dfc5093aa4a",
   "sources": [
     {
       "id": "he2016-resnet",
@@ -185,7 +185,7 @@
   "counts": {
     "match": 52,
     "derived": 2,
-    "mismatch": 0,
+    "mismatch": 1,
     "not-in-source": 0,
     "unverifiable": 4
   },
@@ -638,9 +638,13 @@
       "sourceLocator": null,
       "sourceId": "he2016-resnet",
       "quoteVerified": null,
-      "note": "The paper gives no ImageNet parameter counts; the figures are attributed to torchvision, which is not cached. Needs the torchvision model card / repo.",
+      "note": "Resolved: resnet.py \"num_params\": ResNet18 11689512; ResNet50 25557032; ResNet101 44549160; ResNet152 60192808.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "torchvision/models/resnet.py at pytorch/vision@afc54f7",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c022",
@@ -652,13 +656,17 @@
       "sourceLocator": null,
       "sourceId": "he2016-resnet",
       "quoteVerified": null,
-      "note": "The 'not as in the paper' comparison was removed. The remaining statement is a torchvision fact (repo not cached); it is self-consistent with the snippet, where stride is passed only to conv3x3 (conv2).",
+      "note": "Resolved: resnet.py: \"Bottleneck in torchvision places the stride for downsampling at 3x3 convolution(self.conv2)\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "torchvision/models/resnet.py at pytorch/vision@afc54f7",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c050",
-      "claim": "Pretrained torchvision weights are BSD-3-Clause licensed and cover five depth variants; the architecture supports replace_stride_with_dilation",
+      "claim": "Torchvision provides ImageNet-pretrained checkpoints for all five depth variants; its bottleneck variants also accept `replace_stride_with_dilation`, which replaces a stage's stride with dilated convolution.",
       "location": "Assessment > Strengths bullet 4; Implementations section",
       "verdict": "unverifiable",
       "category": "implementation-detail",
@@ -666,13 +674,17 @@
       "sourceLocator": null,
       "sourceId": "he2016-resnet",
       "quoteVerified": null,
-      "note": "torchvision repo/licence facts; not cached. (DETR's source confirms torchvision ships an ImageNet-pretrained ResNet, but not the licence or the dilation flag.)",
+      "note": "Resolved: resnet.py defines ResNet18/34/50/101/152_Weights and the argument \"replace_stride_with_dilation\"; BasicBlock raises \"Dilation > 1 not supported in BasicBlock\". README.md: \"The pre-trained models provided in this library may have their own licenses or terms and conditions derived from the dataset used for training.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "torchvision/models/resnet.py, README.md at pytorch/vision@afc54f7",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c055",
-      "claim": "implementations[1]: pytorch/vision @ afc54f7, BSD-3-Clause, weights_url resnet50-0676ba61.pth, weights_license BSD-3-Clause; 'de-facto practical reference'",
+      "claim": "ships pretrained ImageNet weights.",
       "location": "frontmatter implementations[1]; Implementations",
       "verdict": "unverifiable",
       "category": "implementation-detail",
@@ -680,11 +692,33 @@
       "sourceLocator": null,
       "sourceId": "he2016-resnet",
       "quoteVerified": null,
-      "note": "Repo, commit, weights and licence facts; not cached.",
+      "note": "Resolved: Commit exists (2024-10-04), not a fork; LICENSE \"BSD 3-Clause License\"; resnet.py: url=\"https://download.pytorch.org/models/resnet50-0676ba61.pth\" (HTTP 200).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "torchvision/models/resnet.py at pytorch/vision@afc54f7",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "weights_license: \"not stated separately (torchvision README: pre-trained models may have their own licenses)\"",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: README.md: \"The pre-trained models provided in this library may have their own licenses or terms and conditions derived from the dataset used for training.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at pytorch/vision@afc54f7",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to a wave 6 page added, judged by that page's verifier); body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

@@ -49,5 +49,5 @@ The method's accuracy depends on the baseline: the paper states it yields the mo
 # References
 
 1. H. C. Longuet-Higgins. *A computer algorithm for reconstructing a scene from two projections.* Nature 293(5828):133–135, 10 September 1981. [doi.org/10.1038/293133a0](https://doi.org/10.1038/293133a0)
-2. R. I. Hartley. *In Defense of the Eight-Point Algorithm.* IEEE Transactions on Pattern Analysis and Machine Intelligence 19(6):580–593, 1997. The successor: adds the normalisation step that makes the linear DLT usable on raw pixel coordinates. [pdf](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf)
+2. R. I. Hartley. *In Defense of the Eight-Point Algorithm.* IEEE Transactions on Pattern Analysis and Machine Intelligence 19(6):580–593, 1997. The successor: adds the normalisation step that makes the linear DLT usable on raw pixel coordinates. [pdf, ICCV 1995 version](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf)
 3. E. H. Thompson. *A rational algebraic formulation of the problem of relative orientation.* Photogrammetric Record 3(14):152–159, 1959. The iterative five-point predecessor that Longuet-Higgins's linear method displaced for routine use.

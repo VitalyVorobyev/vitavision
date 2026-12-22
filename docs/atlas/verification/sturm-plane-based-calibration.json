@@ -1,8 +1,8 @@
 {
   "slug": "sturm-plane-based-calibration",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "afcf7db6bcb7f953b25b980fc98f64ddb9b9f254e7c58b7c6de0655161e7aa07",
   "sources": [
     {
@@ -18,14 +18,12 @@
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: Cache is Microsoft Research Technical Report MSR-TR-98-71 (December 2, 1998; updated Dec 14 1998, Mar 25 1999, Aug 10 2002, Aug 13 2008); index cites IEEE TPAMI 2000 (doi 10.1109/34.888718). No ICCV 1999 or TPAMI text/metadata in cache."
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: Cache is Microsoft Research Technical Report MSR-TR-98-71 (December 2, 1998; updated Dec 14 1998, Mar 25 1999, Aug 10 2002, Aug 13 2008); index cites IEEE TPAMI 2000 (doi 10.1109/34.888718). No ICCV 1999 or TPAMI text/metadata in cache."
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     }
   ],
   "status": "verified-with-findings",
@@ -478,11 +476,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The cached zhang2000-flexible is MSR-TR-98-71 (Dec 1998, last updated 2008); the TPAMI volume/issue/pages are not in the cache. Judged against what the cache contains.",
-      "proposedFix": "None needed if the index metadata is trusted; otherwise register/cache the TPAMI version.",
-      "resolution": null
+      "note": "Resolved: Crossref: \"A flexible new technique for camera calibration\", Zhang, IEEE Transactions on Pattern Analysis and Machine Intelligence 22(11):1330-1334, 2000",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/34.888718",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

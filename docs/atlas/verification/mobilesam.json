@@ -1,9 +1,9 @@
 {
   "slug": "mobilesam",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "47d969b946ca4655179e5bab366877cdeeffca00a56111cb71ab71019151a793",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ab3e4fb4dc0932693a212cad61ecfb46ad39b01f5876ffe453f4714ac0cb0c63",
   "sources": [
     {
       "id": "zhang2023-mobilesam",
@@ -569,7 +569,7 @@
   "findings": [
     {
       "id": "c045",
-      "claim": "weights for the distilled TinyViT encoder and the YOLOv8-style object-aware detector are bundled in the same release",
+      "claim": "the distilled v1 weights (`mobile_sam.pt`) are in the repository, while the weights of the v2 object-aware detector are not: the README points to an external download. The v2 folder includes Ultralytics YOLO code marked AGPL-3.0.",
       "location": "Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -577,13 +577,17 @@
       "sourceLocator": null,
       "sourceId": "zhang2023-mobilesamv2",
       "quoteVerified": null,
-      "note": "Repository release contents are not covered by any cached source; needs the repo README at the pinned commit.",
+      "note": "Resolved: Tree has weights/mobile_sam.pt and MobileSAMv2/PromptGuidedDecoder/Prompt_guided_Mask_Decoder.pt, but no ObjectAwareModel.pt, which MobileSAMv2/Inference.py loads. README: \"Download the model weights from the checkpoints\" (a Google Drive link, HTTP 404 on 2026-12-22). MobileSAMv2/ultralytics/__init__.py: \"# Ultralytics YOLO, AGPL-3.0 license\", version 8.0.120.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "tree, README, MobileSAMv2/Inference.py at ChaoningZhang/MobileSAM@f706ad9",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c046",
-      "claim": "implementations[]: commit f706ad9c4eb7f219c00d9050e46328518ffb65d2, framework pytorch, license Apache-2.0",
+      "claim": "license: \"Apache-2.0 (bundled Ultralytics code in MobileSAMv2: AGPL-3.0)\"",
       "location": "frontmatter implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -591,9 +595,13 @@
       "sourceLocator": null,
       "sourceId": "zhang2023-mobilesam",
       "quoteVerified": null,
-      "note": "Licence, commit and framework are repo facts no cached source covers.",
+      "note": "Resolved: Commit exists (2026-05-05), not a fork, PyTorch code. LICENSE: \"Apache License Version 2.0, January 2004\". MobileSAMv2/ultralytics/__init__.py header: \"Ultralytics YOLO, AGPL-3.0 license\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, MobileSAMv2/ultralytics/__init__.py at ChaoningZhang/MobileSAM@f706ad9",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c057",
@@ -605,11 +613,15 @@
       "sourceLocator": null,
       "sourceId": "zhang2023-mobilesamv2",
       "quoteVerified": null,
-      "note": "Still unsupported by the source, but now explicitly labelled as editorial inference with the source's silence stated; acceptable as written.",
+      "note": "Resolved: Label: \"editorial inference; v2 does not analyse detector misses\". MobileSAMv2 §4.2 replaces the grid with prompts from the detector's boxes, so an object without a box gets no prompt.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; zhang2023-mobilesamv2 §4.2",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

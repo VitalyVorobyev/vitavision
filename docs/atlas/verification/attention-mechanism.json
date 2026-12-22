@@ -1,8 +1,8 @@
 {
   "slug": "attention-mechanism",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "ff3e692a49dd0ea54b3589f2a4fc2b4cf7c9d7f5b0b19c1bc017a4fe354b0ae9",
   "sources": [
     {
@@ -969,11 +969,15 @@
       "sourceLocator": null,
       "sourceId": "vaswani2017-attention",
       "quoteVerified": null,
-      "note": "Fix applied: the page now labels this as an implementation convention not from the cited sources, as proposed. Nothing further needed.",
+      "note": "Resolved: Label: \"(implementation convention, not from the cited sources)\". vaswani2017-attention, footnote on scaling: for components with mean 0 and variance 1, the dot product \"has mean 0 and variance d_k\"; the scale is applied to the finished sum, so the accumulator holds unscaled values.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; vaswani2017-attention, Sec. 3.2.1 footnote; page label",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

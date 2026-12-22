@@ -72,7 +72,7 @@ with temperature $\tau$. Coarse matches are selected by a confidence threshold p
 
 **Descriptor ambiguity in repetitive texture.** Periodic textures generate descriptors that are mutually similar across repetition periods; when several competitors are equidistant the ratio approaches 1 and the ratio test rejects most candidates, so few matches survive. Attention-based matchers partially mitigate this by propagating global scene context, but precision still degrades under severe repetition.
 
-**Cost-matrix conditioning.** The Sinkhorn algorithm operates on the exponential of the score matrix, which grows rapidly with score magnitude; a log-domain implementation is the usual implementation convention for numerical stability (not stated by SuperGlue). SuperGlue's matching descriptors are deliberately not $L_2$-normalised — their magnitude encodes confidence — so scores are unbounded.
+**Cost-matrix conditioning.** The Sinkhorn algorithm operates on the exponential of the score matrix, which grows rapidly with score magnitude; SuperGlue's released code runs the iterations in log space for numerical stability (an implementation choice the paper does not state). SuperGlue's matching descriptors are deliberately not $L_2$-normalised — their magnitude encodes confidence — so scores are unbounded.
 
 **Unmatched handling.** SuperGlue's dustbin is a single learned scalar filling the augmented row and column; LightGlue notes that the dustbin entangles the similarity scores of all points and yields suboptimal training dynamics. LightGlue's explicit matchability score decouples unmatchability from similarity, which is easier to predict and gives cleaner gradients.
 

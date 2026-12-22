@@ -17,6 +17,7 @@ import type {
     Feature,
     LabeledPointFeature,
     LineFeature,
+    OverlayToggles,
     PointFeature,
     PolylineFeature,
     RingMarkerFeature,
@@ -52,6 +53,12 @@ export function detectionKindOf(algorithmId: string | null | undefined): TargetK
 /** Whether an algorithm's overlay draws lattice edges (the Grid edges toggle means something). */
 export function hasLatticeOverlay(algorithmId: string | null | undefined): boolean {
     return isLatticeKind(detectionKindOf(algorithmId));
+}
+
+/** The overlay toggles that change what an algorithm's overlay draws. */
+export function overlayTogglesOf(algorithmId: string | null | undefined): (keyof OverlayToggles)[] {
+    if (hasLatticeOverlay(algorithmId)) return ["edges", "labels"];
+    return detectionKindOf(algorithmId) === "ringgrid" ? ["labels"] : [];
 }
 
 /** The feature types that are always a detection's; the hand-drawn types are one only when an algorithm made them. */
@@ -130,16 +137,21 @@ function markerOf(feature: ArUcoMarkerFeature): TargetMarker {
     return { id: feature.id, corners: feature.corners, label: markerId == null ? undefined : String(markerId) };
 }
 
+/** A ring's id, or its lattice cell when it has none (a plain ring carries no code). */
+function ringLabel({ meta }: RingMarkerFeature): string | undefined {
+    if (meta?.markerId != null) return String(meta.markerId);
+    return meta?.grid ? `${meta.grid.i},${meta.grid.j}` : undefined;
+}
+
 function ringOf(feature: RingMarkerFeature): TargetRing {
     const { outerEllipse: outer, innerEllipse: inner } = feature;
-    const markerId = feature.meta?.markerId;
     return {
         id: feature.id,
         x: feature.x,
         y: feature.y,
         outer: { rx: outer.a, ry: outer.b, angle: outer.angleDeg * DEG_TO_RAD },
         inner: { rx: inner.a, ry: inner.b, angle: inner.angleDeg * DEG_TO_RAD },
-        label: markerId == null ? undefined : String(markerId),
+        label: ringLabel(feature),
     };
 }
 

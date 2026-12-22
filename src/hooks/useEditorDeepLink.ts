@@ -20,6 +20,7 @@ const VALID_SAMPLE_IDS = new Set<SampleId>([
     "charuco",
     "markerboard",
     "ringgrid",
+    "ringgrid-plain",
     "puzzleboard",
     "puzzlepole",
     "parts",

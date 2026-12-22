@@ -284,5 +284,29 @@
         "y": 188
       }
     ]
+  },
+  "ringgrid-plain": {
+    "sample": "ringgrid-plain",
+    "total": 203,
+    "kinds": {
+      "ring_marker": 203
+    },
+    "firstPositions": [
+      {
+        "type": "ring_marker",
+        "x": 282.86264682751175,
+        "y": 472.16632951017164
+      },
+      {
+        "type": "ring_marker",
+        "x": 41.02278161942334,
+        "y": 553.8322307723994
+      },
+      {
+        "type": "ring_marker",
+        "x": 639.0656569636127,
+        "y": 605.5507430082736
+      }
+    ]
   }
 }

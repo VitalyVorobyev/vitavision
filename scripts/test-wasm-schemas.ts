@@ -1239,6 +1239,7 @@ const algos = {
     charuco: [(await import(A + 'calibrationTargets/charucoAdapter.ts')).charucoAlgorithm, 'charuco.png', (p, w, h, c) => handleCalibTarget('charuco', p, w, h, c)],
     markerboard: [(await import(A + 'calibrationTargets/markerboardAdapter.ts')).markerboardAlgorithm, 'markerboard.png', (p, w, h, c) => handleCalibTarget('markerboard', p, w, h, c)],
     ringgrid: [(await import(A + 'ringgrid/adapter.ts')).ringgridAlgorithm, 'ringgrid.png', (p, w, h, c) => handleRinggrid(p, w, h, c)],
+    'ringgrid-plain': [(await import(A + 'ringgrid/adapter.ts')).ringgridAlgorithm, 'ringgrid-plain.png', (p, w, h, c) => handleRinggrid(p, w, h, c)],
     radsym: [(await import(A + 'radsym/adapter.ts')).radsymAlgorithm, 'ringgrid.png', (p, w, h, c) => handleRadsym(p, w, h, c)],
     puzzleboard: [(await import(A + 'puzzleboard/adapter.ts')).puzzleboardAlgorithm, 'author_like_oblique.png', (p, w, h, c) => handlePuzzleboard(p, w, h, c)],
     puzzlepole: [(await import(A + 'puzzlepole/adapter.ts')).puzzlepoleAlgorithm, 'puzzlepole.png', (p, w, h, c) => handlePuzzlepole(p, w, h, c)],
@@ -1301,9 +1302,40 @@ if (rg.markers.some((m) => m.decode !== null && m.decode.best_id !== m.id))
     throw new Error('ringgrid: a decode belongs to another marker');
 const feature = ringgridAlgorithm.toFeatures(rg, 'run').find((f) => f.meta.kind === 'ringgrid_decoded');
 if (typeof feature?.meta.rotation !== 'number') throw new Error('ringgrid: a decoded marker feature lacks a rotation');
-if (!rg.summary.ransac || typeof rg.summary.ransac.mean_err_px !== 'number' || typeof rg.summary.board_complete !== 'boolean')
+if (!rg.summary.ransac || typeof rg.summary.ransac.mean_err_px !== 'number' || typeof rg.summary.board_frame?.complete !== 'boolean')
     throw new Error('ringgrid: summary lacks RANSAC statistics or board completeness: ' + JSON.stringify(rg.summary));
-console.log('PASS: ringgrid decoded ' + rg.summary.decoded_count + '/' + rg.summary.marker_count + ' (marker ' + decoded.id + ' rotation ' + decoded.decode.rotation + ' sectors), RANSAC ' + rg.summary.ransac.n_inliers + '/' + rg.summary.ransac.n_candidates + ', mean ' + rg.summary.ransac.mean_err_px.toFixed(2) + ' px, board complete ' + rg.summary.board_complete);
+console.log('PASS: ringgrid decoded ' + rg.summary.decoded_count + '/' + rg.summary.marker_count + ' (marker ' + decoded.id + ' rotation ' + decoded.decode.rotation + ' sectors), RANSAC ' + rg.summary.ransac.n_inliers + '/' + rg.summary.ransac.n_candidates + ', mean ' + rg.summary.ransac.mean_err_px.toFixed(2) + ' px, board complete ' + rg.summary.board_frame.complete);
+
+// 1b. The plain sample: no ids, and every cell of its target spec found once, at its place on the board.
+// Row r of the hex lattice holds long_row_cols rings (one fewer on odd rows, half a step in); columns are
+// pitch * sqrt(3) apart, rows pitch * 1.5; cell (0, 0) is the ring at the middle of the middle row.
+{
+    const plainConfig = ringgridAlgorithm.sampleDefaults['ringgrid-plain'];
+    const { rows, long_row_cols: cols, pitch_mm: pitch } = plainConfig.board.lattice;
+    const middle = (rows - 1) / 2;
+    const cells = new Map();
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols - (r % 2); c++) {
+            const column = c + (r % 2) / 2;
+            const q = column - (cols - 1) / 2 - (r - middle) / 2;
+            cells.set(q + ',' + (r - middle), [column * pitch * Math.sqrt(3), r * pitch * 1.5]);
+        }
+    }
+    const plain = await handleRinggrid(...image('ringgrid-plain.png'), plainConfig);
+    if (plain.markers.length !== cells.size)
+        throw new Error('ringgrid-plain: ' + plain.markers.length + ' markers, the spec has ' + cells.size);
+    if (plain.summary.board_frame?.kind !== 'absolute' || !plain.summary.board_frame.complete)
+        throw new Error('ringgrid-plain: board frame ' + JSON.stringify(plain.summary.board_frame));
+    for (const m of plain.markers) {
+        const key = m.grid_coord && m.grid_coord.i + ',' + m.grid_coord.j;
+        const mm = cells.get(key);
+        if (m.id !== null || !mm) throw new Error('ringgrid-plain: unexpected marker ' + JSON.stringify([m.id, m.grid_coord]));
+        if (Math.hypot(m.board_xy_mm.x - mm[0], m.board_xy_mm.y - mm[1]) > 1e-3)
+            throw new Error('ringgrid-plain: cell ' + key + ' at ' + JSON.stringify(m.board_xy_mm) + ' mm, the spec has ' + mm);
+        cells.delete(key);
+    }
+    console.log('PASS: ringgrid-plain: ' + plain.markers.length + ' markers without ids, one per cell of the target spec, at its board position');
+}
 
 // 2. chessboard: quality and cell_size pass through the worker.
 const { handleCalibTarget } = await import(W + 'calibTargets.ts');

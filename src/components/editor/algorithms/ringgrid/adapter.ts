@@ -5,7 +5,7 @@ import { detectRinggridWasm, generateRinggridHeatmap } from "../../../../lib/was
 
 import { createConfigForm } from "../createConfigForm";
 import { runConfigOf, keepRunConfig } from "../runConfig";
-import { initialConfig } from "./config";
+import { initialConfig, plainSampleConfig } from "./config";
 import { schema } from "./schema";
 import { ui } from "./ui";
 
@@ -13,29 +13,34 @@ const RAD_TO_DEG = 180 / Math.PI;
 /** A ringgrid code has 16 sectors; its decoded rotation is reported in sectors. */
 const DEG_PER_CODE_SECTOR = 360 / 16;
 
+/** Whether the run's target has rings without a code, so there is nothing to decode. */
+const isPlainBoard = (result: RinggridDetectResult): boolean =>
+    (runConfigOf(result).board as { coding?: { kind?: string } } | undefined)?.coding?.kind === "plain";
+
 const toSummary = (result: RinggridDetectResult): AlgorithmSummaryEntry[] => {
-    const { marker_count, decoded_count, ransac, board_complete, runtime_ms } = result.summary;
-    const rows: AlgorithmSummaryEntry[] = [
-        { label: "Markers", value: `${marker_count}` },
-        { label: "Decoded", value: `${decoded_count} / ${marker_count}` },
-    ];
+    const { marker_count, decoded_count, ransac, board_frame, runtime_ms } = result.summary;
+    const rows: AlgorithmSummaryEntry[] = [{ label: "Markers", value: `${marker_count}` }];
+    if (!isPlainBoard(result)) {
+        rows.push({ label: "Decoded", value: `${decoded_count} / ${marker_count}` });
+    }
     if (ransac) {
         rows.push(
             { label: "RANSAC inliers", value: `${ransac.n_inliers} / ${ransac.n_candidates}` },
             { label: "Mean reproj. error", value: `${ransac.mean_err_px.toFixed(2)} px` },
         );
     }
-    if (board_complete !== null) {
-        rows.push({ label: "Board complete", value: board_complete ? "yes" : "no" });
+    if (board_frame) {
+        rows.push({ label: "Board complete", value: board_frame.complete ? "yes" : "no" });
     }
     rows.push({ label: "Runtime", value: `${runtime_ms.toFixed(2)} ms` });
     return rows;
 };
 
-/** Group of a marker: its code was read, it was labelled without reading it, or it is unlabelled. */
+/** Group of a marker: its code was read, it has an id without reading it, only a lattice cell, or no label. */
 const markerKind = (marker: RinggridDetectResult["markers"][number]): string => {
     if (marker.decode) return "ringgrid_decoded";
-    return marker.id !== null ? "ringgrid_undecoded" : "ringgrid_proposal";
+    if (marker.id !== null) return "ringgrid_undecoded";
+    return marker.grid_coord ? "ringgrid" : "ringgrid_proposal";
 };
 
 const toDiagnostics = (result: RinggridDetectResult): DiagnosticEntry[] => {
@@ -45,6 +50,15 @@ const toDiagnostics = (result: RinggridDetectResult): DiagnosticEntry[] => {
                 level: "warning",
                 message: "No markers detected",
                 detail: "Check that the board parameters match the target in the image.",
+            },
+        ];
+    }
+    if (result.summary.board_frame?.kind === "relative_canonical") {
+        return [
+            {
+                level: "info",
+                message: "Board origin not resolved",
+                detail: "Grid coordinates are relative to the detected grid, not to the board's origin.",
             },
         ];
     }
@@ -78,6 +92,7 @@ const toFeatures = (result: RinggridDetectResult, runId: string): Feature[] => {
         meta: {
             kind: markerKind(marker),
             markerId: marker.id,
+            grid: marker.grid_coord ?? undefined,
             score: marker.confidence,
             // Parametric angle on the outer ellipse from its major axis (ringgrid `DecodeMetrics::rotation`).
             rotation: marker.decode ? marker.decode.rotation * DEG_PER_CODE_SECTOR : undefined,
@@ -93,6 +108,7 @@ export const ringgridAlgorithm: AlgorithmDefinition = {
     initialConfig,
     sampleDefaults: {
         ringgrid: { ...initialConfig },
+        "ringgrid-plain": plainSampleConfig,
     },
     executionModes: ["wasm"],
     ConfigComponent: createConfigForm({ schema, ui }),

@@ -130,6 +130,7 @@ function sortByBoardCoords(features: Feature[]): Feature[] {
 
 function sortFeaturesForDisplay(key: string, features: Feature[]): Feature[] {
     if (
+        key === "algo:ringgrid" ||
         key === "algo:ringgrid_decoded" ||
         key === "algo:ringgrid_undecoded" ||
         key === "algo:ringgrid_proposal" ||

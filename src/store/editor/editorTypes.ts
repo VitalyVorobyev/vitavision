@@ -21,6 +21,7 @@ export type SampleId =
     | "charuco"
     | "markerboard"
     | "ringgrid"
+    | "ringgrid-plain"
     | "puzzleboard"
     | "puzzlepole"
     | "parts"

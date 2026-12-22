@@ -286,8 +286,20 @@ export interface RinggridRansacStats {
     p95_err_px: number;
 }
 
+/** The frame of the markers' lattice coordinates; absent when no marker was labelled. */
+export interface RinggridBoardFrame {
+    /**
+     * `absolute`: anchored on the board's origin cell by the codes or the origin dots.
+     * `relative_canonical`: a plain board whose origin was not resolved. Its coordinates are fixed only up to
+     * the lattice's symmetry, and its markers have no `board_xy_mm`.
+     */
+    kind: "absolute" | "relative_canonical";
+    /** Every target cell was found. */
+    complete: boolean;
+}
+
 export interface RinggridDetectedMarker {
-    /** Identified codeword id; null when the marker was found but not identified. */
+    /** Identified codeword id; null when the marker was not identified or carries no code. */
     id: number | null;
     confidence: number;
     center: FramePoint;
@@ -296,6 +308,8 @@ export interface RinggridDetectedMarker {
     /** Null for a marker labelled without reading its code (e.g. added by completion). */
     decode: RinggridDecodeMetrics | null;
     fit: RinggridFitMetrics | null;
+    /** Lattice cell: `(q, r)` on a hex board, `(col, row)` on a rect one. Null for an unlabelled marker. */
+    grid_coord: { i: number; j: number } | null;
     board_xy_mm: FramePoint | null;
 }
 
@@ -310,8 +324,7 @@ export interface RinggridDetectResult {
         /** Markers whose code was read (a `decode` block). */
         decoded_count: number;
         ransac: RinggridRansacStats | null;
-        /** `board_frame.complete`: every target cell was found. Null when no board frame was labelled. */
-        board_complete: boolean | null;
+        board_frame: RinggridBoardFrame | null;
         runtime_ms: number;
     };
     markers: RinggridDetectedMarker[];

@@ -34,6 +34,14 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         recommendedAlgorithms: ["Ring Grid", "Radial Symmetry"],
     },
     {
+        id: "sample-ringgrid-plain",
+        src: "/ringgrid-plain.png",
+        name: "Plain Ring Grid (rendered)",
+        sampleId: "ringgrid-plain",
+        description: "Rings without a code on a hex lattice, with three origin dots.",
+        recommendedAlgorithms: ["Ring Grid"],
+    },
+    {
         id: "sample-puzzleboard",
         src: "/author_like_oblique.png",
         name: "PuzzleBoard",

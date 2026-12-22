@@ -369,6 +369,7 @@ function mockRinggridWasmResult(markerCount: number) {
             ransac_inlier_ratio_inner: 0.93,
             h_reproj_err_px: 0.54,
         },
+        grid_coord: { i, j: 0 },
         board_xy_mm: { x: i * 8.0, y: 0 },
     }));
 
@@ -382,7 +383,7 @@ function mockRinggridWasmResult(markerCount: number) {
             marker_count: markerCount,
             decoded_count: markerCount,
             ransac: null,
-            board_complete: null,
+            board_frame: null,
             runtime_ms: 250.0,
         },
         markers,

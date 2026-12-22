@@ -11,6 +11,7 @@ import {
 import type { Feature, ToolType } from "../../../store/editor/useEditorStore";
 import type { DrawingController } from "../hooks/useDrawing";
 import AnnotationLayers, { type MoveDraft } from "./AnnotationLayers";
+import RegionTag from "./RegionTag";
 import { isMovable, movedGeometry, type Point2 } from "./drawing";
 import { bboxToShape, ellipseToShape, shapeToBbox, shapeToEllipse } from "./shapeConvert";
 
@@ -56,6 +57,8 @@ interface AnnotationLayerProps {
     /** Every feature by id, so a hit on any layer (a detection's too) maps back to its feature. */
     featureById: ReadonlyMap<string, Feature>;
     selectedId: string | null;
+    /** The annotation the selected algorithm runs on, and what it is to it. */
+    region: { featureId: string; label: string } | null;
     onSelect: (id: string | null) => void;
     onUpdate: (id: string, partial: Partial<Feature>) => void;
     /** A touch tap picked a feature (or the background): the touch counterpart of hovering it. */
@@ -77,6 +80,7 @@ export default function AnnotationLayer({
     annotations,
     featureById,
     selectedId,
+    region,
     onSelect,
     onUpdate,
     onTap,
@@ -125,6 +129,19 @@ export default function AnnotationLayer({
                 : null
         : null;
 
+    // The tag follows the shape through a drag that has not been committed yet.
+    const drawnRegion = region && (annotations.find((feature) => feature.id === region.featureId) ?? null);
+    const regionInMotion = ((): Feature | null => {
+        if (!drawnRegion) return null;
+        if (moving?.id === drawnRegion.id) {
+            return { ...drawnRegion, ...movedGeometry(drawnRegion, moving.delta) } as Feature;
+        }
+        if (edit?.id === drawnRegion.id && drawnRegion.type === "bbox") {
+            return { ...drawnRegion, ...shapeToBbox(edit.shape) };
+        }
+        return drawnRegion;
+    })();
+
     return (
         <>
             <AnnotationLayers
@@ -133,6 +150,7 @@ export default function AnnotationLayer({
                 moving={moving}
                 editingId={editable?.id ?? null}
             />
+            {region && regionInMotion && <RegionTag feature={regionInMotion} label={region.label} />}
             <DraftShape shape={drawing.preview} />
             <StageSurface
                 onPress={(press) => {

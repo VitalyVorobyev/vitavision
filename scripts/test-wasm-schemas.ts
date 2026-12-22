@@ -1057,7 +1057,7 @@ const outside = radii.filter((r) => !(r >= 18 && r <= 27));
 if (outside.length) throw new Error('radsym starting config: radii outside 18..27: ' + outside.slice(0, 5).join(', '));
 console.log('PASS: radsym starting config on ringgrid.png -> ' + start.circles.length + ' circles, radius ' + Math.min(...radii).toFixed(1) + '..' + Math.max(...radii).toFixed(1));
 // The centres against the ringgrid detector's on the same image: the median distance of the
-// matched circles stays below 1.2 px (0.8 px measured; 2.1 px with one radial-centre step).
+// matched circles stays below 0.9 px (0.49 px measured; 1.11 px with the library's radial-centre step).
 const rg = await import('@vitavision/ringgrid');
 await rg.default();
 const rgDetector = new rg.RinggridDetector(rg.default_board_json());
@@ -1068,8 +1068,8 @@ const centreErrors = start.circles
     .filter((d) => d < 8)
     .sort((a, b) => a - b);
 const medianError = centreErrors[Math.floor(centreErrors.length / 2)];
-if (centreErrors.length < 60 || !(medianError < 1.2))
-    throw new Error('radsym centres vs ringgrid: ' + centreErrors.length + ' matched, median ' + medianError + ' px, expected >= 60 and < 1.2');
+if (centreErrors.length < 60 || !(medianError < 0.9))
+    throw new Error('radsym centres vs ringgrid: ' + centreErrors.length + ' matched, median ' + medianError + ' px, expected >= 60 and < 0.9');
 console.log('PASS: radsym centres agree with ringgrid centres: ' + centreErrors.length + ' matched, median ' + medianError.toFixed(2) + ' px');
 for (const [label, config] of storedConfigs(radsymAlgorithm)) {
     const result = await handleRadsym(pixels, png.width, png.height, config);
@@ -1093,6 +1093,124 @@ process.exit(0);
 `,
     },
     {
+        name: "@vitavision/corrmatch and @vitavision/vision-metrology against the sample scenes' truth",
+        code: `
+${HELPERS}
+const { PNG } = await import('pngjs');
+const { readFileSync } = await import('fs');
+const W = ${JSON.stringify(fileURLToPath(new URL("../src/lib/wasm/worker/", import.meta.url)))};
+const A = ${JSON.stringify(ADAPTERS_DIR)};
+const { PARTS, PLATE, laserCentre } = await import(${JSON.stringify(fileURLToPath(new URL("./generate-lab-samples.ts", import.meta.url)))});
+const { resolveRegion, sampleRegion } = await import(A + 'region.ts');
+const { bboxToShape } = await import(A + '../annotations/shapeConvert.ts');
+const { templateMatchAlgorithm } = await import(A + 'templateMatch/adapter.ts');
+const { shapeMatchAlgorithm } = await import(A + 'shapeMatch/adapter.ts');
+const { caliperAlgorithm } = await import(A + 'caliper/adapter.ts');
+const { laserStripeAlgorithm } = await import(A + 'laserStripe/adapter.ts');
+const { handleTemplateMatch } = await import(W + 'corrmatch.ts');
+const { handleShapeMatch, handleCaliper, handleLaserStripe } = await import(W + 'visionMetrology.ts');
+const fail = (message) => { throw new Error(message); };
+const image = (file) => {
+    const png = PNG.sync.read(readFileSync('public/' + file));
+    return [new Uint8Array(png.data), png.width, png.height];
+};
+
+// 1. The snapshots the stored configs are written against are the live library defaults, and
+// every stored config is the whole document (both libraries reject an unknown key).
+const cm = await import('@vitavision/corrmatch');
+const vm = await import('@vitavision/vision-metrology');
+await cm.default();
+await vm.default();
+const { TEMPLATE_MATCH_DEFAULTS } = await import(A + 'templateMatch/config.ts');
+const { SHAPE_MATCH_DEFAULTS } = await import(A + 'shapeMatch/config.ts');
+const { CALIPER_DEFAULTS } = await import(A + 'caliper/config.ts');
+const { LASER_STRIPE_DEFAULTS } = await import(A + 'laserStripe/config.ts');
+assertSame('TEMPLATE_MATCH_DEFAULTS', TEMPLATE_MATCH_DEFAULTS, JSON.parse(cm.default_config_json()));
+assertSame('SHAPE_MATCH_DEFAULTS', SHAPE_MATCH_DEFAULTS, JSON.parse(vm.shape_match_default_config_json()));
+assertSame('CALIPER_DEFAULTS', CALIPER_DEFAULTS, JSON.parse(vm.caliper_default_config_json()));
+assertSame('LASER_STRIPE_DEFAULTS', LASER_STRIPE_DEFAULTS, JSON.parse(vm.laser_stripe_default_config_json()));
+console.log('PASS: the four default snapshots equal the live library defaults');
+
+// 2. Pixel centres, on a scene whose truth needs no renderer: bright pixels 40..59 x 30..49 have
+// their edges at 39.5 and 59.5, and their outline is what the editor draws around that block.
+const blank = new Uint8Array(100 * 80 * 4).fill(255);
+for (let y = 0; y < 80; y++) for (let x = 0; x < 100; x++) {
+    const v = x >= 40 && x < 60 && y >= 30 && y < 50 ? 200 : 40;
+    blank.fill(v, (y * 100 + x) * 4, (y * 100 + x) * 4 + 3);
+}
+const bar = await handleCaliper(blank, 100, 80, caliperAlgorithm.initialConfig, { shape: 'line', x0: 20, y0: 39.5, x1: 80, y1: 39.5 });
+bar.edges.forEach((edge, i) => Math.abs(edge.x - [39.5, 59.5][i]) < 0.02 && Math.abs(edge.y - 39.5) < 1e-6 || fail('caliper edge ' + i + ' at ' + edge.x + ', ' + edge.y));
+const pixelBlock = { shape: 'box', x: 30, y: 20, width: 40, height: 40 };
+for (const [algo, handle] of [[templateMatchAlgorithm, handleTemplateMatch], [shapeMatchAlgorithm, handleShapeMatch]]) {
+    const found = algo.toFeatures(await handle(blank, 100, 80, algo.initialConfig, pixelBlock), 'run');
+    const best = found.map(bboxToShape).sort((a, b) => Math.abs(a.rotation) - Math.abs(b.rotation))[0];
+    // The box's outline is centred on the bright block: (49.5, 39.5).
+    Math.hypot(best.cx - 49.5, best.cy - 39.5) < 0.05 || fail(algo.id + ' box centre ' + best.cx + ', ' + best.cy + ', expected 49.5, 39.5');
+}
+console.log('PASS: pixel centres: caliper edges at 39.5 and 59.5, match boxes centred on 49.5, 39.5');
+
+// The region the editor adds to the sample, read back as a run reads it.
+const seeded = (algo, sample, [, width, height]) => {
+    const feature = sampleRegion(algo, sample, []);
+    return resolveRegion(algo.region, [feature], null, { width, height }).region;
+};
+const RAD = Math.PI / 180;
+
+// 3. parts.png: every copy of the bracket, nothing else, where the scene put it. The truth of a
+// match is the taught box carried along by the pose of its bracket relative to the first one.
+const parts = image('parts.png');
+for (const [algo, handle, tolerance] of [
+    [templateMatchAlgorithm, handleTemplateMatch, { px: 0.1, deg: 0.2 }],
+    [shapeMatchAlgorithm, handleShapeMatch, { px: 0.02, deg: 0.02 }],
+]) {
+    const region = seeded(algo, 'parts', parts);
+    const result = await handle(...parts, algo.initialConfig, region);
+    const boxes = algo.toFeatures(result, 'run').map(bboxToShape);
+    boxes.length === PARTS.length || fail(algo.id + ': ' + boxes.length + ' matches on parts.png, expected ' + PARTS.length);
+    const centre = [region.x + (region.width - 1) / 2 - PARTS[0].x, region.y + (region.height - 1) / 2 - PARTS[0].y];
+    let worst = { px: 0, deg: 0 };
+    for (const part of PARTS) {
+        const [cos, sin] = [Math.cos(part.angleDeg * RAD), Math.sin(part.angleDeg * RAD)];
+        const truth = [part.x + cos * centre[0] - sin * centre[1], part.y + sin * centre[0] + cos * centre[1]];
+        const errors = boxes.map((box) => ({
+            px: Math.hypot(box.cx - truth[0], box.cy - truth[1]),
+            deg: Math.abs(((box.rotation / RAD - part.angleDeg + 540) % 360) - 180),
+        }));
+        const best = errors.sort((a, b) => a.px - b.px)[0];
+        worst = { px: Math.max(worst.px, best.px), deg: Math.max(worst.deg, best.deg) };
+    }
+    worst.px <= tolerance.px && worst.deg <= tolerance.deg || fail(algo.id + ' on parts.png: worst ' + JSON.stringify(worst) + ', tolerance ' + JSON.stringify(tolerance));
+    console.log('PASS: ' + algo.id + ' finds the 6 brackets: worst ' + worst.px.toFixed(3) + ' px, ' + worst.deg.toFixed(3) + ' deg (tolerance ' + tolerance.px + ' px, ' + tolerance.deg + ' deg)');
+}
+
+// 4. plate.png: the slot's two edges and its width.
+const plate = image('plate.png');
+const line = seeded(caliperAlgorithm, 'plate', plate);
+const slot = await handleCaliper(...plate, caliperAlgorithm.initialConfig, line);
+slot.rejected === null && slot.edges.length === 2 && slot.pairs.length === 1 || fail('caliper on plate.png: ' + JSON.stringify(slot));
+const across = [Math.cos(PLATE.pose.angleDeg * RAD), Math.sin(PLATE.pose.angleDeg * RAD)];
+const edgeErrors = slot.edges.map((edge, i) => Math.abs((edge.x - PLATE.pose.x) * across[0] + (edge.y - PLATE.pose.y) * across[1] - (i === 0 ? -0.5 : 0.5) * PLATE.slotWidth));
+const widthError = Math.abs(slot.pairs[0].width - PLATE.slotWidth);
+Math.max(...edgeErrors) <= 0.05 && widthError <= 0.1 || fail('caliper on plate.png: edges off by ' + edgeErrors + ' px, width by ' + widthError);
+console.log('PASS: caliper on plate.png: width ' + slot.pairs[0].width.toFixed(3) + ' px, truth ' + PLATE.slotWidth + ' (edges within ' + Math.max(...edgeErrors).toFixed(3) + ' px, tolerance 0.05)');
+const flat = await handleCaliper(...plate, caliperAlgorithm.initialConfig, { shape: 'line', x0: 10, y0: 20, x1: 60, y1: 20 });
+flat.rejected === 'no_edge' && caliperAlgorithm.diagnostics(flat)[0].message === 'No edge along the line' || fail('caliper off the plate: ' + flat.rejected);
+console.log('PASS: a line across nothing is a "no_edge" rejection, not an error');
+
+// 5. laser.png: the stripe's centre in every row that has one, no centre in the shadow.
+const laser = await handleLaserStripe(...image('laser.png'), laserStripeAlgorithm.initialConfig);
+const wrong = laser.samples.filter((s) => s.valid !== (laserCentre(s.scan) !== null));
+wrong.length === 0 || fail('laser-stripe: rows ' + wrong.map((s) => s.scan) + ' are valid where the scene has no stripe, or the reverse');
+const centreErrors = laser.samples.filter((s) => s.valid).map((s) => Math.abs(s.center - laserCentre(s.scan)));
+const rms = Math.sqrt(centreErrors.reduce((sum, e) => sum + e * e, 0) / centreErrors.length);
+rms <= 0.03 && Math.max(...centreErrors) <= 0.1 || fail('laser-stripe: rms ' + rms + ' px, worst ' + Math.max(...centreErrors));
+const traces = laserStripeAlgorithm.toFeatures(laser, 'run');
+traces.length === 2 || fail('laser-stripe: ' + traces.length + ' polylines, expected 2 around the gap');
+console.log('PASS: laser-stripe on laser.png: ' + centreErrors.length + ' rows, rms ' + rms.toFixed(3) + ' px, worst ' + Math.max(...centreErrors).toFixed(3) + ' px (tolerance 0.03 / 0.1), 2 polylines');
+process.exit(0);
+`,
+    },
+    {
         name: "end to end: stored configs through the real worker handlers",
         code: `
 ${HELPERS}
@@ -1112,6 +1230,9 @@ const { handlePuzzleboard } = await import(W + 'puzzleboard.ts');
 const { handlePuzzlepole } = await import(W + 'puzzlepole.ts');
 const { handleRinggrid } = await import(W + 'ringgrid.ts');
 const { handleRadsym } = await import(W + 'radsym.ts');
+const { handleTemplateMatch } = await import(W + 'corrmatch.ts');
+const { handleShapeMatch, handleCaliper, handleLaserStripe } = await import(W + 'visionMetrology.ts');
+const { resolveRegion, sampleRegion } = await import(A + 'region.ts');
 const algos = {
     'chess-corners': [(await import(A + 'chessCorners/adapter.ts')).chessCornersAlgorithm, 'chessboard.png', (p, w, h, c) => handleChessCorners(p, w, h, c)],
     chessboard: [(await import(A + 'calibrationTargets/chessboardAdapter.ts')).chessboardAlgorithm, 'chessboard.png', (p, w, h, c) => handleCalibTarget('chessboard', p, w, h, c)],
@@ -1121,6 +1242,10 @@ const algos = {
     radsym: [(await import(A + 'radsym/adapter.ts')).radsymAlgorithm, 'ringgrid.png', (p, w, h, c) => handleRadsym(p, w, h, c)],
     puzzleboard: [(await import(A + 'puzzleboard/adapter.ts')).puzzleboardAlgorithm, 'author_like_oblique.png', (p, w, h, c) => handlePuzzleboard(p, w, h, c)],
     puzzlepole: [(await import(A + 'puzzlepole/adapter.ts')).puzzlepoleAlgorithm, 'puzzlepole.png', (p, w, h, c) => handlePuzzlepole(p, w, h, c)],
+    'template-match': [(await import(A + 'templateMatch/adapter.ts')).templateMatchAlgorithm, 'parts.png', handleTemplateMatch],
+    'shape-match': [(await import(A + 'shapeMatch/adapter.ts')).shapeMatchAlgorithm, 'parts.png', handleShapeMatch],
+    caliper: [(await import(A + 'caliper/adapter.ts')).caliperAlgorithm, 'plate.png', handleCaliper],
+    'laser-stripe': [(await import(A + 'laserStripe/adapter.ts')).laserStripeAlgorithm, 'laser.png', (p, w, h, c) => handleLaserStripe(p, w, h, c)],
 };
 let n = 0;
 for (const [id, [algo, file, run]] of Object.entries(algos)) {
@@ -1128,18 +1253,22 @@ for (const [id, [algo, file, run]] of Object.entries(algos)) {
     const sampleKey = expected[id].sample;
     // The editor runs an algorithm with the sample default for its sample, else the initial config.
     const config = algo.sampleDefaults?.[sampleKey] ?? algo.initialConfig;
-    const result = await run(new Uint8Array(png.data), png.width, png.height, config);
-    const features = algo.toFeatures(result, 'run');
+    // The region the editor adds to the sample comes first in the feature list, as in the browser.
+    const seeded = sampleRegion(algo, sampleKey, []);
+    const region = seeded && resolveRegion(algo.region, [seeded], null, png).region;
+    const result = await run(new Uint8Array(png.data), png.width, png.height, config, region);
+    const features = [...(seeded ? [seeded] : []), ...algo.toFeatures(result, 'run')];
     const kinds = {};
     for (const f of features) kinds[f.type] = (kinds[f.type] ?? 0) + 1;
     if (features.length !== expected[id].total || JSON.stringify(Object.entries(kinds).sort()) !== JSON.stringify(Object.entries(expected[id].kinds).sort()))
         throw new Error(id + ': ' + features.length + ' features ' + JSON.stringify(kinds) + ', e2e fixture has ' + expected[id].total + ' ' + JSON.stringify(expected[id].kinds));
     const first = features[0];
     const want = expected[id].firstPositions[0];
-    if (Math.abs(first.x - want.x) > 1e-3 || Math.abs(first.y - want.y) > 1e-3)
-        throw new Error(id + ': first feature at ' + first.x + ',' + first.y + ', fixture has ' + want.x + ',' + want.y);
+    const [firstX, firstY] = first.points ?? [first.x, first.y];
+    if (Math.abs(firstX - want.x) > 1e-3 || Math.abs(firstY - want.y) > 1e-3)
+        throw new Error(id + ': first feature at ' + firstX + ',' + firstY + ', fixture has ' + want.x + ',' + want.y);
     n++;
-    console.log('PASS: ' + id + ' on ' + file + ' -> ' + features.length + ' features, first at ' + first.x.toFixed(2) + ',' + first.y.toFixed(2) + ' (matches e2e fixture)');
+    console.log('PASS: ' + id + ' on ' + file + ' -> ' + features.length + ' features, first at ' + firstX.toFixed(2) + ',' + firstY.toFixed(2) + ' (matches e2e fixture)');
 }
 process.exit(0);
 `,

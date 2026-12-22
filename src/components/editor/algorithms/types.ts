@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 
 import type { Feature, SampleId } from "../../../store/editor/useEditorStore";
 import type { HeatmapColormap, HeatmapImage } from "../../../lib/heatmap";
+import type { RunRegion } from "../../../lib/types";
 
 export interface AlgorithmSummaryEntry {
     label: string;
@@ -49,6 +50,13 @@ export interface AlgorithmHeatmap {
     }) => Promise<HeatmapImage>;
 }
 
+/** The region an algorithm reads: a hand-drawn bounding box or line, and what it stands for. */
+export interface RegionSpec {
+    shape: RunRegion["shape"];
+    /** What the region is to the algorithm ("Template", "Line"): its name in the panel and on the canvas. */
+    label: string;
+}
+
 export interface AlgorithmDefinition {
     id: string;
     title: string;
@@ -56,12 +64,22 @@ export interface AlgorithmDefinition {
     blogSlug?: string;
     initialConfig: unknown;
     sampleDefaults?: Partial<Record<SampleId, unknown>>;
+    /** Set for an algorithm that runs on a region the user draws; it cannot run without one. */
+    region?: RegionSpec;
+    /** The region the editor adds when a sample is opened with this algorithm. */
+    sampleRegions?: Partial<Record<SampleId, RunRegion>>;
     ConfigComponent: ComponentType<AlgorithmConfigFormProps<unknown>>;
     executionModes?: ["wasm"];
     /** Server-side stub — always throws. Kept for interface compatibility. */
     run: (args: { key: string; storageMode: string; config: unknown }) => Promise<unknown>;
-    /** Client-side WASM execution path. Called with decoded image pixels. */
-    runWasm?: (args: { pixels: Uint8Array; width: number; height: number; config: unknown }) => Promise<unknown>;
+    /** Client-side WASM execution path. Called with decoded image pixels, and the region when the algorithm reads one. */
+    runWasm?: (args: {
+        pixels: Uint8Array;
+        width: number;
+        height: number;
+        config: unknown;
+        region?: RunRegion | undefined;
+    }) => Promise<unknown>;
     toFeatures: (result: unknown, runId: string) => Feature[];
     summary: (result: unknown) => AlgorithmSummaryEntry[];
     diagnostics?: (result: unknown) => DiagnosticEntry[];

@@ -19,6 +19,12 @@ const KIND_LABELS: Record<string, string> = {
     ringgrid_undecoded: "Undecoded markers",
     ringgrid_proposal: "Marker proposals",
     radsym_circle: "Circles",
+    template_match: "Template matches",
+    shape_match: "Shape matches",
+    caliper_pair: "Widths",
+    caliper_edge: "Edges",
+    caliper_region: "Measured strip",
+    laser_stripe: "Stripe",
 };
 
 const TYPE_LABELS: Record<string, string> = {

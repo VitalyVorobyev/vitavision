@@ -14,13 +14,22 @@ import { useShallow } from "zustand/react/shallow";
 
 import AnnotationLayer from "./annotations/AnnotationLayer";
 import CircleOverlay from "./overlay/CircleOverlay";
-import { isDetectionFeature, detectionGroups, hasLatticeOverlay, toTargetDetection } from "./overlay/targetDetection";
+import MeasurementOverlay from "./overlay/MeasurementOverlay";
+import {
+    isDetectionFeature,
+    isMeasurementFeature,
+    detectionGroups,
+    hasLatticeOverlay,
+    toTargetDetection,
+} from "./overlay/targetDetection";
 import FeatureTooltip, { type DirectedPointTooltipState } from "./canvas/FeatureTooltip";
 import CanvasControlsPopover from "./canvas/CanvasControlsPopover";
 import { useCursorReadout } from "./hooks/useCursorReadout";
 import { usePixelSampler } from "./hooks/usePixelSampler";
 import { useDrawing } from "./hooks/useDrawing";
 import { useAlgorithmHeatmap } from "./algorithms/useAlgorithmHeatmap";
+import { useLoadedAlgorithm } from "./algorithms/useLoadedAlgorithm";
+import { useRunRegion } from "./algorithms/useRunRegion";
 import UncertaintyOverlay, { UNCERTAINTY_SCALE } from "./overlay/UncertaintyOverlay";
 import { isFeatureVisible } from "../../store/editor/featureGroups";
 import {
@@ -52,6 +61,7 @@ export default function CanvasWorkspace() {
         updateFeature,
         selectedFeatureId,
         setSelectedFeatureId,
+        selectedAlgorithmId,
         lastAlgorithmResult,
         featureGroupVisibility,
         overlayVisibility,
@@ -76,6 +86,7 @@ export default function CanvasWorkspace() {
             updateFeature: s.updateFeature,
             selectedFeatureId: s.selectedFeatureId,
             setSelectedFeatureId: s.setSelectedFeatureId,
+            selectedAlgorithmId: s.selectedAlgorithmId,
             lastAlgorithmResult: s.lastAlgorithmResult,
             featureGroupVisibility: s.featureGroupVisibility,
             overlayVisibility: s.overlayVisibility,
@@ -115,15 +126,17 @@ export default function CanvasWorkspace() {
         () => (overlayVisibility.annotations ? visibleGroups.filter((feature) => !isDetectionFeature(feature)) : []),
         [visibleGroups, overlayVisibility.annotations],
     );
-    // Circles are drawn at their radius by `CircleOverlay`; the target overlay takes the rest.
+    // Circles are drawn at their radius by `CircleOverlay`, boxes, lines and polylines by
+    // `MeasurementOverlay`; the target overlay takes the rest.
     const circles = useMemo(
         () => visible.filter((feature): feature is CircleFeature => feature.type === "circle"),
         [visible],
     );
+    const measurements = useMemo(() => visible.filter(isMeasurementFeature), [visible]);
     const detections = useMemo(
         () =>
             detectionGroups(
-                visible.filter((feature) => feature.type !== "circle"),
+                visible.filter((feature) => feature.type !== "circle" && !isMeasurementFeature(feature)),
                 lastAlgorithmResult,
             ).map((group) => ({
                 key: group.key,
@@ -133,6 +146,11 @@ export default function CanvasWorkspace() {
     );
     const selection = useMemo(() => (selectedFeatureId === null ? [] : [selectedFeatureId]), [selectedFeatureId]);
     const gridOverlay = overlayVisibility.algorithmOverlay;
+
+    const runRegion = useRunRegion(useLoadedAlgorithm(selectedAlgorithmId));
+    const region = runRegion?.resolved
+        ? { featureId: runRegion.resolved.featureId, label: runRegion.spec.label }
+        : null;
 
     // Corners that carry a position covariance (chess-corners with Uncertainty on).
     const uncertain = useMemo(
@@ -313,6 +331,8 @@ export default function CanvasWorkspace() {
                         />
                     ))}
 
+                    <MeasurementOverlay features={measurements} selectedIds={selection} layerIdPrefix="det" />
+
                     <CircleOverlay circles={circles} selectedIds={selection} layerIdPrefix="det" />
 
                     {overlayVisibility.uncertainty && <UncertaintyOverlay corners={uncertain} />}
@@ -323,6 +343,7 @@ export default function CanvasWorkspace() {
                         annotations={annotations}
                         featureById={featureById}
                         selectedId={selectedFeatureId}
+                        region={region}
                         onSelect={setSelectedFeatureId}
                         onUpdate={updateFeature}
                         onTap={tooltipAt}

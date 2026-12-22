@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 
+import type { RunRegion } from "../../../lib/types";
 import { decodeImageUrl } from "../../../lib/wasm/imageDecoder";
 
 import type { AlgorithmDefinition, AlgorithmRunResult, AlgorithmSummaryEntry } from "./types";
@@ -27,6 +28,8 @@ interface RunAlgorithmParams {
     config: unknown;
     imageSrc: string | null;
     imageName: string | null;
+    /** The region to run on, for an algorithm that reads one. */
+    region?: RunRegion | undefined;
 }
 
 interface UseAlgorithmRunnerResult {
@@ -50,7 +53,7 @@ export default function useAlgorithmRunner(): UseAlgorithmRunnerResult {
     const [summary, setSummary] = useState<AlgorithmSummaryEntry[]>([]);
 
     const runAlgorithm = useCallback(async (params: RunAlgorithmParams): Promise<AlgorithmRunResult | null> => {
-        const { algorithm, config, imageSrc } = params;
+        const { algorithm, config, imageSrc, region } = params;
         if (!imageSrc) {
             setError("No active image. Select an image in gallery first.");
             return null;
@@ -67,7 +70,7 @@ export default function useAlgorithmRunner(): UseAlgorithmRunnerResult {
             }
 
             setStage("processing");
-            const result = await algorithm.runWasm!({ pixels, width, height, config });
+            const result = await algorithm.runWasm!({ pixels, width, height, config, region });
 
             const summaryEntries = algorithm.summary(result);
             setSummary(summaryEntries);

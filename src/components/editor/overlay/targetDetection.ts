@@ -12,10 +12,13 @@ import {
 import type { PuzzleBoardDetectResult } from "../../../lib/types";
 import type {
     ArUcoMarkerFeature,
+    BBoxFeature,
     DirectedPointFeature,
     Feature,
     LabeledPointFeature,
+    LineFeature,
     PointFeature,
+    PolylineFeature,
     RingMarkerFeature,
 } from "../../../store/editor/useEditorStore";
 
@@ -51,7 +54,7 @@ export function hasLatticeOverlay(algorithmId: string | null | undefined): boole
     return isLatticeKind(detectionKindOf(algorithmId));
 }
 
-/** The feature types that are always a detection's. A `point` is one only when an algorithm made it. */
+/** The feature types that are always a detection's; the hand-drawn types are one only when an algorithm made them. */
 const DETECTION_TYPES = new Set<Feature["type"]>([
     "directed_point",
     "ring_marker",
@@ -60,10 +63,19 @@ const DETECTION_TYPES = new Set<Feature["type"]>([
     "labeled_point",
 ]);
 
-/** Whether a feature belongs to a detection overlay rather than to the annotation layers (manual `point`, `line`, …). */
+/** Whether a feature belongs to a detection overlay rather than to the annotation layers (hand-drawn `point`, `line`, …). */
 export function isDetectionFeature(feature: Feature): boolean {
-    if (feature.type === "point") return feature.source === "algorithm";
-    return DETECTION_TYPES.has(feature.type);
+    return feature.source === "algorithm" || DETECTION_TYPES.has(feature.type);
+}
+
+/** A box, line or polyline an algorithm made: `MeasurementOverlay` draws these. */
+export type MeasurementFeature = BBoxFeature | LineFeature | PolylineFeature;
+
+export function isMeasurementFeature(feature: Feature): feature is MeasurementFeature {
+    return (
+        feature.source === "algorithm" &&
+        (feature.type === "bbox" || feature.type === "line" || feature.type === "polyline")
+    );
 }
 
 function directedCorner(feature: DirectedPointFeature): TargetCorner {

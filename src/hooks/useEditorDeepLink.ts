@@ -22,6 +22,9 @@ const VALID_SAMPLE_IDS = new Set<SampleId>([
     "ringgrid",
     "puzzleboard",
     "puzzlepole",
+    "parts",
+    "plate",
+    "laser",
     "upload",
 ]);
 

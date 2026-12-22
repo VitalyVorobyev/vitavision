@@ -3,12 +3,14 @@
  * Web Worker (`wasmWorker.ts`).
  *
  * `WorkerRequest` is a discriminated union: a `DetectionRequest` runs one of
- * the eight registered algorithms and carries `algorithm`; a `CommandRequest`
+ * the registered algorithms and carries `algorithm`; a `CommandRequest`
  * selects a non-detection operation (render/generate/measure) by `command`
  * alone and never carries `algorithm` — the worker dispatch never reads it
  * for those, so earlier revisions that filled it with a placeholder value
  * were carrying a field with no effect.
  */
+
+import type { RunRegion } from "../../types";
 
 export type AlgorithmType =
     | "chess-corners"
@@ -18,7 +20,11 @@ export type AlgorithmType =
     | "ringgrid"
     | "radsym"
     | "puzzleboard"
-    | "puzzlepole";
+    | "puzzlepole"
+    | "template-match"
+    | "shape-match"
+    | "caliper"
+    | "laser-stripe";
 
 export type WorkerCommand =
     | "radsym-heatmap"
@@ -35,7 +41,7 @@ export type WorkerCommand =
     | "render-ringgrid-screen-target"
     | "simulate-camera";
 
-/** Runs one of the eight registered algorithms against real pixel data. A
+/** Runs one of the registered algorithms against real pixel data. A
  * missing `command` (the common case) is equivalent to `"detect"`. */
 export interface DetectionRequest {
     id: number;
@@ -45,6 +51,8 @@ export interface DetectionRequest {
     width: number;
     height: number;
     config: unknown;
+    /** The region the user drew, for the algorithms that read one. */
+    region?: RunRegion | undefined;
 }
 
 /** A non-detection command. `pixels`/`width`/`height` are real for commands

@@ -134,3 +134,42 @@ describe("normalizeImportedFeatures", () => {
         expect(result[0]!.type).toBe("aruco_marker");
     });
 });
+
+describe("seedRegion", () => {
+    const region = makePoint("region");
+    const ids = () => useEditorStore.getState().features.map((f) => f.id);
+
+    beforeEach(() => useEditorStore.getState().setImage("a.png", 10, 10, "a", "parts"));
+
+    it("adds the region and selects it", () => {
+        useEditorStore.getState().seedRegion("template-match", region);
+        expect(ids()).toEqual(["region"]);
+        expect(useEditorStore.getState().selectedFeatureId).toBe("region");
+    });
+
+    it("does not bring a deleted or cleared region back", () => {
+        const { seedRegion, deleteFeature, clearFeatures } = useEditorStore.getState();
+        seedRegion("template-match", region);
+        deleteFeature("region");
+        seedRegion("template-match", makePoint("again"));
+        expect(ids()).toEqual([]);
+
+        seedRegion("caliper", region);
+        clearFeatures();
+        seedRegion("caliper", makePoint("again"));
+        expect(ids()).toEqual([]);
+    });
+
+    it("an algorithm that had nothing to add has had its turn", () => {
+        useEditorStore.getState().seedRegion("template-match", null);
+        useEditorStore.getState().seedRegion("template-match", region);
+        expect(ids()).toEqual([]);
+    });
+
+    it("starts over on another image", () => {
+        useEditorStore.getState().seedRegion("template-match", null);
+        useEditorStore.getState().setImage("b.png", 10, 10, "b", "parts");
+        useEditorStore.getState().seedRegion("template-match", region);
+        expect(ids()).toEqual(["region"]);
+    });
+});

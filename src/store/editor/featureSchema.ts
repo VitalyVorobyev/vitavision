@@ -40,6 +40,7 @@ const baseFeatureSchema = z.object({
             offsetCells: z.object({ di: z.number(), dj: z.number() }).nullable().optional(),
             ringness: z.number().optional(),
             coverage: z.number().optional(),
+            width: z.number().optional(),
             status: z.string().optional(),
         })
         .optional(),
@@ -75,6 +76,7 @@ const bboxFeatureSchema = baseFeatureSchema.extend({
     width: z.number(),
     height: z.number(),
     rotation: z.number(),
+    contour: z.array(z.number()).optional(),
 });
 
 const ellipseFeatureSchema = baseFeatureSchema.extend({

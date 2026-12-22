@@ -49,4 +49,28 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         description: "Rendered camera view of a 24 × 12 PuzzlePole on a 153 mm cylinder.",
         recommendedAlgorithms: ["PuzzlePole"],
     },
+    {
+        id: "sample-parts",
+        src: "/parts.png",
+        name: "Brackets (rendered)",
+        sampleId: "parts",
+        description: "Six copies of one bracket at different rotations, between other parts.",
+        recommendedAlgorithms: ["Template Match", "Shape Match"],
+    },
+    {
+        id: "sample-plate",
+        src: "/plate.png",
+        name: "Machined Plate (rendered)",
+        sampleId: "plate",
+        description: "A plate with bores and a slot 56.4 px wide.",
+        recommendedAlgorithms: ["Caliper"],
+    },
+    {
+        id: "sample-laser",
+        src: "/laser.png",
+        name: "Laser Line (rendered)",
+        sampleId: "laser",
+        description: "A laser line across a raised step, with a shadowed gap.",
+        recommendedAlgorithms: ["Laser Stripe"],
+    },
 ];

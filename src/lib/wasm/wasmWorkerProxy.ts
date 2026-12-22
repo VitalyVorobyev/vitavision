@@ -9,6 +9,15 @@ import type { AlgorithmType, WorkerCommand, WorkerResponse } from "./worker/prot
 import type { RingGridConfig } from "../../components/targetgen/types";
 import type { SimulateCameraRequest, SimulateCameraResult } from "./worker/camsim";
 import type { HeatmapColormap, HeatmapImage } from "../heatmap";
+import type {
+    BoxRegion,
+    CaliperResult,
+    LaserStripeResult,
+    LineRegion,
+    RunRegion,
+    ShapeMatchResult,
+    TemplateMatchResult,
+} from "../types";
 
 let worker: Worker | null = null;
 let nextId = 0;
@@ -47,6 +56,7 @@ function postDetection(
     width: number,
     height: number,
     config: unknown,
+    region?: RunRegion,
 ): Promise<unknown> {
     return new Promise((resolve, reject) => {
         const id = nextId++;
@@ -54,7 +64,7 @@ function postDetection(
 
         const w = getWorker();
         w.postMessage(
-            { id, algorithm, pixels, width, height, config },
+            { id, algorithm, pixels, width, height, config, region },
             [pixels.buffer], // Transfer ownership for zero-copy
         );
     });
@@ -153,6 +163,49 @@ export async function detectPuzzlepoleWasm(
     config: unknown,
 ): Promise<unknown> {
     return postDetection("puzzlepole", pixels, width, height, config);
+}
+
+/** Matches of the template cut from `region` (corrmatch). */
+export async function matchTemplateWasm(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: unknown,
+    region: BoxRegion,
+): Promise<TemplateMatchResult> {
+    return postDetection("template-match", pixels, width, height, config, region) as Promise<TemplateMatchResult>;
+}
+
+/** Matches of the edge model taught from `region` (vision-metrology). */
+export async function matchShapeWasm(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: unknown,
+    region: BoxRegion,
+): Promise<ShapeMatchResult> {
+    return postDetection("shape-match", pixels, width, height, config, region) as Promise<ShapeMatchResult>;
+}
+
+/** Edges and edge pairs along `region` (vision-metrology). */
+export async function measureCaliperWasm(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: unknown,
+    region: LineRegion,
+): Promise<CaliperResult> {
+    return postDetection("caliper", pixels, width, height, config, region) as Promise<CaliperResult>;
+}
+
+/** The centre of a bright stripe, one sample per row or column (vision-metrology). */
+export async function extractLaserStripeWasm(
+    pixels: Uint8Array,
+    width: number,
+    height: number,
+    config: unknown,
+): Promise<LaserStripeResult> {
+    return postDetection("laser-stripe", pixels, width, height, config) as Promise<LaserStripeResult>;
 }
 
 export async function generatePuzzleboardPngWasm(

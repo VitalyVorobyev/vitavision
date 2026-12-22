@@ -20,6 +20,16 @@ export function generateId(): string {
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
+/** Grey values of RGBA pixels (BT.601 luma, in 1/256ths); a grey image keeps its values. */
+export function rgbaToGray(rgba: Uint8Array): Uint8Array {
+    const gray = new Uint8Array(rgba.length >> 2);
+    for (let i = 0; i < gray.length; i++) {
+        const at = i * 4;
+        gray[i] = (77 * rgba[at]! + 150 * rgba[at + 1]! + 29 * rgba[at + 2]! + 128) >> 8;
+    }
+    return gray;
+}
+
 // ── Point helpers ────────────────────────────────────────────────────────────
 
 /** Convert WASM point (which may be [x,y] array or {x,y} object) to {x,y}. */

@@ -79,6 +79,8 @@ interface EditorState {
     toolVersion: number;
     selectedFeatureId: string | null;
     features: Feature[];
+    /** The algorithms whose sample region has had its turn on this image (see `seedRegion`). */
+    seededRegions: string[];
 
     /** The stage's view; `null` until the stage has been measured (it then opens fit). */
     view: StageView | null;
@@ -112,6 +114,11 @@ interface EditorState {
     deleteFeature: (id: string) => void;
     setFeatures: (features: Feature[]) => void;
     replaceAlgorithmFeatures: (algorithmId: string, features: Feature[]) => void;
+    /**
+     * Give an algorithm its starting region on this image: adds and selects `region`, or adds
+     * nothing when it is `null`. Once per algorithm and image, so a deleted region stays deleted.
+     */
+    seedRegion: (algorithmId: string, region: Feature | null) => void;
 
     setView: (view: StageView | null) => void;
 
@@ -151,6 +158,7 @@ const freshImageState = (
     imageHeight: height,
     simulation: null,
     features: [],
+    seededRegions: [],
     selectedFeatureId: null,
     lastAlgorithmResult: null,
     runHistory: [],
@@ -185,6 +193,7 @@ export const useEditorStore = create<EditorState>((set) => ({
     toolVersion: 0,
     selectedFeatureId: null,
     features: [],
+    seededRegions: [],
 
     view: null,
 
@@ -258,6 +267,18 @@ export const useEditorStore = create<EditorState>((set) => ({
             return {
                 features: [...retained, ...incoming],
                 selectedFeatureId: selectedStillExists ? state.selectedFeatureId : null,
+            };
+        }),
+
+    seedRegion: (algorithmId, region) =>
+        set((state) => {
+            if (state.seededRegions.includes(algorithmId)) return state;
+            const seededRegions = [...state.seededRegions, algorithmId];
+            if (!region) return { seededRegions };
+            return {
+                seededRegions,
+                features: [...state.features, normalizeFeature(region)],
+                selectedFeatureId: region.id,
             };
         }),
 

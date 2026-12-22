@@ -16,7 +16,17 @@ export type FeatureType =
     | "circle"
     | "labeled_point";
 export type FeatureSource = "manual" | "algorithm";
-export type SampleId = "chessboard" | "charuco" | "markerboard" | "ringgrid" | "puzzleboard" | "puzzlepole" | "upload";
+export type SampleId =
+    | "chessboard"
+    | "charuco"
+    | "markerboard"
+    | "ringgrid"
+    | "puzzleboard"
+    | "puzzlepole"
+    | "parts"
+    | "plate"
+    | "laser"
+    | "upload";
 
 export interface Point2D {
     x: number;
@@ -56,6 +66,8 @@ export interface FeatureMeta {
     offsetCells?: CellOffset | null | undefined;
     ringness?: number | undefined;
     coverage?: number | undefined;
+    /** A measured width in px: between a caliper's edge pair, or of a laser stripe. */
+    width?: number | undefined;
 }
 
 export interface BaseFeature {
@@ -100,6 +112,8 @@ export interface BBoxFeature extends BaseFeature {
     width: number;
     height: number;
     rotation: number;
+    /** Points detected on the part in the box, `[x0, y0, x1, y1, …]`, in no particular order. */
+    contour?: number[] | undefined;
 }
 
 export interface EllipseFeature extends BaseFeature {

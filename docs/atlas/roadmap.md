@@ -132,7 +132,11 @@ exposed.
   crate, and `getrandom` with `wasm_js`. The module is 2.1 MB gzipped after a size build, because the
   facade links every detector and workflow, so feature gates come before a package. Not tried: a browser.
 - **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page
-  (a change in the library repository). Due now for chess-corners, calib-targets, ringgrid and radsym.
+  (a change in the library repository). chess-corners: merged, live with its next release. ringgrid: the lab
+  gained lattice coordinates for plain boards and a plain-board sample; its redirect follows this change.
+  Owner's call, because their demos do more than the labs: calib-targets (multi-config sweep, corner
+  uncertainty on boards, raw JSON) and radsym (gradient view, raw proposals, stage timings, ground truth,
+  five synthetic samples). vision-metrology keeps its playbook.
 
 ### M4 — Verification debt
 

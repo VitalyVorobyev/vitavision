@@ -7,7 +7,6 @@ languages: [rust, python, wasm]
 mode: native
 links:
   repo: "https://github.com/VitalyVorobyev/chess-corners-rs"
-  demo: "https://vitalyvorobyev.github.io/chess-corners-rs/demo/"
   docs: "https://vitalyvorobyev.github.io/chess-corners-rs/"
   crates: "https://crates.io/crates/chess-corners"
   pypi: "https://pypi.org/project/chess-corners/"
@@ -24,4 +23,4 @@ The detector offers two responses, the ChESS ring response and a Radon ray-sum r
 
 The workbench button opens this site's editor with the ChESS detector and a chessboard sample image already selected. Press Run to see the detected corners drawn over the image, then change the configuration and run again. The editor runs the WebAssembly package, so the configuration it shows is the library's own.
 
-The library is for anyone who needs chessboard corners as the first step of camera calibration, and for readers who want to see how the ChESS and Radon responses behave on a real image. The library's own browser demo is linked below.
+The library is for anyone who needs chessboard corners as the first step of camera calibration, and for readers who want to see how the ChESS and Radon responses behave on a real image.

@@ -3767,7 +3767,6 @@ export const labPages: LabIndexEntry[] = [
       "mode": "native",
       "links": {
         "repo": "https://github.com/VitalyVorobyev/chess-corners-rs",
-        "demo": "https://vitalyvorobyev.github.io/chess-corners-rs/demo/",
         "docs": "https://vitalyvorobyev.github.io/chess-corners-rs/",
         "crates": "https://crates.io/crates/chess-corners",
         "pypi": "https://pypi.org/project/chess-corners/",
@@ -4065,7 +4064,6 @@ export const labPages: LabIndexEntry[] = [
       "mode": "native",
       "links": {
         "repo": "https://github.com/VitalyVorobyev/ringgrid",
-        "demo": "https://vitalyvorobyev.github.io/ringgrid/demo/",
         "docs": "https://vitalyvorobyev.github.io/ringgrid/",
         "crates": "https://crates.io/crates/ringgrid",
         "pypi": "https://pypi.org/project/ringgrid/",

@@ -46,6 +46,18 @@ test("a sample starts with its region, and a deleted one stays deleted", async (
     await expect(regionRow(page)).toHaveText("Part96 × 96 px");
 });
 
+test("edited settings and the chosen algorithm survive a run", async ({ page }) => {
+    await openEditor(page, { algo: "charuco", sample: "charuco" });
+    await page.getByRole("combobox", { name: "Algorithm" }).click();
+    await page.getByRole("option", { name: "Chessboard" }).click();
+    await page.getByRole("switch", { name: "Uncertainty" }).click();
+    await runAlgorithm(page, "Chessboard");
+
+    await page.getByRole("radio", { name: "Configure" }).click();
+    await expect(page.getByRole("combobox", { name: "Algorithm" })).toHaveText("Chessboard");
+    await expect(page.getByRole("switch", { name: "Uncertainty" })).toBeChecked();
+});
+
 test("a box drawn from the panel's button is the template of the next run", async ({ page }) => {
     await openEditor(page, { algo: "template-match", sample: "parts" });
     await page.getByRole("button", { name: "Delete", exact: true }).click();

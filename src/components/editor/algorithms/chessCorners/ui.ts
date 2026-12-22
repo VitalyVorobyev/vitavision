@@ -22,18 +22,6 @@ export function strategyOf(config: unknown): DetectorStrategy {
     return strategy !== null && typeof strategy === "object" && "radon" in strategy ? "radon" : "chess";
 }
 
-/** The library's propagated position uncertainty, with the image noise estimated per image. */
-export const PROPAGATED_UNCERTAINTY = { propagated: { noise: "estimate" } } as const;
-
-/**
- * Whether a `DetectorConfig` document asks for a position uncertainty (anything but `"off"`).
- * The form offers it as one switch (`StrategyConfigForm`), not as the schema's field.
- */
-export const uncertaintyOn = (config: unknown): boolean => {
-    const uncertainty = (config as { uncertainty?: unknown } | null)?.uncertainty;
-    return uncertainty !== undefined && uncertainty !== "off";
-};
-
 const chessGroups: UiGroup[] = [
     { id: "detection", title: "Detection", fields: chessDetectionPaths("") },
     { id: "pyramid", title: "Pyramid", collapsible: true, fields: [chessPyramidPath("")] },

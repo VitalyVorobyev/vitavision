@@ -32,10 +32,10 @@ import { useLoadedAlgorithm } from "./algorithms/useLoadedAlgorithm";
 import { useRunRegion } from "./algorithms/useRunRegion";
 import UncertaintyOverlay, { UNCERTAINTY_SCALE } from "./overlay/UncertaintyOverlay";
 import { isFeatureVisible } from "../../store/editor/featureGroups";
+import { hasCovariance } from "../../store/editor/features";
 import {
     useEditorStore,
     type CircleFeature,
-    type DirectedPointFeature,
     type Feature,
     type OverlayVisibilityKey,
 } from "../../store/editor/useEditorStore";
@@ -152,15 +152,8 @@ export default function CanvasWorkspace() {
         ? { featureId: runRegion.resolved.featureId, label: runRegion.spec.label }
         : null;
 
-    // Corners that carry a position covariance (chess-corners with Uncertainty on).
-    const uncertain = useMemo(
-        () =>
-            visible.filter(
-                (feature): feature is DirectedPointFeature =>
-                    feature.type === "directed_point" && feature.covariance !== undefined,
-            ),
-        [visible],
-    );
+    // Corners that carry a position covariance (a corner or board detector run with Uncertainty on).
+    const uncertain = useMemo(() => visible.filter(hasCovariance), [visible]);
 
     const image = useMemo(() => ({ width: imageWidth, height: imageHeight }), [imageWidth, imageHeight]);
     const hasLattice = lastAlgorithmResult ? hasLatticeOverlay(lastAlgorithmResult.algorithmId) : false;

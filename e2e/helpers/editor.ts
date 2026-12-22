@@ -51,15 +51,20 @@ export async function runAlgorithm(page: Page, title: string): Promise<void> {
     await expect(page.getByText(`${title} Results`, { exact: true })).toBeVisible({ timeout: 90_000 });
 }
 
+/** Click a button that downloads a JSON file and parse the file. */
+export async function downloadedJson(page: Page, button: Locator): Promise<unknown> {
+    const [download] = await Promise.all([page.waitForEvent("download"), button.click()]);
+    const stream = await download.createReadStream();
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) chunks.push(chunk as Buffer);
+    return JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown;
+}
+
 /** Export through the Features panel button and parse the downloaded JSON. */
 export async function exportFeatures(page: Page): Promise<ExportedFeature[]> {
     const exportButton = page.getByRole("button", { name: "Export", exact: true });
     await expect(exportButton).toBeEnabled();
-    const [download] = await Promise.all([page.waitForEvent("download"), exportButton.click()]);
-    const stream = await download.createReadStream();
-    const chunks: Buffer[] = [];
-    for await (const chunk of stream) chunks.push(chunk as Buffer);
-    const parsed = JSON.parse(Buffer.concat(chunks).toString("utf8")) as { version?: unknown; features?: unknown };
+    const parsed = (await downloadedJson(page, exportButton)) as { version?: unknown; features?: unknown };
     if (parsed.version !== FEATURE_FILE_VERSION)
         throw new Error(`feature export is version ${String(parsed.version)}, expected ${FEATURE_FILE_VERSION}`);
     if (!Array.isArray(parsed.features)) throw new Error("feature export has no features array");

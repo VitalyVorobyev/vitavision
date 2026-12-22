@@ -3,9 +3,16 @@ import type { UiGroup } from "@vitavision/forms";
 import { boardUi, chessDetectorPaths, chessboardKnobPaths, chessboardTuningPath } from "../../chessDetectorUi";
 import { schema } from "./schema";
 
+const boardGroup: UiGroup = {
+    id: "board",
+    title: "Board",
+    fields: ["board.rows", "board.cols", "board.circle_diameter_rel"],
+};
+const circlesGroup: UiGroup = { id: "circles", title: "Expected circles", fields: ["board.circles"] };
+
 const groups: UiGroup[] = [
-    { id: "board", title: "Board", fields: ["board.rows", "board.cols", "board.circle_diameter_rel"] },
-    { id: "circles", title: "Expected circles", fields: ["board.circles"] },
+    boardGroup,
+    circlesGroup,
     { id: "chessboard", title: "Chessboard detector", collapsible: true, fields: chessboardKnobPaths("chessboard") },
     { id: "corners", title: "Corner detector", collapsible: true, fields: chessDetectorPaths("chess") },
     {
@@ -35,9 +42,13 @@ const groups: UiGroup[] = [
     },
 ];
 
-export const { hiddenPaths, ui } = boardUi({
+/** The whole board spec: its cell size, otherwise under Advanced, is all that is left of that group. */
+const sweepGroups: UiGroup[] = [{ ...boardGroup, fields: [...boardGroup.fields, "board.cell_size"] }, circlesGroup];
+
+export const { hiddenPaths, ui, sweepUi } = boardUi({
     schema,
     groups,
+    sweepGroups,
     chessboardPrefix: "chessboard",
     fields: {
         "board.rows": { label: "Rows", hint: "Total number of rows of squares on the marker board." },

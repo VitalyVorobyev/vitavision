@@ -3941,7 +3941,6 @@ export const labPages: LabIndexEntry[] = [
       "mode": "native",
       "links": {
         "repo": "https://github.com/VitalyVorobyev/calib-targets-rs",
-        "demo": "https://vitalyvorobyev.github.io/calib-targets-rs/demo/",
         "docs": "https://vitalyvorobyev.github.io/calib-targets-rs/",
         "crates": "https://crates.io/crates/calib-targets",
         "pypi": "https://pypi.org/project/calib-targets/",

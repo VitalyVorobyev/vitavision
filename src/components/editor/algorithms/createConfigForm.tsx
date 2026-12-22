@@ -1,6 +1,7 @@
 import { SchemaValueForm, type JsonSchema, type RenderField, type UiSchema } from "@vitavision/forms";
 import type { ComponentType } from "react";
 
+import { BoardConfigForm, type BoardFormSpec } from "./BoardConfigForm";
 import type { AlgorithmConfigFormProps } from "./types";
 
 /**
@@ -33,4 +34,11 @@ export function createConfigForm(options: {
         );
     }
     return SchemaConfigForm;
+}
+
+/** The config form of a board detector with nothing of its own beyond its schema. */
+export function createBoardForm(spec: BoardFormSpec): ComponentType<AlgorithmConfigFormProps<unknown>> {
+    return function BoardForm(props) {
+        return <BoardConfigForm {...spec} {...props} />;
+    };
 }

@@ -1,9 +1,10 @@
 import { useMemo } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { Button, Callout, Empty, Field, Panel, Select, Slider, Switch, type CalloutTone } from "@vitavision/ui";
 
 import { useEditorStore } from "../../../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
+import { downloadJson } from "../featureIo";
 import { getLoadedAlgorithm } from "../algorithms/registry";
 import type { AlgorithmSummaryEntry, DiagnosticEntry } from "../algorithms/types";
 import { choiceProps, type ChoiceOption } from "../../../lib/fieldBindings";
@@ -113,8 +114,23 @@ export default function ResultsPanel() {
 
             {/* Run Summary */}
             {lastAlgorithmResult && (
-                <Panel title={algo?.title ? `${algo.title} Results` : "Results"}>
+                <Panel title={algo?.title ? `${algo.title} Results` : "Results"} bodyClassName="flex flex-col gap-2.5">
                     <SummaryStrip entries={summaryEntries} />
+                    {algo?.rawResult && (
+                        <Button
+                            size="sm"
+                            className="self-start"
+                            onClick={() =>
+                                downloadJson(
+                                    algo.rawResult!(lastAlgorithmResult.result),
+                                    `vitavision_${algo.id}_result.json`,
+                                )
+                            }
+                            icon={<Download />}
+                        >
+                            Download JSON
+                        </Button>
+                    )}
                 </Panel>
             )}
 

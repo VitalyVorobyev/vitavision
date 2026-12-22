@@ -84,6 +84,13 @@ describe("adaptPuzzleboardResult", () => {
         expect(result.observed_edges).toEqual([{ row: 1, col: 2, orientation: "horizontal", bit: 1, confidence: 0.7 }]);
     });
 
+    it("carries a corner's position covariance", () => {
+        const covariance = { xx: 0.01, xy: 0, yy: 0.02 };
+        const corner = { position: [1, 2], grid: { u: 0, v: 0 }, id: 1, score: 1, position_covariance: covariance };
+        const raw = { detection: { kind: "puzzleboard", corners: [corner] } };
+        expect(adaptPuzzleboardResult(raw, 1, 10, 10, {}).detection.corners[0]!.covariance).toEqual(covariance);
+    });
+
     it("passes the quality block through", () => {
         const raw = {
             detection: { kind: "puzzleboard", corners: [] },

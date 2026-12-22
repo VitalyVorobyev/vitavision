@@ -1,11 +1,19 @@
 import type { AlgorithmDefinition, DiagnosticEntry } from "../types";
 import type { CalibrationTargetResult } from "../../../../lib/types";
 import { detectMarkerboardWasm } from "../../../../lib/wasm/wasmWorkerProxy";
-import { calibrationCornerFeatures, calibrationCircleMatchFeatures, calibrationSummary } from "./shared";
-import { createConfigForm } from "../createConfigForm";
+import {
+    calibrationCornerFeatures,
+    calibrationCircleMatchFeatures,
+    calibrationSummary,
+    calibRawResult,
+    ranSweep,
+    uncertaintyDiagnostics,
+} from "./shared";
+import { createBoardForm } from "../createConfigForm";
+import { keepRunConfig } from "../runConfig";
 import { initialConfig, presets } from "./markerboard/config";
 import { schema } from "./markerboard/schema";
-import { ui } from "./markerboard/ui";
+import { sweepUi, ui } from "./markerboard/ui";
 
 const toDiagnostics = (result: CalibrationTargetResult): DiagnosticEntry[] => {
     const entries: DiagnosticEntry[] = [];
@@ -13,7 +21,9 @@ const toDiagnostics = (result: CalibrationTargetResult): DiagnosticEntry[] => {
         entries.push({
             level: "error",
             message: "No corners detected",
-            detail: "Check board dimensions and corner strength threshold.",
+            detail: ranSweep(result)
+                ? "Check board dimensions and the circles' cells and polarities."
+                : "Check board dimensions and corner strength threshold.",
         });
     }
     if (result.summary.circle_match_count === 0 && result.circle_matches !== null) {
@@ -30,7 +40,7 @@ const toDiagnostics = (result: CalibrationTargetResult): DiagnosticEntry[] => {
             detail: "Grid alignment may be unreliable.",
         });
     }
-    return entries;
+    return [...entries, ...uncertaintyDiagnostics(result)];
 };
 
 const toFeatures = (result: CalibrationTargetResult, runId: string) => [
@@ -48,10 +58,12 @@ export const markerboardAlgorithm: AlgorithmDefinition = {
     sampleDefaults: {
         markerboard: { ...initialConfig },
     },
-    ConfigComponent: createConfigForm({ schema, ui }),
+    ConfigComponent: createBoardForm({ schema, ui, sweepUi }),
     run: () => Promise.reject(new Error("Marker Board detection is only available via client-side WASM.")),
-    runWasm: ({ pixels, width, height, config }) => detectMarkerboardWasm(pixels, width, height, config),
+    runWasm: async ({ pixels, width, height, config }) =>
+        keepRunConfig(await detectMarkerboardWasm(pixels, width, height, config), config),
     toFeatures: (result, runId) => toFeatures(result as CalibrationTargetResult, runId),
     summary: (result) => calibrationSummary(result as CalibrationTargetResult),
     diagnostics: (result) => toDiagnostics(result as CalibrationTargetResult),
+    rawResult: (result) => calibRawResult("markerboard", result),
 };

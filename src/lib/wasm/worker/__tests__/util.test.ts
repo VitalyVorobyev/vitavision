@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import {
+    covarianceFromWasm,
+    plainRawRun,
     generateId,
     deepMerge,
     mergeConfig,
@@ -110,6 +112,35 @@ describe("unwrapMaps", () => {
         expect(unwrapMaps(null)).toBeNull();
         expect(unwrapMaps(undefined)).toBeUndefined();
         expect(unwrapMaps(5)).toBe(5);
+    });
+});
+
+describe("covarianceFromWasm", () => {
+    it("reads the three entries, and nothing for a corner without one", () => {
+        expect(covarianceFromWasm({ xx: 0.0128, xy: 1.8e-5, yy: 0.0127 })).toEqual({
+            xx: 0.0128,
+            xy: 1.8e-5,
+            yy: 0.0127,
+        });
+        for (const none of [null, undefined, { xx: NaN, xy: 0, yy: 1 }]) {
+            expect(covarianceFromWasm(none)).toBeUndefined();
+        }
+    });
+});
+
+describe("plainRawRun", () => {
+    it("unwraps the library's Maps, and writes a miss as null", () => {
+        const config = { board: {} };
+        const result = new Map([["corners", [new Map([["id", 1]])]]]);
+        expect(plainRawRun({ config, result, diagnostics: new Map([["inliers", 3]]) })).toEqual({
+            config,
+            result: { corners: [{ id: 1 }] },
+            diagnostics: { inliers: 3 },
+        });
+        expect(plainRawRun({ config, result: undefined, diagnostics: undefined })).toStrictEqual({
+            config,
+            result: null,
+        });
     });
 });
 

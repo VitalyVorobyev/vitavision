@@ -7,7 +7,6 @@ languages: [rust, python, wasm, c]
 mode: native
 links:
   repo: "https://github.com/VitalyVorobyev/calib-targets-rs"
-  demo: "https://vitalyvorobyev.github.io/calib-targets-rs/demo/"
   docs: "https://vitalyvorobyev.github.io/calib-targets-rs/"
   crates: "https://crates.io/crates/calib-targets"
   pypi: "https://pypi.org/project/calib-targets/"
@@ -23,6 +22,6 @@ calib-targets-rs detects calibration targets in grayscale images: plain chessboa
 
 The targets differ in how much they identify. A chessboard returns labelled corners with the origin at the visual top-left, but the corners carry no identity. A ChArUco board has ArUco markers in its white squares, so each labelled corner gets a globally unique ID and partial views still decode. A PuzzleBoard encodes a 501 by 501 master pattern in dots at the edge midpoints, so any visible fragment yields the same absolute corner IDs as a full view. A marker board uses three large circle markers to fix a unique origin.
 
-The workbench buttons open this site's editor with one of the four detectors and a matching sample image selected. Run a detector to see the labelled grid, then switch targets to compare what each one returns for the same kind of scene.
+The workbench buttons open this site's editor with one of the five detectors and a matching sample image selected. Run a detector to see the labelled grid, then switch targets to compare what each one returns for the same kind of scene.
 
-The library is for people choosing a calibration target and for people wiring target detection into a calibration pipeline. The library's own browser demo is linked below.
+The library is for people choosing a calibration target and for people wiring target detection into a calibration pipeline. In the editor, the detectors can also try the library's preset configurations and keep the best result, draw each corner's position uncertainty, and save the raw result as JSON.

@@ -2,6 +2,8 @@
 // useEditorStore.ts (or anything that imports it) to avoid import cycles —
 // this module is the leaf that everything else in the store depends on.
 
+import type { PositionCovariance } from "../../lib/covariance";
+
 export type ToolType = "SELECT" | "POINT" | "LINE" | "POLYLINE" | "POLYGON" | "BBOX" | "ELLIPSE";
 export type FeatureType =
     | "point"
@@ -88,6 +90,8 @@ export interface PointFeature extends BaseFeature {
     x: number;
     y: number;
     angle?: number | undefined;
+    /** Position covariance, px² (a board detector's corner with Uncertainty on). */
+    covariance?: PositionCovariance | undefined;
 }
 
 export interface LineFeature extends BaseFeature {
@@ -142,7 +146,7 @@ export interface DirectedPointFeature extends BaseFeature {
     contrast?: number | undefined;
     fitRms?: number | undefined;
     /** Position covariance, px² (chess-corners under the `propagated` uncertainty). */
-    covariance?: { xx: number; xy: number; yy: number } | undefined;
+    covariance?: PositionCovariance | undefined;
 }
 
 export interface RingMarkerEllipse {
@@ -184,6 +188,8 @@ export interface LabeledPointFeature extends BaseFeature {
     gridIndex: { i: number; j: number };
     masterId: number;
     targetPosMm?: { x: number; y: number } | undefined;
+    /** Position covariance, px² (a board detector's corner with Uncertainty on). */
+    covariance?: PositionCovariance | undefined;
 }
 
 export type Feature =
@@ -198,6 +204,11 @@ export type Feature =
     | ArUcoMarkerFeature
     | CircleFeature
     | LabeledPointFeature;
+
+/** A detected corner whose run computed its position covariance. */
+export type CornerWithCovariance = (PointFeature | DirectedPointFeature | LabeledPointFeature) & {
+    covariance: PositionCovariance;
+};
 
 export interface GalleryImage {
     id: string;
@@ -216,6 +227,12 @@ export type PanelMode = "configure" | "results";
  * The canvas layers the Layers menu switches: the `image` itself, the `features` a detector found,
  * the manual `annotations`, and the target's `algorithmOverlay` (lattice edges and labels).
  */
+/** An algorithm's edited config and the sample it was edited for; on another sample its own defaults apply. */
+export interface AlgorithmConfigEntry {
+    value: unknown;
+    sampleId: SampleId;
+}
+
 export type OverlayVisibilityKey = "image" | "features" | "annotations" | "algorithmOverlay" | "uncertainty";
 
 export interface OverlayToggles {

@@ -10,11 +10,27 @@ import {
     ui as chessCornersUi,
 } from "../chessCorners/ui";
 import { initialConfig as chessCornersInitial, radonConfig as chessCornersRadon } from "../chessCorners/config";
-import { hiddenPaths as chessboardHidden, ui as chessboardUi } from "../calibrationTargets/chessboard/ui";
-import { hiddenPaths as charucoHidden, ui as charucoUi } from "../calibrationTargets/charuco/ui";
-import { hiddenPaths as markerboardHidden, ui as markerboardUi } from "../calibrationTargets/markerboard/ui";
-import { hiddenPaths as puzzleboardHidden, ui as puzzleboardUi } from "../puzzleboard/ui";
-import { hiddenPaths as puzzlepoleHidden, ui as puzzlepoleUi } from "../puzzlepole/ui";
+import {
+    hiddenPaths as chessboardHidden,
+    sweepUi as chessboardSweepUi,
+    ui as chessboardUi,
+} from "../calibrationTargets/chessboard/ui";
+import {
+    hiddenPaths as charucoHidden,
+    sweepUi as charucoSweepUi,
+    ui as charucoUi,
+} from "../calibrationTargets/charuco/ui";
+import {
+    hiddenPaths as markerboardHidden,
+    sweepUi as markerboardSweepUi,
+    ui as markerboardUi,
+} from "../calibrationTargets/markerboard/ui";
+import {
+    hiddenPaths as puzzleboardHidden,
+    sweepUi as puzzleboardSweepUi,
+    ui as puzzleboardUi,
+} from "../puzzleboard/ui";
+import { hiddenPaths as puzzlepoleHidden, sweepUi as puzzlepoleSweepUi, ui as puzzlepoleUi } from "../puzzlepole/ui";
 import { hiddenPaths as ringgridHidden, ui as ringgridUi } from "../ringgrid/ui";
 import {
     hiddenPaths as radsymHidden,
@@ -202,6 +218,146 @@ describe.each(CASES)("$id form", ({ id }) => {
         const inputs = container.querySelectorAll("input[type=number], input[type=text]");
         expect(inputs.length).toBeGreaterThan(0);
         for (const input of inputs) expect(input).toBeDisabled();
+    });
+});
+
+describe("board form switches", () => {
+    const UNCERTAINTY = { propagated: { noise: "estimate" } };
+    /** Per detector: its sweep form, a field the sweep reads, and groups it does not. */
+    const BOARDS: {
+        id: string;
+        schema: JsonSchema;
+        sweepUi: UiSchema;
+        field: string;
+        block: string;
+        gone: string[];
+    }[] = [
+        {
+            id: "chessboard",
+            schema: chessboardSchema,
+            sweepUi: chessboardSweepUi,
+            field: "Response threshold",
+            block: "chess",
+            gone: ["Chessboard detector", "Advanced"],
+        },
+        {
+            id: "charuco",
+            schema: charucoSchema,
+            sweepUi: charucoSweepUi,
+            field: "Rows",
+            block: "board",
+            gone: ["Marker decoding", "Chessboard detector", "Corner detector", "Advanced"],
+        },
+        {
+            id: "markerboard",
+            schema: markerboardSchema,
+            sweepUi: markerboardSweepUi,
+            field: "Rows",
+            block: "board",
+            gone: ["Chessboard detector", "Corner detector", "Circle score", "Advanced"],
+        },
+        {
+            id: "puzzleboard",
+            schema: puzzleboardSchema,
+            sweepUi: puzzleboardSweepUi,
+            field: "Rows",
+            block: "board",
+            gone: ["Decoding", "Chessboard", "Corner detector", "Advanced"],
+        },
+        {
+            id: "puzzlepole",
+            schema: puzzlepoleSchema,
+            sweepUi: puzzlepoleSweepUi,
+            field: "Along",
+            block: "pole",
+            gone: ["Decoding", "Chessboard", "Corner detector", "Advanced"],
+        },
+    ];
+
+    async function renderBoard(id: string, sweep: boolean) {
+        const algo = await loadAlgorithm(id);
+        const Form = algo.ConfigComponent;
+        const initial = algo.initialConfig as Record<string, unknown>;
+        const config = sweep ? { ...initial, sweep: true } : initial;
+        const onChange = vi.fn();
+        const view = render(<Form config={config} onChange={onChange} disabled={false} />);
+        return { ...view, config, initial, onChange };
+    }
+
+    it.each(BOARDS)("$id: the sweep is off by default and is one key of the config", async ({ id }) => {
+        const off = await renderBoard(id, false);
+        const toggle = screen.getByRole("switch", { name: "Multi-config sweep" });
+        expect(toggle).not.toBeChecked();
+        fireEvent.click(toggle);
+        expect(off.onChange).toHaveBeenLastCalledWith({ ...off.initial, sweep: true });
+        off.unmount();
+
+        const on = await renderBoard(id, true);
+        expect(screen.getByRole("switch", { name: "Multi-config sweep" })).toBeChecked();
+        fireEvent.click(screen.getByRole("switch", { name: "Multi-config sweep" }));
+        expect(on.onChange.mock.calls[0]![0]).toStrictEqual(on.initial);
+    });
+
+    it.each(BOARDS)("$id: with the sweep on the form keeps to what the sweep reads", async (board) => {
+        const off = await renderBoard(board.id, false);
+        for (const title of board.gone) expect(screen.queryByText(title), title).not.toBeNull();
+        off.unmount();
+
+        const { container } = await renderBoard(board.id, true);
+        expect(screen.getByRole("spinbutton", { name: board.field })).toBeVisible();
+        for (const title of board.gone) expect(screen.queryByText(title), title).toBeNull();
+        expect(container.querySelector("details")).toBeNull();
+        // Every field shown is under the block the sweep takes, and all of that block is there or hidden on purpose.
+        const listed = board.sweepUi.groups!.flatMap((group) => group.fields);
+        expect(listed.every((path) => isUnder(path, board.block))).toBe(true);
+        const hiddenPaths = Object.keys(board.sweepUi.fields!).filter((path) => board.sweepUi.fields![path]!.hidden);
+        const stray = strayPaths({ schema: board.schema, ui: board.sweepUi, hiddenPaths });
+        expect(stray).toEqual([]);
+        const block = new Set<string>();
+        walkFields(board.schema, (path) => void block.add(path));
+        expect(listed.filter((path) => !block.has(path))).toEqual([]);
+        // The hidden settings and the app's own key leave no trace in the form.
+        expect(screen.queryByRole("textbox")).toBeNull();
+    });
+
+    it.each(BOARDS)("$id: an edit keeps the sweep, and adds nothing when it is off", async ({ id, field }) => {
+        for (const sweep of [true, false]) {
+            const { config, onChange, container, unmount } = await renderBoard(id, sweep);
+            container.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
+            const input = screen.getByRole("spinbutton", { name: field });
+            fireEvent.focus(input);
+            fireEvent.change(input, { target: { value: "9" } });
+            const next = onChange.mock.calls[0]![0] as Record<string, unknown>;
+            expect(next).not.toEqual(config);
+            expect(Object.keys(next).sort()).toEqual(Object.keys(config).sort());
+            expect(next.sweep).toBe(sweep ? true : undefined);
+            unmount();
+        }
+    });
+
+    it.each(BOARDS)("$id: Uncertainty sets chess.uncertainty, with the sweep on or off", async ({ id }) => {
+        for (const sweep of [true, false]) {
+            const { config, onChange, unmount } = await renderBoard(id, sweep);
+            const toggle = screen.getByRole("switch", { name: "Uncertainty" });
+            expect(toggle).not.toBeChecked();
+            fireEvent.click(toggle);
+            expect(onChange).toHaveBeenLastCalledWith({
+                ...config,
+                chess: { ...(config.chess as object), uncertainty: UNCERTAINTY },
+            });
+            unmount();
+        }
+    });
+
+    it("puzzlepole: a pole picker keeps the sweep", async () => {
+        Element.prototype.scrollIntoView = () => {};
+        const { onChange } = await renderBoard("puzzlepole", true);
+        fireEvent.click(await screen.findByRole("combobox", { name: "Around" }));
+        fireEvent.click(await screen.findByRole("option", { name: "12" }));
+        expect(onChange.mock.calls[0]![0]).toMatchObject({
+            sweep: true,
+            pole: { circumference_squares: 12, start_row: 73 },
+        });
     });
 });
 

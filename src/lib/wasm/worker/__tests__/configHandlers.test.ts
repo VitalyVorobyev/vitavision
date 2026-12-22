@@ -25,6 +25,9 @@ const mocks = vi.hoisted(() => ({
         detectCharuco: vi.fn(),
         diagnoseMarkerBoard: vi.fn(),
         defaultCharucoParams: vi.fn(),
+        chessboardBest: vi.fn((..._args: unknown[]): unknown => null),
+        charucoBest: vi.fn((..._args: unknown[]): unknown => null),
+        markerBoardBest: vi.fn((..._args: unknown[]): unknown => null),
         // What `detect_charuco` returns: calib-targets 0.18 returns null when no board is found.
         charucoResult: vi.fn((): unknown => ({ corners: [], markers: [], alignment: null })),
     },
@@ -123,6 +126,15 @@ vi.mock("../modules", () => ({
                 mocks.calib.detectCharuco(...args);
                 return mocks.calib.charucoResult();
             },
+            chessboard_sweep_default: () => [{ min_corner_strength: 33 }, { min_corner_strength: 20 }],
+            // As the real one: only part of the board is an argument, the rest is a placeholder.
+            charuco_sweep_for_board: (rows: number, cols: number) => [
+                { board: { rows, cols, cell_size: 1 }, chess: { threshold: 15, uncertainty: "off" } },
+            ],
+            marker_board_sweep_for_board: (board: unknown) => [{ board, chess: { threshold: 15, uncertainty: "off" } }],
+            detect_chessboard_best: mocks.calib.chessboardBest,
+            detect_charuco_best: mocks.calib.charucoBest,
+            detect_marker_board_best: mocks.calib.markerBoardBest,
             diagnose_marker_board: (...args: unknown[]) => {
                 mocks.calib.diagnoseMarkerBoard(...args);
                 return { result: null };
@@ -214,6 +226,49 @@ describe("handleRinggrid", () => {
         await handleRinggrid(pixels, 1, 1, {});
         const [boardJson] = mocks.ringgrid.withConfig.mock.calls[0] as [string, string];
         expect((JSON.parse(boardJson) as { lattice: { rows: number } }).lattice.rows).toBe(15);
+    });
+});
+
+describe("handleCalibTarget with the sweep on", () => {
+    const uncertainty = { propagated: { noise: "estimate" } };
+
+    it("chessboard: runs the presets with the user's whole front-end", async () => {
+        const config = { sweep: true, chess: { threshold: 20, uncertainty }, params: { min_corner_strength: 1 } };
+        const result = await handleCalibTarget("chessboard", pixels, 1, 1, config);
+        const [, , , chess, configs] = mocks.calib.chessboardBest.mock.calls[0]!;
+        expect(chess).toMatchObject({ threshold: 20, uncertainty });
+        expect(configs).toEqual([{ min_corner_strength: 33 }, { min_corner_strength: 20 }]);
+        expect(mocks.calib.detectChessboard).not.toHaveBeenCalled();
+        expect(result.raw).toEqual({ config: { sweep: true, chess, configs }, result: null });
+    });
+
+    it("charuco: the presets get the user's board and uncertainty; a miss is an empty result", async () => {
+        const board = { rows: 6, cols: 9, cell_size: 4.8, marker_size_rel: 0.7, dictionary: "DICT_5X5_250" };
+        const config = { sweep: true, board, chess: { threshold: 99, uncertainty } };
+        const result = await handleCalibTarget("charuco", pixels, 1, 1, config);
+        const configs = [{ board, chess: { threshold: 15, uncertainty } }];
+        expect(mocks.calib.charucoBest.mock.calls[0]![3]).toEqual(configs);
+        expect(mocks.calib.detectCharuco).not.toHaveBeenCalled();
+        expect(result.summary.corner_count).toBe(0);
+        expect(result.raw).toEqual({ config: { sweep: true, configs }, result: null });
+    });
+
+    it("markerboard: no diagnostics, so no circles and no inliers rather than zero of them", async () => {
+        const corner = { position: [1, 2], grid: { u: 0, v: 0 }, id: 0, score: 1 };
+        mocks.calib.markerBoardBest.mockReturnValueOnce({ corners: [corner], alignment: null, quality: null });
+        const board = { rows: 22, cols: 22, circles: [] };
+        const result = await handleCalibTarget("markerboard", pixels, 1, 1, { sweep: true, board, chess: {} });
+        expect(result.detection.corners).toHaveLength(1);
+        expect(result).toMatchObject({ circle_candidates: null, circle_matches: null });
+        expect(result.summary).toMatchObject({ circle_match_count: null, alignment_inliers: null });
+        expect(result.raw).not.toHaveProperty("diagnostics");
+        expect(mocks.calib.diagnoseMarkerBoard).not.toHaveBeenCalled();
+    });
+
+    it("the key never reaches a single run", async () => {
+        const board = { rows: 6, cols: 9, cell_size: 4.8, marker_size_rel: 0.7, dictionary: "DICT_5X5_250" };
+        await handleCalibTarget("charuco", pixels, 1, 1, { sweep: false, board });
+        expect(mocks.calib.detectCharuco.mock.calls[0]![4]).not.toHaveProperty("sweep");
     });
 });
 

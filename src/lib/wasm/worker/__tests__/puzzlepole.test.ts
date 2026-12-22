@@ -82,6 +82,16 @@ describe("adaptPuzzlepoleResult", () => {
         expect(result.spec?.circumference_squares).toBe(24);
     });
 
+    it("carries a corner's position covariance into its feature", () => {
+        const covariance = { xx: 0.01, xy: 0, yy: 0.02 };
+        const [first, second] = RAW.corners;
+        const raw = { ...RAW, corners: [{ ...first, position_covariance: covariance }, second] };
+        const result = adaptPuzzlepoleResult(raw, 7, 520, 700);
+        const features = puzzlepoleAlgorithm.toFeatures(result, "run") as LabeledPointFeature[];
+        expect(features[0]!.covariance).toEqual(covariance);
+        expect(features[1]).not.toHaveProperty("covariance");
+    });
+
     it("turns a miss (null) into an empty result", () => {
         const result = adaptPuzzlepoleResult(null, 3, 10, 10);
         expect(result.detection.corners).toEqual([]);

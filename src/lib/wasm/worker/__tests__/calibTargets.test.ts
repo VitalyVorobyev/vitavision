@@ -66,6 +66,18 @@ describe("adaptCalibTargetResult", () => {
         });
     });
 
+    it("carries a corner's position covariance, and no key for a corner without one", () => {
+        const covariance = { xx: 0.0128, xy: 1.8e-5, yy: 0.0127 };
+        const corner = { position: [1, 2], grid: { u: 0, v: 0 }, score: 1 };
+        const corners = [
+            { ...corner, position_covariance: covariance },
+            { ...corner, position_covariance: null },
+        ];
+        const result = adaptCalibTargetResult({ detection: { kind: "charuco", corners } }, "charuco", 10, 10, 1);
+        expect(result.detection.corners[0]!.covariance).toEqual(covariance);
+        expect(result.detection.corners[1]).not.toHaveProperty("covariance");
+    });
+
     it("reports no quality and no cell size when nothing was detected or the kind has none", () => {
         expect(adaptCalibTargetResult(null, "chessboard", 10, 10, 1)).toMatchObject({ quality: null, cell_size: null });
         const charuco = adaptCalibTargetResult({ detection: { kind: "charuco", corners: [] } }, "charuco", 10, 10, 1);

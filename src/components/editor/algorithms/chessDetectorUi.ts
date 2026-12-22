@@ -18,9 +18,30 @@ import { hidden, hideContainers } from "./schemaTools";
  * the detector's own localizer) and the optional image refiner (`refiner`, none by default,
  * or the saddle-point fit, which replaces the center of mass). `strategy.chess.on_refiner_reject`
  * (what happens to a corner the refiner rejects) is not offered: the library default applies.
- * `uncertainty` (position covariance) is not a schema field either: the chess-corners form offers
- * it as its own switch, and the board detectors keep the library default (off).
+ * `uncertainty` (position covariance) is not a schema field either: the chess-corners form and the
+ * board forms (`BoardConfigForm.tsx`) offer it as their own switch.
  */
+
+/** The library's propagated position uncertainty, with the image noise estimated per image. */
+export const PROPAGATED_UNCERTAINTY = { propagated: { noise: "estimate" } } as const;
+
+/** Whether a `DetectorConfig` document asks for a position uncertainty (anything but `"off"`). */
+export const uncertaintyOn = (chess: unknown): boolean => {
+    const uncertainty = (chess as { uncertainty?: unknown } | null | undefined)?.uncertainty;
+    return uncertainty !== undefined && uncertainty !== "off";
+};
+
+/** A `DetectorConfig` document with the position uncertainty on or off. */
+export const withUncertainty = (chess: Record<string, unknown>, on: boolean): Record<string, unknown> => ({
+    ...chess,
+    uncertainty: on ? structuredClone(PROPAGATED_UNCERTAINTY) : "off",
+});
+
+/** Whether a `DetectorConfig` document upscales the image first, where the library reports no uncertainty. */
+export const upscaleOn = (chess: unknown): boolean => {
+    const upscale = (chess as { upscale?: unknown } | null | undefined)?.upscale;
+    return upscale !== undefined && upscale !== "disabled";
+};
 
 const at = (prefix: string, path: string): string => (prefix === "" ? path : `${prefix}.${path}`);
 
@@ -276,38 +297,38 @@ function chessboardFields(prefix: string): Record<string, FieldUi> {
 }
 
 /**
- * The form of a board detector (chessboard, ChArUco, marker board, PuzzleBoard): its own groups and
- * fields, plus the two detector blocks all four carry (the ChESS corner front-end under `chess`, the
+ * The form of a board detector (chessboard, ChArUco, marker board, PuzzleBoard, PuzzlePole): its own groups and
+ * fields, plus the two detector blocks all five carry (the ChESS corner front-end under `chess`, the
  * chessboard detector under `chessboardPrefix`), the paths deliberately not offered, and a hidden
  * container for any top-level object no group lists.
  *
  * @param options.schema - The algorithm's root schema.
  * @param options.groups - The form's groups.
+ * @param options.sweepGroups - The groups shown while the multi-config sweep is on: what it reads.
  * @param options.chessboardPrefix - Where the chessboard-detector block sits in the document.
  * @param options.fields - Labels and hints for the algorithm's own fields.
  * @param options.extraHidden - Paths hidden beyond the corner detector's strategy selector.
- * @returns `hiddenPaths` (also checked by the tests) and the `ui`.
+ * @returns `hiddenPaths` (also checked by the tests), the `ui`, and the `sweepUi`, which hides every other field.
  */
 export function boardUi(options: {
     schema: JsonSchema;
     groups: UiGroup[];
+    sweepGroups: UiGroup[];
     chessboardPrefix: string;
     fields: Record<string, FieldUi>;
     extraHidden?: string[];
-}): { hiddenPaths: string[]; ui: UiSchema } {
-    const { schema, groups, chessboardPrefix, fields, extraHidden = [] } = options;
+}): { hiddenPaths: string[]; ui: UiSchema; sweepUi: UiSchema } {
+    const { schema, groups, sweepGroups, chessboardPrefix, fields, extraHidden = [] } = options;
     const hiddenPaths = [...chessDetectorHidden("chess"), ...extraHidden];
-    return {
-        hiddenPaths,
-        ui: {
-            groups,
-            fields: {
-                ...chessDetectorFields("chess"),
-                ...chessboardFields(chessboardPrefix),
-                ...fields,
-                ...hidden(...hiddenPaths),
-                ...hideContainers(schema, groups),
-            },
+    const uiOf = (shown: UiGroup[]): UiSchema => ({
+        groups: shown,
+        fields: {
+            ...chessDetectorFields("chess"),
+            ...chessboardFields(chessboardPrefix),
+            ...fields,
+            ...hidden(...hiddenPaths),
+            ...hideContainers(schema, shown),
         },
-    };
+    });
+    return { hiddenPaths, ui: uiOf(groups), sweepUi: uiOf(sweepGroups) };
 }

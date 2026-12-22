@@ -8,7 +8,7 @@ import type {
     RadsymResult,
     PuzzleBoardDetectResult,
 } from "../../../../lib/types";
-import type { DirectedPointFeature, LabeledPointFeature } from "../../../../store/editor/useEditorStore";
+import type { DirectedPointFeature, LabeledPointFeature, PointFeature } from "../../../../store/editor/useEditorStore";
 import { chessCornersAlgorithm } from "../chessCorners/adapter";
 import { chessboardAlgorithm } from "../calibrationTargets/chessboardAdapter";
 import { charucoAlgorithm } from "../calibrationTargets/charucoAdapter";
@@ -764,5 +764,112 @@ describe("puzzleboardAlgorithm", () => {
         const result = mockPuzzleboardResult(50, 0.05);
         const diags = puzzleboardAlgorithm.diagnostics!(result);
         expect(diags.filter((d) => d.level !== "info")).toHaveLength(0);
+    });
+});
+
+// ── Shared by the calib-targets detectors ───────────────────────────────────
+
+describe("calib-targets uncertainty and sweep", () => {
+    const ON = { propagated: { noise: "estimate" } };
+    const COVARIANCE = { xx: 0.0128, xy: 1.8e-5, yy: 0.0127 };
+    const NOTE = "No position uncertainty";
+
+    const CASES = [
+        [chessboardAlgorithm, () => mockCalibResult("chessboard", 20)],
+        [charucoAlgorithm, () => mockCalibResult("charuco", 20, 5)],
+        [markerboardAlgorithm, () => mockCalibResult("markerboard", 20)],
+        [puzzleboardAlgorithm, () => mockPuzzleboardResult(20)],
+    ] as const;
+
+    it.each(CASES)("$id: a corner's covariance goes on its feature", (algo, mock) => {
+        const result = mock();
+        result.detection.corners[0]!.covariance = COVARIANCE;
+        const [first, second] = algo.toFeatures(result, "run") as (PointFeature | LabeledPointFeature)[];
+        expect(first!.covariance).toEqual(COVARIANCE);
+        expect(second).not.toHaveProperty("covariance");
+    });
+
+    it.each(CASES)("$id: the summary has the median σ and the noise σ only when the run has them", (algo, mock) => {
+        const result = mock();
+        expect(algo.summary(result).some((row) => row.label.includes("σ"))).toBe(false);
+        result.quality = { ...QUALITY, median_sigma_px: 0.1005, noise_sigma: 1.546 };
+        expect(algo.summary(result)).toEqual(
+            expect.arrayContaining([
+                { label: "Median σ", value: "0.101 px" },
+                { label: "Noise σ", value: "1.55" },
+            ]),
+        );
+    });
+
+    const notes = (algo: (typeof CASES)[number][0], result: object, config: object) =>
+        algo.diagnostics!({ ...result, _heatmapConfig: config }).filter((entry) => entry.message === NOTE);
+
+    it.each(CASES)(
+        "$id: an uncertainty that was asked for and not reported is noted once, with its cause",
+        (algo, mock) => {
+            const chess = { uncertainty: ON, upscale: "disabled" };
+            const upscaled = { ...chess, upscale: { fixed: 2 } };
+            expect(notes(algo, mock(), { chess })).toEqual([
+                { level: "info", message: NOTE, detail: "The image noise could not be estimated." },
+            ]);
+            expect(notes(algo, mock(), { chess: upscaled })).toEqual([
+                { level: "info", message: NOTE, detail: "Not reported on upscaled input." },
+            ]);
+            expect(notes(algo, mock(), { chess: { uncertainty: "off" } })).toEqual([]);
+            const carried = mock();
+            carried.detection.corners[3]!.covariance = COVARIANCE;
+            expect(notes(algo, carried, { chess })).toEqual([]);
+        },
+    );
+
+    it("blames the upscale of a sweep only where the sweep reads it", () => {
+        const config = { sweep: true, chess: { uncertainty: ON, upscale: { fixed: 2 } } };
+        expect(notes(chessboardAlgorithm, mockCalibResult("chessboard", 20), config)[0]!.detail).toMatch(/upscaled/);
+        expect(notes(charucoAlgorithm, mockCalibResult("charuco", 20, 5), config)[0]!.detail).toMatch(/noise/);
+    });
+
+    it("a marker-board sweep, which has no circles, draws its corners without a warning or an empty row", () => {
+        const result = mockCalibResult("markerboard", 20);
+        Object.assign(result.summary, {
+            circle_candidate_count: null,
+            circle_match_count: null,
+            alignment_inliers: null,
+            alignment_runner_up_inliers: null,
+        });
+        const swept = { ...result, _heatmapConfig: { sweep: true, chess: {} } };
+        expect(markerboardAlgorithm.diagnostics!(swept)).toEqual([]);
+        expect(markerboardAlgorithm.toFeatures(swept, "run")).toHaveLength(20);
+        expect(markerboardAlgorithm.summary(swept).map((row) => row.label)).toEqual([
+            "Kind",
+            "Corners",
+            "Residual RMS",
+            "Runtime",
+        ]);
+    });
+
+    it("a sweep that found nothing does not point at a setting its form hides", () => {
+        for (const [algo, id] of [
+            [chessboardAlgorithm, "chessboard"],
+            [markerboardAlgorithm, "markerboard"],
+        ] as const) {
+            const miss = { ...mockCalibResult(id, 0), _heatmapConfig: { sweep: true, chess: {} } };
+            const [error] = algo.diagnostics!(miss).filter((entry) => entry.level === "error");
+            expect(error!.detail, id).not.toMatch(/corner strength/);
+        }
+    });
+
+    it.each(CASES)("$id: the raw result is the library's own output beside the config that ran", (algo, mock) => {
+        const raw = { config: { board: {} }, result: { corners: [] }, diagnostics: { inliers: 3 } };
+        const result = { ...mock(), raw };
+        expect(algo.rawResult!(result)).toEqual({
+            tool: "calib-targets",
+            algorithm: algo.id,
+            config: raw.config,
+            time_ms: result.summary.runtime_ms,
+            result: raw.result,
+            diagnostics: raw.diagnostics,
+        });
+        const { diagnostics: _none, ...plain } = raw;
+        expect(algo.rawResult!({ ...result, raw: plain })).not.toHaveProperty("diagnostics");
     });
 });

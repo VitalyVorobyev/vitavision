@@ -3,12 +3,14 @@ import type { UiGroup } from "@vitavision/forms";
 import { boardUi, chessDetectorPaths, chessboardKnobPaths, chessboardTuningPath } from "../chessDetectorUi";
 import { schema } from "./schema";
 
+const boardGroup: UiGroup = {
+    id: "board",
+    title: "Board",
+    fields: ["board.rows", "board.cols", "board.cell_size", "board.origin_row", "board.origin_col"],
+};
+
 const groups: UiGroup[] = [
-    {
-        id: "board",
-        title: "Board",
-        fields: ["board.rows", "board.cols", "board.cell_size", "board.origin_row", "board.origin_col"],
-    },
+    boardGroup,
     {
         id: "decoding",
         title: "Decoding",
@@ -38,9 +40,10 @@ const groups: UiGroup[] = [
     },
 ];
 
-export const { hiddenPaths, ui } = boardUi({
+export const { hiddenPaths, ui, sweepUi } = boardUi({
     schema,
     groups,
+    sweepGroups: [boardGroup],
     chessboardPrefix: "chessboard",
     fields: {
         "board.rows": { label: "Rows", hint: "Number of rows of squares on the PuzzleBoard." },

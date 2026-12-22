@@ -1,11 +1,12 @@
 import type { AlgorithmDefinition, DiagnosticEntry } from "../types";
 import type { PuzzleBoardDetectResult } from "../../../../lib/types";
 import { detectPuzzleboardWasm } from "../../../../lib/wasm/wasmWorkerProxy";
-import { createConfigForm } from "../createConfigForm";
-import { detectionQualitySummary } from "../calibrationTargets/shared";
+import { createBoardForm } from "../createConfigForm";
+import { keepRunConfig } from "../runConfig";
+import { calibRawResult, detectionQualitySummary, uncertaintyDiagnostics } from "../calibrationTargets/shared";
 import { initialConfig, presets } from "./config";
 import { schema } from "./schema";
-import { ui } from "./ui";
+import { sweepUi, ui } from "./ui";
 import type { LabeledPointFeature } from "../../../../store/editor/useEditorStore";
 
 const toFeatures = (result: PuzzleBoardDetectResult, runId: string): LabeledPointFeature[] => {
@@ -24,6 +25,7 @@ const toFeatures = (result: PuzzleBoardDetectResult, runId: string): LabeledPoin
             gridIndex: c.grid!,
             masterId: c.master_id!,
             targetPosMm: c.target_position ?? undefined,
+            ...(c.covariance && { covariance: c.covariance }),
         }));
 };
 
@@ -60,7 +62,7 @@ const toDiagnostics = (result: PuzzleBoardDetectResult): DiagnosticEntry[] => {
             detail: "Fewer than 60% of observed edges matched the master pattern.",
         });
     }
-    return entries;
+    return [...entries, ...uncertaintyDiagnostics(result)];
 };
 
 export const puzzleboardAlgorithm: AlgorithmDefinition = {
@@ -71,9 +73,10 @@ export const puzzleboardAlgorithm: AlgorithmDefinition = {
     initialConfig,
     presets,
     executionModes: ["wasm"],
-    ConfigComponent: createConfigForm({ schema, ui }),
+    ConfigComponent: createBoardForm({ schema, ui, sweepUi }),
     run: () => Promise.reject(new Error("PuzzleBoard detection is only available via client-side WASM.")),
-    runWasm: ({ pixels, width, height, config }) => detectPuzzleboardWasm(pixels, width, height, config),
+    runWasm: async ({ pixels, width, height, config }) =>
+        keepRunConfig(await detectPuzzleboardWasm(pixels, width, height, config), config),
     toFeatures: (result, runId) => toFeatures(result as PuzzleBoardDetectResult, runId),
     summary: (result) => {
         const r = result as PuzzleBoardDetectResult;
@@ -87,4 +90,5 @@ export const puzzleboardAlgorithm: AlgorithmDefinition = {
         ];
     },
     diagnostics: (result) => toDiagnostics(result as PuzzleBoardDetectResult),
+    rawResult: (result) => calibRawResult("puzzleboard", result),
 };

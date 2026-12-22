@@ -33,7 +33,7 @@ export interface AlgorithmConfigFormProps<TConfig = unknown> {
     config: TConfig;
     onChange: (next: TConfig) => void;
     disabled: boolean;
-    modal?: boolean;
+    modal?: boolean | undefined;
 }
 
 /** A response map an algorithm can draw under its overlay, computed on demand for its last run. */
@@ -85,6 +85,8 @@ export interface AlgorithmDefinition {
     diagnostics?: (result: unknown) => DiagnosticEntry[];
     presets?: AlgorithmPreset[];
     heatmap?: AlgorithmHeatmap;
+    /** The library's own output of a run, as a JSON document; the results panel offers it as a download. */
+    rawResult?: (result: unknown) => Record<string, unknown>;
 }
 
 export interface AlgorithmRunResult {

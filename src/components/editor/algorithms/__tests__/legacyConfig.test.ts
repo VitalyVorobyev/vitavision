@@ -456,6 +456,20 @@ describe("an old ?config= deep link", () => {
         expect(readDeepLink(new URLSearchParams(search)).config).toEqual(algo.initialConfig);
     });
 
+    it.each(["chessboard", "charuco", "markerboard", "puzzleboard", "puzzlepole"])(
+        "%s: the sweep switch survives the link and the migration of an older document",
+        async (id) => {
+            const algo = await loadAlgorithm(id);
+            const config = { ...(algo.initialConfig as Record<string, unknown>), sweep: true };
+            const search = buildDeepLinkSearch("", id, config, algo.initialConfig);
+            expect(readDeepLink(new URLSearchParams(search)).config).toEqual(config);
+
+            const older = { ...config, chess: { strategy: { chess: { refiner: { center_of_mass: { radius: 3 } } } } } };
+            const migrated = migrateLegacyConfig(id, { ...older, scan: {}, px_per_square: 60 });
+            expect(migrated).toHaveProperty("sweep", true);
+        },
+    );
+
     it("an unreadable config is ignored", () => {
         expect(readDeepLink(new URLSearchParams({ algo: "radsym", config: "!!!" })).config).toBeNull();
     });

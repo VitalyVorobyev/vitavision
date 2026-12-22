@@ -46,11 +46,15 @@ const baseFeatureSchema = z.object({
         .optional(),
 });
 
+/** A detected corner's position covariance, px²; absent when the run computed none. */
+const covarianceSchema = z.object({ xx: z.number(), xy: z.number(), yy: z.number() }).optional();
+
 const pointFeatureSchema = baseFeatureSchema.extend({
     type: z.literal("point"),
     x: z.number(),
     y: z.number(),
     angle: z.number().optional(),
+    covariance: covarianceSchema,
 });
 
 const lineFeatureSchema = baseFeatureSchema.extend({
@@ -103,7 +107,7 @@ const directedPointFeatureSchema = baseFeatureSchema.extend({
     score: z.number(),
     contrast: z.number().optional(),
     fitRms: z.number().optional(),
-    covariance: z.object({ xx: z.number(), xy: z.number(), yy: z.number() }).optional(),
+    covariance: covarianceSchema,
 });
 
 const ringMarkerEllipseSchema = z.object({
@@ -145,6 +149,7 @@ const labeledPointFeatureSchema = baseFeatureSchema.extend({
     gridIndex: z.object({ i: z.number(), j: z.number() }),
     masterId: z.number(),
     targetPosMm: z.object({ x: z.number(), y: z.number() }).optional(),
+    covariance: covarianceSchema,
 });
 
 export const featureSchema = z.discriminatedUnion("type", [

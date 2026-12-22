@@ -1,4 +1,5 @@
 import type {
+    CalibRawRun,
     CalibrationDetectionQuality,
     CalibrationCircleCandidate,
     CalibrationCircleMatch,
@@ -7,6 +8,11 @@ import type {
 } from "../../../../lib/types";
 import { DETECTION_COLORS } from "../../../../store/editor/featureColors";
 import type { ArUcoMarkerFeature, Feature } from "../../../../store/editor/useEditorStore";
+import type { PositionCovariance } from "../../../../lib/covariance";
+import { sweepOn } from "../../../../lib/wasm/worker/sweep";
+import { uncertaintyOn, upscaleOn } from "../chessDetectorUi";
+import { runConfigOf } from "../runConfig";
+import type { DiagnosticEntry } from "../types";
 
 const averagePoint = (points: Array<{ x: number; y: number }>): { x: number; y: number } => {
     const total = points.reduce((acc, point) => ({ x: acc.x + point.x, y: acc.y + point.y }), { x: 0, y: 0 });
@@ -17,8 +23,9 @@ const averagePoint = (points: Array<{ x: number; y: number }>): { x: number; y: 
 };
 
 /**
- * The detection-quality rows a practitioner reads first: the leave-one-out corner residual
- * and, for a chessboard, the grid cell size. Shared with PuzzleBoard (same `quality` block).
+ * The detection-quality rows a practitioner reads first: the leave-one-out corner residual, for a
+ * chessboard the grid cell size, and, when the run computed position covariances, the median σ
+ * and the noise σ. Shared by the five calib-targets detectors (same `quality` block).
  */
 export const detectionQualitySummary = (
     quality: CalibrationDetectionQuality | null,
@@ -31,7 +38,51 @@ export const detectionQualitySummary = (
     if (cellSize !== null) {
         rows.push({ label: "Cell size", value: `${cellSize.toFixed(1)} px` });
     }
+    if (quality?.median_sigma_px != null) {
+        rows.push({ label: "Median σ", value: `${quality.median_sigma_px.toFixed(3)} px` });
+    }
+    if (quality?.noise_sigma != null) {
+        rows.push({ label: "Noise σ", value: quality.noise_sigma.toFixed(2) });
+    }
     return rows;
+};
+
+/** Whether the run a result comes from was a multi-config sweep. */
+export const ranSweep = (result: unknown): boolean => sweepOn(runConfigOf(result));
+
+/**
+ * Uncertainty was asked for but no corner has one. The library reports none on upscaled input, and
+ * none when it cannot estimate the image's noise (rendered or heavily processed images). A sweep
+ * runs its presets' front-ends, which do not upscale; only the chessboard's takes the user's.
+ */
+export const uncertaintyDiagnostics = (result: {
+    detection: { kind: string; corners: Array<{ covariance?: PositionCovariance | undefined }> };
+}): DiagnosticEntry[] => {
+    const { kind, corners } = result.detection;
+    const { chess } = runConfigOf(result);
+    if (!uncertaintyOn(chess) || corners.length === 0 || corners.some((corner) => corner.covariance)) return [];
+    const upscaled = upscaleOn(chess) && (kind === "chessboard" || !ranSweep(result));
+    return [
+        {
+            level: "info",
+            message: "No position uncertainty",
+            detail: upscaled ? "Not reported on upscaled input." : "The image noise could not be estimated.",
+        },
+    ];
+};
+
+/** A run as a file: the library's own output with the config it ran on (`AlgorithmDefinition.rawResult`). */
+export const calibRawResult = (algorithm: string, result: unknown): Record<string, unknown> => {
+    const { raw, summary } = result as { raw: CalibRawRun; summary: { runtime_ms: number } };
+    const { config, result: detection, diagnostics } = raw;
+    return {
+        tool: "calib-targets",
+        algorithm,
+        config,
+        time_ms: summary.runtime_ms,
+        result: detection,
+        ...(diagnostics !== undefined && { diagnostics }),
+    };
 };
 
 export const calibrationSummary = (result: CalibrationTargetResult): Array<{ label: string; value: string }> => {
@@ -82,6 +133,7 @@ export const calibrationCornerFeatures = (
             cornerId: corner.corner_id,
             targetPosition: corner.target_position ?? undefined,
         },
+        ...(corner.covariance && { covariance: corner.covariance }),
     }));
 };
 

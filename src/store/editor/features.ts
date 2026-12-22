@@ -1,5 +1,5 @@
 import { featureSchema } from "./featureSchema";
-import type { Feature, FeatureSource } from "./editorTypes";
+import type { CornerWithCovariance, Feature, FeatureSource } from "./editorTypes";
 
 export const normalizeFeature = (feature: Feature): Feature => {
     const source: FeatureSource = feature.source === "algorithm" ? "algorithm" : "manual";
@@ -25,3 +25,7 @@ export const normalizeImportedFeatures = (value: unknown): Feature[] => {
 export const isReadonlyFeature = (feature: Feature): boolean => {
     return feature.readonly === true;
 };
+
+/** Whether a feature is a corner that carries a position covariance. */
+export const hasCovariance = (feature: Feature): feature is CornerWithCovariance =>
+    "covariance" in feature && feature.covariance !== undefined;

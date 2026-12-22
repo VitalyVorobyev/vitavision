@@ -2,11 +2,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import {
     ALGORITHM_SAMPLES,
     canvas,
+    downloadedJson,
     exportFeatures,
     openEditor,
     runAlgorithm,
@@ -190,4 +191,96 @@ test("chess-corners with position uncertainty and the response heatmap", async (
     // The stage's heatmap image, loaded: the map was computed on demand and placed on the image.
     await expect(canvas(page).locator("img[data-heatmap][data-ready]")).toBeVisible({ timeout: 30_000 });
     expect(errors).toEqual([]);
+});
+
+// The calib-targets switches and the raw result. ChArUco's board has 4.8 mm squares, and the library's
+// sweep presets are written for squares of size 1, so its target positions say whether the board got through.
+test.describe("calib-targets sweep, uncertainty and raw result", () => {
+    interface RawRun {
+        tool: string;
+        algorithm: string;
+        time_ms: number;
+        config: Record<string, unknown> & { sweep?: boolean; configs?: { board: { cell_size: number } }[] };
+        result: { corners: { id: number; target_position: [number, number]; position_covariance: unknown }[] };
+        diagnostics?: unknown;
+    }
+    const summaryRow = (page: Page, label: string) =>
+        page.getByText(label, { exact: true }).locator("xpath=following-sibling::*[1]");
+    const rawRun = async (page: Page) =>
+        (await downloadedJson(page, page.getByRole("button", { name: "Download JSON" }))) as RawRun;
+
+    test("charuco: both switches, the ellipses, and the downloaded result", async ({ page }) => {
+        const errors: string[] = [];
+        page.on("pageerror", (e) => errors.push(String(e)));
+        await openEditor(page, { algo: "charuco", sample: "charuco" });
+
+        // A plain run first: what the sweep must agree with.
+        await runAlgorithm(page, "ChArUco");
+        const single = await rawRun(page);
+        expect(single).toMatchObject({ tool: "calib-targets", algorithm: "charuco" });
+        expect(single.config.sweep).toBeUndefined();
+        expect(single.result.corners).toHaveLength(373);
+        expect(single.result.corners.every((corner) => corner.position_covariance === null)).toBe(true);
+        await expect(page.getByText("Median σ", { exact: true })).toHaveCount(0);
+
+        await page.getByRole("button", { name: "Configure", exact: true }).click();
+        // The group's heading also counts its fields.
+        const decoding = page.locator("summary", { hasText: "Marker decoding" });
+        await expect(decoding).toBeVisible();
+        await page.getByRole("switch", { name: "Multi-config sweep" }).click();
+        await page.getByRole("switch", { name: "Uncertainty" }).click();
+        await expect(decoding).toHaveCount(0);
+        await expect(page.getByRole("spinbutton", { name: "Cell size" })).toHaveValue("4.8");
+
+        // Both settings are in the link: the page opens on them again.
+        await page.reload();
+        await expect(page.getByRole("switch", { name: "Multi-config sweep" })).toBeChecked();
+        await expect(page.getByRole("switch", { name: "Uncertainty" })).toBeChecked();
+
+        await runAlgorithm(page, "ChArUco");
+        const median = Number.parseFloat(await summaryRow(page, "Median σ").innerText());
+        expect(median).toBeGreaterThan(0.05);
+        expect(median).toBeLessThan(0.2);
+        expect(Number.parseFloat(await summaryRow(page, "Noise σ").innerText())).toBeGreaterThan(0);
+
+        const swept = await rawRun(page);
+        expect(swept.time_ms).toBeGreaterThan(0);
+        expect(swept.config.sweep).toBe(true);
+        expect(swept.config.configs!.length).toBeGreaterThan(1);
+        expect(swept.config.configs!.every(({ board }) => board.cell_size === 4.8)).toBe(true);
+        expect(swept.result.corners.every((corner) => corner.position_covariance !== null)).toBe(true);
+        const positions = (run: RawRun) => run.result.corners.map(({ id, target_position }) => [id, target_position]);
+        expect(positions(swept)).toEqual(positions(single));
+
+        const features = await exportFeatures(page);
+        const corners = features.filter((feature) => feature.type === "point");
+        expect(corners).toHaveLength(373);
+        expect(corners.every((corner) => corner.covariance !== undefined)).toBe(true);
+        await page.getByRole("button", { name: "Layers" }).click();
+        await expect(page.getByRole("menuitemcheckbox", { name: "Uncertainty ×50" })).toBeChecked();
+        expect(errors).toEqual([]);
+    });
+
+    test("markerboard: a sweep has no circles and no warning about them", async ({ page }) => {
+        await openEditor(page, { algo: "markerboard", sample: "markerboard" });
+        await page.getByRole("switch", { name: "Multi-config sweep" }).click();
+        await runAlgorithm(page, "Marker Board");
+        await expect(page.getByText("Circle matches", { exact: true })).toHaveCount(0);
+        await expect(page.getByText("No circle markers matched")).toHaveCount(0);
+        const raw = await rawRun(page);
+        expect(raw.result.corners).toHaveLength(173);
+        expect(raw).not.toHaveProperty("diagnostics");
+    });
+
+    test("puzzleboard: an uncertainty the image does not allow is said, and the diagnostics are in the file", async ({
+        page,
+    }) => {
+        await openEditor(page, { algo: "puzzleboard", sample: "puzzleboard" });
+        await page.getByRole("switch", { name: "Uncertainty" }).click();
+        await runAlgorithm(page, "PuzzleBoard");
+        await expect(page.getByText("The image noise could not be estimated.")).toBeVisible();
+        const raw = await rawRun(page);
+        expect(raw.result.corners).toHaveLength(361);
+        expect((raw.diagnostics as { observed_edges: unknown[] }).observed_edges.length).toBeGreaterThan(0);
+    });
 });

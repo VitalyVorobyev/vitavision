@@ -250,21 +250,22 @@ Every drawn or detected item is a `Feature` union type with a `source` field (`'
 ### Algorithm Plugin System
 All algorithms run client-side via WASM (`executionModes: ["wasm"]`). Add a new CV algorithm by:
 1. Creating `src/components/editor/algorithms/<name>/adapter.ts` implementing `AlgorithmDefinition`:
-   - `runWasm({ pixels, width, height, config })` → calls WASM via `src/lib/wasm/wasmWorkerProxy.ts`
+   - `runWasm({ pixels, width, height, config, region })` → calls WASM via `src/lib/wasm/wasmWorkerProxy.ts`
    - `toFeatures(result, runId)` → converts result to `Feature[]`
    - `summary(result)` → label/value pairs for the run summary UI
    - `ConfigComponent` → React form for the algorithm's config
+   - `region` (optional) → the algorithm runs on a hand-drawn box or line; `sampleRegions` holds the one a sample starts with (`algorithms/region.ts`)
 2. Registering in `src/components/editor/algorithms/registry.ts`
 3. Adding WASM handler in `src/lib/wasm/wasmWorker.ts` — **always start from WASM module defaults and deep-merge user overrides** to avoid missing required fields.
 
-Currently registered: `chess-corners`, `chessboard`, `charuco`, `markerboard`, `ringgrid`, `radsym`, `puzzleboard`, `puzzlepole`.
+Currently registered: `chess-corners`, `chessboard`, `charuco`, `markerboard`, `ringgrid`, `radsym`, `puzzleboard`, `puzzlepole`, `template-match`, `shape-match`, `caliper`, `laser-stripe`.
 
 WASM config schema validation: run `bun run scripts/test-wasm-schemas.ts` to verify config shapes are accepted by real WASM modules.
 
 ### WASM Execution Architecture
 - **Worker proxy** (`src/lib/wasm/wasmWorkerProxy.ts`): Main-thread typed API, lazy Worker spawn, zero-copy pixel transfer via `Transferable`
 - **Web Worker** (`src/lib/wasm/wasmWorker.ts`): Lazy-loads WASM modules, runs detection handlers, returns results via `postMessage`
-- **WASM packages**: `@vitavision/chess-corners`, `@vitavision/calib-targets`, `@vitavision/ringgrid`, `@vitavision/radsym`
+- **WASM packages**: `@vitavision/chess-corners`, `@vitavision/calib-targets`, `@vitavision/ringgrid`, `@vitavision/radsym`, `@vitavision/corrmatch`, `@vitavision/vision-metrology`
 
 ### Type Definitions
 Shared result/config types live in `src/lib/types.ts`. These describe WASM detection result shapes consumed by adapters, overlays, and UI components.

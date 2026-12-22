@@ -161,3 +161,5 @@ src/
 | `@vitavision/calib-targets` | Chessboard, ChArUco, Marker Board |
 | `@vitavision/ringgrid` | Concentric ring markers |
 | `@vitavision/radsym` | Fast Radial Symmetry Transform |
+| `@vitavision/corrmatch` | Template matching |
+| `@vitavision/vision-metrology` | Shape matching, caliper, laser stripe |

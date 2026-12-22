@@ -153,7 +153,7 @@ describe("LabsIndex", () => {
 
     it("gives a cover a text alternative", () => {
         renderAt("/labs");
-        expect(screen.getByAltText(/Native lab detector running on a sample image/)).toHaveAttribute(
+        expect(screen.getByAltText(/Native lab running on a sample image/)).toHaveAttribute(
             "src",
             "/content/images/labs/native-lab.webp",
         );

@@ -3847,16 +3847,23 @@ export const labPages: LabIndexEntry[] = [
       "order": 1,
       "languages": [
         "rust",
-        "python"
+        "python",
+        "wasm"
       ],
-      "mode": "external",
+      "mode": "native",
       "links": {
         "repo": "https://github.com/VitalyVorobyev/vision-metrology",
         "demo": "https://vitalyvorobyev.github.io/vision-metrology/playbook/",
         "docs": "https://vitalyvorobyev.github.io/vision-metrology/book/",
         "crates": "https://crates.io/crates/vision-metrology",
-        "pypi": "https://pypi.org/project/vision-metrology/"
+        "pypi": "https://pypi.org/project/vision-metrology/",
+        "npm": "https://www.npmjs.com/package/@vitavision/vision-metrology"
       },
+      "algorithms": [
+        "shape-match",
+        "caliper",
+        "laser-stripe"
+      ],
       "builtOn": [
         "corrmatch-rs"
       ],
@@ -3867,7 +3874,7 @@ export const labPages: LabIndexEntry[] = [
         "image-pyramid"
       ],
       "cover": "images/labs/vision-metrology.webp",
-      "readingTimeMinutes": 1
+      "readingTimeMinutes": 2
     }
   },
   {
@@ -3975,15 +3982,20 @@ export const labPages: LabIndexEntry[] = [
       "order": 2,
       "languages": [
         "rust",
-        "python"
+        "python",
+        "wasm"
       ],
-      "mode": "external",
+      "mode": "native",
       "links": {
         "repo": "https://github.com/VitalyVorobyev/corrmatch-rs",
         "docs": "https://vitalyvorobyev.github.io/corrmatch-rs/",
         "crates": "https://crates.io/crates/corrmatch",
-        "pypi": "https://pypi.org/project/corrmatch/"
+        "pypi": "https://pypi.org/project/corrmatch/",
+        "npm": "https://www.npmjs.com/package/@vitavision/corrmatch"
       },
+      "algorithms": [
+        "template-match"
+      ],
       "relatedAtlas": [
         "fast-normalized-cross-correlation",
         "integral-image",

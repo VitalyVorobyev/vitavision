@@ -13,7 +13,7 @@ difficulty: <beginner|intermediate|advanced>
 draft: false
 relatedPosts: ["<blog-slug>"]
 relatedDemos: ["<demo-slug>"]
-editorAlgorithmId: <chess-corners|chessboard|charuco|markerboard|ringgrid|radsym|puzzleboard>
+editorAlgorithmId: <chess-corners|chessboard|charuco|markerboard|ringgrid|radsym|puzzleboard|puzzlepole|template-match|shape-match|caliper|laser-stripe>
 coverImage: "./images/<slug>/cover.png"
 repoLinks: ["https://github.com/..."]
 demoLinks: ["https://..."]

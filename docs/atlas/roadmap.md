@@ -5,7 +5,7 @@
 > (user decision, 2026-08-23). Page-quality and tech-debt rows live in `docs/atlas/backlog.md`;
 > field coverage and the ingestion order live in `docs/atlas/coverage.md`.
 >
-> Last refreshed 2026-12-21, after the state review (milestones M1–M5).
+> Last refreshed 2026-12-22 (M3b and M4 unblocked).
 
 ## Session protocol
 
@@ -28,11 +28,11 @@
 **PR policy (user mandate, 2026-08-23):** Claude opens and merges PRs itself, no codex review;
 strictly one PR at a time; PRs must be substantial — every main commit triggers a production deploy.
 
-## Current state (2026-12-21)
+## Current state (2026-12-22)
 
 213 published pages (89 algorithms · 83 models · 41 concepts) · 17 narratives · 248 registered
 sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1). Verification: 107 pages
-`verified`, 104 with open findings (297 findings), 2 unverified for lack of a PDF; 79 note ledgers.
+`verified`, 104 with open findings (294 findings), 2 unverified for lack of a PDF; 79 note ledgers.
 Per-field coverage: `docs/atlas/coverage.md`.
 
 Review of 2026-12-21: the nine waves added 68 verified pages, none of which is in a narrative and
@@ -41,7 +41,7 @@ ecosystem but does not show how the libraries fit together, and only four librar
 
 ## Milestones
 
-Order: M1 → M2 → M3a → M5; M4 pull requests are slotted in as PDFs arrive, M3b as packages publish.
+Order: M3b, then M4 (its pull requests are independent of M3b and can go first), then M3c.
 Coverage waves stay paused until M1 and M4 are done; each future wave ships with its survey concept
 and narrative update in the same pull request.
 
@@ -49,8 +49,8 @@ and narrative update in the same pull request.
 |---|---|---|---|
 | M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **done** (#279, narratives PR) | follow-up: wave 4, 5 and 8 pages into narratives (below) |
 | M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (#286) | — |
-| M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | planned | M3a: deepen the four native labs, one PR per library |
-| M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | waits for PDFs | ingest the papers in `coverage.md` § PDFs needed from the owner |
+| M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | M3a done; M3b in progress | M3b: publish `@vitavision/corrmatch` and `@vitavision/vision-metrology`, then their labs |
+| M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | next | resolve the open findings by domain; only two pages wait for a PDF |
 | M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | done | — |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
 
@@ -119,18 +119,23 @@ exposed.
   detector's centres on the sample the proposals are 0.8 px off and one refinement step made that
   2.1 px. `detect_*_best` sweeps were measured and not shipped: over ~1,300 simulated views and
   degraded samples only ChArUco ever changed, gaining one steep view and losing corners in others.
-- **M3b** — new native labs once the WASM packages are on npm (none is, 2026-12-21):
-  vision-metrology, corrmatch-rs, calibration-rs.
+- **M3b** — native labs for corrmatch and vision-metrology (template matching, shape matching, caliper,
+  laser stripe), on one new editor feature: an algorithm that reads the box or line the user drew. The
+  WASM packages did not exist, so the work starts in the library repositories (`crates/corrmatch-wasm`,
+  `crates/vm-wasm`). The first publish of each package is the owner's, because npm trusted publishing
+  needs the package to exist; later versions publish from release tags. calibration-rs gets a
+  feasibility check of its solver in WASM before a lab is planned.
 - **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page
-  (a change in the library repository).
+  (a change in the library repository). Due now for chess-corners, calib-targets, ringgrid and radsym.
 
 ### M4 — Verification debt
 
-PDF catch-up (wave 0, hand-eye, metrology, multi-view remainders); the two blocked pages; the
-`not-in-source` findings by domain (register the source or reword); `unverifiable` triage; the two
-open mismatches; then canonical rollout for calibration and targets. A v1 note is refreshed to v2
-when its page's findings are resolved — the note migration (formerly WS-H) is not a separate
-workstream. Details below.
+Most of this needs no PDF. Of the 294 open findings, 171 are `unverifiable` (about 99 state
+repository or licence facts, checkable at the pinned commit) and 123 are `not-in-source` (register the
+source or reword; 44 carry a proposed fix). Order: calibration, features, geometry and image formation
+first, the learned models second. The two blocked pages and the future pages of the PDF list wait for
+their papers. Then the canonical rollout for calibration and targets. A v1 note is refreshed to v2 when
+its page's findings are resolved. Details below.
 
 ### M5 — Atlas UI
 
@@ -144,9 +149,8 @@ the focused graph). M5 is done.
 
 ### Verification residuals (M4)
 
-Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-status`. At 2026-12-21:
-103 pages `verified`, 104 `open-findings` (297 findings), 2 `unverified`. At the 2026-12-12 count the
-open findings were 178 `unverifiable`, 131 `not-in-source`, 2 `mismatch`.
+Ledgers: `docs/atlas/verification/<slug>.json`; status: `bun run atlas:verify-status`. At 2026-12-22:
+107 pages `verified`, 104 `open-findings`, 2 `unverified`.
 
 - **Blocked pages** (PDF not fetchable): `mate-checkerboard-detector` (`donne2016-mate`, also still a
   stub, BL-002), `daniilidis-dual-quaternion-handeye` (`daniilidis1999-hand-eye`). Obtain the PDFs,
@@ -155,10 +159,7 @@ open findings were 178 `unverifiable`, 131 `not-in-source`, 2 `mismatch`.
   three concept pages (`scale-space`, `image-gradient`, `structure-tensor`) have no `sources:`;
   five cached sources are the wrong edition. Full list and actions: `coverage.md` § Reference debt.
   Becomes coverage wave 0.
-- **Open mismatches (owner decision):** `kumar-generalized-rac` c053 (Rule B vs the source's own
-  "gRAC generalises RAC" framing); `longuet-higgins-eight-point` c034 (`generalized_by` the normalised
-  eight-point, high).
-- **Unverifiable findings** (178): mostly licence, checkpoint size and repo facts that need the
+- **Unverifiable findings** (171): mostly licence, checkpoint size and repo facts that need the
   implementation repo at the pinned commit, and attributions to uncached sources. Triage per domain;
   cache the repos where a page states repo facts.
 - **Note ledgers:** 79 of 223 notes have a ledger (`docs/atlas/verification/notes/`). New notes get one
@@ -289,6 +290,12 @@ Maintained via `bun run narratives:debt` after narrative changes. Paper-only nod
 Standing decisions not recorded elsewhere. Rules already in `.claude/CLAUDE.md` or the skills are not
 repeated.
 
+- 2026-12-22 — Library repositories (owner): Claude opens and merges pull requests on green CI and
+  pushes release tags in radsym, corrmatch-rs and vision-metrology; the owner does the first publish of
+  a new npm package. First new labs: corrmatch and vision-metrology.
+- 2026-12-22 — `tsai-versatile-calibration` `generalized_by` `kumar-generalized-rac` (medium): the paper
+  presents gRAC as the general case of RAC and compares the two on the same data.
+  `longuet-higgins-eight-point` stays historical, with a caution that Hartley covers F only.
 - 2026-12-21 — Priorities after the state review (owner): integrate the waves first; the portal is
   the one demo site for the libraries (native labs, repository demos become redirects); an ecosystem
   map on `/labs`; the owner supplies PDFs for papers with no open copy; the blog-plan draft (#237)

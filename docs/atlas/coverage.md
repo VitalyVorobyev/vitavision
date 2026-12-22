@@ -666,13 +666,6 @@ registered yet: any file name will do, the id is assigned at registration.
 | — | Stewénius et al. 2006, Recent developments on direct relative orientation (ISPRS J.) | five-point page |
 | — | Nistér et al. 2004, Visual odometry (CVPR) | SLAM survey |
 
-### Open mismatches (owner decision)
-
-| Page | Finding | Issue |
-|---|---|---|
-| `kumar-generalized-rac` | c053 | page applies Rule B (no link to Tsai); source frames gRAC as a generalisation of RAC (R = I reduces to RAC) |
-| `longuet-higgins-eight-point` | c034 | `generalized_by fundamental-matrix-eight-point` (high): Hartley presents the same 8-point algorithm preceded by normalisation |
-
 ## Ingestion order
 
 Each wave is one field, 8–10 papers, one PR:

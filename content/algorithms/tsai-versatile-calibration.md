@@ -12,6 +12,10 @@ relations:
   - type: generalized_by
     target: zhang-planar-calibration
     confidence: high
+  - type: generalized_by
+    target: kumar-generalized-rac
+    confidence: medium
+    caution: "gRAC adds lens–sensor tilt and reduces to RAC at zero tilt, but its linear stage needs non-coplanar points and takes the pixel sizes as known, so it does not recover Tsai's scale factor."
   - type: feeds_into
     target: tsai-lenz-handeye
     confidence: high

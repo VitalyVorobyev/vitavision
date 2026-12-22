@@ -1,9 +1,9 @@
 {
   "slug": "tsai-versatile-calibration",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "dfa63078393d2951e768daa497b2ceff75c12177715beacd199a0e0025e4da8c",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "8337aed3032ea7666e98cfb42e79ef3bcff78a1ead6715ccd718b27676fdfb1e",
   "sources": [
     {
       "id": "tsai1987-versatile",
@@ -54,12 +54,22 @@
       "id": "tsai1989-handeye",
       "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
       "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+    },
+    {
+      "id": "kumar2014-grac",
+      "cacheFile": "docs/papers/.cache/kumar2014-grac.txt",
+      "cacheHash": "e21e068377468c6c51f830edca4bd1c3e08f3becbef72fd6b3be7f1554170fa2"
+    },
+    {
+      "id": "kumar2014-grac",
+      "cacheFile": "docs/papers/.cache/kumar2014-grac.pdf",
+      "cacheHash": "2c5d57749aae064a3a684a62e5090855d0166b4680a4c407f1fbae915b54f517"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 8,
-    "derived": 1,
+    "match": 11,
+    "derived": 3,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 24
@@ -128,6 +138,30 @@
       "sourceLocator": "Tsai-Lenz 1989 references, [6] ('Also to appear in IEEE Trans. Pattern Anal. Mach. Intel.')",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "relation generalized_by kumar-generalized-rac (confidence medium), caution: \"gRAC adds lens–sensor tilt and reduces to RAC at zero tilt, but its linear stage needs non-coplanar points and takes the pixel sizes as known, so it does not recover Tsai's scale factor.\"",
+      "sourceQuote": "Alignment Constraint (gRAC) to handle the more generic",
+      "sourceLocator": "Sec. I; Sec. IV after Eq. 15; title 'Generalized Radial Alignment Constraint'",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "gRAC adds lens–sensor tilt",
+      "sourceQuote": "relaxes the optic axis-sensor normality constraint by explicitly",
+      "sourceLocator": "Abstract; Sec. III Eq. 1",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "gRAC takes the pixel sizes as known, so it does not recover Tsai's scale factor",
+      "sourceQuote": "size (in metric) are known a-priori. The gRAC constraint is",
+      "sourceLocator": "Sec. I; Sec. V-C ('we first assume (sx, sy) are known')",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -139,6 +173,24 @@
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true,
       "note": "Zhang's five intrinsics are α, β, γ, u0, v0; Tsai's sx corresponds to Zhang's independent horizontal scale (aspect ratio α/β), so 'including sx' is a correct mapping, not a Zhang statement. Zhang also recovers (u0, v0), which Tsai does not calibrate."
+    },
+    {
+      "id": "c040",
+      "claim": "gRAC reduces to RAC at zero tilt",
+      "sourceQuote": "was an identity matrix and their solution was derived based on",
+      "sourceLocator": "Sec. IV, after Eq. 15 ('in Tsai's RAC [4], R was an identity matrix'); Eqs. 4, 5, 7",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "With R = I, Eq. 4 gives (x_df, y_df) = (x_dnf, y_dnf), and Eq. 5 becomes Tsai's constraint, (X_d, Y_d) parallel to (x, y). Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "gRAC's linear stage needs non-coplanar points",
+      "sourceQuote": "[ xdnf xw xdnf yw xdnf zw xdnf",
+      "sourceLocator": "Sec. IV, Eq. 7; Sec. VI-B (2.5D data only)",
+      "sourceId": "kumar2014-grac",
+      "quoteVerified": true,
+      "note": "The paper gives only the seven-unknown system of Eq. 7 and no coplanar case; it does not itself state the restriction. With z_w = 0 columns 3 and 7 vanish, so Eq. 7 cannot be solved for the seven unknowns. Tsai has a separate five-unknown coplanar procedure (Sec. II-F, eq. (10), PDF p. 8). Correct."
     }
   ],
   "findings": [
@@ -491,5 +543,5 @@
       "resolution": null
     }
   ],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "Targeted re-verification of the 2026-12-22 relation and caution edits; other items carried over."
 }

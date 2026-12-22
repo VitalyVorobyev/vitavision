@@ -216,7 +216,7 @@ fn tilt_angles(l: f64, p: f64) -> (f64, f64) {
 - The $(\rho, \sigma)$ half of the four-way ambiguity is inherent to gRAC (the projection from non-frontal sensor to frontal sensor is many-to-one in the tilt angles), and gRAC fixes only the relative sign of $(\rho, \sigma)$ through $\mathrm{sign}(L)$; the $t_x$ sign is the usual RAC sign ambiguity from Eq. 17.
 - The CoD search is an outer loop around the linear solver: each sampled $(I_0, J_0)$ solves gRAC, minimises the residual RAC nonlinearly, and is scored by the self-consistency error $E$ of step 6.
 - Reduces to Tsai's RAC when $R = I$: the tilt-induced rows of the $7 \times 1$ unknown collapse ($q_1, q_2, q_3, q_4$ depend only on $S$ and $(t_x, t_y)$; $q_5, q_6, q_7$ do not depend on $R$ and play the role of Tsai's $T_y^{-1} r_{4..6}$ with the $x/y$ roles swapped, normalised by $t_x$ instead of $T_y$), and Eq. 35 becomes Tsai's linear system for $(\lambda, t_z)$.
-- Tsai's 1987 RAC targets frontal-sensor calibration; Kumar gRAC targets tilted-optics calibration. The two address different problem classes and are not directly comparable.
+- The paper compares gRAC with Tsai's RAC on the same real data, from a camera whose sensor is tilted by about 4°: after the non-linear stage the re-projection error (no unit stated) is 0.0571 with gRAC, which also fits the tilt, and 0.0821 with RAC, which does not (Table I).
 
 # References
 

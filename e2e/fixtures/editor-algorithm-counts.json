@@ -191,5 +191,98 @@
         "y": 168.314208984375
       }
     ]
+  },
+  "template-match": {
+    "sample": "parts",
+    "total": 7,
+    "kinds": {
+      "bbox": 7
+    },
+    "firstPositions": [
+      {
+        "type": "bbox",
+        "x": 59.5,
+        "y": 55.5
+      },
+      {
+        "type": "bbox",
+        "x": 59.50039928770291,
+        "y": 55.499692714897314
+      },
+      {
+        "type": "bbox",
+        "x": 446.0276043471807,
+        "y": 149.27351321409668
+      }
+    ]
+  },
+  "shape-match": {
+    "sample": "parts",
+    "total": 7,
+    "kinds": {
+      "bbox": 7
+    },
+    "firstPositions": [
+      {
+        "type": "bbox",
+        "x": 59.5,
+        "y": 55.5
+      },
+      {
+        "type": "bbox",
+        "x": 59.50061793174,
+        "y": 55.499845471476135
+      },
+      {
+        "type": "bbox",
+        "x": 288.4873034015413,
+        "y": 45.15076911940418
+      }
+    ]
+  },
+  "caliper": {
+    "sample": "plate",
+    "total": 5,
+    "kinds": {
+      "bbox": 1,
+      "line": 2,
+      "point": 2
+    },
+    "firstPositions": [
+      {
+        "type": "line",
+        "x": 258.34,
+        "y": 246.48
+      },
+      {
+        "type": "line",
+        "x": 291.9592,
+        "y": 242.94687
+      },
+      {
+        "type": "point",
+        "x": 291.9592,
+        "y": 242.94687
+      }
+    ]
+  },
+  "laser-stripe": {
+    "sample": "laser",
+    "total": 2,
+    "kinds": {
+      "polyline": 2
+    },
+    "firstPositions": [
+      {
+        "type": "polyline",
+        "x": 235.97868,
+        "y": 0
+      },
+      {
+        "type": "polyline",
+        "x": 329.28677,
+        "y": 188
+      }
+    ]
   }
 }

@@ -1,8 +1,8 @@
 {
   "slug": "colmap",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "f466502e6e2b11d15d1c27e4116e20da1df90b32c1499be408c5d64036e78886",
   "sources": [
     {
@@ -397,11 +397,15 @@
       "sourceLocator": null,
       "sourceId": "schonberger2016-colmap",
       "quoteVerified": null,
-      "note": "The paper names the repository (https://github.com/colmap/colmap) but no cached source covers the file paths at the pinned commit; needs a repo cache at be5e29168d4aff238409d60424812df66aac919f.",
+      "note": "Resolved: colmap/colmap@be5e291 tree.txt: \"src/colmap/controllers/incremental_pipeline.cc 36853\", \"src/colmap/controllers/incremental_pipeline.h 11085\"; the .cc defines IncrementalPipeline::ReconstructSubModel, which calls mapper.FindNextImages, TriangulateImage, IterativeLocalRefinement and IterativeGlobalRefinement. Repository is not a fork",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "src/colmap/controllers/incremental_pipeline.{h,cc} at colmap/colmap@be5e291",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

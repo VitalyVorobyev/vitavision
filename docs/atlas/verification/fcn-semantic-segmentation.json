@@ -1,9 +1,9 @@
 {
   "slug": "fcn-semantic-segmentation",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "9fb318ea448a543857946ef7207ff20476e01829409abdc4a3a7348150f73850",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "25e19bcb9e0978037967bf219e5eebce00560c2efaf86e413bf4d407d7979b26",
   "sources": [
     {
       "id": "long2015-fcn",
@@ -110,7 +110,7 @@
   "counts": {
     "match": 47,
     "derived": 8,
-    "mismatch": 0,
+    "mismatch": 1,
     "not-in-source": 0,
     "unverifiable": 4
   },
@@ -569,7 +569,7 @@
   "findings": [
     {
       "id": "c014",
-      "claim": "SGD momentum 0.9, weight decay 5×10^-4 (or 2×10^-4)",
+      "claim": "weight decay printed as \"$5^{-4}$ or $2^{-4}$\" ($5 \\times 10^{-4}$ in the authors' released solver files)",
       "location": "frontmatter sources.notes; Training paragraph",
       "verdict": "unverifiable",
       "category": "constant",
@@ -577,9 +577,13 @@
       "sourceLocator": "§4.3 Optimization (ar5iv: alttext \"5^{-4}\", \"2^{-4}\")",
       "sourceId": "long2015-fcn",
       "quoteVerified": true,
-      "note": "Momentum 0.9 matches. The source literally prints weight decay 5^{-4} or 2^{-4} (an evident typo, cf. learning rate 5^{-5}); the page's 5×10^-4 / 2×10^-4 is a plausible reading but is not stated. Needs the TPAMI version or the official solver prototxt to confirm.",
-      "proposedFix": "Keep 5×10^-4 but attribute it (e.g., 'printed as 5^-4 in the CVPR paper'), or cite a source that states it.",
-      "resolution": null
+      "note": "Resolved: Paper §4.3 prints \"momentum 0.9, weight decay of 5^{-4} or 2^{-4}\" (ar5iv alttext \"5^{-4}\", \"2^{-4}\"). voc-fcn32s, voc-fcn16s, voc-fcn8s, voc-fcn-alexnet and nyud-fcn32s-color solver.prototxt at shelhamer/fcn.berkeleyvision.org@1305c73: \"weight_decay: 0.0005\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "voc-fcn32s/solver.prototxt at shelhamer/fcn.berkeleyvision.org@1305c73",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
@@ -591,9 +595,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Fixed partially: 256/512 removed. Strides supported (Fig. 3). conv7 width 4096 for VGG-16 is not in the text; Fig. 2 shows 4096 graphically only for the AlexNet-style net (PDF p.3). Needs the VGG paper (not cached) to confirm. Code trace unchanged and still correct.",
+      "note": "Resolved: voc-fcn32s/net.py: \"n.fc6, n.relu6 = conv_relu(n.pool5, 4096, ks=7, pad=0)\", \"n.fc7, n.relu7 = conv_relu(n.drop6, 4096, ks=1, pad=0)\", with five 2×2 stride-2 max_pool layers (pool3 = H/8, pool4 = H/16, pool5 = H/32).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "voc-fcn32s/net.py at shelhamer/fcn.berkeleyvision.org@1305c73",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c042",
@@ -605,9 +613,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Repo licence facts; no cached source covers the repository.",
+      "note": "Resolved: tree at 1305c73 has no LICENSE or COPYING file; README: \"The code and models here are available under the same license as Caffe (BSD-2) and the Caffe-bundled models (that is, unrestricted use ...)\"; README: \"This is the reference implementation of the models and code for the fully convolutional networks (FCNs)\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README at shelhamer/fcn.berkeleyvision.org@1305c73",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c043",
@@ -619,11 +631,33 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Repo facts; no cached source covers torchvision.",
+      "note": "Resolved: pytorch/vision@7af6987 LICENSE \"BSD 3-Clause License\"; torchvision/models/segmentation/fcn.py defines fcn_resnet50 and fcn_resnet101 (\"backbone = resnet50(...)\", \"backbone = resnet101(...)\") and no VGG variant.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE and torchvision/models/segmentation/fcn.py at pytorch/vision@7af6987",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "weight decay printed as 5^-4 or 2^-4 (5×10^-4 in the released solvers), lr",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: Paper §4.3 prints \"momentum 0.9, weight decay of 5^{-4} or 2^{-4}\" (ar5iv alttext \"5^{-4}\", \"2^{-4}\"). voc-fcn32s, voc-fcn16s, voc-fcn8s, voc-fcn-alexnet and nyud-fcn32s-color solver.prototxt at shelhamer/fcn.berkeleyvision.org@1305c73: \"weight_decay: 0.0005\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "voc-fcn32s/solver.prototxt at shelhamer/fcn.berkeleyvision.org@1305c73",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to a wave 6 page added, judged by that page's verifier); body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

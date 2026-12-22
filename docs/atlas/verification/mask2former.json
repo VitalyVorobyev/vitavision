@@ -1,9 +1,9 @@
 {
   "slug": "mask2former",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "4f79d1c3c76288a83023f0f348108aa342b7f2b8c052e030c4350d06a83809c7",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "0ea6da85bd6a2520d17791467ee2caf058df357312f5f3080b35ffb1663a6a88",
   "sources": [
     {
       "id": "cheng2022-mask2former",
@@ -95,7 +95,7 @@
   "counts": {
     "match": 64,
     "derived": 3,
-    "mismatch": 0,
+    "mismatch": 3,
     "not-in-source": 0,
     "unverifiable": 1
   },
@@ -645,7 +645,7 @@
   "findings": [
     {
       "id": "c056",
-      "claim": "MaskFormer v1 ships under CC-BY-NC-4.0 ...; Mask2Former (v2) ships under MIT; repos facebookresearch/Mask2Former @9b0651c, facebookresearch/MaskFormer @da3e60d",
+      "claim": "Mask2Former (v2) code is MIT, MaskFormer (v1) code is CC-BY-NC-4.0, and the pretrained models of both are CC-BY-NC-4.0 (non-commercial only) — see Limitations.",
       "location": "frontmatter implementations; Implementations; Limitations bullet 1",
       "verdict": "unverifiable",
       "category": "other",
@@ -653,11 +653,69 @@
       "sourceLocator": null,
       "sourceId": "cheng2022-mask2former",
       "quoteVerified": null,
-      "note": "Neither paper states a repository URL (only project pages) or a licence; licence, repo and commit facts need the repo LICENSE files, which no cached source covers.",
+      "note": "Resolved: MODEL_ZOO.md of Mask2Former@9b0651c: \"All models available for download through this document are licensed under the Creative Commons Attribution-NonCommercial 4.0 International License.\" Its LICENSE is the MIT text (\"Copyright (c) 2022 Meta, Inc.\"), and the README says \"The majority of Mask2Former is licensed under a MIT License\". MaskFormer@da3e60d LICENSE: \"Attribution-NonCommercial 4.0 International\"; its MODEL_ZOO.md has the same CC-BY-NC 4.0 clause.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, MODEL_ZOO.md at facebookresearch/Mask2Former@9b0651c and facebookresearch/MaskFormer@da3e60d",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "- **Non-commercial licences**: MaskFormer v1 code and the pretrained models of both versions are CC-BY-NC-4.0 (Attribution-NonCommercial 4.0 International). Only the Mask2Former v2 code is MIT, so commercial use of v2 requires weights trained independently of the released checkpoints.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: MODEL_ZOO.md of Mask2Former@9b0651c: \"All models available for download through this document are licensed under the Creative Commons Attribution-NonCommercial 4.0 International License.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "MODEL_ZOO.md at facebookresearch/Mask2Former@9b0651c; LICENSE at facebookresearch/MaskFormer@da3e60d",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-2",
+      "claim": "license: MIT weights_license: CC-BY-NC-4.0",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: MODEL_ZOO.md of Mask2Former@9b0651c: \"All models available for download through this document are licensed under the Creative Commons Attribution-NonCommercial 4.0 International License.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "MODEL_ZOO.md at facebookresearch/Mask2Former@9b0651c",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-3",
+      "claim": "license: CC-BY-NC-4.0 weights_license: CC-BY-NC-4.0",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: MODEL_ZOO.md of MaskFormer@da3e60d: \"All models available for download through this document are licensed under the Creative Commons Attribution-NonCommercial 4.0 International License.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "MODEL_ZOO.md at facebookresearch/MaskFormer@da3e60d",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

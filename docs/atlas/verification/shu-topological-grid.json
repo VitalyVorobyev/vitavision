@@ -1,8 +1,8 @@
 {
   "slug": "shu-topological-grid",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "3b4a14a68bdd8a26742139e287ec14f5dea40d9b3dc031a176a7a939b07c2cf1",
   "sources": [
     {
@@ -484,11 +484,15 @@
       "sourceLocator": null,
       "sourceId": "laureano2013-topological",
       "quoteVerified": null,
-      "note": "The cached text carries no venue or publication year (latest reference is 2013, consistent but not conclusive). Needs the venue/front matter.",
+      "note": "Resolved: The indexed URL https://worldcomp-proceedings.com/proc/p2013/IPC3656.pdf serves a file byte-identical to the cache (SHA-1 6e2d9fa0c1a8c3798b30a0e5dc16f8ae85415c4e); that directory is titled \"WorldComp Proceedings 2013\" and lists IPCV'13; PDF CreationDate is 2013-11-10",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "worldcomp-proceedings.com/proc/p2013/IPC3656.pdf (WorldComp Proceedings 2013, IPCV'13)",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

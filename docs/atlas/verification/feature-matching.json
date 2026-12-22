@@ -1,9 +1,9 @@
 {
   "slug": "feature-matching",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "4191d09a46ca0a0cea700c0d8789faab1418110050b1bf7805abbbf1ce567408",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "b6bc60d4623e55200e3cba1fb87a88d09831fee0bfc26264d28a59f157252114",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -486,7 +486,7 @@
   "findings": [
     {
       "id": "c033",
-      "claim": "a log-domain implementation is the usual implementation convention for numerical stability (not stated by SuperGlue)",
+      "claim": "SuperGlue's released code runs the iterations in log space for numerical stability (an implementation choice the paper does not state).",
       "location": "Numerical Concerns > Cost-matrix conditioning",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -494,11 +494,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No listed source states log-domain Sinkhorn. The page now labels it explicitly as an implementation convention not stated by SuperGlue, which is the remedy the contract prescribes for implementation-detail items. The unsourced low-precision log-sum-exp claim was removed.",
+      "note": "Resolved: Authors' released code, magicleap/SuperGluePretrainedNetwork@ddcf11f models/superglue.py: \"Perform Sinkhorn Normalization in Log-space for stability\" (log_sinkhorn_iterations) and \"Perform Differentiable Optimal Transport in Log-space for stability\". No \"log-domain\"/\"log-space\" in the paper text.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "models/superglue.py at magicleap/SuperGluePretrainedNetwork@ddcf11f",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

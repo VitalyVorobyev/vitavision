@@ -1,9 +1,9 @@
 {
   "slug": "mobilenetv2",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "e366766ff32dc38720646d1610ebc763f7c431499016d1b3776fa4290e168ab4",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "e19844553805ab7d5c88949e2aa21c5877d915205ebcee036823ccd4f918b63c",
   "sources": [
     {
       "id": "sandler2018-mobilenetv2",
@@ -415,7 +415,7 @@
   "findings": [
     {
       "id": "c031",
-      "claim": "implementations: tensorflow/models commit 451906e, license Apache-2.0; pytorch/vision commit 78839c2, license BSD-3-Clause, role community ('de-facto PyTorch reference')",
+      "claim": "torchvision provides a community PyTorch implementation.",
       "location": "frontmatter implementations; # Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -423,11 +423,15 @@
       "sourceLocator": null,
       "sourceId": "sandler2018-mobilenetv2",
       "quoteVerified": null,
-      "note": "No cached source covers the commit SHAs, licences or torchvision. They need the repos themselves.",
+      "note": "Resolved: tensorflow/models@451906e exists; LICENSE \"Copyright 2016 The TensorFlow Authors ... Apache License Version 2.0\"; research/slim/nets/mobilenet/mobilenet_v2.py present; the paper's ref. [4] \"Mobilenetv2 source code\" points to models/tree/master/research/slim. pytorch/vision@78839c2 exists; LICENSE \"BSD 3-Clause License\"; torchvision/models/mobilenetv2.py present.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE at tensorflow/models@451906e and pytorch/vision@78839c2",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after the relations decisions"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

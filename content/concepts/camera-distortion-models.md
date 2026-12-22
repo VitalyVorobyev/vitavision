@@ -15,6 +15,7 @@ sources:
     - kumar2014-grac
     - zhang2022-learning-based
     - kannala2006-generic
+    - heikkila1997-four-step
 ---
 
 # Definition
@@ -34,13 +35,13 @@ y_d &= y\,(1 + k_1 r^2 + k_2 r^4 + k_3 r^6 + \dots) + p_1 (r^2 + 2 y^2) + 2 p_2 
 \end{aligned}
 $$
 
-with $r^2 = x^2 + y^2$. The radial polynomial has coefficients $(k_1, k_2, k_3, \dots)$; the tangential terms use $(p_1, p_2)$; the thin-prism terms use $(s_1, s_2)$. Each calibration paper picks a subset of these — there is no universal "correct" set. Note that Weng (1992, eq. 14) swaps the roles of $p_1$ and $p_2$ relative to this form, and that Tsai's and Weng's fitted models are written as corrections from observed (distorted) to ideal coordinates (Tsai eq. 5; Weng eq. 19–20), whereas Zhang's and the form above are forward distortions, so coefficient values do not transfer between them. The polynomial models also assume the centre of distortion is the principal point (Zhang, Sec. 3.3); gRAC estimates a separate centre of distortion under sensor tilt.
+with $r^2 = x^2 + y^2$. The radial polynomial has coefficients $(k_1, k_2, k_3, \dots)$; the tangential terms use $(p_1, p_2)$; the thin-prism terms use $(s_1, s_2)$ (OpenCV names the $y$ coefficient $s_3$). Heikkilä & Silvén (1997, eq. 4–6) write the radial and tangential terms in the same form, on metric image-plane coordinates. Each calibration paper picks a subset of these — there is no universal "correct" set. Note that Weng (1992, eq. 14) swaps the roles of $p_1$ and $p_2$ relative to this form, and that Tsai's and Weng's fitted models are written as corrections from observed (distorted) to ideal coordinates (Tsai eq. 5; Weng eq. 19–20), whereas Zhang's and the form above are forward distortions, so coefficient values do not transfer between them. The polynomial models also assume the centre of distortion is the principal point (Zhang, Sec. 3.3); gRAC estimates a separate centre of distortion under sensor tilt.
 
 # Mathematical Description
 
 ## The Brown polynomial (1966)
 
-D. C. Brown's photogrammetric distortion model (1966, 1971) is the source of the decentering expressions (Weng, eq. 9, cites Brown) and of the radial form Zhang cites (Brown 1971). Brown's decentering profile is itself a series in $\rho$, of which the $(p_1, p_2)$ terms are the leading (quadratic, $j_1\rho^2$) truncation used by Weng. Library conventions (OpenCV, Bouguet, Kalibr) are not described by the cited sources; the $(k_1, k_2, p_1, p_2, k_3)$ form is commonly called "Brown-Conrady" in that practice.
+D. C. Brown's photogrammetric distortion model (1966, 1971) is the source of the decentering expressions (Weng, eq. 9, cites Brown) and of the radial form Zhang cites (Brown 1971). Brown's decentering profile is itself a series in $\rho$, of which the $(p_1, p_2)$ terms are the leading (quadratic, $j_1\rho^2$) truncation used by Weng. OpenCV orders the five-coefficient form $(k_1, k_2, p_1, p_2, k_3)$; the librealsense documentation calls the same set "Brown-Conrady".
 
 ## Tsai 1987 — one term, radial only
 
@@ -63,7 +64,7 @@ $$
 
 where $(u, v)$ are image-plane coordinates ($u = f x_c/z_c$); the fitted model (eq. 20) redefines $k_1, g_1..g_4$ on normalised coordinates $(\hat u, \hat v)$. In the fitted model (eq. 19–20) the distortion is evaluated at the observed coordinates $(\hat u, \hat v)$ and maps them to the undistorted ones. With $g_1 = s_1 + p_1$, $g_2 = s_2 + p_2$, $g_3 = 2p_1$, $g_4 = 2p_2$ there are five distortion parameters $d = (k_1, g_1, g_2, g_3, g_4)$: one radial term plus combined decentering and thin-prism coefficients, estimated alongside the image-centre offset among the other camera parameters. Weng's experiments compare distortion-free, radial-only ($k_1$) and complete (radial + decentering + thin prism) models on real data (Tables IV–V).
 
-The OpenCV-style form given in the Definition differs from Weng's (one radial term, thin prism included, swapped $p$ convention); the library conventions are not described by the cited sources.
+The OpenCV-style form given in the Definition differs from Weng's (one radial term, thin prism included, swapped $p$ convention).
 
 ## Zhang 2000 — two-term radial, no tangential
 
@@ -99,9 +100,9 @@ This decoupling avoids the numerical instability that classical simultaneous non
 
 Given the forward distortion $f: (x, y) \to (x_d, y_d)$, the inverse $f^{-1}: (x_d, y_d) \to (x, y)$ has no closed form for the polynomial models above. Practical implementations:
 
-- **Iterative** (implementation practice, not from the cited sources). Newton's method on the residual $f(x, y) - (x_d, y_d)$, initialised at $(x_d, y_d)$ itself. Three to five iterations converge to sub-pixel residual on standard distortion magnitudes.
-- **Lookup table** (implementation practice). Precompute the inverse on a dense pixel grid; bilinearly interpolate at query time. Used in real-time rectification pipelines (camera streamers, AR/VR engines).
-- **Approximation polynomial** (implementation practice). Fit a separate polynomial $g(x_d, y_d) \approx (x, y)$ to the ground-truth inverse on training samples. Used when a forward-only model is needed at runtime (no Newton step) and a moderate accuracy floor is acceptable.
+- **Iterative.** A nonlinear search on the residual $f(x, y) - (x_d, y_d)$ (Newton's method or a fixed-point iteration), initialised at $(x_d, y_d)$ itself. Heikkilä & Silvén (1997, Sec. 3) measure a maximum residual of about 0.1 px for a two-iteration scheme with typical lens parameters; better accuracy needs more iterations.
+- **Lookup table** (implementation practice). Precompute the inverse on a dense pixel grid; bilinearly interpolate at query time.
+- **Approximate inverse model.** Fit a separate function $g(x_d, y_d) \approx (x, y)$ to tie-points generated with the forward model. Heikkilä & Silvén (1997, Sec. 3) fit an eight-parameter rational inverse by least squares on a grid of about $40 \times 40$ points, with a maximum residual below 0.01 px; no iteration is needed at run time.
 
 This use of "rectification" denotes lens **undistortion**, a different sense from [stereo rectification](/atlas/stereo-rectification), which resamples an already-undistorted image pair so that conjugate epipolar lines become collinear rows. In practice the two compose in a fixed order — undistort first, then rectify — and are normally fused into a single per-pixel remap rather than applied as two sequential resampling passes, since two passes compound interpolation blur.
 
@@ -115,13 +116,13 @@ The estimation scheme differs by method: Zhang jointly refines by Levenberg-Marq
 
 # Numerical Concerns
 
-**Truncation order.** Adding higher radial terms ($k_3, k_4, \dots$) does not always improve accuracy — the LM optimisation can over-fit to noise on the calibration target, and the recovered coefficients can have large magnitudes that destabilise rectification. Editorial rule of thumb: $(k_1, k_2, p_1, p_2)$ for general use, adding $k_3$ for wide-angle lenses; use a fisheye-specific model (Kannala-Brandt) for fisheye lenses where the polynomial breaks down.
+**Truncation order.** Adding higher radial terms ($k_3, k_4, \dots$) does not always improve accuracy — the LM optimisation can over-fit to noise on the calibration target, and the recovered coefficients can have large magnitudes that destabilise rectification. Editorial rule of thumb: $(k_1, k_2, p_1, p_2)$ for general use (two radial and two tangential coefficients are "normally enough", Heikkilä & Silvén 1997, Sec. 2.2), adding $k_3$ for wide-angle lenses; use a fisheye-specific model (Kannala-Brandt) for fisheye lenses where the polynomial breaks down.
 
 **Distortion–intrinsic correlation.** Weng notes that the distortion parameters can be coupled with the other parameters (including the image centre) to give false minima (Sec. III-A). Small calibration sets (few views, narrow viewing-angle distribution) yield principal-point estimates with high standard error.
 
 **Numerical instability of higher-order terms.** Tsai warns that more elaborate modelling would cause numerical instability (§II-B, Step 3), and Zhang repeats the warning citing Tsai and Wei & Ma; Weng simply assumes terms above order 3 are negligible (Sec. II-B-4). A plausible reading (the page's own interpretation) is that the higher terms are poorly constrained by noisy target data.
 
-**Inverse-distortion convergence.** As a rule of thumb (implementation convention, not from the cited sources), the iterative Newton inverse converges fast on small distortion magnitudes ($|k_1| < 0.5$, normalised radius $< 1$) but can diverge near the corners of fisheye images where the forward map is no longer one-to-one in the corners. Production rectification code clamps the inverse iteration count (typically 5–10) and falls back to the forward warp at extreme radii.
+**Inverse-distortion convergence.** The inverse exists only where the forward map is one-to-one. For a single radial term $r_d = r(1 + k_1 r^2)$ with $k_1 < 0$, the map folds at $r = 1/\sqrt{-3k_1}$, where $dr_d/dr = 0$ ($r \approx 0.82$ for $k_1 = -0.5$). Close to that radius, as in the corners of strongly distorted wide-angle images, an iterative inverse converges slowly, and beyond it the iteration can diverge or reach the wrong root. Implementations cap the iteration count: OpenCV's `undistortPoints` runs five fixed-point iterations by default.
 
 **Rectification grid sampling.** As implementation practice, when undistorting an entire image, the standard recipe is: for each output pixel $(x, y)$, compute $(x_d, y_d) = f(x, y)$, sample the input image at $(x_d, y_d)$. This avoids the inverse-distortion problem entirely (the forward map is closed-form) but costs one bilinear sample per output pixel. The lookup-table optimisation precomputes the $(x_d, y_d)$ map and reuses it across frames.
 
@@ -145,3 +146,4 @@ The estimation scheme differs by method: Zhang jointly refines by Levenberg-Marq
 5. D. C. Brown. *Decentering distortion of lenses.* Photogrammetric Engineering 32(3):444–462, 1966. (Foundational for decentering distortion; the radial form is cited to Brown 1971.)
 6. J. Kannala, S. Brandt. *A Generic Camera Model and Calibration Method for Conventional, Wide-Angle, and Fish-Eye Lenses.* IEEE TPAMI 28(8):1335–1340, 2006. (Fisheye-appropriate alternative.)
 7. Y. Zhang, X. Zhao, D. Qian. *Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration.* IEEE Robotics and Automation Letters 7(4):10470–10477, 2022. [arXiv](https://arxiv.org/pdf/2202.00158)
+8. J. Heikkilä, O. Silvén. *A Four-step Camera Calibration Procedure with Implicit Image Correction.* IEEE CVPR, pp. 1106–1112, 1997.

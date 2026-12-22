@@ -140,7 +140,7 @@ Primary source: this paper
 
 **Implementations:**
 - Repo: https://github.com/facebookresearch/vggt
-- License: VGGT License v1 — NON-COMMERCIAL research use only.
+- License: VGGT License v1 — commercial use permitted, military use excluded (README, 2025-07-29 update). The original VGGT-1B checkpoint is non-commercial; VGGT-1B-Commercial is licensed for commercial use.
 
 **Assessment:**
 - CVPR 2025 Best Paper award.

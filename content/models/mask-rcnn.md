@@ -109,7 +109,7 @@ $L_\text{cls}$ and $L_\text{box}$ inherit from Faster R-CNN; $L_\text{mask}$ is 
 
 # Implementations
 
-Official PyTorch implementation in `facebookresearch/detectron2` (FAIR's successor to the original Caffe2 `Detectron` release); the most widely used third-party Keras/TensorFlow port is `matterport/Mask_RCNN`.
+Official PyTorch implementation in `facebookresearch/detectron2` (FAIR's successor to the original Caffe2 `Detectron` release); a widely used third-party Keras/TensorFlow port is `matterport/Mask_RCNN`.
 
 # Assessment
 

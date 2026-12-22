@@ -141,7 +141,7 @@ flowchart LR
 
 # Implementations
 
-Official TensorFlow-slim release; torchvision's port is the de-facto PyTorch reference.
+Official TensorFlow-slim release; torchvision provides a PyTorch port.
 
 # Assessment
 

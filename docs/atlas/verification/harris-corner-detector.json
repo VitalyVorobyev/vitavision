@@ -1,8 +1,8 @@
 {
   "slug": "harris-corner-detector",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "d58dafbcaccd8909cfba3c01be913a0942e4c8c4c8a5f02fa91722695508504d",
   "sources": [
     {
@@ -28,14 +28,12 @@
     {
       "id": "rosten2006-fast",
       "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
-      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc",
-      "reason": "caption_label_inconsistent: Fig. 6 caption calls the additive-noise panel 'D'; the plotted panel is labelled 'E' (PDF p.14)."
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
     },
     {
       "id": "rosten2006-fast",
       "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
-      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c",
-      "reason": "caption_label_inconsistent: Fig. 6 caption calls the additive-noise panel 'D'; the plotted panel is labelled 'E' (PDF p.14)."
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
     },
     {
       "id": "bennett2013-chess",
@@ -621,11 +619,15 @@
       "sourceLocator": null,
       "sourceId": "harris1988-corner",
       "quoteVerified": null,
-      "note": "Explicitly labelled on the page as a convention, not the paper's rule; acceptable.",
+      "note": "Resolved: Label: \"a common implementation convention, not the paper's rule\". harris1988-corner: \"A corner region pixel (ie. one with a positive response) is\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; harris1988-corner",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

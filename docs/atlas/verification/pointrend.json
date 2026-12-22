@@ -1,8 +1,8 @@
 {
   "slug": "pointrend",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "236de464d8ce6902afc92edbadd334a0bd96210a6793d26f936161e147198f46",
   "sources": [
     {
@@ -450,11 +450,15 @@
       "sourceLocator": null,
       "sourceId": "kirillov2020-pointrend",
       "quoteVerified": null,
-      "note": "Licence, commit and repo layout are not covered by any cached source (no repo cache).",
+      "note": "Resolved: Commit exists (2021-10-26), not a fork; LICENSE \"Apache License Version 2.0\"; projects/PointRend/README.md: \"In this repository, we release code for PointRend in Detectron2\"; configs: Base-PointRend-RCNN-FPN.yaml (_BASE_ configs/Base-RCNN-FPN.yaml, MASK_ON true), Base-PointRend-Semantic-FPN.yaml (COARSE_SEM_SEG_HEAD_NAME \"SemSegFPNHead\").",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, projects/PointRend at facebookresearch/detectron2@d1e0456",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

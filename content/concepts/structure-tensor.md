@@ -8,6 +8,10 @@ domain: features
 difficulty: intermediate
 prerequisites:
   - image-gradient
+sources:
+  references:
+    - harris1988-corner
+    - shi-tomasi1994-features
 ---
 
 # Definition
@@ -76,22 +80,22 @@ All three measures are maximized at true corners ($\lambda_1 \approx \lambda_2$ 
 
 ## Anisotropy and coherence
 
-The coherence of the gradient field in the window is measured by
+The coherence of the gradient field in the window is measured by the normalised eigenvalue difference (the certainty measure of Bigün and Granlund 1987, with exponent 2):
 
 $$
 C = \left(\frac{\lambda_1 - \lambda_2}{\lambda_1 + \lambda_2}\right)^2 \in [0, 1].
 $$
 
-$C = 1$ at perfect edges (one nonzero eigenvalue); $C = 0$ at isotropic junctions; in flat regions $C$ is undefined ($0/0$) and is set to $0$ by convention, or a small $\epsilon$ is added to the denominator. Anisotropic diffusion algorithms use $C$ to steer smoothing along edges rather than across them.
+$C = 1$ at perfect edges (one nonzero eigenvalue); $C = 0$ at isotropic junctions; in flat regions $C$ is undefined ($0/0$) and is set to $0$ by convention, or a small $\epsilon$ is added to the denominator. Coherence-enhancing anisotropic diffusion uses the unnormalised form $(\lambda_1 - \lambda_2)^2$: it smooths along the eigenvector of $\lambda_2$, with a diffusivity that increases with this coherence (Weickert 1998, Sec. 5.2).
 
 ## Two-scale construction
 
-The structure tensor involves two distinct smoothing scales:
+The structure tensor involves two distinct smoothing scales (Weickert 1998, Sec. 2.2):
 
 1. **Gradient scale $\sigma_d$**: the standard deviation of the Gaussian applied before computing $I_x$ and $I_y$ (equivalently, the scale of the derivative-of-Gaussian kernels). Controls which frequency band is differentiated.
 2. **Integration scale $\sigma_i$**: the standard deviation of the Gaussian window $w$ that weights the outer-product sum. Controls the size of the neighbourhood over which gradient statistics are accumulated.
 
-The optimal ratio of $\sigma_i$ to $\sigma_d$ depends on the target feature scale.
+The gradient scale suppresses noise and details smaller than about $\sigma_d$; the integration scale should reflect the window size over which the orientation is analysed.
 
 ## Relation to the autocorrelation surface
 
@@ -126,12 +130,13 @@ The structure tensor is the shared algebraic core of the Harris, Shi-Tomasi, and
 - **shi-tomasi-corner-detector** — identical structure tensor construction; the response is replaced by $\min(\lambda_1, \lambda_2)$, motivating the "Good Features to Track" name.
 - **lucas-kanade** — the iterative image registration update uses $M$ as the coefficient matrix of the per-iteration normal equation; the invertibility of $M$ is the precondition under which the gradient-based displacement estimate is well-defined.
 
-The structure tensor also appears in anisotropic diffusion, where the coherence $C$ steers the diffusion tensor; that algorithm is not yet registered on this site.
+The structure tensor also appears in coherence-enhancing anisotropic diffusion, where the diffusion tensor takes its eigenvectors from $M$ and its diffusivity along the coherence direction from $(\lambda_1 - \lambda_2)^2$.
 
 # References
 
-- W. Förstner, E. Gülch. "A Fast Operator for Detection and Precise Location of Distinct Points, Corners and Centres of Circular Features." *ISPRS Intercommission Workshop*, 1987. Introduces the det(M)/tr(M) (half-harmonic-mean) cornerness measure and the two-scale framework.
+- W. Förstner, E. Gülch. "A Fast Operator for Detection and Precise Location of Distinct Points, Corners and Centres of Circular Features." *ISPRS Intercommission Workshop*, 1987. Defines the weight of the estimated point as $1/\mathrm{tr}(M^{-1}) = \det(M)/\mathrm{tr}(M)$, half the harmonic mean of the eigenvalues.
 - C. Harris, M. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988. Original motivation via the autocorrelation surface and the trace-determinant response.
 - J. Shi, C. Tomasi. "Good Features to Track." *IEEE CVPR*, 1994. Derives $\min(\lambda_1, \lambda_2)$ as the theoretically correct tracking-quality measure.
-- H. Knutsson. "Representing Local Structure Using Tensors." *Scandinavian Conference on Image Analysis*, 1989. General framework for the structure tensor in signal processing.
-- J. Bigun, G. H. Granlund. "Optimal Orientation Detection of Linear Symmetry." *IEEE ICCV*, 1987. Simultaneous independent derivation of the structure tensor for orientation estimation.
+- H. Knutsson. "Representing Local Structure Using Tensors." *Scandinavian Conference on Image Analysis*, 1989. Tensor representation of local structure for signals of arbitrary dimensionality.
+- J. Weickert. *Anisotropic Diffusion in Image Processing.* B. G. Teubner, Stuttgart, 1998. Structure tensor with separate local and integration scales; coherence-enhancing diffusion.
+- J. Bigün, G. H. Granlund. "Optimal Orientation Detection of Linear Symmetry." *IEEE ICCV*, 1987. Least-squares orientation estimation as an eigenvalue problem, with certainty measures from the difference of the two eigenvalues.

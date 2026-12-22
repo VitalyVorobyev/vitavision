@@ -39,7 +39,7 @@ implementations:
     commit: 04155a01a6ea68f22ac27c79a822066457941ece
     framework: other
     license: Apache-2.0
-  - role: community
+  - role: port
     repo: https://github.com/facebookresearch/detectron2
     commit: d1e04565d3bec8719335b88be9e9b961bf3ec464
     framework: pytorch

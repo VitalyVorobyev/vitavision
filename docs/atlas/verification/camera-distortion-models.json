@@ -1,21 +1,19 @@
 {
   "slug": "camera-distortion-models",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "0f54428a103ff914611f9e24b2b2a9c9b5a2b61c3c8d071f87679c58f6fc47d0",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a8429ece76bfcd92dea45a44008f888955612da3fb7d8ea91c53c8e88b07d851",
   "sources": [
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text-empty: Scanned PDF with no text layer; Tsai claims were checked on PDF pages 5-12 and 21-22 by reading, so their quotes cannot be grep-verified."
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text-empty: Scanned PDF with no text layer; Tsai claims were checked on PDF pages 5-12 and 21-22 by reading, so their quotes cannot be grep-verified."
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     },
     {
       "id": "weng1992-camera",
@@ -30,14 +28,12 @@
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: The cache is the MSR-TR-98-71 technical report (with a 2008 typo note), while the index cites the TPAMI 2000 journal version. The page explicitly cites the TR, so claims were judged against it."
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: The cache is the MSR-TR-98-71 technical report (with a 2008 typo note), while the index cites the TPAMI 2000 journal version. The page explicitly cites the TR, so claims were judged against it."
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     },
     {
       "id": "kumar2014-grac",
@@ -52,20 +48,17 @@
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
-      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
-      "reason": "source_version_mismatch: The cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 text."
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
-      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
-      "reason": "source_version_mismatch: The cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 text."
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
-      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
-      "reason": "source_version_mismatch: The cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 text."
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5"
     },
     {
       "id": "kannala2006-generic",
@@ -76,6 +69,16 @@
       "id": "kannala2006-generic",
       "cacheFile": "docs/papers/.cache/kannala2006-generic.pdf",
       "cacheHash": "d864ba8ac007577ddf0ddb504ba0de52dc64e83e3ec9243f2066fc5620695f4d"
+    },
+    {
+      "id": "heikkila1997-four-step",
+      "cacheFile": "docs/papers/.cache/heikkila1997-four-step.txt",
+      "cacheHash": "3d66bd4fa82399fa634587e8b08e8130598354be1ed52331c68fbaedf2bfc686"
+    },
+    {
+      "id": "heikkila1997-four-step",
+      "cacheFile": "docs/papers/.cache/heikkila1997-four-step.pdf",
+      "cacheHash": "33a9bd95fbeea0726178533050ea284881de8955e8b763c6ccaf520e54b41f8b"
     }
   ],
   "status": "verified-with-findings",
@@ -612,7 +615,7 @@
   "findings": [
     {
       "id": "c008",
-      "claim": "In the conventional (OpenCV-style) notation ... x_d = x(1 + k1 r^2 + ...) + 2 p1 x y + p2 (r^2 + 2 x^2) + s1 r^2 + ...",
+      "claim": "the thin-prism terms use $(s_1, s_2)$ (OpenCV names the $y$ coefficient $s_3$). Heikkilä & Silvén (1997, eq. 4–6) write the radial and tangential terms in the same form, on metric image-plane coordinates.",
       "location": "Definition, display equation",
       "verdict": "not-in-source",
       "category": "equation",
@@ -620,13 +623,17 @@
       "sourceLocator": "Weng eq. (14)",
       "sourceId": "weng1992-camera",
       "quoteVerified": null,
-      "note": "The page now labels this as the OpenCV-style convention and notes Weng's p1/p2 swap (c081). No listed source writes the form itself; this is acceptable as a labelled convention.",
+      "note": "Resolved: opencv/opencv@86f1d8e0622676ed184af2de1350410e7fdc7935 modules/calib3d/include/opencv2/calib3d.hpp L242-243: x'' = x'(...) + 2 p_1 x' y' + p_2(r^2 + 2 x'^2) + s_1 r^2 + s_2 r^4; y'' = y'(...) + p_1 (r^2 + 2 y'^2) + 2 p_2 x' y' + s_3 r^2 + s_4 r^4. docs/papers/.cache/heikkila1997-four-step.pdf p.2 eq. (4)-(6): \"The expression for the tangential distortion is often written in the following form: [2p1 u v + p2(r^2+2u^2); p1(r^2+2v^2)+2p2 u v]\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "heikkila1997-four-step eq. 4-6; opencv/opencv@86f1d8e calib3d.hpp L242",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c011",
-      "claim": "Library conventions (OpenCV, Bouguet, Kalibr) are not described by the cited sources; the (k1, k2, p1, p2, k3) form is commonly called \"Brown-Conrady\" in that practice.",
+      "claim": "OpenCV orders the five-coefficient form $(k_1, k_2, p_1, p_2, k_3)$; the librealsense documentation calls the same set \"Brown-Conrady\".",
       "location": "The Brown polynomial (1966)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -634,9 +641,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly flagged by the page as outside the cited sources.",
+      "note": "Resolved: opencv/opencv@86f1d8e0622676ed184af2de1350410e7fdc7935 calib3d.hpp L316: \"(k_1, k_2, p_1, p_2[, k_3[, ...\"; IntelRealSense/librealsense@50d06ec64d2c9b3d857ba0a1cb9cd04a38ef2160 include/librealsense2/h/rs_types.h L69: \"Order for Brown-Conrady: [k1, k2, p1, p2, k3]\". Bouguet's toolbox page instead says 'called \"Plumb Bob\" model'.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "OpenCV calib3d.hpp L316; librealsense rs_types.h L69",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c012",
@@ -648,9 +659,13 @@
       "sourceLocator": "Sec. II-B, Step 3, p. 328 (PDF page 6); intrinsic list p. 329",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Read from the PDF (text-empty cache). The intrinsic parameter list on p. 329 contains a single 'kappa1 lens distortion coefficient'.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Resolved: docs/papers/.cache/tsai1987-versatile.pdf PDF p.6 (journal p. 328), read on the page image: \"However, my experience shows that for industrial machine vision application, only radial distortion needs to be considered, and only one term is needed. Any more elaborate modeling not only would not help but also would cause numerical instability.\" P. 329 lists a single 'kappa_1 lens distortion coefficient'.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile p. 328-329 (PDF p. 6-7)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c013",
@@ -662,13 +677,17 @@
       "sourceLocator": "Sec. II-B, Step 3, p. 328 (PDF page 6)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Re-read on PDF page 6 (journal p. 328, top of the left column, just before 'Step 4'). Now verbatim. The location §II-B Step 3 is correct (the text continues the Step 3 radial-distortion paragraph).",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Resolved: docs/papers/.cache/tsai1987-versatile.pdf PDF p.6 (journal p. 328), read on the page image: \"However, my experience shows that for industrial machine vision application, only radial distortion needs to be considered, and only one term is needed. Any more elaborate modeling not only would not help but also would cause numerical instability.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile p. 328, Sec. II-B Step 3 (PDF p. 6)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c053",
-      "claim": "Iterative (implementation practice, not from the cited sources). Newton's method ... Three to five iterations converge to sub-pixel residual",
+      "claim": "- **Iterative.** A nonlinear search on the residual $f(x, y) - (x_d, y_d)$ (Newton's method or a fixed-point iteration), initialised at $(x_d, y_d)$ itself. Heikkilä & Silvén (1997, Sec. 3) measure a maximum residual of about 0.1 px for a two-iteration scheme with typical lens parameters; better accuracy needs more iterations.",
       "location": "Inverse distortion (rectification)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -676,9 +695,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "note": "Resolved: docs/papers/.cache/heikkila1997-four-step.pdf Sec. 3: \"there is no analytic solution to the inverse mapping\"; \"a nonlinear search is required to recover\" the undistorted point; \"Melen [5] used an iterative approach [...] two-iteration process [...] In our tests this method gave a maximum residual of about 0.1 pixels for typical lens distortion parameters. [...] if better accuracy is needed then more iterations should be accomplished.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "heikkila1997-four-step Sec. 3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c054",
@@ -690,13 +713,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "note": "Resolved: Precomputing and interpolating an inverse map is correct by construction and labelled '(implementation practice)'. No evidence was found for the usage sentence 'camera streamers, AR/VR engines'.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "label \"(implementation practice)\"; usage sentence removed",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c055",
-      "claim": "Approximation polynomial (implementation practice). ...",
+      "claim": "- **Approximate inverse model.** Fit a separate function $g(x_d, y_d) \\approx (x, y)$ to tie-points generated with the forward model. Heikkilä & Silvén (1997, Sec. 3) fit an eight-parameter rational inverse by least squares on a grid of about $40 \\times 40$ points, with a maximum residual below 0.01 px; no iteration is needed at run time.",
       "location": "Inverse distortion (rectification)",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -704,9 +731,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "note": "Resolved: docs/papers/.cache/heikkila1997-four-step.pdf Sec. 3-4: \"Another alternative is to approximate the inverse mapping\"; \"a grid of about 1000 - 2000 points, e.g. 40 x 40, is enough\"; \"The model (21)-(22) contains only eight unknown parameters\"; \"the maximum residual error was less than 0.01 pixel units, even with a substantial amount of distortion present\". Eq. (21) divides by G = (a5 r^2 + a6 u + a7 v + a8) r^2 + 1, i.e. a rational model; eq. (24) is the least-squares fit.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "heikkila1997-four-step Sec. 3, eq. 21-24",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c056",
@@ -718,9 +749,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "note": "Resolved: opencv/opencv@86f1d8e0622676ed184af2de1350410e7fdc7935 calib3d.hpp L3850-3851 (initUndistortRectifyMap): \"The function computes the joint undistortion and rectification transformation and represents the result in the form of maps for #remap.\" The listed mapping applies R^-1 and then the distortion for each destination pixel, i.e. undistort first, then rectify, in source-to-destination order.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "OpenCV calib3d.hpp L3850 (initUndistortRectifyMap)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c058",
@@ -732,13 +767,17 @@
       "sourceLocator": "Sec. II-F-2e, p. 332 (PDF page 10)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Re-read on PDF page 10 (journal p. 332). Step d): 'Equation (15) is derived by setting kappa1 to zero in (8b)' and yields f, Tz. Step e) is as quoted. Section II-F (monoview coplanar), 2) Stage 2, item e: the locator is correct.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Resolved: docs/papers/.cache/tsai1987-versatile.pdf PDF p.10 (journal p. 332): \"Equation (15) is derived by setting kappa_1 to zero in (8b).\" \"Solve (8b) with f, T_z, kappa_1 as unknowns using standard optimization scheme such as steepest descent. Use the approximation for f and T_z computed in d) as initial guess, and zero as the initial guess for kappa_1.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile p. 332, Sec. II-F 2) d)-e) (PDF p. 10)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c063",
-      "claim": "Editorial rule of thumb: (k1, k2, p1, p2) for general use, adding k3 for wide-angle lenses; use a fisheye-specific model (Kannala-Brandt) for fisheye lenses",
+      "claim": "$(k_1, k_2, p_1, p_2)$ for general use (two radial and two tangential coefficients are \"normally enough\", Heikkilä & Silvén 1997, Sec. 2.2), adding",
       "location": "Numerical Concerns / Truncation order",
       "verdict": "not-in-source",
       "category": "constant",
@@ -746,13 +785,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now labelled editorial; the >90 deg threshold was removed. The fisheye part is supported by Kannala Sec. I.",
+      "note": "Resolved: docs/papers/.cache/heikkila1997-four-step.pdf Sec. 2.2: \"Two coefficients for both radial and tangential distortion is normally enough\". Bouguet toolbox parameters page: \"For standard field of views (non wide-angle cameras), it is often not necessary (and not recommended) to push the radial component of distortion model beyond the 4th order (i.e. keeping kc(5)=0)\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "heikkila1997-four-step Sec. 2.2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c068",
-      "claim": "The iterative Newton inverse converges fast on small distortion magnitudes (|k1| < 0.5, normalised radius < 1) but can diverge near the corners of fisheye images ... Production rectification code clamps the inverse iteration count (typically 5-10) and falls back to the forward warp at extreme radii.",
+      "claim": "The inverse exists only where the forward map is one-to-one. For a single radial term $r_d = r(1 + k_1 r^2)$ with $k_1 < 0$, the map folds at $r = 1/\\sqrt{-3k_1}$, where $dr_d/dr = 0$ ($r \\approx 0.82$ for $k_1 = -0.5$). Close to that radius, as in the corners of strongly distorted wide-angle images, an iterative inverse converges slowly, and beyond it the iteration can diverge or reach the wrong root. Implementations cap the iteration count: OpenCV's `undistortPoints` runs five fixed-point iterations by default.",
       "location": "Numerical Concerns / Inverse-distortion convergence",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -760,9 +803,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now labelled as an implementation convention; not in any listed source.",
+      "note": "Resolved: Derivation: d/dr[r(1+k1 r^2)] = 1+3 k1 r^2 = 0 at r = 1/sqrt(-3 k1); for k1 = -0.5 this is r = 0.816 < 1, so the page's 'fast for |k1|<0.5, radius<1' is false near its own bound. Numerical check (k1=-0.5, radii up to 0.8): Newton still 17 px (f=1000 px) off after 3 iterations, fixed point 61 px after 5. opencv/opencv@86f1d8e0622676ed184af2de1350410e7fdc7935 modules/calib3d/src/undistort.dispatch.cpp L455 \"compensate distortion iteratively using fixed-point iteration\", L565 \"TermCriteria(TermCriteria::MAX_ITER, 5, 0.01)\". No evidence for 'falls back to the forward warp'.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "derivation dr_d/dr = 0; OpenCV undistort.dispatch.cpp L455, L565",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c069",
@@ -774,9 +821,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as implementation practice; no listed source covers it.",
+      "note": "Resolved: opencv/opencv@86f1d8e0622676ed184af2de1350410e7fdc7935 calib3d.hpp L3862-3865: \"The function actually builds the maps for the inverse mapping algorithm that is used by #remap. That is, for each pixel (u, v) in the destination (corrected and rectified) image, the function computes the corresponding coordinates in the source image\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "OpenCV calib3d.hpp L3862 (initUndistortRectifyMap)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c070",
@@ -788,9 +839,13 @@
       "sourceLocator": "Sec. II-B, Step 3, eq. (5), p. 327 (PDF page 5)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Re-read on PDF pages 5-6 (journal pp. 327-328). Eq. (5): X_d + D_x = X_u, D_x = X_d(kappa1 r^2 + ...), r = sqrt(X_d^2 + Y_d^2). X_d = s_x^-1 d'_x (X_f - C_x), with d_x the sensor element spacing, so the coordinates are metric. Zhang: normalised (Sec. 3.3). Weng's fitted model (20): normalised (u-hat, v-hat) after redefining the coefficients.",
+      "note": "QUOTE NOT FOUND in cache: read the source passage before acting. Resolved: docs/papers/.cache/tsai1987-versatile.pdf p. 327-328: eq. (5a) X_d + D_x = X_u with D_x = X_d(kappa_1 r^2 + ...), and (6d)-(6f) d_x, d_y = \"center to center distance between adjacent sensor elements\", so X_d is metric. zhang2000-flexible Sec. 3.3: \"(x, y) and (x̆, y̆) are the ideal (distortion-free) and real (distorted) normalized image coordinates\". weng1992-camera: eq. (20) values correspond \"to the distortion-corrected projection of the point in the normalized image plane\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile eq. 5-6; zhang2000-flexible Sec. 3.3; weng1992-camera eq. 20",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c079",
@@ -802,9 +857,13 @@
       "sourceLocator": null,
       "sourceId": "kannala2006-generic",
       "quoteVerified": null,
-      "note": "The cache is a preprint: title and authors match, but it carries no venue/volume/pages.",
+      "note": "Resolved: Crossref 10.1109/TPAMI.2006.153: \"A generic camera model and calibration method for conventional, wide-angle, and fish-eye lenses\", IEEE TPAMI 28(8):1335-1340, 2006, Kannala, Brandt.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/TPAMI.2006.153",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c080",
@@ -816,11 +875,15 @@
       "sourceLocator": null,
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": null,
-      "note": "The cache is arXiv 2202.00158v3 (Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The RA-L title, volume and pages cannot be confirmed from it. Authors match. All CCS claims were judged against the arXiv v3 text. Needed: the RA-L version.",
+      "note": "Resolved: Crossref 10.1109/LRA.2022.3192610: \"Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration\", IEEE Robotics and Automation Letters 7(4):10470-10477, 2022, Zhang, Zhao, Qian.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/LRA.2022.3192610",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

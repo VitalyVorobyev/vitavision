@@ -1,9 +1,9 @@
 {
   "slug": "positional-encoding",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "26577013382d340cf246f21259d8cab095247fbbbc33145ccad76aeb79309b5b",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "b49c64f15db9f8f56a83b49f9182be56921b4a028257268f90f7dafb49c34a4f",
   "sources": [
     {
       "id": "vaswani2017-attention",
@@ -783,7 +783,7 @@
   "findings": [
     {
       "id": "c067",
-      "claim": "attention-mechanism: its efficiency-lineage paragraph records rotary embeddings as the dominant current positional treatment.",
+      "claim": "its paragraph on later work covers rotary embeddings, which make each score depend on the relative offset between positions.",
       "location": "# Where it appears attention-mechanism",
       "verdict": "unverifiable",
       "category": "other",
@@ -791,11 +791,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Claim about the content of another Atlas page (outside the verifier's read scope); no listed source states rotary embeddings are the dominant current positional treatment.",
+      "note": "Resolved: content/concepts/attention-mechanism.md L106: \"Rotary position embeddings rotate queries and keys so that each score depends on the relative offset between positions rather than on additive absolute encodings [5].\" Neither that paragraph nor any source calls them dominant.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/attention-mechanism.md L106",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

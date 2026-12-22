@@ -117,7 +117,7 @@ In sparse feature matching, [lightglue](/atlas/lightglue) adopts a rotary encodi
 
 # Where it appears
 
-- [attention-mechanism](/atlas/attention-mechanism) — the permutation-invariant operation that positional encoding exists to supplement; its efficiency-lineage paragraph records rotary embeddings as the dominant current positional treatment.
+- [attention-mechanism](/atlas/attention-mechanism) — the permutation-invariant operation that positional encoding exists to supplement; its paragraph on later work covers rotary embeddings, which make each score depend on the relative offset between positions.
 - [vit](/atlas/vit) — learned 1D positional embeddings added to patch plus class tokens, 2D-interpolated when the fine-tuning resolution differs from pre-training.
 - [lightglue](/atlas/lightglue) — rotary encoding of relative keypoint displacement, injected at every one of its 9 self-attention layers rather than once at input.
 - [loftr](/atlas/loftr) — 2D sinusoidal positional encoding added once to the coarse feature maps at backbone output.

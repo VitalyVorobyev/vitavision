@@ -1,33 +1,39 @@
 {
   "slug": "bundle-adjustment",
   "kind": "concept",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "abdf080201b1b207336b21bd4e5561c11ac89a7f3fff8f76567b3c43d2253658",
   "sources": [
     {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.txt",
+      "cacheHash": "9de1b8c35fc60d0105aecab94bcc1968c7f6fa77197bbcec71076a3214217017"
+    },
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.pdf",
+      "cacheHash": "57d7c3f0784e4c166d076905cb74251ca536f1876ce35618b6c42e2c7e323856"
+    },
+    {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: Cache is Microsoft Research Technical Report MSR-TR-98-71 (updated 2008); the index entry and the page's reference cite IEEE TPAMI 22(11):1330–1334, 2000. Claims were judged against the technical report; the TPAMI volume and pages cannot be checked (c071)."
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: Cache is Microsoft Research Technical Report MSR-TR-98-71 (updated 2008); the index entry and the page's reference cite IEEE TPAMI 22(11):1330–1334, 2000. Claims were judged against the technical report; the TPAMI volume and pages cannot be checked (c071)."
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text-empty: Scanned PDF with no text layer. Claims were read on the PDF pages (p.1, p.9–10) and recorded as unverifiable, with verbatim readings (c024, c035, c037, c066, c072)."
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text-empty: Scanned PDF with no text layer. Claims were read on the PDF pages (p.1, p.9–10) and recorded as unverifiable, with verbatim readings (c024, c035, c037, c066, c072)."
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     },
     {
       "id": "weng1992-camera",
@@ -48,18 +54,6 @@
       "id": "schonberger2016-colmap",
       "cacheFile": "docs/papers/.cache/schonberger2016-colmap.pdf",
       "cacheHash": "30f2b03e75bb53acbb9e8beb8f08fceda53dffd8715537ee5ac107b825257c66"
-    },
-    {
-      "id": "triggs2000-bundle-adjustment",
-      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.txt",
-      "cacheHash": "9de1b8c35fc60d0105aecab94bcc1968c7f6fa77197bbcec71076a3214217017",
-      "reason": "source_version_mismatch: Cache is the HAL author copy (inria-00548290, one cover page, own pagination 1–71); the index and the page cite the LNCS 1883 chapter (pp. 298–372). Sections and equation numbers were judged against the HAL copy. Every 'p.N' locator on the page uses HAL printed page numbers, which do not match the LNCS book pages; consider citing section/equation numbers only, or marking the locators as HAL-copy pages. pdftotext garbles eqs. (7)–(11) and (16)–(20); (7)–(9), (20) and the §3.3 robust cost were read on rendered PDF pages 13, 17 and 23."
-    },
-    {
-      "id": "triggs2000-bundle-adjustment",
-      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.pdf",
-      "cacheHash": "57d7c3f0784e4c166d076905cb74251ca536f1876ce35618b6c42e2c7e323856",
-      "reason": "source_version_mismatch: Cache is the HAL author copy (inria-00548290, one cover page, own pagination 1–71); the index and the page cite the LNCS 1883 chapter (pp. 298–372). Sections and equation numbers were judged against the HAL copy. Every 'p.N' locator on the page uses HAL printed page numbers, which do not match the LNCS book pages; consider citing section/equation numbers only, or marking the locators as HAL-copy pages. pdftotext garbles eqs. (7)–(11) and (16)–(20); (7)–(9), (20) and the §3.3 robust cost were read on rendered PDF pages 13, 17 and 23."
     },
     {
       "id": "scaramuzza2006-omni",
@@ -843,5 +837,5 @@
       }
     }
   ],
-  "runNote": "wave 8: full re-verification against all five sources after the page was revised from Triggs et al.; nine dictated fixes then applied, not re-read; 2026-12-13 hash refreshed without re-verification: primary source switched to triggs2000-bundle-adjustment (zhang2000-flexible moved to references) on the owner's decision, as the wave 8 verifier recommended; body unchanged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-13 (claude-opus-5-5)"
 }

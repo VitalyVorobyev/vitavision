@@ -1,8 +1,8 @@
 {
   "slug": "dinov3",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "77b7058f6036127b351cf5fe63d8d1c13f48bb054e9603b970c944f9f5a726dc",
   "sources": [
     {
@@ -631,11 +631,15 @@
       "sourceLocator": null,
       "sourceId": "simeoni2025-dinov3",
       "quoteVerified": null,
-      "note": "The paper mentions a 'code release' and sharing 'the DINOv3 suite of vision models', and training in PyTorch, but gives no repo URL, commit, or license. Repo/license facts need the repository itself.",
+      "note": "Resolved: README: \"DINOv3 code and model weights are released under the DINOv3 License.\"; \"Reference PyTorch implementation and models for DINOv3\"; model tables list ViT-S/16 distilled ... ViT-H+/16 distilled, ViT-7B/16, ConvNeXt Tiny/Small/Base. LICENSE.md: \"# DINOv3 License\". Commit exists (2026-07-15), not a fork.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE.md, README.md at facebookresearch/dinov3@6876159",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

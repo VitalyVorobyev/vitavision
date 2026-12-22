@@ -1,8 +1,8 @@
 {
   "slug": "surf",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "67d376adf3c3ffc262a3104d130588c30692cd0b1cdf0814935a766dc3524894",
   "sources": [
     {
@@ -558,11 +558,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as an implementation note, as proposed. Arithmetic is correct: 255·4104² ≈ 2^32. The snippet's box_sum still uses non-wrapping i32 subtraction (see c051), which is fine in release but panics in debug past 2^31.",
+      "note": "Resolved: Label: \"Implementation note (not from the paper)\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

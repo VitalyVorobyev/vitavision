@@ -239,7 +239,7 @@
   authorIds: [A5056175786, A5056570824, A5101986863, A5071483672]
   year: 2016
   venue: Sensors
-  url: https://www.mdpi.com/1424-8220/16/11/1858/pdf
+  url: https://biblio.ugent.be/publication/8132952/file/8132956.pdf
   doi: "10.3390/s16111858"
   pdf: donne2016-mate.pdf
   cites:
@@ -370,7 +370,7 @@
   authorIds: [A5064861062]
   year: 1999
   venue: The International Journal of Robotics Research
-  url: https://doi.org/10.1177/02783649922066213
+  url: https://web.archive.org/web/20240413115716id_/https://www.informatik.uni-kiel.de/inf/Sommer/doc/Publications/kd/ijrr99.pdf
   doi: "10.1177/02783649922066213"
   cites:
   - shiu1989-calibration

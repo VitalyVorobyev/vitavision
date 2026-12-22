@@ -1,0 +1,847 @@
+{
+  "slug": "daniilidis1999-hand-eye",
+  "kind": "note",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "313adce3b3c27914249e4eaeefc4bf61c97bf3ee5d124d44d432f57585be9caa",
+  "sources": [
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
+      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
+      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.txt",
+      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
+      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 80,
+    "derived": 14,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Find the constant rigid transform $X$ between a robot gripper and a camera mounted rigidly on it",
+      "sourceQuote": "mounted rigidly on the gripper. This problem also concerns",
+      "sourceLocator": "§1, p. 286",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the same problem covers any sensor mounted rigidly on a mechanical link",
+      "sourceQuote": "all sensors that are rigidly mounted on mechanical links, such",
+      "sourceLocator": "§1, p. 286",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "One motion (two poses) gives $AX = XB$ (Eq. 1)",
+      "sourceQuote": "one motion (two poses) that yields the well-known hand-eye",
+      "sourceLocator": "§1, Eq. 1",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "$A = A_2 A_1^{-1}$ the camera motion, from extrinsic calibration, and $B = B_2^{-1} B_1$ the hand motion, from the joint-angle readings",
+      "sourceQuote": "is obtained with the extrinsic calibration",
+      "sourceLocator": "§1, p. 286",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "$R_A R_X = R_X R_B$ (Eq. 2) and $(R_A - I)\\,t_X = R_X t_B - t_A$ (Eq. 3)",
+      "sourceQuote": "from eq. (1) follows one matrix and one vector equation",
+      "sourceLocator": "§1, Eq. 2-3, p. 287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "the paper words $X$ as the transformation \"from camera to gripper\"",
+      "sourceQuote": "the transformation from camera to gripper",
+      "sourceLocator": "§1, p. 286",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "$n \\geq 2$ corresponding camera and hand motions, at least two of them with nonparallel rotation axes",
+      "sourceQuote": "minimal data for hand-eye calibration are two motions with",
+      "sourceLocator": "§5, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "the translation from $t = 2 q' \\bar q$ (Eq. 22)",
+      "sourceQuote": "Conversely, the translation t can be recovered from the",
+      "sourceLocator": "§3, Eq. 22, p. 289",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "A line with direction $\\vec l$ and moment $\\vec m = \\vec p \\times \\vec l$",
+      "sourceQuote": "A line in space with direction",
+      "sourceLocator": "§3, p. 288",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "$\\check l_a = \\check q\\,\\check l_b\\,\\bar{\\check q}$, with $\\check q = q + \\epsilon q'$, $\\epsilon^2 = 0$ and $q' = \\tfrac12 t q$ (§3, Eq. 17-21)",
+      "sourceQuote": "Lines can thus be rigidly transformed using a single oper-",
+      "sourceLocator": "§3, Eq. 17-21, p. 289",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "\\check q = \\begin{pmatrix} \\cos\\frac{\\theta + \\epsilon d}{2}",
+      "sourceQuote": "It is now straightforward to see that a dual quaternion can also",
+      "sourceLocator": "§4, Eq. 27, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "which separates angle and pitch from the line",
+      "sourceQuote": "arates the angle and pitch information from the line informa-",
+      "sourceLocator": "§4, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "$d = \\vec l^T \\vec t$ and $\\vec m = \\tfrac12\\bigl(\\vec t \\times \\vec l + \\vec l \\times (\\vec t \\times \\vec l)\\cot\\tfrac{\\theta}{2}\\bigr)$ (Eq. 24)",
+      "sourceQuote": "Otherwise the moment vector",
+      "sourceLocator": "§4, Eq. 23-24, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "$\\check a = \\check q\\,\\check b\\,\\bar{\\check q}$ (§5, Eq. 28)",
+      "sourceQuote": "which is the most compact equation for the hand-eye relation-",
+      "sourceLocator": "§5, Eq. 28, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Its scalar parts are equal, so $\\theta_a = \\theta_b$ and $d_a = d_b$ (Eq. 29): the screw congruence theorem of Chen (1991), here with a one-line proof",
+      "sourceQuote": "This is also known as the screw congruence theorem",
+      "sourceLocator": "§5, Eq. 29, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The factor $\\sin(\\check\\theta/2)$ then divides out of the vector parts when the angles are not 0 or 360 degrees, leaving $(0, \\check{\\vec a}) = \\check q\\,(0, \\check{\\vec b})\\,\\bar{\\check q}$ (Eq. 30)",
+      "sourceQuote": "the sines can be simplified,",
+      "sourceLocator": "§5, Eq. 30, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "hand-eye calibration is equivalent to 3-D motion estimation from 3-D line correspondences",
+      "sourceQuote": "2. the hand-eye calibration is equivalent to the 3-D",
+      "sourceLocator": "§5, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Each motion gives six equations in eight unknowns (§6, Eq. 31)",
+      "sourceQuote": "where the matrix—we will call it S—is a 6 × 8 matrix, and",
+      "sourceLocator": "§6, Eq. 31, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Two of the six equations are redundant, because $\\vec a, \\vec b$ are unit vectors and $\\vec a', \\vec b'$ are perpendicular to them",
+      "sourceQuote": "two equations are redundant. This is nothing new, since it is",
+      "sourceLocator": "§6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Stacking $n$ motions gives the $6n \\times 8$ matrix $T$ (Eq. 33), of rank 6 without noise",
+      "sourceQuote": "which in the noise-free case has rank 6. Since in the noise-",
+      "sourceLocator": "§6, Eq. 33, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "its null space contains $(q, q')$ and also $(0_{4\\times1}, q)$",
+      "sourceQuote": "that an additional orthogonal solution is",
+      "sourceLocator": "§6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "fixed by $q^T q = 1$ and $q^T q' = 0$ (Eq. 32)",
+      "sourceQuote": "Recall that we have two constraints on the unknowns so",
+      "sourceLocator": "§6, Eq. 32, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "\\lambda_1^2\\,\\vec u_1^T \\vec u_1 + 2\\lambda_1\\lambda_2\\,\\vec u_1^T \\vec u_2 + \\lambda_2^2\\,\\vec u_2^T \\vec u_2 = 1 \\quad (34)",
+      "sourceQuote": "which imply two quadratic equations in",
+      "sourceLocator": "§6, Eq. 34-35, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "With $s = \\lambda_1/\\lambda_2$, Eq. 35 gives two values of $s$. Without noise, one of them makes",
+      "sourceQuote": "In the presence of noise, to avoid this solution for s resulting",
+      "sourceLocator": "§6, Eq. 36, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The method therefore always takes the $s$ with the larger value, and Eq. 36 then gives $\\lambda_2$",
+      "sourceQuote": "one that gives the largest value for",
+      "sourceLocator": "§6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Check that the scalar parts of each pair are equal, extract the line directions and moments, and build $T$",
+      "sourceQuote": "check if the scalar parts are",
+      "sourceLocator": "§6, step 1, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "check that only two singular values are almost zero, using a threshold because of noise",
+      "sourceQuote": "values are almost equal to zero (due to noise, we ap-",
+      "sourceLocator": "§6, step 2, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Choose the $s$ with the largest trinomial; compute $\\lambda_2$, then $\\lambda_1$",
+      "sourceQuote": "and choose the largest of them to compute",
+      "sourceLocator": "§6, steps 3-5, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C1: The hand-eye transformation is shown algebraically to be \"independent of the angle\"",
+      "sourceQuote": "the hand-eye transformation is independent of the angle",
+      "sourceLocator": "§1, item 1, p. 287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C2: The unknown screw parameters, \"including both rotation\" and translation, are recovered simultaneously with the SVD",
+      "sourceQuote": "the unknown screw parameters, including both rotation",
+      "sourceLocator": "§1, item 2, p. 287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "C3: \"This is the first algorithm in the literature simultaneously\"",
+      "sourceQuote": "This is the first algorithm in the literature simultaneously",
+      "sourceLocator": "§1, p. 287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C4: Real and synthetic experiments \"show the superiority\" of the approach over two other methods",
+      "sourceQuote": "Both real and synthetic experiments show the superiority",
+      "sourceLocator": "Abstract, p. 286",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "At least two motions with nonparallel rotation axes (§5, §6)",
+      "sourceQuote": "minimal data for hand-eye calibration are two motions with",
+      "sourceLocator": "§5, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "the axis is not defined for an angle of 0 or 180 degrees (§4, after Eq. 23)",
+      "sourceQuote": "and hence the screw axis is not defined if the",
+      "sourceLocator": "§4, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "$\\vec u_1^T \\vec v_1 \\neq 0$, so that $\\lambda_2 \\neq 0$ (§6)",
+      "sourceQuote": "never both vanish, assume without loss of",
+      "sourceLocator": "§6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "the paper handles this with a threshold and gives no value for it (§6, step 2)",
+      "sourceQuote": "values are almost equal to zero (due to noise, we ap-",
+      "sourceLocator": "§6, step 2, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The rank of $T$ falls to 5, and the two unit constraints cannot fix the remaining three-parameter family",
+      "sourceQuote": "parallel, then the rank of the matrix is 5. The proof is quite",
+      "sourceLocator": "§6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "with two parallel axes all parameters can be computed up to the pitch (§6)",
+      "sourceQuote": "even in the case of two parallel rotation axes we can compute",
+      "sourceLocator": "§6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "a unique rotation exists while the translation keeps one degree of freedom (§7.1)",
+      "sourceQuote": "still possesses one degree of freedom (Chen 1991).",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The translation error grows for all three methods tested (§7.1, Fig. 5, right)",
+      "sourceQuote": "rotation axes variation. The horizontal axis is proportional to the inverse of an area on the unit sphere inside where the rotation",
+      "sourceLocator": "Fig. 5, p. 294",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "In the real setup this variation was limited because the target had to stay in the field of view (§7.2)",
+      "sourceQuote": "calibration target must always be inside the field of view.",
+      "sourceLocator": "§7.2, p. 295",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The paper reports the same behaviour for the simultaneous and the separate solutions",
+      "sourceQuote": "the same behavior in the simultaneous and the separate",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "The trinomial in Eq. 36 is always positive or zero, by the Schwarz inequality",
+      "sourceQuote": "is always positive or zero. Indeed, the second-order coef-",
+      "sourceLocator": "§6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "its two signs are the sign invariance of $(q, q')$ (§6)",
+      "sourceQuote": "to the sign invariance of the solution: both",
+      "sourceLocator": "§6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "outliers from motor-encoding errors are reported in §7.2",
+      "sourceQuote": "The outliers were observed in the same stations, which con-",
+      "sourceLocator": "§7.2, p. 296",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "NLIN minimises $\\|aq - qb\\|^2 + \\|((R_A - I)t_X + t_A)q - q t_B\\|^2$ subject to $\\|q\\|^2 = 1$ with Levenberg-Marquardt (Eq. 37)",
+      "sourceQuote": "apply the Levenberg-Marquardt minimization in its NETLIB",
+      "sourceLocator": "§7, Eq. 37, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "SEPA is the two-step method of Chou and Kamel (1991): the rotation from an eigenvector problem, then the translation from Eq. 3",
+      "sourceQuote": "which can be reduced to an eigenvector problem. The second",
+      "sourceLocator": "§7, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Hand motions carry Gaussian noise of 1% relative standard deviation; camera motions carry noise of varying level",
+      "sourceQuote": "relative standard deviation of 1% corresponding to the angle",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Each setting is run 1,000 times",
+      "sourceQuote": "setting, each algorithm runs 1,000 times and outputs the es-",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Errors are the RMS of $\\|q - \\hat q\\|$ and of $\\|t - \\hat t\\| / \\|t\\|$",
+      "sourceQuote": "we take the RMS of the errors in the rotation unit quaternion",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "DUAL has the lowest error in rotation and translation, followed by NLIN",
+      "sourceQuote": "The dual-quaternion approach exhibits the best behavior, fol-",
+      "sourceLocator": "§7.1, Fig. 3, pp. 293-294",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "The paper attributes the gap to NLIN reaching local minima in part of the runs and to its use of angles and pitches",
+      "sourceQuote": "minima in a subset of the 1,000 runs for each noise level,",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "The text gives a range of 2 to 20 motions; the plotted axis starts at 4",
+      "sourceQuote": "and we vary the number of motions from 2 to 20. We observe",
+      "sourceLocator": "§7.1, p. 293; Fig. 4, p. 294",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "DUAL is reported as superior with multiple motions, and NLIN does not converge properly with few",
+      "sourceQuote": "The dual quaternion algorithm is superior in multiple motions.",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "The rotation error of DUAL and NLIN does not change as the axes become less varied, while that of SEPA grows",
+      "sourceQuote": "the striking phenomenon that the rotation error in both the",
+      "sourceLocator": "§7.1, p. 293; Fig. 5, p. 294",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "The paper calls this \"a main advantage of\" simultaneous solutions",
+      "sourceQuote": "a main advantage of",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "DUAL goes from about 0.016 to about 0.028",
+      "sourceQuote": "rotation axes variation. The horizontal axis is proportional to the inverse of an area on the unit sphere inside where the rotation",
+      "sourceLocator": "Fig. 5 right, p. 294",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "moved to 25 locations, with 50 to 900 mm of slider translation and the calibration object at about 1,000 mm",
+      "sourceQuote": "ied between 50 and 900 mm, and the calibration object was at",
+      "sourceLocator": "§7.2, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "DUAL \"was slightly superior\"",
+      "sourceQuote": "method was slightly superior. Both simultaneous methods",
+      "sourceLocator": "§7.2, p. 295",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "where every method had an error under 2%",
+      "sourceQuote": "lation case, where all methods showed an error under 2%. We",
+      "sourceLocator": "§7.2, p. 295",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "In the extrinsic mode (Eq. 38) the intrinsic matrix must be known",
+      "sourceQuote": "position, the projection matrices could be computed only if",
+      "sourceLocator": "§7.2, Eq. 38, p. 296",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "the projective mode uses the substitution $X = A_1 Y$ of Horaud and Dornaika (Eq. 5, 39) and needs no decomposition",
+      "sourceQuote": "intrinsic and extrinsic parameters using the trick in eq. (5)",
+      "sourceLocator": "§7.2, Eq. 39, p. 296",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Its results are \"about 25% better\" in most cases",
+      "sourceQuote": "of the cases about 25% better than the results in the extrinsic",
+      "sourceLocator": "§7.2, p. 296",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "The simultaneous methods are reported as superior in both modes",
+      "sourceQuote": "In both modes we again observe the superi-",
+      "sourceLocator": "§7.2, p. 296",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "calibrating the camera at every position remains better than all three",
+      "sourceQuote": "ter is superior to all motion-stereo methods, because no errors",
+      "sourceLocator": "§7.2, p. 296",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "\"simple algorithm avoiding nonlinear steps\" (§8)",
+      "sourceQuote": "simple algorithm avoiding nonlinear steps.",
+      "sourceLocator": "§8, p. 297",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "The paper names cameras mounted on vehicles as a singular configuration to be treated in further work (§8)",
+      "sourceQuote": "These include the calibration of cameras mounted",
+      "sourceLocator": "§8, p. 297",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Compared against: Chou and Kamel 1991 (`chou1991-finding`) and a method similar to Horaud and Dornaika 1995 (`horaud1995-hand-eye`), both by experiment",
+      "sourceQuote": "the literature. The first one is similar to the method proposed",
+      "sourceLocator": "§7, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "relation alternative_formulation_of tsai-lenz-handeye (confidence high)",
+      "sourceQuote": "The majority of the approaches regards the rotation estimation",
+      "sourceLocator": "§1, p. 287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "relation compared_with horaud-dornaika-handeye (confidence medium)",
+      "sourceQuote": "by Horaud and Dornaika (1995), and is based (like ours) on",
+      "sourceLocator": "§7, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "relation none shiu1989-calibration (confidence high)",
+      "sourceQuote": "equation first formulated by Shiu and Ahmad (1989) and Tsai",
+      "sourceLocator": "§1, p. 286",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "relation none chou1991-finding (confidence high)",
+      "sourceQuote": "method as described by Chou and Kamel (1991). The first",
+      "sourceLocator": "§7, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "relation none Chen 1991 (confidence high)",
+      "sourceQuote": "simultaneous consideration of rotation and translation in a",
+      "sourceLocator": "§1, p. 287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Clifford 1873 for dual numbers and Study 1891 for their development (§2.2)",
+      "sourceQuote": "Dual numbers were invented by Clifford (1873), and further",
+      "sourceLocator": "§2.2, p. 288",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "`horaud1995-hand-eye` for the formulation that avoids intrinsic parameters (Eq. 4-6)",
+      "sourceQuote": "Horaud and Dornaika (1995) emphasize the fact that the",
+      "sourceLocator": "§1, Eq. 4-6, p. 287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "The paper reports better accuracy than the two methods it implements",
+      "sourceQuote": "In all of the simulations, we observe the superior perfor-",
+      "sourceLocator": "§7.1, p. 293",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "the rejected root corresponds to $(0_{4\\times1}, q)$",
+      "sourceQuote": "In the presence of noise, to avoid this solution for s resulting",
+      "sourceLocator": "§6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "The error-propagation remark about Tsai-Lenz rests on Eq. 15 of Tsai and Lenz (1989), not on this paper",
+      "sourceQuote": "systems of linear equations in (15) used to solve for Tcg.",
+      "sourceLocator": "Tsai & Lenz 1989, Eq. 15",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "IJRR 18(3):286-298, March 1999",
+      "sourceQuote": "Vol. 18, No. 3, March 1999, pp. 286-298,",
+      "sourceLocator": "p. 286",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "The caption of Fig. 9 gives a point depth of about 100 mm, while §7.2 gives about 1,000 mm",
+      "sourceQuote": "The approximate depth of the points is about 100 mm.",
+      "sourceLocator": "Fig. 9, p. 297",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "The page's $X$ is therefore the inverse of the paper's $X$",
+      "sourceQuote": "one motion (two poses) that yields the well-known hand-eye",
+      "sourceLocator": "§1, Eq. 1",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "AX = XB implies B X^-1 = X^-1 A, so swapping the letters inverts X. Correct if the page swaps them as stated (previous item)."
+    },
+    {
+      "id": "c008",
+      "claim": "the paper's $X$ maps gripper to camera coordinates",
+      "sourceQuote": "from world to pixel coordinates is",
+      "sourceLocator": "§1, Eq. 4, p. 287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "M_i = C A_i makes A_i world-to-camera, so A maps camera 1 to camera 2 coordinates and X in AX = XB maps gripper to camera coordinates. Correct; also agrees with the predicted pose formula in §7.2."
+    },
+    {
+      "id": "c037",
+      "claim": "one nonparallel pair is enough",
+      "sourceQuote": "parallel, then the rank of the matrix is 5. The proof is quite",
+      "sourceLocator": "§6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Numerical check: motions with axes z, z, x give rank 6 and recover X. Correct."
+    },
+    {
+      "id": "c039",
+      "claim": "$\\cot(\\theta/2)$ is zero at 180 degrees, so Eq. 23-24 stay finite there",
+      "sourceQuote": "and hence the screw axis is not defined if the",
+      "sourceLocator": "§4, Eq. 23-24, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "cot(90°) = 0. Correct."
+    },
+    {
+      "id": "c040",
+      "claim": "since $\\check q$ and $-\\check q$ describe the same motion, the check also catches a pair whose signs were chosen inconsistently",
+      "sourceQuote": "is also a solution. As in",
+      "sourceLocator": "§3, p. 289",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Negation flips the scalar part, so unequal scalars expose it unless the scalar is zero. Correct."
+    },
+    {
+      "id": "c042",
+      "claim": "an implementation that divides by $\\vec u_1^T \\vec v_1$ needs a guard",
+      "sourceQuote": "never both vanish, assume without loss of",
+      "sourceLocator": "§6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Leading coefficient of Eq. 35 in s. Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "the free component of the translation is the one along the common axis direction",
+      "sourceQuote": "still possesses one degree of freedom (Chen 1991).",
+      "sourceLocator": "§7.1, p. 293; Eq. 3",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "The null space of R_A - I is the axis of A. Correct."
+    },
+    {
+      "id": "c051",
+      "claim": "Pure rotations about nonparallel axes are not a failure case",
+      "sourceQuote": "1. the hand-eye estimation is independent of the angle and",
+      "sourceLocator": "§5, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Repeated numerically: three pure rotations about different axes give rank 6 and X to 1e-15. Correct."
+    },
+    {
+      "id": "c052",
+      "claim": "The paper gives no condition-number analysis",
+      "sourceQuote": "conditioning factor, which is the difference between the rota-",
+      "sourceLocator": "§8, p. 297",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "The text has no condition number; conditioning is named only in this qualitative sense. Correct."
+    },
+    {
+      "id": "c056",
+      "claim": "The unit therefore changes the relative weight of the rows of $T$ under noise",
+      "sourceQuote": "where the matrix—we will call it S—is a 6 × 8 matrix, and",
+      "sourceLocator": "§6, Eq. 31",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "A unit change scales a', b' and q' together, which multiplies the lower three rows of each block. Correct."
+    },
+    {
+      "id": "c057",
+      "claim": "solved by SVD over all motions, with no weighting and no rejection of bad motions",
+      "sourceQuote": "values are almost equal to zero (due to noise, we ap-",
+      "sourceLocator": "§6, steps 1-5",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "The five steps have no weighting or rejection. Correct."
+    },
+    {
+      "id": "c061",
+      "claim": "Tsai-Lenz (1989) itself is not among the methods run",
+      "sourceQuote": "differences, we implemented two additional methods from",
+      "sourceLocator": "§7, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "The two are the Horaud-Dornaika-like method and Chou-Kamel. Correct."
+    },
+    {
+      "id": "c091",
+      "claim": "The two agree without noise but weight noisy motions differently",
+      "sourceQuote": "the sines can be simplified,",
+      "sourceLocator": "§5, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "The vector part carries the factor sin(θ̌/2); equal factors cancel without noise and act as weights with noise. Correct."
+    },
+    {
+      "id": "c092",
+      "claim": "Rank 4 per noise-free block",
+      "sourceQuote": "two equations are redundant. This is nothing new, since it is",
+      "sourceLocator": "§6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "6 - 2 = 4; numerical rank of S_i is 4. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c006",
+      "claim": "The Atlas page `daniilidis-dual-quaternion-handeye` uses the opposite",
+      "location": "Setting",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": null,
+      "note": "The Verify contract bars this verifier from the page built from the note. Needed: the definitions of A and B on that page.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "content/algorithms/daniilidis-dual-quaternion-handeye.md, Goal: A gripper, B camera",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "A positive scalar part q_0 removes the sign ambiguity (§3)",
+      "location": "Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "nondual part be positive to eliminate this ambiguity.",
+      "sourceLocator": "§3, p. 289",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Note says nonnegative; the paper says positive. At q_0 = 0 a nonnegative scalar part leaves both signs.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in place 2026-12-22",
+        "date": "2026-12-22"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "note rewritten from the paper 2026-12-22"
+}

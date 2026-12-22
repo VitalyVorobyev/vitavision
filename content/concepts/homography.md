@@ -11,6 +11,10 @@ sources:
   references:
     - hartley1997-eight-point
     - zhang2000-flexible
+    - hartley1999-projective-rectification
+    - loop1999-rectifying-homographies
+    - fusiello2000-compact-rectification
+    - zaragoza2013-apap
 ---
 
 # Definition
@@ -115,7 +119,7 @@ The homography is the geometric primitive underlying planar calibration, marker 
 - **zhang-planar-calibration** — estimates one homography per view of a planar calibration target; stacks the two linear constraints per view to solve for the intrinsic matrix $K$; decomposes each homography into the extrinsic rotation and translation for that view.
 - **apap-image-stitching** — the global DLT homography between two images is the baseline warp; APAP replaces it with a spatially-varying field of per-cell (or per-pixel) homographies estimated by Moving DLT, each weighted by proximity to matched feature points.
 - **stereo-rectification** — the rectification survey; most of its surveyed methods represent the rectifying map as a homography (or homography pair), fixed by different optimization criteria.
-- **hartley-projective-rectification** — computes a rectifying homography pair from the fundamental matrix alone, fixed by linear least-squares disparity minimization.
+- **hartley-projective-rectification** — computes a rectifying homography pair from the fundamental matrix and the point matches, without camera matrices, fixed by linear least-squares disparity minimization.
 - **loop-zhang-rectification** — computes a rectifying homography pair factored as projective × similarity × shear, chosen to minimize rectification distortion.
 - **fusiello-compact-rectification** — derives a per-image rectifying homography from calibrated projection matrices sharing a common orientation, yielding a Euclidean rectification.
 
@@ -125,3 +129,7 @@ The homography is the geometric primitive underlying planar calibration, marker 
 2. R. Hartley. "In Defense of the Eight-Point Algorithm." *IEEE TPAMI* 19(6), 1997. Establishes the Hartley normalization procedure as essential for numerically stable DLT.
 3. Z. Zhang. "A Flexible New Technique for Camera Calibration." *IEEE TPAMI* 22(11), 2000. §§2–3 derive the two linear constraints per homography on the image of the absolute conic.
 4. O. Faugeras. *Three-Dimensional Computer Vision.* MIT Press, 1993.
+5. R. Hartley. "Theory and Practice of Projective Rectification." *International Journal of Computer Vision* 35(2), 1999. §6.2 resamples by inverse mapping with interpolation.
+6. C. Loop, Z. Zhang. "Computing Rectifying Homographies for Stereo Vision." *IEEE CVPR*, 1999.
+7. A. Fusiello, E. Trucco, A. Verri. "A Compact Algorithm for Rectification of Stereo Pairs." *Machine Vision and Applications* 12(1), 2000.
+8. J. Zaragoza, T.-J. Chin, M. S. Brown, D. Suter. "As-Projective-As-Possible Image Stitching with Moving DLT." *IEEE CVPR*, 2013.

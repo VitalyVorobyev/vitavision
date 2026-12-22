@@ -1,9 +1,9 @@
 {
   "slug": "fpn",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "3fcdb7bc0d721ac790999963ea6888d5532b824e8c0ca23120511d4eb0abe5bc",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ef11047e5a9a77f455d09b1c691710dcec3b78d8beb3e06a167d963b9f1fb30d",
   "sources": [
     {
       "id": "lin2017-fpn",
@@ -554,13 +554,17 @@
       "sourceLocator": "§5 ('Our code is a reimplementation of py-faster-rcnn using Caffe2'; 'Code will be made publicly available')",
       "sourceId": "lin2017-fpn",
       "quoteVerified": null,
-      "note": "The paper confirms the authors' code is Caffe2 but names no Detectron/Detectron2 repository; the repo facts need the repos themselves.",
+      "note": "Resolved: facebookresearch/Detectron@04155a0 README: \"Facebook AI Research's software system ... powered by the Caffe2 deep learning framework\", \"Detectron has enabled numerous research projects, including: Feature Pyramid Networks for Object Detection\". facebookresearch/detectron2@d1e0456 README: \"It is the successor of Detectron\". The paper: \"Our code is a reimplementation of py-faster-rcnn using Caffe2\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README at facebookresearch/Detectron@04155a0 and facebookresearch/detectron2@d1e0456",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c040",
-      "claim": "implementations licences Apache-2.0, commits 04155a0 / d1e0456, Detectron2 role community",
+      "claim": "- role: port repo: https://github.com/facebookresearch/detectron2",
       "location": "frontmatter implementations[]",
       "verdict": "unverifiable",
       "category": "other",
@@ -568,9 +572,13 @@
       "sourceLocator": null,
       "sourceId": "lin2017-fpn",
       "quoteVerified": null,
-      "note": "Licence, commit and repo-role facts are not in any cached source; needs the repositories. (Detectron2 is published by facebookresearch, which the 'community' role and 'community-maintained' wording may misdescribe.)",
+      "note": "Resolved: Both commits exist; both LICENSE files are \"Apache License Version 2.0\". Detectron README: \"detectron2, a ground-up rewrite of Detectron in PyTorch\"; detectron2 README: \"Facebook AI Research's next generation library\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at facebookresearch/Detectron@04155a0 and facebookresearch/detectron2@d1e0456",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c053",
@@ -582,11 +590,15 @@
       "sourceLocator": "§5 ('Our code is a reimplementation of py-faster-rcnn using Caffe2')",
       "sourceId": "lin2017-fpn",
       "quoteVerified": null,
-      "note": "Caffe2 now agrees with the paper's own code statement; that this code ships in Detectron, and the Detectron2 port, are repo facts no cached source covers.",
+      "note": "Resolved: Detectron README: \"using the following backbone network architectures: ... Feature Pyramid Networks (with ResNet/ResNeXt)\", \"powered by the Caffe2 deep learning framework\"; detectron2 is \"a ground-up rewrite of Detectron in PyTorch\" and ships configs/COCO-Detection/faster_rcnn_R_50_FPN_1x.yaml.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README at facebookresearch/Detectron@04155a0; tree of facebookresearch/detectron2@d1e0456",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "relation added or retargeted in wave 1; changed entries re-verified"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

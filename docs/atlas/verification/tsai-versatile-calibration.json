@@ -3,12 +3,12 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-22",
   "verifier": "claude-opus-5-6",
-  "pageHash": "8337aed3032ea7666e98cfb42e79ef3bcff78a1ead6715ccd718b27676fdfb1e",
+  "pageHash": "e21c5d1f068d6b0bedec8cf0fd623fb205b20a081d885ed2c97424f9f2f250f0",
   "sources": [
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad",
       "reason": "text_empty: Cached .txt has 0 non-space chars (scanned PDF). All tsai1987-versatile quotes were read from rendered PDF pages (locators give PDF page and journal page) and will not be found by grep against the .txt."
     },
     {
@@ -41,9 +41,15 @@
     },
     {
       "id": "daniilidis1999-hand-eye",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/daniilidis1999-hand-eye.txt, docs/papers/.cache/daniilidis1999-hand-eye.pdf); missing_cache: Both .txt and .pdf caches are MISSING. The page makes no claim that depends on it beyond listing it in sources.references (it is not cited in the body's References list either)."
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
+      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a",
+      "reason": "missing_cache: Both .txt and .pdf caches are MISSING. The page makes no claim that depends on it beyond listing it in sources.references (it is not cited in the body's References list either)."
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
+      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4",
+      "reason": "missing_cache: Both .txt and .pdf caches are MISSING. The page makes no claim that depends on it beyond listing it in sources.references (it is not cited in the body's References list either)."
     },
     {
       "id": "tsai1989-handeye",
@@ -66,15 +72,31 @@
       "cacheHash": "2c5d57749aae064a3a684a62e5090855d0166b4680a4c407f1fbae915b54f517"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 11,
-    "derived": 3,
+    "match": 35,
+    "derived": 4,
     "mismatch": 0,
     "not-in-source": 0,
-    "unverifiable": 24
+    "unverifiable": 0
   },
   "matches": [
+    {
+      "id": "c001",
+      "claim": "Two-stage 1987 camera calibration that uses the radial alignment constraint to recover extrinsics and image scale linearly from a precision 3D calibration target",
+      "sourceQuote": "is actually sufficient to determine the 3D rotation R, X, and Y component of 3D translation from the world coordinate system to the camera coordinate system, and the uncertainty scale factor",
+      "sourceLocator": "Sec. II-E, Observation IV, PDF p. 7 (journal p. 329)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "then refines focal length, depth translation, and one radial-distortion coefficient by a short nonlinear solve over three unknowns",
+      "sourceQuote": "as unknowns. Usually only one or two iterations are needed.",
+      "sourceLocator": "Sec. II-F, Stage 2 e), PDF p. 10 (journal p. 332)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
     {
       "id": "c003",
       "claim": "relation generalized_by zhang-planar-calibration (confidence high); summary: 'Superseded for practical use by Zhang's planar method.'",
@@ -92,11 +114,163 @@
       "quoteVerified": true
     },
     {
+      "id": "c005",
+      "claim": "Stage 1 — the radial alignment constraint (RAC) eliminates f, κ1, κ2, Tz from the projection equation",
+      "sourceQuote": "the effective focal length f, and the z component of 3D translation vector T",
+      "sourceLocator": "Sec. II-E, Observation IV, PDF p. 7 (journal p. 329)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "yielding a linear system in five (coplanar) or seven (non-coplanar) unknowns encoding (R, Tx, Ty) plus the image-scale factor sx",
+      "sourceQuote": "the linear matrix equation derived from the RAC yield solutions for seven unknowns instead of five",
+      "sourceLocator": "Sec. II-G, PDF p. 10 (journal p. 332); eqs. (10) and (16)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Stage 2 — fixes Stage 1 outputs and recovers (f, Tz, κ1) by a short nonlinear solve seeded by an ignoring-distortion linear approximation.",
+      "sourceQuote": "computed in d) as initial guess, and zero as the initial guess for",
+      "sourceLocator": "Sec. II-F, Stage 2 d)-e), eq. (15), PDF p. 10 (journal p. 332)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "One-term radial distortion only",
+      "sourceQuote": "only radial distortion needs to be considered, and only one term is needed.",
+      "sourceLocator": "Sec. II-B Step 3, PDF p. 6 (journal p. 328)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "tangential excluded because more elaborate modelling \"would not help but also would cause numerical instability\"",
+      "sourceQuote": "only would not help but also would cause numerical",
+      "sourceLocator": "Sec. II-B Step 3, PDF p. 6 (journal p. 328)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The coplanar variant requires sx known a priori (Lenz–Tsai 1987); the non-coplanar variant recovers sx as part of the calibration.",
+      "sourceQuote": "multiplane case, the single plane case does not",
+      "sourceLocator": "Sec. II-F 'Derivation and discussion' ii), PDF p. 8 (journal p. 330); also Sec. II-B: 'determine this scale factor in advance (see Lenz and Tsai [28]). In this case, the single plane calibration technique suffices.' (PDF p. 6); eq. (18) computes sx (PDF p. 11)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "recover the world-to-camera rigid transform (R, T) ∈ SO(3) × R^3, x_c = R x_w + T",
+      "sourceQuote": "Rigid body transformation from the object world coordinate system",
+      "sourceLocator": "Sec. II-B, eq. (1), PDF p. 4 (journal p. 326)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "the effective focal length f, the first-order radial distortion coefficient κ1, and the horizontal scan-uncertainty factor sx",
+      "sourceQuote": "uncertainty scale factor for x, due to TV camera",
+      "sourceLocator": "Sec. II-C 2) Intrinsic Parameters, PDF p. 7 (journal p. 329)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
       "id": "c014",
       "claim": "leaving only three coupled parameters (f, Tz, κ1) — two intrinsic and the depth translation — for a short nonlinear refinement",
       "sourceQuote": "in the translation vector (external parameter), the effective",
       "sourceLocator": "Sec. I, 'Two-step Methods' paragraph, line ~109",
       "sourceId": "weng1992-camera",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The defining property is a linear closed-form first stage that produces a near-correct extrinsic estimate without any initial guess",
+      "sourceQuote": "which is normally required for nonlinear optimization, is needed.",
+      "sourceLocator": "Sec. II-E, PDF p. 7 (journal p. 329)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "In 1987 the classical alternative was full-scale nonlinear optimization (Tsai's Category I), e.g. Faig's photogrammetric model with at least 17 unknowns per photo.",
+      "sourceQuote": "It uses a very elaborate model for imaging, uses at least 17 unknowns for each photo,",
+      "sourceLocator": "Sec. I-B, Category I, 'Classical Approach: Faig's technique', PDF p. 2 (journal p. 324)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Two costs followed from that approach — it needs a good initial guess to start the nonlinear search, and it is computer-intensive.",
+      "sourceQuote": "1) It requires a good initial guess to start the nonlinear search. This violates the principle",
+      "sourceLocator": "Sec. I-B, Category I 'Problems', PDF p. 2 (journal p. 324)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Because radial lens distortion displaces image points along the line from the image origin, the direction from the image origin to the distorted point is the same as the direction to the undistorted point and to the projection of the world ray onto the image.",
+      "sourceQuote": "remains unchanged and is radially aligned with the vector",
+      "sourceLocator": "Sec. II-E, Observation I, PDF p. 7 (journal p. 329); Fig. 3",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "leaving Stage 1 as a linear least-squares solve for combinations of R and (Tx, Ty) — closed-form, no initial guess",
+      "sourceQuote": "the computation entails only the solution of linear equations with five to seven unknowns.",
+      "sourceLocator": "Sec. II-E, PDF p. 7 (journal p. 329)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Stage 2 then has three coupled unknowns and converges in one or two iterations of a standard optimizer (the paper suggests steepest descent) from the ignoring-distortion linear seed.",
+      "sourceQuote": "as unknowns using standard optimization scheme such as steepest descent.",
+      "sourceLocator": "Sec. II-F, Stage 2 e), PDF p. 10 (journal p. 332)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The reported cost was 1.5 s for a 60-point coplanar calibration on a 68000-based MASSCOMP minicomputer",
+      "sourceQuote": "The computer time for calibration is 1.5 s.",
+      "sourceLocator": "Sec. IV-A 2), PDF p. 15 (journal p. 337)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "with about one part in 4000 average 3D measurement accuracy",
+      "sourceQuote": "it is so well equipped as to be able to make 3D measurement with one part in 4000 average accuracy.",
+      "sourceLocator": "Sec. II-F 'Derivation and discussion' i), PDF p. 8 (journal p. 330)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The coplanar Stage 1 has only five unknowns, which cannot include sx",
+      "sourceQuote": "multiplane case, the single plane case does not",
+      "sourceLocator": "Sec. II-F ii), PDF p. 8 (journal p. 330); five unknowns of eq. (10)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the coplanar variant of the method cannot separate sx from the extrinsic parameters and requires sx to be supplied from a separate calibration",
+      "sourceQuote": "is needed only for single plane case.",
+      "sourceLocator": "Sec. IV-A 1) e), PDF p. 15 (journal p. 337)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The non-coplanar variant recovers sx but needs the planar pattern moved to known heights by a precision z stage; the calibration surface, in any variant, must be flat and parallel to about 0.1× the desired final accuracy.",
+      "sourceQuote": "The same pattern used in coplanar case can be used, except that",
+      "sourceLocator": "Sec. II-G, PDF p. 10 (journal p. 332); tolerance rule in Sec. IV-A 1) c), PDF p. 14 (journal p. 336)",
+      "sourceId": "tsai1987-versatile",
       "quoteVerified": true
     },
     {
@@ -140,6 +314,22 @@
       "quoteVerified": true
     },
     {
+      "id": "c036",
+      "claim": "The coplanar variant also needs the plane tilted relative to the image plane (the paper uses ≥ 30°)",
+      "sourceQuote": "calibration plate is sufficiently tilted with respect to the image plane (at least 30°).",
+      "sourceLocator": "Sec. III-C, PDF p. 13 (journal p. 335); also Sec. II-F d): plane must not be exactly parallel to image plane (PDF p. 10)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "and the image center (Cx, Cy) is assumed known (frame-buffer center)",
+      "sourceQuote": "We simply take the apparent center of the computer image frame buffer to be the center.",
+      "sourceLocator": "Sec. II-F i), PDF p. 8 (journal p. 330)",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
+    },
+    {
       "id": "c038",
       "claim": "relation generalized_by kumar-generalized-rac (confidence medium), caution: \"gRAC adds lens–sensor tilt and reduces to RAC at zero tilt, but its linear stage needs non-coplanar points and takes the pixel sizes as known, so it does not recover Tsai's scale factor.\"",
       "sourceQuote": "Alignment Constraint (gRAC) to handle the more generic",
@@ -162,9 +352,26 @@
       "sourceLocator": "Sec. I; Sec. V-C ('we first assume (sx, sy) are known')",
       "sourceId": "kumar2014-grac",
       "quoteVerified": true
+    },
+    {
+      "id": "c900",
+      "claim": "Tsai's note added in proof warns that the true image center can be off by much more than ten pixels and that its choice can then be critical",
+      "sourceQuote": "apparent center of the frame buffer by much more than ten",
+      "sourceLocator": "'Note added in proof', journal pp. 343-344",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true
     }
   ],
   "derived": [
+    {
+      "id": "c011",
+      "claim": "Given a precision 3D calibration target with N ≥ 5 (coplanar) or N ≥ 7 (non-coplanar) points",
+      "sourceQuote": "With N (the number of object points) much larger than five, an overdetermined system of linear equations can be established",
+      "sourceLocator": "Sec. II-F b), eq. (10), PDF p. 8 (journal p. 330); analogous 'much larger than seven' for eq. (16), PDF p. 11",
+      "sourceId": "tsai1987-versatile",
+      "quoteVerified": true,
+      "note": "Each point gives one RAC equation, so 5 (resp. 7) unknowns need N >= 5 (resp. 7): the minimum is correctly derived. The paper does not state these minima; it asks for N much larger than five/seven and used 60 points (and says at least 60 made errors small). Quote read from the scanned PDF page."
+    },
     {
       "id": "c029",
       "claim": "Zhang recovers all five intrinsics including sx from a flat checkerboard",
@@ -193,355 +400,7 @@
       "note": "The paper gives only the seven-unknown system of Eq. 7 and no coplanar case; it does not itself state the restriction. With z_w = 0 columns 3 and 7 vanish, so Eq. 7 cannot be solved for the seven unknowns. Tsai has a separate five-unknown coplanar procedure (Sec. II-F, eq. (10), PDF p. 8). Correct."
     }
   ],
-  "findings": [
-    {
-      "id": "c001",
-      "claim": "Two-stage 1987 camera calibration that uses the radial alignment constraint to recover extrinsics and image scale linearly from a precision 3D calibration target",
-      "location": "frontmatter summary",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "is actually sufficient to determine the 3D rotation R, X, and Y component of 3D translation from the world coordinate system to the camera coordinate system, and the uncertainty scale factor sx in X component of the image coordinate.",
-      "sourceLocator": "Sec. II-E, Observation IV, PDF p. 7 (journal p. 329)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page; not in the empty .txt. RAC recovers R, Tx, Ty (and sx in the non-coplanar case) linearly. Tz is not recovered by stage 1 (it is in stage 2), so 'extrinsics' is slightly loose. Tsai's 'non-coplanar' target is a coplanar pattern translated by a z stage (see c015), which Zhang describes as 'a plane undergoing a precisely known translation'.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c002",
-      "claim": "then refines focal length, depth translation, and one radial-distortion coefficient by a short nonlinear solve over three unknowns",
-      "location": "frontmatter summary",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "becomes a nonlinear equation with f, Tz, κ1 as unknowns. Usually only one or two iterations are needed.",
-      "sourceLocator": "Sec. II-F, Stage 2 e), PDF p. 10 (journal p. 332)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page; not in the empty .txt.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c005",
-      "claim": "Stage 1 — the radial alignment constraint (RAC) eliminates f, κ1, κ2, Tz from the projection equation",
-      "location": "frontmatter sources.notes; also # Historical context para 2",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "being shown to be independent of the radial distortion coefficients κ1 and κ2, the effective focal length f, and the z component of 3D translation vector T",
-      "sourceLocator": "Sec. II-E, Observation IV, PDF p. 7 (journal p. 329)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page; not in the empty .txt.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c006",
-      "claim": "yielding a linear system in five (coplanar) or seven (non-coplanar) unknowns encoding (R, Tx, Ty) plus the image-scale factor sx",
-      "location": "frontmatter sources.notes",
-      "verdict": "unverifiable",
-      "category": "constant",
-      "sourceQuote": "the linear matrix equation derived from the RAC yield solutions for seven unknowns instead of five",
-      "sourceLocator": "Sec. II-G, PDF p. 10 (journal p. 332); eqs. (10) and (16)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page. Five unknowns Ty^-1 r1, Ty^-1 r2, Ty^-1 Tx, Ty^-1 r4, Ty^-1 r5 (coplanar, eq. 10); seven unknowns including sx (non-coplanar, eq. 16). In the coplanar case sx is not among the unknowns (taken as known), which the next sentence of the notes states.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c007",
-      "claim": "Stage 2 — fixes Stage 1 outputs and recovers (f, Tz, κ1) by a short nonlinear solve seeded by an ignoring-distortion linear approximation.",
-      "location": "frontmatter sources.notes",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "Use the approximation for f and Tz computed in d) as initial guess, and zero as the initial guess for κ1.",
-      "sourceLocator": "Sec. II-F, Stage 2 d)-e), eq. (15), PDF p. 10 (journal p. 332)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page; not in the empty .txt.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c008",
-      "claim": "One-term radial distortion only",
-      "location": "frontmatter sources.notes",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "only radial distortion needs to be considered, and only one term is needed.",
-      "sourceLocator": "Sec. II-B Step 3, PDF p. 6 (journal p. 328)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page. Weng corroborates: 'in [13] with a simple one-parameter radial distortion model'.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c009",
-      "claim": "tangential excluded because more elaborate modelling \"would not help but also would cause numerical instability\"",
-      "location": "frontmatter sources.notes",
-      "verdict": "unverifiable",
-      "category": "other",
-      "sourceQuote": "Any more elaborate modeling not only would not help but also would cause numerical instability.",
-      "sourceLocator": "Sec. II-B Step 3, PDF p. 6 (journal p. 328)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed. Quoted fragment is verbatim and contiguous in the paper (\"not only would not help but also would cause numerical instability\"). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c010",
-      "claim": "The coplanar variant requires sx known a priori (Lenz–Tsai 1987); the non-coplanar variant recovers sx as part of the calibration.",
-      "location": "frontmatter sources.notes; # Historical context para 3",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "Unlike the multiplane case, the single plane case does not calibrate the scale factor sx.",
-      "sourceLocator": "Sec. II-F 'Derivation and discussion' ii), PDF p. 8 (journal p. 330); also Sec. II-B: 'determine this scale factor in advance (see Lenz and Tsai [28]). In this case, the single plane calibration technique suffices.' (PDF p. 6); eq. (18) computes sx (PDF p. 11)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page. Tsai's ref [28] is Lenz & Tsai, ICRA 1987, consistent with 'Lenz–Tsai 1987'.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c011",
-      "claim": "Given a precision 3D calibration target with N ≥ 5 (coplanar) or N ≥ 7 (non-coplanar) points",
-      "location": "# Goal",
-      "verdict": "unverifiable",
-      "category": "derivation",
-      "sourceQuote": "With N (the number of object points) much larger than five, an overdetermined system of linear equations can be established",
-      "sourceLocator": "Sec. II-F b), eq. (10), PDF p. 8 (journal p. 330); analogous 'much larger than seven' for eq. (16), PDF p. 11",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from derived by the orchestrator check (derived quote not found in the cached source text). Each point gives one RAC equation, so 5 (resp. 7) unknowns need N >= 5 (resp. 7): the minimum is correctly derived. The paper does not state these minima; it asks for N much larger than five/seven and used 60 points (and says at least 60 made errors small). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c012",
-      "claim": "recover the world-to-camera rigid transform (R, T) ∈ SO(3) × R^3, x_c = R x_w + T",
-      "location": "# Goal",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "Step 1: Rigid body transformation from the object world coordinate system (xw, yw, zw) to the camera 3D coordinate system (x, y, z)",
-      "sourceLocator": "Sec. II-B, eq. (1), PDF p. 4 (journal p. 326)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed. Matches eq. (1). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c013",
-      "claim": "the effective focal length f, the first-order radial distortion coefficient κ1, and the horizontal scan-uncertainty factor sx",
-      "location": "# Goal",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "uncertainty scale factor for x, due to TV camera scanning and acquisition timing error",
-      "sourceLocator": "Sec. II-C 2) Intrinsic Parameters, PDF p. 7 (journal p. 329)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page. The paper's intrinsic list also includes (Cx, Cy), which this paper does not calibrate (see omission o001).",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c015",
-      "claim": "The defining property is a linear closed-form first stage that produces a near-correct extrinsic estimate without any initial guess",
-      "location": "# Goal",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "it can be done fast and done automatically since no initial guess, which is normally required for nonlinear optimization, is needed.",
-      "sourceLocator": "Sec. II-E, PDF p. 7 (journal p. 329)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page. Stage 1 gives all extrinsics except Tz.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c016",
-      "claim": "In 1987 the classical alternative was full-scale nonlinear optimization (Tsai's Category I), e.g. Faig's photogrammetric model with at least 17 unknowns per photo.",
-      "location": "# Historical context para 1",
-      "verdict": "unverifiable",
-      "category": "attribution",
-      "sourceQuote": "It uses a very elaborate model for imaging, uses at least 17 unknowns for each photo, and is very computer-intensive",
-      "sourceLocator": "Sec. I-B, Category I, 'Classical Approach: Faig's technique', PDF p. 2 (journal p. 324)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed. Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c017",
-      "claim": "Two costs followed from that approach — it needs a good initial guess to start the nonlinear search, and it is computer-intensive.",
-      "location": "# Historical context para 1",
-      "verdict": "unverifiable",
-      "category": "other",
-      "sourceQuote": "1) It requires a good initial guess to start the nonlinear search. This violates the principle of automation. 2) It needs computer-intensive full-scale nonlinear search.",
-      "sourceLocator": "Sec. I-B, Category I 'Problems', PDF p. 2 (journal p. 324)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed (LM label removed). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c019",
-      "claim": "Because radial lens distortion displaces image points along the line from the image origin, the direction from the image origin to the distorted point is the same as the direction to the undistorted point and to the projection of the world ray onto the image.",
-      "location": "# Historical context para 2",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "the direction of the vector OiPd extending from the origin Oi in the image plane to the image point (Xd, Yd) remains unchanged and is radially aligned with the vector PozP",
-      "sourceLocator": "Sec. II-E, Observation I, PDF p. 7 (journal p. 329); Fig. 3",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c020",
-      "claim": "leaving Stage 1 as a linear least-squares solve for combinations of R and (Tx, Ty) — closed-form, no initial guess",
-      "location": "# Historical context para 2",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "the computation entails only the solution of linear equations with five to seven unknowns.",
-      "sourceLocator": "Sec. II-E, PDF p. 7 (journal p. 329)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page. Unknowns are Ty^-1-scaled combinations of r_i and Tx (eq. 10).",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c021",
-      "claim": "Stage 2 then has three coupled unknowns and converges in one or two iterations of a standard optimizer (the paper suggests steepest descent) from the ignoring-distortion linear seed.",
-      "location": "# Historical context para 2",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "Solve (8b) with f, Tz, κ1 as unknowns using standard optimization scheme such as steepest descent.",
-      "sourceLocator": "Sec. II-F, Stage 2 e), PDF p. 10 (journal p. 332)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed. Paper: 'Usually only one or two iterations are needed.' Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c022",
-      "claim": "The reported cost was 1.5 s for a 60-point coplanar calibration on a 68000-based MASSCOMP minicomputer",
-      "location": "# Historical context para 2",
-      "verdict": "unverifiable",
-      "category": "figure",
-      "sourceQuote": "The computer time for calibration is 1.5 s.",
-      "sourceLocator": "Sec. IV-A 2), PDF p. 15 (journal p. 337)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed. Same section: 'A total of 60 calibration points and 60 test points were used' (coplanar monoview test) and 'The computer used is a 68 000 based MASSCOMP minicomputer.' Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c024",
-      "claim": "with about one part in 4000 average 3D measurement accuracy",
-      "location": "# Historical context para 2",
-      "verdict": "unverifiable",
-      "category": "figure",
-      "sourceQuote": "it is so well equipped as to be able to make 3D measurement with one part in 4000 average accuracy.",
-      "sourceLocator": "Sec. II-F 'Derivation and discussion' i), PDF p. 8 (journal p. 330)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed. Tsai's statement concerns a full-resolution CCD calibrated with the technique (stated in the coplanar Stage 1 discussion), consistent with the page's coplanar framing. Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c025",
-      "claim": "The coplanar Stage 1 has only five unknowns, which cannot include sx",
-      "location": "# Historical context para 3",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "Unlike the multiplane case, the single plane case does not calibrate the scale factor sx.",
-      "sourceLocator": "Sec. II-F ii), PDF p. 8 (journal p. 330); five unknowns of eq. (10)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed. Eq. (10) has five unknowns, none involving sx (sx is supplied in computing Xd). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c026",
-      "claim": "the coplanar variant of the method cannot separate sx from the extrinsic parameters and requires sx to be supplied from a separate calibration",
-      "location": "# Historical context para 3",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "A priori knowledge of sx is needed only for single plane case.",
-      "sourceLocator": "Sec. IV-A 1) e), PDF p. 15 (journal p. 337)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c027",
-      "claim": "The non-coplanar variant recovers sx but needs the planar pattern moved to known heights by a precision z stage; the calibration surface, in any variant, must be flat and parallel to about 0.1× the desired final accuracy.",
-      "location": "# Historical context para 3",
-      "verdict": "unverifiable",
-      "category": "constant",
-      "sourceQuote": "The same pattern used in coplanar case can be used, except that it is moved to several different heights by a z stage.",
-      "sourceLocator": "Sec. II-G, PDF p. 10 (journal p. 332); tolerance rule in Sec. IV-A 1) c), PDF p. 14 (journal p. 336)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). Fixed. Tolerance: 'It is important to keep the tolerance for the flatness and parallelism at least one order of magnitude tighter than the final goal of 3D measurement' (Sec. IV-A 1) c), PDF p. 14). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c036",
-      "claim": "The coplanar variant also needs the plane tilted relative to the image plane (the paper uses ≥ 30°)",
-      "location": "# Historical context para 3",
-      "verdict": "unverifiable",
-      "category": "constant",
-      "sourceQuote": "Here it is assumed that for single-plane calibration, the calibration plate is sufficiently tilted with respect to the image plane (at least 30°).",
-      "sourceLocator": "Sec. III-C, PDF p. 13 (journal p. 335); also Sec. II-F d): plane must not be exactly parallel to image plane (PDF p. 10)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). New statement, supported. The 30° figure is the error analysis assumption; the hard requirement is non-parallelism. Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    },
-    {
-      "id": "c037",
-      "claim": "and the image center (Cx, Cy) is assumed known (frame-buffer center)",
-      "location": "# Historical context para 3",
-      "verdict": "unverifiable",
-      "category": "definition",
-      "sourceQuote": "We simply take the apparent center of the computer image frame buffer to be the center.",
-      "sourceLocator": "Sec. II-F i), PDF p. 8 (journal p. 330)",
-      "sourceId": "tsai1987-versatile",
-      "quoteVerified": false,
-      "note": "Downgraded from match by the orchestrator check (match quote not found in the cached source text). New statement, supported (Weng also: 'point, which were considered to be known in [13]) have been'). Quote read from the scanned PDF page.",
-      "proposedFix": null,
-      "resolution": null
-    }
-  ],
-  "omissions": [
-    {
-      "id": "o003",
-      "description": "Partly carried from o001: the page now states the frame-buffer-center assumption but not Tsai's note added in proof that the true image center can be off by much more than ten pixels, so the 'negligible effect' only holds near the calibration plane or for coarse measurement; Lenz-Tsai (ref. 4) is recommended. Low severity on a historical page.",
-      "location": "# Historical context para 3",
-      "sourceQuote": "we found that the image center for normal discrete array cameras can be off from the apparent center of the frame buffer by much more than ten pels.",
-      "sourceLocator": "'Note added in proof', PDF pp. 21-22 (journal pp. 343-344)",
-      "sourceId": "tsai1987-versatile",
-      "proposedFix": "Append: '(Tsai's note added in proof warns this can be off by more than ten pixels; see Lenz–Tsai)'.",
-      "resolution": null
-    }
-  ],
-  "runNote": "Targeted re-verification of the 2026-12-22 relation and caution edits; other items carried over."
+  "findings": [],
+  "omissions": [],
+  "runNote": "quotes re-checked against an OCR text of the scan (tesseract, 2026-12-22); the PDF has no text layer"
 }

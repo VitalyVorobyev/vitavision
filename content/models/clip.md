@@ -52,7 +52,7 @@ implementations:
     commit: d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
     framework: pytorch
     license: MIT
-    weights_license: MIT
+    weights_license: "not stated separately (code is MIT)"
   - role: community
     repo: https://github.com/mlfoundations/open_clip
     commit: 602d4af74f86df6f2ff81ba0f0a847b0b70ad2e5
@@ -128,7 +128,7 @@ Zero-shot transfer requires that target classes be nameable and that the dataset
 
 # Implementations
 
-Code and pre-trained weights are released by the authors, providing inference code and the trained checkpoints. An independent open reproduction of the training recipe is maintained as open_clip; OpenCLIP-trained checkpoints are the text-supervised reference points against which later image-only backbones are benchmarked.
+Code and pre-trained weights are released by the authors, providing inference code and the trained checkpoints. An open-source implementation, with models trained on datasets such as LAION-400M, LAION-2B and DataComp-1B, is maintained as open_clip; OpenCLIP-trained checkpoints are the text-supervised reference points against which later image-only backbones are benchmarked.
 
 # Assessment
 

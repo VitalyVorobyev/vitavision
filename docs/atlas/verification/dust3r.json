@@ -1,8 +1,8 @@
 {
   "slug": "dust3r",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "ac202e96deff159a90ca66ebe29e567cacd3727d244a67dc38b9693b634d39e4",
   "sources": [
     {
@@ -491,11 +491,15 @@
       "sourceLocator": null,
       "sourceId": "wang2023-dust3r",
       "quoteVerified": null,
-      "note": "No repository/licence cache is among the listed sources; the paper only gives the project URL dust3r.europe.naverlabs.com. Licence and commit cannot be checked from the caches.",
-      "proposedFix": "Verify against the repo LICENSE at the pinned commit (fetch a repo source) before relying on it.",
-      "resolution": null
+      "note": "Resolved: README: \"Official implementation of DUSt3R\"; \"The code is distributed under the CC BY-NC-SA 4.0 License\"; \"For the checkpoints, make sure to agree to the license of all the public training datasets and base checkpoints we used, in addition to CC-BY-NC-SA 4.0.\" LICENSE names the same licence. Commit exists (2025-07-01), not a fork.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, README at naver/dust3r@4c24a6e",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

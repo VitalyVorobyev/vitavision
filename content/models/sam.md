@@ -15,9 +15,11 @@ relations:
   - type: learned_alternative_of
     target: grabcut-iterative-segmentation
     confidence: medium
+    caution: "The SAM papers do not compare with GrabCut; the shared task is box-prompted foreground extraction of a single object."
   - type: learned_alternative_of
     target: graph-cut-segmentation
     confidence: medium
+    caution: "The SAM papers do not compare with graph cuts; the shared task is segmentation from foreground/background marks."
   - type: compared_with
     target: ritm-interactive-segmentation
     confidence: medium
@@ -163,7 +165,7 @@ Given an image or short video $I$ (up to 30 s) and a concept prompt $c$ — a si
 
 # Implementations
 
-Three official PyTorch repositories from Meta FAIR — `segment-anything` (v1), `sam2` (v2), and `sam3` (v3) — are all maintained and actively updated. The v1 and v2 code is released under Apache-2.0; v3 ships under a custom "SAM License" (Meta community licence) — see Limitations.
+Three official PyTorch repositories from Meta FAIR: `segment-anything` (v1), `sam2` (v2), and `sam3` (v3). The v1 and v2 code is released under Apache-2.0; v3 ships under a custom "SAM License" — see Limitations.
 
 # Assessment
 
@@ -186,7 +188,7 @@ Three official PyTorch repositories from Meta FAIR — `segment-anything` (v1), 
 
 - *v1:* Text prompting is exploratory and not entirely robust; failures require a fallback point click to recover. Fine structures and boundary crispness are a known limitation acknowledged in the paper (§7); dedicated interactive segmenters are expected to outperform SAM when many points are provided, and SAM is not real-time end-to-end with the ViT-H encoder.
 - *v2:* May fail across shot changes and can lose or confuse objects after long occlusions, in crowded scenes or in long videos; refinement clicks on other frames usually recover. Multiple objects are processed independently without inter-object communication, limiting consistency and efficiency in crowded scenes.
-- *v3:* Restricted to simple noun phrases; long referring expressions or reasoning queries need an MLLM wrapper (SAM 3 Agent). **License restriction** — SAM 3 is released under a custom "SAM License" (Meta community licence, `LicenseRef-SAM-License`), not Apache-2.0. Production or commercial pipelines built on v3 must review the SAM License terms before redistribution; this is a concrete blocker for a drop-in replacement of v1/v2 in Apache-licensed projects.
+- *v3:* Restricted to simple noun phrases; long referring expressions or reasoning queries need an MLLM wrapper (SAM 3 Agent). **License restriction** — SAM 3 is released under a custom "SAM License" (`LicenseRef-SAM-License`), not Apache-2.0. Production or commercial pipelines built on v3 must review the SAM License terms before redistribution; this is a concrete blocker for a drop-in replacement of v1/v2 in Apache-licensed projects.
 - Foundation-model compute cost: the ViT-H (v1), Hiera (v2) and PE L+ (v3) encoders are impractical for mobile or edge deployments; lightweight derivatives (MobileSAM family) exist for that regime but are not covered by this page.
 
 # References

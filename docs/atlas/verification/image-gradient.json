@@ -1,20 +1,10 @@
 {
   "slug": "image-gradient",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "c4e637e3604f2db3030747f45e9111eed5aa92824560b67c320c3916ce8713b9",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "60e6fe7365cce8acf653f82d700b7cb87cd4547aa82cde230323c4a3ab5cee6f",
   "sources": [
-    {
-      "id": "canny1986-edge",
-      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
-      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
-    },
-    {
-      "id": "canny1986-edge",
-      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
-      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
-    },
     {
       "id": "harris1988-corner",
       "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
@@ -26,6 +16,16 @@
       "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
     },
     {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    },
+    {
       "id": "lowe2004-sift",
       "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
       "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
@@ -34,6 +34,26 @@
       "id": "lowe2004-sift",
       "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
       "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.txt",
+      "cacheHash": "a1bf62904951c87cafa8ea60716e1c087ef6c444ab24783f0e966027f83535ae"
+    },
+    {
+      "id": "placht2014-rochade",
+      "cacheFile": "docs/papers/.cache/placht2014-rochade.pdf",
+      "cacheHash": "e728d43008d9cd5b07e0e0e51c623aee72e20151c7a0d4d5d630de981a5c8b56"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.txt",
+      "cacheHash": "95f7b9f82f1052e475b122f61251da7d123a5bd60a0581a89b643da9f548ed69"
+    },
+    {
+      "id": "dalal2005-hog",
+      "cacheFile": "docs/papers/.cache/dalal2005-hog.pdf",
+      "cacheHash": "eb2bad4bc1e30c9a467a135100ba2be4d12fd8736675af0268e98ebd179c46f0"
     },
     {
       "id": "rosten2006-fast",
@@ -88,14 +108,12 @@
     {
       "id": "loy2003-frst",
       "cacheFile": "docs/papers/.cache/loy2003-frst.txt",
-      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010",
-      "reason": "source_version_mismatch: The cache is 'A Fast Radial Symmetry Transform for Detecting Points of Interest' (ECCV 2002); the index cites 'Fast radial symmetry for detecting points of interest' (TPAMI 2003). The bullet was judged against the ECCV text."
+      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010"
     },
     {
       "id": "loy2003-frst",
       "cacheFile": "docs/papers/.cache/loy2003-frst.pdf",
-      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28",
-      "reason": "source_version_mismatch: The cache is 'A Fast Radial Symmetry Transform for Detecting Points of Interest' (ECCV 2002); the index cites 'Fast radial symmetry for detecting points of interest' (TPAMI 2003). The bullet was judged against the ECCV text."
+      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28"
     },
     {
       "id": "lucas1981-lucas-kanade",
@@ -453,7 +471,7 @@
   "findings": [
     {
       "id": "c009",
-      "claim": "The Scharr kernel is a 3×3 optimised variant of Sobel with improved rotational isotropy.",
+      "claim": "The 3×3 Scharr kernel has better rotational symmetry than Sobel (Placht et al. 2014, Sec. 2.1).",
       "location": "Discrete derivative kernels",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -461,9 +479,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The Scharr 2000 dissertation is listed only in the prose References and is not a registered or cached source.",
-      "proposedFix": "Register and cache the Scharr source, or cite a textbook.",
-      "resolution": null
+      "note": "Resolved: placht2014-rochade Sec. 2.1, step 1: \"a Scharr gradient computation with a kernel size of 3x3 is applied. We have chosen a Scharr kernel for filtering because of its better rotational symmetry compared to the more commonly used Sobel filter.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "placht2014-rochade, gradient computation step",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c010",
@@ -475,13 +497,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Prewitt 1970 is not cached. Canny cites Prewitt [23] only for the nonlinear second-derivative operator, not for a 3×3 gradient mask.",
-      "proposedFix": "Cite a cached source for the Prewitt mask.",
-      "resolution": null
+      "note": "Resolved: scikit-image v0.24.0 skimage/filters/edges.py: \"PREWITT_EDGE = np.array([1, 0, -1])\", \"PREWITT_SMOOTH = np.full((3,), 1 / 3)\" against \"SOBEL_SMOOTH = np.array([1, 2, 1]) / 4\": same separable structure, uniform smoothing weights.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "scikit-image/scikit-image@v0.24.0 skimage/filters/edges.py",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c021",
-      "claim": "The Scharr kernel minimises the angular error in the frequency domain.",
+      "claim": "Scharr's filters are optimised in the frequency domain, for criteria such as isotropy and rotation invariance (Scharr 2000).",
       "location": "Numerical Concerns: Discretization error",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -489,9 +515,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Scharr 2000 is not a registered or cached source.",
-      "proposedFix": "Register and cache the Scharr source.",
-      "resolution": null
+      "note": "Resolved: Scharr 2000 abstract (heiDOK 962): \"Single filters as well as filter families with linear or nonlinear optimal criteria can be addressed by different weighted norms in wave number domain ... optimization of filters e.g by isotropy, rotation invariance or accuracy of absolute value\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "heiDOK 962 (Scharr dissertation), abstract",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c027",
@@ -503,13 +533,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No listed source.",
-      "proposedFix": "Cite a source or keep as an editorial remark.",
-      "resolution": null
+      "note": "Resolved: Derivation: the forward difference I(1)−I(0) is the slope of the linear interpolant; the central difference (I(1)−I(−1))/2 is the derivative at 0 of the parabola through the three samples; so each stencil implies its own interpolant. Sub-pixel use: tomasi1991-detection-tracking: \"images are resampled by bilinear interpolation to achieve subpixel accuracy\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "derivation; tomasi1991-detection-tracking",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c042",
-      "claim": "D. Forsyth, J. Ponce. Computer Vision: A Modern Approach. 2nd ed., 2011. §5 covers linear filtering and discrete differentiation.",
+      "claim": "Chapter 4 covers linear filters and convolution; Chapter 5 covers the image gradient and derivative-of-Gaussian filters.",
       "location": "References",
       "verdict": "unverifiable",
       "category": "attribution",
@@ -517,13 +551,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The book is not cached. The section number needs the 2nd-edition table of contents.",
-      "proposedFix": "Confirm the chapter number against the book, or drop the section locator.",
-      "resolution": null
+      "note": "Resolved: Publisher table of contents (pearson.com and informit.com, ISBN 9780136085928): \"4 Linear Filters 107 / 4.1 Linear Filters and Convolution\", \"5 Local Image Features 141 / 5.1 Computing the Image Gradient 141 / 5.1.1 Derivative of Gaussian Filters\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Pearson table of contents, ISBN 9780136085928",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c043",
-      "claim": "R. Szeliski. Computer Vision: Algorithms and Applications. 2nd ed., 2022. §3.2 covers image gradients; §3.3 covers Gaussian blur and scale-space.",
+      "claim": "Chapter 3 covers image processing.",
       "location": "References",
       "verdict": "unverifiable",
       "category": "attribution",
@@ -531,13 +569,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The book is not cached. The section numbers need the 2nd-edition table of contents.",
-      "proposedFix": "Confirm the section numbers, or drop them.",
-      "resolution": null
+      "note": "Resolved: Crossref 10.1007/978-3-030-34372-9_3: chapter \"Image Processing\", in \"Computer Vision\" (Texts in Computer Science), 2022, pp. 85-151. The section-level contents could not be read.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "doi:10.1007/978-3-030-34372-9_3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c045",
-      "claim": "H. Scharr. Optimale Operatoren in der Digitalen Bildverarbeitung. Dissertation, Universität Heidelberg, 2000. Derivation of the Scharr kernel as the isotropy-optimal 3×3 derivative filter.",
+      "claim": "Optimal choice of filter operators in the frequency domain, for criteria such as isotropy and rotation invariance.",
       "location": "References",
       "verdict": "unverifiable",
       "category": "attribution",
@@ -545,13 +587,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not cached; no listed source cites it.",
-      "proposedFix": "Register and cache the dissertation, or cite a secondary source.",
-      "resolution": null
+      "note": "Resolved: heiDOK 962: Scharr, Hanno, \"Optimale Operatoren in der Digitalen Bildverarbeitung\", Dissertation, Universität Heidelberg; abstract: \"A novel method for optimal choice of filter operators ... different weighted norms in wave number domain ... optimization of filters e.g by isotropy, rotation invariance or accuracy of absolute value\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "heiDOK 962, record and abstract",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c046",
-      "claim": "HOG takes the gradient direction modulo π (unsigned orientation)",
+      "claim": "(e.g. HOG; Dalal and Triggs 2005, Sec. 6.3) take the direction modulo $\\pi$ (unsigned orientation)",
       "location": "Gradient direction",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -559,11 +605,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No HOG source is cached or linked.",
-      "proposedFix": "Cite the HOG paper or drop the example.",
-      "resolution": null
+      "note": "Resolved: dalal2005-hog Sec. 6.3: \"bins spaced over 0°–180°, i.e. the 'sign' of the gradient is ignored. Including signed gradients (orientation range 0°–360°, as in the original SIFT descriptor) decreases the performance\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "dalal2005-hog Sec. 6.3",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

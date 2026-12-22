@@ -111,7 +111,7 @@ $$t_x = \frac{x - x_a}{w_a}, \quad t_y = \frac{y - y_a}{h_a}, \quad t_w = \log\f
 
 # Implementations
 
-Original MATLAB + Caffe release by the paper authors; the Python + Caffe port by co-author Girshick was the dominant reference for years; Detectron2 is the modern PyTorch reference used in current research.
+Original MATLAB + Caffe release by the paper authors; a Python + Caffe port by co-author Girshick (both repositories are marked deprecated in favour of Detectron); a PyTorch implementation in Detectron2.
 
 # Assessment
 

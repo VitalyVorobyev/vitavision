@@ -1,9 +1,9 @@
 {
   "slug": "mask-rcnn",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "828f4fc1f59c87c5dbb909baeac673350ba6c77244cbe9c121c759faf737ef66",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "d806ffb72a2413dc29b9d27ea5f0f0709e76e645a679de3ca0f36df4e10da13b",
   "sources": [
     {
       "id": "he2017-maskrcnn",
@@ -433,13 +433,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The paper only says 'Code will be made available'; repo identity, 'official' status, licence and Detectron lineage are not covered by any cached source.",
+      "note": "Resolved: detectron2 README: \"Detectron2 is Facebook AI Research's next generation library ... It is the successor of Detectron and maskrcnn-benchmark\"; \"Detectron2 is released under the Apache 2.0 license\". Its MODEL_ZOO.md lists Mask R-CNN baselines. Detectron README: \"powered by the Caffe2 deep learning framework\", \"including Mask R-CNN\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README, LICENSE at facebookresearch/detectron2@d1e0456; README at facebookresearch/Detectron@04155a0",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c030",
-      "claim": "matterport/Mask_RCNN is the most widely used third-party Keras/TensorFlow port; MIT licence",
+      "claim": "a widely used third-party Keras/TensorFlow port is",
       "location": "Implementations; implementations[1]",
       "verdict": "unverifiable",
       "category": "other",
@@ -447,11 +451,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers the repo, its licence or its popularity.",
+      "note": "Resolved: LICENSE: \"Mask R-CNN The MIT License (MIT) Copyright (c) 2017 Matterport, Inc.\"; README: \"an implementation of Mask R-CNN on Python 3, Keras, and TensorFlow\". GitHub shows 25,580 stars and 11,535 forks; the next repository in a \"mask rcnn\" search has 3,076 stars.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README at matterport/Mask_RCNN@555126e",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after a frontmatter-only edit on 2026-12-13 (feeds_into link to nocs added, judged by that page's verifier); body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

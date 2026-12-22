@@ -1,9 +1,9 @@
 {
   "slug": "epnp",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "699e9927a0dc543f7930bba432a9ab7446fdb463564e071e9c5ce5a79a38ea6c",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "141516319415e13b959d5307baf689b8def12c16e2eb29e06b2ae5b12f972cad",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -412,7 +412,7 @@
   "findings": [
     {
       "id": "c018",
-      "claim": "At higher noise, the distribution of N shifts toward N = 3 and N = 4.",
+      "claim": "As image noise grows (Fig. 4, six points), $N = 1$ becomes less frequent and larger $N$ (2–4) more frequent.",
       "location": "Remarks bullet 2",
       "verdict": "unverifiable",
       "category": "figure",
@@ -420,11 +420,15 @@
       "sourceLocator": "Fig. 4 right (PDF p.6)",
       "sourceId": "lepetit2009-epnp",
       "quoteVerified": null,
-      "note": "Only in the Fig. 4 bar plot, not in text. Visual reading of PDF p.6: as noise grows N=1 falls from ~100% to ~25% while N=2, N=3 and N=4 all grow (N=2 remains the largest non-1 share). 'toward N = 3 and N = 4' omits N=2; needs the figure data to confirm.",
-      "proposedFix": "\"At higher noise, N = 1 becomes less frequent and larger N (2–4) more frequent (Fig. 4).\"",
-      "resolution": null
+      "note": "Resolved: lepetit2009-epnp PDF p. 6, Fig. 4 right (n = 6): N=1 falls from 1.0 at zero noise to about 0.15 at 15 px; at 15 px N=2 is about 0.37, N=3 about 0.36, N=4 about 0.12. Text: \"depending on the configuration of the reference points, the focal length of the camera, and the amount of noise, as shown in Fig. 4\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "lepetit2009-epnp Fig. 4 (PDF p. 6)",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded on 2026-12-13 after a pointer bullet to the Orthogonal Iteration comparison section was added to Remarks (judged by that page's verifier) and compared_with was mirrored from that page; rest of the body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-13 (claude-opus-5-5)"
 }

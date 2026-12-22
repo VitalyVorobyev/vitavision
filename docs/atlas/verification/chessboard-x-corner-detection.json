@@ -1,9 +1,9 @@
 {
   "slug": "chessboard-x-corner-detection",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "d92bdee855c9d9eddd39ad3d816424119b0e9f1a8337d2663e6602e0a3fafe7e",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "c7f9f5c64e84ada0c08a0baf85452e92041291a400d1cf4e22e6c367b21f00b0",
   "sources": [
     {
       "id": "bennett2013-chess",
@@ -42,27 +42,28 @@
     },
     {
       "id": "donne2016-mate",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/donne2016-mate.txt, docs/papers/.cache/donne2016-mate.pdf); missing_cache: No .txt/.pdf cached. MATE-specific claims (subsampled output, 'first learned detector') are unverifiable. The 3-conv layers, parameter count and bibliographic details were checked against the CCDN and Abeles caches."
+      "cacheFile": "docs/papers/.cache/donne2016-mate.txt",
+      "cacheHash": "a5dc817c4712cfe576864bc4b0bd89cfe4c4e1b290050354315797551a517ecc"
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": "docs/papers/.cache/donne2016-mate.pdf",
+      "cacheHash": "e60797dff8d9cbaf375e3e843203e860ee929db40692fb569794330b5ebd7e52"
     },
     {
       "id": "abeles2021-pyramidal",
       "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.txt",
-      "cacheHash": "391e084826cfb212a2c8daebf890138d043597f7fc144404d6ddfac49648813e",
-      "reason": "source_version_mismatch: Cache is arXiv 2110.13793v1, so the page's 'IEEE ICCAR' venue cannot be confirmed from it. The content is the same work."
+      "cacheHash": "391e084826cfb212a2c8daebf890138d043597f7fc144404d6ddfac49648813e"
     },
     {
       "id": "abeles2021-pyramidal",
       "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.html",
-      "cacheHash": "504a447ab88e2e8ef4ce2d0d9f9f53be2cf7ebffebe796ab4e422bf025464e57",
-      "reason": "source_version_mismatch: Cache is arXiv 2110.13793v1, so the page's 'IEEE ICCAR' venue cannot be confirmed from it. The content is the same work."
+      "cacheHash": "504a447ab88e2e8ef4ce2d0d9f9f53be2cf7ebffebe796ab4e422bf025464e57"
     },
     {
       "id": "abeles2021-pyramidal",
       "cacheFile": "docs/papers/.cache/abeles2021-pyramidal.pdf",
-      "cacheHash": "828b2333421935e6a65f1396207c13c401a8c38b1ea1c6d5cbc5faf8a05e1b13",
-      "reason": "source_version_mismatch: Cache is arXiv 2110.13793v1, so the page's 'IEEE ICCAR' venue cannot be confirmed from it. The content is the same work."
+      "cacheHash": "828b2333421935e6a65f1396207c13c401a8c38b1ea1c6d5cbc5faf8a05e1b13"
     },
     {
       "id": "geiger2012-automatic",
@@ -122,20 +123,17 @@
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
-      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
-      "reason": "source_version_mismatch: Cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The index and page cite the RA-L 2022 title 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'."
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
-      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
-      "reason": "source_version_mismatch: Cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The index and page cite the RA-L 2022 title 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'."
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
-      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
-      "reason": "source_version_mismatch: Cache is arXiv 2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The index and page cite the RA-L 2022 title 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'."
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5"
     },
     {
       "id": "stelldinger2024-puzzleboard",
@@ -870,7 +868,7 @@
   "findings": [
     {
       "id": "c013",
-      "claim": "three fixed window sizes (Geiger, as in the libcbdetect implementation); table '3 fixed scales (4/8/12 px, libcbdetect implementation)'",
+      "claim": "3 fixed windows (4×4, 8×8, 12×12 px), maximum score",
       "location": "The four design axes, item 2; Decision table Geiger row",
       "verdict": "not-in-source",
       "category": "implementation-detail",
@@ -878,13 +876,17 @@
       "sourceLocator": null,
       "sourceId": "geiger2012-automatic",
       "quoteVerified": null,
-      "note": "The paper/implementation split is now explicit, as the contract requires. Geiger 2012 still uses only 'n × n corner prototypes', and no cached source states the 4/8/12 px values for libcbdetect.",
-      "proposedFix": "Optional: register libcbdetect as a repo: source to back the 4/8/12 px values; otherwise acceptable as a labelled implementation convention.",
-      "resolution": null
+      "note": "Resolved: geiger2012-automatic Sec. V: \"To obtain a modest level of scale invariance and robustness with respect to blur, we detect corners using 4 × 4, 8 × 8, and 12 × 12 pixel windows in Sec. III-A and take the maximum of the three scores.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "geiger2012-automatic Sec. V",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c050",
-      "claim": "MATE: multi-scale 'none (subsampled output)'; 'first learned X-corner detector'",
+      "claim": "MATE row: 3-conv CNN; full-resolution output; NMS + fixed threshold; earliest learned detector in this survey; 2,929 weights",
       "location": "Decision table MATE row",
       "verdict": "unverifiable",
       "category": "other",
@@ -892,13 +894,17 @@
       "sourceLocator": null,
       "sourceId": "donne2016-mate",
       "quoteVerified": null,
-      "note": "The donne2016-mate cache is missing. CCDN calls MATE only 'A foray into neural networks'. Needs the MATE paper.",
+      "note": "Resolved: donne2016-mate §2, §3.1; checked by the MATE verifier 2026-12-22",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "donne2016-mate §2, §3.1",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c072",
-      "claim": "(Editorial open question, not a survey finding.) Modern transformer architectures and self-supervised pretraining ... have not been widely applied",
+      "claim": "None of the learned detectors",
       "location": "Open problems, bullet 4",
       "verdict": "not-in-source",
       "category": "other",
@@ -906,9 +912,13 @@
       "sourceLocator": null,
       "sourceId": "chen2023-ccdn",
       "quoteVerified": null,
-      "note": "The statement is now explicitly labelled editorial, so no further change is needed. No source supports or contradicts it.",
+      "note": "Resolved: Learned detectors in the survey: chen2023-ccdn (fully convolutional; no attention or pretraining in the text), zhang2022-learning-based (\"these heatmaps to train the classical UNet\"), donne2016-mate (\"The proposed network consists of three layers\"); no occurrence of transformer, self-supervised, SuperPoint or homographic adaptation in the three texts.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "chen2023-ccdn, zhang2022-learning-based, donne2016-mate (full-text search)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c084",
@@ -920,11 +930,15 @@
       "sourceLocator": null,
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": null,
-      "note": "The cache is arXiv 2202.00158v3 (Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The RA-L title, volume and pages cannot be confirmed from it. The authors match. Page content was judged against the arXiv v3 text.",
+      "note": "Resolved: Crossref 10.1109/lra.2022.3192610: \"Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration\", Zhang, Zhao, Qian, IEEE Robotics and Automation Letters, 2022-10, vol. 7, issue 4, pp. 10470-10477.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/lra.2022.3192610",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

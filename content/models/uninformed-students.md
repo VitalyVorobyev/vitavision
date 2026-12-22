@@ -27,10 +27,10 @@ sources:
     - bergmann2019-mvtec-ad
     - batzner2023-efficientad
   notes: |
-    noPublicImpl is deliberate, not an omission. MVTec released no official
-    code. The most-used third-party reimplementation carries no LICENSE
-    file at all, so its licence field cannot be populated; the only
-    permissively licensed alternative is unmaintained and low-traction.
+    noPublicImpl is deliberate, not an omission. The paper links no
+    code. The third-party reimplementation taikiinoue45/STAD carries no LICENSE
+    file at all, so its licence field cannot be populated; the MIT-licensed
+    LuyaooChen/uninformed-students-pytorch has had no commits since January 2022.
     Citing either would put an unverifiable or dead implementation on a
     reference page.
 
@@ -141,7 +141,7 @@ def anomaly_score(student_means: np.ndarray,
 
 # Implementations
 
-No implementation is cited: MVTec released no official code, the most-used third-party reimplementation carries no LICENSE file, and the only permissively licensed reimplementation is unmaintained and low-traction.
+No implementation is cited: the paper links no code, the third-party reimplementation `taikiinoue45/STAD` carries no LICENSE file, and the MIT-licensed `LuyaooChen/uninformed-students-pytorch` has had no commits since January 2022.
 
 # Assessment
 

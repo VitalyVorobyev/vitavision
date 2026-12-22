@@ -7,6 +7,11 @@ author: "Vitaly Vorobyev"
 domain: image-formation
 difficulty: intermediate
 prerequisites: [convolution]
+sources:
+  primary: lindeberg1994-scale-space
+  references:
+    - lowe2004-sift
+    - abeles2021-pyramidal
 ---
 
 # Definition
@@ -45,7 +50,7 @@ This identifies scale-space generation with isotropic heat diffusion, and makes 
 
 ## Scale-normalized derivatives
 
-Comparing derivative magnitudes across scales requires normalization to compensate for the factor by which Gaussian smoothing reduces derivative amplitudes. The $\gamma$-normalized $n$-th order derivative is (general form after Lindeberg; Lowe 2004 uses only the $n = 2$, $\gamma = 1$ case, $\sigma^2 \nabla^2 G$):
+Comparing derivative magnitudes across scales requires normalization to compensate for the factor by which Gaussian smoothing reduces derivative amplitudes. The $\gamma$-normalized $n$-th order derivative is (general form after Lindeberg 1998, Eq. 9, whose scale parameter is $\sigma^2$, not the $t$ above; Lowe 2004 uses only the $n = 2$, $\gamma = 1$ case, $\sigma^2 \nabla^2 G$):
 
 $$
 L_{\sigma\text{-norm}} = \sigma^{n\gamma}\, \partial^n L / \partial x^n.
@@ -105,8 +110,9 @@ Scale space underlies every algorithm that must detect or describe features cons
 
 # References
 
-1. T. Lindeberg. "Scale-space theory: A basic tool for analysing structures at different scales." *Journal of Applied Statistics* 21(2):224–270, 1994.
+1. T. Lindeberg. "Scale-space theory: A basic tool for analysing structures at different scales." *Journal of Applied Statistics* 21(2):225–270, 1994.
 2. D. G. Lowe. "Distinctive Image Features from Scale-Invariant Keypoints." *International Journal of Computer Vision* 60(2), 2004. Uses the DoG pyramid for keypoint detection with automatic scale selection; SIFT descriptors computed at the characteristic scale.
-3. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. Covers Gaussian pyramids, scale space and SIFT.
+3. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. Chapter 3 covers image processing.
 4. J. Koenderink. "The Structure of Images." *Biological Cybernetics* 50(5), 1984. Early scale-space paper showing that the Gaussian is the only kernel consistent with local image measurements.
 5. P. Abeles. "Pyramidal Blur Aware X-Corner Chessboard Detector." arXiv (Cornell University), 2021.
+6. T. Lindeberg. "Feature Detection with Automatic Scale Selection." *International Journal of Computer Vision* 30(2):79–116, 1998. Defines the γ-normalized derivatives.

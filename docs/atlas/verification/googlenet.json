@@ -1,27 +1,24 @@
 {
   "slug": "googlenet",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "973f1128b4bcd8d61be48403dd08b01c3ca6d2c4d056d3bd909e2ae8bfbcd5a1",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "efc51dc197f17e43de97c8fdd63fd3e90b98d3167db260d97b65d2cb2283e991",
   "sources": [
     {
       "id": "szegedy2015-inception",
       "cacheFile": "docs/papers/.cache/szegedy2015-inception.txt",
-      "cacheHash": "9573377424b3f0119bb20c297c24cfbb820241df3710a65a27ca43902cf41534",
-      "reason": "source_version_mismatch: The .txt is the CVPR 2015 text (the edition the index cites); the .html (ar5iv) is an arXiv version with different wording in §5–§6, e.g. the random-interpolation sentence appears only in the html. c027 was judged against the html."
+      "cacheHash": "9573377424b3f0119bb20c297c24cfbb820241df3710a65a27ca43902cf41534"
     },
     {
       "id": "szegedy2015-inception",
       "cacheFile": "docs/papers/.cache/szegedy2015-inception.html",
-      "cacheHash": "e78b8f8396ff2bea37384c5f83ff035b763e903a67610284bef00c4813ed96a9",
-      "reason": "source_version_mismatch: The .txt is the CVPR 2015 text (the edition the index cites); the .html (ar5iv) is an arXiv version with different wording in §5–§6, e.g. the random-interpolation sentence appears only in the html. c027 was judged against the html."
+      "cacheHash": "e78b8f8396ff2bea37384c5f83ff035b763e903a67610284bef00c4813ed96a9"
     },
     {
       "id": "szegedy2015-inception",
       "cacheFile": "docs/papers/.cache/szegedy2015-inception.pdf",
-      "cacheHash": "66a9f13f2635290ca3900a87a6548badbe8fba154a0478555a16e15a8c907c96",
-      "reason": "source_version_mismatch: The .txt is the CVPR 2015 text (the edition the index cites); the .html (ar5iv) is an arXiv version with different wording in §5–§6, e.g. the random-interpolation sentence appears only in the html. c027 was judged against the html."
+      "cacheHash": "66a9f13f2635290ca3900a87a6548badbe8fba154a0478555a16e15a8c907c96"
     },
     {
       "id": "krizhevsky2012-alexnet",
@@ -68,7 +65,7 @@
   "counts": {
     "match": 50,
     "derived": 3,
-    "mismatch": 0,
+    "mismatch": 2,
     "not-in-source": 0,
     "unverifiable": 3
   },
@@ -506,7 +503,7 @@
   "findings": [
     {
       "id": "c049",
-      "claim": "implementations: torchvision @336d36e, BSD-3-Clause, weights googlenet-1378be20.pth (BSD-3-Clause); torchvision Inception uses kernel_size=3 (pytorch/vision#906); torchvision weights trained by maintainers, not BVLC",
+      "claim": "and torchvision documents its pretrained weights `googlenet-1378be20.pth` as ported from the original paper rather than trained from scratch.",
       "location": "frontmatter implementations, notes; Limitations (Implementation caveats)",
       "verdict": "unverifiable",
       "category": "implementation-detail",
@@ -514,13 +511,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers the torchvision repo, its licence, weights or issue #906.",
+      "note": "Resolved: pytorch/vision@336d36e references/classification/README.md: \"The weights of the GoogLeNet model are ported from the original paper rather than trained from scratch.\"; googlenet.py: \"_docs\": \"These weights are ported from the original paper.\"; googlenet.py: \"Here, kernel_size=3 instead of kernel_size=5 is a known bug. Please see https://github.com/pytorch/vision/issues/906 for details.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "references/classification/README.md at pytorch/vision@336d36e",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c050",
-      "claim": "BVLC Caffe @eeebdab, BSD-2-Clause, weights licence 'unrestricted'; BVLC GoogLeNet weights reach 68.7% top-1 / 88.9% top-5 single centre crop; trained 60 epochs with quick_solver.prototxt",
+      "claim": "were trained for 60 epochs with `quick_solver.prototxt` (versus 250 epochs with the accompanying `solver.prototxt`), without relighting, scale, or aspect-ratio augmentation.",
       "location": "frontmatter implementations, notes; Limitations (Implementation caveats)",
       "verdict": "unverifiable",
       "category": "implementation-detail",
@@ -528,13 +529,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers the BVLC model zoo. (FCN's footnote reports its own Caffe reimplementation at 68.5% top-1 / 88.4% top-5 — a different model.)",
+      "note": "Resolved: BVLC/caffe@eeebdab models/bvlc_googlenet/readme.md: \"license: unrestricted\"; \"quick_solver.prototxt uses a different learning rate decay policy than the original solver.prototxt, that allows a much faster training (60 epochs vs 250 epochs)\"; \"not training with the relighting data-augmentation; not training with the scale or aspect-ratio data-augmentation\"; \"obtains a top-1 accuracy 68.7% (31.3% error) and a top-5 accuracy 88.9%\". README: \"Caffe is released under the BSD 2-Clause license\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "models/bvlc_googlenet/readme.md at BVLC/caffe@eeebdab",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c051",
-      "claim": "No official authors' repository is maintained; BVLC Caffe and torchvision are the canonical community implementations",
+      "claim": "Two community implementations: the BVLC Caffe Model Zoo replication and the PyTorch torchvision port.",
       "location": "Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -542,11 +547,51 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "FCN footnote 4 says 'there is no publicly available version of GoogLeNet' (as of FCN), which is consistent but does not settle the current state.",
+      "note": "Resolved: BVLC readme: \"This model is a replication of the model described in the GoogleNet publication.\"; torchvision googlenet.py at 336d36e: \"GoogLeNet (Inception v1) model architecture from Going Deeper with Convolutions\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "models/bvlc_googlenet/readme.md at BVLC/caffe@eeebdab",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "Torchvision weights are ported from the original paper, not trained from scratch (torchvision classification README). BVLC GoogLeNet weights achieve 68.7% top-1 / 88.9% top-5 single centre crop (BVLC model zoo readme).",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: Same quote as c049: \"ported from the original paper rather than trained from scratch.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "references/classification/README.md at pytorch/vision@336d36e",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-2",
+      "claim": "weights_url: https://download.pytorch.org/models/googlenet-1378be20.pth weights_license: \"not stated separately (torchvision README: pre-trained models may have their own licenses)\"",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: README.md: \"The pre-trained models provided in this library may have their own licenses or terms and conditions derived from the dataset used for training.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at pytorch/vision@336d36e",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

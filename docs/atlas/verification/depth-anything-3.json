@@ -1,9 +1,9 @@
 {
   "slug": "depth-anything-3",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "c65c28b93bf1f9a28dfeb64d335cf0dc28a8b99878642cb49606881c89cf9bea",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9ca18b0af216f97192a0ece8f186fce74a1f6556a9019365af783393068dcb2b",
   "sources": [
     {
       "id": "lin2025-depth-anything-3",
@@ -100,7 +100,7 @@
   "counts": {
     "match": 53,
     "derived": 3,
-    "mismatch": 0,
+    "mismatch": 1,
     "not-in-source": 1,
     "unverifiable": 0
   },
@@ -562,7 +562,7 @@
   "findings": [
     {
       "id": "c035",
-      "claim": "Official PyTorch release from ByteDance Seed under Apache-2.0 code and weights licenses (prose, restored); frontmatter license/weights_license Apache-2.0",
+      "claim": "Official PyTorch release from ByteDance Seed; the code is Apache-2.0. Weights licenses vary by checkpoint: the repository README lists the Nested, Giant, and Large any-view models as CC BY-NC 4.0, and the Base, Small, Metric-Large, and Mono-Large models as Apache 2.0.",
       "location": "# Implementations; frontmatter implementations",
       "verdict": "not-in-source",
       "category": "other",
@@ -570,11 +570,33 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Restored sentence. No repo cache listed and the paper states no licence; nothing in the caches contradicts it. Still unverified: check the repo LICENSE and per-checkpoint model cards at commit 41736238.",
-      "proposedFix": "Register/cache the repo and confirm per-checkpoint weight licences.",
-      "resolution": null
+      "note": "Resolved: README at 4173623, Model Cards table, License column: DA3NESTED-GIANT-LARGE(-1.1), DA3-GIANT(-1.1), DA3-LARGE(-1.1) \"CC BY-NC 4.0\"; DA3-BASE, DA3-SMALL, DA3METRIC-LARGE, DA3MONO-LARGE \"Apache 2.0\". LICENSE: \"Apache License Version 2.0\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at ByteDance-Seed/Depth-Anything-3@4173623",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "weights_license: \"varies by checkpoint: CC-BY-NC-4.0 (Nested, Giant, Large); Apache-2.0 (Base, Small, Metric-Large, Mono-Large)\"",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: README at 4173623, Model Cards table, License column: DA3NESTED-GIANT-LARGE(-1.1), DA3-GIANT(-1.1), DA3-LARGE(-1.1) \"CC BY-NC 4.0\"; DA3-BASE, DA3-SMALL, DA3METRIC-LARGE, DA3MONO-LARGE \"Apache 2.0\". LICENSE: \"Apache License Version 2.0\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at ByteDance-Seed/Depth-Anything-3@4173623",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

@@ -1,8 +1,8 @@
 {
   "slug": "dino",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "b9f0a5292d74b8f10fc3ab68d05401582420016d7cc11bd9b90bd704b05e2a46",
   "sources": [
     {
@@ -570,11 +570,15 @@
       "sourceLocator": null,
       "sourceId": "caron2021-dino",
       "quoteVerified": null,
-      "note": "The paper only says 'The code and models to reproduce our results is publicly available.' License terms and the exact checkpoint set need the repo LICENSE/README at the pinned commit; no cached repo source.",
+      "note": "Resolved: README: \"PyTorch implementation and pretrained models for DINO\"; model table lists ViT-S/16, ViT-S/8, ViT-B/16, ViT-B/8 with backbone and full checkpoints; \"This repository is released under the Apache 2.0 license\". Tree has main_dino.py, eval_knn.py, eval_linear.py. Hugging Face card facebook/dino-vits16 declares apache-2.0.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, README at facebookresearch/dino@7c446df; HF card facebook/dino-vits16",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 7 pages added, each judged by that page's verifier); body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

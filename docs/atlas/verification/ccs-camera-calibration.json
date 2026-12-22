@@ -1,27 +1,24 @@
 {
   "slug": "ccs-camera-calibration",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "4f972750e6f2b44e21dca3b0b30817b950ab8bf25022d88110f2083695466135",
   "sources": [
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
-      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
-      "reason": "source_version_mismatch: Cache (.txt and .html) is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 version with a different title. All claims judged against the arXiv v3 content."
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
-      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
-      "reason": "source_version_mismatch: Cache (.txt and .html) is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 version with a different title. All claims judged against the arXiv v3 content."
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
-      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
-      "reason": "source_version_mismatch: Cache (.txt and .html) is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index cites the RA-L 2022 version with a different title. All claims judged against the arXiv v3 content."
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5"
     },
     {
       "id": "zhang2000-flexible",
@@ -35,9 +32,13 @@
     },
     {
       "id": "donne2016-mate",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/donne2016-mate.txt, docs/papers/.cache/donne2016-mate.pdf); cache_missing: No .txt/.pdf cached; MATE claims checked via chen2023-ccdn and the primary's §II."
+      "cacheFile": "docs/papers/.cache/donne2016-mate.txt",
+      "cacheHash": "a5dc817c4712cfe576864bc4b0bd89cfe4c4e1b290050354315797551a517ecc"
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": "docs/papers/.cache/donne2016-mate.pdf",
+      "cacheHash": "e60797dff8d9cbaf375e3e843203e860ee929db40692fb569794330b5ebd7e52"
     },
     {
       "id": "chen2023-ccdn",
@@ -67,14 +68,12 @@
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text_empty: Scanned PDF without text layer; no page claim depends on it."
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text_empty: Scanned PDF without text layer; no page claim depends on it."
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     }
   ],
   "status": "verified-with-findings",
@@ -543,9 +542,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Still not covered by any cached source (no repo cache); the page now flags it as README-sourced.",
-      "proposedFix": "Register the repo as a source (repo:…@sha) or leave as unverified implementation metadata.",
-      "resolution": null
+      "note": "Resolved: README: \"This is the official implementation of the paper\"; \"Detection weights released. Note this model is trained on basic dataset without augmentation by uneven lighting or distortion.\"; tree has weights/CornerDetection/PretrainedCornerDetectionModel.pth; LICENSE: \"MIT License Copyright (c) 2022 Eason\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, README, tree at Easonyesheng/CCS@c3e7abf",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c057",
@@ -557,11 +560,15 @@
       "sourceLocator": null,
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": null,
-      "note": "Authors match the cache (Yesheng Zhang, Xu Zhao, Dahong Qian), but the cache is arXiv v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the RA-L title, volume, issue and pages are not in any cached source. Needs the RA-L published version.",
-      "proposedFix": "Cache the RA-L version or cite the arXiv title alongside.",
-      "resolution": null
+      "note": "Resolved: Crossref: title \"Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration\"; IEEE Robotics and Automation Letters, volume 7, issue 4, pages 10470-10477, issued 2022-10; authors Yesheng Zhang, Xu Zhao, Dahong Qian.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/LRA.2022.3192610",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

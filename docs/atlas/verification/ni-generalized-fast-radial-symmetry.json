@@ -1,8 +1,8 @@
 {
   "slug": "ni-generalized-fast-radial-symmetry",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "c413446b976a4b5a428fd4524d3fd7f906d16a4499bda78cc7bab157d13c83b0",
   "sources": [
     {
@@ -18,14 +18,12 @@
     {
       "id": "loy2003-frst",
       "cacheFile": "docs/papers/.cache/loy2003-frst.txt",
-      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010",
-      "reason": "source_version_mismatch: Cache is the ECCV 2002 paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest' (max-normalised F_n, no k_n); the index and page cite TPAMI 25(8) 2003. Only β (c022) was judged against it."
+      "cacheHash": "321f1dfae84a38e5d818c45d66a2b7a3da949112bb194fd1647d0837ab1a1010"
     },
     {
       "id": "loy2003-frst",
       "cacheFile": "docs/papers/.cache/loy2003-frst.pdf",
-      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28",
-      "reason": "source_version_mismatch: Cache is the ECCV 2002 paper 'A Fast Radial Symmetry Transform for Detecting Points of Interest' (max-normalised F_n, no k_n); the index and page cite TPAMI 25(8) 2003. Only β (c022) was judged against it."
+      "cacheHash": "cff858802fb3d2f52e5a798b2c86eaacaf6db8c68c8fb669e7f5647136860b28"
     }
   ],
   "status": "verified-with-findings",
@@ -304,9 +302,13 @@
       "sourceLocator": null,
       "sourceId": "ni2012-gfrs",
       "quoteVerified": null,
-      "note": "Fixed in substance: the statement is now explicitly labelled an editorial expectation, and 'the paper reports no analysis' is accurate (none in the cache). It is still not a source statement, so the verdict stays not-in-source, but it is acceptable as labelled.",
+      "note": "Resolved: Label: \"The paper reports no analysis of off-grid degradation; as an editorial expectation\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c027",
@@ -318,11 +320,15 @@
       "sourceLocator": null,
       "sourceId": "ni2012-gfrs",
       "quoteVerified": null,
-      "note": "Fixed in substance: now labelled an inference. The scope phrase is in the source ('FRS transform to make it invariant to (bounded) cases', Abstract). The verdict stays not-in-source as an inference, but it is acceptable as labelled.",
+      "note": "Resolved: Label: \"an inference from the paper's \"bounded perspective\" scope, not a reported analysis\". ni2012-gfrs: \"In the case of bounded perspective projection\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; ni2012-gfrs",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

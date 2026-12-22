@@ -145,7 +145,7 @@ fn fundamental_matrix(
 
 # References
 
-1. R. Hartley. *In Defense of the Eight-Point Algorithm.* IEEE TPAMI 19(6):580–593, 1997. [pdf](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf)
+1. R. Hartley. *In Defense of the Eight-Point Algorithm.* IEEE TPAMI 19(6):580–593, 1997. [pdf, ICCV 1995 version](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf) Section and graph numbers on this page follow the ICCV version.
 2. H. C. Longuet-Higgins. *A Computer Algorithm for Reconstructing a Scene from Two Projections.* Nature 293:133–135, 1981. (Original 8-point algorithm for the calibrated essential matrix.)
 3. R. Y. Tsai, T. S. Huang. *Uniqueness and Estimation of Three-Dimensional Motion Parameters of Rigid Objects with Curved Surfaces.* IEEE TPAMI 6(1):13–27, 1984. (SVD rank-2 enforcement = Frobenius-closest singular matrix.)
 4. R. Hartley, A. Zisserman. *Multiple View Geometry in Computer Vision*, 2nd ed. Cambridge University Press, 2004. Chapters 9 and 11 give the definitive treatment.

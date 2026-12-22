@@ -1,8 +1,8 @@
 {
   "slug": "bisenet",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "e70c08eb696897fd5feb68dcd0a72c03fd27d5776df692563882a0e9218f8bb3",
   "sources": [
     {
@@ -23,20 +23,17 @@
     {
       "id": "yu2020-bisenet",
       "cacheFile": "docs/papers/.cache/yu2020-bisenet.txt",
-      "cacheHash": "3376690a58eace301ecab4008303ce2b27960c66271393792b88a2c9be4911bd",
-      "reason": "source_version_mismatch: The cache is arXiv v1 (5 Apr 2020, 'Noname manuscript'), while index.yaml and the page cite IJCV 2021. All claims were judged against the arXiv v1 text; table values may differ in the journal version."
+      "cacheHash": "3376690a58eace301ecab4008303ce2b27960c66271393792b88a2c9be4911bd"
     },
     {
       "id": "yu2020-bisenet",
       "cacheFile": "docs/papers/.cache/yu2020-bisenet.html",
-      "cacheHash": "f71881c5e9d1df31f4da5e7508db59dba581f54db2e1898d88c5fb925639cef7",
-      "reason": "source_version_mismatch: The cache is arXiv v1 (5 Apr 2020, 'Noname manuscript'), while index.yaml and the page cite IJCV 2021. All claims were judged against the arXiv v1 text; table values may differ in the journal version."
+      "cacheHash": "f71881c5e9d1df31f4da5e7508db59dba581f54db2e1898d88c5fb925639cef7"
     },
     {
       "id": "yu2020-bisenet",
       "cacheFile": "docs/papers/.cache/yu2020-bisenet.pdf",
-      "cacheHash": "5e761405e0d6755aa8856300f5f7fe019ece691dc180ac0d60f63bdb98e46927",
-      "reason": "source_version_mismatch: The cache is arXiv v1 (5 Apr 2020, 'Noname manuscript'), while index.yaml and the page cite IJCV 2021. All claims were judged against the arXiv v1 text; table values may differ in the journal version."
+      "cacheHash": "5e761405e0d6755aa8856300f5f7fe019ece691dc180ac0d60f63bdb98e46927"
     },
     {
       "id": "long2015-fcn",
@@ -647,9 +644,13 @@
       "sourceLocator": null,
       "sourceId": "yu2020-bisenet",
       "quoteVerified": null,
-      "note": "The cache is the arXiv v1 preprint ('Noname manuscript', 5 Apr 2020), which names no venue. The IJCV 2021 publication needs the journal version to confirm.",
+      "note": "Resolved: Crossref 10.1007/s11263-021-01515-2: \"BiSeNet V2: Bilateral Network with Guided Aggregation for Real-Time Semantic Segmentation\", International Journal of Computer Vision, volume 129, issue 11, pages 3051-3068, 2021, authors Yu, Gao, Wang, Yu, Shen, Sang.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1007/s11263-021-01515-2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c063",
@@ -661,9 +662,13 @@
       "sourceLocator": null,
       "sourceId": "yu2018-bisenet",
       "quoteVerified": null,
-      "note": "This is now explicitly labelled as editorial and hedged ('may'). No source supports it, but the page no longer presents it as a paper claim, so it is acceptable as it stands.",
+      "note": "Resolved: Label on the page: \"Editorial assessment, not stated in either paper\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c067",
@@ -675,9 +680,13 @@
       "sourceLocator": null,
       "sourceId": "yu2018-bisenet",
       "quoteVerified": null,
-      "note": "No cached source covers the repositories. V1 only says 'Our implementation code will be made publicly available' and gives no URL, so the TorchSeg-as-official claim, the coverage and the licences need the repos themselves.",
+      "note": "Resolved: yu-changqian/TorchSeg@62eeb15: account of first author Changqian Yu, README BibTeX author \"Yu, Changqian\", lists BiSeNet (V1) with trained models, model/bisenet only V1; LICENSE \"MIT License\". CoinCheung/BiSeNet@6b4b67a: README \"My implementation of BiSeNetV1 and BiSeNetV2\", LICENSE \"MIT License\". open-mmlab/mmsegmentation@b040e14: configs/bisenetv1 and configs/bisenetv2, LICENSE Apache 2.0. None is a fork.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README and LICENSE at yu-changqian/TorchSeg@62eeb15, CoinCheung/BiSeNet@6b4b67a, open-mmlab/mmsegmentation@b040e14",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c071",
@@ -689,11 +698,15 @@
       "sourceLocator": null,
       "sourceId": "xie2021-segformer",
       "quoteVerified": null,
-      "note": "Neither source positions the other: BiSeNet V1/V2 predate SegFormer, and SegFormer's real-time Cityscapes group neither includes nor cites BiSeNet. The pairing is editorial (same task, same real-time niche). The caution says so, and low confidence is now appropriate; no source support is possible.",
+      "note": "Resolved: confidence: low; caution: \"Editorial real-time peer pairing; neither paper benchmarks the other.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page relation caution",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

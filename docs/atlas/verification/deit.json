@@ -1,9 +1,9 @@
 {
   "slug": "deit",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "9dcd44896fbee1ff8821050c0bf1ddb8a1aa4b158978d7aa3a8bfe56a869017f",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "78dfe4b19d760500710bcbd057347635d0134e5545ba21f3c93ab51bcdfd668a",
   "sources": [
     {
       "id": "touvron2020-deit",
@@ -615,7 +615,7 @@
   "findings": [
     {
       "id": "c021",
-      "claim": "RandAugment at magnitude 9 and probability 0.5",
+      "claim": "RandAugment at 9/0.5 (magnitude 9 with magnitude standard deviation 0.5 in the official code),",
       "location": "Architecture, Training, augmentation stack",
       "verdict": "unverifiable",
       "category": "constant",
@@ -623,9 +623,13 @@
       "sourceLocator": "Table 9",
       "sourceId": "touvron2020-deit",
       "quoteVerified": true,
-      "note": "The paper writes only '9/0.5' and never defines the second number; reading it as an application probability is the page's interpretation. The official repo's default augmentation string (not cached) is needed to settle whether 0.5 is a probability or a magnitude standard deviation.",
-      "proposedFix": "RandAugment with setting 9/0.5 (as in Table 9), or state the meaning from the official config once checked",
-      "resolution": null
+      "note": "Resolved: deit main.py: parser.add_argument('--aa', default='rand-m9-mstd0.5-inc1'). timm auto_augment.py: \"'mstd' - float std deviation of magnitude noise applied\"; \"'rand-m9-n3-mstd0.5' results in RandAugment with magnitude 9, num_layers 3, magnitude_std 0.5\". Paper Table 9: \"Rand Augment 9/0.5\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "main.py at facebookresearch/deit@7e160fe",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c043",
@@ -637,9 +641,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers the repo's commit history; needs the repo itself.",
+      "note": "Resolved: GitHub: commit 7e160fe43f0252d17191b71cbb5826254114ea5b exists (2024-03-15); repo not a fork, now archived.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "facebookresearch/deit@7e160fe",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c045",
@@ -651,9 +659,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source states the repository or weights licence; needs the repo's LICENSE at the pinned commit.",
+      "note": "Resolved: README_deit.md: \"This repository contains PyTorch evaluation code, training code and pretrained models\"; \"This repository is released under the Apache 2.0 license as found in the LICENSE file.\" LICENSE: \"Apache License Version 2.0\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README_deit.md, LICENSE at facebookresearch/deit@7e160fe",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c068",
@@ -665,11 +677,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Caches are arXiv versions (DeiT arXiv v2, 15 Jan 2021; Hinton arXiv v1, 2015) and do not state the ICML 2021 / NIPS 2014 workshop venues. Needs the proceedings versions.",
+      "note": "Resolved: PMLR: \"Proceedings of the 38th International Conference on Machine Learning, PMLR 139:10347-10357, 2021\", authors as cited. arXiv 1503.02531 comment field: \"NIPS 2014 Deep Learning Workshop\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "PMLR v139 touvron21a; arXiv:1503.02531",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

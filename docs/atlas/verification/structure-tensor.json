@@ -1,9 +1,9 @@
 {
   "slug": "structure-tensor",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "7fab496613a1bcfe72c52b06f1fd30596e6c046ea3c0b1afb523a3c3b51e0c79",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "39b1cea45ee5b911f46f3fcb24e518fb60e793ae5642ff42ba61763ee19a6f9a",
   "sources": [
     {
       "id": "harris1988-corner",
@@ -328,9 +328,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Fixed. 'Harris and Stephens give no value' is correct: the paper introduces R = Det - k Tr^2 and never states k. The range is now attributed to later implementations, which no cached source documents; acceptable as an attributed convention.",
+      "note": "Resolved: Label: \"is common practice in later implementations\". kornia v0.7.3 kornia/feature/responses.py: \"k is an empirically determined constant k ∈ [ 0.04 , 0.06 ]\", default 0.04; bennett2013-chess: \"the free parameter k = 0.04\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; kornia/kornia@v0.7.3 responses.py; bennett2013-chess",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c013",
@@ -342,13 +346,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The page has no sources: block and Förstner & Gülch 1987 is not registered in docs/papers/index.yaml; no cached source (Harris 1988, Shi-Tomasi 1994, Lucas-Kanade 1981) mentions Förstner's measure. The eigenvalue-to-det/tr identity itself is correct algebra.",
-      "proposedFix": "Register and cache Förstner & Gülch 1987 and add it to sources, or drop the attribution.",
-      "resolution": null
+      "note": "Resolved: Förstner & Gülch 1987 (PDF at cseweb.ucsd.edu/classes/sp02/cse252/foerstner/foerstner.pdf; not registered), Eq. 12 (page 7 of the PDF): \"The weight of the point can be defined as w = 1/tr N^-1\", N the normal-equation matrix built from gr², gc², gr·gc summed over the window; the selected windows maximise w. For 2×2 N, tr N^-1 = tr N/det N, so w = det N/tr N = μ1μ2/(μ1+μ2). (The paper prints the last equality as \"tr N / det N\", a misprint of its own first equality.)",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Förstner & Gülch 1987, Eq. 12",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c017",
-      "claim": "C = ((lambda1 - lambda2)/(lambda1 + lambda2))^2 in [0, 1]",
+      "claim": "The coherence of the gradient field in the window is measured by the normalised eigenvalue difference (the certainty measure of Bigün and Granlund 1987, with exponent 2):",
       "location": "Anisotropy and coherence, display eq.",
       "verdict": "not-in-source",
       "category": "equation",
@@ -356,13 +364,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source defines coherence. Algebra check: for lambda1 >= lambda2 >= 0 with lambda1 + lambda2 > 0, 0 <= (l1-l2)/(l1+l2) <= 1, so C in [0,1] is correct where defined.",
-      "proposedFix": "Cite a source for the coherence measure (e.g. register Bigun-Granlund or Weickert) or drop it.",
-      "resolution": null
+      "note": "Resolved: Bigün & Granlund 1987 report LiTH-ISY-I-0828 (liu.diva-portal.org diva2:691493; not registered), Eq. 16: \"C_f1 = ((λ1 − λ0)/(λ1 + λ0))^c ... Here c is a positive constant, the purpose of which is to control the dynamic range of the certainty. C_f1 is defined to be 0 when J22 + J11 = 0 ... It attains the maximum value 1 if and only if λ0 = 0\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Bigün & Granlund 1987, certainty measure C_f1 (Eq. 16 of LiTH-ISY-I-0828)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c019",
-      "claim": "Anisotropic diffusion algorithms use C to steer smoothing along edges rather than across them.",
+      "claim": "Coherence-enhancing anisotropic diffusion uses the unnormalised form $(\\lambda_1 - \\lambda_2)^2$: it smooths along the eigenvector of $\\lambda_2$, with a diffusivity that increases with this coherence (Weickert 1998, Sec. 5.2).",
       "location": "Anisotropy and coherence; also 'Where it appears' closing paragraph",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -370,13 +382,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source discusses anisotropic diffusion.",
-      "proposedFix": "Cite a registered source (e.g. Weickert coherence-enhancing diffusion) or soften to an uncited remark.",
-      "resolution": null
+      "note": "Resolved: Weickert 1998 book (PDF at www.mia.uni-saarland.de/weickert/Papers/book.pdf; not registered), Sec. 2.2: \"(µ1 − µ2)² ... It is a measure of the local coherence\"; Sec. 5.2.1: \"one should smooth preferably along the coherence direction v2 with a diffusivity λ2 which increases with respect to the coherence (µ1−µ2)²\"; v1, v2 are eigenvectors of the structure tensor, v2 that of the smaller eigenvalue. lindeberg1994-scale-space Sec. 10: Perona-Malik diffusion uses the gradient magnitude, not a coherence.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Weickert 1998, Secs. 2.2 and 5.2.1",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c020",
-      "claim": "Two-scale construction: gradient scale sigma_d (derivative-of-Gaussian) and integration scale sigma_i (Gaussian window w)",
+      "claim": "The structure tensor involves two distinct smoothing scales (Weickert 1998, Sec. 2.2):",
       "location": "Two-scale construction",
       "verdict": "not-in-source",
       "category": "definition",
@@ -384,13 +400,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Harris uses a single Gaussian window (integration scale) on gradients from a (-1,0,1) difference kernel, with no derivative scale; Shi-Tomasi uses w = 1 or a Gaussian-like window; Lucas-Kanade recommends pre-smoothing for convergence range but does not frame it as a two-scale tensor. The two-scale framework is attributed in References to Förstner & Gülch 1987, which is not registered/cached.",
-      "proposedFix": "Cite a registered source for the two-scale formulation.",
-      "resolution": null
+      "note": "Resolved: Weickert 1998 book (PDF at www.mia.uni-saarland.de/weickert/Papers/book.pdf; not registered), Sec. 2.2: Jρ(∇uσ) = Kρ ∗ (∇uσ ⊗ ∇uσ); \"the integration scale ρ should reflect the characteristic window size over which the orientation is to be analysed. Presmoothing in order to obtain ∇uσ makes the structure tensor insensitive to noise and irrelevant details of scales smaller than O(σ). The parameter σ is called local scale or noise scale.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Weickert 1998, Sec. 2.2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c021",
-      "claim": "The optimal ratio of sigma_i to sigma_d depends on the target feature scale.",
+      "claim": "The gradient scale suppresses noise and details smaller than about $\\sigma_d$; the integration scale should reflect the window size over which the orientation is analysed.",
       "location": "Two-scale construction",
       "verdict": "not-in-source",
       "category": "other",
@@ -398,9 +418,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The unsourced 1.5 ratio was removed. The remaining sentence is a generic, uncited remark; no cached source discusses the ratio. Harmless.",
+      "note": "Resolved: Weickert 1998 book (PDF at www.mia.uni-saarland.de/weickert/Papers/book.pdf; not registered), Sec. 2.2: \"the integration scale ρ should reflect the characteristic window size over which the orientation is to be analysed. Presmoothing ... makes the structure tensor insensitive to noise and irrelevant details of scales smaller than O(σ).\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "Weickert 1998, Sec. 2.2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c029",
@@ -412,9 +436,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as an implementation convention, as the earlier fix asked. Still uncited.",
+      "note": "Resolved: Label: \"As an implementation convention (not from the cited papers)\". scikit-image v0.24.0 skimage/feature/corner.py: \"def structure_tensor(image, sigma=1, mode='constant', cval=0, order='rc')\", i.e. zero padding by default. Zeros outside the image remove terms from each windowed sum of squares, so the eigenvalues near the border can only decrease.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; scikit-image/scikit-image@v0.24.0 skimage/feature/corner.py",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c031",
@@ -426,13 +454,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now attributed as an implementation practice; the unclear 'squared image gradient energy' alternative was dropped. Uncited but correctly framed.",
+      "note": "Resolved: Label: \"is a common implementation practice (not from the cited papers)\". OpenCV 4.10.0 imgproc.hpp, goodFeaturesToTrack: \"The parameter value [qualityLevel] is multiplied by the best corner quality measure, which is the minimal eigenvalue ... or the Harris function response\"; scikit-image v0.24.0 peak.py threshold_rel: \"max(image) * threshold_rel\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; opencv/opencv@4.10.0 imgproc.hpp; scikit-image@v0.24.0 peak.py",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c038",
-      "claim": "Förstner & Gülch 1987 introduces the det(M)/tr(M) (half-harmonic-mean) cornerness measure and the two-scale framework.",
+      "claim": "Defines the weight of the estimated point as $1/\\mathrm{tr}(M^{-1}) = \\det(M)/\\mathrm{tr}(M)$, half the harmonic mean of the eigenvalues.",
       "location": "References, item 1",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -440,13 +472,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not registered in docs/papers/index.yaml, no cache (kept deliberately). The annotation is now consistent with the body's 'half the harmonic mean' (det/tr = l1 l2/(l1+l2)); the attribution itself remains unverifiable against cached sources.",
-      "proposedFix": "Register/cache Förstner & Gülch 1987 (paper-ingest) to support the attribution; no text change needed.",
-      "resolution": null
+      "note": "Resolved: Förstner & Gülch 1987 (PDF at cseweb.ucsd.edu/classes/sp02/cse252/foerstner/foerstner.pdf; not registered): Eq. 12 gives the weight w = 1/tr N^-1 (= det/tr). Gradients are Roberts differences (Sec. 2, \"the Roberts gradient\"), and the elements of N are averaged \"with a box filter\", optionally \"a triangle filter, a Gaussian\"; only one free scale, \"the window size of the convolution\", is described.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Förstner & Gülch 1987, Eq. 12 and window-selection step 1",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c041",
-      "claim": "Knutsson 1989, Representing Local Structure Using Tensors — general framework for the structure tensor in signal processing.",
+      "claim": "Tensor representation of local structure for signals of arbitrary dimensionality.",
       "location": "References, item 4",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -454,13 +490,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not registered in docs/papers/index.yaml, no cache.",
-      "proposedFix": "Register/cache or drop.",
-      "resolution": null
+      "note": "Resolved: Bibliography confirmed by the reference list of DOI 10.1007/978-3-642-21227-7_51 (Crossref): \"Knutsson, H.: Representing local structure using tensors. In: The 6th Scandinavian Conference on Image Analysis, Oulu, Finland, pp. 244–251, (June 1989)\". Content, from the Linköping CVL orientation tutorial (cvl.isy.liu.se edupack-orientation/orientation.pdf): \"Knutsson [6], which describes the tensor representation for local multi-dimensional structures, thereby extending the re[p]resentation domain from 2D signals to signals of arbitrary finite dimensionality.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Crossref reference list of doi:10.1007/978-3-642-21227-7_51; CVL orientation tutorial",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c042",
-      "claim": "Bigun & Granlund 1987, Optimal Orientation Detection of Linear Symmetry, ICCV — simultaneous independent derivation of the structure tensor for orientation estimation.",
+      "claim": "Least-squares orientation estimation as an eigenvalue problem, with certainty measures from the difference of the two eigenvalues.",
       "location": "References, item 5",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -468,11 +508,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Not registered in docs/papers/index.yaml, no cache; 'simultaneous independent derivation' is unsupported by any cached source.",
-      "proposedFix": "Register/cache or drop the priority claim.",
-      "resolution": null
+      "note": "Resolved: Bigün & Granlund 1987 report LiTH-ISY-I-0828 (liu.diva-portal.org diva2:691493; not registered), cover note: \"Proc. of the IEEE-First International Conference on Computer Vision, pp 433-438, London, June 8-11, 1987\"; abstract: \"The problem of optimal detection of orientation in arbitrary neighborhoods is solved in the least squares sense ... a matrix eigenvalue problem ... the necessary computations can be pursued in the spatial domain ... Two certainty measures are given\". No priority statement.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Bigün & Granlund 1987, abstract",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

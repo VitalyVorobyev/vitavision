@@ -99,7 +99,7 @@ Parameters and FLOPs are quoted at $224^2$ input. Swin-L is reported only under 
 
 # Implementations
 
-Official PyTorch release from Microsoft; ships training code, configs, and pretrained classification and dense-prediction checkpoints under MIT.
+Official PyTorch release from Microsoft; ships training code, configs, and pretrained classification checkpoints under MIT. Detection and segmentation code and checkpoints are linked from its README and live in separate `SwinTransformer` repositories (Apache-2.0).
 
 # Assessment
 

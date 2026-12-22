@@ -12,6 +12,8 @@ sources:
   references:
     - krizhevsky2012-alexnet
     - simonyan2014-vgg
+    - lindeberg1994-scale-space
+    - lewis1995-fast-ncc
 ---
 
 # Definition
@@ -56,7 +58,7 @@ Convolution is undefined within $\lfloor k/2 \rfloor$ pixels of the image border
 
 ## Convolution theorem and FFT evaluation
 
-By the convolution theorem, spatial-domain convolution equals pointwise multiplication in the frequency domain, $\mathcal{F}\{I * h\} = \mathcal{F}\{I\} \cdot \mathcal{F}\{h\}$. Direct spatial convolution costs $O(N k^2)$ for an $N$-pixel image and a $k \times k$ kernel.
+By the convolution theorem (Lindeberg 1994, Eqs. 22–23; Lewis 1995, Sec. 1), spatial-domain convolution equals pointwise multiplication in the frequency domain, $\mathcal{F}\{I * h\} = \mathcal{F}\{I\} \cdot \mathcal{F}\{h\}$. Direct spatial convolution costs $O(N k^2)$ for an $N$-pixel image and a $k \times k$ kernel.
 
 ## Learned convolution in CNNs
 
@@ -88,3 +90,5 @@ Convolution is the shared computational primitive of every spatial filtering ope
 1. J. Canny. *A Computational Approach to Edge Detection.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 8(6):679–698, 1986.
 2. A. Krizhevsky, I. Sutskever, G. E. Hinton. *ImageNet Classification with Deep Convolutional Neural Networks.* NeurIPS, 2012.
 3. K. Simonyan, A. Zisserman. *Very Deep Convolutional Networks for Large-Scale Image Recognition.* ICLR, 2015.
+4. T. Lindeberg. *Scale-space theory: A basic tool for analysing structures at different scales.* Journal of Applied Statistics, 21(2):225–270, 1994.
+5. J. P. Lewis. *Fast Normalized Cross-Correlation.* Vision Interface, 1995.

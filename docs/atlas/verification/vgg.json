@@ -1,9 +1,9 @@
 {
   "slug": "vgg",
   "kind": "model",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "6ca1d42b5511da1448ddb7a518ebf6eb7108e03032f2dea1511fe4cce8b8d58d",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "55c718573c627c38ccefa5b3451c4cd90a3294b74afb7905e8d64635929b3888",
   "sources": [
     {
       "id": "simonyan2014-vgg",
@@ -599,7 +599,7 @@
   "findings": [
     {
       "id": "c044",
-      "claim": "PyTorch torchvision and Keras Applications are the widely used modern reimplementations",
+      "claim": "PyTorch torchvision and Keras Applications provide community reimplementations.",
       "location": "Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -607,13 +607,17 @@
       "sourceLocator": null,
       "sourceId": "simonyan2014-vgg",
       "quoteVerified": null,
-      "note": "No cached source covers these repositories; needs the repos themselves.",
+      "note": "Resolved: torchvision/models/vgg.py at pytorch/vision@336d36e and keras/src/applications/vgg16.py at keras-team/keras@b7f0905 exist. The Oxford VGG page offers the 16- and 19-layer models \"in the Caffe format\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "torchvision/models/vgg.py at pytorch/vision@336d36e; keras/src/applications/vgg16.py at keras-team/keras@b7f0905",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c045",
-      "claim": "implementations[0]: pytorch/vision @ 336d36e, BSD-3-Clause, weights vgg16-397923af.pth BSD-3-Clause",
+      "claim": "weights_license: \"not stated (see the torchvision README on pre-trained models)\"",
       "location": "frontmatter implementations[]",
       "verdict": "unverifiable",
       "category": "other",
@@ -621,13 +625,17 @@
       "sourceLocator": null,
       "sourceId": "simonyan2014-vgg",
       "quoteVerified": null,
-      "note": "Repo/commit/licence/weights facts are not covered by any cached source.",
+      "note": "Resolved: pytorch/vision@336d36e exists; LICENSE \"BSD 3-Clause License\"; torchvision/models/vgg.py, VGG16_Weights: url=\"https://download.pytorch.org/models/vgg16-397923af.pth\"; URL returns 200. README, \"Pre-trained Model License\": \"The pre-trained models provided in this library may have their own licenses or terms and conditions derived from the dataset used for training.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README (Pre-trained Model License) and torchvision/models/vgg.py at pytorch/vision@336d36e",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c046",
-      "claim": "implementations[1]: keras-team/keras @ b7f0905, Apache-2.0, vgg16 weights Apache-2.0",
+      "claim": "weights_license: \"CC-BY-4.0 (ported from the Oxford VGG release)\"",
       "location": "frontmatter implementations[]",
       "verdict": "unverifiable",
       "category": "other",
@@ -635,11 +643,15 @@
       "sourceLocator": null,
       "sourceId": "simonyan2014-vgg",
       "quoteVerified": null,
-      "note": "Repo/commit/licence/weights facts are not covered by any cached source.",
+      "note": "Resolved: keras-team/keras@b7f0905 LICENSE Apache 2.0; keras/src/applications/vgg16.py WEIGHTS_PATH matches the weights_url (200). Keras 2.2.4 docs/templates/applications.md, VGG16 License: \"These weights are ported from the ones released by VGG at Oxford under the Creative Commons Attribution License\" (link: creativecommons.org/licenses/by/4.0). Oxford VGG page: \"The models are released under Creative Commons Attribution License.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/templates/applications.md at keras-team/keras@2.2.4; robots.ox.ac.uk/~vgg/research/very_deep",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "verdicts of 2026-12-12 re-recorded after frontmatter-only edits on 2026-12-13 (feeds_into links to wave 6 pages added, each judged by that page's verifier); body not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

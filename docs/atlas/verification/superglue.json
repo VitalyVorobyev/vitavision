@@ -1,8 +1,8 @@
 {
   "slug": "superglue",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "4168ce74d9f7a29912bf4f9ddbbe3cfd8b29b2c973b31e2b430ac43cdbdc969f",
   "sources": [
     {
@@ -477,9 +477,13 @@
       "sourceLocator": null,
       "sourceId": "sarlin2020-superglue",
       "quoteVerified": null,
-      "note": "No cached source covers the repository LICENSE; needs the repo LICENSE file at commit ddcf11f.",
+      "note": "Resolved: LICENSE: \"SOFTWARE LICENSE AGREEMENT / ACADEMIC OR NON-PROFIT ORGANIZATION NONCOMMERCIAL RESEARCH USE ONLY\"; weights in-tree: models/weights/superglue_indoor.pth, superglue_outdoor.pth.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE at magicleap/SuperGluePretrainedNetwork@ddcf11f",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c041",
@@ -491,9 +495,13 @@
       "sourceLocator": null,
       "sourceId": "lindenberger2023-lightglue",
       "quoteVerified": null,
-      "note": "LightGlue paper only says the model 'will be released publicly with a permissive license'; the specific Apache-2.0 licence needs the repo LICENSE.",
+      "note": "Resolved: README: \"The pre-trained weights of LightGlue and the code provided in this repository are released under the Apache-2.0 license. ... SuperPoint follows a different, restrictive license (this includes its pre-trained weights and its inference file)\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README.md at cvg/LightGlue@edb2b83",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c047",
@@ -505,11 +513,15 @@
       "sourceLocator": null,
       "sourceId": "sun2021-loftr",
       "quoteVerified": null,
-      "note": "No cached source states either repository licence; needs the LoFTR and SuperGlue repo LICENSE files.",
+      "note": "Resolved: LoFTR LICENSE: \"Apache License Version 2.0, January 2004\"; SuperGlue LICENSE: \"NONCOMMERCIAL RESEARCH USE ONLY\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE at zju3dv/LoFTR@df7ca80; LICENSE at magicleap/SuperGluePretrainedNetwork@ddcf11f",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

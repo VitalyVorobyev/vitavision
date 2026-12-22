@@ -139,11 +139,11 @@ $$
 $w_c(\mathbf{x})$ is the class-frequency balancing term; $d_1(\mathbf{x})$ and $d_2(\mathbf{x})$ are the distances to the borders of the nearest and second-nearest cell, respectively. The exponential term rises sharply in the gap between touching cells, forcing the network to predict inter-instance separation background precisely. Paper values: $w_0 = 10$, $\sigma \approx 5\text{ px}$.
 :::
 
-**Complexity.** Parameter count is not stated in the paper; `milesial/Pytorch-UNet` at v4.0 reports approximately 31M parameters for a 1-channel input / 2-class configuration. Input/output sizes: 572×572 → 388×388 per Figure 1. The contracting path's four 2×2 max-pool stages accumulate a large effective receptive field at the bottleneck. FLOPs are not reported in the paper.
+**Complexity.** Parameter count is not stated in the paper; `milesial/Pytorch-UNet` at v4.0 has approximately 31M parameters in a 1-channel input / 2-class configuration. Input/output sizes: 572×572 → 388×388 per Figure 1. The contracting path's four 2×2 max-pool stages accumulate a large effective receptive field at the bottleneck. FLOPs are not reported in the paper.
 
 # Implementations
 
-Official Fiji/ImageJ plugin with Caffe backend from the authors' lab; a widely-used PyTorch port (milesial) is the de-facto reference for modern training.
+Official Fiji/ImageJ plugin with Caffe backend from the authors' lab; `milesial/Pytorch-UNet` is a widely used PyTorch port with weights trained on the Carvana car-masking dataset.
 
 # Assessment
 
@@ -165,7 +165,7 @@ Official Fiji/ImageJ plugin with Caffe backend from the authors' lab; a widely-u
 
 - Unpadded convolutions force an input/output size mismatch (572 → 388) and require the overlap-tile strategy at inference.
 - A 2D network (Fig. 1 shows a single-channel input); it processes single 2D images.
-- Both verified public implementations — the official Fiji/ImageJ Caffe plugin (`lmb-freiburg/Unet-Segmentation`) and the milesial PyTorch port — carry **GPL-3.0** licenses; integrating either into a proprietary pipeline requires a clean-room reimplementation.
+- Both public implementations cited here — the official Fiji/ImageJ Caffe plugin (`lmb-freiburg/Unet-Segmentation`) and the milesial PyTorch port — carry **GPL-3.0** licenses; distributing a product that incorporates either one brings it under the GPL-3.0 terms.
 - The Carvana pretrained weights distributed with `milesial/Pytorch-UNet` v3.0 are for natural-image car silhouettes and are not transferable to biomedical targets without retraining.
 
 # References

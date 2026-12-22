@@ -1,21 +1,19 @@
 {
   "slug": "fischler-bolles-ransac",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "a94a6fe0209614a0a757c87dd5d48d058f5db130daa61f9a5d9a8ebaae1e6d70",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a0d0f082c26f17eae9a99b53192501d5344032d3b4627b8fa50c9c6bb397fb9e",
   "sources": [
     {
       "id": "fischler1981-ransac",
       "cacheFile": "docs/papers/.cache/fischler1981-ransac.txt",
-      "cacheHash": "754d77ad348fe306911ac4d765911f043d4c32fa1db1c47af9ad0bde0eee58c5",
-      "reason": "title_flag_false_positive: Title FLAG is caused by OCR ('Apphcatlons') and two-column layout; the cache is the CACM 24(6) 1981 paper the index cites. No version mismatch."
+      "cacheHash": "754d77ad348fe306911ac4d765911f043d4c32fa1db1c47af9ad0bde0eee58c5"
     },
     {
       "id": "fischler1981-ransac",
       "cacheFile": "docs/papers/.cache/fischler1981-ransac.pdf",
-      "cacheHash": "4e9b54d87b08fe5a998339b543f532b08b60ac1ee91dbc408a9694c384a85969",
-      "reason": "title_flag_false_positive: Title FLAG is caused by OCR ('Apphcatlons') and two-column layout; the cache is the CACM 24(6) 1981 paper the index cites. No version mismatch."
+      "cacheHash": "4e9b54d87b08fe5a998339b543f532b08b60ac1ee91dbc408a9694c384a85969"
     },
     {
       "id": "raguram2013-usac",
@@ -405,7 +403,7 @@
   "findings": [
     {
       "id": "c032",
-      "claim": "See ransac for the four design axes — sampling, verification, local optimisation, threshold treatment — that organise the modern RANSAC family.",
+      "claim": "See [`ransac`](/atlas/ransac) for a survey of the modern RANSAC family along four design axes: sampling, verification, local optimisation, and threshold treatment.",
       "location": "Remarks bullet 5",
       "verdict": "not-in-source",
       "category": "other",
@@ -413,11 +411,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Editorial taxonomy; the ransac page has no primary source. USAC's Fig. 1 decomposes RANSAC into more stages (prefiltering, sampling, model generation, verification, degeneracy, local optimisation); threshold treatment is MAGSAC's axis. Low stakes pointer.",
+      "note": "Resolved: content/concepts/ransac.md: \"## The four design axes of practical RANSAC\", with paragraphs Sampling, Model verification, Local optimisation, Inlier-threshold treatment",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/ransac.md",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 1, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

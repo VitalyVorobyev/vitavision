@@ -116,7 +116,7 @@ with $\lambda = 0.0001$. The detector loss $\mathcal{L}_p$ is a cell-wise cross-
 
 # Implementations
 
-The official Magic Leap PyTorch release ships pretrained weights (`superpoint_v1.pth`) and an inference notebook; the LICENSE at the pinned commit restricts use to noncommercial academic research — see Limitations.
+The official Magic Leap PyTorch release ships pretrained weights (`superpoint_v1.pth`) and a demo script (`demo_superpoint.py`); the LICENSE at the pinned commit restricts use to noncommercial academic research — see Limitations.
 
 # Assessment
 

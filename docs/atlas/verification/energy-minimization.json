@@ -1,8 +1,8 @@
 {
   "slug": "energy-minimization",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "e461b616ac82431b453b0cd5ddd94e39b0109de4b0254a0bc6512e0e843b7e89",
   "sources": [
     {
@@ -374,9 +374,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Still in no listed source, but now explicitly labelled. Mathematics correct: Kolmogorov-Zabih regularity condition for graph-representable binary pairwise energies; non-submodular binary energies are NP-hard in general.",
+      "note": "Resolved: Kolmogorov & Zabih, What Energy Functions Can Be Minimized via Graph Cuts? (cs.cornell.edu/~rdz/Papers/KZ-PAMI04.pdf; not registered): \"Regularity is thus an extremely important property as it allows energy functions to be minimized using graph cuts.\" Derivation: V = const + unary terms + (V(l,l') + V(l',l) − V(l,l) − V(l',l'))·x̄_p x_q; the last coefficient is the n-link capacity and must be ≥ 0. grabcut (rother2004) also cites this paper for the min-cut step.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "Kolmogorov & Zabih, regularity theorem",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c034",
@@ -388,9 +392,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now covered by the 'standard result' label of the paragraph. Correct: non-submodular binary pairwise energies include max-cut-type problems, NP-hard in general (solvable exactly only in special cases).",
+      "note": "Resolved: Kolmogorov & Zabih, What Energy Functions Can Be Minimized via Graph Cuts? (cs.cornell.edu/~rdz/Papers/KZ-PAMI04.pdf; not registered), Theorem 4.2 (NP-Hardness): \"Let E² be a nonregular function of two variables. Then, minimizing functions of the form E(x1,…,xn) = Σ E^i(xi) + Σ E²(xi,xj) ... is NP-hard.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "Kolmogorov & Zabih, Theorem 4.2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
@@ -402,9 +410,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Labelled and narrowed as proposed. Correct: Potts with >= 3 labels contains multiway cut (NP-hard), hence metric too; convex-prior exception no longer contradicted.",
+      "note": "Resolved: Boykov, Veksler, Zabih, Fast Approximate Energy Minimization via Graph Cuts (cs.cornell.edu/~rdz/Papers/BVZ-pami01-final.pdf; not registered): \"if we could efficiently compute the global minimum of EP we could also solve a certain class of multiway cut problems that are known to be NP-hard. This in turn, implies that minimizing EP is NP-hard\"; appendix title \"Minimizing the Potts energy is NP-hard\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "Boykov, Veksler & Zabih 2001, Appendix",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c037",
@@ -416,11 +428,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly labelled as an implementation caveat. Reasoning correct: Lemma 1 needs K larger than each pixel's (rounded) n-link sum.",
+      "note": "Resolved: Label: \"As an implementation caveat (not part of the source method)\". Derivation: Boykov-Jolly set K = 1 + max_p Σ_q B{p,q}; rounding n-link weights up can raise a pixel's sum by up to 1/2 per neighbour (4 for 8 neighbours), which exceeds the margin of 1, so K must be computed from the rounded weights.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; boykov2001-graph-cut-segmentation, definition of K; derivation",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

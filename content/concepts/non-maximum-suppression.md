@@ -14,6 +14,9 @@ sources:
     - rosten2006-fast
     - redmon2016-yolo
     - shi-tomasi1994-features
+    - devernay1995-subpixel-nms
+    - felzenszwalb2010-detection
+    - ren2015-faster
 ---
 
 # Definition
@@ -48,11 +51,11 @@ Canny's edge detector suppresses along the gradient direction rather than over a
 
 $$|\nabla(G_\sigma * I)(p)| \geq |\nabla(G_\sigma * I)(p \pm \hat{n})|.$$
 
-This corresponds to the zero-crossings of the directional second derivative along $\hat{n}$ at which the gradient magnitude is maximal (zero-crossings alone also mark minima; Canny 1986, Sec. VII). As an implementation convention (not Canny's), because $\hat{n}$ is continuous and the image discrete, $\hat{n}$ is typically quantised to one of four or eight cardinal directions and the two neighbours compared directly; sub-pixel implementations bilinearly interpolate the gradient-magnitude map along $\hat{n}$.
+This corresponds to the zero-crossings of the directional second derivative along $\hat{n}$ at which the gradient magnitude is maximal (zero-crossings alone also mark minima; Canny 1986, Sec. VII). As an implementation convention (not Canny's), because $\hat{n}$ is continuous and the image discrete, $\hat{n}$ is either quantised to one of four orientations and the two neighbours compared directly, or the gradient magnitude at the two points along $\hat{n}$ is linearly interpolated between the closest pixels of the $3 \times 3$ neighbourhood (Devernay 1995, Sec. 2.1).
 
 ## Greedy overlap-based suppression on detections
 
-Object detectors produce candidate boxes $\{(b_i, s_i)\}$ with scores $s_i$. Greedy suppression, as commonly implemented (an implementation convention; YOLO does not specify the procedure or a threshold), proceeds: sort by score descending; move the highest-scoring box $b^*$ to the kept set; discard every remaining box $b_j$ with
+Object detectors produce candidate boxes $\{(b_i, s_i)\}$ with scores $s_i$. Greedy suppression (the procedure of Felzenszwalb et al. 2010, Sec. 7.2, here with IoU as the overlap measure, as in Faster R-CNN; YOLO does not specify the procedure or a threshold) proceeds: sort by score descending; move the highest-scoring box $b^*$ to the kept set; discard every remaining box $b_j$ with
 
 $$\mathrm{IoU}(b^*, b_j) = \frac{|b^* \cap b_j|}{|b^* \cup b_j|} > \theta_{\mathrm{NMS}};$$
 
@@ -64,11 +67,11 @@ repeat until none remain. The procedure is a heuristic — not a globally optima
 
 **Tie-breaking.** The rule retains a pixel when its score is greater than *or equal to* every neighbour, so ties retain both pixels. Implementations break ties by a coordinate convention or by an asymmetric comparison (strict against earlier neighbours in scan order) that keeps only the first pixel; plain strict inequality keeps none.
 
-**Interpolation in gradient-direction suppression.** When $\hat{n}$ falls between cardinal directions, quantising it to $45°$ bins introduces an angular error of up to $22.5°$; bilinear interpolation of the gradient-magnitude map avoids this at extra cost.
+**Interpolation in gradient-direction suppression.** When $\hat{n}$ falls between cardinal directions, quantising it to $45°$ bins introduces an angular error of up to $22.5°$; linear interpolation of the gradient magnitude between the closest pixels avoids this at extra cost.
 
-**IoU threshold and the precision/recall trade-off.** A lower $\theta_{\mathrm{NMS}}$ suppresses more boxes — higher precision, lower recall in crowded scenes; a higher threshold retains duplicates.
+**IoU threshold and the precision/recall trade-off.** A lower $\theta_{\mathrm{NMS}}$ generally suppresses more boxes — typically higher precision, lower recall in crowded scenes; a higher threshold retains more duplicates.
 
-**Plateau handling.** Broad flat maxima — common when the integration window is large relative to feature spacing — produce plateaus of equal maximal score. Grid suppression with $\geq$ retains all plateau pixels; with $>$ it retains none. Neither is correct; morphological thinning after suppression, or a strict criterion with a small additive margin, is a common implementation practice.
+**Plateau handling.** Broad flat maxima — common when the integration window is large relative to feature spacing — produce plateaus of equal maximal score. Grid suppression with $\geq$ retains all plateau pixels; with $>$ it retains none. Neither is correct, and a strict criterion with an added margin also keeps none; reducing each connected plateau to one representative pixel gives a single response.
 
 **Border effects.** Near image boundaries the $n \times n$ window extends outside the image. Skipping the border band discards responses within $\lfloor n/2 \rfloor$ pixels of the edge; zero-padding instead compares border pixels against zeros, which positive responses always beat.
 
@@ -89,3 +92,6 @@ Non-maximum suppression is a post-processing step shared across gradient-based, 
 3. E. Rosten, T. Drummond. *Machine Learning for High-Speed Corner Detection.* ECCV, 2006.
 4. J. Redmon, S. Divvala, R. Girshick, A. Farhadi. *You Only Look Once: Unified, Real-Time Object Detection.* IEEE CVPR, 2016.
 5. J. Shi, C. Tomasi. *Good Features to Track.* IEEE CVPR, 1994.
+6. F. Devernay. *A Non-Maxima Suppression Method for Edge Detection with Sub-Pixel Accuracy.* INRIA Research Report RR-2724, 1995.
+7. P. F. Felzenszwalb, R. B. Girshick, D. McAllester, D. Ramanan. *Object Detection with Discriminatively Trained Part-Based Models.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 32(9):1627–1645, 2010.
+8. S. Ren, K. He, R. Girshick, J. Sun. *Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks.* NeurIPS, 2015.

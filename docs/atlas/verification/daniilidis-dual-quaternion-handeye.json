@@ -1,0 +1,451 @@
+{
+  "slug": "daniilidis-dual-quaternion-handeye",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "7deec5a1b37d39ef5ea83eadfd781419307d4441423d5969b23ff24783213641",
+  "sources": [
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
+      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
+      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.txt",
+      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
+      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+    },
+    {
+      "id": "shiu1989-calibration",
+      "cacheFile": null,
+      "cacheHash": null,
+      "reason": "no cache file present (expected docs/papers/.cache/shiu1989-calibration.txt, docs/papers/.cache/shiu1989-calibration.pdf)"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.txt",
+      "cacheHash": "356882ff0a2dd8f7ea098113dbcd672ffbb9551c490a7383dae89f2206e7ff81"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.pdf",
+      "cacheHash": "aec3cc7a3970ec159497f0fc5f3111a22d40b1a006d8da1dd0de9ccb28d77d60"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 41,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Solve AX=XB jointly for rotation and translation with unit dual quaternions, extracting X from the right null space of one linear system",
+      "sourceQuote": "facilitates a new simultaneous solution for the hand-eye rotation",
+      "sourceLocator": "Abstract, p. 286",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Page tracks Daniilidis 1999 sections 3-6; notes restate Eq. 27, Eq. 31, Eq. 32 and Eq. 22",
+      "sourceQuote": "the vector of unknowns (q T , q 0T ) is 8-dimensional",
+      "sourceLocator": "Eq. 22, 27, 31, 32, pp. 289-291 (equations checked on the PDF pages)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Rotation and translation are solved jointly in a single SVD, for N >= 2 motion pairs",
+      "sourceQuote": "and translation, can be simultaneously recovered using",
+      "sourceLocator": "Sect. 1, p. 287, item 2",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Tsai-Lenz uses a two-stage decoupling (rotation, then translation)",
+      "sourceQuote": "4) Procedure for Computing Tcg:Given at least two pairs",
+      "sourceLocator": "Tsai-Lenz Sect. II-B, p. 349 (steps 3 and 4: R_cg first, then Eq. 15 for T_cg)",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Every rigid motion is a rotation by theta about an axis line and a translation d (the pitch) along it",
+      "sourceQuote": "theorem (Chen 1991), a rigid transformation can be modeled",
+      "sourceLocator": "Sect. 4, p. 289",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The line is specified by a unit direction n and its moment m = p x n for any point p on the line",
+      "sourceQuote": "represented with the six-tuple",
+      "sourceLocator": "Sect. 3, p. 288",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Dual quaternion q + eps q' with eps^2 = 0; unit when |q|^2 = 1 and q.q' = 0",
+      "sourceQuote": "Recall that we have two constraints on the unknowns so",
+      "sourceLocator": "Eq. 10, p. 288; Eq. 32, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Rigid motions correspond one-to-one to unit dual quaternions up to sign",
+      "sourceQuote": "rotation. If q̌ is a solution, then",
+      "sourceLocator": "Sect. 3, p. 289",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "q = cos(theta/2) + sin(theta/2) n, q' = (1/2) t (x) q, with t the pure translation quaternion",
+      "sourceQuote": "where t is the translation quaternion",
+      "sourceLocator": "Eq. 25, p. 290; text after Eq. 20, p. 289 (checked on PDF)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Screw form q = cos(theta^/2) + sin(theta^/2) l^, theta^ = theta + eps d, l^ = n + eps m",
+      "sourceQuote": "This representation is very powerful since it algebraically sep-",
+      "sourceLocator": "Eq. 27 and following text, p. 290 (checked on PDF)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The dual angle and dual axis are dual-number extensions of the real angle and axis",
+      "sourceQuote": "ing the dual angle",
+      "sourceLocator": "Sect. 4, after Eq. 27, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The hand-eye equation lifts to a^ x^ = x^ b^",
+      "sourceQuote": "which is the most compact equation for the hand-eye relation-",
+      "sourceLocator": "Eq. 28, p. 290 (a = q b q-bar, multiplied on the right by q)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Screw congruence: corresponding hand and eye motions share angle and pitch, theta_a = theta_b, d_a = d_b",
+      "sourceQuote": "to the angle and the pitch of the camera screw; therefore the",
+      "sourceLocator": "Eq. 29 and following, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The scalar parts of a^ and b^ coincide because they encode cos(theta^/2)",
+      "sourceQuote": "According to eq. (27), the scalar parts are equal to the cosine",
+      "sourceLocator": "Sect. 5, p. 290",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "If theta != 0, sin(theta^/2) divides out; a, a' (b, b') are the direction and moment of the screw axis of A (B), and angle and pitch play no further part",
+      "sourceQuote": "are not 0 or 360",
+      "sourceLocator": "Eq. 30, p. 291; Sect. 6 step 1, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Keeping only the imaginary parts gives six scalar equations per motion pair, linear in eight unknowns",
+      "sourceQuote": "eq. (30). Hence, we have in total six equations with eight",
+      "sourceLocator": "Sect. 6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "6x8 matrix S_i = [a-b, [a+b]x, 0, 0; a'-b', [a'+b']x, a-b, [a+b]x] and S_i (q; q') = 0",
+      "sourceQuote": "the vector of unknowns (q T , q 0T ) is 8-dimensional",
+      "sourceLocator": "Eq. 31, p. 291 (checked on PDF)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Stacking M pairs gives a 6M x 8 system T x^ = 0",
+      "sourceQuote": "motions are given. We construct",
+      "sourceLocator": "Eq. 33, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Two pairs with non-parallel screw axes raise the rank of T to its maximum of 6 and leave a two-dimensional null space",
+      "sourceQuote": "which in the noise-free case has rank 6. Since in the noise-",
+      "sourceLocator": "Sect. 6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "v7, v8 are the right singular vectors of the two zero singular values and span the null space",
+      "sourceQuote": "last two right-singular vectors",
+      "sourceLocator": "Sect. 6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "x^ = lambda1 v7 + lambda2 v8 subject to |q|^2 = 1 and q.q' = 0",
+      "sourceQuote": "The two degrees of freedom are fixed by the constraints of eq.",
+      "sourceLocator": "Eq. 32, 34, 35, pp. 291-292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "(u1.w1) s^2 + (u1.w2 + u2.w1) s + (u2.w2) = 0 with s = lambda1/lambda2",
+      "sourceQuote": "we first solve eq. (35), obtaining two solutions for s. Inserting",
+      "sourceLocator": "Eq. 35, p. 292 (checked on PDF; the page's w_k is the paper's v_k)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Pick the root that maximises s^2|u1|^2 + 2s u1.u2 + |u2|^2",
+      "sourceQuote": "one that gives the largest value for",
+      "sourceLocator": "Sect. 6, p. 292; step 4",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Input: M >= 2 motion pairs with non-parallel screw axes",
+      "sourceQuote": "minimal data for hand-eye calibration are two motions with",
+      "sourceLocator": "Sect. 5, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Step 3: SVD T = U Sigma V^T; check that only two singular values are close to zero; last two columns of V",
+      "sourceQuote": "Compute the SVD of T and check if only two singular",
+      "sourceLocator": "Sect. 6, p. 292, step 2",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Step 6: q = l1 u1 + l2 u2, q' = l1 w1 + l2 w2; R_X = R(q), t_X = 2 (q' (x) q*)_vec",
+      "sourceQuote": "Conversely, the translation t can be recovered from the",
+      "sourceLocator": "Eq. 22, p. 289; Sect. 6, p. 292, step 5 (checked on PDF)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "fill_block writes a-b, [a+b]x, a'-b', [a'+b']x, a-b, [a+b]x at rows 0-5, columns 0, 1-3, 4, 5-7",
+      "sourceQuote": "where the matrix",
+      "sourceLocator": "Eq. 31, p. 291 (every block, sign and offset checked)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Degenerates when all screw axes are mutually parallel: the rank of T falls to 5 and the unit constraints no longer fix the solution",
+      "sourceQuote": "parallel, then the rank of the matrix is 5. The proof is quite",
+      "sourceLocator": "Sect. 6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Without noise, one of the two roots makes the expression maximised in step 5 vanish: it belongs to the kernel vector (0, q), which is not a rigid motion",
+      "sourceQuote": "a solution, then (04×1 , q) belongs to the kernel of the ma-",
+      "sourceLocator": "Sect. 6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Taking the root with the larger value of that expression avoids it",
+      "sourceQuote": "to (04×1 , q), we always choose from the two s-solutions the",
+      "sourceLocator": "Sect. 6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "x^ and -x^ represent the same rigid transform; canonicalise with q0 >= 0",
+      "sourceQuote": "nondual quaternions, it is sufficient to enforce that the scalar",
+      "sourceLocator": "Sect. 3, p. 289",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Daniilidis, Hand-Eye Calibration Using Dual Quaternions, IJRR 18(3):286-298, 1999",
+      "sourceQuote": "Vol. 18, No. 3, March 1999, pp. 286-298,",
+      "sourceLocator": "p. 286 footer",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Tsai and Lenz, IEEE Trans. Robotics and Automation 5(3):345-358, 1989",
+      "sourceQuote": "IEEE Trans. Robot. Automat. 5:345",
+      "sourceLocator": "References, p. 298",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Shiu and Ahmad, IEEE Trans. Robotics and Automation 5(1):16-29, 1989",
+      "sourceQuote": "5(1):16–29",
+      "sourceLocator": "Horaud-Dornaika 1995, References",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The scalar equations are redundant",
+      "sourceQuote": "the scalar part is redundant, because they are equivalent to",
+      "sourceLocator": "Sect. 6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The quadratic assumes u1.w1 != 0, so that lambda2 != 0",
+      "sourceQuote": "never both vanish, assume without loss of",
+      "sourceLocator": "Sect. 6, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Step 1: check that the two scalar parts are equal and extract the direction and moment of each screw axis",
+      "sourceQuote": "equal. Then extract the line directions and moments of",
+      "sourceLocator": "Sect. 6, p. 292, step 1",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Step 2: assemble S_i from the axis directions and moments and stack into T",
+      "sourceQuote": "the screw axes and construct the matrix T in eq. (33)",
+      "sourceLocator": "Sect. 6, p. 292, step 1; Eq. 31, 33",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "A motion without rotation has no screw axis and must be excluded",
+      "sourceQuote": "and hence the screw axis is not defined if the",
+      "sourceLocator": "Sect. 4, p. 290; Eq. 30, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Pipeline figure alt text: motion pairs, dual quaternions, stacking into T, SVD null space, quadratic root selection, dual-quaternion assembly",
+      "sourceQuote": "The computation algorithm consists of the following steps:",
+      "sourceLocator": "Sect. 6, p. 292, steps 1-5",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Moment of the screw axis: a' = 1/2 (t x a + cot(theta/2) a x (t x a))",
+      "sourceQuote": "hence the moment eq. (24) can be written",
+      "sourceLocator": "Eq. 24, p. 290 (checked on the PDF page)",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "A_i is the gripper displacement and B_i the camera displacement; Daniilidis assigns the letters the other way round, so his X is the inverse of the one computed here",
+      "sourceQuote": "the screw of a camera motion, and b̌ denote the screw of",
+      "sourceLocator": "Sect. 5, p. 290; Eq. 1 and 4, pp. 286-287",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Correct: with A and B swapped, A X = X B becomes B X^-1 = X^-1 A, so the page's X^-1 solves the paper's equation. M_i = C A_i (Eq. 4) confirms that the paper's A_i maps world to camera coordinates."
+    },
+    {
+      "id": "c015",
+      "claim": "X rotates the eye screw axis into the hand screw axis and offsets its moment",
+      "sourceQuote": "the screw of a camera motion, and b̌ denote the screw of",
+      "sourceLocator": "Eq. 28, p. 290; Eq. 17-18, p. 289",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Correct in the page's convention: a = q b q-bar gives l_a = R l_b and m_a = R m_b + t x R l_b, with a the hand and b the eye motion. Checked numerically."
+    },
+    {
+      "id": "c021",
+      "claim": "Without noise each pair contributes a block of rank 4, since two of its six equations are redundant",
+      "sourceQuote": "two equations are redundant. This is nothing new, since it is",
+      "sourceLocator": "Sect. 6, p. 291",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Correct: 6 - 2 = 4. Random noise-free motions give rank 4 for every block."
+    },
+    {
+      "id": "c027",
+      "claim": "The reciprocal square root of that value fixes lambda2, and lambda1 = s lambda2",
+      "sourceQuote": "which has two real solutions of opposite sign, because it can",
+      "sourceLocator": "Eq. 36, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Correct: Eq. 36 is lambda2^2 * trinomial = 1, so lambda2 = trinomial^(-1/2) up to the sign the paper calls sign invariance."
+    },
+    {
+      "id": "c032",
+      "claim": "resolve() solves the quadratic, takes the root with the larger trinomial and assembles q and q'",
+      "sourceQuote": "values are almost equal to zero (due to noise, we ap-",
+      "sourceLocator": "Sect. 6, p. 292, steps 2-5",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Correct: a, b, c are the coefficients of Eq. 35, norm() is the trinomial of Eq. 36. A numerical port recovered X to 1e-15 on noise-free motions, including a hand-eye rotation of pi and t_X = 0. Clamping a negative discriminant to 0 is an implementation safeguard; dividing by 2a needs u1.w1 != 0 (see o003)."
+    },
+    {
+      "id": "c033",
+      "claim": "Joint estimation avoids the error propagation of two-stage solvers, where the rotation bias of Tsai-Lenz enters the translation through R_X T_c_ij",
+      "sourceQuote": "4) Procedure for Computing Tcg:Given at least two pairs",
+      "sourceLocator": "Tsai-Lenz Eq. 15, p. 349",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "Correct as algebra: R_cg from the first stage enters the right-hand side R_cg T_cij - T_gij of Eq. 15, so its error passes to T_cg; in the dual-quaternion method both parts come from one null space. The page does not attribute the argument to Daniilidis, whose paper does not make it. Horaud-Dornaika 1995 also conclude from simulations that decoupling biases the estimate."
+    },
+    {
+      "id": "c035",
+      "claim": "Cost is dominated by one SVD of a 6M x 8 matrix, O(M) in the number of motion pairs",
+      "sourceQuote": "motions are given. We construct",
+      "sourceLocator": "Eq. 33, p. 291; step 2, p. 292",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true,
+      "note": "Correct: an SVD of an m x 8 matrix costs O(64 m), linear in m = 6M; every other step is O(M) assembly or constant."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "first verification against the paper itself (open copy cached 2026-12-22); corrected page"
+}

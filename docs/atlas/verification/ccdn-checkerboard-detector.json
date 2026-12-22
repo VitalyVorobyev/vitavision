@@ -1,51 +1,49 @@
 {
   "slug": "ccdn-checkerboard-detector",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "77dd650bcf744085dc12b1206fa1c391852ab56646cfd02a9cd36cfc4935063c",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a3ca565bae38dcb8dcece80288f26e257ea5b7ea69dc8d15f87562ce6a986138",
   "sources": [
     {
       "id": "chen2023-ccdn",
       "cacheFile": "docs/papers/.cache/chen2023-ccdn.txt",
-      "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb",
-      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. This is why CCDN (older) hosts the CCS comparison."
+      "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb"
     },
     {
       "id": "chen2023-ccdn",
       "cacheFile": "docs/papers/.cache/chen2023-ccdn.html",
-      "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c",
-      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. This is why CCDN (older) hosts the CCS comparison."
+      "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c"
     },
     {
       "id": "chen2023-ccdn",
       "cacheFile": "docs/papers/.cache/chen2023-ccdn.pdf",
-      "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f",
-      "reason": "index_metadata: index year 2023 / venue arXiv reflect the 2023 arXiv posting; the arXiv comments say 'ICIRA 2018 oral' and CCS cites it as Intelligent Robotics and Applications, Aug. 2018, pp. 324-334. This is why CCDN (older) hosts the CCS comparison."
+      "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f"
     },
     {
       "id": "donne2016-mate",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/donne2016-mate.txt, docs/papers/.cache/donne2016-mate.pdf); cache_missing: no .txt/.pdf cached; MATE-internal claims (e.g. 'subsampled-grid output') could only be checked via CCDN's and CCS's statements about MATE."
+      "cacheFile": "docs/papers/.cache/donne2016-mate.txt",
+      "cacheHash": "a5dc817c4712cfe576864bc4b0bd89cfe4c4e1b290050354315797551a517ecc"
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": "docs/papers/.cache/donne2016-mate.pdf",
+      "cacheHash": "e60797dff8d9cbaf375e3e843203e860ee929db40692fb569794330b5ebd7e52"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
-      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
-      "reason": "source_version_mismatch: cache is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 content."
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
-      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
-      "reason": "source_version_mismatch: cache is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 content."
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
-      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
-      "reason": "source_version_mismatch: cache is arXiv 2202.00158v3 (29 Apr 2023) titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; index cites the RA-L 2022 title. CCS claims were judged against the arXiv v3 content."
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5"
     },
     {
       "id": "bennett2013-chess",
@@ -87,7 +85,7 @@
   "counts": {
     "match": 57,
     "derived": 8,
-    "mismatch": 0,
+    "mismatch": 1,
     "not-in-source": 4,
     "unverifiable": 2
   },
@@ -626,7 +624,7 @@
   "findings": [
     {
       "id": "c033",
-      "claim": "implementations: AnkaChan/new_chessboards_test @2674d87, framework tensorflow, license unlicensed; 'The repository carries no LICENSE file'",
+      "claim": "- role: official repo: https://github.com/benchen4395/CCDN_code commit: b4ae43626e2f8423755eae6c3931b763ef5e74f3 framework: tensorflow license: MIT",
       "location": "frontmatter implementations; # Implementations",
       "verdict": "not-in-source",
       "category": "other",
@@ -634,9 +632,13 @@
       "sourceLocator": null,
       "sourceId": "chen2023-ccdn",
       "quoteVerified": null,
-      "note": "Frontmatter repo/commit/licence unchanged; the repo is not a registered/cached source. The paper says only 'Our implementation uses TensorFlow [23]' (§2.1, p.5).",
-      "proposedFix": "Keep as implementation metadata verified by the page skill's licence check; not checkable from cached sources.",
-      "resolution": null
+      "note": "Resolved: benchen4395/CCDN_code@b4ae436: LICENSE \"MIT License / Copyright (c) 2023 Ben Chen\"; README \"It's an public code repository for CCDN: Checkerboard Corner Detection Network for Robust Camera Calibration\"; new_chessboards_infernece.py \"@author: Ben Chen\", `import tensorflow as tf`; account name \"Ben Chen\"; the paper's first author is Ben Chen. AnkaChan/new_chessboards_test@2674d87 has no LICENSE, and its only commit is authored by the GitHub account benchen4395, with the same inference file.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at benchen4395/CCDN_code@b4ae43626e2f8423755eae6c3931b763ef5e74f3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c034",
@@ -648,13 +650,17 @@
       "sourceLocator": null,
       "sourceId": "chen2023-ccdn",
       "quoteVerified": null,
-      "note": "Now explicitly attributed as not from the paper; the 'unmaintained since 2018 / no weights / no provenance' claims were removed. The licence status itself still has no cached source.",
-      "proposedFix": "Acceptable as attributed; register the repo as a repo: source if the licence claim should be verifiable.",
-      "resolution": null
+      "note": "Resolved: benchen4395/CCDN_code@b4ae436: LICENSE \"MIT License / Copyright (c) 2023 Ben Chen\"; README \"It's an public code repository for CCDN: Checkerboard Corner Detection Network for Robust Camera Calibration\"; new_chessboards_infernece.py \"@author: Ben Chen\", `import tensorflow as tf`; account name \"Ben Chen\"; the paper's first author is Ben Chen. AnkaChan/new_chessboards_test@2674d87 has no LICENSE, and its only commit is authored by the GitHub account benchen4395, with the same inference file.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at benchen4395/CCDN_code@b4ae43626e2f8423755eae6c3931b763ef5e74f3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c036",
-      "claim": "preserves input resolution via stride-1 max-pools, contrasting with MATE's subsampled-grid output",
+      "claim": "adding two stride-1 max-pools and zero-padding, so the per-pixel response map keeps the full input size.",
       "location": "# Assessment, Novelty bullet 1",
       "verdict": "unverifiable",
       "category": "definition",
@@ -662,9 +668,13 @@
       "sourceLocator": "§2.1, p.4",
       "sourceId": "chen2023-ccdn",
       "quoteVerified": true,
-      "note": "MATE's own cache (donne2016-mate) is MISSING. CCDN never says MATE's output is subsampled; it credits MATE with 291,716 effective samples on a 640×480 image (≈626×466, i.e. a near-dense map), which is in tension with 'subsampled-grid output'. Needs the MATE paper.",
-      "proposedFix": "Fetch donne2016-mate and check; if MATE's output is dense-valid-region, drop the 'subsampled-grid' contrast.",
-      "resolution": null
+      "note": "Resolved: MATE full text (doi:10.3390/s16111858, Europe PMC PMC5134517), Eqs. 1-3: L1 has \"16 channels\" with 13×13 kernels; L2 \"There is no spatial influence at this layer\"; \"The last layer combines the eight channels ... into a single response map\"; \"a 640×480 gray-scale image contains effectively 291,716 input samples (discounting the border pixels)\". The word \"pooling\" does not occur. CCDN §2.1: \"291716 for MATE, 296100 for our net\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "doi:10.3390/s16111858 (PMC5134517), Eqs. 1-3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c048",
@@ -676,9 +686,13 @@
       "sourceLocator": null,
       "sourceId": "chen2023-ccdn",
       "quoteVerified": null,
-      "note": "Now explicitly labelled as an editorial inference not discussed in the paper; the inference follows from the N_i ≤ 2 rule. Still no source statement.",
+      "note": "Resolved: Label on the page: \"(an inference from the clustering rule, not discussed in the paper)\". The rule is on the page and in §2.2: clusters with N_i ≤ 2 are removed.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; chen2023-ccdn §2.2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c058",
@@ -690,13 +704,17 @@
       "sourceLocator": null,
       "sourceId": "zhang2022-learning-based",
       "quoteVerified": null,
-      "note": "Authors match the cache, but the cache is arXiv 2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection' with no RA-L venue, volume or page data. Needs the RA-L version.",
+      "note": "Resolved: Crossref 10.1109/lra.2022.3192610: title \"Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration\", IEEE Robotics and Automation Letters, volume 7, issue 4, pages 10470-10477, 2022-10, authors Zhang, Zhao, Qian.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/LRA.2022.3192610",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c069",
-      "claim": "Framework / license: CCS 'PyTorch / MIT (per repo README)'",
+      "claim": "PyTorch / MIT (per repo LICENSE)",
       "location": "## When to choose CCDN over CCS, table row 'Framework / license' (line 112)",
       "verdict": "not-in-source",
       "category": "other",
@@ -704,11 +722,33 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed to the repo README (fix applied). Still no cached source states framework or licence (no repo cache), same status as CCS page c046.",
-      "proposedFix": "Optional: register the CCS repo as a repo:…@sha source; otherwise leave as README-attributed implementation metadata.",
-      "resolution": null
+      "note": "Resolved: Easonyesheng/CCS@c3e7abf LICENSE: \"MIT License / Copyright (c) 2022 Eason\"; README: \"This is the official implementation of the paper\", \"pytorch ~= 1.2.0\". The README contains no licence statement.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE at Easonyesheng/CCS@c3e7abf",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "TensorFlow training and inference scripts published by the paper's first author under the MIT license; the repository contains no trained weights.",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: benchen4395/CCDN_code@b4ae436: LICENSE \"MIT License / Copyright (c) 2023 Ben Chen\"; README \"It's an public code repository for CCDN: Checkerboard Corner Detection Network for Robust Camera Calibration\"; new_chessboards_infernece.py \"@author: Ben Chen\", `import tensorflow as tf`; account name \"Ben Chen\"; the paper's first author is Ben Chen. AnkaChan/new_chessboards_test@2674d87 has no LICENSE, and its only commit is authored by the GitHub account benchen4395, with the same inference file. The tree at b4ae436 holds only Python scripts and sample images, no checkpoints.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at benchen4395/CCDN_code@b4ae43626e2f8423755eae6c3931b763ef5e74f3",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

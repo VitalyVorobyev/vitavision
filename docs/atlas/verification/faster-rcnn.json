@@ -1,27 +1,24 @@
 {
   "slug": "faster-rcnn",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "055afe4ad49ce5e208f2cacc1ecf94b72ae69a3c98e7939cc61fd35b10e7bbfc",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "2d1e848c7e4900f10c7a8e7bdea13ff53019ac005cf09fb6cff57ce9d17e82f5",
   "sources": [
     {
       "id": "ren2015-faster",
       "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
-      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97",
-      "reason": "source_version_mismatch: Index entry cites NeurIPS 2015, but the cache (.txt and .html) is arXiv 1506.01497v3 (Jan 2016), the extended journal version. The COCO experiments (Table 11), the one-stage vs two-stage study (Table 10), approximate joint training and the ILSVRC/COCO 2015 results exist only in this extended version; claims were judged against it. Page table locators use Roman numerals; the cache numbers the same tables 1–12 in Arabic."
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97"
     },
     {
       "id": "ren2015-faster",
       "cacheFile": "docs/papers/.cache/ren2015-faster.html",
-      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2",
-      "reason": "source_version_mismatch: Index entry cites NeurIPS 2015, but the cache (.txt and .html) is arXiv 1506.01497v3 (Jan 2016), the extended journal version. The COCO experiments (Table 11), the one-stage vs two-stage study (Table 10), approximate joint training and the ILSVRC/COCO 2015 results exist only in this extended version; claims were judged against it. Page table locators use Roman numerals; the cache numbers the same tables 1–12 in Arabic."
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2"
     },
     {
       "id": "ren2015-faster",
       "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
-      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1",
-      "reason": "source_version_mismatch: Index entry cites NeurIPS 2015, but the cache (.txt and .html) is arXiv 1506.01497v3 (Jan 2016), the extended journal version. The COCO experiments (Table 11), the one-stage vs two-stage study (Table 10), approximate joint training and the ILSVRC/COCO 2015 results exist only in this extended version; claims were judged against it. Page table locators use Roman numerals; the cache numbers the same tables 1–12 in Arabic."
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
     },
     {
       "id": "long2015-fcn",
@@ -471,7 +468,7 @@
   "findings": [
     {
       "id": "c041",
-      "claim": "implementations[] commits, licences (MIT, MIT, Apache-2.0), Detectron2 as the modern PyTorch reference, py-faster-rcnn 'dominant reference for years'",
+      "claim": "Original MATLAB + Caffe release by the paper authors; a Python + Caffe port by co-author Girshick (both repositories are marked deprecated in favour of Detectron); a PyTorch implementation in Detectron2.",
       "location": "frontmatter implementations; Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -479,11 +476,15 @@
       "sourceLocator": null,
       "sourceId": "ren2015-faster",
       "quoteVerified": null,
-      "note": "No cached source covers repo licences, commit SHAs, Detectron2, or adoption history; needs the repos themselves.",
+      "note": "Resolved: All three commits exist (no forks). LICENSE at ShaoqingRen/faster_rcnn@49ad099 and rbgirshick/py-faster-rcnn@781a917: \"The MIT License (MIT) / Copyright (c) 2015 Microsoft Corporation\"; detectron2@d1e0456 LICENSE: \"Apache License Version 2.0\". py-faster-rcnn README: \"The official Faster R-CNN code (written in MATLAB) is available here\", \"this Python port\", \"py-faster-rcnn has been deprecated. Please see Detectron\". detectron2 tree has configs/COCO-Detection/faster_rcnn_R_50_C4_1x.yaml.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE and README at rbgirshick/py-faster-rcnn@781a917, ShaoqingRen/faster_rcnn@49ad099, facebookresearch/detectron2@d1e0456",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

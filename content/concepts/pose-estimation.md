@@ -13,6 +13,7 @@ sources:
   references:
     - longuet-higgins1981-eight-point
     - zhang2000-flexible
+    - triggs2000-bundle-adjustment
 ---
 
 # Definition
@@ -63,7 +64,7 @@ Closed-form solutions seed a nonlinear refinement that minimises the total repro
 
 # Numerical Concerns
 
-**Rotation parameterisation.** A rotation matrix has nine entries under six constraints; unconstrained optimisation of the entries violates orthogonality. The Rodrigues 3-vector keeps all nine entries consistent and the Jacobian unconstrained; a unit quaternion is the alternative, with a unit-norm side constraint handled by normalisation.
+**Rotation parameterisation.** A rotation matrix has nine entries under six constraints; unconstrained optimisation of the entries violates orthogonality. The Rodrigues 3-vector keeps all nine entries consistent and the Jacobian unconstrained; a unit quaternion is an alternative, with the constraint $\|q\| = 1$ restored by renormalising after each update (Triggs et al. 2000, Sec. 2.2).
 
 **Translation scale ambiguity.** Relative pose recovers $\mathbf{T}$ only as a direction; absolute scale is unobservable from image data alone and requires a metric anchor — a known distance, a stereo baseline, or an IMU.
 
@@ -91,3 +92,4 @@ Pose is defined within the [pinhole-camera-model](/atlas/pinhole-camera-model): 
 1. V. Lepetit, F. Moreno-Noguer, P. Fua. *EPnP: An Accurate O(n) Solution to the PnP Problem.* International Journal of Computer Vision, 81(2):155–166, 2009.
 2. H. C. Longuet-Higgins. *A computer algorithm for reconstructing a scene from two projections.* Nature, 293:133–135, 1981.
 3. Z. Zhang. *A Flexible New Technique for Camera Calibration.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 22(11):1330–1334, 2000.
+4. B. Triggs, P. F. McLauchlan, R. I. Hartley, A. W. Fitzgibbon. *Bundle Adjustment — A Modern Synthesis.* Vision Algorithms: Theory and Practice, LNCS 1883, 2000.

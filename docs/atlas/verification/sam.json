@@ -1,21 +1,19 @@
 {
   "slug": "sam",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "4edda9fd6aecce1e5f464ed2e7a045fe5240867ccc69cbc5537719388bc4c0d8",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "40708c9c4e5539dc6471d8b6005a6d497cac5f3ae4d61c9ace0406a934ade5c5",
   "sources": [
     {
       "id": "kirillov2023-sam",
       "cacheFile": "docs/papers/.cache/kirillov2023-sam.txt",
-      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58",
-      "reason": "source_version_mismatch: The cache is the 12-page CVF ICCV open-access main paper without the supplementary appendices. The index url is arXiv 2304.02643, whose appendix §B holds the architecture and loss details the page cites: input resolution, patch size, IoU MSE loss, decoder hyperparameters and upsampling. Those claims were marked unverifiable."
+      "cacheHash": "9b25206de5d1dda71e5243324d31705830e2128aed188f0f73235df76a732d58"
     },
     {
       "id": "kirillov2023-sam",
       "cacheFile": "docs/papers/.cache/kirillov2023-sam.pdf",
-      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb",
-      "reason": "source_version_mismatch: The cache is the 12-page CVF ICCV open-access main paper without the supplementary appendices. The index url is arXiv 2304.02643, whose appendix §B holds the architecture and loss details the page cites: input resolution, patch size, IoU MSE loss, decoder hyperparameters and upsampling. Those claims were marked unverifiable."
+      "cacheHash": "77992e7a518edcaf5200a750299b98f99de051066f7c1dac357e6baf8ce068bb"
     },
     {
       "id": "ravi2024-sam2",
@@ -67,7 +65,7 @@
   "counts": {
     "match": 66,
     "derived": 4,
-    "mismatch": 0,
+    "mismatch": 2,
     "not-in-source": 2,
     "unverifiable": 4
   },
@@ -650,9 +648,13 @@
       "sourceLocator": null,
       "sourceId": "kirillov2023-sam",
       "quoteVerified": null,
-      "note": "The cached kirillov2023-sam is the 12-page CVF ICCV main paper, which defers architecture details to appendix §B ('with details in §B'); §B is not in the cache. 'Runs once per image' is matched ('The image encoder runs once per image'); the 64×64 grid is consistent with SAM 2 Fig. 8 '(256x64x64)' image embedding, but the 1024-px longest-side resize and 16-px patch are not stated in any cached source. Needs the arXiv 2304.02643 appendix §B.",
+      "note": "Resolved: Appendix A: \"specifically a ViT-H/16 with 14×14 windowed attention\"; \"we use an input resolution of 1024×1024 obtained by rescaling the image and padding the shorter side. The image embedding is therefore 64×64.\"; \"computed only once per image, not per prompt\". Code: image_size = 1024, vit_patch_size = 16.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "kirillov2023-sam arXiv:2304.02643v1 Appendix A; build_sam.py at facebookresearch/segment-anything@dca509f",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c009",
@@ -664,9 +666,13 @@
       "sourceLocator": null,
       "sourceId": "kirillov2023-sam",
       "quoteVerified": null,
-      "note": "The IoU-loss choice is in appendix §B of the arXiv version, absent from the cached ICCV main paper. SAM 2 only says 'Unlike SAM, we found it beneficial to use an ℓ1 loss', which implies SAM used a different loss but does not name it.",
+      "note": "Resolved: Appendix A, Losses: \"The IoU prediction head is trained with mean-square-error loss between the IoU prediction and the predicted mask's IoU with the ground truth mask.\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "kirillov2023-sam arXiv:2304.02643v1 Appendix A",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c040",
@@ -678,13 +684,17 @@
       "sourceLocator": null,
       "sourceId": "kirillov2023-sam",
       "quoteVerified": null,
-      "note": "The decoder hyperparameters are in appendix §B of the arXiv version, which is not in the cached ICCV main paper; no other cached source states them.",
+      "note": "Resolved: Appendix A: \"The transformer MLP blocks have a large internal dimension of 2048\"; \"All attention layers use 8 heads.\" Code: mlp_dim=2048, num_heads=8.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "kirillov2023-sam arXiv:2304.02643v1 Appendix A; build_sam.py at facebookresearch/segment-anything@dca509f",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c073",
-      "claim": "implementations: facebookresearch/segment-anything @dca509f, facebookresearch/sam2 @2b90b9f, facebookresearch/sam3 @8e451d5; all maintained and actively updated",
+      "claim": ": `segment-anything` (v1), `sam2` (v2), and `sam3` (v3).",
       "location": "frontmatter implementations; Implementations section",
       "verdict": "unverifiable",
       "category": "other",
@@ -692,13 +702,17 @@
       "sourceLocator": null,
       "sourceId": "carion2025-sam3",
       "quoteVerified": null,
-      "note": "Repo URLs for sam2 ('Code: https://github.com/facebookresearch/sam2') and sam3 ('Code: https://github.com/facebookresearch/sam3') appear in their papers. The cached SAM v1 ICCV paper gives only segment-anything.com. Commit SHAs and 'maintained and actively updated' are repo facts that no cached source covers.",
+      "note": "Resolved: All three commits exist and none is a fork; LICENSE is Apache-2.0 for v1, and the sam2 README puts checkpoints and code under Apache 2.0; sam3 LICENSE is \"SAM License\". Last push: segment-anything 2024-09-18, sam2 2026-05-30, sam3 2026-12-18.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE at facebookresearch/segment-anything@dca509f, sam2@2b90b9f, sam3@8e451d5; GitHub pushed_at 2026-12-22",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c074",
-      "claim": "relation learned_alternative_of grabcut-iterative-segmentation (confidence medium)",
+      "claim": "target: grabcut-iterative-segmentation confidence: medium caution: \"The SAM papers do not compare with GrabCut; the shared task is box-prompted foreground extraction of a single object.\"",
       "location": "frontmatter relations[0]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -706,13 +720,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source pairs SAM with GrabCut directly. SAM only positions its data-engine stage 1 as 'similar to a classic interactive segmentation setup'. RITM's related work places GrabCut among early optimisation-based interactive methods that CNN-based ones followed, which supports the paradigm-level replacement but not SAM specifically. The problem class matches (box-prompted single-object foreground extraction). The relation is editorial; medium confidence is now proportionate to that evidence.",
-      "proposedFix": "None needed beyond the downgrade already applied; optionally add a caution that the link is editorial (no source compares them).",
-      "resolution": null
+      "note": "Resolved: A text search of the SAM, SAM 2 and SAM 3 papers (SAM including the arXiv appendix) finds no mention of GrabCut. SAM accepts a box prompt for a single object, which is GrabCut's input.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "kirillov2023-sam, ravi2024-sam2, carion2025-sam3 (no mention)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c075",
-      "claim": "relation learned_alternative_of graph-cut-segmentation (confidence medium)",
+      "claim": "target: graph-cut-segmentation confidence: medium caution: \"The SAM papers do not compare with graph cuts; the shared task is segmentation from foreground/background marks.\"",
       "location": "frontmatter relations[1]",
       "verdict": "not-in-source",
       "category": "relation",
@@ -720,11 +738,51 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached SAM source mentions graph cuts. Boykov-Jolly seed-based interactive segmentation ('The user marks certain pixels as \"object\" or \"background\"') is the classical analogue of SAM's positive/negative clicks. FocalClick's Table 2 benchmarks 'Graph cut [3]' against learned click-based segmenters, which supports the paradigm-level replacement but not SAM specifically. The relation is editorial; medium confidence is now proportionate.",
-      "proposedFix": "None needed beyond the downgrade already applied; optionally add a caution that the link is editorial.",
-      "resolution": null
+      "note": "Resolved: A text search of the SAM, SAM 2 and SAM 3 papers (SAM including the arXiv appendix) finds no mention of graph cuts. SAM takes foreground/background points; Boykov-Jolly: \"The user marks certain pixels as object or background\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "kirillov2023-sam, ravi2024-sam2, carion2025-sam3 (no mention)",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "custom \"SAM License\" — see Limitations",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: LICENSE title: \"SAM License, Last Updated: November 19, 2025\"; it never calls itself a community licence.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE at facebookresearch/sam3@8e451d5",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-2",
+      "claim": "(`LicenseRef-SAM-License`)",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: LICENSE title: \"SAM License, Last Updated: November 19, 2025\"; it never calls itself a community licence.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE at facebookresearch/sam3@8e451d5",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6 relations decisions applied; relation items re-judged"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

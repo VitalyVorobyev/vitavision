@@ -1,33 +1,29 @@
 {
   "slug": "zhang-planar-calibration",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "2b2945541e0c037cc1a1986472d1aaeb67d7deb599c855fd4eb07d771ba15ba7",
   "sources": [
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: Cache is MSR-TR-98-71 (last updated 2008); index cites IEEE TPAMI 2000. The page explicitly follows the TR, so claims were judged against the TR."
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: Cache is MSR-TR-98-71 (last updated 2008); index cites IEEE TPAMI 2000. The page explicitly follows the TR, so claims were judged against the TR."
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text_empty: Scanned PDF with no text layer. Only PDF p.1 was read, for the Tsai-generalisation remark and the bibliographic check."
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text_empty: Scanned PDF with no text layer. Only PDF p.1 was read, for the Tsai-generalisation remark and the bibliographic check."
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     },
     {
       "id": "weng1992-camera",
@@ -52,20 +48,17 @@
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
-      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
-      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. Index cites the RA-L 2022 title. Claims were judged against the arXiv v3 content."
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
-      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
-      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. Index cites the RA-L 2022 title. Claims were judged against the arXiv v3 content."
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
-      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
-      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 (29 Apr 2023), titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. Index cites the RA-L 2022 title. Claims were judged against the arXiv v3 content."
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5"
     },
     {
       "id": "kannala2006-generic",
@@ -586,9 +579,13 @@
       "sourceLocator": "Tsai 1987 PDF p.1 (abstract)",
       "sourceId": "tsai1987-versatile",
       "quoteVerified": null,
-      "note": "Tsai's cache is text-empty, so it cannot be grepped. PDF p.1 lists what Tsai computes: external position and orientation, effective focal length, radial lens distortion and image scanning parameters. Whether each of these is covered by Zhang's parameters is an inference. Zhang's TR cites Tsai only for the precisely-known-translation setup and never claims to generalise it. Confirming this needs Tsai's full method section (image centre and the coplanar variant). (Body statement in Remarks; the generalized_by edge itself is authored on the Tsai page, not in this page's relations[].)",
+      "note": "Resolved: Tsai 1987 PDF pp. 327-328 (Fig. 2, read as images): parameters to be calibrated are R, T; f; κ1, κ2; and \"uncertainty scale factor s_x\"; the image centre and the pixel pitches d_x, d_y are not among them. Zhang TR §2.1, §3.3: \"α and β the scale factors in image u and v axes\"; \"k1 and k2 are the coefficients of the radial distortion\"; plus (R, t) per view. With Tsai's eqs. (6)-(7), β = f/d_y and α = s_x f/d'_x",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "tsai1987-versatile pp. 327-328 (Fig. 2, eqs. 6-7); zhang2000-flexible §2.1, §3.3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c062",
@@ -600,11 +597,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The cache is arXiv:2202.00158v3, titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'. The RA-L title, volume and pages are not in any cache.",
-      "proposedFix": "Cache the RA-L version, or verify the bibliographic data against DOI 10.1109/lra.2022.3192610.",
-      "resolution": null
+      "note": "Resolved: Crossref: \"Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration\", Zhang, Zhao, Qian, IEEE Robotics and Automation Letters 7(4):10470-10477, 2022-10",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/lra.2022.3192610",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

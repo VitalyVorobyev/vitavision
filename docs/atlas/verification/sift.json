@@ -1,9 +1,9 @@
 {
   "slug": "sift",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "c5c1f7b24ddbc815da85c486bdb71376ce2358daffe3c9dff49b0add822579f6",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "bbb261b97c42796c05a52716962da368607372fa370197710a421cb0c965577c",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -647,7 +647,7 @@
   "findings": [
     {
       "id": "c033",
-      "claim": "Low-texture or uniform regions produce no DoG extrema and thus no keypoints.",
+      "claim": "Extrema with $|D(\\hat{\\mathbf{x}})| < 0.03$ are discarded as low-contrast (Lowe §4), so low-contrast regions yield few or no keypoints.",
       "location": "# Remarks, bullet 4",
       "verdict": "not-in-source",
       "category": "other",
@@ -655,13 +655,17 @@
       "sourceLocator": null,
       "sourceId": "lowe2004-sift",
       "quoteVerified": null,
-      "note": "Plausible, not stated in any listed source (repetitive-pattern sentence removed).",
-      "proposedFix": "Mark as practitioner observation or cite.",
-      "resolution": null
+      "note": "Resolved: lowe2004-sift §4: \"The function value at the extremum, D(x̂), is useful for rejecting unstable extrema with low contrast\"; \"all extrema with a value of |D(x̂)| less than 0.03 were discarded\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "lowe2004-sift §4",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c035",
-      "claim": "The descriptor encodes gradient magnitude and orientation from a grayscale image only. The detector is sparse by design and does not provide dense per-pixel correspondence.",
+      "claim": "The output is a set of keypoints with descriptors, not a dense per-pixel correspondence.",
       "location": "# Remarks, bullet 5",
       "verdict": "not-in-source",
       "category": "other",
@@ -669,13 +673,17 @@
       "sourceLocator": null,
       "sourceId": "lowe2004-sift",
       "quoteVerified": null,
-      "note": "RootSIFT/ColorSIFT error removed. Remaining sentence is editorial and not stated in the source (Lowe in fact stresses features that 'densely cover the image', meaning many features, not per-pixel). Harmless.",
+      "note": "Resolved: lowe2004-sift §9: \"The features described in this paper use only a monochrome intensity image\"; §1: \"about 2000 stable features\" for a typical 500x500 image",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "lowe2004-sift §1, §9",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c059",
-      "claim": "Use SIFT for wide-baseline matching, panorama assembly, and structure-from-motion pipelines when scale change and a bundled descriptor are the concern.",
+      "claim": "Lowe (§9) lists view matching for 3D reconstruction and image panorama assembly among the potential applications. Editorial advice: prefer SIFT for such pipelines when scale change and a bundled descriptor are the concern.",
       "location": "## When to choose SIFT over FAST, 'Wide-baseline accuracy'",
       "verdict": "not-in-source",
       "category": "other",
@@ -683,11 +691,15 @@
       "sourceLocator": null,
       "sourceId": "lowe2004-sift",
       "quoteVerified": null,
-      "note": "Editorial practitioner advice; Lowe lists structure from multiple images and recognition as applications but no listed source compares SIFT and FAST for these pipelines. Low severity now that the paragraph states repeatability does not favour SIFT.",
+      "note": "Resolved: lowe2004-sift §9: \"Other potential applications include view matching for 3D reconstruction\"; \"image panorama assembly\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "lowe2004-sift §9",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

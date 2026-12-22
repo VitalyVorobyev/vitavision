@@ -1,0 +1,862 @@
+{
+  "slug": "donne2016-mate",
+  "kind": "note",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ef8274ccee2503db6ad6d81314c49561568b2cc7dcdbeb5ce317e8d3ee9b9271",
+  "sources": [
+    {
+      "id": "donne2016-mate",
+      "cacheFile": "docs/papers/.cache/donne2016-mate.txt",
+      "cacheHash": "a5dc817c4712cfe576864bc4b0bd89cfe4c4e1b290050354315797551a517ecc",
+      "reason": "source_version_mismatch: Cache is the authors' repository copy of the article proof (\"Sensors 2016, 16, x\", \"Published: date\"), not the published PDF."
+    },
+    {
+      "id": "donne2016-mate",
+      "cacheFile": "docs/papers/.cache/donne2016-mate.pdf",
+      "cacheHash": "e60797dff8d9cbaf375e3e843203e860ee929db40692fb569794330b5ebd7e52",
+      "reason": "source_version_mismatch: Cache is the authors' repository copy of the article proof (\"Sensors 2016, 16, x\", \"Published: date\"), not the published PDF."
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.txt",
+      "cacheHash": "be67ad776053ec1d9d24eb1a9c3f65491cd028f1cfffc281973970e4f4d5c0bb"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.html",
+      "cacheHash": "840eec2e06a29fe827f9d161da6d986805185942e18bd92d99d6b4948e21126c"
+    },
+    {
+      "id": "chen2023-ccdn",
+      "cacheFile": "docs/papers/.cache/chen2023-ccdn.pdf",
+      "cacheHash": "c8e6ec92afc229cac2f925b2e0b3695f255c92700980964d8eab13a4db20363f"
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04"
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db"
+    },
+    {
+      "id": "zhang2022-learning-based",
+      "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5"
+    },
+    {
+      "id": "wu2021-highly",
+      "cacheFile": "docs/papers/.cache/wu2021-highly.txt",
+      "cacheHash": "034a949183bab9c107dd8daad856c05f1b43a1e0bda79a7ed17ec9b833aad246"
+    },
+    {
+      "id": "wu2021-highly",
+      "cacheFile": "docs/papers/.cache/wu2021-highly.pdf",
+      "cacheHash": "eb0ca93af0693f8fb3298c36f8bbac07608953c547e8d875c304979fd2c48306"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 85,
+    "derived": 6,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "Grayscale image; the first layer extends to C > 1 input channels (Eq. 4)",
+      "sourceQuote": "If specific applications call for C input channels",
+      "sourceLocator": "§2, Eq. (4), p. 5",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The first kernel has to cover the corner under focal blur",
+      "sourceQuote": "should be large enough to cover the corner size in the images, subject to the focal blur",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "4000 x 3000 GoPro images are processed at half resolution for this reason (§3.2)",
+      "sourceQuote": "the spatial support required would grow too large for an efficient execution",
+      "sourceLocator": "§3.2, p. 8",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Single-channel response map L_3(X)",
+      "sourceQuote": "The last step achieves a single-channel response map.",
+      "sourceLocator": "Fig. 3, p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Non-maximum suppression and a threshold of 0.5 give integer-pixel corner candidates (§3.1, §3.3)",
+      "sourceQuote": "non-maximum suppression on the neural network output and then apply a threshold of 0.5",
+      "sourceLocator": "§3.3, p. 9; Fig. 11 caption (\"detected pixel locations\")",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Sub-pixel refinement (ROCHADE, Lucchese-Mitra, §3) and checkerboard construction are outside the evaluation",
+      "sourceQuote": "refined using sub-pixel precision approaches such as those from [14,37]",
+      "sourceLocator": "§3, p. 5; §3.3, p. 8",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Three convolutions with a ReLU after each (§2, Fig. 3)",
+      "sourceQuote": "activation functions at each step are ReLUs",
+      "sourceLocator": "Fig. 3, p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. (1): L_{1,i}(X) = max(W_{1,i}*X + b_{1,i}, 0), i = 1..16",
+      "sourceQuote": "The first layer results in 16 channels",
+      "sourceLocator": "Eq. (1), p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. (2): L_{2,j}(X) = max(sum_i a_{i,j} L_{1,i}(X) + b_{2,j}, 0), j = 1..8",
+      "sourceQuote": "a weighted sum of the 16 input channels with biases",
+      "sourceLocator": "Eq. (2), p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. (3): L_3(X) = max(sum_j W_{3,j}*L_{2,j}(X) + b_3, 0)",
+      "sourceQuote": "The last layer combines the eight channels resulting from the second layer into a single response map.",
+      "sourceLocator": "Eq. (3), p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "W_{1,i} is 13x13 (radius 6), the second layer is pointwise, W_{3,j} is 3x3",
+      "sourceQuote": "We have chosen 13 × 13",
+      "sourceLocator": "§2, pp. 3-4; Fig. 3",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Parameters 16(Cd^2+1) + 8(16+1) + (8*3^2+1) = 2720 + 136 + 73 = 2929",
+      "sourceQuote": "there are 2929 parameters to train",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "One-sided squared difference (Eq. 5)",
+      "sourceQuote": "we use the one-sided quadratic difference",
+      "sourceLocator": "Eq. (5), p. 7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Weighted loss (Eq. 6) with 1/N_P and 1/N_N",
+      "sourceQuote": "Calling the number of positive ground-truths NP and negative ground-truths NN , the final cost function becomes",
+      "sourceLocator": "Eq. (6), p. 7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Responses above 1 at corners are not penalised; margin compared to a support vector machine",
+      "sourceQuote": "this is similar to the maximal margin from support vector machines",
+      "sourceLocator": "§3.1, p. 7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Pixels near the border and near a ground-truth corner are ignored; training tolerant to small annotation errors",
+      "sourceQuote": "This makes the training phase robust against small ground-truth inaccuracies.",
+      "sourceLocator": "§3.1, p. 7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "ChESS terms map to the first layer, its responses to the second with doubled channels for absolute values, its score to the third (§2.2)",
+      "sourceQuote": "we need twice the intermediate channels to let the ReLU create the absolute value",
+      "sourceLocator": "§2.2, p. 5",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "85 captured images, resized to 960 x 540",
+      "sourceQuote": "(a total of 85 input images)",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Logitech C930e Pro at full HD",
+      "sourceQuote": "using a Logitech C930e Pro, at full HD resolution",
+      "sourceLocator": "§3.1, p. 5",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "90/180/270 degree rotations, half of them intensity-inverted; together P_clean",
+      "sourceQuote": "rotations of these input images, half of which have their intensities inverted",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "P_full: five distortion parameters uniform in [0, 0.1]",
+      "sourceQuote": "The five radial and tangential distortion parameters are uniformly distributed between 0 and 0.1",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Gaussian noise, standard deviation 0.1",
+      "sourceQuote": "the added Gaussian noise had a standard deviation of 0.1",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "MATE* is trained on P_clean, MATE on P_full (§3.2)",
+      "sourceQuote": "networks trained on, respectively, the clean and full datasets are denoted with MATE∗ and MATE",
+      "sourceLocator": "§3.3, p. 8; §3.2, p. 7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Ground truth: outer corners by hand, inner interpolated, saddle-point convergence, manual check",
+      "sourceQuote": "the four outer corners of the checkerboard are indicated manually, and then the interior corners are interpolated",
+      "sourceLocator": "§3.1, pp. 6-7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "SGD with a momentum term (§3.1)",
+      "sourceQuote": "a momentum term is used to mitigate the effect of local optima",
+      "sourceLocator": "§3.1, p. 5",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Batches of 500,000 backpropagations, about one image; up to 1,000 iterations in Fig. 9",
+      "sourceQuote": "Training was done in batches of 500 000 backpropagations, i.e., an entire image at once",
+      "sourceLocator": "Fig. 9 caption, p. 11",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "10,000 iterations in the kernel-radius study (§3.5)",
+      "sourceQuote": "for 10, 000 iterations of 500, 000 backpropagations",
+      "sourceLocator": "§3.5, p. 12",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Learning rate, momentum coefficient, initialisation and iteration count of the main networks are not stated",
+      "sourceQuote": "the training details and the hyper parameters of MATE are not available",
+      "sourceLocator": "CCDN §4, p. 9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C1 quote",
+      "sourceQuote": "network (CNN) trained on a large set of example chessboard images, which generalizes several existing solutions",
+      "sourceLocator": "Abstract",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C2 quote",
+      "sourceQuote": "The trained network that we evaluate is as accurate as existing techniques while offering improved execution time and increased adaptability to specific situations with little effort",
+      "sourceLocator": "Abstract",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "C3: robustness to distortion, noise and perspective deformation not explicitly in the training set at extreme angles",
+      "sourceQuote": "training set does not explicitly include images of chessboards under such extreme angles",
+      "sourceLocator": "§3.3, p. 11",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C4: retrained for a CMYK hexagonal board (§3.6, Fig. 13; qualitative only)",
+      "sourceQuote": "the network is able to detect the corners of the hexboard well, as illustrated in Figure 13",
+      "sourceLocator": "§3.6, p. 14",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The paper does not claim to be the first learned checkerboard-corner detector",
+      "sourceQuote": "we have presented a novel method to detect checkerboard corners",
+      "sourceLocator": "§4, p. 14",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Radius 6 is \"more than sufficient\" for the evaluated scenes",
+      "sourceQuote": "We have chosen a radius of six pixels, which is more than sufficient",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The training set must be representative of the inputs (§2.2)",
+      "sourceQuote": "Assuming that the training set is representative for the actual input images",
+      "sourceLocator": "§2.2, p. 5",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Threshold 0.5 can be moved to trade precision against recall",
+      "sourceQuote": "adjusted in either direction for more precision (higher values) or more recall (lower values)",
+      "sourceLocator": "§3.1, p. 7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The authors use MATE rather than MATE* because their construction algorithms cope with the increase (§3.3)",
+      "sourceQuote": "have no issue coping with this relatively small increase of false positives",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Price of fewer false negatives (§3.3)",
+      "sourceQuote": "allows more false positives in return for less false negatives",
+      "sourceLocator": "§3.3, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "MATE* misses 10.556 % on GoPro against 4.556 % for MATE; 1.323 px against 0.835 px despite the text",
+      "sourceQuote": "does not lose much accuracy over MATE on the GoPro dataset",
+      "sourceLocator": "§3.3, p. 10; Table 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "MATE detects the full board at 70 degrees, misses some at 80; MATE* loses corners from 60 (Fig. 8)",
+      "sourceQuote": "able to detect the full chessboard under a 70-degree angle",
+      "sourceLocator": "§3.3, p. 11; Fig. 8, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Radii 2 and 3 give \"an exorbitant number of false positives\", up to several hundred per frame for radius 2 on GoPro",
+      "sourceQuote": "an exorbitant number of false positives: up to several hundred false positives per frame for a spatial support of two pixels on the GoPro dataset",
+      "sourceLocator": "§3.5, p. 13",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "OCamCalib needs the board dimensions and a white border (§3.3)",
+      "sourceQuote": "it requires the chessboards to have a white border",
+      "sourceLocator": "§3.3, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Larger radii suppress false positives and lose some recall (Fig. 10)",
+      "sourceQuote": "they lose some recall of the checkerboard corners",
+      "sourceLocator": "§3.5, p. 13",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Radii 6 and 9 dominate radius 2 in the threshold sweep (Fig. 12)",
+      "sourceQuote": "Higher-lying curves are better.",
+      "sourceLocator": "Fig. 12, p. 13",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "More training images raise recall and admit more false positives; few images over-fit (§3.4, Fig. 9)",
+      "sourceQuote": "over-fit, resulting in less false positives and lower recall",
+      "sourceLocator": "§3.4, p. 12",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "(16d^2 + 191)N additions and multiplications and 25N comparisons (§2.1)",
+      "sourceQuote": "additions and multiplications (where N is the number of pixels in the image), and 25N binary comparisons",
+      "sourceLocator": "§2.1, p. 5",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "MATE* or ChESS give far fewer false positives on uEye",
+      "sourceQuote": "MATE∗ 0.886 181/206 3.497 0.009 12 531",
+      "sourceLocator": "Table 3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "MATE* on P_clean: 1.009 / 104 of 104 / 0.000 / 0.000 / 0 / 246",
+      "sourceQuote": "MATE∗ 1.009 104/104 0.000 0.000 0 246",
+      "sourceLocator": "Table 1, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "MATE on P_clean: 1.160 / 103 of 104 / 0.020 / 2.444 / 40 / 264",
+      "sourceQuote": "MATE 1.160 103/104 0.020 2.444 40 264",
+      "sourceLocator": "Table 1, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "ChESS on P_clean: 1.094 / 104 of 104 / 0.000 / 0.280 / 10 / 212",
+      "sourceQuote": "ChESS 1.094 104/104 0.000 0.280 10 212",
+      "sourceLocator": "Table 1, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "ROCHADE on P_clean: 1.130 / 104 of 104 / 0.000 / 0.000 / 0 / 6458",
+      "sourceQuote": "ROCHADE 1.130 104/104 0.000 0.000 0 6458",
+      "sourceLocator": "Table 1, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "OCamCalib on P_clean: 0.758 / 52 of 52 / 1.202 / 0.000 / 0 / 160",
+      "sourceQuote": "OCamCalib 0.758 52/52 1.202 0.000 0 160",
+      "sourceLocator": "Table 1, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "MATE* on P_full: 0.810 / 66 of 104 / 1.162 / 0.020 / 0 / 242",
+      "sourceQuote": "MATE∗ 0.810 66/104 1.162 0.020 0 242",
+      "sourceLocator": "Table 2, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "MATE on P_full: 0.999 / 81 of 104 / 0.62 / 4.147 / 40 / 246",
+      "sourceQuote": "MATE 0.999 81/104 0.62 4.147 40 246",
+      "sourceLocator": "Table 2, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "ChESS on P_full: 1.042 / 73 of 104 / 0.842 / 0.902 / 15 / 209",
+      "sourceQuote": "ChESS 1.042 73/104 0.842 0.902 15 209",
+      "sourceLocator": "Table 2, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "ROCHADE on P_full: 0.423 / 38 of 104 / 54.899 / 0.000 / 0 / 6642",
+      "sourceQuote": "ROCHADE 0.423 38/104 54.899 0.000 0 6642",
+      "sourceLocator": "Table 2, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "OCamCalib on P_full: 1.084 / 52 of 52 / 30.967 / 0.000 / 1 / 243",
+      "sourceQuote": "OCamCalib 1.084 52/52 30.967 0.000 1 243",
+      "sourceLocator": "Table 2, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "MATE* on uEye: 0.886 / 181 of 206 / 3.497 / 0.009 / 12 / 531",
+      "sourceQuote": "MATE∗ 0.886 181/206 3.497 0.009 12 531",
+      "sourceLocator": "Table 3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "MATE on uEye: 1.009 / 186 of 206 / 3.065 / 0.809 / 492 / 529",
+      "sourceQuote": "MATE 1.009 186/206 3.065 0.809 492 529",
+      "sourceLocator": "Table 3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "ChESS on uEye: 0.946 / 175 of 206 / 3.398 / 0.000 / 11 / 473",
+      "sourceQuote": "ChESS 0.946 175/206 3.398 0.000 11 473",
+      "sourceLocator": "Table 3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "ROCHADE on uEye: 1.510 / 186 of 206 / 2.895 / 0.000 / 1 / 6753",
+      "sourceQuote": "ROCHADE 1.510 186/206 2.895 0.000 1 6753",
+      "sourceLocator": "Table 3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "OCamCalib on uEye: 0.319 / 206 of 206 / 0.000 / 0.000 / 0 / 261",
+      "sourceQuote": "OCamCalib 0.319 206/206 0.000 0.000 0 261",
+      "sourceLocator": "Table 3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "MATE* on GoPro: 1.323 / 81 of 100 / 10.556 / 0.000 / 12 / 1209",
+      "sourceQuote": "MATE∗ 1.323 81/100 10.556 0.000 12 1209",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "MATE on GoPro: 0.835 / 86 of 100 / 4.556 / 4.556 / 389 / 1205",
+      "sourceQuote": "MATE 0.835 86/100 4.556 4.556 389 1205",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "ChESS on GoPro: 1.389 / 80 of 100 / 5.481 / 0.222 / 56 / 1080",
+      "sourceQuote": "ChESS 1.389 80/100 5.481 0.222 56 1080",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "ROCHADE on GoPro: 1.807 / 80 of 100 / 5.593 / 0.000 / 3 / 6688",
+      "sourceQuote": "ROCHADE 1.807 80/100 5.593 0.000 3 6688",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "OCamCalib on GoPro: 0.458 / 100 of 100 / 0.537 / 0.000 / 0 / 533",
+      "sourceQuote": "OCamCalib 0.458 100/100 0.537 0.000 0 533",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Detections correct below 5 px of the closest ground-truth corner",
+      "sourceQuote": "less than five pixels, this is counted as a true positive",
+      "sourceLocator": "§3.3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "OCamCalib runs only on the non-inverted half of the training sets",
+      "sourceQuote": "this method was only run on the non-inverted half of those datasets",
+      "sourceLocator": "§3.3, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "OCamCalib self-reports complete boards",
+      "sourceQuote": "number of detected checkerboards for this method is self-reported",
+      "sourceLocator": "§3.3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "ChESS was re-implemented in Quasar; timing hardware is not stated",
+      "sourceQuote": "the ChESS detector was re-implemented in the Quasar language",
+      "sourceLocator": "§3.3, p. 9",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "relation learned_alternative_of chess-corners (confidence high)",
+      "sourceQuote": "the approach from [20] can be directly mapped onto the proposed network",
+      "sourceLocator": "§2.2, p. 5",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "relation none rochade: baseline and source of the uEye and GoPro sets",
+      "sourceQuote": "match or outperform other, hand-designed, corner-point detectors in all tested scenarios",
+      "sourceLocator": "§3.3, p. 11; §3.2, p. 7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "relation none rufli2008-blurred: baseline that uses board-level information",
+      "sourceQuote": "of OCamCalib, which uses higher-level info",
+      "sourceLocator": "§3.3, p. 11",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "relation none lucchese2003-saddle: data flow only",
+      "sourceQuote": "refined using sub-pixel precision approaches such as those from [14,37]",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "relation none rosten2006-fast: earlier use of machine learning for corner detection",
+      "sourceQuote": "image corner detector is built upon machine learning foundations",
+      "sourceLocator": "Existing Methods, p. 3",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Enables chen2023-ccdn; CCDN quotes MATE's rows because \"the training details and the hyper parameters of MATE are not available\" (CCDN §4)",
+      "sourceQuote": "the training details and the hyper parameters of MATE are not available, we used the best published results shown in [16]",
+      "sourceLocator": "CCDN §4, p. 9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Enables zhang2022-learning-based",
+      "sourceQuote": "“MATE: Machine Learning for Adaptive Calibration Tem-",
+      "sourceLocator": "CCS ref. [11]",
+      "sourceId": "zhang2022-learning-based",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Enables wu2021-highly",
+      "sourceQuote": "8 Donné, S., et al.: Mate: Machine learning for adaptive calibration tem-",
+      "sourceLocator": "Wu ref. 8",
+      "sourceId": "wu2021-highly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Class balancing and non-maximum suppression are already in MATE; CCDN changes depth, cross-entropy, image-relative threshold and cluster pruning",
+      "sourceQuote": "we use cross entropy instead of mean square error as the loss function",
+      "sourceLocator": "CCDN §2.1, p. 4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "§2 calls radius 6 \"slightly larger than the radius in [20]\"; §3.5 says ChESS \"has the same spatial radius\"",
+      "sourceQuote": "it is slightly larger than the radius in [20]",
+      "sourceLocator": "§2, p. 4; §3.5, p. 13",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Tables 1-2 count 104 checkerboards while §3.1 gives 85 captured images",
+      "sourceQuote": "ChESS 1.094 104/104",
+      "sourceLocator": "Table 1, p. 9; §3.1, p. 6",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "CCDN prints 2939 parameters (§2.1) against 2929",
+      "sourceQuote": "MATE (only 2939 parameters)",
+      "sourceLocator": "CCDN §2.1, p. 4",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "CCDN prints GoPro missed rate 4.566 % against 4.556 %",
+      "sourceQuote": "MATE 0.835 4.566 4.556 389",
+      "sourceLocator": "CCDN Table 2, p. 9",
+      "sourceId": "chen2023-ccdn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "uEye 1280 x 1024",
+      "sourceQuote": "resolution is 1280 by 1024",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c001",
+      "claim": "Board dimensions are not an input",
+      "sourceQuote": "it requires the dimension of the checkerboard to be known in advance",
+      "sourceLocator": "§3.3, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true,
+      "note": "Stated as a drawback of OCamCalib against the proposed method; Eqs. (1)-(3) take only the image. Correct."
+    },
+    {
+      "id": "c013",
+      "claim": "There is no pooling and no stride; the output is dense",
+      "sourceQuote": "The input image is first filtered with a relatively large kernel size",
+      "sourceLocator": "Fig. 3 and Eqs. (1)-(3), p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true,
+      "note": "Equations are per-pixel with no pooling; the 291,716 count equals every unpadded position. Correct."
+    },
+    {
+      "id": "c015",
+      "claim": "291,716 effective samples = 626 x 466, a 7-pixel margin and a 15x15 receptive field",
+      "sourceQuote": "a 640 × 480 gray-scale image contains effectively 291, 716 input samples (discounting the border",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true,
+      "note": "(640-14)(480-14) = 291,716; 13 + 3 - 1 = 15. Correct, and the note says it is arithmetic."
+    },
+    {
+      "id": "c034",
+      "claim": "The time advantage holds only against ROCHADE; ChESS is faster in all four tables",
+      "sourceQuote": "ChESS 1.042 73/104 0.842 0.902 15 209",
+      "sourceLocator": "Tables 1-4, pp. 9-10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true,
+      "note": "MATE ms 264/246/529/1205; ChESS 212/209/473/1080; OCamCalib 160/243/261/533; ROCHADE 6458/6642/6753/6688. Correct."
+    },
+    {
+      "id": "c042",
+      "claim": "MATE has the highest false positives (40, 40, 492, 389) and doubles (2.444, 4.147, 0.809, 4.556 %) of the five methods in Tables 1-4",
+      "sourceQuote": "MATE 1.160 103/104 0.020 2.444 40 264",
+      "sourceLocator": "Tables 1-4, pp. 9-10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true,
+      "note": "Each value is the column maximum. Correct."
+    },
+    {
+      "id": "c051",
+      "claim": "Time grows with the square of the kernel size, roughly doubling between radii 6 and 9 (Fig. 11)",
+      "sourceQuote": "Average processing time required for the various spatial supports in the first layer",
+      "sourceLocator": "Fig. 11, p. 13; §2.1",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true,
+      "note": "About 520 ms at 6 and 1050 ms at 9 on the plot; (16*19^2+191)/(16*13^2+191) = 2.06. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c047",
+      "claim": "- **Noise-free images with known board size.**",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "In the noise-free datasets, OCamCalib performs the best out of the tested methods",
+      "sourceLocator": "§3.3, p. 10",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true,
+      "note": "Corrected: The condition in the paper is noise-free only. GoPro \"introduces significant lens distortion\" (§3.2) and OCamCalib still wins there, so \"low-distortion\" contradicts the same bullet.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "verification debt PR, 2026-12-22",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "48 positives per image in the authors' training set, against 291,716 samples in the paper's 640 × 480 example;",
+      "location": "Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "resized to half their original resolution (960 × 540)",
+      "sourceLocator": "§3.1, p. 6 (counts: §2, pp. 4-5)",
+      "sourceId": "donne2016-mate",
+      "quoteVerified": true,
+      "note": "Corrected: 291,716 is the count for an illustrative 640x480 image; the training images are 960x540 (946 x 526 = 497,596 samples). Only the 48 positives are tied to the training set.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "verification debt PR, 2026-12-22",
+        "date": "2026-12-22"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The list of inconsistencies leaves out the one that bears on the MATE / MATE* definition: §1 says one network is trained on distorted images with nearly no noise and the other also on noisy ones, while §3.1-3.2 train MATE* on the clean, undistorted set.",
+      "location": "Provenance, Inconsistencies inside the paper",
+      "sourceQuote": "one is trained using distorted input images with nearly no noise, while the other is also trained on noisy images",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "donne2016-mate",
+      "proposedFix": "old: the relation is not explained.\nnew: the relation is not explained.\n- §1 says one network is trained on distorted images \"with nearly no noise\" and the other also on noisy images; §3.1–3.2 train MATE* on the clean set, without added distortion.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "verification debt PR, 2026-12-22",
+        "date": "2026-12-22"
+      }
+    }
+  ],
+  "runNote": "note rewritten from the paper 2026-12-22"
+}

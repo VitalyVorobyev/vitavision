@@ -1,9 +1,9 @@
 {
   "slug": "geiger-chessboard-detector",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "0bd8ed5f13900d7aea40e9130d9f3ea0d16cf05d01d701cdbcba5f5ad80c1fcf",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9a60697930caa31d4938042562ac5a52cad5cf48f36ff2bafe68ac89edfcb024",
   "sources": [
     {
       "id": "geiger2012-automatic",
@@ -39,7 +39,7 @@
       "id": "lucchese2003-saddle",
       "cacheFile": null,
       "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/lucchese2003-saddle.txt, docs/papers/.cache/lucchese2003-saddle.pdf); missing_cache: No cache file. The index id/year (2003) conflicts with its DOI (apccas.2002) and with the page's corrected year (2002)."
+      "reason": "no cache file present (expected docs/papers/.cache/lucchese2003-saddle.txt, docs/papers/.cache/lucchese2003-saddle.pdf)"
     },
     {
       "id": "rufli2008-blurred",
@@ -54,14 +54,12 @@
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: Cache is the MSR-TR-98-71 tech report. The index id is the TPAMI 2000 article, but the page's reference text now cites the ICCV 1999 version (what Geiger cites as [24]), so the reference text and the source id point to different editions."
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: Cache is the MSR-TR-98-71 tech report. The index id is the TPAMI 2000 article, but the page's reference text now cites the ICCV 1999 version (what Geiger cites as [24]), so the reference text and the source id point to different editions."
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     },
     {
       "id": "hillen2023-enhanced",
@@ -118,7 +116,7 @@
   "counts": {
     "match": 68,
     "derived": 5,
-    "mismatch": 0,
+    "mismatch": 2,
     "not-in-source": 1,
     "unverifiable": 0
   },
@@ -726,11 +724,51 @@
       "sourceLocator": null,
       "sourceId": "geiger2012-automatic",
       "quoteVerified": null,
-      "note": "Fix round: now explicitly labelled as editorial. Still unsourced, but no longer presented as the paper's claim; acceptable as is.",
+      "note": "Resolved: Label: \"Editorial reasoning, not from a source\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-1",
+      "claim": "at least as large as ROCHADE's cone window ($2\\kappa+1$ with $\\kappa=2$–$5$)",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: 2*5+1 = 11",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "arithmetic",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "id": "extra-2",
+      "claim": "libcbdetect (MATLAB)",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Corrected: cvlibs.net/software/libcbdetect: \"This page contains MATLAB code\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "cvlibs.net",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

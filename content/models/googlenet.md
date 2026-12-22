@@ -63,9 +63,10 @@ sources:
     × 2 mirrors = 144 crops per image, softmax averaged. Torchvision
     Inception block (336d36e): branches 1×1, 1×1→3×3, 1×1→3×3 (known
     bug, paper specifies 5×5), 3×3 maxpool→1×1; see pytorch/vision#906.
-    Torchvision weights trained by maintainers, not the original BVLC
-    GoogLeNet weights (which achieve 68.7% top-1 / 88.9% top-5 single
-    centre crop per BVLC model zoo readme).
+    Torchvision weights are ported from the original paper, not trained
+    from scratch (torchvision classification README). BVLC GoogLeNet
+    weights achieve 68.7% top-1 / 88.9% top-5 single centre crop (BVLC
+    model zoo readme).
 implementations:
   - role: community
     repo: https://github.com/pytorch/vision
@@ -73,7 +74,7 @@ implementations:
     framework: pytorch
     license: BSD-3-Clause
     weights_url: https://download.pytorch.org/models/googlenet-1378be20.pth
-    weights_license: BSD-3-Clause
+    weights_license: "not stated separately (torchvision README: pre-trained models may have their own licenses)"
   - role: community
     repo: https://github.com/BVLC/caffe
     commit: eeebdab16155d34ff8f5f42137da7df4d1c7eab0
@@ -139,7 +140,7 @@ Global average pooling before the final softmax improves top-1 accuracy by appro
 
 # Implementations
 
-No official authors' repository is maintained; the BVLC Caffe Model Zoo replication and the PyTorch torchvision port are the canonical community implementations.
+Two community implementations: the BVLC Caffe Model Zoo replication and the PyTorch torchvision port.
 
 # Assessment
 
@@ -162,7 +163,7 @@ No official authors' repository is maintained; the BVLC Caffe Model Zoo replicat
 - Poor backbone for dense pixel-level prediction: FCN-GoogLeNet achieves mean IU **42.5** on PASCAL VOC 2011 val versus FCN-VGG16 at **56.0** (FCN Table 1); FCN used its own, less-augmented GoogLeNet reimplementation and states it "did not match the VGG16 segmentation result" (FCN §4.1, footnote 4).
 - Single-model classification accuracy trails VGG-19 (configuration E): 7.9% top-5 (single GoogLeNet) versus 7.0% (single VGG-19) on ILSVRC 2014 test (VGG Table 7); the ensemble headline depends on 7 models × 144 crops.
 - Gradient-flow concern: the auxiliary classifiers were added because gradient propagation through 22 layers was a concern, but the paper's later control experiments found their effect relatively minor (around 0.5%) and that only one was needed (§5).
-- **Implementation caveats.** Torchvision's `Inception` block uses `kernel_size=3` in the $5 \times 5$ branch (documented bug, see `pytorch/vision#906`) — it diverges from the paper's Figure 2(b) specification, and the torchvision pretrained weights `googlenet-1378be20.pth` (BSD-3-Clause) are trained independently by maintainers rather than loaded from BVLC. The BVLC Caffe replication's weights (license `unrestricted`) reach 68.7% top-1 / 88.9% top-5 single centre-crop and were trained for 60 epochs with `quick_solver.prototxt` rather than the paper's longer training schedule — a faithful but not identical reproduction.
+- **Implementation caveats.** Torchvision's `Inception` block uses `kernel_size=3` in the $5 \times 5$ branch (documented bug, see `pytorch/vision#906`) — it diverges from the paper's Figure 2(b) specification, and torchvision documents its pretrained weights `googlenet-1378be20.pth` as ported from the original paper rather than trained from scratch. The BVLC Caffe replication's weights (license `unrestricted`) reach 68.7% top-1 / 88.9% top-5 single centre-crop and were trained for 60 epochs with `quick_solver.prototxt` (versus 250 epochs with the accompanying `solver.prototxt`), without relighting, scale, or aspect-ratio augmentation.
 
 # References
 

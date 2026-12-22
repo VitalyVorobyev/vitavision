@@ -1,9 +1,9 @@
 {
   "slug": "integral-image",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "e05de880a7c481f2c126956b91d0017638685c7d1afaea6542a4c674ae908e15",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9e0365d002c4053448be56415387ff3a46e4f01ec9577baf0feb84a2365d1b23",
   "sources": [
     {
       "id": "crow1984-summed-area",
@@ -339,7 +339,7 @@
   "findings": [
     {
       "id": "c028",
-      "claim": "(Editorial numerics note, not from the cited sources.) The four-tap formula subtracts two large, nearly equal quantities ... catastrophic cancellation when D ~ B + C; integer implementations are exact provided the accumulator is wide enough. Floating-point integral images should use 64-bit doubles when sub-pixel precision is required.",
+      "claim": "this causes catastrophic cancellation when $II(D) + II(A) \\approx II(B) + II(C)$; integer implementations are exact provided the accumulator is wide enough. Floating-point integral images should use 64-bit doubles when small rectangle sums in a large image must stay accurate.",
       "location": "# Numerical Concerns, Loss of significance",
       "verdict": "not-in-source",
       "category": "other",
@@ -347,9 +347,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly labelled as editorial, not from the sources. Qualitatively correct general numerics; no source covers it.",
+      "note": "Resolved: Derivation: S = [II(D) + II(A)] - [II(B) + II(C)], so relative accuracy is lost when II(D) + II(A) is close to II(B) + II(C). With only D close to B + C, S is close to II(A), which need not be small.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "derivation from S = II(D) - II(B) - II(C) + II(A)",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c029",
@@ -361,9 +365,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly labelled as an implementation note. Correct general numerics; no source covers it.",
+      "note": "Resolved: Label: 'Implementation note, not from the cited sources'. In exact arithmetic mu_2 - mu^2 >= 0 (Cauchy-Schwarz), so a negative argument can only come from rounding, and sqrt of a negative float is NaN.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; label \"Implementation note\"",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c031",
@@ -375,11 +383,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Fixed: now attributed as an implementation convention and restricted to top/left edges (only x1 = 0 or y1 = 0 reads the sentinels), which is correct. No source states it.",
+      "note": "Resolved: opencv/opencv@86f1d8e0622676ed184af2de1350410e7fdc7935 modules/imgproc/include/opencv2/imgproc.hpp L2974: \"integral image as (W+1) x (H+1)\". Only rectangles with left column 0 or top row 0 read the x = -1 or y = -1 entries.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "OpenCV imgproc.hpp L2974 (integral)",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

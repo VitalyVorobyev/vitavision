@@ -1,8 +1,8 @@
 {
   "slug": "knowledge-distillation",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "638699aec73fb093d88497af10fe018ca144d30d26b195f332997e158d52b1d4",
   "sources": [
     {
@@ -711,11 +711,15 @@
       "sourceLocator": null,
       "sourceId": "touvron2020-deit",
       "quoteVerified": null,
-      "note": "No cached source gives the ICML venue; citing caches list it as arXiv:2012.12877, 2020. Low importance.",
-      "proposedFix": "Confirm the venue against the index entry.",
-      "resolution": null
+      "note": "Resolved: proceedings.mlr.press/v139/touvron21a.html: citation_title \"Training data-efficient image transformers & distillation through attention\", citation_conference_title \"International Conference on Machine Learning\", 2021/07/01, pp. 10347-10357. docs/papers/index.yaml touvron2020-deit: venue \"ICML 2021 (arXiv 2020)\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "PMLR v139 touvron21a",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

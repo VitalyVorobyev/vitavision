@@ -74,7 +74,7 @@ Approximately 8K models are sampled per search; the top 15 are transferred to fu
 
 # Implementations
 
-Authors' TPU/TensorFlow release; torchvision provides the de-facto PyTorch port.
+Authors' TPU/TensorFlow release; torchvision provides a PyTorch port.
 
 # Assessment
 

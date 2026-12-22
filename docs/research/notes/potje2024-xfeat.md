@@ -71,7 +71,7 @@ The MLP costs an additional 11% inference time over MNN matching for an average 
 
 - Use when: CPU-grade or embedded deployment is required and a learned detector+descriptor is needed. XFeat is the only learned method achieving >1 FPS on a $28 ARM Cortex-A53 board at VGA resolution (Supplementary §C).
 - Use when: semi-dense matching is needed on resource-constrained hardware. XFeat* at 19.2 FPS on an i5-1135G7 CPU is the only semi-dense method capable of operating in real-time without GPU on budget hardware (vs. LoFTR, which requires GPU for practical throughput).
-- Use when: replacing ORB or hand-crafted features in an existing pipeline is the goal. XFeat's Apache-2.0 license, compact checkpoint (6.0 MB), and standard PyTorch interface make drop-in replacement straightforward.
+- Use when: replacing ORB or hand-crafted features in an existing pipeline is the goal. XFeat's Apache-2.0 license, compact checkpoint (6.2 MB), and standard PyTorch interface make drop-in replacement straightforward.
 - Use when: descriptor size is constrained (64-D vs. SIFT/SuperPoint's 128/256-D). At 64 dimensions, MNN matching at $H/8 \times W/8$ grid density is bandwidth-efficient for large-scale SfM retrieval.
 - Don't use when: maximum absolute pose accuracy is required regardless of latency. DISK achieves AUC@5° 53.8 vs XFeat's 42.6 (Table 1, MegaDepth-1500 sparse); LoFTR and ASpanFormer reach still higher accuracy at ~5-10 FPS on GPU.
 - Don't use when: subpixel keypoint localisation accuracy is the primary requirement (calibration, metrology). SIFT's scale-space sub-pixel interpolation and ROCHADE's cone-filter saddle fit provide analytically bounded localisation; XFeat's $H/8$ grid and 8-pixel offset cell do not.

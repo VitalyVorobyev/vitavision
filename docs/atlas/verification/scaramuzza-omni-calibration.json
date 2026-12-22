@@ -1,8 +1,8 @@
 {
   "slug": "scaramuzza-omni-calibration",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "4593677bad7ab90fe398de1c628469fb79181418b3e0dc05adbc945daf1aa62b",
   "sources": [
     {
@@ -18,14 +18,12 @@
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: cache is the MSR technical report (Dec 1998, updated Mar 1999); page/index cite TPAMI 22(11) 2000. No page claim depends on it."
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: cache is the MSR technical report (Dec 1998, updated Mar 1999); page/index cite TPAMI 22(11) 2000. No page claim depends on it."
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
     },
     {
       "id": "rufli2008-blurred",
@@ -595,11 +593,15 @@
       "sourceLocator": null,
       "sourceId": "kannala2006-generic",
       "quoteVerified": null,
-      "note": "Kannala cache text carries no publication year; the year and the target anchor cannot be confirmed from cached sources. Not a claim about either paper's content.",
+      "note": "Resolved: Crossref: Kannala & Brandt, IEEE TPAMI 28(8):1335-1340, 2006-08; Scaramuzza et al., 2006 IEEE/RSJ IROS, pp. 5695-5701, 2006-10. content/algorithms/kannala-brandt-model.md line 147: \"## When to choose Kannala–Brandt over Scaramuzza\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/tpami.2006.153; doi:10.1109/iros.2006.282372",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "wave 5: full re-verification after adding compared_with -> mei-rives-omni-calibration and its hosted section, checked against both papers; three mismatches then fixed as dictated, not re-read"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-13 (claude-opus-5-5)"
 }

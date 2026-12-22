@@ -1,8 +1,8 @@
 {
   "slug": "mast3r",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "d10a13e4e30725deb1534cac83c0b19ed2a8efc518ba08f53a996585e8f90056",
   "sources": [
     {
@@ -565,9 +565,13 @@
       "sourceLocator": null,
       "sourceId": "leroy2024-mast3r",
       "quoteVerified": null,
-      "note": "Now explicitly attributed to the repository. Still no repo cache among the listed sources, so the licence cannot be checked against a cached file.",
-      "proposedFix": "Register repo:https://github.com/naver/mast3r@f5209af as a source so LICENSE can be verified; wording on the page is otherwise acceptable.",
-      "resolution": null
+      "note": "Resolved: naver/mast3r@f5209af LICENSE: \"MASt3R, Copyright (c) 2024-present Naver Corporation, is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license.\"; README: \"Licensed under CC BY-NC-SA 4.0 (non-commercial use only)\"; for checkpoints: \"Make sure to agree to the license of all the training datasets we used, in addition to CC-BY-NC-SA 4.0. The mapfree dataset license in particular is very restrictive.\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE and README at naver/mast3r@f5209af",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c055",
@@ -579,11 +583,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly labelled editorial; still no source. Backbone fact matches (c002).",
-      "proposedFix": "None required beyond the existing editorial label.",
-      "resolution": null
+      "note": "Resolved: Label on the page: \"(an editorial judgement; the paper reports no runtime)\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

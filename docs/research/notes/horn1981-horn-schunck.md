@@ -125,11 +125,11 @@ Primary source: horn1981-horn-schunck
 **Remarks:**
 - Global smoothness blurs flow discontinuities at occlusion boundaries; this is a known limitation (Section 5, 17).
 - Filling-in of uniform regions is equivalent to solving Laplace's equation with boundary conditions (Section 13).
-- Contemporaneous dense variational counterpart to Lucas-Kanade (sparse, local); both papers appeared in 1981 and together founded the optical flow field.
+- Contemporaneous dense variational counterpart to Lucas-Kanade (sparse, local); both papers appeared in 1981.
 - Superseded for practical use by edge-preserving variational methods (TV-L1, Brox) and deep flow networks, but remains the canonical reference formulation.
 
 Relations:
-- `{ type: parallel_foundation_with, target: lucas-kanade, confidence: high, caution: "Dense variational vs sparse local LSQ — co-founded optical flow in 1981; pick by problem (dense flow field vs sparse displacement of features)" }`
+- `{ type: parallel_foundation_with, target: lucas-kanade, confidence: medium, caution: "Both 1981: dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points." }`
 
 ## UPDATE: lucas-kanade
 Section: Remarks

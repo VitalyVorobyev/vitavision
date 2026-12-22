@@ -1,21 +1,19 @@
 {
   "slug": "fundamental-matrix-eight-point",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "4c685d761f8db869b06772efc077a3ac6a4f0953c10dbe637b4ef0324e540f64",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ba38f6569a361135f0351d25afbfe5a4ee70c0c810648f6a1440815dc77b6b00",
   "sources": [
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
-      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
-      "reason": "source_version_mismatch: Cache is the ICCV 1995 conference version 'In Defence of the 8-point Algorithm' (GE Corporate R&D, 8 pages); the index cites IEEE TPAMI 19(6) 1997 'In Defense of the Eight-Point Algorithm'. All claims were judged against the cached conference text."
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c"
     },
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
-      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
-      "reason": "source_version_mismatch: Cache is the ICCV 1995 conference version 'In Defence of the 8-point Algorithm' (GE Corporate R&D, 8 pages); the index cites IEEE TPAMI 19(6) 1997 'In Defense of the Eight-Point Algorithm'. All claims were judged against the cached conference text."
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d"
     },
     {
       "id": "longuet-higgins1981-eight-point",
@@ -345,9 +343,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The refinement advice is now explicitly labelled as practitioner guidance, which is acceptable. 'Sampson' error still appears in no cached source; §5's criticism that Frobenius truncation 'treats all entries of the matrix equally' is the closest support.",
+      "note": "Resolved: Label: \"is practitioner guidance, not a claim of the paper\". hartley1997-eight-point: \"treats all entries of the matrix equally\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label; hartley1997-eight-point §5",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c038",
@@ -359,9 +361,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Labelled as practitioner guidance; acceptable.",
+      "note": "Resolved: Label: \"As practitioner guidance (not from the paper)\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c040",
@@ -373,13 +379,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Fixed: the claim is now explicitly labelled as practitioner guidance outside the cited sources, which is acceptable. Style only: 'practitioner guidance' appears twice in one sentence.",
+      "note": "Resolved: Label: \"(practitioner guidance; not from the cited sources)\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c043",
-      "claim": "R. Hartley. In Defense of the Eight-Point Algorithm. IEEE TPAMI 19(6):580–593, 1997.",
+      "claim": "[pdf, ICCV 1995 version](https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf) Section and graph numbers on this page follow the ICCV version.",
       "location": "# References item 1",
       "verdict": "unverifiable",
       "category": "attribution",
@@ -387,11 +397,15 @@
       "sourceLocator": null,
       "sourceId": "hartley1997-eight-point",
       "quoteVerified": null,
-      "note": "The cache holds the ICCV 1995 conference version ('In Defence of the 8-point Algorithm', GE CRD), which carries no TPAMI venue, volume or pages. Confirming them needs the TPAMI 1997 edition. The page's section numbers (§5, §6.2, §7.3, §8) and Graph numbers match the cached conference version, and may not match TPAMI.",
-      "proposedFix": "Cache the TPAMI 1997 version and re-check the section/graph locators, or cite the ICCV 1995 version that the locators follow.",
-      "resolution": null
+      "note": "Resolved: Crossref 10.1109/34.601246: \"In defense of the eight-point algorithm\", Hartley, IEEE TPAMI 19(6):580-593, 1997-06. Crossref 10.1109/ICCV.1995.466816: \"In defence of the 8-point algorithm\", Hartley, Proceedings of IEEE International Conference on Computer Vision, pp. 1064-1070. The linked PDF (path ICCV-final) is headed \"In Defence of the 8-point Algorithm\"",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "doi:10.1109/34.601246; doi:10.1109/ICCV.1995.466816",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

@@ -1,8 +1,8 @@
 {
   "slug": "kannala-brandt-model",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "eec6df4b68020ea6aff88fc31a3ad8629e4d8e520df3011aeaf1d72e87a80f72",
   "sources": [
     {
@@ -474,11 +474,15 @@
       "sourceLocator": null,
       "sourceId": "kannala2006-generic",
       "quoteVerified": null,
-      "note": "Fixer removed the IROS/TPAMI venue tags from the prose; the 2006 year claims (table header, 'same-year') remain and are still not stated in either cache text. Low severity; confirm against index metadata.",
+      "note": "Resolved: Crossref: Kannala & Brandt, IEEE TPAMI 28(8):1335-1340, 2006-08; Scaramuzza, Martinelli, Siegwart, 2006 IEEE/RSJ IROS, pp. 5695-5701, 2006-10",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/tpami.2006.153; doi:10.1109/iros.2006.282372",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 2, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

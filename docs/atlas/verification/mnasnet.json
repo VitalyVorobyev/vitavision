@@ -1,9 +1,9 @@
 {
   "slug": "mnasnet",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "27d4fc164b59ea397e80d7ed4f4e57f41acfe4f2f103bba0d62ed33c0bb2b24d",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a061df075a4a543a907fcc3ade08e02ac025275e1925dfc9301a7492f037d774",
   "sources": [
     {
       "id": "tan2019-mnasnet",
@@ -364,13 +364,17 @@
       "sourceLocator": null,
       "sourceId": "tan2019-mnasnet",
       "quoteVerified": null,
-      "note": "Commit SHA and licence are not covered by any cached source; needs the repo at that commit.",
+      "note": "Resolved: LICENSE is Apache License Version 2.0; commit exists (2022-04-07); models/official/mnasnet/README.md: \"[1] Mingxing Tan, Bo Chen, ... MnasNet: Platform-Aware Neural Architecture Search for Mobile. CVPR 2019\", with mnasnet_model.py and checkpoints.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, models/official/mnasnet/README.md at tensorflow/tpu@6da032f",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c036",
-      "claim": "torchvision provides the de-facto PyTorch port (implementations[1]: community, pytorch/vision @78839c2, BSD-3-Clause)",
+      "claim": "torchvision provides a PyTorch port",
       "location": "Implementations; frontmatter implementations[1]",
       "verdict": "unverifiable",
       "category": "other",
@@ -378,11 +382,15 @@
       "sourceLocator": null,
       "sourceId": "tan2019-mnasnet",
       "quoteVerified": null,
-      "note": "No cached source covers torchvision, its commit or licence; 'de-facto' is an editorial judgment.",
+      "note": "Resolved: LICENSE: \"BSD 3-Clause License\"; commit exists (2026-04-16); torchvision/models/mnasnet.py is present and its docs say \"The MNASNet model is based on the MnasNet ... paper\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, torchvision/models/mnasnet.py at pytorch/vision@78839c2",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

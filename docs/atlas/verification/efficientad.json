@@ -1,27 +1,24 @@
 {
   "slug": "efficientad",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "71c5225b0625c2fe3f41c54453c842b3b99feb8e78ea2bd296223e14813d2326",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a9618516d35cae9765d6d0f8e6cdd67b61b0c9ce4ce731fb3255900c3bb1cd0c",
   "sources": [
     {
       "id": "batzner2023-efficientad",
       "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
-      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d",
-      "reason": "html_cache_damaged: The .html cache is a failed ar5iv conversion ('Conversion to HTML had a Fatal error'); it contains no paper text. All checks used the .txt (arXiv v3)."
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
     },
     {
       "id": "batzner2023-efficientad",
       "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
-      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88",
-      "reason": "html_cache_damaged: The .html cache is a failed ar5iv conversion ('Conversion to HTML had a Fatal error'); it contains no paper text. All checks used the .txt (arXiv v3)."
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
     },
     {
       "id": "batzner2023-efficientad",
       "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
-      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6",
-      "reason": "html_cache_damaged: The .html cache is a failed ar5iv conversion ('Conversion to HTML had a Fatal error'); it contains no paper text. All checks used the .txt (arXiv v3)."
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
     },
     {
       "id": "bergmann2020-uninformed-students",
@@ -495,7 +492,7 @@
   "findings": [
     {
       "id": "c007",
-      "claim": "AST reports no end-to-end throughput of its own, only student-only inference on a different GPU (rudolph2023-ast note, Table 6)",
+      "claim": "AST reports no throughput of its own, only per-configuration inference times on MVT3D on a different GPU (RTX 1080 Ti; rudolph2023-ast, Table 6).",
       "location": "sources.notes",
       "verdict": "unverifiable",
       "category": "other",
@@ -503,13 +500,17 @@
       "sourceLocator": "AST Table 6 caption",
       "sourceId": "rudolph2023-ast",
       "quoteVerified": true,
-      "note": "Different GPU (RTX 1080 Ti, MVT3D 3D+RGB) and no throughput figure are confirmed. Whether the Table 6 'inf. time' is student-only is not stated in the caption or text (rows vary n_st blocks; a separate teacher row is given).",
-      "proposedFix": "Say 'AST reports only per-configuration inference times on MVT3D on an RTX 1080 Ti (its Table 6), no throughput' without 'student-only'.",
-      "resolution": null
+      "note": "Resolved: AST Table 6 caption: \"Tradeoff between performance and computational effort on 3D+RGB data of MVT3D. The inference time was measured with a NVIDIA RTX 1080 Ti.\"; column \"inf. time [ms]\" lists rows per n_st blocks and a separate teacher row (4.5 ms). The paper gives no throughput and does not say the times are student-only.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "rudolph2023-ast Table 6",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c040",
-      "claim": "No official open-source implementation accompanies this paper, unlike most of its baselines (AST, DSR, FastFlow, PatchCore, SimpleNet), whose repositories are linked from Appendix B.",
+      "claim": "The paper links no implementation of its own, unlike most of its baselines",
       "location": "Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -517,9 +518,13 @@
       "sourceLocator": "Appendix B footnotes 3-7",
       "sourceId": "batzner2023-efficientad",
       "quoteVerified": true,
-      "note": "Re-check: the baseline list is now correct (footnotes 3-7: AST, DSR, FastFlow via anomalib, PatchCore, SimpleNet; GCAD and S-T reimplemented). The absence of an official EfficientAD release is not stated in any cached source.",
+      "note": "Resolved: Paper Appendix B footnotes 3-7 link the AST, DSR, anomalib (FastFlow), PatchCore and SimpleNet repositories; no link in the paper points to an EfficientAD implementation. nelson1425/EfficientAD README: \"Unofficial implementation of paper\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "batzner2023-efficientad Appendix B footnotes 3-7; README at nelson1425/EfficientAD@fcab514",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c053",
@@ -531,9 +536,13 @@
       "sourceLocator": null,
       "sourceId": "batzner2023-efficientad",
       "quoteVerified": null,
-      "note": "No cached source covers this repository, commit or licence.",
+      "note": "Resolved: LICENSE: \"Apache License Version 2.0, January 2004\"; README: \"Unofficial implementation of paper https://arxiv.org/abs/2303.14535\", with torch==1.13.0 in its requirements. Commit exists (2023-05-28), not a fork.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, README at nelson1425/EfficientAD@fcab514",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c054",
@@ -545,11 +554,15 @@
       "sourceLocator": null,
       "sourceId": "batzner2023-efficientad",
       "quoteVerified": null,
-      "note": "The paper cites anomalib [1] only as the FastFlow implementation it used; nothing cached covers an EfficientAD implementation in anomalib, the commit or the licence.",
+      "note": "Resolved: LICENSE: \"Apache License Version 2.0, January 2004\"; tree has src/anomalib/models/image/efficient_ad/{lightning_model.py,torch_model.py}. Commit exists (2026-03-20), not a fork.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, tree at open-edge-platform/anomalib@091ca6a",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

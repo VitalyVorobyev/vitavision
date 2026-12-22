@@ -76,11 +76,13 @@ implementations:
     commit: 9b0651c6c1d5b3af2e6da0589b719c514ec0d69a
     framework: pytorch
     license: MIT
+    weights_license: CC-BY-NC-4.0
   - role: official
     repo: https://github.com/facebookresearch/MaskFormer
     commit: da3e60d85fdeedcb31476b5edd7d328826ce56cc
     framework: pytorch
     license: CC-BY-NC-4.0
+    weights_license: CC-BY-NC-4.0
 draft: false
 ---
 
@@ -180,7 +182,7 @@ Headline metrics (Swin-L backbone, Mask2Former v2, Tables 1–3):
 
 # Implementations
 
-Two official PyTorch repositories from Facebook AI Research; Mask2Former (v2) ships under MIT, MaskFormer (v1) ships under CC-BY-NC-4.0 (research / non-commercial only) — see Limitations.
+Two official PyTorch repositories from Facebook AI Research; Mask2Former (v2) code is MIT, MaskFormer (v1) code is CC-BY-NC-4.0, and the pretrained models of both are CC-BY-NC-4.0 (non-commercial only) — see Limitations.
 
 # Assessment
 
@@ -200,7 +202,7 @@ Two official PyTorch repositories from Facebook AI Research; Mask2Former (v2) sh
 
 **Limitations.**
 
-- **MaskFormer v1 ships under CC-BY-NC-4.0** (Attribution-NonCommercial 4.0 International): code and pretrained weights are research-only and cannot be used in commercial pipelines. Production deployments must use Mask2Former v2 (MIT-licensed) or reimplement the v1 ideas from scratch under a compatible license.
+- **Non-commercial licences**: MaskFormer v1 code and the pretrained models of both versions are CC-BY-NC-4.0 (Attribution-NonCommercial 4.0 International). Only the Mask2Former v2 code is MIT, so commercial use of v2 requires weights trained independently of the released checkpoints.
 - **Training cost**: Mask2Former trains in 50 epochs (converges in ~25 with standard augmentation, Appendix C.1), fewer than the LSJ Mask R-CNN baselines (400 epochs, Table 2); its R50 inference FLOPs (226G) exceed the 36-epoch Mask R-CNN's (201G) but are below the LSJ baseline's (358G, Table 2).
 - **Per-task training**: one architecture, but trained separately per task and dataset; panoptic-trained models trail task-specific training (§4.6, Table 7).
 - **Small objects**: Mask2Former struggles with small objects and does not fully exploit multi-scale features; APS lags other state-of-the-art models (Mask2Former §4.3, §4.6).

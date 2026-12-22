@@ -1,9 +1,9 @@
 {
   "slug": "focalclick",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "7ae036861bdc8cebd8ce6dbfaf45bf3ba10f31c2e9145f08a31fcef741936e0c",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "88857c19238ae70c5edf8f03210c8dcc0b003fae424ee95c835dbed6c6c08139",
   "sources": [
     {
       "id": "chen2022-focalclick",
@@ -529,7 +529,7 @@
   "findings": [
     {
       "id": "c043",
-      "claim": "commit 0c801cfa..., framework pytorch, license Apache-2.0; 'bundles training, evaluation, and pretrained weights'",
+      "claim": "Official release `XavierCHEN34/ClickSEG` contains training and evaluation code and links pretrained weights for all six variants (HRNet18s-S1/S2, HRNet32-S2, B0-S1/S2, B3-S2). Its LICENSE file is Apache-2.0, while its README states the MIT License.",
       "location": "frontmatter implementations; Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -537,11 +537,15 @@
       "sourceLocator": null,
       "sourceId": "chen2022-focalclick",
       "quoteVerified": null,
-      "note": "Repo licence, commit, framework and contents are not covered by any cached source; needs the repo at the pinned commit.",
+      "note": "Resolved: Paper cites github.com/XavierCHEN34/ClickSEG; README: \"The official implementation for the following papers ... FocalClick\". LICENSE: \"Apache License Version 2.0\"; README License section: \"The code is released under the MIT License.\" README: \"The trained model weights could be downloaded at ClickSEG GOOGLE DIRVIE\", table lists HRNet18s-S1/S2, HRNet32-S2, SegFormerB0-S1/S2, SegFormerB3-S2. Tree: train.py, isegm/engine/focalclick_trainer.py, scripts/evaluate_model.py.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README.md at XavierCHEN34/ClickSEG@0c801cf",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 6: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

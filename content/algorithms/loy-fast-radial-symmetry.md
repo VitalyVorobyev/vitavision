@@ -44,7 +44,7 @@ Detect pixels of high radial symmetry in a grayscale image $I: \Omega \to \mathb
 # Algorithm
 
 Let $I: \Omega \to \mathbb{R}$ denote the grayscale image on pixel domain $\Omega \subset \mathbb{Z}^2$.
-Let $\mathbf{g}(p) = \nabla I(p)$ denote the image gradient at pixel $p$, computed with, e.g., the Sobel operator.
+Let $\mathbf{g}(p) = \nabla I(p)$ denote the image gradient at pixel $p$, computed with a discrete derivative operator (the choice, e.g. Sobel, is an implementation convention).
 Let $N = \{n_1, n_2, \ldots\}$ denote the set of detection radii in pixels.
 Let $\alpha$ denote the radial strictness parameter.
 Let $\beta \geq 0$ denote the gradient magnitude threshold below which a pixel casts no votes.
@@ -190,7 +190,7 @@ The `dx`/`dy` variables implement $\mathrm{round}(\hat{\mathbf{g}}(p)\cdot n)$ f
 - Complexity: $O(K \cdot |N|)$ for bounded radii, for a $K$-pixel image with $|N|$ detection radii. One shared gradient pass, then per radius one vote-accumulation pass ($O(K)$) and one separable Gaussian convolution ($O(K \cdot n)$, or $O(K)$ for bounded $n$). No pairwise pixel comparisons are performed.
 - Parameter sensitivity: a higher $\alpha$ attenuates line responses ($\alpha = 2$ is suitable for most applications); $\alpha = 1$ reduces $F_n$ to the plain product $|\tilde{O}_n|\,\tilde{M}_n$ (no exponentiation), minimises computation, and admits more edge false positives. $\beta \approx 20\%$ of the maximum gradient magnitude is the speed–quality trade-off recommended in Table 1 of the paper.
 - Failure modes: elongated structures (edges, lines) produce diffuse rather than peaked responses because their gradient vectors are approximately collinear rather than radially convergent — a higher $\alpha$ suppresses this bias; the paper reports that a higher $\alpha$ eliminates non-radially-symmetric features and finds $\alpha = 2$ suitable for most applications. Very small radii ($n \leq 2$) suffer coarse gradient quantisation; at $n = 1$ only 4–8 distinct integer offset directions exist. Sparse-gradient regions (low-contrast scenes, uniform patches) likely produce a near-zero $S$ because few votes are cast (an inference, not stated in the paper).
-- Scope: the transform is defined on the pixel grid, so localisation is to integer pixel precision unless refined (a consequence of the method, not stated in the paper). The paper never discusses multi-channel input; a practical note is that colour images need a channel-fusion step before the vote stage.
+- Scope: the transform is defined on the pixel grid, so localisation is to integer pixel precision unless refined (a consequence of the method, not stated in the paper). The ECCV 2002 version does not discuss multi-channel input; a practical note is that colour images need a channel-fusion step before the vote stage.
 - Variants: to look only for dark (or only bright) regions, only the negatively- (or positively-) affected pixels need be considered, reducing computation (Table 1, 'Fast Dark').
 - Multi-radius strategy: computing $S$ over a representative sparse subset of radii (e.g. $\{1, 3, 5\}$ rather than $\{1, 2, 3, 4, 5\}$) closely approximates the full-range output with 3 of 5 radii.
 

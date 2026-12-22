@@ -1,8 +1,8 @@
 {
   "slug": "mae",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "d81a7b06e1279556f667e4e2a6b0de475f0c418f081d100e9784ad74b768c937",
   "sources": [
     {
@@ -601,9 +601,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers the repo, commit, framework or licence. The paper only says 'We will release code along with the specific configurations' (A.3) and its timings were run in TensorFlow on TPU.",
+      "note": "Resolved: README: \"This is a PyTorch/GPU re-implementation of the paper\"; \"pre-trained checkpoints used in the paper, converted from TF/TPU to PT/GPU\" with ViT-Base, ViT-Large, ViT-Huge downloads; \"This project is under the CC-BY-NC 4.0 license.\" Commit exists (2022-04-20), not a fork, now archived.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "README.md, LICENSE at facebookresearch/mae@efb2a80",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c063",
@@ -615,11 +619,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source covers the repo licence.",
+      "note": "Resolved: README: \"This project is under the CC-BY-NC 4.0 license. See LICENSE for details.\"; LICENSE: \"Attribution-NonCommercial 4.0 International\". The checkpoints are distributed from that README.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE, README.md at facebookresearch/mae@efb2a80",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

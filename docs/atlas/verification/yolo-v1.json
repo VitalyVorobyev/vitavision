@@ -1,9 +1,9 @@
 {
   "slug": "yolo-v1",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "456028c6ebe2bf8899e36c519a3a269746c1edd11af4c42ef0d24cf20c6c5935",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "afa813247566f77590541b6c9df8929823dd50d1ea630761c1e2b35015491e8a",
   "sources": [
     {
       "id": "redmon2016-yolo",
@@ -53,20 +53,17 @@
     {
       "id": "ren2015-faster",
       "cacheFile": "docs/papers/.cache/ren2015-faster.txt",
-      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97",
-      "reason": "source_version_mismatch: Cache is arXiv 1506.01497v3 (Jan 2016, extended version with MS COCO, ILSVRC/COCO 2015 results and a residual-net discussion); the index entry cites NeurIPS 2015. Only c033 used it (the Fast R-CNN 'abandons the SVM step' statement, which holds in both versions)."
+      "cacheHash": "848e1f42b51a0e983dcd3f67ff6835f7f914bae0f1412af20a69e5495de34e97"
     },
     {
       "id": "ren2015-faster",
       "cacheFile": "docs/papers/.cache/ren2015-faster.html",
-      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2",
-      "reason": "source_version_mismatch: Cache is arXiv 1506.01497v3 (Jan 2016, extended version with MS COCO, ILSVRC/COCO 2015 results and a residual-net discussion); the index entry cites NeurIPS 2015. Only c033 used it (the Fast R-CNN 'abandons the SVM step' statement, which holds in both versions)."
+      "cacheHash": "04e222eba934273d838cb506d3de27aa3a8a9660dcb86fcaa6f086835ccc5aa2"
     },
     {
       "id": "ren2015-faster",
       "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
-      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1",
-      "reason": "source_version_mismatch: Cache is arXiv 1506.01497v3 (Jan 2016, extended version with MS COCO, ILSVRC/COCO 2015 results and a residual-net discussion); the index entry cites NeurIPS 2015. Only c033 used it (the Fast R-CNN 'abandons the SVM step' statement, which holds in both versions)."
+      "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
     },
     {
       "id": "felzenszwalb2010-detection",
@@ -474,7 +471,7 @@
   "findings": [
     {
       "id": "c043",
-      "claim": "Official Darknet (C/CUDA) release by the paper authors (implementations[0]: pjreddie/darknet, commit, Public Domain licence, weights URL)",
+      "claim": "weights_license: \"not stated separately (code is public domain)\"",
       "location": "Implementations; frontmatter implementations[0]",
       "verdict": "unverifiable",
       "category": "other",
@@ -482,13 +479,17 @@
       "sourceLocator": "§1",
       "sourceId": "redmon2016-yolo",
       "quoteVerified": null,
-      "note": "The paper says 'All of our training and testing code is open source' and points to pjreddie.com/yolo, but does not name Darknet, the repo, commit, licence or weights URL; no cached repo source.",
+      "note": "Resolved: README: \"Darknet is an open source neural network framework written in C and CUDA\"; LICENSE: \"YOLO LICENSE Version 2, July 29 2016 ... 0. Darknet is public domain.\"; cfg/yolov1.cfg is present; weights URL returns 200 (789 MB). The owner pjreddie is the first author, J. Redmon. The weights are hosted outside the repo, and no licence for them is stated in the repository.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README at pjreddie/darknet@f6afaab",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c044",
-      "claim": "community PyTorch port abeardear/pytorch-YOLO-v1, MIT",
+      "claim": "the community PyTorch version is experimental and differs from the paper: it uses a ResNet-50 backbone and drops the fully connected layers.",
       "location": "frontmatter implementations[1]",
       "verdict": "unverifiable",
       "category": "other",
@@ -496,11 +497,15 @@
       "sourceLocator": null,
       "sourceId": "redmon2016-yolo",
       "quoteVerified": null,
-      "note": "No cached source covers this repo or its licence.",
+      "note": "Resolved: LICENSE: \"MIT License Copyright (c) 2018 xiongzihua\". README: \"This is a experimental repository, which are not exactly the same as the original paper\"; \"our backbone network is resnet50, add an extra block to increase the receptive field, in addition, we drop Fully connected layer\". 685 stars.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "LICENSE, README at abeardear/pytorch-YOLO-v1@823c451",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

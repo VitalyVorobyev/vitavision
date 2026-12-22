@@ -1,8 +1,8 @@
 {
   "slug": "normalization",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "ddbfe6f0a6c3c13474fdf3c5ffc8a2d224ce21220fb2abbab9051040486a96aa",
   "sources": [
     {
@@ -186,21 +186,6 @@
       "cacheHash": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
     },
     {
-      "id": "carion2020-detr",
-      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
-      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
-    },
-    {
-      "id": "carion2020-detr",
-      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
-      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
-    },
-    {
-      "id": "carion2020-detr",
-      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
-      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
-    },
-    {
       "id": "robinson2025-rf-detr",
       "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.txt",
       "cacheHash": "7003fbe3febd981654ed7a4c7917a9993e1da431b85a29d21d6c9a62aaf4e798"
@@ -214,6 +199,21 @@
       "id": "robinson2025-rf-detr",
       "cacheFile": "docs/papers/.cache/robinson2025-rf-detr.pdf",
       "cacheHash": "803f2189de2f705a5a7906537cb9ca93448a5352979e505cbd00e86ea5c9505f"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.txt",
+      "cacheHash": "419157a1a3add8a8250698c7e9bdb24d99664b8eadcdf085021eca29622d0d67"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.html",
+      "cacheHash": "e52115fc50525e7271b509028806dac66155a5dd593b7a2990bf7c0bef4db4ca"
+    },
+    {
+      "id": "carion2020-detr",
+      "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
+      "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
     }
   ],
   "status": "verified-with-findings",
@@ -844,11 +844,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The cache is arXiv 1803.08494v3 and carries no ECCV venue line; venue not confirmable from cached sources.",
-      "proposedFix": "None if docs/papers/index.yaml records the ECCV venue; otherwise cite as arXiv.",
-      "resolution": null
+      "note": "Resolved: Crossref 10.1007/978-3-030-01261-8_1: \"Group Normalization\", Wu, He, in \"Computer Vision – ECCV 2018\", LNCS, 2018, pp. 3-19; index entry venue \"ECCV 2018\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1007/978-3-030-01261-8_1",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

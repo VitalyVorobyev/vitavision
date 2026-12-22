@@ -1,8 +1,8 @@
 {
   "slug": "viola-jones-detector",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "2c52f2ec9cb5f0ecced450e60af1effa34db57b3d8fd6ad700e5cdec2d0c5ebf",
   "sources": [
     {
@@ -423,9 +423,13 @@
       "sourceLocator": null,
       "sourceId": "viola2001-detector",
       "quoteVerified": null,
-      "note": "Now explicitly labelled an implementation convention, not presented as the paper's. Resolved.",
+      "note": "Resolved: Label: \"(implementation convention)\". viola2001-detector: \"a set of scales a factor of 1.25 apart\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c034",
@@ -437,11 +441,15 @@
       "sourceLocator": null,
       "sourceId": "viola2001-detector",
       "quoteVerified": null,
-      "note": "Now labelled an implementation convention; the unsourced Remarks sentence ('safe to reject without evaluation') was removed. Resolved. (Stray ';' before the parenthesis is cosmetic.)",
+      "note": "Resolved: Label: \"implementation convention: skip the sub-window if σ ≈ 0 to guard division by zero\". viola2001-detector: \"The variance of an image sub-window\"",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; page label",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 8: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

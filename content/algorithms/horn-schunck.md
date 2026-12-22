@@ -24,8 +24,8 @@ sources:
 relations:
   - type: parallel_foundation_with
     target: lucas-kanade
-    confidence: high
-    caution: "Dense variational vs sparse local LSQ — co-founded optical flow in 1981; pick by problem (dense flow field vs sparse displacement of features)."
+    confidence: medium
+    caution: "Both 1981: dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points."
   - type: extended_by
     target: black-anandan-robust-flow
     confidence: high
@@ -168,7 +168,7 @@ def hs_iteration(ex, ey, et, u, v, alpha2: float):
 - Derivative estimates assume smooth, adequately sampled brightness; high-frequency texture aliases and corrupts $E_x, E_y, E_t$ (§14).
 - The Jacobi update structure is parallel-safe: each pixel's new estimate depends only on the previous iteration's local averages, not on the same pixel's previous value.
 - Replacing the quadratic $\mathcal{E}_b^2$ and $\mathcal{E}_s^2$ terms with redescending M-estimators (Lorentzian or Geman-McClure) yields a piecewise-smooth robust variant that tolerates motion discontinuities and brightness-constancy outliers without an explicit line-process layer; see [black-anandan-robust-flow](/atlas/black-anandan-robust-flow). Robustifying the smoothness term alone is insufficient — the data term must also be robust.
-- [RAFT](/atlas/raft) is a learned alternative that keeps this algorithm's single-flow-field, iteratively-refined structure but replaces the analytic Taylor-approximation data term and hand-derived gradient-descent step with a learned update operator querying an all-pairs correlation volume.
+- [RAFT](/atlas/raft) is a learned alternative that keeps this algorithm's single-flow-field, iteratively-refined structure but replaces the analytic Taylor-approximation data term and hand-derived relaxation update with a learned update operator querying an all-pairs correlation volume.
 
 # References
 

@@ -1,9 +1,9 @@
 {
   "slug": "hrnet",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "a7439ce72710b30b5c943ab81f6a842994632d8710ca7b2642354591dd2b71ba",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9fbeab34ef16392185029eade4d1d838447caad22649060d2c44e35e5b9bb6f5",
   "sources": [
     {
       "id": "sun2019-hrnet",
@@ -649,13 +649,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as an implementation convention, as proposed. 'Not stated in the paper' is correct. Whether these are the official code's conventions cannot be checked: the repo is not cached.",
+      "note": "Resolved: pose_hrnet.py _make_fuse_layers: last downsampling step is Conv2d(3,2,1)+BatchNorm2d, earlier steps add nn.ReLU(True); upsampling is Conv2d(1x1)+BatchNorm2d+nn.Upsample(mode=\"nearest\"). seg_hrnet.py last_layer: Conv2d(kernel_size=1), BatchNorm2d, nn.ReLU, then the classifier Conv2d.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "lib/models/pose_hrnet.py at leoxiaobin/deep-high-resolution-net.pytorch@6f69e46; lib/models/seg_hrnet.py at HRNet/HRNet-Semantic-Segmentation@0bbb288",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c063",
-      "claim": "implementations[0]: commit 6f69e46..., license MIT; 'Official PyTorch release by co-author Bin Xiao; widely ported (mmsegmentation, mmdetection, timm); HRNet-Maintainers organisation'",
+      "claim": "its README lists further implementations in mmpose and timm. The `HRNet` GitHub organisation hosts the segmentation, detection, and facial-landmark variants (HRNetV2 / HRNetV2p).",
       "location": "frontmatter implementations; body Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -663,11 +667,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "No cached source gives the commit, licence, repo ownership, ports or organisation name. The journal mentions only github.com/HRNet and MMDetection. Needs the repo itself.",
+      "note": "Resolved: README: \"This is an official pytorch implementation\"; \"Other implementation: mmpose, ModelScope, timm\"; \"Our HRNet has been applied to ... image classification, objection detection, semantic segmentation and facial landmark\" with links to github.com/HRNet. pose_hrnet.py: \"Written by Bin Xiao\". LICENSE \"MIT License\". Commit exists (2022-12-14), not a fork.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "README.md at leoxiaobin/deep-high-resolution-net.pytorch@6f69e46",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after the relations decisions"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

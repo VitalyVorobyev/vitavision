@@ -150,7 +150,7 @@ The all-MLP decoder (Sec. 3.2, Eq. 4a–4d) operates in four steps. First, per-s
 
 # Implementations
 
-Official NVlabs PyTorch release, with widely-used community ports in HuggingFace Transformers and MMSegmentation.
+Official NVlabs PyTorch release, with community ports in HuggingFace Transformers and MMSegmentation.
 
 # Assessment
 
@@ -171,7 +171,7 @@ Official NVlabs PyTorch release, with widely-used community ports in HuggingFace
 
 **Limitations.**
 
-- The official NVlabs/SegFormer code and NVIDIA-hosted pretrained weights are released under the NVIDIA Source Code License — research and evaluation use only. Commercial deployment requires reimplementing and retraining from scratch; the HuggingFace Transformers and MMSegmentation Apache-2.0 ports do not change the weights' license.
+- The official NVlabs/SegFormer code and NVIDIA-hosted pretrained weights are released under the NVIDIA Source Code License — research and evaluation use only. The restriction extends to derivative works, and the README directs business use to NVIDIA Research Licensing; the HuggingFace Transformers and MMSegmentation Apache-2.0 ports do not change the weights' license.
 - Efficient self-attention with $R = 64$ at stage 1 collapses 64 tokens into one for keys and values — a lossy approximation.
 - Per-pixel classification (versus the mask-classification paradigm introduced by MaskFormer and Mask2Former) limits the architecture to semantic segmentation; instance and panoptic segmentation require architectural changes.
 

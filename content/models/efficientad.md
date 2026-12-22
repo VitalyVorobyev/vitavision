@@ -35,8 +35,8 @@ sources:
 
     The "24x latency reduction vs AST" claim is attributed to this paper's
     own conclusion, not presented as independently verified: AST reports no
-    end-to-end throughput of its own, only student-only inference on a
-    different GPU (rudolph2023-ast note, Table 6).
+    throughput of its own, only per-configuration inference times on MVT3D
+    on a different GPU (RTX 1080 Ti; rudolph2023-ast, Table 6).
 
     No relations authored here. The compared_with edge to patchcore is
     authored on the patchcore page (symmetric, one side only); the
@@ -120,7 +120,7 @@ Under the paper's clean evaluation protocol (early stopping disabled), MVTec AD 
 
 # Implementations
 
-No official open-source implementation accompanies this paper, unlike most of its baselines (AST, DSR, FastFlow, PatchCore, SimpleNet), whose repositories are linked from Appendix B.
+The paper links no implementation of its own, unlike most of its baselines (AST, DSR, FastFlow, PatchCore, SimpleNet), whose repositories are linked from Appendix B.
 
 # Assessment
 

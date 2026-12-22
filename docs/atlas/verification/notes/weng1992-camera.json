@@ -1,33 +1,19 @@
 {
   "slug": "weng1992-camera",
   "kind": "note",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "8f7eeb8aee85d779a2a09c173ba1b07dbbda62f6f29685fb3e64ac5b7fd695be",
   "sources": [
     {
       "id": "weng1992-camera",
       "cacheFile": "docs/papers/.cache/weng1992-camera.txt",
-      "cacheHash": "d486c2b2661ecb353b0a002b0e052fc4ac0e138835be078790a0762c60c7e0ad",
-      "reason": "internal_inconsistency: The wide-angle lens is 'f = 8.5' in §V-B-1 and the Fig. 8 caption but 'f = 8 mm' in the §V-B-4 heading and the Table IV/V captions; the .txt cache is two-column OCR with garbled equations and tables (Table II g4 column and Table III triangulation block unreadable), so these were read from the PDF pages."
+      "cacheHash": "d486c2b2661ecb353b0a002b0e052fc4ac0e138835be078790a0762c60c7e0ad"
     },
     {
       "id": "weng1992-camera",
       "cacheFile": "docs/papers/.cache/weng1992-camera.pdf",
-      "cacheHash": "bace8c8824076176b38eddb96d54a9426634585704b2bf1915c2138a50d989e0",
-      "reason": "internal_inconsistency: The wide-angle lens is 'f = 8.5' in §V-B-1 and the Fig. 8 caption but 'f = 8 mm' in the §V-B-4 heading and the Table IV/V captions; the .txt cache is two-column OCR with garbled equations and tables (Table II g4 column and Table III triangulation block unreadable), so these were read from the PDF pages."
-    },
-    {
-      "id": "tsai1987-versatile",
-      "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ddaf6072011c8b22992fd52acc953b742c630bbc4af67f17b989640a3684a515",
-      "reason": "text-empty: tsai1987-versatile.txt is 22 bytes (scanned PDF); Tsai claims were checked visually on PDF p. 328 and are recorded as unverifiable."
-    },
-    {
-      "id": "tsai1987-versatile",
-      "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
-      "reason": "text-empty: tsai1987-versatile.txt is 22 bytes (scanned PDF); Tsai claims were checked visually on PDF p. 328 and are recorded as unverifiable."
+      "cacheHash": "bace8c8824076176b38eddb96d54a9426634585704b2bf1915c2138a50d989e0"
     },
     {
       "id": "zhang2000-flexible",
@@ -38,6 +24,16 @@
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
       "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
+    },
+    {
+      "id": "tsai1987-versatile",
+      "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
     }
   ],
   "status": "verified-with-findings",
@@ -731,5 +727,6 @@
       }
     }
   ],
-  "omissions": []
+  "omissions": [],
+  "runNote": "source text cache replaced by OCR on 2026-12-22; items carried over from 2026-12-12 (claude-opus-5-5)"
 }

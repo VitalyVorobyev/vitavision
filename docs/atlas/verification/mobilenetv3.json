@@ -1,9 +1,9 @@
 {
   "slug": "mobilenetv3",
   "kind": "model",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "e52d9c8353e23440eb8303bad8c1676da04c9de8e1b572b2bbb4c77d50042a64",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ad1834b4c86c16b2a06ce2bd9c8b8cb62b81ac3fab2eec15d7f9c004fa72fbc1",
   "sources": [
     {
       "id": "howard2019-mobilenetv3",
@@ -535,13 +535,17 @@
       "sourceLocator": null,
       "sourceId": "howard2019-mobilenetv3",
       "quoteVerified": null,
-      "note": "Neither the MobileNetV3 nor the MobileNetV2 cache defines ReLU6 explicitly. The definition is the standard one and is correct.",
-      "proposedFix": "Keep as a standard definition (no citation needed) or drop it from the cited notes.",
-      "resolution": null
+      "note": "Resolved: pytorch/pytorch v2.5.0 torch/nn/modules/activation.py, class ReLU6: \"\\text{ReLU6}(x) = \\min(\\max(0,x), 6)\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "torch/nn/modules/activation.py at pytorch/pytorch v2.5.0",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c040",
-      "claim": "Official TensorFlow-slim release; torchvision's port is the de-facto PyTorch reference.",
+      "claim": "torchvision provides a PyTorch port.",
       "location": "Implementations",
       "verdict": "unverifiable",
       "category": "other",
@@ -549,9 +553,13 @@
       "sourceLocator": null,
       "sourceId": "howard2019-mobilenetv3",
       "quoteVerified": null,
-      "note": "The paper names no code release (it only mentions contributing an h-swish op to TFLite). Repo facts need the repos themselves.",
+      "note": "Resolved: tensorflow/models@451906e research/slim/nets/mobilenet/README.md: \"This folder contains building code for MobileNetV2 and MobilenetV3 networks\", with \"Mobilenet V3 Imagenet Checkpoints\"; pytorch/vision@78839c2 tree: torchvision/models/mobilenetv3.py.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "research/slim/nets/mobilenet/README.md at tensorflow/models@451906e",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c041",
@@ -563,9 +571,13 @@
       "sourceLocator": null,
       "sourceId": "howard2019-mobilenetv3",
       "quoteVerified": null,
-      "note": "No cached source covers the repo, commit or licence.",
+      "note": "Resolved: Commit exists (2020-05-26), not a fork; LICENSE: \"Copyright 2016 The TensorFlow Authors. ... Apache License Version 2.0, January 2004\"; mobilenet_v3.py in research/slim/nets/mobilenet/.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE at tensorflow/models@451906e",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c042",
@@ -577,9 +589,13 @@
       "sourceLocator": null,
       "sourceId": "howard2019-mobilenetv3",
       "quoteVerified": null,
-      "note": "No cached source covers the repo, commit or licence.",
+      "note": "Resolved: Commit exists (2026-04-16), not a fork; LICENSE: \"BSD 3-Clause License\"; tree: torchvision/models/mobilenetv3.py.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "LICENSE at pytorch/vision@78839c2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c056",
@@ -591,9 +607,13 @@
       "sourceLocator": null,
       "sourceId": "poudel2019-fast-scnn",
       "quoteVerified": null,
-      "note": "Neither paper cites or benchmarks the other, so no source positions them. The caution is accurate: Fast-SCNN reports fps 'on a modern GPU (Nvidia Titan Xp (Pascal))', and MobileNetV3's Table 7 times are Pixel 3 CPU. Low confidence with this caution is an honest editorial link.",
+      "note": "Resolved: Page label: confidence low, caution \"No head-to-head; MobileNetV3 times are Pixel-3 CPU, Fast-SCNN GPU.\" Fast-SCNN: \"on a modern GPU (Nvidia Titan Xp (Pascal))\"; MobileNetV3: \"CPU time measured on a single large core of Pixel 3\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; poudel2019-fast-scnn; howard2019-mobilenetv3 Table 7",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c057",
@@ -605,11 +625,15 @@
       "sourceLocator": null,
       "sourceId": "yu2018-bisenet",
       "quoteVerified": null,
-      "note": "Neither paper positions the other. The caution is accurate: BiSeNet reports '105 FPS on one NVIDIA Titan XP card', and MobileNetV3 times Pixel-3 CPU. Low confidence with this caution is an honest editorial link.",
+      "note": "Resolved: Page label: confidence low, caution \"No head-to-head; BiSeNet targets desktop-GPU real time, MobileNetV3 LR-ASPP mobile CPU.\" BiSeNet: \"105 FPS on one NVIDIA Titan XP card\"; MobileNetV3: \"CPU time measured on a single large core of Pixel 3\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; yu2018-bisenet; howard2019-mobilenetv3 Table 7",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 5, after the relations decisions"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

@@ -188,7 +188,7 @@ Schedule: Adam, base learning rate 1e-3, decayed to 1e-4 at epoch 170 and 1e-5 a
 
 # Implementations
 
-Official PyTorch release by co-author Bin Xiao; widely ported (mmsegmentation, mmdetection, timm) and extended via the HRNet-Maintainers organisation to segmentation, detection, and face-alignment variants (HRNetV2 / HRNetV2p).
+Official PyTorch release by co-author Bin Xiao; its README lists further implementations in mmpose and timm. The `HRNet` GitHub organisation hosts the segmentation, detection, and facial-landmark variants (HRNetV2 / HRNetV2p).
 
 # Assessment
 

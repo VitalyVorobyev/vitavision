@@ -120,7 +120,7 @@ The official `cvg/LightGlue` PyTorch package ships pretrained matcher weights fo
 - On MegaDepth-1500, the adaptive LightGlue+SuperPoint variant matches SuperGlue's pose accuracy (LO-RANSAC AUC 66.3 / 79.0 / 87.9 vs SuperGlue 65.8 / 78.7 / 87.5) at 31.4 ms vs 70.0 ms — over 2× faster (Table 2).
 - Ablation (Table 4, synthetic homographies, equal 5M-sample training budget) shows higher precision (86.8 vs 74.6) and recall (96.3 vs 90.5) than SuperGlue; the authors attribute this to faster convergence and note SuperGlue reaches similar accuracy with long-enough training (§5.4).
 - Adaptive compute is most effective on easy pairs: average stopping layer 4.7 on easy inputs yields a 1.86× speedup per pair; Figure 1 reports accuracy "closer to the dense matcher LoFTR at an 8× higher speed" for the optimized model (efficient self-attention); Table 2's default timings give 181 ms vs 44.2 ms (about 4×)
-- The LightGlue matcher itself (code + the five released matcher checkpoints `*_lightglue.pth`) is Apache-2.0, removing the SuperGlue Magic-Leap restriction on the matcher half of the pipeline. Front-end licenses are heterogeneous and must be reviewed separately — see Limitations.
+- The LightGlue matcher itself (code + the released matcher checkpoints `*_lightglue.pth`) is Apache-2.0, removing the SuperGlue Magic-Leap restriction on the matcher half of the pipeline. Front-end licenses are heterogeneous and must be reviewed separately — see Limitations.
 
 **Limitations.**
 

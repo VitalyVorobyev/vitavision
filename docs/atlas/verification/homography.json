@@ -1,33 +1,69 @@
 {
   "slug": "homography",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "a52ced4716f56253f1472b8338ac7858b0e8418b29282965146f7149938a23f4",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ce76db9f1d3aa6be71eae23f592bf3b63ed55af9e9b08ded162757bb3f95ed17",
   "sources": [
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
-      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
-      "reason": "source_version_mismatch: Cache is the ICCV 1995 paper 'In Defence of the 8-point Algorithm' (URL ICCV-final/fundamental.pdf; Zhang cites it as ICCV 1995 pp. 1064-1070); the index and the page cite IEEE TPAMI 19(6), 1997, a longer journal version. Claims were judged against the ICCV version."
+      "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c"
     },
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
-      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
-      "reason": "source_version_mismatch: Cache is the ICCV 1995 paper 'In Defence of the 8-point Algorithm' (URL ICCV-final/fundamental.pdf; Zhang cites it as ICCV 1995 pp. 1064-1070); the index and the page cite IEEE TPAMI 19(6), 1997, a longer journal version. Claims were judged against the ICCV version."
+      "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.txt",
-      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d",
-      "reason": "source_version_mismatch: Cache is Microsoft Research technical report MSR-TR-98-71 (last updated 2008); the index and page cite IEEE TPAMI 22(11), 2000. Content and section numbering appear equivalent; claims judged against the report."
+      "cacheHash": "35ee089e8ae8ddf1c1fbec3a8a68d1984e58c4ec7e7e683c65b24567a6fc5b2d"
     },
     {
       "id": "zhang2000-flexible",
       "cacheFile": "docs/papers/.cache/zhang2000-flexible.pdf",
-      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba",
-      "reason": "source_version_mismatch: Cache is Microsoft Research technical report MSR-TR-98-71 (last updated 2008); the index and page cite IEEE TPAMI 22(11), 2000. Content and section numbering appear equivalent; claims judged against the report."
+      "cacheHash": "b550996ade9c8cea7131a0be6059ce4ffd248e0f0562381abb94b76ca2d83bba"
+    },
+    {
+      "id": "hartley1999-projective-rectification",
+      "cacheFile": "docs/papers/.cache/hartley1999-projective-rectification.txt",
+      "cacheHash": "facd5e5ff923ed6c3394605009061b758b2e264581e9300d3209493ab03582d1"
+    },
+    {
+      "id": "hartley1999-projective-rectification",
+      "cacheFile": "docs/papers/.cache/hartley1999-projective-rectification.pdf",
+      "cacheHash": "81b9ca09af5bb28edf35e4ecd1ddd469a5cfa689c53474b0fa829fc8d99ee7d4"
+    },
+    {
+      "id": "loop1999-rectifying-homographies",
+      "cacheFile": "docs/papers/.cache/loop1999-rectifying-homographies.txt",
+      "cacheHash": "bad87191ecc839de151391a71a7564c3590d7b62a0a521761cd5785b7ef72b7c"
+    },
+    {
+      "id": "loop1999-rectifying-homographies",
+      "cacheFile": "docs/papers/.cache/loop1999-rectifying-homographies.pdf",
+      "cacheHash": "f6364e481a01781f4168595033612ae6a00aad5fa309970900f5e835bedf0503"
+    },
+    {
+      "id": "fusiello2000-compact-rectification",
+      "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.txt",
+      "cacheHash": "22490f0853ad528112b86241ab5f6bd53f276450805ca5ba848e77c2f99ae27f"
+    },
+    {
+      "id": "fusiello2000-compact-rectification",
+      "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.pdf",
+      "cacheHash": "c7338ce3f6c87a5e61362286aa8623fbc5907ef6bdb9685d3f25922722045d1f"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
     }
   ],
   "status": "verified-with-findings",
@@ -337,9 +373,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Standard projective-geometry fact (collinearity follows from the line rule in c004), but neither cached source (Hartley 8-point, Zhang calibration) states invariance of collinearity or cross-ratio. The page's own reference to Hartley-Zisserman / Faugeras is not a listed source. Re-check: unchanged; may stay as textbook background if the one-line justification is added.",
-      "proposedFix": "Append after the sentence: 'Collinearity follows from the line rule: if $\\mathbf{l}^\\top\\mathbf{x}_i = 0$ then $(H^{-T}\\mathbf{l})^\\top H\\mathbf{x}_i = 0$.' Otherwise may stay.",
-      "resolution": null
+      "note": "Resolved: Derivation. Collinearity: l^T x_i = 0 implies (H^-T l)^T (H x_i) = l^T H^-1 H x_i = 0. Cross-ratio: write points on a line as a + t b; they map to Ha + t Hb with the same parameter t, and the cross-ratio depends only on the four values t. Parallelism is not preserved in general because the line at infinity maps to H^-T l_inf, which equals l_inf only for affine H.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "derivation from x -> Hx, l -> H^-T l",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c009",
@@ -351,13 +391,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Fixed: now restricted to planar surfaces/facets, which is correct (it is the same plane-to-image case as c007). Still no cached source; may stay.",
+      "note": "Resolved: Derivation: a plane point with texture coordinates (a, b) is X = X0 + a e1 + b e2, so its image is P [e1 e2 X0; 0 0 1] (a, b, 1)^T, a 3x3 map that is invertible when the camera centre is off the plane; same argument as zhang2000-flexible eq. (2), H = A[r1 r2 t].",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "derivation; zhang2000-flexible eq. 2",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c011",
-      "claim": "Forward mapping leaves holes; inverse mapping x = H^{-1}x' guarantees coverage and is standard; the sample is typically taken by bilinear interpolation.",
+      "claim": "- zhang2000-flexible - hartley1999-projective-rectification - loop1999-rectifying-homographies - fusiello2000-compact-rectification - zaragoza2013-apap ---",
       "location": "Applying a homography: warping and resampling, line 70",
       "verdict": "not-in-source",
       "category": "other",
@@ -365,9 +409,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now hedged ('typically'). Standard warping practice, correct, no cached source. May stay.",
+      "note": "Resolved: docs/papers/.cache/hartley1999-projective-rectification Sec. 6.2: \"For each pixel location (that is, point with integer coordinates) u^ in W^, the corresponding location u = H^-1 u^ in J is computed [...] Since point u will not have integer coordinates, it is necessary in determining the colour of u to interpolate.\" fusiello2000-compact-rectification Sec. 4: \"the gray levels of the rectified image are computed by bilinear interpolation.\" Holes under forward mapping: finitely many source pixels map to generally non-integer points, so some destination pixels receive none (e.g. any magnification above 1).",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "hartley1999-projective-rectification Sec. 6.2; fusiello2000-compact-rectification Sec. 4",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c027",
@@ -379,9 +427,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Now explicitly attributed as an implementation convention 'not from a cited source'. Resolved per contract; may stay.",
+      "note": "Resolved: Label: 'As an implementation convention (not from a cited source)'. zhang2000-flexible App. A refines H by Levenberg-Marquardt and notes the 9-vector x \"is defined up to a scale factor\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; label \"implementation convention\"; zhang2000-flexible App. A",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c031",
@@ -393,9 +445,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "The 4-point uniqueness follows from c023, but the RANSAC usage and the 1-3 px threshold are in no cached source (the ransac prerequisite page has no primary source). Re-check: the threshold is now explicitly labelled 'a common practice value, not from a cited source'. May stay.",
+      "note": "Resolved: Label: 'a common practice value, not from a cited source'. opencv/opencv@86f1d8e0622676ed184af2de1350410e7fdc7935 calib3d.hpp L818-819: \"it usually makes sense to set this parameter somewhere in the range of 1 to 10\" (pixels), L864 default ransacReprojThreshold = 3. zaragoza2013-apap Sec. 3: \"using RANSAC with DLT as the minimal solver for a global homography\". Iterations: log(0.01)/log(1-0.5^4) = 71.4, so N >= 72.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled editorial; label \"a common practice value\"; OpenCV findHomography; zaragoza2013-apap Sec. 3",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c038",
@@ -407,9 +463,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Wording hedged per the earlier fix. APAP's primary source is not among this page's resolved sources; verified on the apap-image-stitching page's own ledger. May stay.",
+      "note": "Resolved: zaragoza2013-apap Sec. 2.2: \"since (8) assigns higher weights to data closer to x*, the projective warp H* better respects the local structure around x*\"; \"We call this estimation procedure Moving DLT\"; Sec. 3: \"all pixels within the same cell are warped using the same H*\"; Sec. 4.1: \"The baseline warp (global homography via DLT on inliers)\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "zaragoza2013-apap Sec. 2.2, 3, 4.1",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c039",
@@ -421,13 +481,17 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Hedged per dictation. No cached source covers the survey; may stay.",
+      "note": "Resolved: hartley1999 Sec. 4 (transformations H, H'); loop1999 abstract: \"decomposing each homography into a specialized projective transform, a similarity transform, followed by a shearing transform\"; fusiello2000 Sec. 4: \"the 3 x 3 matrix T1 = Qn1 Qo1^-1\". content/concepts/stereo-rectification.md L30: \"For three of the four methods below, phi and phi' are 3x3 projective homographies\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "hartley1999, loop1999, fusiello2000; stereo-rectification page L30",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c040",
-      "claim": "hartley-projective-rectification computes a rectifying homography pair from F alone by linear least-squares disparity minimization; loop-zhang-rectification factors it as projective x similarity x shear minimizing distortion; fusiello-compact-rectification derives it from calibrated projection matrices sharing a common orientation (Euclidean rectification).",
+      "claim": "computes a rectifying homography pair from the fundamental matrix and the point matches, without camera matrices, fixed by linear least-squares disparity minimization.",
       "location": "Where it appears, lines 121-123",
       "verdict": "not-in-source",
       "category": "attribution",
@@ -435,9 +499,13 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "None of these methods' primary sources are among the page's sources or the resolved related sources (these bullets are not links). Re-check: unchanged. These summarize other Atlas pages, which are verified against their own primary sources on their own ledgers; may stay.",
+      "note": "Resolved: hartley1999-projective-rectification Sec. 1: \"the present method does not need the camera matrices, but relies on point correspondences alone\"; Sec. 4: \"these vectors may be computed from the matched points u_i <-> u_i'\" and \"This is a simple linear least-squares parameter minimization problem\". loop1999 abstract (projective, similarity, shearing; \"image distortion due to rectification is minimized\") and fusiello2000 Sec. 4 (\"the new orientation (the same for both cameras)\") confirm the other two bullets.",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "fixed",
+        "ref": "hartley1999-projective-rectification Sec. 1, 4",
+        "date": "2026-12-22"
+      }
     },
     {
       "id": "c043",
@@ -449,11 +517,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Fixed: the unverifiable chapter mappings were removed. The books are still not in sources/cached; bibliographic entries may stay.",
+      "note": "Resolved: Crossref 10.1017/CBO9780511811685: \"Multiple View Geometry in Computer Vision\", Hartley, Zisserman, Cambridge University Press, edition 2, 2004. Crossref 10.1017/s0263574700018063 (Robotica review): \"Three-Dimensional Computer Vision: A Geometric Viewpoint by Olivier Faugeras The MIT Press [...] 1993\".",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1017/CBO9780511811685; doi:10.1017/s0263574700018063",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

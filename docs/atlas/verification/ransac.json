@@ -1,8 +1,8 @@
 {
   "slug": "ransac",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "1dd3b3df473a915ca41a9bc1696889b29cb4d6e9194f14b9990a34f2bcf5bc4a",
   "sources": [
     {
@@ -66,12 +66,6 @@
       "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
     },
     {
-      "id": "daniilidis1999-hand-eye",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/daniilidis1999-hand-eye.txt, docs/papers/.cache/daniilidis1999-hand-eye.pdf)"
-    },
-    {
       "id": "zaragoza2013-apap",
       "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
       "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
@@ -104,20 +98,27 @@
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.txt",
-      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04",
-      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index title is 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'. c070 was judged against the cached arXiv text."
+      "cacheHash": "f4fe39841ebd4d4441629c4f011be8e6b032a821c98995d062668825e1263d04"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.html",
-      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db",
-      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index title is 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'. c070 was judged against the cached arXiv text."
+      "cacheHash": "02ade306cb75cb3cbe9268e448fccacedbaa147a45089affc0edf38c313588db"
     },
     {
       "id": "zhang2022-learning-based",
       "cacheFile": "docs/papers/.cache/zhang2022-learning-based.pdf",
-      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5",
-      "reason": "source_version_mismatch: Cache is arXiv:2202.00158v3 titled 'Learning-Based Framework for Camera Calibration with Distortion Correction and High Precision Feature Detection'; the index title is 'Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration'. c070 was judged against the cached arXiv text."
+      "cacheHash": "8c65cd0aae1005e34500d0bfaa8ebf0031214357ccac6f6c959217bcf44ef0a5"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
+      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
+      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4"
     }
   ],
   "status": "verified-with-findings",
@@ -697,11 +698,15 @@
       "sourceLocator": null,
       "sourceId": "daniilidis1999-hand-eye",
       "quoteVerified": null,
-      "note": "Source cache MISSING (daniilidis1999-hand-eye). Needs the paper text.",
+      "note": "Resolved: all motions enter one SVD: \"Given n motor motions\" (Sect. 6, step 1); no rejection step follows",
       "proposedFix": null,
-      "resolution": null
+      "resolution": {
+        "status": "accepted",
+        "ref": "daniilidis1999-hand-eye Sect. 6",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

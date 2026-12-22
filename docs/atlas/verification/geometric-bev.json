@@ -1,27 +1,24 @@
 {
   "slug": "geometric-bev",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
   "pageHash": "573cfbfdf7dc9edb0e62f3d6a7c8f96fa7123ae8de523242866f6c24d69054ba",
   "sources": [
     {
       "id": "abbas2019-bev",
       "cacheFile": "docs/papers/.cache/abbas2019-bev.txt",
-      "cacheHash": "40cc7eefa7f4e8ea0ee6d109283dbbffd8484a22ecf9d1281ec21c24aa31d306",
-      "reason": "source_version_mismatch: The .html (ar5iv) abstract carries a code-availability link that the .txt/.pdf abstract lacks, so they are likely different arXiv versions; all equations and constants checked agree between them."
+      "cacheHash": "40cc7eefa7f4e8ea0ee6d109283dbbffd8484a22ecf9d1281ec21c24aa31d306"
     },
     {
       "id": "abbas2019-bev",
       "cacheFile": "docs/papers/.cache/abbas2019-bev.html",
-      "cacheHash": "f2ade8dccf8581d307c217606692059561f34e7c1e93d57d8a900924aa5cf5ab",
-      "reason": "source_version_mismatch: The .html (ar5iv) abstract carries a code-availability link that the .txt/.pdf abstract lacks, so they are likely different arXiv versions; all equations and constants checked agree between them."
+      "cacheHash": "f2ade8dccf8581d307c217606692059561f34e7c1e93d57d8a900924aa5cf5ab"
     },
     {
       "id": "abbas2019-bev",
       "cacheFile": "docs/papers/.cache/abbas2019-bev.pdf",
-      "cacheHash": "4836fbd7e2ac40a1fa8c7321a8abba1f0b02921eb5a06e30200534a1a6c647d3",
-      "reason": "source_version_mismatch: The .html (ar5iv) abstract carries a code-availability link that the .txt/.pdf abstract lacks, so they are likely different arXiv versions; all equations and constants checked agree between them."
+      "cacheHash": "4836fbd7e2ac40a1fa8c7321a8abba1f0b02921eb5a06e30200534a1a6c647d3"
     },
     {
       "id": "he2016-resnet",
@@ -395,11 +392,15 @@
       "sourceLocator": null,
       "sourceId": null,
       "quoteVerified": null,
-      "note": "Authors, title and arXiv id 1905.02231 match the cache; the venue 'ICCV Workshops, 2019' is not stated in any cached copy.",
-      "proposedFix": "Confirm the venue against the index entry / published version.",
-      "resolution": null
+      "note": "Resolved: Crossref: \"A Geometric Approach to Obtain a Bird's Eye View From an Image\", Abbas, Zisserman, 2019 IEEE/CVF International Conference on Computer Vision Workshop (ICCVW), pp. 4095-4104, 2019-10",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "doi:10.1109/ICCVW.2019.00504",
+        "date": "2026-12-22"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "batch 3, after fixes (targeted re-verification)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

@@ -136,7 +136,7 @@ pub fn ransac<M: RansacModel>(
 - Iteration count is exponentially sensitive to $w$: $E[k] = w^{-s}$, so halving $w$ with $s = 4$ raises $E[k]$ from 16 to 256 (§II.B). For $w = 0.2$ and $s = 4$, $E[k] = 625$.
 - High variance of the trial count: $\mathrm{SD}(k) \approx E[k]$ for small $w^s$ (§II.B), so $k = E[k]$ yields only ~63% success probability. Fischler and Bolles suggest $2$–$3\times E[k]$ trials ($2.3\times$ for $p = 0.90$, $3.0\times$ for $p = 0.95$); higher $p$ needs more, $k \approx \ln(1/(1-p))\,E[k]$.
 - Founding application — the Location Determination Problem (§IV.B–E): camera pose from aerial-image landmark correspondences, $w \in \{0.8, 0.6\}$, final standard deviations of the camera parameters X: 0.1 ft, Y: 6.4 ft, Z: 2.1 ft, Heading: 0.01°, Pitch: 0.10°, Roll: 0.12° on a 4000 ft real-image benchmark.
-- See [`ransac`](/atlas/ransac) for the four design axes — sampling, verification, local optimisation, threshold treatment — that organise the modern RANSAC family.
+- See [`ransac`](/atlas/ransac) for a survey of the modern RANSAC family along four design axes: sampling, verification, local optimisation, and threshold treatment.
 - [LO-RANSAC](/atlas/lo-ransac) adds a local-optimization step whenever a new best hypothesis is found, correcting the implicit assumption that a minimal-sample model already matches all inliers; it makes no new assumptions about the data and reaches the same termination guarantee in roughly two to three times fewer samples.
 
 # References

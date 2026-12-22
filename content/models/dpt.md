@@ -100,7 +100,7 @@ Reassembly runs at four fixed layer taps per backbone: $l = \{5, 12, 18, 24\}$ f
 
 # Implementations
 
-Official PyTorch release under the MIT license; no weights license has been verified.
+Official PyTorch release under the MIT license; the repository states no separate license for the weights.
 
 # Assessment
 

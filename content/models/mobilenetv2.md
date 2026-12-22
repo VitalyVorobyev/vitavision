@@ -102,7 +102,7 @@ This block differs from the MobileNetV3 block: there is no squeeze-and-excitatio
 
 # Implementations
 
-Official TensorFlow-Slim release; torchvision provides the de-facto PyTorch reference.
+Official TensorFlow-Slim release; torchvision provides a community PyTorch implementation.
 
 # Assessment
 

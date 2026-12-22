@@ -1,6 +1,16 @@
-import type { PuzzlePoleCorner, PuzzlePoleDetectResult, PuzzlePoleSpec } from "../../types";
-import { generateId, gridFromWasm, mergeConfig, qualityFromWasm, toPointOrNull, unwrapMaps } from "./util";
+import type { CalibRawRun, PuzzlePoleCorner, PuzzlePoleDetectResult, PuzzlePoleSpec } from "../../types";
+import {
+    covarianceFromWasm,
+    generateId,
+    gridFromWasm,
+    mergeConfig,
+    plainRawRun,
+    qualityFromWasm,
+    toPointOrNull,
+    unwrapMaps,
+} from "./util";
 import { getCalibModule } from "./modules";
+import { sweepConfigs, sweepOn, withoutSweep } from "./sweep";
 
 /**
  * The raw `PuzzlePoleDetection` of @vitavision/calib-targets 0.18 (`detect_puzzlepole`), as the
@@ -32,6 +42,7 @@ export function adaptPuzzlepoleResult(
 
     const corners: PuzzlePoleCorner[] = (r?.corners ?? []).map((c) => {
         const position = toPointOrNull(c.position) ?? { x: 0, y: 0 };
+        const covariance = covarianceFromWasm(c.position_covariance);
         return {
             id: generateId(),
             // calib-targets reports the centre of pixel `i` at `i`: the editor's own frame, no shift.
@@ -42,6 +53,7 @@ export function adaptPuzzlepoleResult(
             master_id: typeof c.id === "number" ? c.id : null,
             surface_position: toPointOrNull(c.surface_position),
             object_position: objectPoint(c.object_position),
+            ...(covariance && { covariance }),
         };
     });
 
@@ -75,7 +87,8 @@ export function adaptPuzzlepoleResult(
  * (`schemas/puzzlepole_params.json`): the ChESS front-end under `chess`, the chessboard detector,
  * the pole spec and the decoder. It is merged over `default_puzzlepole_params(..)` for the pole it
  * names, so a document with fields missing is completed rather than rejected; an unsupported
- * circumference or seam row throws the library's own message.
+ * circumference or seam row throws the library's own message. With the app's `sweep: true` beside its
+ * keys the library's presets for that pole run instead (see `sweep.ts`).
  *
  * `detect_puzzlepole` returns `null` when no pole decodes (it throws only on invalid input), so a
  * miss is an empty result, as for the other board detectors.
@@ -84,9 +97,10 @@ export async function handlePuzzlepole(
     pixels: Uint8Array,
     width: number,
     height: number,
-    config: Record<string, unknown>,
-): Promise<PuzzlePoleDetectResult> {
+    stored: Record<string, unknown>,
+): Promise<PuzzlePoleDetectResult & { raw: CalibRawRun }> {
     const mod = await getCalibModule();
+    const config = withoutSweep(stored);
     const gray = mod.rgba_to_gray(pixels, width, height);
 
     const pole = (config.pole ?? {}) as Record<string, unknown>;
@@ -98,8 +112,12 @@ export async function handlePuzzlepole(
     const params = mergeConfig(unwrapMaps(defaults) as Record<string, unknown>, config);
 
     const t0 = performance.now();
-    const raw = unwrapMaps(mod.detect_puzzlepole(width, height, gray, null, params));
+    const configs = sweepOn(stored) ? sweepConfigs(mod.puzzlepole_sweep_for_pole(params.pole), "pole", params) : null;
+    const detection: unknown = configs
+        ? mod.detect_puzzlepole_best(width, height, gray, configs)
+        : mod.detect_puzzlepole(width, height, gray, null, params);
     const runtimeMs = performance.now() - t0;
 
-    return adaptPuzzlepoleResult(raw, runtimeMs, width, height);
+    const raw = plainRawRun({ config: configs ? { sweep: true, configs } : params, result: detection });
+    return { ...adaptPuzzlepoleResult(raw.result, runtimeMs, width, height), raw };
 }

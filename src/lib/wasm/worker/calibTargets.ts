@@ -9,12 +9,16 @@ import {
     mergeConfig,
     unwrapMaps,
     qualityFromWasm,
+    covarianceFromWasm,
+    plainRawRun,
     mapTargetBundle,
     type TargetBundle,
     type RawTargetBundle,
     type ScreenBundle,
 } from "./util";
 import { getCalibModule } from "./modules";
+import { sweepConfigs, sweepOn, withoutSweep } from "./sweep";
+import type { CalibRawRun } from "../../types";
 
 export function adaptCalibTargetResult(
     raw: unknown,
@@ -71,6 +75,7 @@ export function adaptCalibTargetResult(
         // GridCoords{i,j} to Coord{u,v}; map it back onto the internal {i,j}
         // shape the rest of the app (overlays, feature meta) still uses.
         const grid = gridFromWasm(c.grid);
+        const covariance = covarianceFromWasm(c.position_covariance);
         return {
             id: generateId(),
             x: pos.x,
@@ -84,6 +89,7 @@ export function adaptCalibTargetResult(
             // Prefer input_index, then id, then fall back to array position.
             corner_id: (c.input_index as number) ?? (c.id as number) ?? idx,
             target_position: toPointOrNull(c.target_position),
+            ...(covariance && { covariance }),
         };
     });
 
@@ -230,6 +236,137 @@ const asRecord = (value: unknown, what: string): Record<string, unknown> => {
     return value as Record<string, unknown>;
 };
 
+/** The library's answer to one run, in the internal shape, and the raw run beside it. */
+interface BoardRun {
+    /** What `adaptCalibTargetResult` takes; null when nothing was found. */
+    detected: unknown;
+    raw: CalibRawRun;
+}
+
+type CalibModule = Awaited<ReturnType<typeof getCalibModule>>;
+type ConfigRecord = Record<string, unknown>;
+
+interface GrayImage {
+    gray: Uint8Array;
+    width: number;
+    height: number;
+}
+
+/** The corners and `quality` every detection has; the rest depends on the target. */
+interface RawDetection {
+    corners: unknown[];
+    quality: unknown;
+    cell_size?: number | null;
+    markers?: unknown[];
+    alignment?: unknown;
+}
+
+function runChessboard(
+    mod: CalibModule,
+    { gray, width, height }: GrayImage,
+    config: ConfigRecord,
+    sweep: boolean,
+): BoardRun {
+    const chess = mergeConfig(
+        mod.default_chess_config() as ConfigRecord,
+        asRecord(config.chess ?? {}, "chessboard config.chess"),
+    );
+    const params = mergeConfig(
+        mod.default_chessboard_params() as ConfigRecord,
+        asRecord(config.params ?? {}, "chessboard config.params"),
+    );
+    // The chessboard sweep takes the user's whole front-end as an argument; its configs have none.
+    const configs = sweep ? (mod.chessboard_sweep_default() as ConfigRecord[]) : null;
+    const result = (
+        configs
+            ? mod.detect_chessboard_best(width, height, gray, chess, configs)
+            : mod.detect_chessboard(width, height, gray, chess, params)
+    ) as RawDetection | null;
+    return {
+        // 0.18 returns { corners, cell_size, quality }. Re-wrap into the internal
+        // { detection: { kind, corners } } shape adaptCalibTargetResult and the rest
+        // of the app expect.
+        detected: result && {
+            detection: { kind: "chessboard", corners: result.corners },
+            cell_size: result.cell_size,
+            quality: result.quality,
+        },
+        raw: { config: configs ? { sweep: true, chess, configs } : { chess, params }, result },
+    };
+}
+
+function runCharuco(
+    mod: CalibModule,
+    { gray, width, height }: GrayImage,
+    config: ConfigRecord,
+    sweep: boolean,
+): BoardRun {
+    // The defaults depend on the board (marker size, dictionary), so they are asked for
+    // with the board the config describes.
+    const { rows, cols, marker_size_rel, dictionary } = asRecord(config.board, "charuco config.board") as {
+        rows: number;
+        cols: number;
+        marker_size_rel: number;
+        dictionary: string;
+    };
+    const defaults = mod.default_charuco_params(rows, cols, marker_size_rel, dictionary) as ConfigRecord;
+    const params = mergeConfig(defaults, config);
+    const configs = sweep
+        ? sweepConfigs(mod.charuco_sweep_for_board(rows, cols, marker_size_rel, dictionary), "board", params)
+        : null;
+    // calib-targets 0.18 returns `null` for "no board found" (it used to throw
+    // "chessboard not detected"); invalid input still throws. A miss is an empty result.
+    const result = (
+        configs
+            ? mod.detect_charuco_best(width, height, gray, configs)
+            : mod.detect_charuco(width, height, gray, null, params)
+    ) as RawDetection | null;
+    return {
+        // 0.18 returns { corners, markers, alignment, quality }.
+        detected: result && {
+            detection: { kind: "charuco", corners: result.corners },
+            markers: result.markers,
+            alignment: result.alignment,
+            quality: result.quality,
+        },
+        raw: { config: configs ? { sweep: true, configs } : params, result },
+    };
+}
+
+function runMarkerboard(
+    mod: CalibModule,
+    { gray, width, height }: GrayImage,
+    config: ConfigRecord,
+    sweep: boolean,
+): BoardRun {
+    const params = mergeConfig(mod.default_marker_board_params() as ConfigRecord, config);
+    if (sweep) {
+        // No diagnostics from a sweep: the circle fields stay null.
+        const configs = sweepConfigs(mod.marker_board_sweep_for_board(params.board), "board", params);
+        const result = mod.detect_marker_board_best(width, height, gray, configs) as RawDetection | null;
+        return {
+            detected: result && {
+                detection: { kind: "checkerboard_marker", corners: result.corners },
+                alignment: result.alignment,
+                quality: result.quality,
+            },
+            raw: { config: { sweep: true, configs }, result },
+        };
+    }
+    // 0.10.1 flattened MarkerBoardDetectionResult to { corners, alignment } and
+    // moved circle_candidates / circle_matches / alignment_inliers into the
+    // diagnostics channel. Call the diagnose_* variant and deep-unwrap
+    // its Map-based payload (see unwrapMaps) to keep those fields populated —
+    // the overlay's circle-candidate/match rendering depends on them.
+    const diagnosis = unwrapMaps(mod.diagnose_marker_board(width, height, gray, null, params)) as MarkerBoardDiagnosis;
+    return {
+        detected: adaptMarkerBoardDiagnosis(diagnosis),
+        raw: { config: params, result: diagnosis.result, diagnostics: diagnosis.diagnostics },
+    };
+}
+
+const BOARD_RUNS = { chessboard: runChessboard, charuco: runCharuco, markerboard: runMarkerboard };
+
 /**
  * Run one of the three board detectors. `config` is the package's own params document:
  *
@@ -238,6 +375,8 @@ const asRecord = (value: unknown, what: string): Record<string, unknown> => {
  *   as separate arguments.
  * - charuco / markerboard: `CharucoParams` / `MarkerBoardParams`, which carry their front-end
  *   under `chess`, so the separate argument is `null`.
+ *
+ * With the app's `sweep: true` beside those keys the library's presets run instead (see `sweep.ts`).
  *
  * Each is merged over the library's defaults first, so a document with fields missing (a
  * hand-edited deep link) is completed rather than rejected. `mergeConfig`, not `deepMerge`:
@@ -257,76 +396,11 @@ export async function handleCalibTarget(
     const gray = mod.rgba_to_gray(pixels, width, height);
 
     const t0 = performance.now();
-    let result: unknown;
-
-    if (algorithm === "chessboard") {
-        const chess = mergeConfig(
-            mod.default_chess_config() as Record<string, unknown>,
-            asRecord(config.chess ?? {}, "chessboard config.chess"),
-        );
-        const params = mergeConfig(
-            mod.default_chessboard_params() as Record<string, unknown>,
-            asRecord(config.params ?? {}, "chessboard config.params"),
-        );
-        const raw = mod.detect_chessboard(width, height, gray, chess, params) as {
-            corners: unknown[];
-            cell_size: number | null;
-            quality: unknown;
-        } | null;
-        // 0.18 returns { corners, cell_size, quality }. Re-wrap into the internal
-        // { detection: { kind, corners } } shape adaptCalibTargetResult and the rest
-        // of the app expect.
-        result = raw
-            ? {
-                  detection: { kind: "chessboard", corners: raw.corners },
-                  cell_size: raw.cell_size,
-                  quality: raw.quality,
-              }
-            : null;
-    } else if (algorithm === "charuco") {
-        // The defaults depend on the board (marker size, dictionary), so they are asked for
-        // with the board the config describes.
-        const board = asRecord(config.board, "charuco config.board");
-        const defaults = mod.default_charuco_params(
-            board.rows as number,
-            board.cols as number,
-            board.marker_size_rel as number,
-            board.dictionary as string,
-        ) as Record<string, unknown>;
-        const params = mergeConfig(defaults, config);
-        // calib-targets 0.18 returns `null` for "no board found" (it used to throw
-        // "chessboard not detected"); invalid input still throws. A miss is an empty result.
-        const raw = mod.detect_charuco(width, height, gray, null, params) as {
-            corners: unknown[];
-            markers: unknown[];
-            alignment: unknown;
-            quality: unknown;
-        } | null;
-        // 0.18 returns { corners, markers, alignment, quality }.
-        result = raw
-            ? {
-                  detection: { kind: "charuco", corners: raw.corners },
-                  markers: raw.markers,
-                  alignment: raw.alignment,
-                  quality: raw.quality,
-              }
-            : null;
-    } else {
-        const defaults = mod.default_marker_board_params() as Record<string, unknown>;
-        const params = mergeConfig(defaults, config);
-        // 0.10.1 flattened MarkerBoardDetectionResult to { corners, alignment } and
-        // moved circle_candidates / circle_matches / alignment_inliers into the
-        // diagnostics channel. Call the diagnose_* variant and deep-unwrap
-        // its Map-based payload (see unwrapMaps) to keep those fields populated —
-        // the overlay's circle-candidate/match rendering depends on them.
-        result = adaptMarkerBoardDiagnosis(
-            unwrapMaps(mod.diagnose_marker_board(width, height, gray, null, params)) as MarkerBoardDiagnosis,
-        );
-    }
-
+    const image = { gray, width, height };
+    const { detected, raw } = BOARD_RUNS[algorithm](mod, image, withoutSweep(config), sweepOn(config));
     const runtimeMs = performance.now() - t0;
 
-    return adaptCalibTargetResult(result, algorithm, width, height, runtimeMs);
+    return { ...adaptCalibTargetResult(detected, algorithm, width, height, runtimeMs), raw: plainRawRun(raw) };
 }
 
 /**

@@ -4,7 +4,8 @@
  * file imports cleanly under vitest/jsdom and under bun scripts alike.
  */
 
-import type { CalibrationDetectionQuality } from "../../types";
+import { covarianceEllipse, type PositionCovariance } from "../../covariance";
+import type { CalibRawRun, CalibrationDetectionQuality } from "../../types";
 
 /** UUID generation with fallback for non-secure contexts (HTTP via --host). */
 export function generateId(): string {
@@ -102,6 +103,14 @@ export function qualityFromWasm(raw: unknown): CalibrationDetectionQuality | nul
     };
 }
 
+/** A calib-targets corner's `position_covariance`, or undefined when the library reported none. */
+export function covarianceFromWasm(raw: unknown): PositionCovariance | undefined {
+    if (raw == null || typeof raw !== "object") return undefined;
+    const { xx, xy, yy } = raw as PositionCovariance;
+    const covariance = { xx, xy, yy };
+    return covarianceEllipse(covariance) ? covariance : undefined;
+}
+
 // ── Config merging ───────────────────────────────────────────────────────────
 
 /**
@@ -193,6 +202,15 @@ export function unwrapMaps(value: unknown): unknown {
         return out;
     }
     return value;
+}
+
+/** A run as plain JSON: Maps unwrapped, a miss (`undefined` on some calls) as null, no empty diagnostics key. */
+export function plainRawRun({ config, result, diagnostics }: CalibRawRun): CalibRawRun {
+    return {
+        config,
+        result: unwrapMaps(result) ?? null,
+        ...(diagnostics != null && { diagnostics: unwrapMaps(diagnostics) }),
+    };
 }
 
 // ── Render-bundle mapping ────────────────────────────────────────────────────

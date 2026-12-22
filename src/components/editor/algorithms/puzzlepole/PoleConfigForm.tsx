@@ -1,4 +1,4 @@
-import { SchemaValueForm, type RenderField } from "@vitavision/forms";
+import type { RenderField } from "@vitavision/forms";
 import { Field, InfoHint, Select } from "@vitavision/ui";
 import { useEffect, useState } from "react";
 
@@ -8,9 +8,10 @@ import {
     type PuzzlepolePeriod,
 } from "../../../targetgen/puzzlepole/geometry";
 import { loadPuzzlepolePeriods } from "../../../targetgen/puzzlepole/periods";
+import { BoardConfigForm } from "../BoardConfigForm";
 import type { AlgorithmConfigFormProps } from "../types";
 import { schema } from "./schema";
-import { POLE_FIELD_HINTS, POLE_FIELD_LABELS, ui } from "./ui";
+import { POLE_FIELD_HINTS, POLE_FIELD_LABELS, sweepUi, ui } from "./ui";
 
 type Pole = { circumference_squares: number; start_row: number } & Record<string, unknown>;
 
@@ -81,14 +82,15 @@ export function PoleConfigForm({ config, onChange, disabled, modal }: AlgorithmC
     };
 
     return (
-        <SchemaValueForm
+        <BoardConfigForm
             schema={schema}
-            value={config}
-            onValueChange={onChange}
             ui={ui}
-            columns={modal ? 2 : 1}
-            disabled={disabled}
+            sweepUi={sweepUi}
             renderField={renderField}
+            config={config}
+            onChange={onChange}
+            disabled={disabled}
+            modal={modal}
         />
     );
 }

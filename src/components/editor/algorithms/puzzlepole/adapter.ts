@@ -2,7 +2,8 @@ import type { AlgorithmDefinition, AlgorithmSummaryEntry, DiagnosticEntry } from
 import type { PuzzlePoleDetectResult } from "../../../../lib/types";
 import { detectPuzzlepoleWasm } from "../../../../lib/wasm/wasmWorkerProxy";
 import type { LabeledPointFeature } from "../../../../store/editor/useEditorStore";
-import { detectionQualitySummary } from "../calibrationTargets/shared";
+import { calibRawResult, detectionQualitySummary, uncertaintyDiagnostics } from "../calibrationTargets/shared";
+import { keepRunConfig } from "../runConfig";
 import { initialConfig } from "./config";
 import { PoleConfigForm } from "./PoleConfigForm";
 
@@ -23,6 +24,7 @@ const toFeatures = (result: PuzzlePoleDetectResult, runId: string): LabeledPoint
             masterId: c.master_id!,
             // The corner on the unrolled strip: the pole's counterpart of a board's target position.
             targetPosMm: c.surface_position ?? undefined,
+            ...(c.covariance && { covariance: c.covariance }),
         }));
 
 const toSummary = (r: PuzzlePoleDetectResult): AlgorithmSummaryEntry[] => {
@@ -52,7 +54,7 @@ const toDiagnostics = (r: PuzzlePoleDetectResult): DiagnosticEntry[] =>
                   detail: "Check that around, seam row, along and start col match the printed pole.",
               },
           ]
-        : [];
+        : uncertaintyDiagnostics(r);
 
 export const puzzlepoleAlgorithm: AlgorithmDefinition = {
     id: "puzzlepole",
@@ -62,8 +64,10 @@ export const puzzlepoleAlgorithm: AlgorithmDefinition = {
     executionModes: ["wasm"],
     ConfigComponent: PoleConfigForm,
     run: () => Promise.reject(new Error("PuzzlePole detection is only available via client-side WASM.")),
-    runWasm: ({ pixels, width, height, config }) => detectPuzzlepoleWasm(pixels, width, height, config),
+    runWasm: async ({ pixels, width, height, config }) =>
+        keepRunConfig(await detectPuzzlepoleWasm(pixels, width, height, config), config),
     toFeatures: (result, runId) => toFeatures(result as PuzzlePoleDetectResult, runId),
     summary: (result) => toSummary(result as PuzzlePoleDetectResult),
     diagnostics: (result) => toDiagnostics(result as PuzzlePoleDetectResult),
+    rawResult: (result) => calibRawResult("puzzlepole", result),
 };

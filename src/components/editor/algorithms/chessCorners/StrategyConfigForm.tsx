@@ -1,10 +1,11 @@
 import { SchemaValueForm } from "@vitavision/forms";
 import { Field, SegmentedControl, Switch, byDensity, useDensity } from "@vitavision/ui";
 
+import { uncertaintyOn, withUncertainty } from "../chessDetectorUi";
 import type { AlgorithmConfigFormProps } from "../types";
 import { initialConfig, radonConfig } from "./config";
 import { schema } from "./schema";
-import { PROPAGATED_UNCERTAINTY, radonUi, strategyOf, uncertaintyOn, ui, type DetectorStrategy } from "./ui";
+import { radonUi, strategyOf, ui, type DetectorStrategy } from "./ui";
 
 const STRATEGIES: { value: DetectorStrategy; label: string }[] = [
     { value: "chess", label: "ChESS" },
@@ -45,9 +46,7 @@ export function StrategyConfigForm({ config, onChange, disabled, modal }: Algori
             <Switch
                 label="Uncertainty"
                 checked={uncertaintyOn(config)}
-                onCheckedChange={(on) =>
-                    onChange({ ...document, uncertainty: on ? structuredClone(PROPAGATED_UNCERTAINTY) : "off" })
-                }
+                onCheckedChange={(on) => onChange(withUncertainty(document, on))}
                 disabled={disabled}
             />
             <SchemaValueForm

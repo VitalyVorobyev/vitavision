@@ -17,8 +17,10 @@ export const POLE_FIELD_HINTS = {
     "pole.start_row": "Master-pattern row the printed strip starts at: the seam.",
 } as const;
 
+const poleGroup: UiGroup = { id: "pole", title: "Pole", fields: Object.keys(POLE_FIELD_LABELS) };
+
 const groups: UiGroup[] = [
-    { id: "pole", title: "Pole", fields: Object.keys(POLE_FIELD_LABELS) },
+    poleGroup,
     {
         id: "decoding",
         title: "Decoding",
@@ -43,9 +45,10 @@ const groups: UiGroup[] = [
     },
 ];
 
-export const { hiddenPaths, ui } = boardUi({
+export const { hiddenPaths, ui, sweepUi } = boardUi({
     schema,
     groups,
+    sweepGroups: [poleGroup],
     chessboardPrefix: "chessboard",
     // A camera sees the outside of an opaque cylinder, never a mirror image of it: the library
     // documents rotations as the only meaningful symmetry for a pole.

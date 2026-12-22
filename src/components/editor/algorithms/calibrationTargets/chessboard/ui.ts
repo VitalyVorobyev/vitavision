@@ -9,4 +9,13 @@ const groups: UiGroup[] = [
     { id: "advanced", title: "Advanced", collapsible: true, fields: [chessboardTuningPath("params")] },
 ];
 
-export const { hiddenPaths, ui } = boardUi({ schema, groups, chessboardPrefix: "params", fields: {} });
+/** The chessboard sweep varies the detector's parameters and takes the corner detector as it is set here. */
+const sweepGroups: UiGroup[] = [{ id: "corners", title: "Corner detector", fields: chessDetectorPaths("chess") }];
+
+export const { hiddenPaths, ui, sweepUi } = boardUi({
+    schema,
+    groups,
+    sweepGroups,
+    chessboardPrefix: "params",
+    fields: {},
+});

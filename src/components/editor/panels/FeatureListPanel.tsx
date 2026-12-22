@@ -15,6 +15,7 @@ import {
     type Feature,
     type FeatureMeta,
 } from "../../../store/editor/useEditorStore";
+import { hasCovariance } from "../../../store/editor/features";
 import { useShallow } from "zustand/react/shallow";
 import { useFeatureNav } from "../hooks/useFeatureNav";
 import { bboxToShape } from "../annotations/shapeConvert";
@@ -68,8 +69,7 @@ function buildDetailMeta(meta: FeatureMeta): MetaRow[] {
 
 /** The 1σ semi-axes of a corner's position covariance, in px. */
 function uncertaintyRows(feature: Feature): MetaRow[] {
-    const ellipse =
-        feature.type === "directed_point" && feature.covariance ? covarianceEllipse(feature.covariance) : null;
+    const ellipse = hasCovariance(feature) ? covarianceEllipse(feature.covariance) : null;
     if (!ellipse) return [];
     return [
         { label: "σ major", value: `${ellipse.sigmaMajor.toFixed(3)} px` },

@@ -78,14 +78,19 @@ export function serializeFeatures(features: Feature[]): FeatureFile {
     return { version: FEATURE_FILE_VERSION, frame: FEATURE_FILE_FRAME, features: features.map(stripForExport) };
 }
 
-export function exportFeaturesAsJson(features: Feature[]) {
-    const dataStr = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(serializeFeatures(features), null, 2))}`;
+/** Hand `value` to the browser as a JSON file download. */
+export function downloadJson(value: unknown, filename: string) {
+    const dataStr = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(value, null, 2))}`;
     const link = document.createElement("a");
     link.setAttribute("href", dataStr);
-    link.setAttribute("download", "vitavision_features.json");
+    link.setAttribute("download", filename);
     document.body.appendChild(link);
     link.click();
     link.remove();
+}
+
+export function exportFeaturesAsJson(features: Feature[]) {
+    downloadJson(serializeFeatures(features), "vitavision_features.json");
 }
 
 export type ReadFeatureFileResult = { ok: true; features: Feature[] } | { ok: false; message: string };

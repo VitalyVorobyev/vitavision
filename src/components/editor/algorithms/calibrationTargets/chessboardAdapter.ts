@@ -1,11 +1,18 @@
 import type { AlgorithmDefinition, DiagnosticEntry } from "../types";
 import type { CalibrationTargetResult } from "../../../../lib/types";
 import { detectChessboardWasm } from "../../../../lib/wasm/wasmWorkerProxy";
-import { calibrationCornerFeatures, calibrationSummary } from "./shared";
-import { createConfigForm } from "../createConfigForm";
+import {
+    calibrationCornerFeatures,
+    calibrationSummary,
+    calibRawResult,
+    ranSweep,
+    uncertaintyDiagnostics,
+} from "./shared";
+import { createBoardForm } from "../createConfigForm";
+import { keepRunConfig } from "../runConfig";
 import { initialConfig } from "./chessboard/config";
 import { schema } from "./chessboard/schema";
-import { ui } from "./chessboard/ui";
+import { sweepUi, ui } from "./chessboard/ui";
 
 const toDiagnostics = (result: CalibrationTargetResult): DiagnosticEntry[] => {
     const entries: DiagnosticEntry[] = [];
@@ -13,7 +20,7 @@ const toDiagnostics = (result: CalibrationTargetResult): DiagnosticEntry[] => {
         entries.push({
             level: "error",
             message: "No corners detected",
-            detail: "Check that the image contains a chessboard pattern, or lower the corner strength threshold.",
+            detail: `Check that the image contains a chessboard pattern, or lower the ${ranSweep(result) ? "response" : "corner strength"} threshold.`,
         });
     } else if (result.summary.corner_count < 10) {
         entries.push({
@@ -22,7 +29,7 @@ const toDiagnostics = (result: CalibrationTargetResult): DiagnosticEntry[] => {
             detail: "The board may be partially occluded or the expected size may be wrong.",
         });
     }
-    return entries;
+    return [...entries, ...uncertaintyDiagnostics(result)];
 };
 
 export const chessboardAlgorithm: AlgorithmDefinition = {
@@ -34,10 +41,12 @@ export const chessboardAlgorithm: AlgorithmDefinition = {
     sampleDefaults: {
         chessboard: { ...initialConfig },
     },
-    ConfigComponent: createConfigForm({ schema, ui }),
+    ConfigComponent: createBoardForm({ schema, ui, sweepUi }),
     run: () => Promise.reject(new Error("Chessboard detection is only available via client-side WASM.")),
-    runWasm: ({ pixels, width, height, config }) => detectChessboardWasm(pixels, width, height, config),
+    runWasm: async ({ pixels, width, height, config }) =>
+        keepRunConfig(await detectChessboardWasm(pixels, width, height, config), config),
     toFeatures: (result, runId) => calibrationCornerFeatures(result as CalibrationTargetResult, runId, "chessboard"),
     summary: (result) => calibrationSummary(result as CalibrationTargetResult),
     diagnostics: (result) => toDiagnostics(result as CalibrationTargetResult),
+    rawResult: (result) => calibRawResult("chessboard", result),
 };

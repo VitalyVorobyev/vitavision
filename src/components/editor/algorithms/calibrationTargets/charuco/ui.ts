@@ -18,19 +18,21 @@ function dictionaryLabel(name: string): string {
 
 const dictionaries = (schema.$defs?.Dictionary?.enum ?? []) as string[];
 
+const boardGroup: UiGroup = {
+    id: "board",
+    title: "Board",
+    fields: [
+        "board.rows",
+        "board.cols",
+        "board.cell_size",
+        "board.marker_size_rel",
+        "board.dictionary",
+        "board.border_bits",
+    ],
+};
+
 const groups: UiGroup[] = [
-    {
-        id: "board",
-        title: "Board",
-        fields: [
-            "board.rows",
-            "board.cols",
-            "board.cell_size",
-            "board.marker_size_rel",
-            "board.dictionary",
-            "board.border_bits",
-        ],
-    },
+    boardGroup,
     { id: "decoding", title: "Marker decoding", collapsible: true, fields: ["px_per_square"] },
     { id: "chessboard", title: "Chessboard detector", collapsible: true, fields: chessboardKnobPaths("chessboard") },
     { id: "corners", title: "Corner detector", collapsible: true, fields: chessDetectorPaths("chess") },
@@ -46,9 +48,10 @@ const groups: UiGroup[] = [
  * Fields deliberately not offered, beyond the corner detector's strategy selector; the schema's other
  * fields are all in a group. The only marker layout there is, and whatever the schema marks `readOnly`.
  */
-export const { hiddenPaths, ui } = boardUi({
+export const { hiddenPaths, ui, sweepUi } = boardUi({
     schema,
     groups,
+    sweepGroups: [boardGroup],
     chessboardPrefix: "chessboard",
     extraHidden: ["board.marker_layout", ...readOnlyPaths(schema)],
     fields: {

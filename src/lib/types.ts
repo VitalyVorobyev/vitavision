@@ -153,6 +153,8 @@ export interface CalibrationCorner {
     grid: { i: number; j: number } | null;
     corner_id: number | null;
     target_position: FramePoint | null;
+    /** `position_covariance`, px²; present only when the front-end's `uncertainty` is on and the image's noise is known. */
+    covariance?: PositionCovariance | undefined;
 }
 
 export interface CalibrationMarker {
@@ -188,7 +190,7 @@ export interface CalibrationCircleMatch {
 /**
  * `quality` of a calib-targets detection (`DetectionQuality`, calib-targets-core 0.18): how
  * well the delivered corners are localized. The covariance figures are null unless the
- * ChESS front-end computes position covariances (`uncertainty` is `off` in the editor).
+ * ChESS front-end computes position covariances (`chess.uncertainty`, off by default).
  */
 export interface CalibrationDetectionQuality {
     noise_sigma: number | null;
@@ -201,6 +203,19 @@ export interface CalibrationDetectionQuality {
     local_residual_rms_px: number | null;
     variance_factor_count: number;
     variance_factor: number | null;
+}
+
+/**
+ * What a calib-targets run called the library with and what the library returned, as plain JSON
+ * (`unwrapMaps`), before any adaptation. The worker attaches it to its result as `raw`.
+ */
+export interface CalibRawRun {
+    /** The document the detector ran with, completed from the library defaults; for a sweep, `sweep: true` and the configs tried. */
+    config: Record<string, unknown>;
+    /** The library's detection, or null when nothing was found. */
+    result: unknown;
+    /** The library's diagnostics, for a detector the editor runs through `diagnose_*`. */
+    diagnostics?: unknown;
 }
 
 export interface CalibrationTargetResult {
@@ -394,6 +409,8 @@ export interface PuzzleBoardLabeledCorner {
     grid: { i: number; j: number } | null;
     master_id: number | null;
     target_position: FramePoint | null;
+    /** As on `CalibrationCorner`. */
+    covariance?: PositionCovariance | undefined;
 }
 
 export interface PuzzleBoardDetectResult {
@@ -452,6 +469,8 @@ export interface PuzzlePoleCorner {
     surface_position: FramePoint | null;
     /** `object_position`: the corner on the cylinder, mm, in the pole's frame. */
     object_position: [number, number, number] | null;
+    /** As on `CalibrationCorner`. */
+    covariance?: PositionCovariance | undefined;
 }
 
 export interface PuzzlePoleDecodeInfo {

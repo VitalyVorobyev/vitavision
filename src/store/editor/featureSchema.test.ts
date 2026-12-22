@@ -2,6 +2,20 @@ import { describe, it, expect } from "vitest";
 import { featureSchema, featuresArraySchema } from "./featureSchema";
 
 describe("featureSchema", () => {
+    it("keeps a corner's position covariance on every corner type, and does not require one", () => {
+        const covariance = { xx: 0.0128, xy: 1.8e-5, yy: 0.0127 };
+        const axis = { dx: 1, dy: 0 };
+        for (const corner of [
+            { type: "point", x: 1, y: 2 },
+            { type: "labeled_point", x: 1, y: 2, score: 1, gridIndex: { i: 0, j: 0 }, masterId: 3 },
+            { type: "directed_point", x: 1, y: 2, score: 1, axes: [axis, axis] },
+        ]) {
+            expect(featureSchema.parse({ ...corner, covariance }), corner.type).toMatchObject({ covariance });
+            expect(featureSchema.parse(corner), corner.type).not.toHaveProperty("covariance");
+            expect(featureSchema.safeParse({ ...corner, covariance: { xx: 1 } }).success, corner.type).toBe(false);
+        }
+    });
+
     it("accepts a valid point feature", () => {
         const result = featureSchema.safeParse({
             type: "point",

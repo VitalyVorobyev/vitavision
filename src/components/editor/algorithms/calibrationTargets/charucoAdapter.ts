@@ -1,11 +1,18 @@
 import type { AlgorithmDefinition, DiagnosticEntry } from "../types";
 import type { CalibrationTargetResult } from "../../../../lib/types";
 import { detectCharucoWasm } from "../../../../lib/wasm/wasmWorkerProxy";
-import { calibrationCornerFeatures, calibrationMarkerFeatures, calibrationSummary } from "./shared";
-import { createConfigForm } from "../createConfigForm";
+import {
+    calibrationCornerFeatures,
+    calibrationMarkerFeatures,
+    calibrationSummary,
+    calibRawResult,
+    uncertaintyDiagnostics,
+} from "./shared";
+import { createBoardForm } from "../createConfigForm";
+import { keepRunConfig } from "../runConfig";
 import { initialConfig, presets } from "./charuco/config";
 import { schema } from "./charuco/schema";
-import { ui } from "./charuco/ui";
+import { sweepUi, ui } from "./charuco/ui";
 
 const toDiagnostics = (result: CalibrationTargetResult): DiagnosticEntry[] => {
     const entries: DiagnosticEntry[] = [];
@@ -29,7 +36,7 @@ const toDiagnostics = (result: CalibrationTargetResult): DiagnosticEntry[] => {
     ) {
         entries.push({ level: "info", message: "Markers found but no corners — chessboard detector may need tuning" });
     }
-    return entries;
+    return [...entries, ...uncertaintyDiagnostics(result)];
 };
 
 const toFeatures = (result: CalibrationTargetResult, runId: string) => [
@@ -47,10 +54,12 @@ export const charucoAlgorithm: AlgorithmDefinition = {
     sampleDefaults: {
         charuco: { ...initialConfig },
     },
-    ConfigComponent: createConfigForm({ schema, ui }),
+    ConfigComponent: createBoardForm({ schema, ui, sweepUi }),
     run: () => Promise.reject(new Error("ChArUco detection is only available via client-side WASM.")),
-    runWasm: ({ pixels, width, height, config }) => detectCharucoWasm(pixels, width, height, config),
+    runWasm: async ({ pixels, width, height, config }) =>
+        keepRunConfig(await detectCharucoWasm(pixels, width, height, config), config),
     toFeatures: (result, runId) => toFeatures(result as CalibrationTargetResult, runId),
     summary: (result) => calibrationSummary(result as CalibrationTargetResult),
     diagnostics: (result) => toDiagnostics(result as CalibrationTargetResult),
+    rawResult: (result) => calibRawResult("charuco", result),
 };

@@ -1358,7 +1358,7 @@ const { handleChessCorners, handleChessCornersHeatmap, radonHeatmapOffset, upsca
 const { handleRinggridHeatmap } = await import(W + 'ringgrid.ts');
 const { fieldRect } = await import(SRC + 'lib/heatmap.ts');
 const { initialConfig, radonConfig } = await import(SRC + 'components/editor/algorithms/chessCorners/config.ts');
-const { PROPAGATED_UNCERTAINTY } = await import(SRC + 'components/editor/algorithms/chessCorners/ui.ts');
+const { PROPAGATED_UNCERTAINTY } = await import(SRC + 'components/editor/algorithms/chessDetectorUi.ts');
 const mod = await import('@vitavision/chess-corners');
 await mod.default();
 const load = (name) => { const png = PNG.sync.read(readFileSync('public/' + name)); return { px: () => new Uint8Array(png.data), w: png.width, h: png.height }; };
@@ -1456,6 +1456,172 @@ for (const upscale of [1, 2]) {
     const map = await handleRinggridHeatmap(img.px(), img.w, img.h, { board: JSON.parse(boardJson) }, 'hot');
     if (map.width !== img.w || map.height !== img.h || map.rect !== undefined) throw new Error('ringgrid heatmap handler: ' + map.width + 'x' + map.height);
     console.log('PASS: ringgrid proposal heatmap ' + fw + 'x' + fh + ', ' + proposals.length + ' proposals each on its map value');
+}
+process.exit(0);
+`,
+    },
+    {
+        name: "calib-targets: sweep, uncertainty and raw result (real worker handlers)",
+        code: `
+// The board detectors' two switches (\`sweep: true\` and \`chess.uncertainty\`) and the downloadable
+// raw result, through the REAL worker handlers and adapters, for all five targets.
+const { PNG } = await import('pngjs');
+const { readFileSync } = await import('fs');
+const { isDeepStrictEqual } = await import('util');
+const SRC = ${JSON.stringify(fileURLToPath(new URL("../src/", import.meta.url)))};
+const W = SRC + 'lib/wasm/worker/';
+const A = SRC + 'components/editor/algorithms/';
+const { handleCalibTarget } = await import(W + 'calibTargets.ts');
+const { handlePuzzleboard } = await import(W + 'puzzleboard.ts');
+const { handlePuzzlepole } = await import(W + 'puzzlepole.ts');
+const { withSweep } = await import(W + 'sweep.ts');
+const { unwrapMaps } = await import(W + 'util.ts');
+const { withUncertainty } = await import(A + 'chessDetectorUi.ts');
+const { keepRunConfig } = await import(A + 'runConfig.ts');
+const { hasCovariance } = await import(SRC + 'store/editor/features.ts');
+const { featuresArraySchema } = await import(SRC + 'store/editor/featureSchema.ts');
+const mod = await import('@vitavision/calib-targets');
+await mod.default();
+
+const image = (file) => { const png = PNG.sync.read(readFileSync('public/' + file)); return { px: new Uint8Array(png.data), w: png.width, h: png.height }; };
+const calib = (id) => (i, c) => handleCalibTarget(id, i.px, i.w, i.h, c);
+// covariances: how many corners carry one with the switch on. The library's noise estimate declines on
+// the two PuzzleBoard-family samples, so there it is none and the editor says so.
+const targets = {
+    chessboard: { algo: (await import(A + 'calibrationTargets/chessboardAdapter.ts')).chessboardAlgorithm, file: 'chessboard.png', run: calib('chessboard'), covariances: true },
+    charuco: { algo: (await import(A + 'calibrationTargets/charucoAdapter.ts')).charucoAlgorithm, file: 'charuco.png', run: calib('charuco'), key: 'board', position: 'target_position', covariances: true },
+    markerboard: { algo: (await import(A + 'calibrationTargets/markerboardAdapter.ts')).markerboardAlgorithm, file: 'markerboard.png', run: calib('markerboard'), key: 'board', position: 'target_position', covariances: true, edit: { board: { cell_size: 7.5 } } },
+    puzzleboard: { algo: (await import(A + 'puzzleboard/adapter.ts')).puzzleboardAlgorithm, file: 'author_like_oblique.png', run: (i, c) => handlePuzzleboard(i.px, i.w, i.h, c), key: 'board', position: 'target_position', covariances: false },
+    puzzlepole: { algo: (await import(A + 'puzzlepole/adapter.ts')).puzzlepoleAlgorithm, file: 'puzzlepole.png', run: (i, c) => handlePuzzlepole(i.px, i.w, i.h, c), key: 'pole', position: 'surface_position', covariances: false },
+};
+const fail = (message) => { throw new Error(message); };
+
+// Why the worker puts the user's board into every preset: these two return a default one. If a release
+// carries the board through, this fails and the replacement can go.
+{
+    const charuco = mod.charuco_sweep_for_board(22, 22, 0.75, 'DICT_4X4_1000');
+    const puzzle = mod.puzzleboard_sweep_for_board(10, 10);
+    if (![...charuco, ...puzzle].every((c) => c.board.cell_size === 1)) fail('the sweep presets no longer carry a default board: revisit sweepConfigs');
+    console.log('PASS: charuco / puzzleboard sweep presets carry a placeholder board (cell_size 1), which the worker replaces');
+}
+
+// The smallest magnification at which two corners' 1-sigma ellipses touch (Perram-Wertheim contact function).
+const touchScale = (a, b) => {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    let contact = 0;
+    for (let k = 1; k < 200; k++) {
+        const l = k / 200;
+        const xx = a.covariance.xx / (1 - l) + b.covariance.xx / l;
+        const xy = a.covariance.xy / (1 - l) + b.covariance.xy / l;
+        const yy = a.covariance.yy / (1 - l) + b.covariance.yy / l;
+        contact = Math.max(contact, (yy * dx * dx - 2 * xy * dx * dy + xx * dy * dy) / (xx * yy - xy * xy));
+    }
+    return Math.sqrt(contact);
+};
+
+for (const [id, t] of Object.entries(targets)) {
+    const img = image(t.file);
+    const initial = t.edit ? { ...t.algo.initialConfig, board: { ...t.algo.initialConfig.board, ...t.edit.board } } : t.algo.initialConfig;
+    const run = async (config) => keepRunConfig(await t.run(img, config), config);
+    const uncertain = { ...initial, chess: withUncertainty(initial.chess, true) };
+    const off = await run(initial);
+    const sweep = await run(withSweep(initial, true));
+    const sigma = await run(uncertain);
+    const both = await run(withSweep(uncertain, true));
+
+    // 1. The sweep finds the board, in the user's units: a corner both runs label has the same position on it.
+    const keyOf = (c) => c.grid.i + ',' + c.grid.j;
+    const single = new Map(off.detection.corners.map((c) => [keyOf(c), c]));
+    if (sweep.detection.corners.length < off.detection.corners.length) fail(id + ': the sweep found ' + sweep.detection.corners.length + ' corners, a single run ' + off.detection.corners.length);
+    let compared = 0;
+    for (const c of sweep.detection.corners) {
+        const same = single.get(keyOf(c));
+        if (!t.position || !same) continue;
+        const [p, q] = [c[t.position], same[t.position]];
+        if (!p || !q || Math.hypot(p.x - q.x, p.y - q.y) > 1e-4) fail(id + ': corner ' + keyOf(c) + ' at ' + JSON.stringify(p) + ' with the sweep, ' + JSON.stringify(q) + ' without');
+        compared++;
+    }
+    if (t.position && compared < off.detection.corners.length) fail(id + ': only ' + compared + ' corners compared');
+
+    // 2. Every config the sweep tried has the user's target and uncertainty, and the app's key stays out.
+    const { configs, sweep: marked, ...rest } = both.raw.config;
+    if (marked !== true || !(configs.length > 1)) fail(id + ': raw config of a sweep: ' + JSON.stringify(both.raw.config).slice(0, 200));
+    for (const c of configs) {
+        if ('sweep' in c) fail(id + ': the sweep key reached the library');
+        if (t.key && !isDeepStrictEqual(c[t.key], both.raw.config.configs[0][t.key])) fail(id + ': presets with different targets');
+        if (t.key) for (const [k, v] of Object.entries(initial[t.key])) if (!isDeepStrictEqual(c[t.key][k], v)) fail(id + ': preset ' + t.key + '.' + k + ' is ' + JSON.stringify(c[t.key][k]));
+        const chess = t.key ? c.chess : rest.chess;
+        if (!isDeepStrictEqual(chess.uncertainty, uncertain.chess.uncertainty)) fail(id + ': preset uncertainty ' + JSON.stringify(chess.uncertainty));
+    }
+    if ('sweep' in off.raw.config) fail(id + ': a single run is marked as a sweep');
+
+    // 3. Uncertainty: the same corners, now with a covariance (or none, and the editor says why).
+    const counts = [];
+    for (const [label, result, on] of [['off', off, false], ['sweep', sweep, false], ['uncertainty', sigma, true], ['sweep + uncertainty', both, true]]) {
+        const features = t.algo.toFeatures(result, 'run');
+        const corners = features.filter((f) => f.meta?.kind !== 'circle_match' && f.type !== 'aruco_marker');
+        const carried = corners.filter(hasCovariance);
+        if (carried.length !== (on && t.covariances ? corners.length : 0)) fail(id + ' ' + label + ': ' + carried.length + '/' + corners.length + ' corners with a covariance');
+        const rows = Object.fromEntries(t.algo.summary(result).map((r) => [r.label, r.value]));
+        const median = Number.parseFloat(rows['Median σ']);
+        if (on && t.covariances ? !(median > 0.05 && median < 0.2 && Number.parseFloat(rows['Noise σ']) > 0) : 'Median σ' in rows || 'Noise σ' in rows) fail(id + ' ' + label + ': summary ' + JSON.stringify(rows));
+        const notes = t.algo.diagnostics(result);
+        const expected = on && !t.covariances ? ['The image noise could not be estimated.'] : [];
+        if (!isDeepStrictEqual(notes.map((n) => n.detail ?? n.message), expected)) fail(id + ' ' + label + ': diagnostics ' + JSON.stringify(notes));
+        // The feature file keeps what the overlay draws.
+        const read = featuresArraySchema.parse(JSON.parse(JSON.stringify(features)));
+        if (read.filter(hasCovariance).length !== carried.length) fail(id + ' ' + label + ': the feature schema drops the covariance');
+        counts.push(label + ' ' + corners.length);
+        if (label === 'uncertainty' && t.covariances) {
+            let tightest = Infinity;
+            carried.forEach((a, i) => { for (const b of carried.slice(i + 1)) if (Math.hypot(a.x - b.x, a.y - b.y) < 200) tightest = Math.min(tightest, touchScale(a, b)); });
+            if (!(tightest > 50)) fail(id + ': two uncertainty ellipses touch at x' + tightest.toFixed(1) + ', the overlay draws them x50');
+            counts.push('median σ ' + median.toFixed(3) + ' px, tightest ellipse pair touches at x' + tightest.toFixed(1));
+        }
+    }
+    if (sigma.detection.corners.some((c, i) => c.x !== off.detection.corners[i].x || c.y !== off.detection.corners[i].y)) fail(id + ': uncertainty moved a corner');
+
+    // 4. The raw document is plain JSON (nothing lost to a Map, a typed array or undefined) and holds the
+    //    library's own output: the same as calling the library with the config in the file.
+    const doc = t.algo.rawResult(sigma);
+    const file = JSON.parse(JSON.stringify(doc));
+    if (!isDeepStrictEqual(file, JSON.parse(JSON.stringify(unwrapMaps(doc))))) fail(id + ': the raw document holds a Map');
+    if (file.tool !== 'calib-targets' || file.algorithm !== id || !(file.time_ms > 0) || file.result.corners.length !== sigma.detection.corners.length) fail(id + ': raw document ' + JSON.stringify(file).slice(0, 200));
+    if (('diagnostics' in file) !== (id === 'markerboard' || id === 'puzzleboard')) fail(id + ': raw diagnostics ' + ('diagnostics' in file));
+    const gray = mod.rgba_to_gray(img.px, img.w, img.h);
+    const best = { charuco: mod.detect_charuco_best, markerboard: mod.detect_marker_board_best, puzzleboard: mod.detect_puzzleboard_best, puzzlepole: mod.detect_puzzlepole_best };
+    const plain = { charuco: mod.detect_charuco, markerboard: mod.detect_marker_board, puzzleboard: mod.detect_puzzleboard, puzzlepole: mod.detect_puzzlepole };
+    const again = (config) => id === 'chessboard'
+        ? (config.sweep ? mod.detect_chessboard_best(img.w, img.h, gray, config.chess, config.configs) : mod.detect_chessboard(img.w, img.h, gray, config.chess, config.params))
+        : config.sweep ? best[id](img.w, img.h, gray, config.configs) : plain[id](img.w, img.h, gray, null, config);
+    const asJson = (v) => JSON.parse(JSON.stringify(unwrapMaps(v)));
+    if (!isDeepStrictEqual(asJson(again(file.config)), file.result)) fail(id + ': the file\\'s config does not reproduce its result');
+    const sweepFile = JSON.parse(JSON.stringify(t.algo.rawResult(both)));
+    if ('diagnostics' in sweepFile || !isDeepStrictEqual(asJson(again(sweepFile.config)), sweepFile.result)) fail(id + ': the sweep file\\'s config does not reproduce its result');
+
+    // 5. A sweep that finds nothing: an empty result (PuzzleBoard: the error a single run raises).
+    const blank = { px: new Uint8Array(320 * 240 * 4).fill(128), w: 320, h: 240 };
+    const miss = await t.run(blank, withSweep(initial, true)).catch((e) => String(e.message));
+    if (id === 'puzzleboard') { if (!/decoding failed/.test(miss)) fail('puzzleboard: a sweep miss gave ' + JSON.stringify(miss)); }
+    else {
+        if (miss.summary?.corner_count !== 0 || miss.raw.result !== null) fail(id + ': a sweep miss gave ' + JSON.stringify(miss).slice(0, 200));
+        if (t.algo.diagnostics(keepRunConfig(miss, withSweep(initial, true))).filter((d) => d.level === 'error').length !== 1) fail(id + ': a sweep miss is not reported once');
+    }
+    console.log('PASS: ' + id + ': ' + counts.join(', ') + (compared ? '; ' + compared + ' board positions equal with and without the sweep' : ''));
+}
+
+// 6. Upscaled input: no covariance either, and the note names that cause. The other sweeps run the
+//    presets' own front-ends, so the upscale set in the form is not what stopped them.
+{
+    const { algo, run, file } = targets.charuco;
+    const img = image(file);
+    const base = { ...algo.initialConfig, chess: { ...withUncertainty(algo.initialConfig.chess, true), upscale: { fixed: 2 } } };
+    const up = keepRunConfig(await run(img, base), base);
+    const notes = algo.diagnostics(up);
+    if (up.detection.corners.some((c) => c.covariance) || notes.length !== 1 || !/upscaled/.test(notes[0].detail)) fail('upscaled charuco: ' + JSON.stringify(notes));
+    const swept = keepRunConfig(await run(img, withSweep(base, true)), withSweep(base, true));
+    if (!swept.detection.corners.every((c) => c.covariance)) fail('charuco sweep: the upscale of the hidden front-end reached the presets');
+    console.log('PASS: upscaled charuco reports no covariance, as its note says; its sweep ignores the form\\'s front-end');
 }
 process.exit(0);
 `,

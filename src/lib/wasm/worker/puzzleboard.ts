@@ -7,8 +7,12 @@ import {
     mergeConfig,
     unwrapMaps,
     qualityFromWasm,
+    covarianceFromWasm,
+    plainRawRun,
 } from "./util";
 import { getCalibModule } from "./modules";
+import { sweepConfigs, sweepOn, withoutSweep } from "./sweep";
+import type { CalibRawRun } from "../../types";
 
 export function adaptPuzzleboardResult(
     raw: unknown,
@@ -65,6 +69,7 @@ export function adaptPuzzleboardResult(
         // shape PuzzleboardOverlay and the rest of the app expect.
         const grid = gridFromWasm(c.grid);
         const tp = toPointOrNull(c.target_position);
+        const covariance = covarianceFromWasm(c.position_covariance);
         return {
             id: generateId(),
             x: pos.x,
@@ -73,6 +78,7 @@ export function adaptPuzzleboardResult(
             grid,
             master_id: (c.id as number) ?? null,
             target_position: tp ? { x: tp.x, y: tp.y } : null,
+            ...(covariance && { covariance }),
         };
     });
 
@@ -125,13 +131,26 @@ export function adaptPuzzleboardResult(
     };
 }
 
+/** A `PuzzleBoardDetection`, as `diagnose_puzzleboard` (unwrapped) and `detect_puzzleboard_best` return it. */
+interface RawPuzzleBoard {
+    corners: unknown[];
+    alignment: unknown;
+    decode: unknown;
+    quality?: unknown;
+}
+
+/**
+ * Detect a PuzzleBoard with the stored `PuzzleBoardParams` document, or, with the app's `sweep: true`
+ * beside its keys, with the library's presets for that board (see `sweep.ts`).
+ */
 export async function handlePuzzleboard(
     pixels: Uint8Array,
     width: number,
     height: number,
-    config: Record<string, unknown>,
+    stored: Record<string, unknown>,
 ) {
     const mod = await getCalibModule();
+    const config = withoutSweep(stored);
 
     const gray = mod.rgba_to_gray(pixels, width, height);
 
@@ -144,6 +163,9 @@ export async function handlePuzzleboard(
     const merged = mergeConfig(defaults, config);
 
     const t0 = performance.now();
+    let result: RawPuzzleBoard | null | undefined;
+    let observedEdges: unknown[] = [];
+    let raw: CalibRawRun;
     // 0.10.1 flattened PuzzleBoardDetectionResult to { corners, alignment, decode }
     // — the `detection` wrapper is gone, and `observed_edges` (consumed by
     // PuzzleboardOverlay's edge-bit markers) moved to the `diagnose_*`
@@ -153,24 +175,34 @@ export async function handlePuzzleboard(
     // diagnose_puzzleboard resolves `result` to *undefined* (not null) and still
     // populates diagnostics. We use the diagnostics variant for observed_edges
     // and re-raise ourselves, so a failed decode stays a surfaced error rather
-    // than a quiet empty-but-successful result.
-    const withDiag = unwrapMaps(mod.diagnose_puzzleboard(width, height, gray, null, merged)) as {
-        result?: { corners: unknown[]; alignment: unknown; decode: unknown; quality?: unknown } | null;
-        diagnostics?: { observed_edges?: unknown[] };
-    };
-    if (withDiag?.result == null) {
+    // than a quiet empty-but-successful result. A sweep has no diagnostics (so no
+    // observed_edges) and returns null on a miss, which is raised the same way.
+    if (sweepOn(stored)) {
+        const configs = sweepConfigs(mod.puzzleboard_sweep_for_board(rows, cols), "board", merged);
+        result = mod.detect_puzzleboard_best(width, height, gray, configs) as RawPuzzleBoard | null;
+        raw = { config: { sweep: true, configs }, result };
+    } else {
+        const withDiag = unwrapMaps(mod.diagnose_puzzleboard(width, height, gray, null, merged)) as {
+            result?: RawPuzzleBoard | null;
+            diagnostics?: { observed_edges?: unknown[] };
+        };
+        result = withDiag.result;
+        observedEdges = withDiag.diagnostics?.observed_edges ?? [];
+        raw = { config: merged, result, diagnostics: withDiag.diagnostics };
+    }
+    if (result == null) {
         throw new Error("decoding failed: no position match above confidence threshold");
     }
     const normalized = {
-        detection: { kind: "puzzleboard", corners: withDiag.result.corners },
-        alignment: withDiag.result.alignment,
-        decode: withDiag.result.decode,
-        quality: withDiag.result.quality,
-        observed_edges: withDiag.diagnostics?.observed_edges ?? [],
+        detection: { kind: "puzzleboard", corners: result.corners },
+        alignment: result.alignment,
+        decode: result.decode,
+        quality: result.quality,
+        observed_edges: observedEdges,
     };
     const runtimeMs = performance.now() - t0;
 
-    return adaptPuzzleboardResult(normalized, runtimeMs, width, height, merged);
+    return { ...adaptPuzzleboardResult(normalized, runtimeMs, width, height, merged), raw: plainRawRun(raw) };
 }
 
 export async function handlePuzzleboardGenPng(

@@ -17,6 +17,7 @@ import {
 } from "../../../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
 import { useFeatureNav } from "../hooks/useFeatureNav";
+import { bboxToShape } from "../annotations/shapeConvert";
 import { fmtCoord, fmtScore } from "./formatNumber";
 import { covarianceEllipse } from "../../../lib/covariance";
 
@@ -57,6 +58,7 @@ function buildDetailMeta(meta: FeatureMeta): MetaRow[] {
         meta.offsetCells !== undefined && meta.offsetCells !== null
             ? { label: "Offset", value: `di=${meta.offsetCells.di}, dj=${meta.offsetCells.dj}` }
             : null,
+        meta.width !== undefined ? { label: "Width", value: `${meta.width.toFixed(2)} px` } : null,
         // Fractions in [0, 1]: three decimals throughout, 1 included.
         meta.ringness !== undefined ? { label: "Ringness", value: meta.ringness.toFixed(3) } : null,
         meta.coverage !== undefined ? { label: "Coverage", value: meta.coverage.toFixed(3) } : null,
@@ -75,10 +77,14 @@ function uncertaintyRows(feature: Feature): MetaRow[] {
     ];
 }
 
-/** Extract (x, y) from any spatial feature. */
+/** Extract (x, y) from any spatial feature; of a detected box its centre, which is what the detector located. */
 function featureXY(feature: Feature): { x: number; y: number } | null {
     if (feature.type === "point" || feature.type === "directed_point" || feature.type === "labeled_point") {
         return { x: feature.x, y: feature.y };
+    }
+    if (feature.type === "bbox" && feature.source === "algorithm") {
+        const { cx, cy } = bboxToShape(feature);
+        return { x: cx, y: cy };
     }
     if (
         feature.type === "bbox" ||
@@ -131,10 +137,11 @@ function FeatureNavigator({
 
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // Auto-focus navigator when the active group changes so arrow keys work immediately
+    // Auto-focus navigator when the active group changes so arrow keys work immediately. The panel
+    // stays where it is: a sample's region is selected on arrival, with the form still to be read.
     useEffect(() => {
         if (activeGroupIndex >= 0) {
-            containerRef.current?.focus();
+            containerRef.current?.focus({ preventScroll: true });
         }
     }, [activeGroupIndex]);
 

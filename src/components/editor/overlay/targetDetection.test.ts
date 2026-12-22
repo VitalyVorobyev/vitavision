@@ -9,6 +9,7 @@ import {
     detectionKindOf,
     hasLatticeOverlay,
     isDetectionFeature,
+    overlayTogglesOf,
     toTargetDetection,
 } from "./targetDetection";
 
@@ -29,6 +30,12 @@ describe("detectionKindOf", () => {
     it("draws lattice edges for the four boards only", () => {
         expect(["chessboard", "charuco", "markerboard", "puzzleboard"].every(hasLatticeOverlay)).toBe(true);
         expect(["chess-corners", "ringgrid", "radsym"].some(hasLatticeOverlay)).toBe(false);
+    });
+
+    it("offers edges and labels on a board, labels on a ring grid, nothing without a target", () => {
+        expect(overlayTogglesOf("chessboard")).toEqual(["edges", "labels"]);
+        expect(overlayTogglesOf("ringgrid")).toEqual(["labels"]);
+        expect(["chess-corners", "radsym", undefined].flatMap(overlayTogglesOf)).toEqual([]);
     });
 });
 
@@ -272,6 +279,27 @@ describe("toTargetDetection: ringgrid and radsym", () => {
                 label: "17",
             },
         ]);
+    });
+
+    it("ringgrid: a ring without an id is labelled with its lattice cell, and one without either has no label", () => {
+        const ellipse = { cx: 0, cy: 0, a: 12, b: 10, angleDeg: 0 };
+        const label = (meta: Feature["meta"]) =>
+            toTargetDetection("ringgrid", [
+                {
+                    ...algo,
+                    id: "rg",
+                    type: "ring_marker",
+                    algorithmId: "ringgrid",
+                    x: 0,
+                    y: 0,
+                    outerEllipse: ellipse,
+                    innerEllipse: ellipse,
+                    meta,
+                },
+            ]).rings?.[0]?.label;
+        expect(label({ markerId: 0, grid: { i: -2, j: 5 } })).toBe("0");
+        expect(label({ markerId: null, grid: { i: -2, j: 5 } })).toBe("-2,5");
+        expect(label({ markerId: null })).toBeUndefined();
     });
 
     it("radsym: circles are left to the circle overlay", () => {

@@ -12,10 +12,14 @@ import {
 import type { PuzzleBoardDetectResult } from "../../../lib/types";
 import type {
     ArUcoMarkerFeature,
+    BBoxFeature,
     DirectedPointFeature,
     Feature,
     LabeledPointFeature,
+    LineFeature,
+    OverlayToggles,
     PointFeature,
+    PolylineFeature,
     RingMarkerFeature,
 } from "../../../store/editor/useEditorStore";
 
@@ -51,7 +55,13 @@ export function hasLatticeOverlay(algorithmId: string | null | undefined): boole
     return isLatticeKind(detectionKindOf(algorithmId));
 }
 
-/** The feature types that are always a detection's. A `point` is one only when an algorithm made it. */
+/** The overlay toggles that change what an algorithm's overlay draws. */
+export function overlayTogglesOf(algorithmId: string | null | undefined): (keyof OverlayToggles)[] {
+    if (hasLatticeOverlay(algorithmId)) return ["edges", "labels"];
+    return detectionKindOf(algorithmId) === "ringgrid" ? ["labels"] : [];
+}
+
+/** The feature types that are always a detection's; the hand-drawn types are one only when an algorithm made them. */
 const DETECTION_TYPES = new Set<Feature["type"]>([
     "directed_point",
     "ring_marker",
@@ -60,10 +70,19 @@ const DETECTION_TYPES = new Set<Feature["type"]>([
     "labeled_point",
 ]);
 
-/** Whether a feature belongs to a detection overlay rather than to the annotation layers (manual `point`, `line`, …). */
+/** Whether a feature belongs to a detection overlay rather than to the annotation layers (hand-drawn `point`, `line`, …). */
 export function isDetectionFeature(feature: Feature): boolean {
-    if (feature.type === "point") return feature.source === "algorithm";
-    return DETECTION_TYPES.has(feature.type);
+    return feature.source === "algorithm" || DETECTION_TYPES.has(feature.type);
+}
+
+/** A box, line or polyline an algorithm made: `MeasurementOverlay` draws these. */
+export type MeasurementFeature = BBoxFeature | LineFeature | PolylineFeature;
+
+export function isMeasurementFeature(feature: Feature): feature is MeasurementFeature {
+    return (
+        feature.source === "algorithm" &&
+        (feature.type === "bbox" || feature.type === "line" || feature.type === "polyline")
+    );
 }
 
 function directedCorner(feature: DirectedPointFeature): TargetCorner {
@@ -118,16 +137,21 @@ function markerOf(feature: ArUcoMarkerFeature): TargetMarker {
     return { id: feature.id, corners: feature.corners, label: markerId == null ? undefined : String(markerId) };
 }
 
+/** A ring's id, or its lattice cell when it has none (a plain ring carries no code). */
+function ringLabel({ meta }: RingMarkerFeature): string | undefined {
+    if (meta?.markerId != null) return String(meta.markerId);
+    return meta?.grid ? `${meta.grid.i},${meta.grid.j}` : undefined;
+}
+
 function ringOf(feature: RingMarkerFeature): TargetRing {
     const { outerEllipse: outer, innerEllipse: inner } = feature;
-    const markerId = feature.meta?.markerId;
     return {
         id: feature.id,
         x: feature.x,
         y: feature.y,
         outer: { rx: outer.a, ry: outer.b, angle: outer.angleDeg * DEG_TO_RAD },
         inner: { rx: inner.a, ry: inner.b, angle: inner.angleDeg * DEG_TO_RAD },
-        label: markerId == null ? undefined : String(markerId),
+        label: ringLabel(feature),
     };
 }
 

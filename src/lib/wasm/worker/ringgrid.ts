@@ -2,6 +2,7 @@ import { mapTargetBundle, mergeConfig, type TargetBundle, type RinggridScreenBun
 import { getRinggridModule } from "./modules";
 import { fieldHeatmap, type HeatmapColormap, type HeatmapImage } from "../../heatmap";
 import { ringgridCountErrors } from "../../../components/targetgen/ringgridTarget";
+import type { RinggridBoardFrame } from "../../types";
 import type { RingGridConfig } from "../../../components/targetgen/types";
 
 type Json = Record<string, unknown>;
@@ -68,6 +69,7 @@ export function adaptRinggridResult(jsonStr: string, width: number, height: numb
         const center = m.center as number[];
         const ellipseInner = m.ellipse_inner as Json | undefined;
         const boardXy = m.board_xy_mm as number[] | null | undefined;
+        const gridCoord = m.grid_coord as [number, number] | undefined;
         const diag = markerDiagnostics[index];
 
         return {
@@ -81,11 +83,12 @@ export function adaptRinggridResult(jsonStr: string, width: number, height: numb
                 : { cx: center[0] ?? NaN, cy: center[1] ?? NaN, a: 0, b: 0, angle: 0 },
             decode: decodeFromWasm(diag?.decode),
             fit: fitFromWasm(diag?.fit),
+            grid_coord: gridCoord ? { i: gridCoord[0], j: gridCoord[1] } : null,
             board_xy_mm: boardXy ? { x: boardXy[0] ?? NaN, y: boardXy[1] ?? NaN } : null,
         };
     });
 
-    const boardFrame = result.board_frame as { complete?: unknown } | null | undefined;
+    const boardFrame = result.board_frame as RinggridBoardFrame | undefined;
 
     return {
         status: "success" as const,
@@ -97,7 +100,7 @@ export function adaptRinggridResult(jsonStr: string, width: number, height: numb
             marker_count: markers.length,
             decoded_count: markers.filter((m) => m.decode !== null).length,
             ransac: ransacFromWasm(diagnostics.ransac),
-            board_complete: typeof boardFrame?.complete === "boolean" ? boardFrame.complete : null,
+            board_frame: boardFrame ?? null,
             runtime_ms: runtimeMs,
         },
         markers,

@@ -20,9 +20,10 @@ updates:
         patterns: ["vite*", "@vitejs/*"]
       # The lab-ui packages are released together from one monorepo
       # (VitalyVorobyev/lab-ui). The @vitavision WASM packages (calib-targets,
-      # chess-corners, radsym, ringgrid) are deliberately NOT grouped: every
-      # release so far has broken the worker silently, so each bump is its own
-      # migration, driven from scripts/test-wasm-schemas.ts.
+      # chess-corners, corrmatch, radsym, ringgrid, vision-metrology) are
+      # deliberately NOT grouped: every release so far has broken the worker
+      # silently, so each bump is its own migration, driven from
+      # scripts/test-wasm-schemas.ts.
       lab-ui:
         patterns:
           [

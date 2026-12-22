@@ -21,6 +21,10 @@ export const ALGORITHM_SAMPLES: Record<string, { sample: string; title: string }
     radsym: { sample: "ringgrid", title: "Radial Symmetry" },
     puzzleboard: { sample: "puzzleboard", title: "PuzzleBoard" },
     puzzlepole: { sample: "puzzlepole", title: "PuzzlePole" },
+    "template-match": { sample: "parts", title: "Template Match" },
+    "shape-match": { sample: "parts", title: "Shape Match" },
+    caliper: { sample: "plate", title: "Caliper" },
+    "laser-stripe": { sample: "laser", title: "Laser Stripe" },
 };
 
 export const canvas = (page: Page): Locator => page.getByTestId("editor-canvas");

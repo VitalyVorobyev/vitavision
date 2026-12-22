@@ -30,6 +30,8 @@ import {
     handleRenderRinggridScreenTarget,
 } from "./worker/ringgrid";
 import { handleRadsym, handleRadsymHeatmap } from "./worker/radsym";
+import { handleTemplateMatch } from "./worker/corrmatch";
+import { handleCaliper, handleLaserStripe, handleShapeMatch } from "./worker/visionMetrology";
 import { createCameraSimulator, workerPngCodec, type SimulateCameraRequest } from "./worker/camsim";
 import type { RingGridConfig } from "../../components/targetgen/types";
 import type { HeatmapColormap } from "../heatmap";
@@ -37,7 +39,7 @@ import type { HeatmapColormap } from "../heatmap";
 export type { AlgorithmType, WorkerCommand, WorkerRequest, WorkerResponse } from "./worker/protocol";
 
 async function runDetection(req: DetectionRequest): Promise<unknown> {
-    const { algorithm, pixels, width, height } = req;
+    const { algorithm, pixels, width, height, region } = req;
     const config = req.config as Record<string, unknown>;
 
     if (algorithm === "chess-corners") return handleChessCorners(pixels, width, height, config);
@@ -45,6 +47,10 @@ async function runDetection(req: DetectionRequest): Promise<unknown> {
     if (algorithm === "radsym") return handleRadsym(pixels, width, height, config);
     if (algorithm === "puzzleboard") return handlePuzzleboard(pixels, width, height, config);
     if (algorithm === "puzzlepole") return handlePuzzlepole(pixels, width, height, config);
+    if (algorithm === "template-match") return handleTemplateMatch(pixels, width, height, config, region);
+    if (algorithm === "shape-match") return handleShapeMatch(pixels, width, height, config, region);
+    if (algorithm === "caliper") return handleCaliper(pixels, width, height, config, region);
+    if (algorithm === "laser-stripe") return handleLaserStripe(pixels, width, height, config);
     return handleCalibTarget(algorithm, pixels, width, height, config);
 }
 

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useEditorStore, type OverlayToggles, type PanelMode } from "../../../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
 import { DensityProvider, Panel, SegmentedControl, ToggleChip } from "@vitavision/ui";
-import { hasLatticeOverlay } from "../overlay/targetDetection";
+import { overlayTogglesOf } from "../overlay/targetDetection";
 
 import ConfigurePanel from "./ConfigurePanel";
 import FeatureListPanel from "./FeatureListPanel";
@@ -36,12 +36,9 @@ function ModeToggle({ value, onChange }: { value: PanelMode; onChange: (m: Panel
 
 /* ── overlay toggle controls ─────────────────────────────────── */
 
-const TOGGLE_ITEMS: { key: keyof OverlayToggles; label: string }[] = [
-    { key: "edges", label: "Grid edges" },
-    { key: "labels", label: "Labels" },
-];
+const TOGGLE_LABELS: Record<keyof OverlayToggles, string> = { edges: "Grid edges", labels: "Labels" };
 
-function OverlayTogglePanel() {
+function OverlayTogglePanel({ toggles }: { toggles: (keyof OverlayToggles)[] }) {
     const { overlayToggles, setOverlayToggle } = useEditorStore(
         useShallow((s) => ({
             overlayToggles: s.overlayToggles,
@@ -51,13 +48,13 @@ function OverlayTogglePanel() {
 
     return (
         <div className="flex flex-wrap gap-1.5">
-            {TOGGLE_ITEMS.map(({ key, label }) => (
+            {toggles.map((key) => (
                 <ToggleChip
                     key={key}
                     checked={overlayToggles[key]}
                     onCheckedChange={(checked) => setOverlayToggle(key, checked)}
                 >
-                    {label}
+                    {TOGGLE_LABELS[key]}
                 </ToggleChip>
             ))}
         </div>
@@ -77,8 +74,7 @@ export default function EditorRightPanel({ variant = "desktop" }: { variant?: "d
     const [touchTabOverride, setTouchTabOverride] = useState<"features" | null>(null);
     const touchTab: TouchPanelTab = touchTabOverride ?? panelMode;
 
-    // Boards draw a lattice (edges, index labels); the other algorithms have no overlay to toggle.
-    const hasOverlay = lastAlgorithmResult ? hasLatticeOverlay(lastAlgorithmResult.algorithmId) : false;
+    const toggles = overlayTogglesOf(lastAlgorithmResult?.algorithmId);
 
     if (variant === "touch") {
         const tabs: { key: TouchPanelTab; label: string }[] = [
@@ -113,9 +109,9 @@ export default function EditorRightPanel({ variant = "desktop" }: { variant?: "d
                         {touchTab === "results" && <ResultsPanel />}
                         {touchTab === "features" && (
                             <>
-                                {hasOverlay && (
+                                {toggles.length > 0 && (
                                     <Panel title="Overlay">
-                                        <OverlayTogglePanel />
+                                        <OverlayTogglePanel toggles={toggles} />
                                     </Panel>
                                 )}
                                 <Panel title="Features">
@@ -140,9 +136,9 @@ export default function EditorRightPanel({ variant = "desktop" }: { variant?: "d
                     {panelMode === "configure" && <ConfigurePanel />}
                     {panelMode === "results" && <ResultsPanel />}
 
-                    {hasOverlay && (
+                    {toggles.length > 0 && (
                         <Panel title="Overlay">
-                            <OverlayTogglePanel />
+                            <OverlayTogglePanel toggles={toggles} />
                         </Panel>
                     )}
 

@@ -15,7 +15,7 @@ import {
 
 // Behavioural regression test for the editor's algorithm runs, renderer-agnostic.
 //
-// For each registered algorithm: open /editor?algo=<id>&sample=<sample> (the sample the
+// For each registered algorithm (and each extra sample in RUNS): open /editor?algo=<id>&sample=<sample> (the sample the
 // "Try in the editor" CTA uses), click Run, wait for the results panel, then export the
 // features through the app's own Export button and assert on the DATA - total count, count
 // per feature type, and the first three feature positions - against the committed fixture
@@ -90,8 +90,14 @@ function readFixture(): Fixture {
     }
 }
 
+/** Fixture key -> the run it records: every algorithm on its default sample, then the other samples. */
+const RUNS: Record<string, { algo: string; sample: string; title: string }> = {
+    ...Object.fromEntries(Object.entries(ALGORITHM_SAMPLES).map(([algo, run]) => [algo, { algo, ...run }])),
+    "ringgrid-plain": { algo: "ringgrid", sample: "ringgrid-plain", title: "Ring Grid" },
+};
+
 test.describe("editor algorithm runs", () => {
-    for (const [algo, { sample, title }] of Object.entries(ALGORITHM_SAMPLES)) {
+    for (const [key, { algo, sample, title }] of Object.entries(RUNS)) {
         test(`${algo} on the ${sample} sample`, async ({ page }) => {
             await openEditor(page, { algo, sample });
             await runAlgorithm(page, title);
@@ -102,9 +108,9 @@ test.describe("editor algorithm runs", () => {
 
             if (UPDATE) {
                 // Keep registry order so the committed diff stays reviewable.
-                const merged = { ...readFixture(), [algo]: actual };
+                const merged = { ...readFixture(), [key]: actual };
                 const ordered = Object.fromEntries(
-                    Object.keys(ALGORITHM_SAMPLES)
+                    Object.keys(RUNS)
                         .filter((id) => id in merged)
                         .map((id) => [id, merged[id]]),
                 );
@@ -112,8 +118,8 @@ test.describe("editor algorithm runs", () => {
                 return;
             }
 
-            const expected = readFixture()[algo];
-            expect(expected, `fixture entry for ${algo} (generate with UPDATE_E2E_FIXTURES=1)`).toBeDefined();
+            const expected = readFixture()[key];
+            expect(expected, `fixture entry for ${key} (generate with UPDATE_E2E_FIXTURES=1)`).toBeDefined();
             if (!expected) return;
 
             expect(actual.sample).toBe(expected.sample);
@@ -129,6 +135,26 @@ test.describe("editor algorithm runs", () => {
             });
         });
     }
+});
+
+test("a plain ring grid labels its markers by lattice cell", async ({ page }) => {
+    await openEditor(page, { algo: "ringgrid", sample: "ringgrid-plain" });
+    await runAlgorithm(page, "Ring Grid");
+
+    // The ring above the origin dots is cell (0, 0).
+    const markers = (await exportFeatures(page)) as (ExportedFeature & {
+        x: number;
+        y: number;
+        meta: { markerId?: number | null; grid: { i: number; j: number } };
+    })[];
+    expect(markers).toHaveLength(203);
+    expect(markers.every((marker) => marker.meta.markerId == null)).toBe(true);
+    const origin = markers.find(({ meta }) => meta.grid.i === 0 && meta.grid.j === 0);
+    expect(origin?.x).toBeCloseTo(358.5, 0);
+    expect(origin?.y).toBeCloseTo(345.1, 0);
+
+    await page.getByText("Labels", { exact: true }).click();
+    await expect(canvas(page).getByText("0,0", { exact: true })).toBeAttached();
 });
 
 test("chess-corners with position uncertainty and the response heatmap", async ({ page }) => {

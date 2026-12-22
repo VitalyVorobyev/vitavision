@@ -14,6 +14,10 @@ export const EDITOR_ALGORITHM_SAMPLES: Readonly<Record<string, SampleId>> = {
     radsym: "ringgrid",
     puzzleboard: "puzzleboard",
     puzzlepole: "puzzlepole",
+    "template-match": "parts",
+    "shape-match": "parts",
+    caliper: "plate",
+    "laser-stripe": "laser",
 };
 
 /**

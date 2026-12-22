@@ -51,6 +51,26 @@ export const ALGORITHM_MANIFEST: AlgorithmManifestEntry[] = [
         title: "PuzzlePole",
         description: "PuzzleBoard pattern wrapped round a cylinder: absolute corner ids from any side.",
     },
+    {
+        id: "template-match",
+        title: "Template Match",
+        description: "Find copies of an image patch, at any rotation, by normalized cross-correlation.",
+    },
+    {
+        id: "shape-match",
+        title: "Shape Match",
+        description: "Find copies of a part by its edges, at any rotation, with subpixel position and angle.",
+    },
+    {
+        id: "caliper",
+        title: "Caliper",
+        description: "Measure edges and widths along a line, to a fraction of a pixel.",
+    },
+    {
+        id: "laser-stripe",
+        title: "Laser Stripe",
+        description: "Trace the centre of a bright laser line, one subpixel position per row or column.",
+    },
 ];
 
 export const DEFAULT_ALGORITHM_ID = "chess-corners";
@@ -65,6 +85,10 @@ const LOADERS: Record<string, () => Promise<AlgorithmDefinition>> = {
     radsym: () => import("./radsym/adapter").then((m) => m.radsymAlgorithm),
     puzzleboard: () => import("./puzzleboard/adapter").then((m) => m.puzzleboardAlgorithm),
     puzzlepole: () => import("./puzzlepole/adapter").then((m) => m.puzzlepoleAlgorithm),
+    "template-match": () => import("./templateMatch/adapter").then((m) => m.templateMatchAlgorithm),
+    "shape-match": () => import("./shapeMatch/adapter").then((m) => m.shapeMatchAlgorithm),
+    caliper: () => import("./caliper/adapter").then((m) => m.caliperAlgorithm),
+    "laser-stripe": () => import("./laserStripe/adapter").then((m) => m.laserStripeAlgorithm),
 };
 
 // Promise cache — guarantees each adapter module is loaded at most once.

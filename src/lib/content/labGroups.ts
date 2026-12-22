@@ -56,6 +56,6 @@ export function labCoverSrc(cover: string): string {
 /** Alt text for a lab's cover: says what the screenshot shows. */
 export function labCoverAlt(lab: LabIndexEntry["frontmatter"]): string {
     return lab.mode === "native"
-        ? `The ${lab.title} detector running on a sample image in the VitaVision editor`
+        ? `${lab.title} running on a sample image in the VitaVision editor`
         : `Screenshot of the ${lab.title} demo`;
 }

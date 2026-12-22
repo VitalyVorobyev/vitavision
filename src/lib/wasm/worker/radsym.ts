@@ -10,13 +10,11 @@ const DETAILED_STRIDE = 8;
  * refinement before the centre moves, so a circle keeps its proposal centre and its radius from
  * the scale map or the hint.
  *
- * radsym 0.5.0's radial-centre step is biased: `refine/radial_center.rs` minimises the distance
- * to the line through each sample perpendicular to its gradient (the tangent line) instead of
- * the line along it. On the ring-grid sample, against the ringgrid detector's centres, the
- * proposals are 0.8 px off (median); one step of the refinement makes that 2.1 px, the library
- * default (ten steps) more, and no patch radius from 2 to 64 px does better than the proposals.
+ * The step solves for the point the gradients of a square patch around the centre point at. On a
+ * coded ring that patch also takes in the code band and the neighbouring markers, whose gradients
+ * point elsewhere: on the ring-grid sample, against the ringgrid detector's centres, the proposals
+ * are 0.49 px off (median) and the refined centres 1.11 px (radsym 0.5.1).
  * Every circle then reports OutOfBounds, so the status is not read.
- * Remove this override (back to the library defaults) once radsym fixes the step.
  */
 const NO_CENTRE_STEP = { max_center_drift: 1e-6 } as const;
 

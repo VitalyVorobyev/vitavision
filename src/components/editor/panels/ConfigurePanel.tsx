@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Check, ChevronDown, Sparkles, Maximize2, X } from "lucide-react";
 import {
@@ -20,8 +20,12 @@ import { useEditorStore } from "../../../store/editor/useEditorStore";
 import type { SampleId } from "../../../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
 
-import { ALGORITHM_MANIFEST, loadAlgorithm, getLoadedAlgorithm } from "../algorithms/registry";
+import { ALGORITHM_MANIFEST, loadAlgorithm } from "../algorithms/registry";
+import { describeRegion, REGION_TOOLS, sampleRegion, type ResolvedRegion } from "../algorithms/region";
+import type { RegionSpec } from "../algorithms/types";
 import useAlgorithmRunner, { stageLabel } from "../algorithms/useAlgorithmRunner";
+import { useLoadedAlgorithm } from "../algorithms/useLoadedAlgorithm";
+import { useRunRegion } from "../algorithms/useRunRegion";
 import { useDeepLinkSync } from "../../../hooks/useEditorDeepLink";
 import useEditorLab from "../../../hooks/useEditorLab";
 import { mergeConfig } from "../../../lib/wasm/worker/util";
@@ -124,6 +128,8 @@ export default function ConfigurePanel() {
         setPanelMode,
         setLastAlgorithmResult,
         addRunToHistory,
+        seedRegion,
+        setActiveTool,
     } = useEditorStore(
         useShallow((s) => ({
             imageSrc: s.imageSrc,
@@ -139,6 +145,8 @@ export default function ConfigurePanel() {
             setPanelMode: s.setPanelMode,
             setLastAlgorithmResult: s.setLastAlgorithmResult,
             addRunToHistory: s.addRunToHistory,
+            seedRegion: s.seedRegion,
+            setActiveTool: s.setActiveTool,
         })),
     );
 
@@ -174,25 +182,14 @@ export default function ConfigurePanel() {
     });
     const [configModalOpen, setConfigModalOpen] = useState(false);
 
-    // Algorithm definition is derived from the registry cache + the current
-    // selection. Always in sync with selectedAlgorithmId — never stale, so
-    // handleRun and handleConfigChange can't act on the wrong algorithm.
-    // Returns null while the chunk for the current selection is still loading.
-    const algorithm = getLoadedAlgorithm(selectedAlgorithmId);
-
-    // Trigger counter so the component re-renders when a deferred load resolves
-    // and getLoadedAlgorithm starts returning the freshly-cached entry.
-    const [, bumpLoadTick] = useReducer((tick: number) => tick + 1, 0);
+    const algorithm = useLoadedAlgorithm(selectedAlgorithmId);
+    const runRegion = useRunRegion(algorithm);
 
     useEffect(() => {
-        let cancelled = false;
-        void loadAlgorithm(selectedAlgorithmId).then(() => {
-            if (!cancelled) bumpLoadTick();
-        });
-        return () => {
-            cancelled = true;
-        };
-    }, [selectedAlgorithmId]);
+        if (imageSrc === null || !algorithm?.region) return;
+        const { features } = useEditorStore.getState();
+        seedRegion(algorithm.id, sampleRegion(algorithm, imageSampleId, features));
+    }, [imageSrc, imageSampleId, algorithm, seedRegion]);
 
     const runner = useAlgorithmRunner();
 
@@ -228,7 +225,11 @@ export default function ConfigurePanel() {
         [galleryImages, imageSampleId, imageSrc],
     );
 
-    const canRun = imageSrc !== null && !runner.isRunning && algorithm !== null;
+    const canRun =
+        imageSrc !== null &&
+        !runner.isRunning &&
+        algorithm !== null &&
+        (runRegion === null || runRegion.resolved !== null);
 
     const handleSelectAlgorithm = (id: string) => {
         setSelectedAlgorithmId(id);
@@ -254,11 +255,13 @@ export default function ConfigurePanel() {
     const handleRun = async () => {
         if (!algorithm) return;
         const imageAtRun = useEditorStore.getState().imageSrc;
+        const usedRegion = runRegion?.resolved ?? null;
         const output = await runner.runAlgorithm({
             algorithm,
             config,
             imageSrc,
             imageName,
+            region: usedRegion?.region,
         });
 
         // A camera view re-rendered while the run was in flight: the result belongs to the old image.
@@ -268,7 +271,10 @@ export default function ConfigurePanel() {
             const mappedFeatures = algorithm.toFeatures(output.result, output.runId);
             replaceAlgorithmFeatures(algorithm.id, mappedFeatures);
             const firstFeature = mappedFeatures[0];
-            if (firstFeature) {
+            // A selected region stays selected: it is what the next run reads, and what the user moves.
+            const keepsRegion =
+                usedRegion !== null && useEditorStore.getState().selectedFeatureId === usedRegion.featureId;
+            if (firstFeature && !keepsRegion) {
                 setSelectedFeatureId(firstFeature.id);
             }
 
@@ -353,6 +359,14 @@ export default function ConfigurePanel() {
                     />
                 }
             >
+                {runRegion && imageSrc !== null && (
+                    <RegionRow
+                        spec={runRegion.spec}
+                        resolved={runRegion.resolved}
+                        disabled={runner.isRunning}
+                        onDraw={() => setActiveTool(REGION_TOOLS[runRegion.spec.shape])}
+                    />
+                )}
                 {ConfigComponent && config !== undefined ? (
                     <ConfigComponent config={config} onChange={handleConfigChange} disabled={runner.isRunning} />
                 ) : (
@@ -394,6 +408,7 @@ export default function ConfigurePanel() {
                 <RunSection
                     runner={runner}
                     canRun={canRun}
+                    hasImage={imageSrc !== null}
                     onRun={() => void handleRun()}
                     summary={hasResult ? [...runner.summary, ...truthRows] : []}
                 />
@@ -405,6 +420,32 @@ export default function ConfigurePanel() {
 // --- Sub-components to keep ConfigurePanel render body under 40 lines ---
 
 import type { AlgorithmPreset, AlgorithmSummaryEntry } from "../algorithms/types";
+
+/** The region the next run reads, or the button that starts drawing one. */
+function RegionRow({
+    spec,
+    resolved,
+    disabled,
+    onDraw,
+}: {
+    spec: RegionSpec;
+    resolved: ResolvedRegion | null;
+    disabled: boolean;
+    onDraw: () => void;
+}) {
+    return (
+        <div data-testid="run-region" className="flex min-h-7 items-center justify-between gap-2 text-xs">
+            <span className="text-fg-muted">{spec.label}</span>
+            {resolved ? (
+                <span className="font-medium text-fg tabular-nums">{describeRegion(resolved.region)}</span>
+            ) : (
+                <Button size="sm" onClick={onDraw} disabled={disabled}>
+                    {spec.shape === "box" ? "Draw a box" : "Draw a line"}
+                </Button>
+            )}
+        </div>
+    );
+}
 
 function PresetPicker({ presets, onSelect }: { presets: AlgorithmPreset[]; onSelect: (config: unknown) => void }) {
     return (
@@ -478,11 +519,13 @@ function HintCard(props: {
 function RunSection({
     runner,
     canRun,
+    hasImage,
     onRun,
     summary,
 }: {
     runner: ReturnType<typeof useAlgorithmRunner>;
     canRun: boolean;
+    hasImage: boolean;
     onRun: () => void;
     /** The last run's summary rows; empty once its result is gone (a new image, cleared features). */
     summary: AlgorithmSummaryEntry[];
@@ -503,11 +546,11 @@ function RunSection({
 
             {runner.isRunning && <p className="text-[11px] text-center text-fg-muted">{stageLabel(runner.stage)}</p>}
 
-            {!canRun && !runner.isRunning && (
-                <p className="text-[10px] text-center text-fg-muted">Load an image to run</p>
+            {!runner.isRunning && (
+                <p className="text-[10px] text-center text-fg-muted">
+                    {hasImage ? "Client-side (WASM)" : "Load an image to run"}
+                </p>
             )}
-
-            {!runner.isRunning && canRun && <p className="text-[10px] text-center text-fg-muted">Client-side (WASM)</p>}
 
             {runner.error && (
                 <Callout tone="error" className="text-xs">

@@ -152,3 +152,16 @@ export const initialConfig: ConfigDocument = {
     },
     config: RINGGRID_DEFAULT_CONFIG,
 };
+
+/** The board of the plain sample: rings without a code, anchored by three origin dots. */
+export const plainSampleConfig: ConfigDocument = {
+    board: {
+        schema: "ringgrid.target.v6",
+        name: "hex_plain_dots",
+        lattice: { kind: "hex", rows: 15, long_row_cols: 14, pitch_mm: 8 },
+        marker: { outer_radius_mm: 4.8, inner_radius_mm: 3.2 },
+        coding: { kind: "plain" },
+        fiducials: { dot_radius_mm: 0.8 },
+    },
+    config: RINGGRID_DEFAULT_CONFIG,
+};

@@ -151,7 +151,7 @@ difficulty: ...               # beginner | intermediate | advanced
 draft: false
 relatedPosts: [...]           # Blog post slugs
 relatedDemos: [...]           # Demo page slugs
-editorAlgorithmId: ...        # chess-corners | chessboard | charuco | markerboard | ringgrid | radsym | puzzleboard
+editorAlgorithmId: ...        # chess-corners | chessboard | charuco | markerboard | ringgrid | radsym | puzzleboard | puzzlepole | template-match | shape-match | caliper | laser-stripe
 sources:                      # Authoritative sources for this page (see Workflow section)
   primary: <paper-id>         # id from docs/papers/index.yaml
   references: [<paper-id>]    # additional cited papers
@@ -187,7 +187,7 @@ relations:                                # see CLAUDE.md → "Relations field".
 
 ### `editorAlgorithmId` — deep-link must be one-click runnable
 
-Setting `editorAlgorithmId` renders a "Try in the editor →" button on the page, linking to `/editor?algo=<id>&sample=<sample-id>`. The sample id is mapped from the algorithm id by a lookup in `src/pages/AlgorithmPost.tsx` (currently: `chess-corners → chessboard`, `chessboard → chessboard`, `charuco → charuco`, `markerboard → markerboard`, `ringgrid → ringgrid`, `radsym → ringgrid`, `puzzleboard → puzzleboard`). The landing experience must be: editor mode, sample image preloaded, algorithm preselected, one click on Run.
+Setting `editorAlgorithmId` renders a "Try in the editor →" button on the page, linking to `/editor?algo=<id>&sample=<sample-id>`. The sample id is mapped from the algorithm id by a lookup in `src/lib/editorLink.ts` (currently: `chess-corners → chessboard`, `chessboard → chessboard`, `charuco → charuco`, `markerboard → markerboard`, `ringgrid → ringgrid`, `radsym → ringgrid`, `puzzleboard → puzzleboard`, `puzzlepole → puzzlepole`, `template-match → parts`, `shape-match → parts`, `caliper → plate`, `laser-stripe → laser`). The landing experience must be: editor mode, sample image preloaded, algorithm preselected, one click on Run.
 
 When introducing a new `editorAlgorithmId` value:
 

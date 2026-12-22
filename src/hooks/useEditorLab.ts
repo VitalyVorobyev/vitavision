@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 
 import { ALGORITHM_MANIFEST } from "../components/editor/algorithms/registry";
 import { EDITOR_ALGORITHM_SAMPLES } from "../lib/editorLink";
+import { SAMPLE_GALLERY_IMAGES } from "../store/editor/galleryImages";
 import type { SampleId } from "../store/editor/useEditorStore";
 import type { LabIndexEntry } from "../lib/content/schema.ts";
 import { readLabSlug } from "./useEditorDeepLink";
@@ -15,6 +16,16 @@ export interface EditorLab {
     algorithms: string[];
     /** The sample images those algorithms run on, in the same order and without repeats. */
     samples: SampleId[];
+}
+
+/** The samples an algorithm runs on: the one its links open first, then the others the gallery recommends it for. */
+function samplesOf(algorithmId: string): SampleId[] {
+    const title = ALGORITHM_MANIFEST.find((entry) => entry.id === algorithmId)?.title;
+    const recommended = SAMPLE_GALLERY_IMAGES.filter(
+        (image) => title !== undefined && image.recommendedAlgorithms?.includes(title),
+    ).map((image) => image.sampleId);
+    const first = EDITOR_ALGORITHM_SAMPLES[algorithmId];
+    return first ? [first, ...recommended] : recommended;
 }
 
 /** The lab list is a generated index of every page's frontmatter: only a `?lab=` link pays to load it. */
@@ -46,7 +57,7 @@ export default function useEditorLab(): EditorLab | null {
                 setResolved(null);
                 return;
             }
-            const samples = [...new Set(algorithms.flatMap((id) => EDITOR_ALGORITHM_SAMPLES[id] ?? []))] as SampleId[];
+            const samples = [...new Set(algorithms.flatMap(samplesOf))];
             setResolved({ slug, title: lab.frontmatter.title, algorithms, samples });
         });
         return () => {

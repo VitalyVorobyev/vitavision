@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import {
     exportFeatures,
@@ -15,7 +15,73 @@ import {
 // Selection is observed through the Selected card in the Features tab; positions come from
 // the app's own JSON export. Nothing depends on the canvas renderer.
 
+type Pt = { x: number; y: number };
+
+/** One finger, pressed at `from`, moved to `to` and lifted. Playwright's `touchscreen` only taps. */
+async function fingerDrag(page: Page, from: Pt, to: Pt): Promise<void> {
+    const cdp = await page.context().newCDPSession(page);
+    const steps = 8;
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [from] });
+    for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        const touchPoints = [{ x: from.x + t * (to.x - from.x), y: from.y + t * (to.y - from.y) }];
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints });
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await cdp.detach();
+}
+
 test.describe("editor on touch", () => {
+    for (const { algo, title, sample, draw, from, to, count } of [
+        // The first bracket, and the slot of the plate.
+        {
+            algo: "template-match",
+            title: "Template Match",
+            sample: "parts",
+            draw: "Draw a box",
+            from: [60, 56],
+            to: [156, 152],
+            count: 6,
+        },
+        {
+            algo: "shape-match",
+            title: "Shape Match",
+            sample: "parts",
+            draw: "Draw a box",
+            from: [60, 56],
+            to: [156, 152],
+            count: 6,
+        },
+        {
+            algo: "caliper",
+            title: "Caliper",
+            sample: "plate",
+            draw: "Draw a line",
+            from: [258, 246],
+            to: [382, 233],
+            count: 1,
+        },
+    ] as const) {
+        test(`a region drawn with a finger is what ${algo} runs on`, async ({ page }) => {
+            await openEditor(page, { sample, algo });
+            await expect(page.getByTestId("run-region")).toContainText("px");
+            await page.getByRole("radio", { name: "Features" }).click();
+            await page.getByRole("button", { name: "Delete", exact: true }).click();
+            const { at } = await viewActualSize(page);
+
+            await page.getByRole("radio", { name: "Configure" }).click();
+            await page.getByTestId("run-region").getByRole("button", { name: draw }).click();
+            await fingerDrag(page, at(...from), at(...to));
+            await expect(page.getByTestId("run-region")).toContainText("px");
+            await runAlgorithm(page, title);
+
+            await page.getByRole("radio", { name: "Features" }).click();
+            // Matches and widths carry a label (their score, their length); the drawn region has none.
+            const labelled = (await exportFeatures(page)).filter((f) => f["label"] !== undefined);
+            expect(labelled).toHaveLength(count);
+        });
+    }
+
     test("tapping a detected corner selects it", async ({ page }) => {
         await openEditor(page, { sample: "chessboard", algo: "chess-corners" });
         await runAlgorithm(page, "ChESS Corners");

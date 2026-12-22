@@ -148,6 +148,9 @@ function expectSameWasmValues(id: string, config: unknown, oldWasmSnapshot: unkn
  */
 const REDEFINED = new Set(["radsym"]);
 
+/** Samples newer than the snapshot: no old link was ever made for them. */
+const NEW_SAMPLES = new Set(["ringgrid-plain"]);
+
 /** The radsym fields an old link never set and the current editor decides itself. */
 function withoutEditorDecided(oldWasm: unknown): unknown {
     const old = oldWasm as { algorithm: string; config: Record<string, unknown> };
@@ -161,7 +164,8 @@ describe.each(Object.entries(snapshot.algorithms))("%s", (id, entries) => {
 
     it.skipIf(redefined)("snapshots every old initialConfig, preset and sampleDefault", async () => {
         const algo = await loadAlgorithm(id);
-        const expected = 1 + (algo.presets?.length ?? 0) + Object.keys(algo.sampleDefaults ?? {}).length;
+        const samples = Object.keys(algo.sampleDefaults ?? {}).filter((sample) => !NEW_SAMPLES.has(sample));
+        const expected = 1 + (algo.presets?.length ?? 0) + samples.length;
         expect(entries as Entry[]).toHaveLength(expected);
     });
 

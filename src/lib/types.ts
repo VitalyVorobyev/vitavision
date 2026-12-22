@@ -286,8 +286,20 @@ export interface RinggridRansacStats {
     p95_err_px: number;
 }
 
+/** The frame of the markers' lattice coordinates; absent when no marker was labelled. */
+export interface RinggridBoardFrame {
+    /**
+     * `absolute`: anchored on the board's origin cell by the codes or the origin dots.
+     * `relative_canonical`: a plain board whose origin was not resolved. Its coordinates are fixed only up to
+     * the lattice's symmetry, and its markers have no `board_xy_mm`.
+     */
+    kind: "absolute" | "relative_canonical";
+    /** Every target cell was found. */
+    complete: boolean;
+}
+
 export interface RinggridDetectedMarker {
-    /** Identified codeword id; null when the marker was found but not identified. */
+    /** Identified codeword id; null when the marker was not identified or carries no code. */
     id: number | null;
     confidence: number;
     center: FramePoint;
@@ -296,6 +308,8 @@ export interface RinggridDetectedMarker {
     /** Null for a marker labelled without reading its code (e.g. added by completion). */
     decode: RinggridDecodeMetrics | null;
     fit: RinggridFitMetrics | null;
+    /** Lattice cell: `(q, r)` on a hex board, `(col, row)` on a rect one. Null for an unlabelled marker. */
+    grid_coord: { i: number; j: number } | null;
     board_xy_mm: FramePoint | null;
 }
 
@@ -310,8 +324,7 @@ export interface RinggridDetectResult {
         /** Markers whose code was read (a `decode` block). */
         decoded_count: number;
         ransac: RinggridRansacStats | null;
-        /** `board_frame.complete`: every target cell was found. Null when no board frame was labelled. */
-        board_complete: boolean | null;
+        board_frame: RinggridBoardFrame | null;
         runtime_ms: number;
     };
     markers: RinggridDetectedMarker[];
@@ -508,4 +521,112 @@ export interface RadsymResult {
         runtime_ms: number;
     };
     circles: RadsymCircle[];
+}
+
+// ── Algorithms that read a drawn region ─────────────────────────────────────
+
+/** A block of whole pixels: columns `x … x + width - 1`, rows `y … y + height - 1`. */
+export interface BoxRegion {
+    shape: "box";
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+}
+
+/** A directed segment, in pixel-centre coordinates. */
+export interface LineRegion {
+    shape: "line";
+    x0: number;
+    y0: number;
+    x1: number;
+    y1: number;
+}
+
+/** The part of the image the user points an algorithm at. */
+export type RunRegion = BoxRegion | LineRegion;
+
+/*
+ * The results below are the packages' own JSON documents (positions in pixel-centre coordinates,
+ * angles clockwise on screen) with the run time added.
+ */
+
+/** One match of `match_region_json` (@vitavision/corrmatch). */
+export interface TemplateMatch {
+    /** The centre of the template on the match; the template turns about it. */
+    center_x: number;
+    center_y: number;
+    angle_deg: number;
+    /** ZNCC in [-1, 1], or minus the sum of squared differences. */
+    score: number;
+}
+
+export interface TemplateMatchResult {
+    /** Best first. */
+    matches: TemplateMatch[];
+    template_width: number;
+    template_height: number;
+    runtime_ms: number;
+}
+
+/** One match of `shape_match` (@vitavision/vision-metrology). */
+export interface ShapeMatch {
+    /** Where the model's origin lands. */
+    x: number;
+    y: number;
+    angle_deg: number;
+    /** Present only when a scale range was searched. */
+    scale?: number | undefined;
+    score: number;
+    /** The model's edge points on the match: an unordered set, not an outline to join up. */
+    contour: Array<[number, number]>;
+}
+
+export interface ShapeMatchResult {
+    model: { points: number; origin: [number, number] };
+    /** Best first. */
+    matches: ShapeMatch[];
+    /** The taught region. */
+    region: BoxRegion;
+    runtime_ms: number;
+}
+
+/** One edge of `caliper` (@vitavision/vision-metrology). */
+export interface CaliperEdge {
+    x: number;
+    y: number;
+    /** Distance along the line from its start, px. */
+    distance: number;
+    /** Absolute derivative response, grey levels per px. */
+    amplitude: number;
+    polarity: "rising" | "falling";
+}
+
+export interface CaliperResult {
+    /** The measured rectangle: start and end of one long side, then end and start of the other. */
+    corners: [[number, number], [number, number], [number, number], [number, number]];
+    edges: CaliperEdge[];
+    /** Neighbouring edges of opposite polarity, whatever the edge filters say. */
+    pairs: Array<{ first: CaliperEdge; second: CaliperEdge; width: number }>;
+    /** Why there are no edges (`RejectReason` in snake case); null when there are some. */
+    rejected: string | null;
+    runtime_ms: number;
+}
+
+/** One scan of `laser_stripe` (@vitavision/vision-metrology); the numbers are null when not valid. */
+export interface LaserSample {
+    /** The row (axis `rows`) or the column (axis `columns`). */
+    scan: number;
+    center: number | null;
+    width: number | null;
+    valid: boolean;
+}
+
+export interface LaserStripeResult {
+    axis: "rows" | "columns";
+    scan_count: number;
+    valid_count: number;
+    mean_width: number | null;
+    samples: LaserSample[];
+    runtime_ms: number;
 }

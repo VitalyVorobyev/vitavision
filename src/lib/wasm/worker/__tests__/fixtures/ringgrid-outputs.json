@@ -1,0 +1,843 @@
+{
+  "hex-coded": {
+    "target": {
+      "lattice": {
+        "kind": "hex",
+        "rows": 15,
+        "long_row_cols": 14,
+        "pitch_mm": 8
+      },
+      "coding": {
+        "kind": "coded16",
+        "ring_width_mm": 1.152
+      }
+    },
+    "output": {
+      "result": {
+        "detected_markers": [
+          {
+            "id": 140,
+            "grid_coord": [-3, 3],
+            "confidence": 0.412259,
+            "center": [424.59073117473326, 627.1247656877832],
+            "board_xy_mm": [69.28203582763672, 120],
+            "ellipse_outer": {
+              "cx": 424.57346316326874,
+              "cy": 627.187588704498,
+              "a": 18.973185808775025,
+              "b": 18.61908896017408,
+              "angle": -1.1311301428988707
+            },
+            "ellipse_inner": {
+              "cx": 424.6035633279777,
+              "cy": 627.1257119176594,
+              "a": 9.226272263762956,
+              "b": 8.987151449907886,
+              "angle": -1.2420293652793704
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          },
+          {
+            "id": 101,
+            "grid_coord": [0, 0],
+            "confidence": 0.3194247,
+            "center": [500.0946587747172, 501.8989260278982],
+            "board_xy_mm": [90.06664276123047, 84],
+            "ellipse_outer": {
+              "cx": 500.0646519730246,
+              "cy": 501.89676640999494,
+              "a": 18.713295261126838,
+              "b": 18.660611758195948,
+              "angle": -1.337678653533636
+            },
+            "ellipse_inner": {
+              "cx": 500.08251819671466,
+              "cy": 501.8881340995752,
+              "a": 9.03022523008952,
+              "b": 8.977018526364413,
+              "angle": -0.9361360694298009
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          }
+        ],
+        "homography_frame": "image",
+        "image_size": [1000, 1000],
+        "homography": [
+          [3.4687020025733406, -0.08323586245970986, 194.77265920078844],
+          [0.05152306064727365, 3.525489470753183, 201.19666460666912],
+          [-0.000014079274094499898, 0.000017525101507174396, 1]
+        ],
+        "board_frame": {
+          "kind": "absolute",
+          "complete": true
+        }
+      },
+      "diagnostics": {
+        "ransac": {
+          "n_candidates": 203,
+          "n_inliers": 203,
+          "threshold_px": 5,
+          "mean_err_px": 0.04043487888480934,
+          "p95_err_px": 0.07914349729718191
+        },
+        "markers": [
+          {
+            "fit": {
+              "rms_residual_outer": 0.2112878457582365,
+              "rms_residual_inner": 0.11795557816914216,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.034261003
+            },
+            "decode": {
+              "observed_word": 26716,
+              "best_id": 140,
+              "rotation": 11
+            },
+            "source": "fit_decoded"
+          },
+          {
+            "fit": {
+              "rms_residual_outer": 0.2551713827230023,
+              "rms_residual_inner": 0.12150774455528686,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.023086404
+            },
+            "decode": {
+              "observed_word": 59838,
+              "best_id": 101,
+              "rotation": 11.5
+            },
+            "source": "fit_decoded"
+          }
+        ]
+      }
+    }
+  },
+  "rect-coded": {
+    "target": {
+      "lattice": {
+        "kind": "rect",
+        "rows": 20,
+        "cols": 20,
+        "pitch_mm": 14
+      },
+      "coding": {
+        "kind": "coded16",
+        "ring_width_mm": 1.152
+      }
+    },
+    "output": {
+      "result": {
+        "detected_markers": [
+          {
+            "id": 189,
+            "grid_coord": [0, 0],
+            "confidence": 0.35705334,
+            "center": [482.5825175021672, 484.71419271206537],
+            "board_xy_mm": [126, 126],
+            "ellipse_outer": {
+              "cx": 482.5839943308803,
+              "cy": 484.6850218010771,
+              "a": 13.268175423444855,
+              "b": 12.868719733911888,
+              "angle": 0.010683618675066953
+            },
+            "ellipse_inner": {
+              "cx": 482.60370739659567,
+              "cy": 484.72053654994176,
+              "a": 6.459823834041774,
+              "b": 6.225195043015927,
+              "angle": 0.022669892795455837
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          },
+          {
+            "id": 246,
+            "grid_coord": [-3, 3],
+            "confidence": 0.31347057,
+            "center": [377.145045317999, 582.9910652789464],
+            "board_xy_mm": [84, 168],
+            "ellipse_outer": {
+              "cx": 377.1607963563203,
+              "cy": 582.9843208171761,
+              "a": 13.16119319433792,
+              "b": 12.804881917756552,
+              "angle": -0.04552022038950643
+            },
+            "ellipse_inner": {
+              "cx": 377.1402833179507,
+              "cy": 583.0076329506487,
+              "a": 6.428755375868886,
+              "b": 6.2718003576293375,
+              "angle": 0.05486188469065878
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          }
+        ],
+        "homography_frame": "image",
+        "image_size": [1000, 1000],
+        "homography": [
+          [2.449990400196285, -0.04896941558185704, 179.8112826561361],
+          [0.051218015174898456, 2.40441987743695, 175.0496612284194],
+          [-0.000014588634655452125, 0.000010544381752741465, 1]
+        ],
+        "board_frame": {
+          "kind": "absolute",
+          "complete": false
+        }
+      },
+      "diagnostics": {
+        "ransac": {
+          "n_candidates": 398,
+          "n_inliers": 398,
+          "threshold_px": 5,
+          "mean_err_px": 0.03203158587183395,
+          "p95_err_px": 0.0607515187183326
+        },
+        "markers": [
+          {
+            "fit": {
+              "rms_residual_outer": 0.22729840119908226,
+              "rms_residual_inner": 0.08451169410041827,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.007895492
+            },
+            "decode": {
+              "observed_word": 46849,
+              "best_id": 189,
+              "rotation": 8
+            },
+            "source": "fit_decoded"
+          },
+          {
+            "fit": {
+              "rms_residual_outer": 0.21323120439228357,
+              "rms_residual_inner": 0.08219719541161896,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.035851892
+            },
+            "decode": {
+              "observed_word": 22315,
+              "best_id": 246,
+              "rotation": 8.125
+            },
+            "source": "fit_decoded"
+          }
+        ]
+      }
+    }
+  },
+  "hex-plain-dots": {
+    "target": {
+      "lattice": {
+        "kind": "hex",
+        "rows": 15,
+        "long_row_cols": 14,
+        "pitch_mm": 8
+      },
+      "coding": {
+        "kind": "plain"
+      },
+      "fiducials": {
+        "dot_radius_mm": 0.8
+      }
+    },
+    "output": {
+      "result": {
+        "detected_markers": [
+          {
+            "grid_coord": [-3, 3],
+            "confidence": 0.38657975,
+            "center": [424.8625363777192, 629.1662694562962],
+            "board_xy_mm": [69.28203582763672, 120],
+            "ellipse_outer": {
+              "cx": 424.88133962849065,
+              "cy": 629.127517864349,
+              "a": 17.004031654273202,
+              "b": 16.620805817935377,
+              "angle": -1.2541172102191194
+            },
+            "ellipse_inner": {
+              "cx": 424.88938996819047,
+              "cy": 629.1222404447863,
+              "a": 11.300812832815103,
+              "b": 11.013927404465946,
+              "angle": -1.179326237503148
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          },
+          {
+            "grid_coord": [0, 0],
+            "confidence": 0.28023952,
+            "center": [500.53502722052554, 502.09576336013214],
+            "board_xy_mm": [90.06664276123047, 84],
+            "ellipse_outer": {
+              "cx": 500.63557087454393,
+              "cy": 502.3937495868801,
+              "a": 16.984801143591362,
+              "b": 16.394600605957717,
+              "angle": -1.1246827342408112
+            },
+            "ellipse_inner": {
+              "cx": 500.6266606247368,
+              "cy": 502.31996957862856,
+              "a": 11.278390780722786,
+              "b": 10.944225629829477,
+              "angle": -1.1781503295911906
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          }
+        ],
+        "homography_frame": "image",
+        "image_size": [1000, 1000],
+        "homography": [
+          [3.4604404890346, -0.09289837116520876, 196.9664146414052],
+          [0.044426429644207975, 3.573521927731513, 198.23355932092858],
+          [-0.000011974200374818015, 0.000019691335513694283, 1]
+        ],
+        "board_frame": {
+          "kind": "absolute",
+          "complete": true
+        }
+      },
+      "diagnostics": {
+        "ransac": {
+          "n_candidates": 203,
+          "n_inliers": 203,
+          "threshold_px": 5,
+          "mean_err_px": 0.03786990356248589,
+          "p95_err_px": 0.07214090086863119
+        },
+        "markers": [
+          {
+            "fit": {
+              "rms_residual_outer": 0.21021192445646947,
+              "rms_residual_inner": 0.10610589389837238,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.05098515
+            },
+            "source": "fit_decoded"
+          },
+          {
+            "fit": {
+              "rms_residual_outer": 0.1957684291021569,
+              "rms_residual_inner": 0.09757967105642523,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.027842654
+            },
+            "source": "fit_decoded"
+          }
+        ]
+      }
+    }
+  },
+  "rect-plain-dots": {
+    "target": {
+      "lattice": {
+        "kind": "rect",
+        "rows": 24,
+        "cols": 24,
+        "pitch_mm": 14
+      },
+      "coding": {
+        "kind": "plain"
+      },
+      "fiducials": {
+        "dot_radius_mm": 1.4
+      }
+    },
+    "output": {
+      "result": {
+        "detected_markers": [
+          {
+            "grid_coord": [0, 0],
+            "confidence": 0.33127376,
+            "center": [514.4328573332987, 487.794530033249],
+            "board_xy_mm": [154, 154],
+            "ellipse_outer": {
+              "cx": 514.5150552477867,
+              "cy": 487.7678688613879,
+              "a": 11.465692123344871,
+              "b": 11.248854877574324,
+              "angle": -1.4080941796934314
+            },
+            "ellipse_inner": {
+              "cx": 514.477394898478,
+              "cy": 487.7664960554627,
+              "a": 5.634486238464228,
+              "b": 5.596598294076405,
+              "angle": -0.8264118128789644
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          },
+          {
+            "grid_coord": [-3, 3],
+            "confidence": 0.29326066,
+            "center": [430.38941404574035, 400.45918098704936],
+            "board_xy_mm": [112, 196],
+            "ellipse_outer": {
+              "cx": 430.3669202354649,
+              "cy": 400.47469375950294,
+              "a": 11.508536094789592,
+              "b": 11.26984382530079,
+              "angle": -0.43666333395671764
+            },
+            "ellipse_inner": {
+              "cx": 430.36995334550363,
+              "cy": 400.4868905458821,
+              "a": 5.763149904658429,
+              "b": 5.654494995842546,
+              "angle": -0.6427639963555793
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          }
+        ],
+        "homography_frame": "image",
+        "image_size": [1000, 1000],
+        "homography": [
+          [-0.043441143996887095, -2.049245665064717, 838.1640204367941],
+          [2.0497763404018294, -0.03452708223897512, 178.80209227303425],
+          [0.000009035221280226162, 0.000009439255649523116, 1]
+        ],
+        "board_frame": {
+          "kind": "absolute",
+          "complete": true
+        }
+      },
+      "diagnostics": {
+        "ransac": {
+          "n_candidates": 576,
+          "n_inliers": 576,
+          "threshold_px": 5,
+          "mean_err_px": 0.02910716024169801,
+          "p95_err_px": 0.053292096143849665
+        },
+        "markers": [
+          {
+            "fit": {
+              "rms_residual_outer": 0.19820704871177813,
+              "rms_residual_inner": 0.06543701982837176,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.03236738
+            },
+            "source": "fit_decoded"
+          },
+          {
+            "fit": {
+              "rms_residual_outer": 0.21120961593432303,
+              "rms_residual_inner": 0.07293903450572974,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.025567945
+            },
+            "source": "fit_decoded"
+          }
+        ]
+      }
+    }
+  },
+  "hex-plain-nodots": {
+    "target": {
+      "lattice": {
+        "kind": "hex",
+        "rows": 15,
+        "long_row_cols": 14,
+        "pitch_mm": 8
+      },
+      "coding": {
+        "kind": "plain"
+      }
+    },
+    "output": {
+      "result": {
+        "detected_markers": [
+          {
+            "grid_coord": [10, 7],
+            "confidence": 0.31339455,
+            "center": [499.7825447050653, 502.0317857039933],
+            "ellipse_outer": {
+              "cx": 499.8907013102656,
+              "cy": 502.0310343654544,
+              "a": 17.078310280676483,
+              "b": 16.597815814980287,
+              "angle": 0.0296799283220488
+            },
+            "ellipse_inner": {
+              "cx": 499.8389558265931,
+              "cy": 502.004999631669,
+              "a": 11.27362397879511,
+              "b": 11.03356505167327,
+              "angle": 0.0511733986145011
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          },
+          {
+            "grid_coord": [8, 6],
+            "confidence": 0.3015158,
+            "center": [377.9135940932403, 457.7558813864669],
+            "ellipse_outer": {
+              "cx": 377.83605327532547,
+              "cy": 457.85427367388047,
+              "a": 16.932611520082904,
+              "b": 16.554356676566897,
+              "angle": 0.002179974727737566
+            },
+            "ellipse_inner": {
+              "cx": 377.85859616256556,
+              "cy": 457.81062268953286,
+              "a": 11.321543356146972,
+              "b": 11.013832203480339,
+              "angle": 0.020353642030330743
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          }
+        ],
+        "homography_frame": "image",
+        "image_size": [1000, 1000],
+        "homography": [
+          [3.528408565857776, -0.06506737222150903, -155.92558070341346],
+          [0.06631346423185318, 3.4734058528341203, 196.7180493053293],
+          [-0.000018252745518902042, 0.000013255959272557028, 1]
+        ],
+        "board_frame": {
+          "kind": "relative_canonical",
+          "complete": true
+        }
+      },
+      "diagnostics": {
+        "ransac": {
+          "n_candidates": 203,
+          "n_inliers": 203,
+          "threshold_px": 5,
+          "mean_err_px": 0.034608417734708234,
+          "p95_err_px": 0.060646469620703775
+        },
+        "markers": [
+          {
+            "fit": {
+              "rms_residual_outer": 0.2529429978293798,
+              "rms_residual_inner": 0.10555369508019455,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.013371565
+            },
+            "source": "fit_decoded"
+          },
+          {
+            "fit": {
+              "rms_residual_outer": 0.22832122344653905,
+              "rms_residual_inner": 0.10952063402626509,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.03281528
+            },
+            "source": "fit_decoded"
+          }
+        ]
+      }
+    }
+  },
+  "rect-plain-nodots": {
+    "target": {
+      "lattice": {
+        "kind": "rect",
+        "rows": 24,
+        "cols": 24,
+        "pitch_mm": 14
+      },
+      "coding": {
+        "kind": "plain"
+      }
+    },
+    "output": {
+      "result": {
+        "detected_markers": [
+          {
+            "grid_coord": [8, 6],
+            "confidence": 0.41887838,
+            "center": [405.42185344268046, 341.1207941768134],
+            "ellipse_outer": {
+              "cx": 405.42875452796574,
+              "cy": 341.0606553781047,
+              "a": 11.617133095278904,
+              "b": 11.231173353866462,
+              "angle": -1.5098310528420762
+            },
+            "ellipse_inner": {
+              "cx": 405.42892427402927,
+              "cy": 341.07642493002595,
+              "a": 5.798125970157173,
+              "b": 5.642212733862308,
+              "angle": -1.506808151057828
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          },
+          {
+            "grid_coord": [10, 7],
+            "confidence": 0.31714675,
+            "center": [461.2605418462533, 370.9207926999697],
+            "ellipse_outer": {
+              "cx": 461.3277510732683,
+              "cy": 370.9355652367707,
+              "a": 11.58574080497074,
+              "b": 11.259721552086532,
+              "angle": -1.37281327960075
+            },
+            "ellipse_inner": {
+              "cx": 461.31368230228884,
+              "cy": 370.9050718336948,
+              "a": 5.782077184111471,
+              "b": 5.587939265513893,
+              "angle": -1.4632955671160581
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          }
+        ],
+        "homography_frame": "image",
+        "image_size": [1000, 1000],
+        "homography": [
+          [2.0200717321293244, -0.051908815126818136, 183.57208286010132],
+          [0.027594990998630515, 2.072830397891555, 163.9229338715758],
+          [-0.000007456932543470708, 0.000010999859133307349, 1]
+        ],
+        "board_frame": {
+          "kind": "relative_canonical",
+          "complete": true
+        }
+      },
+      "diagnostics": {
+        "ransac": {
+          "n_candidates": 576,
+          "n_inliers": 576,
+          "threshold_px": 5,
+          "mean_err_px": 0.027310117099530535,
+          "p95_err_px": 0.049785141755944354
+        },
+        "markers": [
+          {
+            "fit": {
+              "rms_residual_outer": 0.13930856398019748,
+              "rms_residual_inner": 0.07606305931723337,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.019854382
+            },
+            "source": "fit_decoded"
+          },
+          {
+            "fit": {
+              "rms_residual_outer": 0.20559102694635276,
+              "rms_residual_inner": 0.0751305228420351,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.021225607
+            },
+            "source": "fit_decoded"
+          }
+        ]
+      }
+    }
+  },
+  "hex-sparse": {
+    "target": {
+      "lattice": {
+        "kind": "hex",
+        "rows": 9,
+        "long_row_cols": 8,
+        "pitch_mm": 8
+      },
+      "coding": {
+        "kind": "coded16",
+        "ring_width_mm": 1.152,
+        "code_period": 2
+      }
+    },
+    "output": {
+      "result": {
+        "detected_markers": [
+          {
+            "id": 9,
+            "grid_coord": [1, 0],
+            "confidence": 0.4801438,
+            "center": [207.59046261855008, 157.22883963897516],
+            "board_xy_mm": [55.42562484741211, 48],
+            "ellipse_outer": {
+              "cx": 207.57180586795158,
+              "cy": 157.18697476787452,
+              "a": 15.913039862041773,
+              "b": 15.840715133148551,
+              "angle": -0.12241849771259128
+            },
+            "ellipse_inner": {
+              "cx": 207.56988296960554,
+              "cy": 157.2259327977748,
+              "a": 7.748473207923791,
+              "b": 7.700832933895238,
+              "angle": 0.0452370596761944
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          },
+          {
+            "grid_coord": [0, 0],
+            "confidence": 0.4034961,
+            "center": [166.68504863812254, 157.22910769775672],
+            "board_xy_mm": [41.569217681884766, 48],
+            "ellipse_outer": {
+              "cx": 166.70129962989265,
+              "cy": 157.26023504218858,
+              "a": 15.982015610791603,
+              "b": 15.806039184537926,
+              "angle": 0.5085973913270765
+            },
+            "ellipse_inner": {
+              "cx": 166.68451621028592,
+              "cy": 157.26856161790045,
+              "a": 7.695946392125005,
+              "b": 7.676312697373286,
+              "angle": -0.0331002253861703
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          }
+        ],
+        "homography_frame": "image",
+        "image_size": [334, 334],
+        "homography": [
+          [2.952790614198162, 0.00002265247752215766, 43.935495212041275],
+          [0.000009484841381585292, 2.9527495176806253, 15.49994624215763],
+          [5.1464206781064125e-8, 5.517282424588609e-8, 1]
+        ],
+        "board_frame": {
+          "kind": "absolute",
+          "complete": false
+        }
+      },
+      "diagnostics": {
+        "ransac": {
+          "n_candidates": 66,
+          "n_inliers": 66,
+          "threshold_px": 5,
+          "mean_err_px": 0.004112418443373641,
+          "p95_err_px": 0.008372625213896248
+        },
+        "markers": [
+          {
+            "fit": {
+              "rms_residual_outer": 0.14206509320757724,
+              "rms_residual_inner": 0.09670620368774915,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.0059176143
+            },
+            "decode": {
+              "observed_word": 46876,
+              "best_id": 9,
+              "rotation": 8.375
+            },
+            "source": "fit_decoded"
+          },
+          {
+            "fit": {
+              "rms_residual_outer": 0.19673761649264238,
+              "rms_residual_inner": 0.09883975174627294,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1,
+              "h_reproj_err_px": 0.004752627
+            },
+            "source": "fit_decoded"
+          }
+        ]
+      }
+    }
+  },
+  "unlabelled": {
+    "target": {
+      "lattice": {
+        "kind": "hex",
+        "rows": 15,
+        "long_row_cols": 14,
+        "pitch_mm": 8
+      },
+      "coding": {
+        "kind": "coded16",
+        "ring_width_mm": 1.152
+      }
+    },
+    "output": {
+      "result": {
+        "detected_markers": [
+          {
+            "confidence": 0.42286426,
+            "center": [281.124597978655, 627.0132139722563],
+            "ellipse_outer": {
+              "cx": 281.1579811077923,
+              "cy": 627.1176298117825,
+              "a": 16.681638583631216,
+              "b": 16.474931968518064,
+              "angle": 1.5393644852473538
+            },
+            "ellipse_inner": {
+              "cx": 281.1642675658104,
+              "cy": 627.120541945621,
+              "a": 9.476348384262995,
+              "b": 9.33753345001465,
+              "angle": 1.518407547134083
+            },
+            "center_source": {
+              "kind": "projective_center"
+            }
+          }
+        ],
+        "homography_frame": "image",
+        "image_size": [1000, 1000]
+      },
+      "diagnostics": {
+        "markers": [
+          {
+            "fit": {
+              "rms_residual_outer": 0.24514499408677828,
+              "rms_residual_inner": 0.03860736387759013,
+              "ransac_inlier_ratio_outer": 1,
+              "ransac_inlier_ratio_inner": 1
+            },
+            "source": "fit_decoded"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -160,7 +160,7 @@ function mockRinggridResult(markerCount: number): RinggridDetectResult {
             marker_count: markerCount,
             decoded_count: markerCount,
             ransac: null,
-            board_complete: null,
+            board_frame: null,
             runtime_ms: 33.1,
         },
         markers: Array.from({ length: markerCount }, (_, i) => ({
@@ -177,6 +177,7 @@ function mockRinggridResult(markerCount: number): RinggridDetectResult {
                 ransac_inlier_ratio_inner: 0.9,
                 h_reproj_err_px: 0.54,
             },
+            grid_coord: { i, j: 0 },
             board_xy_mm: { x: i * 8, y: 0 },
         })),
     };
@@ -512,7 +513,7 @@ describe("ringgridAlgorithm", () => {
             mean_err_px: 1.697,
             p95_err_px: 3.9,
         };
-        result.summary.board_complete = false;
+        result.summary.board_frame = { kind: "absolute", complete: false };
         const summary = ringgridAlgorithm.summary(result);
         expect(summary).toContainEqual({ label: "RANSAC inliers", value: "78 / 81" });
         expect(summary).toContainEqual({ label: "Mean reproj. error", value: "1.70 px" });
@@ -557,6 +558,7 @@ describe("ringgridAlgorithm", () => {
         const result = mockRinggridResult(1);
         result.markers[0]!.id = null;
         result.markers[0]!.decode = null;
+        result.markers[0]!.grid_coord = null;
         const features = ringgridAlgorithm.toFeatures(result, "run-1");
         expect(features[0]!.meta?.kind).toBe("ringgrid_proposal");
     });

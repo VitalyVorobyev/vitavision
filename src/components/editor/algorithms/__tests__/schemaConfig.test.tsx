@@ -30,6 +30,14 @@ import { schema as puzzleboardSchema } from "../puzzleboard/schema";
 import { schema as puzzlepoleSchema } from "../puzzlepole/schema";
 import { schema as ringgridSchema } from "../ringgrid/schema";
 import { schema as radsymSchema } from "../radsym/schema";
+import { hiddenPaths as templateMatchHidden, ui as templateMatchUi } from "../templateMatch/config";
+import { hiddenPaths as shapeMatchHidden, ui as shapeMatchUi } from "../shapeMatch/ui";
+import { hiddenPaths as caliperHidden, ui as caliperUi } from "../caliper/ui";
+import { hiddenPaths as laserStripeHidden, ui as laserStripeUi } from "../laserStripe/ui";
+import { schema as templateMatchSchema } from "../templateMatch/schema";
+import { schema as shapeMatchSchema } from "../shapeMatch/schema";
+import { schema as caliperSchema } from "../caliper/schema";
+import { schema as laserStripeSchema } from "../laserStripe/schema";
 import { loadAlgorithm } from "../registry";
 import { SADDLE_POINT_REFINER } from "../legacyConfig";
 import { readOnlyPaths, walkFields } from "../schemaTools";
@@ -62,6 +70,10 @@ const CASES: Case[] = [
     { id: "radsym", schema: radsymSchema, ui: radsymUi, hiddenPaths: radsymHidden },
     { id: "puzzleboard", schema: puzzleboardSchema, ui: puzzleboardUi, hiddenPaths: puzzleboardHidden },
     { id: "puzzlepole", schema: puzzlepoleSchema, ui: puzzlepoleUi, hiddenPaths: puzzlepoleHidden },
+    { id: "template-match", schema: templateMatchSchema, ui: templateMatchUi, hiddenPaths: templateMatchHidden },
+    { id: "shape-match", schema: shapeMatchSchema, ui: shapeMatchUi, hiddenPaths: shapeMatchHidden },
+    { id: "caliper", schema: caliperSchema, ui: caliperUi, hiddenPaths: caliperHidden },
+    { id: "laser-stripe", schema: laserStripeSchema, ui: laserStripeUi, hiddenPaths: laserStripeHidden },
 ];
 
 const isUnder = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}.`);
@@ -382,6 +394,19 @@ describe("editing", () => {
         expect(await screen.findByRole("combobox", { name: "Around" })).toHaveTextContent("24");
         expect(screen.getByRole("combobox", { name: "Seam row" })).toHaveTextContent("242");
         expect(screen.getByRole("spinbutton", { name: "Along" })).toHaveValue(12);
+    });
+
+    it("shape-match: a search range is off until its switch sets one", async () => {
+        const algo = await loadAlgorithm("shape-match");
+        const Form = algo.ConfigComponent;
+        const onChange = vi.fn();
+        render(<Form config={algo.initialConfig} onChange={onChange} disabled={false} />);
+        expect(screen.getByRole("combobox", { name: "Refinement" })).toHaveTextContent("Least squares");
+        const rotation = screen.getByRole("switch", { name: "Rotation" });
+        expect(rotation).not.toBeChecked();
+        fireEvent.click(rotation);
+        const next = onChange.mock.calls[0]![0] as { angle_range_deg: unknown };
+        expect(next.angle_range_deg).toEqual([expect.any(Number), expect.any(Number)]);
     });
 
     it("charuco: dictionaries carry the labels the form always had", async () => {

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 import { migrateLegacyConfig } from "../components/editor/algorithms/legacyConfig";
 import { ALGORITHM_MANIFEST, DEFAULT_ALGORITHM_ID } from "../components/editor/algorithms/registry";
 import type { SampleId } from "../store/editor/useEditorStore";
@@ -127,10 +127,12 @@ export function buildDeepLinkSearch(
 
 /**
  * Hook that syncs editor state → URL search params via history.replaceState.
- * Does not trigger React Router re-renders.
+ * Does not trigger React Router re-renders, so the router keeps the params of the last navigation:
+ * `initialState` is that link's state, not the synced one, and `linkKey` tells navigations apart.
  */
 export function useDeepLinkSync() {
     const [searchParams] = useSearchParams();
+    const { key: linkKey } = useLocation();
     // oxlint-disable-next-line react/exhaustive-deps -- read once on mount
     const initialState = useMemo(() => readDeepLink(searchParams), []);
 
@@ -140,5 +142,5 @@ export function useDeepLinkSync() {
         window.history.replaceState(null, "", url);
     }, []);
 
-    return { initialState, syncToUrl };
+    return { initialState, linkKey, syncToUrl };
 }

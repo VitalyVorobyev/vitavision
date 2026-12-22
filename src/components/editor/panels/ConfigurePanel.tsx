@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { Check, ChevronDown, Sparkles, Maximize2, X } from "lucide-react";
 import {
@@ -17,7 +17,7 @@ import {
 } from "@vitavision/ui";
 
 import { useEditorStore } from "../../../store/editor/useEditorStore";
-import type { SampleId } from "../../../store/editor/useEditorStore";
+import type { AlgorithmConfigEntry, SampleId } from "../../../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
 
 import { ALGORITHM_MANIFEST, loadAlgorithm } from "../algorithms/registry";
@@ -32,10 +32,8 @@ import { mergeConfig } from "../../../lib/wasm/worker/util";
 import CameraPanel from "./CameraPanel";
 import useTruthSummary from "./useTruthSummary";
 
-type ConfigEntry = { value: unknown; sampleId: SampleId };
-
 const resolveConfig = (
-    entries: Record<string, ConfigEntry>,
+    entries: Record<string, AlgorithmConfigEntry>,
     algorithmId: string,
     sampleId: SampleId,
     initialConfig: unknown,
@@ -122,6 +120,9 @@ export default function ConfigurePanel() {
         simulation,
         hasResult,
         selectedAlgorithmId,
+        algorithmConfigs,
+        setAlgorithmConfig,
+        applyLink,
         replaceAlgorithmFeatures,
         setSelectedFeatureId,
         setSelectedAlgorithmId,
@@ -139,6 +140,9 @@ export default function ConfigurePanel() {
             simulation: s.simulation,
             hasResult: s.lastAlgorithmResult !== null,
             selectedAlgorithmId: s.selectedAlgorithmId,
+            algorithmConfigs: s.algorithmConfigs,
+            setAlgorithmConfig: s.setAlgorithmConfig,
+            applyLink: s.applyLink,
             replaceAlgorithmFeatures: s.replaceAlgorithmFeatures,
             setSelectedFeatureId: s.setSelectedFeatureId,
             setSelectedAlgorithmId: s.setSelectedAlgorithmId,
@@ -150,36 +154,19 @@ export default function ConfigurePanel() {
         })),
     );
 
-    const { initialState, syncToUrl } = useDeepLinkSync();
+    const { initialState, linkKey, syncToUrl } = useDeepLinkSync();
     const configSampleId: SampleId =
         imageSrc === null && initialState.sampleId !== null ? initialState.sampleId : imageSampleId;
 
-    // didSeedFromUrl: run once per mount (useRef instead of module-level variable
-    // so it resets if the user navigates away and returns — URL may have changed).
-    const didSeedFromUrlRef = useRef(false);
     useEffect(() => {
-        if (!didSeedFromUrlRef.current) {
-            didSeedFromUrlRef.current = true;
-            if (initialState.algorithmId !== selectedAlgorithmId) {
-                setSelectedAlgorithmId(initialState.algorithmId);
-            }
-        }
-        // Empty deps: intentional — we only want this to run once on mount.
-        // didSeedFromUrlRef is a ref (stable), and the initial* values from useDeepLinkSync
-        // are derived from URL search params at construction time and do not change.
-    }, []); // oxlint-disable-line react/exhaustive-deps -- run once on mount (see comment above)
+        const { algorithmId, config: linkConfig, sampleId } = initialState;
+        applyLink(
+            linkKey,
+            algorithmId,
+            linkConfig === null ? null : { value: linkConfig, sampleId: sampleId ?? imageSampleId },
+        );
+    }, []); // oxlint-disable-line react/exhaustive-deps -- the link is read once, on mount
 
-    const [configEntries, setConfigEntries] = useState<Record<string, ConfigEntry>>(() => {
-        if (initialState.config !== null) {
-            return {
-                [initialState.algorithmId]: {
-                    value: initialState.config,
-                    sampleId: initialState.sampleId ?? imageSampleId,
-                },
-            };
-        }
-        return {};
-    });
     const [configModalOpen, setConfigModalOpen] = useState(false);
 
     const algorithm = useLoadedAlgorithm(selectedAlgorithmId);
@@ -201,23 +188,26 @@ export default function ConfigurePanel() {
 
     const ConfigComponent = algorithm?.ConfigComponent ?? null;
     const config = algorithm
-        ? resolveConfig(configEntries, algorithm.id, configSampleId, algorithm.initialConfig, algorithm.sampleDefaults)
+        ? resolveConfig(
+              algorithmConfigs,
+              algorithm.id,
+              configSampleId,
+              algorithm.initialConfig,
+              algorithm.sampleDefaults,
+          )
         : undefined;
 
     const handleConfigChange = useCallback(
         (next: unknown) => {
             if (!algorithm) return;
-            setConfigEntries((current) => ({
-                ...current,
-                [algorithm.id]: { value: next, sampleId: configSampleId },
-            }));
+            setAlgorithmConfig(algorithm.id, { value: next, sampleId: configSampleId });
             syncToUrl(
                 algorithm.id,
                 next,
                 resolveConfig({}, algorithm.id, configSampleId, algorithm.initialConfig, algorithm.sampleDefaults),
             );
         },
-        [algorithm, configSampleId, syncToUrl],
+        [algorithm, configSampleId, setAlgorithmConfig, syncToUrl],
     );
 
     const activeGalleryImage = useMemo(
@@ -244,7 +234,7 @@ export default function ConfigurePanel() {
             if (id !== useEditorStore.getState().selectedAlgorithmId) return;
             syncToUrl(
                 id,
-                resolveConfig(configEntries, id, configSampleId, algo.initialConfig, algo.sampleDefaults),
+                resolveConfig(algorithmConfigs, id, configSampleId, algo.initialConfig, algo.sampleDefaults),
                 resolveConfig({}, id, configSampleId, algo.initialConfig, algo.sampleDefaults),
             );
         });

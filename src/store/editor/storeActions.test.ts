@@ -173,3 +173,22 @@ describe("seedRegion", () => {
         expect(ids()).toEqual(["region"]);
     });
 });
+
+describe("applyLink", () => {
+    const entry = (value: unknown) => ({ value, sampleId: "charuco" as const });
+
+    it("applies a link once per navigation and keeps later edits", () => {
+        const { applyLink, setAlgorithmConfig, setSelectedAlgorithmId } = useEditorStore.getState();
+        applyLink("nav-1", "charuco", entry({ a: 1 }));
+        setSelectedAlgorithmId("chessboard");
+        setAlgorithmConfig("chessboard", entry({ b: 2 }));
+        applyLink("nav-1", "charuco", entry({ a: 1 }));
+        expect(useEditorStore.getState()).toMatchObject({
+            selectedAlgorithmId: "chessboard",
+            algorithmConfigs: { charuco: entry({ a: 1 }), chessboard: entry({ b: 2 }) },
+        });
+
+        applyLink("nav-2", "radsym", null);
+        expect(useEditorStore.getState()).toMatchObject({ selectedAlgorithmId: "radsym", algorithmConfigs: {} });
+    });
+});

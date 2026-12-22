@@ -9,6 +9,7 @@ import type {
     OverlayVisibilityKey,
     OverlayToggles,
     RunHistoryEntry,
+    AlgorithmConfigEntry,
 } from "./editorTypes";
 import { normalizeFeature, normalizeImportedFeatures, isReadonlyFeature } from "./features";
 import { SAMPLE_GALLERY_IMAGES } from "./galleryImages";
@@ -48,6 +49,7 @@ export type {
     OverlayToggles,
     RunSummaryEntry,
     RunHistoryEntry,
+    AlgorithmConfigEntry,
 } from "./editorTypes";
 export { normalizeImportedFeatures, isReadonlyFeature };
 
@@ -90,6 +92,10 @@ interface EditorState {
 
     panelMode: PanelMode;
     selectedAlgorithmId: string;
+    /** Edited configs by algorithm id: kept here so they outlive the Configure view. */
+    algorithmConfigs: Record<string, AlgorithmConfigEntry>;
+    /** The router's key of the navigation whose link was last applied; `null` before the first. */
+    appliedLinkKey: string | null;
     lastAlgorithmResult: { algorithmId: string; result: unknown } | null;
     runHistory: RunHistoryEntry[];
     overlayVisibility: Record<OverlayVisibilityKey, boolean>;
@@ -127,6 +133,12 @@ interface EditorState {
 
     setPanelMode: (mode: PanelMode) => void;
     setSelectedAlgorithmId: (id: string) => void;
+    setAlgorithmConfig: (algorithmId: string, entry: AlgorithmConfigEntry) => void;
+    /**
+     * Start from a link's algorithm and config, dropping earlier edits. Once per navigation: opening
+     * the Configure view again under the same `key` keeps what was changed since.
+     */
+    applyLink: (key: string, algorithmId: string, config: AlgorithmConfigEntry | null) => void;
     setLastAlgorithmResult: (algorithmId: string, result: unknown) => void;
     addRunToHistory: (entry: RunHistoryEntry) => void;
     clearRunHistory: () => void;
@@ -291,6 +303,8 @@ export const useEditorStore = create<EditorState>((set) => ({
 
     panelMode: "configure",
     selectedAlgorithmId: "chess-corners",
+    algorithmConfigs: {},
+    appliedLinkKey: null,
     lastAlgorithmResult: null,
     runHistory: [],
     overlayVisibility: DEFAULT_OVERLAY_VISIBILITY,
@@ -299,6 +313,18 @@ export const useEditorStore = create<EditorState>((set) => ({
 
     setPanelMode: (mode) => set({ panelMode: mode }),
     setSelectedAlgorithmId: (id) => set({ selectedAlgorithmId: id }),
+    setAlgorithmConfig: (algorithmId, entry) =>
+        set((state) => ({ algorithmConfigs: { ...state.algorithmConfigs, [algorithmId]: entry } })),
+    applyLink: (key, algorithmId, config) =>
+        set((state) =>
+            state.appliedLinkKey === key
+                ? state
+                : {
+                      appliedLinkKey: key,
+                      selectedAlgorithmId: algorithmId,
+                      algorithmConfigs: config ? { [algorithmId]: config } : {},
+                  },
+        ),
     setLastAlgorithmResult: (algorithmId, result) =>
         set({
             lastAlgorithmResult: { algorithmId, result },

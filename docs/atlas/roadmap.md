@@ -5,7 +5,7 @@
 > (user decision, 2026-08-23). Page-quality and tech-debt rows live in `docs/atlas/backlog.md`;
 > field coverage and the ingestion order live in `docs/atlas/coverage.md`.
 >
-> Last refreshed 2026-12-22 (M4 findings resolved).
+> Last refreshed 2026-12-22 (M3b done).
 
 ## Session protocol
 
@@ -41,7 +41,7 @@ ecosystem but does not show how the libraries fit together, and only four librar
 
 ## Milestones
 
-Order: M3b, then M3c, then the canonical rollout of M4.
+Order: M3c, then the canonical rollout of M4.
 Coverage waves stay paused until M1 and M4 are done; each future wave ships with its survey concept
 and narrative update in the same pull request.
 
@@ -49,7 +49,7 @@ and narrative update in the same pull request.
 |---|---|---|---|
 | M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **done** (#279, narratives PR) | follow-up: wave 4, 5 and 8 pages into narratives (below) |
 | M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (#286) | — |
-| M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | M3a done; M3b in progress | M3b: publish `@vitavision/corrmatch` and `@vitavision/vision-metrology`, then their labs |
+| M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | M3a and M3b done | M3c: demo redirects in the library repositories |
 | M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | findings and blocked pages done | canonical rollout for calibration and targets |
 | M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | done | — |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
@@ -119,12 +119,18 @@ exposed.
   detector's centres on the sample the proposals are 0.8 px off and one refinement step made that
   2.1 px. `detect_*_best` sweeps were measured and not shipped: over ~1,300 simulated views and
   degraded samples only ChArUco ever changed, gaining one steep view and losing corners in others.
-- **M3b** — native labs for corrmatch and vision-metrology (template matching, shape matching, caliper,
-  laser stripe), on one new editor feature: an algorithm that reads the box or line the user drew. The
-  WASM packages did not exist, so the work starts in the library repositories (`crates/corrmatch-wasm`,
-  `crates/vm-wasm`). The first publish of each package is the owner's, because npm trusted publishing
-  needs the package to exist; later versions publish from release tags. calibration-rs gets a
-  feasibility check of its solver in WASM before a lab is planned.
+- **M3b** — done: native labs for corrmatch (`template-match`) and vision-metrology (`shape-match`,
+  `caliper`, `laser-stripe`), on one new editor feature: an algorithm that reads the box or line the
+  user drew (`algorithms/region.ts`). The samples are rendered with known truth
+  (`scripts/generate-lab-samples.ts`): matches within 0.031 px and 0.049° (corrmatch) and 0.003 px and
+  0.006° (vision-metrology), the slot width within 0.02 px, the stripe rms 0.014 px. corrmatch 0.3.0
+  changes the config document; every field name the editor uses is in `templateMatch/config.ts`.
+- **calibration-rs in the browser** — feasible, not packaged (checked 2026-12-22 on a patched copy).
+  Planar intrinsics on 10 synthetic views (9×6 points, 0.1 px noise) agree with the native build to
+  4e-13 and take about 27 ms in Node. Needed upstream: `faer` without default features on wasm32, the same
+  split plus `web-time` in the third-party `tiny-solver`, `web-time` for `SystemTime` in the pipeline
+  crate, and `getrandom` with `wasm_js`. The module is 2.1 MB gzipped after a size build, because the
+  facade links every detector and workflow, so feature gates come before a package. Not tried: a browser.
 - **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page
   (a change in the library repository). Due now for chess-corners, calib-targets, ringgrid and radsym.
 

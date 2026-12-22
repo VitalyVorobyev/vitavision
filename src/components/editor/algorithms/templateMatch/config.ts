@@ -50,7 +50,7 @@ export const initialConfig: ConfigDocument = mergeConfig(TEMPLATE_MATCH_DEFAULTS
 export const bracketRegion: BoxRegion = { shape: "box", x: 60, y: 56, width: 96, height: 96 };
 
 const groups: UiGroup[] = [
-    { id: "matches", title: "Matches", fields: ["match.rotation", "match.min_score", "top_k", "match.metric"] },
+    { id: "matches", title: "Matches", fields: ["match.rotation", "match.min_score", "top_k"] },
     {
         id: "search",
         title: "Search",
@@ -70,10 +70,12 @@ const groups: UiGroup[] = [
 ];
 
 /**
- * Fields deliberately not offered: the WebAssembly build has no threads (`parallel`), and the rest
- * are numerical guards and a speed trade that leave the matches alone.
+ * Fields deliberately not offered: SSD (`metric`) scores are negative sums with no common scale, so
+ * no min score fits both metrics; the WebAssembly build has no threads (`parallel`); the rest are
+ * numerical guards and a speed trade that leave the matches alone.
  */
 export const hiddenPaths: string[] = [
+    "match.metric",
     "match.parallel",
     "match.min_var_i",
     "compile.fill_value",
@@ -91,17 +93,11 @@ export const ui: UiSchema = {
         },
         "match.min_score": {
             label: "Min score",
-            hint: "Lowest score of a match, applied at every pyramid level. ZNCC is 1 for a perfect copy; SSD scores are negative, so clear this for SSD.",
+            hint: "Lowest score of a match, applied at every pyramid level. A perfect copy scores 1.",
             step: 0.05,
             clearTo: "null",
         },
         top_k: { label: "Max matches", hint: "Most matches to return, best first." },
-        "match.metric": {
-            label: "Metric",
-            hint: "ZNCC ignores brightness and contrast changes; SSD does not.",
-            widget: "segmented",
-            enumLabels: { zncc: "ZNCC", ssd: "SSD" },
-        },
         "compile.coarse_step_deg": {
             label: "Coarse angle step",
             hint: "Rotation step on the coarsest pyramid level; it halves on each finer one.",

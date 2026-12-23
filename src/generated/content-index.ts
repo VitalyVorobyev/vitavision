@@ -151,10 +151,10 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     "slug": "apriltag",
     "frontmatter": {
       "title": "AprilTag",
-      "summary": "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that removes the false positives the permissive detector lets through.",
+      "summary": "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that reduces the false positives the permissive detector lets through.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 13,
       "access": "public",
       "prerequisites": [
         "homography",
@@ -163,6 +163,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "image-gradient"
       ],
       "failureModes": [],
+      "quality": "canonical",
       "tags": [
         "fiducial-markers",
         "classical"
@@ -186,7 +187,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Generate a dictionary of square binary fiducial markers by stochastic word selection that maximises inter-marker Hamming distance over rotations, detect them with dictionary-based error correction of up to $\\lfloor(\\hat\\tau-1)/2\\rfloor$ bits, and mask occluders on marker boards with a hue colour map.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
         "homography",
@@ -194,6 +195,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "pinhole-camera-model"
       ],
       "failureModes": [],
+      "quality": "canonical",
       "tags": [
         "fiducial-markers",
         "classical",
@@ -1744,7 +1746,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Single projection and planar-pattern calibration model spanning conventional, wide-angle, and fish-eye lenses, built on an odd-power polynomial in the incidence angle that stays finite as the field of view approaches and exceeds 180 degrees.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
@@ -1752,6 +1754,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "homography"
       ],
       "failureModes": [],
+      "quality": "canonical",
       "relations": [
         {
           "type": "compared_with",
@@ -1773,7 +1776,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "zhang2000-flexible",
           "scaramuzza2006-omni"
         ],
-        "notes": "§II-A pinhole model $r=f\\tan\\theta$ (Eq. 1) diverges as $\\theta\\to\\pi/2$;\nclassical fish-eye projections stereographic $r=2f\\tan(\\theta/2)$\n(Eq. 2), equidistant $r=f\\theta$ (Eq. 3), equisolid-angle\n$r=2f\\sin(\\theta/2)$ (Eq. 4), orthogonal $r=f\\sin\\theta$ (Eq. 5) are all\napproximated to sub-pixel accuracy over their working range by the odd-power polynomial $r(\\theta)=k_1\\theta+k_2\\theta^3\n+\\dots+k_5\\theta^9$ (Eq. 6), truncated to 5 terms. §II-B full model\n$P_c$ (Eq. 12): radially symmetric mapping $F$ (Eq. 7) plus asymmetric\nradial/tangential distortion $\\Delta_r,\\Delta_t$ (Eqs. 8-9, 7 free\nparams each) plus affine pixel map $A$ (Eq. 11) — 23 parameters total\n($p_{23}$); reduced variants $p_9$ (radial+affine, 9 params) and $p_6$\n(2-term radial+affine, 6 params). §II-C backward model $D^{-1}$ via\nfirst-order Taylor approximation (Eqs. 14-16). §IV-A 4-step Zhang-style\ncalibration: (1) initialise $k_1,k_2$ and affine params; (2) per-view\nhomography from sphere back-projection; (3) SVD-orthogonalised\nextrinsics; (4) Levenberg-Marquardt joint refinement (Eq. 18). §IV-B\ncentroid-correction integral (Eq. 19) for circular control points.\nTable I: Mičušík $M1$/$M2$ two-parameter fish-eye models reach up to\n69-90px (M1) and 13px (M2; 9.7px on orthogonal) approximation error vs\n0.1px/0.0px for the five-term polynomial $P_9$. Table II/III RMS residuals across Cosmicar/Sony/Watec/\nORIFL190-3 lenses for $p_6$/$p_9$/$p_{23}$ vs Heikkilä's $\\delta_8$.\n§V-C centroid-correction bias 0.45px without correction; backward-model\nerror $10^{-3}$-$10^{-5}$ px, several orders below the forward residual.\n"
+        "notes": "§II-A pinhole model $r=f\\tan\\theta$ (Eq. 1) diverges as $\\theta\\to\\pi/2$;\nclassical fish-eye projections stereographic $r=2f\\tan(\\theta/2)$\n(Eq. 2), equidistant $r=f\\theta$ (Eq. 3), equisolid-angle\n$r=2f\\sin(\\theta/2)$ (Eq. 4), orthogonal $r=f\\sin\\theta$ (Eq. 5) are all\napproximated to sub-pixel accuracy over their working range by the odd-power polynomial $r(\\theta)=k_1\\theta+k_2\\theta^3\n+\\dots+k_5\\theta^9$ (Eq. 6), truncated to 5 terms. §II-B full model\n$P_c$ (Eq. 12): radially symmetric mapping $F$ (Eq. 7) plus asymmetric\nradial/tangential distortion $\\Delta_r,\\Delta_t$ (Eqs. 8-9, 7\nparams each) plus affine pixel map $A$ (Eq. 11) — 23 parameters total\n($p_{23}$); reduced variants $p_9$ (radial+affine, 9 params) and $p_6$\n(2-term radial+affine, 6 params). §II-C backward model $D^{-1}$ via\nfirst-order Taylor approximation (Eqs. 14-16). §IV-A 4-step Zhang-style\ncalibration: (1) initialise $k_1,k_2$ and affine params; (2) per-view\nhomography from sphere back-projection; (3) SVD-orthogonalised\nextrinsics; (4) Levenberg-Marquardt joint refinement (Eq. 18). §IV-B\ncentroid-correction integral (Eq. 19) for circular control points.\nTable I: Mičušík $M1$/$M2$ two-parameter fish-eye models reach up to\n69-90px (M1) and 13px (M2; 9.7px on orthogonal) approximation error vs\n0.1px/0.0px for the five-term polynomial $P_9$. Table II/III RMS residuals across Cosmicar/Sony/Watec/\nORIFL190-3 lenses for $p_6$/$p_9$/$p_{23}$ vs Heikkilä's $\\delta_8$.\n§V-C centroid-correction bias 0.45px without correction; backward-model\nerror $10^{-3}$-$10^{-5}$ px, 40 to 9000 times below the $p_{23}$ residual.\n"
       },
       "date": "2026-09-15",
       "year": 2006
@@ -2847,7 +2850,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Detect and decode a self-identifying checkerboard calibration pattern: saddle-point corners from a Hessian response, grid reconstruction via Kruskal minimum spanning forest over the direct-neighbour edges selected from each corner's 9 nearest neighbours, absolute corner position on a $501 \\times 501$ grid from cross-correlation against two binary de Bruijn factor maps.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "image-gradient",
@@ -2855,6 +2858,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "topological-grid-recovery"
       ],
       "failureModes": [],
+      "quality": "canonical",
       "tags": [
         "chessboard",
         "fiducial-markers"
@@ -2870,7 +2874,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "harris1988-corner",
           "chen2005-xcorner"
         ],
-        "notes": "Pattern: checkerboard overlaid with binary circles at every edge midpoint.\nThe circles encode a sub-perfect map of type (501, 501; 3, 3)_4 — every\n3×3 window of 2-bit codes is unique. The map is the superposition of two\nbinary sub-perfect maps A of type (3, 167; 3, 3)_2 and B of type (167, 3; 3, 3)_2,\nbuilt from (3, 3)_2 de Bruijn rings.\nDetection pipeline (§4): Hessian-based saddle response s = f_xy² − f_xx·f_yy\n− k(f_xx + f_yy)² with default k = 1 (§4.1); subpixel refinement by\ngrayscale centroid in 3×3 (§4.1); 9-nearest-neighbour graph with direct\nvs diagonal disambiguation via Hessian eigenvector directions (§4.2);\nminimum spanning forest by Kruskal with union-find (§4.2); bit read at\nthe middle third of each edge (§3 motivates the 1/3 circle diameter);\ncross-correlation decoding against A, A', B, B' (8 cross-correlations of\npatterns of at most 3×167 and 167×3); absolute position (x_A + 167·[(x_A − x_B) mod 3], y_B + 167·[(y_B\n− y_A) mod 3]) on {0,…,500}^2 (§4.3). Bit repetition every three rows and\ncolumns gives majority-voting error correction tolerating up to 40 % wrong bits\nafter voting (§4.3).\n"
+        "notes": "Pattern: checkerboard overlaid with binary circles at every edge midpoint.\nThe circles encode a sub-perfect map of type (501, 501; 3, 3)_4 — every\n3×3 window of 2-bit codes is unique. The map is the superposition of two\nbinary sub-perfect maps A of type (3, 167; 3, 3)_2 and B of type (167, 3; 3, 3)_2,\nbuilt from (3, 3)_2 de Bruijn rings.\nDetection pipeline (§4): Hessian-based saddle response s = f_xy² − f_xx·f_yy\n− k(f_xx + f_yy)² with default k = 1 (§4.1); subpixel refinement by\ngrayscale centroid in 3×3 (§4.1); 9-nearest-neighbour graph with direct\nvs diagonal disambiguation via Hessian eigenvector directions (§4.2);\nminimum spanning forest by Kruskal with union-find (§4.2); bit read at\nthe middle third of each edge (§3 motivates the 1/3 circle diameter);\ncross-correlation decoding against A, A', B, B' (8 cross-correlations of\npatterns of at most 3×167 and 167×3); A sits on vertical and B on horizontal\ncheckerboard edges (Fig. 2); absolute position (x_A + 167·[(x_A − x_B) mod 3], y_B + 167·[(y_B\n− y_A) mod 3]) on {0,…,500}^2 (§4.3). Bit repetition every three rows and\ncolumns gives majority-voting error correction; the paper's 40 % figure (§4.3)\nis not a worst-case bound: a shift by 167 columns leaves all bits of A\nunchanged, so the distance there is at most 501 of 1002.\n"
       },
       "date": "2026-04-16",
       "year": 2024
@@ -3350,12 +3354,13 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Recover the constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper) by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 10,
+      "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
         "hand-eye-calibration"
       ],
       "failureModes": [],
+      "quality": "canonical",
       "relations": [
         {
           "type": "alternative_formulation_of",
@@ -3613,7 +3618,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Recover camera intrinsics, radial distortion, and per-view extrinsics from at least three images of a planar pattern at different orientations.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 12,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
@@ -3623,6 +3628,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "bundle-adjustment"
       ],
       "failureModes": [],
+      "quality": "canonical",
       "relations": [
         {
           "type": "parallel_foundation_with",
@@ -3634,7 +3640,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "feeds_into",
           "target": "kannala-brandt-model",
           "confidence": "low",
-          "caution": "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); intrinsics come from nominal lens data, not Zhang's IAC solve."
+          "caution": "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); initial intrinsics come from nominal lens data or the image circle, not Zhang's IAC solve."
         }
       ],
       "tags": [
@@ -3653,7 +3659,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "sturm2003-plane-based",
           "zhang2022-learning-based"
         ],
-        "notes": "Page follows the MSR-TR-98-71 (Zhang, updated 2008) presentation:\n§2 basic equations; §3.1 closed-form linear initialization from\nhomographies; Appendix B closed-form K from the IAC vector b;\n§3.2 ML refinement (Eq. 10); §3.3 radial distortion (Eq. 11-12, 14);\n§4 parallel-plane degeneracy.\n"
+        "notes": "Page follows the MSR-TR-98-71 (Zhang, updated 2008) presentation:\n§2 basic equations; §3.1 closed-form linear initialization from\nhomographies; Appendix B closed-form K from the IAC vector b;\n§3.2 ML refinement (Eq. 10); §3.3 radial distortion (Eq. 11-14);\n§4 parallel-plane degeneracy.\n"
       },
       "date": "2026-04-20",
       "year": 2000
@@ -9245,11 +9251,12 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Joint refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises a cost on the reprojection errors, classically their sum of squares.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 13,
       "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
       ],
+      "quality": "canonical",
       "tags": [
         "optimization"
       ],
@@ -9570,7 +9577,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Estimating the fixed rigid transform between a camera mounted on a robot hand and the hand itself from pairs of robot and camera motions, with the AX = XB, AX = ZB and unknown-scale variants, their solution structure and motion degeneracies.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 21,
+      "readingTimeMinutes": 23,
       "access": "public",
       "prerequisites": [
         "pose-estimation",
@@ -9578,6 +9585,7 @@ export const conceptPages: ConceptIndexEntry[] = [
         "svd-null-space"
       ],
       "failureModes": [],
+      "quality": "canonical",
       "tags": [
         "linear-algebra"
       ],
@@ -9587,9 +9595,11 @@ export const conceptPages: ConceptIndexEntry[] = [
         "references": [
           "dornaika1998-robot-world",
           "andreff2001-sfm",
-          "tsai1989-handeye"
+          "tsai1989-handeye",
+          "daniilidis1999-hand-eye",
+          "chaumette2007-visual-servo-control-2"
         ],
-        "notes": "Survey of the hand-eye problem family from three verified research notes\n(Horaud-Dornaika 1995, Dornaika-Horaud 1998, Andreff-Horaud-Espiau 2001)\nand the published pages tsai-lenz-handeye and daniilidis-dual-quaternion-handeye.\nStatements about Tsai-Lenz and Daniilidis are those of their own pages. Locators\nfor the three papers are section, equation and table numbers of the authors'\nmanuscripts, as recorded in the notes.\n"
+        "notes": "Survey of the hand-eye problem family, mainly from three research notes\n(Horaud-Dornaika 1995, Dornaika-Horaud 1998, Andreff-Horaud-Espiau 2001)\nand the published pages tsai-lenz-handeye and daniilidis-dual-quaternion-handeye.\nStatements about Tsai-Lenz are those of its own page; those about Daniilidis come\nfrom his page, except the Frame conventions row and the sentence on his simulations,\nwhich come from the paper. The visual-servoing bullet follows Chaumette-Hutchinson\n2007. The sign rule for AX = ZB quaternions is derived, not quoted. Locators\nfor the three papers are section, equation and table numbers of the authors'\nmanuscripts, as recorded in the notes.\n"
       },
       "date": "2026-12-13",
       "year": 1995

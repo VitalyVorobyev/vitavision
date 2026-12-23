@@ -1,24 +1,27 @@
 {
   "slug": "puzzleboard",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "7c45b605fbe35c862bce2624566686e61aa0ae8815a9677f0370c6c2710c5621",
+  "verifiedAt": "2026-12-22",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "cdf4fb6272a1c8b4b4dcc592c313e13f33c057428e15bfed5a635419c620b0e4",
   "sources": [
     {
       "id": "stelldinger2024-puzzleboard",
       "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.txt",
-      "cacheHash": "6ebf221e7a00d83841e9f3b8d4a6e7c6c762e75bd7ffc51bee4ba642b3ce7c25"
+      "cacheHash": "6ebf221e7a00d83841e9f3b8d4a6e7c6c762e75bd7ffc51bee4ba642b3ce7c25",
+      "reason": "source_error: §4.3 labels cross-correlation values (equal minus unequal bits) as numbers of equal bits; the derived Hamming distances (448, 408, 443, 396, 804...) and the 40% tolerance are therefore wrong. From the printed maps the minimum joint distance is 224 of 1002, i.e. 111 correctable bits. The remaining table entries (B against B: 58; A against B: 21, 19) do not match this recomputation either (49; 71, 63).; source_inconsistency: §2 says the bits of the two maps sit 'at the center of the horizontal respectively vertical edges', which read in order puts A on horizontal edges; Fig. 2 puts the 3×167 map A on vertical edges. The page follows the figure, which matches the extracted bits."
     },
     {
       "id": "stelldinger2024-puzzleboard",
       "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.html",
-      "cacheHash": "ba8245334044872671d9672237109f6ffd53419c7cb8ed41ff3c5f31546d55f2"
+      "cacheHash": "ba8245334044872671d9672237109f6ffd53419c7cb8ed41ff3c5f31546d55f2",
+      "reason": "source_error: §4.3 labels cross-correlation values (equal minus unequal bits) as numbers of equal bits; the derived Hamming distances (448, 408, 443, 396, 804...) and the 40% tolerance are therefore wrong. From the printed maps the minimum joint distance is 224 of 1002, i.e. 111 correctable bits. The remaining table entries (B against B: 58; A against B: 21, 19) do not match this recomputation either (49; 71, 63).; source_inconsistency: §2 says the bits of the two maps sit 'at the center of the horizontal respectively vertical edges', which read in order puts A on horizontal edges; Fig. 2 puts the 3×167 map A on vertical edges. The page follows the figure, which matches the extracted bits."
     },
     {
       "id": "stelldinger2024-puzzleboard",
       "cacheFile": "docs/papers/.cache/stelldinger2024-puzzleboard.pdf",
-      "cacheHash": "25082af1e67201bdcf77921093681460fe333dcfcd3ffea660941bc1325a93a9"
+      "cacheHash": "25082af1e67201bdcf77921093681460fe333dcfcd3ffea660941bc1325a93a9",
+      "reason": "source_error: §4.3 labels cross-correlation values (equal minus unequal bits) as numbers of equal bits; the derived Hamming distances (448, 408, 443, 396, 804...) and the 40% tolerance are therefore wrong. From the printed maps the minimum joint distance is 224 of 1002, i.e. 111 correctable bits. The remaining table entries (B against B: 58; A against B: 21, 19) do not match this recomputation either (49; 71, 63).; source_inconsistency: §2 says the bits of the two maps sit 'at the center of the horizontal respectively vertical edges', which read in order puts A on horizontal edges; Fig. 2 puts the 3×167 map A on vertical edges. The page follows the figure, which matches the extracted bits."
     },
     {
       "id": "harris1988-corner",
@@ -43,8 +46,8 @@
   ],
   "status": "verified",
   "counts": {
-    "match": 40,
-    "derived": 9,
+    "match": 43,
+    "derived": 22,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 0
@@ -52,409 +55,550 @@
   "matches": [
     {
       "id": "c001",
-      "claim": "grid reconstruction via Kruskal minimum spanning forest over the direct-neighbour edges selected from each corner's 9 nearest neighbours",
-      "sourceQuote": "detect the up to four direct neighbors in the grid by neighborhood search and",
-      "sourceLocator": "§4.2, p. 9",
+      "claim": "self-identifying checkerboard calibration pattern",
+      "sourceQuote": "checkerboard calibration patterns with a lightweight position coding that",
+      "sourceLocator": "Abstract",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c002",
-      "claim": "absolute corner position on a $501 \\times 501$ grid from cross-correlation against two binary de Bruijn factor maps",
-      "sourceQuote": "encoding based on a (sub-)perfect map. We combine two binary sub-perfect",
-      "sourceLocator": "§2, p. 4; decoding by cross-correlation §4.3 p. 10",
+      "claim": "saddle-point corners from a Hessian response",
+      "sourceQuote": "So we look for local positive maxima of",
+      "sourceLocator": "§4.1",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c003",
-      "claim": "The circles encode a sub-perfect map of type (501, 501; 3, 3)_4 — every 3×3 window of 2-bit codes is unique.",
-      "sourceQuote": "(501, 501; 3, 3)4 by superposing the cyclic repetition of a sub-perfect map A of",
-      "sourceLocator": "§3, p. 5; Fig. 1 caption p. 6",
+      "claim": "Kruskal minimum spanning forest over the direct-neighbour edges selected from each corner's 9 nearest neighbours",
+      "sourceQuote": "algorithm with a union-find data structure, because it has only",
+      "sourceLocator": "§4.2",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c004",
-      "claim": "The map is the superposition of two binary sub-perfect maps A of type (3, 167; 3, 3)_2 and B of type (167, 3; 3, 3)_2, built from (3, 3)_2 de Bruijn rings.",
-      "sourceQuote": "size (3, 167; 3, 3)2 with the cyclic repetition of a second sub-perfect map B of",
-      "sourceLocator": "§3, p. 5",
+      "claim": "cross-correlation against two binary de Bruijn factor maps",
+      "sourceQuote": "given in [48], which is based on so-called (3, 3)2 de Bruijn rings",
+      "sourceLocator": "§3",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c005",
-      "claim": "Hessian-based saddle response s = f_xy² − f_xx·f_yy − k(f_xx + f_yy)² with default k = 1 (§4.1)",
-      "sourceQuote": "s = − det(H) − k · trace(H)2",
-      "sourceLocator": "§4.1, p. 8 (second line: fxy^2 − fxx fyy − k(fxx + fyy)^2)",
+      "claim": "absolute position on a $501\\times501$ grid; $(u,v)\\in\\{0..500\\}^2$",
+      "sourceQuote": "checkerboard of 501×501 pieces",
+      "sourceLocator": "§3",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c006",
-      "claim": "The default constant is $k = 1$.",
-      "sourceQuote": "By default, we use k = 1.",
-      "sourceLocator": "§4.1, p. 8",
+      "claim": "position recovered from a local window without seeing the pattern boundary, tolerating partial occlusion",
+      "sourceQuote": "is such small, the method works even under severe occlusion",
+      "sourceLocator": "§6",
       "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "image resolution as low as roughly 3.3 pixels per checkerboard edge",
+      "sourceQuote": "pixels most of the grid corners could still be detected and all their code positions",
+      "sourceLocator": "§5",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "A checkerboard corner is a saddle point: H has eigenvalues of opposite sign",
+      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative",
+      "sourceLocator": "§3, Operator for X-Corner Detection",
+      "sourceId": "chen2005-xcorner",
       "quoteVerified": true
     },
     {
       "id": "c009",
-      "claim": "A checkerboard corner is a saddle point of $I$ — a critical point where $H$ has eigenvalues of opposite sign.",
-      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
-      "sourceLocator": "Chen & Zhang 2005, §3 (X-corner detection), p. 2; PuzzleBoard §4.1 p. 8 'a saddle point in the image [6]'",
-      "sourceId": "chen2005-xcorner",
-      "quoteVerified": true
-    },
-    {
-      "id": "c010",
-      "claim": "Let $I_x, I_y, I_{xx}, I_{xy}, I_{yy}$ denote the first- and second-order Gaussian-smoothed derivatives of $I$. / Compute Gaussian-smoothed Hessian components",
-      "sourceQuote": "Here we select standard Gauss kernel",
-      "sourceLocator": "Chen & Zhang 2005, 'Detection of X-corners in Discrete Space', p. 2",
-      "sourceId": "chen2005-xcorner",
-      "quoteVerified": true
-    },
-    {
-      "id": "c011",
-      "claim": "Retain pixels at which $s$ exceeds a threshold and is a local maximum.",
-      "sourceQuote": "we look for local positive maxima of",
-      "sourceLocator": "§4.1, p. 8",
+      "claim": "$H=[[f_{xx},f_{xy}],[f_{xy},f_{yy}]]$",
+      "sourceQuote": "a saddle point in the image [6]",
+      "sourceLocator": "§4.1 (matrix checked on PDF p. 8)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
-      "id": "c012",
-      "claim": "Reject candidates that fail a centrosymmetric test on the surrounding intensities.",
-      "sourceQuote": "the centrosymmetric property [33] removes further false detections.",
-      "sourceLocator": "§4.1, p. 8",
+      "id": "c010",
+      "claim": "$A\\in\\{0,1\\}^{3\\times167}$, $B\\in\\{0,1\\}^{167\\times3}$ cyclic, every $3\\times3$ window unique",
+      "sourceQuote": "map, each 3×3-pattern (with wrap around) is unique",
+      "sourceLocator": "Fig. 1(a)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c013",
-      "claim": "Refine each surviving candidate to subpixel position by grayscale centroid over a $3 \\times 3$ neighborhood of the response map.",
-      "sourceQuote": "computing the grayscale centroid [44] of non-negative values in the 3×3",
-      "sourceLocator": "§4.1, p. 8",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c014",
-      "claim": "For each corner $p$, find its $9$ nearest neighbours. Separate direct grid neighbours from diagonal neighbours using the two Hessian eigenvector directions at $p$, which bisect the black/white sectors.",
-      "sourceQuote": "As the Hessian Eigenvectors at a corner point are the bisecting",
-      "sourceLocator": "§4.2 Neighbor Detection, p. 9",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c015",
-      "claim": "Build the corner graph with edge weights monotone in edge length and in the saddle response at the endpoints. Run Kruskal's algorithm with a union-find structure",
-      "sourceQuote": "each edge, we compute a weight based on its length and the detection response",
-      "sourceLocator": "§4.2 Grid Construction, p. 9",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c016",
-      "claim": "Run Kruskal's algorithm with a union-find structure; the union-find merge keeps the two subtrees' relative orientation consistent.",
-      "sourceQuote": "by a connecting edge, their relative orientation remains consistent.",
-      "sourceLocator": "§4.2 Grid Construction, p. 9",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c017",
-      "claim": "For each axial edge of the reconstructed grid, read one bit: compare the average grayscale at the two endpoints with the grayscale sampled at the subpixel edge midpoint.",
-      "sourceQuote": "grayscale value (at sub-pixel position) of two neighboring corner points with the",
-      "sourceLocator": "§4.3, p. 10",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c018",
-      "claim": "Apply majority voting: the code repeats every three rows and every three columns, so each bit of $A$ repeats every three rows and each bit of $B$ every three columns, and every visible repetition is a vote. The number of votes grows with the visible board size.",
-      "sourceQuote": "correction: As each bit is repeated every three rows or columns, its correct value",
+      "claim": "A and B are data, found by stochastic search and printed in Fig. 1(a)",
+      "sourceQuote": "their 3×3 sub-patterns, we used a stochastic hill-climbing search to find two",
       "sourceLocator": "§3, p. 7",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
-      "id": "c019",
-      "claim": "compute 8 cross-correlations: the horizontal and vertical observed bit patterns (at most $3 \\times 167$ and $167 \\times 3$) against $A$, $B$ and their $180^\\circ$ rotations $A', B'$ (also frontmatter notes)",
-      "sourceQuote": "PuzzleBoard by computing 8 cross correlations of patterns of maximum size",
-      "sourceLocator": "§4.3, p. 10 (continues '3×167: each horizontal and vertical bit pattern with each of the two patterns')",
+      "id": "c015",
+      "claim": "$s=f_{xy}^2-f_{xx}f_{yy}-k(f_{xx}+f_{yy})^2$",
+      "sourceQuote": "By default, we use k = 1. Note, that this filter looks similar but is fundamentally",
+      "sourceLocator": "§4.1 (equation checked on PDF p. 8)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
-      "id": "c020",
-      "claim": "Let the peaks occur at $(x_A, y_A)$ and $(x_B, y_B)$ with ranges $x_A, y_B \\in \\{0, \\dots, 166\\}$ and $x_B, y_A \\in \\{0, 1, 2\\}$.",
-      "sourceQuote": "xA , yB ∈ {0 . . . 166} and xB , yA ∈ {0 . . . 2},",
-      "sourceLocator": "§4.3, p. 10",
+      "id": "c016",
+      "claim": "default $k=1$",
+      "sourceQuote": "By default, we use k = 1",
+      "sourceLocator": "§4.1",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c021",
-      "claim": "u = x_A + 167·[(x_A − x_B) mod 3], v = y_B + 167·[(y_B − y_A) mod 3]",
-      "sourceQuote": "xA + 167 · [xA − xB (mod 3)]",
-      "sourceLocator": "§4.3, p. 10 (second row: yB + 167 · [yB − yA (mod 3)])",
+      "claim": "each edge carries one bit as a circle at the edge midpoint, diameter 1/3 of the edge length; figure caption 'diameter L/3'",
+      "sourceQuote": "to one third of the edge length, so that it covers the middle third of",
+      "sourceLocator": "§3",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
-      "id": "c022",
-      "claim": "The detected code's top-left position on the $501 \\times 501$ grid is",
-      "sourceQuote": "then the detected code begins at position",
-      "sourceLocator": "§4.3, p. 10",
+      "id": "c023",
+      "claim": "the two components of C(u,v) are the circles on the left and top edge of square (u,v)",
+      "sourceQuote": "e.g. the top and the left bit to a PuzzleBoard piece, each sub-pattern of 3×3",
+      "sourceLocator": "§3; Fig. 2(d), Fig. 3(a)",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "the imaged midpoint lies in the middle third of the edge as long as the next corner is still in front of the camera",
+      "sourceQuote": "assumption that the next corner point T3 is still in front of the camera, the",
+      "sourceLocator": "Fig. 4",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c027",
-      "claim": "Let $A \\in \\{0, 1\\}^{3 \\times 167}$ and $B \\in \\{0, 1\\}^{167 \\times 3}$ denote two cyclic binary sub-perfect maps in which every $3 \\times 3$ window is unique.",
-      "sourceQuote": "size (3, 167; 3, 3)2 with the cyclic repetition of a second sub-perfect map B of",
-      "sourceLocator": "§3, p. 5; Fig. 1(a) caption p. 6",
+      "claim": "reading the bit reduces to a grayscale comparison at a known subpixel location",
+      "sourceQuote": "grayscale value (at sub-pixel position) of two neighboring corner points with the",
+      "sourceLocator": "§4.3",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c028",
-      "claim": "Each edge of the $501 \\times 501$ checkerboard carries one bit of the code, rendered as a circle at the edge midpoint with diameter equal to $\\tfrac{1}{3}$ of the edge length.",
-      "sourceQuote": "of the circle to one third of the edge length, so that it covers the middle third of",
-      "sourceLocator": "§3, p. 5; Fig. 2 caption p. 6",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c029",
-      "claim": "under a pinhole projection, as long as the next corner beyond the edge is still in front of the camera, the imaged midpoint between two corners is the image of a point in the middle third of the edge, hence inside the circle",
-      "sourceQuote": "assumption that the next corner point T3 is still in front of the camera, the",
-      "sourceLocator": "Fig. 4 caption, p. 7",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c030",
-      "claim": "reading the bit reduces to a grayscale comparison at a known subpixel location",
-      "sourceQuote": "has a simple benefit: reading the code means just to check the gray value at the",
-      "sourceLocator": "§3, p. 5",
+      "claim": "8 cross-correlations, patterns of at most $3\\times167$ / $167\\times3$, each against $A$, $B$ and their 180° rotations",
+      "sourceQuote": "PuzzleBoard by computing 8 cross correlations of patterns of maximum size",
+      "sourceLocator": "§4.3, p. 10",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c031",
-      "claim": "Pick the two strongest peaks, yielding $(x_A, y_A)$ and $(x_B, y_B)$.",
-      "sourceQuote": "correlation of the detected horizontal and vertical bit pattern occurs with the",
-      "sourceLocator": "§4.3, p. 10",
+      "claim": "ranges $x_A,y_B\\in\\{0..166\\}$, $x_B,y_A\\in\\{0,1,2\\}$",
+      "sourceQuote": "then the detected code begins at position",
+      "sourceLocator": "§4.3 (ranges checked on PDF p. 10)",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "$u=x_A+167[(x_A-x_B)\\bmod3]$, $v=y_B+167[(y_B-y_A)\\bmod3]$",
+      "sourceQuote": "can be computed by using modulo arithmetic. For example, if the highest cross",
+      "sourceLocator": "§4.3 (equation checked on PDF p. 10)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c034",
-      "claim": "Source attribution: P. Stelldinger, N. Schönherr, J. Biermann. PuzzleBoard: A New Camera Calibration Pattern with Position Encoding. arXiv 2409.20127, 2024.",
-      "sourceQuote": "arXiv:2409.20127v1 [cs.CV] 30 Sep 2024",
-      "sourceLocator": "p. 1",
-      "sourceId": "stelldinger2024-puzzleboard",
+      "claim": "derivatives in practice computed with Gaussian smoothing (the paper does not specify the filter; Chen and Zhang use Gaussian kernels)",
+      "sourceQuote": "convolving the original image with corresponding",
+      "sourceLocator": "§3, Detection of X-corners in Discrete Space",
+      "sourceId": "chen2005-xcorner",
       "quoteVerified": true
     },
     {
       "id": "c035",
-      "claim": "C. Harris, M. J. Stephens. A Combined Corner and Edge Detector. Alvey Vision Conference, 1988.",
-      "sourceQuote": "19. Harris, C., Stephens, M.J.: A Combined Corner and Edge Detector. Alvey Vision",
-      "sourceLocator": "References [19], p. 15",
+      "claim": "Retain the positive local maxima of s",
+      "sourceQuote": "So we look for local positive maxima of",
+      "sourceLocator": "§4.1",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c036",
-      "claim": "The saddle response uses the Hessian $H$ rather than the structure tensor.",
-      "sourceQuote": "which uses the structure tensor M instead of the Hessian H",
-      "sourceLocator": "§4.1, p. 8",
+      "claim": "Reject candidates that fail a centrosymmetric test",
+      "sourceQuote": "the centrosymmetric property [33] removes further false detections",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "subpixel refinement by the grayscale centroid of the non-negative values in the 3×3 neighborhood of the response map",
+      "sourceQuote": "ment by computing the grayscale centroid [44] of non-negative values in the 3×3",
+      "sourceLocator": "§4.1",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c038",
-      "claim": "Complexity is linear in image size: Hessian filtering, response evaluation, non-maximum suppression, and neighbour lookup each run in $O(|\\Omega|)$; Kruskal's MSF runs in near-linear time in the corner count.",
-      "sourceQuote": "slightly above linear complexity after the initial sorting of the edges",
-      "sourceLocator": "§4.2 p. 9; empirical linearity §5 p. 13 ('scales linearly with image size, and still runs at 15fps')",
+      "claim": "direct neighbours separated from diagonal neighbours using the Hessian eigenvectors, which bisect the black/white sectors",
+      "sourceQuote": "site direction. As the Hessian Eigenvectors at a corner point are the bisecting",
+      "sourceLocator": "§4.2",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c039",
-      "claim": "a decoded grid coordinate uses a 3×3 window of bits (18 raw bits), so the pattern is self-identifying under occlusion as long as at least one such window is visible. The window is unique only for known orientation; over all 24 edges of a 3×3 patch, 99.33% of patches are unique under rotation, and every 4×4 patch is.",
-      "sourceQuote": "pieces carries a unique 18 bit code (see Figure 3a).",
-      "sourceLocator": "§3, p. 5; §6 p. 13 'local neighborhood of just 3×3 puzzle pieces'",
+      "claim": "valid for projection angles up to about 72° (pinhole camera at sufficient distance)",
+      "sourceQuote": "Neighbor Detection: Assuming a pinhole camera at a sufficient distance and",
+      "sourceLocator": "§4.2 (71.955°)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c040",
-      "claim": "for a sufficiently large visible board, up to about 40% (401 of 1002) of the bits after majority voting may be wrong and the position still decodes; the raw per-edge error rate can be higher. (frontmatter notes: \"tolerating up to 40 % wrong bits after voting\")",
-      "sourceQuote": "board up to 401/1002 ≈ 40% of all bits are allowed to be decoded incorrectly",
-      "sourceLocator": "§4.3, p. 11",
+      "claim": "edge weights based on the edge length and the saddle response at the endpoints (the paper gives no formula)",
+      "sourceQuote": "each edge, we compute a weight based on its length and the detection response",
+      "sourceLocator": "§4.2",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c041",
-      "claim": "The minimum Hamming distance at a wrong position is $804$ of $1002$ bits.",
-      "sourceQuote": "The minimal Hamming distance at wrong position is thus 804 bit. Thus,",
-      "sourceLocator": "§4.3, p. 11",
+      "claim": "Kruskal with union-find; the merge keeps the subtrees' relative orientation consistent",
+      "sourceQuote": "more, the union-find structure guarantees that when two sub-trees are merged",
+      "sourceLocator": "§4.2",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c042",
-      "claim": "decoding succeeds at roughly $5$ pixels per checkerboard edge at full reliability, and recovers under error correction at $3.3$ pixels per edge",
-      "sourceQuote": "grid could be decoded without any decoding errors. With an edge length of 3.33",
-      "sourceLocator": "§5, p. 11; Fig. 6 caption p. 12",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c043",
-      "claim": "well below the $\\geq 25$ px per edge typically needed to read the ArUco markers of a ChArUco board.",
-      "sourceQuote": "typically requires a checkerboard edge length of at least 25 pixels.",
-      "sourceLocator": "§5, p. 11",
+      "claim": "compare the average grayscale at the two endpoints with the midpoint; a darker midpoint is a black circle",
+      "sourceQuote": "Each code bit is being read using a local threshold by comparing the average",
+      "sourceLocator": "§4.3",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c044",
-      "claim": "checkerboard detectors that are not disturbed by the edge circles still locate the corners on a PuzzleBoard, and the PuzzleBoard detector also works on plain checkerboards (without position decoding).",
-      "sourceQuote": "checkerboard detection algorithms which are not affected by the code on the",
-      "sourceLocator": "§1, p. 2",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c048",
-      "claim": "saddle_response code: xy * xy - xx * yy - k * (xx + yy).powi(2)",
-      "sourceQuote": "s = − det(H) − k · trace(H)2",
-      "sourceLocator": "§4.1, p. 8",
-      "sourceId": "stelldinger2024-puzzleboard",
-      "quoteVerified": true
-    },
-    {
-      "id": "c049",
-      "claim": "decode_position code: dx = (x_a − x_b).rem_euclid(3); dy = (y_b − y_a).rem_euclid(3); (x_a + 167·dx, y_b + 167·dy)",
-      "sourceQuote": "yB + 167 · [yB − yA (mod 3)] .",
-      "sourceLocator": "§4.3, p. 10",
+      "claim": "pipeline figure: 'Majority vote (period 3)'",
+      "sourceQuote": "tion: As each bit is repeated every three rows or columns, its correct value",
+      "sourceLocator": "§3, p. 7",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c050",
-      "claim": "tolerating partial occlusion, severe perspective",
-      "sourceQuote": "is such small, the method works even under severe occlusion. The code can be",
-      "sourceLocator": "§6, p. 13",
+      "claim": "The saddle response uses the Hessian rather than the structure tensor",
+      "sourceQuote": "[19], which uses the structure tensor M instead of the Hessian H and is un-",
+      "sourceLocator": "§4.1",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c051",
-      "claim": "Detection pipeline (§4) ... (§4.1) ... (§4.2) ... absolute position ... (§4.3); bit read at the middle third of each edge (§3 motivates the 1/3 circle diameter)",
-      "sourceQuote": "In Section 4 we present the decoding algorithm in detail before we evaluate",
-      "sourceLocator": "§1, p. 5; section headings 4.1, 4.2, 4.3",
+      "claim": "Complexity is linear in image size",
+      "sourceQuote": "scales linearly with image size, and still runs at 15fps for 3.5 megapixel images",
+      "sourceLocator": "§5, p. 13",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true
     },
     {
       "id": "c053",
-      "claim": "Valid for projection angles up to about $72^\\circ$ (pinhole camera at sufficient distance).",
-      "sourceQuote": "a projection angle of at most 71.955◦ , all four direct grid neighbors of a checker-",
-      "sourceLocator": "§4.2 Neighbor Detection, p. 9",
+      "claim": "Kruskal's MSF runs in near-linear time in the corner count",
+      "sourceQuote": "slightly above linear complexity after the initial sorting of the edges. Further-",
+      "sourceLocator": "§4.2",
       "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "a 3×3 window carries 18 raw bits",
+      "sourceQuote": "pieces carries a unique 18 bit code",
+      "sourceLocator": "§3",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "window unique only for known orientation; over all 24 edges 99.33% unique under rotation; every 4×4 patch is",
+      "sourceQuote": "Using all 24 bits of a 3×3 pattern (b) adds rotational uniqueness for 99, 33% of",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "the paper states a minimum Hamming distance 804 of 1002 and a tolerance of up to 401 wrong bits (about 40%)",
+      "sourceQuote": "The minimal Hamming distance at wrong position is thus 804 bit",
+      "sourceLocator": "§4.3, p. 11",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "the raw per-edge error rate may exceed the error rate of the voted bits",
+      "sourceQuote": "after averaging over all repetitions and thus the error rate per edge may be even",
+      "sourceLocator": "§4.3, p. 11",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "5 px per edge at full reliability; 3.3 px under error correction",
+      "sourceQuote": "Even with a resolution of 5 pixels per PuzzleBoard edge, the entire",
+      "sourceLocator": "§5",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "≥ 25 px per edge typically needed for the ArUco markers of a ChArUco board",
+      "sourceQuote": "typically requires a checkerboard edge length of at least 25 pixels",
+      "sourceLocator": "§5",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "backward compatibility in both directions, without position decoding",
+      "sourceQuote": "detection algorithm also works with standard checkerboard patterns and (b) all",
+      "sourceLocator": "§1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Stelldinger, Schönherr, Biermann, arXiv 2409.20127, 2024",
+      "sourceQuote": "arXiv:2409.20127v1 [cs.CV] 30 Sep 2024",
+      "sourceLocator": "title page",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Chen, Zhang, A New Sub-Pixel Detector for X-Corners, WSCG 2005",
+      "sourceQuote": "WSCG’2005, January 31-February 4, 2005",
+      "sourceLocator": "title page",
+      "sourceId": "chen2005-xcorner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Harris, Stephens, A Combined Corner and Edge Detector, 1988",
+      "sourceQuote": "A COMBINED CORNER AND EDGE DETECTOR",
+      "sourceLocator": "title page",
+      "sourceId": "harris1988-corner",
       "quoteVerified": true
     }
   ],
   "derived": [
     {
-      "id": "c007",
-      "claim": "The first two terms equal $-\\det(H)$, positive at saddles",
-      "sourceQuote": "s = − det(H) − k · trace(H)2",
-      "sourceLocator": "§4.1, p. 8",
+      "id": "c011",
+      "claim": "$C(u,v)=(A(v\\bmod3,u\\bmod167),B(v\\bmod167,u\\bmod3))$, $u$ column, $v$ row",
+      "sourceQuote": "(501, 501; 3, 3)4 by superposing the cyclic repetition of a sub-perfect map A of",
+      "sourceLocator": "§3; Fig. 1(b)-(d)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "det(H) = fxx fyy − fxy^2, so fxy^2 − fxx fyy = −det(H); at a saddle the eigenvalues have opposite sign so det < 0 and −det > 0. Correct."
+      "note": "Checked cell by cell on the 501x501 Fig. 1 images: (b) has row period 3 and column period 167, (c) the reverse, and (d) is their exact superposition."
     },
     {
-      "id": "c008",
-      "claim": "A Hessian-based score, large at X-junctions where the two principal curvatures have opposite sign and balanced magnitudes ... the last term penalises the trace, suppressing blobs where both curvatures have the same sign.",
-      "sourceQuote": "the squared Laplace trace(H)2 = (fxx + fyy )2 , which is zero at saddle points",
-      "sourceLocator": "§4.1, p. 8",
+      "id": "c012",
+      "claim": "cyclic of period lcm(3,167)=501 in both axes; every $3\\times3$ window of $C$ unique by the residue argument",
+      "sourceQuote": "Every 3×3 pixel pattern in (d) is unique",
+      "sourceLocator": "Fig. 1",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "trace = λ1 + λ2 is zero for balanced opposite-sign curvatures and large for same-sign (blob) curvatures, so subtracting k·trace^2 penalises blobs. The source frames it as reducing false detections; the blob reading is a correct consequence."
+      "note": "Argument correct (CRT). Counted: 251001 distinct windows = 501^2."
     },
     {
-      "id": "c023",
-      "claim": "Per axis, one factor map gives the position modulo 167 and the other gives it modulo 3; since $\\gcd(3, 167) = 1$, the two residues fix the position modulo 501, and the bracket term selects which 167-block it lies in.",
-      "sourceQuote": "xA + 167 · [xA − xB (mod 3)]",
-      "sourceLocator": "§4.3, p. 10",
+      "id": "c014",
+      "claim": "B is printed turned by 90° counter-clockwise: printed row $r$, column $c$ is $B(c,2-r)$",
+      "sourceQuote": "Bottom (red): Rotated sub-perfect map",
+      "sourceLocator": "Fig. 1(a), p. 6 (read on the PDF)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "Fixed. Check: x_A ≡ u (mod 167) from A, x_B ≡ u (mod 3) from B; 3 and 167 coprime so CRT fixes u mod 501; d = (x_A − x_B) mod 3 ∈ {0,1,2} picks the 167-block (167 ≡ 2 mod 3 gives d ≡ x_A − x_B). Correct."
+      "note": "Tested on the rendered page: the red strip equals B(c,2-r) in all 501 cells, with B taken from Fig. 1(c), whose left-to-right order is confirmed by the bits drawn in Fig. 2(d). The untransformed, clockwise and 180° readings all fail."
+    },
+    {
+      "id": "c017",
+      "claim": "the first two terms equal -det(H), positive at saddles",
+      "sourceQuote": "A common choice is to search",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "-det H = f_xy^2 - f_xx f_yy = -lambda1 lambda2 > 0 iff the eigenvalues have opposite signs. Correct."
+    },
+    {
+      "id": "c018",
+      "claim": "large when the two curvatures have opposite sign and balanced magnitudes",
+      "sourceQuote": "positives, we reduce the number of false detections by weighted subtraction of",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "s = -l1 l2 - k(l1+l2)^2; at fixed size it is largest for l1 = -l2. Correct."
+    },
+    {
+      "id": "c019",
+      "claim": "the last term penalises the trace, suppressing saddles whose two curvatures are unbalanced; the k tr(H)^2 term lowers the response of saddles with unbalanced curvatures",
+      "sourceQuote": "positives, we reduce the number of false detections by weighted subtraction of",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "For l1 l2 < 0, s = -l1 l2 - k(l1+l2)^2 loses exactly k(l1+l2)^2, zero only for l1 = -l2. Correct."
+    },
+    {
+      "id": "c020",
+      "claim": "blobs, whose curvatures have the same sign, already give -det(H) < 0",
+      "sourceQuote": "A common choice is to search",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "-det H = -l1 l2 < 0 for l1 l2 > 0. Correct."
+    },
+    {
+      "id": "c022",
+      "claim": "vertical edges carry A, horizontal edges carry B",
+      "sourceQuote": "size 167×3 and 3×167 (c), and the bit patterns A and B are added (d) to get",
+      "sourceLocator": "Fig. 2, p. 6 (read on the PDF)",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "In the figure 'horizontal' and 167×3 are red, 'vertical' and 3×167 blue; A is 3×167 (blue). The bits drawn in Fig. 2(d) equal the first rows and columns of the maps extracted from Fig. 1: A = 11110/10011/10111 on vertical edges, B = 001/011/000/000/011 on horizontal edges."
     },
     {
       "id": "c024",
-      "claim": "C(u, v) = (A(v mod 3, u mod 167), B(v mod 167, u mod 3)) ... cyclic of period lcm(3, 167) = 501 in both axes.",
-      "sourceQuote": "size (167, 3; 3, 3)2 , see Figure 1. This construction process follows the method",
-      "sourceLocator": "§3, p. 5",
+      "claim": "a coloured cell is a black circle, an empty cell a white one",
+      "sourceQuote": "Starting with a checkerboard (a), circles with diameter",
+      "sourceLocator": "Fig. 2(d) vs 2(e), p. 6 (read on the PDF)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "Superposition of cyclic repetitions of A (3 rows × 167 cols) and B (167 × 3); 167 prime, lcm = 501. Correct; now consistent with the decoding (c025)."
+      "note": "Every filled circle in (d) is a black bump in (e), every empty one a white bump. Correct."
     },
     {
       "id": "c025",
-      "claim": "u/v convention: C(u, v) = (A(v mod 3, u mod 167), B(v mod 167, u mod 3)) vs u = x_A + 167·[(x_A − x_B) mod 3]",
-      "sourceQuote": "xA , yB ∈ {0 . . . 166} and xB , yA ∈ {0 . . . 2},",
-      "sourceLocator": "§4.3, p. 10; A of size (3, 167; 3, 3)2, §3 p. 5",
+      "claim": "the paper does not say which colour is 0 and which is 1; the figure writes black as 0 and white as 1",
+      "sourceQuote": "Starting with a checkerboard (a), circles with diameter",
+      "sourceLocator": "Fig. 2; whole paper searched",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "Fixed. With u the column: A-index along u has period 167 (u ≡ x_A mod 167) and B-index along u period 3 (u ≡ x_B mod 3); along v: A period 3 (y_A), B period 167 (y_B). Matches the decoding ranges and A's 3×167 shape. Consistent."
+      "note": "No 0/1 assignment to a circle colour in the text, captions or figures. In the SVG the leader of label 0 ends on a black circle and that of label 1 on a white one. The convention is now disclosed."
     },
     {
-      "id": "c026",
-      "claim": "Every $3 \\times 3$ window of $C$ is unique — two positions sharing a $3 \\times 3$ window force equal windows on both factor maps, hence equal indices modulo $(3, 167)$ and $(167, 3)$, hence equal indices modulo $501$.",
-      "sourceQuote": "pieces carries a unique 18 bit code (see Figure 3a).",
-      "sourceLocator": "§3, p. 5; Fig. 1 caption p. 6",
+      "id": "c029",
+      "claim": "a map of the other shape is first turned by 90°",
+      "sourceQuote": "3×167 and 167×3, which need to be cross correlated with the base codes A and",
+      "sourceLocator": "§4.3; tables p. 10 print the turned symbols",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "Uniqueness of 3×3 windows in each factor map gives the position modulo (3,167) and (167,3); since 3 and 167 are coprime, both coordinates are fixed modulo 501. Correct, for known orientation (o001)."
+      "note": "A 3x167 pattern can only be correlated with the 167x3 map after a quarter turn; the paper's tables show the turned letters. Correct."
     },
     {
-      "id": "c032",
-      "claim": "assign grid coordinates to every detected corner by offsetting from the decoded anchor.",
-      "sourceQuote": "This allows to find the correct position and orientation of a visible part of a",
-      "sourceLocator": "§4.3, p. 10",
+      "id": "c030",
+      "claim": "four orientations correspond to the pairs (A,B), (A',B'), or one of the two pairs turned by ±90° in which vertical bits match B and horizontal bits match A",
+      "sourceQuote": "As the patterns always occur in certain pairs, we get the following minimal",
+      "sourceLocator": "§4.3, last table p. 10 (read on the PDF)",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "Follows from grid reconstruction giving relative coordinates plus the decoded start position; the source also recovers orientation, which the offsetting must apply. Correct."
+      "note": "A quarter turn exchanges vertical and horizontal edges. Agrees with the paper's four pairs."
     },
     {
-      "id": "c037",
-      "claim": "At a checkerboard X-junction, $H$ has eigenvalues of opposite sign — so $-\\det(H) > 0$ — while a blob gives same-sign eigenvalues and a flat region gives near-zero eigenvalues. The $k \\cdot \\operatorname{tr}(H)^2$ term subtracts the blob component.",
-      "sourceQuote": "positive and the minimum eigenvalue λ2 is negative,",
-      "sourceLocator": "Chen & Zhang 2005, §3, p. 2",
-      "sourceId": "chen2005-xcorner",
+      "id": "c033",
+      "claim": "one factor map gives the position modulo 167, the other modulo 3; the bracket selects the 167-block",
+      "sourceQuote": "can be computed by using modulo arithmetic. For example, if the highest cross",
+      "sourceLocator": "§4.3",
+      "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "det = λ1λ2 < 0 for opposite signs; same-sign blobs give det > 0 and large trace^2, penalised by k·tr^2. Correct."
+      "note": "CRT with gcd(3,167)=1. Correct."
+    },
+    {
+      "id": "c043",
+      "claim": "each bit of A repeats every three rows, each bit of B every three columns; votes grow with the visible board",
+      "sourceQuote": "tion: As each bit is repeated every three rows or columns, its correct value",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "A has 3 rows, B has 3 columns. After a quarter turn the vertical-edge bits still repeat every three rows, so voting before the orientation is known is valid."
+    },
+    {
+      "id": "c045",
+      "claim": "pipeline figure: 'Decode (u, v) mod 501'",
+      "sourceQuote": "then the detected code begins at position",
+      "sourceLocator": "§4.3",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "The formula combines residues modulo 167 and 3 into a position in {0..500}, i.e. modulo 501. Correct."
     },
     {
       "id": "c046",
-      "claim": "the decoder is two modular operations per frame.",
-      "sourceQuote": "xA + 167 · [xA − xB (mod 3)]",
-      "sourceLocator": "§4.3, p. 10",
+      "claim": "pick the orientation whose pair of maps correlates best, rotate the grid by that multiple of 90°",
+      "sourceQuote": "This allows to find the correct position and orientation of a visible part of a",
+      "sourceLocator": "§4.3",
       "sourceId": "stelldinger2024-puzzleboard",
       "quoteVerified": true,
-      "note": "Fixed: one mod-3 per axis in the §4.3 formula and in decode_position."
+      "note": "Needed because the formula is stated for the pair (A,B). Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "assign coordinates to every corner by offsetting from the decoded anchor",
+      "sourceQuote": "then the detected code begins at position",
+      "sourceLocator": "§4.3",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Correct."
+    },
+    {
+      "id": "c048",
+      "claim": "Rust saddle_response",
+      "sourceQuote": "So we look for local positive maxima of",
+      "sourceLocator": "§4.1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Identical to the equation; compiled and evaluated on sample values."
+    },
+    {
+      "id": "c049",
+      "claim": "Rust decode_position",
+      "sourceQuote": "then the detected code begins at position",
+      "sourceLocator": "§4.3",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "rem_euclid handles negative differences; compiled and checked for all 251001 positions."
+    },
+    {
+      "id": "c052",
+      "claim": "Hessian filtering, response evaluation and non-maximum suppression each run in O(|Omega|)",
+      "sourceQuote": "scales linearly with image size, and still runs at 15fps for 3.5 megapixel images",
+      "sourceLocator": "§5, p. 13",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Fixed-size kernels and windows: constant work per pixel. Correct."
+    },
+    {
+      "id": "c057",
+      "claim": "this is not a worst-case bound: a shift by 167 columns leaves all 501 bits of A unchanged, so that distance is at most 501",
+      "sourceQuote": "translations is given by:",
+      "sourceLocator": "§4.3, tables p. 10; Fig. 1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Correct and fairly stated: A has column period 167. On the printed maps this distance is 254."
+    },
+    {
+      "id": "c058",
+      "claim": "on the printed maps the smallest distance to a wrong position is 224, which guarantees correct decoding only up to 111 wrong bits (about 11%)",
+      "sourceQuote": "translations is given by:",
+      "sourceLocator": "§4.3, tables p. 10; computed from the maps printed in Fig. 1",
+      "sourceId": "stelldinger2024-puzzleboard",
+      "quoteVerified": true,
+      "note": "Recomputed by brute force over all 251001 positions and 4 orientations: minimum 224 (4 positions, same orientation), 402 at 180°, 434 at ±90°. floor((224-1)/2) = 111 and 111/1002 = 11.1%. Constructed case: 111 errors towards the nearest wrong position still decode (111 vs 113), 112 tie, 113 decode wrongly. Applies to a board large enough to show all 1002 voted bits, the paper's own setting."
     }
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "refresh after the relations review and comparison sections"
+  "runNote": "Canonical review 2026-12-22: page edited, verified by an independent agent, edits re-checked by the same verifier (rounds 2 and 3)."
 }

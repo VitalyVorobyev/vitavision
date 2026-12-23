@@ -3,33 +3,49 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-22",
   "verifier": "claude-opus-5-6",
-  "pageHash": "7b65ca8234e4be913e320a39688d485e2ce5dfa5234f3eefeb099383ccb2bfd9",
+  "pageHash": "32eed25506338b2e3ac611ea1dc2bce18def03465b679f4765be217e10006a98",
   "sources": [
     {
       "id": "tsai1989-handeye",
       "cacheFile": "docs/papers/.cache/tsai1989-handeye.txt",
-      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7"
+      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7",
+      "reason": "source_internal_inconsistency: Operation count is 100 + 60N in Sec. II.C and 100 + 64N in the conclusion; Lemma X (Eq. 22) prints a minus sign in its second block where Lemma VII and the text require a plus. The page repeats neither."
     },
     {
       "id": "tsai1989-handeye",
       "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
-      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb",
+      "reason": "source_internal_inconsistency: Operation count is 100 + 60N in Sec. II.C and 100 + 64N in the conclusion; Lemma X (Eq. 22) prints a minus sign in its second block where Lemma VII and the text require a plus. The page repeats neither."
     },
     {
       "id": "shiu1989-calibration",
       "cacheFile": null,
       "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/shiu1989-calibration.txt, docs/papers/.cache/shiu1989-calibration.pdf)"
+      "reason": "no cache file present (expected docs/papers/.cache/shiu1989-calibration.txt, docs/papers/.cache/shiu1989-calibration.pdf); missing_cache: No .txt or .pdf in the cache. No body claim of the page depends on it; only the bibliographic entry, checked through citing papers."
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.txt",
-      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad"
+      "cacheHash": "ca960c92a7ba1de4fd3da4423a79f3461f97b02945878f25f04813c42876a6ad",
+      "reason": "cache_flag_cleared: The FLAG is caused by OCR noise in the title; the cached text is the cited paper. The page makes no body claim from it."
     },
     {
       "id": "tsai1987-versatile",
       "cacheFile": "docs/papers/.cache/tsai1987-versatile.pdf",
-      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf"
+      "cacheHash": "78b0fe6c59cab752dd77b5e61a4d8a57e144243c8fc4b61e1894174deedc55bf",
+      "reason": "cache_flag_cleared: The FLAG is caused by OCR noise in the title; the cached text is the cited paper. The page makes no body claim from it."
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
+      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a",
+      "reason": "source_error: The text after Eq. 23 says the screw axis is undefined at 0 or 180 degrees, but cot(θ/2) = 0 at 180 degrees, so the axis is defined there; only 0 is singular. The page states only the no-rotation case, correctly. The FLAG on the cache is a false alarm: the file is IJRR 18(3), March 1999, as cited."
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
+      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4",
+      "reason": "source_error: The text after Eq. 23 says the screw axis is undefined at 0 or 180 degrees, but cot(θ/2) = 0 at 180 degrees, so the axis is defined there; only 0 is singular. The page states only the no-rotation case, correctly. The FLAG on the cache is a false alarm: the file is IJRR 18(3), March 1999, as cited."
     },
     {
       "id": "horaud1995-hand-eye",
@@ -40,221 +56,331 @@
       "id": "horaud1995-hand-eye",
       "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.pdf",
       "cacheHash": "aec3cc7a3970ec159497f0fc5f3111a22d40b1a006d8da1dd0de9ccb28d77d60"
-    },
-    {
-      "id": "daniilidis1999-hand-eye",
-      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
-      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a"
-    },
-    {
-      "id": "daniilidis1999-hand-eye",
-      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
-      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4"
     }
   ],
-  "status": "verified-with-findings",
+  "status": "verified",
   "counts": {
-    "match": 26,
-    "derived": 7,
-    "mismatch": 4,
-    "not-in-source": 1,
-    "unverifiable": 4
+    "match": 46,
+    "derived": 15,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
   },
   "matches": [
     {
       "id": "c001",
-      "claim": "constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper)",
+      "claim": "Recover the constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper) by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
       "sourceQuote": "Hcg defines coordinate transformation from C; to G;",
-      "sourceLocator": "Sec. II-B2, eq. (5), p. 348",
+      "sourceLocator": "Eq. 5; stages in Sec. II.B 3)-4)",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c002",
-      "claim": "Given N >= 3 stations",
-      "sourceQuote": "The minimum number of stations is three",
-      "sourceLocator": "Sec. II-B3b, p. 349",
-      "sourceId": "tsai1989-handeye",
+      "claim": "relation alternative_formulation_of daniilidis-dual-quaternion-handeye (confidence high)",
+      "sourceQuote": "facilitates a new simultaneous solution for the hand-eye rotation",
+      "sourceLocator": "Abstract; Eq. 1 credits Tsai and Lenz 1989 with the same equation",
+      "sourceId": "daniilidis1999-hand-eye",
       "quoteVerified": true
     },
     {
       "id": "c003",
-      "claim": "H_{g_i} gripper-to-base, from robot encoders",
-      "sourceQuote": "Hgi defines coordinate transformation from Gi to R W",
-      "sourceLocator": "eq. (1), p. 347",
-      "sourceId": "tsai1989-handeye",
+      "claim": "Daniilidis's dual-quaternion solver estimates rotation and translation simultaneously.",
+      "sourceQuote": "solving for rotation and translation without nonlinear min-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "daniilidis1999-hand-eye",
       "quoteVerified": true
     },
     {
       "id": "c004",
-      "claim": "H_{c_i} target-to-camera, from extrinsic calibration",
-      "sourceQuote": "Hci defines coordinate transformation from C W to C;",
-      "sourceLocator": "eq. (2), p. 347; Sec. II-B1 p. 348",
-      "sourceId": "tsai1989-handeye",
+      "claim": "relation compared_with horaud-dornaika-handeye (confidence medium)",
+      "sourceQuote": "the classical linear method developed by (Tsai and Lenz 1989).",
+      "sourceLocator": "Abstract; Sec. 6-7",
+      "sourceId": "horaud1995-hand-eye",
       "quoteVerified": true
     },
     {
       "id": "c005",
-      "claim": "H_{g_ij} = H_{g_j}^{-1} H_{g_i}, H_{c_ij} = H_{c_j} H_{c_i}^{-1}; inverse positions reflect directions of H_g and H_c",
-      "sourceQuote": "Notice that (6) and (7) are incompatible in terms of where the",
-      "sourceLocator": "eqs. (6)-(7), p. 348 (PDF p. 4)",
+      "claim": "Horaud and Dornaika's own simulation and 3-data-set comparison; their non-linear method was not always better in rotation on real data.",
+      "sourceQuote": "provide sometimes a better estimation of rotation with real",
+      "sourceLocator": "Sec. 7, Tables 1-3",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Page tracks Tsai & Lenz 1989 §II.B and §II.D (lemmas) ... Eq. 9, 10, 12, 14, 15; Lemma VI, VIII; Lemmas X, XI",
+      "sourceQuote": "Conditions of Uniqueness using Eleven Lemmas",
+      "sourceLocator": "Sec. II.D heading; Eq. 9-15 on pp. 348-349",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c007",
-      "claim": "P_r = 2 sin(theta/2) n, 0 <= theta <= pi",
-      "sourceQuote": "Pr = 2 sin - [nl n2 n31T,",
-      "sourceLocator": "eq. (9), p. 348 (range on PDF p. 4)",
+      "claim": "Given N ≥ 3 stations at which a robot pauses with a rigidly mounted camera and observes a fixed calibration target",
+      "sourceQuote": "The minimum number of stations is three, where",
+      "sourceLocator": "Sec. II.B 2)b), p. 349",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "gripper-to-base pose H_gi from robot kinematics and target-to-camera pose H_ci from extrinsic camera calibration",
+      "sourceQuote": "from G; to R W while He; is from CW to C;.",
+      "sourceLocator": "Sec. II.B, after Eq. 7; Eq. 1-2",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c009",
-      "claim": "R = (1 - |P|^2/2) I + 1/2 (P P^T + alpha [P]_x), alpha = sqrt(4 - |P|^2); without trigonometric calls",
-      "sourceQuote": "vious advantage is that R is a simple function of P , without",
-      "sourceLocator": "eq. (10), p. 349 (PDF p. 5)",
+      "claim": "The algorithm reduces the problem to AX = XB on station-pair motions, splits it into a rotation block and a translation block, and solves each by linear least squares.",
+      "sourceQuote": "linear least squares solutions.",
+      "sourceLocator": "Sec. II.B 4), p. 349; rotation: 'using linear least squares technique' after Eq. 12",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
-      "id": "c011",
-      "claim": "[P_gij + P_cij]_x P'_cg = P_cij - P_gij",
-      "sourceQuote": "using linear least squares technique.",
-      "sourceLocator": "eq. (12), Step 1, p. 349 (equation read on PDF p. 5)",
-      "sourceId": "tsai1989-handeye",
-      "quoteVerified": true
-    },
-    {
-      "id": "c012",
-      "claim": "(R_gij - I) T_cg = R_cg T_cij - T_gij",
-      "sourceQuote": "lished and can be solved for the common unknowns Tcgusing",
-      "sourceLocator": "eq. (15), Sec. II-B4, p. 349 (PDF p. 5)",
+      "id": "c010",
+      "claim": "H_gij = H_gj^{-1} H_gi and H_cij = H_cj H_ci^{-1} (the inverse positions reflect the directions of H_g and H_c)",
+      "sourceQuote": "Notice that (6) and (7) are incompatible in terms of where the",
+      "sourceLocator": "Eq. 6-7, p. 348 (read on the PDF page)",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c013",
-      "claim": "both coefficient matrices rank 2; at least two pairs (three stations)",
-      "sourceQuote": "is always singular, it takes at least",
-      "sourceLocator": "Sec. II-B3 Step 1, p. 349; Lemmas VII, IX p. 351",
+      "claim": "P_r = 2 sin(θ/2) n, 0 ≤ θ ≤ π; encodes a rotation by θ around unit axis n",
+      "sourceQuote": "formula (see [4]), and define P , as",
+      "sourceLocator": "Eq. 9, p. 348 (read on the PDF page)",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c014",
-      "claim": "Prefer pairs with large rotation angles and pairwise non-parallel axes",
-      "sourceQuote": "Pairs of stations should be selected such that the interstation angle",
-      "sourceLocator": "Fig. 6 caption, p. 349",
+      "claim": "used in place of R to keep the unknown count fixed at three",
+      "sourceQuote": "the number of unknowns stays the same no matter how many",
+      "sourceLocator": "Sec. I.E, p. 347",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c015",
-      "claim": "Stack into 3M x 3 systems; linear least squares (steps 3, 5)",
-      "sourceQuote": "using linear least squares technique.",
-      "sourceLocator": "Sec. II-B3/4, p. 349",
+      "claim": "R = (1 - |P_r|²/2) I + ½(P_r P_r^T + α[P_r]_×), α = √(4 - |P_r|²), without trigonometric calls",
+      "sourceQuote": "vious advantage is that R is a simple function of P , without",
+      "sourceLocator": "Eq. 10, p. 349 (read on the PDF page)",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
-      "id": "c016",
-      "claim": "P_cg = 2 P'_cg / sqrt(1 + |P'_cg|^2)",
-      "sourceQuote": "Step 3: Compute P,:",
-      "sourceLocator": "eq. (14), p. 349 (PDF p. 5)",
+      "id": "c018",
+      "claim": "[P_gij + P_cij]_× P_cg' = P_cij - P_gij",
+      "sourceQuote": "Given Lemmas IV and V, Lemma VI is",
+      "sourceLocator": "Eq. 12 (p. 349) and Eq. 20 (p. 351), read on the PDF pages",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c019",
-      "claim": "theta_cg = pi: P'_cg unbounded, rotation constraint cannot be used",
-      "sourceQuote": "unique except that (12) cannot be used",
-      "sourceLocator": "Conditions of Uniqueness, p. 351",
+      "claim": "(R_gij - I) T_cg = R_cg T_cij - T_gij",
+      "sourceQuote": "Lemma VIII establishes the equation in",
+      "sourceLocator": "Eq. 15 (p. 349) and Eq. 21 (p. 351), read on the PDF pages",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "[P_gij + P_cij]_× has rank 2, and so does R_gij - I; each station pair contributes only two independent rows",
+      "sourceQuote": "is singular and has rank 2.",
+      "sourceLocator": "Lemmas VII and IX, p. 351",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c021",
-      "claim": "uniqueness requires non-collinear inter-station axes; near-zero angles carry little information",
-      "sourceQuote": "interstation rotation axes are not colinear for different pairs",
-      "sourceLocator": "p. 351; Observation 2 p. 353",
+      "claim": "at least two pairs (i.e. three stations) are required to determine a unique solution; M ≥ 2",
+      "sourceQuote": "ber of pairs of stations needed is two.",
+      "sourceLocator": "Minimum Number of Stations, p. 351",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Prefer pairs with large rotation angles ... and with pairwise non-parallel axes.",
+      "sourceQuote": "Fig. 6. Pairs of stations should be selected such that the interstation angle",
+      "sourceLocator": "Fig. 6 caption, p. 349",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c024",
-      "claim": "Cost dominated by the two least-squares solves, O(M)",
-      "sourceQuote": "of the computation is for solving the overdetermined linear",
-      "sourceLocator": "Sec. II-C, p. 349-350",
+      "claim": "P_cg = 2 P_cg'/√(1 + |P_cg'|²)",
+      "sourceQuote": "simply follow from the definitions of P i , in (lld).",
+      "sourceLocator": "Eq. 14, p. 349 (read on the PDF page)",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c025",
-      "claim": "Translation error dominated by |T_ci| x rotation error and gripper translation between stations; camera station distances not important",
-      "sourceQuote": "between different camera stations are not important.",
-      "sourceLocator": "Observations 3-4, p. 353-354",
+      "claim": "if P_g + P_c is collinear across pairs while the P_g themselves are not, then θ_cg = π and n_cg is parallel to P_g + P_c",
+      "sourceQuote": "solution is still unique except that (12) cannot be used. In this",
+      "sourceLocator": "Conditions of Uniqueness proof, p. 351; Exception handling, p. 349",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
-      "id": "c026",
-      "claim": "keep target close, gripper translation small, maximise angles, redundant stations (error falls as 1/sqrt(N)); robot precalibration",
-      "sourceQuote": "Try to precalibrate the robot itself so that the position",
-      "sourceLocator": "Sec. III-C steps 1-7, p. 354",
+      "id": "c031",
+      "claim": "uniqueness requires the inter-station rotation axes to be non-collinear across pairs",
+      "sourceQuote": "interstation rotation axes are not colinear for different pairs",
+      "sourceLocator": "Conditions of Uniqueness, p. 351",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
-      "id": "c027",
-      "claim": "Tsai & Lenz 1989, IEEE T-RA 5(3):345-358",
-      "sourceQuote": "IEEE TRANSACTIONS ON ROBOTICS AND AUTOMATION, VOL. 5, NO. 3, JUNE 1989",
-      "sourceLocator": "p. 345 header",
+      "id": "c033",
+      "claim": "P_r is defined for 0 ≤ θ ≤ π. When θ_cg = π, P_cg' is unbounded and the rotation constraint cannot be used; steps 3–4 are replaced by step 6",
+      "sourceQuote": "solution is still unique except that (12) cannot be used. In this",
+      "sourceLocator": "p. 351; Eq. 9, 11d",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
-      "id": "c028",
-      "claim": "Tsai 1987, IEEE J. Robotics and Automation 3(4):323-344",
-      "sourceQuote": "IEEE J. Robotics Automat., vol. RA-3, no. 4, Aug.",
-      "sourceLocator": "Tsai 1989 reference list",
+      "id": "c035",
+      "claim": "Translation error is dominated by |T_ci| times the rotation error and by the gripper translation between stations",
+      "sourceQuote": "or (32) involving 1 T,,I or 1 Tgl - Tg21generates much more",
+      "sourceLocator": "Observation 3-4, pp. 353-354",
       "sourceId": "tsai1989-handeye",
-      "quoteVerified": true
-    },
-    {
-      "id": "c034",
-      "claim": "relation compared_with horaud-dornaika-handeye (confidence medium)",
-      "sourceQuote": "Linear algebra techniques (the Tsai-Lenz method)",
-      "sourceLocator": "Sec. 8, p. 11; Sec. 6-7",
-      "sourceId": "horaud1995-hand-eye",
       "quoteVerified": true
     },
     {
       "id": "c036",
-      "claim": "Horaud-Dornaika (1995) compares Tsai-Lenz against its own closed-form and non-linear solvers",
-      "sourceQuote": "methods: Tsai-Lenz, closed-form solution, and non-",
-      "sourceLocator": "Sec. 6, p. 7",
-      "sourceId": "horaud1995-hand-eye",
+      "claim": "the paper reports that distances between camera stations are not important",
+      "sourceQuote": "between different camera stations are not important.",
+      "sourceLocator": "Observation 4, p. 354",
+      "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c037",
-      "claim": "They apply Tsai-Lenz both to AX=XB and to MY=M'YB, which uses perspective matrices directly and needs no intrinsic/extrinsic decomposition",
-      "sourceQuote": "avoids the decomposition of the perspective matrix into",
-      "sourceLocator": "Sec. 8, p. 11; Tables 2-3 (Tsai-Lenz rows under MY = M'YB, PDF p. 9)",
-      "sourceId": "horaud1995-hand-eye",
+      "claim": "keep the target close, keep gripper translation between stations small, maximise inter-station rotation angles and the angle between rotation axes, and use redundant stations",
+      "sourceQuote": "3) Minimize the distance between the camera lens center",
+      "sourceLocator": "Sec. III.C steps 1-5, p. 354",
+      "sourceId": "tsai1989-handeye",
       "quoteVerified": true
     },
     {
       "id": "c038",
-      "claim": "In simulations Tsai-Lenz and closed-form behave almost identically; non-linear more accurate in all situations, attributed to a bias from decoupling",
-      "sourceQuote": "and closed-form method have almost the same behaviour",
+      "claim": "error falls as 1/√N",
+      "sourceQuote": "pected, the RMS error increases linearly as the inverse of &.",
+      "sourceLocator": "Sec. IV.A, p. 356; Sec. III.C step 5",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The robot's own translational positioning error can also be very large and dominate, so the robot may need precalibration",
+      "sourceQuote": "7) Try to precalibrate the robot itself so that the position",
+      "sourceLocator": "Sec. III.C step 7, p. 354; Obs. 3 and Second-Degree factor, pp. 353-354",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Daniilidis (1999) solves AX = XB in a single stage by parametrising the rigid motion as a unit dual quaternion and solving an SVD on the resulting linear constraint",
+      "sourceQuote": "the singular value decomposition (SVD).",
+      "sourceLocator": "Sec. 1 list item 2; Sec. 6 Eq. 31-33",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Tsai-Lenz: modified Rodrigues for rotation, then linear least squares for translation; translation biased by Stage 1 rotation error",
+      "sourceQuote": "linear least squares solutions.",
+      "sourceLocator": "Sec. II.B 3)-4), p. 349",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Daniilidis: dual quaternion (unit norm + perpendicularity constraint)",
+      "sourceQuote": "the result is a unit dual quaternion",
+      "sourceLocator": "Eq. 32: q^T q = 1 and q^T q' = 0",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Min stations: 3 (two motion pairs) for both",
+      "sourceQuote": "minimal data for hand-eye calibration are two motions with",
+      "sourceLocator": "Sec. 5, end; Tsai-Lenz p. 351",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "a motion without rotation has no screw axis",
+      "sourceQuote": "This point cE and hence the screw axis is not defined if the",
+      "sourceLocator": "after Eq. 23",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "In Daniilidis's simulations the dual-quaternion solver had lower error than a two-step solver (Chou and Kamel's, not Tsai-Lenz)",
+      "sourceQuote": "method as described by Chou and Kamel (1991). The first",
+      "sourceLocator": "Sec. 7; Fig. 3-5",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "As the axes became less varied its rotation error did not grow, although its translation error did",
+      "sourceQuote": "Fig. 5. The RMS error in rotation (left) and the RMS relative error in translation (right) as a function of the inverse of the",
+      "sourceLocator": "Fig. 5, p. 294; Sec. 7.1 third experiment",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "With only two motions he reports the same behaviour for both",
+      "sourceQuote": "solutions in the case of just two motions.",
+      "sourceLocator": "Sec. 7.1 second experiment",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "They apply Tsai-Lenz both to AX = XB and to MY = M'YB, which uses the perspective matrices directly and needs no intrinsic/extrinsic decomposition",
+      "sourceQuote": "Table 2. The classical and the new formulations used with the second data set.",
+      "sourceLocator": "Tables 2-3; Sec. 2.2",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "In their simulations Tsai-Lenz and their closed-form method behave almost identically; their simultaneous non-linear method is more accurate in all situations",
+      "sourceQuote": "while the non-linear method provides more accurate results",
+      "sourceLocator": "Sec. 6",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "which they attribute to a bias from decoupling rotation and translation",
+      "sourceQuote": "and translation introduces a bias in the estimation of the",
       "sourceLocator": "Sec. 6, p. 8",
       "sourceId": "horaud1995-hand-eye",
       "quoteVerified": true
     },
     {
-      "id": "c040",
+      "id": "c053",
+      "claim": "in data sets 2 and 3 (classical form) the decoupled methods have the smaller rotation measure, the non-linear one the smaller translation measure (Tables 2-3)",
+      "sourceQuote": "Table 3. The classical and the new formulations used with the third data set.",
+      "sourceLocator": "Tables 2-3, p. 9",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
       "claim": "The formulation comparison rests on two data sets of 7 and 6 positions",
       "sourceQuote": "was obtained with 7 such positions. The third data set was",
       "sourceLocator": "Sec. 7, p. 10",
@@ -262,243 +388,192 @@
       "quoteVerified": true
     },
     {
-      "id": "c041",
+      "id": "c055",
       "claim": "They state a preference for the non-linear technique",
       "sourceQuote": "practice we prefer the non-linear technique.",
-      "sourceLocator": "Sec. 7, p. 11",
+      "sourceLocator": "Sec. 7, end",
       "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "R. Y. Tsai and R. K. Lenz, IEEE Trans. Robotics and Automation 5(3):345–358, 1989",
+      "sourceQuote": "IEEE TRANSACTIONS ON ROBOTICS AND AUTOMATION, VOL. 5, NO. 3, JUNE 1989",
+      "sourceLocator": "running header; pp. 345-358",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Y. C. Shiu and S. Ahmad, Calibration of wrist-mounted robotic sensors ..., 5(1):16–29, 1989",
+      "sourceQuote": "Shiu YC, Ahmad S (1989) Calibration of wrist mounted robotic",
+      "sourceLocator": "reference list, 5(1):16-29",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "R. Y. Tsai, A versatile camera calibration technique ..., IEEE J. Robotics and Automation 3(4):323–344, 1987",
+      "sourceQuote": "RA-3(4):323–344",
+      "sourceLocator": "reference list",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "All rotation axes parallel — Tsai-Lenz: not solvable",
+      "sourceQuote": "interstation rotation axes are not colinear for different pairs",
+      "sourceLocator": "Conditions of Uniqueness, p. 351",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "All rotation axes parallel — Daniilidis: not solvable: the rank of the system falls from 6 to 5 and one translation parameter stays free",
+      "sourceQuote": "parallel, then the rank of the matrix is 5.",
+      "sourceLocator": "Sec. 6 after Eq. 33; Sec. 7.1: 'the translation still possesses one degree of freedom'",
+      "sourceId": "daniilidis1999-hand-eye",
       "quoteVerified": true
     }
   ],
   "derived": [
     {
-      "id": "c006",
-      "claim": "H_{g_ij} H_cg = H_cg H_{c_ij} and its rotation/translation blocks",
-      "sourceQuote": "form a closed loop and thus their product",
-      "sourceLocator": "Lemma I, p. 350; eqs. (15)/(21)",
+      "id": "c011",
+      "claim": "Closing the loop G_i → C_i → C_j → G_j yields H_gij H_cg = H_cg H_cij",
+      "sourceQuote": "in Fig. 5 form a closed loop and thus their product",
+      "sourceLocator": "Lemma I proof, p. 350",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true,
-      "note": "Checked by composition (Hgij Hcg and Hcg Hcij both map C_i to G_j) and numerically: the snippet (after the compile fix in c022) recovers a synthetic H_cg to 4e-16 with these pair definitions."
+      "note": "Correct. H_cg H_cij H_cg^{-1} maps G_i to C_i to C_j to G_j = H_gij. Verified numerically on 600 random pairs built from random stations. The figure's nodes and edge labels agree."
     },
     {
-      "id": "c008",
-      "claim": "used in place of R to keep the unknown count fixed at three",
-      "sourceQuote": "the number of unknowns stays the same no matter how many",
-      "sourceLocator": "Sec. I-E, p. 347",
+      "id": "c012",
+      "claim": "R_gij R_cg = R_cg R_cij, R_gij T_cg + T_gij = R_cg T_cij + T_cg",
+      "sourceQuote": "This follows from the same derivation as",
+      "sourceLocator": "Lemma I (Eq. 16) and Lemma VIII (Eq. 21)",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true,
-      "note": "Unknown of eq. (12) is the 3-vector P'_cg. Correct."
+      "note": "Correct: block expansion of the 4x4 equation; equivalent to Eq. 16 and Eq. 21."
     },
     {
-      "id": "c010",
-      "claim": "P'_cg parallel to P_cg, grows as tan(theta_cg/2) n_cg",
-      "sourceQuote": "ORge = 2 tan-'",
-      "sourceLocator": "eq. (11d), p. 349 (PDF p. 5)",
+      "id": "c016",
+      "claim": "P_r = vee(R - R^T)/√(1 + tr R), valid for θ < π",
+      "sourceQuote": "any trigonometric functions",
+      "sourceLocator": "Eq. 10, p. 349",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true,
-      "note": "P'_cg = P_cg/(2cos(theta/2)) = tan(theta/2) n. Correct."
+      "note": "Correct. From Eq. 10: R - R^T = α[P_r]_×, tr R = 3 - |P_r|², so 1 + tr R = 4 - |P_r|² = α²; dividing gives P_r. α = 0 at θ = π, hence the stated restriction. Checked on 200 random rotations."
     },
     {
-      "id": "c018",
-      "claim": "assemble P_cg = 2 sin(pi/2) n_cg = 2 n_cg",
-      "sourceQuote": "Pr = 2 sin - [nl n2 n31T,",
-      "sourceLocator": "eq. (9)",
+      "id": "c017",
+      "claim": "The unscaled axis P_cg' is parallel to P_cg and grows as tan(θ_cg/2) n_cg",
+      "sourceQuote": "Rotation axis for R , .",
+      "sourceLocator": "Eq. 11d, p. 349: P'_cg = P_cg / (2 cos(θ/2))",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true,
-      "note": "eq. (9) at theta = pi gives 2n. Correct."
-    },
-    {
-      "id": "c020",
-      "claim": "rotation independent of translation; translation inherits R_cg bias via R_cg T_cij",
-      "sourceQuote": "(Rgij - Z)Tcg = RcgTcjj - Tg;j.",
-      "sourceLocator": "eq. (15)/(21)",
-      "sourceId": "tsai1989-handeye",
-      "quoteVerified": true,
-      "note": "R_cg appears on the RHS of (15); (12) uses no translations. Correct."
+      "note": "Correct: 2 sin(θ/2) n / (2 cos(θ/2)) = tan(θ/2) n."
     },
     {
       "id": "c023",
-      "claim": "rodrigues_of precondition comment: 0 <= theta < pi, fails at pi",
-      "sourceQuote": "Pr = 2 sin - [nl n2 n31T,",
-      "sourceLocator": "eq. (9)",
+      "claim": "kept below π because the sign of P_r is ambiguous there",
+      "sourceQuote": "any trigonometric functions",
+      "sourceLocator": "Eq. 9-10, pp. 348-349",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true,
-      "note": "Divides vee(R-R^T) by 2 sin(theta): undefined at pi, early return at 0. Comment accurate."
+      "note": "Correct: at θ = π, α = 0 and Eq. 10 is even in P_r, so ±2n give the same R and P_g, P_c may be extracted with inconsistent signs. This is the page's own remark, not the paper's."
     },
     {
-      "id": "c042",
-      "claim": "Notation: H_cg camera to gripper, whereas their X maps the hand frame to the camera frame, the inverse",
-      "sourceQuote": "from the calibration frame to the camera frame in its two",
-      "sourceLocator": "Sec. 2.1-2.2, eqs. (3)-(6), PDF pp. 2-3",
-      "sourceId": "horaud1995-hand-eye",
-      "quoteVerified": true,
-      "note": "Horaud: T is 'from frame b to frame a' (x_a = T x_b); A_i calibration->camera; Y hand->calibration; X = A1 Y => X: hand->camera. Tsai: x' = H x, Hcg 'from C_i to G_i' => camera->gripper. Cross-check: Horaud B = B2^-1 B1 and A = A2 A1^-1 equal Tsai's Hgij and Hcij; Tsai Hgij Hcg = Hcg Hcij vs Horaud AX = XB gives X = Hcg^-1. Correct: they are inverses."
-    }
-  ],
-  "findings": [
-    {
-      "id": "c017",
-      "claim": "Special case: if P_gij + P_cij is collinear across pairs while P_gij varies, then theta_cg = pi and n_cg parallel to P_gij + P_cij",
-      "location": "algorithm step 6",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "the rotation angle of R , must be 180",
-      "sourceLocator": "Sec. II-B3 'Exception handling', p. 349 (PDF p. 5)",
+      "id": "c026",
+      "claim": "assemble P_cg = 2 sin(π/2) n_cg = 2 n_cg directly, then proceed to step 5",
+      "sourceQuote": "formula (see [4]), and define P , as",
+      "sourceLocator": "Eq. 9, p. 348",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true,
-      "note": "Source condition: P_gi1j1+P_ci1j1 colinear with P_gi2j2+P_ci2j2 'while P_gi1j1 is not colinear with P_gi2j2'. 'varies' is weaker (P_g can vary in length along one axis, which is the degenerate case, not the exception).",
-      "proposedFix": "'collinear across pairs while $P_{g_{ij}}$ varies' -> 'collinear across pairs while the $P_{g_{ij}}$ themselves are not collinear across pairs'",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/tsai-lenz-handeye.md",
-        "date": "2026-12-13"
-      }
+      "note": "Correct: Eq. 9 at θ = π. The sign of n is immaterial because Eq. 10 is even in P_r there."
     },
     {
-      "id": "c022",
-      "claim": "Rust snippet: skew, rodrigues_of, rot_from_rodrigues, solve_handeye",
-      "location": "# Implementation",
-      "verdict": "mismatch",
-      "category": "code",
-      "sourceQuote": "(Rgg - Z)Tcg = Rc,T,-Q - Tg,.",
-      "sourceLocator": "eqs. (10), (12), (14), (15)",
+      "id": "c027",
+      "claim": "pipeline: 7-stage flow from station observations through pair motion computation, Rodrigues encoding, rotation least squares, rotation recovery, translation least squares, to the final transform",
+      "sourceQuote": "linear least squares solutions.",
+      "sourceLocator": "Sec. II.B 3)-4), pp. 349",
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true,
-      "note": "The equations are coded correctly, but the snippet does not compile: nalgebra 0.35 `svd(self, ..)` consumes `a`, so the second loop's `a.fixed_view_mut` is E0382 use of moved value (compiled offline). With `a.clone()` it compiles and recovers a synthetic H_cg to ~4e-16.",
-      "proposedFix": "'let p_prime = a.svd(true, true).solve(&b, 1e-9).unwrap();' -> 'let p_prime = a.clone().svd(true, true).solve(&b, 1e-9).unwrap();'",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/tsai-lenz-handeye.md",
-        "date": "2026-12-13"
-      }
+      "note": "The SVG has seven boxes whose formulas match Eq. 6-7, 9, 12, 14, 10 and 15 in that order."
+    },
+    {
+      "id": "c028",
+      "claim": "Two-stage solver in Rust; the lines map directly to steps 3–5; the θ_cg = π branch is not included; tuple order (R_g, T_g, R_c, T_c)",
+      "sourceQuote": "Skew (V): A skew-symmetric matrix generated by a 3D",
+      "sourceLocator": "Eq. 10, 11e, 12, 14, 15, p. 349",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "Traced line by line: skew = Eq. 11e; rodrigues_of = the page's inverse formula (r21-r12, r02-r20, r10-r01); rot_from_rodrigues = Eq. 10; first loop fills [P_g+P_c]_× and P_c-P_g; 2/√(1+|P'|²) = Eq. 14; second loop fills R_g - I and R_cg T_c - T_g. The snippet was compiled unmodified with nalgebra 0.33 and recovered a synthetic H_cg from two pairs to 3e-15."
     },
     {
       "id": "c029",
-      "claim": "Shiu & Ahmad, IEEE T-RA 5(1):16-29, 1989",
-      "location": "# References 2",
-      "verdict": "unverifiable",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "shiu1989-calibration",
-      "quoteVerified": null,
-      "note": "Resolved: Crossref: \"Calibration of wrist-mounted robotic sensors by solving homogeneous transform equations of the form AX=XB\", Shiu, Ahmad, IEEE Transactions on Robotics and Automation 5(1):16-29, 1989",
-      "proposedFix": null,
-      "resolution": {
-        "status": "accepted",
-        "ref": "doi:10.1109/70.88014",
-        "date": "2026-12-22"
-      }
+      "claim": "Precondition: theta < pi; ill-conditioned near pi",
+      "sourceQuote": "any trigonometric functions",
+      "sourceLocator": "Eq. 10, p. 349",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "Correct: the divisor is α = 2 cos(θ/2), which tends to 0."
     },
     {
       "id": "c030",
-      "claim": "Daniilidis (1999) solves AX=XB in a single stage via unit dual quaternion and SVD",
-      "location": "## When to choose Tsai-Lenz over Daniilidis",
-      "verdict": "unverifiable",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "daniilidis1999-hand-eye",
-      "quoteVerified": null,
-      "note": "Resolved: \"facilitates a new simultaneous solution for the hand-eye rotation\" (Abstract); SVD, Sect. 1",
-      "proposedFix": null,
-      "resolution": {
-        "status": "accepted",
-        "ref": "daniilidis1999-hand-eye Abstract, Sect. 1",
-        "date": "2026-12-22"
-      }
-    },
-    {
-      "id": "c031",
-      "claim": "Daniilidis column: solved together with the rotation from the same SVD null space; no special case for theta_cg = pi; a motion without rotation has no screw axis",
-      "location": "comparison table",
-      "verdict": "unverifiable",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "daniilidis1999-hand-eye",
-      "quoteVerified": null,
-      "note": "Resolved: Eq. 31-32; \"minimal data for hand-eye calibration are two motions with\" (Sect. 5)",
-      "proposedFix": null,
-      "resolution": {
-        "status": "fixed",
-        "ref": "daniilidis1999-hand-eye Sect. 4-6",
-        "date": "2026-12-22"
-      }
+      "claim": "Two-stage decoupling makes the rotation independent of the translation but ... the residual on T_cg inherits any bias in R_cg through the R_cg T_cij term in step 5",
+      "sourceQuote": "linear least squares solutions.",
+      "sourceLocator": "Eq. 12 and 15, p. 349",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "Correct: Eq. 12 contains no translation; Eq. 15 uses the estimated R_cg on its right-hand side."
     },
     {
       "id": "c032",
-      "claim": "Choose Daniilidis when (1) $\\theta_{cg}$ can reach $\\pi$; (2) more than two motions are available, especially if their rotation axes vary little. In Daniilidis's simulations the dual-quaternion solver had lower error than a two-step solver (Chou and Kamel's, not Tsai-Lenz). As the axes became less varied its rotation error did not grow, although its translation error did. With only two motions he reports the same behaviour for both.",
-      "location": "## When to choose Tsai-Lenz over Daniilidis",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Resolved: \"The dual-quaternion approach exhibits the best behavior, fol-\"; \"solutions in the case of just two motions. This is plausible,\" (p. 293); \"method as described by Chou and Kamel (1991). The first\" (p. 292)",
-      "proposedFix": null,
-      "resolution": {
-        "status": "fixed",
-        "ref": "daniilidis1999-hand-eye Sect. 7",
-        "date": "2026-12-22"
-      }
+      "claim": "Pairs with rotation angles close to zero contribute almost no information — both [P_g + P_c]_× and R_g - I vanish in that limit",
+      "sourceQuote": "both inversely proportional to the interstation rotation an-",
+      "sourceLocator": "Observation 2, p. 353",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "Correct: P_g, P_c ~ θ and R_g - I ~ θ[n]_×; consistent with the paper's error law ∝ 1/θ."
     },
     {
-      "id": "c033",
-      "claim": "relation alternative_formulation_of daniilidis-dual-quaternion-handeye (confidence high)",
-      "location": "frontmatter relations[0]",
-      "verdict": "unverifiable",
-      "category": "relation",
-      "sourceQuote": null,
-      "sourceLocator": null,
+      "id": "c034",
+      "claim": "Computational cost is dominated by the two 3M×3 least-squares solves and is O(M) in the number of station pairs",
+      "sourceQuote": "of the computation is for solving the overdetermined linear",
+      "sourceLocator": "Sec. II.C, pp. 349-350",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "Correct: the paper gives about 100 + 60N operations, linear in N (its conclusion prints 100 + 64N), dominated by the least-squares solves of Eq. 12 and 15."
+    },
+    {
+      "id": "c044",
+      "claim": "no special case for θ_cg = π",
+      "sourceQuote": "which in the noise-free case has rank 6.",
+      "sourceLocator": "Eq. 31-36",
       "sourceId": "daniilidis1999-hand-eye",
-      "quoteVerified": null,
-      "note": "Resolved: same problem, different formulation: \"This is the first algorithm in the literature simultaneously\" (p. 287)",
-      "proposedFix": null,
-      "resolution": {
-        "status": "accepted",
-        "ref": "daniilidis1999-hand-eye Sect. 1",
-        "date": "2026-12-22"
-      }
+      "quoteVerified": true,
+      "note": "Correct: nothing in Eq. 31-36 divides by the scalar part of q. Implemented the solver and recovered an X with a rotation angle of exactly π to 7e-15 from three general motions (rank 6 kept)."
     },
     {
-      "id": "c035",
-      "claim": "caution: 'Paper's own simulation and 3-data-set comparison; the non-linear method was not always better in rotation on real data.'",
-      "location": "frontmatter relations[1].caution",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "provide sometimes a better estimation of rotation with real",
-      "sourceLocator": "Sec. 7, p. 10",
-      "sourceId": "horaud1995-hand-eye",
+      "id": "c049",
+      "claim": "Choose Daniilidis when (1) θ_cg can reach π; (2) more than two motions are available, especially if their rotation axes vary little without being parallel",
+      "sourceQuote": "The dual quaternion algorithm is superior in multiple motions.",
+      "sourceLocator": "Sec. 7.1",
+      "sourceId": "daniilidis1999-hand-eye",
       "quoteVerified": true,
-      "note": "Content correct, but on the Tsai-Lenz page 'Paper's own' reads as Tsai and Lenz's paper; the comparison is Horaud and Dornaika's.",
-      "proposedFix": "'Paper's own simulation and 3-data-set comparison; the non-linear method was not always better in rotation on real data.' -> 'Horaud and Dornaika's own simulation and 3-data-set comparison; their non-linear method was not always better in rotation on real data.'",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/tsai-lenz-handeye.md",
-        "date": "2026-12-13"
-      }
+      "note": "Labelled as editorial judgement; follows from the simulations, from the π check above and from the parallel-axes limit now stated in the table."
     },
     {
-      "id": "c039",
-      "claim": "On real data non-linear not uniformly better: in data set 3 (classical form) decoupled methods have smaller rotation measure, non-linear smaller translation measure (Tables 2-3)",
-      "location": "Horaud section bullet 3",
-      "verdict": "mismatch",
-      "category": "figure",
-      "sourceQuote": "Non-linear optimization                0.258",
-      "sourceLocator": "Table 3, PDF p. 9",
+      "id": "c056",
+      "claim": "this page defines H_cg from camera to gripper, whereas their X maps the hand frame to the camera frame, the inverse",
+      "sourceQuote": "between the hand frame and the sensor frame. A, B, and X",
+      "sourceLocator": "Sec. 2.1; Eq. 3-4",
       "sourceId": "horaud1995-hand-eye",
       "quoteVerified": true,
-      "note": "Data set 3 claim correct (rotation 0.014/0.036 vs 0.258; translation 0.23/0.223 vs 0.058), but the cited Table 2 is data set 2; the same pattern holds there in classical form (rotation 0.0014/0.0014 vs 0.0017; translation 0.036/0.023 vs 0.015). Source's reason, worth keeping under this heading: decoupled methods estimate rotation independently of the robot's imperfect translation parameters.",
-      "proposedFix": "'in data set 3 (classical form) the decoupled methods have the smaller rotation measure, the non-linear one the smaller translation measure (Tables 2-3).' -> 'in data sets 2 and 3 (classical form) the decoupled methods have the smaller rotation measure, the non-linear one the smaller translation measure (Tables 2-3), which they attribute to the decoupled methods estimating rotation independently of the robot's imperfectly calibrated translation parameters.'",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/tsai-lenz-handeye.md",
-        "date": "2026-12-13"
-      }
+      "note": "Correct: with their convention (T maps frame b to frame a) and the camera motion on the left, X takes hand coordinates to camera coordinates; Tsai-Lenz Eq. 5 is C_i to G_i."
     }
   ],
+  "findings": [],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-13 (claude-opus-5-5)"
+  "runNote": "Canonical review 2026-12-22: page edited, verified by an independent agent, edits re-checked by the same verifier (round 2)."
 }

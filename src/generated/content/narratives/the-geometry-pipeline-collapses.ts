@@ -93,6 +93,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/bundle-adjustment",
       "area": "pipeline",
       "year": 2000,
+      "quality": "canonical",
       "role": "origin",
       "takeaway": "Joint nonlinear least-squares refinement of every camera parameter, and in SfM every 3-D point, minimising total 2-D reprojection error: the final, most accurate stage of every classical calibration pipeline, and the stage DUSt3R explicitly proposes to replace.",
       "remark": "DUSt3R's global alignment substitutes gradient descent on 3-D projection error, runs in seconds rather than minutes, and needs no known camera intrinsics as input."

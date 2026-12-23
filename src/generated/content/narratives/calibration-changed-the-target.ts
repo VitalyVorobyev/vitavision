@@ -75,6 +75,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/bundle-adjustment",
       "area": "fit",
       "year": 2000,
+      "quality": "canonical",
       "role": "bridge",
       "takeaway": "Joint nonlinear least-squares refinement of intrinsics, distortion, and per-view extrinsics against total reprojection error; every method below pairs a closed-form linear seed with this same Levenberg-Marquardt polish."
     },
@@ -113,6 +114,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/zhang-planar-calibration",
       "area": "target",
       "year": 2000,
+      "quality": "canonical",
       "role": "milestone",
       "takeaway": "Replaces Tsai's precision 3-D fixture with three or more views of one printed planar pattern at unknown poses, solving two linear constraints on the image of the absolute conic per view by one SVD, then polishing by bundle adjustment."
     },
@@ -137,6 +139,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/kannala-brandt-model",
       "area": "beyond",
       "year": 2006,
+      "quality": "canonical",
       "role": "milestone",
       "takeaway": "Replaces the pinhole's r=f*tan(theta), which diverges at 90 degrees, with an odd-power polynomial in the incidence angle spanning conventional, wide-angle, and fisheye lenses past 180 degrees FOV, under one Zhang-style planar calibration."
     },

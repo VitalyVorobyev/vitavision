@@ -7,6 +7,7 @@ domain: calibration
 tasks: [camera-calibration]
 author: "Vitaly Vorobyev"
 difficulty: advanced
+quality: canonical
 prerequisites: [pinhole-camera-model, homography, camera-distortion-models, ransac, bundle-adjustment]
 failureModes: []
 relations:
@@ -17,7 +18,7 @@ relations:
   - type: feeds_into
     target: kannala-brandt-model
     confidence: low
-    caution: "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); intrinsics come from nominal lens data, not Zhang's IAC solve."
+    caution: "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); initial intrinsics come from nominal lens data or the image circle, not Zhang's IAC solve."
 sources:
   primary: zhang2000-flexible
   references:
@@ -29,7 +30,7 @@ sources:
     Page follows the MSR-TR-98-71 (Zhang, updated 2008) presentation:
     §2 basic equations; §3.1 closed-form linear initialization from
     homographies; Appendix B closed-form K from the IAC vector b;
-    §3.2 ML refinement (Eq. 10); §3.3 radial distortion (Eq. 11-12, 14);
+    §3.2 ML refinement (Eq. 10); §3.3 radial distortion (Eq. 11-14);
     §4 parallel-plane degeneracy.
 ---
 
@@ -39,7 +40,7 @@ Given $n \geq 3$ images of a planar target with known metric coordinates, comput
 
 # Algorithm
 
-Let $I$ be an image of a planar target. Let $M = [X, Y, 0]^T$ denote a target point in the world frame (plane on $Z = 0$) and $m = [u, v]^T$ its image projection; their homogeneous forms are $\tilde M$ and $\tilde m$.
+Let $M = [X, Y, 0]^T$ denote a target point in the target frame (plane on $Z = 0$) and $m = [u, v]^T$ its image projection in pixels; their homogeneous forms are $\tilde M$ and $\tilde m$. The pose $(R, t)$ maps target coordinates to camera coordinates.
 
 The pinhole model with intrinsic matrix $A$ and extrinsic $[R \mid t]$ reads
 
@@ -55,7 +56,7 @@ $$
 s\,\tilde m = H \tilde M, \qquad H = \begin{bmatrix} h_1 & h_2 & h_3 \end{bmatrix} = \lambda\,A \begin{bmatrix} r_1 & r_2 & t \end{bmatrix},
 $$
 
-with $\lambda$ an unknown non-zero scalar absorbing the homography's scale ambiguity.
+with $\lambda$ an unknown non-zero scalar absorbing the homography's scale ambiguity. Since the target plane has $Z = 0$, $\tilde M$ is reduced to $[X, Y, 1]^T$ in this form. Write $h_i = [h_{i1}, h_{i2}, h_{i3}]^T$ for the $i$-th column of $H$, so the first index is the column.
 
 :::definition[Image of the absolute conic (IAC)]
 A symmetric $3 \times 3$ matrix encoding the intrinsic parameters; its vectorisation $b$ is what the linear step estimates.
@@ -84,13 +85,13 @@ $$
 Stacking the rows from $n$ views produces a $2n \times 6$ matrix $V$ and the homogeneous system $V b = 0$.
 
 :::algorithm[Zhang's planar calibration]
-::input[Images $\{I_i\}_{i=1}^n$ with $n \geq 3$ of a planar target at different orientations; correspondences $\{(M_j, m_{ij})\}$ in each view.]
+::input[Correspondences $\{(M_j, m_{ij})\}_{j=1}^{p}$ between $p$ target points and their pixel positions in each of $n \geq 3$ images of a planar target at different orientations.]
 ::output[Intrinsics $A$, radial distortion $(k_1, k_2)$, per-view extrinsics $\{(R_i, t_i)\}_{i=1}^n$.]
 
 1. For each view $i$, estimate the homography $H_i$ by DLT on normalized point coordinates followed by Levenberg-Marquardt refinement of the geometric reprojection error.
 2. For each $H_i$, build the row pair $v_{12}^T$ and $(v_{11} - v_{22})^T$; stack them into $V \in \mathbb{R}^{2n \times 6}$. If $n = 2$, append the zero-skew row $[0, 1, 0, 0, 0, 0]$.
 3. Solve $V b = 0$ by SVD of $V$; take $b$ as the right singular vector associated with the smallest singular value.
-4. Recover the intrinsics from $b$ in closed form:
+4. Recover the intrinsics from $b$ in closed form, where $\eta$ is the unknown scale of the null vector ($B = \eta\,A^{-T}A^{-1}$):
 
    $$
    \begin{aligned}
@@ -103,7 +104,7 @@ Stacking the rows from $n$ views produces a $2n \times 6$ matrix $V$ and the hom
    \end{aligned}
    $$
 
-5. For each view, set $\lambda_i = 1 / \lVert A^{-1} h_1^{(i)} \rVert$ and
+5. For each view, set $\lambda_i = \operatorname{sign}\bigl(h_{33}^{(i)}\bigr) / \lVert A^{-1} h_1^{(i)} \rVert$ (the reciprocal of the homography scale $\lambda$ above) and
 
    $$
    r_1^{(i)} = \lambda_i A^{-1} h_1^{(i)}, \quad
@@ -112,31 +113,38 @@ Stacking the rows from $n$ views produces a $2n \times 6$ matrix $V$ and the hom
    t_i = \lambda_i A^{-1} h_3^{(i)}.
    $$
 
-   Project $[r_1^{(i)}\;r_2^{(i)}\;r_3^{(i)}]$ to $SO(3)$ by SVD ($R = UV^T$).
-6. Initialise $k_1 = k_2 = 0$ (or by linear least squares on the residuals of the distortion-free model).
+   The sign makes the third component of $t_i$, which equals $\lambda_i h_{33}^{(i)}$, positive: a homography is known only up to sign, and the wrong one places the target origin behind the camera and negates $r_1, r_2$. Project $Q = [r_1^{(i)}\;r_2^{(i)}\;r_3^{(i)}]$ to $SO(3)$ by its SVD $Q = U S W^T$, taking $R_i = U W^T$.
+6. Initialise $k_1 = k_2 = 0$, or solve for them by linear least squares over all points and views, with $(u, v)$ the distortion-free projection, $(\breve u, \breve v)$ the observed point and $r^2$ as in step 7:
+
+   $$
+   \begin{bmatrix} (u - u_0)\,r^2 & (u - u_0)\,r^4 \\ (v - v_0)\,r^2 & (v - v_0)\,r^4 \end{bmatrix}
+   \begin{bmatrix} k_1 \\ k_2 \end{bmatrix}
+   = \begin{bmatrix} \breve u - u \\ \breve v - v \end{bmatrix}.
+   $$
+
 7. Refine $(A, k_1, k_2, \{R_i, t_i\})$ by Levenberg-Marquardt minimisation of the total reprojection error
 
    $$
-   \sum_{i=1}^{n} \sum_{j=1}^{m} \bigl\lVert\, m_{ij} - \breve m\bigl(A, k_1, k_2, R_i, t_i, M_j\bigr)\bigr\rVert^2,
+   \sum_{i=1}^{n} \sum_{j=1}^{p} \bigl\lVert\, m_{ij} - \breve m\bigl(A, k_1, k_2, R_i, t_i, M_j\bigr)\bigr\rVert^2,
    $$
 
-   where $\breve m$ is the pinhole projection of $M_j$ followed by radial distortion (the pixel-domain form below is derived assuming $\gamma = 0$; in general, apply distortion in normalised coordinates, then map through $A$)
+   where $\breve m$ is the pinhole projection of $M_j$ followed by radial distortion (the paper derives the pixel-domain form below for $\gamma = 0$; it holds for any skew, because $u - u_0 = \alpha x + \gamma y$ scales by the same radial factor as $x$ and $y$)
 
    $$
    \breve u = u + (u - u_0)\bigl[k_1 r^2 + k_2 r^4\bigr], \qquad r^2 = x^2 + y^2,
    $$
 
-   with $(x, y)$ the normalised image coordinates and the analogous expression for $\breve v$.
+   with $(x, y)$ the ideal (distortion-free) normalised image coordinates and the analogous expression for $\breve v$.
 :::
 
 ![zhang-planar-calibration pipeline: 7-stage flow from planar correspondence detection through per-view homography fitting, IAC constraint matrix assembly, SVD null-vector solve, closed-form intrinsic recovery, per-view extrinsic extraction, to full Levenberg-Marquardt refinement.](./images/zhang-planar-calibration/pipeline.svg)
 
 # Implementation
 
-The linear initialization — building $V$ from homographies and extracting $A$ from the right null vector — in Rust:
+The linear initialization for $n \geq 3$ — building $V$ from homographies and extracting $A$ from the right null vector — in Rust. The SVD is thin, so it returns the null vector only when $V$ has at least six rows; the two-view case needs a full right basis or an eigendecomposition of $V^T V$.
 
 ```rust
-use nalgebra::{Matrix3, Matrix6xX, Vector6, DMatrix};
+use nalgebra::{Matrix3, Vector6, DMatrix};
 
 fn v_row(h: &Matrix3<f64>, i: usize, j: usize) -> Vector6<f64> {
     let (hi, hj) = (h.column(i), h.column(j));
@@ -151,6 +159,7 @@ fn v_row(h: &Matrix3<f64>, i: usize, j: usize) -> Vector6<f64> {
 }
 
 fn intrinsics_from_homographies(hs: &[Matrix3<f64>]) -> Matrix3<f64> {
+    assert!(hs.len() >= 3);
     let mut v = DMatrix::<f64>::zeros(2 * hs.len(), 6);
     for (i, h) in hs.iter().enumerate() {
         let v12 = v_row(h, 0, 1);
@@ -186,7 +195,8 @@ The per-view pose from $(A, H)$, with the final rotation projected to $SO(3)$:
 fn pose_from_homography(a_inv: &Matrix3<f64>, h: &Matrix3<f64>)
     -> (Matrix3<f64>, nalgebra::Vector3<f64>)
 {
-    let lambda = 1.0 / (a_inv * h.column(0)).norm();
+    // h[(2, 2)] has the sign of t.z: keep the target in front of the camera.
+    let lambda = h[(2, 2)].signum() / (a_inv * h.column(0)).norm();
     let r1 = lambda * (a_inv * h.column(0));
     let r2 = lambda * (a_inv * h.column(1));
     let r3 = r1.cross(&r2);
@@ -202,14 +212,15 @@ Nonlinear refinement of $(A, k_1, k_2, \{R_i, t_i\})$ over the total reprojectio
 
 # Remarks
 
-- Complexity per calibration is dominated by the per-view homography fit ($O(N)$ in the number of correspondences) and the closed-form $2n \times 6$ SVD of $V$; the residual and Jacobian evaluation in each LM iteration is $O(n \cdot m)$ in the image count $n$ and target-point count $m$.
-- The linear step minimises an algebraic distance on $b$ and does not enforce positive definiteness of $B$; the recovered $\alpha, \beta$ can turn imaginary under heavy noise. The LM stage on the geometric reprojection error is what delivers calibration-grade accuracy — the closed form supplies the initial guess only.
-- Parallel orientations of the planar target are degenerate: a second view obtained from the first by a rotation about the plane normal (and any translation) contributes constraints linearly dependent on those of the first view.
+- The homography fits cost $O(n \cdot p)$ in total, and so does the residual and Jacobian evaluation in each LM iteration; the SVD of the $2n \times 6$ matrix $V$ does not depend on $p$.
+- The linear step minimises an algebraic distance on $b$ and does not enforce positive definiteness of $B$; the recovered $\alpha, \beta$ can turn imaginary under noise. The LM stage on the geometric reprojection error is what delivers calibration-grade accuracy — the closed form supplies the initial guess only.
+- Parallel orientations of the planar target are degenerate: a second view obtained from the first by a rotation about the plane normal (and any translation) contributes constraints linearly dependent on those of the first view. In the paper's three-view simulation the best accuracy occurs with the target tilted about 45° to the image plane; larger tilts also make corner detection less precise through foreshortening, which the simulation ignores.
+- The linear estimate of $k_1$ in step 6 can have the wrong sign, because the other parameters were fitted without distortion; the joint refinement corrects it.
+- The target points must be known and coplanar. In the paper's tests systematic non-planarity harms the calibration more than random errors in the point positions, and the result seems usable only up to a few percent of non-planarity (less than about 3%, §5.3.2).
 - Minimum view count depends on which intrinsics are fixed: $n \geq 3$ for the full five-parameter $A$, $n \geq 2$ with skew fixed to $\gamma = 0$, and $n = 1$ can only solve two parameters (typical choice: $(\alpha, \beta)$ with principal point at the image centre).
 - Distortion scope is two-term radial only; tangential (decentering) and thin-prism terms belong to the Brown-Conrady / Weng model and are a drop-in extension of the projection function $\breve m$ and its Jacobian in the LM step.
 - Generalises Tsai 1987: the planar method recovers everything Tsai recovers from a 3D fixture; Tsai is preserved as a historical page — see [its historical context](/atlas/tsai-versatile-calibration#historical-context).
-- Image-level RANSAC extension: [CCS](/atlas/ccs-camera-calibration) (Zhang et al., RA-L 2022) augments the LM stage with a view-selection RANSAC — randomly sample a subset of views, estimate intrinsics via the linear + LM steps above, score by reprojection error on all views, retain views below an inlier threshold, repeat until inlier count is sufficient (§III-C). View-level (rather than corner-level) RANSAC suffices because the upstream UNet detector already rejects per-corner outliers via the heatmap variance $\sigma$.
-- The full CCS framework reduces real-data reprojection error from 0.45 px (STD 0.10) for a Matlab Zhang implementation to 0.37 px (STD 0.02) on a HIKROBOT 1440×1080 sensor (Table II) — a five-fold reduction in run-to-run standard deviation. The figures are for the full CCS framework (learned distortion correction, UNet corner detection, view-level RANSAC); no ablation isolates the RANSAC step.
+- Image-level RANSAC extension: [CCS](/atlas/ccs-camera-calibration) (Zhang et al., RA-L 2022) randomly samples a subset of views, estimates intrinsics via the linear + LM steps above, scores by reprojection error on all views, retains views below an inlier threshold, and repeats until the inlier count is sufficient (§III-C).
 - [Kannala–Brandt](/atlas/kannala-brandt-model) reuses this page's homography-based initialise-then-refine calibration structure — linear homography estimation, SVD-orthogonalised extrinsics, nonlinear refinement — adapted to a spherical back-projection and a polynomial radial model in place of the pinhole homography, to extend calibration to wide-angle and fish-eye lenses.
 
 ## When to choose Zhang over Sturm-Maybank
@@ -219,7 +230,7 @@ Nonlinear refinement of $(A, k_1, k_2, \{R_i, t_i\})$ over the total reprojectio
 | | Zhang 2000 | Sturm-Maybank 1999 |
 |---|---|---|
 | Core constraint | Eq. 3-4 (rotation column orthonormality) | Eq. 4 (identical content) |
-| Distortion model | two-term radial $(k_1, k_2)$ + LM refinement | none (pinhole-only; future work in §4.3) |
+| Distortion model | two-term radial $(k_1, k_2)$ + LM refinement | none (pinhole-only; §4.3 advises adding distortion in the nonlinear refinement) |
 | Variable intrinsics | constant across views | per-view $f$ (or $f, u_0, v_0$) accommodated as new design-matrix columns (§4.2) |
 | Singularity catalogue | explicit but limited (§4: pure translation; Proposition 1, parallel planes) | exhaustive for one- and two-plane cases (Tables 1-2) |
 | Closed-form $K$ extraction | Appendix B formulas | Eq. 5 (equivalent under zero skew) |

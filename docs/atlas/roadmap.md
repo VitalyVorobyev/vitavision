@@ -28,7 +28,7 @@
 **PR policy (user mandate, 2026-08-23):** Claude opens and merges PRs itself, no codex review;
 strictly one PR at a time; PRs must be substantial — every main commit triggers a production deploy.
 
-## Current state (2026-12-22)
+## Current state (2026-12-23)
 
 213 published pages (89 algorithms · 83 models · 41 concepts) · 17 narratives · 248 registered
 sources (246 papers, 2 repos) · 223 research notes (112 v2, 111 v1). Verification: all 213 pages
@@ -41,8 +41,8 @@ ecosystem but does not show how the libraries fit together, and only four librar
 
 ## Milestones
 
-Order: the canonical rollout of M4 is what is left.
-Coverage waves stay paused until M1 and M4 are done; each future wave ships with its survey concept
+M1–M5 are done. Next is the owner's choice: resume the paused coverage waves, or the open items below.
+Coverage waves stay paused until the owner resumes them; each future wave ships with its survey concept
 and narrative update in the same pull request.
 
 | M | Goal | State | Next action |
@@ -50,7 +50,7 @@ and narrative update in the same pull request.
 | M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **done** (#279, narratives PR) | follow-up: wave 4, 5 and 8 pages into narratives (below) |
 | M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (#286) | — |
 | M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | **done** | — |
-| M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | findings and blocked pages done | canonical rollout for calibration and targets |
+| M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | **done** | — |
 | M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | done | — |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
 
@@ -137,8 +137,14 @@ exposed.
 
 The 294 open findings of 2026-12-22 are resolved and the two blocked pages (MATE, Daniilidis) are
 rewritten or corrected against their papers, which turned out to have open copies. Each decision has
-its evidence in the ledger; edits were checked by a second, independent verifier. Left: the canonical
-rollout for calibration and targets. A v1 note is refreshed to v2 when its page is next revised.
+its evidence in the ledger; edits were checked by a second, independent verifier. A v1 note is
+refreshed to v2 when its page is next revised.
+
+Canonical rollout for calibration and targets, done: `zhang-planar-calibration`, `tsai-lenz-handeye`,
+`kannala-brandt-model`, `apriltag`, `aruco-fiducial-markers`, `puzzleboard`, `hand-eye-calibration` and
+`bundle-adjustment` are `quality: canonical`; none of the eight was left out. Each page was corrected
+first, its snippets and equations were run on synthetic data, and an independent verifier checked it
+against its sources.
 
 ### M5 — Atlas UI
 

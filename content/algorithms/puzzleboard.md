@@ -7,6 +7,7 @@ domain: targets
 tasks: [chessboard-detection]
 author: "Vitaly Vorobyev"
 difficulty: advanced
+quality: canonical
 editorAlgorithmId: puzzleboard
 prerequisites: [image-gradient, hessian-saddle-response, topological-grid-recovery]
 failureModes: []
@@ -26,10 +27,12 @@ sources:
     minimum spanning forest by Kruskal with union-find (§4.2); bit read at
     the middle third of each edge (§3 motivates the 1/3 circle diameter);
     cross-correlation decoding against A, A', B, B' (8 cross-correlations of
-    patterns of at most 3×167 and 167×3); absolute position (x_A + 167·[(x_A − x_B) mod 3], y_B + 167·[(y_B
+    patterns of at most 3×167 and 167×3); A sits on vertical and B on horizontal
+    checkerboard edges (Fig. 2); absolute position (x_A + 167·[(x_A − x_B) mod 3], y_B + 167·[(y_B
     − y_A) mod 3]) on {0,…,500}^2 (§4.3). Bit repetition every three rows and
-    columns gives majority-voting error correction tolerating up to 40 % wrong bits
-    after voting (§4.3).
+    columns gives majority-voting error correction; the paper's 40 % figure (§4.3)
+    is not a worst-case bound: a shift by 167 columns leaves all bits of A
+    unchanged, so the distance there is at most 501 of 1002.
 ---
 
 # Goal
@@ -38,7 +41,7 @@ Detect every corner of a PuzzleBoard calibration pattern in a grayscale image an
 
 # Algorithm
 
-Let $I_x, I_y, I_{xx}, I_{xy}, I_{yy}$ denote the first- and second-order Gaussian-smoothed derivatives of $I$. Let
+Let $I_x, I_y, I_{xx}, I_{xy}, I_{yy}$ denote the first- and second-order derivatives of $I$, in practice computed with Gaussian smoothing (the paper does not specify the filter; Chen and Zhang use Gaussian kernels). Let
 
 $$
 H(x, y) = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy} \end{bmatrix}
@@ -46,14 +49,14 @@ $$
 
 denote the Hessian at $(x, y)$, with shorthands $f_{xx} = I_{xx}(x, y)$, etc. A checkerboard corner is a saddle point of $I$ — a critical point where $H$ has eigenvalues of opposite sign.
 
-Let $A \in \{0, 1\}^{3 \times 167}$ and $B \in \{0, 1\}^{167 \times 3}$ denote two cyclic binary sub-perfect maps in which every $3 \times 3$ window is unique. The pattern's code array is their superposition,
+Let $A \in \{0, 1\}^{3 \times 167}$ and $B \in \{0, 1\}^{167 \times 3}$ denote two cyclic binary sub-perfect maps in which every $3 \times 3$ window is unique, indexed (row, column). The pattern's code array, with $u$ the column and $v$ the row, is their superposition,
 
 $$
 C(u, v) = \bigl(\,A(v \bmod 3,\; u \bmod 167),\; B(v \bmod 167,\; u \bmod 3)\,\bigr)
 \;\in\; \{0, 1\}^2 \cong \{0, 1, 2, 3\},
 $$
 
-cyclic of period $\operatorname{lcm}(3, 167) = 501$ in both axes. Every $3 \times 3$ window of $C$ is unique — two positions sharing a $3 \times 3$ window force equal windows on both factor maps, hence equal indices modulo $(3, 167)$ and $(167, 3)$, hence equal indices modulo $501$.
+cyclic of period $\operatorname{lcm}(3, 167) = 501$ in both axes. Every $3 \times 3$ window of $C$ is unique — two positions sharing a $3 \times 3$ window force equal windows on both factor maps, hence equal indices modulo $(3, 167)$ and $(167, 3)$, hence equal indices modulo $501$. $A$ and $B$ are data shared by the printer and the decoder, not computed from a formula: the paper found its pair by stochastic search and prints it in its Fig. 1(a). There $B$ is printed turned by $90^\circ$ counter-clockwise: the cell in printed row $r$, column $c$ is $B(c, 2 - r)$.
 
 :::definition[Saddle response ($s$)]
 A Hessian-based score, large at X-junctions where the two principal curvatures have opposite sign and balanced magnitudes.
@@ -62,11 +65,11 @@ $$
 s = f_{xy}^{\,2} - f_{xx} f_{yy} - k\,(f_{xx} + f_{yy})^2.
 $$
 
-The default constant is $k = 1$. The first two terms equal $-\det(H)$, positive at saddles; the last term penalises the trace, suppressing blobs where both curvatures have the same sign.
+The default constant is $k = 1$, which is the $k$ used throughout. The first two terms equal $-\det(H)$, positive at saddles; the last term penalises the trace, suppressing saddles whose two curvatures are unbalanced. Blobs, whose curvatures have the same sign, already give $-\det(H) < 0$.
 :::
 
 :::definition[Edge-bit encoding]
-Each edge of the $501 \times 501$ checkerboard carries one bit of the code, rendered as a circle at the edge midpoint with diameter equal to $\tfrac{1}{3}$ of the edge length.
+Each edge of the $501 \times 501$ checkerboard carries one bit of the code, rendered as a circle at the edge midpoint with diameter equal to $\tfrac{1}{3}$ of the edge length. The vertical edges carry $A$ and the horizontal edges carry $B$: the two components of $C(u, v)$ are the circles on the left and on the top edge of square $(u, v)$. A coloured cell in the paper's print of the maps is a black circle, an empty cell a white one. The paper does not say which colour is 0 and which is 1; the figure below writes black as 0 and white as 1.
 
 The $\tfrac{1}{3}$ ratio is the operational constant: under a pinhole projection, as long as the next corner beyond the edge is still in front of the camera, the imaged midpoint between two corners is the image of a point in the middle third of the edge, hence inside the circle, so reading the bit reduces to a grayscale comparison at a known subpixel location.
 :::
@@ -74,7 +77,7 @@ The $\tfrac{1}{3}$ ratio is the operational constant: under a pinhole projection
 ![Edge-bit placement: one bit per checkerboard edge, rendered as a circle of diameter L/3 centred on the edge midpoint.](./images/puzzleboard/edge-bit-placement.svg)
 
 :::definition[Position decoding]
-Given the observed pattern after bit-reading and majority voting, compute 8 cross-correlations: the horizontal and vertical observed bit patterns (at most $3 \times 167$ and $167 \times 3$) against $A$, $B$ and their $180^\circ$ rotations $A'$, $B'$. Let the peaks occur at $(x_A, y_A)$ and $(x_B, y_B)$ with ranges $x_A, y_B \in \{0, \dots, 166\}$ and $x_B, y_A \in \{0, 1, 2\}$. The detected code's top-left position on the $501 \times 501$ grid is
+After bit-reading and majority voting the observation is two patterns: the vertical-edge bits (at most $3 \times 167$) and the horizontal-edge bits (at most $167 \times 3$). Compute 8 cross-correlations, each pattern against $A$, $B$ and their $180^\circ$ rotations $A'$, $B'$; a map of the other shape is first turned by $90^\circ$. The board may appear in any of four orientations, and each corresponds to one pair of maps: $(A, B)$, $(A', B')$, or one of the two pairs turned by $\pm 90^\circ$, in which the vertical-edge bits match $B$ and the horizontal-edge bits match $A$. The strongest pair gives the orientation. For the pair $(A, B)$, let the peaks occur at $(x_A, y_A)$ and $(x_B, y_B)$ with ranges $x_A, y_B \in \{0, \dots, 166\}$ and $x_B, y_A \in \{0, 1, 2\}$. The detected code's top-left position on the $501 \times 501$ grid is
 
 $$
 \begin{aligned}
@@ -92,15 +95,15 @@ Per axis, one factor map gives the position modulo 167 and the other gives it mo
 ::input[Grayscale image $I$; saddle constant $k = 1$; factor maps $A, B$ with $N = 167$.]
 ::output[Set of $(p_k, u_k, v_k)$ triples: subpixel image location and absolute grid coordinate for each detected corner.]
 
-1. Compute Gaussian-smoothed Hessian components $f_{xx}, f_{xy}, f_{yy}$ across $I$.
-2. Compute the saddle response $s$ at every pixel. Retain pixels at which $s$ exceeds a threshold and is a local maximum.
+1. Compute the Hessian components $f_{xx}, f_{xy}, f_{yy}$ across $I$.
+2. Compute the saddle response $s$ at every pixel. Retain the positive local maxima of $s$.
 3. Reject candidates that fail a centrosymmetric test on the surrounding intensities.
-4. Refine each surviving candidate to subpixel position by grayscale centroid over a $3 \times 3$ neighborhood of the response map.
+4. Refine each surviving candidate to subpixel position by the grayscale centroid of the non-negative values in the $3 \times 3$ neighborhood of the response map.
 5. For each corner $p$, find its $9$ nearest neighbours. Separate direct grid neighbours from diagonal neighbours using the two Hessian eigenvector directions at $p$, which bisect the black/white sectors. Valid for projection angles up to about $72^\circ$ (pinhole camera at sufficient distance).
-6. Build the corner graph with edge weights monotone in edge length and in the saddle response at the endpoints. Run Kruskal's algorithm with a union-find structure; the union-find merge keeps the two subtrees' relative orientation consistent.
-7. For each axial edge of the reconstructed grid, read one bit: compare the average grayscale at the two endpoints with the grayscale sampled at the subpixel edge midpoint.
+6. Build the corner graph with edge weights based on the edge length and the saddle response at the endpoints (the paper gives no formula). Run Kruskal's algorithm with a union-find structure; the union-find merge keeps the two subtrees' relative orientation consistent.
+7. For each axial edge of the reconstructed grid, read one bit: compare the average grayscale at the two endpoints with the grayscale sampled at the subpixel edge midpoint. A darker midpoint is a black circle.
 8. Apply majority voting: the code repeats every three rows and every three columns, so each bit of $A$ repeats every three rows and each bit of $B$ every three columns, and every visible repetition is a vote. The number of votes grows with the visible board size.
-9. Cross-correlate the read grid against $A, A', B, B'$. Pick the two strongest peaks, yielding $(x_A, y_A)$ and $(x_B, y_B)$.
+9. Cross-correlate the read grid against $A, A', B, B'$. Pick the orientation whose pair of maps correlates best, rotate the grid by that multiple of $90^\circ$, and take the peaks $(x_A, y_A)$ and $(x_B, y_B)$.
 10. Compute $(u, v)$ via the position-decoding formula; assign grid coordinates to every detected corner by offsetting from the decoded anchor.
 :::
 
@@ -132,14 +135,15 @@ The response kernel is arithmetic-only per pixel; the decoder is two modular ope
 
 # Remarks
 
-- The saddle response uses the Hessian $H$ rather than the structure tensor. At a checkerboard X-junction, $H$ has eigenvalues of opposite sign — so $-\det(H) > 0$ — while a blob gives same-sign eigenvalues and a flat region gives near-zero eigenvalues. The $k \cdot \operatorname{tr}(H)^2$ term subtracts the blob component.
-- Complexity is linear in image size: Hessian filtering, response evaluation, non-maximum suppression, and neighbour lookup each run in $O(|\Omega|)$; Kruskal's MSF runs in near-linear time in the corner count.
+- The saddle response uses the Hessian $H$ rather than the structure tensor. At a checkerboard X-junction, $H$ has eigenvalues of opposite sign — so $-\det(H) > 0$ — while a blob gives same-sign eigenvalues and a flat region gives near-zero eigenvalues. The $k \cdot \operatorname{tr}(H)^2$ term lowers the response of saddles with unbalanced curvatures.
+- Complexity is linear in image size: Hessian filtering, response evaluation, and non-maximum suppression each run in $O(|\Omega|)$; Kruskal's MSF runs in near-linear time in the corner count.
 - Position encoding is local: a decoded grid coordinate uses a $3 \times 3$ window of bits (18 raw bits), so the pattern is self-identifying under occlusion as long as at least one such window is visible. The window is unique only for known orientation; over all 24 edges of a $3 \times 3$ patch, 99.33% of patches are unique under rotation, and every $4 \times 4$ patch is.
-- Error tolerance: for a sufficiently large visible board, up to about $40\%$ ($401$ of $1002$) of the bits after majority voting may be wrong and the position still decodes; the raw per-edge error rate can be higher. The minimum Hamming distance at a wrong position is $804$ of $1002$ bits.
+- Error tolerance: majority voting lets the raw per-edge error rate exceed the error rate of the voted bits. For the voted bits the paper states a minimum Hamming distance of $804$ of $1002$ at a wrong position, and from it a tolerance of up to $401$ wrong bits (about $40\%$). This is not a worst-case bound: a shift by $167$ columns leaves all $501$ bits of $A$ unchanged, so the distance to that wrong position is at most $501$. On the printed maps the smallest distance to a wrong position is $224$, which guarantees correct decoding only up to $111$ wrong bits (about $11\%$).
 - Minimum resolution: decoding succeeds at roughly $5$ pixels per checkerboard edge at full reliability, and recovers under error correction at $3.3$ pixels per edge — well below the $\geq 25$ px per edge typically needed to read the ArUco markers of a ChArUco board.
 - Backward compatibility: checkerboard detectors that are not disturbed by the edge circles still locate the corners on a PuzzleBoard, and the PuzzleBoard detector also works on plain checkerboards (without position decoding).
 
 # References
 
 1. P. Stelldinger, N. Schönherr, J. Biermann. *PuzzleBoard: A New Camera Calibration Pattern with Position Encoding.* arXiv 2409.20127, 2024. [arxiv.org/abs/2409.20127](https://arxiv.org/abs/2409.20127)
-2. C. Harris, M. J. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988. DOI: [10.5244/c.2.23](https://doi.org/10.5244/c.2.23)
+2. D. Chen, G. Zhang. *A New Sub-Pixel Detector for X-Corners in Camera Calibration Targets.* WSCG, 2005.
+3. C. Harris, M. J. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988. DOI: [10.5244/c.2.23](https://doi.org/10.5244/c.2.23)

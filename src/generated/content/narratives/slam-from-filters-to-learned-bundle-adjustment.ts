@@ -74,6 +74,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/bundle-adjustment",
       "area": "foundations",
       "year": 2000,
+      "quality": "canonical",
       "role": "milestone",
       "takeaway": "Joint refinement of cameras and 3-D points under a reprojection cost, maximum-likelihood under i.i.d. Gaussian image noise. The slot that every later system fills with its own variant."
     },

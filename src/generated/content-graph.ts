@@ -36,7 +36,7 @@ export const contentGraph: ContentGraph = {
       "slug": "apriltag",
       "type": "algorithm",
       "title": "AprilTag",
-      "summary": "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that removes the false positives the permissive detector lets through.",
+      "summary": "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that reduces the false positives the permissive detector lets through.",
       "path": "/atlas/apriltag",
       "draft": false
     },
@@ -3404,7 +3404,7 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "kannala-brandt-model",
           "confidence": "low",
-          "caution": "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); intrinsics come from nominal lens data, not Zhang's IAC solve."
+          "caution": "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); initial intrinsics come from nominal lens data or the image circle, not Zhang's IAC solve."
         }
       ]
     },
@@ -6382,7 +6382,7 @@ export const contentGraph: ContentGraph = {
         {
           "slug": "zhang-planar-calibration",
           "confidence": "low",
-          "caution": "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); intrinsics come from nominal lens data, not Zhang's IAC solve."
+          "caution": "Kannala–Brandt cites Zhang only for Step 3 (extrinsics from the plane homography, SVD-orthogonalised R); initial intrinsics come from nominal lens data or the image circle, not Zhang's IAC solve."
         }
       ],
       "hasLearnedAlternative": []

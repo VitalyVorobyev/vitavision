@@ -6,6 +6,7 @@ tags: ["fiducial-markers", "classical", "real-time"]
 domain: targets
 author: "Vitaly Vorobyev"
 difficulty: intermediate
+quality: canonical
 prerequisites: [homography, pose-estimation, pinhole-camera-model]
 failureModes: []
 sources:
@@ -45,7 +46,7 @@ For the words 010110 and 000011 the paper gives $T = 4/5$ and $T = 1/5$.
 :::
 
 :::definition[Occurrence term $O$]
-Equal to 1 for a word absent from $D$ and tending to 0 as it appears more often; for $|D| = 0$ it is 1, so all words are equally likely.
+Equal to 1 for a word absent from $D$ and tending to 0 as it appears more often; for $|D| = 0$ it is 1 for every word, so the first marker is drawn from $T$ alone.
 
 $$
 O(w_i, D) = 1 - \frac{\sum_{m_i \in D} \sum_{w_j \in m_i} \delta(w_j, w_i)}{n\,|D|} \quad (|D| \neq 0).
@@ -76,7 +77,18 @@ $$
 $$
 :::
 
-A candidate is accepted when $S(m) \geq \tau$ and $D(m, D) \geq \tau$. A counter of consecutive unproductive iterations is reset on every acceptance and every decrement; when it reaches $\psi$, $\tau$ is lowered by one. The paper uses $\psi = 5000$ in its experiments.
+:::algorithm[Dictionary generation]
+::input[Marker size $n$; number of markers; initial target distance $\tau^0$ (below); limit $\psi$ of unproductive iterations.]
+::output[Dictionary $D$ and its distance $\hat\tau$, the final $\tau$.]
+
+1. Set $D = \emptyset$, $\tau = \tau^0$ and the unproductive-iteration counter to 0.
+2. Draw a candidate $m$ of $n$ words from $P\{w = w_i\}$, evaluated with the current $D$.
+3. If $S(m) \geq \tau$ and $D(m, D) \geq \tau$, add $m$ to $D$ and reset the counter.
+4. Otherwise increment the counter; when it reaches $\psi$, lower $\tau$ by one and reset the counter.
+5. Repeat from step 2 until $D$ has the requested size.
+:::
+
+The paper uses $\psi = 5000$ in its experiments.
 
 ### Initial target distance
 
@@ -97,7 +109,7 @@ The paper reaches this from Pareto dominance of $Q_3/Q_4$ and "a brief analysis"
 1. Segment the image by local adaptive thresholding (Canny was the initial approach and was too slow for real time).
 2. Extract contours (Suzuki-Abe), approximate them by polygons (Douglas-Peucker), discard contours that are not 4-vertex polygons, and keep only external contours.
 3. For each candidate, remove perspective with a homography, threshold the warped image with Otsu's method, divide it into a regular grid and give each cell the majority value of its pixels. Reject the candidate if any border bit is not zero.
-4. Form the four identifiers (one per rotation) and look them up in $D$, stored as a balanced binary tree keyed by the integer formed by concatenating the marker bits: $O(4\log_2|D|)$. An exact match makes the candidate valid.
+4. Form the four identifiers (one per rotation) and look them up in $D$, stored as a balanced binary tree keyed by the integer formed by concatenating the marker bits: $O(4\log_2|D|)$. An exact match makes the candidate valid. The rotation that matches also gives the marker's orientation, and with it the order of the four corners.
 5. Otherwise compute $D(m, D)$ against all markers in $D$. If it is at most $\lfloor(\hat\tau-1)/2\rfloor$, take the nearest marker as correct: $O(4|D|)$.
 6. Refine corners by linear regression of the marker side pixels and intersection of the fitted lines; estimate pose by iteratively minimising the reprojection error of the corners (Levenberg-Marquardt is given as an example).
 :::
@@ -122,7 +134,7 @@ where 2 is the maximum possible L1 distance between neighbours. A pixel is flagg
 
 # Implementation
 
-The marker distance and self-distance in Rust, for an $n \times n$ coding grid:
+The marker distance, the self-distance and the error-correcting lookup in Rust, for an $n \times n$ coding grid:
 
 ```rust
 type Marker<const N: usize> = [[u8; N]; N];
@@ -164,25 +176,32 @@ fn self_distance<const N: usize>(m: &Marker<N>) -> usize {
     }
     best
 }
+
+/// Nearest dictionary marker within the correction bound floor((tau - 1) / 2).
+/// Returns (marker index, k) with R_k(candidate) closest to the marker. With the
+/// candidate's corners listed clockwise from the top left, corner (4 - k) % 4 is
+/// the marker's own top-left corner.
+fn identify<const N: usize>(c: &Marker<N>, dict: &[Marker<N>], tau: usize) -> Option<(usize, usize)> {
+    let mut best = (usize::MAX, 0, 0);
+    let mut r = *c;
+    for k in 0..4 {
+        for (id, m) in dict.iter().enumerate() {
+            best = best.min((hamming(&r, m), id, k));
+        }
+        r = rotate_cw(&r);
+    }
+    (best.0 <= (tau - 1) / 2).then_some((best.1, best.2))
+}
 ```
 
 # Remarks
 
+- Larger dictionaries are less distinct, so request only as many markers as needed. For $6 \times 6$ markers with $\tau^0 = 24$ and $\psi = 5000$, the mean $\hat\tau$ falls from about 23 to about 12 within the first 50 markers and ends near 9 at 1000 markers (approximate readings of Fig. 7), which lowers the correction bound from 5 bits to 4.
 - Dictionary generation is stochastic and sub-optimal; over 30 runs the standard deviation of $\hat\tau$ is mostly at most 0.5, rising to 1.4 (with reflection) and 0.7 (without) for the first markers, and at most 1.7 for bit transitions. Generation of 6x6 dictionaries with $\psi = 5000$ takes approximately 8, 20 and 90 minutes for 10, 100 and 1000 markers.
-- Error correction is a linear search, $O(4|D|)$, and highly parallelisable. With more than $\lfloor(\hat\tau-1)/2\rfloor$ erroneous bits a candidate may be corrected to the wrong marker, and $\hat\tau$ or more erroneous bits can turn it into another valid marker, so the error goes undetected.
+- Error correction is a linear search, $O(4|D|)$, and highly parallelisable. With more than $\lfloor(\hat\tau-1)/2\rfloor$ erroneous bits the candidate is no longer corrected to the right marker. From $\hat\tau - \lfloor(\hat\tau-1)/2\rfloor$ erroneous bits on (7 for $\hat\tau = 12$) it may be corrected to a wrong one, and $\hat\tau$ or more erroneous bits can turn it into another valid marker, so the error goes undetected.
 - Detection assumes planar square markers with a black border and, for pose, a calibrated camera. The Otsu step assumes a bimodal intensity distribution of the rectified marker. The local-thresholding, polygon-approximation and grid-sampling parameters are not stated in the paper.
 - The occlusion mask needs an unoccluded view of the board and a good board pose. It is sensitive to lighting: saturated or very dark regions make the hue unreliable (Fig. 16 of the paper). Pose error under simulated marker removal is insignificant until the occlusion degree exceeds 85%, and grows with camera-to-board distance.
 - Green-and-blue markers show higher corner jitter than black-and-white ones because the hue channel has less contrast.
-
-# Experiments
-
-Baselines in the paper are ARTag and ARToolKitPlus only; the occlusion mask is not compared because no previous work estimates one.
-
-- **Timing (Table 3).** 6000 images of 640 x 480 with $|D| = 24$, one core of an Intel Core 2 Quad 2.40 GHz, 2048 MB RAM, Ubuntu 12.04: candidate detection 8.17 ms/image, identification 0.17 ms/candidate, error correction 0.71 ms/candidate, total 11.08 ms/image. Colour map creation takes 170 ms and the occlusion mask 4 ms (board of about 320 x 240 pixels).
-- **Dictionary distance (Fig. 7).** Against the first 1000 ARTag-recommended markers, with $\tau^0 = 24$, $\psi = 5000$ and means over 30 runs: ArUco starts near 23, falls to about 12 within the first 50 markers and ends near 9 at 1000 markers; ARTag starts near 16-15 and ends near 6 (approximate readings). The paper reports that its dictionaries outperform ARTag in the majority of cases and match it in the worst. The minimum distance over all ARToolKitPlus BCH markers is 2.
-- **Bit transitions (Fig. 9).** ArUco about 16.5 per marker on average, ARTag about 15 (approximate); the mean over all ARToolKitPlus BCH markers is 15.0.
-- **Noise (Fig. 10).** 100 test images per system with additive Gaussian noise; the unit of the noise level is not stated. At the largest level (about 145 on the axis) the false-negative rate is approximately 0.52 (ArUco), 0.53 (ARTag) and 0.96 (ARToolKitPlus). ARTag is more sensitive at low noise and nearly as robust at high noise. No false positives were detected by any method in the video sequences tested.
-- **Jitter (Fig. 12).** ArUco is similar to ARToolKitPlus and ARTag; differences are attributed to implementation details.
 
 # References
 

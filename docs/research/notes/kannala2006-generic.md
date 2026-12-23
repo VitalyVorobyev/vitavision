@@ -51,7 +51,7 @@ i_2\sin\phi + i_3\cos2\phi + i_4\sin2\phi) \qquad(8)$$
 and a tangential term
 $$\Delta_t(\theta,\phi) = (m_1\theta+m_2\theta^3+m_3\theta^5)(j_1\cos\phi +
 j_2\sin\phi + j_3\cos2\phi + j_4\sin2\phi) \qquad(9)$$
-(§II-B, Eqs. 8-9), each with 7 free parameters, justified informally via
+(§II-B, Eqs. 8-9), each with 7 parameters, justified informally via
 Fourier-series/odd-polynomial completeness arguments (more terms could model
 arbitrary continuous distortion). The distorted normalized coordinates are
 $$x_d = r(\theta)u_r(\phi) + \Delta_r(\theta,\phi)u_r(\phi) +
@@ -79,7 +79,7 @@ $$s \approx \left(I + \frac{\partial S}{\partial\Phi}(\Phi_d)\left(
 \qquad(15)$$
 with $\Phi_d = F^{-1}(x_d)$ (§II-C, Eqs. 14-16). This first-order
 approximation is empirically justified in §V-A/V-B: the resulting backward
-model error is several orders of magnitude smaller than the forward
+model error is 40 to 9000 times smaller than the forward
 calibration residual (see Numerical sensitivity).
 
 Calibration (§IV-A) is a 4-step Zhang-style planar-pattern pipeline: (1)

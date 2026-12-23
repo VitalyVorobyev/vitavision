@@ -11,12 +11,18 @@ import type { ConfigDocument } from "./types";
  *
  * - the standalone detector's absolute response floor is 30, the one the board detectors run
  *   with is 15;
- * - the board detectors' document states `refiner: null` (no image refiner) and
- *   `on_refiner_reject: "keep_center_of_mass"`, where the standalone one leaves both out
- *   (`Option::None` / `Drop` serialise as an absent key).
+ * - the standalone detector refines on the image (the saddle-point fit); the board detectors
+ *   state `refiner: null`;
+ * - the board detectors state `on_refiner_reject: "keep_center_of_mass"`, where the standalone
+ *   one leaves the key out (`Drop` serialises as an absent key).
  */
 
-const detectorConfig = (threshold: number): ConfigDocument => ({
+/** The saddle-point image refiner with the library's own tuning, fitting a (2 · `radius` + 1)² patch. */
+const saddlePoint = (radius: number): ConfigDocument => ({
+    saddle_point: { radius, det_margin: 0.001, max_offset: 1.5, min_abs_det: 0.0001 },
+});
+
+const detectorConfig = (threshold: number, refiner: ConfigDocument | null): ConfigDocument => ({
     strategy: {
         chess: {
             ring: "canonical",
@@ -27,13 +33,27 @@ const detectorConfig = (threshold: number): ConfigDocument => ({
     detection: { nms_radius: 2, min_cluster_size: 2 },
     multiscale: "single_scale",
     upscale: "disabled",
+    refiner,
     orientation_method: "ring_fit",
     merge_radius: 3,
     uncertainty: "off",
 });
 
-/** `default_detector_config_json()` of @vitavision/chess-corners. */
-export const CHESS_CORNERS_DEFAULTS: ConfigDocument = detectorConfig(30);
+/** `default_detector_config_json()` of @vitavision/chess-corners, which is `DetectorConfig.balanced()`. */
+export const CHESS_CORNERS_DEFAULTS: ConfigDocument = detectorConfig(30, saddlePoint(3));
+
+/** `DetectorConfig.fast()` of @vitavision/chess-corners: corners are sought at half resolution. */
+export const CHESS_CORNERS_FAST: ConfigDocument = {
+    ...CHESS_CORNERS_DEFAULTS,
+    multiscale: { pyramid: { levels: 2, min_size: 128, refinement_radius: 3 } },
+};
+
+/** `DetectorConfig.thorough()` of @vitavision/chess-corners: corners are sought at double resolution. */
+export const CHESS_CORNERS_THOROUGH: ConfigDocument = {
+    ...detectorConfig(30, saddlePoint(2)),
+    strategy: { chess: { ring: "canonical", center_of_mass: { radius: 2 }, on_refiner_reject: "keep_center_of_mass" } },
+    upscale: { fixed: 2 },
+};
 
 /**
  * `DetectorConfig.radon().toJson()` of @vitavision/chess-corners: the Radon (Duda-Frese) strategy
@@ -41,14 +61,13 @@ export const CHESS_CORNERS_DEFAULTS: ConfigDocument = detectorConfig(30);
  * radius of the Radon presets. Checked against the live value like the two above.
  */
 export const RADON_DEFAULTS: ConfigDocument = {
-    ...detectorConfig(0.28),
+    ...detectorConfig(0.28, saddlePoint(2)),
     strategy: { radon: { ray_radius: 4, image_upsample: 2, response_blur_radius: 1, peak_fit: "gaussian" } },
     detection: { nms_radius: 4, min_cluster_size: 2 },
 };
 
 /** `default_chess_config()` of @vitavision/calib-targets. */
 export const CALIB_CHESS_DEFAULTS: ConfigDocument = {
-    ...detectorConfig(15),
+    ...detectorConfig(15, null),
     strategy: { chess: { ring: "canonical", center_of_mass: { radius: 2 }, on_refiner_reject: "keep_center_of_mass" } },
-    refiner: null,
 };

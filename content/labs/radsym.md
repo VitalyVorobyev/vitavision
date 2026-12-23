@@ -1,6 +1,6 @@
 ---
 title: "radsym"
-summary: "Radial-symmetry center voting, support scoring and subpixel refinement for finding circles and ellipses."
+summary: "Radial-symmetry center voting, subpixel refinement and support scoring for finding circles and ellipses."
 group: detection-targets
 order: 4
 languages: [rust, python, wasm]
@@ -17,9 +17,9 @@ relatedAtlas: [loy-fast-radial-symmetry, ni-generalized-fast-radial-symmetry, fi
 cover: images/labs/radsym.webp
 ---
 
-radsym is a Rust library for radial-symmetry detection. It finds circles and ellipses in three composable stages: gradient-based center voting, local support scoring, and subpixel refinement.
+radsym is a Rust library for radial-symmetry detection. It finds circles and ellipses in three composable stages: gradient-based center voting, subpixel refinement, and support scoring.
 
-Proposals come from FRST or RSD voting over the Sobel gradient field, each in a single pass. Support scoring samples an annulus around every candidate and measures how much of it agrees with the hypothesis. The Parthasarathy radial center then refines the position, and circle and ellipse fits refine the shape. Any stage can be used alone, and a one-call pipeline, `detect_circles`, chains all three. The only dependencies are `nalgebra` and `thiserror`, and the same input always produces the same output.
+Proposals come from FRST or RSD voting over the image gradient. Refinement ends with a fit to the whole edge of the circle or ellipse and reports the uncertainty of the center and the radius. The support score is roughly the fraction of the shape that is visible, so one threshold separates targets from background. Any stage can be used alone, and the one-call pipelines `detect_circles` and `detect_ellipses` chain all three. The only dependencies are `nalgebra` and `thiserror`, and the same input always produces the same output.
 
 The library also ships as a Python package and a WebAssembly package. The ringgrid detector uses radsym for its radial-symmetry proposals.
 

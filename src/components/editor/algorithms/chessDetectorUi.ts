@@ -15,9 +15,10 @@ import { hidden, hideContainers } from "./schemaTools";
  * switch (`chessCorners/StrategyConfigForm.tsx`); the board detectors' `chess` block stays ChESS.
  *
  * The subpixel stage is two controls: the ChESS center of mass (`strategy.chess.center_of_mass`,
- * the detector's own localizer) and the optional image refiner (`refiner`, none by default,
- * or the saddle-point fit, which replaces the center of mass). `strategy.chess.on_refiner_reject`
- * (what happens to a corner the refiner rejects) is not offered: the library default applies.
+ * the detector's own localizer) and the optional image refiner (`refiner`: the saddle-point fit,
+ * which replaces the center of mass, or none; on by default in chess-corners, off in the board
+ * detectors). `strategy.chess.on_refiner_reject` (what happens to a corner the refiner rejects) is
+ * not offered: it is what the defaults or the chosen preset say.
  * `uncertainty` (position covariance) is not a schema field either: the chess-corners form and the
  * board forms (`BoardConfigForm.tsx`) offer it as their own switch.
  */
@@ -37,7 +38,7 @@ export const withUncertainty = (chess: Record<string, unknown>, on: boolean): Re
     uncertainty: on ? structuredClone(PROPAGATED_UNCERTAINTY) : "off",
 });
 
-/** Whether a `DetectorConfig` document upscales the image first, where the library reports no uncertainty. */
+/** Whether a `DetectorConfig` document upscales the image first, where a board detector reports no uncertainty. */
 export const upscaleOn = (chess: unknown): boolean => {
     const upscale = (chess as { upscale?: unknown } | null | undefined)?.upscale;
     return upscale !== undefined && upscale !== "disabled";
@@ -194,15 +195,15 @@ export const radonAdvancedPaths = (): string[] => [
  * shared knobs keep the ChESS wording, the ones whose meaning differs are restated.
  *
  * Every top-level knob reaches the Radon branch (`dispatch_strategy` in
- * chess-corners-2.1.1/src/multiscale.rs builds the Radon run from `cfg.refiner`,
+ * chess-corners-2.2.0/src/multiscale.rs builds the Radon run from `cfg.refiner`,
  * `cfg.orientation_method` and `cfg.merge_radius`; `radon_detector_params` in
- * chess-corners-2.1.1/src/config/detection.rs takes `detection.*` and `threshold`).
+ * chess-corners-2.2.0/src/config/detection.rs takes `detection.*` and `threshold`).
  */
 export function radonDetectorFields(): Record<string, FieldUi> {
     return {
         ...chessDetectorFields(""),
         // A fraction of the per-frame maximum response, in [0, 1]: `threshold_rel` of
-        // `RadonDetectorParams` (chess-corners-core-2.1.1/src/detect/radon/response.rs).
+        // `RadonDetectorParams` (chess-corners-core-2.2.0/src/detect/radon/response.rs).
         threshold: {
             label: "Relative threshold",
             hint: "Fraction of the strongest response in the frame that a corner must reach. Lower values detect more corners but may increase false positives.",
@@ -214,7 +215,7 @@ export function radonDetectorFields(): Record<string, FieldUi> {
             hint: "Non-maximum suppression radius, in working-resolution pixels (after supersampling). Prevents duplicate detections.",
         },
         // `1` or `2`; the core clamps larger factors to 2 (`MAX_IMAGE_UPSAMPLE`,
-        // chess-corners-core-2.1.1/src/detect/radon/response.rs).
+        // chess-corners-core-2.2.0/src/detect/radon/response.rs).
         "strategy.radon.image_upsample": {
             label: "Supersampling",
             unit: "×",

@@ -178,6 +178,10 @@ export interface CircleFeature extends BaseFeature {
     y: number;
     radius: number;
     score?: number | undefined;
+    /** Estimated error of the centre along each axis, px (radsym). */
+    centerSigma?: number | undefined;
+    /** Estimated error of the radius, px (radsym). */
+    radiusSigma?: number | undefined;
 }
 
 export interface LabeledPointFeature extends BaseFeature {

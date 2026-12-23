@@ -16,8 +16,8 @@ const STRATEGIES: { value: DetectorStrategy; label: string }[] = [
  * The chess-corners form: a ChESS | Radon switch over the `DetectorConfig` form of the selected
  * strategy. The two read some knobs differently (`threshold` is an absolute response floor for
  * ChESS and a fraction of the frame maximum for Radon), so switching loads that strategy's whole
- * default document rather than carrying values across: the editor's ChESS start
- * (`initialConfig`) or the library's `DetectorConfig.radon()`. The one exception is the
+ * default document rather than carrying values across: `DetectorConfig.balanced()`
+ * (`initialConfig`) or `DetectorConfig.radon()`. The one exception is the
  * uncertainty switch, which means the same for both and is kept.
  */
 export function StrategyConfigForm({ config, onChange, disabled, modal }: AlgorithmConfigFormProps<unknown>) {

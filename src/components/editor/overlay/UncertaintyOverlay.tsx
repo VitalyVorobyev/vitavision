@@ -5,13 +5,12 @@ import { covarianceEllipse } from "../../../lib/covariance";
 import type { CornerWithCovariance } from "../../../store/editor/editorTypes";
 
 /**
- * How much the 1σ ellipses are magnified. A ChESS corner's σ is about 0.1 px (median σ major,
- * chess-corners 2.1.1: 0.10-0.12 px on the chessboard, ChArUco and marker-board samples with the
- * editor's ChESS start, 0.06-0.12 px with Radon), invisible at true size. At ×50 the median
- * ellipse is 3-6 px across its semi-axis, and on those samples no two neighbouring corners'
- * ellipses overlap with either start (the tightest pair, on the ChArUco sample, would touch at ×58).
- * The board detectors' corners have the same σ and are further apart: on the same samples the
- * tightest pairs would touch at ×162, ×336 and ×144 (calib-targets 0.18.0).
+ * How much the 1σ ellipses are magnified. A corner's σ is 0.05-0.06 px (median σ major,
+ * chess-corners 2.2.0 on the chessboard, ChArUco and marker-board samples, ChESS and Radon) or
+ * 0.10-0.12 px (the board detectors, calib-targets 0.18.1), invisible at true size. At ×50 those are
+ * 3-6 px, and neighbours stay apart: the tightest pairs would touch at ×73 (ChESS, on the ChArUco
+ * sample) and ×142 (a board detector). The exception is a point the fit barely determines, which
+ * is meant to stand out: one on the marker-board sample has a σ of 4 px.
  */
 export const UNCERTAINTY_SCALE = 50;
 

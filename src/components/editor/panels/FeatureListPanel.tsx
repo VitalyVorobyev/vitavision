@@ -67,8 +67,18 @@ function buildDetailMeta(meta: FeatureMeta): MetaRow[] {
     return rows.filter((r): r is MetaRow => r !== null);
 }
 
-/** The 1σ semi-axes of a corner's position covariance, in px. */
+/** The estimated errors, px: the 1σ semi-axes of a corner's position covariance, or a circle's centre and radius σ. */
 function uncertaintyRows(feature: Feature): MetaRow[] {
+    if (feature.type === "circle") {
+        return [
+            ...(feature.centerSigma !== undefined
+                ? [{ label: "σ center", value: `${feature.centerSigma.toFixed(3)} px` }]
+                : []),
+            ...(feature.radiusSigma !== undefined
+                ? [{ label: "σ radius", value: `${feature.radiusSigma.toFixed(3)} px` }]
+                : []),
+        ];
+    }
     const ellipse = hasCovariance(feature) ? covarianceEllipse(feature.covariance) : null;
     if (!ellipse) return [];
     return [

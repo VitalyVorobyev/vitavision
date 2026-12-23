@@ -5,8 +5,9 @@ import { matchTemplateWasm } from "../../../../lib/wasm/wasmWorkerProxy";
 
 import { createConfigForm } from "../createConfigForm";
 import { matchFeature } from "../matchFeature";
-import { bracketRegion, initialConfig, ui } from "./config";
+import { bracketRegion, initialConfig } from "./config";
 import { schema } from "./schema";
+import { ui } from "./ui";
 
 const toSummary = (result: TemplateMatchResult): AlgorithmSummaryEntry[] => {
     const best = result.matches[0];
@@ -32,8 +33,8 @@ const toFeatures = (result: TemplateMatchResult, runId: string): BBoxFeature[] =
             shape: {
                 cx: match.center_x,
                 cy: match.center_y,
-                width: result.template_width,
-                height: result.template_height,
+                width: match.scale * result.template_width,
+                height: match.scale * result.template_height,
                 rotation: (match.angle_deg * Math.PI) / 180,
             },
             score: match.score,
@@ -43,7 +44,8 @@ const toFeatures = (result: TemplateMatchResult, runId: string): BBoxFeature[] =
 export const templateMatchAlgorithm: AlgorithmDefinition = {
     id: "template-match",
     title: "Template Match",
-    description: "Find copies of an image patch, at any rotation, by normalized cross-correlation.",
+    description:
+        "Find copies of an image patch, at any rotation and optionally at other sizes, by normalized cross-correlation.",
     initialConfig,
     region: { shape: "box", label: "Template" },
     sampleRegions: { parts: bracketRegion },

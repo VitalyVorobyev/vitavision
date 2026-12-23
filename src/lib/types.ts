@@ -516,10 +516,14 @@ export interface RadsymCircle {
     x: number;
     y: number;
     radius: number;
-    /** Support score: 0.6 · ringness + 0.4 · coverage. */
+    /** Support score in [0, 1]: ringness × coverage, roughly the visible fraction of the circle. */
     score: number;
     ringness: number;
     coverage: number;
+    /** Estimated error of the centre along each axis, px; `null` when unknown. */
+    center_sigma: number | null;
+    /** Estimated error of the radius, px; `null` when unknown. */
+    radius_sigma: number | null;
 }
 
 export interface RadsymResult {
@@ -537,6 +541,8 @@ export interface RadsymResult {
     };
     summary: {
         count: number;
+        /** Median `center_sigma` of the circles that have one. */
+        median_sigma_px: number | null;
         runtime_ms: number;
     };
     circles: RadsymCircle[];
@@ -576,7 +582,9 @@ export interface TemplateMatch {
     center_x: number;
     center_y: number;
     angle_deg: number;
-    /** ZNCC in [-1, 1], or minus the sum of squared differences. */
+    /** Size of the object relative to the template. */
+    scale: number;
+    /** ZNCC in [-1, 1], or minus the mean squared difference. */
     score: number;
 }
 

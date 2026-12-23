@@ -191,7 +191,7 @@ function mockRadsymResult(count: number): RadsymResult {
         image_width: 800,
         image_height: 600,
         frame: { name: "image_px_center", origin: "top_left", x_axis: "right", y_axis: "down", units: "pixels" },
-        summary: { count, runtime_ms: 18.7 },
+        summary: { count, median_sigma_px: count > 0 ? 0.156 : null, runtime_ms: 18.7 },
         circles: Array.from({ length: count }, (_, i) => ({
             id: `circle-${i}`,
             x: 100 + i * 40,
@@ -200,7 +200,8 @@ function mockRadsymResult(count: number): RadsymResult {
             score: 0.9 - i * 0.05,
             ringness: 0.95,
             coverage: 0.8,
-            status: "Converged",
+            center_sigma: i === 0 ? 0.2 : null,
+            radius_sigma: i === 0 ? 0.1 : null,
         })),
     };
 }
@@ -621,8 +622,17 @@ describe("radsymAlgorithm", () => {
         const summary = radsymAlgorithm.summary(result);
         expect(summary).toEqual([
             { label: "Circles", value: "7" },
+            { label: "Median σ", value: "0.156 px" },
             { label: "Runtime", value: "18.70 ms" },
         ]);
+        expect(radsymAlgorithm.summary(mockRadsymResult(0)).map(({ label }) => label)).toEqual(["Circles", "Runtime"]);
+    });
+
+    it("carries the σ of the centre and the radius where the library knows them", () => {
+        const [known, unknown] = radsymAlgorithm.toFeatures(mockRadsymResult(2), "run-1");
+        expect(known).toMatchObject({ centerSigma: 0.2, radiusSigma: 0.1 });
+        expect(unknown).not.toHaveProperty("centerSigma");
+        expect(unknown).not.toHaveProperty("radiusSigma");
     });
 
     it("diagnostics warns on zero circles", () => {

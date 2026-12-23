@@ -139,6 +139,8 @@ const circleFeatureSchema = baseFeatureSchema.extend({
     y: z.number(),
     radius: z.number().positive(),
     score: z.number().optional(),
+    centerSigma: z.number().optional(),
+    radiusSigma: z.number().optional(),
 });
 
 const labeledPointFeatureSchema = baseFeatureSchema.extend({

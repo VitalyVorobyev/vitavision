@@ -21,15 +21,15 @@ const row = (entries: { label: string; value: string }[], label: string) =>
 describe("template-match", () => {
     const result: TemplateMatchResult = {
         matches: [
-            { center_x: 59.5, center_y: 39.5, angle_deg: 0, score: 1 },
-            { center_x: 150, center_y: 90, angle_deg: 35, score: 0.931 },
+            { center_x: 59.5, center_y: 39.5, angle_deg: 0, scale: 1, score: 1 },
+            { center_x: 150, center_y: 90, angle_deg: 35, scale: 1.2, score: 0.931 },
         ],
         template_width: 40,
         template_height: 30,
         runtime_ms: 12.3,
     };
 
-    it("draws the template box on every match, about its centre, turned by its angle", () => {
+    it("draws the template box on every match, about its centre, turned by its angle, at its scale", () => {
         const features = templateMatchAlgorithm.toFeatures(result, "r") as BBoxFeature[];
         expect(features).toHaveLength(2);
         // Upright on pixels 40..79 × 25..54: the outline runs along the pixels' outer edges.
@@ -38,6 +38,8 @@ describe("template-match", () => {
         expect(turned.cx).toBeCloseTo(150, 9);
         expect(turned.cy).toBeCloseTo(90, 9);
         expect((turned.rotation * 180) / Math.PI).toBeCloseTo(35, 9);
+        expect(turned.width).toBeCloseTo(48, 9);
+        expect(turned.height).toBeCloseTo(36, 9);
         expect(features[1]!.meta).toMatchObject({ kind: "template_match", score: 0.931 });
     });
 

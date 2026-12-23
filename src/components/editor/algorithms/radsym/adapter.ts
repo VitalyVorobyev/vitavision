@@ -10,10 +10,14 @@ import { renderRadsymField } from "./RadiusRange";
 import { schema } from "./schema";
 import { uiFor } from "./ui";
 
-const toSummary = (result: RadsymResult): AlgorithmSummaryEntry[] => [
-    { label: "Circles", value: `${result.summary.count}` },
-    { label: "Runtime", value: `${result.summary.runtime_ms.toFixed(2)} ms` },
-];
+const toSummary = (result: RadsymResult): AlgorithmSummaryEntry[] => {
+    const { count, median_sigma_px, runtime_ms } = result.summary;
+    return [
+        { label: "Circles", value: `${count}` },
+        ...(median_sigma_px !== null ? [{ label: "Median σ", value: `${median_sigma_px.toFixed(3)} px` }] : []),
+        { label: "Runtime", value: `${runtime_ms.toFixed(2)} ms` },
+    ];
+};
 
 const toDiagnostics = (result: RadsymResult): DiagnosticEntry[] => {
     if (result.summary.count === 0) {
@@ -34,6 +38,8 @@ const toFeatures = (result: RadsymResult, runId: string): Feature[] => {
         y: c.y,
         radius: c.radius,
         score: c.score,
+        ...(c.center_sigma !== null && { centerSigma: c.center_sigma }),
+        ...(c.radius_sigma !== null && { radiusSigma: c.radius_sigma }),
         meta: { kind: "radsym_circle", ringness: c.ringness, coverage: c.coverage },
     }));
 };

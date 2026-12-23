@@ -16,6 +16,11 @@ describe("featureSchema", () => {
         }
     });
 
+    it("keeps a circle's σ", () => {
+        const circle = { type: "circle", x: 1, y: 2, radius: 5, centerSigma: 0.2, radiusSigma: 0.1 };
+        expect(featureSchema.parse(circle)).toMatchObject(circle);
+    });
+
     it("accepts a valid point feature", () => {
         const result = featureSchema.safeParse({
             type: "point",

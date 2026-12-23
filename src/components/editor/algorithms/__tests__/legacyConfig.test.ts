@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildDeepLinkSearch, readDeepLink } from "../../../../hooks/useEditorDeepLink";
+import { RADON_DEFAULTS } from "../chessDetectorDefaults";
 import { loadAlgorithm } from "../registry";
 import { isLegacyConfig, migrateLegacyConfig, migrateLibraryDocument } from "../legacyConfig";
 import type { AlgorithmDefinition } from "../types";
@@ -92,7 +93,7 @@ function upgradeOldWasm(id: string, oldWasm: unknown): unknown {
         case "puzzleboard":
             return {
                 ...old,
-                chess: migrateLibraryDocument("chess-corners", old.chess),
+                ...(migrateLibraryDocument("chessboard", { chess: old.chess }) as object),
                 params: migrateLibraryDocument(id, old.params),
             };
         default:
@@ -143,19 +144,21 @@ function expectSameWasmValues(id: string, config: unknown, oldWasmSnapshot: unkn
  * Algorithms whose stored configs were redefined after the snapshot, so its entries are no longer
  * the current initialConfig and presets. radsym used to draw proposal centres and now draws
  * circles: its start and presets are tuned for that, and the editor sets the score cut, the radius
- * hint and the refinement itself. An old link still migrates, and still reaches WASM with every
- * value it expressed.
+ * hint and the refinement itself. chess-corners starts from the library default instead of its own
+ * pyramid, with the library's levels as presets. An old link still migrates, and still reaches WASM
+ * with every value it expressed.
  */
-const REDEFINED = new Set(["radsym"]);
+const REDEFINED = new Set(["radsym", "chess-corners"]);
 
 /** Samples newer than the snapshot: no old link was ever made for them. */
 const NEW_SAMPLES = new Set(["ringgrid-plain"]);
 
-/** The radsym fields an old link never set and the current editor decides itself. */
-function withoutEditorDecided(oldWasm: unknown): unknown {
+/** `oldWasm` without the radsym fields an old link never set: the current editor or library decides them. */
+function withoutEditorDecided(id: string, oldWasm: unknown): unknown {
+    if (id !== "radsym") return oldWasm;
     const old = oldWasm as { algorithm: string; config: Record<string, unknown> };
     const { min_score: _score, radius_hint: _hint, ...config } = old.config;
-    const { refinement: _refinement, ...advanced } = config.advanced as Record<string, unknown>;
+    const { refinement: _refinement, scoring: _scoring, ...advanced } = config.advanced as Record<string, unknown>;
     return { ...old, config: { ...config, advanced } };
 }
 
@@ -193,7 +196,7 @@ describe.each(Object.entries(snapshot.algorithms))("%s", (id, entries) => {
         (entry) => {
             expect(isLegacyConfig(id, entry.old)).toBe(true);
             const migrated = migrateLegacyConfig(id, entry.old);
-            expect(expectSameWasmValues(id, migrated, withoutEditorDecided(entry.oldWasm))).toEqual([]);
+            expect(expectSameWasmValues(id, migrated, withoutEditorDecided(id, entry.oldWasm))).toEqual([]);
         },
     );
 
@@ -256,7 +259,7 @@ describe("a document saved for the previous library generation", () => {
         >;
         expect(migrated.strategy).toEqual({ chess: { ring: "broad", center_of_mass: { radius: 3 } } });
         expect(migrated.threshold).toBe(12);
-        expect("refiner" in migrated).toBe(false);
+        expect(migrated.refiner).toEqual({ saddle_point: { ...saddle, radius: 3 } });
     });
 
     it("chess-corners: the saddle-point refiner becomes the optional image refiner", () => {
@@ -274,7 +277,7 @@ describe("a document saved for the previous library generation", () => {
             unknown
         >;
         expect(migrated.strategy).toEqual({ chess: { ring: "broad" } });
-        expect(migrated.refiner).toBeUndefined();
+        expect(migrated.refiner).toEqual({ saddle_point: { ...saddle, radius: 3 } });
     });
 
     it("the board detectors migrate the chess block they carry", () => {
@@ -421,8 +424,90 @@ describe("a document saved for the previous library generation", () => {
         expect(saddlePoint.refiner).toEqual({ saddle_point: saddle });
         for (const refiner of ["center_of_mass", "forstner"]) {
             const migrated = migrateLegacyConfig("chess-corners", { ...base, refiner }) as Record<string, unknown>;
-            expect(migrated.refiner, refiner).toBeUndefined();
+            expect(migrated.refiner, refiner).toEqual({ saddle_point: { ...saddle, radius: 3 } });
         }
+    });
+
+    it("chess-corners: a document without a refiner states the default the library now reads into it", async () => {
+        const algo = await loadAlgorithm("chess-corners");
+        const { refiner, ...before } = algo.initialConfig as Record<string, unknown>;
+        expect(migrateLegacyConfig("chess-corners", before)).toEqual(algo.initialConfig);
+        expect(refiner).toEqual({ saddle_point: { ...saddle, radius: 3 } });
+        const { refiner: _radon, ...radon } = RADON_DEFAULTS;
+        expect(migrateLegacyConfig("chess-corners", radon)).toEqual(RADON_DEFAULTS);
+    });
+
+    it("template-match: a corrmatch 0.2 document keeps its settings under the 0.3 keys", async () => {
+        const algo = await loadAlgorithm("template-match");
+        // The editor's start for corrmatch 0.2.
+        const old = {
+            compile: {
+                max_levels: 6,
+                coarse_step_deg: 10,
+                min_step_deg: 0.5,
+                fill_value: 0,
+                precompute_coarsest: true,
+            },
+            match: {
+                metric: "zncc",
+                rotation: "enabled",
+                parallel: false,
+                max_image_levels: 6,
+                beam_width: 8,
+                per_angle_topk: 3,
+                nms_radius: 6,
+                roi_radius: 8,
+                angle_half_range_steps: 1,
+                min_var_i: 1e-8,
+                min_score: 0.7,
+            },
+            top_k: 20,
+        };
+        expect(migrateLegacyConfig("template-match", old)).toEqual(algo.initialConfig);
+
+        const changed = {
+            compile: { ...old.compile, max_levels: 4, coarse_step_deg: 5, min_step_deg: 0.05 },
+            match: { ...old.match, min_score: null, nms_radius: 20, roi_radius: 3, beam_width: 16 },
+            top_k: 3,
+        };
+        expect(migrateLegacyConfig("template-match", changed)).toMatchObject({
+            compile: {
+                max_levels: 4,
+                rotation: { range: { min_deg: -180, max_deg: 180 }, coarse_step_deg: 5, min_step_deg: 0.1 },
+                scale: null,
+            },
+            match: { min_score: null, min_distance: 20, roi_radius: 3, beam_width: 16 },
+            top_k: 3,
+        });
+        const upright = { ...old, match: { ...old.match, rotation: "disabled" } };
+        expect(migrateLegacyConfig("template-match", upright)).toMatchObject({ compile: { rotation: null } });
+        expect(migrateLegacyConfig("template-match", algo.initialConfig)).toBe(algo.initialConfig);
+    });
+
+    it("radsym: a document with the old scoring takes the new one, and keeps a min score the user set", async () => {
+        const algo = await loadAlgorithm("radsym");
+        const { algorithm, config } = algo.initialConfig as { algorithm: string; config: Record<string, unknown> };
+        const { proposer: _proposer, ...rest } = config;
+        const old = (minScore: number) => ({
+            algorithm,
+            config: {
+                ...rest,
+                min_score: minScore,
+                advanced: {
+                    ...(config.advanced as object),
+                    scoring: {
+                        sampling: { num_angular_samples: 64, num_radial_samples: 9 },
+                        annulus_margin: 0.3,
+                        min_samples: 8,
+                        weight_ringness: 0.6,
+                        weight_coverage: 0.4,
+                    },
+                    refinement: { max_iterations: 10, advanced: { radial_center: { patch_radius: 12 } } },
+                },
+            },
+        });
+        expect(migrateLegacyConfig("radsym", old(0.85))).toEqual(algo.initialConfig);
+        expect(migrateLegacyConfig("radsym", old(0.7))).toMatchObject({ config: { min_score: 0.7 } });
     });
 
     it("a deep link carrying such a document opens on the migrated config", () => {

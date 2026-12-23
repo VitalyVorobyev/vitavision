@@ -1,32 +1,23 @@
-import { mergeConfig } from "../../../../lib/wasm/worker/util";
-import { CHESS_CORNERS_DEFAULTS, RADON_DEFAULTS } from "../chessDetectorDefaults";
+import {
+    CHESS_CORNERS_DEFAULTS,
+    CHESS_CORNERS_FAST,
+    CHESS_CORNERS_THOROUGH,
+    RADON_DEFAULTS,
+} from "../chessDetectorDefaults";
 import type { AlgorithmPreset, ConfigDocument } from "../types";
 
 /**
  * The config is the package's `DetectorConfig` document, as `schemas/detector_config.json`
- * describes it. The editor has always run the multiscale preset (a coarse-to-fine pyramid,
- * four levels), so that is the starting point; everything else is the library default.
+ * describes it. The editor starts from the library default, the middle of its three levels.
  */
-export const initialConfig: ConfigDocument = mergeConfig(CHESS_CORNERS_DEFAULTS, {
-    multiscale: { pyramid: { levels: 4, min_size: 128, refinement_radius: 3 } },
-});
+export const initialConfig: ConfigDocument = CHESS_CORNERS_DEFAULTS;
 
 /** What switching the form to Radon loads: the library's `DetectorConfig.radon()`, unchanged. */
 export const radonConfig: ConfigDocument = RADON_DEFAULTS;
 
+/** The library's three speed levels, with the square sizes its documentation gives for each. */
 export const presets: AlgorithmPreset[] = [
-    {
-        label: "Sensitive",
-        description: "Lower response floor, broad mode, more pyramid levels",
-        config: mergeConfig(initialConfig, {
-            threshold: 12,
-            strategy: { chess: { ring: "broad" } },
-            multiscale: { pyramid: { levels: 5 } },
-        }),
-    },
-    {
-        label: "Balanced",
-        description: "Default detection settings",
-        config: structuredClone(initialConfig),
-    },
+    { label: "Fast", description: "Squares of about 14 px and up", config: structuredClone(CHESS_CORNERS_FAST) },
+    { label: "Balanced", description: "Squares of about 7 px and up", config: structuredClone(initialConfig) },
+    { label: "Thorough", description: "Squares of about 5 px and up", config: structuredClone(CHESS_CORNERS_THOROUGH) },
 ];

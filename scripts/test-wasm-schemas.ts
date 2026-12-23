@@ -87,7 +87,7 @@ ${HELPERS}
 const mod = await import('@vitavision/chess-corners');
 await mod.default();
 const A = ${JSON.stringify(ADAPTERS_DIR)};
-const { CHESS_CORNERS_DEFAULTS, CALIB_CHESS_DEFAULTS } = await import(A + 'chessDetectorDefaults.ts');
+const { CHESS_CORNERS_DEFAULTS, CHESS_CORNERS_FAST, CHESS_CORNERS_THOROUGH, CALIB_CHESS_DEFAULTS } = await import(A + 'chessDetectorDefaults.ts');
 const { chessCornersAlgorithm } = await import(A + 'chessCorners/adapter.ts');
 const { SADDLE_POINT_REFINER, migrateLibraryDocument } = await import(A + 'legacyConfig.ts');
 if (mod.Threshold !== undefined)
@@ -112,12 +112,15 @@ for (const [label, config] of storedConfigs(chessCornersAlgorithm)) {
 }
 console.log('PASS: ' + checked + ' stored configs (initialConfig + presets) are accepted and round-trip through DetectorConfig');
 
-// 3. The editor starts from the multiscale preset with four pyramid levels, and nothing else
-// departs from the library's single-scale defaults.
-const preset = JSON.parse(mod.DetectorConfig.chessMultiscale().toJson());
-const expected = { ...CHESS_CORNERS_DEFAULTS, multiscale: { pyramid: { ...preset.multiscale.pyramid, levels: 4 } } };
-assertSame('initialConfig', chessCornersAlgorithm.initialConfig, expected);
-console.log('PASS: initialConfig = library defaults + the chessMultiscale() pyramid at 4 levels');
+// 3. The editor starts from the library default, which is the middle of its three levels, and its
+// presets are those levels.
+const levelOf = (cfg) => { const doc = JSON.parse(cfg.toJson()); cfg.free(); return doc; };
+assertSame('initialConfig', chessCornersAlgorithm.initialConfig, levelOf(mod.DetectorConfig.balanced()));
+assertSame('CHESS_CORNERS_FAST', CHESS_CORNERS_FAST, levelOf(mod.DetectorConfig.fast()));
+assertSame('CHESS_CORNERS_THOROUGH', CHESS_CORNERS_THOROUGH, levelOf(mod.DetectorConfig.thorough()));
+assertSame('presets', Object.fromEntries(chessCornersAlgorithm.presets.map((p) => [p.label, p.config])),
+    { Fast: CHESS_CORNERS_FAST, Balanced: CHESS_CORNERS_DEFAULTS, Thorough: CHESS_CORNERS_THOROUGH });
+console.log('PASS: initialConfig = DetectorConfig.balanced(); the presets are fast(), balanced() and thorough()');
 
 // 3b. The Radon strategy: what the form's ChESS | Radon switch loads is the live
 // DetectorConfig.radon(), it round-trips, and it finds corners on the editor's chessboard sample.
@@ -151,21 +154,31 @@ for (const gone of ['ChessRefiner', 'ForstnerConfig'])
 for (const there of ['ImageRefiner', 'Uncertainty', 'OnRefinerReject'])
     if (!(there in mod)) throw new Error(there + ' is missing from the chess-corners exports');
 {
-    const cfg = mod.DetectorConfig.chessMultiscale();
+    const cfg = mod.DetectorConfig.chess();
     if ('refiner' in cfg.strategy.chess)
         throw new Error('strategy.chess.refiner is back (it moved to DetectorConfig.refiner in 2.0)');
     if (!('centerOfMass' in cfg.strategy.chess))
         throw new Error('strategy.chess.centerOfMass is gone');
     if (cfg.refiner !== undefined)
-        throw new Error('the default config has an image refiner: ' + cfg.refiner.kind);
-    // The tuning struct the image refiner starts with (what switching it on in the form seeds,
-    // and what an old deep link's flat "refiner": "saddle_point" stands for).
+        throw new Error('DetectorConfig.chess() has an image refiner: ' + cfg.refiner.kind);
+    // What an old deep link's flat "refiner": "saddle_point" stands for.
     const withSaddle = cfg.withRefiner(mod.ImageRefiner.saddlePoint());
     assertSame('image refiner saddle_point', SADDLE_POINT_REFINER, JSON.parse(withSaddle.toJson()).refiner);
     withSaddle.free();
     cfg.free();
 }
-console.log('PASS: ChessRefiner/ForstnerConfig are gone; the image refiner starts from the library saddle-point tuning');
+console.log('PASS: ChessRefiner/ForstnerConfig are gone; the flat saddle_point refiner is ImageRefiner.saddlePoint()');
+
+// Since 2.2 an omitted refiner is the saddle-point fit and null is none, so the stored documents and
+// the migrated ones always state it: the form would show an absent one as off.
+{
+    const { refiner, ...without } = CHESS_CORNERS_DEFAULTS;
+    const read = (doc) => levelOf(mod.DetectorConfig.fromJson(JSON.stringify(doc))).refiner;
+    assertSame('an omitted refiner', refiner, read(without));
+    if (read({ ...without, refiner: null }) !== null) throw new Error('refiner: null no longer means none');
+    assertSame('a migrated document without a refiner', refiner, migrateLibraryDocument('chess-corners', without).refiner);
+    console.log('PASS: an omitted refiner is the saddle-point fit, null is none');
+}
 
 // chess-corners 2.x REJECTS an unknown key at any level (1.x dropped it), so a document in the
 // old shape must be migrated before it reaches fromJson -- and the migrated one must load.
@@ -187,10 +200,8 @@ console.log('PASS: an old-shape document is rejected by fromJson; its migration 
 
 // 5. Every library default is spelled out, so a field the library adds is noticed (the form
 // shows it from the schema; this tells the maintainer the stored configs do not carry it).
-// The board detectors' document states two more keys than the standalone one: refiner: null and
-// on_refiner_reject (see chessDetectorDefaults.ts); compare the rest by shape.
 assertSame('CALIB_CHESS_DEFAULTS vs chess_config (shape only)',
-    Object.keys(CHESS_CORNERS_DEFAULTS).sort(), Object.keys(CALIB_CHESS_DEFAULTS).filter((k) => k !== 'refiner').sort());
+    Object.keys(CHESS_CORNERS_DEFAULTS).sort(), Object.keys(CALIB_CHESS_DEFAULTS).sort());
 
 // Stride guard. The detector hands back a bare Float32Array, so a stride the
 // type-checker cannot see (9 in 0.11, 7 in 1.x and 2.x -- 2.0 only renamed sigma -> fitStdError) would silently reinterpret
@@ -207,7 +218,7 @@ for (let y = 0; y < H; y++) {
     }
 }
 const STRIDE = 7; // x, y, response, axis0_angle, axis0_fitStdError, axis1_angle, axis1_fitStdError
-const cfg = mod.DetectorConfig.chessMultiscale();
+const cfg = mod.DetectorConfig.balanced();
 const det = mod.ChessDetector.withConfig(cfg);
 cfg.free();
 const raw = det.detect_rgba(rgba, W, H);
@@ -227,6 +238,11 @@ if (!(r0 > 100))
     throw new Error('expected a strong response on a synthetic board, got ' + r0);
 if (!(Math.abs(a0) <= Math.PI + 1e-3) || !(s0 >= 0 && s0 < 1))
     throw new Error('stride 7 misaligned: angle=' + a0 + ' fitStdError=' + s0);
+// Every corner is on its junction, 31.5 + 32k: the refined positions, not just the count.
+for (let i = 0; i < count; i++) {
+    const off = [raw[STRIDE * i], raw[STRIDE * i + 1]].map((v) => Math.abs(v - 31.5 - SQ * Math.round((v - 31.5) / SQ)));
+    if (Math.max(...off) > 0.01) throw new Error('corner ' + i + ' is ' + off + ' px off its junction');
+}
 console.log('PASS: detect_rgba stride is ' + STRIDE + ' (' + count + ' corners, first at ' + x0.toFixed(1) + ',' + y0.toFixed(1) + ')');
 
 // Threshold is an ABSOLUTE floor on the raw response now, not a 0-1 fraction.
@@ -234,7 +250,7 @@ console.log('PASS: detect_rgba stride is ' + STRIDE + ' (' + count + ' corners, 
 // relative UI would have sent (0.2) keeps every corner, and a value far above
 // the response range removes them all.
 function countAt(threshold) {
-    const c = mod.DetectorConfig.chessMultiscale();
+    const c = mod.DetectorConfig.balanced();
     c.threshold = threshold;
     const d = mod.ChessDetector.withConfig(c);
     c.free();
@@ -819,7 +835,7 @@ for (const [name, algo] of Object.entries(adapters)) {
         // the front-end: the old worker's chess_cfg argument overrode params.chess where it was given
         // (the snapshot is a document of the old libraries: moved to the current keys first --
         // refiner out of strategy.chess, charuco scan -> inset_frac, puzzleboard px_per_square dropped)
-        const oldChess = migrateLibraryDocument('chess-corners', old.chess ?? old.params.chess);
+        const oldChess = migrateLibraryDocument('chessboard', { chess: old.chess ?? old.params.chess }).chess;
         const nowChess = name === 'chessboard' ? now.chess : now.params.chess;
         const { chess: _c, ...oldParamsRaw } = old.params;
         const oldParams = name === 'chessboard' ? oldParamsRaw : migrateLibraryDocument(name, oldParamsRaw);
@@ -1034,8 +1050,8 @@ for (const [label, config] of storedConfigs(radsymAlgorithm)) {
 }
 console.log('PASS: ' + n + ' stored configs round-trip through with_config_json');
 
-// 3. What the worker builds from a stored config (library defaults, the document, the derived
-// radius_hint and the refinement without its centre step) is a valid document, read back unchanged.
+// 3. What the worker builds from a stored config (library defaults, the document and the derived
+// radius_hint) is a valid document, read back unchanged.
 const W = ${JSON.stringify(fileURLToPath(new URL("../src/lib/wasm/worker/", import.meta.url)))};
 const { radsymDetectionConfig, handleRadsym } = await import(W + 'radsym.ts');
 const defaults = JSON.parse(mod.default_config_json());
@@ -1048,29 +1064,57 @@ for (const [label, config] of storedConfigs(radsymAlgorithm)) {
 console.log('PASS: the detection config the worker builds round-trips for every stored config');
 
 // 4. The starting config, through the real worker handler on the editor's radsym sample, draws
-// circles on the outer ring edges (outer radius 20-25 px): at least 60 circles, every radius in
-// 18..27. Then every stored config (all four algorithms) and the heatmap run.
+// circles on the outer ring edges (outer radius 20-25 px, less for the far ones): at least 100 circles,
+// every radius in 16..27, every σ known. Then every stored config (all four algorithms) and the heatmap run.
 const start = await handleRadsym(pixels, png.width, png.height, radsymAlgorithm.initialConfig);
 const radii = start.circles.map((c) => c.radius);
-if (start.circles.length < 60) throw new Error('radsym starting config: ' + start.circles.length + ' circles on ringgrid.png, expected >= 60');
-const outside = radii.filter((r) => !(r >= 18 && r <= 27));
-if (outside.length) throw new Error('radsym starting config: radii outside 18..27: ' + outside.slice(0, 5).join(', '));
+if (start.circles.length < 100) throw new Error('radsym starting config: ' + start.circles.length + ' circles on ringgrid.png, expected >= 100');
+const outside = radii.filter((r) => !(r >= 16 && r <= 27));
+if (outside.length) throw new Error('radsym starting config: radii outside 16..27: ' + outside.slice(0, 5).join(', '));
+if (start.circles.some((c) => !(c.center_sigma > 0 && c.center_sigma < 1 && c.radius_sigma > 0 && c.radius_sigma < 1)))
+    throw new Error('radsym starting config: a circle without a plausible σ -- is the row layout still x, y, r, score, ringness, coverage, status, σ, σ?');
 console.log('PASS: radsym starting config on ringgrid.png -> ' + start.circles.length + ' circles, radius ' + Math.min(...radii).toFixed(1) + '..' + Math.max(...radii).toFixed(1));
-// The centres against the ringgrid detector's on the same image: the median distance of the
-// matched circles stays below 0.9 px (0.49 px measured; 1.11 px with the library's radial-centre step).
+// The centres and radii against the ringgrid detector's outer ellipses on the same image: medians
+// 0.38 and 0.13 px measured on radsym 0.7.1.
 const rg = await import('@vitavision/ringgrid');
 await rg.default();
 const rgDetector = new rg.RinggridDetector(rg.default_board_json());
-const rgCentres = JSON.parse(rgDetector.detect_rgba(pixels, png.width, png.height)).detected_markers.map((m) => m.center);
+const rgMarkers = JSON.parse(rgDetector.detect_rgba(pixels, png.width, png.height)).detected_markers;
 rgDetector.free();
-const centreErrors = start.circles
-    .map((c) => Math.min(...rgCentres.map(([x, y]) => Math.hypot(x - c.x, y - c.y))))
-    .filter((d) => d < 8)
-    .sort((a, b) => a - b);
-const medianError = centreErrors[Math.floor(centreErrors.length / 2)];
-if (centreErrors.length < 60 || !(medianError < 0.9))
-    throw new Error('radsym centres vs ringgrid: ' + centreErrors.length + ' matched, median ' + medianError + ' px, expected >= 60 and < 0.9');
-console.log('PASS: radsym centres agree with ringgrid centres: ' + centreErrors.length + ' matched, median ' + medianError.toFixed(2) + ' px');
+const medianOf = (values) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+const matched = rgMarkers.flatMap(({ center: [x, y], ellipse_outer: { a, b } }) => {
+    const nearest = start.circles.map((c) => [Math.hypot(x - c.x, y - c.y), Math.abs(c.radius - Math.sqrt(a * b))]).sort((p, q) => p[0] - q[0])[0];
+    return nearest[0] < 8 ? [nearest] : [];
+});
+const [centreError, radiusError] = [medianOf(matched.map((m) => m[0])), medianOf(matched.map((m) => m[1]))];
+if (matched.length < 78 || !(centreError < 0.45) || !(radiusError < 0.2))
+    throw new Error('radsym vs ringgrid: ' + matched.length + ' of ' + rgMarkers.length + ' markers, median centre ' + centreError + ' px, radius ' + radiusError + ' px, expected >= 78, < 0.45, < 0.2');
+console.log('PASS: radsym agrees with ringgrid: ' + matched.length + ' of ' + rgMarkers.length + ' markers, median centre ' + centreError.toFixed(2) + ' px, radius ' + radiusError.toFixed(2) + ' px');
+
+// 4b. Discs with known centres and radii (soft edges, noise): all four algorithms find every one, the
+// circles are within 0.05 px, and the reported σ is the size of the error.
+{
+    let state = 7;
+    const random = () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 2 ** 32;
+    const normal = () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+    const [w, h] = [640, 480];
+    const discs = Array.from({ length: 48 }, (_, i) => ({ x: 40 + 78 * (i % 8) + 6 * random(), y: 42 + 78 * Math.floor(i / 8) + 6 * random(), r: 18.5 + 7 * random() }));
+    const scene = new Uint8Array(w * h * 4).fill(255);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const inside = Math.max(...discs.map((d) => Math.min(1, Math.max(0, 0.5 - (Math.hypot(x - d.x, y - d.y) - d.r) / 1.6))));
+        scene.fill(Math.round(Math.min(255, Math.max(0, 200 - 150 * inside + 8 * normal()))), (y * w + x) * 4, (y * w + x) * 4 + 3);
+    }
+    const config = { ...radsymAlgorithm.initialConfig.config, radii: radiusRange(18, 26) };
+    for (const algorithm of ['frst', 'frst_fused', 'rsd', 'rsd_fused']) {
+        const { circles, summary } = await handleRadsym(scene, w, h, { algorithm, config });
+        const errors = discs.map((d) => circles.map((c) => [Math.hypot(c.x - d.x, c.y - d.y), Math.abs(c.radius - d.r)]).sort((p, q) => p[0] - q[0])[0]);
+        const worst = [0, 1].map((k) => Math.max(...errors.map((e) => e[k])));
+        const ratio = medianOf(errors.map((e) => e[0])) / summary.median_sigma_px;
+        if (circles.length !== discs.length || Math.max(...worst) > 0.05 || !(ratio > 0.5 && ratio < 2))
+            throw new Error('radsym ' + algorithm + ' on discs: ' + circles.length + ' of ' + discs.length + ', worst ' + worst + ' px, error / σ ' + ratio);
+        console.log('PASS: radsym ' + algorithm + ' on 48 noisy discs: all found, worst centre ' + worst[0].toFixed(3) + ' px, radius ' + worst[1].toFixed(3) + ' px, median error ' + ratio.toFixed(2) + ' σ');
+    }
+}
 for (const [label, config] of storedConfigs(radsymAlgorithm)) {
     const result = await handleRadsym(pixels, png.width, png.height, config);
     if (result.circles.length === 0) throw new Error('radsym ' + label + ': no circles on ringgrid.png');
@@ -1080,7 +1124,7 @@ const cfg = radsymDetectionConfig(defaults, radsymAlgorithm.initialConfig.config
 for (const algorithm of ['frst', 'frst_fused', 'rsd', 'rsd_fused']) {
     const p = mod.RadSymProcessor.with_config_json(JSON.stringify(cfg));
     const detailed = p.detect_circles_detailed_with(new Uint8Array(32 * 32 * 4).fill(128), 32, 32, algorithm);
-    if (detailed.length % 8 !== 0) throw new Error('detect_circles_detailed_with stride is not 8 for ' + algorithm);
+    if (detailed.length % 9 !== 0) throw new Error('detect_circles_detailed_with stride is not 9 for ' + algorithm);
     const hm = p.response_heatmap(new Uint8Array(32 * 32 * 4).fill(128), 32, 32, algorithm, 'magma');
     if (!(hm instanceof Uint8Array) || hm.length !== 32 * 32 * 4) throw new Error('response_heatmap wrong output for ' + algorithm);
     p.free();
@@ -1181,6 +1225,51 @@ for (const [algo, handle, tolerance] of [
     }
     worst.px <= tolerance.px && worst.deg <= tolerance.deg || fail(algo.id + ' on parts.png: worst ' + JSON.stringify(worst) + ', tolerance ' + JSON.stringify(tolerance));
     console.log('PASS: ' + algo.id + ' finds the 6 brackets: worst ' + worst.px.toFixed(3) + ' px, ' + worst.deg.toFixed(3) + ' deg (tolerance ' + tolerance.px + ' px, ' + tolerance.deg + ' deg)');
+}
+
+// 3b. corrmatch's searches and saved settings: the stored rotation is what \`rotation: {}\` runs, the
+// min score separates the copies from the best wrong place, a scale search finds a resized copy and the
+// box is drawn at its size, and a document saved for corrmatch 0.2 runs (the raw one is rejected).
+{
+    const { migrateLegacyConfig } = await import(A + 'legacyConfig.ts');
+    const { mergeConfig } = await import(W + 'util.ts');
+    const region = seeded(templateMatchAlgorithm, 'parts', parts);
+    const start = templateMatchAlgorithm.initialConfig;
+    const run = (overrides, img = parts) => handleTemplateMatch(...img, mergeConfig(start, overrides), region);
+    const positions = ({ matches }) => JSON.stringify(matches);
+    const reference = await run({});
+    positions(await run({ compile: { rotation: {} } })) === positions(reference) || fail('FULL_ROTATION is not what rotation: {} runs');
+    const all = (await run({ match: { min_score: null } })).matches.map((m) => m.score).sort((a, b) => b - a);
+    const [copy, wrong] = [all[PARTS.length - 1], all[PARTS.length]];
+    copy > 0.98 && wrong < 0.65 || fail('template-match scores: worst copy ' + copy + ', best wrong place ' + wrong + ' -- recheck the min score of 0.7');
+
+    // The bracket, 1.13 times its size and turned by 20 degrees, over the fifth copy.
+    const [pixels, width, height] = parts;
+    const [scale, turn, cx, cy] = [1.13, 20 * RAD, PARTS[4].x, PARTS[4].y];
+    const resized = new Uint8Array(pixels);
+    const [bx, by] = [region.x + (region.width - 1) / 2, region.y + (region.height - 1) / 2];
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+        const u = (Math.cos(turn) * (x - cx) + Math.sin(turn) * (y - cy)) / scale + bx;
+        const v = (-Math.sin(turn) * (x - cx) + Math.cos(turn) * (y - cy)) / scale + by;
+        if (u < region.x || v < region.y || u > region.x + region.width - 1 || v > region.y + region.height - 1) continue;
+        const [i, j, a, b] = [Math.floor(u), Math.floor(v), u % 1, v % 1];
+        const at = (p, q) => pixels[(q * width + p) * 4];
+        resized.fill(Math.round((1 - a) * (1 - b) * at(i, j) + a * (1 - b) * at(i + 1, j) + (1 - a) * b * at(i, j + 1) + a * b * at(i + 1, j + 1)), (y * width + x) * 4, (y * width + x) * 4 + 3);
+    }
+    const nearest = (result) => templateMatchAlgorithm.toFeatures(result, 'run').map(bboxToShape).sort((p, q) => Math.hypot(p.cx - cx, p.cy - cy) - Math.hypot(q.cx - cx, q.cy - cy))[0];
+    const box = nearest(await run({ compile: { scale: {} } }, [resized, width, height]));
+    Math.hypot(box.cx - cx, box.cy - cy) < 0.1 && Math.abs(box.width / region.width - scale) < 0.01 && Math.abs(box.height / region.height - scale) < 0.01
+        || fail('template-match with a scale search: ' + JSON.stringify(box) + ', expected ' + scale + ' x at ' + cx + ', ' + cy);
+
+    const saved = {
+        compile: { max_levels: 6, coarse_step_deg: 10, min_step_deg: 0.5, fill_value: 0, precompute_coarsest: true },
+        match: { metric: 'zncc', rotation: 'enabled', parallel: false, max_image_levels: 6, beam_width: 8, per_angle_topk: 3, nms_radius: 6, roi_radius: 8, angle_half_range_steps: 1, min_var_i: 1e-8, min_score: 0.7 },
+        top_k: 20,
+    };
+    const rejected = await handleTemplateMatch(...parts, saved, region).then(() => '', String);
+    rejected.includes('unknown field') || fail('corrmatch accepts a 0.2 document: ' + rejected);
+    positions(await handleTemplateMatch(...parts, migrateLegacyConfig('template-match', saved), region)) === positions(reference) || fail('a migrated corrmatch 0.2 document gives other matches');
+    console.log('PASS: template-match: copies score ' + copy.toFixed(3) + ' and more, the best wrong place ' + wrong.toFixed(3) + '; a 1.13 x copy is outlined at ' + (box.width / region.width).toFixed(3) + ' x; a 0.2 document is migrated');
 }
 
 // 4. plate.png: the slot's two edges and its width.
@@ -1365,7 +1454,7 @@ const load = (name) => { const png = PNG.sync.read(readFileSync('public/' + name
 const board = load('chessboard.png');
 
 // 1. positionCovariance(): 3 floats per corner, finite with the propagated uncertainty, NaN with it
-//    off, on both strategies; none on upscaled input. Through the worker handler, every corner
+//    off, on both strategies. Through the worker handler, every corner
 //    carries one and the summary has the median σ and the noise σ.
 for (const [label, base] of [['ChESS (editor start)', initialConfig], ['Radon', radonConfig]]) {
     for (const on of [false, true]) {
@@ -1388,14 +1477,18 @@ for (const [label, base] of [['ChESS (editor start)', initialConfig], ['Radon', 
     console.log('PASS: ' + label + ': covariance 3 x ' + result.corners.length + ' finite (NaN when off), median σ ' + result.summary.median_sigma_px.toFixed(3) + ' px, noise σ ' + result.summary.noise_sigma.toFixed(3));
 }
 {
-    const result = await handleChessCorners(board.px(), board.w, board.h, { ...initialConfig, upscale: { fixed: 2 }, uncertainty: PROPAGATED_UNCERTAINTY });
-    if (result.corners.some((c) => c.covariance) || result.summary.median_sigma_px !== null)
-        throw new Error('upscaled input now reports a covariance: revisit the "No position uncertainty" diagnostic');
-    console.log('PASS: upscaled input reports no covariance (' + result.corners.length + ' corners), as the diagnostic says');
+    // Upscaled input: only the image refiner reports one, as the "No position uncertainty" diagnostic says.
+    const upscaled = (refiner) => handleChessCorners(board.px(), board.w, board.h, { ...initialConfig, refiner, upscale: { fixed: 2 }, uncertainty: PROPAGATED_UNCERTAINTY });
+    const [without, refined] = [await upscaled(null), await upscaled(initialConfig.refiner)];
+    if (without.corners.some((c) => c.covariance) || without.summary.median_sigma_px !== null)
+        throw new Error('upscaled input without an image refiner now reports a covariance: revisit the "No position uncertainty" diagnostic');
+    const carried = refined.corners.filter((c) => c.covariance).length;
+    if (carried < 77) throw new Error('upscaled input with the image refiner: only ' + carried + ' corners with a covariance');
+    console.log('PASS: upscaled input reports a covariance for ' + carried + '/' + refined.corners.length + ' corners with the image refiner, for none without');
 }
 
 // 2. The heatmaps' sizes and placement. The ChESS response is one value per image pixel; the Radon
-//    heatmap is at its working scale, and its maxima sit on the detected corners once placed
+//    heatmap is at its working scale, and its maxima sit on the unrefined corners once placed
 //    (parabolic peak of the raw map, mapped through the same offset the handler uses).
 {
     const map = await handleChessCornersHeatmap(board.px(), board.w, board.h, initialConfig, 'magma');
@@ -1414,7 +1507,7 @@ const peak = (a, w, h, hx, hy, r) => {
     return [bx + fit(a[by * w + bx - 1], bv, a[by * w + bx + 1]), by + fit(a[(by - 1) * w + bx], bv, a[(by + 1) * w + bx])];
 };
 for (const upscale of [1, 2]) {
-    const config = { ...radonConfig, ...(upscale > 1 && { upscale: { fixed: upscale } }) };
+    const config = { ...radonConfig, refiner: null, ...(upscale > 1 && { upscale: { fixed: upscale } }) };
     const cfg = mod.DetectorConfig.fromJson(JSON.stringify(config));
     const det = mod.ChessDetector.withConfig(cfg);
     cfg.free();

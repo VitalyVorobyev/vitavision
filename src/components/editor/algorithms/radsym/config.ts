@@ -3,8 +3,9 @@ import type { AlgorithmPreset, ConfigDocument } from "../types";
 
 /*
  * The config is `{ algorithm, config }`. `config` is the package's `DetectCirclesConfig`
- * document (`schemas/detect_circles_config.json`); the proposal algorithm is an argument of
- * the WASM call of its own, not a field of that document, so the app holds it beside it.
+ * document (`schemas/detect_circles_config.json`). The proposal algorithm is held beside it: the
+ * heatmap call takes it as an argument and ignores the document's `proposer`, and so does the
+ * detection call the worker uses.
  */
 
 /** `default_config_json()` of @vitavision/radsym. */
@@ -12,28 +13,19 @@ export const RADSYM_DEFAULTS: ConfigDocument = {
     radii: [3, 5, 7, 9, 11],
     polarity: "Both",
     radius_hint: 10,
-    min_score: 0,
+    proposer: "frst",
+    min_score: 0.5,
     gradient_operator: "Sobel",
     roi: null,
     advanced: {
         frst: { alpha: 2, gradient_threshold: 0, smoothing_factor: 0.5 },
         nms: { radius: 5, threshold: 0, max_detections: 1000 },
-        scoring: {
-            sampling: { num_angular_samples: 64, num_radial_samples: 9 },
-            annulus_margin: 0.3,
-            min_samples: 8,
-            weight_ringness: 0.6,
-            weight_coverage: 0.4,
-        },
+        scoring: { num_angular_samples: 64, annulus_margin: 0.3, min_samples: 8 },
         refinement: {
             max_iterations: 10,
             convergence_tol: 0.1,
             max_center_drift: 0.5,
-            advanced: {
-                annulus_margin: 0.3,
-                radial_center: { patch_radius: 12, gradient_threshold: 0.0001 },
-                sampling: { num_angular_samples: 64, num_radial_samples: 9 },
-            },
+            advanced: { annulus_margin: 0.3, gradient_threshold: 0.0001, num_angular_samples: 64 },
         },
     },
 };
@@ -46,18 +38,15 @@ const base = (config: ConfigDocument): ConfigDocument => ({ algorithm: "frst", c
 
 /*
  * The editor's start is tuned on its sample, `public/ringgrid.png`: circles on the outer edge of
- * the dark rings (outer radius 20–25 px). The band is narrow on purpose: `frst` picks each
- * circle's radius from its scale map, which favours the smallest radius in the range, and the
- * other algorithms draw every circle at the middle of the range, so a narrow range is what keeps
- * the drawn radius honest. A support score of 0.85 keeps the rings (≥ 0.86) and drops the
- * background (≈ 0.65–0.75). The worker derives `radius_hint` and fixes the refinement
- * (`radsymDetectionConfig`).
+ * the dark rings (outer radius 20–25 px). The range is narrow because the rings are close
+ * together: over 8–40 px the votes of neighbours mix, and 81 circles are found instead of 120
+ * (radsym 0.7.1). The library's min score of 0.5 separates them from the background: the rings
+ * score 0.76 and more, everything else 0.11 and less.
  */
 export const initialConfig: ConfigDocument = base(
     mergeConfig(RADSYM_DEFAULTS, {
         radii: radiusRange(20, 25),
         polarity: "Dark",
-        min_score: 0.85,
         advanced: { frst: { smoothing_factor: 0.2 }, nms: { radius: 15, max_detections: 150 } },
     }),
 );

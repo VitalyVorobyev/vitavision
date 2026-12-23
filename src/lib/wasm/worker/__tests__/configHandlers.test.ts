@@ -170,12 +170,12 @@ describe("handleChessCorners", () => {
 
 describe("handleRadsym", () => {
     const config = { algorithm: "rsd_fused", config: { radii: [5, 6, 7], polarity: "Dark" } };
-    // The library defaults, the document over them, the derived hint and the refinement without its centre step.
+    // The library defaults, the document over them, and the derived hint.
     const sent = {
         radii: [5, 6, 7],
         polarity: "Dark",
         radius_hint: 6,
-        advanced: { refinement: { max_iterations: 10, convergence_tol: 0.1, max_center_drift: 1e-6 } },
+        advanced: { refinement: { max_iterations: 10, convergence_tol: 0.1, max_center_drift: 0.5 } },
     };
 
     it("builds the processor from the defaults and the document, and detects with the chosen algorithm", async () => {

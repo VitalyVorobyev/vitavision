@@ -7,6 +7,7 @@ domain: calibration
 tasks: [hand-eye-calibration]
 author: "Vitaly Vorobyev"
 difficulty: advanced
+quality: canonical
 prerequisites: [hand-eye-calibration]
 
 failureModes: []
@@ -82,6 +83,12 @@ R = \Bigl(1 - \tfrac{|P_r|^2}{2}\Bigr) I + \tfrac{1}{2}\Bigl(P_r P_r^T + \alpha 
 \qquad
 \alpha = \sqrt{4 - |P_r|^2}.
 $$
+
+Taking the trace and the skew part of this formula gives the inverse, valid for $\theta < \pi$, with $\mathrm{vee}([v]_\times) = v$:
+
+$$
+P_r = \frac{\mathrm{vee}(R - R^T)}{\sqrt{1 + \operatorname{tr} R}}.
+$$
 :::
 
 Write $P_{g_{ij}}$, $P_{c_{ij}}$, $P_{cg}$ for the modified Rodrigues vectors of $R_{g_{ij}}$, $R_{c_{ij}}$, $R_{cg}$. The rotation block of $AX=XB$ admits a linear constraint on an unscaled axis $P_{cg}'$ that is parallel to $P_{cg}$ and grows as $\tan(\theta_{cg}/2)\,n_{cg}$:
@@ -108,7 +115,7 @@ The skew matrix $[P_{g_{ij}} + P_{c_{ij}}]_\times$ has rank 2, and so does $R_{g
 ::input[Station observations $\{(H_{g_i}, H_{c_i})\}_{i=1}^{N}$ with $N \geq 3$.]
 ::output[Camera-to-gripper transform $H_{cg} = \begin{bmatrix} R_{cg} & T_{cg} \\ 0 & 1 \end{bmatrix}$.]
 
-1. Choose $M \geq 2$ station pairs $(i, j)$. Prefer pairs with large rotation angles and pairwise non-parallel axes.
+1. Choose $M \geq 2$ station pairs $(i, j)$. Prefer pairs with large rotation angles, kept below $\pi$ because the sign of $P_r$ is ambiguous there, and with pairwise non-parallel axes.
 2. For each pair, compute $H_{g_{ij}} = H_{g_j}^{-1} H_{g_i}$ and $H_{c_{ij}} = H_{c_j} H_{c_i}^{-1}$. Convert $R_{g_{ij}}$ and $R_{c_{ij}}$ to modified Rodrigues vectors $P_{g_{ij}}$ and $P_{c_{ij}}$.
 3. Stack the rotation constraint over all pairs into a $3M \times 3$ system $A_R\,P_{cg}' = b_R$ and solve by linear least squares.
 4. Recover the modified Rodrigues vector and rotation matrix:
@@ -124,7 +131,7 @@ The skew matrix $[P_{g_{ij}} + P_{c_{ij}}]_\times$ has rank 2, and so does $R_{g
 
 # Implementation
 
-Two-stage solver in Rust. The same matrix is filled twice — once for the rotation system, once for the translation system — and solved with a least-squares pseudoinverse. The lines map directly to steps 3–5 of the procedure.
+Two-stage solver in Rust. The same matrix is filled twice — once for the rotation system, once for the translation system — and solved with a least-squares pseudoinverse. The lines map directly to steps 3–5 of the procedure; the $\theta_{cg} = \pi$ branch of step 6 is not included. Each input tuple is $(R_{g_{ij}}, T_{g_{ij}}, R_{c_{ij}}, T_{c_{ij}})$.
 
 ```rust
 use nalgebra::{DMatrix, DVector, Matrix3, Vector3};
@@ -137,15 +144,11 @@ fn skew(v: &Vector3<f64>) -> Matrix3<f64> {
     )
 }
 
-// Precondition: 0 <= theta < pi; divides by sin(theta), so it is ill-conditioned near pi and fails at theta = pi.
+// vee(R - R^T) / sqrt(1 + tr R). Precondition: theta < pi; ill-conditioned near pi.
 fn rodrigues_of(r: &Matrix3<f64>) -> Vector3<f64> {
-    let cos_t = ((r.trace() - 1.0) * 0.5).clamp(-1.0, 1.0);
-    let theta = cos_t.acos();
-    if theta.abs() < 1e-12 { return Vector3::zeros(); }
-    let axis = Vector3::new(r[(2,1)] - r[(1,2)],
-                            r[(0,2)] - r[(2,0)],
-                            r[(1,0)] - r[(0,1)]) / (2.0 * theta.sin());
-    2.0 * (theta * 0.5).sin() * axis
+    Vector3::new(r[(2,1)] - r[(1,2)],
+                 r[(0,2)] - r[(2,0)],
+                 r[(1,0)] - r[(0,1)]) / (1.0 + r.trace()).sqrt()
 }
 
 fn rot_from_rodrigues(p: &Vector3<f64>) -> Matrix3<f64> {
@@ -201,8 +204,9 @@ fn solve_handeye(pairs: &[(Matrix3<f64>, Vector3<f64>,
 | Translation handling | second linear solve, biased by Stage 1 rotation error | solved together with the rotation from the same SVD null space |
 | Min stations | 3 (two motion pairs) | 3 (two motion pairs) |
 | Singular configurations | hand-eye rotation $\theta_{cg} = \pi$ requires explicit branch handling | no special case for $\theta_{cg} = \pi$; a motion without rotation has no screw axis |
+| All rotation axes parallel | not solvable | not solvable: the rank of the system falls from 6 to 5 and one translation parameter stays free |
 
-Editorial judgement, not from the Tsai-Lenz paper: choose Tsai-Lenz when (1) you want a clean two-stage decomposition where rotation and translation can be inspected separately — useful for diagnosing which component is the dominant error source; (2) the implementation simplicity of the modified Rodrigues parametrisation matters more than singularity safety; (3) the hand-eye rotation angle $\theta_{cg}$ is not near $\pi$. Choose Daniilidis when (1) $\theta_{cg}$ can reach $\pi$; (2) more than two motions are available, especially if their rotation axes vary little. In Daniilidis's simulations the dual-quaternion solver had lower error than a two-step solver (Chou and Kamel's, not Tsai-Lenz). As the axes became less varied its rotation error did not grow, although its translation error did. With only two motions he reports the same behaviour for both.
+Editorial judgement, not from the Tsai-Lenz paper: choose Tsai-Lenz when (1) you want a clean two-stage decomposition where rotation and translation can be inspected separately — useful for diagnosing which component is the dominant error source; (2) the implementation simplicity of the modified Rodrigues parametrisation matters more than singularity safety; (3) the hand-eye rotation angle $\theta_{cg}$ is not near $\pi$. Choose Daniilidis when (1) $\theta_{cg}$ can reach $\pi$; (2) more than two motions are available, especially if their rotation axes vary little without being parallel. In Daniilidis's simulations the dual-quaternion solver had lower error than a two-step solver (Chou and Kamel's, not Tsai-Lenz). As the axes became less varied its rotation error did not grow, although its translation error did. With only two motions he reports the same behaviour for both.
 
 ## When to choose Tsai-Lenz over Horaud-Dornaika
 

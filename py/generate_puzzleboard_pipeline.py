@@ -26,9 +26,9 @@ STAGES = [
     "Subpixel refine\n3×3 centroid",
     "9-NN + Kruskal\nMSF grid",
     "Bit read at\nedge midpoints",
-    "Majority vote\n(3 repetitions)",
+    "Majority vote\n(period 3)",
     "Cross-correlate\nA, A', B, B'",
-    "Decode (u, v)\nmod 167",
+    "Decode (u, v)\nmod 501",
 ]
 
 OUTPUT = REPO_ROOT / "content" / "images" / "puzzleboard" / "pipeline.svg"

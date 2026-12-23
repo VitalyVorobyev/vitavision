@@ -105,7 +105,7 @@ nodes:
     page: puzzleboard
     area: targets
     role: frontier
-    takeaway: "Overlays the checkerboard with binary circles encoding a 501×501 de Bruijn map: any local 3×3 neighbourhood of decoded corners yields an absolute grid position, tolerating up to 40% corrupted bits."
+    takeaway: "Overlays the checkerboard with binary circles encoding a 501×501 de Bruijn map: any local 3×3 neighbourhood of decoded corners yields an absolute grid position; majority voting absorbs misread bits."
     remark: "Backward compatible: the edge-midpoint circles do not interfere with the saddle test, so a generic checkerboard corner detector still locates corners on a PuzzleBoard; position decoding is additive."
   - id: q-target-robustness
     question: Once the target identifies itself, what is left for the detector to be robust to — and does the corner response still matter?
@@ -382,7 +382,7 @@ A fifth move replaces the hand-crafted response function itself with one learned
 
 ## The target identifies itself
 
-[PuzzleBoard](/atlas/puzzleboard) closes the loop by redesigning the target rather than the detector. It finds saddle-point corners from a Hessian response, the same family used by ROCHADE and Laureano, then builds a 9-nearest-neighbour graph over them, disambiguates direct grid edges from diagonals using the Hessian eigenvector directions at each corner, and reconstructs the grid with a Kruskal minimum spanning forest. What is new is what happens next: every checkerboard edge carries one bit, encoded as a small circle at the edge midpoint, and the full $501 \times 501$ pattern is the superposition of two binary de Bruijn factor maps. Reading the circles near a detected corner and cross-correlating against the two factor maps recovers that corner's absolute grid coordinate directly — no boundary marker, no full-pattern requirement. Majority voting across the pattern's built-in bit repetition tolerates up to 40% of the raw observed bits being corrupted before decoding fails. The circles are strictly additive: a generic checkerboard corner detector still locates corners on a PuzzleBoard, since the position decoding rides on top of the saddle test without interfering with it.
+[PuzzleBoard](/atlas/puzzleboard) closes the loop by redesigning the target rather than the detector. It finds saddle-point corners from a Hessian response, the same family used by ROCHADE and Laureano, then builds a 9-nearest-neighbour graph over them, disambiguates direct grid edges from diagonals using the Hessian eigenvector directions at each corner, and reconstructs the grid with a Kruskal minimum spanning forest. What is new is what happens next: every checkerboard edge carries one bit, encoded as a small circle at the edge midpoint, and the full $501 \times 501$ pattern is the superposition of two binary de Bruijn factor maps. Reading the circles near a detected corner and cross-correlating against the two factor maps recovers that corner's absolute grid coordinate directly — no boundary marker, no full-pattern requirement. Majority voting across the pattern's built-in bit repetition absorbs misread bits: on a large enough board the paper reports a tolerance of up to 40% wrong bits after voting, though [the guaranteed limit is lower](/atlas/puzzleboard). The circles are strictly additive: a generic checkerboard corner detector still locates corners on a PuzzleBoard, since the position decoding rides on top of the saddle test without interfering with it.
 
 ## What remains for the detector to be robust to
 

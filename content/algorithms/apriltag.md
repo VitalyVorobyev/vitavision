@@ -1,11 +1,12 @@
 ---
 title: "AprilTag"
 date: 2026-12-13
-summary: "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that removes the false positives the permissive detector lets through."
+summary: "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that reduces the false positives the permissive detector lets through."
 tags: ["fiducial-markers", "classical"]
 domain: targets
 author: "Vitaly Vorobyev"
 difficulty: intermediate
+quality: canonical
 prerequisites: [homography, pose-estimation, pinhole-camera-model, image-gradient]
 failureModes: []
 sources:
@@ -26,6 +27,8 @@ Detect planar square tags in a single image, each carrying a small binary payloa
 The system has two components. The tag detector is deliberately permissive: its quad search has a very low false-negative rate and consequently a high false-positive rate. The coding system then rejects the false quads by requiring the sampled payload to be close to a code word of a code book designed for this purpose.
 
 # Algorithm
+
+A tag is a square grid of cells. The $n$ payload bits form a $\sqrt{n} \times \sqrt{n}$ grid, and the surrounding borders, which contain known black and known white cells, add 4 cells to each dimension: a 36-bit tag spans $10 \times 10$ cells.
 
 ## Line segments by gradient clustering
 
@@ -54,7 +57,13 @@ H = s\,P\,E = s
 \begin{bmatrix} R_{00} & R_{01} & T_x \\ R_{10} & R_{11} & T_y \\ R_{20} & R_{21} & T_z \\ 0 & 0 & 1 \end{bmatrix},
 $$
 
-so that, for example, $h_{00} = s R_{00} f_x$, $h_{01} = s R_{01} f_x$, $h_{02} = s T_x f_x$. The matrix has no principal-point terms, so image coordinates are taken relative to the principal point. The scale $s$ is the geometric average of the magnitudes of the two known rotation columns, its sign is fixed by requiring $T_z < 0$ (the paper's convention puts a visible tag at negative $T_z$), and the third rotation column is the cross product of the first two. Because the estimate does not guarantee an orthonormal matrix, $R$ is replaced by the nearest rotation in Frobenius norm via polar decomposition. See [pose estimation](/atlas/pose-estimation) for the general problem and [pinhole camera model](/atlas/pinhole-camera-model) for $P$.
+so that, for example, $h_{00} = s R_{00} f_x$, $h_{01} = s R_{01} f_x$, $h_{02} = s T_x f_x$. The matrix has no principal-point terms, so image coordinates are taken relative to the principal point. $R$ and $T$ map tag coordinates to camera coordinates. The scale $s$ is the geometric average of the magnitudes of the two known rotation columns, its sign is fixed by requiring $T_z < 0$ (the paper's convention puts a visible tag at negative $T_z$), and the third rotation column is the cross product of the first two. Because the estimate does not guarantee an orthonormal matrix, $R$ is replaced by the nearest rotation in Frobenius norm via polar decomposition. $T$ comes out in tag units and is multiplied by the physical length of one unit (half the tag side when the corners are at $(\pm 1, \pm 1)$).
+
+:::warning
+The sign rule depends on the camera frame and the image axes. With positive $f_x, f_y$ and the usual pixel axes ($u$ right, $v$ down), only $T_z > 0$ gives a right-handed camera frame ($x$ right, $y$ down, $z$ forward). $T_z < 0$ fits an image with $v$ pointing up, or $-f_x$ in $P$ ($x$ right, $y$ up, $z$ backward). Changing the rule flips the sign of $s$, which negates $T$ and the first two columns of $R$ and leaves the third unchanged; with the wrong rule the four corners still reproject correctly, but the pose is wrong.
+:::
+
+See [pose estimation](/atlas/pose-estimation) for the general problem and [pinhole camera model](/atlas/pinhole-camera-model) for $P$.
 
 ## Payload decoding
 
@@ -100,14 +109,36 @@ The family 25h9 is used in the paper's complexity experiment (its code count is 
 
 # Implementation
 
-The merge test of the clustering step. Each component's direction interval is stored unwrapped (it may extend below 0 or above $2\pi$) and spans much less than $\pi$, so the $2\pi$ wrap-around that $D(\cdot)$ must handle reduces to shifting one interval by a multiple of $2\pi$ before taking the union. The units of $K_D$ and $K_M$ follow those of direction and magnitude; the paper gives none.
+The pose step for pixel axes $u$ right, $v$ down, from a homography expressed relative to the principal point:
+
+```rust
+use nalgebra::{Matrix3, Vector3};
+
+/// Factor H = s P E (image coordinates relative to the principal point).
+/// Returns (R, T), T in tag units, in the camera frame x right, y down, z forward.
+fn pose_from_homography(h: &Matrix3<f64>, fx: f64, fy: f64) -> (Matrix3<f64>, Vector3<f64>) {
+    // Undo the focal lengths: the columns become s*r0, s*r1, s*T.
+    let m = Matrix3::from_diagonal(&Vector3::new(1.0 / fx, 1.0 / fy, 1.0)) * h;
+    let (c0, c1) = (m.column(0), m.column(1));
+    let mut s = (c0.norm() * c1.norm()).sqrt(); // geometric average
+    if m[(2, 2)] < 0.0 { s = -s; }              // visible tag: T.z > 0 in this frame
+    let (r0, r1, t) = (c0 / s, c1 / s, m.column(2) / s);
+    let q = Matrix3::from_columns(&[r0, r1, r0.cross(&r1)]);
+    // Orthogonal polar factor: the nearest rotation in Frobenius norm.
+    let svd = q.svd(true, true);
+    (svd.u.unwrap() * svd.v_t.unwrap(), t)
+}
+```
+
+The merge test of the clustering step. Each component's direction interval is stored unwrapped (it may extend below 0 or above $2\pi$). Components of useful edges span much less than $\pi$, so the $2\pi$ wrap-around that $D(\cdot)$ must handle reduces to shifting one interval by a multiple of $2\pi$ before taking the union. Directions are in radians here, and $K_D$ must be in the same unit: with $K_D = 100$ rad the direction condition would accept any union of up to 15 pixels.
 
 ```rust
 use std::f64::consts::TAU;
 
 /// Summary of a pixel component: pixel count and the [min, max] range of
 /// gradient direction and of gradient magnitude over its pixels. The direction
-/// interval is kept unwrapped (it may extend past 0 or 2*pi) and spans < pi.
+/// interval is in radians, kept unwrapped (it may extend past 0 or 2*pi); the
+/// wrap-around shift assumes that it spans < pi.
 #[derive(Clone, Copy)]
 struct Component {
     size: usize,
@@ -151,7 +182,7 @@ fn should_merge(n: &Component, m: &Component, k_d: f64, k_m: f64) -> bool {
 - The minimum distance of the proposed codes holds by construction, whereas the paper's comparison shows other systems' code books containing some very similar code words. On a corpus of 180,829 natural images containing none of these tags, the paper ranks the false-positive rates of the 36h10 code (generated with minimum complexity 10) below those of the ARToolkitPlus BCH code and ARTag. The lowest rates in the same test belong to 36h15 and ARToolkitPlus-Simple, which the paper attributes to their much smaller code books (27 and 512 codes); per code, ARToolkitPlus-Simple performs about the same as 36h10.
 - Evidence for localisation accuracy is synthetic: ray-traced $400 \times 400$ images with a pinhole camera of focal length 400 pixels. Orientation error is much lower than ARToolkitPlus's, and the detection rate holds up at larger off-axis angles; the paper reports reliable detection to 50 m, against a detection rate under 50% at about 25 m for ARToolkitPlus, with the tag facing the camera (the off-axis experiment fixes the range instead); the paper does not state the simulated tag size, so these distances apply only to its setup. The paper gives no real-world quantitative evaluation of localisation (its real-image experiment measures false positives only) and states that real performance will be lower because of noise, lighting variation, lens distortion and tag non-planarity.
 - Segmentation is sensitive to noise unless the image is low-pass filtered, and higher image resolutions raise the runtime significantly because of the graph clustering. The paper's Java implementation runs at 30 fps on VGA images (Intel Core2, 2.6 GHz), although the method is generally more expensive than ARToolkitPlus's.
-- The payload is small by design; the paper contrasts it with QR codes, which carry hundreds of bytes. Non-planarity is named only as a non-ideality; the paper does not analyse it.
+- The payload is small by design; the paper contrasts it with QR codes, which carry hundreds of bytes. The abstract claims robustness to warping and the worked example (Fig. 2) uses tags that are not rigidly planar, but the paper does not quantify the effect of non-planarity.
 
 # References
 

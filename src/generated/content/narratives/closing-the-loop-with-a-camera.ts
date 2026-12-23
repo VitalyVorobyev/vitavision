@@ -33,6 +33,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/hand-eye-calibration",
       "area": "handeye",
       "year": 1995,
+      "quality": "canonical",
       "role": "concept",
       "takeaway": "Estimates the fixed rigid transform between a hand-mounted camera and the hand from pairs of motions, conjugated by the unknown transform as A X = X B. Variants add a second unknown (A X = Z B) or an unknown scale.",
       "remark": "Hand-eye calibration supplies the constant camera-to-effector transform used in the eye-in-hand Jacobian of visual servoing."
@@ -46,6 +47,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/tsai-lenz-handeye",
       "area": "handeye",
       "year": 1989,
+      "quality": "canonical",
       "role": "milestone",
       "takeaway": "Solves A X = X B in two stages, a modified-Rodrigues rotation and then a linear translation. The translation residual inherits any bias in the rotation. Needs three stations and non-collinear inter-station rotation axes.",
       "remark": "When the hand-eye rotation angle is pi, the rotation constraint cannot be used and an explicit branch replaces it."

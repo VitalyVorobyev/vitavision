@@ -11,19 +11,31 @@ type Detailed = {
     ringness?: number;
     coverage?: number;
     status?: number;
+    centerSigma?: number;
+    radiusSigma?: number;
 };
 
-/** A synthetic stride-8 `detect_circles_detailed_with` output. */
+/** A synthetic stride-9 `detect_circles_detailed_with` output. */
 function makeRaw(circles: Detailed[]): Float32Array {
-    const out = new Float32Array(circles.length * 8);
+    const out = new Float32Array(circles.length * 9);
     circles.forEach((c, i) =>
-        out.set([c.x, c.y, c.r, c.score, c.ringness ?? 0.9, c.coverage ?? 0.8, 0, c.status ?? 0], i * 8),
+        out.set(
+            [
+                c.x,
+                c.y,
+                c.r,
+                c.score,
+                c.ringness ?? 0.9,
+                c.coverage ?? 0.8,
+                c.status ?? 0,
+                c.centerSigma ?? NaN,
+                c.radiusSigma ?? NaN,
+            ],
+            i * 9,
+        ),
     );
     return out;
 }
-
-const refinementOf = (config: Record<string, unknown>) =>
-    (config.advanced as { refinement: Record<string, unknown> }).refinement;
 
 describe("radsymDetectionConfig", () => {
     it("derives radius_hint as the middle of the voting radii", () => {
@@ -45,17 +57,6 @@ describe("radsymDetectionConfig", () => {
         expect(radsymDetectionConfig(RADSYM_DEFAULTS, { radii: [] }).radius_hint).toBe(RADSYM_DEFAULTS.radius_hint);
     });
 
-    it("switches the centre step off, over the rest of the refinement defaults", () => {
-        const config = radsymDetectionConfig(RADSYM_DEFAULTS, {
-            advanced: { refinement: { convergence_tol: 0.1, max_center_drift: 0.5, max_iterations: 4 } },
-        });
-        const refinement = refinementOf(config);
-        expect(refinement.convergence_tol).toBe(0.1);
-        expect(refinement.max_center_drift).toBe(1e-6);
-        expect(refinement.max_iterations).toBe(4);
-        expect(refinement.advanced).toEqual(refinementOf(RADSYM_DEFAULTS).advanced);
-    });
-
     it("deep-merges the document over the library defaults", () => {
         const config = radsymDetectionConfig(RADSYM_DEFAULTS, {
             polarity: "Dark",
@@ -75,19 +76,21 @@ describe("radsymDetectionConfig", () => {
             radii: [20, 21, 22, 23, 24, 25],
             polarity: "Dark",
             radius_hint: 22.5,
-            min_score: 0.85,
+            min_score: 0.5,
             advanced: {
                 frst: { smoothing_factor: 0.2 },
                 nms: { radius: 15, max_detections: 150 },
-                refinement: { max_center_drift: 1e-6 },
+                refinement: { max_center_drift: 0.5 },
             },
         });
     });
 });
 
 describe("adaptRadsymDetailedResult", () => {
-    it("maps a stride-8 buffer into circles with radius and scores", () => {
-        const raw = makeRaw([{ x: 10, y: 20, r: 22.5, score: 0.9, ringness: 0.95, coverage: 0.82, status: 0 }]);
+    it("maps a stride-9 buffer into circles with radius and scores", () => {
+        const raw = makeRaw([
+            { x: 10, y: 20, r: 22.5, score: 0.9, ringness: 0.95, coverage: 0.82, centerSigma: 0.12, radiusSigma: 0.08 },
+        ]);
         const result = adaptRadsymDetailedResult(raw, 100, 100, 4);
         expect(result.status).toBe("success");
         expect(result.circles).toHaveLength(1);
@@ -96,8 +99,20 @@ describe("adaptRadsymDetailedResult", () => {
         expect(circle.score).toBeCloseTo(0.9);
         expect(circle.ringness).toBeCloseTo(0.95);
         expect(circle.coverage).toBeCloseTo(0.82);
+        expect(circle.center_sigma).toBeCloseTo(0.12);
+        expect(circle.radius_sigma).toBeCloseTo(0.08);
         expect(typeof circle.id).toBe("string");
-        expect(result.summary).toEqual({ count: 1, runtime_ms: 4 });
+        expect(result.summary).toEqual({ count: 1, median_sigma_px: circle.center_sigma, runtime_ms: 4 });
+    });
+
+    it("reports an unknown (NaN) σ as null, and the median of the known ones", () => {
+        const circle = { x: 1, y: 1, r: 5, score: 1 };
+        const raw = makeRaw([circle, { ...circle, centerSigma: 0.25 }, { ...circle, centerSigma: 0.75 }]);
+        const result = adaptRadsymDetailedResult(raw, 10, 10, 1);
+        expect(result.circles.map((c) => c.center_sigma)).toEqual([null, 0.25, 0.75]);
+        expect(result.circles[0]!.radius_sigma).toBeNull();
+        expect(result.summary.median_sigma_px).toBe(0.5);
+        expect(adaptRadsymDetailedResult(makeRaw([circle]), 10, 10, 1).summary.median_sigma_px).toBeNull();
     });
 
     it("sorts circles by score descending", () => {

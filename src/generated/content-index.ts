@@ -3975,7 +3975,7 @@ export const labPages: LabIndexEntry[] = [
     "slug": "corrmatch-rs",
     "frontmatter": {
       "title": "corrmatch",
-      "summary": "CPU-first template matching for grayscale images, with a coarse-to-fine pyramid and optional rotation.",
+      "summary": "CPU-first template matching for grayscale images, with a coarse-to-fine pyramid and optional rotation and scale.",
       "group": "metrology-matching",
       "order": 2,
       "languages": [
@@ -4000,7 +4000,7 @@ export const labPages: LabIndexEntry[] = [
         "image-pyramid"
       ],
       "cover": "images/labs/corrmatch-rs.webp",
-      "readingTimeMinutes": 1
+      "readingTimeMinutes": 2
     }
   },
   {
@@ -4087,7 +4087,7 @@ export const labPages: LabIndexEntry[] = [
     "slug": "radsym",
     "frontmatter": {
       "title": "radsym",
-      "summary": "Radial-symmetry center voting, support scoring and subpixel refinement for finding circles and ellipses.",
+      "summary": "Radial-symmetry center voting, subpixel refinement and support scoring for finding circles and ellipses.",
       "group": "detection-targets",
       "order": 4,
       "languages": [

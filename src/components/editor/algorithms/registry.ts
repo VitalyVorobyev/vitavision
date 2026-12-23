@@ -54,7 +54,8 @@ export const ALGORITHM_MANIFEST: AlgorithmManifestEntry[] = [
     {
         id: "template-match",
         title: "Template Match",
-        description: "Find copies of an image patch, at any rotation, by normalized cross-correlation.",
+        description:
+            "Find copies of an image patch, at any rotation and optionally at other sizes, by normalized cross-correlation.",
     },
     {
         id: "shape-match",

@@ -37,14 +37,16 @@ const groupsWithoutAlpha = groupsWith([]);
 /**
  * Fields deliberately not offered; the schema's other fields are all in a group.
  *
- * - `radius_hint` and `advanced.refinement`: the worker derives the hint from the radius range
- *   and fixes the refinement (`radsymDetectionConfig`), whatever the document holds.
+ * - `radius_hint`: the worker derives it from the radius range (`radsymDetectionConfig`),
+ *   whatever the document holds.
+ * - `proposer`: the form's `algorithm` is the choice; the worker passes it to every call.
  * - `advanced.nms.threshold`: a cut in raw response units, which mean nothing on screen;
  *   `min_score` is the cut the form offers.
- * - `advanced.scoring` and `roi`: library defaults.
+ * - `advanced.scoring`, `advanced.refinement` and `roi`: library defaults.
  */
 export const hiddenPaths: string[] = [
     "config.radius_hint",
+    "config.proposer",
     "config.roi",
     "config.advanced.nms.threshold",
     "config.advanced.scoring",
@@ -57,13 +59,13 @@ export const hiddenPathsWithoutAlpha: string[] = [...hiddenPaths, ALPHA];
 const fields: UiSchema["fields"] = {
     algorithm: {
         label: "Algorithm",
-        hint: "Voting algorithm for the response map. FRST uses orientation; RSD uses magnitude only (~2× faster).",
+        hint: "Voting algorithm for the response map. FRST uses orientation; RSD uses magnitude only.",
         widget: "select",
         enumLabels: {
             frst: "FRST (multi-radius)",
             frst_fused: "FRST fused (faster)",
             rsd: "RSD (magnitude-only)",
-            rsd_fused: "RSD fused (fastest)",
+            rsd_fused: "RSD fused (faster)",
         },
     },
     "config.radii": { span: 2 },
@@ -85,7 +87,11 @@ const fields: UiSchema["fields"] = {
         widget: "segmented",
     },
     "config.advanced.nms.radius": { label: "NMS radius", hint: "Non-maximum suppression radius in pixels." },
-    "config.min_score": { label: "Min score" },
+    "config.min_score": {
+        label: "Min score",
+        hint: "Lowest support score of a circle: roughly the fraction of it that is visible.",
+        step: 0.05,
+    },
     "config.advanced.nms.max_detections": {
         label: "Max proposals",
         hint: "Maximum number of proposals to return.",

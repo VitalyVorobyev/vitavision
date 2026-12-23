@@ -30,8 +30,8 @@ export const withSweep = (document: ConfigRecord, on: boolean): ConfigRecord =>
  * Two things in a preset follow the user's (completed) `params`:
  *
  * - the target spec under `key`. `charuco_sweep_for_board` and `puzzleboard_sweep_for_board` take only
- *   part of it and fill in the rest (cell size 1, origin 0, one border bit), so the corners'
- *   target positions would come back in the wrong units;
+ *   part of it and fill in the rest (origin 0, one border bit, and cell size 1 unless it is passed), so
+ *   a preset's own board is not the user's;
  * - `chess.uncertainty`, which adds the position covariances and does not change what is found.
  */
 export function sweepConfigs(presets: unknown, key: "board" | "pole", params: ConfigRecord): ConfigRecord[] {

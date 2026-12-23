@@ -5,7 +5,7 @@
 > (user decision, 2026-08-23). Page-quality and tech-debt rows live in `docs/atlas/backlog.md`;
 > field coverage and the ingestion order live in `docs/atlas/coverage.md`.
 >
-> Last refreshed 2026-12-22 (M3b done).
+> Last refreshed 2026-12-22 (M3 done).
 
 ## Session protocol
 
@@ -41,7 +41,7 @@ ecosystem but does not show how the libraries fit together, and only four librar
 
 ## Milestones
 
-Order: M3c, then the canonical rollout of M4.
+Order: the canonical rollout of M4 is what is left.
 Coverage waves stay paused until M1 and M4 are done; each future wave ships with its survey concept
 and narrative update in the same pull request.
 
@@ -49,7 +49,7 @@ and narrative update in the same pull request.
 |---|---|---|---|
 | M1 — Integrate the waves | Every wave page reachable from a survey concept and a narrative | **done** (#279, narratives PR) | follow-up: wave 4, 5 and 8 pages into narratives (below) |
 | M2 — Ecosystem map | One view of how the libraries form a pipeline, linked to Atlas pages, labs and posts | **done** (#286) | — |
-| M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | M3a and M3b done | M3c: demo redirects in the library repositories |
+| M3 — Portal hosts the demos | vitavision.dev is the one demo site for the libraries | **done** | — |
 | M4 — Verification debt | Open findings resolved, blocked pages verified, canonical rollout | findings and blocked pages done | canonical rollout for calibration and targets |
 | M5 — Atlas UI | One page shell, narrative strip, ui controls, graph overview | done | — |
 | K — Citation & influence graph | Surface `cites` as paper→paper and author→author influence | long-term | — |
@@ -103,9 +103,8 @@ exposed.
   strategy's library defaults; `puzzlepole` as the eighth editor algorithm, sampled on the rendered
   cylinder view from the calib-targets test data (no real pole photo exists yet).
   Done third (radsym circles PR): radsym draws circles at their detected radius
-  (`detect_circles_detailed_with`, `radius_hint` derived from the radius range). It carries a one-step
-  refinement workaround for a radsym 0.5.0 defect (`refine/radial_center.rs` constrains the centre to the
-  tangent line, and the FRST scale map picks the smallest radius); remove it when the crate is fixed.
+  (`detect_circles_detailed_with`, `radius_hint` derived from the radius range). Its workaround
+  for the radsym 0.5 refinement defect is gone since radsym 0.7.1.
   Done fourth (camera view PR): the target generator opens a generated planar target in the editor as
   a simulated camera image (`src/lib/camsim/`: pinhole pose, optional blur, noise and k1), and the run
   summary reports detection error against the known truth. The same PR removed a stale +0.5 px shift
@@ -115,27 +114,24 @@ exposed.
   that decodes.
   Done fifth (overlays PR), which closes M3a: chess-corners position uncertainty (σ per corner, 1σ
   ellipses drawn ×50); one heatmap mechanism for chess-corners (ChESS response, Radon map), ringgrid
-  (proposal map) and radsym. radsym now skips the radial-centre step altogether: against the ringgrid
-  detector's centres on the sample the proposals are 0.8 px off and one refinement step made that
-  2.1 px. `detect_*_best` sweeps were measured and not shipped: over ~1,300 simulated views and
+  (proposal map) and radsym. radsym runs the library's own refinement since 0.7.1; with it switched off the library now returns no circles. On the ring-grid sample radii improved (median 0.13 px from the ringgrid detector's, 1.25 px before), but the worst centres did not: against a plane plus lens-distortion fit of the board the 95th percentile is 1.49 px, 0.86 px before (median 0.52 and 0.48 px; ringgrid 0.15 and 0.40 px), and the reported σ (median 0.2 px) is too small for them. Clean synthetic discs are within 0.04 px. Open for radsym: refinement on blurred coded rings.
+  `detect_*_best` sweeps were measured and not shipped: over ~1,300 simulated views and
   degraded samples only ChArUco ever changed, gaining one steep view and losing corners in others.
 - **M3b** — done: native labs for corrmatch (`template-match`) and vision-metrology (`shape-match`,
   `caliper`, `laser-stripe`), on one new editor feature: an algorithm that reads the box or line the
   user drew (`algorithms/region.ts`). The samples are rendered with known truth
-  (`scripts/generate-lab-samples.ts`): matches within 0.031 px and 0.049° (corrmatch) and 0.003 px and
-  0.006° (vision-metrology), the slot width within 0.02 px, the stripe rms 0.014 px. corrmatch 0.3.0
-  changes the config document; every field name the editor uses is in `templateMatch/config.ts`.
+  (`scripts/generate-lab-samples.ts`): matches within 0.027 px and 0.008° (corrmatch 0.3.0) and 0.003 px and
+  0.006° (vision-metrology), the slot width within 0.02 px, the stripe rms 0.014 px. The
+  editor uses the corrmatch 0.3 config document and offers its scale search; 0.2 links are migrated.
 - **calibration-rs in the browser** — feasible, not packaged (checked 2026-12-22 on a patched copy).
   Planar intrinsics on 10 synthetic views (9×6 points, 0.1 px noise) agree with the native build to
   4e-13 and take about 27 ms in Node. Needed upstream: `faer` without default features on wasm32, the same
   split plus `web-time` in the third-party `tiny-solver`, `web-time` for `SystemTime` in the pipeline
   crate, and `getrandom` with `wasm_js`. The module is 2.1 MB gzipped after a size build, because the
   facade links every detector and workflow, so feature gates come before a package. Not tried: a browser.
-- **M3c** — when a library has a native lab, its repository demo becomes a redirect to the lab page
-  (a change in the library repository). chess-corners: merged, live with its next release. ringgrid: live.
-  calib-targets: the lab now has the three things only the demo had (a multi-config sweep, off by default;
-  corner uncertainty on boards; the raw result as JSON); its redirect follows this change. radsym: the demo
-  stays online as a teaching page (owner's decision, 2026-12-22). vision-metrology keeps its playbook.
+- **M3c** — done: the chess-corners, ringgrid and calib-targets demos redirect to their lab pages (checked
+  2026-12-22). radsym's demo stays online as a teaching page (owner's decision, 2026-12-22), and
+  vision-metrology keeps its playbook.
 
 ### M4 — Verification debt
 

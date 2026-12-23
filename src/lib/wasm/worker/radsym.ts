@@ -1,33 +1,18 @@
 import { generateId, mergeConfig } from "./util";
 import { getRadsymModule } from "./modules";
+import { median } from "../../covariance";
 import type { RadsymCircle } from "../../types";
 
-/** Values per circle in `detect_circles_detailed_with`: x, y, r, score, ringness, coverage, degenerate, status (the last two unread). */
-const DETAILED_STRIDE = 8;
-
-/**
- * Refinement with the radial-centre step switched off: a drift limit this small stops the
- * refinement before the centre moves, so a circle keeps its proposal centre and its radius from
- * the scale map or the hint.
- *
- * The step solves for the point the gradients of a square patch around the centre point at. On a
- * coded ring that patch also takes in the code band and the neighbouring markers, whose gradients
- * point elsewhere: on the ring-grid sample, against the ringgrid detector's centres, the proposals
- * are 0.49 px off (median) and the refined centres 1.11 px (radsym 0.5.1).
- * Every circle then reports OutOfBounds, so the status is not read.
- */
-const NO_CENTRE_STEP = { max_center_drift: 1e-6 } as const;
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-    value !== null && typeof value === "object" && !Array.isArray(value);
+/** Values per circle in `detect_circles_detailed_with`: x, y, r, score, ringness, coverage, status (unread), centre σ, radius σ. */
+const DETAILED_STRIDE = 9;
 
 /**
  * The `DetectCirclesConfig` the processor is built from: the library defaults with the stored
- * document deep-merged over them, then the two values the editor derives rather than offers.
- *
- * - `radius_hint` is the middle of the voting radii. `frst_fused`, `rsd` and `rsd_fused` draw
- *   every circle at this radius; `frst` uses it only where its scale map is empty.
- * - `advanced.refinement` takes `NO_CENTRE_STEP`.
+ * document deep-merged over them, and `radius_hint`, which the editor derives rather than offers:
+ * the middle of the voting radii. The library measures each radius on the image and starts from
+ * the hint where it finds no edge at first, so it matters little (radsym 0.7.1, ring-grid sample):
+ * the outer edges (20-25 px) give 120 circles with any hint in the range and 117 with the library's
+ * fixed 10 px; the inner discs (9-12 px) give 87 with the middle, 90 with 10 px and 80 with 20 px.
  *
  * @param defaults - `default_config_json()` of @vitavision/radsym.
  * @param document - The stored config document (`config` of the editor's radsym config).
@@ -40,16 +25,15 @@ export function radsymDetectionConfig(
     const radii = Array.isArray(merged.radii)
         ? merged.radii.filter((radius): radius is number => typeof radius === "number" && Number.isFinite(radius))
         : [];
-    const advanced = isRecord(merged.advanced) ? merged.advanced : {};
-    const refinement = isRecord(advanced.refinement) ? advanced.refinement : {};
-    return {
-        ...merged,
-        ...(radii.length > 0 && { radius_hint: (Math.min(...radii) + Math.max(...radii)) / 2 }),
-        advanced: { ...advanced, refinement: { ...refinement, ...NO_CENTRE_STEP } },
-    };
+    if (radii.length === 0) return merged;
+    return { ...merged, radius_hint: (Math.min(...radii) + Math.max(...radii)) / 2 };
 }
 
-/** Adapt `detect_circles_detailed_with` output (stride 8) to `RadsymResult`. */
+/** A reported σ, or `null` for the library's "unknown" (NaN). */
+const sigmaOrNull = (value: number | undefined): number | null =>
+    value !== undefined && Number.isFinite(value) ? value : null;
+
+/** Adapt `detect_circles_detailed_with` output (stride 9) to `RadsymResult`. */
 export function adaptRadsymDetailedResult(raw: Float32Array, width: number, height: number, runtimeMs: number) {
     const circles: RadsymCircle[] = [];
 
@@ -68,6 +52,8 @@ export function adaptRadsymDetailedResult(raw: Float32Array, width: number, heig
             score: raw[i + 3] ?? NaN,
             ringness: raw[i + 4] ?? NaN,
             coverage: raw[i + 5] ?? NaN,
+            center_sigma: sigmaOrNull(raw[i + 7]),
+            radius_sigma: sigmaOrNull(raw[i + 8]),
         });
     }
 
@@ -88,6 +74,7 @@ export function adaptRadsymDetailedResult(raw: Float32Array, width: number, heig
         },
         summary: {
             count: circles.length,
+            median_sigma_px: median(circles.flatMap(({ center_sigma }) => center_sigma ?? [])),
             runtime_ms: runtimeMs,
         },
         circles,

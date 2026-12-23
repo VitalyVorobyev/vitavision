@@ -3,9 +3,11 @@ import { initialConfig as charucoInitial } from "./calibrationTargets/charuco/co
 import { initialConfig as chessboardInitial } from "./calibrationTargets/chessboard/config";
 import { initialConfig as markerboardInitial } from "./calibrationTargets/markerboard/config";
 import { initialConfig as chessCornersInitial } from "./chessCorners/config";
+import { CHESS_CORNERS_DEFAULTS, RADON_DEFAULTS } from "./chessDetectorDefaults";
 import { initialConfig as puzzleboardInitial } from "./puzzleboard/config";
-import { initialConfig as radsymInitial, radiusRange } from "./radsym/config";
+import { RADSYM_DEFAULTS, initialConfig as radsymInitial, radiusRange } from "./radsym/config";
 import { initialConfig as ringgridInitial } from "./ringgrid/config";
+import { FULL_ROTATION, TEMPLATE_MATCH_DEFAULTS } from "./templateMatch/config";
 import type { ConfigDocument } from "./types";
 
 /*
@@ -28,7 +30,9 @@ import type { ConfigDocument } from "./types";
  * ChArUco `scan` block and PuzzleBoard `px_per_square` were removed, and ringgrid 0.18 and 0.20 dropped or
  * renamed some detection-config keys (the editor stores whole documents, so a saved link carries them). chess-corners 2.x
  * REJECTS an unknown key, so such a link would otherwise fail every run; calib-targets drops
- * unknown keys silently, which would lose the setting without a word.
+ * unknown keys silently, which would lose the setting without a word. corrmatch 0.3 moved the
+ * rotation search and rejects the old keys; radsym 0.6 redefined the support score; chess-corners 2.2
+ * reads an omitted `refiner` as its new default.
  */
 
 type Flat = Record<string, unknown>;
@@ -84,8 +88,8 @@ const apply = (base: ConfigDocument, overrides: Record<string, unknown>): Config
 /**
  * What the flat `refiner: "saddle_point"` stands for now: the image refiner with the library's own
  * tuning (`ImageRefiner.saddlePoint()`; checked against the live library by `test-wasm-schemas.ts`).
- * The flat `"center_of_mass"` is the library default (no image refiner), and `"forstner"` has no
- * counterpart any more (chess-corners 2.0 removed it), so both leave the default in place.
+ * The flat `"center_of_mass"` was the editor's default, and `"forstner"` has no counterpart any more
+ * (chess-corners 2.0 removed it), so both take the current default.
  */
 export const SADDLE_POINT_REFINER: Record<string, unknown> = {
     saddle_point: { det_margin: 0.001, max_offset: 1.5, min_abs_det: 0.0001, radius: 2 },
@@ -95,14 +99,17 @@ function fromChessCorners(flat: Flat): ConfigDocument {
     const upscale = num(flat, "upscaleFactor");
     const refiner = str(flat, "refiner");
     const broad = bool(flat, "broadMode");
+    const [levels, minSize] = [num(flat, "pyramidLevels"), num(flat, "pyramidMinSize")];
     return apply(
         chessCornersInitial,
         defined({
             threshold: num(flat, "threshold"),
             upscale: upscale === undefined ? undefined : upscale >= 2 ? { fixed: upscale } : "disabled",
-            multiscale: defined({
-                pyramid: defined({ levels: num(flat, "pyramidLevels"), min_size: num(flat, "pyramidMinSize") }),
-            }),
+            // A flat config always ran the pyramid; the values it does not carry are the ones it ran with.
+            multiscale:
+                levels === undefined && minSize === undefined
+                    ? undefined
+                    : { pyramid: { levels: levels ?? 4, min_size: minSize ?? 128, refinement_radius: 3 } },
             detection: defined({ nms_radius: num(flat, "nmsRadius"), min_cluster_size: num(flat, "minClusterSize") }),
             refiner: refiner === "saddle_point" ? SADDLE_POINT_REFINER : undefined,
             strategy: {
@@ -333,6 +340,73 @@ function migrateChessDocument(chess: unknown): unknown {
 }
 
 /**
+ * A chess-corners config: `migrateChessDocument`, and the image refiner stated. chess-corners 2.2 reads
+ * an omitted `refiner` as the saddle-point fit (none before), and the form would show it as off.
+ */
+function migrateChessCornersConfig(config: Flat): Flat {
+    const doc = migrateChessDocument(config) as Flat;
+    if (doc.refiner !== undefined) return doc;
+    const defaults = isRecord(doc.strategy) && "radon" in doc.strategy ? RADON_DEFAULTS : CHESS_CORNERS_DEFAULTS;
+    return { ...doc, refiner: structuredClone(defaults.refiner) };
+}
+
+/**
+ * A corrmatch 0.2 document in the 0.3 shape. 0.3 made the two searches optional blocks of `compile`,
+ * renamed two keys and dropped five it no longer needs; a value the user left at the 0.2 default
+ * takes the 0.3 one.
+ */
+function migrateTemplateMatch(config: Flat): Flat {
+    const { compile, match } = config;
+    if (!isRecord(match) || !isRecord(compile)) return config;
+    if (!("rotation" in match) && !("nms_radius" in match) && !("coarse_step_deg" in compile)) return config;
+    const distance = num(match, "nms_radius");
+    const radius = num(match, "roi_radius");
+    // 0.3 rejects a step below 0.1°.
+    const step = (key: string) => {
+        const value = num(compile, key);
+        return value === undefined ? undefined : Math.max(0.1, value);
+    };
+    return mergeConfig(TEMPLATE_MATCH_DEFAULTS, {
+        compile: defined({
+            max_levels: num(compile, "max_levels"),
+            rotation:
+                match.rotation === "enabled"
+                    ? mergeConfig(
+                          FULL_ROTATION,
+                          defined({ coarse_step_deg: step("coarse_step_deg"), min_step_deg: step("min_step_deg") }),
+                      )
+                    : null,
+        }),
+        match: defined({
+            metric: str(match, "metric"),
+            min_score: match.min_score,
+            min_variance: num(match, "min_var_i"),
+            min_distance: distance === 6 ? undefined : distance,
+            beam_width: num(match, "beam_width"),
+            roi_radius: radius === 8 ? undefined : radius,
+        }),
+        ...defined({ top_k: num(config, "top_k") }),
+    });
+}
+
+/**
+ * A radsym document written before 0.6, which redefined the support score and removed its weights:
+ * the scoring and refinement blocks, never offered by the form, take the current defaults, and so
+ * does a min score still at the editor's old 0.85 start.
+ */
+function migrateRadsymDetectConfig(detect: unknown): unknown {
+    if (!isRecord(detect) || !isRecord(detect.advanced) || !isRecord(detect.advanced.scoring)) return detect;
+    if (!("sampling" in detect.advanced.scoring)) return detect;
+    const { scoring, refinement } = RADSYM_DEFAULTS.advanced as Flat;
+    return {
+        ...detect,
+        min_score: detect.min_score === 0.85 ? RADSYM_DEFAULTS.min_score : detect.min_score,
+        proposer: RADSYM_DEFAULTS.proposer,
+        advanced: { ...detect.advanced, scoring: structuredClone(scoring), refinement: structuredClone(refinement) },
+    };
+}
+
+/**
  * A ringgrid detection config in the 0.13 / 0.18 / 0.19 shapes, in the 0.20 one: keys the library removed are
  * dropped, `seed_min_decode_confidence` is `seed_min_confidence` now, and the two tuning values
  * whose LIBRARY DEFAULT changed (`decode.samples_per_sector` 5 -> 8, `edge_sample.min_ring_depth`
@@ -417,7 +491,11 @@ export function migrateLibraryDocument(algorithmId: string, config: unknown): un
     if (!isRecord(config)) return config;
     switch (algorithmId) {
         case "chess-corners":
-            return migrateChessDocument(config);
+            return migrateChessCornersConfig(config);
+        case "template-match":
+            return migrateTemplateMatch(config);
+        case "radsym":
+            return withMigrated(config, "config", migrateRadsymDetectConfig);
         case "chessboard":
         case "markerboard":
             return withMigrated(config, "chess", migrateChessDocument);

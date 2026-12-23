@@ -180,8 +180,8 @@ async function createDetector(config: Record<string, unknown>) {
  * WASM-side allocation leaks on every detection in the live editor/webcam path.
  *
  * The position covariance is read after every run: under `uncertainty: "off"` (the default) it
- * is all NaN, and so it is on upscaled input (chess-corners 2.1.1 reports none there), so the
- * corners then carry none.
+ * is all NaN, and on upscaled input it is NaN for every corner the image refiner did not place
+ * (chess-corners 2.2.0), so those corners carry none.
  */
 export async function handleChessCorners(
     pixels: Uint8Array,
@@ -211,8 +211,8 @@ export function upscaleFactor(config: Record<string, unknown>): number {
 
 /**
  * Where the Radon heatmap's pixel k sits on the image: k / scale + offset. Measured on
- * chess-corners 2.1.1 against the detected corners (parabolic peak of the map vs the corner,
- * mean over the board): the image supersampling (`image_upsample`) keeps pixel centres
+ * chess-corners 2.2.0 against the corners without an image refiner (parabolic peak of the map vs
+ * the corner, mean over the board): the image supersampling (`image_upsample`) keeps pixel centres
  * (pixel k at k / upsample), and the integer upscale before it keeps pixel areas (upscaled pixel
  * j at (j + 0.5) / u - 0.5), so with upscale u the map is shifted by -(u - 1) / (2u).
  */

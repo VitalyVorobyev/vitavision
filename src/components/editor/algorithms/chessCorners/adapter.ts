@@ -16,7 +16,7 @@ const toDiagnostics = (result: ChessCornersResult): DiagnosticEntry[] => {
             detail: "Try lowering the threshold or check that the image contains X-junctions.",
         });
     }
-    // Uncertainty was asked for but no corner has one: the library reports none on upscaled input.
+    // Uncertainty was asked for but no corner has one: on upscaled input only the image refiner reports it.
     const uncertainty = runConfigOf(result).uncertainty;
     if (
         uncertainty !== undefined &&
@@ -24,7 +24,11 @@ const toDiagnostics = (result: ChessCornersResult): DiagnosticEntry[] => {
         result.summary.count > 0 &&
         result.summary.median_sigma_px == null
     ) {
-        entries.push({ level: "info", message: "No position uncertainty", detail: "Not reported on upscaled input." });
+        entries.push({
+            level: "info",
+            message: "No position uncertainty",
+            detail: "Upscaled input needs the image refiner.",
+        });
     }
     return entries;
 };

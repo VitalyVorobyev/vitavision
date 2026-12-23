@@ -46,7 +46,7 @@ import { schema as puzzleboardSchema } from "../puzzleboard/schema";
 import { schema as puzzlepoleSchema } from "../puzzlepole/schema";
 import { schema as ringgridSchema } from "../ringgrid/schema";
 import { schema as radsymSchema } from "../radsym/schema";
-import { hiddenPaths as templateMatchHidden, ui as templateMatchUi } from "../templateMatch/config";
+import { hiddenPaths as templateMatchHidden, ui as templateMatchUi } from "../templateMatch/ui";
 import { hiddenPaths as shapeMatchHidden, ui as shapeMatchUi } from "../shapeMatch/ui";
 import { hiddenPaths as caliperHidden, ui as caliperUi } from "../caliper/ui";
 import { hiddenPaths as laserStripeHidden, ui as laserStripeUi } from "../laserStripe/ui";
@@ -55,7 +55,6 @@ import { schema as shapeMatchSchema } from "../shapeMatch/schema";
 import { schema as caliperSchema } from "../caliper/schema";
 import { schema as laserStripeSchema } from "../laserStripe/schema";
 import { loadAlgorithm } from "../registry";
-import { SADDLE_POINT_REFINER } from "../legacyConfig";
 import { readOnlyPaths, walkFields } from "../schemaTools";
 
 // The PuzzlePole form reads the library's period table through the worker; a slice of the real
@@ -438,18 +437,23 @@ describe("editing", () => {
         expect(onChange.mock.calls[0]![0]).toEqual({ ...(algo.initialConfig as object), threshold: 45 });
     });
 
-    it("chess-corners: the image refiner is an optional block that switches on to the saddle-point fit", async () => {
+    it("chess-corners: the image refiner is on by default, and its switch writes null and back", async () => {
         const algo = await loadAlgorithm("chess-corners");
         const Form = algo.ConfigComponent;
         const onChange = vi.fn();
-        const { container } = render(<Form config={algo.initialConfig} onChange={onChange} disabled={false} />);
+        const { container, rerender } = render(
+            <Form config={algo.initialConfig} onChange={onChange} disabled={false} />,
+        );
         container.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
-        // Off by default: the library's own center-of-mass localizer is used, and its radius is offered.
         expect(screen.getByRole("spinbutton", { name: "Center-of-mass radius" })).toHaveValue(2);
-        expect(screen.getByText("Image refiner")).toBeInTheDocument();
+        expect(screen.getByRole("switch", { name: "Image refiner" })).toBeChecked();
         fireEvent.click(screen.getByRole("switch", { name: "Image refiner" }));
-        const next = onChange.mock.calls[0]![0] as { refiner: Record<string, unknown> };
-        expect(next.refiner).toEqual(SADDLE_POINT_REFINER);
+        // Not an absent key: the library reads that as the saddle-point fit.
+        const off = onChange.mock.calls[0]![0] as { refiner: unknown };
+        expect(off).toEqual({ ...(algo.initialConfig as object), refiner: null });
+        rerender(<Form config={off} onChange={onChange} disabled={false} />);
+        fireEvent.click(screen.getByRole("switch", { name: "Image refiner" }));
+        expect(onChange.mock.calls[1]![0]).toEqual(algo.initialConfig);
     });
 
     it("chess-corners: the Uncertainty switch turns the propagated covariance on and off, and survives a strategy switch", async () => {
@@ -563,6 +567,21 @@ describe("editing", () => {
         fireEvent.click(rotation);
         const next = onChange.mock.calls[0]![0] as { angle_range_deg: unknown };
         expect(next.angle_range_deg).toEqual([expect.any(Number), expect.any(Number)]);
+    });
+
+    it("template-match: rotation is on, and the scale search is off until its switch sets one", async () => {
+        const algo = await loadAlgorithm("template-match");
+        const Form = algo.ConfigComponent;
+        const onChange = vi.fn();
+        render(<Form config={algo.initialConfig} onChange={onChange} disabled={false} />);
+        expect(screen.getByRole("switch", { name: "Rotation" })).toBeChecked();
+        const scale = screen.getByRole("switch", { name: "Scale" });
+        expect(scale).not.toBeChecked();
+        fireEvent.click(scale);
+        const searched = onChange.mock.calls[0]![0] as { compile: Record<string, unknown> };
+        expect(searched.compile.scale).toEqual({ min: 0.8, max: 1.2, coarse_step: 0.1, min_step: 0.01 });
+        fireEvent.click(screen.getByRole("switch", { name: "Rotation" }));
+        expect((onChange.mock.calls[1]![0] as typeof searched).compile.rotation).toBeNull();
     });
 
     it("charuco: dictionaries carry the labels the form always had", async () => {

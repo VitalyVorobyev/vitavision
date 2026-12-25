@@ -62,8 +62,9 @@ updates:
         versions: [">= 0.17"]
       # 0.4.4 and 0.5.0 report a laser stripe on more scans that have none: on charuco.png, by
       # columns with the laser lab's settings, 0.4.2 marks 928 of 2048, 0.4.4 1533 and 0.5.0 1759.
-      # package.json pins 0.4.2 exactly, because ^0.4.2 allows 0.4.4. Take the next release once
-      # it is back at 0.4.2's level; 0.5 also renames the shape matcher's "interpolate".
+      # package.json pins 0.4.2 exactly, because ^0.4.2 allows 0.4.4. The defect is
+      # VitalyVorobyev/vision-metrology#261: take the release that fixes it. 0.5 also renames the
+      # shape matcher's "interpolate".
       - dependency-name: "@vitavision/vision-metrology"
         versions: [">= 0.4.3, <= 0.5.0"]
 

@@ -823,7 +823,11 @@ describe("calib-targets uncertainty and sweep", () => {
                 { level: "info", message: NOTE, detail: "The image noise could not be estimated." },
             ]);
             expect(notes(algo, mock(), { chess: upscaled })).toEqual([
-                { level: "info", message: NOTE, detail: "Not reported on upscaled input." },
+                { level: "info", message: NOTE, detail: "Upscaled input needs the image refiner." },
+            ]);
+            const refined = { ...upscaled, refiner: { saddle_point: { radius: 3 } } };
+            expect(notes(algo, mock(), { chess: refined })).toEqual([
+                { level: "info", message: NOTE, detail: "The image noise could not be estimated." },
             ]);
             expect(notes(algo, mock(), { chess: { uncertainty: "off" } })).toEqual([]);
             const carried = mock();
@@ -834,7 +838,7 @@ describe("calib-targets uncertainty and sweep", () => {
 
     it("blames the upscale of a sweep only where the sweep reads it", () => {
         const config = { sweep: true, chess: { uncertainty: ON, upscale: { fixed: 2 } } };
-        expect(notes(chessboardAlgorithm, mockCalibResult("chessboard", 20), config)[0]!.detail).toMatch(/upscaled/);
+        expect(notes(chessboardAlgorithm, mockCalibResult("chessboard", 20), config)[0]!.detail).toMatch(/Upscaled/);
         expect(notes(charucoAlgorithm, mockCalibResult("charuco", 20, 5), config)[0]!.detail).toMatch(/noise/);
     });
 

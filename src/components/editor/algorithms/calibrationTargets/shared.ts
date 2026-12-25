@@ -10,7 +10,7 @@ import { DETECTION_COLORS } from "../../../../store/editor/featureColors";
 import type { ArUcoMarkerFeature, Feature } from "../../../../store/editor/useEditorStore";
 import type { PositionCovariance } from "../../../../lib/covariance";
 import { sweepOn } from "../../../../lib/wasm/worker/sweep";
-import { uncertaintyOn, upscaleOn } from "../chessDetectorUi";
+import { uncertaintyOn, upscaleWithoutRefiner } from "../chessDetectorUi";
 import { runConfigOf } from "../runConfig";
 import type { DiagnosticEntry } from "../types";
 
@@ -51,9 +51,10 @@ export const detectionQualitySummary = (
 export const ranSweep = (result: unknown): boolean => sweepOn(runConfigOf(result));
 
 /**
- * Uncertainty was asked for but no corner has one. The library reports none on upscaled input, and
- * none when it cannot estimate the image's noise (rendered or heavily processed images). A sweep
- * runs its presets' front-ends, which do not upscale; only the chessboard's takes the user's.
+ * Uncertainty was asked for but no corner has one. On upscaled input only the image refiner reports
+ * it (since calib-targets 0.18.2), and without an estimate of the image's noise nothing does (rendered
+ * or heavily processed images). A sweep runs its presets' front-ends, which do not upscale; only the
+ * chessboard's takes the user's.
  */
 export const uncertaintyDiagnostics = (result: {
     detection: { kind: string; corners: Array<{ covariance?: PositionCovariance | undefined }> };
@@ -61,12 +62,12 @@ export const uncertaintyDiagnostics = (result: {
     const { kind, corners } = result.detection;
     const { chess } = runConfigOf(result);
     if (!uncertaintyOn(chess) || corners.length === 0 || corners.some((corner) => corner.covariance)) return [];
-    const upscaled = upscaleOn(chess) && (kind === "chessboard" || !ranSweep(result));
+    const upscaled = upscaleWithoutRefiner(chess) && (kind === "chessboard" || !ranSweep(result));
     return [
         {
             level: "info",
             message: "No position uncertainty",
-            detail: upscaled ? "Not reported on upscaled input." : "The image noise could not be estimated.",
+            detail: upscaled ? "Upscaled input needs the image refiner." : "The image noise could not be estimated.",
         },
     ];
 };

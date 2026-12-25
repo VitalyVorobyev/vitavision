@@ -38,10 +38,10 @@ export const withUncertainty = (chess: Record<string, unknown>, on: boolean): Re
     uncertainty: on ? structuredClone(PROPAGATED_UNCERTAINTY) : "off",
 });
 
-/** Whether a `DetectorConfig` document upscales the image first, where a board detector reports no uncertainty. */
-export const upscaleOn = (chess: unknown): boolean => {
-    const upscale = (chess as { upscale?: unknown } | null | undefined)?.upscale;
-    return upscale !== undefined && upscale !== "disabled";
+/** Whether a `DetectorConfig` document upscales the image and has no image refiner: such corners have no uncertainty. */
+export const upscaleWithoutRefiner = (chess: unknown): boolean => {
+    const { upscale, refiner } = (chess ?? {}) as { upscale?: unknown; refiner?: unknown };
+    return upscale !== undefined && upscale !== "disabled" && (refiner === undefined || refiner === null);
 };
 
 const at = (prefix: string, path: string): string => (prefix === "" ? path : `${prefix}.${path}`);

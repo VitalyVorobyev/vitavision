@@ -1715,7 +1715,7 @@ for (const [id, t] of Object.entries(targets)) {
     console.log('PASS: ' + id + ': ' + counts.join(', ') + (compared ? '; ' + compared + ' board positions equal with and without the sweep' : ''));
 }
 
-// 6. Upscaled input: no covariance either, and the note names that cause. The other sweeps run the
+// 6. Upscaled input: only the image refiner reports a covariance, and the note says so. The other sweeps run the
 //    presets' own front-ends, so the upscale set in the form is not what stopped them.
 {
     const { algo, run, file } = targets.charuco;
@@ -1723,10 +1723,14 @@ for (const [id, t] of Object.entries(targets)) {
     const base = { ...algo.initialConfig, chess: { ...withUncertainty(algo.initialConfig.chess, true), upscale: { fixed: 2 } } };
     const up = keepRunConfig(await run(img, base), base);
     const notes = algo.diagnostics(up);
-    if (up.detection.corners.some((c) => c.covariance) || notes.length !== 1 || !/upscaled/.test(notes[0].detail)) fail('upscaled charuco: ' + JSON.stringify(notes));
+    if (up.detection.corners.some((c) => c.covariance) || notes.length !== 1 || !/image refiner/.test(notes[0].detail)) fail('upscaled charuco: ' + JSON.stringify(notes));
+    const { SADDLE_POINT_REFINER } = await import(A + 'legacyConfig.ts');
+    const refinedConfig = { ...base, chess: { ...base.chess, refiner: SADDLE_POINT_REFINER } };
+    const refined = keepRunConfig(await run(img, refinedConfig), refinedConfig);
+    if (refined.detection.corners.length !== 373 || !refined.detection.corners.every((c) => c.covariance) || algo.diagnostics(refined).length) fail('upscaled charuco with the image refiner: ' + refined.detection.corners.length + ' corners, ' + refined.detection.corners.filter((c) => c.covariance).length + ' with a covariance');
     const swept = keepRunConfig(await run(img, withSweep(base, true)), withSweep(base, true));
     if (!swept.detection.corners.every((c) => c.covariance)) fail('charuco sweep: the upscale of the hidden front-end reached the presets');
-    console.log('PASS: upscaled charuco reports no covariance, as its note says; its sweep ignores the form\\'s front-end');
+    console.log('PASS: upscaled charuco reports a covariance with the image refiner only, as its note says; its sweep ignores the form\\'s front-end');
 }
 process.exit(0);
 `,

@@ -1074,22 +1074,26 @@ if (outside.length) throw new Error('radsym starting config: radii outside 16..2
 if (start.circles.some((c) => !(c.center_sigma > 0 && c.center_sigma < 1 && c.radius_sigma > 0 && c.radius_sigma < 1)))
     throw new Error('radsym starting config: a circle without a plausible σ -- is the row layout still x, y, r, score, ringness, coverage, status, σ, σ?');
 console.log('PASS: radsym starting config on ringgrid.png -> ' + start.circles.length + ' circles, radius ' + Math.min(...radii).toFixed(1) + '..' + Math.max(...radii).toFixed(1));
-// The centres and radii against the ringgrid detector's outer ellipses on the same image: medians
-// 0.38 and 0.13 px measured on radsym 0.7.1.
+// The centres and radii against the ringgrid detector's outer ellipses on the same image. The centres
+// are compared on the rings whose code was read: a blurred ring that ringgrid places by the grid is a
+// poor reference for radsym. Medians 0.35 px (centre) and 0.15 px (radius, all rings) measured on
+// radsym 0.8.1 and ringgrid 0.20.4.
 const rg = await import('@vitavision/ringgrid');
 await rg.default();
 const rgDetector = new rg.RinggridDetector(rg.default_board_json());
-const rgMarkers = JSON.parse(rgDetector.detect_rgba(pixels, png.width, png.height)).detected_markers;
+const { result: rgResult, diagnostics: rgDiagnostics } = JSON.parse(rgDetector.detect_with_diagnostics_rgba(pixels, png.width, png.height));
+const rgMarkers = rgResult.detected_markers.map((m, i) => ({ ...m, decoded: rgDiagnostics.markers[i].decode != null }));
 rgDetector.free();
 const medianOf = (values) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
-const matched = rgMarkers.flatMap(({ center: [x, y], ellipse_outer: { a, b } }) => {
-    const nearest = start.circles.map((c) => [Math.hypot(x - c.x, y - c.y), Math.abs(c.radius - Math.sqrt(a * b))]).sort((p, q) => p[0] - q[0])[0];
+const matched = rgMarkers.flatMap(({ center: [x, y], ellipse_outer: { a, b }, decoded }) => {
+    const nearest = start.circles.map((c) => [Math.hypot(x - c.x, y - c.y), Math.abs(c.radius - Math.sqrt(a * b)), decoded]).sort((p, q) => p[0] - q[0])[0];
     return nearest[0] < 8 ? [nearest] : [];
 });
-const [centreError, radiusError] = [medianOf(matched.map((m) => m[0])), medianOf(matched.map((m) => m[1]))];
-if (matched.length < 78 || !(centreError < 0.45) || !(radiusError < 0.2))
-    throw new Error('radsym vs ringgrid: ' + matched.length + ' of ' + rgMarkers.length + ' markers, median centre ' + centreError + ' px, radius ' + radiusError + ' px, expected >= 78, < 0.45, < 0.2');
-console.log('PASS: radsym agrees with ringgrid: ' + matched.length + ' of ' + rgMarkers.length + ' markers, median centre ' + centreError.toFixed(2) + ' px, radius ' + radiusError.toFixed(2) + ' px');
+const decoded = matched.filter((m) => m[2]);
+const [centreError, radiusError] = [medianOf(decoded.map((m) => m[0])), medianOf(matched.map((m) => m[1]))];
+if (matched.length < 78 || decoded.length < 70 || !(centreError < 0.4) || !(radiusError < 0.2))
+    throw new Error('radsym vs ringgrid: ' + matched.length + ' of ' + rgMarkers.length + ' markers, ' + decoded.length + ' decoded, median centre ' + centreError + ' px, radius ' + radiusError + ' px, expected >= 78, >= 70, < 0.4, < 0.2');
+console.log('PASS: radsym agrees with ringgrid: ' + matched.length + ' of ' + rgMarkers.length + ' markers, ' + decoded.length + ' decoded, median centre ' + centreError.toFixed(2) + ' px, radius ' + radiusError.toFixed(2) + ' px');
 
 // 4b. Discs with known centres and radii (soft edges, noise): all three algorithms find every one, the
 // circles are within 0.05 px, and the reported σ is the size of the error.

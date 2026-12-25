@@ -46,8 +46,8 @@ function ransacFromWasm(raw: unknown) {
 /**
  * Adapt the JSON of `detect_with_diagnostics[_rgba]`: `{ result, diagnostics }`, where
  * `result` is the slim `DetectionResult` and `diagnostics.markers[i]` describes
- * `result.detected_markers[i]` (positional, 1:1; checked on ringgrid 0.20 against the
- * sample: 81 markers each side, ids and centres identical to `detect_rgba`).
+ * `result.detected_markers[i]` (positional, 1:1; checked on ringgrid 0.20.4 against the
+ * sample: 89 markers each side, ids and centres identical to `detect_rgba`).
  *
  * Fit and decode metrics live only in the diagnostics. A marker whose code was read has a
  * `decode` block; one labelled from the lattice without reading its code (source

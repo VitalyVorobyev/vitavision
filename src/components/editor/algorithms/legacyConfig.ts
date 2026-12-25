@@ -31,7 +31,8 @@ import type { ConfigDocument } from "./types";
  * renamed some detection-config keys (the editor stores whole documents, so a saved link carries them). chess-corners 2.x
  * REJECTS an unknown key, so such a link would otherwise fail every run; calib-targets drops
  * unknown keys silently, which would lose the setting without a word. corrmatch 0.3 moved the
- * rotation search and rejects the old keys; radsym 0.6 redefined the support score; chess-corners 2.2
+ * rotation search and rejects the old keys; radsym 0.6 redefined the support score and
+ * 0.8 removed `frst_fused`; chess-corners 2.2
  * reads an omitted `refiner` as its new default.
  */
 
@@ -308,7 +309,7 @@ function fromRadsym(flat: Flat): ConfigDocument {
             },
         }),
     );
-    return { algorithm: str(flat, "algorithm") ?? "frst", config: detect };
+    return { algorithm: migrateRadsymAlgorithm(str(flat, "algorithm") ?? "frst"), config: detect };
 }
 
 // ── Documents written for the previous library generation ───────────────────
@@ -389,13 +390,18 @@ function migrateTemplateMatch(config: Flat): Flat {
     });
 }
 
+/** radsym 0.8 removed `frst_fused`, which gave the same values as `rsd_fused`, and rejects the old name. */
+const migrateRadsymAlgorithm = (algorithm: unknown): unknown => (algorithm === "frst_fused" ? "rsd_fused" : algorithm);
+
 /**
  * A radsym document written before 0.6, which redefined the support score and removed its weights:
  * the scoring and refinement blocks, never offered by the form, take the current defaults, and so
  * does a min score still at the editor's old 0.85 start.
  */
-function migrateRadsymDetectConfig(detect: unknown): unknown {
-    if (!isRecord(detect) || !isRecord(detect.advanced) || !isRecord(detect.advanced.scoring)) return detect;
+function migrateRadsymDetectConfig(saved: unknown): unknown {
+    if (!isRecord(saved)) return saved;
+    const detect = withMigrated(saved, "proposer", migrateRadsymAlgorithm);
+    if (!isRecord(detect.advanced) || !isRecord(detect.advanced.scoring)) return detect;
     if (!("sampling" in detect.advanced.scoring)) return detect;
     const { scoring, refinement } = RADSYM_DEFAULTS.advanced as Flat;
     return {
@@ -495,7 +501,11 @@ export function migrateLibraryDocument(algorithmId: string, config: unknown): un
         case "template-match":
             return migrateTemplateMatch(config);
         case "radsym":
-            return withMigrated(config, "config", migrateRadsymDetectConfig);
+            return withMigrated(
+                withMigrated(config, "config", migrateRadsymDetectConfig),
+                "algorithm",
+                migrateRadsymAlgorithm,
+            );
         case "chessboard":
         case "markerboard":
             return withMigrated(config, "chess", migrateChessDocument);

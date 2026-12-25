@@ -1065,7 +1065,7 @@ console.log('PASS: the detection config the worker builds round-trips for every 
 
 // 4. The starting config, through the real worker handler on the editor's radsym sample, draws
 // circles on the outer ring edges (outer radius 20-25 px, less for the far ones): at least 100 circles,
-// every radius in 16..27, every σ known. Then every stored config (all four algorithms) and the heatmap run.
+// every radius in 16..27, every σ known. Then every stored config (every algorithm) and the heatmap run.
 const start = await handleRadsym(pixels, png.width, png.height, radsymAlgorithm.initialConfig);
 const radii = start.circles.map((c) => c.radius);
 if (start.circles.length < 100) throw new Error('radsym starting config: ' + start.circles.length + ' circles on ringgrid.png, expected >= 100');
@@ -1091,7 +1091,7 @@ if (matched.length < 78 || !(centreError < 0.45) || !(radiusError < 0.2))
     throw new Error('radsym vs ringgrid: ' + matched.length + ' of ' + rgMarkers.length + ' markers, median centre ' + centreError + ' px, radius ' + radiusError + ' px, expected >= 78, < 0.45, < 0.2');
 console.log('PASS: radsym agrees with ringgrid: ' + matched.length + ' of ' + rgMarkers.length + ' markers, median centre ' + centreError.toFixed(2) + ' px, radius ' + radiusError.toFixed(2) + ' px');
 
-// 4b. Discs with known centres and radii (soft edges, noise): all four algorithms find every one, the
+// 4b. Discs with known centres and radii (soft edges, noise): all three algorithms find every one, the
 // circles are within 0.05 px, and the reported σ is the size of the error.
 {
     let state = 7;
@@ -1105,7 +1105,7 @@ console.log('PASS: radsym agrees with ringgrid: ' + matched.length + ' of ' + rg
         scene.fill(Math.round(Math.min(255, Math.max(0, 200 - 150 * inside + 8 * normal()))), (y * w + x) * 4, (y * w + x) * 4 + 3);
     }
     const config = { ...radsymAlgorithm.initialConfig.config, radii: radiusRange(18, 26) };
-    for (const algorithm of ['frst', 'frst_fused', 'rsd', 'rsd_fused']) {
+    for (const algorithm of ['frst', 'rsd', 'rsd_fused']) {
         const { circles, summary } = await handleRadsym(scene, w, h, { algorithm, config });
         const errors = discs.map((d) => circles.map((c) => [Math.hypot(c.x - d.x, c.y - d.y), Math.abs(c.radius - d.r)]).sort((p, q) => p[0] - q[0])[0]);
         const worst = [0, 1].map((k) => Math.max(...errors.map((e) => e[k])));
@@ -1121,7 +1121,7 @@ for (const [label, config] of storedConfigs(radsymAlgorithm)) {
     console.log('  ' + label + ' (' + config.algorithm + '): ' + result.circles.length + ' circles');
 }
 const cfg = radsymDetectionConfig(defaults, radsymAlgorithm.initialConfig.config);
-for (const algorithm of ['frst', 'frst_fused', 'rsd', 'rsd_fused']) {
+for (const algorithm of ['frst', 'rsd', 'rsd_fused']) {
     const p = mod.RadSymProcessor.with_config_json(JSON.stringify(cfg));
     const detailed = p.detect_circles_detailed_with(new Uint8Array(32 * 32 * 4).fill(128), 32, 32, algorithm);
     if (detailed.length % 9 !== 0) throw new Error('detect_circles_detailed_with stride is not 9 for ' + algorithm);
@@ -1129,7 +1129,19 @@ for (const algorithm of ['frst', 'frst_fused', 'rsd', 'rsd_fused']) {
     if (!(hm instanceof Uint8Array) || hm.length !== 32 * 32 * 4) throw new Error('response_heatmap wrong output for ' + algorithm);
     p.free();
 }
-console.log('PASS: detect_circles_detailed_with and response_heatmap run for frst, frst_fused, rsd, rsd_fused');
+console.log('PASS: detect_circles_detailed_with and response_heatmap run for frst, rsd, rsd_fused');
+
+// 4c. radsym 0.8 removed frst_fused: the library rejects the name, a saved document runs as rsd_fused.
+{
+    const { migrateLegacyConfig } = await import(A + 'legacyConfig.ts');
+    const { algorithm: _start, config } = radsymAlgorithm.initialConfig;
+    const saved = { algorithm: 'frst_fused', config: { ...config, proposer: 'frst_fused' } };
+    const rejected = await handleRadsym(pixels, png.width, png.height, saved).then(() => '', String);
+    rejected.includes('frst_fused') || (() => { throw new Error('radsym accepts frst_fused: ' + rejected); })();
+    const { circles } = await handleRadsym(pixels, png.width, png.height, migrateLegacyConfig('radsym', saved));
+    if (circles.length !== 100) throw new Error('a migrated frst_fused document finds ' + circles.length + ' circles, radsym 0.7.1 found 100');
+    console.log('PASS: a saved frst_fused document is migrated: 100 circles, as with radsym 0.7.1');
+}
 
 // 5. The radius range the form edits is the list the document holds.
 if (JSON.stringify(radiusRange(5, 8)) !== '[5,6,7,8]') throw new Error('radiusRange');
@@ -1204,7 +1216,7 @@ const RAD = Math.PI / 180;
 // match is the taught box carried along by the pose of its bracket relative to the first one.
 const parts = image('parts.png');
 for (const [algo, handle, tolerance] of [
-    [templateMatchAlgorithm, handleTemplateMatch, { px: 0.1, deg: 0.2 }],
+    [templateMatchAlgorithm, handleTemplateMatch, { px: 0.02, deg: 0.02 }],
     [shapeMatchAlgorithm, handleShapeMatch, { px: 0.02, deg: 0.02 }],
 ]) {
     const region = seeded(algo, 'parts', parts);

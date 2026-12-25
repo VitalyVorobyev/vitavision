@@ -20,6 +20,7 @@ export const TEMPLATE_MATCH_DEFAULTS: ConfigDocument = {
         angles: null,
         beam_width: 8,
         roi_radius: 4,
+        least_squares: true,
     },
     top_k: 1,
 };
@@ -35,7 +36,7 @@ export const FULL_ROTATION: ConfigDocument = {
  * The library starts with the single best match, upright and whatever its score. The editor looks
  * for every copy of the part at any angle, which needs a floor on the score: on the bracket
  * sample the copies score 0.99 and the best wrong place 0.63, or 0.64 with the scale search on
- * (corrmatch 0.3.0).
+ * (corrmatch 0.4.1).
  */
 export const initialConfig: ConfigDocument = mergeConfig(TEMPLATE_MATCH_DEFAULTS, {
     compile: { rotation: FULL_ROTATION },

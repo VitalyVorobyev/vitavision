@@ -31,7 +31,7 @@ const groupsWith = (detection: string[]): UiGroup[] => [
 ];
 
 const groups = groupsWith([ALPHA]);
-/** Alpha is the orientation exponent of the multi-radius FRST; the fused FRST and both RSDs do not read it. */
+/** Alpha is the orientation exponent of the multi-radius FRST; the two RSDs do not read it. */
 const groupsWithoutAlpha = groupsWith([]);
 
 /**
@@ -63,7 +63,6 @@ const fields: UiSchema["fields"] = {
         widget: "select",
         enumLabels: {
             frst: "FRST (multi-radius)",
-            frst_fused: "FRST fused (faster)",
             rsd: "RSD (magnitude-only)",
             rsd_fused: "RSD fused (faster)",
         },
@@ -109,7 +108,7 @@ export const ui: UiSchema = {
     fields: { ...fields, ...hidden(...hiddenPaths), ...hideContainers(schema, groups) },
 };
 
-/** The form while `frst_fused`, `rsd` or `rsd_fused` is selected: no Alpha. */
+/** The form while `rsd` or `rsd_fused` is selected: no Alpha. */
 export const uiWithoutAlpha: UiSchema = {
     groups: groupsWithoutAlpha,
     fields: {

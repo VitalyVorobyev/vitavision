@@ -510,6 +510,16 @@ describe("a document saved for the previous library generation", () => {
         expect(migrateLegacyConfig("radsym", old(0.7))).toMatchObject({ config: { min_score: 0.7 } });
     });
 
+    it("radsym: frst_fused, which 0.8 removed, is rsd_fused in every saved shape", async () => {
+        const { config } = (await loadAlgorithm("radsym")).initialConfig as { config: Record<string, unknown> };
+        const migrated = { algorithm: "rsd_fused", config: { ...config, proposer: "rsd_fused" } };
+        const saved = { algorithm: "frst_fused", config: { ...config, proposer: "frst_fused" } };
+        expect(migrateLegacyConfig("radsym", saved)).toEqual(migrated);
+        expect(migrateLegacyConfig("radsym", migrated)).toBe(migrated);
+        const flat = { algorithm: "frst_fused", minRadius: 9, maxRadius: 12 };
+        expect(migrateLegacyConfig("radsym", flat)).toMatchObject({ algorithm: "rsd_fused" });
+    });
+
     it("a deep link carrying such a document opens on the migrated config", () => {
         const b64 = (value: unknown) =>
             btoa(JSON.stringify(value)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

@@ -10,7 +10,6 @@ const algorithm = asSchema({
     default: "frst",
     oneOf: [
         { const: "frst", type: "string", description: "Fast radial symmetry transform: one vote map per radius." },
-        { const: "frst_fused", type: "string", description: "FRST with the radii fused into one pass: faster." },
         { const: "rsd", type: "string", description: "Radial symmetry from gradient magnitude only." },
         { const: "rsd_fused", type: "string", description: "RSD with the radii fused into one pass: faster." },
     ],

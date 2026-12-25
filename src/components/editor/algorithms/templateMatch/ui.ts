@@ -21,7 +21,8 @@ const groups: UiGroup[] = [
  * - `parallel`: the WebAssembly build has no threads;
  * - `region`: the box drawn on the image is the template, and the whole image is searched;
  * - `angles`: narrows a compiled template between searches; here every run compiles, with `compile.rotation.range`;
- * - `min_variance`: skips flat windows, which the min score already drops.
+ * - `min_variance`: skips flat windows, which the min score already drops;
+ * - `least_squares`: off is for callers that refine the matches themselves.
  */
 export const hiddenPaths: string[] = [
     "match.metric",
@@ -29,6 +30,7 @@ export const hiddenPaths: string[] = [
     "match.region",
     "match.angles",
     "match.min_variance",
+    "match.least_squares",
 ];
 
 export const ui: UiSchema = {

@@ -360,7 +360,7 @@ describe("board form switches", () => {
     });
 });
 
-describe("radsym form without Alpha (frst_fused, rsd, rsd_fused)", () => {
+describe("radsym form without Alpha (rsd, rsd_fused)", () => {
     const CASE: Omit<Case, "id"> = {
         schema: radsymSchema,
         ui: radsymUiWithoutAlpha,

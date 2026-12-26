@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { Feed } from "feed";
 import {
     blogPosts,
@@ -23,84 +23,56 @@ import type { PapersById } from "../src/generated/papers-index.ts";
 import type { AuthorsIndex } from "../src/generated/authors-index.ts";
 import { EMPTY_AUTHORS_INDEX } from "../src/lib/atlas/authorsContext.ts";
 import type { ScholarlyIndex } from "../src/generated/scholarly-index.ts";
-import { paperSeoDescription } from "../src/lib/atlas/paperView.ts";
-import { authorSeoDescription } from "../src/lib/atlas/authorView.ts";
+import { DEFAULT_DESCRIPTION } from "../src/components/seo/pageSeo.ts";
+import { domainLabel } from "../src/lib/atlas/domainOptions.ts";
+import { LAB_GROUPS } from "../src/lib/content/labGroups.ts";
 import {
-    buildAlgorithmJsonLd,
-    buildBlogJsonLd,
-    buildConceptJsonLd,
-    buildDemoJsonLd,
-    buildModelJsonLd,
+    absoluteUrl,
     comparePublicationDateDesc,
     formatFeedTitle,
+    shareImagePath,
+    SITE_NAME,
+    SITE_URL,
 } from "../src/lib/content/publication.ts";
+import { createShareImageRenderer, type ShareImage } from "./seo/share-image.ts";
 
 const DIST = join(import.meta.dir, "..", "dist");
-const SITE_NAME = "VitaVision";
-const SITE_URL = (process.env.SITE_URL ?? "https://vitavision.dev").replace(/\/+$/, "");
+const EMPTY_ROOT = '<div id="root"></div>';
+const SHELL_TITLE = `<title>${SITE_NAME}</title>`;
 
-function readTemplate(): string {
-    const templatePath = join(DIST, "index.html");
-    if (!existsSync(templatePath)) {
+/** Routes App.tsx renders only on the client; each gets the empty shell so that its URL answers 200. */
+const CLIENT_ONLY_PATHS = ["/sign-in", "/sso-callback", "/admin", "/admin/drafts", "/admin/users", "/admin/analytics"];
+
+/** The page Vite built, before any prerendered page (the home page is written over it). */
+function readShell(): string {
+    const shellPath = join(DIST, "index.html");
+    if (!existsSync(shellPath)) {
         throw new Error(`dist/index.html not found. Run "bun run build" first.`);
     }
-    return readFileSync(templatePath, "utf-8");
-}
-
-interface SeoMeta {
-    title: string;
-    description: string;
-    ogType?: string;
-    ogImage?: string;
-    url?: string;
-}
-
-function buildHeadTags(meta: SeoMeta): string {
-    const fullTitle = `${meta.title} | ${SITE_NAME}`;
-    const twitterCard = meta.ogImage ? "summary_large_image" : "summary";
-    const tags: string[] = [
-        `<title>${esc(fullTitle)}</title>`,
-        `<meta name="description" content="${esc(meta.description)}" />`,
-        `<meta property="og:title" content="${esc(fullTitle)}" />`,
-        `<meta property="og:description" content="${esc(meta.description)}" />`,
-        `<meta property="og:type" content="${meta.ogType ?? "website"}" />`,
-        `<meta property="og:site_name" content="${SITE_NAME}" />`,
-        `<meta name="twitter:card" content="${twitterCard}" />`,
-        `<meta name="twitter:title" content="${esc(fullTitle)}" />`,
-        `<meta name="twitter:description" content="${esc(meta.description)}" />`,
-    ];
-    if (meta.url) tags.push(`<meta property="og:url" content="${esc(meta.url)}" />`);
-    if (meta.ogImage) {
-        tags.push(`<meta property="og:image" content="${esc(meta.ogImage)}" />`);
-        tags.push(`<meta name="twitter:image" content="${esc(meta.ogImage)}" />`);
+    const shell = readFileSync(shellPath, "utf-8");
+    if (!shell.includes(EMPTY_ROOT) || !shell.includes(SHELL_TITLE)) {
+        throw new Error("dist/index.html is not the empty app shell (postbuild already ran?). Run the full build.");
     }
-    return tags.join("\n    ");
+    return shell;
 }
 
 function esc(s: string): string {
     return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function writePage(
-    template: string,
-    url: string,
-    outDir: string,
-    meta: SeoMeta,
-    staticContent: StaticContentContextValue,
-    papers: PapersById,
-    authors: AuthorsIndex,
-    scholarly: ScholarlyIndex | undefined,
-    extraHead?: string,
-): void {
-    const html = render(url, staticContent, papers, authors, scholarly);
-    let page = template.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
-    // Replace the generic <title> and inject SEO tags
-    let headTags = buildHeadTags(meta);
-    if (extraHead) headTags += `\n    ${extraHead}`;
-    page = page.replace("<title>VitaVision</title>", headTags);
-    const dir = join(DIST, outDir);
-    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "index.html"), page, "utf-8");
+/** The shell with `head` in place of its title and `html` in #root. Function replacers: math in a page contains `$`. */
+function fillShell(shell: string, head: string[], html = ""): string {
+    // SeoHead removes the marked tags once its own are in the document.
+    const tags = head.map((tag) => tag.replace(/^<\w+/, "$& data-prerendered"));
+    return shell
+        .replace(SHELL_TITLE, () => tags.join("\n        "))
+        .replace(EMPTY_ROOT, () => `<div id="root">${html}</div>`);
+}
+
+function writeDist(path: string, content: string | Uint8Array): void {
+    const file = join(DIST, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, content);
 }
 
 async function loadHtmlMap(loaders: Record<string, () => Promise<{ html: string }>>): Promise<Record<string, string>> {
@@ -115,10 +87,7 @@ async function loadHtmlMap(loaders: Record<string, () => Promise<{ html: string 
 }
 
 function buildSitemap(paths: string[]): string {
-    const urls = paths.map((p) => {
-        const loc = `${SITE_URL}${p}`;
-        return `  <url>\n    <loc>${esc(loc)}</loc>\n  </url>`;
-    });
+    const urls = paths.map((p) => `  <url>\n    <loc>${esc(absoluteUrl(p))}</loc>\n  </url>`);
     return [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -127,13 +96,30 @@ function buildSitemap(paths: string[]): string {
     ].join("\n");
 }
 
+function isPublished(entry: { frontmatter: { draft?: boolean | undefined } }): boolean {
+    return !entry.frontmatter.draft;
+}
+
+function atlasShareImage(
+    { slug, frontmatter }: { slug: string; frontmatter: { title: string; domain?: string | undefined } },
+    kind: string,
+): ShareImage & { path: string } {
+    const kicker = frontmatter.domain ? `${kind} · ${domainLabel(frontmatter.domain)}` : kind;
+    return { path: `/atlas/${slug}`, title: frontmatter.title, kicker };
+}
+
 async function main(): Promise<void> {
-    const template = readTemplate();
-    // Only non-draft narratives are prerendered; drafts (present only when the
-    // content build ran with INCLUDE_DRAFTS) never reach dist/.
-    const publishedNarratives = narrativePages.filter((n) => !n.draft);
+    // Drafts (present because the content build runs with INCLUDE_DRAFTS) are not
+    // prerendered, listed or syndicated: their URLs answer 404, and the app shows them to admins.
+    const posts = blogPosts.filter(isPublished);
+    const algorithms = algorithmPages.filter(isPublished);
+    const models = modelPages.filter(isPublished);
+    const concepts = conceptPages.filter(isPublished);
+    const demos = demoPages.filter(isPublished);
+    const labs = labPages.filter(isPublished);
+    const narratives = narrativePages.filter((n) => !n.draft);
     const publishedNarrativeLoaders = Object.fromEntries(
-        publishedNarratives.filter((n) => n.slug in narrativeLoaders).map((n) => [n.slug, narrativeLoaders[n.slug]]),
+        narratives.filter((n) => n.slug in narrativeLoaders).map((n) => [n.slug, narrativeLoaders[n.slug]]),
     );
     const staticContent: StaticContentContextValue = {
         blogHtmlBySlug: await loadHtmlMap(blogHtmlLoaders),
@@ -163,311 +149,69 @@ async function main(): Promise<void> {
     const scholarly: ScholarlyIndex | undefined = existsSync(scholarlyJsonPath)
         ? (JSON.parse(readFileSync(scholarlyJsonPath, "utf-8")) as ScholarlyIndex)
         : undefined;
-    let count = 0;
 
-    // Blog index
-    writePage(
-        template,
-        "/blog",
-        "blog",
-        {
-            title: "Blog",
-            description: "Articles on computer vision algorithms, calibration, and building intelligent systems.",
-        },
-        staticContent,
-        papers,
-        authors,
-        scholarly,
-    );
-    count++;
-
-    // Individual blog posts
-    for (const post of blogPosts) {
-        const { frontmatter } = post;
-        const jsonLd = `<script type="application/ld+json">${JSON.stringify(buildBlogJsonLd(frontmatter, post.slug))}</script>`;
-        writePage(
-            template,
-            `/blog/${post.slug}`,
-            `blog/${post.slug}`,
-            {
-                title: frontmatter.title,
-                description: frontmatter.summary,
-                ogType: "article",
-                ogImage: frontmatter.coverImage,
-                url: `/blog/${post.slug}`,
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-            jsonLd,
-        );
-        count++;
-    }
-
-    // Atlas index
-    writePage(
-        template,
-        "/atlas",
-        "atlas",
-        {
-            title: "Atlas",
-            description: "Computer vision atlas — algorithms, models, and concepts.",
-        },
-        staticContent,
-        papers,
-        authors,
-        scholarly,
-    );
-    count++;
-
-    // Individual algorithm pages
-    for (const page of algorithmPages) {
-        const { frontmatter } = page;
-        const jsonLd = `<script type="application/ld+json">${JSON.stringify(buildAlgorithmJsonLd(frontmatter, page.slug))}</script>`;
-        writePage(
-            template,
-            `/atlas/${page.slug}`,
-            `atlas/${page.slug}`,
-            {
-                title: frontmatter.title,
-                description: frontmatter.summary,
-                ogType: "article",
-                ogImage: frontmatter.coverImage,
-                url: `/atlas/${page.slug}`,
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-            jsonLd,
-        );
-        count++;
-    }
-
-    // Labs hub (/demos redirects here — see public/_redirects)
-    writePage(
-        template,
-        "/labs",
-        "labs",
-        {
-            title: "Labs",
-            description:
-                "Open-source computer vision libraries, each with a page and a live demo: detection, calibration, metrology, guidance and cameras.",
-        },
-        staticContent,
-        papers,
-        authors,
-        scholarly,
-    );
-    count++;
-
-    // Individual lab pages
-    for (const lab of labPages) {
-        const { frontmatter } = lab;
-        writePage(
-            template,
-            `/labs/${lab.slug}`,
-            `labs/${lab.slug}`,
-            {
-                title: frontmatter.title,
-                description: frontmatter.summary,
-                ogType: "article",
-                url: `/labs/${lab.slug}`,
-                ...(frontmatter.cover !== undefined && { ogImage: `/content/${frontmatter.cover}` }),
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-        );
-        count++;
-    }
-
-    // Individual demo pages
-    for (const demo of demoPages) {
-        const { frontmatter } = demo;
-        const jsonLd = `<script type="application/ld+json">${JSON.stringify(buildDemoJsonLd(frontmatter, demo.slug))}</script>`;
-        writePage(
-            template,
-            `/demos/${demo.slug}`,
-            `demos/${demo.slug}`,
-            {
-                title: frontmatter.title,
-                description: frontmatter.summary,
-                ogType: "article",
-                url: `/demos/${demo.slug}`,
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-            jsonLd,
-        );
-        count++;
-    }
-
-    // Individual model pages
-    for (const model of modelPages) {
-        const { frontmatter } = model;
-        const jsonLd = `<script type="application/ld+json">${JSON.stringify(buildModelJsonLd(frontmatter, model.slug))}</script>`;
-        writePage(
-            template,
-            `/atlas/${model.slug}`,
-            `atlas/${model.slug}`,
-            {
-                title: frontmatter.title,
-                description: frontmatter.summary,
-                ogType: "article",
-                ogImage: frontmatter.coverImage,
-                url: `/atlas/${model.slug}`,
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-            jsonLd,
-        );
-        count++;
-    }
-
-    // Individual concept pages
-    for (const page of conceptPages) {
-        const { frontmatter } = page;
-        const jsonLd = `<script type="application/ld+json">${JSON.stringify(buildConceptJsonLd(frontmatter, page.slug))}</script>`;
-        writePage(
-            template,
-            `/atlas/${page.slug}`,
-            `atlas/${page.slug}`,
-            {
-                title: frontmatter.title,
-                description: frontmatter.summary,
-                ogType: "article",
-                ogImage: frontmatter.coverImage,
-                url: `/atlas/${page.slug}`,
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-            jsonLd,
-        );
-        count++;
-    }
-
-    // Individual narrative pages (no RSS/Atom entry — narratives are not a feed kind)
-    for (const narrative of publishedNarratives) {
-        writePage(
-            template,
-            `/atlas/narratives/${narrative.slug}`,
-            `atlas/narratives/${narrative.slug}`,
-            {
-                title: narrative.title,
-                description: narrative.summary,
-                ogType: "article",
-                url: `/atlas/narratives/${narrative.slug}`,
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-        );
-        count++;
-    }
-
-    // Author register — unlisted (not in the navbar) but fully prerendered so
-    // every byline link resolves to static HTML and is crawlable. The index
-    // itself (`/authors`) is retired in favor of the People Atlas view
-    // (`/atlas?view=people`) — see the `/authors` redirect in App.tsx /
-    // entry-server.tsx and public/_redirects — but every `/authors/<id>`
-    // profile page keeps being prerendered.
-    const authorIds = Object.keys(authors.authors).sort();
-
-    for (const authorId of authorIds) {
-        const author = authors.authors[authorId];
-        const pageCount = scholarly?.authors[authorId]?.pageCount ?? 0;
-        writePage(
-            template,
-            `/authors/${authorId}`,
-            `authors/${authorId}`,
-            {
-                title: author.name,
-                description: authorSeoDescription(author.name, author.papers.length, pageCount),
-                ogType: "profile",
-                url: `/authors/${authorId}`,
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-        );
-        count++;
-    }
-
-    // Paper register — unlisted (not in the navbar), reached from source
-    // strips/bylines and the lineage graph. One page per registry paper.
-    const paperIds = Object.keys(papers).sort();
-    for (const paperId of paperIds) {
-        const paper = papers[paperId];
-        const primaryCount = scholarly?.papers[paperId]?.primaryPages.length ?? 0;
-        writePage(
-            template,
-            `/papers/${paperId}`,
-            `papers/${paperId}`,
-            {
-                title: paper.title,
-                description: paperSeoDescription(paper, primaryCount),
-                ogType: "article",
-                url: `/papers/${paperId}`,
-            },
-            staticContent,
-            papers,
-            authors,
-            scholarly,
-        );
-        count++;
-    }
-
-    // Target generator
-    writePage(
-        template,
-        "/tools/target-generator",
-        "tools/target-generator",
-        {
-            title: "Target Generator",
-            description:
-                "Generate calibration targets — chessboard, ChArUco, marker board, ring grid — with SVG, PNG, DXF, and ZIP downloads.",
-        },
-        staticContent,
-        papers,
-        authors,
-        scholarly,
-    );
-    count++;
-
-    // Generate sitemap
-    const sitemapPaths = [
+    // Every indexable page, in sitemap order. Its title, description and share tags are
+    // the ones its component gives SeoHead. The paper and author registers are not in the
+    // navbar, but every source strip and byline links to them.
+    const paths = [
         "/",
+        "/editor",
+        "/about",
         "/blog",
-        ...blogPosts.map((p) => `/blog/${p.slug}`),
+        ...posts.map((p) => `/blog/${p.slug}`),
         "/atlas",
-        ...algorithmPages.map((p) => `/atlas/${p.slug}`),
-        ...modelPages.map((m) => `/atlas/${m.slug}`),
-        ...conceptPages.map((c) => `/atlas/${c.slug}`),
-        ...publishedNarratives.map((n) => `/atlas/narratives/${n.slug}`),
-        ...authorIds.map((a) => `/authors/${a}`),
-        ...paperIds.map((p) => `/papers/${p}`),
+        ...algorithms.map((p) => `/atlas/${p.slug}`),
+        ...models.map((m) => `/atlas/${m.slug}`),
+        ...concepts.map((c) => `/atlas/${c.slug}`),
+        ...narratives.map((n) => `/atlas/narratives/${n.slug}`),
+        ...Object.keys(authors.authors)
+            .sort()
+            .map((a) => `/authors/${a}`),
+        ...Object.keys(papers)
+            .sort()
+            .map((p) => `/papers/${p}`),
         "/labs",
-        ...labPages.map((l) => `/labs/${l.slug}`),
-        ...demoPages.map((d) => `/demos/${d.slug}`),
+        ...labs.map((l) => `/labs/${l.slug}`),
+        ...demos.map((d) => `/demos/${d.slug}`),
         "/tools/target-generator",
     ];
-    writeFileSync(join(DIST, "sitemap.xml"), buildSitemap(sitemapPaths), "utf-8");
+    const shell = readShell();
+    for (const path of paths) {
+        const { head, html } = render(path, staticContent, papers, authors, scholarly);
+        if (!head.some((tag) => tag.startsWith('<link rel="canonical"'))) {
+            throw new Error(`${path} rendered without a canonical link: is it a "not found" page?`);
+        }
+        writeDist(join(path, "index.html"), fillShell(shell, head, html));
+    }
+
+    // Workers serves 404.html, with status 404, for every URL without a file. The app still
+    // boots from it, so routes that exist only on the client work at any depth.
+    const clientOnly = fillShell(shell, [SHELL_TITLE, '<meta name="robots" content="noindex" />']);
+    writeDist("404.html", clientOnly);
+    for (const path of CLIENT_ONLY_PATHS) writeDist(join(path, "index.html"), clientOnly);
+
+    writeDist("sitemap.xml", buildSitemap(paths));
+
+    const shareImages: (ShareImage & { path: string })[] = [
+        { path: "/", title: DEFAULT_DESCRIPTION.replace(/\.$/, ""), kicker: new URL(SITE_URL).host },
+        ...posts.map((p) => ({ path: `/blog/${p.slug}`, title: p.frontmatter.title, kicker: "Blog" })),
+        ...algorithms.map((p) => atlasShareImage(p, "Algorithm")),
+        ...models.map((p) => atlasShareImage(p, "Model")),
+        ...concepts.map((p) => atlasShareImage(p, "Concept")),
+        ...narratives.map((n) => ({ path: `/atlas/narratives/${n.slug}`, title: n.title, kicker: "Narrative" })),
+        ...labs.map(({ slug, frontmatter }) => ({
+            path: `/labs/${slug}`,
+            title: frontmatter.title,
+            kicker: `Lab · ${LAB_GROUPS.find((group) => group.id === frontmatter.group)?.label ?? frontmatter.group}`,
+        })),
+    ];
+    const renderShareImage = await createShareImageRenderer();
+    for (const image of shareImages) writeDist(shareImagePath(image.path), renderShareImage(image));
 
     // Generate RSS and Atom feeds
     const feed = new Feed({
         title: SITE_NAME,
-        description: "Computer vision algorithms, interactive tools, and technical deep dives.",
+        description: DEFAULT_DESCRIPTION,
         id: SITE_URL,
         link: SITE_URL,
         language: "en",
@@ -478,11 +222,11 @@ async function main(): Promise<void> {
         },
     });
     const feedEntries = [
-        ...blogPosts.map((post) => ({ kind: "blog" as const, ...post })),
-        ...algorithmPages.map((page) => ({ kind: "algorithm" as const, ...page })),
-        ...demoPages.map((demo) => ({ kind: "demo" as const, ...demo })),
-        ...modelPages.map((model) => ({ kind: "model" as const, ...model })),
-        ...conceptPages.map((page) => ({ kind: "concept" as const, ...page })),
+        ...posts.map((post) => ({ kind: "blog" as const, ...post })),
+        ...algorithms.map((page) => ({ kind: "algorithm" as const, ...page })),
+        ...demos.map((demo) => ({ kind: "demo" as const, ...demo })),
+        ...models.map((model) => ({ kind: "model" as const, ...model })),
+        ...concepts.map((page) => ({ kind: "concept" as const, ...page })),
     ].sort(comparePublicationDateDesc);
 
     for (const entry of feedEntries) {
@@ -500,11 +244,11 @@ async function main(): Promise<void> {
             description: frontmatter.summary,
             date: new Date(frontmatter.date),
             ...(frontmatter.author ? { author: [{ name: frontmatter.author }] } : {}),
-            ...(frontmatter.coverImage && { image: frontmatter.coverImage }),
+            ...(frontmatter.coverImage && { image: absoluteUrl(frontmatter.coverImage) }),
         });
     }
-    writeFileSync(join(DIST, "rss.xml"), feed.rss2(), "utf-8");
-    writeFileSync(join(DIST, "atom.xml"), feed.atom1(), "utf-8");
+    writeDist("rss.xml", feed.rss2());
+    writeDist("atom.xml", feed.atom1());
 
     // Copy content images to dist
     const contentImagesDir = join(import.meta.dir, "..", "content", "images");
@@ -515,7 +259,9 @@ async function main(): Promise<void> {
         console.log(`postbuild: copied content/images/ → dist/content/images/`);
     }
 
-    console.log(`postbuild: ${count} static page(s) + sitemap.xml + feeds generated in dist/`);
+    console.log(
+        `postbuild: ${paths.length} static page(s), ${shareImages.length} share image(s), sitemap.xml and feeds generated in dist/`,
+    );
 }
 
 main().catch((err) => {

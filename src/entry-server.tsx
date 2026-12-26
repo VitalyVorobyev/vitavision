@@ -2,6 +2,8 @@ import { renderToString } from "react-dom/server";
 import { MemoryRouter, Routes, Route, Navigate } from "react-router";
 import { TooltipProvider } from "@vitavision/ui";
 import { ClerkProvider } from "@clerk/clerk-react";
+import Home from "./pages/Home.tsx";
+import About from "./pages/About.tsx";
 import Blog from "./pages/Blog.tsx";
 import BlogPost from "./pages/BlogPost.tsx";
 import AlgorithmIndex from "./pages/AlgorithmIndex.tsx";
@@ -12,6 +14,7 @@ import PaperPage from "./pages/PaperPage.tsx";
 import LabsIndex from "./pages/LabsIndex.tsx";
 import LabPage from "./pages/LabPage.tsx";
 import DemoPage from "./pages/DemoPage.tsx";
+import { EditorFallback, TargetGeneratorFallback } from "./components/seo/prerenderFallbacks.tsx";
 import Navbar from "./components/layout/Navbar.tsx";
 import Footer from "./components/layout/Footer.tsx";
 import { type StaticContentContextValue } from "./lib/content/ssr-content.tsx";
@@ -31,14 +34,31 @@ import type { ScholarlyIndex } from "./generated/scholarly-index.ts";
 // a `.`-containing hostname ending in `$`). `clerk.example.com$` encoded → pk_test_Y2xlcmsuZXhhbXBsZS5jb20k.
 const SSR_PUBLISHABLE_KEY = process.env.VITE_CLERK_PUBLISHABLE_KEY ?? "pk_test_Y2xlcmsuZXhhbXBsZS5jb20k";
 
+/** React writes the metadata it hoists (SeoHead's tags) and its preloads ahead of the page's markup. */
+const HOISTED_TAG = /^(?:<title>[^<]*<\/title>|<(?:meta|link)\b[^>]*>)/;
+const HEAD_TAG = /^<(?:title>|meta |link rel="canonical")/;
+
+/** Splits React's output into the tags that belong in the document's head and the markup of #root. */
+function splitHead(output: string): { head: string[]; html: string } {
+    const head: string[] = [];
+    let preloads = "";
+    let rest = output;
+    for (let tag = HOISTED_TAG.exec(rest)?.[0]; tag !== undefined; tag = HOISTED_TAG.exec(rest)?.[0]) {
+        if (HEAD_TAG.test(tag)) head.push(tag);
+        else preloads += tag;
+        rest = rest.slice(tag.length);
+    }
+    return { head, html: preloads + rest };
+}
+
 export function render(
     url: string,
     staticContent: StaticContentContextValue | null = null,
     papers: PapersById = {},
     authors: AuthorsIndex = EMPTY_AUTHORS_INDEX,
     scholarly: ScholarlyIndex | undefined = undefined,
-): string {
-    return renderToString(
+): { head: string[]; html: string } {
+    const output = renderToString(
         <ClerkProvider publishableKey={SSR_PUBLISHABLE_KEY}>
             <StaticContentProvider value={staticContent}>
                 <PapersProvider initial={papers}>
@@ -54,6 +74,8 @@ export function render(
                                         <Navbar />
                                         <main className="flex-1">
                                             <Routes>
+                                                <Route path="/" element={<Home />} />
+                                                <Route path="/about" element={<About />} />
                                                 <Route path="/blog" element={<Blog />} />
                                                 <Route path="/blog/:slug" element={<BlogPost />} />
                                                 <Route path="/atlas" element={<AlgorithmIndex />} />
@@ -69,20 +91,10 @@ export function render(
                                                 <Route path="/labs" element={<LabsIndex />} />
                                                 <Route path="/labs/:slug" element={<LabPage />} />
                                                 <Route path="/demos/:slug" element={<DemoPage />} />
+                                                <Route path="/editor" element={<EditorFallback />} />
                                                 <Route
                                                     path="/tools/target-generator"
-                                                    element={
-                                                        <div className="max-w-3xl mx-auto px-6 py-16 text-center">
-                                                            <h1 className="text-3xl font-bold tracking-tight mb-4">
-                                                                Calibration Target Generator
-                                                            </h1>
-                                                            <p className="text-fg-muted">
-                                                                Generate calibration targets — chessboard, ChArUco,
-                                                                marker board, ring grid — with SVG, PNG, DXF, and ZIP
-                                                                downloads.
-                                                            </p>
-                                                        </div>
-                                                    }
+                                                    element={<TargetGeneratorFallback />}
                                                 />
                                             </Routes>
                                         </main>
@@ -96,4 +108,5 @@ export function render(
             </StaticContentProvider>
         </ClerkProvider>,
     );
+    return splitHead(output);
 }

@@ -80,6 +80,37 @@ export function SpecAlgorithms({ className }: SpecProps) {
     );
 }
 
+/** Labs — a response profile with its peak located. The peak highlights on hover. */
+export function SpecLabs({ className }: SpecProps) {
+    return (
+        <svg viewBox="0 0 44 28" width={44} height={28} aria-hidden className={className}>
+            <line x1="0" y1="25.5" x2="44" y2="25.5" strokeWidth={1} className="stroke-fg-muted/45" />
+            <path
+                d="M0 22C11 22 13 21 17 12C19.5 6 21 5 23 5C25 5 26.5 6 29 12C33 21 35 22 44 22"
+                fill="none"
+                strokeWidth={1.4}
+                strokeLinecap="round"
+                className="stroke-fg/85"
+            />
+            <line
+                x1="23"
+                y1="8"
+                x2="23"
+                y2="25.5"
+                strokeWidth="0.8"
+                strokeDasharray="2 1.5"
+                className="stroke-fg-muted transition-colors duration-300 group-hover:stroke-signal group-focus-visible:stroke-signal"
+            />
+            <circle
+                cx="23"
+                cy="5"
+                r="2.2"
+                className="fill-fg transition-colors duration-300 group-hover:fill-signal group-focus-visible:fill-signal"
+            />
+        </svg>
+    );
+}
+
 /** Editor — image frame with feature points and a dashed bounding box. */
 export function SpecEditor({ className }: SpecProps) {
     const pts: [number, number][] = [

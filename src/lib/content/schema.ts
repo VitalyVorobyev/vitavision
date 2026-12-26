@@ -279,8 +279,8 @@ const httpsUrlSchema = z
 
 /**
  * Zod schema for lab page frontmatter (content/labs/<slug>.md): one page per library
- * of the owner's open-source ecosystem. `native` labs run in this site's editor
- * (`algorithms` names the editor algorithm ids); `external` labs link to the library's
+ * of the owner's open-source ecosystem. `native` labs run on this site: in the editor
+ * (`algorithms` names the editor algorithm ids) or on a page of their own (`tool`); `external` labs link to the library's
  * own demo or docs. Cross-file checks (algorithm ids, atlas/blog slugs, cover image
  * existence) live in the validator's rules; `readingTimeMinutes` is injected by
  * content:build for every kind and is not authored.
@@ -307,6 +307,8 @@ export const labFrontmatterSchema = z
             })
             .strict(),
         algorithms: z.array(z.string().min(1)).optional(),
+        /** The site's own page that runs this library, for one the editor does not. */
+        tool: z.enum(["calibrate"]).optional(),
         /** Lab slugs this library depends on in code (its manifest's dependencies). */
         builtOn: z.array(z.string().min(1)).optional(),
         relatedAtlas: z.array(z.string().min(1)).optional(),
@@ -320,11 +322,11 @@ export const labFrontmatterSchema = z
     })
     .strict()
     .superRefine((lab, ctx) => {
-        if (lab.mode === "native" && (lab.algorithms === undefined || lab.algorithms.length === 0)) {
+        if (lab.mode === "native" && !lab.algorithms?.length && lab.tool === undefined) {
             ctx.addIssue({
                 code: "custom",
                 path: ["algorithms"],
-                message: "native labs must list at least one editor algorithm id",
+                message: "native labs must list at least one editor algorithm id, or name a tool",
             });
         }
         if (lab.mode === "external" && lab.links.demo === undefined && lab.links.docs === undefined) {

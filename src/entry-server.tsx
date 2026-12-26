@@ -14,7 +14,7 @@ import PaperPage from "./pages/PaperPage.tsx";
 import LabsIndex from "./pages/LabsIndex.tsx";
 import LabPage from "./pages/LabPage.tsx";
 import DemoPage from "./pages/DemoPage.tsx";
-import { EditorFallback, TargetGeneratorFallback } from "./components/seo/prerenderFallbacks.tsx";
+import { CalibrateFallback, EditorFallback, TargetGeneratorFallback } from "./components/seo/prerenderFallbacks.tsx";
 import Navbar from "./components/layout/Navbar.tsx";
 import Footer from "./components/layout/Footer.tsx";
 import { type StaticContentContextValue } from "./lib/content/ssr-content.tsx";
@@ -96,6 +96,7 @@ export function render(
                                                     path="/tools/target-generator"
                                                     element={<TargetGeneratorFallback />}
                                                 />
+                                                <Route path="/tools/calibrate" element={<CalibrateFallback />} />
                                             </Routes>
                                         </main>
                                         <Footer />

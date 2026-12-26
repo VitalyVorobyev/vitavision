@@ -4,6 +4,7 @@
  */
 
 import { editorDetectionFor, type EditorDetection } from "../../components/targetgen/editorHandoff";
+import { CHESSBOARD_DEFAULT_PARAMS } from "../../components/editor/algorithms/calibrationTargets/chessboard/config";
 import { defaultConfigForType } from "../../components/targetgen/reducer";
 import type {
     CharucoConfig,
@@ -68,11 +69,21 @@ export function defaultCalibrationTarget(kind: CalibrationTargetKind): Calibrati
 }
 
 /**
- * The detector and its config: the editor's (`editorDetectionFor`), so both pages detect alike.
+ * The detector and its config: the editor's (`editorDetectionFor`), except that the grid finder of
+ * the four corner-based targets runs with the library's own parameters. The editor lowers its
+ * `min_corner_strength` to show faint corners; here one false corner spoils the solution: on
+ * OpenCV's left*.jpg the editor's value lets in two of them and triples the RMS.
+ *
  * `ringgridTargetJson` is the library-built spec, required for a ring grid.
  */
 export function detectionFor(target: CalibrationTarget, ringgridTargetJson?: string): EditorDetection {
     // The generator's print-only fields do not reach a detector config; their defaults fill the type.
-    const config = { ...defaultConfigForType(target.kind), ...target.config };
-    return editorDetectionFor({ targetType: target.kind, config } as TargetConfig, ringgridTargetJson);
+    const printed = { ...defaultConfigForType(target.kind), ...target.config };
+    const { algorithmId, config } = editorDetectionFor(
+        { targetType: target.kind, config: printed } as TargetConfig,
+        ringgridTargetJson,
+    );
+    if (target.kind === "ringgrid") return { algorithmId, config };
+    const gridFinder = target.kind === "chessboard" ? "params" : "chessboard";
+    return { algorithmId, config: { ...config, [gridFinder]: structuredClone(CHESSBOARD_DEFAULT_PARAMS) } };
 }

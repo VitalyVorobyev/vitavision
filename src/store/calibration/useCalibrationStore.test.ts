@@ -1,9 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { PlanarIntrinsicsExport } from "@vitavision/calibration";
-
+import { exportFor, found } from "../../lib/calibration/__fixtures__/worker";
 import { defaultCalibrationTarget } from "../../lib/calibration/target";
-import type { CalibrateRequest } from "../../lib/calibration/solver";
 import { installStaleChunkReload } from "../../lib/staleChunk";
 import { decodeImageBlob, ImageTooLargeError } from "../../lib/wasm/imageDecoder";
 import { calibrateCameraWasm, detectCharucoWasm, simulateCameraWasm } from "../../lib/wasm/wasmWorkerProxy";
@@ -26,48 +24,6 @@ vi.mock("../../lib/wasm/imageDecoder", async (original) => ({
 const store = useCalibrationStore.getState;
 const statuses = () => store().views.map((v) => v.reason?.kind ?? v.status);
 const file = (name: string) => new File(["x"], name, { type: "image/png" });
-
-/** A 4 x 3 patch of the board's corners. */
-const found = {
-    detection: {
-        corners: Array.from({ length: 12 }, (_, i) => {
-            const [col, row] = [(i % 4) + 1, Math.floor(i / 4) + 1];
-            return { x: 50 * col, y: 50 * row, grid: null, target_position: { x: 20 * col, y: 20 * row } };
-        }),
-    },
-};
-
-/** An export for `request`: every point of view v is (v + 1) x 0.1 px off along x. */
-function exportFor({ views }: CalibrateRequest): PlanarIntrinsicsExport {
-    const labels = ["fx", "fy", "cx", "cy", "k1", "k2", "p1", "p2"];
-    return {
-        camera: {
-            intrinsics: { fx: 1000, fy: 1001, cx: 199.5, cy: 149.5 },
-            distortion: { type: "brown_conrady5", k1: -0.1, k2: 0, k3: 0, p1: 0, p2: 0, iters: 8 },
-        },
-        cam_se3_target: views.map(() => ({ rotation: [0, 0, 0, 1], translation: [0, 0, 1] })),
-        uncertainty: {
-            status: "available",
-            labels,
-            covariance: labels.map((_, i) => labels.map((__, j) => (i === j ? 4 : 0))),
-        },
-        diagnostics: {
-            per_feature_residuals: {
-                target: views.flatMap((points, view) =>
-                    points.map(({ imagePx: [x, y], targetM }, feature) => ({
-                        view,
-                        feature,
-                        camera: 0,
-                        observed_px: [x, y],
-                        projected_px: [x + 0.1 * (view + 1), y],
-                        error_px: 0.1 * (view + 1),
-                        target_xyz_m: targetM,
-                    })),
-                ),
-            },
-        },
-    } as unknown as PlanarIntrinsicsExport;
-}
 
 let nextUrl = 0;
 const revoked: string[] = [];

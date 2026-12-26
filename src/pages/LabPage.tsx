@@ -13,6 +13,7 @@ import { useStaticContent } from "../lib/content/ssr-content.tsx";
 import { labCoverAlt, labCoverSrc } from "../lib/content/labGroups.ts";
 import { buildLabGraph } from "../lib/content/labGraph.ts";
 import type { LabFrontmatter } from "../lib/content/schema.ts";
+import { CALIBRATE_PATH, CALIBRATE_TITLE } from "../lib/calibrateLink.ts";
 import { buildEditorLink } from "../lib/editorLink.ts";
 import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
 import NotFound from "./NotFound.tsx";
@@ -57,6 +58,11 @@ function PrimaryActions({ lab, slug }: { lab: LabFrontmatter; slug: string }) {
                         </Link>
                     </ButtonLink>
                 ))}
+                {lab.tool === "calibrate" && (
+                    <ButtonLink variant="primary" asChild>
+                        <Link to={CALIBRATE_PATH}>{CALIBRATE_TITLE}</Link>
+                    </ButtonLink>
+                )}
             </div>
         );
     }

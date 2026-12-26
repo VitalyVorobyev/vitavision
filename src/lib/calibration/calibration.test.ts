@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { CHESSBOARD_DEFAULT_PARAMS } from "../../components/editor/algorithms/calibrationTargets/chessboard/config";
+import { editorDetectionFor } from "../../components/targetgen/editorHandoff";
 import { defaultConfigForType } from "../../components/targetgen/reducer";
 import type { TargetConfig } from "../../components/targetgen/types";
 import { rotationMatrix, type Mat3 } from "../camsim/camera";
@@ -32,6 +34,20 @@ describe("target settings", () => {
         const target = defaultCalibrationTarget(kind);
         const spec = JSON.stringify({ coding: { kind: "coded16" } });
         expect(detectionFor(target, spec).algorithmId).toBe(kind);
+    });
+
+    it.each([
+        ["chessboard", "params"],
+        ["charuco", "chessboard"],
+        ["markerboard", "chessboard"],
+        ["puzzleboard", "chessboard"],
+    ] as const)("%s: corners are found with the library's own parameters, not the editor's", (kind, gridFinder) => {
+        const { config } = detectionFor(defaultCalibrationTarget(kind));
+        expect(config[gridFinder]).toEqual(CHESSBOARD_DEFAULT_PARAMS);
+        // The rest is the editor's.
+        const printed = { targetType: kind, config: defaultConfigForType(kind) } as TargetConfig;
+        const editor = editorDetectionFor(printed).config;
+        expect({ ...config, [gridFinder]: null }).toEqual({ ...editor, [gridFinder]: null });
     });
 
     it("the stated numbers reach the detector config; a PuzzlePole is no planar target", () => {

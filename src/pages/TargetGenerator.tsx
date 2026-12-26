@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
+import { useNavigate } from "react-router";
 import SeoHead from "../components/seo/SeoHead";
 import { TARGET_GENERATOR_SEO } from "../components/seo/pageSeo.ts";
 import TargetTypeSelector from "../components/targetgen/panels/TargetTypeSelector";
@@ -11,6 +12,9 @@ import { INITIAL_STATE } from "../components/targetgen/reducer";
 // generator itself); without it the DXF and ZIP buttons stay disabled.
 import { generateDxf } from "../components/targetgen/dxf";
 import useOpenInEditor from "../components/targetgen/useOpenInEditor";
+import type { TargetConfig } from "../components/targetgen/types";
+import { calibrationTargetOf } from "../lib/calibration/target";
+import { calibrateLink } from "../lib/calibration/targetParam";
 import { DensityProvider } from "@vitavision/ui";
 import useViewportMode from "../hooks/useViewportMode";
 import { registerUnsavedWork } from "../lib/staleChunk";
@@ -19,6 +23,14 @@ export default function TargetGenerator() {
     const { state, dispatch, puzzlepolePeriods, arucoDictionaries } = useTargetGenerator();
     const { isTouchPrimary, isPhone } = useViewportMode();
     const openInEditor = useOpenInEditor();
+    const navigate = useNavigate();
+    const calibrate = useCallback(
+        (printed: TargetConfig) => {
+            const target = calibrationTargetOf(printed);
+            if (target) void navigate(calibrateLink(target));
+        },
+        [navigate],
+    );
 
     // The reducer replaces these objects only when the user changes something.
     const edited =
@@ -41,6 +53,7 @@ export default function TargetGenerator() {
                     puzzlepolePeriods={puzzlepolePeriods}
                     arucoDictionaries={arucoDictionaries}
                     openInEditor={openInEditor}
+                    calibrate={calibrate}
                 />
             ) : (
                 <div className="flex h-[calc(100vh-64px)] overflow-hidden animate-in fade-in">
@@ -61,6 +74,7 @@ export default function TargetGenerator() {
                                 dispatch={dispatch}
                                 generateDxf={generateDxf}
                                 openInEditor={openInEditor}
+                                calibrate={calibrate}
                                 puzzlepolePeriods={puzzlepolePeriods}
                                 arucoDictionaries={arucoDictionaries}
                             />

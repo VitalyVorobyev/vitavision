@@ -1,9 +1,9 @@
 {
   "slug": "attention-mechanism",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "ff3e692a49dd0ea54b3589f2a4fc2b4cf7c9d7f5b0b19c1bc017a4fe354b0ae9",
+  "pageHash": "b1ad81b9749824b74ea40df2445726dca1d46245ab4f784fa0f03e2b7b6a2170",
   "sources": [
     {
       "id": "vaswani2017-attention",
@@ -314,11 +314,26 @@
       "id": "wang2025-vggt",
       "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
       "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.txt",
+      "cacheHash": "a0ca5fd014e05bbe8ba9e93b7ffe2dea5abd3de32907b51e5fd18e20eaf3059e"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.html",
+      "cacheHash": "de1dd4d1fe28c41acaa799340f0add0706c70b78461bb734bc5f9bc1de9260e6"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.pdf",
+      "cacheHash": "dfdc7631fe2a35bb5892080b9c0eeadc4432d55cf1856f84bc88802efa877a7c"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 72,
+    "match": 75,
     "derived": 6,
     "mismatch": 0,
     "not-in-source": 1,
@@ -900,6 +915,30 @@
       "sourceLocator": "VGGT Fig. 2 caption; Sec. 3.2 ('four register tokens')",
       "sourceId": "wang2025-vggt",
       "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Swin instead computes self-attention inside non-overlapping windows of M x M patches",
+      "sourceQuote": "locally within non-overlapping windows that partition an",
+      "sourceLocator": "Sec. 1; Sec. 3.2 ('Supposing each window contains M × M patches')",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "which makes the cost linear in the number of patches for fixed M",
+      "sourceQuote": "latter is linear when M is fixed (set to 7 by default). Global",
+      "sourceLocator": "Sec. 3.2, Eqs. (1)-(2)",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "and displaces the window grid in alternate blocks so that information crosses window boundaries",
+      "sourceQuote": "a shifted window partitioning approach which alternates be-",
+      "sourceLocator": "Sec. 3.2, 'Shifted window partitioning in successive blocks'",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -979,5 +1018,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5); 2026-12-26: targeted check of the added /atlas links and 3 new items (claude-opus-5-6), other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

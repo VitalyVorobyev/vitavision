@@ -20,10 +20,10 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 
 - **Site** (static, Cloudflare): home, blog (3 posts), Atlas, labs (13), demos (2), image editor (12 WASM algorithms),
   target generator.
-- **Atlas:** 213 pages (89 algorithms, 83 models, 41 concepts; 13 canonical, 3 historical), 17 narratives, 248 sources
-  (246 papers, 2 repos), 223 research notes (114 v2, 109 v1).
-- **Verification:** all 213 pages `verified`, no open finding; 81 note ledgers.
-- **Reachability:** 25 algorithm and model pages are in no narrative and are linked from no concept page.
+- **Atlas:** 217 pages (92 algorithms, 83 models, 42 concepts; 13 canonical, 3 historical), 19 narratives, 253 sources
+  (251 papers, 2 repos), 231 research notes (122 v2, 109 v1).
+- **Verification:** all 217 pages `verified`, no open finding; 89 note ledgers.
+- **Reachability:** every page is reached from a narrative or a concept (`bun run atlas:reachability`).
 
 ## Milestones
 
@@ -34,21 +34,16 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M3 Portal hosts the demos | vitavision.dev is the demo site for the libraries, with native labs | done |
 | M4 Verification debt | Open findings resolved, blocked pages checked, first canonical rollout | done |
 | M5 Atlas UI | One page shell, narrative strip, People and Papers views, graph overview | done |
-| M6 Front door and safe deploys | The site is findable and safe to deploy | in progress |
-| M7 Camera calibration in the browser | Target to intrinsics with an error report | next |
-| M8 Atlas gaps | Every page reachable, including the laser field | next |
+| M6 Front door and safe deploys | The site is findable and safe to deploy | done (#306) |
+| M7 Camera calibration in the browser | Target to intrinsics with an error report | in progress |
+| M8 Atlas gaps | Every page reachable, including the laser field | done |
 
-### M6: front door and safe deploys (one PR)
+### M6: front door and safe deploys
 
-- **Pages:** `scripts/postbuild.ts` writes real HTML for `/`, `/editor`, `/about`; the last two join the sitemap. One
-  address per page (`html_handling: "drop-trailing-slash"`, absolute canonical and `og:url`, one JSON-LD block). Share
-  images per page. Home links to Labs and `/atlas`.
-- **Deploys:** real 404s (`not_found_handling: "404-page"`, sign-in and admin still start); one guarded reload on
-  `vite:preloadError` and a route error boundary; `/assets/*` cached for 10 minutes, then revalidated in the background (a 404 during a deploy must not stay cached).
-- **CI:** a Playwright job, a smoke check after a push to `main`, then required checks (ruleset 14185847).
-
-**Done when:** every sitemap URL answers 200 with no redirect and a unique title, description and canonical; an unknown
-path and an old chunk answer 404; sign-in works. Checked with `wrangler dev`, then live.
+Done. `bun run scripts/seo/check-site.ts <url>` checks every sitemap URL; CI runs a short form of it against the live
+site after each push to `main`. Pull requests need the CI jobs `validate-content`, `build-frontend` and `e2e`.
+`/assets/*` is deliberately not `immutable`: the rule also covers 404s, and a file missing during a deploy would stay
+missing in that browser.
 
 ### M7: camera calibration in the browser
 
@@ -67,18 +62,14 @@ The four upstream blockers were solved on 2026-12-23 (calibration-rs #558, ADR 0
 real photo set agrees with OpenCV `calibrateCamera` (differences reported, no private image committed); Playwright
 covers sample set to export. Do not loosen a failed limit.
 
-### M8: Atlas gaps (two PRs)
+### M8: Atlas gaps
 
-- **PR 1, sources and pages:** ingest `nister2004-five-point`, `schweighofer2006-planar-pose`, `steger2001-similarity`
-  (all cached). A laser triangulation concept from at least three readable sources, or no page and a report. A
-  shape-based matching page (Steger) linked to the shape matching lab in the editor. `editorAlgorithmId` on
-  `fast-normalized-cross-correlation`, `aruco-fiducial-markers` and `duda-radon-corners` (only if the link can
-  preselect Radon mode), each one click from running a sample.
-- **PR 2, reachability:** `bun run atlas:reachability` lists pages in no narrative and no concept. Extend
-  `calibration-changed-the-target` (wave 5 pages), add a camera-pose narrative and a metrology survey concept or
-  narrative, link the rest where sources support it, else record the reason.
-
-**Done when:** `atlas:reachability` lists only pages with a recorded reason and no verification finding is open.
+Done. New pages: `shape-based-matching`, `nister-five-point`, `schweighofer-pinz-planar-pose` and the concept
+`laser-triangulation`. New narratives: `camera-pose-propose-then-choose`, `measuring-with-a-camera`;
+`calibration-changed-the-target` extended with the wave 5 pages. `bun run atlas:reachability` lists pages that no
+narrative and no concept leads to: none (26 before). A new page ships with a way to reach it, or with a reason in
+`reachability-exceptions.yaml`. `aruco-fiducial-markers` has no editor link: the editor's ChArUco detector reads
+markers inside chessboard cells, not by the page's contour method.
 
 ## Open items
 
@@ -88,6 +79,9 @@ covers sample set to export. Do not loosen a failed limit.
   percentile 1.49 px (0.86 before), median 0.52 (0.48); ringgrid 0.15 and 0.40. The reported σ (median 0.2 px) is too
   small. Radii improved; clean synthetic discs are within 0.04 px.
 - PuzzlePole has no real photo (arXiv:2511.19448 publishes none that decodes) and, not being planar, no camera view.
+- Narrative maps with 15 or more nodes are too small to read when they open fitted (`slam-from-filters-to-learned-bundle-adjustment`,
+  `calibration-changed-the-target`). Repacking the coordinates into about five columns fixed it for
+  `camera-pose-propose-then-choose`.
 - An editor for phones. Faster first paint through hydration.
 - More canonical pages (`pinhole-camera-model`, `homography`, `ransac` first); a second `atlas-audit` pass over BL-001.
 - Page candidates: RSD (Barnes 2008) and position-based visual servoing (ecosystem-map gaps); absolute orientation

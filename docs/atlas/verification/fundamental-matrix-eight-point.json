@@ -1,9 +1,9 @@
 {
   "slug": "fundamental-matrix-eight-point",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "ba38f6569a361135f0351d25afbfe5a4ee70c0c810648f6a1440815dc77b6b00",
+  "pageHash": "6787933f3460c58799f81409fa56918d9c609b89455d4616e81c16aa01d4b7f2",
   "sources": [
     {
       "id": "hartley1997-eight-point",
@@ -24,11 +24,21 @@
       "id": "longuet-higgins1981-eight-point",
       "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.pdf",
       "cacheHash": "be313a97e6fc02f73e454c905f20d2acc086a09e840b992c69e94d786c9a5208"
+    },
+    {
+      "id": "nister2004-five-point",
+      "cacheFile": "docs/papers/.cache/nister2004-five-point.txt",
+      "cacheHash": "a8c764cfb843bc2403c4a684fb8fe2ba503b87583099bd1eefc05fe169fae5fb"
+    },
+    {
+      "id": "nister2004-five-point",
+      "cacheFile": "docs/papers/.cache/nister2004-five-point.pdf",
+      "cacheHash": "a23c9fc9621f972d4a8da958f7d465f41760e2f8f80d52e8f176aed7ea032b30"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 30,
+    "match": 43,
     "derived": 6,
     "mismatch": 0,
     "not-in-source": 3,
@@ -236,14 +246,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c036",
-      "claim": "F has 7 degrees of freedom and the essential matrix needs five points in calibrated cameras (Longuet-Higgins 1981, p.133)",
-      "sourceQuote": "coordinates of just five distinguishable points; but actually",
-      "sourceLocator": "Longuet-Higgins 1981, p.133",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true
-    },
-    {
       "id": "c039",
       "claim": "When all scene points are coplanar, A has rank < 8 and the linear system has no unique solution ... Longuet-Higgins (1981, p.134) lists further degenerate configurations, including four or more collinear points.",
       "sourceQuote": "as many as four of the points lie in a straight line, or if as many as",
@@ -273,6 +275,118 @@
       "sourceQuote": "mal algorithm performed well with 8 points (1.2 pixels",
       "sourceLocator": "§7.3 Graph 3 discussion (PDF p.7)",
       "sourceId": "hartley1997-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g001",
+      "claim": "F has 7 degrees of freedom and E needs five points in calibrated cameras",
+      "sourceQuote": "coordinates of just five distinguishable points; but actually",
+      "sourceLocator": "p. 133; Nister Sec. 1, Sec. 3",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g002",
+      "claim": "relation compared_with nister-five-point (confidence medium); caution: far better for sideways motion, above all on shallow scenes; calibrated linear 8-point better for forward motion",
+      "sourceQuote": "for sideways motion and the 8-point method does best for",
+      "sourceLocator": "Sec. 7; Fig. 14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g003",
+      "claim": "Its eight-point baseline is run on calibrated coordinates, with the constraint enforced by SVD",
+      "sourceQuote": "crucial for the performance of these algorithms in all but the",
+      "sourceLocator": "Sec. 6.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g004",
+      "claim": "Errors are mostly translation-direction errors",
+      "sourceQuote": "on the deviation of the estimated translation direction from",
+      "sourceLocator": "Sec. 6.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g005",
+      "claim": "Eight-point needs no intrinsics",
+      "sourceQuote": "7 and 8-point methods can operate without this knowledge.",
+      "sourceLocator": "Sec. 6.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g006",
+      "claim": "Focal length within 10 %; uncalibrated methods do better under easy conditions when calibration is inaccurate",
+      "sourceQuote": "at least within 10% and that significant benefits are reaped",
+      "sourceLocator": "Sec. 6.4, Fig. 15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g007",
+      "claim": "Forward motion, default setting: eight-point clearly better in the over-determined case (Figs. 9, 11, 14)",
+      "sourceQuote": "ods. In particular the 8-point method gives excellent results",
+      "sourceLocator": "Sec. 6.4; Figs. 9D, 11, 14 right (PDF pp. 9-11)",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g008",
+      "claim": "Five-point is weaker at rotation, errors in hundredths of a degree (Fig. 10)",
+      "sourceQuote": "method is weaker than the other methods for determining",
+      "sourceLocator": "Sec. 6.4, Fig. 10",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g009",
+      "claim": "Sideways motion: five-point significantly outperforms the other non-iterative methods, above all on shallow scenes",
+      "sourceQuote": "motion, where the 5-point method is the only non-iterative",
+      "sourceLocator": "Sec. 6.4, Figs. 9, 14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g010",
+      "claim": "Default setting: 1 px, 352x288, 45 degrees, depth 0.5, baseline 0.1",
+      "sourceQuote": "Table 5: The challenging while realistic default parameters used",
+      "sourceLocator": "Table 5 (PDF p. 8)",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g011",
+      "claim": "Lower quartile of the minimal-case error about 12 against 40-45 degrees (Fig. 9A, read from the figure)",
+      "sourceQuote": "minimal cases, the lower quartile of the error distribution",
+      "sourceLocator": "Fig. 9A (PDF p. 10, read at 400 dpi: 5-point 12, 8-point and 6-point 41, 7-point 45 degrees)",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g012",
+      "claim": "Minimal uses 6 points for five-point and 8 for eight-point",
+      "sourceQuote": "6,6,8,8 for the 5,6,7,8-point methods, respectively). For the",
+      "sourceLocator": "Sec. 6.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g013",
+      "claim": "Coplanar points defeat the estimation of F but leave the five-point solver essentially unaffected",
+      "sourceQuote": "The 5-point method is essentially unaffected by the pla-",
+      "sourceLocator": "Sec. 4; Sec. 1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g014",
+      "claim": "Five-point is the overall winner among non-iterative methods; combination with eight-point suggested",
+      "sourceQuote": "the non-iterative methods, it would have to be the 5-point",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "nister2004-five-point",
       "quoteVerified": true
     }
   ],
@@ -407,5 +521,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "2026-12-26: new and changed statements checked by claude-opus-5-6 (ids g...); other items carried over from the ledger of 2026-12-22"
 }

@@ -1,0 +1,770 @@
+{
+  "slug": "curless1995-spacetime",
+  "kind": "note",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5",
+  "pageHash": "b5f22402ef44c30b5bd1ec6bdde9524062873fa159b3134dd7d35edcc625b303",
+  "sources": [
+    {
+      "id": "curless1995-spacetime",
+      "cacheFile": "docs/papers/.cache/curless1995-spacetime.txt",
+      "cacheHash": "9a700a94fbf4577a6007dd55776d7a5fa2904a48ae59c1e55f8038a9678a69cf"
+    },
+    {
+      "id": "curless1995-spacetime",
+      "cacheFile": "docs/papers/.cache/curless1995-spacetime.pdf",
+      "cacheHash": "7b5d443537a7fae26ea9d37c4453588aab860b3c2123f783853c1314a8f71113"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 84,
+    "derived": 3,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Better optical triangulation through spacetime analysis; B. Curless, M. Levoy; 1995",
+      "sourceQuote": "Better Optical Triangulation through Spacetime Analysis",
+      "sourceLocator": "title, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "illuminant is a point, stripe, multi-point or multi-stripe; linear or 2D sensor",
+      "sourceQuote": "the illuminant (typically point, stripe, multi-point, or multi-stripe),",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "centre of the imaged pulse corresponds to a line of sight that intersects the illuminant in exactly one point, giving a depth",
+      "sourceQuote": "nant in exactly one point, yielding a depth value.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "shape acquired by translating or rotating the object through the beam, or scanning the beam across the object",
+      "sourceQuote": "object is acquired by translating or rotating the object through the",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "theta is the triangulation angle; alpha is the sensor-plane tilt that keeps the laser plane in focus",
+      "sourceQuote": "is the tilt of the sensor plane needed to keep",
+      "sourceLocator": "Fig. 1 caption, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "input is the time sequence of sensor images recorded during a scan",
+      "sourceQuote": "In order to implement step 1 of this algorithm, we require a sequence",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "range points with a width and a peak amplitude per fitted Gaussian",
+      "sourceQuote": "corresponds to a range point, as well as a width and a peak am-",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "peak amplitude gives an intensity image registered to the range image",
+      "sourceQuote": "automatically obtain an intensity image precisely registered to the",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "no camera model beyond idealised orthographic sensor, no light-plane equation, no calibration procedure; calibration errors only in the list of remaining errors; local triangulation angle and sample spacings determined without saying how",
+      "sourceQuote": "the local triangulation angle and the sample spacings in depth",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "mean, median or peak correct for a perfectly planar surface, generally wrong when the surface perturbs the illuminant's shape",
+      "sourceQuote": "perfectly planar, but they are generally inaccurate whenever the sur-",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "abstract also requires uniform reflectance and an incoherent source",
+      "sourceQuote": "reflectance illuminated by an incoherent source.",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "a surface point traces the illuminant's profile over time along a constant line of sight",
+      "sourceQuote": "along a constant line of sight through the sensor images.",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "spacetime image: scanlines stacked as columns; column position is depth, row position is time or lateral position",
+      "sourceQuote": "with sensor scanlines that evolve over time.",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "line angle and Gaussian width depend only on the scanner parameters",
+      "sourceQuote": "determined by the fixed parameters of the scanner, not the position,",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "statistics along tilted lines decouple range from orientation, BRDF and neighbouring elements, in theory completely",
+      "sourceQuote": "ory, the decoupling of range determination from local shape and",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 1: p(t) = p_o + t v, with p_o = (x_o, z_o), v = (-v, 0)",
+      "sourceQuote": "and is translating with velocity ~v, so that:",
+      "sourceLocator": "§3.2, Eq. 1, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 2: L = f_r |n.w_L| I_L exp(-2(x_o - vt)^2/w^2); f_r BRDF, w width, I_L power",
+      "sourceQuote": "the x-direction under the Gaussian illuminant of width w and power",
+      "sourceLocator": "§3.2, Eq. 2, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 3 as printed: s = (x_o - vt) cos(theta) - z_o sin(theta)",
+      "sourceQuote": "s = (xo ; vt)cos",
+      "sourceLocator": "§3.2, Eq. 3, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 4 as printed, with delta(s - (x_o - vt) cos(theta) - z_o sin(theta))",
+      "sourceQuote": "(s ; (xo ; vt)cos",
+      "sourceLocator": "§3.2, Eq. 4, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 5: beta = f_r |n.w_L|, the reflectance coefficient",
+      "sourceQuote": "which we will refer to as the reflectance coefficient of point ~",
+      "sourceLocator": "§3.2, Eq. 5, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "x = vt is relative x-displacement; z = s/sin(theta) relates sensor coordinate and depth along the illuminant centre",
+      "sourceQuote": "is the relation between sensor coordinates",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 6: E_S(x,z) = beta I_L exp(-2(x-x_o)^2/w^2) delta((x-x_o)cos + (z-z_o)sin)",
+      "sourceQuote": "((x ; xo )cos",
+      "sourceLocator": "§3.2, Eq. 6, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "tilt angle is -theta with respect to the z-axis; Eq. 7: w' = w/cos(theta), also in Fig. 7",
+      "sourceQuote": "w0 = w=cos",
+      "sourceLocator": "§3.2, Eq. 7, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "peak value beta I_L (Fig. 7 labels it rho I_L), mean at (x_o, z_o)",
+      "sourceQuote": "the exact location of the range point.",
+      "sourceLocator": "§3.2 and Fig. 7, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "four steps: scan and capture; rotate by -theta; Gaussian statistics in rotated coordinates; rotate means back",
+      "sourceQuote": "3. Find the statistics of the Gaussians in the rotated coordinates.",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "one spacetime image per scanline, stacked into a spacetime volume",
+      "sourceQuote": "sets. Each scanline generates a spacetime image, and by stacking",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 8: tan(theta) = (tau_z/tau_x) tan(theta_T), theta the image rotation angle",
+      "sourceQuote": "is the triangulation angle. In order to",
+      "sourceLocator": "§4.2, Eq. 8, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "log-parabola least squares of choice; Levenberg-Marquardt Gaussian fit 'substantially the same'",
+      "sourceQuote": "rithm [13], but the results have been substantially the same as the",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "widths far from expected and peak amplitudes near the noise floor mark unreliable data; down-weight or discard; discarded here",
+      "sourceQuote": "noise floor of the sensor imply unreliable data which may be down-",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "paths may cross scanlines; for this system they essentially stay within scanlines, so spacetime images are processed separately",
+      "sourceQuote": "ficiently weak, that these paths essentially remain within scanlines.",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "spacetime volume can be reconstructed and magnified before range imaging, giving a denser grid",
+      "sourceQuote": "can magnify the sampled spacetime volume prior to applying the",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "scanline mean averages out speckle better than peak detection",
+      "sourceQuote": "analysis tends to average out the speckle noise, resulting in smoother",
+      "sourceLocator": "§5.4, p. 7",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Cyberware hardware uses a method similar to peak detection; peak detection 'especially susceptible to speckle noise ...'",
+      "sourceQuote": "to speckle noise, because it extracts a range point based on a sin-",
+      "sourceLocator": "§5.4, p. 7",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C2: spacetime analysis corrects these artifacts with existing technology",
+      "sourceQuote": "Using our spacetime analysis, we can correct for each of these arti-",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C2 qualification: does not completely eliminate artifacts in practice, reduced them in all experiments",
+      "sourceQuote": "nate range artifacts in practice, it has proven to reduce the artifacts",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C3: principle generalises to other scanning geometries",
+      "sourceQuote": "we show that the principle generalizes to other scanning geometries.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C4: experimental evidence that speckle behaves so that its distorting effect can be reduced",
+      "sourceQuote": "evidence also indicates that laser speckle behaves in a manner that",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C5: implementation with a commercial scanner and a video digitiser; significant accuracy improvement",
+      "sourceQuote": "and a video digitizer, and we demonstrate a significant improvement",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "base derivation assumes a unidirectional Gaussian radiance profile",
+      "sourceQuote": "a unidirectional Gaussian radiance profile.",
+      "sourceLocator": "§3.2, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "orthographic sensor",
+      "sourceQuote": "The sensor is orthographic.",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "illuminant direction constant over the path of each range point",
+      "sourceQuote": "The illuminant direction is constant over the path of each range",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "purely translational motion; speed may vary, direction may not; known variations corrected by warping",
+      "sourceQuote": "speed, only constant direction; we can correct for known variations",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "illumination need only be directional, coherent or incoherent, any pattern",
+      "sourceQuote": "only be directional; coherent or incoherent light of any pattern is ac-",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "relaxation if beta does not vary appreciably; perspective sensor suitable under 'local orthography', works well in practice",
+      "sourceQuote": "assumption of “local orthography” has yielded excellent results in",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "rotation tolerated if path radius of curvature is large relative to beam width",
+      "sourceQuote": "motion as long as the radius of curvature of the point path is large",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "most commercial triangulation systems discard each CCD image after use",
+      "sourceQuote": "of CCD images. Most commercial optical triangulation systems dis-",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "reflectance step yields points off the surface (Fig. 2a)",
+      "sourceQuote": "reflectance discontinuity results in range points that do not lie on the",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "shape discontinuity (Fig. 2c): illuminant centre strikes no surface; correct answer is no range value",
+      "sourceQuote": "illuminant is not even striking a surface. In this case, a measure of",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "partial occlusion (Fig. 2d) gives an error very similar to 2c",
+      "sourceQuote": "nated surface and the sensor. This range error is very similar to the",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "speckle: roughness relative to wavelength, random path lengths, interference, range errors even on a planar target",
+      "sourceQuote": "detection, causing range errors even from a planar target.",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "first three occur even with infinite sensor resolution and perfect calibration",
+      "sourceQuote": "nite sensor resolution and perfect calibration.",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "w is the distance from the beam centre to the e^-2 point of the irradiance profile; distances divided by w; errors computed for an ideal system",
+      "sourceQuote": "the beam center and the e;2 point of the irradiance profile, a con-",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Fig. 3 at ratio 10: about 2.6 (10 deg), 1.3 (20), 0.9 (30), 0.7 (40); zero at ratio 1",
+      "sourceQuote": "Plot of errors due to reflectance discontinuities for varying",
+      "sourceLocator": "Fig. 3, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "smaller triangulation angles reduce occlusion but give larger range errors via division by sin(theta)",
+      "sourceQuote": "to larger range errors for smaller triangulation angles.",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Fig. 4: about 1.33 at 60 deg, 0.79 at 90, 0.46 at 120, 0 at 180",
+      "sourceQuote": "Figure 4: Plot of errors due to corners.",
+      "sourceLocator": "Fig. 4, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "corner error is the shortest distance to the exact corner; illumination bisects the angle; triangulated point falls behind the corner",
+      "sourceQuote": "ing the triangulated point further behind the corner. In this case, the",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "theta has little effect for corners: 1/sin(theta) offset almost exactly by the smaller compression imbalance",
+      "sourceQuote": "almost exactly by the smaller observed left/right pulse compression",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "diffraction limits beam narrowing; axicon beams have zeroth-order Bessel cross-section with non-negligible side-lobes, influence not well documented",
+      "sourceQuote": "section; i.e., it has numerous side-lobes of non-negligible irradiance.",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "speckle image moves as the surface moves (empirical, authors' scanner)",
+      "sourceQuote": "laser speckle moves as the surface moves.",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "streaks in Fig. 8b tilted along the spacetime analysis direction; speckle adheres to the surface, noisy reflectance variation",
+      "sourceQuote": "noise adheres to the surface of the object and behaves as a noisy re-",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "proper analysis by scalar diffraction theory left open",
+      "sourceQuote": "is an open question, likely to be resolved with the study of the gov-",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "prior work: speckle a fundamental limit, reducible with known techniques",
+      "sourceQuote": "be reduced with well-known speckle reduction techniques [1] [5].",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Fig. 8d edges extend slightly beyond true bounds, attributed to blur into neighbouring spacetime pixels",
+      "sourceQuote": "extend slightly beyond their actual bounds. We attribute this artifact",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "remaining errors: CCD noise, sensor resolution, blur/filtering, quantization, calibration, inter-reflections, plus Cyberware electronic artifacts",
+      "sourceQuote": "In addition, we observed some electronic artifacts in our Cyberware",
+      "sourceLocator": "§5.5, p. 7",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "with traditional extraction, more sensor resolution and less filtering alone do not significantly increase tolerance",
+      "sourceQuote": "tion and reducing the effects of filtering alone will not significantly",
+      "sourceLocator": "§5.5, p. 7",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Cyberware MS platform scanner, laser stripe, CCD camera at 30 deg to the laser plane; platform translates or rotates",
+      "sourceQuote": "The optical triangulation system we use is a Cyberware MS platform",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "laser width 0.8 to 1.0 mm over about 30 cm depth and 30 cm height",
+      "sourceQuote": "to 1.0 mm over the field of view which is approximately 30 cm in",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "each CCD pixel images roughly 0.5 mm by 0.5 mm of the laser plane",
+      "sourceQuote": "laser plane roughly 0.5 mm by 0.5 mm.",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Abekas A20 digitizer and A60 disk, 486 by 720 frames at 30 Hz",
+      "sourceQuote": "digital video disk, a system that can acquire 486 by 720 size frames",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "frames have approximately the range camera's resolution but are a resampling of the reconstructed CCD output",
+      "sourceQuote": "olution as the Cyberware range camera, though they represent a re-",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "planar cards, steps about 1:1 to 10:1, scanned at 30 deg, roughly facing the sensor",
+      "sourceQuote": "10:1 and scanned them at an angle of 30o (roughly facing the sen-",
+      "sourceLocator": "§5.1, p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Fig. 9: scanline mean about 0.14 to 0.70 mm; spacetime about 0.06 to 0.12 mm",
+      "sourceQuote": "Figure 9: Measured error due to varying reflectance steps.",
+      "sourceLocator": "Fig. 9, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "up to 85% reductions in range errors",
+      "sourceQuote": "method, yielding up to 85% reductions in range errors.",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "printed word: embossed with the old method, much more planar with spacetime",
+      "sourceQuote": "old method yields a surface with the characters well-embossed into",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "corners: sharp edges of machined white-painted aluminium wedges abutted",
+      "sourceQuote": "corners of varying angles by abutting sharp edges of machined alu-",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Fig. 11: mean 0.50, 0.36, 0.25, 0.18 mm; spacetime 0.33, 0.20, 0.14, 0.09 mm at about 107, 115, 131, 152 deg",
+      "sourceQuote": "Figure 11: Measured error due to corners of varying angles.",
+      "sourceLocator": "Fig. 11, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "two 4 mm paper strips at 30 deg",
+      "sourceQuote": "We also scanned two 4 mm strips of paper at an angle of 30o",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "edge curl average 1.1 mm, reduced to approximately 0.35 mm",
+      "sourceQuote": "age of 1.1 mm to an average of approximately 0.35 mm.",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "raised lettering about 0.3 mm high: barely visible versus legible",
+      "sourceQuote": "lettering (letters are approx. 0.3 mm high), and renderings of the",
+      "sourceLocator": "§5.2, Fig. 13, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "speckle: 30-60% reduction in average deviation from planarity on planar surfaces, planes fitted",
+      "sourceQuote": "ting planes to range points, we found a 30-60% reduction in average",
+      "sourceLocator": "§5.3, pp. 6-7",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "tractor: hardware output noisy, mean smoother, sharper features and less jagged depth discontinuities with 3X interpolation",
+      "sourceQuote": "tractor and less jagged edges in regions of depth discontinuity.",
+      "sourceLocator": "§5.4, Fig. 14, pp. 7-8",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Kanade, Gruss, Carley 1991 (ICRA): peaks in time, stationary sensor, pixels viewing fixed points; very similar method; authors do not indicate it addresses these problems",
+      "sourceQuote": "points on an object. This method of peak detection is very similar",
+      "sourceLocator": "§1 and ref. [11], pp. 1, 7",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Mundy and Porter (1987): two pulses differing in position or wavelength 'sufficient to overcome the reflectance errors, though some restrictive assumptions are necessary ...'",
+      "sourceQuote": "wavelength are sufficient to overcome the reflectance errors, though",
+      "sourceLocator": "§1 and ref. [12], pp. 1, 7",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "quotation 'The standard methods for extracting range data ... accurate only for planar objects of uniform reflectance illuminated by an incoherent source.'",
+      "sourceQuote": "gulation scanners are accurate only for planar objects of uniform",
+      "sourceLocator": "Abstract, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c020",
+      "claim": "The sign of the z_o sin(theta) term differs between Eq. 3 and Eq. 4; Eqs. 4 and 6 agree; substituting Eq. 3 would give + z_o sin(theta) in the delta",
+      "sourceQuote": "s = (xo ; vt)cos",
+      "sourceLocator": "§3.2, Eqs. 3, 4, 6, pp. 3-4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true,
+      "note": "Correct. delta(s - [(x_o-vt)cos - z_o sin]) = delta(s - (x_o-vt)cos + z_o sin). With x = vt, s = z sin, Eq. 4 becomes delta((x-x_o)cos + (z-z_o)sin) = Eq. 6. The (?) can be resolved: in Fig. 6 the s axis points along (cos, sin), so s = (x_o-vt)cos + z_o sin; the relation z = s/sin at the illuminant centre also needs the plus sign. Eq. 3 is the misprint."
+    },
+    {
+      "id": "c026",
+      "claim": "Arc-length parametrisation of the Eq. 6 line gives |x - x_o| = l sin(theta), so the width along the line is w/sin(theta), not w/cos(theta)",
+      "sourceQuote": "((x ; xo )cos",
+      "sourceLocator": "§3.2, Eqs. 6-7, Fig. 7, p. 4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true,
+      "note": "Correct. The line direction is (sin, -cos), i.e. theta from the z-axis as Fig. 7 draws it; the x-extent w then has length w/sin(theta). Eq. 7 is inconsistent with Eq. 6 and with the stated tilt; w/cos(theta) would need a tilt of theta from the x-axis."
+    },
+    {
+      "id": "c068",
+      "claim": "the Gaussian exp(-2x^2/w^2) has standard deviation sigma = w/2",
+      "sourceQuote": "the x-direction under the Gaussian illuminant of width w and power",
+      "sourceLocator": "§3.2, Eq. 2, p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true,
+      "note": "Correct: x^2/(2 sigma^2) = 2x^2/w^2 gives sigma^2 = w^2/4."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c075",
+      "claim": "the plot axis extends to about 12",
+      "location": "Measured results, reflectance step row, conditions column",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Figure 9: Measured error due to varying reflectance steps.",
+      "sourceLocator": "Fig. 9, p. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true,
+      "note": "Note says the axis extends to about 12. In Fig. 9 the axis is labelled 1 to 13; it is the last data point that lies at about 12 (11.9 measured on the render).",
+      "proposedFix": "Replace 'the plot axis extends to about 12' with 'the last plotted point is at about 12'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/curless1995-spacetime.md",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "id": "c089",
+      "claim": "Related work statements: §1 (pp. 1-2)",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "In the following sections, we first show how range errors arise",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true,
+      "note": "§1 begins and ends on PDF page 1 (§2 starts in its right column). The note gives pp. 1-2. The other page locators in Provenance are correct.",
+      "proposedFix": "Change '§1 (pp. 1–2)' to '§1 (p. 1)'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/curless1995-spacetime.md",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Findings fixed in the note; the same verifier re-checked the two edited lines (both match)."
+}

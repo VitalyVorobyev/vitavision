@@ -7,6 +7,8 @@ domain: features
 tasks: [corner-detection, chessboard-detection]
 author: "Vitaly Vorobyev"
 difficulty: intermediate
+editorAlgorithmId: chess-corners
+editorPreset: radon
 prerequisites: [image-gradient]
 failureModes: []
 sources:

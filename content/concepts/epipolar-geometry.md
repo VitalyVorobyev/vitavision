@@ -11,6 +11,7 @@ sources:
   references:
     - hartley1997-eight-point
     - longuet-higgins1981-eight-point
+    - nister2004-five-point
 ---
 
 # Definition
@@ -88,7 +89,7 @@ where $W = \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$ and $u_3$ is the th
 
 **Normalized 8-point algorithm.** Hartley normalization (translate to zero mean, scale isotropically so the average distance from the origin is $\sqrt{2}$) is applied to both point sets before forming $A$, and the rank-2 projection is done on the normalized estimate $\hat F$, which is then denormalized as $F = T'^T \hat F\, T$. This conditions the design matrix and produces numerically accurate results.
 
-**5-point algorithm.** For the essential matrix specifically, 5 correspondences suffice (since $E$ has 5 degrees of freedom); photogrammetric relative orientation from five points requires solving a non-linear polynomial system rather than a linear one (Longuet-Higgins 1981).
+**5-point algorithm.** For the essential matrix specifically, 5 correspondences suffice (since $E$ has 5 degrees of freedom). They leave a four-dimensional null space; $\det E = 0$ and $E E^T E - \tfrac12\,\mathrm{tr}(E E^T)\,E = 0$ give ten cubic equations in it, and elimination yields a polynomial of degree ten with at most ten real solutions ([Nistér five-point solver](/atlas/nister-five-point)).
 
 # Numerical Concerns
 
@@ -100,7 +101,7 @@ where $W = \begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$ and $u_3$ is the th
 
 **Gauge ambiguity.** The fundamental matrix is defined only up to scale. Setting $\|F\|_F = 1$ is standard. For the essential matrix, the two equal singular values are conventionally set to 1 after enforcing the rank constraint; this fixes the scale of $E$ relative to the image coordinate system but not the metric scale of $t$.
 
-**Degenerate configurations.** $F$ cannot be estimated from the correspondences when the scene points are coplanar (the linear system admits a family of solutions). This case shows up as a rank-deficient design matrix $A$. Longuet-Higgins already notes degeneracy when as many as seven of the eight points are coplanar or four are collinear, and for hexagon and cube configurations; Hartley refers to such cases as exceptional configurations.
+**Degenerate configurations.** $F$ cannot be estimated from the correspondences when the scene points are coplanar (the linear system admits a family of solutions). This case shows up as a rank-deficient design matrix $A$. Longuet-Higgins already notes degeneracy when as many as seven of the eight points are coplanar or four are collinear, and for hexagon and cube configurations; Hartley refers to such cases as exceptional configurations. Coplanar points do not defeat the calibrated five-point solver: with known intrinsics, two views of a plane admit two essential matrices, or one when the baseline is perpendicular to the plane (Nistér 2004).
 
 **Epipole near or in the image.** When the motion has a large component along the optical axis (forward motion), $\mathbf{e}'$ lies inside or near the image. [Pollefeys polar rectification](/atlas/pollefeys-polar-rectification) is the rectification method built for exactly this regime, remaining bounded when a planar rectifying homography would not.
 
@@ -118,3 +119,4 @@ Four algorithm pages now build directly on this constraint via [stereo rectifica
 2. H. C. Longuet-Higgins. "A Computer Algorithm for Reconstructing a Scene from Two Projections." *Nature* 293, 1981. Introduces the essential matrix and the 8-point algorithm for calibrated cameras.
 3. R. Hartley. "In Defense of the Eight-Point Algorithm." *IEEE TPAMI* 19(6), 1997. Establishes data normalization as the key fix that makes the 8-point algorithm reliable.
 4. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. Chapter 11 covers structure from motion and SLAM, Chapter 12 depth estimation.
+5. D. Nistér. "An Efficient Solution to the Five-Point Relative Pose Problem." *IEEE TPAMI*, 2004. The degree-ten minimal solver for calibrated cameras.

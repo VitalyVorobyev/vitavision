@@ -777,23 +777,33 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Locates a rigid template in a search window by maximising the normalised correlation coefficient, evaluating the numerator by an FFT correlation with the zero-mean template and the per-position denominator from running-sum tables of the image and its square.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 10,
       "access": "public",
       "prerequisites": [
         "convolution",
         "integral-image"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "shape-based-matching",
+          "confidence": "medium",
+          "caution": "Argument in the introduction of the shape-matching paper; no head-to-head experiment."
+        }
+      ],
       "tags": [
         "classical"
       ],
       "domain": "features",
+      "editorAlgorithmId": "template-match",
       "sources": {
         "primary": "lewis1995-fast-ncc",
         "references": [
           "crow1984-summed-area",
           "lucas1981-lucas-kanade",
-          "shi-tomasi1994-features"
+          "shi-tomasi1994-features",
+          "steger2001-similarity"
         ],
         "notes": "Edition: the cited document is the author's expanded version of the Vision Interface 1995\nconference paper \"Fast Template Matching\" (pp. 120-123); the expansion is titled\n\"Fast Normalized Cross-Correlation\". Locators are to the expansion's sections and equations.\nCorrelation coefficient (Eq. 2); numerator as FFT correlation with the zero-mean template\n(Eqs. 3-4); running sums s, s2 and the four-corner energy e_f (Sec. 5); operation counts\n(Secs. 4, 5); timings (Sec. 6, Tables 1-2).\n"
       },
@@ -1979,6 +1989,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "corner-detection",
         "chessboard-detection"
       ],
+      "editorAlgorithmId": "chess-corners",
+      "editorPreset": "radon",
       "sources": {
         "primary": "duda2018-accurate",
         "references": [
@@ -2372,13 +2384,48 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "nister-five-point",
+    "frontmatter": {
+      "title": "Nistér Five-Point Relative Pose",
+      "summary": "Minimal solver for calibrated two-view relative pose: from five point correspondences, compute up to ten essential matrices as the real roots of a tenth-degree polynomial.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 7,
+      "access": "public",
+      "prerequisites": [
+        "epipolar-geometry",
+        "pose-estimation",
+        "svd-null-space",
+        "ransac"
+      ],
+      "failureModes": [],
+      "tags": [
+        "two-view-geometry",
+        "pose-estimation",
+        "classical"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "nister2004-five-point",
+        "references": [
+          "longuet-higgins1981-eight-point",
+          "hartley1997-eight-point",
+          "fischler1981-ransac"
+        ],
+        "notes": "Nistér, TPAMI 2004; section and equation numbers follow the author's\nmanuscript. Constraints det E = 0 and E E^T E - tr(E E^T) E / 2 = 0\n(Eqs. 5, 6); null space of the 5×9 system (Eqs. 7-10); Gauss-Jordan on\nthe 10×20 system, B(z) and det B(z) of degree ten (Eqs. 11-14, 24-28);\nR, t from the SVD of E with a cheirality test (Sec. 3.1). Experiments\ncited for behaviour are synthetic (Sec. 6).\n"
+      },
+      "date": "2026-12-26",
+      "year": 2004
+    }
+  },
+  {
     "slug": "fundamental-matrix-eight-point",
     "frontmatter": {
       "title": "Normalised Eight-Point Algorithm",
       "summary": "Compute the fundamental matrix from n ≥ 8 point correspondences by conditioning the linear DLT system via a similarity normalisation, recovering accuracy comparable to iterative methods at a fraction of the cost.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 8,
       "access": "public",
       "prerequisites": [
         "epipolar-geometry",
@@ -2388,6 +2435,14 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "svd-null-space"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "nister-five-point",
+          "confidence": "medium",
+          "caution": "Synthetic tests in the five-point paper: 5-point is far better for sideways motion, above all on shallow scenes; the calibrated linear 8-point is better for forward motion."
+        }
+      ],
       "tags": [
         "stereo",
         "two-view-geometry"
@@ -2399,7 +2454,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "sources": {
         "primary": "hartley1997-eight-point",
         "references": [
-          "longuet-higgins1981-eight-point"
+          "longuet-higgins1981-eight-point",
+          "nister2004-five-point"
         ],
         "notes": "Two-line fix to the Longuet-Higgins (1981) linear eight-point\nalgorithm (introduced for the essential matrix, applied unchanged to\nthe fundamental matrix): translate each image's points to zero centroid,\nisotropically scale so the average distance to origin is √2, then\nrun the standard DLT, enforce rank 2 by SVD truncation, and\ndenormalise. Without normalisation, the design matrix A^T A has\ncondition number κ ~ 10^11–10^13 on the paper's 512×512 house images;\nnormalisation drops κ to ~10^3–10^5 (Graph 1). Empirical finding: in\nreconstruction error against noise, the normalised linear method is\n\"almost indistinguishable\" from the optimal iterative algorithm\n(§7.3, Graph 4), while running about 20× faster (§8).\n"
       },
@@ -2650,6 +2706,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "target": "epnp",
           "confidence": "high",
           "caution": "Evidence is EPnP's own MATLAB tests: EPnP is about 10–30× faster; this method beats unrefined EPnP on well-spread points but fails more often off-centre, from its weak-perspective start."
+        },
+        {
+          "type": "feeds_into",
+          "target": "schweighofer-pinz-planar-pose",
+          "confidence": "medium",
+          "caution": "The planar method runs an iterative solver, in its experiments this one, for the first pose and to refine each candidate; it reuses the object-space error and closed-form translation."
         }
       ],
       "tags": [
@@ -3048,6 +3110,71 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-05",
       "year": 2006
+    }
+  },
+  {
+    "slug": "schweighofer-pinz-planar-pose",
+    "frontmatter": {
+      "title": "Schweighofer–Pinz Planar Pose",
+      "summary": "Pose from a planar target with the two-fold ambiguity resolved: locate the second local minimum of the object-space error by a one-angle quartic, refine both, keep the lower.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 7,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "pose-estimation",
+        "classical",
+        "optimization"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "schweighofer2006-planar-pose",
+        "references": [
+          "lu2000-orthogonal-iteration",
+          "lepetit2009-epnp"
+        ],
+        "notes": "Schweighofer and Pinz, TPAMI 28(12), 2006. Object-space error and\noptimal translation (Eqs. 3, 4); seven-step algorithm (Sec. 4) with the\nframe change (Eqs. 14-21, 28, 29); one-angle error, half-angle\nsubstitution and quartic (Eqs. 22-26). The explicit quartic coefficients\non the page are an expansion of Eq. 26. The two-minima bound is\nnumerical evidence (Sec. 3, 5.1), not a proof. Experiments synthetic.\n"
+      },
+      "date": "2026-12-26",
+      "year": 2006
+    }
+  },
+  {
+    "slug": "shape-based-matching",
+    "frontmatter": {
+      "title": "Shape-Based Matching",
+      "summary": "Locates a 2-D model under translation and rotation by averaging the cosine between model and image gradient directions, searched coarse-to-fine with an early-termination bound.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 6,
+      "access": "public",
+      "prerequisites": [
+        "image-gradient",
+        "image-pyramid",
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "multi-scale",
+        "subpixel"
+      ],
+      "domain": "detection",
+      "editorAlgorithmId": "shape-match",
+      "sources": {
+        "primary": "steger2001-similarity",
+        "references": [
+          "lewis1995-fast-ncc"
+        ],
+        "notes": "Edition: the author's version of the DAGM 2001 paper. Representation and Eqs. 1-2 (Sec. 2);\ncontrast-reversal variants Eqs. 3-4, noise threshold, score interpretation and the\nearly-termination bound Eq. 5 (Sec. 2); model pyramid, search, tracking and quadratic pose\nrefinement (Sec. 3); accuracy figures (Sec. 5), reported without protocol.\n"
+      },
+      "date": "2026-12-26",
+      "year": 2001
     }
   },
   {
@@ -3752,7 +3879,8 @@ export const labPages: LabIndexEntry[] = [
         "epnp",
         "fundamental-matrix-eight-point",
         "stereo-rectification",
-        "bundle-adjustment"
+        "bundle-adjustment",
+        "laser-triangulation"
       ],
       "cover": "images/labs/calibration-rs.webp",
       "readingTimeMinutes": 1
@@ -3873,6 +4001,8 @@ export const labPages: LabIndexEntry[] = [
         "corrmatch-rs"
       ],
       "relatedAtlas": [
+        "shape-based-matching",
+        "laser-triangulation",
         "fitzgibbon-direct-ellipse-fit",
         "lucas-kanade",
         "ransac",
@@ -4028,6 +4158,7 @@ export const labPages: LabIndexEntry[] = [
         "calibration-rs"
       ],
       "relatedAtlas": [
+        "laser-triangulation",
         "hand-eye-calibration"
       ],
       "cover": "images/labs/etendue.webp",
@@ -9376,7 +9507,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "A feed-forward network that builds a spatial hierarchy of learned features by alternating weight-shared convolution layers, pointwise nonlinearities, and spatial downsampling, trained end-to-end by backpropagation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "access": "public",
       "prerequisites": [
         "convolution"
@@ -9472,7 +9603,8 @@ export const conceptPages: ConceptIndexEntry[] = [
       "sources": {
         "references": [
           "hartley1997-eight-point",
-          "longuet-higgins1981-eight-point"
+          "longuet-higgins1981-eight-point",
+          "nister2004-five-point"
         ]
       },
       "date": "2026-04-30"
@@ -9670,7 +9802,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "The 2-vector of partial derivatives of image intensity with respect to spatial coordinates, measuring the rate and direction of brightness change at each pixel.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 10,
+      "readingTimeMinutes": 11,
       "access": "public",
       "prerequisites": [
         "convolution"
@@ -9767,6 +9899,42 @@ export const conceptPages: ConceptIndexEntry[] = [
       },
       "date": "2026-08-23",
       "year": 2015
+    }
+  },
+  {
+    "slug": "laser-triangulation",
+    "frontmatter": {
+      "title": "Laser Triangulation",
+      "summary": "Range sensing with a camera and a calibrated plane of laser light: each sub-pixel stripe point back-projects to a ray whose intersection with the plane is a 3-D surface point.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 13,
+      "access": "public",
+      "prerequisites": [
+        "pinhole-camera-model",
+        "homography",
+        "camera-distortion-models"
+      ],
+      "failureModes": [],
+      "tags": [
+        "camera-model",
+        "subpixel",
+        "classical"
+      ],
+      "domain": "depth",
+      "sources": {
+        "primary": "chen1987-structured-light",
+        "references": [
+          "curless1995-spacetime",
+          "fisher1996-subpixel-peak",
+          "trucco1998-laser-striper",
+          "steger1996-curvilinear-report",
+          "steger2017-tilt-lens"
+        ],
+        "notes": "Camera and light-plane map, line-based calibration and scanning follow Chen-Kak;\nerror sources and spacetime analysis follow Curless-Levoy; peak detectors follow\nFisher-Naidu; direct calibration and consistency tests follow Trucco et al., read\nfrom the 1994 University of Edinburgh report version; the ridge detector follows\nSteger's 1996 technical report, not the 1998 journal paper. The explicit ray-plane,\nhomography and matrix forms are derived from the pinhole model and the plane\nequation. The tilted-sensor camera model follows Steger 2017.\n"
+      },
+      "date": "2026-12-26",
+      "year": 1987
     }
   },
   {
@@ -9976,7 +10144,9 @@ export const conceptPages: ConceptIndexEntry[] = [
         "references": [
           "longuet-higgins1981-eight-point",
           "zhang2000-flexible",
-          "triggs2000-bundle-adjustment"
+          "triggs2000-bundle-adjustment",
+          "nister2004-five-point",
+          "schweighofer2006-planar-pose"
         ]
       },
       "date": "2026-05-16",
@@ -10461,8 +10631,8 @@ export const narrativePages: NarrativeIndexEntry[] = [
     "tagline": "The mathematics barely changed. The target did.",
     "date": "2026-09-15",
     "stats": {
-      "nodes": 10,
-      "steps": 6,
+      "nodes": 15,
+      "steps": 8,
       "debt": 0
     },
     "areas": [
@@ -10488,41 +10658,149 @@ export const narrativePages: NarrativeIndexEntry[] = [
         0,
         0.3333333333333333
       ],
+      "heikkila-four-step-calibration": [
+        0.1358024691358025,
+        0.6666666666666666
+      ],
       "pinhole-camera-model": [
-        0.3114754098360656,
+        0.2345679012345679,
         0
       ],
       "sturm-plane-based-calibration": [
-        0.4098360655737705,
+        0.308641975308642,
         0.3333333333333333
       ],
       "homography": [
-        0.4098360655737705,
+        0.308641975308642,
         0
       ],
       "zhang-planar-calibration": [
-        0.5081967213114754,
+        0.3827160493827161,
         0.3333333333333333
       ],
       "bundle-adjustment": [
-        0.5081967213114754,
+        0.3827160493827161,
         0.6666666666666666
       ],
       "camera-distortion-models": [
-        0.5409836065573771,
+        0.4074074074074074,
         0
       ],
       "scaramuzza-omni-calibration": [
-        0.7704918032786886,
+        0.5802469135802469,
         1
       ],
       "kannala-brandt-model": [
-        0.8688524590163935,
+        0.654320987654321,
+        1
+      ],
+      "mei-rives-omni-calibration": [
+        0.7283950617283952,
+        1
+      ],
+      "apriltag": [
+        0.7530864197530864,
+        0.3333333333333333
+      ],
+      "aruco-fiducial-markers": [
+        0.851851851851852,
+        0.3333333333333333
+      ],
+      "steger-tilt-lens-camera-model": [
+        0.9012345679012346,
         1
       ],
       "q-pinhole-prior": [
         1,
         1
+      ]
+    }
+  },
+  {
+    "slug": "camera-pose-propose-then-choose",
+    "title": "Camera Pose: Solvers Propose, Tests Choose",
+    "summary": "A camera pose from point correspondences often arrives as several candidates: small solvers feed robust estimation, a test picks among their answers, and refinement starts from the pick.",
+    "tagline": "Up to four poses, up to ten essential matrices, two minima on a plane: a test has to choose",
+    "date": "2026-12-26",
+    "stats": {
+      "nodes": 13,
+      "steps": 7,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "robust",
+        "label": "Robust estimation"
+      },
+      {
+        "id": "minimal",
+        "label": "Three known points"
+      },
+      {
+        "id": "many",
+        "label": "More points and planes"
+      },
+      {
+        "id": "two-view",
+        "label": "Two views"
+      },
+      {
+        "id": "refine",
+        "label": "Points and refinement"
+      }
+    ],
+    "preview": {
+      "fischler-bolles-ransac": [
+        0,
+        0
+      ],
+      "epipolar-geometry": [
+        0,
+        0.7142857142857142
+      ],
+      "fundamental-matrix-eight-point": [
+        0.23529411764705882,
+        0.6122448979591836
+      ],
+      "hartley-sturm-triangulation": [
+        0.23529411764705882,
+        1
+      ],
+      "lu-orthogonal-iteration": [
+        0.3137254901960785,
+        0.24489795918367344
+      ],
+      "bundle-adjustment": [
+        0.4313725490196079,
+        0.8775510204081631
+      ],
+      "nister-five-point": [
+        0.4901960784313726,
+        0.693877551020408
+      ],
+      "schweighofer-pinz-planar-pose": [
+        0.5490196078431373,
+        0.4489795918367347
+      ],
+      "epnp": [
+        0.7058823529411765,
+        0.24489795918367344
+      ],
+      "kneip-p3p": [
+        0.7647058823529412,
+        0
+      ],
+      "colmap": [
+        0.8823529411764707,
+        1
+      ],
+      "lambda-twist-p3p": [
+        1,
+        0
+      ],
+      "q-choose": [
+        1,
+        0.4489795918367347
       ]
     }
   },
@@ -11274,6 +11552,78 @@ export const narrativePages: NarrativeIndexEntry[] = [
         1
       ],
       "q-smoothness-prior": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "measuring-with-a-camera",
+    "title": "Measuring With a Camera",
+    "summary": "How an industrial camera measurement is built in stages, from finding the part to placing its edges below a pixel, fitting a shape and taking height from a light plane, and what each stage has to assume.",
+    "tagline": "Each stage adds a number and an assumption.",
+    "date": "2026-12-26",
+    "stats": {
+      "nodes": 10,
+      "steps": 5,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "find",
+        "label": "Find the part"
+      },
+      {
+        "id": "edges",
+        "label": "Locate the edges"
+      },
+      {
+        "id": "fit",
+        "label": "Fit the geometry"
+      },
+      {
+        "id": "height",
+        "label": "Measure height"
+      }
+    ],
+    "preview": {
+      "hough-transform": [
+        0,
+        0
+      ],
+      "image-gradient": [
+        0.07407407407407407,
+        0.3333333333333333
+      ],
+      "canny-edge-detector": [
+        0.18518518518518517,
+        0.3333333333333333
+      ],
+      "laser-triangulation": [
+        0.2962962962962963,
+        1
+      ],
+      "ransac": [
+        0.40740740740740744,
+        0.6666666666666666
+      ],
+      "fast-normalized-cross-correlation": [
+        0.4444444444444444,
+        0
+      ],
+      "fitzgibbon-direct-ellipse-fit": [
+        0.6296296296296295,
+        0.6666666666666666
+      ],
+      "shape-based-matching": [
+        0.7407407407407407,
+        0
+      ],
+      "trujillo-partial-area-edge": [
+        0.9259259259259258,
+        0.3333333333333333
+      ],
+      "q-checked-assumptions": [
         1,
         1
       ]

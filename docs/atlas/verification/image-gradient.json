@@ -1,9 +1,9 @@
 {
   "slug": "image-gradient",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "60e6fe7365cce8acf653f82d700b7cb87cd4547aa82cde230323c4a3ab5cee6f",
+  "pageHash": "b8b22f4ee637eb1f7e378cc0dc8cab1363a61ad0a898e1602486560d715fa607",
   "sources": [
     {
       "id": "harris1988-corner",
@@ -134,11 +134,21 @@
       "id": "horn1981-horn-schunck",
       "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
       "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    },
+    {
+      "id": "ni2012-gfrs",
+      "cacheFile": "docs/papers/.cache/ni2012-gfrs.txt",
+      "cacheHash": "af3f82aa127c9b0642b32a839412ebe58e2e104d1e8fdb0fcad1b881f55c26f1"
+    },
+    {
+      "id": "ni2012-gfrs",
+      "cacheFile": "docs/papers/.cache/ni2012-gfrs.pdf",
+      "cacheHash": "3e86317fbb7a5aed01f3f80eebecac2e24f4df0593254376c4f77b910cdbc1f9"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 22,
+    "match": 25,
     "derived": 16,
     "mismatch": 0,
     "not-in-source": 5,
@@ -319,6 +329,30 @@
       "sourceQuote": "J. M. S. Prewitt, \"Object enhancement and extraction,\" in Picture",
       "sourceLocator": "Canny 1986 reference [23], p. 698",
       "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "ni-generalized-fast-radial-symmetry: before voting, corrects the gradient direction for each sampled rotation and anisotropic scaling of a circle",
+      "sourceQuote": "the image gradient voting vector g(p) via",
+      "sourceLocator": "Sec. 2.2, Eqs. (7) and (9)",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "for the matching sample, votes from a circle seen as an ellipse point at the ellipse centre",
+      "sourceQuote": "directions as they all correctly intersect at the center of",
+      "sourceLocator": "Sec. 2.2, Fig. 1; 'Consequently, for a given G, we can use local differential image characteristics to vote for the ellipses of that particular shape'",
+      "sourceId": "ni2012-gfrs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "a circle is seen as an ellipse under bounded perspective",
+      "sourceQuote": "well known that circular structures project as ellipti-",
+      "sourceLocator": "Sec. 2.1 ('In the case of bounded perspective projection')",
+      "sourceId": "ni2012-gfrs",
       "quoteVerified": true
     }
   ],
@@ -615,5 +649,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5); 2026-12-26: targeted check of the added /atlas links and 3 new items (claude-opus-5-6), other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

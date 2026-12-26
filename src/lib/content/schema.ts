@@ -182,6 +182,8 @@ export const algorithmFrontmatterSchema = publicationFrontmatterBaseObjectSchema
         relatedPosts: z.array(z.string().min(1)).optional(),
         relatedDemos: z.array(z.string().min(1)).optional(),
         editorAlgorithmId: z.string().min(1).optional(),
+        /** Starting config of that algorithm for the editor link (`src/lib/editorLink.ts`). */
+        editorPreset: z.enum(["radon"]).optional(),
         sources: z
             .object({
                 primary: z.string().min(1),

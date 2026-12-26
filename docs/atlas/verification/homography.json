@@ -1,9 +1,9 @@
 {
   "slug": "homography",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "ce76db9f1d3aa6be71eae23f592bf3b63ed55af9e9b08ded162757bb3f95ed17",
+  "pageHash": "70b5663e85d35b256302949c47bfdecb086ebde4bd84ccf1ac0e4eea2b30520a",
   "sources": [
     {
       "id": "hartley1997-eight-point",
@@ -64,12 +64,27 @@
       "id": "zaragoza2013-apap",
       "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
       "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "abbas2019-bev",
+      "cacheFile": "docs/papers/.cache/abbas2019-bev.txt",
+      "cacheHash": "40cc7eefa7f4e8ea0ee6d109283dbbffd8484a22ecf9d1281ec21c24aa31d306"
+    },
+    {
+      "id": "abbas2019-bev",
+      "cacheFile": "docs/papers/.cache/abbas2019-bev.html",
+      "cacheHash": "f2ade8dccf8581d307c217606692059561f34e7c1e93d57d8a900924aa5cf5ab"
+    },
+    {
+      "id": "abbas2019-bev",
+      "cacheFile": "docs/papers/.cache/abbas2019-bev.pdf",
+      "cacheHash": "4836fbd7e2ac40a1fa8c7321a8abba1f0b02921eb5a06e30200534a1a6c647d3"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 22,
-    "derived": 12,
+    "match": 26,
+    "derived": 13,
     "mismatch": 0,
     "not-in-source": 9,
     "unverifiable": 0
@@ -250,6 +265,38 @@
       "sourceLocator": "Sect. 3.1; Sect. 4 Proposition 1",
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "A homography can also be constructed without point correspondences, from the vertical vanishing point and horizon line",
+      "sourceQuote": "line (horizon) in the image, as shown by the red dot and line in the",
+      "sourceLocator": "Fig. 1 caption ('This point and line in turn determine the homography matrix, H'); Sec. 1",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "the vertical vanishing point and horizon line are CNN-regressed",
+      "sourceQuote": "vanishing line (horizon) in the image, and that these ge-",
+      "sourceLocator": "Sec. 1 ('these geometric entities can be regressed directly using a Convolutional Neural Network')",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "assuming square pixels and a principal point at the image centre",
+      "sourceQuote": "that the camera has square pixels (zero skew) and that the",
+      "sourceLocator": "Sec. 3 ('principal point is at the centre of the image')",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "the ground-plane geometry is metric only up to an overall scale",
+      "sourceQuote": "tive distortion removed. Measurements on the ground plane (up to",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -360,6 +407,15 @@
       "sourceId": "zhang2000-flexible",
       "quoteVerified": true,
       "note": "Arithmetic: 0.5^4 = 0.0625; N >= ln(0.01)/ln(0.9375) = 4.6052/0.06454 = 71.36, so N = 72. Correct. The RANSAC formula itself is not in a cached source (ransac page has no primary source). Wording 'approximately ... >= 0.99' mixes an equation with an approximation; the inequality is exact."
+    },
+    {
+      "id": "c050",
+      "claim": "for a scene with a dominant flat ground plane, the rectifying H is built in closed form from the two entities",
+      "sourceQuote": "volves computing a rectifying planar homography, it might",
+      "sourceLocator": "Sec. 1; Sec. 3, Eqs. (3)-(6)",
+      "sourceId": "abbas2019-bev",
+      "quoteVerified": true,
+      "note": "Correct. The rectifying map is a planar homography, so it holds for a flat ground plane only. With both entities given, f follows from h = omega v_z (Eq. 4), roll and tilt from arctangents, and H is the matrix product of Eq. (6); no iterative solve or correspondence is involved."
     }
   ],
   "findings": [
@@ -527,5 +583,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5); 2026-12-26: targeted check of the added /atlas links and 5 new items (claude-opus-5-6), other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

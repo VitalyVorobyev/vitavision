@@ -66,7 +66,7 @@ export default function AtlasPost() {
                     fm.editorAlgorithmId && (
                         <div className="mt-10">
                             <Link
-                                to={buildEditorLink(fm.editorAlgorithmId)}
+                                to={buildEditorLink(fm.editorAlgorithmId, undefined, fm.editorPreset)}
                                 className="inline-flex items-center gap-2 px-4 py-2 rounded-control bg-signal text-signal-fg hover:bg-signal/90 transition-colors text-sm font-medium"
                             >
                                 Try in the editor →

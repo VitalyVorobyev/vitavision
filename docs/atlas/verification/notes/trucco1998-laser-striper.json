@@ -1,0 +1,830 @@
+{
+  "slug": "trucco1998-laser-striper",
+  "kind": "note",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5",
+  "pageHash": "8b525e6871ee9884ae9a449b491a47c0bdc214388a0bcb394cd001145d253663",
+  "sources": [
+    {
+      "id": "trucco1998-laser-striper",
+      "cacheFile": "docs/papers/.cache/trucco1998-laser-striper.txt",
+      "cacheHash": "8cb8735264e103b72add4dd7d69bc248ba0078c010a80d816df75036c0ff9d3b",
+      "reason": "source_version_mismatch: cache is the University of Edinburgh report version (index: DAI Research Paper 719, 1994), title '... with a 3-D Laser Striper'; index cites the 1998 International Journal of Computer Integrated Manufacturing article. All claims judged against the cached report."
+    },
+    {
+      "id": "trucco1998-laser-striper",
+      "cacheFile": "docs/papers/.cache/trucco1998-laser-striper.pdf",
+      "cacheHash": "3fbc9cd8a08079acfb57c7a64c7db360497a9d17c902c189f79dad6c992c98a8",
+      "reason": "source_version_mismatch: cache is the University of Edinburgh report version (index: DAI Research Paper 719, 1994), title '... with a 3-D Laser Striper'; index cites the 1998 International Journal of Computer Integrated Manufacturing article. All claims judged against the cached report."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 80,
+    "derived": 15,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Title page reads \"Calibration, Data Consistency and Model Acquisition with a 3-D Laser Striper\"; authors Trucco, Fisher, Fitzgibbon, Naidu",
+      "sourceQuote": "Calibration, Data Consistency and Model Acquisition with a 3-D Laser Striper",
+      "sourceLocator": "title page p0",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Problem class: low-cost triangulation-based range sensing with structured laser light: calibration, sub-pixel stripe location, measurement consistency",
+      "sourceQuote": "low-cost, triangulation-based range sensors using structured laser light",
+      "sourceLocator": "Abstract p0",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Linear rail, microstepper motors, Sun3, Compumotor CX, RS-232C; one microstep 6.6 µm; accuracy and repeatability printed \"2 µsteps\"",
+      "sourceQuote": "on a platform moved on a linear rail by microstepper motors under computer (Sun3) control",
+      "sourceLocator": "§II p5",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Workspace about 15 cm on each side",
+      "sourceQuote": "in a parallelepipedal workspace about 15cm each side",
+      "sourceLocator": "§II p5",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "HeNe, 2 mW at 632.8 nm, mirrors and cylindrical lens; circular Gaussian beam; plane constant along and Gaussian across the stripe",
+      "sourceQuote": "The object is moved through a plane of laser light (output power 2mW at 632.8nm) obtained using a HeNe source, mirrors and a cylindrical lens.",
+      "sourceLocator": "§II p5",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Static light plane, object moves; full range images rather than profiles",
+      "sourceQuote": "by moving an object on a linear path through a static plane of laser light",
+      "sourceLocator": "§I p1",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Two opposing Panasonic BL200/B cameras 577x581, about 1 m from the platform; 512x512 frames in a Datacube; 1 mm vertical is less than one pixel; user-controllable parameters",
+      "sourceQuote": "images are stored in a Datacube as 512x512 frames. One millimeter in the vertical direction corresponds to less than one pixel in the images.",
+      "sourceLocator": "§II p6",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Output 3-D points, Z the range axis and Y along the stripe",
+      "sourceQuote": "(Z axis) and 4mm along the stripe (Y axis) from the nearest calibrated point",
+      "sourceLocator": "§III.A p7",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Direct calibration: look-up tables from pixel to 3-D point, built from a measured grid by inversion and interpolation",
+      "sourceQuote": "can be obtained by inverting the resulting world-to- camera maps and interpolating between surrounding points",
+      "sourceLocator": "§III p6",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Because the stripe point lies in the light plane, each sub-pixel image point corresponds to one 3-D point per camera",
+      "sourceQuote": "a known one-to-one correspondence exists between a 3-D point P on the stripe and its image in each camera, as P is constrained to lie in the plane of laser light",
+      "sourceLocator": "§III.C p8",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Model-based calibration estimates the back-projection onto the laser plane; needs at least camera position, orientation, intrinsics and light-plane position",
+      "sourceQuote": "including at least the position, orientation and intrinsic parameters of the cameras, and the position of the light plane",
+      "sourceLocator": "§I p2",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Higher accuracy demands more modelled phenomena; \"some phenomena may always remain elusive\"; \"may become unstable and tedious in practice\"",
+      "sourceQuote": "model-based calibration may become unstable and tedious in practice",
+      "sourceLocator": "§I p2",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "No need to model any phenomena; accuracy limited \"only by the repeatability of the equipment and of the stripe detection algorithm, not by shortcomings of the model\"",
+      "sourceQuote": "limited only by the repeatability of the equipment and of the stripe detection algorithm, not by shortcomings of the model",
+      "sourceLocator": "§I p3",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Reminiscent of \"black-box\" inverse calibration of robotic manipulators [29]",
+      "sourceQuote": "inverse calibration of robotic manipulators [29]",
+      "sourceLocator": "§I p2",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Block of 145 steps, each 2 mm long and 1 mm high, 20 parallel slices for calibration points in Y",
+      "sourceQuote": "consisting of 145 steps, each 2mm in length and 1mm in height",
+      "sourceLocator": "§III.A p6-7",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Only operator action: stripe on the top surface of the lowest step; block advanced 2 mm at a time, both cameras on each of 145 steps",
+      "sourceQuote": "The block is then advanced automatically 2mm at a time, so that the stripe is observed by both cameras on each of the 145 steps.",
+      "sourceLocator": "§III.A p7",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Segment y centre first by an adaptive algorithm as weighted centre, then x by three-pixel Gaussian interpolation",
+      "sourceQuote": "(x camera coordinate) is obtained using three-pixel Gaussian interpolation",
+      "sourceLocator": "§III.A p7",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Observable points no farther than 1 mm in Z and 4 mm in Y from the nearest calibrated point; the slope allows simultaneous calibration of both cameras",
+      "sourceQuote": "every observable point in the stripe plane lies no farther than 1mm in range",
+      "sourceLocator": "§III.A p7",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Least-square linear interpolation with 5 or more calibrated points associates each integer pixel with a 3-D point",
+      "sourceQuote": "Using least-square linear interpolation with 5 or more calibrated points, each integer image pixel is associated with a 3-D point within the calibrated workspace.",
+      "sourceLocator": "§III.B p7",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Three reasons for the table: missing stripe positions, run-time interpolation too slow, storage",
+      "sourceQuote": "it is too time-consuming to interpolate the neighbouring calibrated points during run-time acquisition",
+      "sourceLocator": "§III.B p8",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "About 15 minutes for 140 height levels, software not optimised; 145 elsewhere, both as printed",
+      "sourceQuote": "utes for 140 height levels with software not optimised for speed",
+      "sourceLocator": "§III.B p8",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Run time: (x, y) indexes the 2-D table; (X, Y, Z) by linear interpolation between integer entries",
+      "sourceQuote": "correspond to the integer table indexes, (X; Y; Z ) is obtained by linear interpolation",
+      "sourceLocator": "§III.C p8",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Both cameras: consistency check then average (best a-priori estimate); one camera: that measurement; invisible areas limited by two cameras",
+      "sourceQuote": "the best a-priori estimate in the absence of further statistical information about the measures",
+      "sourceLocator": "§III.C p9",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "A few stripes per second; limit \"25x512 points per stripe per second at full video rate\"",
+      "sourceQuote": "with a limit of 25x512 points per stripe per second at full video rate",
+      "sourceLocator": "§III.C p9",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Scan along x; background (usually about 10) subtracted; few pixels around the maximum; observed section not Gaussian owing to CCD and stripe generation",
+      "sourceQuote": "(usually about 10) is subtracted from all intensity values before stripe location",
+      "sourceLocator": "§IV p9-10",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "(E1) X = i - 1/2 (ln c - ln a)/(ln a + ln c - 2 ln b)",
+      "sourceQuote": "observed at pixel positions i ? 1, i and i + 1 respectively, b being the highest value",
+      "sourceLocator": "§IV p10",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Logarithm by table lookup for integers 0-255; authors found no previous reference to this peak detector",
+      "sourceQuote": "found any previous references to this form of peak detector in the literature",
+      "sourceLocator": "§IV p10",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "(E2) centre of mass = i + (c-a)/(a+b+c); CoM3, CoM5, CoM7; all-point variants [38]",
+      "sourceQuote": "We have considered this algorithm using 3, 5 and 7 points, denoted CoM3, CoM5 and CoM7 henceforth.",
+      "sourceLocator": "§IV p10",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "(E3) linear interpolation: x - (a-c)/(2(b-a)) if c > a, x - (a-c)/(2(b-c)) otherwise",
+      "sourceQuote": "This method assumes that a simple, linear relationship",
+      "sourceLocator": "§IV p10-11",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "(E4)-(E5) parabolic estimator from the Taylor expansion of f'; equivalent to a three-sample parabola",
+      "sourceQuote": "As the same peak",
+      "sourceLocator": "§IV p11",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "(E6) g4, g8 of Blais and Rioux and the added g2",
+      "sourceQuote": "These operators act like a form of numerical derivative operator.",
+      "sourceLocator": "§IV p11-12",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "(E7) offset g(i)/(g(i)-g(i+1)) for f(i+1) > f(i-1); g(i-1)/(g(i-1)-g(i)) - 1 otherwise",
+      "sourceQuote": "Note that this operator is only applied in the given form for f (i + 1) >",
+      "sourceLocator": "§IV p12",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Only BR4 and BR2 analysed; fourth order better than eighth for these widths; eighth better for width parameter above 2 pixels",
+      "sourceQuote": "eighth order operator has better performance for stripe widths with Gaussian width parameter larger than 2 pixels",
+      "sourceLocator": "§IV p12",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "(E8) f(n) = exp(-(n-δ)²/(2σ²)), -1/2 <= δ <= 1/2, n = -2..2; pixel integration and shaping ignored",
+      "sourceQuote": "We ignore the problem of pixels integrating their inputs over their spatial extent, as well as any shaping functions the camera and digitizer may apply.",
+      "sourceLocator": "§IV.A p12",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "(E9) weight α per estimator reduces the maximum error by one order of magnitude",
+      "sourceQuote": "reduce the maximum error by one order of magnitude by spreading the error across the full range",
+      "sourceLocator": "§IV.A p13",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Maximum-error table, σ = 0.5, 1.0, 1.5, all eight estimators",
+      "sourceQuote": "1.5 0.0 0.239 0.150 0.057 0.049 0.034 0.022 0.011",
+      "sourceLocator": "p29, first table",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "α row: 1.0, 1.85, 1.093, 1.006, 0.93, 1.08, 0.95, 0.975; one α per estimator",
+      "sourceQuote": "1.0 1.85 1.093 1.006 0.93 1.08 0.95 0.975",
+      "sourceLocator": "p29, first table",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Only Gaussian, CoM7, BR2, BR4 \"reasonably insensitive to changes of α\"; the table varies σ at fixed α",
+      "sourceQuote": "Gaussian, COM7, BR2 and BR4 algorithms are reasonably insensitive to changes of",
+      "sourceLocator": "§IV.A p13",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "(E10) first-order model f(n) ≅ (1 + nδ/σ²) exp(-n²/(2σ²))",
+      "sourceQuote": "approximation of the Gaussian stripe model of Section IV, and assume",
+      "sourceLocator": "Appendix 1 p28",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "(E11) table of first-order local estimates, as printed, all eight rows",
+      "sourceQuote": "Estimator Local Estimate Estimator Local Estimate",
+      "sourceLocator": "p29, fourth table",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Slopes at σ = 1.0: 1.00, 1.01, 1.00, 1.00, 1.40, 0.83, 1.33, 1.17",
+      "sourceQuote": "Estimator Gauss CoM3 CoM5 CoM7 Linear Parabolic BR2 BR4",
+      "sourceLocator": "§IV.B p13",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "\"all but the linear and BR2 estimators are reasonably unbiased\"",
+      "sourceQuote": "all but the linear and BR2 estimators are reasonably unbiased",
+      "sourceLocator": "§IV.B p13",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Appendix 1 derives only the Gaussian (δ̂ ≅ αδ, log(1±a) ≅ ±a) and Linear results",
+      "sourceQuote": "Appendix 1: derivation of bias expressions for peak estimators",
+      "sourceLocator": "Appendix 1 p28",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "(E12) s(m,x,σ,β) = exp(-(m-x)²/(2σ²)) + βn; m in {-3..3}, x in [-0.5,0.5], σ in [0.8,1.8], n in [0,1], β in {0, 0.1, 0.25}",
+      "sourceQuote": "uniform noise (following the model of Blais and Rioux)",
+      "sourceLocator": "§IV.C p13-14",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "β chosen after observing the sensor, noise \"about 1-5% of the peak intensity\"",
+      "sourceQuote": "of noise in our sensor, where the noise is about 1-5% of the peak intensity",
+      "sourceLocator": "§IV.C p14",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "(E13) RMS error and maximum deviation as functions of σ, N = 10,000",
+      "sourceQuote": "and the maximum deviation max j x ? x^ j as functions of",
+      "sourceLocator": "§IV.C p14",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Summed-RMS table, β = 0.00, 0.10, 0.25, all eight estimators",
+      "sourceQuote": "0.25 2.49 4.25 2.67 2.63 2.62 2.61 2.12 1.86",
+      "sourceLocator": "p29, second table",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "The table sums RMS errors over σ = 0.8 to 1.8 in steps of 0.05, not per-measurement errors",
+      "sourceQuote": "We also summed the RMS error for",
+      "sourceLocator": "§IV.C p14",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "CoM3 and CoM5 significantly worse; CoM7 error at low widths explained; BR2/BR4 good over a range; Gaussian benefits as noise or width decreases",
+      "sourceQuote": "as one moves away from the peak, so that the noise becomes quickly predominant",
+      "sourceLocator": "§IV.C p14",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Planar surfaces, 100 stripes per image, 0.2 mm step, depth resolution well below expected error 0.1 mm, least-squares plane",
+      "sourceQuote": "A small micro-stepper step size (0.2mm) was used to achieve high data density.",
+      "sourceLocator": "§VI.C p18",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Only CoM3 and CoM5 significantly worse; other differences dominated by the periodic oscillation (Figure 14)",
+      "sourceQuote": "by the magnitude of the periodic oscillation shown in Figure 14",
+      "sourceLocator": "§VI.C p18",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Cause: CCD geometry and CCD / frame-buffer sampling frequencies; spatial frequency depends on plane slope",
+      "sourceQuote": "the spatial frequency of the oscillation depended on the slope of the plane observed with respect to the camera viewing direction",
+      "sourceLocator": "§VI.C p18-19",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Oscillation makes grids slightly irregular; interpolation compensates; §III.A attributes the irregularity to changes in stripe profile shape",
+      "sourceQuote": "seems to compensate satisfactorily for this irregularity",
+      "sourceLocator": "§VI.C p19; §III.A p7",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Gaussian detector with samples spaced by 2 pixels reduced the spatial frequency by more than 50% and was adopted",
+      "sourceQuote": "This reduced consistently the spatial frequency of the oscillation (more than 50%)",
+      "sourceLocator": "§VI.C p19",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Failure mechanism: false point F instead of true point T, brighter or true point hidden; wrong height; tilted false surfaces",
+      "sourceQuote": "The false point might be chosen because it is brighter (often possible on specular surfaces) or because the true point is hidden.",
+      "sourceLocator": "§V p14-15",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Specular reflections produce range values that depend on camera position",
+      "sourceQuote": "range values obtained from each camera can be compared, and points leading to inconsistent range values eliminated",
+      "sourceLocator": "§I p4",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Illumination direction constraint: at most one intersection per beam curve; otherwise eliminate all",
+      "sourceQuote": "should intersect this curve in at most one point",
+      "sourceLocator": "§V p15-16",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "(E14) observable surface: reject if n·(P - O) > 0; independent of the number of cameras",
+      "sourceQuote": "is the origin of the camera reference frame, should be rejected",
+      "sourceLocator": "§V p16",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "(E15) reject if |Z_L - Z_R| > τ_d",
+      "sourceQuote": "then the point has been corrupted by spurious",
+      "sourceLocator": "§V p16",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "(E16) reject if n_L·n_R < τ_n; thresholds from noise statistics, no values; τ_n needs care",
+      "sourceQuote": "noise statistics of true range images; however, it may need to be set carefully, since surface normals are related to the",
+      "sourceLocator": "§V p16-17",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Unobscured-once-viewed constraint",
+      "sourceQuote": "If a point was visible by only one camera, there must be a valid point",
+      "sourceLocator": "§V p17",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Single view: diffusion smoothing, curvature-sign segmentation, biquadratic patches, 3σ expansion with σ = 0.15 mm, polylines and conics",
+      "sourceQuote": "After this segmentation stage, the region boundaries are approximated by polylines and conics",
+      "sourceLocator": "§VII.A p20-21",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Third-order B-spline; 50x50 sampling, maximum error 0.8 mm",
+      "sourceQuote": "allows the object in Figure 15 (right) to be approximated to within a maximum error of 0.8mm",
+      "sourceLocator": "§VII.A p21",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Interpretation tree, least-squares pose, iterated extended Kalman filter; views assumed to overlap",
+      "sourceQuote": "we assume that the images overlap and start by applying the segmentation process",
+      "sourceLocator": "§VII.B p21-22",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Registration within about 1σ with three or more independent planes; otherwise about 5 mm; rotation within 1 degree",
+      "sourceQuote": "the pose and then translation accuracy falls to about 5mm",
+      "sourceLocator": "§VII.B p22",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "ICP: about 25% of pose space in 2-D tests; up to 90 degrees initial rotation; non-convergence occurs",
+      "sourceQuote": "suggest that the region of convergence occupies about 25% of the space of all possible poses",
+      "sourceLocator": "§VII.C p22",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Single-view descriptions merged into one reference frame (Figure 17)",
+      "sourceQuote": "merging the single-view descriptions into a single",
+      "sourceLocator": "§VII.D p23",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Accuracy table, four planes: δz, e, σ_e, e_a, σ_ea in mm",
+      "sourceQuote": "polished alum.,100 0.0029 0.066 0.147 0.132 0.093",
+      "sourceLocator": "p29, third table; §VI.A p17",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Comparable accuracy with each camera; error constant over the field, unlike the previous model-based calibration",
+      "sourceQuote": "whereas it increased towards the periphery with our previous model-based calibration",
+      "sourceLocator": "§VI.A p17-18",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Headline accuracy and repeatability in the order of 0.15 mm; no separate repeatability experiment",
+      "sourceQuote": "of our system are currently in the order of 0.15mm (Section VI)",
+      "sourceLocator": "§I p5",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Consistency tests: holes 18 mm and 14 mm, depths 9 to 13 mm; dramatic rejection; some true points lost; depth of all holes estimable",
+      "sourceQuote": "18mm, the smaller ones' 14mm; depths varied between 9 and 13mm.",
+      "sourceLocator": "§VI.B p18",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Saint-Marc et al. [27]: 0.25 mm depth, small objects at about 0.5 m, turntable, static beam",
+      "sourceQuote": "PC-based scanner achieving an accuracy of 0.25mm (depth) with small objects placed at about 0.5m from the sensor",
+      "sourceLocator": "§I p1",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Blais and Rioux [5]: about 0.3 pixel, \"standard deviation of RMS error\"",
+      "sourceQuote": "achieving experimental accuracies of about 0.3 pixel (standard deviation of RMS error)",
+      "sourceLocator": "§I p3",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Harding [22]: aiming at 1/3,000 over 1-30 cm depth fields of view",
+      "sourceQuote": "of view of 1-30cm depth, with similar depth of",
+      "sourceLocator": "§I p3",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Contributions C1-C4, with quotations",
+      "sourceQuote": "direct calibration of small-workspace sensors is not limited by model inadequacies, and proves simple, practical, and capable of producing very good accuracy",
+      "sourceLocator": "§VIII p23-24; §I p2",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Non-ideal stripe imaging: pixel area integration, gaps, internal structure, non-uniform sensitivity",
+      "sourceQuote": "cameras have gaps between them, the sensor pads have internal structure",
+      "sourceLocator": "§II p5-6",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Occlusion limited but not removed by two cameras",
+      "sourceQuote": "Surface areas invisible to both cameras are limited by the two-camera arrangement.",
+      "sourceLocator": "§III.C p9; §II p6",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "relation none pinhole-camera-model (confidence high): context only",
+      "sourceQuote": "This requires a valid closed-form model of the sensor components and basic phenomena",
+      "sourceLocator": "§I p2",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "relation none camera-distortion-models (confidence high): context only",
+      "sourceQuote": "the more phenomena the model must include (e.g. lens distortion, image center, scale factor)",
+      "sourceLocator": "§I p2",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Builds on Naidu and Fisher, BMVC 1991 [25] (peak-detector comparison) and Blais and Rioux 1986 [5] (filters, noise model)",
+      "sourceQuote": "Peak Position of a Stripe to Subpixel Accuracy",
+      "sourceLocator": "References [25], [5]; §IV p9, §IV.C p13",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "The cached file is the 1994 report version, DAI Research Paper 719, not the 1998 journal typeset; number not printed in the cached PDF",
+      "sourceQuote": "to appear in IEEE Trans. Patt. Anal. Mach. Intell., 1995.",
+      "sourceLocator": "References [33], p27",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Neither 1994 nor 719 is printed in the cache; the note attributes both to docs/papers/index.yaml. The reference list (latest items 1994, one 'to appear 1995') is consistent with 1994."
+    },
+    {
+      "id": "c003",
+      "claim": "Printed page p = PDF page p+2 for p >= 1; no equation numbers; four uncaptioned tables; figures 1 to 17 not in the file",
+      "sourceQuote": "Figure 17 shows three views of a (partial) SMS model",
+      "sourceLocator": "§VII.D p23",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Checked on the pages: p0 = PDF 1, unnumbered footnote page = PDF 2, p1 = PDF 3, p29 = PDF 31. Highest figure cited is 17; no figure pages in the 31-page file."
+    },
+    {
+      "id": "c011",
+      "claim": "The source gives no triangulation equations, no camera-to-plane angle, no baseline value",
+      "sourceQuote": "mounted about one meter from the platform",
+      "sourceLocator": "§II p6",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Whole text read and searched: absent. This is the only geometric placement figure."
+    },
+    {
+      "id": "c044",
+      "claim": "Printed CoM3 and CoM5 denominators are typographical errors; correct forms 1 + 2q1 and 1 + 2q1 + 2q4",
+      "sourceQuote": "The relations are summarized in Table 2.",
+      "sourceLocator": "§IV.B p13; p29",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Correct. Σf(n) to first order is 1 + 2q1 (3 points) and 1 + 2q1 + 2q4 (5 points). At σ=1: corrected 1.014 and 1.010; printed forms 1.766 and 1.628, against 1.01 and 1.00 in the text."
+    },
+    {
+      "id": "c047",
+      "claim": "Evaluating the corrected forms gives 1.43 for Linear and 1.01 for CoM5; the other six agree",
+      "sourceQuote": "in the ideal, noise-free case, all but the linear and BR2 estimators",
+      "sourceLocator": "§IV.B p13; p29",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Correct: 1.434, 1.010; Gaussian 1.00, CoM3 1.014, CoM7 1.002, parabolic 0.832, BR2 1.333, BR4 1.172."
+    },
+    {
+      "id": "c056",
+      "claim": "BR2/BR4 have lower summed RMS than Gaussian at β = 0.1 and 0.25; Gaussian exact in the noise-free model",
+      "sourceQuote": "0.10 1.07 3.90 1.86 1.32 1.36 1.23 0.93 0.77",
+      "sourceLocator": "p29, second table",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Correct: 0.93, 0.77 < 1.07 and 2.12, 1.86 < 2.49; Gaussian column is 0.0 without noise."
+    },
+    {
+      "id": "c057",
+      "claim": "The source does not state whether α was applied in the noise simulation",
+      "sourceQuote": "We measured the RMS",
+      "sourceLocator": "§IV.C p14",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Correct: §IV.C never mentions α. (My own small simulation at β = 0 gives CoM3 3.69 without α and 2.16 with it, against the printed 3.71, so α was probably not applied; optional.)"
+    },
+    {
+      "id": "c063",
+      "claim": "2-pixel variant: vertex i - (ln c - ln a)/(ln a + ln c - 2 ln b); formula not printed",
+      "sourceQuote": "oscillation by using the Gaussian peak detector with samples spaced by 2 pixels",
+      "sourceLocator": "§VI.C p19",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Correct: for spacing h the vertex offset is -(h/2)(ln c - ln a)/(ln a + ln c - 2 ln b); h = 2 gives factor 1."
+    },
+    {
+      "id": "c071",
+      "claim": "The source gives no procedure for calibrating the motion axis direction",
+      "sourceQuote": "on a platform moved on a linear rail by microstepper motors",
+      "sourceLocator": "§II p5",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Whole text read: absent."
+    },
+    {
+      "id": "c086",
+      "claim": "Assumptions 1-8 (points in the light plane, fixed geometry, known block, approximately Gaussian section, stripe along y, background subtracted, fixed illumination directions, thresholds from noise)",
+      "sourceQuote": "Since all observed points must lie in the plane of laser light",
+      "sourceLocator": "§V p15; §II-V",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Each is stated in, or correctly inferred from, §II-V; item 2 is labelled as implied. Absence of a discussion of rig stability confirmed."
+    },
+    {
+      "id": "c089",
+      "claim": "Not discussed: laser speckle, reflectance edges, saturation, ambient light beyond the background level",
+      "sourceQuote": "It is also assumed that the background intensity level",
+      "sourceLocator": "§IV p10",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Search of the full text for speckle, albedo, reflectance, saturation and ambient returned nothing."
+    },
+    {
+      "id": "c090",
+      "claim": "Sub-pixel accuracy drives 3-D accuracy; 0.1-0.17 mm errors are a fraction of a pixel",
+      "sourceQuote": "the accuracy of 3-D measurements depends on the accuracy of the stripe location in the image",
+      "sourceLocator": "§I p3; §II p6; p29",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Correct: e_a is 0.100-0.167 mm and 1 mm is less than one pixel vertically."
+    },
+    {
+      "id": "c091",
+      "claim": "Use for small workspaces calibrated by the scanning stage; tables tied to the workspace and rig, so changes need recalibration",
+      "sourceQuote": "Our method for direct calibration of small-workspace sensors",
+      "sourceLocator": "§VIII p23-24",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Reasonable inference, labelled as derived in the note."
+    },
+    {
+      "id": "c095",
+      "claim": "fisher1996-subpixel-peak is related but not cited by this report; link inferred",
+      "sourceQuote": "D. K. Naidu and R. Fisher",
+      "sourceLocator": "References p25-27",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Correct that the reference list has no 1996 Fisher and Naidu entry; same authors and topic as [25]. The description of the 1996 paper itself cannot be checked in this source."
+    },
+    {
+      "id": "c096",
+      "claim": "Provenance table: section and page locations",
+      "sourceQuote": "VIII Conclusions",
+      "sourceLocator": "whole report",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Every row checked against the printed page numbers; all correct, including the inferred table order 1, 3, 4, 2 on p29."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c049",
+      "claim": "Direct numerical evaluation on (E8) reproduces the ranking and order of magnitude of the maximum-error table; parabolic at σ = 1.0 gives 0.040 against printed 0.029",
+      "location": "Theoretical error, last paragraph",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "1.0 0.0 0.005 0.002 0.000 0.030 0.029 0.024 0.013",
+      "sourceLocator": "p29, first table",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true,
+      "note": "Recomputed with the printed α over |δ| <= 0.5. 0.040, the order of magnitude and 'several entries differ' are right, but the ranking is not fully reproduced: at σ = 1.0 the evaluation gives linear 0.035 < parabolic 0.040, while the table prints linear 0.030 > parabolic 0.029. All other orderings hold.",
+      "proposedFix": "Replace 'reproduces the ranking and order of magnitude of the maximum-error table' with 'reproduces the order of magnitude of the maximum-error table and its ranking, except that linear and parabolic swap at σ = 1.0'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/trucco1998-laser-striper.md",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Findings fixed in the note; the same verifier re-checked the edited lines."
+}

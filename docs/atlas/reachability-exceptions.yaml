@@ -1,0 +1,2 @@
+# Pages that `bun run atlas:reachability` should list apart: no narrative or
+# concept leads to them, on purpose. One `slug: reason` per line.

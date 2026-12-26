@@ -90,6 +90,8 @@ $$
 
 Stacking $n$ correspondences gives the $2n \times 9$ design matrix $A$; the solution is the right singular vector of $A$ corresponding to the smallest singular value (Direct Linear Transform, DLT). The Hartley normalization conditions the design matrix before DLT: translate each point set to zero mean and scale isotropically so the mean distance from the origin is $\sqrt{2}$, reducing the condition number of $A$ by orders of magnitude.
 
+A homography can also be constructed without point correspondences: for a scene with a dominant flat ground plane, [geometric bird's-eye-view rectification](/atlas/geometric-bev) builds the rectifying $H$ in closed form from a CNN-regressed vertical vanishing point and horizon line, assuming square pixels and a principal point at the image centre; the ground-plane geometry is metric only up to an overall scale.
+
 ## Decomposition for calibration
 
 When the camera intrinsic matrix $K$ is known, a homography between a world plane and the image can be decomposed into extrinsic parameters. Write $H = \lambda K [r_1 \; r_2 \; t]$ where $r_1$, $r_2$ are the first two columns of the rotation matrix $R$ and $t$ is the translation. From the columns $h_1 = \lambda K r_1$ and $h_2 = \lambda K r_2$:

@@ -248,6 +248,9 @@
 - id: A5008753578
   name: "Austin Stone"
 
+- id: A5110382122
+  name: "Avinash C. Kak"
+
 - id: A5101602756
   name: "Avinash Kumar"
 
@@ -377,6 +380,10 @@
 
 - id: A5089665295
   name: "Bozhong Zheng"
+
+- id: A5011858791
+  name: "Brian Curless"
+  orcid: "0000-0002-0095-5400"
 
 - id: A5008294855
   name: "Brian G. Schunck"
@@ -586,6 +593,9 @@
 - id: A5021773088
   name: "Corey Lynch"
   orcid: "0000-0002-2092-6690"
+
+- id: A5024134145
+  name: "D. K. Naidu"
 
 - id: A5022721299
   name: "D. Nistér"
@@ -1643,6 +1653,9 @@
 - id: A5041004091
   name: "Manuel Jesús Marín-Jiménez"
   orcid: "0000-0001-9294-6714"
+
+- id: A5108804931
+  name: "Marc Levoy"
 
 - id: A5021908609
   name: "Marc Pollefeys"

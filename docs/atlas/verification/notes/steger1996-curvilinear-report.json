@@ -1,0 +1,959 @@
+{
+  "slug": "steger1996-curvilinear-report",
+  "kind": "note",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5",
+  "pageHash": "34b193d86a9fe07e2b531472cfafff635b6cd0b3d57325814f7c93874ac20475",
+  "sources": [
+    {
+      "id": "steger1996-curvilinear-report",
+      "cacheFile": "docs/papers/.cache/steger1996-curvilinear-report.txt",
+      "cacheHash": "5f2bb7537f791746950c2a6bb679826a86666e22635de3ca84a4d28eb6bd94a5"
+    },
+    {
+      "id": "steger1996-curvilinear-report",
+      "cacheFile": "docs/papers/.cache/steger1996-curvilinear-report.pdf",
+      "cacheHash": "b7aaed4e5643793ca50d90de28aafc1dd8ad2cdfc001d91e2316524ed08c9add"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 102,
+    "derived": 8,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Technical Report FGBV-96-03 (July 1996), Informatik IX, TU München; C. Steger, 'An unbiased detector of curvilinear structures'",
+      "sourceQuote": "Technical Report FGBV–96–03 July 1996",
+      "sourceLocator": "title page",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "σ chosen from the expected line width; gray values in [0, 255] are the stated range for the mask truncation error (§2.3, p.8)",
+      "sourceQuote": "ages that contain gray values in the range [0, 255] this precision is sufficient.",
+      "sourceLocator": "§2.3, p.8",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Output per line point: position (p_x,p_y), unit normal (n_x,n_y), strength (second directional derivative along the normal)",
+      "sourceQuote": "a measure of strength of the line (the second directional derivative in the direction of α), and the sub-pixel location of the line (px , py ).",
+      "sourceLocator": "§3.1, p.11",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Applications: roads, rivers in aerial and satellite imagery, blood vessels and bones in medical images (§1 p.1)",
+      "sourceQuote": "sensing tasks it can be used to extract linear features, including roads, railroads, or rivers, from satellite or low resolution aerial imagery",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Application: optical character recognition (§6 p.26)",
+      "sourceQuote": "e.g., optical character recognition [23].",
+      "sourceLocator": "§6, p.26",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Detection: first directional derivative along the Hessian's principal direction vanishes while the second is large in magnitude",
+      "sourceQuote": "This means that the first directional derivative in the direction n(t) should vanish and the second directional derivative should be of large absolute value.",
+      "sourceLocator": "§2.4, p.9",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Edge distance and gradient ratio are mapped back through the model to true half-width w and asymmetry a",
+      "sourceQuote": "The true values of wσ and a are mapped to the quantities vσ and r, which are observable from the image.",
+      "sourceLocator": "§5.2, p.19",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "w is the half-width (line width 2w), h the height; bar profile f_b = h for |x| ≤ w, 0 for |x| > w, eq. (1)",
+      "sourceQuote": "width 2w and height h is assumed to have a profile given by",
+      "sourceLocator": "§2.1, eq. (1), p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Parabolic profile f_p = h(1-(x/w)^2) for |x| ≤ w, 0 otherwise, eq. (2)",
+      "sourceQuote": "The ideal line of width 2w and height h is given by",
+      "sourceLocator": "§2.1, eq. (2), p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Asymmetric bar f_a = 0 (x<-w), 1 (|x|≤w), a (x>w), a ∈ [0,1], eq. (14); h cancels",
+      "sourceQuote": "since h cancels out in every calculation.",
+      "sourceLocator": "§2.2, eq. (14), p.6-7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Sampling effects mean real lines often do not look like a flat bar (Fig. 1)",
+      "sourceQuote": "However, due to sampling effects of the sensor lines often do not have this profile.",
+      "sourceLocator": "§2.1, p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Algorithm developed for the parabolic profile, then analysed on bar profiles (p.3)",
+      "sourceQuote": "The line detection algorithm will be developed for this type of profile, but the implications of applying it to bar-shaped lines will be considered later on.",
+      "sourceLocator": "§2.1, p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The asymmetric bar is adopted as the basic line model (p.7)",
+      "sourceQuote": "adopted as the basic model for a line in an image.",
+      "sourceLocator": "§2.2, p.7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Salient lines have |z''| large where z' = 0; z'' ≪ 0 bright on dark, z'' ≫ 0 dark on bright; f_p'' = -2h/w^2 for |x| ≤ w (p.4)",
+      "sourceQuote": "Please note that for the ideal line profile",
+      "sourceLocator": "§2.2, p.4",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Gaussian kernels g, g', g'' of eqs. (3)-(5)",
+      "sourceQuote": "The Gaussian kernels are given by:",
+      "sourceLocator": "§2.2, eqs. (3)-(5), p.4",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "φ_σ(x) = ∫ exp(-t²/2σ²) dt as printed, eq. (9), without the factor 1/(√(2π)σ)",
+      "sourceQuote": "dt . (9)",
+      "sourceLocator": "§2.2, eq. (9), p.5",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Parabolic-line responses r_p, r_p', r_p'', eqs. (6)-(8)",
+      "sourceQuote": "rp (x, σ, w, h) = gσ (x) ∗ fp (x)",
+      "sourceLocator": "§2.2, eqs. (6)-(8), p.4-5",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "r_p' = 0 ⇔ x = 0 and r_p'' most negative at x = 0 for all σ; exact position at every scale",
+      "sourceQuote": "Hence it is possible to determine the precise location of the line for all σ.",
+      "sourceLocator": "§2.2, p.5",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Response flattens as σ grows, thresholds must be lowered for larger σ (p.5)",
+      "sourceQuote": "if large values for σ are used, the threshold to select salient lines will have to be set to an accordingly smaller value.",
+      "sourceLocator": "§2.2, p.5",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Bar-line responses r_b, r_b', r_b'', eqs. (10)-(12)",
+      "sourceQuote": "= h φσ (x + w) − φσ (x − w) (10)",
+      "sourceLocator": "§2.2, eqs. (10)-(12), p.6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "r_b' vanishes only at x = 0 for all σ > 0",
+      "sourceQuote": "The first derivative will vanish only at x = 0 for all σ > 0 because of the infinite support of gσ (x).",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "For σ ≤ 0.2w r_b'' is near zero at the centre and has two distinct minima in [−w, w] (p.6)",
+      "sourceQuote": "Furthermore, there will be two distinct minima in the interval [−w, w].",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Clearly defined minimum of r_b'' at x = 0 requires σ ≥ w/√3, eq. (13); derivation not printed",
+      "sourceQuote": "After some lengthy calculations it can be shown that",
+      "sourceLocator": "§2.2, eq. (13), p.6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Centre response maximal in magnitude over scale at σ = w/√3 (p.6)",
+      "sourceQuote": "negative response in scale-space for σ = w/ 3.",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Edge positions need numerical root finding; never closer than σ to the centre; narrow lines appear significantly too wide; the map is invertible (p.6, Fig. 4)",
+      "sourceQuote": "it is apparent that the edges of a line can never move closer than σ to the real line, and thus the width of the line will be estimated significantly too large for narrow lines.",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Asymmetric responses r_a, r_a', r_a'', eqs. (15)-(17)",
+      "sourceQuote": "ra (x, σ, w, a) = φσ (x + w) + (a − 1)φσ (x − w) (15)",
+      "sourceLocator": "§2.2, eqs. (15)-(17), p.7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Bias l = −(σ²/2w) ln(1−a), eq. (18)",
+      "sourceQuote": "The location where ra0 (x, σ, w, a) = 0, i.e., the position of the line, is given by",
+      "sourceLocator": "§2.2, eq. (18), p.7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Estimate stays inside the line for a ≤ 1 − exp(−2w²/σ²), eq. (19)",
+      "sourceQuote": "actual boundaries of the line as long as",
+      "sourceLocator": "§2.2, eq. (19), p.7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "As a grows, line and edge positions move toward the weak side (smaller edge gradient) (p.7, Fig. 5, w = σ = 1)",
+      "sourceQuote": "gets larger the line and edge positions are pushed to the weak side, i.e., the side that posseses the smaller edge gradient.",
+      "sourceLocator": "§2.2, p.7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Integrated Gaussian masks, eqs. (20)-(22), image piecewise constant on pixels",
+      "sourceQuote": "is obtained if one regards the discrete image zn as a piecewise constant function z(x) = zn for",
+      "sourceLocator": "§2.3, eqs. (20)-(22), p.8",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Mask approximation error 10⁻⁴",
+      "sourceQuote": "For the implementation the approximation error is set to 10−4 in each case",
+      "sourceLocator": "§2.3, p.8",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Reasons for integrated Gaussians: analysis carries over directly, automatic normalisation, direct criterion for mask length",
+      "sourceQuote": "they give automatic normalization of the masks and a direct criterion on how many coefficients are needed for a given approximation error.",
+      "sourceLocator": "§2.3, p.8",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Discrete Gaussian analogue or recursive filters also usable, with slightly modified analysis at small σ",
+      "sourceQuote": "However, for small σ the scale-space analysis will have to be slightly modified",
+      "sourceLocator": "§2.3, p.8",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "p(x) = r + r'x + ½r''x², x = −r'/r'', eqs. (23)-(24)",
+      "sourceQuote": "The position of the line, i.e., the point where p0 (x) = 0 is",
+      "sourceLocator": "§2.3, eqs. (23)-(24), p.8-9",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Acceptance: x ∈ [−1/2, 1/2] and r'' above a user threshold (in magnitude, per §2.2 and §3.3); r not needed",
+      "sourceQuote": "and the second derivative r 00 is larger than a user-specified threshold.",
+      "sourceLocator": "§2.3, p.9",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "2D line is a curve s(t) with the 1D profile across it; no assumption on derivatives along the line",
+      "sourceQuote": "No assumption can be made about the derivatives in the direction of s0 (t).",
+      "sourceLocator": "§2.4, p.9",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Separable derivative kernels, eqs. (25)-(29)",
+      "sourceQuote": "gxy,σ (x, y) = gσ0 (y)gσ0 (x) (28)",
+      "sourceLocator": "§2.4, eqs. (25)-(29), p.9",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Normal is the unit eigenvector of the Hessian (30) for the eigenvalue of maximum absolute value, computed with one Jacobi rotation",
+      "sourceQuote": "The calculation can be done in a numerically stable and efficient way by using one Jacobi",
+      "sourceLocator": "§2.4, eq. (30), p.9",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "(p_x,p_y) = (t n_x, t n_y), t = −(r_x n_x + r_y n_y)/(r_xx n_x² + 2 r_xy n_x n_y + r_yy n_y²), eqs. (31)-(32)",
+      "sourceQuote": "rxx n2x + 2rxy nx ny + ryy n2y",
+      "sourceLocator": "§2.4, eqs. (31)-(32), p.9-10",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Acceptance (p_x,p_y) ∈ [−1/2,1/2]×[−1/2,1/2]; maximum eigenvalue selects salient lines",
+      "sourceQuote": "is required in order for a point to be declared a line point.",
+      "sourceLocator": "§2.4, p.10",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Single response per line, no thinning needed, although pixels may look multiple in an 8-neighbourhood (§2.5, p.10)",
+      "sourceQuote": "is taken into account it can be seen that there is always a single response to a given line since all line point locations line up prefectly.",
+      "sourceLocator": "§2.5, p.10",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Linking starts at the maximum second derivative and examines three neighbours compatible with the line direction",
+      "sourceQuote": "Starting from the pixel with maximum second derivative, lines will be constructed by adding the appropriate neighbor to the current line.",
+      "sourceLocator": "§3.1, p.11",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Neighbour minimises d + cβ, d = ‖p₂−p₁‖₂, β = |α₂−α₁| ∈ [0, π/2], c = 1 (p.11)",
+      "sourceQuote": "In the current implementation, c = 1 is used.",
+      "sourceLocator": "§3.1, p.11",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Stop when no line point is left or the best candidate belongs to another line; then mark a junction and split that line",
+      "sourceQuote": "If this happens, the point is marked as a junction, and the line that contains the point is split into two lines at the junction point.",
+      "sourceLocator": "§3.1, p.11",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Hysteresis: start above a user upper threshold, add while above a lower threshold",
+      "sourceQuote": "Points are added to the current line as long as their second directional derivative is greater than another user-selectable lower threshold.",
+      "sourceLocator": "§3.1, p.11",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Normals point to the right of the traversal direction, propagated by minimal angle change (p.11-12)",
+      "sourceQuote": "This procedure ensures that the normal always points to the right of the line as it is traversed from start to end.",
+      "sourceLocator": "§3.1, p.11-12",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Threshold selection: σ from eq. (13), then σ, w, h into eq. (12) for the upper threshold (§3.3, p.12)",
+      "sourceQuote": "Then, σ, w, and h can be plugged into (12) to yield an upper threshold for the operator.",
+      "sourceLocator": "§3.3, p.12",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "w = 3.5 gives σ ≥ 2.0207; σ = 2.2 used; h ≥ 70 gives ≈ −5.17893; upper 5, lower 0.8 (Fig. 8, 1 m)",
+      "sourceQuote": "have a second derivative of ≈ −5.17893. Therefore, the upper threshold for the absolute value of the second derivative was set to 5, while the lower threshold was 0.8.",
+      "sourceLocator": "§3.3, p.13",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Fig. 6: σ = 1.1, 2 m ground resolution",
+      "sourceQuote": "Here, bright line points were extracted from the input image given in Fig. 6(a) with σ = 1.1.",
+      "sourceLocator": "§2.5, p.10",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Fig. 7: upper threshold zero",
+      "sourceQuote": "In this case, the upper threshold was set to zero, i.e., all lines, no matter how faint, were selected.",
+      "sourceLocator": "§3.2, p.12",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Edges are the closest gradient-magnitude maxima left and right, searched only along n(t) (modified Bresenham)",
+      "sourceQuote": "Of course, these points should be searched for exclusively along a line in the direction n(t) of the current line point.",
+      "sourceLocator": "§4.1, p.13-14",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Ideal search length √3σ; implementation uses 2.5σ (p.14)",
+      "sourceQuote": "a slightly larger search line length of 2.5σ.",
+      "sourceLocator": "§4.1, p.14",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "e = sqrt(f_x² + f_y²), f = g_σ * z, eqs. (33)-(34)",
+      "sourceQuote": "f (x, y) = gσ (x, y) ∗ z(x, y) (34)",
+      "sourceLocator": "§4.1, eqs. (33)-(34), p.14",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Exact Taylor coefficients e_x, e_y, e_xx, e_xy, e_yy, eqs. (35)-(39)",
+      "sourceQuote": "the following coefficients of a local Taylor polynomial need to be computed:",
+      "sourceLocator": "§4.1, eqs. (35)-(39), p.14",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Exact coefficients not used: about twice the load, noise-sensitive third derivatives, undefined at e = 0 (avoidable by multiplying by e)",
+      "sourceQuote": "This is clearly undesirable since they are very susceptible to noise.",
+      "sourceLocator": "§4.1, p.14-15",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Gaussian line detector on the gradient image rejected: extra smoothing destroys the line/edge position correlation",
+      "sourceQuote": "This is undesireable since it would destroy the correla- tion between the location of the line points and the location of the corresponding edge points.",
+      "sourceLocator": "§4.1, p.15",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "3 × 3 facet-model line detector on the gradient image; coefficients can differ significantly, edge positions on salient lines change only slightly (p.15, Fig. 10)",
+      "sourceQuote": "in some cases, be significantly different than the correct values.",
+      "sourceLocator": "§4.1, p.15",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Missing edge points: weak broad gradient, or junctions with width beyond 2.5σ",
+      "sourceQuote": "this typically happens are the junction areas of lines, where the line width usually grows beyond the range of 2.5σ.",
+      "sourceLocator": "§4.2, p.16",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "w_k = ((b−a)/b) w_i + (a/b) w_j, a = length i to k, b = length i to j, eq. (40)",
+      "sourceQuote": "the length of the line from i to the current point k and b be the total line length from i to j.",
+      "sourceLocator": "§4.2, eq. (40), p.16",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "At a line end the last defined width is copied (p.16)",
+      "sourceQuote": "means that if the line width is undefined at the end of a line, it will be extrapolated to the last defined line width.",
+      "sourceLocator": "§4.2, p.16",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "e_l, e_r zeros of r_a'' (numerical); v_l = l − e_l, v_r = e_r − l; v = v_l + v_r",
+      "sourceQuote": "Then the width to the left and right of the line is given by vl = l − el and vr = er − l.",
+      "sourceLocator": "§5.1, p.18",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Proposition 1: scaling σ and w by c scales l, e_l, e_r by c; only w_σ = w/σ, v_σ = v/σ need analysis",
+      "sourceQuote": "σ and w are scaled by the same constant factor c the line and edge locations will be given by cl, cel , and cer .",
+      "sourceLocator": "§5.1, Proposition 1, p.18",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "The proof prints (a − 1)(e − w)/(e + w) = exp(−2ew/σ²)",
+      "sourceQuote": "This expression can be transformed to (a − 1)(e2 − w2 )/(e2 + w2 ) = exp(−2e2 w2 /σ22 ).",
+      "sourceLocator": "§5.1, proof of Proposition 1, p.18",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "v_σ ∈ [2, ∞], unbounded as w_σ → 0 or a → 1",
+      "sourceQuote": "without bounds for wσ ↓ 0 or a ↑ 1. Furthermore, it can be proved that vσ ∈ [2, ∞].",
+      "sourceLocator": "§5.1, p.18",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "r = |r_a'(e_r)|/|r_a'(e_l)| ∈ [0,1], weak to strong, independent of h and of common scaling",
+      "sourceQuote": "Furthermore, it is easy to convince oneself that r also remains constant under simultaneous scalings of σ and w.",
+      "sourceLocator": "§5.1, p.18-19",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "For large w_σ r ≈ 1 − a; for small w_σ it drops to near zero for all a (Fig. 13)",
+      "sourceQuote": "It can be seen that for large wσ , r is very close to 1 − a.",
+      "sourceLocator": "§5.1, p.19",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "f : (w_σ, a) → (v_σ, r), invertibility argued graphically from contour lines (Fig. 14)",
+      "sourceQuote": "It can be seen that, for any pair of contour lines from vσ and r, there will only be one intersection point.",
+      "sourceLocator": "§5.2, p.19",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "f⁻¹ table with v_σ step 0.1, r step 0.05, linearly interpolated",
+      "sourceQuote": "step size of vσ was chosen as 0.1, while r was sampled at 0.05 intervals.",
+      "sourceLocator": "§5.2, p.19-20",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Per-point root finding rejected as expensive and needing very good starting values",
+      "sourceQuote": "very good starting values are required for the algorithm to converge, especially for small vσ .",
+      "sourceLocator": "§5.2, p.19",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Useful range v_σ ∈ [0, 6]; table values not printed",
+      "sourceQuote": "Therefore, vσ ∈ [0, 6] is a good restriction for vσ .",
+      "sourceLocator": "§5.2, p.19",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "With w and a known, eq. (18) gives the shift back (p.7); §5 does not write out the corrected formulas",
+      "sourceQuote": "Then it would be possible to remove the bias from the line detection algorithm by shifting the line back into its proper position.",
+      "sourceLocator": "§2.2, p.7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "v_σ < 2 (facet multiple responses, very close lines): f⁻¹ undefined, width undefined and filled as in §4.2 (p.20)",
+      "sourceQuote": "where f −1 is undefined. This can happen, for example, because the facet model sometimes gives a multiple response for an edge point, or because there are two lines very close to each other.",
+      "sourceLocator": "§5.2, p.20",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "C1: explicit models for lines and surroundings with a scale-space analysis of each (§1)",
+      "sourceQuote": "A scale- space analysis is carried out for each of the models.",
+      "sourceLocator": "§1, p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "C2: sub-pixel position and width, single response at arbitrary widths through Gaussian masks (§1)",
+      "sourceQuote": "age, the algorithm scales to lines of arbitrary widths while always yielding a single response.",
+      "sourceLocator": "§1, p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "C3: bias in line and edge position predicted analytically and removed",
+      "sourceQuote": "the bias in the extracted line and edge position can be predicted analytically, and can thus be removed.",
+      "sourceLocator": "§1, p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "C4: only first and second derivatives for line points; local edge search 'using five very small masks' (§6, p.26)",
+      "sourceQuote": "using five very small masks. This makes the approach computationally very efficient.",
+      "sourceLocator": "§6, p.26",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Assumption 1: asymmetric bar cross-section, constant background each side, a ∈ [0, 1]",
+      "sourceQuote": "Because the asymmetrical line case is by far the most likely case in any given image it is adopted as the basic model",
+      "sourceLocator": "§2.2, eq. (14), p.6-7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Assumption 2: σ ≥ w/√3, hard",
+      "sourceQuote": "However, the restriction on σ must be observed.",
+      "sourceLocator": "§2.2, p.6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Assumption 3: lines isolated; neighbouring structures do not interact (§5.3 p.23; §6 p.27)",
+      "sourceQuote": "that neighboring lines will start to influence each other the line model will fail and the results will deteriorate.",
+      "sourceLocator": "§6, p.27; §5.3, p.23",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Assumption 4: both edges findable within 2.5σ along the normal; gaps interpolated",
+      "sourceQuote": "order to ensure that almost all of the edge points are detected, the current implementation uses",
+      "sourceLocator": "§4.1, p.14; §4.2, p.16",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Assumption 5 / Noise: smoothing for noisy derivative estimation, ill-posedness (p.4); no noise model, analysis or noise experiment in the report",
+      "sourceQuote": "estimating the derivatives of a noisy function well-posed [29, 30].",
+      "sourceLocator": "§2.2, p.4",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Detection covers widths 'between 0 and 2.5σ' (§6, p.27); half or full width not stated there",
+      "sourceQuote": "to detect lines with a certain range of widths, i.e., between 0 and 2.5σ.",
+      "sourceLocator": "§6, p.27",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Small narrow lines can be smoothed away if not salient (p.27)",
+      "sourceQuote": "This will work if the narrow lines are relatively salient. Otherwise they will be smoothed away in scale-space.",
+      "sourceLocator": "§6, p.27",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Nearby edges: edges cannot move outward as predicted, widths corrected to almost zero since small width errors cause large corrections near v_σ = 2; line positions stay close to true (Fig. 18, p.23)",
+      "sourceQuote": "small errors in the width extraction lead to a large correction for very narrow lines, i.e., if vσ is close to 2",
+      "sourceLocator": "§5.3, p.23",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Vegetation next to the line in Fig. 11 makes the width too large (p.16)",
+      "sourceQuote": "causes a strong gradient and causes the algorithm to estimate the line width too large.",
+      "sourceLocator": "§4.3, p.16",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Bias removal can worsen one edge while improving the other; line only slightly affected (Fig. 16, p.21)",
+      "sourceQuote": "sometimes the bias removal can make the location of one edge worse in favor of improving the location of the other edge.",
+      "sourceLocator": "§5.3, p.21",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "A ridge detector without a surroundings model is biased on asymmetric lines (p.27)",
+      "sourceQuote": "If a ridge detection algorithm is used to extract lines, the asymmetry of the lines will invariably cause it to return biased results.",
+      "sourceLocator": "§6, p.27",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Facet-model masks beyond 5 × 5 tend to give multiple responses (p.2)",
+      "sourceQuote": "single line, especially when masks larger than 5 × 5 are used to suppress noise.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Thresholds are on the second directional derivative, which depends on σ, w, h (eq. 12) (§3.3, §6)",
+      "sourceQuote": "The second problem is that the definition of salient lines is done via the second directional derivatives.",
+      "sourceLocator": "§6, p.27; §3.3, p.12",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "f ill-behaved for small w_σ while f⁻¹ is described as well-behaved (p.19-20)",
+      "sourceQuote": "ill-behaved for small wσ , f −1 is quite well-behaved.",
+      "sourceLocator": "§5.2, p.19-20",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Test data: aerial images (1 m or 2 m), one MR head image, one X-ray coronary angiogram; judged against higher-resolution aerial images",
+      "sourceQuote": "High resolution versions of the test images were used to check the validity of the obtained results.",
+      "sourceLocator": "§5.3, p.20-26; §6, p.25",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Fig. 16: with bias removal edges well within one pixel at 0.25 m for most of the line; without, about 2-4 pixels off",
+      "sourceQuote": "edges are about 2–4 pixels from their true locations.",
+      "sourceLocator": "§5.3, p.21",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Fig. 17: line within one pixel of the road centre markings for a very large part of the road",
+      "sourceQuote": "In fact, for a very large part of the road the line position is within one pixel of the road markings in the center of the road in the high resolution image.",
+      "sourceLocator": "§5.3, p.22",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "About 1.7 s for the 256 × 256 MR image on an HP 735 (p.26-27)",
+      "sourceQuote": "example, the time to process the MR image of Fig. 19 of size 256 × 256 is about 1.7 seconds",
+      "sourceLocator": "§6, p.26-27",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "Don't use when widths vary greatly within one image (single σ) or neighbours lie within the smoothing range",
+      "sourceQuote": "This is a problem if the width of the important lines varies greatly in the image.",
+      "sourceLocator": "§6, p.27",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Compared against: local criteria with grouping; parallel-edge filters; contour- and principal-curvature ridges; facet ridges; Gaussian ridges; third-order facet line-and-edge extraction (§1)",
+      "sourceQuote": "The published schemes for line detection can be classified into three categories.",
+      "sourceLocator": "§1, p.1-3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "relation none canny1986-edge (confidence high): 'This is similar to a hysteresis threshold operation [35]' (§3.1, p.11); [35] is Canny 1986",
+      "sourceQuote": "This is similar to a hysteresis threshold operation [35].",
+      "sourceLocator": "§3.1, p.11; ref. [35], p.29",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "relation none, facet-model ridge detection, refs [20-25] (confidence high)",
+      "sourceQuote": "the first and second partial derivatives, this approach usually leads to multiple responses to a single line",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "relation none, Gaussian ridge detectors, refs [26, 27, 15] (confidence high)",
+      "sourceQuote": "of the line are not modeled the extracted line position becomes progressively inaccurate as σ increases.",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "relation none, parallel-edge filters, refs [11-13], computationally expensive since not separable (confidence high)",
+      "sourceQuote": "because special directional edge detection filters that are not separable have to be constructed, the approach is computationally expensive.",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "Exact centre for symmetric parabolic and bar profiles; shift l toward the weak side for unequal backgrounds",
+      "sourceQuote": "This means that the line will be estimated in a wrong position whenever the contrast is signif- icantly different on both sides of the line.",
+      "sourceLocator": "§2.2, p.5-7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "Provenance: equation, section and figure page numbers",
+      "sourceQuote": "5.2 Inversion of the Bias Function",
+      "sourceLocator": "p.3-27",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "PDF page = printed page + 2",
+      "sourceQuote": "2 Detection of Line Points",
+      "sourceLocator": "printed p.3 = PDF p.5",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Correct: PDF pages 5, 6, 16, 18, 28 carry printed numbers 3, 4, 14, 16, 26."
+    },
+    {
+      "id": "c008",
+      "claim": "The report does not treat laser stripes, triangulation, camera geometry, light-plane calibration, speckle, occlusion or scanning",
+      "sourceQuote": "Although the test images used were mainly aerial and medical images",
+      "sourceLocator": "§6, p.26",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Correct: a search of the full text for laser, stripe, triangul-, speckle, occlu-, scann-, light plane, calibrat- returns no hit."
+    },
+    {
+      "id": "c020",
+      "claim": "Derived: eqs. (6)-(8) agree with numerical convolution, and eq. (10) is the integral of g_σ over the bar, only when φ_σ includes 1/(√(2π)σ)",
+      "sourceQuote": "Equations (6)–(8) give a complete scale-space description of how the parabolic line profile",
+      "sourceLocator": "§2.2, eqs. (6)-(10), p.4-6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Correct. Midpoint-rule convolution (h=1.3, w=1.7, σ=0.9; x = -1, 0, 0.4, 2.3) agrees with (6), (7), (8) to 7 decimals with the normalised φ. Convolving a bar with g_σ gives h times the difference of the normalised integral."
+    },
+    {
+      "id": "c034",
+      "claim": "Derived: l = 0 for a = 0, grows with σ² and 1/w, diverges as a → 1",
+      "sourceQuote": "Note that (18) gives an explicit formula for the bias of the line extractor.",
+      "sourceLocator": "§2.2, eq. (18), p.7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Correct: direct reading of l = −(σ²/2w) ln(1−a)."
+    },
+    {
+      "id": "c069",
+      "claim": "Derived: the identity should carry (1 − a) instead of (a − 1); scale invariance unaffected",
+      "sourceQuote": "ra00 (x, σ, w, a) = gσ0 (x + w) + (a − 1)gσ0 (x − w) . (17)",
+      "sourceLocator": "eq. (17), p.7; §5.1 proof, p.18",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Correct. r_a''=0 gives (e+w)exp(−(e+w)²/2σ²) = (1−a)(e−w)exp(−(e−w)²/2σ²), so exp(−2ew/σ²) = (1−a)(e−w)/(e+w). At w=σ=1, a=0.5, e_r=1.3273 both sides are 0.0703; the printed form gives −0.0703. Both sides depend only on e/σ, w/σ, so the conclusion holds."
+    },
+    {
+      "id": "c094",
+      "claim": "Beyond eq. (19) the uncorrected position falls outside the true line",
+      "sourceQuote": "The estimated position of the line will be within the actual boundaries of the line as long as",
+      "sourceLocator": "§2.2, eq. (19), p.7",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Correct: contrapositive of (19); l > w exactly when a > 1 − exp(−2w²/σ²)."
+    },
+    {
+      "id": "c109",
+      "claim": "None of the compared line detectors has an Atlas slug or index id; ref. [34] is an earlier ECCV 1996 paper by the author, not in the index",
+      "sourceQuote": "Extracting curvilinear structures: A differential geometric approach.",
+      "sourceLocator": "ref. [34], p.29",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Correct: a search of docs/papers/index.yaml by author and title finds none of refs [4-15, 18-28, 34]."
+    },
+    {
+      "id": "c111",
+      "claim": "Derived: the model covers different background levels of a uniform line, not a reflectance change inside the stripe, so no bias formula for that case",
+      "sourceQuote": "For simplicity, only asymetrical bar-shaped lines",
+      "sourceLocator": "§2.2, eq. (14), p.6",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Correct: f_a is constant (= 1) on |x| ≤ w and only the outer levels differ (0 and a)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c003",
+      "claim": "Setting: sub-pixel line points, normal direction, linking into lines and junctions, sub-pixel width, removal of position and width bias (abstract; §1, p.1-2)",
+      "location": "Setting, line 15",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "an algorithm to link the individual line points into lines and junctions.",
+      "sourceLocator": "§1, p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "The content is right, the locator is not. Note cites §1 p.1-2; the abstract (p.1) covers position, width and bias, but linking into lines and junctions and the correction step are described in the last two paragraphs of §1, on printed p.3. Pages 1-2 are the literature review.",
+      "proposedFix": "Change '(abstract; §1, p.1-2)' to '(abstract, p.1; §1, p.3)'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/steger1996-curvilinear-report.md",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "id": "c079",
+      "claim": "Contribution claims are in the abstract, §1 (p.2) and §6",
+      "location": "Claimed contributions, line 160",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "In this paper, an approach to line detection is presented that uses an explicit model for lines,",
+      "sourceLocator": "§1, p.3",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "Wrong page. The note cites §1 p.2; the paragraph with the paper's own claims is on printed p.3 (PDF p.5). Page 2 only reviews other methods.",
+      "proposedFix": "Change '§1 (p.2)' to '§1 (p.3)'.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/steger1996-curvilinear-report.md",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Findings fixed in the note; the same verifier re-checked the edited lines."
+}

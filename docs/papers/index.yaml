@@ -3054,3 +3054,54 @@
   arxiv: "2108.10869"
   doi: "10.48550/arxiv.2108.10869"
   pdf: teed2021-droid-slam.pdf
+
+- id: curless1995-spacetime
+  title: "Better optical triangulation through spacetime analysis"
+  authors: ["B. Curless", "M. Levoy"]
+  authorIds: [A5011858791, A5108804931]
+  year: 1995
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  url: https://doi.org/10.1109/iccv.1995.466772
+  doi: "10.1109/iccv.1995.466772"
+  pdf: curless1995-spacetime.pdf
+
+- id: fisher1996-subpixel-peak
+  title: "A comparison of algorithms for subpixel peak detection"
+  authors: ["R. B. Fisher", "D. K. Naidu"]
+  authorIds: [A5020686179, A5024134145]
+  year: 1996
+  venue: "Image Technology (Springer), pp. 385-404"
+  url: https://homepages.inf.ed.ac.uk/rbf/PAPERS/peaktest.pdf
+  doi: "10.1007/978-3-642-58288-2_15"
+  pdf: fisher1996-subpixel-peak.pdf
+
+- id: trucco1998-laser-striper
+  title: "Calibration, data consistency and model acquisition with laser stripers"
+  authors: ["E. Trucco", "R. B. Fisher", "A. W. Fitzgibbon", "D. K. Naidu"]
+  authorIds: [A5048954811, A5020686179, A5018851970, A5024134145]
+  year: 1998
+  venue: International Journal of Computer Integrated Manufacturing
+  url: https://homepages.inf.ed.ac.uk/rbf/MY_DAI_OLD_FTP/rp719.pdf
+  doi: "10.1080/095119298130642"
+  pdf: trucco1998-laser-striper.pdf
+  notes: "The url is the 1994 University of Edinburgh report version (DAI Research Paper 719), not the 1998 journal typeset."
+
+- id: chen1987-structured-light
+  title: "Modeling and calibration of a structured light scanner for 3-D robot vision"
+  authors: ["C. H. Chen", "A. C. Kak"]
+  authorIds: [A5110382122]
+  year: 1987
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  url: https://engineering.purdue.edu/RVL/Publications/Chen87MOdeling.pdf
+  doi: "10.1109/robot.1987.1087958"
+  pdf: chen1987-structured-light.pdf
+
+- id: steger1996-curvilinear-report
+  title: "An unbiased detector of curvilinear structures"
+  authors: ["C. Steger"]
+  authorIds: [A5061476709]
+  year: 1996
+  venue: "Technical Report FGBV-96-03, Informatik IX, Technische Universität München"
+  url: https://iuks.in.tum.de/_media/members/steger/publications/1996/fgbv-96-03-steger.pdf
+  pdf: steger1996-curvilinear-report.pdf
+  notes: "Technical report; distinct from the journal paper steger1998-curvilinear."

@@ -14,6 +14,8 @@ sources:
     - longuet-higgins1981-eight-point
     - zhang2000-flexible
     - triggs2000-bundle-adjustment
+    - nister2004-five-point
+    - schweighofer2006-planar-pose
 ---
 
 # Definition
@@ -68,11 +70,11 @@ Closed-form solutions seed a nonlinear refinement that minimises the total repro
 
 **Translation scale ambiguity.** Relative pose recovers $\mathbf{T}$ only as a direction; absolute scale is unobservable from image data alone and requires a metric anchor — a known distance, a stereo baseline, or an IMU.
 
-**Planar and collinear degeneracy.** A planar target inclined to the image plane suffers from a pose ambiguity that does not arise for a fronto-parallel plane (proved by Schweighofer and Pinz, as reported in EPnP, Sec. 5.1.2). For the eight-point algorithm, coplanar or collinear configurations similarly cause rank loss.
+**Planar and collinear degeneracy.** The error function of a planar target often has two local minima, also under full perspective, and an iterative solver started in the wrong basin returns the wrong pose. The evidence is numerical, not a proof (Schweighofer and Pinz 2006). The second minimum depends on tilt, distance, noise and point layout, with no sharp tilt threshold: with 2-pixel noise, more than 35 % of near-frontal cases in one of their synthetic tests still have two solutions, and about 80 % in another. The [Schweighofer–Pinz method](/atlas/schweighofer-pinz-planar-pose) computes both and keeps the one with the lower error. For the eight-point algorithm, coplanar or collinear configurations cause rank loss; the calibrated five-point solver is not defeated by coplanar points.
 
 **Sensitivity to correspondence noise.** PnP solvers and the eight-point algorithm are sensitive to mismatched correspondences. EPnP's authors run RANSAC over 7-correspondence subsets with EPnP as the hypothesis solver (Sec. 5.2). Relative-pose accuracy also degrades when the baseline is small compared with the scene depth (Longuet-Higgins, p. 134).
 
-**Minimal vs overdetermined solvers.** The minimal calibrated absolute-pose solver is P3P; the minimal relative-pose solver is the five-point algorithm. EPnP targets the overdetermined regime ($n \geq 4$) and is suited to run after RANSAC inlier selection.
+**Minimal vs overdetermined solvers.** The minimal calibrated absolute-pose solver is P3P; the minimal relative-pose solver is the [five-point algorithm](/atlas/nister-five-point), which returns up to ten candidate essential matrices (Nistér 2004). EPnP targets the overdetermined regime ($n \geq 4$) and is suited to run after RANSAC inlier selection.
 
 # Where it appears
 
@@ -80,6 +82,8 @@ Pose estimation appears at every layer of the calibration and localisation pipel
 
 - [epnp](/atlas/epnp) — the calibrated PnP solver: absolute pose in $O(n)$ from $n \geq 4$ 2D-3D correspondences with a known intrinsic matrix.
 - [longuet-higgins-eight-point](/atlas/longuet-higgins-eight-point) — the foundational linear algorithm for relative pose from $n \geq 8$ calibrated correspondences; introduces the essential matrix and cheirality resolution.
+- [nister-five-point](/atlas/nister-five-point) — the minimal solver for relative pose from five calibrated correspondences.
+- [schweighofer-pinz-planar-pose](/atlas/schweighofer-pinz-planar-pose) — absolute pose from a planar target with both local minima evaluated.
 - [zhang-planar-calibration](/atlas/zhang-planar-calibration) — recovers per-view extrinsic pose alongside intrinsics; pose extraction follows from the per-view homography factorisation.
 - [tsai-versatile-calibration](/atlas/tsai-versatile-calibration) — recovers extrinsic pose from a coplanar or non-coplanar set of known calibration points via the radial alignment constraint.
 - [stereo-rectification](/atlas/stereo-rectification) — calibrated rectification consumes the relative pose $(R, \mathbf{T})$ recovered here to build the common-orientation camera pair.
@@ -93,3 +97,5 @@ Pose is defined within the [pinhole-camera-model](/atlas/pinhole-camera-model): 
 2. H. C. Longuet-Higgins. *A computer algorithm for reconstructing a scene from two projections.* Nature, 293:133–135, 1981.
 3. Z. Zhang. *A Flexible New Technique for Camera Calibration.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 22(11):1330–1334, 2000.
 4. B. Triggs, P. F. McLauchlan, R. I. Hartley, A. W. Fitzgibbon. *Bundle Adjustment — A Modern Synthesis.* Vision Algorithms: Theory and Practice, LNCS 1883, 2000.
+5. D. Nistér. *An efficient solution to the five-point relative pose problem.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 2004.
+6. G. Schweighofer, A. J. Pinz. *Robust Pose Estimation from a Planar Target.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 28(12):2024–2030, 2006.

@@ -107,7 +107,7 @@ Three later lines of work change the cost of attention or how position enters th
 
 ## Attention in vision
 
-The Vision Transformer applies this architecture's encoder to image patches, with each patch a token and every layer a global self-attention over the patch set; [vit](/atlas/vit) carries the architecture details.
+The Vision Transformer applies this architecture's encoder to image patches, with each patch a token and every layer a global self-attention over the patch set; [vit](/atlas/vit) carries the architecture details. [Swin](/atlas/swin) instead computes self-attention inside non-overlapping windows of $M \times M$ patches, which makes the cost linear in the number of patches for fixed $M$, and displaces the window grid in alternate blocks so that information crosses window boundaries.
 
 In large, sufficiently trained ViTs, Darcet et al. observe artifact tokens, which they interpret as redundant tokens that the model learns to use as places to store, process and retrieve global information: roughly 2% of patch tokens acquire an approximately 10x higher norm at output, sitting on low-information background patches. Linear probes show these tokens have discarded local (position and pixel) information in favour of aggregated global information, which corrupts dense-prediction and attention-map readout. The remedy is architectural. A small number of extra learnable register tokens are appended to the sequence after patch embedding, treated like `[CLS]` inside the transformer but discarded at output; $N = 4$ registers is the setting used in every non-ablation experiment of the source paper. Registers do not create the behaviour, they isolate it away from patch tokens.
 

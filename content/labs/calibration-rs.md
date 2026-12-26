@@ -13,7 +13,7 @@ links:
   crates: "https://crates.io/crates/vision-calibration"
   pypi: "https://pypi.org/project/vision-calibration/"
 builtOn: [chess-corners, calib-targets, ringgrid, vision-metrology]
-relatedAtlas: [zhang-planar-calibration, hand-eye-calibration, tsai-lenz-handeye, daniilidis-dual-quaternion-handeye, pinhole-camera-model, camera-distortion-models, kannala-brandt-model, homography, dlt-normalisation, fischler-bolles-ransac, kneip-p3p, epnp, fundamental-matrix-eight-point, stereo-rectification, bundle-adjustment]
+relatedAtlas: [zhang-planar-calibration, hand-eye-calibration, tsai-lenz-handeye, daniilidis-dual-quaternion-handeye, pinhole-camera-model, camera-distortion-models, kannala-brandt-model, homography, dlt-normalisation, fischler-bolles-ransac, kneip-p3p, epnp, fundamental-matrix-eight-point, stereo-rectification, bundle-adjustment, laser-triangulation]
 cover: images/labs/calibration-rs.webp
 ---
 

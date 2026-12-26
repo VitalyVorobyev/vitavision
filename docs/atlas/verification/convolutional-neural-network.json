@@ -1,9 +1,9 @@
 {
   "slug": "convolutional-neural-network",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "42cbe03cf95d26d6ff12c8bdcc8e666e5bff75f9eac86852e6cc2f2ad9265934",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "3efc2bca5d2fdca435089f66287acabcace51a649a2b50ee96baad1d847147c2",
   "sources": [
     {
       "id": "krizhevsky2012-alexnet",
@@ -114,11 +114,56 @@
       "id": "ronneberger2015-unet",
       "cacheFile": "docs/papers/.cache/ronneberger2015-unet.pdf",
       "cacheHash": "a3172b2124f38e260dc2c7ed968d87c31bc94dbc19a42a7ab3dcbd7534319c44"
+    },
+    {
+      "id": "wang2020-hrnet-journal",
+      "cacheFile": "docs/papers/.cache/wang2020-hrnet-journal.txt",
+      "cacheHash": "88d14bc25e8715b8b63b990ff6dfeb3251977a3de4fb3e1ab521a7839d2cbbe7"
+    },
+    {
+      "id": "wang2020-hrnet-journal",
+      "cacheFile": "docs/papers/.cache/wang2020-hrnet-journal.html",
+      "cacheHash": "5fd00c4cce48cf4c0b319006ad33b65cba2fb22a3def2d206d8bfe309eb9c296"
+    },
+    {
+      "id": "wang2020-hrnet-journal",
+      "cacheFile": "docs/papers/.cache/wang2020-hrnet-journal.pdf",
+      "cacheHash": "b0890a61b4e80cf108c4f44665c7315ca9491fd51eb0f7ee37d2a44a140a48f2"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.txt",
+      "cacheHash": "56efcbb0dfdf381244b0d63c3a1e304e99a8d2441c166633e3207e1ee038d6f5"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.html",
+      "cacheHash": "aafd125a1d61feae2a62457631340300a4308a8e5074425483b1dd1c62e96106"
+    },
+    {
+      "id": "sun2019-hrnet",
+      "cacheFile": "docs/papers/.cache/sun2019-hrnet.pdf",
+      "cacheHash": "a940b9a5799981a9e2210875c9b1c4fc6063f499f31b1ec4bea06407ac95b23d"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.txt",
+      "cacheHash": "8844fb4bbe3785df9a96c62ecaf25894dc1fda1c2f5f2214c7169e0eabe02b82"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.html",
+      "cacheHash": "0b82ba60f5bf296ce22c7ed1ba9349c7941799c7efa6b96ca8c669e0b037a27f"
+    },
+    {
+      "id": "kirillov2020-pointrend",
+      "cacheFile": "docs/papers/.cache/kirillov2020-pointrend.pdf",
+      "cacheHash": "dc544aba7f76d1c395154d638c52e6196095eb9468700828b3b35d1fa250244c"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 48,
+    "match": 54,
     "derived": 13,
     "mismatch": 0,
     "not-in-source": 0,
@@ -508,6 +553,54 @@
       "sourceLocator": "Abstract",
       "sourceId": "ronneberger2015-unet",
       "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "For dense prediction, the main body of HRNet has one branch at a quarter of the input resolution",
+      "sourceQuote": "volution streams. The resolutions are 1/4, 1/8, 1/16, and",
+      "sourceLocator": "Sec. 3.4; Sec. 3 (the stem decreases the resolution to 1/4 and the main body outputs the same resolution)",
+      "sourceId": "wang2020-hrnet-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "HRNet keeps the high-resolution branch throughout the main body",
+      "sourceQuote": "representations through the whole process.",
+      "sourceLocator": "Abstract ('our proposed network maintains high-resolution representations through the whole process'); Sec. 3 ('The main body, i.e., our HRNet')",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "HRNet runs lower-resolution streams in parallel with it, and repeatedly fuses them",
+      "sourceQuote": "resolution subnetworks in parallel. We conduct repeated",
+      "sourceLocator": "Abstract; Sec. 3",
+      "sourceId": "sun2019-hrnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "For instance segmentation, PointRend replaces Mask R-CNN's mask head with a lightweight head that predicts a coarse 7x7 mask",
+      "sourceQuote": "the coarse prediction, we replace the 4× conv mask head",
+      "sourceLocator": "Sec. 4, 'Lightweight, coarse mask prediction head'",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "and a point-wise MLP that predicts labels at the selected points",
+      "sourceQuote": "mentation predictions using a simple multi-layer percep-",
+      "sourceLocator": "Sec. 3.3 'Point head'",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "at inference, re-predicts labels only at adaptively selected uncertain points",
+      "sourceQuote": "(at most) the N =282 most uncertain points based on the",
+      "sourceLocator": "Sec. 4, 'Inference'; Sec. 3.1 (training instead mixes uncertain and uniformly sampled points)",
+      "sourceId": "kirillov2020-pointrend",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -631,5 +724,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 5, after two fix rounds"
+  "runNote": "batch 5, after two fix rounds; 2026-12-26: targeted check of the added /atlas links and 6 new items (claude-opus-5-6), other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

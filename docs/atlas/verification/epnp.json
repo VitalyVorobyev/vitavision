@@ -1,9 +1,9 @@
 {
   "slug": "epnp",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "141516319415e13b959d5307baf689b8def12c16e2eb29e06b2ae5b12f972cad",
+  "pageHash": "3dcd3a083eb4859467a838f5ec08d3a2891ddb1979a07bf0835336cc9cfc7388",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -28,7 +28,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 43,
+    "match": 44,
     "derived": 3,
     "mismatch": 0,
     "not-in-source": 0,
@@ -378,6 +378,14 @@
       "sourceLocator": "Sect. 3.4",
       "sourceId": "lepetit2009-epnp",
       "quoteVerified": true
+    },
+    {
+      "id": "g001",
+      "claim": "The Schweighofer-Pinz method, combined with orthogonal iteration, evaluates both minima",
+      "sourceQuote": "refer to this combined algorithm as SP + LHM, which",
+      "sourceLocator": "Sec. 5.1.2; Schweighofer and Pinz Sec. 4",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -430,5 +438,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-13 (claude-opus-5-5)"
+  "runNote": "2026-12-26: new and changed statements checked by claude-opus-5-6 (ids g...); other items carried over from the ledger of 2026-12-22"
 }

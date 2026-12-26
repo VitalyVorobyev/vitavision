@@ -1,0 +1,836 @@
+{
+  "slug": "steger2001-similarity",
+  "kind": "note",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "05aadeef1eb8e2e872e486d93d5dd568f0cf635600688e49e7d1eea159a84335",
+  "sources": [
+    {
+      "id": "steger2001-similarity",
+      "cacheFile": "docs/papers/.cache/steger2001-similarity.txt",
+      "cacheHash": "3be9e1abf33e42dc98dfe28be5cdc20c813273fda41766a8356287bd6553e1f3",
+      "reason": "source_version_mismatch: The cache is a 7-page manuscript with its own page numbers and no venue, year or DOI, while the note's DOI points to the published edition. All claims were judged against the cache; the note already discloses this."
+    },
+    {
+      "id": "steger2001-similarity",
+      "cacheFile": "docs/papers/.cache/steger2001-similarity.pdf",
+      "cacheHash": "9fbe9e79b5a37bd96695f5e03499bf6b04a1a6e81422e25b2847c44737c6b964",
+      "reason": "source_version_mismatch: The cache is a 7-page manuscript with its own page numbers and no venue, year or DOI, while the note's DOI points to the published edition. All claims were judged against the cache; the note already discloses this."
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 83,
+    "derived": 13,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "title / author C. Steger",
+      "sourceQuote": "Similarity Measures for Occlusion, Clutter, and",
+      "sourceLocator": "title, p. 1",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "seven pages, its own page numbers",
+      "sourceQuote": "tion changes, the model image uses back lighting while the search image uses front lighting.",
+      "sourceLocator": "p. 7 (last page, numbered 7)",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Two-dimensional object recognition for industrial inspection; model built from one image of the object inside a ROI",
+      "sourceQuote": "The model is generated from an image of the object to be recognized. An arbitrary",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The similarity measures are formulated for an arbitrary 2-D affine transformation",
+      "sourceQuote": "a particular location. In the most general case considered here, the transformation is an",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "the implemented system handles only Euclidean transformations (translation and rotation)",
+      "sourceQuote": "rotation, in real time. Although only Euclidean transformations are implemented at the",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "search images processed by the same feature extractor",
+      "sourceQuote": "the model should be found. For each level of the pyramid, the same filtering operation",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "user parameters: number of pyramid levels, angle range, optionally angle step, s_min, optionally a noise threshold",
+      "sourceQuote": "number of pyramid levels lmax is chosen by the user.",
+      "sourceLocator": "§3, p. 5; noise threshold §2, p. 4; s_min §3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Outputs: translation to subpixel precision and rotation finer than the angle step",
+      "sourceQuote": "search space, i.e., the translation is extracted with subpixel precision and the angles",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Do not binarise edges (existing edge methods do)",
+      "sourceQuote": "In all of the above approaches, the edge image is binarized. This makes the object",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Model as points with direction vectors, search image as a dense field of direction vectors",
+      "sourceQuote": "found as a set of points and associated direction vectors. They are used in an",
+      "sourceLocator": "Abstract",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Missing or covered features give directions that are on average unrelated, so they add nothing to the signed measures (Eq. 2-3)",
+      "sourceQuote": "dom direction vectors, which, on average, will contribute nothing to the sum.",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "normalisation removes dependence on contrast",
+      "sourceQuote": "ditionally invariant to arbitrary illumination changes since all vectors are scaled to a",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "A pyramid search with an early-termination bound makes this fast enough for inspection",
+      "sourceQuote": "is fulfilled. This criterion speeds up the recognition process considerably.",
+      "sourceLocator": "§2, p. 5; pyramid: §3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "C1 quote: \"are proposed, which are inherently robust against occlusion, clutter, and nonlinear\" illumination changes",
+      "sourceQuote": "are proposed, which are inherently robust against occlusion, clutter, and nonlinear",
+      "sourceLocator": "Abstract",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "C2: Extensions robust to global and to local contrast reversals",
+      "sourceQuote": "illumination changes. They can be extended to be robust to global as well as",
+      "sourceLocator": "Abstract",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "C3 quote: \"relatively large amount of defocusing\" (§1)",
+      "sourceQuote": "relatively large amount of defocusing. They can be extended to be robust to global as",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C4: Euclidean transformations at video frame rate",
+      "sourceQuote": "nize objects under Euclidean transformations in video frame rate. The system is able to",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C4: accuracy 1/22 pixel and 1/12 degree on real images",
+      "sourceQuote": "achieve an accuracy of 1/22 pixel and 1/12 degree on real images.",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "points p_i=(x_i,y_i)^T, direction vectors d_i=(t_i,u_i)^T, i=1..n",
+      "sourceQuote": "The model of an object consists of a set of points pi = (xi , yi ) with a corresponding",
+      "sourceLocator": "§2, p. 3 (checked on rendered page)",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "preferably expressed relative to the centre of gravity of the model region or of the model points",
+      "sourceQuote": "of gravity of the ROI of the model or to the center of gravity of the points of the model.",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "direction vector e_{x,y}=(v_{x,y},w_{x,y})^T at every pixel",
+      "sourceQuote": "tation in which a direction vector ex,y = (vx,y , wx,y ) is obtained for each image point",
+      "sourceLocator": "§2, p. 3 (checked on rendered page)",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "p'_i = A p_i, d'_i = A d_i with A a 2x2 matrix",
+      "sourceQuote": "the points p0i = Api and the accordingly transformed direction vectors d0i = Adi , where",
+      "sourceLocator": "§2, p. 3 (checked on rendered page)",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "the translation is the image position q=(x,y)^T at which the score is evaluated",
+      "sourceQuote": "transformed model at the point q, which corresponds to the translation part of the affine",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 1",
+      "sourceQuote": "such measure is to sum the (unnormalized) dot product of the direction vectors of the",
+      "sourceLocator": "§2, Eq. 1, p. 3",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 1 robust to occlusion and clutter when model and image come from the same edge or line filter",
+      "sourceQuote": "same manner, this similarity measure fulfills the requirements of robustness to occlusion",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 1 not invariant to illumination because vector lengths depend on brightness",
+      "sourceQuote": "ever, since usually the length of the direction vectors depends on the brightness of the",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Eq. 2",
+      "sourceQuote": "able. The following similarity measure achieves this goal:",
+      "sourceLocator": "§2, Eq. 2, p. 3",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 2 requires every edge to keep its contrast direction",
+      "sourceQuote": "the model and image vectors, this means that the model and image must have the same",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 3: absolute value outside the sum; global contrast reversal allowed",
+      "sourceQuote": "even if its contrast is reversed. This is achieved by:",
+      "sourceLocator": "§2, Eq. 3, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 4: absolute value inside the sum; local contrast reversals ignored, \"in rare circumstances\"",
+      "sourceQuote": "In rare circumstances, it might be necessary to ignore even local contrast changes.",
+      "sourceLocator": "§2, Eq. 4, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "a perfect match scores 1",
+      "sourceQuote": "number smaller than 1 as the score of a potential match. In all cases, a score of 1 indi-",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "the score roughly corresponds to the visible fraction of the model",
+      "sourceQuote": "corresponds to the portion of the model that is visible in the image. For example, if",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "50 % occlusion caps it, on average, at 0.5; the paper states this for Eq. 2-4",
+      "sourceQuote": "the object is 50% occluded, the score (on average) cannot exceed 0.5. This is a highly",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "s_min has an intuitive meaning",
+      "sourceQuote": "desirable property because it gives the user the means to select an intuitive threshold for",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Set 1/||e|| to 0 when ||e|| is below a threshold that depends on image noise and filter",
+      "sourceQuote": "way to do this is to set all inverse lengths 1/keq+p0 k of the direction vectors in the image",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Without it, noise directions add different amounts in different frames and the found pose of a partly occluded static object jitters",
+      "sourceQuote": "different amounts to the sum, and hence the maximum of the similarity measure will",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Eq. 5: partial sum s_j, sum to j with prefactor 1/n",
+      "sourceQuote": "similarity measure that a potential match must achieve. Let sj denote the partial sum of",
+      "sourceLocator": "§2, Eq. 5, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "every remaining term is at most 1; stop as soon as s_j < s_min - 1 + j/n",
+      "sourceQuote": "can never achieve the required score smin if sj < smin − 1 + j/n, and hence the",
+      "sourceLocator": "§2, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The paper has no heuristic that stops earlier than this exact bound",
+      "sourceQuote": "the search by terminating the evaluation of the similarity measure as early as possible.",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "ROI user-drawn or from segmentation",
+      "sourceQuote": "fied by the user. Alternatively, it can be generated by suitable segmentation techniques.",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "image pyramid with l_max levels (user choice)",
+      "sourceQuote": "number of pyramid levels lmax is chosen by the user.",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "model for every rotation between phi_min and phi_max",
+      "sourceQuote": "olds φmin and φmax for the angle are selected by the user. The step length for the dis-",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "angle step automatic by a method similar to Borgefors' hierarchical chamfer matching, or by the user",
+      "sourceQuote": "to the one described in [2] or be set by the user. In higher pyramid levels, the step length",
+      "sourceLocator": "§3, p. 5; ref. [2] = Borgefors 1988",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "each higher pyramid level doubles the step of the level below",
+      "sourceQuote": "for the angle is computed by doubling the step length of the next lower pyramid level.",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "rotate the original image of the level and extract features in the rotated image, because filters may be anisotropic",
+      "sourceQuote": "mid level and performing the feature extraction in the rotated image. This is done be-",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "if the extractor is isotropic, extract once per level and rotate points and vectors",
+      "sourceQuote": "ing the feature extraction only once per pyramid level and transforming the resulting",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Extractors named: Sobel or Canny, line detectors (Steger 1998), Förstner corners",
+      "sourceQuote": "rithms are line detectors [9]. Finally, corner detectors that return a direction vector, e.g.,",
+      "sourceLocator": "§3, p. 5; refs [4], [5], [9]",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The implementation uses the Sobel filter for speed",
+      "sourceQuote": "[5], could also be used. Because of runtime considerations the Sobel filter is used in",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "same filter at every level; no thresholding or segmentation of the search image",
+      "sourceQuote": "i.e., thresholding or other operations are not performed. This results in true robustness",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "exhaustive search on the top level over all poses with all top-level models, using Eq. 2, 3 or 4 with early termination",
+      "sourceQuote": "hierarchy are used to compute the similarity measure via (2), (3), or (4) for all possible",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "a potential match must exceed s_min and be a local maximum among neighbouring scores",
+      "sourceQuote": "threshold smin and the corresponding score must be a local maximum with respect to",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "track candidates down the pyramid to the lowest level",
+      "sourceQuote": "lution hierarchy until they are found at the lowest level of the image pyramid. Various",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "breadth-first preferred: best-first heuristic hard to define, depth-first slower when all matches are wanted",
+      "sourceQuote": "for a best-first strategy is hard to define, and because depth-first search results in slower",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "second-order polynomial in the three pose variables fitted to 3x3x3 scores around the maximum",
+      "sourceQuote": "3 × 3 × 3 neighborhood around the maximum score. The coefficients of the polynomial",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "coefficients by convolution with 3-D facet-model masks (2-D masks in Steger 1998)",
+      "sourceQuote": "are obtained by convolution with 3D facet model masks. The corresponding 2D masks",
+      "sourceLocator": "§3, p. 6; ref. [9]",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Assumption 2: search image filtered the same way as the model image",
+      "sourceQuote": "that was used to generate the model, e.g., Sobel filtering, is applied to the image. This",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Assumption 3: Eq. 2 needs matching contrast direction of every edge; Eq. 3 and 4 relax this",
+      "sourceQuote": "contrast direction for each edge. Sometimes it is desirable to be able to detect the object",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Assumption 4: missing features average to zero (see the note on Eq. 4); this may not hold for a particular instance, for example with correlated noise",
+      "sourceQuote": "image, this may not be true, e.g., because the noise in the image is not uncorrelated.",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Assumption 5: lighting is controllable in inspection",
+      "sourceQuote": "tion the lighting can be controlled, noise does not pose a significant problem in these",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "noise in unmatched regions makes the maximum move between frames unless the threshold is used",
+      "sourceQuote": "always be found in the same pose if it does not move in the images.",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "similarity and affine transformations are future work (§5)",
+      "sourceQuote": "similarity transformations and possibly general affine transformations.",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "no experiment on false positives, breakdown occlusion, clutter level or noise level; only example is Fig. 1",
+      "sourceQuote": "Figure 1 displays an example of recognizing multiple objects. To illustrate the robust-",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "The paper gives no formula for the automatic step",
+      "sourceQuote": "cretization of the possible angles can either be done automatically by a method similar",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Subpixel and subangle precision come from the quadratic fit",
+      "sourceQuote": "with a resolution better than the angle step length. This is done by fitting a second",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "\"achieve an accuracy of 1/22 pixel and 1/12 degree on real images\", no protocol, object, image size, noise level or error statistic given",
+      "sourceQuote": "achieve an accuracy of 1/22 pixel and 1/12 degree on real images.",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "\"Euclidean transformations in real time\" (Abstract)",
+      "sourceQuote": "Euclidean transformations in real time.",
+      "sourceLocator": "Abstract",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "\"video frame rate\" (§5); no timing table, hardware or image size",
+      "sourceQuote": "nize objects under Euclidean transformations in video frame rate. The system is able to",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Fig. 1: back-lit model cog wheel found three times in a front-lit image; a fourth wheel occludes two of them",
+      "sourceQuote": "ognized correctly despite the fact that front lighting is used and that a fourth cog wheel",
+      "sourceLocator": "§4, p. 6; Fig. 1, p. 7",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Use when: industrial alignment of 2-D objects under translation and rotation, with occlusion, clutter or strong illumination changes, from a single model image",
+      "sourceQuote": "ful for industrial inspection tasks, where often an image of an object must be aligned",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Compared by argument only against NCC and SSD/SAD, chamfer matching (Borgefors), Hausdorff (Rucklidge; Olson-Huttenlocher oriented variant), GHT (Ballard)",
+      "sourceQuote": "measure proposed in [7] tries to improve this by modifying the Hausdorff distance to",
+      "sourceLocator": "§1, pp. 1-2; refs [1], [2], [7], [8]",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "relation compared_with fast-normalized-cross-correlation (confidence medium), with quoted NCC claim",
+      "sourceQuote": "ant to linear brightness changes but is very sensitive to clutter and occlusion as well as",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "relation none ballard1981-generalized-hough (confidence medium), with quoted GHT claim",
+      "sourceQuote": "curate estimates for the edge directions or a complex and expensive processing scheme,",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "relation none hough-transform (confidence medium), same GHT passage",
+      "sourceQuote": "generalized Hough transform [1]. Approaches of this kind have the advantage that they",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "relation none chamfer matching (Borgefors) (confidence high): \"occlusions because the distance to the nearest edge increases significantly if some of\" the model edges are missing",
+      "sourceQuote": "occlusions because the distance to the nearest edge increases significantly if some of",
+      "sourceLocator": "§1, p. 2; ref. [2]",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "relation none canny-edge-detector (confidence high): \"are edge detectors, e.g, the Sobel or Canny [4] operators.\"",
+      "sourceQuote": "are edge detectors, e.g, the Sobel or Canny [4] operators. Another useful class of algo-",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Connections: Tanimoto 1981 (pyramid template matching), Borgefors 1988",
+      "sourceQuote": "10. Steven L. Tanimoto. Template matching in pyramids. Computer Graphics and Image Pro-",
+      "sourceLocator": "References, p. 7",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Gray-value correlation tolerates linear brightness change only and is sensitive to occlusion and clutter",
+      "sourceQuote": "ant to linear brightness changes but is very sensitive to clutter and occlusion as well as",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "gradient-direction matching addresses those (occlusion, clutter, nonlinear contrast change) (§1-§2)",
+      "sourceQuote": "proposed in this paper overcome all of the above problems and result in an object recog-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Section map; Fig. 1 on the last page; five numbered equations",
+      "sourceQuote": "are used in an object recognition system for industrial inspection that is able to recog-",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "The paper grants that GHT approaches \"are robust to occlusion as well as clutter\"; its objection is the edge-direction accuracy or the processing cost",
+      "sourceQuote": "are robust to occlusion as well as clutter. Unfortunately, the GHT requires extremely ac-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "relation none Hausdorff matching (Rucklidge) (confidence high): tries to remedy the chamfer shortcoming, robust to stated fractions of occlusion and clutter, but an estimate \"for m is needed to determine l, which is usually not available.\"",
+      "sourceQuote": "for m is needed to determine l, which is usually not available.",
+      "sourceLocator": "§1, p. 2; ref. [8]",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "m is the number of image edge points",
+      "sourceQuote": "the model contains n points and the image contains m edge points, the similarity mea-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation none oriented Hausdorff matching (Olson and Huttenlocher) (confidence high): adds the angle difference of edges; its multiple distance transforms make the \"algorithm too computationally expensive for industrial inspection.\"",
+      "sourceQuote": "algorithm too computationally expensive for industrial inspection.",
+      "sourceLocator": "§1, p. 2; ref. [7]",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c012",
+      "claim": "The score is the mean over model points of the cosine between model and image direction",
+      "sourceQuote": "model and the image align, i.e., point in the same direction. If edges are used to generate",
+      "sourceLocator": "§2, p. 4 (with Eq. 2)",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: each term of Eq. 2 is a dot product divided by both norms, i.e. a cosine; the sum is divided by n."
+    },
+    {
+      "id": "c026",
+      "claim": "Note's inference: d'=Ad correct for rotations; gradient directions under a general affine map transform with A^{-T}; do not carry over to anisotropic scaling or shear",
+      "sourceQuote": "the points p0i = Api and the accordingly transformed direction vectors d0i = Adi , where",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: with I'(Ax)=I(x), grad I' = A^{-T} grad I. A^{-T}=A for orthogonal A; for uniform scaling they differ only by a positive factor, removed by normalisation; for anisotropic scaling and shear the directions differ."
+    },
+    {
+      "id": "c042",
+      "claim": "Note's inference: for Eq. 3 the bound applies to |s_j|, for Eq. 4 to the partial sum of absolute values; the paper writes out only the Eq. 2 form",
+      "sourceQuote": "the dot products up to the j-th element of the model. For the match metric that uses the",
+      "sourceLocator": "§2, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct. Eq. 3: |s| <= |s_j| + (n-j)/n, so |s_j| < s_min-1+j/n implies |s| < s_min. Eq. 4: each remaining term lies in [0,1]. The paper itself says early stopping holds for (2)-(4)."
+    },
+    {
+      "id": "c060",
+      "claim": "Assumption 1: image moves by the modelled 2-D transformation; system covers translation and rotation only, so scale and perspective changes are out",
+      "sourceQuote": "inspection that recognizes objects under Euclidean transformations, i.e., translation and",
+      "sourceLocator": "§3, p. 5; §5, p. 7",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: follows from the Euclidean-only implementation; §1 calls affine maps an approximation to perspective."
+    },
+    {
+      "id": "c065",
+      "claim": "Assumption 6 (note's inference): \"invariant to arbitrary illumination changes\" holds only for changes that keep gradient directions",
+      "sourceQuote": "ditionally invariant to arbitrary illumination changes since all vectors are scaled to a",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: normalisation removes vector length only, so invariance needs unchanged directions (up to sign for Eq. 3-4). Quoted fragment is verbatim."
+    },
+    {
+      "id": "c066",
+      "claim": "Occlusion lowers the score roughly in proportion to the hidden part, so an instance occluded by more than about $1 - s_{min}$ is missed (follows from §2; for Eq. 4 only with the noise threshold, note's inference).",
+      "sourceQuote": "corresponds to the portion of the model that is visible in the image. For example, if",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct. Eq. 2-3: score is on average about 1-o, so score > s_min needs o < 1-s_min. Eq. 4: random directions add about 0.64 per missing point, so the bound holds only when the noise threshold zeroes them; the qualifier is right and labelled as inference."
+    },
+    {
+      "id": "c070",
+      "claim": "normalisation divides by ||e||; near-zero gradients must be zeroed, which the noise threshold does",
+      "sourceQuote": "to 0 if their length keq+p0 k is smaller than a threshold that depends on the noise level in",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct as arithmetic. The paper's stated reason for the threshold is pose stability ('it is useful'), not division by a small number."
+    },
+    {
+      "id": "c071",
+      "claim": "Note's inference: the angle step must be fine enough for the score maximum to survive at the top level",
+      "sourceQuote": "threshold smin and the corresponding score must be a local maximum with respect to",
+      "sourceLocator": "§3, p. 6; doubling of the step: §3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: the top level is searched only at the discretised angles and a candidate must exceed s_min there, so too coarse a step can lose the match before tracking starts. Now labelled as inference."
+    },
+    {
+      "id": "c074",
+      "claim": "The early-termination test is exact, provided each term is at most 1 (note's inference)",
+      "sourceQuote": "Obviously, all the remaining terms of the sum are all ≤ 1. Therefore, the partial score",
+      "sourceLocator": "§2, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: s <= s_j + (n-j)/n < s_min whenever the strict inequality holds."
+    },
+    {
+      "id": "c081",
+      "claim": "Don't use when, note's inference: the object has little edge structure or deforms",
+      "sourceQuote": "that if a feature is missing, either in the model or in the image, noise will lead to ran-",
+      "sourceLocator": "§2, p. 4; Euclidean only: §3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: with few edges most direction vectors are noise and carry no score; a deforming object leaves the implemented translation-and-rotation class. Now labelled as inference."
+    },
+    {
+      "id": "c092",
+      "claim": "Note's inference: the visible-fraction statement does not hold for Eq. 4 when missing features have random directions; the mean of |cos theta| is 2/pi (about 0.64), so missing points still add to the score unless the noise threshold zeroes them",
+      "sourceQuote": "In rare circumstances, it might be necessary to ignore even local contrast changes.",
+      "sourceLocator": "§2, Eq. 4, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: (1/2pi) * integral of |cos| over 0..2pi = 4/(2pi) = 0.6366. At 50 % occlusion the expected Eq. 4 score is then up to 0.5 + 0.5*0.64 = 0.82, not 0.5. With 1/||e|| set to 0 those terms vanish and the cap is restored."
+    },
+    {
+      "id": "c093",
+      "claim": "Don't use when: the object changes scale or viewpoint substantially (not implemented here)",
+      "sourceQuote": "rotation, in real time. Although only Euclidean transformations are implemented at the",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct: scale and perspective changes lie outside translation and rotation."
+    },
+    {
+      "id": "c098",
+      "claim": "Note's inference: the price of gradient-direction matching is that the object needs edge structure",
+      "sourceQuote": "that if a feature is missing, either in the model or in the image, noise will lead to ran-",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Correct for the gradient-based extractor used: without edges the direction vectors are noise. Now labelled as inference and outside the citation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "year 2001, DOI 10.1007/3-540-45404-7_20, 'the author's version of the DAGM 2001 paper'",
+      "location": "frontmatter; Cache edition note, line 11",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": null,
+      "note": "The cached PDF carries no year, venue, DOI or edition statement. Bibliographic metadata cannot be checked from the cache.",
+      "proposedFix": "No text change needed if the index entry's metadata came from the DOI record; otherwise confirm it there.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "year, DOI and edition come from docs/papers/index.yaml and the download record; no change",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Ingestion. Pass 1: 77 match, 8 derived, 1 mismatch (c086 chamfer quote applied to Hausdorff methods), 5 not-in-source (c002 and unlabelled inferences c071, c080, c081, c090), 1 omission (o001). Fixed in the note and re-verified by the same verifier; c002 is bibliographic index metadata and is accepted."
+}

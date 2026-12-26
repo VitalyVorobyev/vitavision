@@ -1,0 +1,873 @@
+{
+  "slug": "schweighofer2006-planar-pose",
+  "kind": "note",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "7cf53b0b38d021957df09a836099e7c8ca028652b839ed48b015d1b4c0a7090f",
+  "sources": [
+    {
+      "id": "schweighofer2006-planar-pose",
+      "cacheFile": "docs/papers/.cache/schweighofer2006-planar-pose.txt",
+      "cacheHash": "184b1b43416a77619e6c0f12729ce0dff4caf7fe5dc327a4155b0a659de35c1e"
+    },
+    {
+      "id": "schweighofer2006-planar-pose",
+      "cacheFile": "docs/papers/.cache/schweighofer2006-planar-pose.pdf",
+      "cacheHash": "48dda116917162b13f8af83a2bcbd7b822b0b87e1d3244c38c028707906238d9"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 80,
+    "derived": 20,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "journal version (IEEE TPAMI 28(12), pp. 2024-2030, seven pages)",
+      "sourceQuote": "VOL. 28, NO. 12,",
+      "sourceLocator": "running heads, p. 2024-2030",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Pose of a calibrated camera from n coplanar model points p_i = [p_ix, p_iy, 0]^T with v_i proportional to R p_i + t (Eq. 1)",
+      "sourceQuote": "coordinates which are transformed to camera coordinates vi by",
+      "sourceLocator": "§2, Eq. 1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The model coordinate system sits at the model centre (§2)",
+      "sourceQuote": "located in the model center CM and coincides with the origin of the",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Theory allows a unique pose from four or more coplanar, non-collinear points",
+      "sourceQuote": "from a minimum of four coplanar but noncollinear points. In practice, there are many",
+      "sourceLocator": "Abstract; §1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "the error function often has two local minima, so iterative solvers return the wrong pose (§1, §4)",
+      "sourceQuote": "and will often return the wrong pose",
+      "sourceLocator": "§4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Outputs: one pose, the candidate with the lowest object-space error",
+      "sourceQuote": "Decide the final and correct pose, which has the lowest",
+      "sourceLocator": "§4, step 7",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C1: two distinct local minima \"for cases with wide angle lenses and close range targets\"",
+      "sourceQuote": "for cases with wide angle lenses and close range targets. We give a comprehensive",
+      "sourceLocator": "Abstract",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C2: a numerical method that finds all minima of the object-space error for a given configuration",
+      "sourceQuote": "In this section, we develop a numerical algorithm which finds all",
+      "sourceLocator": "§3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C3: an interpretation of the two minima and an analytic solution that locates the second",
+      "sourceQuote": "interpretation of the two minima and derive an analytical solution that locates the",
+      "sourceLocator": "Abstract",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C4: outperforms four other pose estimators on synthetic data",
+      "sourceQuote": "algorithm outperforms four state-of-the-art pose estimation algorithms.",
+      "sourceLocator": "Abstract; §5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Image-space error E_is (Eq. 2), with rows R_x^T, R_y^T, R_z^T of R",
+      "sourceQuote": "space error (used in bundle-adjustment and by [2], [12])",
+      "sourceLocator": "§2, Eq. 2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Image-space error is used in bundle adjustment",
+      "sourceQuote": "space error (used in bundle-adjustment and by [2], [12])",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Object-space error E_os and V-hat_i = v v^t / v^t v (Eq. 3)",
+      "sourceQuote": "and object-space error, as used by [3], [6],",
+      "sourceLocator": "§2, Eq. 3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Object-space error (Eq. 3), as used by Lu, Hager and Mjolsness and by Wunsch and Hirzinger (1996)",
+      "sourceQuote": "and object-space error, as used by [3], [6],",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The paper works with E_os because it is easier to parameterise",
+      "sourceQuote": "results for Eos , which has also been used by [3], [6] and is easier to",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "In its example the two functions have very similar minima",
+      "sourceQuote": "are very similar for the two error functions Eis and Eos . In our",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Optimal translation t_opt = (1/n)(I - (1/n) sum V_j)^-1 sum (V_j - I) R p_j = G sum (V_j - I) R p_j (Eq. 4, from Lu et al.)",
+      "sourceQuote": "minima of Eos . From [3], we know that the optimal translation is",
+      "sourceLocator": "§3, Eq. 4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "E_os(R) with the optimal translation substituted (Eq. 5)",
+      "sourceQuote": "which results in an error function depending only on the rotation R",
+      "sourceLocator": "§3, Eq. 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "R(alpha,beta,gamma) = R_x(alpha) R_y(beta) R_z(gamma) (Eq. 6)",
+      "sourceQuote": "Using Euler angles to parameterize the rotation R",
+      "sourceLocator": "§3, Eq. 6",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "cos phi = s (1-phi_t^2)/(1+phi_t^2), sin phi = s 2 phi_t/(1+phi_t^2), s in {-1, 1} (Eq. 8)",
+      "sourceQuote": "metric functions as fraction of polynomials in",
+      "sourceLocator": "§3, Eq. 8",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "R_{x,s_alpha}(alpha_t) matrix (Eq. 9)",
+      "sourceQuote": "about the x-axis with",
+      "sourceLocator": "§3, Eq. 9",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Symmetry R(alpha,beta,gamma) = R(alpha+pi, 3pi-beta, gamma+pi); with s_gamma = 1 four sign combinations remain",
+      "sourceQuote": "considering the symmetry of the rotation",
+      "sourceLocator": "§3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "E = P/[(1+alpha_t^2)^2 (1+beta_t^2)^2 (1+gamma_t^2)^2] (Eq. 10), P a polynomial the paper calls \"of order five\"",
+      "sourceQuote": "is a multivariate polynomial of order five in",
+      "sourceLocator": "§3, Eq. 10",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Stationary points: dP/dphi_t (1+phi_t^2) - 4 phi_t P = 0 for phi_t = alpha_t, beta_t, gamma_t (Eq. 11-12)",
+      "sourceQuote": "found as roots of the first derivatives",
+      "sourceLocator": "§3, Eq. 11-12",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Interval subdivision with Bernstein-expansion bounds, starting from [-pi/2, pi/2] for each variable",
+      "sourceQuote": "using Bernstein expansions (for",
+      "sourceLocator": "§3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "At most 20 subdivisions per variable; interval size 1/2^20, about 2e-6 rad as the paper states",
+      "sourceQuote": "number of divisions of 20 for each variable, leading to an interval",
+      "sourceLocator": "§3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Classify each interval with interval bounds on the eigenvalues of the 3x3 Hessian (Eq. 13); keep minima with all model points in front of the camera",
+      "sourceQuote": "are in front of the camera, are selected.",
+      "sourceLocator": "§3, Eq. 13",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Assumption: one minimum (the correct one) or two, and with two the correct one has the lower error",
+      "sourceQuote": "either one (the correct) minimum or there are two local minima of",
+      "sourceLocator": "§4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Step 1: first pose with any iterative pose algorithm (experiments use Lu et al.); it is one local minimum",
+      "sourceQuote": "iterative pose estimation algorithm. In our experiments, we",
+      "sourceLocator": "§4, step 1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Step 2: rotate by R_t so that R_t t_1 = [0,0,||t_1||]^T; v~ = R_t v, t~_1 = R_t t_1, R~_1 = R_t R_1 (Eq. 14-16); model centre projects onto the optical axis",
+      "sourceQuote": "to get a transformed system",
+      "sourceLocator": "§4, Eq. 14-16",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The error function keeps its shape (Appendix A, rotation invariance, Eq. 27)",
+      "sourceQuote": "We show that the error function (3) is invariant to rotation.",
+      "sourceLocator": "Appendix A, Eq. 27; footnote 2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Step 3: p~_i = R~_z^-1 p_i (still planar), R~_1 R~_z = R_z(gamma_1) R_y(beta_1) R_x(alpha_1) with alpha_1 = 0 (Eq. 17-19)",
+      "sourceQuote": "0, we obtain another transformed system",
+      "sourceLocator": "§4, Eq. 17-19",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Appendix B: (R~_1 R_z(phi))_32 must vanish, R_32 cos phi - R_31 sin phi = 0, phi = arctan(R_32/R_31) (Eq. 28-29)",
+      "sourceQuote": "we see that the second element in the third row of the composed",
+      "sourceLocator": "Appendix B, Eq. 28-29",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Step 4: fix gamma~ = gamma~_1, find all local minima over beta~ and t~ of Eq. 20",
+      "sourceQuote": "estimate all local minima of (20) for the",
+      "sourceLocator": "§4, step 4, Eq. 20",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Justification (Eq. 21): R_z(gamma) t~_1 = t~_1, so R_z only rotates about the optical axis and leaves the image-plane/model-plane geometry unchanged",
+      "sourceQuote": "optical axis of the camera. This rotation leaves the geometric",
+      "sourceLocator": "§4, Eq. 21",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Step 6: refine every P_i with Lu et al. to get P_i*",
+      "sourceQuote": "as an initial value for the iterative pose",
+      "sourceLocator": "§4, step 6",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Step 7: return the pose with the lowest E_os",
+      "sourceQuote": "Decide the final and correct pose, which has the lowest",
+      "sourceLocator": "§4, step 7",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "t~_opt(beta) = G~ sum (V~_j - I) R_z(gamma) R_y(beta) p~_j, G~ = (1/n)(I - (1/n) sum V~_j)^-1 (Eq. 22-23)",
+      "sourceQuote": "with regard to the minimization of Eos by derivating (20) such that [3]",
+      "sourceLocator": "§4.1, Eq. 22-23",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "One-variable error E_os(beta) (Eq. 24)",
+      "sourceQuote": "into (20), we obtain an error function",
+      "sourceLocator": "§4.1, Eq. 24",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "R_y(beta_t) matrix (Eq. 25)",
+      "sourceQuote": "By plugging this into (24), we get a function Eos",
+      "sourceLocator": "§4.1, Eq. 25",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "dE_os/dbeta_t = 0 (Eq. 26) gives a polynomial of degree four with in general four solutions; up to two minima, selected by positive second derivative",
+      "sourceQuote": "In general, we will obtain four solutions, which represent those",
+      "sourceLocator": "§4.1, Eq. 26",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Hard: intrinsic parameters are known (§2)",
+      "sourceQuote": "known interior parameters) as the problem of finding the six",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Hard: at least four coplanar, non-collinear points; the reparameterisation uses p_iz = 0",
+      "sourceQuote": "coplanar but noncollinear points, if the intrinsic parameters of the",
+      "sourceLocator": "§1; §4 after Eq. 18",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Hard: the model origin is the model centre; step 2 places it on the optical axis",
+      "sourceQuote": "located in the model center CM and coincides with the origin of the",
+      "sourceLocator": "§2; §4 after Eq. 15",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "At most two local minima, experimental evidence: \"we found not a single case with more than two local minima of E_os\"",
+      "sourceQuote": "we found not a single case with more than two local minima of Eos .",
+      "sourceLocator": "§3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Soft: the first solver's answer is one of the two minima",
+      "sourceQuote": "minimum of Eos . Our goal is to analytically derive an",
+      "sourceLocator": "§4, step 1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The number of minima depends on the camera pose and on the model points",
+      "sourceQuote": "model points (pi ). For different models, but same pose of the camera,",
+      "sourceLocator": "§4.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Example: square of side 2 m, focal length 800 pixels, pixel size 8e-6 m, rotation about the y-axis",
+      "sourceQuote": "Our model is a square centered around CM with p1",
+      "sourceLocator": "§2, footnote 1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "alpha = 60 deg: one minimum for ||t|| < 3.06 m (field of view about 36.2 deg)",
+      "sourceQuote": "field of view of the",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Second minima at -49.6, -56.0, -58.6 deg for ||t|| = 4, 6, 10 m, more pronounced with distance",
+      "sourceQuote": "increasing significance (decreasing Eos ) at",
+      "sourceLocator": "§2, Fig. 2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Orthographic limit: second minimum has zero error at beta = -60 deg",
+      "sourceQuote": "would have orthographic projection with a second minimum of Eis",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "||t|| = 6 m: second minima at -30.1, -43.9, -56.0, -76.5, -78.8 deg for alpha = 40, 50, 60, 70, 80 deg; none for alpha < 34.8 deg",
+      "sourceQuote": "we see a second local minimum of Eos at",
+      "sourceLocator": "§2, Fig. 3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Noise-free: one solution when the image plane is nearly parallel to the model plane (alpha <= 15 deg); almost always two for alpha > 20 deg",
+      "sourceQuote": "two minima. For zero noise, we find one unique solution if the image",
+      "sourceLocator": "§5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "With 2 pixel noise more than 35 % of near-frontal cases still have two solutions",
+      "sourceQuote": "than 35 percent of two solutions for 2 pixels Gaussian noise. For",
+      "sourceLocator": "§5.2, Fig. 7",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Between 10 and 20 deg tilt the success rate falls below 95 % because noise affects the change from one minimum to two",
+      "sourceQuote": "from 10 to 20 degrees. This effect is caused by noise that influences",
+      "sourceLocator": "§5.2, Fig. 8",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Correct-pose rate falls from 100 % to 83.7 % at 6 pixels",
+      "sourceQuote": "decreases down to 83.7 percent for 6 pixels Gaussian noise. Results",
+      "sourceLocator": "§5.2, Fig. 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Small tilt: the two minima have very similar errors, although the correct one's E_os is lower (§5.1, Fig. 4b)",
+      "sourceQuote": "is always lower for the correct minima, but for small tilt",
+      "sourceLocator": "§5.1, Fig. 4b",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "The direct solutions of Eq. 26 (all poses P_i, not only the second) are approximate: refinement changes their rotation by a mean that is always below three degrees and grows with noise",
+      "sourceQuote": "direct solutions obtained by solving (26). The diagram shows mean",
+      "sourceLocator": "§5.2, Fig. 6",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "About 60,000 inspected intervals and about 1 hour per experiment on a 2.4 GHz PC (printed 60.000)",
+      "sourceQuote": "approximately 60.000, which, in turn, required about 1 hour of",
+      "sourceLocator": "§5.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Setup: 10 random points with x, y in [-1, 1], z = 0; random rotation",
+      "sourceQuote": "For each test, we generated a random model consisting",
+      "sourceLocator": "§5, items 1-2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Translation chosen for a random image position with a Feret box of at most 200 pixels; Gaussian noise on image points",
+      "sourceQuote": "a random position and with a maximum size of the Feret",
+      "sourceLocator": "§5, items 3-4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "f_x = f_y = 800, principal point (320, 240), image 640 x 480",
+      "sourceQuote": "4. Interior parameters: fx",
+      "sourceLocator": "§5, footnote 4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "600 experiments with 2 pixel noise; never more than two minima",
+      "sourceQuote": "number of minima for 600 different experiments (with two pixels",
+      "sourceLocator": "§5.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Share with two minima decreases at low tilt, \"but on average there are at least 80 percent of cases with two minima\"",
+      "sourceQuote": "are at least 80 percent of cases with two minima. This is similar to",
+      "sourceLocator": "§5.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "1000 models and poses at each of 13 noise levels from 0 to 6 pixels",
+      "sourceQuote": "we generated 1,000 different models and poses for 13 different",
+      "sourceLocator": "§5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Lu et al.; Araujo et al. (iterative): just above 50 %",
+      "sourceQuote": "these algorithms is just above 50 percent. Only the POSIT algorithm",
+      "sourceLocator": "§5.2, Fig. 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Planar POSIT keeps two solutions; comparable, slightly lower",
+      "sourceQuote": "iterations and performs comparable to our algorithm. The slightly",
+      "sourceLocator": "§5.2, Fig. 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Ansar and Daniilidis (direct): 100 % at 0 px, then decreases significantly",
+      "sourceQuote": "Ansar and Daniilidis [5] starts at 100 percent for zero noise because",
+      "sourceLocator": "§5.2, Fig. 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Above 95 % for all tilt angles except 10-20 deg, as stated in the text",
+      "sourceQuote": "the correct solution. Our algorithm has a rate of above 95 percent to",
+      "sourceLocator": "§5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Where two solutions occur, the text says the other algorithms drop to as low as 50 %",
+      "sourceQuote": "other algorithms drops down to rates as low as 50 percent to find",
+      "sourceLocator": "§5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "\"algorithm performs slightly better than POSIT [12], but significantly outperforms all other algorithms\" (§5.2)",
+      "sourceQuote": "algorithm performs slightly better than POSIT [12], but signifi-",
+      "sourceLocator": "§5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Matlab code on the Graz group page; a C++ implementation in ARToolKitPlus (footnote 5)",
+      "sourceQuote": "A C++ implementation is available in ARToolkitPlus [15].",
+      "sourceLocator": "§6, footnote 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Use when pose flips and jitter are a problem with planar AR targets",
+      "sourceQuote": "based pose is not very precise, which results in significant jitter, and",
+      "sourceLocator": "§1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Compared against Lu et al., Araujo et al., Ansar and Daniilidis, planar POSIT",
+      "sourceQuote": "algorithms ([2], [3], [5], [12]) plotted against the angle",
+      "sourceLocator": "§5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "relation feeds_into lu-orthogonal-iteration -> new page (confidence medium), with quotes from §4 step 1 and §5.2",
+      "sourceQuote": "used the iterative algorithm proposed by [3].",
+      "sourceLocator": "§4, steps 1 and 6; §3 Eq. 4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Oberkampf et al.: ambiguity \"neglected in the literature\" except for their work (§6); \"does not analyze the perspective\" situation, efficient heuristic (§1); closest prior method",
+      "sourceQuote": "Except for the work by Oberkampf et al. [12], ambiguities in pose",
+      "sourceLocator": "§6; §1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Ansar and Daniilidis; Araujo et al.: experimental baselines (§5.2)",
+      "sourceQuote": "algorithms ([2], [3], [5], [12]) plotted against the angle",
+      "sourceLocator": "§5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "ARToolkit and other planar markers are named as applications (§1)",
+      "sourceQuote": "of such systems include the widely used ARToolkit [9] and the",
+      "sourceLocator": "§1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Fischler and Bolles cited in the list of pose approaches; Oberkampf et al. 1996; Garloff and Zettler 1998 (Bernstein bounds)",
+      "sourceQuote": "J. Garloff and M. Zettler, “Robustness Analysis of Polynomials with",
+      "sourceLocator": "References [4], [12], [13]; §1; §3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Provenance: section locations of equations, figures and footnotes",
+      "sourceQuote": "3. For details on how to obtain R",
+      "sourceLocator": "whole paper",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "The second local minimum corresponds, roughly, to the target tilted the other way",
+      "sourceQuote": "would have orthographic projection with a second minimum of Eis",
+      "sourceLocator": "§2, Figs. 1-3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: for tilt alpha the printed second minima lie at negative beta near -alpha, reaching exactly -60 deg for alpha = 60 deg in the orthographic limit."
+    },
+    {
+      "id": "c009",
+      "claim": "Along that axis the object-space error is a rational function whose stationary points are the roots of a quartic",
+      "sourceQuote": "which is a polynomial of degree four and can be easily solved.",
+      "sourceLocator": "§4.1, Eq. 24-26",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct. E = Q(b)/(1+b^2)^2 with deg Q = 4; the numerator Q'(1+b^2) - 4bQ loses its b^5 term. Confirmed numerically on a random noisy 10-point configuration (degree-5 coefficient 0, degree-4 coefficient non-zero)."
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 7 as printed puts the square root over the numerator only, which is not tan(phi/2); misprint relative to Eq. 8",
+      "sourceQuote": "using the substitution,",
+      "sourceLocator": "§3, Eq. 7-8",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct. The render shows sqrt(1-cos)/(1+cos) with the radical over the numerator only. Eq. 8 inverts to phi_t^2 = (1-cos)/(1+cos), so the radical must cover the fraction."
+    },
+    {
+      "id": "c040",
+      "claim": "Step 5: undo the transformations for all local minima to get poses P_i (printed as \"Steps 1 and 2\"; the transformations are those of steps 2 and 3)",
+      "sourceQuote": "Undo the transformations of Steps 1 and 2 for all local",
+      "sourceLocator": "§4, step 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: the paper prints \"Steps 1 and 2\", but step 1 is the initial pose estimate; the frame rotation R_t is step 2 and R~_z is step 3."
+    },
+    {
+      "id": "c043",
+      "claim": "Note's derivation: R = R_t^T R_z(gamma_1) R_y(beta) R~_z^-1 and t = R_t^T t~_opt(beta)",
+      "sourceQuote": "Undo the transformations of Steps 1 and 2 for all local",
+      "sourceLocator": "§4, Eq. 16, 18, 19",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct. R~ R~_z = R_z R_y gives R~ = R_z R_y R~_z^-1; R~ = R_t R and t~ = R_t t give the rest. Numerically E_os is equal in both frames."
+    },
+    {
+      "id": "c045",
+      "claim": "Eq. 22 prints G without the tilde",
+      "sourceQuote": "with regard to the minimization of Eos by derivating (20) such that [3]",
+      "sourceLocator": "§4.1, Eq. 22",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: a 300 dpi render shows a plain G in Eq. 22 and G-tilde in Eq. 23."
+    },
+    {
+      "id": "c048",
+      "claim": "The text prints beta_t = tan(1/(2 beta)); Eq. 25 requires tan(beta/2) (misprint)",
+      "sourceQuote": "by substituting (",
+      "sourceLocator": "§4.1, before Eq. 25",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: the render shows tan of the fraction 1 over 2 beta-tilde; (1-b^2)/(1+b^2) = cos beta requires b = tan(beta/2)."
+    },
+    {
+      "id": "c055",
+      "claim": "The correct minimum has the lower error; under noise this fails in some cases (§5.2)",
+      "sourceQuote": "decreases down to 83.7 percent for 6 pixels Gaussian noise. Results",
+      "sourceLocator": "§5.2, Fig. 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Reasonable inference from the falling success rate; the algorithm picks the lowest E_os. The paper does not itself separate this cause from a missed minimum."
+    },
+    {
+      "id": "c062",
+      "claim": "The 70 deg entry breaks the progression of the others, and a recomputation gives about -67.5 deg, so the printed value is probably a digit transposition",
+      "sourceQuote": "we see a second local minimum of Eos at",
+      "sourceLocator": "§2, Fig. 3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct. Recomputed for the footnote 1 square at ||t|| = 6 m with t held fixed: -67.52 deg for alpha = 70 deg; the printed values for 40, 50, 60 and 80 deg all reproduce."
+    },
+    {
+      "id": "c068",
+      "claim": "Outliers, lens distortion and non-planar targets are not treated in the paper",
+      "sourceQuote": "analysis of our special case (coplanar points in front of the camera",
+      "sourceLocator": "§3; whole paper",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: read in full. Outliers appear only in §1 as motivation; lens distortion is never mentioned."
+    },
+    {
+      "id": "c069",
+      "claim": "The quartic has closed-form or companion-matrix roots; the paper only says it \"can be easily solved\"",
+      "sourceQuote": "which is a polynomial of degree four and can be easily solved.",
+      "sourceLocator": "§4.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: general facts about quartics, and the paper names no solver."
+    },
+    {
+      "id": "c072",
+      "claim": "The paper gives no run time for the robust algorithm itself",
+      "sourceQuote": "computation time per experiment on a standard 2.4GHz PC.",
+      "sourceLocator": "§5.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: this is the only timing in the paper and concerns the §3 search."
+    },
+    {
+      "id": "c073",
+      "claim": "I - (1/n) sum V_j must be invertible (Eq. 4); the paper does not discuss this",
+      "sourceQuote": "minima of Eos . From [3], we know that the optimal translation is",
+      "sourceLocator": "§3, Eq. 4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: Eq. 4 inverts the matrix and the paper states no condition."
+    },
+    {
+      "id": "c084",
+      "claim": "in the figure two plotted points outside the 10-20 deg band, near 32 deg and 67 deg, read about 93-94 %",
+      "sourceQuote": "the correct solution. Our algorithm has a rate of above 95 percent to",
+      "sourceLocator": "§5.2, Fig. 8",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct reading of Fig. 8 at 400 dpi: solid line about 0.935 near 31.5 deg and about 0.935 near 67.5 deg; every other point outside the band is at or above about 0.96."
+    },
+    {
+      "id": "c087",
+      "claim": "Fig. 4a shows roughly 80 % of low-tilt cases with two minima; Fig. 7 shows roughly 45-65 % one-solution cases below 10 deg; the paper does not reconcile the two",
+      "sourceQuote": "free case. The solid line shows this rate for the case of 2 pixels",
+      "sourceLocator": "§5.1 Fig. 4a; §5.2 Fig. 7",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct from renders: Fig. 4a is about 0.80 at 5 deg and 0.83 at 15 deg; the Fig. 7 solid line is about 0.65, 0.45, 0.57 below 10 deg. No discussion in the text."
+    },
+    {
+      "id": "c096",
+      "claim": "Refutes / supersedes: none stated",
+      "sourceQuote": "makes it more robust against pose jumps than all previous pose",
+      "sourceLocator": "§6",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: the paper claims better robustness but does not say it replaces a named method."
+    },
+    {
+      "id": "c098",
+      "claim": "The paper varies one of ||t|| or alpha at a time with the other parameters held fixed, so the translation is not re-optimised as in Eq. 4; the thresholds change when it is",
+      "sourceQuote": "vary one parameter at a time (ktk or",
+      "sourceLocator": "§2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct. The printed values reproduce only with t held fixed. With t optimised (Eq. 4) the second minimum at alpha = 60 deg already exists at 2.2 m (not at 2.0 m) instead of from 3.06 m, and at 6 m it already exists at alpha = 34 deg (not at 33 deg) instead of from 34.8 deg."
+    },
+    {
+      "id": "c099",
+      "claim": "The noise-free curve of Fig. 7 does not fully support the 15 deg statement: one-solution rate about 0.93 at 7.5 deg, 0.86 at 10.5 deg, 0.52 at 13.5 deg",
+      "sourceQuote": "two minima. For zero noise, we find one unique solution if the image",
+      "sourceLocator": "§5.2, Fig. 7",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: the dashed line measured on the render gives 0.93, 0.86 and 0.53 at those angles, against the text's unique solution for alpha <= 15 deg."
+    },
+    {
+      "id": "c100",
+      "claim": "plotted points in Fig. 8 go down to about 32 %",
+      "sourceQuote": "other algorithms drops down to rates as low as 50 percent to find",
+      "sourceLocator": "§5.2, Fig. 8",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: the lowest plotted point is Lu et al. at about 0.32 near 37.5 deg."
+    },
+    {
+      "id": "c101",
+      "claim": "noise-free, the text says one minimum for tilt up to 15 deg but Fig. 7 already shows two-solution cases below that; the evidence is numerical, not a proof; the second minimum also depends on distance and point layout",
+      "sourceQuote": "two minima. For zero noise, we find one unique solution if the image",
+      "sourceLocator": "§5.2, Fig. 7; §2; §4.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "Correct: Fig. 7 dashed line is below 1 from 7.5 deg on; the paper offers experiments, no proof; dependence on distance is shown in §2 and on model points in §4.1."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "authors: [\"G. Schweighofer\", \"A. J. Pinz\"]",
+      "location": "frontmatter",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": null,
+      "note": "The byline reads \"Gerald Schweighofer and Axel Pinz\"; the middle initial J. is nowhere in the source. The note's author states that this form deliberately mirrors the paper index metadata; the index is not one of the verifier's sources, so the verdict stands on the paper alone.",
+      "proposedFix": "None needed if the form follows the index metadata.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "author form mirrors docs/papers/index.yaml metadata; no change",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Ingestion. Pass 1: 79 match, 14 derived, 3 mismatch (c017 error-function attribution, c070 scope of the approximate solutions, c084 Fig. 8 points), 1 not-in-source (c001), 4 omissions (o001-o004). All fixed in the note and re-verified by the same verifier; c001 is index metadata and is accepted."
+}

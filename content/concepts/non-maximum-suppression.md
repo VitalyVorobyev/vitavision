@@ -59,7 +59,7 @@ Object detectors produce candidate boxes $\{(b_i, s_i)\}$ with scores $s_i$. Gre
 
 $$\mathrm{IoU}(b^*, b_j) = \frac{|b^* \cap b_j|}{|b^* \cup b_j|} > \theta_{\mathrm{NMS}};$$
 
-repeat until none remain. The procedure is a heuristic — not a globally optimal non-overlapping subset — and runs in $O(N^2)$ in the number of candidates. YOLO applies it at inference time and reports a 2–3% mAP gain from this step.
+repeat until none remain. The procedure is a heuristic — not a globally optimal non-overlapping subset — and runs in $O(N^2)$ in the number of candidates. YOLO applies it at inference time and reports a 2–3% mAP gain from this step. [RetinaNet](/atlas/retinanet) keeps at most 1000 top-scoring predictions per pyramid level after a 0.05 confidence threshold, merges all levels, and applies the suppression at $\theta_{\mathrm{NMS}} = 0.5$.
 
 # Numerical Concerns
 

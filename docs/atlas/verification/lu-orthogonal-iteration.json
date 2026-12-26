@@ -1,9 +1,9 @@
 {
   "slug": "lu-orthogonal-iteration",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "bab31ee71d8c265f285298a6699d393845cf280abfe485914eb54addf59fceab",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "fcecd159102fca653ca5c547235f8d1448ee4046d59cf486b748c3c26c0d5802",
   "sources": [
     {
       "id": "lu2000-orthogonal-iteration",
@@ -24,11 +24,21 @@
       "id": "lepetit2009-epnp",
       "cacheFile": "docs/papers/.cache/lepetit2009-epnp.pdf",
       "cacheHash": "5bdd02357c9a65b9b90566335b7279991ecd23fdd82a2aa37e5ef48638d11d4e"
+    },
+    {
+      "id": "schweighofer2006-planar-pose",
+      "cacheFile": "docs/papers/.cache/schweighofer2006-planar-pose.txt",
+      "cacheHash": "184b1b43416a77619e6c0f12729ce0dff4caf7fe5dc327a4155b0a659de35c1e"
+    },
+    {
+      "id": "schweighofer2006-planar-pose",
+      "cacheFile": "docs/papers/.cache/schweighofer2006-planar-pose.pdf",
+      "cacheHash": "48dda116917162b13f8af83a2bcbd7b822b0b87e1d3244c38c028707906238d9"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 50,
+    "match": 52,
     "derived": 7,
     "mismatch": 5,
     "not-in-source": 0,
@@ -434,6 +444,22 @@
       "sourceLocator": "EPnP Sec. 1; Fig. 5b",
       "sourceId": "lepetit2009-epnp",
       "quoteVerified": true
+    },
+    {
+      "id": "g001",
+      "claim": "relation feeds_into schweighofer-pinz-planar-pose (confidence medium); caution: runs an iterative solver, in its experiments this one, for the first pose and each refinement; reuses the object-space error and closed-form translation",
+      "sourceQuote": "used the iterative algorithm proposed by [3].",
+      "sourceLocator": "Sec. 4, steps 1 and 6; Eqs. 3, 4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "g002",
+      "claim": "On planar targets the object-space error often has two local minima; the method wraps orthogonal iteration to compute both and keep the lower",
+      "sourceQuote": "7. Decide the final and correct pose, which has the lowest",
+      "sourceLocator": "Secs. 3, 4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -637,5 +663,5 @@
       }
     }
   ],
-  "runNote": "wave 8: full re-verification against Lu et al. and the EPnP paper after the comparison section was added; eight dictated fixes (incl. the epnp caution) then applied, not re-read; algorithm implemented from the page text and checked numerically"
+  "runNote": "2026-12-26: new and changed statements checked by claude-opus-5-6 (ids g...); other items carried over from the ledger of 2026-12-13"
 }

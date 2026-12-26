@@ -22,12 +22,12 @@ nodes:
     page: pinhole-camera-model
     area: model
     role: origin
-    takeaway: Projects a 3-D point through a single centre onto the image plane via the map to scale K[R|t]M; the five-DOF intrinsic matrix K and per-view (R,t) are exactly what every method below recovers, and depth is what the projection discards.
+    takeaway: Projects a 3-D point through a single centre onto the image plane via the map to scale K[R|t]M; the five-DOF intrinsic matrix K and per-view (R,t) are what a pinhole calibration recovers, and depth is what the projection discards.
   - id: homography
     page: homography
     area: model
     role: bridge
-    takeaway: A 3x3 matrix mapping a planar target's surface to the image up to scale; Zhang, Sturm-Maybank, and Kannala-Brandt all reduce calibration to estimating one homography per view, then decomposing it into K and (R,t).
+    takeaway: A 3x3 matrix mapping a planar target's surface to the image up to scale; Zhang, Sturm-Maybank, and Kannala-Brandt all estimate one homography per view; the first two read K and the pose from it, Kannala-Brandt only the pose.
   - id: camera-distortion-models
     page: camera-distortion-models
     area: model
@@ -37,7 +37,7 @@ nodes:
     page: bundle-adjustment
     area: fit
     role: bridge
-    takeaway: Joint nonlinear least-squares refinement of intrinsics, distortion, and per-view extrinsics against total reprojection error; every method below pairs a closed-form linear seed with this same Levenberg-Marquardt polish.
+    takeaway: Joint nonlinear least-squares refinement of intrinsics, distortion, and per-view extrinsics against total reprojection error; most calibration methods below end in such a solve, usually by Levenberg-Marquardt and often from a closed-form linear start.
   - id: tsai-versatile-calibration
     page: tsai-versatile-calibration
     area: target
@@ -54,6 +54,31 @@ nodes:
     area: target
     role: milestone
     takeaway: Replaces Tsai's precision 3-D fixture with three or more views of one printed planar pattern at unknown poses, solving two linear constraints on the image of the absolute conic per view by one SVD, then polishing by bundle adjustment.
+  - id: heikkila-four-step-calibration
+    page: heikkila-four-step-calibration
+    area: fit
+    role: bridge
+    takeaway: Fits two radial and two tangential terms from known 3-D control points in four steps, correcting the bias of circular marks and adding a fitted inverse that undistorts images without iteration.
+  - id: apriltag
+    page: apriltag
+    area: target
+    role: alternative
+    takeaway: A small square tag with a coded payload; given the focal lengths and the tag size, the homography from its four corners factors into the tag's 6 DOF pose.
+  - id: aruco-fiducial-markers
+    page: aruco-fiducial-markers
+    area: target
+    role: alternative
+    takeaway: Square binary markers from a dictionary spread far apart in Hamming distance under rotation, so that a few misread bits can be corrected; pose from the corners assumes a calibrated camera.
+  - id: mei-rives-omni-calibration
+    page: mei-rives-omni-calibration
+    area: beyond
+    role: alternative
+    takeaway: Calibrates central omnidirectional cameras from planar grids with the unified sphere model, one mirror parameter, followed by radial and tangential distortion and a generalised camera matrix.
+  - id: steger-tilt-lens-camera-model
+    page: steger-tilt-lens-camera-model
+    area: beyond
+    role: correction
+    takeaway: Adds a tilt homography after lens distortion for tilted lenses, entocentric or telecentric, and calibrates it from planar circular marks, stating which parameters each configuration cannot determine.
   - id: scaramuzza-omni-calibration
     page: scaramuzza-omni-calibration
     area: beyond
@@ -116,6 +141,37 @@ edges:
     to: q-pinhole-prior
     type: bridge
     label: central-VP required
+  - from: camera-distortion-models
+    to: heikkila-four-step-calibration
+    type: prerequisite
+  - from: heikkila-four-step-calibration
+    to: kannala-brandt-model
+    type: contrast
+    label: pinhole terms vs angle
+  - from: scaramuzza-omni-calibration
+    to: mei-rives-omni-calibration
+    type: contrast
+    label: polynomial vs sphere
+  - from: pinhole-camera-model
+    to: steger-tilt-lens-camera-model
+    type: prerequisite
+  - from: homography
+    to: steger-tilt-lens-camera-model
+    type: prerequisite
+  - from: sturm-plane-based-calibration
+    to: steger-tilt-lens-camera-model
+    type: bridge
+    label: degeneracy analogue
+  - from: steger-tilt-lens-camera-model
+    to: q-pinhole-prior
+    type: bridge
+    label: tilt breaks pinhole
+  - from: homography
+    to: aruco-fiducial-markers
+    type: prerequisite
+  - from: homography
+    to: apriltag
+    type: prerequisite
 lenses:
   - id: overview
     title: Overview
@@ -123,6 +179,9 @@ lenses:
       tsai-versatile-calibration:
         - 0.5
         - 1
+      heikkila-four-step-calibration:
+        - 1.6
+        - 2
       pinhole-camera-model:
         - 2.4
         - 0
@@ -147,8 +206,20 @@ lenses:
       kannala-brandt-model:
         - 5.8
         - 3
-      q-pinhole-prior:
+      mei-rives-omni-calibration:
+        - 6.4
+        - 3
+      apriltag:
         - 6.6
+        - 1
+      aruco-fiducial-markers:
+        - 7.4
+        - 1
+      steger-tilt-lens-camera-model:
+        - 7.8
+        - 3
+      q-pinhole-prior:
+        - 8.6
         - 3
   - id: target-line
     title: Target line
@@ -161,6 +232,12 @@ lenses:
         - 1
       zhang-planar-calibration:
         - 2.4
+        - 1
+      apriltag:
+        - 3.4
+        - 1
+      aruco-fiducial-markers:
+        - 4.2
         - 1
   - id: model-line
     title: Model line
@@ -177,8 +254,14 @@ lenses:
       kannala-brandt-model:
         - 3.8
         - 3
+      mei-rives-omni-calibration:
+        - 4.4
+        - 3
+      steger-tilt-lens-camera-model:
+        - 5.4
+        - 3
       q-pinhole-prior:
-        - 4.6
+        - 6.2
         - 3
 steps:
   - title: The pinhole needs a precision target
@@ -204,26 +287,44 @@ steps:
       - zhang-planar-calibration
   - title: The distortion model is a choice bounded by its era
     anchor: the-distortion-model-is-a-choice-bounded-by-its-era
-    claim: Every method so far pairs its projection with a distortion polynomial chosen for its era's lenses, Tsai's single radial term or Zhang's two-term radial, and none of these additive corrections can represent a lens near 180 degrees field of view, because the pinhole term they correct diverges there.
+    claim: The pinhole methods add a distortion polynomial chosen for their era's lenses, such as Tsai's single radial term or Zhang's two-term radial, and no such additive correction can represent a lens near 180 degrees field of view, because the pinhole term it corrects diverges there.
     focus:
       - camera-distortion-models
+      - heikkila-four-step-calibration
       - tsai-versatile-calibration
       - zhang-planar-calibration
       - kannala-brandt-model
   - title: Two answers to the same wide-angle problem, the same year
     anchor: two-answers-to-the-same-wide-angle-problem-the-same-year
-    claim: "Scaramuzza and Kannala-Brandt both publish in 2006, both calibrate from planar-checkerboard views alone, and both replace the pinhole's tangent projection with a polynomial: a Taylor series in image radius restricted to central catadioptric and fisheye cameras, or an odd-power series in incidence angle that also degrades gracefully back to a narrow lens."
+    claim: "Scaramuzza and Kannala-Brandt both publish in 2006, both calibrate from views of a planar pattern alone, and both replace the pinhole's tangent projection with a polynomial: a Taylor series in image radius restricted to central catadioptric and fisheye cameras, or an odd-power series in incidence angle that also degrades gracefully back to a narrow lens."
     focus:
       - scaramuzza-omni-calibration
       - kannala-brandt-model
+      - mei-rives-omni-calibration
+      - heikkila-four-step-calibration
       - homography
       - bundle-adjustment
+  - title: A tilted sensor breaks the pinhole too
+    anchor: a-tilted-sensor-breaks-the-pinhole-too
+    claim: "A tilted sensor breaks the standard pinhole model; Steger's model adds a tilt homography and, for lenses perspective in image space, the exit-pupil distance, and still calibrates from a planar target."
+    focus:
+      - steger-tilt-lens-camera-model
+      - sturm-plane-based-calibration
+      - homography
+  - title: The target identifies its own points
+    anchor: the-target-identifies-its-own-points
+    claim: A ChArUco board adds ArUco markers to a checkerboard so that a partly hidden board can still be used, at the price of image resolution; for a calibrated camera, one identified square of known size is enough to recover a pose.
+    focus:
+      - aruco-fiducial-markers
+      - apriltag
+      - homography
   - title: What a printed plane and a polynomial still cannot buy
     anchor: what-a-printed-plane-and-a-polynomial-still-cannot-buy
     claim: "Kannala-Brandt's centroid-correction integral removes a 0.45-pixel bias that a naive circular-marker centroid would otherwise introduce, and its largest variant can overfit under poor corner coverage or uneven lighting: calibration accuracy still depends on how the target is imaged, not only on how the model is written."
     focus:
       - kannala-brandt-model
       - scaramuzza-omni-calibration
+      - heikkila-four-step-calibration
       - q-pinhole-prior
 ---
 
@@ -241,16 +342,32 @@ The price of that closed-form stage is the target itself. The non-coplanar varia
 
 ## A concurrent derivation, and where it diverges
 
-[Sturm-Maybank Plane-Based Calibration](/atlas/sturm-plane-based-calibration), presented at CVPR 1999, derives the identical pair of constraints independently — $h_1^T\,\omega\,h_1 - h_2^T\,\omega\,h_2 = 0$ and $h_1^T\,\omega\,h_2 = 0$, their Eq. 4, algebraically the same content as Zhang's own two constraints. The two papers were published independently and concurrently at CVPR 1999, and neither predates the other. What Sturm-Maybank contributes beyond the shared core diverges sharply from Zhang's end-to-end recipe. The paper's singularity tables enumerate every plane orientation that makes an intrinsic unrecoverable — a plane parallel to the image plane, for one, degenerates the homography to a similarity, leaving only $\alpha$ and $v_0$ estimable. A separate extension lets focal length vary per view for a zooming camera, with each new view's unknowns added as new columns to the design matrix — a generalisation Zhang's constant-intrinsics pipeline does not attempt. Neither paper considers lens distortion at all; both leave the correction to be bolted on afterward, bounded by whichever era's lenses that correction was designed for.
+[Sturm-Maybank Plane-Based Calibration](/atlas/sturm-plane-based-calibration), presented at CVPR 1999, derives the identical pair of constraints independently — $h_1^T\,\omega\,h_1 - h_2^T\,\omega\,h_2 = 0$ and $h_1^T\,\omega\,h_2 = 0$, their Eq. 4, algebraically the same content as Zhang's own two constraints. The two derivations are contemporaneous: Zhang's technical report is dated December 1998, and Sturm and Maybank's paper appeared in June 1999. What Sturm-Maybank contributes beyond the shared core diverges sharply from Zhang's end-to-end recipe. The paper's singularity tables enumerate every plane orientation that makes an intrinsic unrecoverable — a plane parallel to the image plane, for one, degenerates the homography to an affinity, leaving only the aspect ratio $\alpha$ estimable. A separate extension lets focal length vary per view for a zooming camera, with each new view's unknowns added as new columns to the design matrix — a generalisation Zhang's constant-intrinsics pipeline does not attempt. Neither linear solve includes lens distortion: Zhang adds it in the refinement, Sturm and Maybank recommend the same, and either way the correction is bounded by the lenses it was designed for.
 
 ## The distortion model is a choice bounded by its era
 
-Both classical pipelines bolt a correction onto the same pinhole baseline. Camera distortion models frame this as a family of additive terms layered on the ideal projection: Tsai's model keeps a single radial coefficient $\kappa_1$; Zhang's keeps two, $(k_1, k_2)$, and it is the default in MATLAB's `cameraCalibrator` "Standard" option, the setting most practitioners never change. Both choices share a ceiling neither paper's authors could see past from where they stood: the pinhole projection $r=f\tan\theta$ goes to infinity as $\theta \to \pi/2$, so no finite additive correction term can represent a lens whose field of view approaches or exceeds 180°. A correction added to a projection that already diverges to infinity has nothing finite left to correct toward. The fix, when it comes, cannot be one more coefficient in the same series — it has to replace the series's own starting point.
+Both classical pipelines bolt a correction onto the same pinhole baseline. Camera distortion models frame this as a family of additive terms layered on the ideal projection: Tsai's model keeps a single radial coefficient $\kappa_1$; Zhang's keeps two, $(k_1, k_2)$. Both choices share a ceiling: the pinhole projection $r=f\tan\theta$ goes to infinity as $\theta \to \pi/2$, so no finite additive correction term can represent a lens whose field of view approaches or exceeds 180°. A correction added to a projection that already diverges to infinity has nothing finite left to correct toward. The fix, when it comes, cannot be one more coefficient in the same series — it has to replace the series's own starting point.
+
+A fuller polynomial does not change this. [Heikkilä–Silvén Four-Step Calibration](/atlas/heikkila-four-step-calibration) carries two radial and two tangential coefficients and estimates them in 1997 from control points of known 3-D position: a direct linear start, a Levenberg-Marquardt fit, a correction for the circular shape of the control points, and then an eight-parameter inverse fitted on a grid of tie-points so that image coordinates can be corrected without iteration. A planar target serves only with several views. It describes the lens more fully, and is still a correction laid over the pinhole.
 
 ## Two answers to the same wide-angle problem, the same year
 
 Both replacements arrive in 2006. [Scaramuzza Omnidirectional Camera Calibration](/atlas/scaramuzza-omni-calibration) fits a Taylor polynomial in the image radius, $f(\rho'') = a_0 + a_2\rho''^2 + a_3\rho''^3 + \cdots + a_N\rho''^N$, to any central catadioptric mirror or fisheye lens from planar checkerboard views alone; the central-projection constraint — all 3-D rays passing through a single effective viewpoint — is the only governing assumption, with per-view extrinsics recovered by solving $M_i H = 0$ by SVD with a unit-norm constraint. [Kannala–Brandt Generic Camera Model](/atlas/kannala-brandt-model) takes the opposite fitting variable: an odd-power polynomial in the incidence angle, $r(\theta) = k_1\theta + k_2\theta^3 + k_3\theta^5 + k_4\theta^7 + k_5\theta^9$, where all five classical projections — including the pinhole — are generalised by a single odd-power polynomial, spanning conventional, wide-angle, and fish-eye lenses and staying finite as the field of view approaches and exceeds 180°. Neither method starts from scratch: Kannala-Brandt reuses Zhang's homography-based initialise-then-refine calibration structure, adapted to a spherical back-projection in place of the pinhole homography, and both finish with the same reprojection-error objective minimised by the same solver, over the polynomial coefficients and per-view extrinsics. Replacing the pinhole with a polynomial removes the structural ceiling that no additive correction could fix; it does not, on its own, guarantee the numbers a laboratory-grade fixture once delivered.
 
+Kannala and Brandt compare their polynomial with an additive correction on real cameras. A pinhole model used by Heikkilä, with four distortion parameters, leaves RMS residuals of 0.061 px on a conventional lens and 0.124 px on a wide-angle one, against 0.055 and 0.092 px for their own model with the same number of degrees of freedom and no tangential terms. A year after the two 2006 papers, [Mei–Rives Omnidirectional Calibration](/atlas/mei-rives-omni-calibration) offers a third answer for central cameras: project the point onto a unit sphere, then from a centre shifted by a mirror parameter $\xi$, and apply radial and tangential distortion and a generalised camera matrix, all refined together with the pose of every planar grid. Mei and Rives argue that polynomial projections are hard to initialise and often valid only locally. That is an argument, not a measurement: neither they nor Scaramuzza report a head-to-head comparison.
+
+## A tilted sensor breaks the pinhole too
+
+A wide field of view is not the only way past the pinhole. A lens tilted against its sensor, as in a Scheimpflug adapter, breaks another assumption: for entocentric and image-side telecentric lenses the pinhole model is correct only while the image plane is perpendicular to the optical axis. [Steger's Camera Model for Tilt Lenses](/atlas/steger-tilt-lens-camera-model) inserts a tilt [homography](/atlas/homography) after the lens distortion and before the pixel transform, with variants for entocentric and telecentric lenses. When the lens is perspective in image space, the object-side and image-side ray angles generally differ, and the model needs one more length, the distance $d$ of the exit pupil from the image plane. The target is still a plane, carrying circular marks whose centres come from ellipses fitted to subpixel edges. On a 150 mm macro lens tilted by about 6 degrees, the tilt model reaches an RMS error of 0.143 px, against 0.664 px for a model that forces equal ray angles and holds the horizontal pixel pitch fixed. Freeing the pitch lowers the second figure to 0.203 px, but the fitted tilt is then 18.7 degrees.
+
+A small residual therefore does not prove that the parameters are right, and the free poses of a plane do not remove every ambiguity. Without tilt, $d$ cannot be determined. For a lens perspective in image space tilted exactly about the horizontal or vertical axis, the tilt angle, $d$ and the pixel pitches cannot be separated unless the pixel aspect ratio is known, which the paper calls the image-space analogue of the degeneracy [Sturm and Maybank](/atlas/sturm-plane-based-calibration) found for a single view of a plane. In that case the ratio has to come from outside the calibration, for example from the sensor's data sheet.
+
+## The target identifies its own points
+
+The target has kept changing as well. Every solve so far needs to know which image point is which point on the target. [ArUco markers](/atlas/aruco-fiducial-markers) are square binary codes, drawn from a dictionary whose members stay far apart in Hamming distance under all four rotations. A ChArUco board combines them with a checkerboard, so that a partly hidden board can still be used while the accurate checkerboard corners are kept. The price is resolution: the authors of [PuzzleBoard](/atlas/puzzleboard), a competing pattern, put it at 25 pixels or more per checkerboard edge for 7×7 markers.
+
+An identified square also runs the homography the other way, for a camera that is already calibrated. [AprilTag](/atlas/apriltag) takes the homography from the four corners of a tag and, given the focal lengths, the principal point and the physical tag size, factors it into rotation and translation; pose from an ArUco marker likewise assumes a calibrated camera. Plane-based calibration uses several views of a plane to find the camera; a calibrated camera needs one view of a tag to find the pose of its plane. Either way the result depends on how accurately the image points were located.
+
 ## What a printed plane and a polynomial still cannot buy
 
-Kannala-Brandt's own numbers make the point that a polynomial alone does not finish the job. Skipping the centroid-correction step — accounting for a circular control point's true projected centroid rather than its nominal centre — introduces a simulated 0.45 px RMS bias, larger than the reported real-data RMS residuals of 0.089–0.146 px; the polynomial can be exactly right and the calibration still wrong if the control points themselves are mislocated. Choosing among the reduced model variants is itself a trade-off: model-order selection ($p_6$ vs $p_9$ vs $p_{23}$) is a manual bias-variance trade-off, and the full 23-parameter model can overfit systematic illumination-induced error when calibration images have poor corner coverage or non-uniform lighting — more free parameters do not uniformly buy more accuracy. Scaramuzza's method carries an analogous ceiling from the opposite direction: the central-projection assumption ($a_1 = 0$, single effective viewpoint) is a hard constraint, and a misaligned mirror will produce irreducible systematic residuals that the Levenberg–Marquardt stage cannot eliminate. In both families the polynomial has already solved the problem the pinhole could not — representing a wide field of view at all — but accuracy past that point still depends on how the target is imaged, lit, and positioned. When the target is a printed sheet and the model is a polynomial, what still needs a laboratory, and is the pinhole the right prior at all?
+Kannala-Brandt's own numbers make the point that a polynomial alone does not finish the job. Skipping the centroid-correction step — accounting for a circular control point's true projected centroid rather than its nominal centre — introduces a simulated 0.45 px RMS bias, larger than the reported real-data RMS residuals of 0.089–0.146 px; the polynomial can be exactly right and the calibration still wrong if the control points themselves are mislocated. Heikkilä and Silvén had met a related bias in 1997: the centre of the imaged ellipse is not the projection of the circle's centre, an offset of about 0.14 px peak to peak on a real image of a cubic target, and a systematic one, so it biases the camera parameters. Choosing among the reduced model variants is itself a trade-off: model-order selection ($p_6$ vs $p_9$ vs $p_{23}$) is a manual bias-variance trade-off, and the full 23-parameter model can overfit systematic illumination-induced error when calibration images have poor corner coverage or non-uniform lighting — more free parameters do not uniformly buy more accuracy. Scaramuzza's method carries an analogous ceiling from the opposite direction: the central-projection assumption ($a_1 = 0$, single effective viewpoint) is a hard constraint, and a misaligned mirror will produce irreducible systematic residuals that the Levenberg–Marquardt stage cannot eliminate. In both families the polynomial has already solved the problem the pinhole could not — representing a wide field of view at all — but accuracy past that point still depends on how the target is imaged, lit, and positioned. When the target is a printed sheet and the model is a polynomial, what still needs a laboratory, and is the pinhole the right prior at all?

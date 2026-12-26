@@ -1,0 +1,696 @@
+{
+  "slug": "laser-triangulation",
+  "kind": "concept",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f46436d99082b0d35374e2018be6e1417733e1827d2244e968d0ec7ef0a8cdf3",
+  "sources": [
+    {
+      "id": "chen1987-structured-light",
+      "cacheFile": "docs/papers/.cache/chen1987-structured-light.txt",
+      "cacheHash": "fb19dbcb08626f0e7ccd8f3d66c0d28229fadea6899ef1595284ad546fd46393"
+    },
+    {
+      "id": "chen1987-structured-light",
+      "cacheFile": "docs/papers/.cache/chen1987-structured-light.pdf",
+      "cacheHash": "d8ccd403a1cd076753d20d87bd03e6c6d03d95d7eff8ab1252c2d64236ece5e8"
+    },
+    {
+      "id": "curless1995-spacetime",
+      "cacheFile": "docs/papers/.cache/curless1995-spacetime.txt",
+      "cacheHash": "9a700a94fbf4577a6007dd55776d7a5fa2904a48ae59c1e55f8038a9678a69cf"
+    },
+    {
+      "id": "curless1995-spacetime",
+      "cacheFile": "docs/papers/.cache/curless1995-spacetime.pdf",
+      "cacheHash": "7b5d443537a7fae26ea9d37c4453588aab860b3c2123f783853c1314a8f71113"
+    },
+    {
+      "id": "fisher1996-subpixel-peak",
+      "cacheFile": "docs/papers/.cache/fisher1996-subpixel-peak.txt",
+      "cacheHash": "a8de265f186144a8769b634a3748ff1815e6ca6058bc44932bf8cc86d3e34a8f"
+    },
+    {
+      "id": "fisher1996-subpixel-peak",
+      "cacheFile": "docs/papers/.cache/fisher1996-subpixel-peak.pdf",
+      "cacheHash": "f4d41756cdbc8eddbf461ab2f47d583964271c716e9826826cc26c449137aba9"
+    },
+    {
+      "id": "trucco1998-laser-striper",
+      "cacheFile": "docs/papers/.cache/trucco1998-laser-striper.txt",
+      "cacheHash": "8cb8735264e103b72add4dd7d69bc248ba0078c010a80d816df75036c0ff9d3b",
+      "reason": "source_version_mismatch: cache is the 1994 University of Edinburgh report version; the index cites the 1998 journal paper. The page says so."
+    },
+    {
+      "id": "trucco1998-laser-striper",
+      "cacheFile": "docs/papers/.cache/trucco1998-laser-striper.pdf",
+      "cacheHash": "3fbc9cd8a08079acfb57c7a64c7db360497a9d17c902c189f79dad6c992c98a8",
+      "reason": "source_version_mismatch: cache is the 1994 University of Edinburgh report version; the index cites the 1998 journal paper. The page says so."
+    },
+    {
+      "id": "steger1996-curvilinear-report",
+      "cacheFile": "docs/papers/.cache/steger1996-curvilinear-report.txt",
+      "cacheHash": "5f2bb7537f791746950c2a6bb679826a86666e22635de3ca84a4d28eb6bd94a5"
+    },
+    {
+      "id": "steger1996-curvilinear-report",
+      "cacheFile": "docs/papers/.cache/steger1996-curvilinear-report.pdf",
+      "cacheHash": "b7aaed4e5643793ca50d90de28aafc1dd8ad2cdfc001d91e2316524ed08c9add"
+    },
+    {
+      "id": "steger2017-tilt-lens",
+      "cacheFile": "docs/papers/.cache/steger2017-tilt-lens.txt",
+      "cacheHash": "472626961e0afbea94ca7bbe0bd54d52e7626e27be3ce4e9987c885b91457ec9"
+    },
+    {
+      "id": "steger2017-tilt-lens",
+      "cacheFile": "docs/papers/.cache/steger2017-tilt-lens.pdf",
+      "cacheHash": "469203485b352c4ee281d3f99860143c20b0f3267dc18618f3fb9fcff2826eb5"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.txt",
+      "cacheHash": "356882ff0a2dd8f7ea098113dbcd672ffbb9551c490a7383dae89f2206e7ff81"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.pdf",
+      "cacheHash": "aec3cc7a3970ec159497f0fc5f3111a22d40b1a006d8da1dd0de9ccb28d77d60"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 66,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "definition: camera plus projector of a plane of light; the plane meets the object in a stripe that the camera images",
+      "sourceQuote": "light in the direction of the scene.  The intersection of this",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "each stripe pixel defines a line of sight that meets the light plane in one surface point",
+      "sourceQuote": "on the sensor corresponds to a line of sight that intersects the",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "one 3-D profile per image; a range image needs relative motion",
+      "sourceQuote": "provide a omplete range image of the obje t.",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "lens distortion is removed before the ray is formed",
+      "sourceQuote": "maybetaken  into account by a variety of techniques",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Chen and Kak: one 4x3 matrix from pixel to 3-D point",
+      "sourceQuote": "matrix Tcb that converts a point U in camera image plane to",
+      "sourceLocator": "Sec. 2, eq. 8",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "T_1 m - x T_4 m = 0: three linear equations per known point",
+      "sourceQuote": "linear equations in terms of the eleven coefficients of Tcb.",
+      "sourceLocator": "Sec. 3, eqs. 9-10; rendered p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "line equations a_i T1 m + b_i T2 m + c_i T3 m = h_i T4 m, i = 1, 2",
+      "sourceQuote": "set of two equations in terms of the 11 coefficients of Tcb.",
+      "sourceLocator": "Sec. 3, eq. 11 ff.",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "at least six calibration lines give an over-determined system",
+      "sourceQuote": "Therefore, ifwe use at least six calibration lines, we will",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Chen and Kak use two non-parallel edges and translate the scanner horizontally and in height",
+      "sourceQuote": "A scan is then conducted along a line that is horizontal with",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "direct calibration: look-up table from pixel to 3-D point per camera, by interpolation; no component model",
+      "sourceQuote": "look-up table for each camera. Using least-square linear interpolation with 5 or more calibrated",
+      "sourceLocator": "Sec. III.B",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "the table covers only the calibrated workspace",
+      "sourceQuote": "points, each integer image pixel is associated with a 3-D point within the calibrated workspace.",
+      "sourceLocator": "Sec. III.B",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Trucco et al.: block with 145 steps of 1 mm height",
+      "sourceQuote": "consisting of 145 steps, each 2mm in length and 1mm in height",
+      "sourceLocator": "Sec. III.A",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "mean absolute errors 0.10 to 0.17 mm on planes of four surface types",
+      "sourceQuote": "polished alum.,100",
+      "sourceLocator": "Table 4",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "workspace of about 15 cm",
+      "sourceQuote": "in a parallelepipedal workspace about 15cm each side",
+      "sourceLocator": "Sec. II",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "the stripe must span more than one pixel",
+      "sourceQuote": "must be observed over more than one pixel",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "background is subtracted and each scan line across the stripe is processed",
+      "sourceQuote": "intensity values that have had the ba kground image intensity value subtra ted",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Gaussian estimator formula",
+      "sourceQuote": "Gaussian pro le. This assumption is approximately true as the light in ident on",
+      "sourceLocator": "Sec. 3.1, rendered page",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "parabolic estimator formula",
+      "sourceQuote": "This estimator is also that found by tting a paraboli",
+      "sourceLocator": "Sec. 3.4, rendered page",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "CoM3 formula; CoM5 and CoM7 extend to five and seven samples",
+      "sourceQuote": "have ompared the same algorithm using 3, 5 and 7 points (denoted CoM3,",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "linear estimator formula",
+      "sourceQuote": "This method assumes that a simple, linear relationship de nes the spread of",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "BR2 and BR4 interpolate the zero crossing of a numerical derivative",
+      "sourceQuote": "These operators a t like a form of numeri al derivative operator.",
+      "sourceLocator": "Sec. 3.5",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "small-offset responses 1.00, 0.55, 0.92, 0.99, 1.54, 0.77, 1.40, 1.20 at sigma = 1",
+      "sourceQuote": "Lo al Estimate 1:00Æ 0:55Æ 0:92Æ 0:99Æ 1:54Æ 0:77Æ 1:40Æ 1:20Æ",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "maximum errors 0, 0.223, 0.042, 0.003, 0.043, 0.047, 0.034, 0.018 at sigma = 1",
+      "sourceQuote": "0.0  0.223 0.042 0.003 0.043  0.047  0.034 0.018",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "with simulated noise CoM3 and CoM5 are weakest",
+      "sourceQuote": "and CoM5 estimators are problemati",
+      "sourceLocator": "Sec. 6",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "BR2 and BR4 perform well across stripe widths under noise",
+      "sourceQuote": "for BR2 and BR4, which is also clear in Figure 5",
+      "sourceLocator": "Sec. IV.C",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Fisher and Naidu retain the Gaussian, CoM7 and BR4 estimators",
+      "sourceQuote": "This leaves us with only the Gaussian, CoM7 and BR4",
+      "sourceLocator": "Sec. 9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "specular reflections can disturb CoM7 and BR4 through outlying pixels",
+      "sourceQuote": "number of points around the peak, we observe that spe ular re e tions and",
+      "sourceLocator": "Sec. 9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "on the real striper CoM3 and CoM5 were significantly worse",
+      "sourceQuote": "tests showed that only CoM3 and COM5 perform signi",
+      "sourceLocator": "Sec. VI.C",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "a periodic error from sensor sampling hid the other differences",
+      "sourceQuote": "by the magnitude of the periodic oscillation shown in Figure 14. This was due to variations in",
+      "sourceLocator": "Sec. VI.C",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Steger's detector works along the local line normal; a general line detector",
+      "sourceQuote": "profile, i.e., fa , in the direction perpendicular to the line",
+      "sourceLocator": "Sec. 2.4",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "normal = Hessian eigenvector of largest absolute eigenvalue",
+      "sourceQuote": "maximum absolute value, i.e., the direction perpendicular to the line, be given by (nx , ny ) with",
+      "sourceLocator": "Sec. 2.4",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "t = -(r_x n_x + r_y n_y)/(r_xx n_x^2 + 2 r_xy n_x n_y + r_yy n_y^2)",
+      "sourceQuote": "the first directional derivative along (nx , ny ) vanishes within the current pixel. This point will",
+      "sourceLocator": "Sec. 2.4, eqs. 31-32",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "accepted when both offsets lie in [-1/2, 1/2] and the second derivative is large",
+      "sourceQuote": "is required in order for a point to be declared a line point",
+      "sourceLocator": "Sec. 2.4",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "bar of half-width w needs sigma >= w/sqrt(3)",
+      "sourceQuote": "take on its maximum negative value for small σ",
+      "sourceLocator": "Sec. 2.2, eq. 13",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "a symmetric profile is located without bias",
+      "sourceQuote": "The first derivative will vanish only at x = 0 for all σ > 0",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "asymmetric bar: l = -(sigma^2/2w) ln(1-a), toward the weaker edge",
+      "sourceQuote": "gets larger the line and edge positions are pushed to the weak side",
+      "sourceLocator": "Sec. 2.2, eq. 18",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "bias removed from the edge distance and gradient ratio",
+      "sourceQuote": "needed to estimate a. Since the true height h of the line profile hfa is unknown this quantity",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "object on a linear stage passes through a static light plane",
+      "sourceQuote": "The sensor acquires full images (as opposed to pro les) by moving an object on a linear path",
+      "sourceLocator": "Sec. I",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "T_ct = F_tc^-1 T_cb and X_b ~ F_tj T_ct m",
+      "sourceQuote": "to a matrix Tct, which is defined in the tool-center coordinate",
+      "sourceLocator": "Sec. 4, eqs. 12-13; rendered p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "a camera-frame calibration needs the camera-to-flange transform (hand-eye calibration)",
+      "sourceQuote": "to know the relationship between the sensor and the hand.",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "a point crossing the beam appears as a Gaussian along a tilted line in the stacked scanlines",
+      "sourceQuote": "This equation describes a Gaussian running along a tilted line",
+      "sourceLocator": "Sec. 3.2, eq. 6",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "rotate and fit a parabola to the log of each profile",
+      "sourceQuote": "ing these statistics is a least squares fit of a parabola to the log of the",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "in theory independent of reflectance and orientation",
+      "sourceQuote": "reflectance is complete.",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "tan theta_r = (tau_z/tau_x) tan theta",
+      "sourceQuote": "rates in x and z , the correct rotation angle can be computed as:",
+      "sourceLocator": "Sec. 4.2, eq. 8; rendered p. 5",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "assumes constant light direction, translation, orthographic sensor; local orthography suffices",
+      "sourceQuote": "assumption of “local orthography” has yielded excellent results in",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "z = s/sin(theta); small angles reduce occlusion but amplify depth error",
+      "sourceQuote": "triangulation angles, which are desirable for reducing the likelihood",
+      "sourceLocator": "Secs. 2.2, 3.2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "a second camera reduces occluded areas",
+      "sourceQuote": "the one obtained from that camera. Surface areas invisible to both cameras are limited by the",
+      "sourceLocator": "Sec. III.C",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "single-image centre estimates are correct only for planar, uniform, incoherently lit surfaces",
+      "sourceQuote": "scanners are accurate only for planar objects of uniform",
+      "sourceLocator": "Abstract",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "errors persist with perfect calibration and unlimited resolution",
+      "sourceQuote": "result in range errors even for an ideal triangulation system with",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "corner moves the point behind the corner; amount hardly depends on theta",
+      "sourceQuote": "triangulation angle has little effect as the division by sin",
+      "sourceLocator": "Sec. 2.2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "depth discontinuity can return a range value where the beam centre strikes nothing; occlusion is similar",
+      "sourceQuote": "illuminant is not even striking a surface.",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "10:1 step: 2.6 w_b at 10 deg, 0.7 w_b at 40 deg, read from the plot; w_b is the e^-2 radius",
+      "sourceQuote": "Figure 3: Plot of errors due to reflectance discontinuities for varying",
+      "sourceLocator": "Fig. 3, rendered p. 3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "spacetime analysis reduced reflectance errors by up to 85 %",
+      "sourceQuote": "yielding up to 85% reductions in range errors",
+      "sourceLocator": "Sec. 5.1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "edge curl from 1.1 mm to about 0.35 mm",
+      "sourceQuote": "age of 1.1 mm to an average of approximately 0.35 mm",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "speckle: random interference on rough surfaces under coherent light, errors even on a plane",
+      "sourceQuote": "detection, causing range errors even from a planar target.",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "peak detection is especially susceptible, mean averages speckle",
+      "sourceQuote": "similar to peak detection. Peak detection is especially susceptible",
+      "sourceLocator": "Sec. 5.4",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "speckle moves with the surface; deviation from planarity fell 30 to 60 %",
+      "sourceQuote": "30-60% reduction in average",
+      "sourceLocator": "Sec. 5.3",
+      "sourceId": "curless1995-spacetime",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "a reflection can be brighter than, or replace, the true stripe and gives a false point",
+      "sourceQuote": "The false point might be chosen because it is brighter (often possible on specular surfaces) or",
+      "sourceLocator": "Sec. V",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "two-camera rejection by depth difference or disagreeing normals",
+      "sourceQuote": "then the point has been corrupted by spurious re ections and must be rejected.",
+      "sourceLocator": "Sec. V",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "some valid points are lost",
+      "sourceQuote": "of spurious range values is evident. Some of the true range points have also been eliminated,",
+      "sourceLocator": "Sec. VI.B",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "saturation can make Gaussian, linear, parabolic divide by zero; midpoint substituted",
+      "sourceQuote": "these algorithms an be modi ed to use the midpoint of the saturated region:",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "lens distortion matters usually beyond two feet",
+      "sourceQuote": "camera lens, usually farther than two feet. Lens nonlinearities",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "keeping the light plane in focus without a very small aperture requires tilt",
+      "sourceQuote": "be reconstructed, i.e., the entire 3D laser plane emitted by",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "tilt-lens model: distortion in the untilted plane, then map to the tilted image plane",
+      "sourceQuote": "plane, distorted within the untilted image plane, transformed",
+      "sourceLocator": "Sec. 6.1",
+      "sourceId": "steger2017-tilt-lens",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Trucco et al. observe the stripe with two opposing cameras",
+      "sourceQuote": "object surface is observed by two opposing cameras",
+      "sourceLocator": "Sec. II",
+      "sourceId": "trucco1998-laser-striper",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Chen and Kak scan by translation or rotation about the wrist axis",
+      "sourceQuote": "aboutthe axis of thewrist joint.",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "X = d r / (n^T r), r = K^-1 m",
+      "sourceQuote": "pin-hole model for the camera",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Derived from pinhole ray and plane equation; reproduced on 1000 random configurations, max error 4e-14. The page words it as derived; frontmatter notes say so."
+    },
+    {
+      "id": "c005",
+      "claim": "requires n^T r != 0 and d != 0",
+      "sourceQuote": "pin-hole model for the camera",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "d = 0 makes every ray meet the plane at the centre; det(KB) = 0. Correct."
+    },
+    {
+      "id": "c007",
+      "claim": "image and light plane are related by a homography; q ~ H m, H = (KB)^-1, det B = d",
+      "sourceQuote": "the points in the light plane with the corresponding points in",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Projectivity is the source's; the explicit H is derived. Verified numerically together with det B = d."
+    },
+    {
+      "id": "c009",
+      "claim": "T ~ [d K^-1; n^T K^-1] in the camera frame",
+      "sourceQuote": "matrix Tcb that converts a point U in camera image plane to",
+      "sourceLocator": "Sec. 2, eq. 8",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Derived from the ray-plane formula; numerically identical to it (max error 4e-14)."
+    },
+    {
+      "id": "c010",
+      "claim": "eleven free parameters: eight for the homography, three for the plane",
+      "sourceQuote": "eleven unknown coefficients inTcb.",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Source gives eleven; 8 + 3 = 11 is the page's count, correct."
+    },
+    {
+      "id": "c012",
+      "claim": "four points of the light plane, no three collinear, determine the eleven unknowns",
+      "sourceQuote": "by using four coplanar but non-collinear points in the light",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Rank of the 12x12 system is 11 for four such points and 10 when three are collinear (numerical check)."
+    },
+    {
+      "id": "c016",
+      "claim": "with two edges, translation along a single direction leaves T undetermined",
+      "sourceQuote": "onlytwo distinct objectedges,whicharenot  parallel, for",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Page's own deduction from eq. 11, worded as such. System rank is 9 of 11 for 12 shifts along one direction (vertical or oblique), 11 for shifts in two directions (numerical check). Geometric reason: the crossings of each edge lie in one plane, so a two-parameter family of light planes fits."
+    },
+    {
+      "id": "c045",
+      "claim": "the model describes different backgrounds, not a reflectance change within the stripe",
+      "sourceQuote": "asymmetrical profile, i.e., hfa (x)",
+      "sourceLocator": "Sec. 2.2, eq. 14",
+      "sourceId": "steger1996-curvilinear-report",
+      "quoteVerified": true,
+      "note": "the profile is constant for |x| <= w and differs only outside; correct reading"
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Verified against rendered PDF pages. Corrected before this ledger: single-direction translation of two edges does not determine the 4x3 matrix; dropped the 0.8 w_b corner magnitude (plot reading not reproducible from the stated definitions, factor 2) and Fisher-Naidu's 5 % remark (base undefined). Derived forms reproduced numerically."
+}

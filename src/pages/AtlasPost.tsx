@@ -80,7 +80,9 @@ export default function AtlasPost() {
                 badges={fm.quality ? <QualityBadge quality={fm.quality} /> : undefined}
                 afterArticle={
                     fm.editorAlgorithmId ? (
-                        <ToolLink to={buildEditorLink(fm.editorAlgorithmId)}>Try in the editor</ToolLink>
+                        <ToolLink to={buildEditorLink(fm.editorAlgorithmId, undefined, fm.editorPreset)}>
+                            Try in the editor
+                        </ToolLink>
                     ) : (
                         calibrateLink
                     )

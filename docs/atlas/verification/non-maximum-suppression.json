@@ -1,9 +1,9 @@
 {
   "slug": "non-maximum-suppression",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "6aa225bcde73580c9bf58b1f82b407e5f437239835d59f2cd097630ea42b9283",
+  "pageHash": "703d30809e9a6f4c44046c48bf6fab8dcecfe48bd159d4ccd6c564304bd6b423",
   "sources": [
     {
       "id": "canny1986-edge",
@@ -94,11 +94,26 @@
       "id": "ren2015-faster",
       "cacheFile": "docs/papers/.cache/ren2015-faster.pdf",
       "cacheHash": "f2630182ccfabd6fc89ac20270b4daf15a0ca849298a7db1e5d124ca443051f1"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.txt",
+      "cacheHash": "9c5def2c76cd1ef0304620aacc7d0dd439f1ed3112856a6249fb51e4d7079363"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.html",
+      "cacheHash": "65c9b2bcdfb34ad8f9c27967dae6f2287ee139a31e869cf9844e3be59b904131"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.pdf",
+      "cacheHash": "957060a5139b26ff4a41af8af84ad6be57495f11e349b805f48a1ecbdfc8cc6f"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 16,
+    "match": 19,
     "derived": 6,
     "mismatch": 0,
     "not-in-source": 5,
@@ -231,6 +246,30 @@
       "sourceQuote": "network predicts 98 bounding boxes per image and class",
       "sourceLocator": "Sec. 2.3 Inference",
       "sourceId": "redmon2016-yolo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "RetinaNet keeps at most 1000 top-scoring predictions per pyramid level",
+      "sourceQuote": "1k top-scoring predictions per FPN level, after threshold-",
+      "sourceLocator": "Sec. 4.1, 'Inference'",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "after a 0.05 confidence threshold",
+      "sourceQuote": "ing detector confidence at 0.05. The top predictions from",
+      "sourceLocator": "Sec. 4.1, 'Inference'",
+      "sourceId": "lin2017-retinanet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "merges all levels, and applies the suppression at theta_NMS = 0.5",
+      "sourceQuote": "all levels are merged and non-maximum suppression with a",
+      "sourceLocator": "Sec. 4.1, 'Inference' ('threshold of 0.5 is applied to yield the final detections')",
+      "sourceId": "lin2017-retinanet",
       "quoteVerified": true
     }
   ],
@@ -401,5 +440,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5); 2026-12-26: targeted check of the added /atlas links and 3 new items (claude-opus-5-6), other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

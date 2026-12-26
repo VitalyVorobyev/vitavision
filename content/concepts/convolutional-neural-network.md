@@ -17,7 +17,7 @@ sources:
 
 # Definition
 
-A convolutional neural network (CNN) is a feed-forward neural network that maps an input image — or any intermediate feature map — to a spatial hierarchy of learned feature representations, culminating in a class-probability vector or a dense prediction map. The distinguishing structural priors are weight sharing (a single filter kernel is convolved across all spatial positions of a feature map) and local connectivity (each unit receives input from a spatially contiguous receptive field rather than the full previous layer). Together these priors cut free parameters substantially relative to fully connected networks and encode the translation symmetry of natural images.
+A convolutional neural network (CNN) is a feed-forward neural network that maps an input image — or any intermediate feature map — to a spatial hierarchy of learned feature representations, culminating in a class-probability vector or a dense prediction map. The distinguishing structural priors are weight sharing (a single filter kernel is [convolved](/atlas/convolution) across all spatial positions of a feature map) and local connectivity (each unit receives input from a spatially contiguous receptive field rather than the full previous layer). Together these priors cut free parameters substantially relative to fully connected networks and encode the translation symmetry of natural images.
 
 :::definition[Convolutional layer]
 Let $x_c$ denote the $c$-th channel of an input feature map and $W_{k,c}$ a $h \times w$ learned kernel. The $k$-th output feature map is
@@ -45,7 +45,7 @@ The Rectified Linear Unit $\sigma(z) = \max(0, z)$ is applied element-wise. Alex
 
 ## Spatial reduction
 
-Spatial downsampling reduces feature-map resolution; pooling summarises the outputs of neighbouring groups of neurons in the same kernel map. Max pooling selects the maximum activation in a $z \times z$ window slid with stride $s$; overlapping pooling ($z=3$, $s=2$) improves AlexNet's top-5 error by $0.3$ points over non-overlapping pooling. Strided convolution is the alternative: a stride $s > 1$ downsamples and learns the aggregation in one step.
+Spatial downsampling reduces feature-map resolution; pooling summarises the outputs of neighbouring groups of neurons in the same kernel map. Max pooling selects the maximum activation in a $z \times z$ window slid with stride $s$; overlapping pooling ($z=3$, $s=2$) improves AlexNet's top-5 error by $0.3$ points over non-overlapping pooling. Strided convolution is the alternative: a stride $s > 1$ downsamples and learns the aggregation in one step. For dense prediction, the main body of [HRNet](/atlas/hrnet) keeps one branch at a quarter of the input resolution throughout, runs lower-resolution streams in parallel with it, and repeatedly fuses them.
 
 ## Depth and the receptive field
 
@@ -73,7 +73,7 @@ The Inception module runs four parallel branches on the same input — $1\times1
 
 **Vanishing and exploding gradients.** Training requires the error signal to propagate back through every layer. Saturating nonlinearities suppress gradients for large activations; ReLU alleviates this for positive pre-activations. In very deep plain networks even ReLU and batch normalisation leave an optimisation barrier — the degradation problem. The ResNet paper adds the residual shortcut $y = \mathcal{F}(x) + x$ to address this optimisation barrier.
 
-**Batch normalisation.** Deep bottleneck ResNets depend on batch normalisation after each convolution and before activation.
+**[Batch normalisation](/atlas/normalization).** Deep bottleneck ResNets depend on batch normalisation after each convolution and before activation.
 
 **Parameter count versus depth.** VGG-16's 138M parameters include about 124M in its three fully connected layers, the dominant share of the parameter count; compute is dominated by the convolutional layers. ResNet's $1\times1$-bottleneck design keeps ResNet-50 at 3.8B FLOPs and ResNet-152 at 11.3B, both below VGG-19's 19.6B.
 
@@ -92,7 +92,7 @@ Four registered architectures each advanced one structural dimension of the CNN:
 - [googlenet](/atlas/googlenet) — 22 weight layers in 9 Inception modules ($\sim$7M parameters); introduced the multi-branch block with $1\times1$ bottlenecks.
 - [resnet](/atlas/resnet) — 18–152 layers with identity shortcuts; resolved the degradation problem and made very deep networks practical.
 
-CNNs are the backbone of most registered detection and dense-prediction models: [faster-rcnn](/atlas/faster-rcnn) and [mask-rcnn](/atlas/mask-rcnn) attach proposal and ROI heads to a CNN backbone; [fcn-semantic-segmentation](/atlas/fcn-semantic-segmentation) reinterprets VGG-16's fully connected layers as convolutions for dense prediction; [deeplab-semantic-segmentation](/atlas/deeplab-semantic-segmentation) inserts atrous convolutions into the backbone; and [unet-segmentation](/atlas/unet-segmentation) pairs a contracting CNN encoder with a symmetric expanding decoder.
+CNNs are the backbone of most registered detection and dense-prediction models: [faster-rcnn](/atlas/faster-rcnn) and [mask-rcnn](/atlas/mask-rcnn) attach proposal and ROI heads to a CNN backbone; [fcn-semantic-segmentation](/atlas/fcn-semantic-segmentation) reinterprets VGG-16's fully connected layers as convolutions for dense prediction; [deeplab-semantic-segmentation](/atlas/deeplab-semantic-segmentation) inserts atrous convolutions into the backbone; and [unet-segmentation](/atlas/unet-segmentation) pairs a contracting CNN encoder with a symmetric expanding decoder. For instance segmentation, [PointRend](/atlas/pointrend) replaces Mask R-CNN's mask head with a lightweight head that predicts a coarse $7\times7$ mask and a point-wise MLP that, at inference, re-predicts labels only at adaptively selected uncertain points.
 
 # References
 

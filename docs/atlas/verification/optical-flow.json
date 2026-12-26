@@ -1,9 +1,9 @@
 {
   "slug": "optical-flow",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "1f93b5e79f9a8e6e0687190766860b2a7c1c410f7d72efb1660b3aae0bf3cc2d",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "e3adbf6ee415ec5704cddc5bbb87eff73d23368b95f16b1fa1fc562a1ff74b5a",
   "sources": [
     {
       "id": "horn1981-horn-schunck",
@@ -63,7 +63,7 @@
   ],
   "status": "verified",
   "counts": {
-    "match": 39,
+    "match": 42,
     "derived": 3,
     "mismatch": 0,
     "not-in-source": 0,
@@ -381,6 +381,30 @@
       "sourceLocator": "Sec. 2 Related Work, pp.3-4",
       "sourceId": "teed2020-raft",
       "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The Tomasi-Kanade tracker applies the same brightness-constancy constraint",
+      "sourceQuote": "every point in the current image, taken at time t, by a suitable amount.",
+      "sourceLocator": "Ch. 2, p. 3, Eq. (2.1)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "it selects windows where the structure tensor is well-conditioned (min(lambda1, lambda2) > tau)",
+      "sourceQuote": "requirement implies that both eigenvalues of G must be large, while the",
+      "sourceLocator": "Ch. 4, p. 13, Eq. (4.1)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "and tracks only those feature points across frames, rather than estimating flow densely",
+      "sourceQuote": "yields relatively sparse results.",
+      "sourceLocator": "Conclusion, pp. 28-29; Ch. 5, p. 14 (feature windows picked from the sorted minor eigenvalues)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -414,5 +438,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "Batch 10: first pass, two fix rounds, final check; 2026-12-26: targeted check of the added /atlas links and 3 new items (claude-opus-5-6), other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

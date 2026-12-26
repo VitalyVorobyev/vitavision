@@ -1,9 +1,9 @@
 {
   "slug": "duda-radon-corners",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "a3bf8207e984196948798995fd60dc898ae58b22e600d3a67a28dd24392648a1",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "0e729d676f2f1c4c3246f93656350e4c8f45ca487da82c6eed137083c4e60a35",
   "sources": [
     {
       "id": "duda2018-accurate",
@@ -497,5 +497,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "Only frontmatter changed (editorAlgorithmId, editorPreset); body and source caches identical to the previous run, items carried over."
 }

@@ -1,0 +1,1399 @@
+{
+  "slug": "nister2004-five-point",
+  "kind": "note",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f50b5eff91299e24b2677521827d104a86d064809e1142fa6e4c001285ae4377",
+  "sources": [
+    {
+      "id": "nister2004-five-point",
+      "cacheFile": "docs/papers/.cache/nister2004-five-point.txt",
+      "cacheHash": "a8c764cfb843bc2403c4a684fb8fe2ba503b87583099bd1eefc05fe169fae5fb"
+    },
+    {
+      "id": "nister2004-five-point",
+      "cacheFile": "docs/papers/.cache/nister2004-five-point.pdf",
+      "cacheHash": "a23c9fc9621f972d4a8da958f7d465f41760e2f8f80d52e8f176aed7ea032b30"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 157,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c002",
+      "claim": "Relative pose of two calibrated views from five corresponding points; outputs every solution consistent with them",
+      "sourceQuote": "calibrated views given five corresponding points. The algo-",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "points can be premultiplied by K1^-1 and K2^-1 when the calibration matrices are known",
+      "sourceQuote": "K2 are known, the cameras are said to be calibrated. In this",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "rotation R and a unit-length translation t of the second camera [R|t] relative to the first [I|0]",
+      "sourceQuote": "trix is [I | 0] and that t is of unit length. There are then the",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The overall scale \"can never be recovered solely from images\"",
+      "sourceQuote": "the configuration can never be recovered solely from im-",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "[t]_x is the skew-symmetric matrix with [t]_x x = t x x (Eq. 1)",
+      "sourceQuote": "denote the skew symmetric matrix",
+      "sourceLocator": "§2, Eq. 1, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "F = K2^-T [t]_x R K1^-1 (Eq. 2)",
+      "sourceQuote": "so that [t]× x = t×x for all x. Then the fundamental matrix",
+      "sourceLocator": "§2, Eq. 2, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "q'^T F q = 0 (Eq. 3)",
+      "sourceQuote": "The fundamental matrix encodes the well known copla-",
+      "sourceLocator": "§2, Eq. 3, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "q'^T E q = 0 with E = [t]_x R (Eq. 4)",
+      "sourceQuote": "where the matrix E ≡ [t] × R is called the essential matrix.",
+      "sourceLocator": "§2, Eq. 4, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The five epipolar equations leave a four-dimensional linear family E = xX + yY + zZ + W",
+      "sourceQuote": "to four 3 × 3 matrices X, Y, Z, W and the essential matrix",
+      "sourceLocator": "§3, Eq. 10, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "ten cubic equations in (x, y, z)",
+      "sourceQuote": "into the ten cubic constraints (5), (6) and performing Gauss-",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "elimination and a 3x3 determinant reduce them to one polynomial of degree ten in z, whose real roots give the candidates",
+      "sourceQuote": "terminant of B must vanish. The determinant is the tenth",
+      "sourceLocator": "§3, Eq. 14, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The paper's main use for the solver is as a hypothesis generator inside RANSAC",
+      "sourceQuote": "rithm is as a hypothesis generator within a random sample",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Kruppa showed at most eleven solutions",
+      "sourceQuote": "proven by Kruppa [19] to have at most eleven solutions.",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "later work showed at most ten, with ten in general counting complex ones",
+      "sourceQuote": "tions in general (including complex ones). The ten solutions",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Triggs builds a 60x60 sparse matrix reduced to a 20x20 eigenproblem",
+      "sourceQuote": "tation have also been devised. In [44] a 60 × 60 sparse",
+      "sourceLocator": "§1, p.1; ref. [44] is Triggs 2000",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Philip derives a thirteenth-degree polynomial whose roots include the solutions",
+      "sourceQuote": "[32] an efficient derivation is given that leads to a thirteenth",
+      "sourceLocator": "§1, p.1; ref. [32] is Philip 1996",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "this paper refines Philip's elimination so that it \"leads directly\" to the tenth-degree polynomial",
+      "sourceQuote": "a refinement of this. A better elimination that leads directly",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C1: computes the coefficients of a tenth-degree polynomial in closed form and then finds its roots",
+      "sourceQuote": "rithm consists of computing the coefficients of a tenth de-",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C2: \"It is the first algorithm well suited for numerical im-\" plementation that also corresponds to the inherent complexity of the problem",
+      "sourceQuote": "It is the first algorithm well suited for numerical im-",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C3: study of numerical precision and of noise behaviour in minimal and over-determined cases against 8-, 7- and 6-point methods",
+      "sourceQuote": "in minimal as well as over-determined cases. The perfor-",
+      "sourceLocator": "Abstract, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C4: preemptive-RANSAC structure-and-motion system over two or three views, real time with low delay",
+      "sourceQuote": "ture and motion in real-time with low delay. The real-time",
+      "sourceLocator": "Abstract, p.1; §5, p.6",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C5: closed-form trifocal Sampson approximation, for which the paper says no such expression had been given before",
+      "sourceQuote": "such expression has been given in the literature we present",
+      "sourceLocator": "§5, p.6; Appendix D",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C6: calibrated three-view RANSAC that keeps working on planar scenes without detecting the degeneracy",
+      "sourceQuote": "continues to operate correctly despite scene planarity, with-",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Theorem 1: a real non-zero 3x3 F is a fundamental matrix iff det(F) = 0 (Eq. 5)",
+      "sourceQuote": "Theorem 1 A real non-zero 3×3 matrix F is a fundamental",
+      "sourceLocator": "§2, Eq. 5, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Theorem 2: E is essential iff E E^T E - 1/2 trace(E E^T) E = 0 (Eq. 6)",
+      "sourceQuote": "Theorem 2 A real non-zero 3 × 3 matrix E is an essential",
+      "sourceLocator": "§2, Eq. 6, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The two non-zero singular values of E are equal",
+      "sourceQuote": "non-zero singular values are equal. This leads to the follow-",
+      "sourceLocator": "§2, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 5 contributes a constraint in general linearly independent of those from Eq. 6, despite the algebraic dependency of Theorem 2 (Acknowledgement)",
+      "sourceQuote": "Equation (5) contributes a constraint that is in general linearly in-",
+      "sourceLocator": "Acknowledgement, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "q~ = [q1q'1, q2q'1, q3q'1, q1q'2, ..., q3q'3]^T (Eq. 8), E~ row-major (Eq. 9), q~^T E~ = 0 (Eq. 7)",
+      "sourceQuote": "E11 E12 E13 E21 E22 E23 E31 E32 E33",
+      "sourceLocator": "§3, Eq. 7-9, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Stacking five rows gives a 5x9 matrix; four vectors span its right null space",
+      "sourceQuote": "nullspace of this matrix are now computed. The most com-",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "E = xX + yY + zZ + wW (Eq. 10), w = 1",
+      "sourceQuote": "E = xX + yY + zZ + wW",
+      "sourceLocator": "§3, Eq. 10, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "a tailored QR factorisation is much more efficient than SVD (§3.2.1)",
+      "sourceQuote": "nullspace extraction in Step 1, but a specifically tailored",
+      "sourceLocator": "§3.2.1, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "orthogonalise the five vectors with pivoting, append the 9x9 identity (Eq. 18), continue to nine orthogonal vectors; last four rows are the basis",
+      "sourceQuote": "nine orthogonal vectors are obtained. The last four rows",
+      "sourceLocator": "§3.2.1, Eq. 18, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "With more than five points, X, Y, Z, W are the singular vectors with the four smallest singular values",
+      "sourceQuote": "the four singular vectors X, Y, Z, W that correspond to the",
+      "sourceLocator": "§3, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "o1 multiplies two degree-one polynomials in x, y, z; o2 a degree-two by a degree-one polynomial",
+      "sourceQuote": "o1 (pi , pj ) that multiplies two polynomials of degree one in",
+      "sourceLocator": "§3.2.2, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "det(E) expansion by minors with o1, o2 (Eq. 19)",
+      "sourceQuote": "det(E) = o2 (o1 (E12 , E23 ) − o1 (E13 , E22 ), E31 ) +",
+      "sourceLocator": "§3.2.2, Eq. 19, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "(EE^T)_ij = sum_k o1(E_ik, E_jk) (Eq. 20)",
+      "sourceQuote": "To expand Equation (6), we compute the upper triangular",
+      "sourceLocator": "§3.2.2, Eq. 20, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Lambda = EE^T - 1/2 trace(EE^T) I (Eq. 21) and its elementwise form (Eq. 22)",
+      "sourceQuote": "followed by the upper triangular part of the symmetric poly-",
+      "sourceLocator": "§3.2.2, Eq. 21-22, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "(Lambda E)_ij = sum_k o2(Lambda_ik, E_kj) (Eq. 23); Eq. 6 is Lambda E = 0",
+      "sourceQuote": "Equation (6) is the same as ΛE = 0 and we compute ΛE",
+      "sourceLocator": "§3.2.2, Eq. 23, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "only the upper triangle of the symmetric EE^T and Lambda is needed",
+      "sourceQuote": "while using only the upper triangular part of Λ.",
+      "sourceLocator": "§3.2.2, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Gauss-Jordan elimination with partial pivoting on the 10x20 matrix",
+      "sourceQuote": "3. Gauss-Jordan elimination with partial pivoting on the",
+      "sourceLocator": "§3.2, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "leading monomials x^3, y^3, x^2y, xy^2, x^2z, x^2, y^2z, y^2, xyz, xy, then x[2], y[2], 1[3]; rows a-d keep entries right of their pivot",
+      "sourceQuote": "where . denotes some scalar value and [N ] denotes a poly-",
+      "sourceLocator": "§3, system A, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "elimination can be stopped four rows early",
+      "sourceQuote": "nation can optionally be stopped four rows early. Further,",
+      "sourceLocator": "§3, p.3; §3.2.3, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "<k> = <e> - z<f>, <l> = <g> - z<h>, <m> = <i> - z<j> (Eq. 11-13)",
+      "sourceQuote": "define the additional equations",
+      "sourceLocator": "§3, Eq. 11-13, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "B(z) has columns x[3], y[3], 1[4]; [x y 1]^T is a null vector; <n> = det(B) (Eq. 14), degree ten",
+      "sourceQuote": "terminant of B must vanish. The determinant is the tenth",
+      "sourceLocator": "§3, Eq. 14, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "p1 = B12B23 - B13B22, p2 = B13B21 - B11B23, p3 = B11B22 - B12B21 (Eq. 24-26)",
+      "sourceQuote": "p2 ≡ B13 B21 − B11 B23",
+      "sourceLocator": "§3.2.4, Eq. 24-26, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "<n> = p1B31 + p2B32 + p3B33 (Eq. 27); x = p1/p3, y = p2/p3 (Eq. 28)",
+      "sourceQuote": "x = p1 (z)/p3 (z) y = p2 (z)/p3 (z).",
+      "sourceLocator": "§3.2.4, Eq. 27-28, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Sturm sequences to bracket the roots, then root polishing (recommended as efficient)",
+      "sourceQuote": "way is to use Sturm-sequences [9] to bracket the roots, fol-",
+      "sourceLocator": "§3, p.3; §3.2.5, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "The Sturm chain has eleven polynomials of degree zero to ten",
+      "sourceQuote": "associated Sturm sequence, which consists of eleven poly-",
+      "sourceLocator": "§3.2.5, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "38 floating point operations plus 10 to count sign changes",
+      "sourceQuote": "with 38 floating point operations. 10 additional operations",
+      "sourceLocator": "§3.2.5, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "against 20 to evaluate the polynomial",
+      "sourceQuote": "be put in relation to the 20 floating point operations required",
+      "sourceLocator": "§3.2.5, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "experiments \"simply use 30 iterations of bisection\", for guaranteed precision in fixed time with almost no control overhead",
+      "sourceQuote": "our experiments we simply use 30 iterations of bisection,",
+      "sourceLocator": "§3.2.5, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Alternative: normalise n10 = 1, eigenvalues of the 10x10 companion matrix with first row [-n9 ... -n0] and ones on the subdiagonal (Eq. 15)",
+      "sourceQuote": "roots are found as the eigenvalues of the 10 × 10 companion",
+      "sourceLocator": "§3, Eq. 15, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Sturm chain assumes no multiple roots and non-zero remainders; f_n = p, f_{n-1} = p' (Eq. 31-32)",
+      "sourceQuote": "the polynomial itself and f n−1 is its derivative:",
+      "sourceLocator": "Appendix A, Eq. 31-32, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "f_i = q_i f_{i-1} + r_i with q_i = k_i z + m_i, f_{i-2} = -r_i; f_0 = m_0, f_1 = k_1 z + m_1 (Eq. 33-34)",
+      "sourceQuote": "qi (z)fi−1 (z) + ri (z). Then define f i−2 (z) ≡ −ri (z). Fi-",
+      "sourceLocator": "Appendix A, Eq. 33-34, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "f_i(z) = (k_i z + m_i) f_{i-1}(z) - f_{i-2}(z), i = 2..n (Eq. 35)",
+      "sourceQuote": "fi (z) = (ki z + mi )fi−1 (z) − fi−2 (z) i = 2, . . . , n (35)",
+      "sourceLocator": "Appendix A, Eq. 35, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "number of real roots in [a, b] is s(a) - s(b)",
+      "sourceQuote": "number of real roots in an interval [a, b] is then s(a) − s(b).",
+      "sourceLocator": "Appendix A, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "D = [[0,1,0],[-1,0,0],[0,0,1]] (Eq. 16)",
+      "sourceQuote": "R and t are recovered from the essential matrix on the basis",
+      "sourceLocator": "§3.1, Eq. 16, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Theorem 3: E ~ U diag(1,1,0) V^T, det U > 0, det V > 0; t ~ t_u = [u13,u23,u33]^T; R = UDV^T or UD^TV^T",
+      "sourceQuote": "V are chosen such that det(U ) > 0 and det(V ) > 0.",
+      "sourceLocator": "§3.1, Theorem 3, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Four candidates P_A = [R_a|t_u], P_B = [R_a|-t_u], P_C = [R_b|t_u], P_D = [R_b|-t_u]",
+      "sourceQuote": "trix: PA ≡ [Ra | tu ], PB ≡ [Ra | −tu ], PC ≡ [Rb | tu ],",
+      "sourceLocator": "§3.1, p.3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "P_C is the twisted pair of P_A (one view rotated 180 degrees about the baseline)",
+      "sourceQuote": "180 degrees around the baseline. The remaining two corre-",
+      "sourceLocator": "§3.1, p.3-4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "H_t = [I 0; (-2v13, -2v23, -2v33) -1] (Eq. 17)",
+      "sourceQuote": "sponds to its twisted pair, which is obtained by applying the",
+      "sourceLocator": "§3.1, Eq. 17, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "P_B, P_D are the reflections, via H_r = diag(1,1,1,-1)",
+      "sourceQuote": "ing Hr ≡ diag(1, 1, 1, −1). In order to determine which",
+      "sourceLocator": "§3.1, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "c1 = Q3Q4, c2 = (P_A Q)_3 Q4; both positive: P_A and Q; both negative: H_r gives P_B",
+      "sourceQuote": "camera. If c2 ≡ (PA Q)3 Q4 < 0, the point is behind the",
+      "sourceLocator": "§3.1, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "If c1c2 < 0 apply H_t (P_C, H_tQ); if Q3(H_tQ)_4 > 0 stop, otherwise H_r gives P_D",
+      "sourceQuote": "point Ht Q. In this case, if Q3 (Ht Q)4 > 0 we are done.",
+      "sourceLocator": "§3.1, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "One point is enough to resolve the ambiguity",
+      "sourceQuote": "constraint 1 is imposed. One point is sufficient to resolve",
+      "sourceLocator": "§3.1, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Appendix B: E = [e_a e_b e_c]^T; keep the largest of the three cross products",
+      "sourceQuote": "First, all the vector products e a × eb , ea × ec and eb × ec are",
+      "sourceLocator": "Appendix B, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "v_c = (e_a x e_b)/|e_a x e_b|, v_a = e_a/|e_a|, v_b = v_c x v_a, u_a = Ev_a/|Ev_a|, u_b = Ev_b/|Ev_b|, u_c = u_a x u_b",
+      "sourceQuote": "magnitude. Define v c ≡ (ea × eb )/|ea × eb |, va ≡ ea /|ea |,",
+      "sourceLocator": "Appendix B, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Appendix C: a = E^T q', b = q x (diag(1,1,0)a), c = q' x (diag(1,1,0)Eq); planes A = [a^T 0]^T, B = [b^T 0]^T, C = P^T c",
+      "sourceQuote": "is the plane backprojected from a, B ≡",
+      "sourceLocator": "Appendix C, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "d = a x b, equal to q for an ideal correspondence",
+      "sourceQuote": "point correspondence we have d = q, so that computing a, b",
+      "sourceLocator": "Appendix C, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Q ~ [d^T C4, -(d1C1 + d2C2 + d3C3)]^T (Eq. 36)",
+      "sourceQuote": "−(d1 C1 + d2 C2 + d3 C3 )",
+      "sourceLocator": "Appendix C, Eq. 36, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "For non-ideal correspondences finds the point on the ray of q' minimising the reprojection error in the first image",
+      "sourceQuote": "that minimizes the reprojection error in the first image.",
+      "sourceLocator": "Appendix C, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "handles points at infinity and is invariant to projective transformations of world space",
+      "sourceQuote": "It triangulates world points at infinity correctly and is in-",
+      "sourceLocator": "Appendix C, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Two views: samples of five point tracks, solver on each, preemptive scoring (Nister, ICCV 2003), iterative refinement of the best",
+      "sourceQuote": "all the point-tracks. As described in [26], preemptive scor-",
+      "sourceLocator": "§5, p.6; ref. [26] ICCV 2003",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Three or more views preferred: solver on first and last view, triangulate the five points",
+      "sourceQuote": "point-tracks, the points in the first and last view are used in",
+      "sourceLocator": "§5, p.6",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "remaining view by any three-point calibrated pose algorithm; up to four solutions disambiguated with the other two points",
+      "sourceQuote": "ences. Up to four solutions are obtained and disambiguated",
+      "sourceLocator": "§5, p.6",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "reprojection errors of all five points in all views keep one hypothesis per sample; then preemptive scoring",
+      "sourceQuote": "one hypothesis per sample. Finally, the solutions from all",
+      "sourceLocator": "§5, p.6",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "This gives a unique solution even for perfectly coplanar points",
+      "sourceQuote": "five tracks and this continues to hold true even if the scene",
+      "sourceLocator": "§5, p.6",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "d = diag(1,1,0)Fa, z_perp(c~) = c~ x d, w_-(b~) = [0,1,-b~2]^T, w_|(b~) = [1,0,-b~1]^T",
+      "sourceQuote": "The point d = diag(1, 1, 0)F a is the point at infinity in",
+      "sourceLocator": "Appendix D, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "g stacks c~^T F a~ and two trilinearities (Eq. 39)",
+      "sourceQuote": "carefully chosen combination of one bilinearity and two tri-",
+      "sourceLocator": "Appendix D, Eq. 39, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "3x6 Jacobian J; squared Sampson error g^T(JJ^T)^-1 g (Eq. 40)",
+      "sourceQuote": "The 3 × 6 derivative matrix J of g with respect to",
+      "sourceLocator": "Appendix D, Eq. 40, p.16",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Cauchy errors: rho = ln(1 + g^T(JJ^T)^-1 g / sigma^2) (Eq. 41)",
+      "sourceQuote": "even Cramers rule for speed. Assuming a Cauchy distri-",
+      "sourceLocator": "Appendix D, Eq. 41, p.16",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Intrinsics known; a miscalibrated focal length degrades the result (§6.4, Fig. 15)",
+      "sourceQuote": "with higher accuracy. With inaccurate calibration the results",
+      "sourceLocator": "§6.4, p.10",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "baseline selection is important and out of scope (§6.5)",
+      "sourceQuote": "lection of baselines is always important, but is out of the",
+      "sourceLocator": "§6.5, p.12",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Triangulation may assume ideal correspondences because the recovered E guarantees intersection for the five pairs of rays (§3.2.6); Appendix B assumes a true essential matrix",
+      "sourceQuote": "intersection is guaranteed for the five pairs of rays.",
+      "sourceLocator": "§3.2.6, p.5; Appendix B, p.15",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Outliers are handled by the surrounding RANSAC, not by the solver",
+      "sourceQuote": "entation that are scored by a robust statistical measure over",
+      "sourceLocator": "§1, p.1; §5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Fig. 6: ten distinct physically valid solutions, two cases in 10^7 random trials",
+      "sourceQuote": "Our current randomization leads to two cases in 107 with ten dis-",
+      "sourceLocator": "Fig. 6 caption, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "five points in three views \"in general yield a unique solution\", with or without planarity (§6.2)",
+      "sourceQuote": "in three views in general yield a unique solution, with or",
+      "sourceLocator": "§6.2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Known intrinsics, two views of a plane: two solutions for E unless the baseline is perpendicular to the plane",
+      "sourceQuote": "[21, 23], unless the baseline is perpendicular to the plane",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Cheirality resolves this unless all visible points are closer to one viewpoint than the other",
+      "sourceQuote": "straint resolves the ambiguity unless all visible points are",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "false solution = true one with that view reflected across the plane and then twisted",
+      "sourceQuote": "tained from the true one by reflecting that view across the",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "\"essentially unaffected by the pla-\" nar degeneracy (§4)",
+      "sourceQuote": "The 5-point method is essentially unaffected by the pla-",
+      "sourceLocator": "§4, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Forward motion, default setting: 5-point no longer the most accurate non-iterative method; least-squares 8-point clearly better (Figs. 9, 11, 14)",
+      "sourceQuote": "ods. In particular the 8-point method gives excellent results",
+      "sourceLocator": "§6.4, p.9; Figs. 9B, 9D, 11 right, 14 right",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "The paper suggests combining 5-point and 8-point methods (§6.4, §7)",
+      "sourceQuote": "fail. The results indicate that a combination of the 5-point",
+      "sourceLocator": "§7, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "5-point weaker than the others for rotation; errors are hundredths of a degree (Fig. 10)",
+      "sourceQuote": "method is weaker than the other methods for determining",
+      "sourceLocator": "§6.4, p.9",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "focal length should be within 10 % to gain anything over uncalibrated methods",
+      "sourceQuote": "at least within 10% and that significant benefits are reaped",
+      "sourceLocator": "§6.4, p.10",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "With inaccurate calibration the uncalibrated methods do better under easy conditions (Fig. 15)",
+      "sourceQuote": "are impaired so that the uncalibrated methods do better un-",
+      "sourceLocator": "§6.4, p.10",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Fig. 17: reconstructions unfold for too small a focal length and vice versa",
+      "sourceQuote": "value obtained from calibration. For too small focal lengths, the",
+      "sourceLocator": "Fig. 17 caption, p.12",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "6-point method does not enforce the intrinsic constraints fully and fails on planar scenes",
+      "sourceQuote": "of the intrinsic constraints and does not enforce them fully.",
+      "sourceLocator": "§6.4, p.10; §4, p.5",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "All §6.1 accuracy tests are in double precision; no single-precision study",
+      "sourceQuote": "performed in double precision. The accuracy of the im-",
+      "sourceLocator": "§6.1, p.6",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "Error measure (Eq. 29)",
+      "sourceQuote": "matrix is defined only up to scale and there are multiple so-",
+      "sourceLocator": "§6.1, Eq. 29, p.6",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "Pivoting is used in Step 1 orthogonalisation and Step 3 elimination",
+      "sourceQuote": "The orthogonalisation with pivoting is now continued until",
+      "sourceLocator": "§3.2.1, §3.2.3, p.4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "Normalisation crucial for the 5-, 6-, 7-, 8-point algorithms in all but the minimal cases; tests in the calibrated coordinate system",
+      "sourceQuote": "crucial for the performance of these algorithms in all but the",
+      "sourceLocator": "§6.4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "QR + Sturm: median 1.2e-10 / 1.6e-10; above 1e-6: 0.1 % / 0.5 % (1e5 tests)",
+      "sourceQuote": "trials for generic and 0.5% for planar scenes had error magnitudes",
+      "sourceLocator": "Fig. 1 caption, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "SVD + Sturm: median 1.2e-10 / 1.5e-10; 0.1 % / 0.6 %",
+      "sourceQuote": "of the trials for generic and 0.6% for planar scenes had error mag-",
+      "sourceLocator": "Fig. 2 caption, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "QR + companion: median 1.6e-14 / 4.4e-14; 0.1 % / 0.6 %",
+      "sourceQuote": "trials for generic and 0.6% for planar scenes had error magnitudes",
+      "sourceLocator": "Fig. 3 caption, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "SVD + companion: median 1.7e-14 / 4.5e-14; 0.1 % / 0.6 %",
+      "sourceQuote": "planar scenes. 0.1% of the trials for generic and 0.6% for planar",
+      "sourceLocator": "Fig. 4 caption, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "Table 2, Step 5 row: 0, ., 0.12, ., 0.50, ., 0.36, ., 0.15, ., 4.9e-4",
+      "sourceQuote": "Table 2: The distribution of the number of hypotheses that result",
+      "sourceLocator": "§6.2, Table 2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c114",
+      "claim": "Values are fractions of trials, as printed (\".\" is as printed in the odd columns)",
+      "sourceQuote": "hypotheses is 2.74. Both rows show fractions of the total",
+      "sourceLocator": "§6.2, Table 2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c115",
+      "claim": "Table 2, Step 6 row: 4.2e-6, 0.17, 0.28, 0.29, 0.17, 5.8e-2, 2.5e-2, 1.5e-3, 6.6e-4, 1.5e-6, 2e-7",
+      "sourceQuote": "from computational steps 5 and 6 (as numbered in Section 3.2).",
+      "sourceLocator": "§6.2, Table 2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c116",
+      "claim": "Average real roots 4.55 (1e5 random configurations)",
+      "sourceQuote": "configurations. The average is 4.55 roots. The third row",
+      "sourceLocator": "§6.2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c117",
+      "claim": "average hypotheses 2.74 (1e7 configurations)",
+      "sourceQuote": "hypotheses is 2.74. Both rows show fractions of the total",
+      "sourceLocator": "§6.2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c118",
+      "claim": "Table 3: 8, 12, 23, 14 us, 6/root, 8/root, three-point pose 5/root, mean 121 and 134 us",
+      "sourceQuote": "8 12 23 14 6/root 8/root 5/root 121 134",
+      "sourceLocator": "Table 3, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c119",
+      "claim": "550 MHz machine, optimised platform-independent code; 110-140 us and 120-180 us with overhead",
+      "sourceQuote": "functions take 110-140µs and 120-180µs, respectively. Hypoth-",
+      "sourceLocator": "Table 3 caption, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c120",
+      "claim": "500 RANSAC samples take 60 ms and 67 ms",
+      "sourceQuote": "esis generation for RANSAC with 500 samples takes 60ms and",
+      "sourceLocator": "Table 3 caption, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c121",
+      "claim": "Table 4: 720x240 frame, 550 MHz: detection 30 ms; matching 34/45/160 ms at 3/5/10 %; SaM 50 ms",
+      "sourceQuote": "Table 4: Approximate average timings per 720 × 240 frame of",
+      "sourceLocator": "Table 4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c122",
+      "claim": "26 frames per second on a 2.4 GHz machine with 3 % disparity range; MMX for detection and matching",
+      "sourceQuote": "cluding all overhead currently operates at 26 frames per sec-",
+      "sourceLocator": "§6.3, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c123",
+      "claim": "Table 5 defaults: depth 0.5, baseline 0.1, 352x288 (CIF), 1 pixel, 45 degrees",
+      "sourceQuote": "Image Dimensions 352 × 288(CIF)",
+      "sourceLocator": "Table 5, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c124",
+      "claim": "Distance to the scene volume is the unit",
+      "sourceQuote": "in Figure 7. The distance to the scene volume is used as the",
+      "sourceLocator": "§6.4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c125",
+      "claim": "Easy conditions: depth 2, baseline 0.3",
+      "sourceQuote": "(Depth=2, Baseline=0.3). Left: Sideways motion. Right: Forward",
+      "sourceLocator": "Fig. 8 caption, p.9",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c126",
+      "claim": "Minimal cases use 6, 6, 8, 8 points for the 5-, 6-, 7-, 8-point methods, lower quartile",
+      "sourceQuote": "6,6,8,8 for the 5,6,7,8-point methods, respectively). For the",
+      "sourceLocator": "§6.4, p.9",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c127",
+      "claim": "1000 trials per point (minimal), mean of 100 trials (least squares)",
+      "sourceQuote": "cases are based upon 1000 trials per data point, while the",
+      "sourceLocator": "§6.4, p.9",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c128",
+      "claim": "5R and 7R: RANSAC with robust Bayesian cost plus iterative refinement, with intrinsic constraints for 5R, without for 7R",
+      "sourceQuote": "constraints are enforced, while for ’7R’ they are not. These",
+      "sourceLocator": "§6.4, p.9",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c129",
+      "claim": "Easy conditions: all methods do well; sideways advantage already visible (Fig. 8)",
+      "sourceQuote": "methods perform well under these easy conditions, which",
+      "sourceLocator": "§6.4, p.9",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c130",
+      "claim": "Default, sideways: 5-point \"significantly outperforms\" the others",
+      "sourceQuote": "100 points. The 5-point method significantly outperforms",
+      "sourceLocator": "§6.4, p.9",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c131",
+      "claim": "the other non-iterative methods are \"virtually useless\"",
+      "sourceQuote": "non-iterative methods are virtually useless. As the noise",
+      "sourceLocator": "§6.4, p.9",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c133",
+      "claim": "Default, forward: the order changes (Fig. 9B, 9D)",
+      "sourceQuote": "due to a vast improvement of the results for the other meth-",
+      "sourceLocator": "§6.4, p.9; Fig. 9B, 9D",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c134",
+      "claim": "For sideways motion on shallow scenes the 5-point method is the only non-iterative method of any use",
+      "sourceQuote": "50 Points, forward motion. For sideways motion, the 5-point method is the only non-iterative method of any use.",
+      "sourceLocator": "Fig. 14 caption, p.11",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c135",
+      "claim": "Real data: turntable, handheld, 160 m corridor, aerial video",
+      "sourceQuote": "duced by walking down a 160 meters long corridor. The whole",
+      "sourceLocator": "Fig. 21 caption, p.13; Figs. 16-22",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c136",
+      "claim": "bundle adjustment only over groups of three views (Fig. 16)",
+      "sourceQuote": "made with low delay and bundle adjustment only for groups of 3",
+      "sourceLocator": "Fig. 16 caption, p.12",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c137",
+      "claim": "Use when intrinsics are known, especially inside RANSAC, for sideways motion (above all on shallow scenes) and for planar scenes",
+      "sourceQuote": "are particularly significant for planar or near planar scenes",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c138",
+      "claim": "Don't use for poor intrinsics or forward motion with many points, where the 8-point method is better",
+      "sourceQuote": "for sideways motion and the 8-point method does best for",
+      "sourceLocator": "§7, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c139",
+      "claim": "Compared against linear 8-point, 7-point, Philip's 6-point, 5R and 7R",
+      "sourceQuote": "[41, 25]. The 6-point algorithm gives a unique solution and",
+      "sourceLocator": "§6.4, p.8; ref. [32]",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c140",
+      "claim": "relation compared_with fundamental-matrix-eight-point (confidence medium); quote \"forward motion. If one had to pick a winner overall between\"",
+      "sourceQuote": "forward motion. If one had to pick a winner overall between",
+      "sourceLocator": "§7, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c141",
+      "claim": "the 8-point method \"performs very well on forward but very\" poorly on sideways motion (§7)",
+      "sourceQuote": "the 8-point method performs very well on forward but very",
+      "sourceLocator": "§7, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c142",
+      "claim": "The 8-point baseline runs on calibrated coordinates with Eq. 6 enforced by SVD (§6.4)",
+      "sourceQuote": "enforces the constraints (6).",
+      "sourceLocator": "§6.4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c143",
+      "claim": "Hartley 1997 cited as the defence of the linear method",
+      "sourceQuote": "community by [20] and defended in [13]. It yields a unique",
+      "sourceLocator": "§6.4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c144",
+      "claim": "The 8-point method also works uncalibrated and wins on forward motion",
+      "sourceQuote": "7 and 8-point methods can operate without this knowledge.",
+      "sourceLocator": "§6.4, p.8; §7, p.14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c145",
+      "claim": "relation none longuet-higgins-eight-point: \"was introduced to the computer vision community by [20]\", \"yields a unique solution\" (§6.4)",
+      "sourceQuote": "as far back as [47]. It was introduced to the computer vision",
+      "sourceLocator": "§6.4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c146",
+      "claim": "relation none (data-flow) fischler-bolles-ransac: \"rithm is as a hypothesis generator within a random sample\" consensus scheme (§1)",
+      "sourceQuote": "rithm is as a hypothesis generator within a random sample",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c147",
+      "claim": "relation none Philip 1996: \"a refinement of this. A better elimination that leads directly\" (§1)",
+      "sourceQuote": "a refinement of this. A better elimination that leads directly",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c148",
+      "claim": "relation none (data-flow) kneip-p3p, lambda-twist-p3p: \"any 3-point calibrated perspective\" pose algorithm (§5)",
+      "sourceQuote": "now be determined by any 3-point calibrated perspective",
+      "sourceLocator": "§5, p.6",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c149",
+      "claim": "Neither solver (kneip-p3p, lambda-twist-p3p) is cited; for the three-point problem the paper cites Haralick et al. 1994 [11]",
+      "sourceQuote": "pose algorithm, see [11] for a review and additional refer-",
+      "sourceLocator": "§5, p.6; ref. [11], p.16",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c150",
+      "claim": "relation none (data-flow) zhang-planar-calibration: Fig. 16 intrinsics calibrated with Zhang's method (§6.5)",
+      "sourceQuote": "the camera were calibrated with the method of Zhang [49].",
+      "sourceLocator": "§6.5, p.10",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c151",
+      "claim": "relation none (data-flow) hartley-sturm-triangulation: global L2 minimisation in two views needs a sixth-degree polynomial, cited to Hartley and Zisserman (Appendix C)",
+      "sourceQuote": "-norm in two views requires solving a sixth degree",
+      "sourceLocator": "Appendix C, p.15; ref. [14]",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c152",
+      "claim": "Builds on Longuet-Higgins 1981 (cited)",
+      "sourceQuote": "[20] H. Longuet-Higgins, A Computer Algorithm for Recon-",
+      "sourceLocator": "References, p.16",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c153",
+      "claim": "Builds on Hartley 1997 (cited)",
+      "sourceQuote": "[13] R. Hartley, In Defense of the Eight-Point Algorithm, PAMI,",
+      "sourceLocator": "References, p.16",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c154",
+      "claim": "Builds on Fischler and Bolles 1981 (cited)",
+      "sourceQuote": "[8] M. Fischler, R. Bolles, Random Sample Consensus: a",
+      "sourceLocator": "References, p.16",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c155",
+      "claim": "Philip 1996, Kruppa 1913, Demazure 1988, Faugeras and Maybank 1990, Triggs 2000 (cited)",
+      "sourceQuote": "[4] O. Faugeras, S. Maybank, Motion from Point Matches: Mul-",
+      "sourceLocator": "References [3], [4], [19], [32], [44], p.16-17",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c156",
+      "claim": "Enables: preemptive-RANSAC visual odometry (the paper's §6.5 system)",
+      "sourceQuote": "timation of camera motion in video sequences. This is en-",
+      "sourceLocator": "§6.5, p.10-12",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c157",
+      "claim": "Coplanar points, which defeat estimation of F, leave the calibrated solver at most a two-fold ambiguity from two views",
+      "sourceQuote": "calibrated setting, coplanar scene points only cause at most",
+      "sourceLocator": "§1, p.2",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c158",
+      "claim": "Caution: \"5-point is far better for sideways motion, above all on shallow scenes; the calibrated linear 8-point is better for forward motion\"",
+      "sourceQuote": "50 Points, forward motion. For sideways motion, the 5-point method is the only non-iterative method of any use.",
+      "sourceLocator": "Fig. 14 caption and right panel, p.11",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c159",
+      "claim": "Provenance map of equations, tables and figures to sections",
+      "sourceQuote": "are given in Section 6.5. Section 7 concludes.",
+      "sourceLocator": "whole paper",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c160",
+      "claim": "6-point baseline: x = 0, 9x10 system in [y^3, y^2z, yz^2, z^3, y^2, yz, z^2, y, z, 1], y = v8/v10, z = v9/v10 (Eq. 30)",
+      "sourceQuote": "where A is a 9 × 10 matrix. The right nullvector v of A",
+      "sourceLocator": "§6.4, Eq. 30, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c161",
+      "claim": "7-point sets x = y = 0 and solves a cubic from Eq. 5",
+      "sourceQuote": "extracted and by inserting (10) into (5), a cubic equation in",
+      "sourceLocator": "§6.4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c162",
+      "claim": "8-point sets x = y = z = 0",
+      "sourceQuote": "assumed to be strong enough that x = y = z = 0. Thus",
+      "sourceLocator": "§6.4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c165",
+      "claim": "Fig. 5 also plots 0.15 at eight roots",
+      "sourceQuote": "Figure 5: Graphs of the distributions from Table 2.",
+      "sourceLocator": "Fig. 5 left, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "c167",
+      "claim": "Uncalibrated, or forward motion with many points: eight-point. Calibrated with sideways motion (above all on shallow scenes) or planar scenes: five-point inside RANSAC",
+      "sourceQuote": "for sideways motion and the 8-point method does best for",
+      "sourceLocator": "§7, p.14; §4; §6.4; Fig. 14",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c029",
+      "claim": "One equation from Eq. 5 plus nine from Eq. 6 gives the ten cubic constraints",
+      "sourceQuote": "insertion of (10) into the nine cubic constraints (6) yields",
+      "sourceLocator": "§6.4, p.8",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "1 (det) + 9 (3x3 matrix equation) = 10, agreeing with 'ten cubic constraints (5), (6)' in §3. Correct."
+    },
+    {
+      "id": "c085",
+      "claim": "Central perspective cameras, one rigid motion; rigid-scene requirement labelled as the note's inference; moving points not discussed beyond mismatches",
+      "sourceQuote": "has become the standard way of dealing with mismatched",
+      "sourceLocator": "§1, p.1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "The paper models two views as K1[I|0] and K2[R|t] with one R, t for all points, so one rigid motion follows; no passage in the 17 pages treats moving points. Correct and labelled as inference."
+    },
+    {
+      "id": "c086",
+      "claim": "Baseline needed for translation; results degrade at small baselines (Fig. 13)",
+      "sourceQuote": "methods are not useable unless the baseline is quite long.",
+      "sourceLocator": "§6.4, Fig. 13, p.10-11",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "Fig. 13 panels A-D: error rises as baseline shrinks, for nearly all methods. §6.4 also limits the compared methods to views with finite baseline. Correct."
+    },
+    {
+      "id": "c088",
+      "claim": "Pure rotation is not discussed in the paper",
+      "sourceQuote": "for relative orientation of two perspective views with finite",
+      "sourceLocator": "§6.4, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "No passage discusses zero baseline; the only bound is the 'finite baseline' qualifier quoted here. Correct."
+    },
+    {
+      "id": "c105",
+      "claim": "Root finding dominates the noise-free error: 30 bisections near 1e-10, companion near 1e-14; QR vs SVD barely matters",
+      "sourceQuote": "bracketing plus root polishing in Step 5. The median error is 1.2 ·",
+      "sourceLocator": "Figs. 1-4 captions, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "Changing only Step 5 moves the generic median from 1.2e-10 to 1.6e-14; changing only Step 1 leaves 1.2e-10 (or 1.6 to 1.7e-14). The captions say 'root polishing'; §3.2.5 says the experiments use 30 bisections. Correct."
+    },
+    {
+      "id": "c132",
+      "claim": "Fig. 9A at 1 pixel: about 12 degrees for 5-point, about 40-45 degrees for the others",
+      "sourceQuote": "Figure 9: Translational error against noise under the more challenging default conditions of Table 5. A: Minimal cases, sideways motion.",
+      "sourceLocator": "Fig. 9A, p.10",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "Read from a 300 dpi rendering against the axis (0-50): 5-point about 12; the others about 41-46. The note marks it approximate. Correct."
+    },
+    {
+      "id": "c163",
+      "claim": "The real-root row sums to 1.13 and implies a mean of 5.60, against the stated 4.55; rounding does not explain this",
+      "sourceQuote": "configurations. The average is 4.55 roots. The third row",
+      "sourceLocator": "§6.2, Table 2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "Sum 1.1305; mean 0.24+2.00+2.16+1.20+0.005 = 5.605. Correct."
+    },
+    {
+      "id": "c164",
+      "claim": "Note's inference: the 0.15 at eight roots is probably a misprint for about 0.015 (sum about 1.0, mean about 4.5)",
+      "sourceQuote": "configurations. The average is 4.55 roots. The third row",
+      "sourceLocator": "§6.2, Table 2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "With 0.015 the sum is 0.9955 and the mean 4.525, close to 1 and 4.55. Reasoning correct; labelled as inference."
+    },
+    {
+      "id": "c166",
+      "claim": "The after-cheirality row agrees with its mean of 2.74",
+      "sourceQuote": "hypotheses is 2.74. Both rows show fractions of the total",
+      "sourceLocator": "§6.2, Table 2, p.7",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "Sum 0.9952, mean 2.736. Correct."
+    },
+    {
+      "id": "c168",
+      "claim": "the cached PDF has 17 A4 pages in two columns and itself names no journal",
+      "sourceQuote": "Prepared through collaborative participation in the Robotics Consortium sponsored by the U. S. Army Research",
+      "sourceLocator": "first-page footnote, p.1; all pages",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true,
+      "note": "Page count and size from the PDF; the front matter carries only affiliation and this funding footnote, with no journal header, volume or DOI on any page. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c001",
+      "claim": "the cached PDF is the author's manuscript of the TPAMI article, not the typeset journal version (the identification comes from the repository's download record)",
+      "location": "Cache edition note, line 11",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": null,
+      "note": "The note now states where the identification comes from. The download record is not among the verifier's sources, so the identity was not checked. The PDF is consistent with it: it cites the CVPR 2003 paper of the same title as [27].",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "edition identified from the download record (docs/atlas/coverage.md), stated in the note; not checkable from the PDF",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Ingestion. Pass 1: 151 match, 6 derived, 3 mismatch (c114 the source's own Table 2 real-root row is inconsistent, c141 altered quote, c158 shallow-scene qualifier), 1 not-in-source (c149), 1 unverifiable (c001), 1 omission (o001). All but c001 fixed in the note and re-verified by the same verifier; c001 (manuscript edition) rests on the download record and is accepted."
+}

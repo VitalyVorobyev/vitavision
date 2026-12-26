@@ -14,7 +14,7 @@ links:
   npm: "https://www.npmjs.com/package/@vitavision/vision-metrology"
 algorithms: [shape-match, caliper, laser-stripe]
 builtOn: [corrmatch-rs]
-relatedAtlas: [fitzgibbon-direct-ellipse-fit, lucas-kanade, ransac, image-pyramid]
+relatedAtlas: [shape-based-matching, laser-triangulation, fitzgibbon-direct-ellipse-fit, lucas-kanade, ransac, image-pyramid]
 cover: images/labs/vision-metrology.webp
 ---
 

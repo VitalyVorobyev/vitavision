@@ -8,6 +8,8 @@
 import type { AlgorithmType, WorkerCommand, WorkerResponse } from "./worker/protocol";
 import type { RingGridConfig } from "../../components/targetgen/types";
 import type { SimulateCameraRequest, SimulateCameraResult } from "./worker/camsim";
+import type { CalibrateRequest, CalibrateResult, ExportCalibrationRequest } from "../calibration/solver";
+import type { InterchangeFiles } from "@vitavision/calibration";
 import type { HeatmapColormap, HeatmapImage } from "../heatmap";
 import type {
     BoxRegion,
@@ -321,4 +323,14 @@ export async function renderRinggridScreenTargetWasm(
 /** The camera view of a generated target (rendered page warped through the simulated camera) and its ground truth. */
 export async function simulateCameraWasm(request: SimulateCameraRequest): Promise<SimulateCameraResult> {
     return postCommand("simulate-camera", new Uint8Array(0), 0, 0, request) as Promise<SimulateCameraResult>;
+}
+
+/** Calibrate one camera from the point pairs of its views; rejects with the library's message. */
+export async function calibrateCameraWasm(request: CalibrateRequest): Promise<CalibrateResult> {
+    return postCommand("calibrate-camera", new Uint8Array(0), 0, 0, request) as Promise<CalibrateResult>;
+}
+
+/** A calibration as an OpenCV, ROS or Kalibr file; rejects when the format cannot hold the camera. */
+export async function exportCalibrationWasm(request: ExportCalibrationRequest): Promise<InterchangeFiles> {
+    return postCommand("export-calibration", new Uint8Array(0), 0, 0, request) as Promise<InterchangeFiles>;
 }

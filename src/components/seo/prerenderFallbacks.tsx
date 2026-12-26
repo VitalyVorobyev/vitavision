@@ -1,5 +1,5 @@
 import { ALGORITHM_MANIFEST } from "../editor/algorithms/registry.ts";
-import { EDITOR_SEO, TARGET_GENERATOR_SEO } from "./pageSeo.ts";
+import { CALIBRATE_SEO, EDITOR_SEO, TARGET_GENERATOR_SEO } from "./pageSeo.ts";
 import SeoHead from "./SeoHead.tsx";
 
 /** Stands in for the editor, whose canvas and WASM workers exist only in the browser. */
@@ -30,6 +30,17 @@ export function TargetGeneratorFallback() {
             <SeoHead {...TARGET_GENERATOR_SEO} />
             <h1 className="text-3xl font-bold tracking-tight mb-4">Calibration Target Generator</h1>
             <p className="text-fg-muted">{TARGET_GENERATOR_SEO.description}</p>
+        </div>
+    );
+}
+
+/** Stands in for the calibration page, whose detectors and solver are WASM. */
+export function CalibrateFallback() {
+    return (
+        <div className="max-w-3xl mx-auto px-6 py-16 text-center">
+            <SeoHead {...CALIBRATE_SEO} />
+            <h1 className="text-3xl font-bold tracking-tight mb-4">{CALIBRATE_SEO.title}</h1>
+            <p className="text-fg-muted">{CALIBRATE_SEO.description}</p>
         </div>
     );
 }

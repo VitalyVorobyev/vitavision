@@ -11,6 +11,7 @@ import {
     plainRawRun,
 } from "./util";
 import { getCalibModule } from "./modules";
+import { PUZZLEBOARD_MISS } from "./protocol";
 import { sweepConfigs, sweepOn, withoutSweep } from "./sweep";
 import type { CalibRawRun } from "../../types";
 
@@ -191,7 +192,7 @@ export async function handlePuzzleboard(
         raw = { config: merged, result, diagnostics: withDiag.diagnostics };
     }
     if (result == null) {
-        throw new Error("decoding failed: no position match above confidence threshold");
+        throw new Error(PUZZLEBOARD_MISS);
     }
     const normalized = {
         detection: { kind: "puzzleboard", corners: result.corners },

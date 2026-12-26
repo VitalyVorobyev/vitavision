@@ -46,6 +46,19 @@ const fixtures = vi.hoisted(() => ({
             },
         },
         {
+            slug: "tool-lab",
+            frontmatter: {
+                title: "Tool lab",
+                summary: "Runs on a page of its own.",
+                group: "calibration",
+                mode: "native",
+                order: 2,
+                languages: ["rust"],
+                links: { repo: "https://github.com/example/tool" },
+                tool: "calibrate",
+            },
+        },
+        {
             slug: "draft-lab",
             frontmatter: {
                 title: "Draft lab",
@@ -87,6 +100,7 @@ vi.mock("../generated/lab-loaders.ts", () => ({
     labHtmlLoaders: {
         "native-lab": () => Promise.resolve({ html: "<p>Native body.</p>" }),
         "external-lab": () => Promise.resolve({ html: "<p>External body.</p>" }),
+        "tool-lab": () => Promise.resolve({ html: "<p>Tool body.</p>" }),
     },
 }));
 
@@ -114,7 +128,7 @@ describe("LabsIndex", () => {
             "href",
             "/labs/native-lab",
         );
-        expect(within(calibration).getByText("Runs here")).toBeInTheDocument();
+        expect(within(calibration).getAllByText("Runs here")).toHaveLength(2);
 
         const detection = screen.getByRole("region", { name: "Detection & targets" });
         expect(within(detection).getByText("Docs")).toBeInTheDocument();
@@ -187,6 +201,13 @@ describe("LabPage", () => {
         expect(screen.getByRole("heading", { name: "Built on" })).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "External lab" })).toHaveAttribute("href", "/labs/external-lab");
         expect(screen.queryByRole("heading", { name: "Used by" })).not.toBeInTheDocument();
+    });
+
+    it("links a lab that has its own page on this site to that page", async () => {
+        renderAt("/labs/tool-lab");
+        expect(await screen.findByText("Tool body.")).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: "Calibrate a camera" })).toHaveAttribute("href", "/tools/calibrate");
+        expect(screen.queryByRole("link", { name: /workbench/ })).not.toBeInTheDocument();
     });
 
     it("offers an external lab's book as its primary action and no editor link", async () => {

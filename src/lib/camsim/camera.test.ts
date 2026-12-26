@@ -42,6 +42,17 @@ describe("pose → homography", () => {
         expect(distanceForFill(220, 160, 70)).toBeCloseTo((FOCAL_PX * 220) / (0.7 * CAMERA.width), 9);
     });
 
+    it("an offset moves the board's centre by that share of the frame and keeps its depth", () => {
+        const tilted = { tiltXDeg: 25, tiltYDeg: -20, rollDeg: 8, fillPct: 50 };
+        const centred = cameraModel(board, tilted, 0);
+        const m = cameraModel(board, { ...tilted, offsetPct: [15, -10] }, 0);
+        const c = projectBoardPoint(m, 110, 80)!;
+        expect(c[0]).toBeCloseTo(m.cx + 0.15 * CAMERA.width, 9);
+        expect(c[1]).toBeCloseTo(m.cy - 0.1 * CAMERA.height, 9);
+        expect(m.G.slice(6)).toEqual(centred.G.slice(6));
+        expect(cameraModel(board, { ...tilted, offsetPct: [0, 0] }, 0)).toEqual(centred);
+    });
+
     it("roll 90° turns the board's x axis into the image's y axis", () => {
         const m = cameraModel(board, { ...flat, rollDeg: 90 }, 0);
         const c = projectBoardPoint(m, 110, 80)!;

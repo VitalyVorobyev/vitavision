@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { pageErrors } from "./helpers/pageErrors";
+
 // The Atlas Graph view with no page focused is the domain map: one cluster per domain. Selecting
 // a domain (`?domain=`) lists its pages; a page opens the focused graph (`?focus=`), whose Map
 // control returns to the map with that page's domain selected.
@@ -7,8 +9,7 @@ import { expect, test, type Page } from "@playwright/test";
 const map = (page: Page) => page.getByRole("navigation", { name: "Domain map" });
 
 test("map → domain → page in the focused graph → back to the map", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(String(e)));
+    const errors = pageErrors(page);
 
     await page.goto("/atlas?view=graph");
     const clusters = map(page).locator("svg a");

@@ -7,7 +7,7 @@
  * - **Board frame**: millimetres on the target plane, origin at the board's top-left, x right,
  *   y down (the frame the detectors report target coordinates in).
  * - **Camera frame**: x right, y down, z forward. The board centre sits on the optical axis at
- *   distance `d`; the board is rotated by R = Rz(roll) · Ry(tiltY) · Rx(tiltX) about its centre.
+ *   distance `d`, or beside it at the same depth when the pose has an offset; the board is rotated by R = Rz(roll) · Ry(tiltY) · Rx(tiltX) about its centre.
  * - **Normalised coordinates**: (X/Z, Y/Z), then distorted by `1 + k1 r²`.
  * - **Image pixels**: pixel-centre convention — integer coordinates are pixel centres, so the
  *   pixel (i, j) covers [i - 0.5, i + 0.5) × [j - 0.5, j + 0.5). u = f·x + cx.
@@ -40,6 +40,15 @@ export interface CameraPose {
     fillPct: number;
 }
 
+/** A pose whose board may sit beside the optical axis (the calibration sample set). */
+export interface PlacedPose extends CameraPose {
+    /**
+     * Where the board's centre lands without distortion, as a percentage of the frame's width and
+     * height from the principal point. Left out: on the optical axis.
+     */
+    offsetPct?: [number, number];
+}
+
 export interface CameraEffects {
     /** Gaussian blur sigma in pixels; 0 is off. */
     blurSigmaPx: number;
@@ -57,6 +66,7 @@ export const POSE_LIMITS = {
     tiltDeg: 60,
     rollDeg: 180,
     fillPct: { min: 20, max: 100 },
+    offsetPct: 50,
     blurSigmaPx: 3,
     noiseSigma: 10,
     /** |k1| ≤ 0.25 keeps the forward distortion monotonic across the whole 1280 × 960 frame. */
@@ -68,12 +78,18 @@ export const NOISE_SEED = 0x5eed;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export function clampPose(p: CameraPose): CameraPose {
+export function clampPose(p: PlacedPose): PlacedPose {
     return {
         tiltXDeg: clamp(p.tiltXDeg, -POSE_LIMITS.tiltDeg, POSE_LIMITS.tiltDeg),
         tiltYDeg: clamp(p.tiltYDeg, -POSE_LIMITS.tiltDeg, POSE_LIMITS.tiltDeg),
         rollDeg: clamp(p.rollDeg, -POSE_LIMITS.rollDeg, POSE_LIMITS.rollDeg),
         fillPct: clamp(p.fillPct, POSE_LIMITS.fillPct.min, POSE_LIMITS.fillPct.max),
+        ...(p.offsetPct && {
+            offsetPct: [
+                clamp(p.offsetPct[0], -POSE_LIMITS.offsetPct, POSE_LIMITS.offsetPct),
+                clamp(p.offsetPct[1], -POSE_LIMITS.offsetPct, POSE_LIMITS.offsetPct),
+            ],
+        }),
     };
 }
 
@@ -169,19 +185,22 @@ export interface BoardExtent {
     centreMm: [number, number];
 }
 
-/** The camera that sees `board` under `pose`: its centre on the optical axis, at the distance `fillPct` sets. */
-export function cameraModel(board: BoardExtent, pose: CameraPose, k1: number): CameraModel {
+/** The camera that sees `board` under `pose`: its centre on the optical axis (or `offsetPct` beside it), at the distance `fillPct` sets. */
+export function cameraModel(board: BoardExtent, pose: PlacedPose, k1: number): CameraModel {
     const R = rotationMatrix(pose);
     const d = distanceForFill(board.sizeMm[0], board.sizeMm[1], pose.fillPct);
-    // X_cam = R (X_board - centre) + (0, 0, d), with X_board = (x, y, 0).
+    // X_cam = R (X_board - centre) + (tx, ty, d), with X_board = (x, y, 0).
     const [ox, oy] = board.centreMm;
+    const [offsetX, offsetY] = pose.offsetPct ?? [0, 0];
+    const tx = ((offsetX / 100) * CAMERA.width * d) / FOCAL_PX;
+    const ty = ((offsetY / 100) * CAMERA.height * d) / FOCAL_PX;
     const G: Mat3 = [
         R[0],
         R[1],
-        -R[0] * ox - R[1] * oy,
+        tx - R[0] * ox - R[1] * oy,
         R[3],
         R[4],
-        -R[3] * ox - R[4] * oy,
+        ty - R[3] * ox - R[4] * oy,
         R[6],
         R[7],
         d - R[6] * ox - R[7] * oy,

@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 import { canvas, runAlgorithm } from "./helpers/editor";
+import { pageErrors } from "./helpers/pageErrors";
 
 // The generator's "Open in editor": the default chessboard goes through the simulated camera,
 // the editor opens on that image with the Chessboard detector selected, and Run reports the
 // error against the known truth. A reload drops the in-memory image without errors.
 
 test("generator → Open in editor → Run reports the error against the truth", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(String(e)));
+    const errors = pageErrors(page);
 
     await page.goto("/tools/target-generator");
     const open = page.getByRole("button", { name: "Open in editor" });

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { pageErrors } from "./helpers/pageErrors";
+
 // The narrative reading strip (BL-024): an Atlas page opened from a narrative carries
 // `?narrative=<slug>` and shows the narrative, the previous and next page on its trail, and a
 // close control. Trail of "One Homography Is Not Enough": homography → spatially-varying-image-
@@ -17,8 +19,7 @@ async function expectOnPage(page: Page, slug: string, heading: string) {
 }
 
 test("narrative → page node → strip: next, previous, back to the narrative, close", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(String(e)));
+    const errors = pageErrors(page);
 
     await page.goto(`/atlas/narratives/${NARRATIVE}`);
     // The essay's links to pages on the trail carry the narrative too.

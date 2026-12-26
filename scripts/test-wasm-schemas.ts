@@ -1846,6 +1846,79 @@ for (const kind of ['chessboard', 'charuco', 'markerboard', 'puzzleboard', 'ring
 process.exit(0);
 `,
     },
+    {
+        name: "@vitavision/calibration (real worker handlers)",
+        code: `
+${HELPERS}
+const mod = await import('@vitavision/calibration');
+await mod.default();
+const SRC = ${JSON.stringify(fileURLToPath(new URL("../src/", import.meta.url)))};
+const { handleCalibrateCamera, handleExportCalibration } = await import(SRC + 'lib/wasm/worker/calibration.ts');
+const { DEFAULT_SOLVE_OPTIONS, DISTORTION_TERMS, EXPORT_FORMATS, MIN_VIEWS, solverConfig } = await import(SRC + 'lib/calibration/solver.ts');
+const { cameraModel, projectBoardPoint } = await import(SRC + 'lib/camsim/camera.ts');
+const { SAMPLE_POSES } = await import(SRC + 'lib/calibration/sample.ts');
+
+// 1. The library's default config, whole, and the keys solverConfig adds to it (all optional in the schema).
+const defaults = JSON.parse(mod.defaultPlanarIntrinsicsConfig());
+assertSame('default config', defaults, {
+    camera: { model: { projection: 'pinhole', distortion: 'brown_conrady5', sensor: 'identity' }, fix: {} },
+    intrinsics_init: { iterations: 2, fix_k3: true },
+    optimize: { reprojection_loss: { kind: 'none' }, fix_poses: [] },
+    solver: { backend: 'factrs', max_iters: 120, verbosity: 0 },
+});
+console.log('PASS: calibration ' + mod.version() + ' default config is the one the options are laid over');
+
+// 2. Every combination of the page's options is accepted.
+const views = SAMPLE_POSES.slice(0, 6).map((pose) => {
+    const model = cameraModel({ sizeMm: [220, 160], centreMm: [110, 80] }, pose, -0.1);
+    return Array.from({ length: 70 }, (_, i) => {
+        const x = 20 * (i % 10 + 1), y = 20 * (Math.floor(i / 10) + 1);
+        const [u, v] = projectBoardPoint(model, x, y);
+        // exact to 0.05 px, in a fixed pattern
+        return { imagePx: [u + 0.05 * Math.sin(12.9 * i), v + 0.05 * Math.cos(78.2 * i)], targetM: [x / 1000, y / 1000, 0] };
+    });
+});
+for (const robustScalePx of [null, 1]) {
+    for (let mask = 0; mask < 1 << DISTORTION_TERMS.length; mask++) {
+        const distortion = DISTORTION_TERMS.filter((_, i) => mask & (1 << i));
+        const { calibration } = await handleCalibrateCamera({ views, options: { distortion, robustScalePx } });
+        const { labels, status } = calibration.uncertainty;
+        // k1 is there, so a solve without it fits badly, but it solves.
+        if (status === 'available') assertSame('estimated ' + distortion, [...labels].sort(), ['fx', 'fy', 'cx', 'cy', ...distortion].sort());
+        else if (distortion.includes('k1')) throw new Error('no covariance with ' + distortion + ': ' + JSON.stringify(calibration.uncertainty));
+        for (const term of DISTORTION_TERMS) if (!distortion.includes(term) && calibration.camera.distortion[term] !== 0) throw new Error(term + ' is not estimated but ' + calibration.camera.distortion[term]);
+    }
+}
+console.log('PASS: every set of distortion terms solves, with and without the robust loss; the others stay at zero');
+
+// 3. The fields the report reads.
+const { calibration } = await handleCalibrateCamera({ views, options: DEFAULT_SOLVE_OPTIONS });
+const residuals = calibration.diagnostics.per_feature_residuals.target;
+if (calibration.camera.distortion.type !== 'brown_conrady5' || calibration.cam_se3_target.length !== views.length || calibration.cam_se3_target[0].rotation.length !== 4 || residuals.length !== 420)
+    throw new Error('export shape: ' + JSON.stringify(calibration).slice(0, 300));
+for (const key of ['view', 'observed_px', 'projected_px', 'error_px']) if (!(key in residuals[0])) throw new Error('residual without ' + key);
+console.log('PASS: the export holds the camera, poses and residuals the report reads');
+
+// 4. Export formats.
+for (const format of EXPORT_FORMATS) {
+    const { files, omitted } = await handleExportCalibration({ calibration, format, cameraId: 'camera', width: 1280, height: 960 });
+    if (files.length !== 1 || !files[0].file_name || !files[0].text.includes(String(calibration.camera.intrinsics.fx))) throw new Error(format + ': ' + JSON.stringify(files));
+    console.log('PASS: ' + format + ' file ' + files[0].file_name + ', leaves out ' + omitted.join(', '));
+}
+
+// 5. Refusals are errors with the library's message, not traps.
+const refuses = async (what, promise, pattern) => {
+    const error = await promise.then(() => null, (e) => e);
+    if (!(error instanceof Error) || error instanceof WebAssembly.RuntimeError || !pattern.test(error.message)) throw new Error(what + ': ' + error);
+};
+await refuses('two views', handleCalibrateCamera({ views: views.slice(0, MIN_VIEWS - 1), options: DEFAULT_SOLVE_OPTIONS }), /need 3, got 2/);
+await refuses('one view three times', handleCalibrateCamera({ views: [views[0], views[0], views[0]], options: DEFAULT_SOLVE_OPTIONS }), /do not determine the camera intrinsics/);
+const withK3 = await handleCalibrateCamera({ views, options: { distortion: DISTORTION_TERMS, robustScalePx: null } });
+await refuses('k3 in Kalibr', handleExportCalibration({ calibration: withK3.calibration, format: 'kalibr', cameraId: 'camera', width: 1280, height: 960 }), /no place for its k3/);
+console.log('PASS: too few views, parallel views and a format without k3 are refused with a message');
+process.exit(0);
+`,
+    },
 ];
 
 let passed = 0;

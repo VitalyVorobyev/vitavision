@@ -33,3 +33,4 @@ export const getRinggridModule = lazyInit(() => import("@vitavision/ringgrid"));
 export const getRadsymModule = lazyInit(() => import("@vitavision/radsym"));
 export const getCorrmatchModule = lazyInit(() => import("@vitavision/corrmatch"));
 export const getVisionMetrologyModule = lazyInit(() => import("@vitavision/vision-metrology"));
+export const getCalibrationModule = lazyInit(() => import("@vitavision/calibration"));

@@ -6,7 +6,7 @@
  * fenced code blocks and inline code (a link inside a code sample is
  * illustrative text, not a real reference). Recognizes:
  *   - static routes: /, /blog, /atlas, /authors, /demos, /labs, /editor (any query
- *     string), /tools/target-generator, /about
+ *     string), /tools/target-generator, /tools/calibrate, /about
  *   - /atlas/<slug>, /atlas/narratives/<slug> — slug must exist on disk
  *     (draft-inclusive, same namespace as rules/slugs.ts). A `#fragment`
  *     is checked against the target page's heading ids (warning only).
@@ -40,6 +40,7 @@ const STATIC_ROUTES = new Set([
     "/labs",
     "/editor",
     "/tools/target-generator",
+    "/tools/calibrate",
     "/about",
 ]);
 

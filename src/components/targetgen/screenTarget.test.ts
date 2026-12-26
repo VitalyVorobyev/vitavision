@@ -7,6 +7,7 @@ import {
     geometryFromRinggridMetadata,
     isScreenSupported,
     oneToOneCssSize,
+    realisedTarget,
     ringgridDrawnMarkerDiameterMm,
     screenDownloadBase,
     toRinggridScreenOptions,
@@ -14,7 +15,7 @@ import {
     toScreenTargetSpec,
 } from "./screenTarget";
 import { DEFAULT_RINGGRID, DEFAULT_PUZZLEBOARD, INITIAL_STATE, defaultConfigForType } from "./reducer";
-import type { ChessboardConfig, TargetConfig } from "./types";
+import type { ChessboardConfig, ScreenGeometry, TargetConfig } from "./types";
 
 const screen = { widthPx: 1920, heightPx: 1080, pixelPitchMm: 0.2745, marginPx: null };
 
@@ -120,6 +121,35 @@ describe("sidecars", () => {
         expect(side.metadata).toEqual(metadata);
         expect(side.target).toEqual({ schema: "ringgrid.target.v6" });
         expect(side.schema).toBe("vitavision.screen-target.ringgrid.v1");
+    });
+});
+
+describe("realisedTarget", () => {
+    it("takes the square size the screen shows", () => {
+        const geometry: ScreenGeometry = {
+            kind: "grid",
+            squareSizePx: 73,
+            squareSizeMm: 20.038461538,
+            requestedSquareSizeMm: 20,
+            boardOriginPx: [0, 0],
+        };
+        const drawn = realisedTarget(INITIAL_STATE.target, geometry);
+        expect(drawn.config).toMatchObject({ innerRows: 7, innerCols: 10, squareSizeMm: 20.0385 });
+    });
+
+    it("takes the ring grid the library fitted to the screen", () => {
+        const geometry: ScreenGeometry = {
+            kind: "ringgrid",
+            rows: 22,
+            columns: 34,
+            markerCount: 737,
+            drawnMarkerDiameterPx: 48,
+            drawnMarkerDiameterMm: 12,
+            codeBandWidthPx: null,
+            boardOriginPx: [0, 0],
+        };
+        const drawn = realisedTarget({ targetType: "ringgrid", config: DEFAULT_RINGGRID }, geometry);
+        expect(drawn.config).toMatchObject({ rows: 22, longRowCols: 34, pitchMm: DEFAULT_RINGGRID.pitchMm });
     });
 });
 

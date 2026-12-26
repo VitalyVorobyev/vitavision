@@ -174,6 +174,7 @@ async function main(): Promise<void> {
         ...labs.map((l) => `/labs/${l.slug}`),
         ...demos.map((d) => `/demos/${d.slug}`),
         "/tools/target-generator",
+        "/tools/calibrate",
     ];
     const shell = readShell();
     for (const path of paths) {

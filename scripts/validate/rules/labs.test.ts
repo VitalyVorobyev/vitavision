@@ -62,18 +62,22 @@ describe("lab frontmatter (schemasRule)", () => {
         expect(schemasRule(ctx)).toEqual([]);
     });
 
-    it("rejects a native lab without algorithms", () => {
+    it("rejects a native lab without algorithms and without a tool", () => {
         const { algorithms: _algorithms, ...withoutAlgorithms } = native;
         const ctx = createTestContext({ labs: [lab("chess-corners.md", withoutAlgorithms)] });
         expect(schemasRule(ctx)).toEqual([
             {
                 level: "error",
                 message:
-                    "[chess-corners.md] lab frontmatter: algorithms — native labs must list at least one editor algorithm id",
+                    "[chess-corners.md] lab frontmatter: algorithms — native labs must list at least one editor algorithm id, or name a tool",
             },
         ]);
         const empty = createTestContext({ labs: [lab("chess-corners.md", { ...native, algorithms: [] })] });
         expect(schemasRule(empty)).toHaveLength(1);
+        const tool = createTestContext({
+            labs: [lab("calibration-rs.md", { ...withoutAlgorithms, tool: "calibrate" })],
+        });
+        expect(schemasRule(tool)).toEqual([]);
     });
 
     it("rejects an external lab with neither demo nor docs", () => {

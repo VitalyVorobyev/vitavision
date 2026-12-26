@@ -22,8 +22,11 @@ const atlasHeading = (page: Page) => page.getByRole("heading", { level: 1, name:
 
 test("a chunk of the old build: one reload, then the page", async ({ page }) => {
     await page.goto("/");
-    await page.route("**/assets/AlgorithmIndex-*.js", (route) => route.fulfill(missing), { times: 1 });
     const loads = countLoads(page);
+    // Missing until the reload, not once: the preload and the import may each ask for the chunk.
+    await page.route("**/assets/AlgorithmIndex-*.js", (route) =>
+        loads() === 0 ? route.fulfill(missing) : route.continue(),
+    );
 
     await openAtlas(page);
     await expect(atlasHeading(page)).toBeVisible();

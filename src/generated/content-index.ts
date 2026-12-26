@@ -3850,7 +3850,7 @@ export const labPages: LabIndexEntry[] = [
         "rust",
         "python"
       ],
-      "mode": "external",
+      "mode": "native",
       "links": {
         "repo": "https://github.com/VitalyVorobyev/calibration-rs",
         "demo": "https://vitalyvorobyev.github.io/calibration-rs/demo/",
@@ -3858,6 +3858,7 @@ export const labPages: LabIndexEntry[] = [
         "crates": "https://crates.io/crates/vision-calibration",
         "pypi": "https://pypi.org/project/vision-calibration/"
       },
+      "tool": "calibrate",
       "builtOn": [
         "chess-corners",
         "calib-targets",

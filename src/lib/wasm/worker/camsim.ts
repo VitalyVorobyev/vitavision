@@ -22,7 +22,7 @@ import {
     clampPose,
     NOISE_SEED,
     type CameraEffects,
-    type CameraPose,
+    type PlacedPose,
 } from "../../camsim/camera";
 import { renderView, type PageRaster, type RenderTimings } from "../../camsim/render";
 import { boardGeometry, type BoardGeometry } from "../../camsim/targetGeometry";
@@ -33,8 +33,10 @@ import { handleRenderRinggridBundle, handleRinggridTarget } from "./ringgrid";
 export interface SimulateCameraRequest {
     target: TargetConfig;
     page: PageConfig;
-    pose: CameraPose;
+    pose: PlacedPose;
     effects: CameraEffects;
+    /** Noise seed; left out, the same one for every view (`NOISE_SEED`). */
+    seed?: number;
 }
 
 export interface SimulateCameraResult {
@@ -143,7 +145,7 @@ export function createCameraSimulator(deps: CameraSimDeps) {
         const effects = clampEffects(req.effects);
         const model = cameraModel(geometry, pose, effects.k1);
         const timings: RenderTimings = { warpMs: 0, effectsMs: 0 };
-        const gray = renderView(raster, model, effects, NOISE_SEED, timings);
+        const gray = renderView(raster, model, effects, req.seed ?? NOISE_SEED, timings);
         const t1 = performance.now();
         const png = await deps.encodePng(gray, model.width, model.height);
         return {

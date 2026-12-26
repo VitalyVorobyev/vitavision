@@ -1,24 +1,15 @@
 import { useEffect, useState } from "react";
-import { Download, Archive, Maximize, Camera } from "lucide-react";
+import { Aperture, Download, Archive, Maximize, Camera } from "lucide-react";
 import JSZip from "jszip";
 import { Button, Callout, toast } from "@vitavision/ui";
 import { supportsCameraView } from "../../../lib/camsim/targetGeometry";
+import { CALIBRATE_TITLE } from "../../../lib/calibrateLink";
+import { downloadBlob } from "../../../lib/downloadBlob";
 import { rasterizeSvgToPng } from "../pngRasterizer";
-import { screenDownloadBase } from "../screenTarget";
+import { realisedTarget, screenDownloadBase } from "../screenTarget";
 import FullscreenTarget from "./FullscreenTarget";
 import { useFullscreenWarnings } from "./useFullscreenWarnings";
 import type { TargetConfig, PageConfig, TargetGeneratorState } from "../types";
-
-function downloadBlob(blob: Blob, filename: string) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-}
 
 function buildFilename(state: TargetGeneratorState, ext: string): string {
     const t = state.target;
@@ -46,11 +37,41 @@ function buildFilename(state: TargetGeneratorState, ext: string): string {
     return `vitavision_${t.targetType}_${dims}.${ext}`;
 }
 
+/** Opens the calibration page with the target filled in; not shown for a target it does not take. */
+function CalibrateButton({
+    target,
+    calibrate,
+    disabled,
+}: {
+    target: TargetConfig;
+    calibrate: OpenCalibration | undefined;
+    disabled: boolean;
+}) {
+    if (!calibrate || target.targetType === "puzzlepole") return null;
+    return (
+        <Button
+            className="w-full"
+            onClick={() => calibrate(target)}
+            disabled={disabled}
+            title="Calibrate from photos of this target"
+            icon={<Aperture />}
+        >
+            {CALIBRATE_TITLE}
+        </Button>
+    );
+}
+
 /**
  * Screen medium: the native-resolution PNG plus its JSON sidecar (realised
  * geometry). SVG, DXF and print downloads do not apply to a screen target.
  */
-function ScreenDownloads({ state }: { state: TargetGeneratorState }) {
+function ScreenDownloads({
+    state,
+    calibrate,
+}: {
+    state: TargetGeneratorState;
+    calibrate: OpenCalibration | undefined;
+}) {
     const result = state.screenResult;
     const [shownUrl, setShownUrl] = useState<string>();
     const warnings = useFullscreenWarnings(result?.widthPx ?? 0, result?.heightPx ?? 0);
@@ -117,6 +138,11 @@ function ScreenDownloads({ state }: { state: TargetGeneratorState }) {
             >
                 Show fullscreen
             </Button>
+            <CalibrateButton
+                target={result ? realisedTarget(state.target, result.geometry) : state.target}
+                calibrate={calibrate}
+                disabled={disabled}
+            />
             {result && warnings.length > 0 && (
                 <Callout tone="warning" title="Not a 1:1 match for this display" className="text-xs">
                     <ul className="flex flex-col gap-1">
@@ -158,13 +184,17 @@ export type DxfGenerator = (target: TargetConfig, page: PageConfig) => Promise<s
  */
 export type OpenInEditor = (target: TargetConfig, page: PageConfig) => Promise<void>;
 
+/** Opens the calibration page for photos of the target. Injected because it navigates; without it the action is not shown. */
+export type OpenCalibration = (target: TargetConfig) => void;
+
 interface Props {
     state: TargetGeneratorState;
     generateDxf?: DxfGenerator | undefined;
     openInEditor?: OpenInEditor | undefined;
+    calibrate?: OpenCalibration | undefined;
 }
 
-export default function DownloadBar({ state, generateDxf, openInEditor }: Props) {
+export default function DownloadBar({ state, generateDxf, openInEditor, calibrate }: Props) {
     const hasErrors = state.validation.errors.length > 0;
     const svg = state.previewSvg;
     const [generatingDxf, setGeneratingDxf] = useState(false);
@@ -241,7 +271,7 @@ export default function DownloadBar({ state, generateDxf, openInEditor }: Props)
         }
     };
 
-    if (state.medium === "screen") return <ScreenDownloads state={state} />;
+    if (state.medium === "screen") return <ScreenDownloads state={state} calibrate={calibrate} />;
 
     const disabled = hasErrors || !svg || generatingDxf || zipping;
     // DXF and the ZIP bundle both need the injected generator.
@@ -291,6 +321,7 @@ export default function DownloadBar({ state, generateDxf, openInEditor }: Props)
                     Open in editor
                 </Button>
             )}
+            <CalibrateButton target={state.target} calibrate={calibrate} disabled={disabled} />
         </div>
     );
 }

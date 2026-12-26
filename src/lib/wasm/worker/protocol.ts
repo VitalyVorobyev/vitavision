@@ -39,7 +39,12 @@ export type WorkerCommand =
     | "ringgrid-page-size"
     | "render-screen-target"
     | "render-ringgrid-screen-target"
-    | "simulate-camera";
+    | "simulate-camera"
+    | "calibrate-camera"
+    | "export-calibration";
+
+/** What the PuzzleBoard detection rejects with when the image holds no board it can decode. */
+export const PUZZLEBOARD_MISS = "decoding failed: no position match above confidence threshold";
 
 /** Runs one of the registered algorithms against real pixel data. A
  * missing `command` (the common case) is equivalent to `"detect"`. */

@@ -13,6 +13,8 @@ export function reasonText(reason: UnusableReason): string {
             return "Not readable";
         case "too-large":
             return `${reason.width} × ${reason.height}, limit ${reason.maxPixels / 1e6} MP`;
+        case "unknown-orientation":
+            return "Orientation unknown";
         case "no-target":
             return "Target not found";
         case "other-target":
@@ -34,6 +36,8 @@ export function problemText(problem: SessionProblem): { title: string; text: str
             return { title: "Too few photos", text: `${problem.usable} usable, ${problem.needed} needed` };
         case "too-little-tilt":
             return { title: "Too little tilt", text: "Tilt the target differently in each photo." };
+        case "undetermined":
+            return { title: "Calibration failed", text: "Add more photos." };
         case "solver-failed":
             return { title: "Calibration failed", text: problem.message };
     }

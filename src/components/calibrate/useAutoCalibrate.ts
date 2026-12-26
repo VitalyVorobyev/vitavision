@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { SAMPLE_POSES } from "../../lib/calibration/sample";
 import { readinessProblem, type CalibrationView, type SessionProblem } from "../../lib/calibration/session";
 import { useCalibrationStore } from "../../store/calibration/useCalibrationStore";
 
@@ -11,8 +12,8 @@ const isSearched = ({ detection }: CalibrationView) => detection.state === "done
 
 export interface CalibrationRun {
     phase: "idle" | "loading-sample" | "detecting" | "solving";
-    /** Photos searched, of those that take part; set while detecting. */
-    searched: number;
+    /** How far `phase` is: photos of the sample made, or photos searched of those that take part. */
+    done: number;
     total: number;
     /** Detection was cancelled with photos left. */
     cancelled: boolean;
@@ -43,7 +44,7 @@ export function useAutoCalibrate(): CalibrationRun {
             problem: s.problem,
         })),
     );
-    const { detect, solve, cancelDetection, clear } = useCalibrationStore.getState();
+    const { detect, solve, cancelDetection, cancelSample } = useCalibrationStore.getState();
     const [cancelled, setCancelled] = useState(false);
 
     const queued = views.some((v) => v.status === "queued");
@@ -71,13 +72,12 @@ export function useAutoCalibrate(): CalibrationRun {
               : solving || willSolve
                 ? "solving"
                 : "idle",
-        searched: taking.filter(isSearched).length,
-        total: taking.length,
+        done: loadingSample ? views.filter((v) => v.source === "sample").length : taking.filter(isSearched).length,
+        total: loadingSample ? SAMPLE_POSES.length : taking.length,
         cancelled: cancelled && queued,
         cancel: () => {
-            // Half a sample set is of no use.
             if (loadingSample) {
-                clear();
+                cancelSample();
                 return;
             }
             setCancelled(true);

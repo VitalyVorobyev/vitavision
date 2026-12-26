@@ -1,6 +1,6 @@
-import type { ReactNode, SyntheticEvent } from "react";
+import type { MouseEvent, ReactNode, SyntheticEvent } from "react";
 import { X } from "lucide-react";
-import { Badge, Checkbox, IconButton, Table, type Column } from "@vitavision/ui";
+import { Badge, Checkbox, cn, IconButton, Table, type Column } from "@vitavision/ui";
 
 import type { CalibrationReport, ViewReport } from "../../lib/calibration/report";
 import { pointsOf, type CalibrationView } from "../../lib/calibration/session";
@@ -38,13 +38,26 @@ interface PhotoTableProps {
     views: CalibrationView[];
     report: CalibrationReport | null;
     selectedId: string | null;
+    /** The report's numbers no longer belong to the photos as they are. */
+    outdated: boolean;
+    /** Arrow keys select the row they reach; otherwise only a click, Enter or Space does. */
+    selectionFollowsFocus: boolean;
     onSelect: (id: string) => void;
     onExclude: (id: string, excluded: boolean) => void;
     onRemove: (id: string) => void;
 }
 
+/** Remove a photo, and keep the focus in the list: on the row that takes its place, or the one before. */
+function removeRow(event: MouseEvent<HTMLButtonElement>, remove: () => void): void {
+    const row = event.currentTarget.closest("tr");
+    const neighbour = row?.nextElementSibling ?? row?.previousElementSibling;
+    remove();
+    if (neighbour instanceof HTMLElement) neighbour.focus();
+}
+
 const columnsFor = (
     results: ReadonlyMap<string, ViewReport>,
+    outdated: boolean,
     onExclude: PhotoTableProps["onExclude"],
     onRemove: PhotoTableProps["onRemove"],
 ): Column<CalibrationView>[] => [
@@ -97,7 +110,8 @@ const columnsFor = (
         width: "3.5rem",
         firstSort: "descending",
         sortValue: (view) => view.rmsPx,
-        cell: (view) => (view.rmsPx === null ? "" : px(view.rmsPx)),
+        cell: (view) =>
+            view.rmsPx === null ? "" : <span className={cn(outdated && "opacity-60")}>{px(view.rmsPx)}</span>,
     },
     {
         key: "remove",
@@ -109,15 +123,24 @@ const columnsFor = (
                     label={`Remove ${view.name}`}
                     icon={<X />}
                     className="text-fg-subtle pointer-coarse:h-11 [&_svg]:size-3.5"
-                    onClick={() => onRemove(view.id)}
+                    onClick={(event) => removeRow(event, () => onRemove(view.id))}
                 />
             </RowControl>
         ),
     },
 ];
 
-export default function PhotoTable({ views, report, selectedId, onSelect, onExclude, onRemove }: PhotoTableProps) {
-    const columns = columnsFor(new Map(report?.views.map((v) => [v.id, v])), onExclude, onRemove);
+export default function PhotoTable({
+    views,
+    report,
+    selectedId,
+    outdated,
+    selectionFollowsFocus,
+    onSelect,
+    onExclude,
+    onRemove,
+}: PhotoTableProps) {
+    const columns = columnsFor(new Map(report?.views.map((v) => [v.id, v])), outdated, onExclude, onRemove);
     return (
         <Table
             caption="Photos"
@@ -127,7 +150,7 @@ export default function PhotoTable({ views, report, selectedId, onSelect, onExcl
             rowKey={(view) => view.id}
             isRowActive={(view) => view.id === selectedId}
             onRowClick={(view) => onSelect(view.id)}
-            selectionFollowsFocus
+            selectionFollowsFocus={selectionFollowsFocus}
         />
     );
 }

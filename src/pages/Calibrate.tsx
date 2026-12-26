@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Button, cn, DensityProvider, Disclosure, Progress, Tabs, toast } from "@vitavision/ui";
+import { Badge, Button, cn, DensityProvider, Disclosure, Progress, Tabs, toast } from "@vitavision/ui";
 import { AppShell, FileDrop } from "@vitavision/workbench";
 import { useShallow } from "zustand/react/shallow";
 
@@ -15,7 +15,6 @@ import { CALIBRATE_SEO } from "../components/seo/pageSeo.ts";
 import useMediaQuery from "../hooks/useMediaQuery";
 import useViewportMode from "../hooks/useViewportMode";
 import type { CalibrationReport } from "../lib/calibration/report";
-import { SAMPLE_POSES } from "../lib/calibration/sample";
 import { pointsOf } from "../lib/calibration/session";
 import type { CalibrationTarget } from "../lib/calibration/target";
 import { targetSummary } from "../lib/calibration/targetFields";
@@ -35,16 +34,15 @@ const TABS: { id: TabId; label: string }[] = [
 
 /** What is going on, in one line, and the way to stop it or go on. */
 function RunStatus({ run, report }: { run: CalibrationRun; report: CalibrationReport | null }) {
-    const { phase, searched, total, cancelled } = run;
+    const { phase, done, total, cancelled } = run;
     const loading = phase === "loading-sample";
     const working = loading || phase === "detecting";
-    const [done, all] = loading ? [total, SAMPLE_POSES.length] : [searched, total];
     const text = working
-        ? `${loading ? "Loading" : "Detecting"} ${done} of ${all}`
+        ? `${loading ? "Loading" : "Detecting"} ${done} of ${total}`
         : phase === "solving"
           ? "Solving…"
           : cancelled
-            ? `Cancelled at ${searched} of ${total}`
+            ? `Cancelled at ${done} of ${total}`
             : run.problem
               ? problemText(run.problem).title
               : report && `RMS ${px(report.rmsPx)} px from ${report.views.length} photos`;
@@ -69,7 +67,7 @@ function RunStatus({ run, report }: { run: CalibrationRun; report: CalibrationRe
                         className="w-28"
                         aria-label={loading ? "Loading the sample" : "Detecting"}
                         value={done}
-                        max={all}
+                        max={total}
                     />
                     <Button size="sm" className="pointer-coarse:h-10" onClick={run.cancel}>
                         Cancel
@@ -107,9 +105,13 @@ export default function Calibrate() {
     // coming back to the page does not undo an edit.
     useEffect(() => {
         const next = decodeTarget(linked);
+        if (linked !== null && !next) {
+            toast({ id: "calibrate-link", title: "The link's target is not readable", tone: "warn" });
+            setParams({}, { replace: true });
+        }
         const { target: current, setTarget: apply } = useCalibrationStore.getState();
         if (next && encodeTarget(next) !== encodeTarget(current)) apply(next);
-    }, [linked]);
+    }, [linked, setParams]);
     const changeTarget = (next: CalibrationTarget) => {
         setTarget(next);
         run.resume();
@@ -126,9 +128,12 @@ export default function Calibrate() {
         views.findIndex((v) => v.id === selectedId),
     );
     const selected = views[index] ?? null;
-    const select = (id: string) => {
+    const open = (id: string) => {
         setSelectedId(id);
+        if (wide) return;
         setTab("view");
+        // The row or button that opened it is hidden now, and would leave the focus nowhere.
+        document.getElementById("calibrate-tab-view")?.focus();
     };
     const step = (by: number) => {
         const to = views[index + by];
@@ -147,11 +152,14 @@ export default function Calibrate() {
         addFiles(files);
         run.resume();
     };
+    /** The sample's end brings the target from before it back. */
+    const restoreAddress = () =>
+        setParams({ [TARGET_PARAM]: encodeTarget(useCalibrationStore.getState().target) }, { replace: true });
     const sample = () => {
         run.resume();
         setParams({}, { replace: true });
         loadSample().catch((error: unknown) => {
-            clear();
+            restoreAddress();
             toast({
                 title: `No sample: ${error instanceof Error ? error.message : String(error)}`,
                 tone: "error",
@@ -164,22 +172,41 @@ export default function Calibrate() {
         removeView(id);
     };
 
+    const cancel = () => {
+        run.cancel();
+        if (loadingSample) restoreAddress();
+    };
+
     const active = views.length > 0 || loadingSample;
+    // With the last photo the control that removed it goes too: the focus moves on to adding photos.
+    const wasActive = useRef(active);
+    const pickerRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (wasActive.current && !active && document.activeElement === document.body) {
+            pickerRef.current?.querySelector("button")?.focus();
+        }
+        wasActive.current = active;
+    }, [active]);
+
+    // A new solution is a moment away: no need to call the old one out of date for that long.
+    const outdated = report !== null && stale && run.phase !== "solving";
     const picker = (
-        <FileDrop
-            overlay
-            accept="image/*"
-            buttonLabel={active ? "Add photos…" : "Choose photos…"}
-            overlayMessage="Drop photos to add them"
-            onFiles={add}
-            onReject={(files) =>
-                toast({
-                    title: files.length === 1 ? "Not an image" : `${files.length} files are not images`,
-                    tone: "error",
-                })
-            }
-            className="pointer-coarse:h-11"
-        />
+        <div ref={pickerRef}>
+            <FileDrop
+                overlay
+                accept="image/*"
+                buttonLabel={active ? "Add photos…" : "Choose photos…"}
+                overlayMessage="Drop photos to add them"
+                onFiles={add}
+                onReject={(files) =>
+                    toast({
+                        title: files.length === 1 ? "Not an image" : `${files.length} files are not images`,
+                        tone: "error",
+                    })
+                }
+                className="pointer-coarse:h-11"
+            />
+        </div>
     );
     const header = (
         <div className="flex flex-wrap items-center gap-x-4 px-3 pt-1.5 lg:h-11 lg:flex-nowrap lg:pt-0">
@@ -189,7 +216,7 @@ export default function Calibrate() {
             {active && (
                 <>
                     <div className="order-last basis-full lg:order-none lg:flex-1 lg:basis-0">
-                        <RunStatus run={run} report={report} />
+                        <RunStatus run={{ ...run, cancel }} report={report} />
                     </div>
                     <div className="flex items-center gap-2">
                         {picker}
@@ -255,6 +282,8 @@ export default function Calibrate() {
                     <h2 id="calibrate-photos" className="text-sm font-semibold tracking-tight">
                         Photos
                     </h2>
+                    {/* A wide screen says so beside, at the result. */}
+                    {outdated && !wide && <Badge tone="warning">Out of date</Badge>}
                     <p className="text-xs text-fg-muted tabular-nums">
                         Target found in {found} of {views.length}
                     </p>
@@ -263,26 +292,36 @@ export default function Calibrate() {
                     views={views}
                     report={report}
                     selectedId={selected?.id ?? null}
-                    onSelect={select}
+                    onSelect={open}
                     onExclude={setExcluded}
+                    outdated={outdated}
+                    selectionFollowsFocus={wide}
                     onRemove={remove}
                 />
             </section>
         </div>
     );
     const stage = selected && (
-        <PhotoStage view={selected} report={report} onExclude={setExcluded} onStep={{ back: step(-1), on: step(1) }} />
+        <PhotoStage
+            view={selected}
+            report={report}
+            outdated={outdated}
+            badge={!wide}
+            onExclude={setExcluded}
+            onStep={{ back: step(-1), on: step(1) }}
+        />
     );
     const result = (
         <ResultPanel
             run={run}
             report={report}
             stale={stale}
+            outdated={outdated}
             truth={truth}
             views={views}
             options={options}
             onOptions={setOptions}
-            onSelect={select}
+            onSelect={open}
         />
     );
 

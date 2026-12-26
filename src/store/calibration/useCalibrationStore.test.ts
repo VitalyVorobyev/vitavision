@@ -25,12 +25,14 @@ const store = useCalibrationStore.getState;
 const statuses = () => store().views.map((v) => v.reason?.kind ?? v.status);
 const file = (name: string) => new File(["x"], name, { type: "image/png" });
 
+/** What every photo's file holds; only its header is read. */
+let photo = "GIF89a";
 let nextUrl = 0;
 const revoked: string[] = [];
 
 beforeEach(() => {
     store().setTarget(defaultCalibrationTarget("charuco"));
-    vi.stubGlobal("fetch", () => Promise.resolve(new Response(new Uint8Array(16))));
+    vi.stubGlobal("fetch", () => Promise.resolve(new Response(photo)));
     URL.createObjectURL = () => `blob:${nextUrl++}`;
     URL.revokeObjectURL = (url) => void revoked.push(url);
     vi.mocked(decodeImageBlob).mockImplementation(() =>
@@ -45,6 +47,7 @@ beforeEach(() => {
 afterEach(() => {
     store().clear();
     revoked.length = 0;
+    photo = "GIF89a";
     vi.unstubAllGlobals();
     vi.resetAllMocks();
 });
@@ -69,6 +72,29 @@ describe("detection", () => {
         expect(statuses()).toEqual(["cannot-decode", "too-large", "detector-failed", "no-target", "detected"]);
         expect(store().detecting).toBe(false);
         expect(store().views[4]!.frame).toEqual({ width: 400, height: 300, orientation: 1 });
+    });
+
+    it("allows larger photos for corners than for rings", async () => {
+        const limitFor = async (kind: "charuco" | "ringgrid") => {
+            store().clear();
+            store().setTarget(defaultCalibrationTarget(kind));
+            store().addFiles([file("a")]);
+            await store().detect();
+            return vi.mocked(decodeImageBlob).mock.lastCall![1];
+        };
+        // A photo of 4000 x 3000 is searched for either, one of 6000 x 4000 or 8000 x 6000 only for corners.
+        expect(await limitFor("charuco")).toBeGreaterThanOrEqual(48e6);
+        const rings = await limitFor("ringgrid");
+        expect(rings).toBeGreaterThanOrEqual(12e6);
+        expect(rings).toBeLessThan(24e6);
+    });
+
+    it("does not search a photo whose orientation cannot be told", async () => {
+        photo = "a format of its own";
+        store().addFiles([file("a")]);
+        await store().detect();
+        expect(statuses()).toEqual(["unknown-orientation"]);
+        expect(detectCharucoWasm).not.toHaveBeenCalled();
     });
 
     it("runs one view at a time and can be cancelled and resumed", async () => {
@@ -165,6 +191,27 @@ describe("photos", () => {
         store().clear();
         expect(revoked).toEqual([a!.src, b!.src]);
         expect(store().views).toEqual([]);
+    });
+
+    it("cancelling the sample keeps the photos added meanwhile, and the target from before", async () => {
+        const target = { kind: "chessboard", config: { squareSizeMm: 30 } } as const;
+        store().setTarget(target);
+        let release = () => {};
+        vi.mocked(simulateCameraWasm).mockResolvedValueOnce({ png: new Uint8Array(4) } as never);
+        vi.mocked(simulateCameraWasm).mockImplementationOnce(
+            () => new Promise((resolve) => (release = () => resolve({ png: new Uint8Array(4) } as never))),
+        );
+        const loading = store().loadSample();
+        await vi.waitFor(() => expect(store().views).toHaveLength(1));
+        const sample = store().views[0]!;
+        store().addFiles([file("own")]);
+        store().cancelSample();
+        release();
+        await loading;
+        expect(store().views.map((v) => v.name)).toEqual(["own"]);
+        expect(revoked).toEqual([sample.src]);
+        expect(store().target).toEqual(target);
+        expect(store().loadingSample).toBe(false);
     });
 
     it("uploads block an automatic reload, the sample set does not and carries its truth", async () => {

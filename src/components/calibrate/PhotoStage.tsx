@@ -11,7 +11,7 @@ import {
     type PointSetItem,
     type StageView,
 } from "@vitavision/stage2d";
-import { Button, cn, IconButton } from "@vitavision/ui";
+import { Badge, Button, cn, IconButton } from "@vitavision/ui";
 
 import type { ImageFrame } from "../../lib/calibration/orientation";
 import type { CalibrationReport, ViewReport } from "../../lib/calibration/report";
@@ -100,13 +100,17 @@ function Reading({ term, className, children }: { term: string; className?: stri
 interface PhotoStageProps {
     view: CalibrationView;
     report: CalibrationReport | null;
+    /** The report's numbers no longer belong to the photos as they are. */
+    outdated: boolean;
+    /** Say so here: no other panel in view does. */
+    badge: boolean;
     onExclude: (id: string, excluded: boolean) => void;
     /** Go to the photo before (-1) or after (1); null when there is none. */
     onStep: { back: (() => void) | null; on: (() => void) | null };
 }
 
 /** The selected photo, large: what was found in it and how well the camera explains it. */
-export default function PhotoStage({ view, report, onExclude, onStep }: PhotoStageProps) {
+export default function PhotoStage({ view, report, outdated, badge, onExclude, onStep }: PhotoStageProps) {
     const result = view.status === "detected" ? report?.views.find((v) => v.id === view.id) : undefined;
     const scale = useMemo(() => (report ? residualScale(report) : 1), [report]);
     const unreadable = view.reason?.kind === "cannot-decode";
@@ -129,13 +133,14 @@ export default function PhotoStage({ view, report, onExclude, onStep }: PhotoSta
                 />
                 <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-0.5 px-1 py-1">
                     <h2 className="max-w-full truncate text-sm font-medium">{view.name}</h2>
+                    {result && outdated && badge && <Badge tone="warning">Out of date</Badge>}
                     {view.reason ? (
                         <p className="text-xs text-defect">{reasonText(view.reason)}</p>
                     ) : view.status === "excluded" ? (
                         <p className="text-xs text-fg-muted">Excluded</p>
                     ) : (
                         result && (
-                            <dl className="flex gap-x-3 text-xs whitespace-nowrap">
+                            <dl className={cn("flex gap-x-3 text-xs whitespace-nowrap", outdated && "opacity-60")}>
                                 <Reading term="RMS">{px(result.rmsPx)} px</Reading>
                                 <Reading term="Max">{px(result.maxPx)} px</Reading>
                                 <Reading term="Tilt" className="hidden @md:flex">

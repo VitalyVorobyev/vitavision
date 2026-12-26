@@ -6,12 +6,15 @@
 import { MIN_POINTS_PER_VIEW, nearlyCollinear, type PointPair } from "./correspondences";
 import { mapPoint, storedSize, withOrientation, type ImageFrame, type Orientation } from "./orientation";
 import { MIN_VIEWS } from "./solver";
+import { estimatedTiltDeg, WEAK_TILT_DEG } from "./tilt";
 
 /** Why a view cannot take part. */
 export type UnusableReason =
     /** The file is not an image this browser can read. */
     | { kind: "cannot-decode" }
     | { kind: "too-large"; width: number; height: number; maxPixels: number }
+    /** How the photo was held is not known, so neither is its place in the camera's pixel frame. */
+    | { kind: "unknown-orientation" }
     | { kind: "no-target" }
     /** A board was found, but its corners are not on the stated one. */
     | { kind: "other-target" }
@@ -136,6 +139,8 @@ export type SessionProblem =
     | { kind: "too-few-views"; usable: number; needed: number }
     /** The target faces the camera, or is tilted the same way, in every view. */
     | { kind: "too-little-tilt" }
+    /** The views are tilted enough, but the solver's linear start fails on them: too few for their distortion. */
+    | { kind: "undetermined" }
     | { kind: "solver-failed"; message: string };
 
 /** Whether the detected views are enough to solve; null when they are. */
@@ -144,12 +149,19 @@ export function readinessProblem(views: readonly CalibrationView[]): SessionProb
     return usable < MIN_VIEWS ? { kind: "too-few-views", usable, needed: MIN_VIEWS } : null;
 }
 
-/** The library's error for views that do not determine the intrinsics; everything else is unexpected. */
-export function problemOf(error: unknown): SessionProblem {
+/**
+ * What the library's error for `views` (points in `frame`) means. It refuses views that do not
+ * determine the intrinsics with one message, whether they lack tilt or its start from a camera
+ * without distortion fails, as it does on three or four well-tilted views of a wide lens.
+ */
+export function problemOf(
+    error: unknown,
+    views: ReadonlyArray<readonly PointPair[]>,
+    frame: ImageFrame,
+): SessionProblem {
     const message = error instanceof Error ? error.message : String(error);
-    return /do not determine the camera intrinsics/.test(message)
-        ? { kind: "too-little-tilt" }
-        : { kind: "solver-failed", message };
+    if (!/do not determine the camera intrinsics/.test(message)) return { kind: "solver-failed", message };
+    return { kind: estimatedTiltDeg(views, frame) < WEAK_TILT_DEG ? "too-little-tilt" : "undetermined" };
 }
 
 /** The detected views with their points in `frame`, ready for the solver. */

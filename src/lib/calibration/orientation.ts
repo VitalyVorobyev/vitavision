@@ -1,11 +1,12 @@
 /**
- * EXIF orientation. Browsers decode a photo upright, so photos of one camera held different ways
+ * Photo orientation. Browsers decode a photo upright, so photos of one camera held different ways
  * come out with different pixel frames: a quarter turn swaps width and height, and a half turn
  * keeps the size but moves the principal point to the opposite side. The sensor's own frame is
  * the same for all of them; these functions move points between an upright frame and that one.
+ * `photoOrientation.ts` finds a photo's orientation.
  */
 
-/** The eight EXIF orientations; 1 is a photo stored upright. */
+/** The eight orientations, with their EXIF numbers; 1 is a photo stored upright. */
 export type Orientation = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 /** The pixel frame of an upright image. */
@@ -61,34 +62,18 @@ export function mapPoint(from: ImageFrame, to: ImageFrame, [x, y]: [number, numb
     return storedToUpright(to.orientation, ...storedSize(from), ...stored);
 }
 
-/** How much of a file `readOrientation` needs: the EXIF block sits before the image data. */
-export const EXIF_PREFIX_BYTES = 128 * 1024;
-
-/** The EXIF orientation of a JPEG, from its first bytes; 1 when it states none or is another format. */
-export function readOrientation(bytes: Uint8Array): Orientation {
-    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    try {
-        if (view.getUint16(0) !== 0xffd8) return 1;
-        for (let at = 2; view.getUint8(at) === 0xff; at += 2 + view.getUint16(at + 2)) {
-            const marker = view.getUint8(at + 1);
-            if (marker === 0xda) return 1; // start of the image data
-            // APP1 holding "Exif\0\0"; an XMP block uses APP1 too.
-            if (marker !== 0xe1 || view.getUint32(at + 4) !== 0x45786966) continue;
-            const tiff = at + 10;
-            const little = view.getUint16(tiff) === 0x4949;
-            const ifd = tiff + view.getUint32(tiff + 4, little);
-            const entries = view.getUint16(ifd, little);
-            for (let i = 0; i < entries; i++) {
-                const entry = ifd + 2 + 12 * i;
-                if (view.getUint16(entry, little) !== 0x0112) continue;
-                const value = view.getUint16(entry + 8, little);
-                return value >= 1 && value <= 8 ? (value as Orientation) : 1;
-            }
-            return 1;
-        }
-    } catch (error) {
-        // Ran off the end of a truncated or malformed header.
-        if (!(error instanceof RangeError)) throw error;
-    }
-    return 1;
+/** The orientation that turns a stored image as `first` and then `second` do. */
+export function compose(first: Orientation, second: Orientation): Orientation {
+    const stored: ImageFrame = { width: 3, height: 2, orientation: 1 };
+    const between = withOrientation(stored, first);
+    const turned = (x: number, y: number) =>
+        storedToUpright(second, between.width, between.height, ...storedToUpright(first, 3, 2, x, y)).join();
+    // Two neighbours of a corner tell the eight apart.
+    return ([1, 2, 3, 4, 5, 6, 7, 8] as const).find((o) =>
+        [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+        ].every(([x, y]) => storedToUpright(o, 3, 2, x!, y!).join() === turned(x!, y!)),
+    )!;
 }

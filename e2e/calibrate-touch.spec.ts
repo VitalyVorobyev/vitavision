@@ -16,6 +16,11 @@ test("result, photo and exclusion by tapping; a term is explained on tap", async
     await page.keyboard.press("Escape");
 
     await tab("Photos").tap();
+    // Arrow keys move through the list and stay in it; a tap opens a photo.
+    await page.getByRole("row", { name: /sample-01/ }).focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("row", { name: /sample-02/ })).toBeFocused();
+    await expect(tab("Photos")).toHaveAttribute("aria-selected", "true");
     await page.getByRole("row", { name: /sample-02/ }).tap();
     await expect(tab("View")).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("heading", { name: "sample-02.png" })).toBeVisible();

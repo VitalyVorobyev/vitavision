@@ -220,11 +220,19 @@ async function checkTiltThreshold(): Promise<void> {
         `sigma grows ${atLimit / at20} times from 20 degrees to the limit`,
     );
 
-    const parallel = await solve(projectedViews(tiltedAllRound(0), -0.1, 0.1)).then(
-        () => null,
-        (error: unknown) => problemOf(error),
-    );
-    check(parallel?.kind === "too-little-tilt", `views facing the camera: ${JSON.stringify(parallel)}`);
+    // The library refuses both sets with the same message.
+    const problemWith = async (poses: readonly PlacedPose[], k1: number) => {
+        const views = projectedViews(poses, k1, 0.1);
+        const refused = await solve(views).then(
+            () => null,
+            (error: unknown) => problemOf(error, views, { width: 1280, height: 960, orientation: 1 }),
+        );
+        return refused?.kind;
+    };
+    const parallel = await problemWith(tiltedAllRound(0), -0.1);
+    check(parallel === "too-little-tilt", `views facing the camera: ${parallel}`);
+    const few = await problemWith(SAMPLE_POSES.slice(0, 4), -0.12);
+    check(few === "undetermined", `the first four sample views, 20 degrees: ${few}`);
 }
 
 /** The options do what the page says of them. */

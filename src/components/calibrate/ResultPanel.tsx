@@ -131,10 +131,13 @@ function Fact({ term, hint, children }: { term: string; hint?: string; children:
 function Summary({
     report,
     views,
+    stale,
     onSelect,
 }: {
     report: CalibrationReport;
     views: readonly CalibrationView[];
+    /** The photos there now are not the ones `report` came from. */
+    stale: boolean;
     onSelect: (id: string) => void;
 }) {
     const { frame, coverage } = report;
@@ -148,7 +151,8 @@ function Summary({
                 <span data-testid="calibration-rms">{px(report.rmsPx)} px</span>
             </Fact>
             <Fact term="Photos">
-                {report.views.length} of {views.length}
+                {report.views.length}
+                {!stale && ` of ${views.length}`}
             </Fact>
             <Fact term="Points">{report.pointCount}</Fact>
             <Fact term="Image size">
@@ -193,11 +197,27 @@ const DOWNLOADS: readonly { format: ExportFormat | "json"; label: string }[] = [
     { format: "json", label: "JSON" },
 ];
 
-function Downloads({ report, disabled }: { report: CalibrationReport; disabled: boolean }) {
+/** The library's result with what it does not know: the size of the images and which photo a pose belongs to. */
+function resultJson({ calibration, frame, views }: CalibrationReport, photos: readonly CalibrationView[]): string {
+    const names = new Map(photos.map((v) => [v.id, v.name]));
+    const poses = calibration.cam_se3_target.map((pose, i) => ({ photo: names.get(views[i]!.id), ...pose }));
+    const { width, height } = frame;
+    return JSON.stringify({ width, height, ...calibration, cam_se3_target: poses }, null, 2);
+}
+
+function Downloads({
+    report,
+    views,
+    disabled,
+}: {
+    report: CalibrationReport;
+    views: readonly CalibrationView[];
+    disabled: boolean;
+}) {
     const save = async (format: ExportFormat | "json") => {
         const { calibration, frame } = report;
         if (format === "json") {
-            const blob = new Blob([JSON.stringify(calibration, null, 2)], { type: "application/json" });
+            const blob = new Blob([resultJson(report, views)], { type: "application/json" });
             downloadBlob(blob, "camera.json");
             return;
         }
@@ -206,6 +226,11 @@ function Downloads({ report, disabled }: { report: CalibrationReport; disabled: 
         for (const { file_name, text } of files) downloadBlob(new Blob([text], { type: "text/plain" }), file_name);
     };
     const onClick = (format: ExportFormat | "json", label: string) => {
+        // Its distortion model has no place for it.
+        if (format === "kalibr" && report.options.distortion.includes("k3")) {
+            toast({ title: "Turn off k3 for Kalibr", tone: "warn" });
+            return;
+        }
         save(format).catch((error: unknown) => {
             const message = error instanceof Error ? error.message : String(error);
             toast({ title: `No ${label} file: ${message}`, tone: "error" });
@@ -288,7 +313,10 @@ function Options({ options, onChange }: { options: SolveOptions; onChange: (opti
 interface ResultPanelProps {
     run: CalibrationRun;
     report: CalibrationReport | null;
+    /** Something changed since `report`. */
     stale: boolean;
+    /** The same, once no new solution is on its way: worth saying. */
+    outdated: boolean;
     truth: Truth | null;
     views: readonly CalibrationView[];
     options: SolveOptions;
@@ -301,6 +329,7 @@ export default function ResultPanel({
     run,
     report,
     stale,
+    outdated,
     truth,
     views,
     options,
@@ -308,8 +337,6 @@ export default function ResultPanel({
     onSelect,
 }: ResultPanelProps) {
     const { problem, phase } = run;
-    // A new solution is a moment away: no need to call the old one out of date for that long.
-    const outdated = stale && phase !== "solving";
     return (
         <div className="space-y-5 p-4">
             <section className="space-y-4" aria-labelledby="calibrate-result">
@@ -317,7 +344,7 @@ export default function ResultPanel({
                     <h2 id="calibrate-result" className={heading}>
                         Result
                     </h2>
-                    {outdated && report && <Badge tone="warning">Out of date</Badge>}
+                    {outdated && <Badge tone="warning">Out of date</Badge>}
                     {phase === "solving" && <span className="text-xs text-fg-muted">Solving…</span>}
                 </div>
                 {problem && (
@@ -337,10 +364,10 @@ export default function ResultPanel({
                 )}
                 {report && (
                     <div className={cn("space-y-4 transition-opacity", outdated && "opacity-60")}>
-                        <Summary report={report} views={views} onSelect={onSelect} />
+                        <Summary report={report} views={views} stale={stale} onSelect={onSelect} />
                         <ParameterTable report={report} truth={truth} />
                         {report.noSigma && <p className="text-xs text-warn">No σ: {NO_SIGMA_TEXT[report.noSigma]}</p>}
-                        <Downloads report={report} disabled={stale} />
+                        <Downloads report={report} views={views} disabled={stale} />
                     </div>
                 )}
             </section>

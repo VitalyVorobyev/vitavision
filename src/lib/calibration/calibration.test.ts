@@ -4,9 +4,9 @@ import { CHESSBOARD_DEFAULT_PARAMS } from "../../components/editor/algorithms/ca
 import { editorDetectionFor } from "../../components/targetgen/editorHandoff";
 import { defaultConfigForType } from "../../components/targetgen/reducer";
 import type { TargetConfig } from "../../components/targetgen/types";
-import { rotationMatrix, type Mat3 } from "../camsim/camera";
+import { cameraModel, projectBoardPoint, rotationMatrix, type Mat3, type PlacedPose } from "../camsim/camera";
 import { correspondencesFrom, nearlyCollinear, type PointPair } from "./correspondences";
-import { mapPoint, readOrientation, withOrientation, type ImageFrame, type Orientation } from "./orientation";
+import { mapPoint, withOrientation, type ImageFrame, type Orientation } from "./orientation";
 import { coverageOf, outlierViews } from "./report";
 import {
     classifyViews,
@@ -17,6 +17,7 @@ import {
     type CalibrationView,
     type Detection,
 } from "./session";
+import { SAMPLE_POSES } from "./sample";
 import { DEFAULT_SOLVE_OPTIONS, solverConfig } from "./solver";
 import { CALIBRATION_TARGET_KINDS, calibrationTargetOf, defaultCalibrationTarget, detectionFor } from "./target";
 import { effectiveTiltDeg, tiltDeg, type Quaternion } from "./tilt";
@@ -118,7 +119,7 @@ describe("correspondences", () => {
     });
 });
 
-describe("EXIF orientation", () => {
+describe("orientation", () => {
     const upright: ImageFrame = { width: 400, height: 300, orientation: 1 };
     const all = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
@@ -138,27 +139,6 @@ describe("EXIF orientation", () => {
                 expect(mapPoint(to, from, mapPoint(from, to, [17.25, 41.5]))).toEqual([17.25, 41.5]);
             }
         }
-    });
-
-    /** A JPEG header: SOI, a JFIF block, an EXIF block with the orientation as its second entry. */
-    const jpeg = (value: number, little: boolean) => {
-        const u16 = (v: number) => (little ? [v & 255, v >> 8] : [v >> 8, v & 255]);
-        const u32 = (v: number) => (little ? [...u16(v), 0, 0] : [0, 0, ...u16(v)]);
-        const entry = (tag: number, v: number) => [...u16(tag), ...u16(3), ...u32(1), ...u16(v), 0, 0];
-        const tiff = [...(little ? [0x49, 0x49] : [0x4d, 0x4d]), ...u16(42), ...u32(8)];
-        const ifd = [...u16(2), ...entry(0x0100, 640), ...entry(0x0112, value), ...u32(0)];
-        const exif = [0x45, 0x78, 0x69, 0x66, 0, 0, ...tiff, ...ifd];
-        const block = (marker: number, body: number[]) => [0xff, marker, 0, body.length + 2, ...body];
-        return new Uint8Array([0xff, 0xd8, ...block(0xe0, [1, 2, 3]), ...block(0xe1, exif), 0xff, 0xda]);
-    };
-
-    it("is read from a JPEG header in either byte order; anything else is upright", () => {
-        expect(readOrientation(jpeg(6, true))).toBe(6);
-        expect(readOrientation(jpeg(3, false))).toBe(3);
-        expect(readOrientation(jpeg(9, false))).toBe(1);
-        expect(readOrientation(jpeg(6, true).slice(0, 30))).toBe(1);
-        expect(readOrientation(new Uint8Array([0x89, 0x50, 0x4e, 0x47]))).toBe(1);
-        expect(readOrientation(new Uint8Array())).toBe(1);
     });
 });
 
@@ -324,10 +304,30 @@ describe("session", () => {
         expect(input[3]!.points[1]!.imagePx).toEqual([0, 389]);
     });
 
-    it("needs three usable views, and tells too little tilt from another failure", () => {
+    it("needs three usable views, and passes an unexpected failure on", () => {
         const { views } = classifyViews([view(), view(), view({ excluded: true })]);
         expect(readinessProblem(views)).toEqual({ kind: "too-few-views", usable: 2, needed: 3 });
         expect(readinessProblem(classifyViews([view(), view(), view()]).views)).toBeNull();
-        expect(problemOf(new Error("boom"))).toEqual({ kind: "solver-failed", message: "boom" });
+        const frame: ImageFrame = { width: 400, height: 300, orientation: 1 };
+        expect(problemOf(new Error("boom"), [], frame)).toEqual({ kind: "solver-failed", message: "boom" });
+    });
+
+    it("blames the tilt for a refused set only when it is low", () => {
+        const refused = new Error("the 3 views do not determine the camera intrinsics: no solution");
+        const frame: ImageFrame = { width: 1280, height: 960, orientation: 1 };
+        const seen = (pose: PlacedPose): PointPair[] => {
+            const model = cameraModel({ sizeMm: [220, 160], centreMm: [110, 80] }, pose, -0.12);
+            return Array.from({ length: 70 }, (_, i) => {
+                const [x, y] = [20 * ((i % 10) + 1), 20 * (Math.floor(i / 10) + 1)];
+                return { imagePx: projectBoardPoint(model, x, y)!, targetM: [x / 1000, y / 1000, 0] };
+            });
+        };
+        const kindOf = (poses: readonly PlacedPose[]) => problemOf(refused, poses.map(seen), frame).kind;
+        // The library refuses these at 20 degrees; about one axis, 25 degrees determine nothing.
+        expect(kindOf(SAMPLE_POSES.slice(0, 3))).toBe("undetermined");
+        expect(kindOf(SAMPLE_POSES.slice(0, 4))).toBe("undetermined");
+        const turned = (pose: Partial<PlacedPose>) => SAMPLE_POSES.map((p) => ({ ...p, rollDeg: 0, ...pose }));
+        expect(kindOf(turned({ tiltXDeg: 0, tiltYDeg: 0 }))).toBe("too-little-tilt");
+        expect(kindOf(turned({ tiltXDeg: 25, tiltYDeg: 0 }))).toBe("too-little-tilt");
     });
 });

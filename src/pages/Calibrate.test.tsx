@@ -5,6 +5,7 @@ import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { exportFor, found } from "../lib/calibration/__fixtures__/worker";
+import { DEFAULT_SOLVE_OPTIONS } from "../lib/calibration/solver";
 import { defaultCalibrationTarget } from "../lib/calibration/target";
 import { calibrateLink } from "../lib/calibration/targetParam";
 import { decodeImageBlob } from "../lib/wasm/imageDecoder";
@@ -56,12 +57,21 @@ function choose(count: number): void {
     const files = Array.from({ length: count }, (_, i) => new File(["x"], `photo-${i + 1}.png`, { type: "image/png" }));
     fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files } });
 }
+/** Below 1024 px the panels are tabs. */
+const narrow = () =>
+    vi.stubGlobal("matchMedia", (query: string) => ({
+        matches: false,
+        media: query,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+    }));
 const button = (name: string) => screen.findByRole<HTMLButtonElement>("button", { name });
 const row = (name: RegExp) => screen.getByRole("row", { name });
 
 beforeEach(() => {
     store().setTarget(defaultCalibrationTarget("charuco"));
-    vi.stubGlobal("fetch", () => Promise.resolve(new Response(new Uint8Array(16))));
+    store().setOptions(DEFAULT_SOLVE_OPTIONS);
+    vi.stubGlobal("fetch", () => Promise.resolve(new Response("GIF89a")));
     let next = 0;
     URL.createObjectURL = () => `blob:${next++}`;
     URL.revokeObjectURL = () => undefined;
@@ -134,6 +144,8 @@ describe("the calibration page", () => {
         fireEvent.click(await button("Remove photo-3.png"));
         expect(await screen.findByText("Out of date")).toBeInTheDocument();
         expect(screen.getByText("2 usable, 3 needed")).toBeInTheDocument();
+        // The three it was solved from, not "3 of 2".
+        expect(screen.queryByText(/of 2$/, { selector: "dd" })).not.toBeInTheDocument();
         expect(await button("OpenCV")).toBeDisabled();
     });
 
@@ -161,8 +173,88 @@ describe("the calibration page", () => {
         expect(await screen.findByText("4 of 4")).toBeInTheDocument();
     });
 
+    it("on a narrow screen arrow keys move through the photos, and Enter opens one", async () => {
+        narrow();
+        show();
+        choose(3);
+        await screen.findByTestId("calibration-rms");
+        const tab = (name: string) => screen.getByRole("tab", { name });
+        fireEvent.click(tab("Photos"));
+        row(/photo-1/).focus();
+        fireEvent.keyDown(row(/photo-1/), { key: "ArrowDown" });
+        expect(row(/photo-2/)).toHaveFocus();
+        expect(tab("Photos")).toHaveAttribute("aria-selected", "true");
+
+        fireEvent.keyDown(row(/photo-2/), { key: "Enter" });
+        expect(tab("View")).toHaveAttribute("aria-selected", "true");
+        expect(tab("View")).toHaveFocus();
+        expect(screen.getByRole("heading", { name: "Stage: photo-2.png" })).toBeInTheDocument();
+    });
+
+    it("on a narrow screen the photos say that their numbers are out of date", async () => {
+        narrow();
+        show();
+        choose(3);
+        await screen.findByTestId("calibration-rms");
+        fireEvent.click(screen.getByRole("tab", { name: "Photos" }));
+        const panel = within(screen.getByRole("tabpanel", { name: "Photos" }));
+        expect(panel.queryByText("Out of date")).not.toBeInTheDocument();
+        fireEvent.click(await button("Remove photo-3.png"));
+        expect(await panel.findByText("Out of date")).toBeInTheDocument();
+    });
+
+    it("removing photos keeps the focus: next row, the one before, then adding photos", async () => {
+        show();
+        choose(3);
+        await screen.findByTestId("calibration-rms");
+        const remove = async (name: string) => {
+            const control = await button(`Remove ${name}`);
+            control.focus();
+            fireEvent.click(control);
+        };
+        await remove("photo-2.png");
+        expect(row(/photo-3/)).toHaveFocus();
+        await remove("photo-3.png");
+        expect(row(/photo-1/)).toHaveFocus();
+        await remove("photo-1.png");
+        expect(await button("Choose photos…")).toHaveFocus();
+    });
+
+    it("says that a link's target is not readable, and drops it from the address", async () => {
+        show('/tools/calibrate?target={"kind":"charuco"}');
+        expect(await screen.findByText("The link's target is not readable")).toBeInTheDocument();
+        await waitFor(() => expect(screen.getByTestId("address")).toHaveTextContent(/^\/tools\/calibrate$/));
+    });
+
+    it("the JSON names the image size and the photo of each pose", async () => {
+        const saved: Blob[] = [];
+        show();
+        choose(3);
+        const json = await button("JSON");
+        URL.createObjectURL = (blob) => `blob:${saved.push(blob as Blob)}`;
+        fireEvent.click(json);
+        const file = JSON.parse(await saved[0]!.text()) as Record<string, unknown>;
+        expect(file).toMatchObject({ width: 400, height: 300, camera: { intrinsics: { fx: 1000 } } });
+        expect(file["cam_se3_target"]).toEqual(
+            [1, 2, 3].map((i) => ({ photo: `photo-${i}.png`, rotation: [0, 0, 0, 1], translation: [0, 0, 1] })),
+        );
+    });
+
+    it("says what to turn off for Kalibr, without asking the library", async () => {
+        show();
+        choose(3);
+        await button("Kalibr");
+        const solves = vi.mocked(calibrateCameraWasm).mock.calls.length;
+        fireEvent.click(screen.getByText("k3"));
+        await waitFor(() => expect(calibrateCameraWasm).toHaveBeenCalledTimes(solves + 1));
+        await waitFor(async () => expect(await button("Kalibr")).toBeEnabled());
+        fireEvent.click(await button("Kalibr"));
+        expect(await screen.findByText("Turn off k3 for Kalibr")).toBeInTheDocument();
+        expect(exportCalibrationWasm).not.toHaveBeenCalled();
+    });
+
     it("names the format in the message when a file cannot be made", async () => {
-        vi.mocked(exportCalibrationWasm).mockRejectedValue(new Error("k3 has no place in it"));
+        vi.mocked(exportCalibrationWasm).mockRejectedValue(new Error("no place for it"));
         show();
         choose(3);
         fireEvent.click(await button("Kalibr"));
@@ -171,6 +263,6 @@ describe("the calibration page", () => {
                 expect.objectContaining({ format: "kalibr", width: 400, height: 300 }),
             ),
         );
-        expect(await screen.findByText("No Kalibr file: k3 has no place in it")).toBeInTheDocument();
+        expect(await screen.findByText("No Kalibr file: no place for it")).toBeInTheDocument();
     });
 });

@@ -5,7 +5,7 @@
 
 import { create } from "zustand";
 
-import { detectTarget } from "../../lib/calibration/detect";
+import { detectTarget, maxPixelsFor } from "../../lib/calibration/detect";
 import { buildReport, type CalibrationReport, type ParameterName } from "../../lib/calibration/report";
 import { SAMPLE_POSES, SAMPLE_TARGET, SAMPLE_TRUTH, sampleRequest } from "../../lib/calibration/sample";
 import {
@@ -20,9 +20,10 @@ import {
 } from "../../lib/calibration/session";
 import { DEFAULT_SOLVE_OPTIONS, type SolveOptions } from "../../lib/calibration/solver";
 import { calibrationTargetOf, defaultCalibrationTarget, type CalibrationTarget } from "../../lib/calibration/target";
-import { EXIF_PREFIX_BYTES, readOrientation, type ImageFrame } from "../../lib/calibration/orientation";
+import type { ImageFrame } from "../../lib/calibration/orientation";
+import { appliedOrientation } from "../../lib/calibration/photoOrientation";
 import { registerUnsavedWork } from "../../lib/staleChunk";
-import { decodeImageBlob, ImageTooLargeError, WASM_MAX_PIXELS } from "../../lib/wasm/imageDecoder";
+import { decodeImageBlob, ImageTooLargeError } from "../../lib/wasm/imageDecoder";
 import { calibrateCameraWasm, simulateCameraWasm } from "../../lib/wasm/wasmWorkerProxy";
 
 export interface CalibrationState {
@@ -47,6 +48,8 @@ export interface CalibrationState {
     addFiles: (files: readonly File[]) => void;
     /** Replace the session with the sample set; resolves when all photos are rendered and queued. Await it before `detect`. */
     loadSample: () => Promise<void>;
+    /** Stop `loadSample`: its photos go, photos added meanwhile stay, and the target is what it was. */
+    cancelSample: () => void;
     removeView: (id: string) => void;
     setExcluded: (id: string, excluded: boolean) => void;
     /** Change the target. Every view goes back to the queue. */
@@ -80,6 +83,8 @@ export const useCalibrationStore = create<CalibrationState>((set, get) => {
     let detectionRun = 0;
     let session = 0;
     let revision = 0;
+    /** The target from before `loadSample`, while it runs; null once the user chose another. */
+    let targetBeforeSample: CalibrationTarget | null = null;
 
     /** Replace the views after a change to the session's input. */
     const change = (views: CalibrationView[], more: Partial<CalibrationState> = {}) => {
@@ -103,19 +108,23 @@ export const useCalibrationStore = create<CalibrationState>((set, get) => {
         { src }: CalibrationView,
         target: CalibrationTarget,
     ): Promise<{ frame: ImageFrame | null; detection: Detection }> => {
+        const maxPixels = maxPixelsFor(target.kind);
         let image;
         let frame: ImageFrame;
         try {
             const blob = await (await fetch(src)).blob();
-            const orientation = readOrientation(new Uint8Array(await blob.slice(0, EXIF_PREFIX_BYTES).arrayBuffer()));
-            image = await decodeImageBlob(blob, WASM_MAX_PIXELS);
+            image = await decodeImageBlob(blob, maxPixels);
+            const orientation = await appliedOrientation(blob);
+            if (orientation === null) {
+                return { frame: null, detection: { state: "failed", reason: { kind: "unknown-orientation" } } };
+            }
             frame = { width: image.width, height: image.height, orientation };
         } catch (error) {
             if (!(error instanceof ImageTooLargeError)) {
                 return { frame: null, detection: { state: "failed", reason: { kind: "cannot-decode" } } };
             }
             const { width, height } = error;
-            const reason = { kind: "too-large", width, height, maxPixels: WASM_MAX_PIXELS } as const;
+            const reason = { kind: "too-large", width, height, maxPixels } as const;
             return { frame: null, detection: { state: "failed", reason } };
         }
         try {
@@ -149,17 +158,27 @@ export const useCalibrationStore = create<CalibrationState>((set, get) => {
         loadSample: async () => {
             get().clear();
             const started = session;
+            targetBeforeSample = get().target;
             set({ target: calibrationTargetOf(SAMPLE_TARGET)!, loadingSample: true });
             try {
                 for (let i = 0; i < SAMPLE_POSES.length; i++) {
                     const { png } = await simulateCameraWasm(sampleRequest(i));
-                    if (session !== started) return;
+                    if (session !== started || !get().loadingSample) return;
                     const blob = new Blob([new Uint8Array(png)], { type: "image/png" });
                     addViews([{ name: `sample-${String(i + 1).padStart(2, "0")}.png`, blob }], "sample");
                 }
-            } finally {
                 if (session === started) set({ loadingSample: false });
+            } catch (error) {
+                if (session === started) get().cancelSample();
+                throw error;
             }
+        },
+
+        cancelSample: () => {
+            if (!get().loadingSample) return;
+            const [sample, own] = [true, false].map((s) => get().views.filter((v) => (v.source === "sample") === s));
+            for (const view of sample!) URL.revokeObjectURL(view.src);
+            change(own!, { loadingSample: false, target: targetBeforeSample ?? get().target });
         },
 
         removeView: (id) => {
@@ -172,6 +191,7 @@ export const useCalibrationStore = create<CalibrationState>((set, get) => {
         setExcluded: (id, excluded) => updateView(id, { excluded }),
 
         setTarget: (target) => {
+            targetBeforeSample = null;
             const views = stopDetection().map((v): CalibrationView => ({
                 ...v,
                 detection: { state: "queued" },
@@ -224,7 +244,9 @@ export const useCalibrationStore = create<CalibrationState>((set, get) => {
             } catch (error) {
                 // A problem of views that have changed since says nothing about the ones there now.
                 if (session === startedSession) {
-                    set({ solving: false, problem: revision === startedRevision ? problemOf(error) : null });
+                    const points = input.map((v) => v.points);
+                    const problem = revision === startedRevision ? problemOf(error, points, frame) : null;
+                    set({ solving: false, problem });
                 }
                 return;
             }

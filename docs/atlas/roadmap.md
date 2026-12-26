@@ -79,6 +79,9 @@ markers inside chessboard cells, not by the page's contour method.
   percentile 1.49 px (0.86 before), median 0.52 (0.48); ringgrid 0.15 and 0.40. The reported σ (median 0.2 px) is too
   small. Radii improved; clean synthetic discs are within 0.04 px.
 - PuzzlePole has no real photo (arXiv:2511.19448 publishes none that decodes) and, not being planar, no camera view.
+- Narrative maps with 15 or more nodes are too small to read when they open fitted (`slam-from-filters-to-learned-bundle-adjustment`,
+  `calibration-changed-the-target`). Repacking the coordinates into about five columns fixed it for
+  `camera-pose-propose-then-choose`.
 - An editor for phones. Faster first paint through hydration.
 - More canonical pages (`pinhole-camera-model`, `homography`, `ransac` first); a second `atlas-audit` pass over BL-001.
 - Page candidates: RSD (Barnes 2008) and position-based visual servoing (ecosystem-map gaps); absolute orientation

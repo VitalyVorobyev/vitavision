@@ -1,5 +1,5 @@
 ---
-title: Solvers Propose, Tests Choose
+title: 'Camera Pose: Solvers Propose, Tests Choose'
 summary: 'A camera pose from point correspondences often arrives as several candidates: small solvers feed robust estimation, a test picks among their answers, and refinement starts from the pick.'
 tagline: 'Up to four poses, up to ten essential matrices, two minima on a plane: a test has to choose'
 tags:
@@ -164,40 +164,40 @@ lenses:
         - 0
       epipolar-geometry:
         - 0
-        - 3
+        - 3.5
       fundamental-matrix-eight-point:
         - 1.2
         - 3
       hartley-sturm-triangulation:
         - 1.2
-        - 4
+        - 4.9
       lu-orthogonal-iteration:
-        - 2.3
-        - 2
+        - 1.6
+        - 1.2
       bundle-adjustment:
-        - 2.3
-        - 4
+        - 2.2
+        - 4.3
       nister-five-point:
+        - 2.5
         - 3.4
-        - 3
       schweighofer-pinz-planar-pose:
-        - 4.5
-        - 2
+        - 2.8
+        - 2.2
       epnp:
-        - 5.6
-        - 2
+        - 3.6
+        - 1.2
       kneip-p3p:
-        - 6.7
-        - 1
+        - 3.9
+        - 0
       colmap:
-        - 7.8
-        - 4
+        - 4.5
+        - 4.9
       lambda-twist-p3p:
-        - 8.9
-        - 1
+        - 5.1
+        - 0
       q-choose:
-        - 10
-        - 2
+        - 5.1
+        - 2.2
   - id: known-points
     title: Known 3-D points
     coords:
@@ -205,23 +205,23 @@ lenses:
         - 0
         - 0
       lu-orthogonal-iteration:
+        - 1.1
         - 1.2
-        - 2
       schweighofer-pinz-planar-pose:
-        - 2.4
-        - 2
+        - 2.2
+        - 2.2
       epnp:
-        - 3.6
-        - 2
+        - 3.1
+        - 1.2
       kneip-p3p:
-        - 4.8
-        - 1
+        - 3.5
+        - 0
       lambda-twist-p3p:
-        - 6
-        - 1
+        - 4.7
+        - 0
       q-choose:
-        - 7.2
-        - 2
+        - 4.7
+        - 2.2
   - id: two-images
     title: Two images
     coords:
@@ -230,22 +230,22 @@ lenses:
         - 0
       epipolar-geometry:
         - 0
-        - 3
+        - 1.5
       fundamental-matrix-eight-point:
         - 1.2
-        - 3
+        - 1
       hartley-sturm-triangulation:
         - 1.2
-        - 4
+        - 2.9
       bundle-adjustment:
-        - 2.4
-        - 4
+        - 2.2
+        - 2.3
       nister-five-point:
-        - 3.6
-        - 3
+        - 2.5
+        - 1.4
       colmap:
-        - 4.8
-        - 4
+        - 3.7
+        - 2.9
 steps:
   - title: Small samples are clean more often
     anchor: small-samples-are-clean-more-often

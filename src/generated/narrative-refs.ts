@@ -32,7 +32,7 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     },
     {
       "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
     },
     {
       "slug": "slam-from-filters-to-learned-bundle-adjustment",
@@ -101,6 +101,100 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "calibration-changed-the-target",
       "title": "Calibration Changed the Target"
+    }
+  ],
+  "fischler-bolles-ransac": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    },
+    {
+      "slug": "forty-years-against-outliers",
+      "title": "Forty Years Against Outliers"
+    }
+  ],
+  "kneip-p3p": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    }
+  ],
+  "lambda-twist-p3p": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    }
+  ],
+  "epnp": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    },
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "lu-orthogonal-iteration": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    }
+  ],
+  "schweighofer-pinz-planar-pose": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    }
+  ],
+  "epipolar-geometry": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    },
+    {
+      "slug": "forty-years-against-outliers",
+      "title": "Forty Years Against Outliers"
+    },
+    {
+      "slug": "four-answers-to-rectification",
+      "title": "Four Answers to Rectification"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
+    }
+  ],
+  "fundamental-matrix-eight-point": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    },
+    {
+      "slug": "forty-years-against-outliers",
+      "title": "Forty Years Against Outliers"
+    }
+  ],
+  "nister-five-point": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    }
+  ],
+  "hartley-sturm-triangulation": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    }
+  ],
+  "colmap": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Camera Pose: Solvers Propose, Tests Choose"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
     }
   ],
   "hand-eye-calibration": [
@@ -407,24 +501,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Finding a Chessboard"
     }
   ],
-  "epipolar-geometry": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    },
-    {
-      "slug": "forty-years-against-outliers",
-      "title": "Forty Years Against Outliers"
-    },
-    {
-      "slug": "four-answers-to-rectification",
-      "title": "Four Answers to Rectification"
-    },
-    {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
-    }
-  ],
   "svd-null-space": [
     {
       "slug": "forty-years-against-outliers",
@@ -443,16 +519,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Forty Years Against Outliers"
     }
   ],
-  "fundamental-matrix-eight-point": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    },
-    {
-      "slug": "forty-years-against-outliers",
-      "title": "Forty Years Against Outliers"
-    }
-  ],
   "ransac": [
     {
       "slug": "forty-years-against-outliers",
@@ -465,16 +531,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
-    }
-  ],
-  "fischler-bolles-ransac": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    },
-    {
-      "slug": "forty-years-against-outliers",
-      "title": "Forty Years Against Outliers"
     }
   ],
   "lo-ransac": [
@@ -845,16 +901,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Object Pose: From Registration to Novel Objects"
     }
   ],
-  "epnp": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    },
-    {
-      "slug": "object-pose-from-registration-to-novel-objects",
-      "title": "Object Pose: From Registration to Novel Objects"
-    }
-  ],
   "dope": [
     {
       "slug": "object-pose-from-registration-to-novel-objects",
@@ -1109,52 +1155,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "SLAM from Filters to Learned Bundle Adjustment"
     }
   ],
-  "kneip-p3p": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    }
-  ],
-  "lambda-twist-p3p": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    }
-  ],
-  "lu-orthogonal-iteration": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    }
-  ],
-  "schweighofer-pinz-planar-pose": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    }
-  ],
-  "nister-five-point": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    }
-  ],
-  "hartley-sturm-triangulation": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    }
-  ],
-  "colmap": [
-    {
-      "slug": "camera-pose-propose-then-choose",
-      "title": "Solvers Propose, Tests Choose"
-    },
-    {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
-    }
-  ],
   "feature-matching": [
     {
       "slug": "the-geometry-pipeline-collapses",
@@ -1364,6 +1364,71 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
       {
         "slug": "apriltag",
         "title": "AprilTag",
+        "step": 7
+      }
+    ]
+  },
+  "camera-pose-propose-then-choose": {
+    "title": "Camera Pose: Solvers Propose, Tests Choose",
+    "pages": [
+      {
+        "slug": "fischler-bolles-ransac",
+        "title": "Fischler–Bolles RANSAC",
+        "step": 1
+      },
+      {
+        "slug": "kneip-p3p",
+        "title": "Kneip P3P: Direct Perspective-Three-Point Solver",
+        "step": 2
+      },
+      {
+        "slug": "lambda-twist-p3p",
+        "title": "Lambda Twist: Cubic-Based Perspective-Three-Point Solver",
+        "step": 2
+      },
+      {
+        "slug": "epnp",
+        "title": "EPnP: O(n) Perspective-n-Point",
+        "step": 3
+      },
+      {
+        "slug": "lu-orthogonal-iteration",
+        "title": "Orthogonal Iteration: Globally Convergent PnP",
+        "step": 3
+      },
+      {
+        "slug": "schweighofer-pinz-planar-pose",
+        "title": "Schweighofer–Pinz Planar Pose",
+        "step": 4
+      },
+      {
+        "slug": "epipolar-geometry",
+        "title": "Epipolar Geometry",
+        "step": 5
+      },
+      {
+        "slug": "fundamental-matrix-eight-point",
+        "title": "Normalised Eight-Point Algorithm",
+        "step": 5
+      },
+      {
+        "slug": "nister-five-point",
+        "title": "Nistér Five-Point Relative Pose",
+        "step": 5
+      },
+      {
+        "slug": "hartley-sturm-triangulation",
+        "title": "Hartley–Sturm Optimal Two-View Triangulation",
+        "step": 6
+      },
+      {
+        "slug": "bundle-adjustment",
+        "title": "Bundle Adjustment",
+        "step": 7
+      },
+      {
+        "slug": "colmap",
+        "title": "COLMAP",
         "step": 7
       }
     ]
@@ -2225,71 +2290,6 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "droid-slam",
         "title": "DROID-SLAM",
         "step": 6
-      }
-    ]
-  },
-  "camera-pose-propose-then-choose": {
-    "title": "Solvers Propose, Tests Choose",
-    "pages": [
-      {
-        "slug": "fischler-bolles-ransac",
-        "title": "Fischler–Bolles RANSAC",
-        "step": 1
-      },
-      {
-        "slug": "kneip-p3p",
-        "title": "Kneip P3P: Direct Perspective-Three-Point Solver",
-        "step": 2
-      },
-      {
-        "slug": "lambda-twist-p3p",
-        "title": "Lambda Twist: Cubic-Based Perspective-Three-Point Solver",
-        "step": 2
-      },
-      {
-        "slug": "epnp",
-        "title": "EPnP: O(n) Perspective-n-Point",
-        "step": 3
-      },
-      {
-        "slug": "lu-orthogonal-iteration",
-        "title": "Orthogonal Iteration: Globally Convergent PnP",
-        "step": 3
-      },
-      {
-        "slug": "schweighofer-pinz-planar-pose",
-        "title": "Schweighofer–Pinz Planar Pose",
-        "step": 4
-      },
-      {
-        "slug": "epipolar-geometry",
-        "title": "Epipolar Geometry",
-        "step": 5
-      },
-      {
-        "slug": "fundamental-matrix-eight-point",
-        "title": "Normalised Eight-Point Algorithm",
-        "step": 5
-      },
-      {
-        "slug": "nister-five-point",
-        "title": "Nistér Five-Point Relative Pose",
-        "step": 5
-      },
-      {
-        "slug": "hartley-sturm-triangulation",
-        "title": "Hartley–Sturm Optimal Two-View Triangulation",
-        "step": 6
-      },
-      {
-        "slug": "bundle-adjustment",
-        "title": "Bundle Adjustment",
-        "step": 7
-      },
-      {
-        "slug": "colmap",
-        "title": "COLMAP",
-        "step": 7
       }
     ]
   },

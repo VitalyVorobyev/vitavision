@@ -10717,6 +10717,94 @@ export const narrativePages: NarrativeIndexEntry[] = [
     }
   },
   {
+    "slug": "camera-pose-propose-then-choose",
+    "title": "Camera Pose: Solvers Propose, Tests Choose",
+    "summary": "A camera pose from point correspondences often arrives as several candidates: small solvers feed robust estimation, a test picks among their answers, and refinement starts from the pick.",
+    "tagline": "Up to four poses, up to ten essential matrices, two minima on a plane: a test has to choose",
+    "date": "2026-12-26",
+    "stats": {
+      "nodes": 13,
+      "steps": 7,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "robust",
+        "label": "Robust estimation"
+      },
+      {
+        "id": "minimal",
+        "label": "Three known points"
+      },
+      {
+        "id": "many",
+        "label": "More points and planes"
+      },
+      {
+        "id": "two-view",
+        "label": "Two views"
+      },
+      {
+        "id": "refine",
+        "label": "Points and refinement"
+      }
+    ],
+    "preview": {
+      "fischler-bolles-ransac": [
+        0,
+        0
+      ],
+      "epipolar-geometry": [
+        0,
+        0.7142857142857142
+      ],
+      "fundamental-matrix-eight-point": [
+        0.23529411764705882,
+        0.6122448979591836
+      ],
+      "hartley-sturm-triangulation": [
+        0.23529411764705882,
+        1
+      ],
+      "lu-orthogonal-iteration": [
+        0.3137254901960785,
+        0.24489795918367344
+      ],
+      "bundle-adjustment": [
+        0.4313725490196079,
+        0.8775510204081631
+      ],
+      "nister-five-point": [
+        0.4901960784313726,
+        0.693877551020408
+      ],
+      "schweighofer-pinz-planar-pose": [
+        0.5490196078431373,
+        0.4489795918367347
+      ],
+      "epnp": [
+        0.7058823529411765,
+        0.24489795918367344
+      ],
+      "kneip-p3p": [
+        0.7647058823529412,
+        0
+      ],
+      "colmap": [
+        0.8823529411764707,
+        1
+      ],
+      "lambda-twist-p3p": [
+        1,
+        0
+      ],
+      "q-choose": [
+        1,
+        0.4489795918367347
+      ]
+    }
+  },
+  {
     "slug": "closing-the-loop-with-a-camera",
     "title": "Closing the Loop with a Camera",
     "summary": "Guiding a robot with a camera rests on hand-eye calibration and on visual servoing, and the methods of each differ in what they must know or estimate: a calibration object or structure from motion for the first; depths, a 3-D model, a homography or one coarse depth for the second.",
@@ -11898,94 +11986,6 @@ export const narrativePages: NarrativeIndexEntry[] = [
       "q-ba-core": [
         1,
         1
-      ]
-    }
-  },
-  {
-    "slug": "camera-pose-propose-then-choose",
-    "title": "Solvers Propose, Tests Choose",
-    "summary": "A camera pose from point correspondences often arrives as several candidates: small solvers feed robust estimation, a test picks among their answers, and refinement starts from the pick.",
-    "tagline": "Up to four poses, up to ten essential matrices, two minima on a plane: a test has to choose",
-    "date": "2026-12-26",
-    "stats": {
-      "nodes": 13,
-      "steps": 7,
-      "debt": 0
-    },
-    "areas": [
-      {
-        "id": "robust",
-        "label": "Robust estimation"
-      },
-      {
-        "id": "minimal",
-        "label": "Three known points"
-      },
-      {
-        "id": "many",
-        "label": "More points and planes"
-      },
-      {
-        "id": "two-view",
-        "label": "Two views"
-      },
-      {
-        "id": "refine",
-        "label": "Points and refinement"
-      }
-    ],
-    "preview": {
-      "fischler-bolles-ransac": [
-        0,
-        0
-      ],
-      "epipolar-geometry": [
-        0,
-        0.75
-      ],
-      "fundamental-matrix-eight-point": [
-        0.12,
-        0.75
-      ],
-      "hartley-sturm-triangulation": [
-        0.12,
-        1
-      ],
-      "lu-orthogonal-iteration": [
-        0.22999999999999998,
-        0.5
-      ],
-      "bundle-adjustment": [
-        0.22999999999999998,
-        1
-      ],
-      "nister-five-point": [
-        0.33999999999999997,
-        0.75
-      ],
-      "schweighofer-pinz-planar-pose": [
-        0.45,
-        0.5
-      ],
-      "epnp": [
-        0.5599999999999999,
-        0.5
-      ],
-      "kneip-p3p": [
-        0.67,
-        0.25
-      ],
-      "colmap": [
-        0.78,
-        1
-      ],
-      "lambda-twist-p3p": [
-        0.89,
-        0.25
-      ],
-      "q-choose": [
-        1,
-        0.5
       ]
     }
   },

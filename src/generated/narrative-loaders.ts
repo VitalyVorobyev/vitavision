@@ -11,6 +11,7 @@ export interface GeneratedNarrativeModule {
 
 export const narrativeLoaders: Record<string, () => Promise<GeneratedNarrativeModule>> = {
   "calibration-changed-the-target": () => import("./content/narratives/calibration-changed-the-target.ts"),
+  "camera-pose-propose-then-choose": () => import("./content/narratives/camera-pose-propose-then-choose.ts"),
   "closing-the-loop-with-a-camera": () => import("./content/narratives/closing-the-loop-with-a-camera.ts"),
   "depth-becomes-general-geometry": () => import("./content/narratives/depth-becomes-general-geometry.ts"),
   "detection-removing-the-machinery": () => import("./content/narratives/detection-removing-the-machinery.ts"),
@@ -26,7 +27,6 @@ export const narrativeLoaders: Record<string, () => Promise<GeneratedNarrativeMo
   "one-homography-is-not-enough": () => import("./content/narratives/one-homography-is-not-enough.ts"),
   "segmentation-from-energy-to-prompt": () => import("./content/narratives/segmentation-from-energy-to-prompt.ts"),
   "slam-from-filters-to-learned-bundle-adjustment": () => import("./content/narratives/slam-from-filters-to-learned-bundle-adjustment.ts"),
-  "camera-pose-propose-then-choose": () => import("./content/narratives/camera-pose-propose-then-choose.ts"),
   "the-geometry-pipeline-collapses": () => import("./content/narratives/the-geometry-pipeline-collapses.ts"),
   "vision-under-a-latency-budget": () => import("./content/narratives/vision-under-a-latency-budget.ts"),
   "where-did-the-inductive-bias-go": () => import("./content/narratives/where-did-the-inductive-bias-go.ts"),

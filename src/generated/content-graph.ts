@@ -488,6 +488,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/msckf",
       "draft": false
     },
+    "nister-five-point": {
+      "slug": "nister-five-point",
+      "type": "algorithm",
+      "title": "Nistér Five-Point Relative Pose",
+      "summary": "Minimal solver for calibrated two-view relative pose: from five point correspondences, compute up to ten essential matrices as the real roots of a tenth-degree polynomial.",
+      "path": "/atlas/nister-five-point",
+      "draft": false
+    },
     "fundamental-matrix-eight-point": {
       "slug": "fundamental-matrix-eight-point",
       "type": "algorithm",
@@ -622,6 +630,22 @@ export const contentGraph: ContentGraph = {
       "title": "Scaramuzza Omnidirectional Camera Calibration",
       "summary": "Calibrate any central catadioptric or fisheye camera from a few planar checkerboard views by fitting a radially-symmetric Taylor-polynomial imaging function with a linear estimate followed by maximum-likelihood refinement.",
       "path": "/atlas/scaramuzza-omni-calibration",
+      "draft": false
+    },
+    "schweighofer-pinz-planar-pose": {
+      "slug": "schweighofer-pinz-planar-pose",
+      "type": "algorithm",
+      "title": "Schweighofer–Pinz Planar Pose",
+      "summary": "Pose from a planar target with the two-fold ambiguity resolved: locate the second local minimum of the object-space error by a one-angle quartic, refine both, keep the lower.",
+      "path": "/atlas/schweighofer-pinz-planar-pose",
+      "draft": false
+    },
+    "shape-based-matching": {
+      "slug": "shape-based-matching",
+      "type": "algorithm",
+      "title": "Shape-Based Matching",
+      "summary": "Locates a 2-D model under translation and rotation by averaging the cosine between model and image gradient directions, searched coarse-to-fine with an early-termination bound.",
+      "path": "/atlas/shape-based-matching",
       "draft": false
     },
     "shi-tomasi-corner-detector": {
@@ -1552,6 +1576,14 @@ export const contentGraph: ContentGraph = {
       "path": "/atlas/knowledge-distillation",
       "draft": false
     },
+    "laser-triangulation": {
+      "slug": "laser-triangulation",
+      "type": "concept",
+      "title": "Laser Triangulation",
+      "summary": "Range sensing with a camera and a calibrated plane of laser light: each sub-pixel stripe point back-projects to a ray whose intersection with the plane is a 3-D surface point.",
+      "path": "/atlas/laser-triangulation",
+      "draft": false
+    },
     "monocular-depth-estimation": {
       "slug": "monocular-depth-estimation",
       "type": "concept",
@@ -2027,7 +2059,14 @@ export const contentGraph: ContentGraph = {
         "integral-image"
       ],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "shape-based-matching",
+          "confidence": "medium",
+          "caution": "Argument in the introduction of the shape-matching paper; no head-to-head experiment."
+        }
+      ]
     },
     "loy-fast-radial-symmetry": {
       "prerequisites": [
@@ -2729,6 +2768,24 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "nister-five-point": {
+      "prerequisites": [
+        "epipolar-geometry",
+        "pose-estimation",
+        "svd-null-space",
+        "ransac"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "fundamental-matrix-eight-point",
+          "confidence": "medium",
+          "caution": "Synthetic tests in the five-point paper: 5-point is far better for sideways motion, above all on shallow scenes; the calibrated linear 8-point is better for forward motion.",
+          "mirrored": true
+        }
+      ]
+    },
     "fundamental-matrix-eight-point": {
       "prerequisites": [
         "epipolar-geometry",
@@ -2738,7 +2795,14 @@ export const contentGraph: ContentGraph = {
         "svd-null-space"
       ],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "nister-five-point",
+          "confidence": "medium",
+          "caution": "Synthetic tests in the five-point paper: 5-point is far better for sideways motion, above all on shallow scenes; the calibrated linear 8-point is better for forward motion."
+        }
+      ]
     },
     "ocpad": {
       "prerequisites": [
@@ -2877,6 +2941,12 @@ export const contentGraph: ContentGraph = {
           "target": "epnp",
           "confidence": "high",
           "caution": "Evidence is EPnP's own MATLAB tests: EPnP is about 10–30× faster; this method beats unrefined EPnP on well-spread points but fails more often off-centre, from its weak-perspective start."
+        },
+        {
+          "type": "feeds_into",
+          "target": "schweighofer-pinz-planar-pose",
+          "confidence": "medium",
+          "caution": "The planar method runs an iterative solver, in its experiments this one, for the first pose and to refine each candidate; it reuses the object-space error and closed-form translation."
         }
       ]
     },
@@ -3081,6 +3151,31 @@ export const contentGraph: ContentGraph = {
           "target": "kannala-brandt-model",
           "confidence": "medium",
           "caution": "Same year, different fit: polynomial in incidence angle vs Taylor polynomial in image radius.",
+          "mirrored": true
+        }
+      ]
+    },
+    "schweighofer-pinz-planar-pose": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
+    "shape-based-matching": {
+      "prerequisites": [
+        "image-gradient",
+        "image-pyramid",
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "fast-normalized-cross-correlation",
+          "confidence": "medium",
+          "caution": "Argument in the introduction of the shape-matching paper; no head-to-head experiment.",
           "mirrored": true
         }
       ]
@@ -5749,6 +5844,15 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "laser-triangulation": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "homography",
+        "camera-distortion-models"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "monocular-depth-estimation": {
       "prerequisites": [
         "pinhole-camera-model"
@@ -6533,6 +6637,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "nister-five-point": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "fundamental-matrix-eight-point": {
       "usedBy": [],
       "affects": [],
@@ -6729,6 +6841,28 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "scaramuzza-omni-calibration": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "schweighofer-pinz-planar-pose": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "lu-orthogonal-iteration",
+          "confidence": "medium",
+          "caution": "The planar method runs an iterative solver, in its experiments this one, for the first pose and to refine each candidate; it reuses the object-space error and closed-form translation."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "shape-based-matching": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -8231,6 +8365,7 @@ export const contentGraph: ContentGraph = {
         "heikkila-four-step-calibration",
         "kannala-brandt-model",
         "kumar-generalized-rac",
+        "laser-triangulation",
         "mei-rives-omni-calibration",
         "monoslam",
         "ptam",
@@ -8353,6 +8488,7 @@ export const contentGraph: ContentGraph = {
         "loop-zhang-rectification",
         "mast3r",
         "msckf",
+        "nister-five-point",
         "orb-slam",
         "pollefeys-polar-rectification",
         "ptam",
@@ -8456,6 +8592,7 @@ export const contentGraph: ContentGraph = {
         "hartley-projective-rectification",
         "hybrid-2-5d-visual-servoing",
         "kannala-brandt-model",
+        "laser-triangulation",
         "lin-sva-stitching",
         "loop-zhang-rectification",
         "orb-slam",
@@ -8504,6 +8641,7 @@ export const contentGraph: ContentGraph = {
         "puzzleboard",
         "pyramidal-blur-aware-xcorner",
         "rochade",
+        "shape-based-matching",
         "shi-tomasi-corner-detector",
         "shu-topological-grid",
         "sift",
@@ -8529,6 +8667,7 @@ export const contentGraph: ContentGraph = {
         "ptam",
         "pyramidal-blur-aware-xcorner",
         "retinanet",
+        "shape-based-matching",
         "sift",
         "surf",
         "svo",
@@ -8569,6 +8708,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "laser-triangulation": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "monocular-depth-estimation": {
       "usedBy": [
         "depth-anything",
@@ -8590,6 +8737,7 @@ export const contentGraph: ContentGraph = {
         "harris-corner-detector",
         "hough-transform",
         "retinanet",
+        "shape-based-matching",
         "shi-tomasi-corner-detector"
       ],
       "affects": [],
@@ -8672,6 +8820,7 @@ export const contentGraph: ContentGraph = {
         "kannala-brandt-model",
         "kneip-p3p",
         "lambda-twist-p3p",
+        "laser-triangulation",
         "lu-orthogonal-iteration",
         "mei-rives-omni-calibration",
         "midas",
@@ -8685,6 +8834,7 @@ export const contentGraph: ContentGraph = {
         "ptam",
         "pvnet",
         "scaramuzza-omni-calibration",
+        "schweighofer-pinz-planar-pose",
         "steger-tilt-lens-camera-model",
         "stereo-rectification",
         "sturm-plane-based-calibration",
@@ -8731,6 +8881,7 @@ export const contentGraph: ContentGraph = {
         "megapose",
         "monoslam",
         "msckf",
+        "nister-five-point",
         "nocs",
         "object-pose-estimation",
         "orb-slam",
@@ -8739,6 +8890,7 @@ export const contentGraph: ContentGraph = {
         "posecnn",
         "ptam",
         "pvnet",
+        "schweighofer-pinz-planar-pose",
         "stereo-rectification",
         "svo",
         "vggt",
@@ -8779,6 +8931,7 @@ export const contentGraph: ContentGraph = {
         "homography",
         "lin-sva-stitching",
         "lo-ransac",
+        "nister-five-point",
         "nocs",
         "object-pose-estimation",
         "orb-slam",
@@ -8878,7 +9031,8 @@ export const contentGraph: ContentGraph = {
         "homography",
         "longuet-higgins-eight-point",
         "lu-orthogonal-iteration",
-        "msckf"
+        "msckf",
+        "nister-five-point"
       ],
       "affects": [],
       "generalises": [],
@@ -9101,6 +9255,7 @@ export const contentGraph: ContentGraph = {
     "mei-rives-omni-calibration": 2,
     "monoslam": 5,
     "msckf": 5,
+    "nister-five-point": 3,
     "fundamental-matrix-eight-point": 3,
     "ocpad": 2,
     "orb": 3,
@@ -9119,6 +9274,8 @@ export const contentGraph: ContentGraph = {
     "chessboard-x-corner-detection": 2,
     "rufli-blurred-checkerboard-detection": 3,
     "scaramuzza-omni-calibration": 2,
+    "schweighofer-pinz-planar-pose": 2,
+    "shape-based-matching": 2,
     "shi-tomasi-corner-detector": 3,
     "sift": 4,
     "steger-tilt-lens-camera-model": 2,
@@ -9225,6 +9382,7 @@ export const contentGraph: ContentGraph = {
     "wu-deep-checkerboard-detector": 3,
     "xfeat": 2,
     "yolo-v1": 0,
-    "pi0": 5
+    "pi0": 5,
+    "laser-triangulation": 2
   }
 };

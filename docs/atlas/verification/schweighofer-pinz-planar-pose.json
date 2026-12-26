@@ -1,0 +1,300 @@
+{
+  "slug": "schweighofer-pinz-planar-pose",
+  "kind": "algorithm",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "4ac058e5896d822b585ed2cbc71be22abe464c1dc0f5ad9cbffc9d4402075b6f",
+  "sources": [
+    {
+      "id": "schweighofer2006-planar-pose",
+      "cacheFile": "docs/papers/.cache/schweighofer2006-planar-pose.txt",
+      "cacheHash": "184b1b43416a77619e6c0f12729ce0dff4caf7fe5dc327a4155b0a659de35c1e"
+    },
+    {
+      "id": "schweighofer2006-planar-pose",
+      "cacheFile": "docs/papers/.cache/schweighofer2006-planar-pose.pdf",
+      "cacheHash": "48dda116917162b13f8af83a2bcbd7b822b0b87e1d3244c38c028707906238d9"
+    },
+    {
+      "id": "lu2000-orthogonal-iteration",
+      "cacheFile": "docs/papers/.cache/lu2000-orthogonal-iteration.txt",
+      "cacheHash": "ce9f519bb91206abfc7f244dc11796a9b189da01a422d0c40e0684532895c3f4"
+    },
+    {
+      "id": "lu2000-orthogonal-iteration",
+      "cacheFile": "docs/papers/.cache/lu2000-orthogonal-iteration.pdf",
+      "cacheHash": "e5ab161b39dff80951390cc9ad6ea640754b3d7f0f37b6d4b4a599b492cee2be"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.txt",
+      "cacheHash": "85294a7dc84624268d884a5fe6d2a4bca82865dba92ae43336829cab4570b9e7"
+    },
+    {
+      "id": "lepetit2009-epnp",
+      "cacheFile": "docs/papers/.cache/lepetit2009-epnp.pdf",
+      "cacheHash": "5bdd02357c9a65b9b90566335b7279991ecd23fdd82a2aa37e5ef48638d11d4e"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 24,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Calibrated camera, n >= 4 coplanar, non-collinear points",
+      "sourceQuote": "from a minimum of four coplanar but noncollinear points. In practice, there are many",
+      "sourceLocator": "Abstract",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "p_i = (p_ix, p_iy, 0), origin at the model centre; v_i proportional to R p_i + t",
+      "sourceQuote": "located in the model center CM and coincides with the origin of the",
+      "sourceLocator": "Sec. 2, Eq. 1 (PDF p. 1)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The error function of a planar target often has two local minima; both are computed and compared",
+      "sourceQuote": "evidence, that there are, in general, two local minima, we develop",
+      "sourceLocator": "Sec. 1; Sec. 4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "E_os = sum ||(I - V_i)(R p_i + t)||^2 with V_i the projector on the line of sight",
+      "sourceQuote": "and object-space error, as used by [3], [6],",
+      "sourceLocator": "Eq. 3 (PDF p. 1)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "t_opt = G sum (V_j - I) R p_j, G = (1/n)(I - (1/n) sum V_j)^-1",
+      "sourceQuote": "given by",
+      "sourceLocator": "Eq. 4 (PDF p. 3)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "R_t t_1 = (0,0,|t_1|), v~ = R_t v, R~_1 = R_t R_1",
+      "sourceQuote": "Without loss of generality,2 we can multiply both sides of (14) with",
+      "sourceLocator": "Eqs. 14-16 (PDF p. 4)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "phi = arctan(r32/r31), p~ = R_z(phi)^-1 p, R~_1 R_z(phi) = R_z(gamma) R_y(beta)",
+      "sourceQuote": "we see that the second element in the third row of the composed",
+      "sourceLocator": "Eqs. 18, 19, 28, 29 (PDF pp. 4, 7)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "One-angle error E_os(beta) with gamma fixed and translation eliminated",
+      "sourceQuote": "(the rotation about the y-axis)",
+      "sourceLocator": "Eqs. 22-24 (PDF p. 4)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "R_z(gamma) only rotates about the optical axis and leaves the geometry unchanged",
+      "sourceQuote": "optical axis of the camera. This rotation leaves the geometric",
+      "sourceLocator": "Sec. 4, Eq. 21",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "b = tan(beta/2) and the rational R_y(b)",
+      "sourceQuote": "By plugging this into (24), we get a function",
+      "sourceLocator": "Eq. 25 (PDF p. 4)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Minima are the real roots with positive second derivative, at most two",
+      "sourceQuote": "are up to two minima, which are selected as those stationary",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Procedure steps 1-7",
+      "sourceQuote": "Use all poses P",
+      "sourceLocator": "Sec. 4, steps 1-7 (PDF p. 4)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "First pose must place the model in front; the paper filters its exhaustive search this way",
+      "sourceQuote": "with a valid physical interpretation, i.e., solutions where all the",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The second minimum depends on tilt, distance, noise and point layout",
+      "sourceQuote": "analysis of our special case (coplanar points in front of the camera",
+      "sourceLocator": "Secs. 2, 3, 4.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Exists under full perspective",
+      "sourceQuote": "We show that pose ambiguities exist also for cases with wide angle",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Noise-free: one solution up to about 15 degrees, although Fig. 7 already shows two-solution cases below that",
+      "sourceQuote": "find one unique solution if the image",
+      "sourceLocator": "Sec. 5.2, Fig. 7 (PDF p. 6: 0.93 at 7.5, 0.86 at 10.5, 0.52 at 13.5 degrees)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "With 2-pixel noise more than 35 % of near-frontal cases still have two",
+      "sourceQuote": "than 35 percent of two solutions for 2 pixels Gaussian noise. For",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Exhaustive search at the same noise: two minima in about 80 % of cases below 20 degrees; not reconciled by the paper",
+      "sourceQuote": "are at least 80 percent of cases with two minima. This is similar to",
+      "sourceLocator": "Sec. 5.1, Fig. 4a (PDF p. 5: 0.80 at 5, 0.83 at 15 degrees)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Two-minima bound is numerical evidence, not a proof",
+      "sourceQuote": "we found not a single case with more than two local minima of E",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Correct-pose rate falls from 100 % to 83.7 % at 6 pixels",
+      "sourceQuote": "decreases down to 83.7 percent for 6 pixels Gaussian noise. Results",
+      "sourceLocator": "Sec. 5.2, Fig. 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Selection assumes the correct minimum has the lower error",
+      "sourceQuote": "be above zero, but in cases of two local minima, the error should be",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Iterative solvers without the second search, orthogonal iteration included, stay just above 50 %",
+      "sourceQuote": "these algorithms is just above 50 percent. Only the POSIT algorithm",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "At 2 px the rate drops below 95 % between 10 and 20 degrees, the transition from one to two minima",
+      "sourceQuote": "from 10 to 20 degrees. This effect is caused by noise that influences",
+      "sourceLocator": "Sec. 5.2, Fig. 8",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "EPnP's authors combine the method with orthogonal iteration for planar targets",
+      "sourceQuote": "refer to this combined algorithm as SP + LHM, which",
+      "sourceLocator": "Sec. 5.1.2",
+      "sourceId": "lepetit2009-epnp",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c011",
+      "claim": "dE/db = 0 is a polynomial of degree four; the page derives q(b) = -n3 b^4 + (4n4-2n2) b^3 + 3(n3-n1) b^2 + (2n2-4n0) b + n1",
+      "sourceQuote": "which is a polynomial of degree four and can be easily solved.",
+      "sourceLocator": "Eq. 26",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "E = N/(1+b^2)^2 gives E' = [N'(1+b^2) - 4bN]/(1+b^2)^3; the b^5 terms 4n4 cancel and the rest is q(b). Its minima equalled a brute-force scan of the tilt in 600/600 cases."
+    },
+    {
+      "id": "c013",
+      "claim": "equivalently q'(b) > 0",
+      "sourceQuote": "are up to two minima, which are selected as those stationary",
+      "sourceLocator": "Sec. 4.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "at a root E'' = q'/(1+b^2)^3, same sign. Correct."
+    },
+    {
+      "id": "c015",
+      "claim": "Step 5: R = R_t^T R_z(gamma) R_y(beta) R_z(phi)^T, t = R_t^T t~_opt",
+      "sourceQuote": "5. Undo the transformations of Steps 1 and 2 for all local",
+      "sourceLocator": "Sec. 4, step 5",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "from R~_1 = R_t R_1 and R~_1 R_z(phi) = R_z R_y. The paper only says to undo the transformations (it writes Steps 1 and 2; they are 2 and 3). Checked: translation agrees with Eq. 4 to 1e-12."
+    },
+    {
+      "id": "c016",
+      "claim": "Rust listing: candidate poses, sin/cos evaluation covering 180 degrees",
+      "sourceQuote": "which is a polynomial of degree four and can be easily solved.",
+      "sourceLocator": "Secs. 4, 4.1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "compiled from the page with nalgebra 0.33; candidates equal a brute-force scan in 600/600 cases at 0, 2 and 6 px, 70 % of them with the model normal facing the camera. With orthogonal iteration the full method returned the lowest minimum found by random restarts in 399/400 re-run cases with full convergence."
+    },
+    {
+      "id": "c018",
+      "claim": "(R, t) -> (R diag(-1,-1,1), -t) leaves E_os unchanged, and a mirrored first pose leads to mirrored candidates",
+      "sourceQuote": "and object-space error, as used by [3], [6],",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "for z = 0 points R diag(-1,-1,1) p = -R p, so every residual changes sign only. Numerically: equal E_os; 0 of 1124 candidates behind the camera from a front pose, 185 of 185 behind from a mirrored one."
+    },
+    {
+      "id": "c029",
+      "claim": "Counting steps 1 and 6, two or three runs of the iterative solver plus one quartic",
+      "sourceQuote": "Estimate a first pose",
+      "sourceLocator": "Sec. 4, steps 1, 4, 6",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true,
+      "note": "one run for the first pose plus one refinement per minimum (one or two). Correct; worded as a count."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "full verification; equations and Figs. 4, 5, 7, 8 checked on the rendered PDF pages; listing extracted from the page and run. Corrected before this ledger: the behind-camera filter (belongs on the first pose), derivations now worded as such, the 80 % count of Fig. 4a added"
+}

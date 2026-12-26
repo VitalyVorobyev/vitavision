@@ -31,6 +31,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Calibration Changed the Target"
     },
     {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    },
+    {
       "slug": "slam-from-filters-to-learned-bundle-adjustment",
       "title": "SLAM from Filters to Learned Bundle Adjustment"
     },
@@ -52,6 +56,36 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     }
   ],
   "zhang-planar-calibration": [
+    {
+      "slug": "calibration-changed-the-target",
+      "title": "Calibration Changed the Target"
+    }
+  ],
+  "heikkila-four-step-calibration": [
+    {
+      "slug": "calibration-changed-the-target",
+      "title": "Calibration Changed the Target"
+    }
+  ],
+  "apriltag": [
+    {
+      "slug": "calibration-changed-the-target",
+      "title": "Calibration Changed the Target"
+    }
+  ],
+  "aruco-fiducial-markers": [
+    {
+      "slug": "calibration-changed-the-target",
+      "title": "Calibration Changed the Target"
+    }
+  ],
+  "mei-rives-omni-calibration": [
+    {
+      "slug": "calibration-changed-the-target",
+      "title": "Calibration Changed the Target"
+    }
+  ],
+  "steger-tilt-lens-camera-model": [
     {
       "slug": "calibration-changed-the-target",
       "title": "Calibration Changed the Target"
@@ -375,6 +409,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
   ],
   "epipolar-geometry": [
     {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    },
+    {
       "slug": "forty-years-against-outliers",
       "title": "Forty Years Against Outliers"
     },
@@ -407,6 +445,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
   ],
   "fundamental-matrix-eight-point": [
     {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    },
+    {
       "slug": "forty-years-against-outliers",
       "title": "Forty Years Against Outliers"
     }
@@ -417,11 +459,19 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Forty Years Against Outliers"
     },
     {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    },
+    {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
     }
   ],
   "fischler-bolles-ransac": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    },
     {
       "slug": "forty-years-against-outliers",
       "title": "Forty Years Against Outliers"
@@ -715,6 +765,58 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "SLAM from Filters to Learned Bundle Adjustment"
     }
   ],
+  "fast-normalized-cross-correlation": [
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    }
+  ],
+  "shape-based-matching": [
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    }
+  ],
+  "hough-transform": [
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    }
+  ],
+  "image-gradient": [
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    }
+  ],
+  "canny-edge-detector": [
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    },
+    {
+      "slug": "where-did-the-inductive-bias-go",
+      "title": "Where Did the Inductive Bias Go?"
+    }
+  ],
+  "trujillo-partial-area-edge": [
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    }
+  ],
+  "fitzgibbon-direct-ellipse-fit": [
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    }
+  ],
+  "laser-triangulation": [
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    }
+  ],
   "object-pose-estimation": [
     {
       "slug": "object-pose-from-registration-to-novel-objects",
@@ -744,6 +846,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     }
   ],
   "epnp": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    },
     {
       "slug": "object-pose-from-registration-to-novel-objects",
       "title": "Object Pose: From Registration to Novel Objects"
@@ -1003,6 +1109,52 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "SLAM from Filters to Learned Bundle Adjustment"
     }
   ],
+  "kneip-p3p": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    }
+  ],
+  "lambda-twist-p3p": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    }
+  ],
+  "lu-orthogonal-iteration": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    }
+  ],
+  "schweighofer-pinz-planar-pose": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    }
+  ],
+  "nister-five-point": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    }
+  ],
+  "hartley-sturm-triangulation": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    }
+  ],
+  "colmap": [
+    {
+      "slug": "camera-pose-propose-then-choose",
+      "title": "Solvers Propose, Tests Choose"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
+    }
+  ],
   "feature-matching": [
     {
       "slug": "the-geometry-pipeline-collapses",
@@ -1010,12 +1162,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     }
   ],
   "pose-estimation": [
-    {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
-    }
-  ],
-  "colmap": [
     {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
@@ -1119,12 +1265,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Vision Under a Latency Budget"
     }
   ],
-  "canny-edge-detector": [
-    {
-      "slug": "where-did-the-inductive-bias-go",
-      "title": "Where Did the Inductive Bias Go?"
-    }
-  ],
   "convolutional-neural-network": [
     {
       "slug": "where-did-the-inductive-bias-go",
@@ -1192,6 +1332,11 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "step": 3
       },
       {
+        "slug": "heikkila-four-step-calibration",
+        "title": "Heikkilä–Silvén Four-Step Camera Calibration",
+        "step": 4
+      },
+      {
         "slug": "kannala-brandt-model",
         "title": "Kannala–Brandt Generic Camera Model",
         "step": 4
@@ -1200,6 +1345,26 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "scaramuzza-omni-calibration",
         "title": "Scaramuzza Omnidirectional Camera Calibration",
         "step": 5
+      },
+      {
+        "slug": "mei-rives-omni-calibration",
+        "title": "Mei–Rives Omnidirectional Camera Calibration",
+        "step": 5
+      },
+      {
+        "slug": "steger-tilt-lens-camera-model",
+        "title": "Steger Camera Model for Tilt Lenses",
+        "step": 6
+      },
+      {
+        "slug": "aruco-fiducial-markers",
+        "title": "ArUco Fiducial Markers",
+        "step": 7
+      },
+      {
+        "slug": "apriltag",
+        "title": "AprilTag",
+        "step": 7
       }
     ]
   },
@@ -1738,6 +1903,56 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
       }
     ]
   },
+  "measuring-with-a-camera": {
+    "title": "Measuring With a Camera",
+    "pages": [
+      {
+        "slug": "fast-normalized-cross-correlation",
+        "title": "Fast Normalized Cross-Correlation",
+        "step": 1
+      },
+      {
+        "slug": "shape-based-matching",
+        "title": "Shape-Based Matching",
+        "step": 1
+      },
+      {
+        "slug": "image-gradient",
+        "title": "Image Gradient",
+        "step": 1
+      },
+      {
+        "slug": "hough-transform",
+        "title": "Hough Transform for Lines",
+        "step": 2
+      },
+      {
+        "slug": "canny-edge-detector",
+        "title": "Canny Edge Detector",
+        "step": 2
+      },
+      {
+        "slug": "trujillo-partial-area-edge",
+        "title": "Partial-Area Subpixel Edge Location",
+        "step": 3
+      },
+      {
+        "slug": "fitzgibbon-direct-ellipse-fit",
+        "title": "Direct Least-Squares Ellipse Fitting",
+        "step": 4
+      },
+      {
+        "slug": "ransac",
+        "title": "RANSAC",
+        "step": 4
+      },
+      {
+        "slug": "laser-triangulation",
+        "title": "Laser Triangulation",
+        "step": 5
+      }
+    ]
+  },
   "object-pose-from-registration-to-novel-objects": {
     "title": "Object Pose: From Registration to Novel Objects",
     "pages": [
@@ -2010,6 +2225,71 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "droid-slam",
         "title": "DROID-SLAM",
         "step": 6
+      }
+    ]
+  },
+  "camera-pose-propose-then-choose": {
+    "title": "Solvers Propose, Tests Choose",
+    "pages": [
+      {
+        "slug": "fischler-bolles-ransac",
+        "title": "Fischler–Bolles RANSAC",
+        "step": 1
+      },
+      {
+        "slug": "kneip-p3p",
+        "title": "Kneip P3P: Direct Perspective-Three-Point Solver",
+        "step": 2
+      },
+      {
+        "slug": "lambda-twist-p3p",
+        "title": "Lambda Twist: Cubic-Based Perspective-Three-Point Solver",
+        "step": 2
+      },
+      {
+        "slug": "epnp",
+        "title": "EPnP: O(n) Perspective-n-Point",
+        "step": 3
+      },
+      {
+        "slug": "lu-orthogonal-iteration",
+        "title": "Orthogonal Iteration: Globally Convergent PnP",
+        "step": 3
+      },
+      {
+        "slug": "schweighofer-pinz-planar-pose",
+        "title": "Schweighofer–Pinz Planar Pose",
+        "step": 4
+      },
+      {
+        "slug": "epipolar-geometry",
+        "title": "Epipolar Geometry",
+        "step": 5
+      },
+      {
+        "slug": "fundamental-matrix-eight-point",
+        "title": "Normalised Eight-Point Algorithm",
+        "step": 5
+      },
+      {
+        "slug": "nister-five-point",
+        "title": "Nistér Five-Point Relative Pose",
+        "step": 5
+      },
+      {
+        "slug": "hartley-sturm-triangulation",
+        "title": "Hartley–Sturm Optimal Two-View Triangulation",
+        "step": 6
+      },
+      {
+        "slug": "bundle-adjustment",
+        "title": "Bundle Adjustment",
+        "step": 7
+      },
+      {
+        "slug": "colmap",
+        "title": "COLMAP",
+        "step": 7
       }
     ]
   },

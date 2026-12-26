@@ -2,13 +2,10 @@ import { useCallback, useMemo } from "react";
 import { useLocation, useSearchParams } from "react-router";
 import { migrateLegacyConfig } from "../components/editor/algorithms/legacyConfig";
 import { ALGORITHM_MANIFEST, DEFAULT_ALGORITHM_ID } from "../components/editor/algorithms/registry";
+import { toBase64Url } from "../lib/editorLink";
 import type { SampleId } from "../store/editor/useEditorStore";
 
 /* ── base64url helpers ───────────────────────────────────────── */
-
-function toBase64Url(json: string): string {
-    return btoa(json).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
 
 function fromBase64Url(b64: string): string {
     const padded = b64.replace(/-/g, "+").replace(/_/g, "/");

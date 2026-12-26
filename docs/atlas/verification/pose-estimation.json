@@ -1,9 +1,9 @@
 {
   "slug": "pose-estimation",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "c3651c7f69114805758625c4e35fb45283d551343cee92913311f9e00e74a0b0",
+  "pageHash": "c765caaf5417891f0934a2bed1600b7d73993e39acf567f9634f6cc34ed8f1b1",
   "sources": [
     {
       "id": "lepetit2009-epnp",
@@ -46,6 +46,26 @@
       "cacheHash": "57d7c3f0784e4c166d076905cb74251ca536f1876ce35618b6c42e2c7e323856"
     },
     {
+      "id": "nister2004-five-point",
+      "cacheFile": "docs/papers/.cache/nister2004-five-point.txt",
+      "cacheHash": "a8c764cfb843bc2403c4a684fb8fe2ba503b87583099bd1eefc05fe169fae5fb"
+    },
+    {
+      "id": "nister2004-five-point",
+      "cacheFile": "docs/papers/.cache/nister2004-five-point.pdf",
+      "cacheHash": "a23c9fc9621f972d4a8da958f7d465f41760e2f8f80d52e8f176aed7ea032b30"
+    },
+    {
+      "id": "schweighofer2006-planar-pose",
+      "cacheFile": "docs/papers/.cache/schweighofer2006-planar-pose.txt",
+      "cacheHash": "184b1b43416a77619e6c0f12729ce0dff4caf7fe5dc327a4155b0a659de35c1e"
+    },
+    {
+      "id": "schweighofer2006-planar-pose",
+      "cacheFile": "docs/papers/.cache/schweighofer2006-planar-pose.pdf",
+      "cacheHash": "48dda116917162b13f8af83a2bcbd7b822b0b87e1d3244c38c028707906238d9"
+    },
+    {
       "id": "fusiello2000-compact-rectification",
       "cacheFile": "docs/papers/.cache/fusiello2000-compact-rectification.txt",
       "cacheHash": "22490f0853ad528112b86241ab5f6bd53f276450805ca5ba848e77c2f99ae27f"
@@ -68,7 +88,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 36,
+    "match": 43,
     "derived": 3,
     "mismatch": 0,
     "not-in-source": 1,
@@ -260,35 +280,11 @@
       "quoteVerified": true
     },
     {
-      "id": "c027",
-      "claim": "A planar target inclined to the image plane suffers from a pose ambiguity that does not arise for a fronto-parallel plane (proved by Schweighofer and Pinz, as reported in EPnP, Sec. 5.1.2).",
-      "sourceQuote": "ence points lie on a plane, camera pose suffers from an",
-      "sourceLocator": "Sec. 5.1.2",
-      "sourceId": "lepetit2009-epnp",
-      "quoteVerified": true
-    },
-    {
-      "id": "c029",
-      "claim": "For the eight-point algorithm, coplanar or collinear configurations similarly cause rank loss",
-      "sourceQuote": "as many as four of the points lie in a straight line, or if as many as",
-      "sourceLocator": "p. 134, degenerate configurations paragraph",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true
-    },
-    {
       "id": "c030",
       "claim": "PnP solvers and the eight-point algorithm are sensitive to mismatched correspondences. EPnP's authors run RANSAC over 7-correspondence subsets with EPnP as the hypothesis solver (Sec. 5.2).",
       "sourceQuote": "sets made of 7 correspondences from which we estimate the",
       "sourceLocator": "Sec. 5.2",
       "sourceId": "lepetit2009-epnp",
-      "quoteVerified": true
-    },
-    {
-      "id": "c032",
-      "claim": "the minimal relative-pose solver is the five-point algorithm",
-      "sourceQuote": "coordinates of just five distinguishable points; but actually",
-      "sourceLocator": "p. 133, intro",
-      "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true
     },
     {
@@ -362,6 +358,86 @@
       "sourceLocator": "p. 134 (PDF p.2), final paragraph",
       "sourceId": "longuet-higgins1981-eight-point",
       "quoteVerified": true
+    },
+    {
+      "id": "g001",
+      "claim": "The error function of a planar target often has two local minima, also under full perspective; an iterative solver may return the wrong pose",
+      "sourceQuote": "search for a minimum of E",
+      "sourceLocator": "Sec. 4; Sec. 1",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "g002",
+      "claim": "The evidence is numerical, not a proof",
+      "sourceQuote": "we found not a single case with more than two local minima of E",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "g003",
+      "claim": "The second minimum depends on tilt, distance, noise and point layout, with no sharp tilt threshold",
+      "sourceQuote": "want to mention explicitly that the number of solutions (one",
+      "sourceLocator": "Sec. 4.1; Fig. 7 (gradual transition)",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "g004",
+      "claim": "With 2-pixel noise more than 35 % of near-frontal cases in one synthetic test have two solutions",
+      "sourceQuote": "than 35 percent of two solutions for 2 pixels Gaussian noise. For",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "g005",
+      "claim": "and about 80 % in another",
+      "sourceQuote": "are at least 80 percent of cases with two minima. This is similar to",
+      "sourceLocator": "Sec. 5.1, Fig. 4a",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "g006",
+      "claim": "The method computes both and keeps the one with the lower error",
+      "sourceQuote": "7. Decide the final and correct pose, which has the lowest",
+      "sourceLocator": "Sec. 4, step 7",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
+    },
+    {
+      "id": "g007",
+      "claim": "Coplanar or collinear configurations cause rank loss for the eight-point algorithm",
+      "sourceQuote": "as many as four of the points lie in a straight line, or if as many as",
+      "sourceLocator": "p. 134",
+      "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g008",
+      "claim": "The calibrated five-point solver is not defeated by coplanar points",
+      "sourceQuote": "The 5-point method is essentially unaffected by the pla-",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g009",
+      "claim": "The minimal relative-pose solver is the five-point algorithm, with up to ten candidate essential matrices",
+      "sourceQuote": "there are at most ten solutions and that there are ten solu-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g010",
+      "claim": "schweighofer-pinz-planar-pose: absolute pose from a planar target with both minima evaluated",
+      "sourceQuote": "and robust pose estimation from a planar target. In the experimental evaluation, this",
+      "sourceLocator": "Abstract",
+      "sourceId": "schweighofer2006-planar-pose",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -432,5 +508,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "2026-12-26: new and changed statements checked by claude-opus-5-6 (ids g...); other items carried over from the ledger of 2026-12-22"
 }

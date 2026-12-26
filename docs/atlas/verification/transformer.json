@@ -1,9 +1,9 @@
 {
   "slug": "transformer",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "df9da93c73ea402e0669dc6988c46ba91f4ef1fecf32da55f69b704472b57d03",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "131d8096fdca4e3ae858401114f2222dc525f67084fcb1e037b88318569ce3ec",
   "sources": [
     {
       "id": "vaswani2017-attention",
@@ -239,11 +239,26 @@
       "id": "wang2025-vggt",
       "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
       "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.txt",
+      "cacheHash": "c61347a5b92de4ff5437ef0c928d7cc84c1e6ed9a7d6410b67d3fd162d705541"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.html",
+      "cacheHash": "b8fffbe01989377fc7ce1f98a2f76571bc4b78ecef5f9b448397f7679f18b092"
+    },
+    {
+      "id": "cheng2021-maskformer",
+      "cacheFile": "docs/papers/.cache/cheng2021-maskformer.pdf",
+      "cacheHash": "9f6e06631b70cad77b65dd80699a1ac89e82c4bb4818be6957c657675f615509"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 67,
+    "match": 71,
     "derived": 5,
     "mismatch": 0,
     "not-in-source": 0,
@@ -785,6 +800,38 @@
       "sourceLocator": "§3.1, Eq. 4 (PDF p.3-4)",
       "sourceId": "dosovitskiy2020-vit",
       "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "maskformer: DETR-style transformer decoder",
+      "sourceQuote": "Transformer decoder. We use the same Transformer decoder design as DETR [4]. The N query",
+      "sourceLocator": "Sec. 4.1, 'Transformer decoder'",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "maskformer: N = 100 queries",
+      "sourceQuote": "encoding. We use 6 Transformer decoder layers with 100 queries by default, and, following DETR,",
+      "sourceLocator": "Sec. 4.1, 'Transformer decoder' (default setting)",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "each query predicts one (binary mask, class) pair",
+      "sourceQuote": "predict a set of binary masks, each associated with a single class prediction",
+      "sourceLocator": "Sec. 1; Sec. 3.3 (N per-segment embeddings give N class predictions and N mask embeddings)",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "trained by bipartite matching",
+      "sourceQuote": "experiments, we found that a bipartite matching-based assignment demonstrates better results than",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "cheng2021-maskformer",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -836,5 +883,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Batch 7: first pass, two fix rounds, final check"
+  "runNote": "Batch 7: first pass, two fix rounds, final check; 2026-12-26: targeted check of the added /atlas links and 4 new items (claude-opus-5-6), other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

@@ -1,9 +1,9 @@
 {
   "slug": "structure-tensor",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "39b1cea45ee5b911f46f3fcb24e518fb60e793ae5642ff42ba61763ee19a6f9a",
+  "pageHash": "be59cf64e8fdda167c0de8d176316819ba5bc8d0400109e9c910eed3c8f9731e",
   "sources": [
     {
       "id": "harris1988-corner",
@@ -518,5 +518,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5); 2026-12-26: targeted check of the added /atlas links and 0 new items (claude-opus-5-6), other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

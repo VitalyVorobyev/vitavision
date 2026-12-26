@@ -1,0 +1,865 @@
+{
+  "slug": "chen1987-structured-light",
+  "kind": "note",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5",
+  "pageHash": "452c287c5c83283793d450b3b28184449496a53a1da1191b3248583b6694a62b",
+  "sources": [
+    {
+      "id": "chen1987-structured-light",
+      "cacheFile": "docs/papers/.cache/chen1987-structured-light.txt",
+      "cacheHash": "fb19dbcb08626f0e7ccd8f3d66c0d28229fadea6899ef1595284ad546fd46393"
+    },
+    {
+      "id": "chen1987-structured-light",
+      "cacheFile": "docs/papers/.cache/chen1987-structured-light.pdf",
+      "cacheHash": "d8ccd403a1cd076753d20d87bd03e6c6d03d95d7eff8ab1252c2d64236ece5e8"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 81,
+    "derived": 13,
+    "mismatch": 1,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Title, authors C. H. Chen and A. C. Kak, 1987; printed pages 807-815",
+      "sourceQuote": "C. H. Chen and A. C. Kak",
+      "sourceLocator": "p. 807",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Portable light-stripe unit held and moved by a six-degree-of-freedom robot",
+      "sourceQuote": "structured light unit that can be picked up by the robot when",
+      "sourceLocator": "§1, p. 807, Fig. 1",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Camera plus projector that throws a plane of light; its intersection with an object is a stripe recorded in the image",
+      "sourceQuote": "jector and a camera. The light projector throws a plane of",
+      "sourceLocator": "§1, p. 807",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "U = (u, v, 1): u = row index, v = column index, origin at the image centre",
+      "sourceQuote": "convenient definition consists of using the row index u and",
+      "sourceLocator": "§2, p. 810",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Calibration input: image coordinates of stripe end points on edges whose line equations are known, from several robot positions",
+      "sourceQuote": "coordinates of the top edges of these objects are known to the",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Output: 3-D coordinates collected into a range map",
+      "sourceQuote": "nates are then collectedinto a range map.",
+      "sourceLocator": "§4, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Precondition: pin-hole camera model",
+      "sourceQuote": "is only valid under the conditionthat it be possible to use the",
+      "sourceLocator": "§2, p. 810",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Camera focus is the centre of projection; light plane s and image plane r are related by a 2-D projectivity",
+      "sourceQuote": "plane s and the camera image plane as plane r . [This model",
+      "sourceLocator": "§2, p. 810, Fig. 6",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Calibration finds T_cb without measuring positions or orientations of camera and projector",
+      "sourceQuote": "find this matrix without recourse to actually measuring these",
+      "sourceLocator": "§3, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Calibration needs only points on known 3-D lines, not known 3-D points",
+      "sourceQuote": "for the world coordinates of the illuminated object point on",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "(A,B;C,D) = AC/BC * BD/AD",
+      "sourceQuote": "(A,B;C,D)=-.-",
+      "sourceLocator": "§2, p. 808",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eqs. 1-a, 1-b: invariance of the cross ratio",
+      "sourceQuote": "property that follows from projectivity is the invariance of",
+      "sourceLocator": "eqs. 1-a, 1-b, p. 808",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 2: (A,B;C,X) = (A',B';C',X')",
+      "sourceQuote": "(A,B;C,X)=(A’,B’;C’,X’)",
+      "sourceLocator": "eq. 2, p. 808",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 3 in line coordinates",
+      "sourceQuote": "( a - c ) (b - x )",
+      "sourceLocator": "eq. 3, p. 809",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "alpha, beta; a11 = alpha a' - beta b', a12 = ab' beta - a'b alpha, a21 = alpha - beta, a22 = a beta - b alpha",
+      "sourceQuote": "a11=aa’-pb’,a12=ab’p-a’ba,a21=a-p,a22=aP-ba.",
+      "sourceLocator": "p. 809",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 4: homogeneous 1-D map, rho != 0",
+      "sourceQuote": "x ’ = a11x +a12",
+      "sourceLocator": "eq. 4, p. 809",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Three point pairs fix a 1-D projectivity",
+      "sourceQuote": "points on a second line, there is one and only one pro-",
+      "sourceLocator": "§2, p. 808",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Four non-collinear point pairs fix a 2-D projectivity",
+      "sourceQuote": "Given four distinct non-collinear points on a plane and",
+      "sourceLocator": "§2, p. 810",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 5: inverse-direction 3x3 map with entries e_ij",
+      "sourceQuote": "roles of X and X’, the above generic equation is still valid,",
+      "sourceLocator": "eq. 5, p. 810",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Third rows are typeset e21 e22 e33 and a21 a22 a33",
+      "sourceQuote": "I a 2 I u22 a 3 ]",
+      "sourceLocator": "p. 810",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "F_s from F_b by translation and rotation, origin on the light plane, xy plane aligned; F_2s is its xy plane",
+      "sourceQuote": "plane s . Since F , is defined with respect to the base coordi-",
+      "sourceLocator": "§2, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 6: 4x3 embedding (x1,x2,0,x3)",
+      "sourceQuote": "conversion of X from i t s two dimensional homogeneous",
+      "sourceLocator": "eq. 6, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 7: X_b = F_s X_s, F_s is 4x4",
+      "sourceQuote": ".xb = F , .xs",
+      "sourceLocator": "eq. 7, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 8: rho (x,y,z,1)^T = T_cb (u,v,1)^T, T_cb 4x3",
+      "sourceQuote": "a light stripe point X b in the robot base coordinate frame.",
+      "sourceLocator": "eq. 8, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "T_cb depends on positions and orientations of camera and projector",
+      "sourceQuote": "upon both the positions and the orientations of the camera",
+      "sourceLocator": "§3, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "t43 can be set to 1 because of rho; eleven unknowns",
+      "sourceQuote": "able p in equation (8), we can set t43 in Tcb equal to-1 and",
+      "sourceLocator": "§3, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "A 3x4 matrix gives the image point; the reverse gives only the direction to the object point",
+      "sourceQuote": "image to the world, it is only possible to calculate the direc-",
+      "sourceLocator": "§1, p. 807",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The 4x3 map is \"reversible\"",
+      "sourceQuote": "that is reversible. This",
+      "sourceLocator": "§1, p. 807",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Eq. 9: x, y, z = T_i.U / T_4.U",
+      "sourceQuote": "and eliminating the free variablep, we have",
+      "sourceLocator": "eq. 9, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 10: T_1.U - x T_4.U = 0 etc.",
+      "sourceQuote": "linear equations in terms of the eleven coefficients of Tcb.",
+      "sourceLocator": "eq. 10, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Four points give twelve equations for eleven unknowns",
+      "sourceQuote": "twelve equations for the eleven unknowns. This number is",
+      "sourceLocator": "§3, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "det[X_b^1 X_b^2 X_b^3 X_b^4] = 0; one coordinate determined by the other eleven, one equation redundant, any eleven give the same solution",
+      "sourceQuote": "consequence, we can use any eleven equations and arrive at",
+      "sourceLocator": "§3, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 11: line as the intersection of two planes",
+      "sourceQuote": "of two planes, it is described by the following two equations",
+      "sourceLocator": "eq. 11, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "a_i T1.U + b_i T2.U + c_i T3.U = d_i T4.U, i = 1,2",
+      "sourceQuote": "a 2 T,.U + b 2 T2.U + c2 T3.U = d2 T4.U",
+      "sourceLocator": "p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "At least six calibration lines give an over-determined system; they need not be different physical lines",
+      "sourceQuote": "necessary to use six different calibration lines, although one",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Exact locations of line beginnings and ends not needed \"as long as their relative separations are known\"",
+      "sourceQuote": "long as their relative separations are known.",
+      "sourceLocator": "§1, p. 808",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Flat trapezoidal object, permanently mounted; no two top edges parallel",
+      "sourceQuote": "edges of the top-surface are parallel to each other. The end",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Top surface not parallel to the light plane",
+      "sourceQuote": "object whose top surface is not parallel to the light plane of",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Only two distinct, non-parallel edges are used",
+      "sourceQuote": "generating two calibration lines from any single viewpoint.",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Steps 1-3: record tool-centre frame, project, end points on the two lines, four linear equations",
+      "sourceQuote": "in the two line equations; this gives us four linear equa-",
+      "sourceLocator": "§3, pp. 812-813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Step 4: right side becomes (d_i - a_i dx - b_i dy - c_i dz) T4.U",
+      "sourceQuote": "(d2- a2dx - b2dy - c2dz)T4.U",
+      "sourceLocator": "§3, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Step 5: IMSL subroutine llbqf",
+      "sourceQuote": "Call the IMSL subroutine llbqf to find the best estimate",
+      "sourceLocator": "§3, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The estimate refers to the scanner at its initial position only",
+      "sourceQuote": "respect to the scanner at the initial position only. We will",
+      "sourceLocator": "§3, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Linear scanning: orientation fixed, equal position steps; both strategies used in the lab",
+      "sourceQuote": "scanner is fixed, only its position is changed equally between",
+      "sourceLocator": "§4, p. 813, Fig. 8",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Rotational scanning: fixed position, equal increments about the wrist-joint axis; z axis of F_t aligned with it",
+      "sourceQuote": "of F, aligns with the axis of the robot's wrist joint. For the",
+      "sourceLocator": "§4, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "H_d matrix",
+      "sourceQuote": "This movement can be writtenas a translation transformation",
+      "sourceLocator": "§4, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "R_delta matrix",
+      "sourceQuote": "we can write down the following for a rotational transforma-",
+      "sourceLocator": "§4, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Eq. 12: T_ct = (F_tc)^-1 T_cb",
+      "sourceQuote": "to a matrix Tct, which is defined in the tool-center coordinate",
+      "sourceLocator": "eq. 12, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "F_tj = F_t0 (H_d)^j and eq. 13",
+      "sourceQuote": "let j denote the j f h projection in a scan. In linear scanning,",
+      "sourceLocator": "eq. 13, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Eq. 14: X_b = F_t0 (R_delta)^j T_ct U",
+      "sourceQuote": "Similarly, for rotational scanning, we have",
+      "sourceLocator": "eq. 14, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Column index v recorded in each row; [x(u,j), y(u,j), z(u,j)]",
+      "sourceQuote": "projection during scanning, we record the column index v of",
+      "sourceLocator": "§4, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "480 x 512 image and 80 projections give a 480 x 80 range map",
+      "sourceQuote": "map of size 480x80. Now consider the range mapof a scene",
+      "sourceLocator": "§4, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Movement direction should be perpendicular to the image column direction for an orthogonal parametrization; matters for 3-D edge operators",
+      "sourceQuote": "will form an orthogonal parametrization of the surface. This",
+      "sourceLocator": "§4, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Unrealistic to assume the pin-hole model holds perfectly, especially with zoom lenses; may be no unique centre of projection",
+      "sourceQuote": "questionable validity, especially when zoom lenses are",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Nonlinear lens distortion not modelled",
+      "sourceQuote": "account any nonlinear lens distortions in our development of",
+      "sourceLocator": "§5, p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Accuracy no better than the robot's absolute accuracy",
+      "sourceQuote": "no better than the absolute accuracy of the robot.",
+      "sourceLocator": "§1, p. 807",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Precise joint calibration \"no longer critical\" for range-mapping accuracy",
+      "sourceQuote": "that the robot joints be calibrated precisely, at least from the",
+      "sourceLocator": "§1, p. 808",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Stripe end points correspond to the two edges",
+      "sourceQuote": "the light stripe, whose two end points must lie on the",
+      "sourceLocator": "§3, step 2, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Point-location errors mean coplanarity cannot be guaranteed; T_cb \"can not be found exactly\"",
+      "sourceQuote": "coplanarity can not be completely guaranteed.",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Stripe thickness and digitization give a non-zero image-location error",
+      "sourceQuote": "stripe and other digitization aspects of camera imaging,",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Distortions matter for points usually farther than two feet; Tsai cited",
+      "sourceQuote": "camera lens, usually farther than two feet. Lens nonlinearities",
+      "sourceLocator": "§5, p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Accuracy depends on distance and orientation relative to the scan direction",
+      "sourceQuote": "measurements can be made depend upon the distance of the",
+      "sourceLocator": "§5, p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Discrete robot positions may mean no allowed light plane hits a calibration point",
+      "sourceQuote": "light planes emitted from any of the allowed positions of the",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Linear least squares minimising the residual of eq. 10 or the line equations",
+      "sourceQuote": "tion (10). This is equivalent to a linear least square problem,",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Sony DC-37 CCD camera and infrared projector",
+      "sourceQuote": "consists of a Sony DC-37 CCD camera and an infrared pro-",
+      "sourceLocator": "§5, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Initial position about 20 inches above the table",
+      "sourceQuote": "its initial position, which is about 20 inches above the table.",
+      "sourceLocator": "§5, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Three stripes at heights 20, 14, 8 and 2 inches: 12 stripes",
+      "sourceQuote": "different heights, -- 20, 14, 8 and 2 inches -- above the work",
+      "sourceLocator": "§5, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "About one minute of data collection, about 3 seconds of computation",
+      "sourceQuote": "for processing this information is about 3 seconds.",
+      "sourceLocator": "§5, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Only relative accuracy evaluated; absolute accuracy mixes vision and robot-arm calibration",
+      "sourceQuote": "cies of both the vision calibration and the robot arm calibra-",
+      "sourceLocator": "§5, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "W = 5.66 inch, H = 6 inch; long axis approximately parallel to the scan direction",
+      "sourceQuote": "W = 5.66 inch H = 6 inch",
+      "sourceLocator": "Table 1, Fig. 10, p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Table 1, W row: --, < 0.04, < 0.05 inch at d = 8, 14, 20 inch",
+      "sourceQuote": "<0.04 inch",
+      "sourceLocator": "Table 1, p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Table 1, H row: < 0.03, < 0.14, < 0.30 inch",
+      "sourceQuote": "<0.03 inch     <0.14 inch      <0.30 inch",
+      "sourceLocator": "Table 1, p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "§1 announces a comparison with the two-plane method; §5 contains none; Martin et al. is reference [6]",
+      "sourceQuote": "results and compare our technique with the two-plane cali-",
+      "sourceLocator": "§1, p. 808; §5, pp. 814-815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Agin used a 4x3 collineation matrix with coefficients explicit in the camera and projector parameters; authors avoid such low-level details",
+      "sourceQuote": "points. The coefficients of this matrix are explicit functions",
+      "sourceLocator": "§1, p. 807",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Agin CMU-RI-TR-85-20 (1985); Agin and Highnam, SPIE 1982",
+      "sourceQuote": "RI-TR-85-20 The Robotics Institute, Carnegie-Mellon",
+      "sourceLocator": "refs. [1], [2], p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Tsai cited in the CVPR 1986 version, for lens nonlinearities; type none",
+      "sourceQuote": "Proceedings of Conf. on Computer Vision and Pattern",
+      "sourceLocator": "§5 and ref. [7], p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Builds on Ayres, Projective Geometry, Schaum, 1967",
+      "sourceQuote": "Frank Ayres, Jr. \"Projective Geometry\" Schaum Pub-",
+      "sourceLocator": "ref. [3], p. 815",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Slip in (x'1, x'2, x'3) before eq. 8; §3 refers to an unnumbered \"Section 2.2\"",
+      "sourceQuote": "tion 2.2, we can find this projectivity -- in principle at least--",
+      "sourceLocator": "p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Right column of p. 812 printed partly twice, continuing on p. 813; repeated passages agree",
+      "sourceQuote": "It shows that each calibration line is capable of producing a",
+      "sourceLocator": "pp. 812-813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Fig. 7 labels the first stripe's second end point U'_2 (presumably U_2)",
+      "sourceQuote": "Fig. 7:   To acquire more calibration lines, the robot moves",
+      "sourceLocator": "Fig. 7, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Fig. 9 labels two frames F_tc; one presumably F_t0",
+      "sourceQuote": "Relationamongcoordinateframes",
+      "sourceLocator": "Fig. 9, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c034",
+      "claim": "Eleven = eight d.o.f. of a plane homography plus three of a plane (derived here)",
+      "sourceQuote": "eleven unknown coefficients inTcb.",
+      "sourceLocator": "§3, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: 8 + 3 = 11 = 4*3 - 1."
+    },
+    {
+      "id": "c046",
+      "claim": "Step-4 form follows from a pure translation with d expressed in F_b (derived here)",
+      "sourceQuote": "(d2- a2dx - b2dy - c2dz)T4.U",
+      "sourceLocator": "§3, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: X = X0 + d with X0 = T_cb U, so a.X = d_i gives a.X0 = d_i - a.d. d is the total displacement from the initial position (see o002)."
+    },
+    {
+      "id": "c047",
+      "claim": "In eq. 13 H_d right-multiplies the tool frame, so d is in the tool-centre frame; same symbols used for both",
+      "sourceQuote": "movement from projection to projection by D =",
+      "sourceLocator": "§4, pp. 813-814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: F_t0 H_d translates by R_t0 d."
+    },
+    {
+      "id": "c058",
+      "claim": "No enumerated contribution list",
+      "sourceQuote": "We end this paper by showing how the matrix",
+      "sourceLocator": "whole paper",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: all nine pages read; none present."
+    },
+    {
+      "id": "c061",
+      "claim": "Fixed camera-projector geometry between calibration and scanning (implicit)",
+      "sourceQuote": "image point U into the corresponding object point in homo-",
+      "sourceLocator": "§4, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: one T_ct is reused for every j in eqs. 13-14."
+    },
+    {
+      "id": "c064",
+      "claim": "Calibration-time motion is a translation (implicit)",
+      "sourceQuote": "(d2- a2dx - b2dy - c2dz)T4.U",
+      "sourceLocator": "§3, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: the equations contain no rotation."
+    },
+    {
+      "id": "c072",
+      "claim": "Not addressed: stripe extraction, reflectance, speckle, occlusion, ambient light, triangulation angle, baseline",
+      "sourceQuote": "From the digitized image, record the image coordinates",
+      "sourceLocator": "whole paper",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: all pages read and the text searched; the paper only says the coordinates are recorded."
+    },
+    {
+      "id": "c074",
+      "claim": "No conditioning analysis, normalisation or precision requirements",
+      "sourceQuote": "whichcan be solvedsimplyby calling appropriate IMSL",
+      "sourceLocator": "whole paper",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: none found."
+    },
+    {
+      "id": "c075",
+      "claim": "t43 = 1 requires t43 != 0, i.e. the image origin must not map to infinity (derived here)",
+      "sourceQuote": "able p in equation (8), we can set t43 in Tcb equal to-1 and",
+      "sourceLocator": "eq. 8, p. 811",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: for U = (0,0,1) the homogeneous scale is t43."
+    },
+    {
+      "id": "c079",
+      "claim": "48 linear equations; 12 x 2 x 2 = 48 (derived check)",
+      "sourceQuote": "leads to 48 linear equations for thecomputation of the",
+      "sourceLocator": "§5, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: 12 stripes x 2 end points x 2 equations = 48, the printed count."
+    },
+    {
+      "id": "c085",
+      "claim": "Upper bounds only, no trial count or statistic; camera resolution used, focal length, baseline, angle not stated",
+      "sourceQuote": "example, if the camera image planeis of 480x512 resolution,",
+      "sourceLocator": "§§4-5",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: 480x512 is introduced only as an example."
+    },
+    {
+      "id": "c091",
+      "claim": "Don't use when the pin-hole model fails, distortion is uncorrected and significant, or absolute accuracy beyond the robot's is required",
+      "sourceQuote": "no better than the absolute accuracy of the robot.",
+      "sourceLocator": "§1, §3, §5",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct inference from the stated limits."
+    },
+    {
+      "id": "c092",
+      "claim": "Source does not use the term hand-eye or solve a hand-eye equation",
+      "sourceQuote": "to a matrix Tct, which is defined in the tool-center coordinate",
+      "sourceLocator": "eq. 12, p. 814",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Correct: term absent; F_tc is taken from the robot, not solved for."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "published at ICRA 1987",
+      "location": "Atlas update plan / References",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": null,
+      "note": "The cached PDF names no conference (only \"CH2413-3/87/0000/0807$01.00 (c) 1987 IEEE\"). Bibliographic metadata; page range 807-815 is confirmed.",
+      "proposedFix": "None needed if docs/papers/index.yaml carries the venue from bibliographic metadata.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "venue from Crossref/OpenAlex metadata in docs/papers/index.yaml",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "Calibrating from arbitrary extended objects whose illuminated points are then touched with the end effector works only if the mechanical calibration is accurate, and is hard to automate",
+      "location": "Failure regime, other limits (line 277)",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "area, the objects being of such a shape that atleast four non-",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "quoteVerified": true,
+      "note": "Note says \"arbitrary\" extended objects; the source requires a shape such that at least four non-collinear points are illuminated by the light plane. The rest of the bullet matches.",
+      "proposedFix": "Replace \"arbitrary extended objects\" with \"extended objects shaped so that at least four non-collinear points are illuminated\".",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen1987-structured-light.md",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The calibration positions must include different heights (motion that changes where the light plane meets the block top). The note's procedure only says \"translates the scanner by (dx, dy, dz)\"; heights appear only as an experimental detail. The source states the height change as how more equations are obtained. Own exact-arithmetic check with two edges in one top plane: 12 stripes at a single height give rank 7 of the needed 11; height changes alone give rank 9; heights combined with a horizontal scan (as in §5) give rank 11.",
+      "location": "Line-based calibration, Implemented setup, step 4",
+      "sourceQuote": "By moving the structured light unit to different heights above",
+      "sourceLocator": "§3, p. 812",
+      "sourceId": "chen1987-structured-light",
+      "proposedFix": "In the setup paragraph add: \"More equations come from moving the unit to different heights above the table (p. 812); the experiment combines four heights with a horizontal scan.\" Optionally add, marked as derived here: positions at one height only leave the linear system rank-deficient.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen1987-structured-light.md",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "In the step-4 loop (dx, dy, dz) must be the total displacement from the initial position, because T_cb is defined there; the note's \"Return to step 2\" can be read as a per-step increment. The source does not spell this out.",
+      "location": "Line-based calibration, step 4 or the \"Derived here\" paragraph after it",
+      "sourceQuote": "respect to the scanner at the initial position only. We will",
+      "sourceLocator": "§3, p. 813",
+      "sourceId": "chen1987-structured-light",
+      "proposedFix": "In the \"Derived here\" paragraph add: \"(dx, dy, dz) is the displacement from the initial position, not from the previous one.\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/chen1987-structured-light.md",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "runNote": "Findings fixed in the note; the same verifier re-checked the edited lines."
+}

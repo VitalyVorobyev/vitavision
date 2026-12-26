@@ -183,6 +183,7 @@ bun run lint               # Oxlint
 npx vitest run             # unit tests
 bun run content:validate          # public pages only
 INCLUDE_DRAFTS=true bun run content:validate   # public + drafts
+bun run atlas:reachability    # report: pages no narrative or concept leads to
 ```
 
 `content:validate` runs the one unified validator (`scripts/validate-content.ts`, implementation

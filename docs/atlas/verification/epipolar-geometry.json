@@ -1,9 +1,9 @@
 {
   "slug": "epipolar-geometry",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2026-12-26",
   "verifier": "claude-opus-5-6",
-  "pageHash": "3ad73bd67d21db28819a94c776f457d41d30d9ba3c16dc4103f79a594b76627e",
+  "pageHash": "a4da4f80e1ed9871aa0a575fcb79a933788f3861dc6a69f94f6510a41bc15581",
   "sources": [
     {
       "id": "hartley1997-eight-point",
@@ -24,6 +24,16 @@
       "id": "longuet-higgins1981-eight-point",
       "cacheFile": "docs/papers/.cache/longuet-higgins1981-eight-point.pdf",
       "cacheHash": "be313a97e6fc02f73e454c905f20d2acc086a09e840b992c69e94d786c9a5208"
+    },
+    {
+      "id": "nister2004-five-point",
+      "cacheFile": "docs/papers/.cache/nister2004-five-point.txt",
+      "cacheHash": "a8c764cfb843bc2403c4a684fb8fe2ba503b87583099bd1eefc05fe169fae5fb"
+    },
+    {
+      "id": "nister2004-five-point",
+      "cacheFile": "docs/papers/.cache/nister2004-five-point.pdf",
+      "cacheHash": "a23c9fc9621f972d4a8da958f7d465f41760e2f8f80d52e8f176aed7ea032b30"
     },
     {
       "id": "hartley1999-projective-rectification",
@@ -68,7 +78,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 36,
+    "match": 40,
     "derived": 7,
     "mismatch": 0,
     "not-in-source": 1,
@@ -292,14 +302,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c042",
-      "claim": "\"photogrammetric relative orientation from five points requires solving a non-linear polynomial system rather than a linear one (Longuet-Higgins 1981)\"",
-      "sourceQuote": "third-order equations",
-      "sourceLocator": "Longuet-Higgins 1981 p.133 introduction",
-      "sourceId": "longuet-higgins1981-eight-point",
-      "quoteVerified": true
-    },
-    {
       "id": "c043",
       "claim": "Ref 2: Longuet-Higgins 1981 introduces the essential matrix and the 8-point algorithm for calibrated cameras",
       "sourceQuote": "matrix was introduced by Longuet-Higgins in a now",
@@ -361,6 +363,46 @@
       "sourceQuote": "The algorithm yields the most accurate results when applied",
       "sourceLocator": "Longuet-Higgins 1981 p.134",
       "sourceId": "longuet-higgins1981-eight-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g001",
+      "claim": "Five correspondences leave a four-dimensional null space",
+      "sourceQuote": "nullspace of this matrix are now computed. The most com-",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g002",
+      "claim": "det E = 0 and EE^T E - tr(EE^T)E/2 = 0 give ten cubic equations; elimination yields a polynomial of degree ten",
+      "sourceQuote": "into the ten cubic constraints (5), (6) and performing Gauss-",
+      "sourceLocator": "Eqs. 5, 6, 14 (PDF pp. 2, 3)",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g003",
+      "claim": "At most ten real solutions",
+      "sourceQuote": "there are at most ten solutions and that there are ten solu-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g004",
+      "claim": "Coplanar points do not defeat the five-point solver",
+      "sourceQuote": "The 5-point method is essentially unaffected by the pla-",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "nister2004-five-point",
+      "quoteVerified": true
+    },
+    {
+      "id": "g005",
+      "claim": "Two views of a plane admit two essential matrices, or one when the baseline is perpendicular to it",
+      "sourceQuote": "[21, 23], unless the baseline is perpendicular to the plane",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "nister2004-five-point",
       "quoteVerified": true
     }
   ],
@@ -450,5 +492,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "2026-12-26: new and changed statements checked by claude-opus-5-6 (ids g...); other items carried over from the ledger of 2026-12-22"
 }

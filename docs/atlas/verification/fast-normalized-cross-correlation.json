@@ -1,9 +1,9 @@
 {
   "slug": "fast-normalized-cross-correlation",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "086f2b902854f6dcee0f0701a3f06fcb91f9747d7661a335f6684a93e538405a",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "64544bb9dc493e0aa811fcf275b6941060ddae8d0806e1e5b5734027d6977b71",
   "sources": [
     {
       "id": "lewis1995-fast-ncc",
@@ -44,14 +44,24 @@
       "id": "shi-tomasi1994-features",
       "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
       "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "steger2001-similarity",
+      "cacheFile": "docs/papers/.cache/steger2001-similarity.txt",
+      "cacheHash": "3be9e1abf33e42dc98dfe28be5cdc20c813273fda41766a8356287bd6553e1f3"
+    },
+    {
+      "id": "steger2001-similarity",
+      "cacheFile": "docs/papers/.cache/steger2001-similarity.pdf",
+      "cacheHash": "9fbe9e79b5a37bd96695f5e03499bf6b04a1a6e81422e25b2847c44737c6b964"
     }
   ],
-  "status": "verified",
+  "status": "verified-with-findings",
   "counts": {
-    "match": 48,
-    "derived": 4,
+    "match": 59,
+    "derived": 5,
     "mismatch": 0,
-    "not-in-source": 0,
+    "not-in-source": 1,
     "unverifiable": 0
   },
   "matches": [
@@ -438,6 +448,94 @@
       "sourceLocator": "Sec. 3, p. 2; ref. [12] Lucas and Kanade, IJCAI 1981",
       "sourceId": "lewis1995-fast-ncc",
       "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation compared_with shape-based-matching (confidence medium); caution: argument in the introduction of the shape-matching paper; no head-to-head experiment",
+      "sourceQuote": "model and image itself and uses normalized cross correlation or the sum of squared or",
+      "sourceLocator": "Sec. 1 pp. 1-2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Shape-based matching replaces the grey values under the whole template by direction vectors, such as Sobel gradients, at a set of model points",
+      "sourceQuote": "The model of an object consists of a set of points",
+      "sourceLocator": "Sec. 2 p. 3; Sobel in Sec. 3 p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "NCC is invariant to linear brightness changes but very sensitive to clutter, occlusion and nonlinear contrast changes",
+      "sourceQuote": "ant to linear brightness changes but is very sensitive to clutter and occlusion as well as\nnonlinear contrast changes",
+      "sourceLocator": "Sec. 1 p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Neither paper compares the two experimentally; the argument is qualitative",
+      "sourceQuote": "Figure 1 displays an example of recognizing multiple objects.",
+      "sourceLocator": "Sec. 4 p. 6, the only example; Lewis 1995 predates the method",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table, compared quantity: grey values of the N x N template | directions at n model points",
+      "sourceQuote": "with a corresponding\n                                T\ndirection vector",
+      "sourceLocator": "Sec. 2 p. 3; Lewis Eq. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table, illumination: linear | nonlinear, as all vectors are scaled to unit length; contrast reversal in the variant measures",
+      "sourceQuote": "since all vectors are scaled to a\nlength of 1",
+      "sourceLocator": "Sec. 2 p. 4; Abstract (nonlinear, contrast reversals); Sec. 1 p. 2 (NCC linear)",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table, occlusion and clutter: very sensitive | score roughly equals the visible fraction of the model",
+      "sourceQuote": "corresponds to the portion of the model that is visible in the image",
+      "sourceLocator": "Sec. 2 p. 4; Sec. 1 p. 2",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table, pose searched: translation (NCC)",
+      "sourceQuote": "ant with respect to imaging scale, rotation, and perspec-",
+      "sourceLocator": "Sec. 3 p. 2; Eq. 2 is evaluated over (u, v)",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table, pose searched: translation and rotation (shape-based matching)",
+      "sourceQuote": "Euclidean transformations, i.e., translation and\nrotation",
+      "sourceLocator": "Sec. 3 p. 5",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "NCC has no parameters to search and compares grey values directly, without a feature extractor",
+      "sourceQuote": "few requirements on the image sequence and has no pa-",
+      "sourceLocator": "Sec. 3 p. 3; Eq. 2 takes f and t directly",
+      "sourceId": "lewis1995-fast-ncc",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Reference 5: C. Steger, Similarity Measures for Occlusion, Clutter, and Illumination Invariant Object Recognition",
+      "sourceQuote": "Illumination Invariant Object Recognition",
+      "sourceLocator": "title page",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -476,9 +574,37 @@
       "sourceId": "lewis1995-fast-ncc",
       "quoteVerified": true,
       "note": "Axes as stated (caption: search window size on the depth axis, ratio of feature size to window size 0.4-0.9). Read off the PDF figure: the surface at the 80-110 window sizes lies above the '10' tick; consistent with Sec. 1's 'order of magnitude speedup' in some cases. The text does not give the number, so this is a figure reading."
+    },
+    {
+      "id": "c062",
+      "claim": "Editorial comparison (deduced from the table): NCC when the template only translates, stays unoccluded and changes at most linearly in brightness; shape-based matching when rotated, partly hidden, in clutter or lit differently",
+      "sourceQuote": "object may be transformed by a certain class of transformations",
+      "sourceLocator": "Sec. 1 p. 1; table rows above",
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": true,
+      "note": "Each condition restates one table row as a choice; labelled editorial. The former statements about texture, smooth shading, distinct edges and frame-to-frame tracking had no source and were removed."
     }
   ],
-  "findings": [],
+  "findings": [
+    {
+      "id": "c065",
+      "claim": "Reference 5 venue, year and DOI: DAGM 2001, LNCS 2191, 10.1007/3-540-45404-7_20",
+      "location": "References",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "steger2001-similarity",
+      "quoteVerified": null,
+      "note": "The cached manuscript carries no venue, year or DOI; bibliographic metadata of the index entry.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "venue, year and DOI come from docs/papers/index.yaml; the cached manuscript does not state them",
+        "date": "2026-12-26"
+      }
+    }
+  ],
   "omissions": [],
-  "runNote": "wave 4: re-check after fixes"
+  "runNote": "Adds the shape-based-matching relation, comparison section and reference 5 (c053-c065); earlier items carried over, their text is unchanged. Unsupported advice on texture, smooth shading, distinct edges and frame-to-frame tracking removed."
 }

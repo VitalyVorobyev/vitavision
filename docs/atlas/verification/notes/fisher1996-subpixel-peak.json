@@ -1,0 +1,901 @@
+{
+  "slug": "fisher1996-subpixel-peak",
+  "kind": "note",
+  "verifiedAt": "2026-12-26",
+  "verifier": "claude-opus-5",
+  "pageHash": "7d207d4204fa18eb2a6e7e68cfed445a2494aa137f54b01071a29763829095c9",
+  "sources": [
+    {
+      "id": "fisher1996-subpixel-peak",
+      "cacheFile": "docs/papers/.cache/fisher1996-subpixel-peak.txt",
+      "cacheHash": "a8de265f186144a8769b634a3748ff1815e6ca6058bc44932bf8cc86d3e34a8f"
+    },
+    {
+      "id": "fisher1996-subpixel-peak",
+      "cacheFile": "docs/papers/.cache/fisher1996-subpixel-peak.pdf",
+      "cacheHash": "f4d41756cdbc8eddbf461ab2f47d583964271c716e9826826cc26c449137aba9"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 85,
+    "derived": 13,
+    "mismatch": 2,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "title \"A comparison of algorithms for subpixel peak detection\"; authors R. B. Fisher, D. K. Naidu; cached copy is 24 pages",
+      "sourceQuote": "R. B. Fisher and D. K. Naidu",
+      "sourceLocator": "p. 1",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The object sits on a platform on a linear micro-stepper; the platform moves in small increments under a stationary laser stripe; a pair of images per step from two cameras on either side; slices are accumulated into a range image",
+      "sourceQuote": "moves in small in rements under a stationary laser stripe",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The working volume is 20 cm on a side and each pixel images about 1 mm² of the scene (§1)",
+      "sourceQuote": "a side) and ea h pixel images about 1 mm2 of the s ene.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Stripe is a nearly vertical curve; scan lines processed left to right; subpixel position is x; y is the scan-line index",
+      "sourceQuote": "we are dis ussing the x- oordinate of the pixel.",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Peak converted to 3D using \"the known projective transform between the camera model and the real world in conjunction with the known 3D equation of the stripe plane\"",
+      "sourceQuote": "the known proje tive transform between the amera model and the real world in",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "1D samples f with background subtracted; true peak at x + δ, estimate δ̂; values usually integers 0–255",
+      "sourceQuote": "intensity values that have had the ba kground image intensity value subtra ted.",
+      "sourceLocator": "§3, p. 3; §3.1, p. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The stripe image must cover more than one pixel and the spread of intensities follows some distribution an interpolator can exploit (§1)",
+      "sourceQuote": "must be observed over more than one pixel.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eight estimator variants from five families; compared by noise-free max error, first-order bias, additive noise, saturation, and three test objects",
+      "sourceQuote": "Gaussian CoM3 CoM5 CoM7 Linear Paraboli BR2 BR4",
+      "sourceLocator": "§4–§8; abstract says five algorithms",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "δ̂ = (1/2)·[ln f(x−1) − ln f(x+1)] / [ln f(x−1) − 2 ln f(x) + ln f(x+1)]",
+      "sourceQuote": "ln (f (x 1)) 2 ln (f (x)) + ln (f (x + 1))",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Gaussian: three highest contiguous values, Gaussian profile; incident light nearly Gaussian; real distribution differs through pixel integration, pad gaps, pad structure, unequal sensitivity",
+      "sourceQuote": "This algorithm uses the three highest, ontiguous intensity values around the",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Log by table lookup for 0–255; authors found no previous reference to this form",
+      "sourceQuote": "performed by table lookup. We have not found any previous referen es to this",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Centre of mass \"also assumes\" a Gaussian spread of intensity",
+      "sourceQuote": "algorithm also assumes that the spread of intensity values",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "CoM3: [f(x+1) − f(x−1)] / [f(x−1) + f(x) + f(x+1)]",
+      "sourceQuote": "f (x 1) + f (x) + f (x + 1)",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "CoM5 formula",
+      "sourceQuote": "2f (x + 2) + f (x + 1) f (x 1) 2f (x 2)",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "CoM7 formula",
+      "sourceQuote": "3f (x + 3) + 2f (x + 2) + f (x + 1) f (x 1) 2f (x 2) 3f (x 3)",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Variants that use all points along the raster line also exist (citing [6])",
+      "sourceQuote": "Algorithms to use all points along the raster s an also exist (e.g. as used in [6",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Linear: ½[f(x+1) − f(x−1)]/[f(x) − f(x−1)] if f(x+1) > f(x−1), else denominator f(x) − f(x+1); assumes linear spread before and after the peak",
+      "sourceQuote": "If f(x+1) > f(x-1)",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Parabolic Taylor derivation: f′(x+δ) = 0 = f′(x) + δf″(x) + O(δ²); δ ≐ −f′(x)/f″(x)",
+      "sourceQuote": "= 0 = f 0 (x) + Æf 00 (x) + O(Æ2 )",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Parabolic: δ̂ = ½[f(x−1) − f(x+1)] / [f(x+1) − 2f(x) + f(x−1)]; same as second-order fit to three points",
+      "sourceQuote": "2 (f (x + 1) 2f (x) + f (x 1))",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "g2, g4, g8 filter definitions; g2 added by Fisher and Naidu, g4 and g8 from Blais & Rioux",
+      "sourceQuote": "introdu ed fourth and eighth order linear",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "δ̂ = g(x)/[g(x) − g(x+1)] for f(x+1) > f(x−1); δ = g(x−1)/[g(x−1) − g(x)] − 1 for f(x+1) < f(x−1), printed without the hat",
+      "sourceQuote": "Note that this operator is only applied in the given form for f (x + 1) > f (x 1).",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Only BR2 and BR4 analysed; 4th order better than 8th over the widths of interest; 8th order better for width parameter > 2 px",
+      "sourceQuote": "forman e for stripe widths with Gaussian width parameter larger than 2 pixels.",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C1: Gaussian detector is \"a new one\"",
+      "sourceQuote": "All subpixel algorithms that we ould lo ate in the literature plus a new one",
+      "sourceLocator": "§3, p. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C2, C3: bias analysis (§5) and bias factor α (§4) not seen published before (§9)",
+      "sourceQuote": "In addition to these results, we have not seen published before a bias analysis",
+      "sourceLocator": "§9, p. 23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "C4: aliasing effect with subpixel range sensors \"does not seem to have been reported before\"",
+      "sourceQuote": "does not seem to have been reported before",
+      "sourceLocator": "§9, p. 23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "One-pixel-wide stripe: position inside the pixel cannot be determined",
+      "sourceQuote": "was only a pixel wide, it would be impossible to determine where the peak",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Intensity spread conforms to some distribution rather than being random",
+      "sourceQuote": "to some kind of distribution and this pixel spread is exploited in the design of",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "\"in all cases we assumed that the intensity levels were below the saturation level\"",
+      "sourceQuote": "that the intensity levels were below the saturation level of the sensor.",
+      "sourceLocator": "§9, p. 23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "§4/§5 model: point-sampled unit-amplitude Gaussian, ignoring pixel integration and camera/digitizer shaping; peak within ±1/2 pixel",
+      "sourceQuote": "We ignore the problems of pixels integrating their inputs over their spatial",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "§5 assumes small δ (first-order approximations)",
+      "sourceQuote": "model of the estimated peak o",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "§6 noise is additive, uniform, one-sided ε ∈ U[0,1]",
+      "sourceQuote": "2 U [0; 1℄ is the noise variable.",
+      "sourceLocator": "§6, p. 9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Results apply to sampled and digitized signals",
+      "sourceQuote": "These results apply to sampled and digitized signals",
+      "sourceLocator": "§9, p. 23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Saturated pixels at a limiting value (e.g. 255); adjacent pixels may also be affected; Gaussian, linear and parabolic divide by zero",
+      "sourceQuote": "nite problem in this situation, resulting in a division by zero.",
+      "sourceLocator": "§7, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "peak_position = last_overflowed_pixel − overflow_length/2 + 0.5, else normal algorithm",
+      "sourceQuote": "peak_position = last_overflowed_pixel - overflow_length/2 + 0.5",
+      "sourceLocator": "§7, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Others \"do not actually perform too badly\" if saturated region is 1–3 pixels",
+      "sourceQuote": "of saturation is only 1 - 3 pixels.",
+      "sourceLocator": "§7, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Values clipped at 0.5, at most three consecutive saturated pixels, offsets −0.5 to 0.5",
+      "sourceQuote": "set to 0.5 (i.e. the saturation limit). This limit allowed a maximum of three",
+      "sourceLocator": "§7, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Saturation max-deviation table: 0.320, 0.255, 0.059, 0.049, 0.320, 0.320, 0.175, 0.071",
+      "sourceQuote": "Max Deviation 0.320 0.255 0.059 0.049 0.320 0.320 0.175 0.071",
+      "sourceLocator": "§7, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Fig. 10: sawtooth with jumps for Gaussian, much smaller deviation for BR4",
+      "sourceQuote": "the BR4 algorithms.",
+      "sourceLocator": "§7, p. 16; Fig. 10, p. 17",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Utility under saturation depends on how the sensor responds when saturated",
+      "sourceQuote": "on how the sensor responds when saturated.",
+      "sourceLocator": "§7, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "\"specular reflections and transparency may cause problems since the outlying pixels have a substantial effect\"; holes skew CoM; few-point estimators advantageous at low noise",
+      "sourceQuote": "a small number of ponts will have advantages in avoiding",
+      "sourceLocator": "§9, p. 23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Aliasing as the peak crosses the inter-pixel gap, \"almost as wide as a pixel\"; non-uniform pixel response also a source; visible on 10° surface, particularly for all CoM",
+      "sourceQuote": "next, rossing the inter-pixel gap. We estimate this gap is itself almost as wide",
+      "sourceLocator": "§8, pp. 19, 22",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "60° prism: every algorithm deteriorates; prism angle very close to camera-axis angle, so the stripe crosses pixels more quickly",
+      "sourceQuote": "auses the stripe to move a ross the imaging sensors pixels more qui kly.",
+      "sourceLocator": "§8, p. 22",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Part of the error could be reduced by modelling slope and uncorrected subpixel estimate; empirical-profile fitting judged unprofitable",
+      "sourceQuote": "that we observed varied from pixel to pixel with little systemati hara ter, and",
+      "sourceLocator": "§8, pp. 22–23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "CoM7 sensitive to noise at low σ because intensities fall quickly away from the centre",
+      "sourceQuote": "CoM7 estimator in the presen e of noise at low stripe widths.",
+      "sourceLocator": "§6, p. 9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "f(n) = exp(−(n−δ)²/(2σ²)), −1/2 ≤ δ ≤ 1/2, integer n",
+      "sourceQuote": "is the true peak position and f is sampled at n = -2, -1, 0, 1,",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Unweighted maximum-error table, σ = 0.5, 1.0, 1.5 (24 cells)",
+      "sourceQuote": "0.223 0.042 0.003 0.043",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "δ̂′ = α_estimator·δ̂, α minimising maximum error at σ = 1.0 pixel",
+      "sourceQuote": "pixel, and examine the maximum error for the same",
+      "sourceLocator": "§4, pp. 6–7",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Weighted maximum-error table and α row (32 cells)",
+      "sourceQuote": "1.0 1.85 1.093 1.006 0.93 1.08 0.95 0.975",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Fig. 3: about ±3×10⁻³ px unweighted, about ±360×10⁻⁶ px at α = 1.006, \"almost a factor of 10\"",
+      "sourceQuote": "that the maximum error has been redu ed by almost a fa tor of 10.",
+      "sourceLocator": "§4, pp. 6–7; Fig. 3",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "α tuned at one σ may perform worse at another",
+      "sourceQuote": "redu ed performan e at other",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "eˣ ≐ 1 + x, log(1+x) ≐ x, f(n) ≐ (1 + nδ/σ²)·exp(−n²/(2σ²))",
+      "sourceQuote": "log(1 + x) =: x",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "§5 local-estimate table as printed (8 rows: Gaussian, Linear, Parabolic, BR2, CoM3, CoM5, CoM7, BR4)",
+      "sourceQuote": "We skip the derivations for the other ases and summarize their results:",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "σ = 1.0 local estimates: 1.00, 0.55, 0.92, 0.99, 1.54, 0.77, 1.40, 1.20 (×δ)",
+      "sourceQuote": "1:00Æ 0:55Æ 0:92Æ 0:99Æ 1:54Æ 0:77Æ 1:40Æ 1:20Æ",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "After α: 1.00, 1.01, 1.00, 1.00, 1.40, 0.83, 1.33, 1.17 (×δ)",
+      "sourceQuote": "1:00Æ 1:01Æ 1:00Æ 1:00Æ 1:40Æ 0:83Æ 1:33Æ 1:17Æ",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "All but Linear and BR2 reasonably unbiased; \"errors of less than 5% seem unlikely in any case\"; Gauss, CoM5, CoM7, Parabolic, BR4 remain candidates; Parabolic gives half the Linear estimate",
+      "sourceQuote": "tion and non-linear sensor transfer fun tions, errors of less than 5% seem",
+      "sourceLocator": "§5, pp. 8–9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "f(n,δ,σ,β) = exp(−(n−δ)²/(2σ²)) + βε; δ ∈ U[−0.5, 0.5]; n ∈ {−3…3}",
+      "sourceQuote": "0:5; +0:5℄ is the stripe position.",
+      "sourceLocator": "§6, p. 9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "σ 0.8–1.8; β = 0.0, 0.1, 0.25, bounding observed β < 0.1; N = 10,000; RMS and maximum definitions",
+      "sourceQuote": "is the stripe width parameter (range 0.8 to 1.8).",
+      "sourceLocator": "§6, p. 9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Summed RMS table (24 cells), sum over σ = 0.8–1.8 step 0.05",
+      "sourceQuote": "1.07 3.90 1.86 1.32 1.36 1.23 0.93 0.77",
+      "sourceLocator": "§6, p. 9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Plots run to about σ = 1.75; β = 0 readings (Gaussian zero; CoM3 0.08→0.23; CoM5, CoM7 grow; Linear slow growth; Parabolic, BR2, BR4 decrease)",
+      "sourceQuote": "RMS Error. Noise = 0.0",
+      "sourceLocator": "Figs. 4, 7, pp. 10, 13",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "β = 0.1: BR4 0.035–0.045, BR2 0.04–0.063, CoM3 0.10→0.23",
+      "sourceQuote": "RMS Error. Noise = 0.1",
+      "sourceLocator": "Fig. 5, p. 11",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "β = 0.25: BR4 RMS 0.08–0.11; Linear/Gaussian/Parabolic maximum to about 0.84; BR4 maximum 0.27–0.38",
+      "sourceQuote": "Max Error. Noise = 0.25",
+      "sourceLocator": "Figs. 6, 9, pp. 12, 15",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "CoM3 and CoM5 problematic; BR2 and BR4 good over σ and β; Gaussian \"obvious benefits\" as noise or width decreases; choice tied to width and noise",
+      "sourceQuote": "as the noise level or stripe width de reases.",
+      "sourceLocator": "§6, p. 9",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Stripe parameter table: white 201/1.69/13–15, grey 165/1.31/11–12, black 60/1.22/10–12",
+      "sourceQuote": "white 201 1.69 13-15",
+      "sourceLocator": "§6, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Noise about 2–3 quanta, 1–5 % of peak; σ grows with intensity through gamma compression",
+      "sourceQuote": "the noise seems to be about 2-3 quanta, or about 1-5%",
+      "sourceLocator": "§6, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Test conditions: cube, 10° trapezoid, equilateral prism, 50 mm; range constant along stripe; normals in X–Z; 100 stripes; 0.2 mm (prism), 0.3 mm (others); quantization 0.03 mm",
+      "sourceQuote": "0.3mm for trapezoid and the ube), thereby leading to high data density.",
+      "sourceLocator": "§8, Fig. 11, p. 18",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Depth averaged over the two cameras; least-squares z = â + b̂x; min/max/variance of errors about the line",
+      "sourceQuote": "the depth al ulated from ea h amera was noted and their average omputed.",
+      "sourceLocator": "§8, p. 18",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "True b̂: 0 (cube), ±0.0538 (trapezoid), ±0.3464 (prism), from physical measurement; units not stated",
+      "sourceQuote": "for the prism. These values were derived by",
+      "sourceLocator": "§8, p. 19",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Flat surface table (8 rows × 5 values)",
+      "sourceQuote": "Gaussian 49.7680 0.000112 -0.12762 0.09815 0.00249",
+      "sourceLocator": "§8, p. 18",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "10° slope, left to right table (8 rows × 5 values)",
+      "sourceQuote": "Gaussian 57.2598 -0.05306 -0.24558 0.38329 0.02463",
+      "sourceLocator": "§8, p. 19",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "10° slope, right to left table (8 rows × 5 values)",
+      "sourceQuote": "Gaussian 51.3929 0.05424 -0.31441 0.51424 0.03381",
+      "sourceLocator": "§8, p. 19",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "60° slope, left to right table (8 rows × 5 values)",
+      "sourceQuote": "Gaussian 70.2352 -0.34806 -0.43505 0.45969 0.04737",
+      "sourceLocator": "§8, p. 19",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "60° slope, right to left table (8 rows × 5 values)",
+      "sourceQuote": "Gaussian 23.5725 0.34834 -0.34344 0.44277 0.03918",
+      "sourceLocator": "§8, p. 19",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Maximum absolute variation about 0.5 mm; on the flat surface least perturbation for CoM3 and BR2, then Linear and BR4",
+      "sourceQuote": "and BR2 algorithms appear to show the least amount of perturbation, followed",
+      "sourceLocator": "§8, p. 19",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Gaussian slowest by about a factor of 2 relative to Linear (fastest); detection a small share of total time",
+      "sourceQuote": "by about a fa tor of 2 over the Linear algorithm, whi h is the fastest in our",
+      "sourceLocator": "§9, p. 23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Centre of mass can be applied directly to video; digitized detection on the fly; both implemented elsewhere in hardware",
+      "sourceQuote": "hes have been implemented (elsewhere) in hardware and thus remove",
+      "sourceLocator": "§9, pp. 23–24",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "CoM3 poor on real data, others within the same range; Linear and BR2 high bias; summed RMS highest for CoM3, CoM5; Parabolic joins on maximum errors; Gaussian, CoM7, BR4 suitable",
+      "sourceQuote": "maximum errors. This leaves us with only the Gaussian, CoM7 and BR4",
+      "sourceLocator": "§9, p. 23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "relation none: Blais & Rioux 1986 (Signal Processing 11), fourth/eighth order filters, second order added; §6 follows their noise model",
+      "sourceQuote": "noise was added (following the model of Blais and Rioux).",
+      "sourceLocator": "§3.5, p. 5; §6, p. 9; ref. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "relation none: \"All subpixel algorithms that we could locate in the literature plus a new one (Gaussian) are analyzed below.\"",
+      "sourceQuote": "(Gaussian) are analyzed below.",
+      "sourceLocator": "§3, p. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "relation none: \"Algorithms to use all points along the raster scan also exist (e.g. as used in [6])\"; S. J. White, U.S. Patent 4,628,469, 1986",
+      "sourceQuote": "U.S. Patent No. 4,628,469",
+      "sourceLocator": "§3.2, p. 4; ref. 6",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Cited: Blais & Rioux 1986; Naidu & Fisher, BMVC 1991",
+      "sourceQuote": "pp 145-155, 1986.",
+      "sourceLocator": "refs. 2, 5, p. 24",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Greater 2D peak accuracy carries directly into 3D accuracy (§2)",
+      "sourceQuote": "determining the peak position in 2D will automati ally result in a more a urate",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "First-order bias: others scale δ by a σ-dependent gain; at σ = 1 gains 0.55 (CoM3) to 1.54 (Linear)",
+      "sourceQuote": "0:55Æ 0:92Æ 0:99Æ 1:54Æ",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Aliasing error grows with surface slope relative to the camera and dominates the theoretical differences on this sensor (§8)",
+      "sourceQuote": "ture and dominate most of the theoreti al results dis ussed",
+      "sourceLocator": "§8, pp. 22–23",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Specular reflections, transparency, holes penalise wide-window estimators; peak intensity, σ and background depend on target colour",
+      "sourceQuote": "number of points around the peak, we observe that",
+      "sourceLocator": "§9, p. 23; §6, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Provenance page references (sections, figures, tables to PDF pages)",
+      "sourceQuote": "Detail of experimental obje ts",
+      "sourceLocator": "Fig. 11, p. 18",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "The source gives no camera-model equation, no calibration procedure and no triangulation formula",
+      "sourceQuote": "with the known 3D equation of the stripe plane.",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Negative claim checked by reading all 24 pages; correct."
+    },
+    {
+      "id": "c024",
+      "claim": "f(x+1) = f(x−1) assigned to neither branch; no explicit profile model stated for the filters",
+      "sourceQuote": "If f (x + 1) < f (x 1), then:",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Both conditions are strict inequalities; correct."
+    },
+    {
+      "id": "c031",
+      "claim": "Background subtracted; effect of omitting this not quantified",
+      "sourceQuote": "intensity values that have had the ba kground image intensity value subtra ted.",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "No experiment without subtraction in the paper; correct."
+    },
+    {
+      "id": "c042",
+      "claim": "σ = 1.0 is consistent with the three-pixel limit and the jumps near ±0.18 in Fig. 10; σ and the choice of x are not stated",
+      "sourceQuote": "given in Se tion 4. Then, whenever the intensity value was greater than 0.5, it was",
+      "sourceLocator": "§7, p. 16; Fig. 10, p. 17",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Pixel saturates when |n−δ| < σ√(2 ln 2) = 1.177 at σ=1, so the run length changes at δ = ±0.177; 4 saturated pixels need σ > 1.274. At σ=1 direct evaluation gives Gaussian 0.322, CoM7 0.050, BR2 0.177, BR4 0.069 (printed 0.320, 0.049, 0.175, 0.071). Correct."
+    },
+    {
+      "id": "c050",
+      "claim": "Not addressed: speckle, occlusion, reflectance edges across the stripe",
+      "sourceQuote": "stru ture of the sensed obje t.",
+      "sourceLocator": "§9, p. 23 (only object-structure effects named)",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "No mention of the three topics anywhere in the text; correct."
+    },
+    {
+      "id": "c057",
+      "claim": "Direct evaluation of the §3 formulas reproduces the unweighted table to within about 0.015 px",
+      "sourceQuote": "0.350 0.178 0.060 0.067",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Recomputed over |δ| ≤ 0.5: largest difference 0.014 (CoM3, σ=1.5: 0.364 vs 0.350). Correct."
+    },
+    {
+      "id": "c061",
+      "claim": "CoM3 and CoM5 denominators should be (1 + 2e_1) and (1 + 2e_1 + 2e_4); quoted 0.55δ, 0.92δ match these (0.548, 0.924), not the print",
+      "sourceQuote": "0:55Æ 0:92Æ 0:99Æ",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Re-derived from the §3.2 formulas. σ=1: e_1 forms give 0.548, 0.924; printed forms give 0.955, 1.490. Correct. The other six rows re-derive as printed."
+    },
+    {
+      "id": "c064",
+      "claim": "1.54 × 0.93 ≈ 1.43, against printed 1.40 for Linear",
+      "sourceQuote": "1:54Æ 0:77Æ",
+      "sourceLocator": "§5, p. 8; α from §4, p. 7",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "1.541 × 0.93 = 1.434. Correct."
+    },
+    {
+      "id": "c075",
+      "claim": "§5 takes σ = 1.0 as approximately their case while the table lists 1.22–1.69; not discussed",
+      "sourceQuote": "1.22 10-12",
+      "sourceLocator": "§6, p. 16; §5, p. 8",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Inconsistency is real and undiscussed; correct."
+    },
+    {
+      "id": "c078",
+      "claim": "Figures measure scatter about a fitted line and fitted slope, not absolute depth accuracy",
+      "sourceQuote": "for ea h set of data points. The slope of this",
+      "sourceLocator": "§8, p. 18",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Follows from the residual definition; correct."
+    },
+    {
+      "id": "c080",
+      "claim": "0.3464 = 0.2·tan 60°, so b̂ appears to be in mm per stripe index",
+      "sourceQuote": "0.3464 for the prism.",
+      "sourceLocator": "§8, pp. 18–19",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "0.2·tan 60° = 0.34641. For the trapezoid 0.3·tan 10° = 0.0529 vs 0.0538, consistent with a measured angle. Correct."
+    },
+    {
+      "id": "c089",
+      "claim": "Error figures from §4–§7 are synthetic and exclude pixel integration, inter-pixel gaps and cross-talk; use / don't-use guidance",
+      "sourceQuote": "We ignore the problems of pixels integrating their inputs over their spatial",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "§6 and §7 reuse the §4 formula; correct."
+    },
+    {
+      "id": "c091",
+      "claim": "One sensor; three planar objects; no independent ground truth for individual depths; zero noise-free Gaussian error is by construction",
+      "sourceQuote": "Assuming that the observed stripe has Gaussian form",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "The log-ratio estimator is exact on a sampled Gaussian: algebra gives δ̂ = δ. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "year: 1996; the published version is a Springer one with other pagination",
+      "location": "frontmatter / Setting",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The cached copy carries no date, venue or publisher (latest reference is 1991). Bibliographic metadata, not contradicted by the cache.",
+      "proposedFix": "None needed if index.yaml metadata supports it; no change to the note body.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "year and venue from Crossref metadata in docs/papers/index.yaml",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "The weighted table agrees to a similar level, with Linear and Parabolic at σ = 1.0 evaluating about 0.005–0.011 px above the printed values; the δ sampling used by the authors is not stated",
+      "location": "Noise-free maximum error (derived)",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "0.0 0.380 0.041 0.021 0.103",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Linear/Parabolic figures are right (0.035, 0.040 vs 0.030, 0.029), but the largest gap is omitted: CoM3 at σ=0.5 evaluates to 0.400 vs printed 0.380 (0.020), above the 0.015 level. The gaps have one cause: restricting to |δ| ≤ 0.48 reproduces both printed tables to within 0.001 in every cell.",
+      "proposedFix": "Replace the parenthesis with: \"(Derived here, not in source: evaluating the §3 formulas over |δ| ≤ 0.48 reproduces both tables to within 0.001 px. Over the full stated range |δ| ≤ 0.5 the maxima are larger, by up to 0.014 px unweighted (CoM3, σ = 1.5) and 0.020 px weighted (CoM3, σ = 0.5). The δ sampling is not stated.)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/fisher1996-subpixel-peak.md",
+        "date": "2026-12-26"
+      }
+    },
+    {
+      "id": "c098",
+      "claim": "Saturation: three-point ratio estimators divide by zero; midpoint-of-run fallback (§7)",
+      "location": "Atlas update plan > Numerical Concerns",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "The Gaussian, Linear and Paraboli algorithms given in Se tion 3 have a",
+      "sourceLocator": "§7, p. 16",
+      "sourceId": "fisher1996-subpixel-peak",
+      "quoteVerified": true,
+      "note": "Too broad. CoM3 is also a three-point ratio estimator; its denominator is a sum and never vanishes, and the source lists it among the algorithms that do not perform too badly. The source names only Gaussian, Linear and Parabolic (the note itself says so under Failure regime).",
+      "proposedFix": "\"Saturation: the Gaussian, linear and parabolic estimators divide by zero; midpoint-of-run fallback (§7).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/fisher1996-subpixel-peak.md",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The note repeats the paper's reading of Fig. 12 (CoM3 and BR2 least perturbed, then Linear and BR4 on the flat surface) next to the flat-surface table without saying that the table contradicts it: BR2 and BR4 have the two largest variances (0.00323, 0.00343) and BR2 the largest single error (-0.21498); Linear (0.00120) and CoM3 (0.00122) have the smallest. Fig. 12 as rendered also shows BR2 among the rougher traces. A page author would carry a wrong ranking forward.",
+      "location": "Numerical sensitivity > Range measurements, last paragraph",
+      "sourceQuote": "and BR2 algorithms appear to show the least amount of perturbation, followed",
+      "sourceLocator": "§8, p. 19 vs table p. 18",
+      "sourceId": "fisher1996-subpixel-peak",
+      "proposedFix": "Append: \"(Derived here: the flat-surface table does not support this for BR2 and BR4, which have the two largest variances, 0.00323 and 0.00343; the smallest are Linear 0.00120 and CoM3 0.00122.)\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/fisher1996-subpixel-peak.md",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "runNote": "Findings fixed in the note; the same verifier re-checked the edited lines."
+}

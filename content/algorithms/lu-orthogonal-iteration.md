@@ -13,6 +13,10 @@ relations:
     target: epnp
     confidence: high
     caution: "Evidence is EPnP's own MATLAB tests: EPnP is about 10–30× faster; this method beats unrefined EPnP on well-spread points but fails more often off-centre, from its weak-perspective start."
+  - type: feeds_into
+    target: schweighofer-pinz-planar-pose
+    confidence: medium
+    caution: "The planar method runs an iterative solver, in its experiments this one, for the first pose and to refine each candidate; it reuses the object-space error and closed-form translation."
 sources:
   primary: lu2000-orthogonal-iteration
   references:
@@ -179,6 +183,7 @@ fn cross_cov(p: &[V3], y: &[V3]) -> M3 {
 - The object-space error is biased: far points are weighted more heavily under homogeneous image noise. The paper reports that the bias is noticeable only when the ratio of the distance to the camera over the object depth along the optical axis is below 3.5, where it suggests an unbiased method such as Levenberg-Marquardt may be preferable; rotation error is almost unaffected.
 - Recovering the true pose, rather than merely reaching a solution, required in the paper's tests only that the starting rotation not place the object behind the camera; this is an empirical observation for the tested configurations, not a proved condition. The paper also notes that global convergence does not guarantee efficient convergence, or convergence at all, to the correct solution.
 - The paper does not analyse planar reference sets or pose ambiguity (its tests use a 3-D box), tests no robust wrapper, and lists iteratively reweighted least squares as a possible extension for outliers.
+- On planar targets the object-space error often has two local minima. The [Schweighofer–Pinz method](/atlas/schweighofer-pinz-planar-pose) wraps orthogonal iteration to compute both and keep the lower one.
 - The paper gives no stopping tolerance, so the reported counts of iterations depend on the authors' unstated criterion.
 
 ## Reported experiments

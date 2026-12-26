@@ -135,6 +135,7 @@ Detection and segmentation:
 - [detr](/atlas/detr) — 6-layer transformer encoder over flattened CNN feature tokens plus a 6-layer decoder taking $N = 100$ learned object queries, model dimension $d = 256$.
 - [rf-detr](/atlas/rf-detr) — DINOv2 ViT backbone (windowed and non-windowed attention blocks) feeding an LW-DETR-derived deformable-attention transformer decoder with object queries.
 - [segformer](/atlas/segformer) — hierarchical Mix Transformer encoder whose per-stage blocks use efficient self-attention and no positional encodings.
+- [maskformer](/atlas/maskformer) — DETR-style transformer decoder whose $N = 100$ queries each predict one (binary mask, class) pair, trained by bipartite matching.
 - [mask2former](/atlas/mask2former) — DETR-style transformer decoder over pixel-decoder features, with cross-attention restricted to each query's predicted mask foreground.
 - [sam](/atlas/sam) — two-way cross-attention transformer mask decoder.
 - [mobilesam](/atlas/mobilesam) — TinyViT encoder using transformer blocks in stages 2–4, 5.78M parameters, distilled from the ViT-H teacher.

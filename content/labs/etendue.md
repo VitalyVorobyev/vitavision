@@ -9,7 +9,7 @@ links:
   repo: "https://github.com/VitalyVorobyev/etendue"
   docs: "https://vitalyvorobyev.github.io/etendue/"
 builtOn: [calibration-rs]
-relatedAtlas: [hand-eye-calibration]
+relatedAtlas: [laser-triangulation, hand-eye-calibration]
 cover: images/labs/etendue.webp
 ---
 

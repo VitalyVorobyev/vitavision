@@ -6,11 +6,17 @@ tags: ["classical"]
 domain: features
 author: "Vitaly Vorobyev"
 difficulty: intermediate
+editorAlgorithmId: template-match
 prerequisites: [convolution, integral-image]
 failureModes: []
+relations:
+  - type: compared_with
+    target: shape-based-matching
+    confidence: medium
+    caution: "Argument in the introduction of the shape-matching paper; no head-to-head experiment."
 sources:
   primary: lewis1995-fast-ncc
-  references: [crow1984-summed-area, lucas1981-lucas-kanade, shi-tomasi1994-features]
+  references: [crow1984-summed-area, lucas1981-lucas-kanade, shi-tomasi1994-features, steger2001-similarity]
   notes: |
     Edition: the cited document is the author's expanded version of the Vision Interface 1995
     conference paper "Fast Template Matching" (pp. 120-123); the expansion is titled
@@ -178,9 +184,23 @@ impl RunningSums {
 - Alternatives the paper discusses: SSDA, which does not guarantee finding the maximum of the correlation surface; gradient descent ([Lucas–Kanade](/atlas/lucas-kanade), Shi-Tomasi), which is inherently serial whereas NCC permits parallel implementation; snakes; and coarse-to-fine wavelet schemes. In the frequency domain, high-pass pre-filtering has a problematic cutoff choice, and phase correlation weights all transform components equally. The paper says it does not advocate NCC over the alternatives, and presents it as a reasonable default that makes few requirements on the image sequence and has no parameters to search.
 - The paper describes the running-sum technique as independently used in a number of fields and cites a computer-graphics application in Crow's summed-area tables; see the [integral image](/atlas/integral-image) page for the table itself.
 
+## When to choose NCC over shape-based matching
+
+[Shape-based matching](/atlas/shape-based-matching) (Steger 2001) replaces the grey values under the whole template by direction vectors, such as Sobel gradients, at a set of model points. The argument for it is qualitative: normalised cross-correlation is invariant to linear brightness changes but very sensitive to clutter, occlusion and nonlinear contrast changes. Neither paper compares the two experimentally.
+
+| | Normalised cross-correlation | Shape-based matching |
+|---|---|---|
+| Compared quantity | grey values of the $N \times N$ template | directions at $n$ model points |
+| Illumination change tolerated | linear | nonlinear, as all vectors are scaled to unit length; contrast reversal in the variant measures |
+| Occlusion and clutter | very sensitive | score roughly equals the visible fraction of the model |
+| Pose searched by the paper's method | translation | translation and rotation |
+
+Editorial comparison (deduced from the table): choose normalised cross-correlation when the template only translates, stays unoccluded and changes at most linearly in brightness; it has no parameters to search and compares grey values directly, without a feature extractor. Choose shape-based matching when the object may be rotated, partly hidden, surrounded by clutter or lit differently from the model image.
+
 # References
 
 1. J. P. Lewis. *Fast Normalized Cross-Correlation.* Industrial Light & Magic, 1995; the author's expanded version of "Fast Template Matching", Vision Interface 1995, pp. 120-123. [link](http://scribblethink.org/Work/nvisionInterface/nip.pdf)
 2. F. C. Crow. *Summed-Area Tables for Texture Mapping.* SIGGRAPH Computer Graphics, 1984. [link](https://doi.org/10.1145/964965.808600)
 3. B. D. Lucas, T. Kanade. *An Iterative Image Registration Technique with an Application to Stereo Vision.* IJCAI, 1981.
 4. J. Shi, C. Tomasi. *Good Features to Track.* CVPR, 1994.
+5. C. Steger. *Similarity Measures for Occlusion, Clutter, and Illumination Invariant Object Recognition.* Pattern Recognition (DAGM 2001), LNCS 2191, 2001. [link](https://doi.org/10.1007/3-540-45404-7_20)

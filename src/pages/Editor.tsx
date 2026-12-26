@@ -9,6 +9,7 @@ import EditorGallery from "../components/editor/EditorGallery";
 import EditorHeader from "../components/editor/EditorHeader";
 import EditorStatusBar from "../components/editor/EditorStatusBar";
 import SeoHead from "../components/seo/SeoHead.tsx";
+import { EDITOR_SEO } from "../components/seo/pageSeo.ts";
 import EditorRightPanel from "../components/editor/panels/EditorRightPanel";
 import TouchFeatureNav from "../components/editor/TouchFeatureNav";
 import { useImageFiles } from "../components/editor/hooks/useImageFiles";
@@ -40,15 +41,10 @@ const SHELL = "h-[calc(100dvh-64px)] animate-in fade-in";
 /** Where the shell remembers the right panel's width and the touch layouts' split sizes. */
 const STORAGE_KEY = "vitavision-editor";
 
-const SEO_DESCRIPTION = "Interactive image annotation editor with computer vision algorithm runner.";
-
 function EditorPhoneNotice() {
     return (
         <div className="flex h-[calc(100dvh-64px)] items-center justify-center px-4 animate-in fade-in">
-            <SeoHead
-                title="Editor"
-                description="Interactive image annotation editor with computer vision algorithm runner."
-            />
+            <SeoHead {...EDITOR_SEO} />
             <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-sm">
                 <div className="inline-flex rounded-full border border-line bg-raised p-3 text-signal">
                     <Monitor size={22} />
@@ -194,7 +190,7 @@ export default function Editor() {
         return <EditorPhoneNotice />;
     }
 
-    const seo = <SeoHead title="Editor" description={SEO_DESCRIPTION} />;
+    const seo = <SeoHead {...EDITOR_SEO} />;
     const header = (
         <EditorHeader
             title={galleryMode ? "Editor" : (imageName ?? "Editor")}

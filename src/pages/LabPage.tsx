@@ -187,7 +187,6 @@ export default function LabPage() {
                 description={frontmatter.summary}
                 ogType="article"
                 url={`/labs/${slug}`}
-                ogImage={frontmatter.cover ? labCoverSrc(frontmatter.cover) : undefined}
             />
             <header className="space-y-4">
                 <Link to="/labs" className="text-sm text-fg-muted transition-colors hover:text-fg">

@@ -3,7 +3,7 @@
 Working document: what the Atlas covers per field, what is missing, and the order in which to ingest.
 Feeds the coverage waves in `docs/atlas/roadmap.md`.
 
-**Inventory date: 2026-12-13.** Produced from the repo, not from memory:
+**Inventory date: 2026-12-26.** Produced from the repo, not from memory:
 
 - Pages: frontmatter of every `content/{algorithms,models,concepts}/*.md` parsed with gray-matter
   (kind, `draft`, `quality`, `domain`, `tags`, `sources.primary`, `sources.references`).
@@ -18,27 +18,27 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 209 — 89 algorithms · 83 models · 37 concepts (0 drafts) |
-| Narratives | 13 published (+ `example-draft`) |
+| Published pages | 213 — 89 algorithms · 83 models · 41 concepts (0 drafts) |
+| Narratives | 17 published (+ `example-draft`) |
 | Registered sources | 248 — 246 papers · 2 repos · 0 docs |
-| Research notes | 223 (112 v2 · 111 v1); every note has an index entry |
+| Research notes | 223 (114 v2 · 109 v1); every note has an index entry |
 | Registered, no note | 25 |
-| Note, but not `sources.primary` of any page ("note-only") | 44 |
+| Note, but not `sources.primary` of any page ("note-only") | 43 |
 | Cited ids missing from the index | 0 |
-| Concept pages without a `sources:` block | 0 (since 2026-12-22) |
+| Concept pages without a `sources:` block | 0 |
 
 Pages by `domain`:
 
 | Domain | Pages |
 |---|---|
-| geometry | 57 |
+| geometry | 59 |
 | features | 47 |
 | calibration | 21 |
-| representation-learning | 20 |
+| representation-learning | 21 |
 | segmentation | 18 |
 | detection | 11 |
 | targets | 8 |
-| robot-guidance | 7 |
+| robot-guidance | 8 |
 | depth | 6 |
 | anomaly-detection | 6 |
 | image-formation | 5 |
@@ -52,12 +52,13 @@ Registered, no note (25): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `b
 `steger1998-curvilinear`, `steger2001-similarity`, `strobl2006-optimal`, `tabatabai1984-subpixel-edge`,
 `wilson1996-relative-control`, `zhuang1994-axyb`.
 
-Note-only (44; the groups below list the 2026-12-12 set), grouped by what they are:
+Note-only (43), grouped by what they are:
 
 | Group | Ids | Cited as reference by |
 |---|---|---|
-| Page candidates | `lin2017-retinanet`, `cheng2021-maskformer`, `chen2005-xcorner`, `rufli2008-blurred`, `wu2021-highly`, `tomasi1991-detection-tracking`, `weng1992-camera`, `rudolph2023-ast`, `zhou2023-anomalyclip`, `darcet2023-registers`, `he2019-moco`, `grill2020-byol` | retinanet, wu2021, anomalyclip: uncited; rest: 1–7 pages |
-| Version / sibling of an existing page (stay references) | `ravi2024-sam2`, `carion2025-sam3` (sam), `zhang2023-mobilesamv2` (mobilesam), `sun2019-hrnetv2`, `wang2020-hrnet-journal` (hrnet), `yu2020-bisenet` (bisenet) | family page |
+| Page candidates and reference notes | `chen2005-xcorner`, `weng1992-camera`, `darcet2023-registers`, `he2019-moco`, `grill2020-byol` | 2–6 pages each |
+| Visual-servoing support | `hutchinson1996-tutorial`, `chaumette1998-potential-problems`, `chaumette2007-visual-servo-control-2`, `corke2001-partitioned`, `flandin2000-eye-in-hand-eye-to-hand` | the servoing pages |
+| Version / sibling of an existing page (stay references) | `ravi2024-sam2`, `carion2025-sam3` (sam), `zhang2023-mobilesamv2` (mobilesam), `sun2019-hrnetv2`, `wang2020-hrnet-journal` (hrnet), `yu2020-bisenet` (bisenet), `chen2017-deeplabv3`, `chen2018-deeplabv3plus` (deeplab), `cicek2016-3d-unet` (unet), `heikkila2000-circular` (heikkila) | family page; DeepLabV3/V3+ and 3D U-Net are in no `sources` block |
 | Supporting references (no page) | `niblack1992-skeleton`, `schaefer2006-mls`, `igarashi2005-arap`, `rasmussen2006-gpml`, `bahdanau2014-align`, `katharopoulos2020-linear-attention`, `su2021-roformer`, `ba2016-layernorm`, `wu2018-groupnorm` | 1–3 pages each |
 | Datasets / benchmarks (no page kind for datasets) | `bergmann2019-mvtec-ad`, `bergmann2022-mvtec-loco`, `zou2022-visa`, `bertoldo2024-aupimo` | VAD pages; aupimo uncited |
 | Anomaly-detection 2024–26 batch (#180, uncited) | `baitieva2024-segad`, `li2024-mulsen-ad`, `mokhtar2025-velm`, `zhang2025-superad`, `gao2026-uniadet`, `fucka2026-anomalyvfm`, `sugawara2024-puad`, `zhang2026-logico` | — |
@@ -109,7 +110,7 @@ Further pages in the field: `ocpad`, `laureano-topological-chessboard`, `shu-top
 `pyramidal-blur-aware-xcorner`, `gp-checkerboard-enhancement`, `yang-sub-pixel-corner-fit`, concepts
 `chessboard-x-corner-detection`, `topological-grid-recovery`, `camera-distortion-models`.
 
-Coverage: 19 page / 4 note-only / 1 registered / 0 missing. Gaps: a fiducial-marker survey concept
+Coverage: 21 page / 2 note-only / 1 registered / 0 missing. Gaps: a fiducial-marker survey concept
 (two marker pages exist; a third surveyed method with a note is needed), ChArUco and marker boards
 (the editor ships detectors with no Atlas anchor), ring targets (ringgrid has no Atlas anchor).
 `lucchese2003-saddle` still has no open copy.
@@ -123,26 +124,28 @@ Coverage: 19 page / 4 note-only / 1 registered / 0 missing. Gaps: a fiducial-mar
 | Hartley 1997, normalised eight-point | page | `fundamental-matrix-eight-point` |
 | Hartley & Sturm 1997, triangulation (CVIU) | page | `hartley-sturm-triangulation` |
 | Lu, Hager, Mjolsness 2000, orthogonal-iteration pose (TPAMI) | page | `lu-orthogonal-iteration` |
-| Triggs et al. 2000, bundle adjustment — a modern synthesis | note | `triggs2000-bundle-adjustment` (reference of concept `bundle-adjustment`; primary there is still zhang2000) |
+| Triggs et al. 2000, bundle adjustment — a modern synthesis | page | `bundle-adjustment` (primary source `triggs2000-bundle-adjustment`) |
 | Hartley & Zisserman 2003, Multiple View Geometry (2nd ed.) | missing | |
 | Gao et al. 2003, P3P solution classification (TPAMI) | missing, no open copy | |
 | Chum, Matas, Kittler 2003, LO-RANSAC | page | `lo-ransac` |
-| Nistér 2004, five-point relative pose (TPAMI) | registered, no open copy | `nister2004-five-point` |
-| Schweighofer & Pinz 2006, robust pose from a planar target (TPAMI) | registered, no open copy | `schweighofer2006-planar-pose` |
+| Nistér 2004, five-point relative pose (TPAMI) | registered, copy cached | `nister2004-five-point` |
+| Schweighofer & Pinz 2006, robust pose from a planar target (TPAMI) | registered, copy cached | `schweighofer2006-planar-pose` |
 | Lepetit, Moreno-Noguer, Fua 2009, EPnP | page | `epnp` |
 | Kneip, Scaramuzza, Siegwart 2011, P3P parametrisation (CVPR) | page | `kneip-p3p` |
 | Raguram et al. 2013, USAC | page | `raguram-usac` |
 | Schönberger & Frahm 2016, COLMAP SfM | page | `colmap` |
 | Persson & Nordberg 2018, Lambda Twist P3P (ECCV) | page | `lambda-twist-p3p` |
 | Barath, Matas, Noskova 2019, MAGSAC | page | `barath-magsac` |
+| Abbas & Zisserman 2019, bird's-eye view from a single image | page | `geometric-bev` |
 
 Concepts: `epipolar-geometry`, `homography`, `dlt-normalisation`, `svd-null-space`, `ransac`,
 `pose-estimation`, `bundle-adjustment`.
 
-Coverage: 12 page / 1 note-only / 2 registered / 2 missing. Gaps: five-point relative pose (Nistér),
-planar pose ambiguity (Schweighofer–Pinz) and Gao's P3P classification — none has an open copy; the MVG
-textbook; also without open copies: Kukelova 2008 (minimal-solver generator), Stewénius 2006 (relative
-orientation). A `triangulation` concept and a P3P survey concept wait for a third source each.
+Coverage: 14 page / 0 note-only / 2 registered / 2 missing. Gaps: five-point relative pose (Nistér),
+planar pose ambiguity (Schweighofer–Pinz), both cached, ingestion in roadmap M8; Gao's P3P classification (no open
+copy); the MVG textbook. Open copies of Kukelova 2008 (minimal-solver generator) and Stewénius 2006 (relative
+orientation) are cached; neither is registered. A `triangulation` concept and a P3P survey concept wait for a
+third source each.
 
 ### Hand-eye and robot-camera calibration
 
@@ -151,17 +154,17 @@ orientation). A `triangulation` concept and a P3P survey concept wait for a thir
 | Shiu & Ahmad 1989, AX = XB | registered | `shiu1989-calibration` |
 | Tsai & Lenz 1989 | page | `tsai-lenz-handeye` |
 | Chou & Kamel 1991, quaternion hand-eye (IJRR) | registered, no open copy | `chou1991-finding` |
-| Park & Martin 1994, AX = XB on the Euclidean group (IEEE T-RA) | registered, no open copy | `park1994-axxb` |
+| Park & Martin 1994, AX = XB on the Euclidean group (IEEE T-RA) | registered, copy cached | `park1994-axxb` |
 | Zhuang, Roth, Sudhakar 1994, robot-world AX = YB (IEEE T-RA) | registered, no open copy | `zhuang1994-axyb` |
 | Horaud & Dornaika 1995, hand-eye calibration (IJRR) | page | `horaud-dornaika-handeye` |
 | Dornaika & Horaud 1998, simultaneous robot-world and hand-eye (IEEE T-RA) | page | `dornaika-robot-world-handeye` |
-| Daniilidis 1999, dual quaternions | page | `daniilidis-dual-quaternion-handeye` (unverified: PDF blocked) |
+| Daniilidis 1999, dual quaternions | page | `daniilidis-dual-quaternion-handeye` |
 | Andreff, Horaud, Espiau 2001, hand-eye from structure-from-motion (IJRR) | page | `andreff-sfm-handeye` |
-| Strobl & Hirzinger 2006, optimal hand-eye calibration (IROS) | registered, no open copy | `strobl2006-optimal` |
+| Strobl & Hirzinger 2006, optimal hand-eye calibration (IROS) | registered, copy cached | `strobl2006-optimal` |
 
 Coverage: 5 page / 0 note-only / 5 registered / 0 missing, plus the survey concept `hand-eye-calibration`.
-Gaps: the five registered papers have no open copy (Shiu–Ahmad, Chou–Kamel, Park–Martin, Zhuang,
-Strobl–Hirzinger); Daniilidis 1999 is unreadable too, so its page stays unverified.
+Gaps: five registered papers without a note. Park–Martin and Strobl–Hirzinger have cached copies; Shiu–Ahmad,
+Chou–Kamel and Zhuang have no open copy.
 
 ### Visual servoing & robot guidance
 
@@ -210,9 +213,8 @@ grasping rows. Linked anchors: `pose-estimation`, `homography`, `pinhole-camera-
 
 Concepts: `feature-descriptors`, `feature-matching`, `non-maximum-suppression`, `hessian-saddle-response`.
 
-Coverage: 9 page rows (12 pages) / 1 note-only / 6 missing. Gaps: affine/region detectors (MSER), the descriptor
-benchmark, nonlinear scale space (KAZE), dense learned matching (RoMa), point tracking (KLT page from
-the Tomasi–Kanade note, CoTracker).
+Coverage: 10 page rows (13 pages) / 0 note-only / 6 missing. Gaps: affine/region detectors (MSER), the descriptor
+benchmark, nonlinear scale space (KAZE), dense learned matching (RoMa), learned point tracking (CoTracker).
 
 ### Optical flow
 
@@ -239,7 +241,7 @@ line (Brox, TV-L1), the CNN line before RAFT (FlowNet, PWC-Net), transformer flo
 
 | Work | Status | Ref |
 |---|---|---|
-| Nistér, Naroditsky, Bergen 2004, visual odometry (CVPR) | missing, no open copy | |
+| Nistér, Naroditsky, Bergen 2004, visual odometry (CVPR) | missing, copy cached | |
 | Davison et al. 2007, MonoSLAM (TPAMI) | page | `monoslam` |
 | Klein & Murray 2007, PTAM (ISMAR) | page | `ptam` |
 | Mourikis & Roumeliotis 2007, MSCKF (ICRA) | page | `msckf` |
@@ -253,7 +255,7 @@ line (Brox, TV-L1), the CNN line before RAFT (FlowNet, PWC-Net), transformer flo
 | Campos et al. 2021, ORB-SLAM3 (IEEE T-RO) | page | `orb-slam3` |
 | Teed & Deng 2021, DROID-SLAM (NeurIPS) | page | `droid-slam` |
 
-Coverage: 12 page / 0 note-only / 0 registered / 1 missing (Nistér 2004, no open copy), plus the survey
+Coverage: 12 page / 0 note-only / 0 registered / 1 missing (Nistér 2004, open manuscript cached, not registered), plus the survey
 concept `visual-slam`. Gaps: dense and
 neural-field SLAM, loop-closure place recognition (DBoW2), stereo/event-camera VO. Anchors gaining links:
 `orb`, `bundle-adjustment`, `lucas-kanade`, `fast-corner-detector`, `icp-registration`, `raft`.
@@ -303,8 +305,8 @@ and streaming variants, feed-forward Gaussian splatting. Field is well anchored;
 | Besl & McKay 1992, ICP (TPAMI) | page | `icp-registration` |
 | Rusu, Blodow, Beetz 2009, FPFH (ICRA) | page | `fpfh-sac-ia` |
 | Drost et al. 2010, point-pair features (CVPR) | page | `point-pair-feature-matching` |
-| Hinterstoisser et al. 2012, LINEMOD (ACCV) | registered | `hinterstoisser2012-linemod` (no usable copy) |
-| Hodaň et al. 2018, BOP benchmark (ECCV) | note-only | `hodan2018-bop` |
+| Hinterstoisser et al. 2012, LINEMOD (ACCV) | registered, copy cached | `hinterstoisser2012-linemod` |
+| Hodaň et al. 2018, BOP benchmark (ECCV) | page | `object-pose-estimation` (concept; primary source `hodan2018-bop`) |
 | Xiang et al. 2018, PoseCNN (RSS) | page | `posecnn` |
 | Tremblay et al. 2018, DOPE (CoRL) | page | `dope` |
 | Peng et al. 2019, PVNet (CVPR) | page | `pvnet` |
@@ -314,8 +316,8 @@ and streaming variants, feed-forward Gaussian splatting. Field is well anchored;
 | Labbé et al. 2022, MegaPose (CoRL) | page | `megapose` |
 | Wen et al. 2024, FoundationPose (CVPR) | page | `foundationpose` |
 
-Coverage: 11 page / 1 note-only / 1 registered / 0 missing, plus the survey concept
-`object-pose-estimation` (BOP is its primary source). Gaps: LINEMOD (no usable copy), DeepIM (the
+Coverage: 12 page / 0 note-only / 1 registered / 0 missing, plus the survey concept
+`object-pose-estimation` (BOP is its primary source). Gaps: LINEMOD (cached, not ingested), DeepIM (the
 render-and-compare refiner CosyPose and MegaPose build on), and Horn's absolute orientation (the
 registration step inside ICP).
 
@@ -340,8 +342,8 @@ registration step inside ICP).
 | Zhao et al. 2024, RT-DETR (CVPR) | missing | |
 | Robinson et al. 2025, RF-DETR | page | `rf-detr` |
 
-Concept: `non-maximum-suppression`. Coverage: 8 page / 1 note-only / 7 missing. Gaps: the R-CNN →
-Fast R-CNN lineage before Faster R-CNN, one-stage dense detectors (SSD, RetinaNet, FCOS), Deformable
+Concept: `non-maximum-suppression`. Coverage: 9 page / 0 note-only / 7 missing. Gaps: the R-CNN →
+Fast R-CNN lineage before Faster R-CNN, one-stage dense detectors (SSD, FCOS), Deformable
 DETR. Open-vocabulary detection is under VLM.
 
 ### Segmentation
@@ -352,7 +354,7 @@ DETR. Open-vocabulary detection is under VLM.
 | Shi & Malik 2000, normalized cuts (TPAMI) | missing | |
 | Achanta et al. 2012, SLIC superpixels (TPAMI) | missing | |
 | Long et al. 2015, FCN / Ronneberger et al. 2015, U-Net | page | `fcn-semantic-segmentation`, `unet-segmentation` |
-| Çiçek et al. 2016, 3D U-Net (MICCAI; arXiv 1606.06650) | note-only | |
+| Çiçek et al. 2016, 3D U-Net (MICCAI; arXiv 1606.06650) | note-only | `cicek2016-3d-unet` |
 | Zhao et al. 2017, PSPNet (CVPR) | missing | |
 | Badrinarayanan et al. 2017, SegNet (TPAMI) | missing | |
 | Chen et al. 2017, DeepLabV3 (arXiv 1706.05587) / 2018 DeepLabV3+ (arXiv 1802.02611) | note-only | (page `deeplab-semantic-segmentation` covers v1/v2) |
@@ -364,8 +366,8 @@ DETR. Open-vocabulary detection is under VLM.
 | Kirillov et al. 2023, SAM (+ SAM 2, SAM 3 notes) | page | `sam` |
 | Real-time / interactive: BiSeNet, Fast-SCNN, MobileSAM, RITM, FocalClick | page | `bisenet`, `fast-scnn`, `mobilesam`, `ritm-interactive-segmentation`, `focalclick` |
 
-Concept: `energy-minimization`. Coverage: 6 page rows (15 pages, plus `deeplab-semantic-segmentation` for v1/v2) / 1 note-only / 8 missing. Best-covered
-deep field. Gaps: DeepLabV3/V3+ (prose-cited, BL-010/BL-016), 3D U-Net and nnU-Net, PSPNet,
+Concept: `energy-minimization`. Coverage: 7 page rows (16 pages, plus `deeplab-semantic-segmentation` for v1/v2) / 2 note-only / 6 missing. Best-covered
+deep field. Gaps: DeepLabV3/V3+ and 3D U-Net pages (notes exist), nnU-Net, PSPNet,
 panoptic. A `multi-scale-feature-fusion` survey concept is planned (roadmap).
 
 ### Depth
@@ -409,9 +411,9 @@ depth (Marigold).
 | Batzner et al. 2023, EfficientAD | page | `efficientad` |
 | Zhou et al. 2023, AnomalyCLIP | page | `anomalyclip` |
 
-Plus 8 uncited 2024–26 notes (see Inventory). Concept: `visual-anomaly-detection`. Coverage: 3 page /
-5 note-only / 2 registered / 5 missing. Gaps: PaDiM, DRAEM, reverse distillation; zero-shot CLIP-based
-line (WinCLIP, AnomalyCLIP) is narrative debt.
+Plus 8 uncited 2024–26 notes (see Inventory). Concept: `visual-anomaly-detection`. Coverage: 5 page /
+3 note-only / 2 registered / 5 missing. Gaps: PaDiM, DRAEM, reverse distillation; zero-shot CLIP-based
+line (WinCLIP) and SimpleNet are narrative debt.
 
 ### Metrology (subpixel edges, calipers, shape/template matching, circle/ellipse fitting)
 
@@ -427,12 +429,12 @@ line (WinCLIP, AnomalyCLIP) is narrative debt.
 | Steger 1998, unbiased detector of curvilinear structures (TPAMI) | registered, no usable copy | `steger1998-curvilinear` |
 | Halíř & Flusser 1998, numerically stable direct ellipse fit (WSCG) | registered, no usable copy (PostScript only) | `halir1998-ellipse` |
 | Fitzgibbon, Pilu, Fisher 1999, direct least-squares ellipse fitting (TPAMI) | page | `fitzgibbon-direct-ellipse-fit` |
-| Steger 2001, similarity measures for occlusion/clutter-invariant matching (DAGM) | registered, no usable copy | `steger2001-similarity` |
+| Steger 2001, similarity measures for occlusion/clutter-invariant matching (DAGM) | registered, copy cached | `steger2001-similarity` |
 | Loy & Zelinsky 2003, FRST / Ni et al. 2012, GFRS | page | `loy-fast-radial-symmetry`, `ni-generalized-fast-radial-symmetry` |
 | Trujillo-Pino et al. 2013, partial-area-effect subpixel edges (IVC) | page | `trujillo-partial-area-edge` |
 | Steger, Ulrich, Wiedemann, Machine Vision Algorithms and Applications (2nd ed. 2018) | missing | |
 
-Coverage: 6 page rows (7 pages) / 0 note-only / 7 registered with no usable copy / 1 missing (the
+Coverage: 6 page rows (7 pages) / 0 note-only / 7 registered without a note (only Steger 2001 has a usable cached copy) / 1 missing (the
 Steger–Ulrich–Wiedemann book). Gaps: caliper/1D edge measurement, shape-based matching, circle
 fitting, curvilinear structures. Anchors: `canny-edge-detector` (BL-027 waits on a peer edge
 detector), `image-gradient`, `non-maximum-suppression`, `integral-image`.
@@ -445,21 +447,21 @@ detector), `image-gradient`, `non-maximum-suppression`, `integral-image`.
 | Brown 1971, close-range camera calibration (distortion model) | missing | |
 | Marr & Hildreth 1980, theory of edge detection | missing | |
 | Witkin 1983, scale-space filtering (IJCAI) | missing | |
-| Burt & Adelson 1983, Laplacian pyramid (IEEE T-Comm) | registered | |
+| Burt & Adelson 1983, Laplacian pyramid (IEEE T-Comm) | registered, copy cached | `burt1983-laplacian-pyramid` |
 | Koenderink 1984, the structure of images | missing | |
 | Crow 1984, summed-area tables | page | `integral-image` |
 | Förstner & Gülch 1987, fast interest operator | missing | |
 | Bigün & Granlund 1987, linear-symmetry orientation | missing | |
 | Knutsson 1989, local structure tensors (SCIA) | missing | |
 | Perona & Malik 1990, anisotropic diffusion (TPAMI) | missing | |
-| Lindeberg 1994, scale-space theory (book; J. Applied Statistics paper) | registered | |
+| Lindeberg 1994, scale-space theory (book; J. Applied Statistics paper) | registered, copy cached | `lindeberg1994-scale-space` (cited as primary by `scale-space`, no note) |
 | Tomasi & Manduchi 1998, bilateral filter (ICCV) | missing | |
 | Scharr 2000, optimal derivative filters (thesis) | missing | |
 | Buades, Coll, Morel 2005, non-local means (CVPR) | missing | |
 
 Concepts: `pinhole-camera-model`, `camera-distortion-models`, `convolution`, `image-gradient`,
 `scale-space`, `image-pyramid`, `structure-tensor`, `integral-image`. Coverage: 1 page / 0 note-only /
-14 missing. The concepts exist but rest on unregistered classics (see Reference debt). Gaps: every
+2 registered / 12 missing. The concepts exist but rest on unregistered classics (see Reference debt). Gaps: every
 primary source of the low-level concepts; denoising/edge-preserving filtering.
 
 ### Representation learning & foundation models
@@ -559,36 +561,35 @@ blending and seams, post-APAP warps.
 
 | Field | page | note-only | registered | missing |
 |---|---|---|---|---|
-| Camera calibration & targets | 13 | 4 | 1 | 6 |
-| Multi-view geometry & pose | 12 | 1 | 2 | 2 |
-| Hand-eye & robot-camera | 2 | 0 | 1 | 7 |
-| Visual servoing & robot guidance | 0 | 0 | 0 | 14 |
-| Features, matching & tracking | 9 | 1 | 0 | 6 |
+| Camera calibration & targets | 21 | 2 | 1 | 0 |
+| Multi-view geometry & pose | 14 | 0 | 2 | 2 |
+| Hand-eye & robot-camera | 5 | 0 | 5 | 0 |
+| Visual servoing & robot guidance | 4 | 4 | 1 | 5 |
+| Features, matching & tracking | 10 | 0 | 0 | 6 |
 | Optical flow | 4 | 0 | 0 | 9 |
 | SLAM / VO | 12 | 0 | 0 | 1 |
 | Stereo, MVS, NeRF, 3DGS | 1 | 0 | 0 | 12 |
 | Feed-forward 3D | 4 | 0 | 0 | 5 |
-| Object pose (6-DoF) | 11 | 1 | 1 | 0 |
-| Detection | 8 | 1 | 0 | 7 |
-| Segmentation | 6 | 1 | 0 | 8 |
+| Object pose (6-DoF) | 12 | 0 | 1 | 0 |
+| Detection | 9 | 0 | 0 | 7 |
+| Segmentation | 7 | 2 | 0 | 6 |
 | Depth | 3 | 0 | 0 | 9 |
-| Anomaly detection | 3 | 5 | 2 | 5 |
-| Metrology | 2 | 0 | 0 | 12 |
-| Image formation & low-level | 1 | 0 | 0 | 14 |
+| Anomaly detection | 5 | 3 | 2 | 5 |
+| Metrology | 6 | 0 | 7 | 1 |
+| Image formation & low-level | 1 | 0 | 2 | 12 |
 | Representation learning | 8 | 2 | 0 | 6 |
 | Generative (diffusion) | 0 | 0 | 0 | 12 |
 | VLM / VLA | 16 | 0 | 0 | 0 |
 | Stitching | 3 | 0 | 0 | 9 |
 
-Counts are table rows (a row may bundle several pages). Empty fields: generative. Near-empty: metrology, image-formation primary sources, VLM/VLA, hand-eye.
+Counts are table rows (a row may bundle several pages). Empty fields: generative. Near-empty: stereo/MVS/neural rendering, image-formation primary sources.
 
 ## Reference debt from verification
 
-From the 2026-12-12 ledgers (`docs/atlas/verification/*.json`): 311 unresolved findings across 105 pages —
-178 `unverifiable`, 131 `not-in-source`, 2 `mismatch`. About 65 of the `not-in-source` statements rest on
-the unregistered references below. Rule for every row: register → note → re-run `atlas-verify` on the
-pages that cite it; if no legal full text exists, re-source the statement to a registered open paper
-or reword it.
+The findings of the 2026-12-12 ledgers are resolved: all 213 pages are `verified` (2026-12-26). The references
+below are still the sources to register when a page needs the statement back. Rule for every row: register →
+note → re-run `atlas-verify` on the pages that cite it; if no legal full text exists, re-source the statement to
+a registered open paper or reword it.
 
 ### Unregistered references
 
@@ -597,23 +598,21 @@ or reword it.
 | Hartley & Zisserman, Multiple View Geometry (2nd ed. 2003) | epipolar-geometry, homography, dlt-normalisation, svd-null-space, pose-estimation, bundle-adjustment | register as book (precedent: `rasmussen2006-gpml`); no open PDF — cite open papers for each statement where possible |
 | Szeliski, Computer Vision: Algorithms and Applications (2nd ed. 2022) | low-level concepts, stitching, stereo | register; author-hosted PDF exists → `paper-ingest` |
 | Gonzalez & Woods, Digital Image Processing | convolution, image-gradient | register as book; no open PDF — re-source or reword |
-| Lindeberg, Scale-Space Theory in Computer Vision (1994 book) and 1994 J. Applied Statistics paper | scale-space, image-pyramid, hessian-saddle-response | `paper-ingest` the 1994 paper; book as reference only |
-| Burt & Adelson 1983, Laplacian pyramid | image-pyramid | `paper-ingest` |
+| Lindeberg, Scale-Space Theory in Computer Vision (1994 book) and 1994 J. Applied Statistics paper | scale-space, image-pyramid, hessian-saddle-response | paper registered and cached → `paper-ingest`; book as reference only |
+| Burt & Adelson 1983, Laplacian pyramid | image-pyramid | registered and cached → `paper-ingest` |
 | Förstner & Gülch 1987 | structure-tensor, harris/shi-tomasi | `paper-ingest` (ISPRS proceedings; locate PDF) |
 | Knutsson 1989 | structure-tensor | `paper-ingest` |
 | Bigün & Granlund 1987 | structure-tensor | `paper-ingest` |
 | Scharr (2000 thesis; derivative filters) | image-gradient | `paper-ingest` |
 | Prewitt 1970 | image-gradient | register; book chapter — locate PDF |
-| Nistér 2004, five-point | epipolar-geometry, pose-estimation | `paper-ingest`; later page |
-| Schweighofer & Pinz 2006 | pose-estimation, epnp | `paper-ingest` |
+| Nistér 2004, five-point | epipolar-geometry, pose-estimation | registered and cached → `paper-ingest`; later page |
+| Schweighofer & Pinz 2006 | pose-estimation, epnp | registered and cached → `paper-ingest` |
 
 ### Source-less concept pages
 
-| Page | Action |
-|---|---|
-| `scale-space` | add `sources:` (Lindeberg 1994 primary; Witkin 1983, Koenderink 1984 references) after wave 0 |
-| `image-gradient` | add `sources:` (Prewitt, Scharr, Canny) after wave 0 |
-| `structure-tensor` | add `sources:` (Förstner–Gülch, Bigün–Granlund, Knutsson) after wave 0 |
+None. `scale-space`, `image-gradient` and `structure-tensor` have `sources:` blocks. They still lack the classics
+listed above (Witkin 1983 and Koenderink 1984 for `scale-space`; Prewitt and Scharr for `image-gradient`;
+Förstner–Gülch, Bigün–Granlund and Knutsson for `structure-tensor`).
 
 ### Cached-version mismatches
 
@@ -623,7 +622,6 @@ or reword it.
 | `zhang2000-flexible` | MSR-TR-98-71 | fetch the TPAMI 2000 paper; re-verify `zhang-planar-calibration`, `pinhole-camera-model`, `bundle-adjustment` |
 | `loy2003-frst` | ECCV 2002 version | fetch the TPAMI 2003 paper; re-verify `loy-fast-radial-symmetry` |
 | `zhang2022-learning-based` | arXiv v3, different title | fetch the cited published edition; reconcile title in `index.yaml` |
-| `tsai1987-versatile`, `park1994-axxb` | scans without text layer | on a fresh cache: `pdftoppm -r 300`, `tesseract`, save as `<id>.txt` |
 
 ### PDFs needed from the owner
 
@@ -635,7 +633,7 @@ on it. The last one is not registered yet: any file name will do. Other editions
 
 | Id | Paper | Unblocks |
 |---|---|---|
-| `wilson1996-relative-control` | Wilson et al. 1996, position-based visual servo control (T-RA); the cached copy is unusable | position-based servoing page |
+| `wilson1996-relative-control` | Wilson et al. 1996, position-based visual servo control (T-RA); the cached file is empty | position-based servoing page |
 | `shiu1989-calibration` | Shiu & Ahmad 1989, AX = XB (T-RA) | hand-eye survey |
 | `chou1991-finding` | Chou & Kamel 1991, quaternion hand-eye (IJRR) | hand-eye survey |
 | `zhuang1994-axyb` | Zhuang et al. 1994, AX = YB (T-RA) | page; `dornaika-robot-world-handeye` |
@@ -648,8 +646,8 @@ on it. The last one is not registered yet: any file name will do. Other editions
 | `lucchese2003-saddle` | Lucchese & Mitra 2002, saddle points for subpixel feature detection (APCCAS) | X-corner pages |
 | — | Gao et al. 2003, Complete solution classification for P3P (TPAMI) | page; `kneip-p3p` lineage |
 
-**Open copies found 2026-12-22, ready to ingest** (URL to fetch; author or repository copies, some
-through the Internet Archive because the author page is gone):
+**Open copies found 2026-12-22, cached and not yet ingested** (all present in `docs/papers/.cache/` on
+2026-12-26; author or repository copies, some through the Internet Archive because the author page is gone):
 
 | Id | Copy | Edition |
 |---|---|---|
@@ -657,7 +655,7 @@ through the Internet Archive because the author page is gone):
 | `burt1983-laplacian-pyramid` | web.archive.org/web/20100703133150id_/http://persci.mit.edu/pub_pdfs/pyramid83.pdf | journal scan |
 | `nister2004-five-point` | web.archive.org/web/20100612101656id_/http://vis.uky.edu/~dnister/Publications/2004/5pointJournal/SINGLES2.pdf | manuscript of the TPAMI paper |
 | `schweighofer2006-planar-pose` | web.archive.org/web/20130515074237id_/http://www.emt.tugraz.at/~pinz/onlinepapers/TPAMI-0247-0505-reprint.pdf | reprint |
-| `park1994-axxb` | web.archive.org/web/20170829185547id_/http://robotics.snu.ac.kr/fcp/files/_pdf_files_publications/7_c/robot_sensor_calibration.pdf | journal scan without text layer; needs OCR |
+| `park1994-axxb` | web.archive.org/web/20170829185547id_/http://robotics.snu.ac.kr/fcp/files/_pdf_files_publications/7_c/robot_sensor_calibration.pdf | journal scan; OCR text cached |
 | `strobl2006-optimal` | web.archive.org/web/20240420091633id_/https://www.robotic.dlr.de/fileadmin/robotic/stroblk/publications/strobl_2006iros.pdf | proceedings |
 | `steger2001-similarity` | mv.in.tum.de/_media/members/steger/publications/2001/dagm-2001-steger.pdf | author version |
 | `hinterstoisser2012-linemod` | web.archive.org/web/20230802000529id_/https://campar.in.tum.de/pub/hinterstoisser2012accv/hinterstoisser2012accv.pdf | author version |
@@ -691,15 +689,15 @@ Split in two PRs if it exceeds 10 sources.
 | 0a | Hartley & Zisserman 2003; Gonzalez & Woods | missing | book registration; re-source per statement |
 | 0b | Nistér 2004, five-point | registered | `epipolar-geometry`, `pose-estimation`; page |
 | 0b | Schweighofer & Pinz 2006 | registered | `pose-estimation` |
-| 0b | Chen et al. 2017, DeepLabV3 (arXiv 1706.05587) | note-only | prose-cited by `pointrend` (BL-010) |
-| 0b | Chen et al. 2018, DeepLabV3+ (arXiv 1802.02611) | note-only | prose-cited by `ritm-interactive-segmentation` (BL-016) |
+| 0b | Chen et al. 2017, DeepLabV3 (arXiv 1706.05587) | note-only | note ingested |
+| 0b | Chen et al. 2018, DeepLabV3+ (arXiv 1802.02611) | note-only | note ingested |
 | 0b | Çiçek et al. 2016, 3D U-Net (arXiv 1606.06650) | note-only | `unet-segmentation` reference |
 | 0b | Isensee et al. 2021, nnU-Net (doi 10.1038/s41592-020-01008-z) | missing | `unet-segmentation` reference |
 | 0b | HRNet TPAMI 2020 | note-only (`wang2020-hrnet-journal`) | already registered — only re-verify `hrnet` against it |
 
-Plus: re-fetch the 5 cited editions, obtain the 2 blocked PDFs, add `sources:` to the 3 concept pages.
+Plus: re-fetch the four editions listed under Cached-version mismatches.
 
-### Wave 1 — notes without pages
+### Wave 1 — notes without pages (done)
 
 | Id | Proposed page |
 |---|---|
@@ -719,7 +717,7 @@ schaefer2006, igarashi2005, rasmussen2006, bahdanau2014, katharopoulos2020, su20
 datasets (mvtec-ad, mvtec-loco, visa, aupimo), repos. `he2019-moco`, `grill2020-byol` go to the
 representation-learning wave; the 8 uncited VAD 2024–26 notes to the anomaly wave.
 
-### Wave 2 — visual servoing & robot guidance
+### Wave 2 — visual servoing & robot guidance (first pass done)
 
 | Source | Outcome |
 |---|---|
@@ -736,7 +734,7 @@ representation-learning wave; the 8 uncited VAD 2024–26 notes to the anomaly w
 Links gained: `pose-estimation`, `epnp`, `homography`, `tsai-lenz-handeye`,
 `daniilidis-dual-quaternion-handeye`. ViSP (Marchand et al. 2005) as `repo:` if a page needs it.
 
-### Wave 3 — hand-eye & robot-camera calibration
+### Wave 3 — hand-eye & robot-camera calibration (first pass done)
 
 | Source | Outcome |
 |---|---|
@@ -751,14 +749,14 @@ Links gained: `pose-estimation`, `epnp`, `homography`, `tsai-lenz-handeye`,
 
 Links gained: the two hand-eye pages, wave-2 servoing pages, `pose-estimation`, `bundle-adjustment`.
 
-### Later waves (field order)
+### Later waves (field order; waves are paused, see the roadmap)
 
-4. Metrology (subpixel edges, calipers, shape/template matching, circle/ellipse fitting)
-5. Camera calibration & targets extension (fiducial markers, circular/ring targets, Scheimpflug, Mei)
-6. Object pose estimation (6-DoF)
-7. Vision-language and vision-language-action models
+4. Metrology (subpixel edges, calipers, shape/template matching, circle/ellipse fitting) — first pass done
+5. Camera calibration & targets extension (fiducial markers, circular/ring targets, Scheimpflug, Mei) — done
+6. Object pose estimation (6-DoF) — done
+7. Vision-language and vision-language-action models — done
 8. Multi-view geometry & pose (P3P, BA, remaining solvers) — done for the open-access sources
-9. SLAM / visual odometry — done (2026-12-13); ingestion waves paused
+9. SLAM / visual odometry — done (2026-12-13)
 10. Stereo, MVS, NeRF and 3D Gaussian splatting
 11. Features, matching & tracking
 12. Optical flow

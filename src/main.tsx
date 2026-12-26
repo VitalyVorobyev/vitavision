@@ -13,7 +13,10 @@ import "./styles/article.css";
 import { initTheme } from "@vitavision/ui";
 import App from "./App.tsx";
 import type { StaticContentContextValue } from "./lib/content/ssr-content.tsx";
+import { installStaleChunkReload } from "./lib/staleChunk.ts";
 import { syncFaviconWithTheme, THEME_STORAGE_KEY } from "./lib/theme.ts";
+
+installStaleChunkReload();
 
 // The inline script in index.html already painted the stored (or OS) theme; this keeps a
 // "system" choice following the OS while the page is open, and the favicon in step.

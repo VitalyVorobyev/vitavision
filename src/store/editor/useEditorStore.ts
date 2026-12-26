@@ -15,6 +15,7 @@ import { normalizeFeature, normalizeImportedFeatures, isReadonlyFeature } from "
 import { SAMPLE_GALLERY_IMAGES } from "./galleryImages";
 import type { SimulatedView } from "../../lib/camsim/view";
 import type { HeatmapColormap, HeatmapImage } from "../../lib/heatmap";
+import { registerUnsavedWork } from "../../lib/staleChunk";
 
 // Re-export everything that used to live directly in this file so existing
 // importers (types and helpers alike) keep working unchanged.
@@ -372,3 +373,13 @@ export const useEditorStore = create<EditorState>((set) => ({
     setHeatmapOpacity: (opacity) => set({ heatmapOpacity: opacity }),
     setHeatmapColormap: (colormap) => set({ heatmapColormap: colormap }),
 }));
+
+// Uploads and features live only in this store: a page reload loses them.
+registerUnsavedWork(() => {
+    const { imageSrc, galleryImages, features } = useEditorStore.getState();
+    return (
+        features.length > 0 ||
+        imageSrc?.startsWith("blob:") === true ||
+        galleryImages.some((image) => image.src.startsWith("blob:"))
+    );
+});

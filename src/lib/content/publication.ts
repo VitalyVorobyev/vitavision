@@ -6,6 +6,30 @@ import type {
     ModelFrontmatterSerialized,
 } from "./schema.ts";
 
+export const SITE_NAME = "VitaVision";
+/** The production origin. Canonical links, og:url, JSON-LD ids, the sitemap and the feeds all start with it. */
+export const SITE_URL = "https://vitavision.dev";
+
+/** Size of the generated share images (scripts/seo/share-image.ts). */
+export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
+
+/** `path` on the production origin; an absolute URL is returned as it is. */
+export function absoluteUrl(path: string): string {
+    return new URL(path, SITE_URL).href;
+}
+
+/** The one form a page's path has in links and in the sitemap: no trailing slash, except for "/". */
+export function canonicalPath(path: string): string {
+    return path.replace(/\/+$/, "") || "/";
+}
+
+const PAGE_WITH_SHARE_IMAGE = /^\/(?:atlas|atlas\/narratives|labs|blog)\/[^/]+$/;
+
+/** Path of a page's share image: its own on Atlas pages, labs and posts, the site's elsewhere. */
+export function shareImagePath(path: string): string {
+    return PAGE_WITH_SHARE_IMAGE.test(path) ? `/og${path}.png` : "/og/default.png";
+}
+
 interface StructuredArticleFrontmatter {
     title: string;
     summary: string;
@@ -31,11 +55,11 @@ function buildStructuredArticleJsonLd(
         datePublished: frontmatter.date,
         ...(frontmatter.updated && { dateModified: frontmatter.updated }),
         ...(frontmatter.author && { author: { "@type": "Person", name: frontmatter.author } }),
-        ...(frontmatter.coverImage && { image: frontmatter.coverImage }),
+        image: absoluteUrl(frontmatter.coverImage ?? shareImagePath(path)),
         keywords: frontmatter.tags.join(", "),
         ...(frontmatter.readingTimeMinutes && { timeRequired: `PT${frontmatter.readingTimeMinutes}M` }),
         ...(frontmatter.difficulty && { educationalLevel: frontmatter.difficulty }),
-        mainEntityOfPage: { "@type": "WebPage", "@id": path },
+        mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
     };
 }
 

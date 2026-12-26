@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const CI = Boolean(process.env.CI);
+
 // Browser suites against the production build, served by `vite preview` exactly as the
 // prerendered pages ship. Build first: `bun run build`.
 //
@@ -15,11 +17,12 @@ import { defineConfig, devices } from "@playwright/test";
 //              entrance animations render settled.
 //
 //   e2e        Behavioural specs: the editor (editor-algorithms, editor-drawing, editor-regions, targetgen-camera-view), the
-//              Atlas narrative reading strip (narrative-strip) and the Graph view's domain map
-//              (domain-map). The editor specs assert on
+//              Atlas narrative reading strip (narrative-strip), the Graph view's domain map
+//              (domain-map) and a tab left open across a deploy (stale-chunk). The editor specs assert on
 //              exported feature data and on-screen readouts, never on pixels or renderer
 //              internals, so the same specs pass before and after a canvas-renderer change.
 //                bun run test:e2e
+//              A CI gate (job `e2e`), so the runs must agree between macOS and Linux.
 //
 //   e2e-touch  The touch variant of the editor specs (editor-touch): a tablet-sized,
 //              touch-primary viewport, where the editor switches to its touch layout.
@@ -29,13 +32,18 @@ export default defineConfig({
     snapshotPathTemplate: "{testDir}/.screens/{arg}{ext}",
     fullyParallel: false,
     workers: 1,
-    reporter: [["list"]],
-    expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.001, animations: "disabled" } },
+    // A run that produces an algorithm's result has up to 90 s for it (helpers/editor.ts), and the
+    // CI runner renders in software: these limits only decide how long a failure takes.
+    timeout: 120_000,
+    forbidOnly: CI,
+    reporter: CI ? [["list"], ["html", { open: "never" }]] : [["list"]],
+    expect: { timeout: 15_000, toHaveScreenshot: { maxDiffPixelRatio: 0.001, animations: "disabled" } },
     use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1440, height: 900 },
         baseURL: "http://127.0.0.1:4174",
         contextOptions: { reducedMotion: "reduce" },
+        trace: CI ? "retain-on-failure" : "off",
     },
     projects: [
         {
@@ -51,6 +59,7 @@ export default defineConfig({
                 "targetgen-camera-view.spec.ts",
                 "narrative-strip.spec.ts",
                 "domain-map.spec.ts",
+                "stale-chunk.spec.ts",
             ],
         },
         {

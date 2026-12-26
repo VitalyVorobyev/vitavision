@@ -8,12 +8,14 @@ describe("entry-server blog prerender", () => {
         const loadPost = blogHtmlLoaders["00-intro"];
         if (!loadPost) throw new Error('No blog HTML loader for "00-intro"');
         const post = await loadPost();
-        const html = render("/blog/00-intro", {
+        const { head, html } = render("/blog/00-intro", {
             blogHtmlBySlug: { "00-intro": post.html },
             algorithmHtmlBySlug: {},
         });
 
         expect(html).toContain("Introducing Vitavision");
+        expect(html).not.toContain("<title>");
+        expect(head).toContain('<link rel="canonical" href="https://vitavision.dev/blog/00-intro"/>');
         expect(html).toContain("Vitavision is a place for practical computer vision");
         expect(html).not.toContain("animate-spin");
     });
@@ -24,12 +26,20 @@ describe("entry-server algorithm prerender", () => {
         const loadPage = algorithmHtmlLoaders["harris-corner-detector"];
         if (!loadPage) throw new Error('No algorithm HTML loader for "harris-corner-detector"');
         const page = await loadPage();
-        const html = render("/atlas/harris-corner-detector", {
+        const { head, html } = render("/atlas/harris-corner-detector", {
             blogHtmlBySlug: {},
             algorithmHtmlBySlug: { "harris-corner-detector": page.html },
         });
 
         expect(html).toContain("Harris Corner Detector");
+        expect(head.filter((tag) => tag.startsWith("<title>"))).toEqual([
+            "<title>Harris Corner Detector | VitaVision</title>",
+        ]);
+        expect(head).toContain('<link rel="canonical" href="https://vitavision.dev/atlas/harris-corner-detector"/>');
+        expect(head).toContain(
+            '<meta property="og:image" content="https://vitavision.dev/og/atlas/harris-corner-detector.png"/>',
+        );
+        expect(html.match(/application\/ld\+json/g)).toHaveLength(1);
         expect(html).toContain("intensity varies strongly in two independent directions");
         expect(html).not.toContain("animate-spin");
     });

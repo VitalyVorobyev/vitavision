@@ -3,15 +3,23 @@
 # just /atlas/<slug> regardless of kind. The SPA also handles these via
 # in-app <Navigate> for client-side navigation; this file covers direct
 # requests, search engines, and inbound external links.
+# A rule matches its path exactly: the form with a trailing slash needs a rule of its own.
 /algorithms                /atlas                  301
+/algorithms/               /atlas                  301
 /algorithms/models         /atlas?kind=model       301
+/algorithms/models/        /atlas?kind=model       301
 /algorithms/models/:slug   /atlas/:slug            301
+/algorithms/models/:slug/  /atlas/:slug            301
 /algorithms/:slug          /atlas/:slug            301
+/algorithms/:slug/         /atlas/:slug            301
 /concepts/:slug            /atlas/:slug            301
+/concepts/:slug/           /atlas/:slug            301
 
 # The unlisted /authors index is retired in favor of the Atlas People view.
 # /authors/:id profile pages are unaffected.
 /authors                   /atlas?view=people      301
+/authors/                  /atlas?view=people      301
 
 # The Demos index became the Labs hub; /demos/:slug pages are unchanged.
 /demos                     /labs                   301
+/demos/                    /labs                   301

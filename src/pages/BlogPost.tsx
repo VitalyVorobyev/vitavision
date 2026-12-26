@@ -94,6 +94,7 @@ export default function BlogPost() {
     if (!post) {
         return (
             <div className="max-w-[800px] mx-auto py-16 px-4 text-center space-y-4">
+                <SeoHead title="Post not found" description="The post you're looking for doesn't exist." noindex />
                 <h1 className="text-4xl font-bold tracking-tight">Post not found</h1>
                 <p className="text-fg-muted">The post you're looking for doesn't exist.</p>
                 <Link to="/blog" className="inline-block text-signal underline hover:text-signal/80">

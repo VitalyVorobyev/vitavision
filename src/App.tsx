@@ -5,9 +5,11 @@ import NotFound from "./pages/NotFound";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import LoadingIndicator from "./components/shared/LoadingIndicator";
+import RouteErrorBoundary from "./components/layout/RouteErrorBoundary";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import "./index.css";
 
+import { MotionConfig, useReducedMotion } from "motion/react";
 import { Toaster, TooltipProvider } from "@vitavision/ui";
 import { HelmetProvider } from "react-helmet-async";
 import { ClerkProvider, SignIn, AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
@@ -60,52 +62,54 @@ function AppLayout() {
             </a>
             <Navbar />
             <main id="main-content" className="flex flex-1 flex-col">
-                <Suspense fallback={<LoadingIndicator className="flex-1 py-32" />}>
-                    <Routes>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/blog" element={<Blog />} />
-                        <Route path="/blog/:slug" element={<BlogPost />} />
-                        <Route path="/atlas" element={<AlgorithmIndex />} />
-                        {/* Static segment must be matched before the /atlas/:slug catch-all. */}
-                        <Route path="/atlas/narratives/:slug" element={<NarrativePage />} />
-                        <Route path="/atlas/:slug" element={<AtlasPost />} />
-                        {/* The People view replaces the old unlisted author register. */}
-                        <Route path="/authors" element={<Navigate to="/atlas?view=people" replace />} />
-                        <Route path="/authors/:id" element={<AuthorPage />} />
-                        {/* Unlisted paper register — reached from source strips/bylines, not the navbar. */}
-                        <Route path="/papers/:id" element={<PaperPage />} />
-                        {/* Legacy redirects — preserve inbound links and old SEO URLs. */}
-                        <Route path="/algorithms" element={<Navigate to="/atlas" replace />} />
-                        <Route path="/algorithms/models" element={<Navigate to="/atlas?kind=model" replace />} />
-                        <Route path="/algorithms/models/:slug" element={<LegacyAtlasRedirect />} />
-                        <Route path="/algorithms/:slug" element={<LegacyAtlasRedirect />} />
-                        <Route path="/concepts/:slug" element={<LegacyAtlasRedirect />} />
-                        {/* The Demos index became the Labs hub; individual demo pages keep their URLs. */}
-                        <Route path="/demos" element={<Navigate to="/labs" replace />} />
-                        <Route path="/labs" element={<LabsIndex />} />
-                        <Route path="/labs/:slug" element={<LabPage />} />
-                        <Route path="/demos/:slug" element={<DemoPage />} />
-                        <Route path="/editor" element={<Editor />} />
-                        <Route path="/tools/target-generator" element={<TargetGenerator />} />
-                        <Route path="/about" element={<About />} />
-                        <Route
-                            path="/sign-in/*"
-                            element={
-                                <div className="flex flex-1 items-center justify-center py-20">
-                                    <SignIn routing="path" path="/sign-in" />
-                                </div>
-                            }
-                        />
-                        <Route path="/sso-callback" element={<AuthenticateWithRedirectCallback />} />
-                        <Route path="/admin" element={<AdminLayout />}>
-                            <Route index element={<Navigate to="/admin/drafts" replace />} />
-                            <Route path="drafts" element={<AdminDrafts />} />
-                            <Route path="users" element={<AdminUsers />} />
-                            <Route path="analytics" element={<AdminAnalytics />} />
-                        </Route>
-                        <Route path="*" element={<NotFound />} />
-                    </Routes>
-                </Suspense>
+                <RouteErrorBoundary>
+                    <Suspense fallback={<LoadingIndicator className="flex-1 py-32" />}>
+                        <Routes>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/blog" element={<Blog />} />
+                            <Route path="/blog/:slug" element={<BlogPost />} />
+                            <Route path="/atlas" element={<AlgorithmIndex />} />
+                            {/* Static segment must be matched before the /atlas/:slug catch-all. */}
+                            <Route path="/atlas/narratives/:slug" element={<NarrativePage />} />
+                            <Route path="/atlas/:slug" element={<AtlasPost />} />
+                            {/* The People view replaces the old unlisted author register. */}
+                            <Route path="/authors" element={<Navigate to="/atlas?view=people" replace />} />
+                            <Route path="/authors/:id" element={<AuthorPage />} />
+                            {/* Unlisted paper register — reached from source strips/bylines, not the navbar. */}
+                            <Route path="/papers/:id" element={<PaperPage />} />
+                            {/* Legacy redirects — preserve inbound links and old SEO URLs. */}
+                            <Route path="/algorithms" element={<Navigate to="/atlas" replace />} />
+                            <Route path="/algorithms/models" element={<Navigate to="/atlas?kind=model" replace />} />
+                            <Route path="/algorithms/models/:slug" element={<LegacyAtlasRedirect />} />
+                            <Route path="/algorithms/:slug" element={<LegacyAtlasRedirect />} />
+                            <Route path="/concepts/:slug" element={<LegacyAtlasRedirect />} />
+                            {/* The Demos index became the Labs hub; individual demo pages keep their URLs. */}
+                            <Route path="/demos" element={<Navigate to="/labs" replace />} />
+                            <Route path="/labs" element={<LabsIndex />} />
+                            <Route path="/labs/:slug" element={<LabPage />} />
+                            <Route path="/demos/:slug" element={<DemoPage />} />
+                            <Route path="/editor" element={<Editor />} />
+                            <Route path="/tools/target-generator" element={<TargetGenerator />} />
+                            <Route path="/about" element={<About />} />
+                            <Route
+                                path="/sign-in/*"
+                                element={
+                                    <div className="flex flex-1 items-center justify-center py-20">
+                                        <SignIn routing="path" path="/sign-in" />
+                                    </div>
+                                }
+                            />
+                            <Route path="/sso-callback" element={<AuthenticateWithRedirectCallback />} />
+                            <Route path="/admin" element={<AdminLayout />}>
+                                <Route index element={<Navigate to="/admin/drafts" replace />} />
+                                <Route path="drafts" element={<AdminDrafts />} />
+                                <Route path="users" element={<AdminUsers />} />
+                                <Route path="analytics" element={<AdminAnalytics />} />
+                            </Route>
+                            <Route path="*" element={<NotFound />} />
+                        </Routes>
+                    </Suspense>
+                </RouteErrorBoundary>
             </main>
             {!isEditor && <Footer />}
         </div>
@@ -113,6 +117,10 @@ function AppLayout() {
 }
 
 function App({ ssrSnapshot = {} }: { ssrSnapshot?: StaticContentContextValue }) {
+    // `reducedMotion="user"` would stop only transforms: the logo's path draw and the delayed fades
+    // would still play, and hold Home back for more than a second.
+    const skipAnimations = useReducedMotion() ?? false;
+
     return (
         <ClerkProvider publishableKey={PUBLISHABLE_KEY!}>
             <HelmetProvider>
@@ -123,7 +131,9 @@ function App({ ssrSnapshot = {} }: { ssrSnapshot?: StaticContentContextValue }) 
                             <AuthorsProvider>
                                 <ScholarlyProvider>
                                     <Router>
-                                        <AppLayout />
+                                        <MotionConfig skipAnimations={skipAnimations}>
+                                            <AppLayout />
+                                        </MotionConfig>
                                     </Router>
                                 </ScholarlyProvider>
                             </AuthorsProvider>

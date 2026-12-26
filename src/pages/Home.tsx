@@ -4,7 +4,14 @@ import { ArrowRight } from "lucide-react";
 import { Tooltip } from "@vitavision/ui";
 import SeoHead from "../components/seo/SeoHead.tsx";
 import VitavisionLogo from "../components/shared/VitavisionLogo";
-import { SpecBlog, SpecAlgorithms, SpecEditor, SpecTargets, type SpecProps } from "../components/home/specimens";
+import {
+    SpecBlog,
+    SpecAlgorithms,
+    SpecEditor,
+    SpecLabs,
+    SpecTargets,
+    type SpecProps,
+} from "../components/home/specimens";
 
 type Tile = {
     label: string;
@@ -22,10 +29,16 @@ const tiles: Tile[] = [
     },
     {
         label: "Atlas",
-        href: "/algorithms",
+        href: "/atlas",
         tooltip:
             "Browse the practical CV atlas — algorithms, deep-learning models, and concepts with prerequisites, comparisons, and source-grounded references",
         Spec: SpecAlgorithms,
+    },
+    {
+        label: "Labs",
+        href: "/labs",
+        tooltip: "Open-source computer vision libraries, each with a page and a live demo",
+        Spec: SpecLabs,
     },
     {
         label: "Editor",
@@ -58,7 +71,7 @@ export default function Home() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.7, delay: 1.0 }}
-                className="max-w-[420px] text-sm text-fg-muted sm:text-base"
+                className="max-w-[420px] text-sm text-balance text-fg-muted sm:text-base"
             >
                 Computer Vision algorithms, interactive tools, technical deep dives.
             </motion.p>
@@ -66,15 +79,16 @@ export default function Home() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 1.2 }}
-                className="w-full max-w-2xl"
+                className="w-full max-w-3xl"
             >
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {/* Phones: three tiles over a centred pair. From `sm`: one row of five. */}
+                <div className="grid grid-cols-6 gap-3 sm:grid-cols-5">
                     {tiles.map(({ label, href, tooltip, Spec }) => (
                         <Tooltip key={href} content={tooltip}>
                             <Link
                                 to={href}
                                 aria-label={`${label} — ${tooltip}`}
-                                className="group relative flex min-h-[116px] flex-col overflow-hidden rounded-xl border border-line/70 bg-surface/80 px-3.5 pb-3.5 pt-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/45 hover:shadow-[0_10px_28px_-16px_color-mix(in_oklab,var(--signal)_50%,transparent)] focus-visible:border-signal/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40"
+                                className="group relative col-span-2 flex min-h-[116px] flex-col overflow-hidden rounded-xl border border-line/70 bg-surface/80 px-3.5 pb-3.5 pt-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/45 hover:shadow-[0_10px_28px_-16px_color-mix(in_oklab,var(--signal)_50%,transparent)] focus-visible:border-signal/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 max-sm:nth-4:col-start-2 sm:col-span-1"
                             >
                                 <span
                                     aria-hidden
@@ -93,7 +107,7 @@ export default function Home() {
                                         size={14}
                                         strokeWidth={2}
                                         aria-hidden
-                                        className="-translate-x-1 text-fg-muted/80 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:text-signal group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:text-signal group-focus-visible:opacity-100"
+                                        className="hidden -translate-x-1 text-fg-muted/80 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:text-signal group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:text-signal group-focus-visible:opacity-100 sm:block"
                                     />
                                 </div>
                             </Link>

@@ -35,7 +35,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M4 Verification debt | Open findings resolved, blocked pages checked, first canonical rollout | done |
 | M5 Atlas UI | One page shell, narrative strip, People and Papers views, graph overview | done |
 | M6 Front door and safe deploys | The site is findable and safe to deploy | done (#306) |
-| M7 Camera calibration in the browser | Target to intrinsics with an error report | in progress |
+| M7 Camera calibration in the browser | Target to intrinsics with an error report | page done; waits for the first npm release of `@vitavision/calibration` |
 | M8 Atlas gaps | Every page reachable, including the laser field | done |
 
 ### M6: front door and safe deploys
@@ -82,6 +82,12 @@ markers inside chessboard cells, not by the page's contour method.
 - Narrative maps with 15 or more nodes are too small to read when they open fitted (`slam-from-filters-to-learned-bundle-adjustment`,
   `calibration-changed-the-target`). Repacking the coordinates into about five columns fixed it for
   `camera-pose-propose-then-choose`.
+- Calibration, detection: ring grid takes about half a minute for a 12 MP photo and loses markers above
+  16 MP. Chessboard corners scatter more than OpenCV's `cornerSubPix` on one real set (RMS 0.151 px
+  against 0.112): the saddle-point refiner helps on two other sets but moved the image centre by half
+  a pixel here. Both are questions for the libraries.
+- Calibration, input: a photo turned by a program that left no orientation tag is not recognised. No
+  test yet in Safari, Firefox or on a phone.
 - An editor for phones. Faster first paint through hydration.
 - More canonical pages (`pinhole-camera-model`, `homography`, `ransac` first); a second `atlas-audit` pass over BL-001.
 - Page candidates: RSD (Barnes 2008) and position-based visual servoing (ecosystem-map gaps); absolute orientation

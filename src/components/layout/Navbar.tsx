@@ -20,7 +20,11 @@ const NAV_ITEMS = [
         active: (pathname: string) => pathname.startsWith("/labs") || pathname.startsWith("/demos"),
     },
     { to: "/editor", label: "Editor", active: (pathname: string) => pathname.startsWith("/editor") },
-    { to: "/tools/target-generator", label: "Targets", active: (pathname: string) => pathname.startsWith("/tools") },
+    {
+        to: "/tools/target-generator",
+        label: "Targets",
+        active: (pathname: string) => pathname.startsWith("/tools/target-generator"),
+    },
     { to: "/about", label: "About", active: (pathname: string) => pathname === "/about" },
 ] as const;
 

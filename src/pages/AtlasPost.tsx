@@ -5,6 +5,7 @@ import { modelHtmlLoaders } from "../generated/model-loaders.ts";
 import { conceptHtmlLoaders } from "../generated/concept-loaders.ts";
 import { buildAlgorithmJsonLd, buildConceptJsonLd, buildModelJsonLd } from "../lib/content/publication.ts";
 import type { ModelFrontmatterSerialized } from "../lib/content/schema.ts";
+import { CALIBRATE_ATLAS_PAGES, CALIBRATE_PATH, CALIBRATE_TITLE } from "../lib/calibrateLink.ts";
 import { buildEditorLink } from "../lib/editorLink.ts";
 import QualityBadge from "../components/atlas/QualityBadge.tsx";
 import ImplementationsList from "../components/atlas/ImplementationsList.tsx";
@@ -40,6 +41,20 @@ function ModelBadges({ frontmatter }: { frontmatter: ModelFrontmatterSerialized 
     );
 }
 
+/** The way from an article to a tool that runs what it describes. */
+function ToolLink({ to, children }: { to: string; children: string }) {
+    return (
+        <div className="mt-10">
+            <Link
+                to={to}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-control bg-signal text-signal-fg hover:bg-signal/90 transition-colors text-sm font-medium"
+            >
+                {children} →
+            </Link>
+        </div>
+    );
+}
+
 /**
  * Resolves a `/atlas/<slug>` URL to its page and renders it in the shared Atlas page shell. The
  * atlas slug namespace is global (CLAUDE.md §"Single global slug namespace"), so a slug lives in
@@ -50,6 +65,7 @@ function ModelBadges({ frontmatter }: { frontmatter: ModelFrontmatterSerialized 
 export default function AtlasPost() {
     const { slug } = useParams<{ slug: string }>();
     if (!slug) return <NotFound />;
+    const calibrateLink = CALIBRATE_ATLAS_PAGES.has(slug) && <ToolLink to={CALIBRATE_PATH}>{CALIBRATE_TITLE}</ToolLink>;
 
     const algorithm = algorithmPages.find((p) => p.slug === slug);
     if (algorithm) {
@@ -63,15 +79,12 @@ export default function AtlasPost() {
                 backTo="/atlas"
                 badges={fm.quality ? <QualityBadge quality={fm.quality} /> : undefined}
                 afterArticle={
-                    fm.editorAlgorithmId && (
-                        <div className="mt-10">
-                            <Link
-                                to={buildEditorLink(fm.editorAlgorithmId, undefined, fm.editorPreset)}
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-control bg-signal text-signal-fg hover:bg-signal/90 transition-colors text-sm font-medium"
-                            >
-                                Try in the editor →
-                            </Link>
-                        </div>
+                    fm.editorAlgorithmId ? (
+                        <ToolLink to={buildEditorLink(fm.editorAlgorithmId, undefined, fm.editorPreset)}>
+                            Try in the editor
+                        </ToolLink>
+                    ) : (
+                        calibrateLink
                     )
                 }
             />
@@ -109,6 +122,7 @@ export default function AtlasPost() {
                 buildJsonLd={buildConceptJsonLd}
                 backTo="/atlas"
                 badges={fm.quality ? <QualityBadge quality={fm.quality} /> : undefined}
+                afterArticle={calibrateLink}
             />
         );
     }

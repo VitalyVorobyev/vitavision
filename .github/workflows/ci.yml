@@ -81,6 +81,11 @@ jobs:
       - name: Target generator round trips
         run: bun run targets:test
 
+      # Renders the simulated photos, detects each target in them and calibrates, with the real
+      # WASM libraries, and compares with the simulated camera. Needs no browser.
+      - name: Calibration against the simulated camera
+        run: bun run calibration:test
+
   # ── Browser: end-to-end specs against the production build ───────────────
   e2e:
     runs-on: ubuntu-latest

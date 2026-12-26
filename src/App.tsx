@@ -36,6 +36,7 @@ const LabPage = lazy(() => import("./pages/LabPage"));
 const DemoPage = lazy(() => import("./pages/DemoPage"));
 const Editor = lazy(() => import("./pages/Editor"));
 const TargetGenerator = lazy(() => import("./pages/TargetGenerator"));
+const Calibrate = lazy(() => import("./pages/Calibrate"));
 const About = lazy(() => import("./pages/About"));
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
 const AdminDrafts = lazy(() => import("./pages/admin/Drafts"));
@@ -90,6 +91,7 @@ function AppLayout() {
                             <Route path="/demos/:slug" element={<DemoPage />} />
                             <Route path="/editor" element={<Editor />} />
                             <Route path="/tools/target-generator" element={<TargetGenerator />} />
+                            <Route path="/tools/calibrate" element={<Calibrate />} />
                             <Route path="/about" element={<About />} />
                             <Route
                                 path="/sign-in/*"

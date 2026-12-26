@@ -188,6 +188,30 @@ export function toScreenRenderResult(
     return { png, sidecarJson, geometry, widthPx: screen.widthPx, heightPx: screen.heightPx };
 }
 
+/**
+ * The target as it is drawn on the screen, which is what a calibration must use: the square size
+ * snapped to whole pixels, or the ring grid's fitted rows and columns (`columns` counts the hex
+ * lattice's longest row). Six significant digits keep the size readable.
+ */
+export function realisedTarget(target: TargetConfig, geometry: ScreenGeometry): TargetConfig {
+    if (geometry.kind === "ringgrid") {
+        if (target.targetType !== "ringgrid") return target;
+        const { rows, columns } = geometry;
+        return { ...target, config: { ...target.config, rows, longRowCols: columns, cols: columns } };
+    }
+    const size = Number(geometry.squareSizeMm.toPrecision(6));
+    switch (target.targetType) {
+        case "chessboard":
+            return { ...target, config: { ...target.config, squareSizeMm: size } };
+        case "charuco":
+            return { ...target, config: { ...target.config, squareSizeMm: size } };
+        case "puzzleboard":
+            return { ...target, config: { ...target.config, cellSizeMm: size } };
+        default:
+            return target;
+    }
+}
+
 // ── names ────────────────────────────────────────────────────────────────────
 
 /** `vitavision_<kind>[_<dims>]-screen-<w>x<h>` (no extension). */

@@ -20,6 +20,7 @@ const ROUTES: [name: string, path: string][] = [
     ["demo", "/demos/chess-response"],
     ["editor", "/editor"],
     ["target-generator", "/tools/target-generator"],
+    ["calibrate", "/tools/calibrate"],
     ["about", "/about"],
     ["not-found", "/no-such-page"],
 ];

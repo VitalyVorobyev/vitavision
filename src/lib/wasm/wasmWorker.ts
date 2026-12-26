@@ -33,6 +33,8 @@ import { handleRadsym, handleRadsymHeatmap } from "./worker/radsym";
 import { handleTemplateMatch } from "./worker/corrmatch";
 import { handleCaliper, handleLaserStripe, handleShapeMatch } from "./worker/visionMetrology";
 import { createCameraSimulator, workerPngCodec, type SimulateCameraRequest } from "./worker/camsim";
+import { handleCalibrateCamera, handleExportCalibration } from "./worker/calibration";
+import type { CalibrateRequest, ExportCalibrationRequest } from "../calibration/solver";
 import type { RingGridConfig } from "../../components/targetgen/types";
 import type { HeatmapColormap } from "../heatmap";
 
@@ -121,6 +123,10 @@ const commandTable: Record<WorkerCommand, (req: CommandRequest) => Promise<Dispa
         const view = await simulateCamera(req.config as SimulateCameraRequest);
         return { result: view, transfer: [view.png.buffer] };
     },
+    "calibrate-camera": async (req) => ({ result: await handleCalibrateCamera(req.config as CalibrateRequest) }),
+    "export-calibration": async (req) => ({
+        result: await handleExportCalibration(req.config as ExportCalibrationRequest),
+    }),
 };
 
 self.onmessage = async (event: MessageEvent<WorkerRequest>) => {

@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 import type { RunRegion } from "../../../lib/types";
-import { decodeImageUrl } from "../../../lib/wasm/imageDecoder";
+import { decodeImageUrl, WASM_MAX_PIXELS } from "../../../lib/wasm/imageDecoder";
 
 import type { AlgorithmDefinition, AlgorithmRunResult, AlgorithmSummaryEntry } from "./types";
 
@@ -19,9 +19,6 @@ const buildRunId = (): string => {
     const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 };
-
-/** Maximum pixel count for WASM execution (20 megapixels). */
-const WASM_MAX_PIXELS = 20_000_000;
 
 interface RunAlgorithmParams {
     algorithm: AlgorithmDefinition;

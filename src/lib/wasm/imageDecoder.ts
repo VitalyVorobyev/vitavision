@@ -1,5 +1,20 @@
 /** Decode an image URL to raw RGBA pixel data using OffscreenCanvas. */
 
+/** Maximum pixel count for WASM execution (20 megapixels). */
+export const WASM_MAX_PIXELS = 20_000_000;
+
+/** An image over the pixel limit its caller set. */
+export class ImageTooLargeError extends Error {
+    readonly width: number;
+    readonly height: number;
+    constructor(width: number, height: number) {
+        super(`Image too large: ${width} x ${height} pixels`);
+        this.name = "ImageTooLargeError";
+        this.width = width;
+        this.height = height;
+    }
+}
+
 export interface DecodedImage {
     pixels: Uint8Array;
     width: number;
@@ -15,9 +30,17 @@ export async function decodeImageUrl(imageSrc: string): Promise<DecodedImage> {
     return decodeImageBlob(blob);
 }
 
-async function decodeImageBlob(blob: Blob): Promise<DecodedImage> {
+/**
+ * Decode an image file. A photo with an EXIF orientation comes out upright, as browsers show it.
+ * Over `maxPixels` it throws an `ImageTooLargeError` before the pixels are read back.
+ */
+export async function decodeImageBlob(blob: Blob, maxPixels = Infinity): Promise<DecodedImage> {
     const bitmap = await createImageBitmap(blob);
     const { width, height } = bitmap;
+    if (width * height > maxPixels) {
+        bitmap.close();
+        throw new ImageTooLargeError(width, height);
+    }
 
     const canvas = new OffscreenCanvas(width, height);
     const ctx = canvas.getContext("2d");

@@ -3,8 +3,8 @@
  *
  * The id set is the key set of `EDITOR_ALGORITHM_SAMPLES` (src/lib/editorLink.ts), a
  * browser-free table the editor registry is tested against — the validator never
- * imports the registry itself. Frontmatter shape, the native-needs-algorithms rule and
- * the external-needs-demo-or-docs rule are zod issues, reported by rules/schemas.ts.
+ * imports the registry itself. Frontmatter shape, the rule that a native lab
+ * needs algorithms or a tool, and the external-needs-demo-or-docs rule are zod issues, reported by rules/schemas.ts.
  */
 import { EDITOR_ALGORITHM_SAMPLES } from "../../../src/lib/editorLink.ts";
 import type { Diagnostic, ValidationContext } from "../types.ts";

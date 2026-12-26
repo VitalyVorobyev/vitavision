@@ -35,7 +35,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M4 Verification debt | Open findings resolved, blocked pages checked, first canonical rollout | done |
 | M5 Atlas UI | One page shell, narrative strip, People and Papers views, graph overview | done |
 | M6 Front door and safe deploys | The site is findable and safe to deploy | done (#306) |
-| M7 Camera calibration in the browser | Target to intrinsics with an error report | page done; waits for the first npm release of `@vitavision/calibration` |
+| M7 Camera calibration in the browser | Target to intrinsics with an error report | done (#308) |
 | M8 Atlas gaps | Every page reachable, including the laser field | done |
 
 ### M6: front door and safe deploys
@@ -47,20 +47,11 @@ missing in that browser.
 
 ### M7: camera calibration in the browser
 
-The four upstream blockers were solved on 2026-12-23 (calibration-rs #558, ADR 0040).
-`crates/vision-calibration-wasm` exposes `detectTarget` and `calibratePlanarIntrinsics`; it is unpublished, 2.0 MB gzipped.
-
-- **M7a, `@vitavision/calibration`** (calibration-rs, one PR and a release): the sibling libraries' npm workflow; bind
-  `interchange::export_calibration` (OpenCV, ROS, Kalibr); drop the detectors only if that shrinks the module clearly.
-  The owner does the first publish. Check with other sessions before touching calibration-rs.
-- **M7b, `/tools/calibrate`** (one PR): target → photos (they stay in the browser) → detect → review views → solve →
-  export. Logic in `src/lib/calibration/` with its own store, a lazy solver worker, reuse of the board adapters,
-  generator config and `src/lib/camsim/`. Report σ, per-view error, residuals, coverage; exclude views; explain unusable
-  ones. Links from the generator, calibration-rs lab, `/labs`, Zhang and distortion pages.
-
-**Done when:** on about 12 noisy simulated views run through real detection every parameter is within 3σ of truth; one
-real photo set agrees with OpenCV `calibrateCamera` (differences reported, no private image committed); Playwright
-covers sample set to export. Do not loosen a failed limit.
+Done. `/tools/calibrate`: photos of a printed target to intrinsics, distortion, their σ and the error of every photo;
+downloads for OpenCV, ROS, Kalibr and JSON. The solver is `@vitavision/calibration` (calibration-rs 1.7.0, 1.5 MB
+packed, without its detectors: the site has its own). `bun run calibration:test`, also in CI, requires every parameter
+within 3σ of the truth on simulated photos run through real detection; do not loosen a failed limit. On three public
+photo sets the parameters agree with OpenCV on the same points within 0.001σ.
 
 ### M8: Atlas gaps
 
@@ -73,7 +64,6 @@ markers inside chessboard cells, not by the page's contour method.
 
 ## Open items
 
-- Owner: turn on HSTS for the Cloudflare zone (live header `max-age=0`; `public/_headers` sets a year).
 - vision-metrology stays pinned at 0.4.2 until its false laser stripes are fixed (vision-metrology#261).
 - radsym on blurred coded rings (0.7.1, ring-grid sample against a plane plus distortion fit): centre error 95th
   percentile 1.49 px (0.86 before), median 0.52 (0.48); ringgrid 0.15 and 0.40. The reported σ (median 0.2 px) is too

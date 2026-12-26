@@ -13,6 +13,7 @@ import {
     runAlgorithm,
     type ExportedFeature,
 } from "./helpers/editor";
+import { pageErrors } from "./helpers/pageErrors";
 
 // Behavioural regression test for the editor's algorithm runs, renderer-agnostic.
 //
@@ -159,8 +160,7 @@ test("a plain ring grid labels its markers by lattice cell", async ({ page }) =>
 });
 
 test("chess-corners with position uncertainty and the response heatmap", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(String(e)));
+    const errors = pageErrors(page);
     await openEditor(page, { algo: "chess-corners", sample: "chessboard" });
 
     const uncertainty = page.getByRole("switch", { name: "Uncertainty" });
@@ -210,8 +210,7 @@ test.describe("calib-targets sweep, uncertainty and raw result", () => {
         (await downloadedJson(page, page.getByRole("button", { name: "Download JSON" }))) as RawRun;
 
     test("charuco: both switches, the ellipses, and the downloaded result", async ({ page }) => {
-        const errors: string[] = [];
-        page.on("pageerror", (e) => errors.push(String(e)));
+        const errors = pageErrors(page);
         await openEditor(page, { algo: "charuco", sample: "charuco" });
 
         // A plain run first: what the sweep must agree with.

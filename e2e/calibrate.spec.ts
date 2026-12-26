@@ -2,13 +2,13 @@ import { expect, test } from "@playwright/test";
 import { parse } from "yaml";
 
 import { download, heldAs, keepPhotos, loadSample, parameters, samplePhotos } from "./helpers/calibrate";
+import { pageErrors } from "./helpers/pageErrors";
 
 // The calibration page from the sample set to the file: the real detector and solver run in the
 // worker, and the simulated camera is the reference.
 
 test("sample → result near the truth → exclude a photo → OpenCV file", async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(String(e)));
+    const errors = pageErrors(page);
     await loadSample(page);
 
     await expect(page.getByText("Target found in 12 of 12")).toBeVisible();

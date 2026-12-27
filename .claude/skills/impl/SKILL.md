@@ -1,6 +1,6 @@
 ---
 name: impl
-description: Delegate a discrete implementation task to a Sonnet subagent, then review the diff before committing. Use when a plan has been approved and you need to implement a well-scoped change. The main agent (you) is the architect + reviewer; the Sonnet subagent writes the code. Invoke via `/impl <task description or plan-stage reference>`.
+description: Delegate a discrete implementation task to a subagent (Opus for UI/UX, Sonnet otherwise), then review the diff before committing. Use when a plan has been approved and you need to implement a well-scoped change. The main agent (you) is the architect + reviewer; the subagent writes the code. Invoke via `/impl <task description or plan-stage reference>`.
 ---
 
 # impl skill
@@ -22,11 +22,13 @@ Read the relevant plan or user instructions. Identify:
 - **Files to touch**: exact paths (create / modify / delete).
 - **Reused code**: existing helpers, components, patterns the subagent should build on rather than reinvent. Search the codebase first if unsure.
 - **Don'ts**: explicit scope boundaries (no refactors outside the stated files, no new abstractions, no drive-by formatting).
-- **Verification**: the commands that must pass (`bun run build`, `bun run lint`, `bunx vitest run`, any task-specific checks) and the visible behavior to inspect in the browser if relevant.
+- **Verification**: the commands that must pass (`bun run build`, `bun run lint`, `bun run format:check`, `npx vitest run`, any task-specific checks) and the visible behavior to inspect in the browser if relevant.
 
 If anything is ambiguous, ask the user before delegating. A wrong prompt wastes a full subagent turn.
 
-### 2. Delegate to Sonnet
+### 2. Delegate
+
+Model: `opus` for UI/UX work (layout, visual design, component composition), `sonnet` for everything else.
 
 Spawn the implementer:
 
@@ -34,7 +36,7 @@ Spawn the implementer:
 Agent({
   description: "Implement <stage>: <short title>",
   subagent_type: "general-purpose",
-  model: "sonnet",
+  model: "sonnet",   // "opus" for UI/UX
   prompt: "<self-contained brief — see template>",
 })
 ```
@@ -74,9 +76,9 @@ Delete:
 Run before reporting complete:
 1. `bun run content:build` (if content pipeline touched)
 2. `bun run build`
-3. `bun run lint`
-4. `bunx vitest run`
-5. <task-specific check, e.g. "confirm dist/demos/index.html is emitted">
+3. `bun run lint` and `bun run format:check`
+4. `npx vitest run`
+5. <task-specific check, e.g. "confirm dist/labs/ringgrid/index.html is emitted">
 
 Fix any failures before returning. Do not disable rules or skip tests to make them pass — ask instead.
 
@@ -91,7 +93,7 @@ Include enough context that the subagent can make judgment calls. Terse command-
 
 ### 3. Review
 
-Do not re-run the verification the subagent already ran unless you suspect it lied. Instead:
+Run the verification checklist in `.claude/CLAUDE.md` once on the final tree, and:
 
 **A. Read the diff.** Focus on:
 - Did the agent touch files outside the listed scope?
@@ -113,10 +115,10 @@ Do not re-run the verification the subagent already ran unless you suspect it li
 
 ### 4. Commit
 
-Only commit when the user asks, or when the task batch is complete and the user has signaled batch-commit intent. Commit messages: conventional style, concise, no backlog ids.
+Commit only after the review passes. One pull request at a time, merged once the required CI checks are green (`docs/atlas/roadmap.md`, Session protocol). Commit messages: a plain summary of the change, no backlog ids.
 
 ```
-feat(demos): add /demos route and content pipeline
+Ring grid lab on ringgrid 0.20.4
 ```
 
 Do NOT:

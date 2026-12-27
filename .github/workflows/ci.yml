@@ -59,7 +59,7 @@ jobs:
         run: bun run format:check
 
       # Guards the components synced to claude.ai/design against reaching the
-      # editor store, the WASM proxy, konva, or Clerk. Those break a design
+      # editor store, the WASM proxy, stage2d, or Clerk. Those break a design
       # render SILENTLY — the preview card comes up blank with no error in any
       # log — so nothing else in CI would catch it. Deliberately runs BEFORE the
       # build: it needs no build artifacts (see the `external` note in the

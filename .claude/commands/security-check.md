@@ -44,7 +44,8 @@ Frontend-only security review. No backend exists — all processing is client-si
 - Pixel data is transferred via `Transferable` (no shared memory)
 
 **3.2 Input validation**
-- Image pixel count guard (`WASM_MAX_PIXELS = 20_000_000`) in `useAlgorithmRunner.ts`
+- Image pixel count guard (`WASM_MAX_PIXELS = 20_000_000` in `src/lib/wasm/imageDecoder.ts`), enforced in
+  `useAlgorithmRunner.ts`
 - Image decode happens client-side via canvas — no server-side image parsing
 
 **3.3 XSS prevention**

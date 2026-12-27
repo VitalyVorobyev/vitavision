@@ -6,7 +6,7 @@ import RingGridGenConfig from "./RingGridGenConfig";
 import PuzzleboardGenConfig from "./PuzzleboardGenConfig";
 import PuzzlepoleGenConfig from "./PuzzlepoleGenConfig";
 import PaperConfig from "./PaperConfig";
-import ScreenConfig, { MediumSwitch } from "./ScreenConfig";
+import ScreenConfig from "./ScreenConfig";
 import ScreenGeometryPanel from "./ScreenGeometryPanel";
 import { isScreenSupported, screenUnsupportedMessage } from "../screenTarget";
 import DownloadBar, { type DxfGenerator, type OpenCalibration, type OpenInEditor } from "./DownloadBar";
@@ -52,39 +52,37 @@ export default function TargetConfigPanel({
 }: Props) {
     const { target, validation } = state;
     const visibleSections = new Set(sections);
+    const pattern = visibleSections.has("pattern");
+    const screenGeometry = state.medium === "screen" ? (state.screenResult?.geometry ?? null) : undefined;
 
     return (
-        <div className="flex flex-col gap-3 p-3 overflow-y-auto">
+        <div className="flex flex-col gap-3 p-3">
             {/* Type-specific config */}
-            {visibleSections.has("pattern") && target.targetType === "chessboard" && (
-                <ChessboardGenConfig config={target.config} dispatch={dispatch} />
+            {pattern && target.targetType === "chessboard" && (
+                <ChessboardGenConfig config={target.config} dispatch={dispatch} screenGeometry={screenGeometry} />
             )}
-            {visibleSections.has("pattern") && target.targetType === "charuco" && (
-                <CharucoGenConfig config={target.config} dispatch={dispatch} dictionaries={arucoDictionaries} />
+            {pattern && target.targetType === "charuco" && (
+                <CharucoGenConfig
+                    config={target.config}
+                    dispatch={dispatch}
+                    dictionaries={arucoDictionaries}
+                    screenGeometry={screenGeometry}
+                />
             )}
-            {visibleSections.has("pattern") && target.targetType === "markerboard" && (
+            {pattern && target.targetType === "markerboard" && (
                 <MarkerBoardGenConfig config={target.config} dispatch={dispatch} />
             )}
-            {visibleSections.has("pattern") && target.targetType === "ringgrid" && state.medium === "screen" && (
-                <Callout tone="info" title="Fitted to the display" className="text-xs">
-                    In Screen mode the library fits the number of rows and columns to fill the display, so those fields
-                    only seed the template and do not determine the output. The pitch and marker proportions still
-                    apply; the marker size comes from the radii and ring width. The realised grid is reported on the
-                    Export step.
-                </Callout>
+            {pattern && target.targetType === "ringgrid" && (
+                <RingGridGenConfig config={target.config} dispatch={dispatch} screenGeometry={screenGeometry} />
             )}
-            {visibleSections.has("pattern") && target.targetType === "ringgrid" && (
-                <RingGridGenConfig config={target.config} dispatch={dispatch} />
+            {pattern && target.targetType === "puzzleboard" && (
+                <PuzzleboardGenConfig config={target.config} dispatch={dispatch} screenGeometry={screenGeometry} />
             )}
-            {visibleSections.has("pattern") && target.targetType === "puzzleboard" && (
-                <PuzzleboardGenConfig config={target.config} dispatch={dispatch} />
-            )}
-            {visibleSections.has("pattern") && target.targetType === "puzzlepole" && (
+            {pattern && target.targetType === "puzzlepole" && (
                 <PuzzlepoleGenConfig config={target.config} dispatch={dispatch} periods={puzzlepolePeriods} />
             )}
 
-            {/* Page config */}
-            {visibleSections.has("page") && <MediumSwitch medium={state.medium} dispatch={dispatch} />}
+            {/* Page or display config */}
             {visibleSections.has("page") && state.medium === "print" && (
                 <PaperConfig page={state.page} dispatch={dispatch} />
             )}

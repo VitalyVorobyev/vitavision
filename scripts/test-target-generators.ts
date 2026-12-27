@@ -73,7 +73,7 @@ import {
     DEFAULT_RINGGRID,
     RINGGRID_LATTICE_DEFAULTS,
 } from "../src/components/targetgen/reducer";
-import { PUZZLEPOLE_PRESETS, RINGGRID_PRESETS } from "../src/components/targetgen/presets";
+import { PUZZLEPOLE_CASES, RINGGRID_CASES } from "../src/test/fixtures/targets";
 import { arucoDictionaryLabel, sortArucoDictionaries } from "../src/components/targetgen/arucoDictionaries";
 import { resolvePageDimensions } from "../src/components/targetgen/svg/paperConstants";
 import { deepMerge, unwrapMaps } from "../src/lib/wasm/worker/util";
@@ -87,12 +87,14 @@ import {
     buildRinggridSidecar,
     geometryFromCalibSidecar,
     geometryFromRinggridMetadata,
+    ringgridDiameterFields,
     ringgridDrawnMarkerDiameterMm,
     toRinggridScreenOptions,
     toScreenOptions,
     toScreenTargetSpec,
     type RinggridScreenMetadata,
 } from "../src/components/targetgen/screenTarget";
+import { toRinggridRenderOptions } from "../src/components/targetgen/ringgridTarget";
 import type { ScreenSettings } from "../src/components/targetgen/types";
 import { PNG } from "pngjs";
 import type { defaultCircles as DefaultCirclesFn } from "../src/components/targetgen/reducer";
@@ -533,10 +535,10 @@ function buildCases(defaultCircles: DefaultCirclesFn): Case[] {
             },
             page: page({ orientation: "landscape" }),
         },
-        ...PUZZLEPOLE_PRESETS.map((preset) => ({
-            name: `puzzlepole/preset-${preset.id}`,
-            target: preset.target,
-            page: preset.page,
+        ...PUZZLEPOLE_CASES.map(({ name, config, page: ownPage }) => ({
+            name: `puzzlepole/page-${name}`,
+            target: { targetType: "puzzlepole" as const, config },
+            page: ownPage,
         })),
     ];
 }
@@ -768,58 +770,36 @@ async function runRinggridRoundTrips(
 }
 
 /**
- * The generator's ring-grid presets: each must build and render on its own page, and the two
- * that mirror `target_preset_json` must rebuild exactly the library's spec (name aside),
- * since `presets.ts` copies their parameters.
+ * Ring grids on real pages: each must build and render at its own page size, and the two that
+ * copy the parameters of a `target_preset_json` must rebuild exactly the library's spec (name
+ * aside), so a changed library preset fails here.
  */
-async function runRinggridPresetChecks(
+async function runRinggridPageChecks(
     ringgridMod: typeof RinggridModule,
     record: (line: string, ok: boolean) => void,
 ): Promise<void> {
-    const libraryPresets: Record<string, string> = {
-        "ringgrid-library-default-hex": "default_hex",
-        "ringgrid-library-rect-24x24": "rect_24x24",
-    };
-
-    for (const preset of RINGGRID_PRESETS) {
-        const label = `ringgrid/preset-${preset.id}`;
+    for (const { name, config, page: ownPage, libraryPreset } of RINGGRID_CASES) {
+        const label = `ringgrid/page-${name}`;
         try {
-            if (preset.target.targetType !== "ringgrid") throw new Error("not a ring-grid preset");
-            const targetJson = buildRinggridTarget(ringgridMod, preset.target.config);
-            const dims = resolvePageDimensions(preset.page);
+            const targetJson = buildRinggridTarget(ringgridMod, config);
+            const dims = resolvePageDimensions(ownPage);
             const bundle = ringgridMod.render_target_bundle_json(
                 targetJson,
-                JSON.stringify({
-                    page: {
-                        size:
-                            preset.page.sizeKind === "custom"
-                                ? {
-                                      kind: "custom",
-                                      width_mm: preset.page.customWidthMm,
-                                      height_mm: preset.page.customHeightMm,
-                                  }
-                                : { kind: preset.page.sizeKind },
-                        orientation: preset.page.orientation,
-                        margin_mm: preset.page.marginMm,
-                    },
-                    include_scale_bar: false,
-                    png_dpi: preset.page.pngDpi,
-                }),
+                JSON.stringify(toRinggridRenderOptions(ownPage)),
             ) as GeneratedBundle;
             const svgDims = parsePageDims(bundle.svg_text);
             const sizeOk = svgDims.widthMm === dims.widthMm && svgDims.heightMm === dims.heightMm;
 
             let parity = "";
             let parityOk = true;
-            const libraryName = libraryPresets[preset.id];
-            if (libraryName) {
+            if (libraryPreset) {
                 const strip = (json: string) => {
                     const spec = JSON.parse(ringgridMod.canonical_target_spec_json(json)) as Record<string, unknown>;
                     delete spec.name;
                     return JSON.stringify(spec);
                 };
-                parityOk = strip(targetJson) === strip(ringgridMod.target_preset_json(libraryName));
-                parity = `, ${parityOk ? "equals" : "DIFFERS FROM"} target_preset_json("${libraryName}")`;
+                parityOk = strip(targetJson) === strip(ringgridMod.target_preset_json(libraryPreset));
+                parity = `, ${parityOk ? "equals" : "DIFFERS FROM"} target_preset_json("${libraryPreset}")`;
             }
             const ok = sizeOk && parityOk;
             record(
@@ -1080,7 +1060,18 @@ async function runScreenRoundTrip(
     }
 
     // Ring grid (ringgrid module) through the worker's own code path: every variant, fitted to the display.
-    for (const { name, config } of RINGGRID_VARIANTS) {
+    // The last three set the generator's Ring diameter, coded and sparse.
+    const withDiameter = (c: RingGridConfig, mm: number): RingGridConfig => ({
+        ...c,
+        ...ringgridDiameterFields(c, mm),
+    });
+    const screenVariants = [
+        ...RINGGRID_VARIANTS,
+        { name: "hex-coded-20mm", config: withDiameter(DEFAULT_RINGGRID, 20) },
+        { name: "hex-coded-8mm", config: withDiameter(DEFAULT_RINGGRID, 8) },
+        { name: "hex-coded-sparse-k3-8mm", config: withDiameter({ ...DEFAULT_RINGGRID, codePeriod: 3 }, 8) },
+    ];
+    for (const { name, config } of screenVariants) {
         const label = `screen/ringgrid-${name}`;
         try {
             const ringScreen: ScreenSettings = { ...screen, pixelPitchMm: 0.25 };
@@ -1601,7 +1592,7 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
     //
     // `puzzlepole_periods()` is the library's own table of strips that close
     // seamlessly. Assert that every entry really renders, that the app's
-    // defaults and presets sit on the table, and that an unsupported period is
+    // default and test strips sit on the table, and that an unsupported period is
     // rejected twice over: by the library (it throws) and by the app's own
     // validation rules with a readable message.
     console.log("\n--- Part F: PuzzlePole periods + invalid config ---\n");
@@ -1640,13 +1631,10 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
             shapeOk && failures.length === 0,
         );
 
-        const configs = [
-            DEFAULT_PUZZLEPOLE,
-            ...PUZZLEPOLE_PRESETS.map((p) => (p.target as { config: PuzzlepoleConfig }).config),
-        ];
+        const configs = [DEFAULT_PUZZLEPOLE, ...PUZZLEPOLE_CASES.map(({ config }) => config)];
         const offTable = configs.flatMap((cfg) => puzzlepoleConfigErrors(cfg, periods));
         record(
-            `${offTable.length === 0 ? "PASS" : "FAIL"} puzzlepole/defaults-on-table: default + ${PUZZLEPOLE_PRESETS.length} presets are supported periods` +
+            `${offTable.length === 0 ? "PASS" : "FAIL"} puzzlepole/defaults-on-table: default + ${PUZZLEPOLE_CASES.length} test strips are supported periods` +
                 (offTable.length ? `: ${offTable.join(" | ")}` : ""),
             offTable.length === 0,
         );
@@ -1704,7 +1692,7 @@ async function runHarness(mod: typeof CalibTargetsModule, ringgridMod: typeof Ri
     // back by its own detector.
     console.log("\n--- Part D: ring grid generation -> detection round trip ---\n");
     await runRinggridRoundTrips(ringgridMod, record);
-    await runRinggridPresetChecks(ringgridMod, record);
+    await runRinggridPageChecks(ringgridMod, record);
     runDictionaryChecks(mod, record);
 
     await runScreenRoundTrip(mod, ringgridMod, record);

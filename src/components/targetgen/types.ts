@@ -223,4 +223,4 @@ export type TargetGeneratorAction =
     | { type: "SET_MEDIUM"; medium: Medium; displayPx?: { widthPx: number; heightPx: number } | undefined }
     | { type: "UPDATE_SCREEN"; partial: Partial<ScreenSettings> }
     | { type: "SET_SCREEN_PREVIEW"; result: ScreenRenderResult | null; validation: ValidationResult }
-    | { type: "LOAD_PRESET"; target: TargetConfig; page: PageConfig };
+    | { type: "LOAD_CONFIG"; target: TargetConfig; page: PageConfig };

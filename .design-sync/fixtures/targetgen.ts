@@ -11,12 +11,13 @@
 // worker proxy.
 
 import { resolvePageDimensions } from "../../src/components/targetgen/svg/paperConstants";
-import { DEFAULT_SCREEN } from "../../src/components/targetgen/reducer";
+import { DEFAULT_SCREEN, defaultConfigForType } from "../../src/components/targetgen/reducer";
 import type {
     PageConfig,
     ScreenRenderResult,
     TargetConfig,
     TargetGeneratorState,
+    TargetType,
     ValidationResult,
 } from "../../src/components/targetgen/types";
 
@@ -34,7 +35,7 @@ export const A4_PORTRAIT: PageConfig = { ...A4_LANDSCAPE, orientation: "portrait
 
 /**
  * A few real `[circumference_squares, start_row]` pairs, as `puzzlepole_periods()` returns
- * them (12 -> 73 is the first period the library lists for 12; 24 -> 75 is the medium preset).
+ * them (the first period the library lists for 12 and one for 24).
  * In the app these come from the WASM worker; a design passes a list like this as
  * `puzzlepolePeriods` to `TargetConfigPanel`.
  */
@@ -76,7 +77,7 @@ export const ARUCO_DICTIONARIES: readonly string[] = [
 const INK = "#000";
 const PAPER = "#fff";
 
-/** Printed footprint of the board in mm (the same arithmetic as TargetPreview's computeBoardDims). */
+/** Printed footprint of the board in mm (the arithmetic of the app's fit check). */
 export function boardSizeMm(target: TargetConfig): { w: number; h: number } {
     switch (target.targetType) {
         case "chessboard":
@@ -237,8 +238,8 @@ export function settledState(target: TargetConfig, page: PageConfig = A4_LANDSCA
 /**
  * A settled SCREEN state. The real PNG comes from the WASM worker; `screenResult` here carries
  * a tiny stand-in checkerboard PNG and the sidecar numbers of a real 1920 x 1080 render
- * (chessboard 8 x 11 inner, 20 mm requested, 0.2745 mm pitch) so the geometry panel and the
- * pixelated preview have something true-to-shape to show.
+ * (chessboard 8 x 11 inner, 20 mm requested, 0.2745 mm pitch) so the panels have something
+ * true-to-shape to show.
  */
 const CHECKER_8X8_PNG_BASE64 =
     "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAAAAADhZOFXAAAAIklEQVR4ATXBsQEAMAjAIPT/n9PFwpCR9RXFOkNG1lcU6zzIfQwBpEIBKwAAAABJRU5ErkJggg==";
@@ -290,9 +291,7 @@ export function settledScreenState(target: TargetConfig, result: ScreenRenderRes
     };
 }
 
-/** The first element of a preset list (`noUncheckedIndexedAccess` makes `xs[0]` possibly undefined). */
-export function first<T>(xs: readonly T[]): T {
-    const x = xs[0];
-    if (x === undefined) throw new Error("empty list");
-    return x;
+/** The generator's own starting configuration of a target type. */
+export function defaultTarget(targetType: TargetType): TargetConfig {
+    return { targetType, config: defaultConfigForType(targetType) } as TargetConfig;
 }

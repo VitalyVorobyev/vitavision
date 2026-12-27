@@ -1,7 +1,6 @@
 import { useReducer } from "react";
 import { TargetConfigPanel } from "vitcv";
 import { DEFAULT_RINGGRID, targetGeneratorReducer } from "../../src/components/targetgen/reducer";
-import { CHARUCO_PRESETS, PUZZLEPOLE_PRESETS } from "../../src/components/targetgen/presets";
 import type { TargetGeneratorState, ChessboardConfig } from "../../src/components/targetgen/types";
 import {
     A4_LANDSCAPE,
@@ -9,7 +8,7 @@ import {
     PUZZLEPOLE_PERIODS,
     SCREEN_GRID_RESULT,
     SCREEN_RINGGRID_RESULT,
-    first,
+    defaultTarget,
     settledScreenState,
     settledState,
 } from "../fixtures/targetgen";
@@ -40,8 +39,7 @@ export const ChessboardAllSections = () => {
 };
 
 export const CharucoPatternOnly = () => {
-    const preset = first(CHARUCO_PRESETS);
-    const [state, dispatch] = usePanelState(settledState(preset.target, preset.page));
+    const [state, dispatch] = usePanelState(settledState(defaultTarget("charuco")));
     return (
         <Rail>
             <TargetConfigPanel
@@ -74,8 +72,7 @@ export const RingGridPageOnly = () => {
 // With `puzzlepolePeriods` the circumference and seam row are pickers limited to the values
 // that close seamlessly. The list comes from the WASM worker in the app.
 export const PuzzlePolePattern = () => {
-    const preset = first(PUZZLEPOLE_PRESETS);
-    const [state, dispatch] = usePanelState(settledState(preset.target, preset.page));
+    const [state, dispatch] = usePanelState(settledState(defaultTarget("puzzlepole")));
     return (
         <Rail>
             <TargetConfigPanel
@@ -90,8 +87,7 @@ export const PuzzlePolePattern = () => {
 
 // Without the list (a bare design render), both fields fall back to plain number inputs.
 export const PuzzlePoleWithoutPeriods = () => {
-    const preset = first(PUZZLEPOLE_PRESETS);
-    const [state, dispatch] = usePanelState(settledState(preset.target, preset.page));
+    const [state, dispatch] = usePanelState(settledState(defaultTarget("puzzlepole")));
     return (
         <Rail>
             <TargetConfigPanel state={state} dispatch={dispatch} sections={["pattern"]} />
@@ -113,11 +109,10 @@ export const ValidationBlockedExport = () => {
     );
 };
 
-// Screen medium: display fields on the Page step, realised geometry (from the sidecar) and the
-// PNG + JSON downloads on the Export step.
+// Screen medium: the display fields; what the library drew, beside the pattern fields; and the
+// PNG + JSON downloads.
 export const ScreenDisplaySettings = () => {
-    const preset = first(CHARUCO_PRESETS);
-    const [state, dispatch] = usePanelState(settledScreenState(preset.target, SCREEN_GRID_RESULT));
+    const [state, dispatch] = usePanelState(settledScreenState(defaultTarget("charuco"), SCREEN_GRID_RESULT));
     return (
         <Rail>
             <TargetConfigPanel state={state} dispatch={dispatch} sections={["page"]} />
@@ -132,7 +127,7 @@ export const ScreenChessboardExport = () => {
     );
     return (
         <Rail>
-            <TargetConfigPanel state={state} dispatch={dispatch} sections={["validation", "downloads"]} />
+            <TargetConfigPanel state={state} dispatch={dispatch} sections={["pattern", "validation", "downloads"]} />
         </Rail>
     );
 };

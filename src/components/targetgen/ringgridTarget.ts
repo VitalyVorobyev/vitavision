@@ -43,6 +43,40 @@
 
 import type { RingGridConfig, PageConfig } from "./types";
 
+// ── coding ───────────────────────────────────────────────────────────────────
+
+/** The marker choice the forms offer. A sparse grid is a coded one whose `codePeriod` is above 1. */
+export type RingGridCoding = "coded" | "sparse" | "plain";
+
+export const RINGGRID_CODING_OPTIONS: { value: RingGridCoding; label: string }[] = [
+    { value: "coded", label: "Coded" },
+    { value: "sparse", label: "Sparse" },
+    { value: "plain", label: "Plain" },
+];
+
+/** The period "Sparse" starts from. */
+export const SPARSE_CODE_PERIOD = 3;
+
+export function ringgridCoding(c: Pick<RingGridConfig, "marking" | "codePeriod">): RingGridCoding {
+    if (c.marking === "plain") return "plain";
+    return c.codePeriod > 1 ? "sparse" : "coded";
+}
+
+/** The config fields that make a grid with `codePeriod` coded, sparse or plain. */
+export function ringgridCodingFields(
+    coding: RingGridCoding,
+    codePeriod: number,
+): Pick<RingGridConfig, "marking" | "codePeriod"> {
+    switch (coding) {
+        case "coded":
+            return { marking: "coded", codePeriod: 1 };
+        case "sparse":
+            return { marking: "coded", codePeriod: codePeriod > 1 ? codePeriod : SPARSE_CODE_PERIOD };
+        case "plain":
+            return { marking: "plain", codePeriod };
+    }
+}
+
 /**
  * Counts the constructors take as unsigned integers, checked before the call because the
  * library would truncate or trap on them rather than report. Empty when fine.
@@ -53,7 +87,7 @@ export function ringgridCountErrors(c: RingGridConfig): string[] {
         ["Rows", c.rows],
         [c.lattice === "hex" ? "Long row cols" : "Cols", c.lattice === "hex" ? c.longRowCols : c.cols],
     ];
-    if (c.marking === "coded") counts.push(["Code period", c.codePeriod]);
+    if (c.marking === "coded") counts.push(["Code every", c.codePeriod]);
     for (const [label, n] of counts) {
         if (!Number.isInteger(n) || n < 1) errors.push(`${label} must be a whole number, 1 or more.`);
     }

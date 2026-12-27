@@ -101,12 +101,40 @@ export function ringgridDrawnMarkerDiameterMm(c: RingGridConfig): number {
     return c.marking === "plain" ? 2 * c.markerOuterRadiusMm : 2 * (c.markerOuterRadiusMm + c.markerRingWidthMm / 2);
 }
 
+/**
+ * The fields that draw `c`'s markers `diameterMm` across: radii, ring width and pitch scaled by
+ * one factor, so the proportions (and with them the library's overlap and code-band checks) hold.
+ * Empty for a diameter that is not a positive number, which would destroy the proportions.
+ */
+export function ringgridDiameterFields(c: RingGridConfig, diameterMm: number): Partial<RingGridConfig> {
+    const scale = diameterMm / ringgridDrawnMarkerDiameterMm(c);
+    if (!Number.isFinite(scale) || scale <= 0) return {};
+    return {
+        markerOuterRadiusMm: c.markerOuterRadiusMm * scale,
+        markerInnerRadiusMm: c.markerInnerRadiusMm * scale,
+        markerRingWidthMm: c.markerRingWidthMm * scale,
+        pitchMm: c.pitchMm * scale,
+    };
+}
+
 export interface RinggridScreenOptionsJson extends ScreenOptionsJson {
     marker_diameter_mm: number;
 }
 
 export function toRinggridScreenOptions(c: RingGridConfig, screen: ScreenSettings): RinggridScreenOptionsJson {
     return { ...toScreenOptions(screen), marker_diameter_mm: ringgridDrawnMarkerDiameterMm(c) };
+}
+
+// ── pixel pitch ──────────────────────────────────────────────────────────────
+
+/** The pixel pitch as the user reads it: µm with at most 2 decimals. */
+export function pixelPitchUm(pixelPitchMm: number): number {
+    return Math.round(pixelPitchMm * 1e5) / 100;
+}
+
+/** A typed pitch in µm as the mm the library takes, at the 0.01 µm the field shows. */
+export function pixelPitchMmFromUm(um: number): number {
+    return Math.round(um * 100) / 1e5;
 }
 
 // ── library outputs ──────────────────────────────────────────────────────────

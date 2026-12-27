@@ -1,6 +1,7 @@
 /** The numbers a user states about each kind of target, with the bounds of the generator's form. */
 
 import { PUZZLE_MASTER_SQUARES, PUZZLEBOARD_MIN_SQUARES } from "../../components/targetgen/puzzleboard/constants";
+import { ringgridCoding } from "../../components/targetgen/ringgridTarget";
 import type { CalibrationTarget, CalibrationTargetKind } from "./target";
 
 export interface NumberField {
@@ -11,6 +12,8 @@ export interface NumberField {
     min: number;
     max: number;
     step: number;
+    /** A value outside the bounds that another control sets: code period 1 is "Coded", not a sparse period. */
+    off?: number;
     /** Set for a field most users leave alone. */
     more?: true;
     /** Shown only while this holds, e.g. the hex lattice's own column count. */
@@ -37,6 +40,7 @@ const more = (field: NumberField): NumberField => ({ ...field, more: true });
 const SQUARE_SIZE = millimetres("squareSizeMm", "Square size", 1, 500);
 const isHex = (t: CalibrationTarget) => t.kind === "ringgrid" && t.config.lattice === "hex";
 const isRect = (t: CalibrationTarget) => t.kind === "ringgrid" && t.config.lattice === "rect";
+const isSparse = (t: CalibrationTarget) => t.kind === "ringgrid" && ringgridCoding(t.config) === "sparse";
 const isCoded = (t: CalibrationTarget) => t.kind === "ringgrid" && t.config.marking === "coded";
 
 export const TARGET_FIELDS: Readonly<Record<CalibrationTargetKind, readonly NumberField[]>> = {
@@ -62,14 +66,15 @@ export const TARGET_FIELDS: Readonly<Record<CalibrationTargetKind, readonly Numb
         more(count("originCol", "Origin col", 0, PUZZLE_MASTER_SQUARES)),
     ],
     ringgrid: [
-        count("rows", "Rows", 1, 100),
-        { ...count("longRowCols", "Long row cols", 1, 100), when: isHex },
-        { ...count("cols", "Cols", 1, 100), when: isRect },
-        millimetres("pitchMm", "Pitch", 1, 100),
+        // A screen target is fitted to its display: a 4K one holds over 100 rows of small rings.
+        count("rows", "Rows", 1, 500),
+        { ...count("longRowCols", "Long row cols", 1, 500), when: isHex },
+        { ...count("cols", "Cols", 1, 500), when: isRect },
+        millimetres("pitchMm", "Pitch", 0.5, 100),
+        { ...count("codePeriod", "Code every", 2, 50), off: 1, when: isSparse },
         more(millimetres("markerOuterRadiusMm", "Outer radius", 0.1, 50, 0.1)),
         more(millimetres("markerInnerRadiusMm", "Inner radius", 0.1, 50, 0.1)),
         { ...more(millimetres("markerRingWidthMm", "Ring width", 0.05, 10, 0.05)), when: isCoded },
-        { ...more(count("codePeriod", "Code period", 1, 50)), when: isCoded },
     ],
 };
 

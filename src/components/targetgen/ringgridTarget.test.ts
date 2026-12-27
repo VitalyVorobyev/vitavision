@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { ringgridCountErrors } from "./ringgridTarget";
+import { ringgridCoding, ringgridCodingFields, ringgridCountErrors, SPARSE_CODE_PERIOD } from "./ringgridTarget";
 import { DEFAULT_RINGGRID, RINGGRID_LATTICE_DEFAULTS } from "./reducer";
 import { buildRinggridTarget } from "../../lib/wasm/worker/ringgrid";
 import type { RingGridConfig } from "./types";
@@ -81,6 +81,28 @@ describe("buildRinggridTarget", () => {
     it("refuses a count the library would truncate or trap on, before calling it", () => {
         expect(() => build({ rows: -3 })).toThrow(/Rows must be a whole number/);
         expect(() => build({ rows: 2.5 })).toThrow(/Rows must be a whole number/);
+    });
+});
+
+describe("coded, sparse and plain markers", () => {
+    it("reads sparse from a code period above 1", () => {
+        expect(ringgridCoding({ marking: "coded", codePeriod: 1 })).toBe("coded");
+        expect(ringgridCoding({ marking: "coded", codePeriod: 2 })).toBe("sparse");
+        expect(ringgridCoding({ marking: "plain", codePeriod: 5 })).toBe("plain");
+    });
+
+    it("sparse starts at the default period and keeps one already set", () => {
+        expect(ringgridCodingFields("sparse", 1)).toEqual({ marking: "coded", codePeriod: SPARSE_CODE_PERIOD });
+        expect(ringgridCodingFields("sparse", 5)).toEqual({ marking: "coded", codePeriod: 5 });
+    });
+
+    it("coded codes every cell; plain keeps the period for a return to sparse", () => {
+        expect(ringgridCodingFields("coded", 5)).toEqual({ marking: "coded", codePeriod: 1 });
+        expect(ringgridCodingFields("plain", 5)).toEqual({ marking: "plain", codePeriod: 5 });
+    });
+
+    it.each(["coded", "sparse", "plain"] as const)("%s survives the round trip", (coding) => {
+        expect(ringgridCoding(ringgridCodingFields(coding, 1))).toBe(coding);
     });
 });
 

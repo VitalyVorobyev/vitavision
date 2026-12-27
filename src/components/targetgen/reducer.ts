@@ -23,6 +23,17 @@ export function defaultCircles(innerRows: number, innerCols: number): [CircleSpe
     return [{ cell: { i: ci, j: cj } }, { cell: { i: ci + 1, j: cj } }, { cell: { i: ci + 1, j: cj + 1 } }];
 }
 
+/**
+ * What switching to `lattice` changes. `screen` keeps the marker size the user chose, which the
+ * default pitch may not leave room for, so the pitch follows it.
+ */
+export function ringgridLatticeFields(c: RingGridConfig, lattice: RingGridLattice, screen: boolean) {
+    const defaults = RINGGRID_LATTICE_DEFAULTS[lattice];
+    if (!screen) return defaults;
+    const scale = c.markerOuterRadiusMm / DEFAULT_RINGGRID.markerOuterRadiusMm;
+    return { ...defaults, pitchMm: defaults.pitchMm * scale };
+}
+
 const DEFAULT_CHESSBOARD: ChessboardConfig = {
     innerRows: 7,
     innerCols: 10,
@@ -188,7 +199,7 @@ export function targetGeneratorReducer(
                 } as TargetGeneratorState["target"],
             };
         }
-        case "LOAD_PRESET":
+        case "LOAD_CONFIG":
             return {
                 ...state,
                 target: action.target,

@@ -9,8 +9,11 @@ import { TARGET_FIELDS } from "./targetFields";
 
 export const TARGET_PARAM = "target";
 
+/** Numbers go in with six significant digits: a ring grid scaled in the generator has many more. */
 export function encodeTarget({ kind, config }: CalibrationTarget): string {
-    return JSON.stringify({ kind, ...config });
+    return JSON.stringify({ kind, ...config }, (_, value: unknown) =>
+        typeof value === "number" ? Number(value.toPrecision(6)) : value,
+    );
 }
 
 export function calibrateLink(target: CalibrationTarget): string {
@@ -48,7 +51,8 @@ export function decodeTarget(text: string | null): CalibrationTarget | null {
         if (typeof value !== typeof fallback) return null;
         if (typeof value === "number") {
             const field = TARGET_FIELDS[kind].find((f) => f.key === key);
-            if (!field || !(value >= field.min && value <= field.max)) return null;
+            if (!field) return null;
+            if (value !== field.off && !(value >= field.min && value <= field.max)) return null;
             if (field.step === 1 && !Number.isInteger(value)) return null;
         }
         if (typeof value === "string" && CHOICES[key] && !CHOICES[key].includes(value)) return null;

@@ -76,7 +76,7 @@ export function validateScreenConfig(target: TargetConfig, screen: ScreenSetting
         }
     }
     if (!Number.isFinite(screen.pixelPitchMm) || screen.pixelPitchMm <= 0) {
-        errors.push("Pixel pitch must be a positive number of millimeters.");
+        errors.push("Pixel pitch must be more than 0 µm.");
     }
     if (screen.marginPx !== null && (!Number.isInteger(screen.marginPx) || screen.marginPx < 0)) {
         errors.push("Margin must be a whole number of pixels, 0 or more (or blank for the library default).");

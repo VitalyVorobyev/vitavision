@@ -50,8 +50,7 @@ on every re-sync.
   applies only for `''`/`general`/`misc`). So `ui/` → `general` → `UI` works, but
   `illustrations/_shared/` → `shared` and `targetgen/panels/` → `panels` win over their
   `category:` lines. Net effect: the 9 illustration primitives share the `shared` group
-  with the brand chrome, and TargetPreview sits alone in `targetgen` apart from its
-  panels. Cosmetic only. Fixing it needs a `lib/source-kit.mjs` fork — judged not worth it.
+  with the brand chrome. Cosmetic only. Fixing it needs a `lib/source-kit.mjs` fork — judged not worth it.
 
 ## Deliberately excluded
 
@@ -59,7 +58,7 @@ on every re-sync.
   `src/lib/auth/useIsAdmin.ts` (`useUser`), which throws outside a `ClerkProvider`.
   The publishable key lives only in gitignored `.env.local`, so wiring it would mean
   committing a key. Add it later only if the key is sourced some other way.
-- **Editor / canvas / WASM components** — coupled to the Zustand editor
+- **Editor / canvas / WASM components**, `TargetPreview` included — coupled to the Zustand editor
   store, the stage2d image stage, or WASM workers; they cannot render standalone in the design
   agent's runtime.
 - **`guidelinesGlob` is `[]` on purpose.** The default globs slurp `docs/*.md`, which here is
@@ -155,10 +154,10 @@ upload plan only carries `components/`, `tokens/`, `fonts/`, `_vendor/`, `_previ
   `/InBug-White.png`. Not prop-driven, so unfixable from a preview. **Excluded from the sync**
   (see the comment in `ds-entry.tsx`). To re-add: inline the four icons as SVG, or accept them as
   props, then restore the export and the `componentSrcMap` entry.
-- **`TargetPreview` / `TargetConfigPanel` / `DownloadBar`** — the app renders the preview SVG and
+- **`TargetConfigPanel` / `DownloadBar`** — the app renders the target and
   runs the validation through the calib-targets / ringgrid WASM worker, and `validateConfig`,
   `svg/index.ts` and `puzzlepole/periods.ts` all reach `src/lib/wasm/`. The components themselves
-  are presentational (they show `state.previewSvg` / `state.validation`; `generateDxf` and
+  are presentational (they read `state.previewSvg` / `state.validation`; `generateDxf` and
   `puzzlepolePeriods` are injected props), so the previews feed them static data from
   `.design-sync/fixtures/targetgen.ts` — a sketched SVG per target kind, a hand-built fit check and a
   short real periods list. **Never import `validation.ts`, `svg/index.ts` or `periods.ts` from a

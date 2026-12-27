@@ -7,7 +7,10 @@ import {
     geometryFromRinggridMetadata,
     isScreenSupported,
     oneToOneCssSize,
+    pixelPitchMmFromUm,
+    pixelPitchUm,
     realisedTarget,
+    ringgridDiameterFields,
     ringgridDrawnMarkerDiameterMm,
     screenDownloadBase,
     toRinggridScreenOptions,
@@ -28,6 +31,53 @@ describe("toScreenOptions", () => {
             pixel_pitch_mm: 0.2745,
             margin_px: 3,
         });
+    });
+});
+
+describe("pixel pitch in µm", () => {
+    it("shows at most 2 decimals, without float noise", () => {
+        expect(pixelPitchUm(0.25)).toBe(250);
+        expect(pixelPitchUm(0.2745)).toBe(274.5);
+        expect(pixelPitchUm(0.2768)).toBe(276.8);
+        expect(pixelPitchUm(0.2768499)).toBe(276.85);
+    });
+
+    it("stores the mm the shown number means", () => {
+        expect(pixelPitchMmFromUm(250)).toBe(0.25);
+        expect(pixelPitchMmFromUm(274.5)).toBe(0.2745);
+        expect(pixelPitchMmFromUm(276.854)).toBe(0.27685);
+    });
+
+    it("round-trips every 0.01 µm step", () => {
+        for (let um = 200; um < 201; um += 0.01) {
+            const shown = Number(um.toFixed(2));
+            expect(pixelPitchUm(pixelPitchMmFromUm(shown))).toBe(shown);
+        }
+    });
+});
+
+describe("ringgridDiameterFields", () => {
+    const plain = { ...DEFAULT_RINGGRID, marking: "plain" as const };
+
+    it.each([
+        ["coded", DEFAULT_RINGGRID],
+        ["plain", plain],
+    ])("draws %s markers at the asked diameter with the proportions kept", (_, config) => {
+        const next = { ...config, ...ringgridDiameterFields(config, 5) };
+        expect(ringgridDrawnMarkerDiameterMm(next)).toBeCloseTo(5, 12);
+        for (const key of ["markerInnerRadiusMm", "markerRingWidthMm", "pitchMm"] as const) {
+            expect(next[key] / next.markerOuterRadiusMm).toBeCloseTo(config[key] / config.markerOuterRadiusMm, 12);
+        }
+    });
+
+    it("comes back to the start through any typed intermediate", () => {
+        let config = DEFAULT_RINGGRID;
+        for (const mm of [1, 18, 0.5, 12]) config = { ...config, ...ringgridDiameterFields(config, mm) };
+        expect(config.pitchMm).toBeCloseTo(DEFAULT_RINGGRID.pitchMm, 9);
+    });
+
+    it.each([0, -3, Number.NaN, Infinity])("changes nothing for %s", (mm) => {
+        expect(ringgridDiameterFields(DEFAULT_RINGGRID, mm)).toEqual({});
     });
 });
 

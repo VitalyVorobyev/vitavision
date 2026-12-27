@@ -1,6 +1,10 @@
+import { fileURLToPath } from "node:url";
+
 import { expect, test, type Page } from "@playwright/test";
 
-import { canvas, exportFeatures, openEditor, pickTool, viewActualSize } from "./helpers/editor";
+import { canvas, openEditor } from "./helpers/editor";
+
+const PLATE_FILE = fileURLToPath(new URL("../public/plate.png", import.meta.url));
 
 // A tab left open across a deploy: its lazy chunks are gone (404). The page reloads itself once;
 // if the chunk is still missing it says so and stays put. Work that a reload would lose is never
@@ -60,13 +64,14 @@ test("a chunk that stays missing: one reload, then the error page, no loop", asy
     await expect(error).toHaveCount(0);
 });
 
-test("a drawn feature in the editor holds the reload back", async ({ page }) => {
-    await openEditor(page, { sample: "chessboard" });
-    const { at } = await viewActualSize(page);
-    await pickTool(page, "point");
-    const p = at(300, 200);
-    await page.mouse.click(p.x, p.y);
-    expect(await exportFeatures(page)).toHaveLength(1);
+test("an uploaded image on a run page holds the reload back", async ({ page }) => {
+    await openEditor(page, { algo: "shape-match", sample: "parts" });
+    const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser"),
+        page.getByRole("button", { name: "Open image…" }).click(),
+    ]);
+    await chooser.setFiles(PLATE_FILE);
+    await expect(page.getByText("plate.png").first()).toBeVisible();
 
     // Every chunk that is not loaded yet is gone.
     await page.route("**/assets/*.js", (route) => route.fulfill(missing));
@@ -77,6 +82,6 @@ test("a drawn feature in the editor holds the reload back", async ({ page }) => 
     const notice = page.getByRole("alert").filter({ hasText: "Part of this page could not be loaded." });
     await expect(notice.getByRole("button", { name: "Reload" })).toBeVisible();
     await expect(canvas(page)).toBeVisible();
-    expect(await exportFeatures(page)).toHaveLength(1);
+    await expect(page.getByText("plate.png").first()).toBeVisible();
     expect(loads()).toBe(0);
 });

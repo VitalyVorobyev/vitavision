@@ -50,7 +50,6 @@ const toFeatures = (result: ChessCornersResult, runId: string): Feature[] => {
         source: "algorithm",
         algorithmId: "chess-corners",
         runId,
-        readonly: true,
         // The detector's own frame: the centre of the top-left pixel is (0, 0), as on the stage.
         x: corner.x,
         y: corner.y,

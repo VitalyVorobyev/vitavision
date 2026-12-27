@@ -16,7 +16,6 @@ const toFeatures = (result: PuzzlePoleDetectResult, runId: string): LabeledPoint
             source: "algorithm" as const,
             algorithmId: "puzzlepole",
             runId,
-            readonly: true,
             x: c.x,
             y: c.y,
             score: c.score,

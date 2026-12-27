@@ -1,194 +1,199 @@
-import { describe, it, expect, beforeEach } from "vitest";
-import { useEditorStore, normalizeImportedFeatures, type Feature } from "./useEditorStore";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { SimulatedView } from "../../lib/camsim/view";
+import { useEditorStore, type Feature, type LineFeature, type RegionFeature } from "./useEditorStore";
 
-function makePoint(id: string, opts?: Partial<Feature>): Feature {
-    return {
-        id,
-        type: "point",
-        source: "manual",
-        x: 10,
-        y: 20,
-        ...opts,
-    } as Feature;
-}
+const initial = useEditorStore.getState();
+const store = () => useEditorStore.getState();
+const revoked = vi.fn();
 
-function makeAlgoPoint(id: string, algorithmId: string, runId: string): Feature {
-    return {
-        id,
-        type: "point",
-        source: "algorithm",
-        algorithmId,
-        runId,
-        readonly: true,
-        x: 10,
-        y: 20,
-    };
-}
+beforeEach(() => {
+    revoked.mockClear();
+    // jsdom has none.
+    URL.revokeObjectURL = revoked;
+});
+afterEach(() => useEditorStore.setState(initial, true));
+
+const found = (id: string, algorithmId: string): Feature => ({
+    id,
+    type: "point",
+    source: "algorithm",
+    algorithmId,
+    x: 10,
+    y: 20,
+});
+const line = (id: string): LineFeature => ({ id, type: "line", source: "manual", points: [0, 0, 50, 0] });
 
 describe("replaceAlgorithmFeatures", () => {
-    beforeEach(() => {
-        useEditorStore.setState({
-            features: [],
-            selectedFeatureId: null,
-        });
+    const ids = () => store().features.map((f) => f.id);
+
+    it("swaps one algorithm's features and leaves the others", () => {
+        store().replaceAlgorithmFeatures("chess-corners", [found("a1", "")]);
+        store().replaceAlgorithmFeatures("chessboard", [found("b1", "")]);
+        store().replaceAlgorithmFeatures("chess-corners", [found("a2", ""), found("a3", "")]);
+        expect(ids()).toEqual(["b1", "a2", "a3"]);
+        expect(store().features.map((f) => f.algorithmId)).toEqual(["chessboard", "chess-corners", "chess-corners"]);
     });
 
-    it("replaces features for a specific algorithm", () => {
-        const manual = makePoint("m1");
-        const algoA = makeAlgoPoint("a1", "chess-corners", "run-1");
-        const algoB = makeAlgoPoint("b1", "chessboard", "run-2");
-
-        useEditorStore.setState({ features: [manual, algoA, algoB] });
-
-        const newFeatures = [makePoint("a2"), makePoint("a3")];
-        useEditorStore.getState().replaceAlgorithmFeatures("chess-corners", newFeatures);
-
-        const result = useEditorStore.getState().features;
-        expect(result).toHaveLength(4); // manual + algoB + 2 new
-        expect(result.find((f) => f.id === "m1")).toBeDefined();
-        expect(result.find((f) => f.id === "b1")).toBeDefined();
-        expect(result.find((f) => f.id === "a1")).toBeUndefined();
-        expect(result.find((f) => f.id === "a2")?.source).toBe("algorithm");
-        expect(result.find((f) => f.id === "a2")?.readonly).toBe(true);
-    });
-
-    it("clears selected feature if it was replaced", () => {
-        const algoA = makeAlgoPoint("a1", "chess-corners", "run-1");
-        useEditorStore.setState({ features: [algoA], selectedFeatureId: "a1" });
-        useEditorStore.getState().replaceAlgorithmFeatures("chess-corners", []);
-
-        expect(useEditorStore.getState().selectedFeatureId).toBeNull();
-    });
-
-    it("preserves selected feature if it still exists", () => {
-        const manual = makePoint("m1");
-        useEditorStore.setState({ features: [manual], selectedFeatureId: "m1" });
-        useEditorStore.getState().replaceAlgorithmFeatures("chess-corners", [makePoint("a1")]);
-
-        expect(useEditorStore.getState().selectedFeatureId).toBe("m1");
+    it("deselects a feature it replaced and no other", () => {
+        store().replaceAlgorithmFeatures("chess-corners", [found("a1", "")]);
+        store().setSelectedFeatureId("a1");
+        store().replaceAlgorithmFeatures("chessboard", [found("b1", "")]);
+        expect(store().selectedFeatureId).toBe("a1");
+        store().replaceAlgorithmFeatures("chess-corners", []);
+        expect(store().selectedFeatureId).toBeNull();
     });
 });
 
-describe("normalizeImportedFeatures", () => {
-    it("returns empty array for non-array input", () => {
-        expect(normalizeImportedFeatures("not an array")).toEqual([]);
-        expect(normalizeImportedFeatures(null)).toEqual([]);
-        expect(normalizeImportedFeatures(42)).toEqual([]);
+describe("regions", () => {
+    const drawn = (algorithmId: string): RegionFeature | null | undefined => store().regions[algorithmId];
+
+    beforeEach(() => store().setImage("a.png", 10, 10, "a", "plate"));
+
+    it("a sample's region is given once and selected", () => {
+        store().seedRegion("caliper", line("seed"));
+        expect(drawn("caliper")?.id).toBe("seed");
+        expect(store().selectedFeatureId).toBe("seed");
+        store().seedRegion("caliper", line("again"));
+        expect(drawn("caliper")?.id).toBe("seed");
     });
 
-    it("parses valid features", () => {
-        const input = [
-            { type: "point", x: 1, y: 2 },
-            { type: "bbox", x: 0, y: 0, width: 10, height: 10, rotation: 0 },
-        ];
-        const result = normalizeImportedFeatures(input);
-        expect(result).toHaveLength(2);
-        expect(result[0]!.type).toBe("point");
-        expect(result[1]!.type).toBe("bbox");
+    it("a deleted, cleared or absent region is not brought back", () => {
+        store().setSelectedAlgorithmId("caliper");
+        store().seedRegion("caliper", line("seed"));
+        store().setRegion(null);
+        store().seedRegion("caliper", line("again"));
+        expect(drawn("caliper")).toBeNull();
+
+        store().setRegion(line("drawn"));
+        store().clearFeatures();
+        store().seedRegion("caliper", line("again"));
+        expect(drawn("caliper")).toBeNull();
+
+        store().seedRegion("shape-match", null);
+        store().seedRegion("shape-match", line("again"));
+        expect(drawn("shape-match")).toBeNull();
     });
 
-    it("filters out invalid features", () => {
-        const input = [
-            { type: "point", x: 1, y: 2 },
-            { type: "invalid_type", foo: "bar" },
-            { type: "point" }, // missing x, y
-        ];
-        const result = normalizeImportedFeatures(input);
-        expect(result).toHaveLength(1);
-        expect(result[0]!.type).toBe("point");
+    it("each algorithm keeps its own", () => {
+        store().setSelectedAlgorithmId("caliper");
+        store().setRegion(line("mine"));
+        store().setSelectedAlgorithmId("shape-match");
+        store().setRegion(null);
+        expect(drawn("caliper")?.id).toBe("mine");
     });
 
-    it("normalizes source and readonly for algorithm features", () => {
-        const input = [{ type: "point", x: 1, y: 2, source: "algorithm", algorithmId: "test", runId: "r1" }];
-        const result = normalizeImportedFeatures(input);
-        expect(result[0]!.source).toBe("algorithm");
-        expect(result[0]!.readonly).toBe(true);
+    it("another image starts over", () => {
+        store().seedRegion("caliper", null);
+        store().setImage("b.png", 10, 10, "b", "plate");
+        store().seedRegion("caliper", line("seed"));
+        expect(drawn("caliper")?.id).toBe("seed");
     });
 
-    it("parses ring_marker features", () => {
-        const input = [
-            {
-                type: "ring_marker",
-                x: 100,
-                y: 200,
-                outerEllipse: { cx: 100, cy: 200, a: 30, b: 20, angleDeg: 0 },
-                innerEllipse: { cx: 100, cy: 200, a: 15, b: 10, angleDeg: 0 },
-            },
-        ];
-        const result = normalizeImportedFeatures(input);
-        expect(result).toHaveLength(1);
-        expect(result[0]!.type).toBe("ring_marker");
-    });
-
-    it("parses aruco_marker features", () => {
-        const input = [
-            {
-                type: "aruco_marker",
-                x: 50,
-                y: 60,
-                corners: [0, 0, 10, 0, 10, 10, 0, 10],
-            },
-        ];
-        const result = normalizeImportedFeatures(input);
-        expect(result).toHaveLength(1);
-        expect(result[0]!.type).toBe("aruco_marker");
+    it("choosing an algorithm puts the drawing tool down", () => {
+        store().setActiveTool("REGION");
+        store().setSelectedAlgorithmId("shape-match");
+        expect(store().activeTool).toBe("SELECT");
     });
 });
 
-describe("seedRegion", () => {
-    const region = makePoint("region");
-    const ids = () => useEditorStore.getState().features.map((f) => f.id);
-
-    beforeEach(() => useEditorStore.getState().setImage("a.png", 10, 10, "a", "parts"));
-
-    it("adds the region and selects it", () => {
-        useEditorStore.getState().seedRegion("template-match", region);
-        expect(ids()).toEqual(["region"]);
-        expect(useEditorStore.getState().selectedFeatureId).toBe("region");
+describe("enterLab", () => {
+    const link = (key: string, algorithmId: string, config: unknown = null, sampleId: "charuco" | null = null) => ({
+        key,
+        algorithmId,
+        config,
+        sampleId,
     });
-
-    it("does not bring a deleted or cleared region back", () => {
-        const { seedRegion, deleteFeature, clearFeatures } = useEditorStore.getState();
-        seedRegion("template-match", region);
-        deleteFeature("region");
-        seedRegion("template-match", makePoint("again"));
-        expect(ids()).toEqual([]);
-
-        seedRegion("caliper", region);
-        clearFeatures();
-        seedRegion("caliper", makePoint("again"));
-        expect(ids()).toEqual([]);
-    });
-
-    it("an algorithm that had nothing to add has had its turn", () => {
-        useEditorStore.getState().seedRegion("template-match", null);
-        useEditorStore.getState().seedRegion("template-match", region);
-        expect(ids()).toEqual([]);
-    });
-
-    it("starts over on another image", () => {
-        useEditorStore.getState().seedRegion("template-match", null);
-        useEditorStore.getState().setImage("b.png", 10, 10, "b", "parts");
-        useEditorStore.getState().seedRegion("template-match", region);
-        expect(ids()).toEqual(["region"]);
-    });
-});
-
-describe("applyLink", () => {
-    const entry = (value: unknown) => ({ value, sampleId: "charuco" as const });
+    const openResult = () => {
+        store().setImage("/charuco.png", 10, 10, "ChArUco", "charuco");
+        store().replaceAlgorithmFeatures("charuco", [found("c", "")]);
+        store().setLastAlgorithmResult("charuco", {});
+        store().setPanelMode("results");
+    };
 
     it("applies a link once per navigation and keeps later edits", () => {
-        const { applyLink, setAlgorithmConfig, setSelectedAlgorithmId } = useEditorStore.getState();
-        applyLink("nav-1", "charuco", entry({ a: 1 }));
-        setSelectedAlgorithmId("chessboard");
-        setAlgorithmConfig("chessboard", entry({ b: 2 }));
-        applyLink("nav-1", "charuco", entry({ a: 1 }));
-        expect(useEditorStore.getState()).toMatchObject({
+        store().enterLab("calib-targets", link("nav-1", "charuco", { a: 1 }, "charuco"));
+        store().setSelectedAlgorithmId("chessboard");
+        store().setAlgorithmConfig("chessboard", { value: { b: 2 }, sampleId: "charuco" });
+        store().enterLab("calib-targets", link("nav-1", "charuco", { a: 1 }, "charuco"));
+        expect(store()).toMatchObject({
             selectedAlgorithmId: "chessboard",
-            algorithmConfigs: { charuco: entry({ a: 1 }), chessboard: entry({ b: 2 }) },
+            algorithmConfigs: {
+                charuco: { value: { a: 1 }, sampleId: "charuco" },
+                chessboard: { value: { b: 2 }, sampleId: "charuco" },
+            },
         });
+        store().enterLab("calib-targets", link("nav-2", "puzzlepole"));
+        expect(store()).toMatchObject({ selectedAlgorithmId: "puzzlepole", algorithmConfigs: {} });
+    });
 
-        applyLink("nav-2", "radsym", null);
-        expect(useEditorStore.getState()).toMatchObject({ selectedAlgorithmId: "radsym", algorithmConfigs: {} });
+    it("closes the image of another lab with its results, whatever the link asks for", () => {
+        for (const sampleId of [null, "charuco"] as const) {
+            store().enterLab("calib-targets", link(`a-${sampleId}`, "charuco"));
+            openResult();
+            store().enterLab("radsym", link(`b-${sampleId}`, "radsym", null, sampleId));
+            expect(store()).toMatchObject({
+                imageSrc: null,
+                features: [],
+                lastAlgorithmResult: null,
+                selectedAlgorithmId: "radsym",
+                panelMode: "configure",
+            });
+        }
+    });
+
+    it("keeps the image and its results within the lab, unless the link names another sample", () => {
+        store().enterLab("calib-targets", link("a", "charuco"));
+        openResult();
+        store().setGalleryMode(true);
+        store().enterLab("calib-targets", link("b", "charuco", null, "charuco"));
+        expect(store()).toMatchObject({ imageSrc: "/charuco.png", galleryMode: false, panelMode: "configure" });
+        expect(store().features).toHaveLength(1);
+
+        store().setImage("blob:mine", 10, 10, "mine.png");
+        store().enterLab("calib-targets", link("c", "charuco", null, "charuco"));
+        expect(store().imageSrc).toBeNull();
+    });
+
+    it("takes an image handed over by the target generator, with the link's config on it", () => {
+        store().enterLab("radsym", link("a", "radsym"));
+        openResult();
+        const view = {} as SimulatedView;
+        store().setSimulatedImage("blob:view", 20, 10, "Camera view", view);
+        store().enterLab("ringgrid", link("b", "ringgrid", { board: 1 }));
+        expect(store()).toMatchObject({
+            labSlug: "ringgrid",
+            imageSrc: "blob:view",
+            simulation: view,
+            galleryMode: false,
+            features: [],
+            selectedAlgorithmId: "ringgrid",
+            algorithmConfigs: { ringgrid: { value: { board: 1 }, sampleId: "upload" } },
+        });
+        expect(revoked).not.toHaveBeenCalled();
+
+        store().enterLab("radsym", link("c", "radsym"));
+        expect(store()).toMatchObject({ imageSrc: null, simulation: null });
+        expect(revoked).toHaveBeenCalledExactlyOnceWith("blob:view");
+    });
+});
+
+describe("leaveLab", () => {
+    it("revokes and drops the uploads, and the open image when it is one", () => {
+        const samples = store().galleryImages;
+        store().addGalleryImage({ id: "u", src: "blob:u", name: "u.png", sampleId: "upload" });
+        store().addGalleryImage({ id: "v", src: "blob:v", name: "v.png", sampleId: "upload" });
+        store().setImage("blob:u", 10, 10, "u.png");
+        store().replaceAlgorithmFeatures("chessboard", [found("c", "")]);
+        store().leaveLab();
+        expect(revoked.mock.calls.flat()).toEqual(["blob:u", "blob:v"]);
+        expect(store()).toMatchObject({ galleryImages: samples, imageSrc: null, features: [] });
+    });
+
+    it("keeps an open sample and its results", () => {
+        store().setImage("/charuco.png", 10, 10, "ChArUco", "charuco");
+        store().replaceAlgorithmFeatures("charuco", [found("c", "")]);
+        store().leaveLab();
+        expect(store().imageSrc).toBe("/charuco.png");
+        expect(store().features).toHaveLength(1);
     });
 });

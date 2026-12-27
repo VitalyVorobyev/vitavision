@@ -1,48 +1,48 @@
+import { Images } from "lucide-react";
 import { Link } from "react-router";
-import { cn, focusRing } from "@vitavision/ui";
+import { Button, cn, focusRing } from "@vitavision/ui";
 import { FileDrop } from "@vitavision/workbench";
 
-import type { EditorLab } from "../../hooks/useEditorLab";
+import type { RunLab } from "../../hooks/useRunLab";
+import { useImageFiles } from "./hooks/useImageFiles";
 
 interface EditorHeaderProps {
-    /** What the editor is showing: "Gallery", or the open image. */
-    title: string;
-    /** The lab the editor is scoped to, for the way back. */
-    lab: EditorLab | null;
-    /** Called with the accepted images of a pick or a drop anywhere in the window. */
-    onFiles: (files: File[]) => void;
-    onReject: () => void;
-    /** Whether a pick or drop brings several images (the gallery) or replaces the one open. */
-    multiple: boolean;
+    /** The lab the page belongs to, for the way back. */
+    lab: RunLab;
+    /** The open image; `null` in the gallery. */
+    imageName: string | null;
+    /** Leave the image for the gallery. */
+    onGallery: () => void;
 }
 
-/** The shell's top line: the way back to the lab, where the editor is, and the image opener. */
-export default function EditorHeader({ title, lab, onFiles, onReject, multiple }: EditorHeaderProps) {
+/** The shell's top line: the way back to the lab, the open image, and the two ways to another one. */
+export default function EditorHeader({ lab, imageName, onGallery }: EditorHeaderProps) {
+    const { openFiles, onReject } = useImageFiles();
     return (
-        <div className="flex h-10 items-center gap-3 px-3">
-            {lab && (
-                <>
-                    <Link
-                        to={`/labs/${lab.slug}`}
-                        className={cn(
-                            "inline-flex h-7 items-center rounded-control text-sm text-fg-muted transition-colors hover:text-fg",
-                            focusRing,
-                        )}
-                    >
-                        <span aria-hidden>&larr;&nbsp;</span>
-                        {lab.title}
-                    </Link>
-                    <span aria-hidden className="h-4 w-px bg-line" />
-                </>
+        <div className="flex h-10 items-center gap-2 px-3 pointer-coarse:h-12 pointer-coarse:[&_button]:h-11">
+            <Link
+                to={`/labs/${lab.slug}`}
+                className={cn(
+                    "inline-flex h-7 shrink-0 items-center rounded-control text-sm text-fg-muted transition-colors hover:text-fg pointer-coarse:h-11",
+                    focusRing,
+                )}
+            >
+                <span aria-hidden>&larr;&nbsp;</span>
+                {lab.title}
+            </Link>
+            <span aria-hidden className="mx-1 h-4 w-px bg-line" />
+            <h1 className="min-w-0 flex-1 truncate text-sm font-medium text-fg">{imageName ?? "Images"}</h1>
+            {imageName !== null && (
+                <Button variant="ghost" size="sm" icon={<Images />} onClick={onGallery}>
+                    Images
+                </Button>
             )}
-            <p className="min-w-0 flex-1 truncate text-sm font-medium text-fg">{title}</p>
             <FileDrop
                 overlay
                 accept="image/*"
-                multiple={multiple}
-                buttonLabel={multiple ? "Upload images…" : "Open image…"}
-                overlayMessage={multiple ? "Drop images to add them" : "Drop an image to open it"}
-                onFiles={onFiles}
+                buttonLabel="Open image…"
+                overlayMessage="Drop to open"
+                onFiles={(files) => void openFiles(files)}
                 onReject={onReject}
             />
         </div>

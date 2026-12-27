@@ -3,19 +3,19 @@ import { expect, test } from "@playwright/test";
 import { canvas, runAlgorithm } from "./helpers/editor";
 import { pageErrors } from "./helpers/pageErrors";
 
-// The generator's "Open in editor": the default chessboard goes through the simulated camera,
-// the editor opens on that image with the Chessboard detector selected, and Run reports the
+// The generator's "Open in lab": the default chessboard goes through the simulated camera,
+// the calib-targets run page opens on that image with the Chessboard detector selected, and Run reports the
 // error against the known truth. A reload drops the in-memory image without errors.
 
-test("generator → Open in editor → Run reports the error against the truth", async ({ page }) => {
+test("generator → Open in lab → Run reports the error against the truth", async ({ page }) => {
     const errors = pageErrors(page);
 
     await page.goto("/tools/target-generator");
-    const open = page.getByRole("button", { name: "Open in editor" });
+    const open = page.getByRole("button", { name: "Open in lab" });
     await expect(open).toBeEnabled({ timeout: 30_000 });
     await open.click();
 
-    await expect(page).toHaveURL(/\/editor\?algo=chessboard&config=/);
+    await expect(page).toHaveURL(/\/labs\/calib-targets\/run\?algo=chessboard&config=/);
     await expect(canvas(page)).toBeVisible();
     await expect(page.getByText("Camera view: chessboard").first()).toBeVisible();
     await expect(page.getByRole("group", { name: "Tilt X" })).toBeVisible();

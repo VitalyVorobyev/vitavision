@@ -1,33 +1,22 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { Check, ChevronDown, Sparkles, Maximize2, X } from "lucide-react";
-import {
-    Button,
-    Callout,
-    Dialog,
-    DialogClose,
-    DropdownMenu,
-    MenuItem,
-    MenuLabel,
-    MenuSeparator,
-    Panel,
-    Select,
-    SkeletonRows,
-    toast,
-} from "@vitavision/ui";
+import { Sparkles, Maximize2 } from "lucide-react";
+import { Button, Callout, Dialog, DialogClose, Panel, Select, SkeletonRows, toast } from "@vitavision/ui";
 
 import { useEditorStore } from "../../../store/editor/useEditorStore";
 import type { AlgorithmConfigEntry, SampleId } from "../../../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
 
+import type { RunLab } from "../../../hooks/useRunLab";
+import type { RunRegion } from "../../../lib/types";
+import Hint from "../../shared/Hint";
 import { ALGORITHM_MANIFEST, loadAlgorithm } from "../algorithms/registry";
-import { describeRegion, REGION_TOOLS, sampleRegion, type ResolvedRegion } from "../algorithms/region";
-import type { RegionSpec } from "../algorithms/types";
+import { describeRegion, sampleRegion } from "../algorithms/region";
+import type { AlgorithmPreset, AlgorithmSummaryEntry, RegionSpec } from "../algorithms/types";
 import useAlgorithmRunner, { stageLabel } from "../algorithms/useAlgorithmRunner";
 import { useLoadedAlgorithm } from "../algorithms/useLoadedAlgorithm";
 import { useRunRegion } from "../algorithms/useRunRegion";
 import { useDeepLinkSync } from "../../../hooks/useEditorDeepLink";
-import useEditorLab from "../../../hooks/useEditorLab";
 import { mergeConfig } from "../../../lib/wasm/worker/util";
 import CameraPanel from "./CameraPanel";
 import useTruthSummary from "./useTruthSummary";
@@ -55,74 +44,25 @@ const resolveConfig = (
  */
 const focusOnMount = (node: HTMLElement | null) => node?.focus();
 
-const ALGORITHM_OPTIONS = ALGORITHM_MANIFEST.map((algo) => ({ value: algo.id, label: algo.title }));
+const manifestOf = (id: string) => ALGORITHM_MANIFEST.find((entry) => entry.id === id);
 
-function AlgorithmMenuItems({
-    ids,
-    value,
-    onChange,
-}: {
-    ids: readonly string[];
-    value: string;
-    onChange: (id: string) => void;
-}) {
-    return ids.map((id) => (
-        <MenuItem key={id} icon={id === value ? <Check /> : undefined} onSelect={() => onChange(id)}>
-            {ALGORITHM_MANIFEST.find((algo) => algo.id === id)?.title ?? id}
-        </MenuItem>
-    ));
+/** The lab's algorithms to choose from, or the name of its only one. */
+function AlgorithmPicker({ lab, value, onChange }: { lab: RunLab; value: string; onChange: (id: string) => void }) {
+    const options = lab.algorithms.map((id) => ({ value: id, label: manifestOf(id)?.title ?? id }));
+    if (options.length === 1) return <p className="text-sm font-medium text-fg">{options[0]?.label}</p>;
+    return <Select aria-label="Algorithm" value={value} options={options} onValueChange={onChange} />;
 }
 
-/**
- * Every registered algorithm in one list. Opened from a lab (`?lab=`), the lab's algorithms lead
- * under its title and the rest follow as "Other libraries": a `Select` has no group headings, so
- * that case is a menu, which does.
- */
-function AlgorithmPicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
-    const lab = useEditorLab();
-    if (!lab) {
-        return <Select aria-label="Algorithm" value={value} options={ALGORITHM_OPTIONS} onValueChange={onChange} />;
-    }
-    const others = ALGORITHM_MANIFEST.map((algo) => algo.id).filter((id) => !lab.algorithms.includes(id));
-    const current = ALGORITHM_MANIFEST.find((algo) => algo.id === value)?.title ?? value;
-    return (
-        <DropdownMenu
-            trigger={
-                <Button
-                    variant="secondary"
-                    className="w-full justify-between font-normal"
-                    aria-label={`Algorithm: ${current}`}
-                >
-                    <span className="truncate">{current}</span>
-                    <ChevronDown aria-hidden className="size-3.5 shrink-0 text-fg-subtle" />
-                </Button>
-            }
-        >
-            <MenuLabel>{lab.title}</MenuLabel>
-            <AlgorithmMenuItems ids={lab.algorithms} value={value} onChange={onChange} />
-            {others.length > 0 && (
-                <>
-                    <MenuSeparator />
-                    <MenuLabel>Other libraries</MenuLabel>
-                    <AlgorithmMenuItems ids={others} value={value} onChange={onChange} />
-                </>
-            )}
-        </DropdownMenu>
-    );
-}
-
-export default function ConfigurePanel() {
+export default function ConfigurePanel({ lab }: { lab: RunLab }) {
     const {
         imageSrc,
         imageName,
         imageSampleId,
-        galleryImages,
         simulation,
         hasResult,
         selectedAlgorithmId,
         algorithmConfigs,
         setAlgorithmConfig,
-        applyLink,
         replaceAlgorithmFeatures,
         setSelectedFeatureId,
         setSelectedAlgorithmId,
@@ -136,13 +76,11 @@ export default function ConfigurePanel() {
             imageSrc: s.imageSrc,
             imageName: s.imageName,
             imageSampleId: s.imageSampleId,
-            galleryImages: s.galleryImages,
             simulation: s.simulation,
             hasResult: s.lastAlgorithmResult !== null,
             selectedAlgorithmId: s.selectedAlgorithmId,
             algorithmConfigs: s.algorithmConfigs,
             setAlgorithmConfig: s.setAlgorithmConfig,
-            applyLink: s.applyLink,
             replaceAlgorithmFeatures: s.replaceAlgorithmFeatures,
             setSelectedFeatureId: s.setSelectedFeatureId,
             setSelectedAlgorithmId: s.setSelectedAlgorithmId,
@@ -154,18 +92,7 @@ export default function ConfigurePanel() {
         })),
     );
 
-    const { initialState, linkKey, syncToUrl } = useDeepLinkSync();
-    const configSampleId: SampleId =
-        imageSrc === null && initialState.sampleId !== null ? initialState.sampleId : imageSampleId;
-
-    useEffect(() => {
-        const { algorithmId, config: linkConfig, sampleId } = initialState;
-        applyLink(
-            linkKey,
-            algorithmId,
-            linkConfig === null ? null : { value: linkConfig, sampleId: sampleId ?? imageSampleId },
-        );
-    }, []); // oxlint-disable-line react/exhaustive-deps -- the link is read once, on mount
+    const { syncToUrl } = useDeepLinkSync();
 
     const [configModalOpen, setConfigModalOpen] = useState(false);
 
@@ -174,24 +101,19 @@ export default function ConfigurePanel() {
 
     useEffect(() => {
         if (imageSrc === null || !algorithm?.region) return;
-        const { features } = useEditorStore.getState();
-        seedRegion(algorithm.id, sampleRegion(algorithm, imageSampleId, features));
+        seedRegion(algorithm.id, sampleRegion(algorithm, imageSampleId));
     }, [imageSrc, imageSampleId, algorithm, seedRegion]);
 
     const runner = useAlgorithmRunner();
 
-    const manifestEntry = useMemo(
-        // ALGORITHM_MANIFEST is a non-empty static list, so index 0 always exists.
-        () => ALGORITHM_MANIFEST.find((e) => e.id === selectedAlgorithmId) ?? ALGORITHM_MANIFEST[0]!,
-        [selectedAlgorithmId],
-    );
+    const manifestEntry = manifestOf(selectedAlgorithmId);
 
     const ConfigComponent = algorithm?.ConfigComponent ?? null;
     const config = algorithm
         ? resolveConfig(
               algorithmConfigs,
               algorithm.id,
-              configSampleId,
+              imageSampleId,
               algorithm.initialConfig,
               algorithm.sampleDefaults,
           )
@@ -200,19 +122,14 @@ export default function ConfigurePanel() {
     const handleConfigChange = useCallback(
         (next: unknown) => {
             if (!algorithm) return;
-            setAlgorithmConfig(algorithm.id, { value: next, sampleId: configSampleId });
+            setAlgorithmConfig(algorithm.id, { value: next, sampleId: imageSampleId });
             syncToUrl(
                 algorithm.id,
                 next,
-                resolveConfig({}, algorithm.id, configSampleId, algorithm.initialConfig, algorithm.sampleDefaults),
+                resolveConfig({}, algorithm.id, imageSampleId, algorithm.initialConfig, algorithm.sampleDefaults),
             );
         },
-        [algorithm, configSampleId, setAlgorithmConfig, syncToUrl],
-    );
-
-    const activeGalleryImage = useMemo(
-        () => galleryImages.find((img) => img.sampleId === imageSampleId && imageSrc !== null) ?? null,
-        [galleryImages, imageSampleId, imageSrc],
+        [algorithm, imageSampleId, setAlgorithmConfig, syncToUrl],
     );
 
     const canRun =
@@ -234,8 +151,8 @@ export default function ConfigurePanel() {
             if (id !== useEditorStore.getState().selectedAlgorithmId) return;
             syncToUrl(
                 id,
-                resolveConfig(algorithmConfigs, id, configSampleId, algo.initialConfig, algo.sampleDefaults),
-                resolveConfig({}, id, configSampleId, algo.initialConfig, algo.sampleDefaults),
+                resolveConfig(algorithmConfigs, id, imageSampleId, algo.initialConfig, algo.sampleDefaults),
+                resolveConfig({}, id, imageSampleId, algo.initialConfig, algo.sampleDefaults),
             );
         });
     };
@@ -244,26 +161,27 @@ export default function ConfigurePanel() {
 
     const handleRun = async () => {
         if (!algorithm) return;
-        const imageAtRun = useEditorStore.getState().imageSrc;
-        const usedRegion = runRegion?.resolved ?? null;
+        const { labSlug: labAtRun, imageSrc: imageAtRun } = useEditorStore.getState();
+        const usedRegion = runRegion?.resolved ?? undefined;
         const output = await runner.runAlgorithm({
             algorithm,
             config,
             imageSrc,
             imageName,
-            region: usedRegion?.region,
+            region: usedRegion,
         });
 
-        // A camera view re-rendered while the run was in flight: the result belongs to the old image.
-        if (!output || useEditorStore.getState().imageSrc !== imageAtRun) return;
+        // The image was replaced, or another lab opened, while the run was in flight: its result belongs there.
+        const now = useEditorStore.getState();
+        if (!output || now.imageSrc !== imageAtRun || now.labSlug !== labAtRun) return;
 
         try {
             const mappedFeatures = algorithm.toFeatures(output.result, output.runId);
             replaceAlgorithmFeatures(algorithm.id, mappedFeatures);
             const firstFeature = mappedFeatures[0];
             // A selected region stays selected: it is what the next run reads, and what the user moves.
-            const keepsRegion =
-                usedRegion !== null && useEditorStore.getState().selectedFeatureId === usedRegion.featureId;
+            const regionId = now.regions[algorithm.id]?.id;
+            const keepsRegion = regionId !== undefined && now.selectedFeatureId === regionId;
             if (firstFeature && !keepsRegion) {
                 setSelectedFeatureId(firstFeature.id);
             }
@@ -287,53 +205,32 @@ export default function ConfigurePanel() {
         }
     };
 
-    const hasHint =
-        activeGalleryImage !== null &&
-        imageSrc !== null &&
-        (activeGalleryImage.description || (activeGalleryImage.recommendedAlgorithms?.length ?? 0) > 0);
-
     return (
         <>
-            {/* Section 1: No-image hint OR sample context card */}
-            {imageSrc === null ? (
-                <div className="rounded-panel border border-dashed border-line p-4 text-center">
-                    <p className="text-xs text-fg-muted leading-relaxed">
-                        Open an image from the gallery to get started.
-                    </p>
-                </div>
-            ) : (
-                hasHint && <HintCard image={activeGalleryImage} onSelectAlgorithm={handleSelectAlgorithm} />
-            )}
-
             {simulation && <CameraPanel disabled={runner.isRunning} />}
 
-            {/* Section 2: Algorithm selector */}
-            <Panel title="Algorithm" bodyClassName="space-y-2">
-                <AlgorithmPicker value={selectedAlgorithmId} onChange={handleSelectAlgorithm} />
-                <p className="text-xs text-fg-muted leading-relaxed">
-                    {manifestEntry.description}
-                    {manifestEntry.blogSlug && (
-                        <>
-                            {" "}
-                            <Link
-                                to={`/blog/${manifestEntry.blogSlug}`}
-                                className="text-signal underline hover:text-signal-strong"
-                            >
-                                Learn more
-                            </Link>
-                        </>
-                    )}
-                </p>
+            <Panel
+                title="Algorithm"
+                bodyClassName="space-y-2"
+                actions={manifestEntry && <Hint term={manifestEntry.title}>{manifestEntry.description}</Hint>}
+            >
+                <AlgorithmPicker lab={lab} value={selectedAlgorithmId} onChange={handleSelectAlgorithm} />
+                {manifestEntry?.blogSlug && (
+                    <Link
+                        to={`/blog/${manifestEntry.blogSlug}`}
+                        className="block text-xs text-signal underline hover:text-signal-strong"
+                    >
+                        How it works
+                    </Link>
+                )}
             </Panel>
 
-            {/* Section 3: Presets (if available) */}
             {algorithm?.presets && algorithm.presets.length > 0 && (
                 <Panel title="Presets">
                     <PresetPicker presets={algorithm.presets} onSelect={handleConfigChange} />
                 </Panel>
             )}
 
-            {/* Section 4: Config */}
             <Panel
                 title="Configuration"
                 bodyClassName="flex flex-col gap-3"
@@ -349,12 +246,12 @@ export default function ConfigurePanel() {
                     />
                 }
             >
-                {runRegion && imageSrc !== null && (
+                {runRegion && (
                     <RegionRow
                         spec={runRegion.spec}
                         resolved={runRegion.resolved}
                         disabled={runner.isRunning}
-                        onDraw={() => setActiveTool(REGION_TOOLS[runRegion.spec.shape])}
+                        onDraw={() => setActiveTool("REGION")}
                     />
                 )}
                 {ConfigComponent && config !== undefined ? (
@@ -370,7 +267,7 @@ export default function ConfigurePanel() {
                 <Dialog
                     open={configModalOpen}
                     onOpenChange={setConfigModalOpen}
-                    title={`${manifestEntry.title} Configuration`}
+                    title={`${manifestEntry?.title ?? ""} Configuration`}
                     description="Changes apply as you make them."
                     className="w-[min(42rem,calc(100vw-2rem))]"
                     footer={
@@ -393,12 +290,10 @@ export default function ConfigurePanel() {
                 </Dialog>
             )}
 
-            {/* Section 5: Run + status + summary */}
             <Panel title="Run">
                 <RunSection
                     runner={runner}
                     canRun={canRun}
-                    hasImage={imageSrc !== null}
                     onRun={() => void handleRun()}
                     summary={hasResult ? [...runner.summary, ...truthRows] : []}
                 />
@@ -406,10 +301,6 @@ export default function ConfigurePanel() {
         </>
     );
 }
-
-// --- Sub-components to keep ConfigurePanel render body under 40 lines ---
-
-import type { AlgorithmPreset, AlgorithmSummaryEntry } from "../algorithms/types";
 
 /** The region the next run reads, or the button that starts drawing one. */
 function RegionRow({
@@ -419,7 +310,7 @@ function RegionRow({
     onDraw,
 }: {
     spec: RegionSpec;
-    resolved: ResolvedRegion | null;
+    resolved: RunRegion | null;
     disabled: boolean;
     onDraw: () => void;
 }) {
@@ -427,7 +318,7 @@ function RegionRow({
         <div data-testid="run-region" className="flex min-h-7 items-center justify-between gap-2 text-xs">
             <span className="text-fg-muted">{spec.label}</span>
             {resolved ? (
-                <span className="font-medium text-fg tabular-nums">{describeRegion(resolved.region)}</span>
+                <span className="font-medium text-fg tabular-nums">{describeRegion(resolved)}</span>
             ) : (
                 <Button size="sm" onClick={onDraw} disabled={disabled}>
                     {spec.shape === "box" ? "Draw a box" : "Draw a line"}
@@ -449,73 +340,14 @@ function PresetPicker({ presets, onSelect }: { presets: AlgorithmPreset[]; onSel
     );
 }
 
-function HintCardInner({
-    image,
-    onSelectAlgorithm,
-}: {
-    image: { name: string; description?: string; recommendedAlgorithms?: string[] };
-    onSelectAlgorithm: (id: string) => void;
-}) {
-    const [dismissed, setDismissed] = useState(false);
-
-    if (dismissed) return null;
-
-    return (
-        <div className="rounded-panel border border-line bg-surface p-3 space-y-2">
-            <div className="flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold text-fg leading-tight">{image.name}</p>
-                <Button
-                    variant="ghost"
-                    size="sm"
-                    className="-mt-1 -mr-1 size-6 px-0"
-                    onClick={() => setDismissed(true)}
-                    aria-label="Dismiss"
-                    icon={<X />}
-                />
-            </div>
-            {image.description && <p className="text-xs text-fg-muted leading-relaxed">{image.description}</p>}
-            {(image.recommendedAlgorithms?.length ?? 0) > 0 && (
-                <div className="flex flex-wrap gap-1 pt-0.5">
-                    <span className="text-[10px] text-fg-muted self-center">Try:</span>
-                    {image.recommendedAlgorithms!.map((name) => {
-                        const match = ALGORITHM_MANIFEST.find((a) => a.title === name);
-                        return (
-                            <Button
-                                key={name}
-                                variant="ghost"
-                                size="sm"
-                                className="h-6 px-2 text-signal hover:text-signal-strong"
-                                onClick={() => match && onSelectAlgorithm(match.id)}
-                                disabled={!match}
-                            >
-                                {name}
-                            </Button>
-                        );
-                    })}
-                </div>
-            )}
-        </div>
-    );
-}
-
-/** Wrapper that resets dismissed state when the image changes via key prop. */
-function HintCard(props: {
-    image: { name: string; description?: string; recommendedAlgorithms?: string[] };
-    onSelectAlgorithm: (id: string) => void;
-}) {
-    return <HintCardInner key={props.image.name} {...props} />;
-}
-
 function RunSection({
     runner,
     canRun,
-    hasImage,
     onRun,
     summary,
 }: {
     runner: ReturnType<typeof useAlgorithmRunner>;
     canRun: boolean;
-    hasImage: boolean;
     onRun: () => void;
     /** The last run's summary rows; empty once its result is gone (a new image, cleared features). */
     summary: AlgorithmSummaryEntry[];
@@ -535,12 +367,6 @@ function RunSection({
             </Button>
 
             {runner.isRunning && <p className="text-[11px] text-center text-fg-muted">{stageLabel(runner.stage)}</p>}
-
-            {!runner.isRunning && (
-                <p className="text-[10px] text-center text-fg-muted">
-                    {hasImage ? "Client-side (WASM)" : "Load an image to run"}
-                </p>
-            )}
 
             {runner.error && (
                 <Callout tone="error" className="text-xs">

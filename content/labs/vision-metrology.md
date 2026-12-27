@@ -24,7 +24,7 @@ The guides cover shape-based object detection, including building a model, polar
 
 The library is pure Rust. A first measurement is a few lines in either language: a strip caliper across a bright bar returns its width in pixels, and a calibrated plane maps pixels to millimetres.
 
-The workbench buttons open this site's editor with one of three tools and a rendered sample image. Shape matching starts with a box around one bracket and finds its other copies, at any rotation, by their edges. The caliper starts with a line across the slot of a machined plate and reports the slot's width in pixels. Laser stripe extraction traces the centre of a laser line across a raised step and leaves a gap where the line is in shadow. Move the box or the line, or change a setting, and run again.
+The workbench buttons open one of three tools with a rendered sample image. Shape matching starts with a box around one bracket and finds its other copies, at any rotation, by their edges. The caliper starts with a line across the slot of a machined plate and reports the slot's width in pixels. Laser stripe extraction traces the centre of a laser line across a raised step and leaves a gap where the line is in shadow. Move the box or the line, or change a setting, and run again.
 
 The playbook is an interactive WebAssembly playground that runs the library in the page. Its recipes cover edges and contour primitives, shape fitting, an interactive 1-D caliper, laser stripe extraction, bead tracking and 360-degree shape matching, each with adjustable parameters. Fitting, bead tracking and the other recipes are there only. The book collects the guides.
 

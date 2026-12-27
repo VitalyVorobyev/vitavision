@@ -78,7 +78,7 @@ describe("stale chunk reload", () => {
     });
 });
 
-describe("the editor store as unsaved work", () => {
+describe("the run page's store as unsaved work", () => {
     const reload = vi.fn();
     let stop = () => {};
 
@@ -89,11 +89,11 @@ describe("the editor store as unsaved work", () => {
     });
     afterEach(() => stop());
 
-    it("holds the reload back for features and uploads, not for a sample", async () => {
+    it("holds the reload back for results and uploads, not for a sample", async () => {
         const { useEditorStore } = await import("../store/editor/useEditorStore");
-        const { setImage, addGalleryImage, addFeature, clearFeatures } = useEditorStore.getState();
+        const { setImage, addGalleryImage, replaceAlgorithmFeatures, clearFeatures } = useEditorStore.getState();
 
-        addFeature({ id: "p", type: "point", source: "manual", x: 1, y: 2 });
+        replaceAlgorithmFeatures("chess-corners", [{ id: "p", type: "point", source: "algorithm", x: 1, y: 2 }]);
         preloadError();
         expect(reload).not.toHaveBeenCalled();
         clearFeatures();

@@ -9,35 +9,30 @@ import {
     type StageLayer,
 } from "@vitavision/stage2d";
 import { TargetOverlay, type TargetHit } from "@vitavision/overlays";
-import { Button } from "@vitavision/ui";
 import { useShallow } from "zustand/react/shallow";
 
-import AnnotationLayer from "./annotations/AnnotationLayer";
+import RegionLayer from "./annotations/RegionLayer";
 import CircleOverlay from "./overlay/CircleOverlay";
 import MeasurementOverlay from "./overlay/MeasurementOverlay";
-import {
-    isDetectionFeature,
-    isMeasurementFeature,
-    detectionGroups,
-    hasLatticeOverlay,
-    toTargetDetection,
-} from "./overlay/targetDetection";
+import { isMeasurementFeature, detectionGroups, hasLatticeOverlay, toTargetDetection } from "./overlay/targetDetection";
 import FeatureTooltip, { type DirectedPointTooltipState } from "./canvas/FeatureTooltip";
 import CanvasControlsPopover from "./canvas/CanvasControlsPopover";
+import CanvasTools from "./canvas/CanvasTools";
 import { useCursorReadout } from "./hooks/useCursorReadout";
 import { usePixelSampler } from "./hooks/usePixelSampler";
-import { useDrawing } from "./hooks/useDrawing";
 import { useAlgorithmHeatmap } from "./algorithms/useAlgorithmHeatmap";
 import { useLoadedAlgorithm } from "./algorithms/useLoadedAlgorithm";
-import { useRunRegion } from "./algorithms/useRunRegion";
+import { resolveRegion } from "./algorithms/region";
 import UncertaintyOverlay, { UNCERTAINTY_SCALE } from "./overlay/UncertaintyOverlay";
 import { isFeatureVisible } from "../../store/editor/featureGroups";
 import { hasCovariance } from "../../store/editor/features";
 import {
     useEditorStore,
+    useShownFeatures,
     type CircleFeature,
     type Feature,
     type OverlayVisibilityKey,
+    type RegionFeature,
 } from "../../store/editor/useEditorStore";
 import useViewportMode from "../../hooks/useViewportMode";
 
@@ -55,10 +50,9 @@ export default function CanvasWorkspace() {
         view,
         setView,
         activeTool,
-        toolVersion,
+        setActiveTool,
         features,
-        addFeature,
-        updateFeature,
+        setRegion,
         selectedFeatureId,
         setSelectedFeatureId,
         selectedAlgorithmId,
@@ -80,10 +74,9 @@ export default function CanvasWorkspace() {
             view: s.view,
             setView: s.setView,
             activeTool: s.activeTool,
-            toolVersion: s.toolVersion,
+            setActiveTool: s.setActiveTool,
             features: s.features,
-            addFeature: s.addFeature,
-            updateFeature: s.updateFeature,
+            setRegion: s.setRegion,
             selectedFeatureId: s.selectedFeatureId,
             setSelectedFeatureId: s.setSelectedFeatureId,
             selectedAlgorithmId: s.selectedAlgorithmId,
@@ -109,22 +102,16 @@ export default function CanvasWorkspace() {
 
     useAlgorithmHeatmap();
 
-    const drawing = useDrawing(activeTool, toolVersion, addFeature);
-
     /* ── What is drawn ── */
 
-    const featureById = useMemo(() => new Map(features.map((feature) => [feature.id, feature])), [features]);
-    const visibleGroups = useMemo(
-        () => features.filter((feature) => isFeatureVisible(feature, featureGroupVisibility)),
-        [features, featureGroupVisibility],
-    );
+    const { region, shown } = useShownFeatures();
+    const featureById = useMemo(() => new Map(shown.map((feature) => [feature.id, feature])), [shown]);
     const visible = useMemo(
-        () => (overlayVisibility.features ? visibleGroups.filter(isDetectionFeature) : []),
-        [visibleGroups, overlayVisibility.features],
-    );
-    const annotations = useMemo(
-        () => (overlayVisibility.annotations ? visibleGroups.filter((feature) => !isDetectionFeature(feature)) : []),
-        [visibleGroups, overlayVisibility.annotations],
+        () =>
+            overlayVisibility.features
+                ? features.filter((feature) => isFeatureVisible(feature, featureGroupVisibility))
+                : [],
+        [features, featureGroupVisibility, overlayVisibility.features],
     );
     // Circles are drawn at their radius by `CircleOverlay`, boxes, lines and polylines by
     // `MeasurementOverlay`; the target overlay takes the rest.
@@ -139,7 +126,7 @@ export default function CanvasWorkspace() {
                 visible.filter((feature) => feature.type !== "circle" && !isMeasurementFeature(feature)),
                 lastAlgorithmResult,
             ).map((group) => ({
-                key: group.key,
+                key: group.algorithmId,
                 detection: toTargetDetection(group.algorithmId, group.features, group.result),
             })),
         [visible, lastAlgorithmResult],
@@ -147,15 +134,23 @@ export default function CanvasWorkspace() {
     const selection = useMemo(() => (selectedFeatureId === null ? [] : [selectedFeatureId]), [selectedFeatureId]);
     const gridOverlay = overlayVisibility.algorithmOverlay;
 
-    const runRegion = useRunRegion(useLoadedAlgorithm(selectedAlgorithmId));
-    const region = runRegion?.resolved
-        ? { featureId: runRegion.resolved.featureId, label: runRegion.spec.label }
-        : null;
+    const regionSpec = useLoadedAlgorithm(selectedAlgorithmId)?.region ?? null;
+    const regionVisible =
+        region !== null && overlayVisibility.region && isFeatureVisible(region, featureGroupVisibility);
+    const drawing = regionSpec !== null && activeTool === "REGION";
 
     // Corners that carry a position covariance (a corner or board detector run with Uncertainty on).
     const uncertain = useMemo(() => visible.filter(hasCovariance), [visible]);
 
     const image = useMemo(() => ({ width: imageWidth, height: imageHeight }), [imageWidth, imageHeight]);
+    const drawRegion = (drawn: RegionFeature) => {
+        // A drag too small to run on is a slip: the region there was stays.
+        if (!resolveRegion(drawn, image)) return;
+        setRegion(drawn);
+        setSelectedFeatureId(drawn.id);
+        setActiveTool("SELECT");
+    };
+
     const hasLattice = lastAlgorithmResult ? hasLatticeOverlay(lastAlgorithmResult.algorithmId) : false;
 
     /* ── The layers menu ── */
@@ -176,7 +171,7 @@ export default function CanvasWorkspace() {
                       },
                   ]
                 : []),
-            { id: "annotations", label: "Manual annotations", visible: overlayVisibility.annotations },
+            ...(regionSpec ? [{ id: "region", label: regionSpec.label, visible: overlayVisibility.region }] : []),
             {
                 id: "algorithmOverlay",
                 label: "Target overlay",
@@ -184,7 +179,7 @@ export default function CanvasWorkspace() {
                 disabled: !hasLattice,
             },
         ],
-        [overlayVisibility, heatmapData, heatmapVisible, uncertain.length, hasLattice],
+        [overlayVisibility, heatmapData, heatmapVisible, uncertain.length, hasLattice, regionSpec],
     );
     const onLayerVisible = useCallback(
         (id: string, next: boolean) => {
@@ -223,20 +218,12 @@ export default function CanvasWorkspace() {
 
     /* ── Derived ── */
 
-    const drawsShapes = activeTool === "POLYLINE" || activeTool === "POLYGON";
+    const drawHint = regionSpec && `${isTouchPrimary ? "One finger" : "Left drag"} draws the ${regionSpec.shape}`;
     const controlHints = isTouchPrimary
-        ? [
-              activeTool === "SELECT" ? "Tap selects or edits" : "Tap uses the active tool",
-              activeTool === "SELECT" ? "Drag pans the canvas" : "Two fingers pan",
-              "Pinch zooms",
-              ...(drawsShapes ? ["Use Finish shape to complete the outline"] : []),
-          ]
-        : [
-              activeTool === "SELECT" ? "Left click selects or edits" : "Left click uses the active tool",
-              "Right drag pans",
-              "Wheel zooms",
-              ...(drawsShapes ? ["Double click finishes the shape"] : []),
-          ];
+        ? drawing && drawHint
+            ? [drawHint, "Two fingers pan", "Pinch zooms"]
+            : ["Tap selects", "Drag pans", "Pinch zooms"]
+        : [drawing && drawHint ? drawHint : "Left click selects", "Right drag pans", "Wheel zooms"];
 
     return (
         <div
@@ -246,35 +233,14 @@ export default function CanvasWorkspace() {
             onContextMenu={(event) => event.preventDefault()}
             onPointerMove={onPointerMove}
         >
-            {!imageSrc && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none gap-2">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="36"
-                        height="36"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-fg-muted/40"
-                    >
-                        <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                        <circle cx="9" cy="9" r="2" />
-                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                    </svg>
-                    <p className="text-sm text-fg-muted/60">Drop an image here or use the gallery</p>
-                </div>
-            )}
-
             <FeatureTooltip tooltip={tooltip} />
-            {isTouchPrimary && drawsShapes && drawing.hasVertices && (
-                <div className="absolute top-3 left-3 z-20">
-                    <Button onClick={() => drawing.finish()} className="shadow-xs">
-                        Finish shape
-                    </Button>
-                </div>
+            {regionSpec && (
+                <CanvasTools
+                    shape={regionSpec.shape}
+                    drawing={drawing}
+                    onDrawing={(next) => setActiveTool(next ? "REGION" : "SELECT")}
+                    touch={isTouchPrimary}
+                />
             )}
 
             {imageSrc && imageWidth > 0 && imageHeight > 0 && (
@@ -285,7 +251,7 @@ export default function CanvasWorkspace() {
                     initialView="fit"
                     panButton="right"
                     doubleClickFit={false}
-                    touchPan={activeTool === "SELECT" ? "one-finger" : "two-finger"}
+                    touchPan={drawing ? "two-finger" : "one-finger"}
                     panKeys={false}
                     onHover={(point) => setCursorPixel(point ? sampleAt(point) : null)}
                     toolbar={
@@ -297,9 +263,7 @@ export default function CanvasWorkspace() {
                     readout={<StageReadout />}
                     className="rounded-none border-0"
                 >
-                    {overlayVisibility.image && (
-                        <ImageLayer src={imageSrc} alt={imageName ?? "Image under annotation"} />
-                    )}
+                    {overlayVisibility.image && <ImageLayer src={imageSrc} alt={imageName ?? "Image"} />}
 
                     {heatmapData && (
                         <HeatmapLayer
@@ -330,15 +294,15 @@ export default function CanvasWorkspace() {
 
                     {overlayVisibility.uncertainty && <UncertaintyOverlay corners={uncertain} />}
 
-                    <AnnotationLayer
-                        tool={activeTool}
+                    <RegionLayer
+                        spec={regionSpec}
+                        region={regionVisible ? region : null}
                         drawing={drawing}
-                        annotations={annotations}
                         featureById={featureById}
                         selectedId={selectedFeatureId}
-                        region={region}
                         onSelect={setSelectedFeatureId}
-                        onUpdate={updateFeature}
+                        onChange={setRegion}
+                        onDraw={drawRegion}
                         onTap={tooltipAt}
                     />
                 </ImageStage>

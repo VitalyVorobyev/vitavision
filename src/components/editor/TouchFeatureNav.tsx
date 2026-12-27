@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
 import { Button } from "@vitavision/ui";
 import { useShallow } from "zustand/react/shallow";
 
-import { useEditorStore } from "../../store/editor/useEditorStore";
+import { useEditorStore, useShownFeatures } from "../../store/editor/useEditorStore";
 import { buildFeatureGroups } from "../../store/editor/featureGroups";
 import useViewportMode from "../../hooks/useViewportMode";
 import { useFeatureNav } from "./hooks/useFeatureNav";
@@ -11,15 +11,16 @@ import { useFeatureNav } from "./hooks/useFeatureNav";
 export default function TouchFeatureNav() {
     const { isTouchPrimary } = useViewportMode();
 
-    const { features, selectedFeatureId, setSelectedFeatureId, clearFeatures } = useEditorStore(
+    const { selectedFeatureId, setSelectedFeatureId, clearFeatures } = useEditorStore(
         useShallow((s) => ({
-            features: s.features,
             selectedFeatureId: s.selectedFeatureId,
             setSelectedFeatureId: s.setSelectedFeatureId,
             clearFeatures: s.clearFeatures,
         })),
     );
 
+    const { shown: features } = useShownFeatures();
+    const hasResults = useEditorStore((s) => s.features.length > 0);
     const groups = useMemo(() => buildFeatureGroups(features), [features]);
 
     const { group, goPrev, goNext, position } = useFeatureNav(groups, selectedFeatureId, setSelectedFeatureId, true);
@@ -30,7 +31,7 @@ export default function TouchFeatureNav() {
         clearFeatures();
     }, [clearFeatures, features.length]);
 
-    if (!isTouchPrimary || features.length === 0) return null;
+    if (!isTouchPrimary || !hasResults) return null;
 
     return (
         <div className="absolute bottom-16 left-3 z-20 flex items-center gap-0.5 rounded-control border border-line bg-surface/90 px-1 py-0.5 shadow-xs backdrop-blur-sm">

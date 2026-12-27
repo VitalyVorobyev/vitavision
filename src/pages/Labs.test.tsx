@@ -16,7 +16,7 @@ const fixtures = vi.hoisted(() => ({
             slug: "native-lab",
             frontmatter: {
                 title: "Native lab",
-                summary: "Runs in the editor.",
+                summary: "Runs on this site.",
                 group: "calibration",
                 mode: "native",
                 order: 1,
@@ -175,17 +175,17 @@ describe("LabsIndex", () => {
 });
 
 describe("LabPage", () => {
-    it("deep-links a native lab into the editor once per algorithm, with its sample image and the lab", async () => {
+    it("links a native lab to its run page once per algorithm, with its sample image", async () => {
         renderAt("/labs/native-lab");
         expect(await screen.findByText("Native body.")).toBeInTheDocument();
 
         expect(screen.getByRole("link", { name: "Chessboard in the workbench" })).toHaveAttribute(
             "href",
-            "/editor?algo=chessboard&sample=chessboard&lab=native-lab",
+            "/labs/calib-targets/run?algo=chessboard&sample=chessboard",
         );
         expect(screen.getByRole("link", { name: "ChArUco in the workbench" })).toHaveAttribute(
             "href",
-            "/editor?algo=charuco&sample=charuco&lab=native-lab",
+            "/labs/calib-targets/run?algo=charuco&sample=charuco",
         );
 
         const repo = screen.getByRole("link", { name: /^Repo/ });
@@ -210,7 +210,7 @@ describe("LabPage", () => {
         expect(screen.queryByRole("link", { name: /workbench/ })).not.toBeInTheDocument();
     });
 
-    it("offers an external lab's book as its primary action and no editor link", async () => {
+    it("offers an external lab's book as its primary action and no run page", async () => {
         renderAt("/labs/external-lab");
         expect(await screen.findByText("External body.")).toBeInTheDocument();
 

@@ -1,20 +1,15 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef } from "react";
-import { ChevronLeft, ChevronRight, Download, Eye, EyeOff, Lock, Trash2, Upload } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Eye, EyeOff, Trash2 } from "lucide-react";
 import { Button, cn } from "@vitavision/ui";
 
-import { exportFeaturesAsJson, promptFeatureImport } from "../featureIo";
+import { exportFeaturesAsJson } from "../featureIo";
 import {
     buildFeatureGroups,
     getFeatureGroupKey,
     isFeatureGroupVisible,
     type FeatureGroup,
 } from "../../../store/editor/featureGroups";
-import {
-    isReadonlyFeature,
-    useEditorStore,
-    type Feature,
-    type FeatureMeta,
-} from "../../../store/editor/useEditorStore";
+import { useEditorStore, useShownFeatures, type Feature, type FeatureMeta } from "../../../store/editor/useEditorStore";
 import { hasCovariance } from "../../../store/editor/features";
 import { useShallow } from "zustand/react/shallow";
 import { useFeatureNav } from "../hooks/useFeatureNav";
@@ -87,7 +82,7 @@ function uncertaintyRows(feature: Feature): MetaRow[] {
     ];
 }
 
-/** Extract (x, y) from any spatial feature; of a detected box its centre, which is what the detector located. */
+/** Extract (x, y) from any spatial feature; of a detected box its centre, which is what the detector located, of the drawn one its corner. */
 function featureXY(feature: Feature): { x: number; y: number } | null {
     if (feature.type === "point" || feature.type === "directed_point" || feature.type === "labeled_point") {
         return { x: feature.x, y: feature.y };
@@ -98,7 +93,6 @@ function featureXY(feature: Feature): { x: number; y: number } | null {
     }
     if (
         feature.type === "bbox" ||
-        feature.type === "ellipse" ||
         feature.type === "circle" ||
         feature.type === "ring_marker" ||
         feature.type === "aruco_marker"
@@ -196,9 +190,9 @@ function SelectedFeatureCard({
 }: {
     feature: Feature;
     hidden: boolean;
-    onDelete: () => void;
+    /** Set for the drawn region, the one thing here that is not a result. */
+    onDelete: (() => void) | null;
 }) {
-    const readonly = isReadonlyFeature(feature);
     const meta = feature.meta;
     const xy = featureXY(feature);
 
@@ -230,11 +224,6 @@ function SelectedFeatureCard({
                     {hidden && (
                         <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-raised text-fg-muted">
                             <EyeOff size={9} /> hidden
-                        </span>
-                    )}
-                    {readonly && (
-                        <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-raised text-fg-muted">
-                            <Lock size={9} /> read-only
                         </span>
                     )}
                 </div>
@@ -305,7 +294,7 @@ function SelectedFeatureCard({
                 ))}
             </dl>
 
-            {!readonly && (
+            {onDelete && (
                 <Button variant="danger" onClick={onDelete} icon={<Trash2 />}>
                     Delete
                 </Button>
@@ -318,27 +307,24 @@ function SelectedFeatureCard({
 
 export default function FeatureListPanel() {
     const {
-        features,
         selectedFeatureId,
         setSelectedFeatureId,
-        setFeatures,
         clearFeatures,
-        deleteFeature,
+        setRegion,
         featureGroupVisibility,
         setFeatureGroupVisibility,
     } = useEditorStore(
         useShallow((s) => ({
-            features: s.features,
             selectedFeatureId: s.selectedFeatureId,
             setSelectedFeatureId: s.setSelectedFeatureId,
-            setFeatures: s.setFeatures,
             clearFeatures: s.clearFeatures,
-            deleteFeature: s.deleteFeature,
+            setRegion: s.setRegion,
             featureGroupVisibility: s.featureGroupVisibility,
             setFeatureGroupVisibility: s.setFeatureGroupVisibility,
         })),
     );
 
+    const { region, shown: features } = useShownFeatures();
     const selectedFeature = features.find((feature) => feature.id === selectedFeatureId) ?? null;
     const selectedFeatureHidden = selectedFeature
         ? !isFeatureGroupVisible(getFeatureGroupKey(selectedFeature), featureGroupVisibility)
@@ -348,16 +334,6 @@ export default function FeatureListPanel() {
 
     // Active group derived from selected feature
     const activeGroupKey = selectedFeature ? getFeatureGroupKey(selectedFeature) : null;
-
-    const handleImport = useCallback(() => {
-        promptFeatureImport({
-            currentFeatureCount: features.length,
-            onLoaded: (imported) => {
-                clearFeatures();
-                setFeatures(imported);
-            },
-        });
-    }, [clearFeatures, features.length, setFeatures]);
 
     const handleExport = useCallback(() => {
         exportFeaturesAsJson(features);
@@ -375,10 +351,7 @@ export default function FeatureListPanel() {
 
     return (
         <div className="flex flex-col gap-3">
-            <div className="grid grid-cols-3 gap-1.5">
-                <Button title="Import feature JSON" onClick={handleImport} icon={<Upload />}>
-                    Import
-                </Button>
+            <div className="grid grid-cols-2 gap-1.5">
                 <Button
                     title="Export current features"
                     onClick={handleExport}
@@ -402,7 +375,7 @@ export default function FeatureListPanel() {
                 <SelectedFeatureCard
                     feature={selectedFeature}
                     hidden={selectedFeatureHidden}
-                    onDelete={() => deleteFeature(selectedFeature.id)}
+                    onDelete={selectedFeature.id === region?.id ? () => setRegion(null) : null}
                 />
             )}
 

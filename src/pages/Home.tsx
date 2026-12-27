@@ -4,14 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Tooltip } from "@vitavision/ui";
 import SeoHead from "../components/seo/SeoHead.tsx";
 import VitavisionLogo from "../components/shared/VitavisionLogo";
-import {
-    SpecBlog,
-    SpecAlgorithms,
-    SpecEditor,
-    SpecLabs,
-    SpecTargets,
-    type SpecProps,
-} from "../components/home/specimens";
+import { SpecBlog, SpecAlgorithms, SpecLabs, SpecTargets, type SpecProps } from "../components/home/specimens";
 
 type Tile = {
     label: string;
@@ -39,12 +32,6 @@ const tiles: Tile[] = [
         href: "/labs",
         tooltip: "Open-source computer vision libraries, each with a page and a live demo",
         Spec: SpecLabs,
-    },
-    {
-        label: "Editor",
-        href: "/editor",
-        tooltip: "Run CV detectors in the browser on your own images — annotation editor with WASM algorithms",
-        Spec: SpecEditor,
     },
     {
         label: "Targets",
@@ -79,16 +66,15 @@ export default function Home() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 1.2 }}
-                className="w-full max-w-3xl"
+                className="w-full max-w-2xl"
             >
-                {/* Phones: three tiles over a centred pair. From `sm`: one row of five. */}
-                <div className="grid grid-cols-6 gap-3 sm:grid-cols-5">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {tiles.map(({ label, href, tooltip, Spec }) => (
                         <Tooltip key={href} content={tooltip}>
                             <Link
                                 to={href}
                                 aria-label={`${label} — ${tooltip}`}
-                                className="group relative col-span-2 flex min-h-[116px] flex-col overflow-hidden rounded-xl border border-line/70 bg-surface/80 px-3.5 pb-3.5 pt-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/45 hover:shadow-[0_10px_28px_-16px_color-mix(in_oklab,var(--signal)_50%,transparent)] focus-visible:border-signal/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 max-sm:nth-4:col-start-2 sm:col-span-1"
+                                className="group relative flex min-h-[116px] flex-col overflow-hidden rounded-xl border border-line/70 bg-surface/80 px-3.5 pb-3.5 pt-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-signal/45 hover:shadow-[0_10px_28px_-16px_color-mix(in_oklab,var(--signal)_50%,transparent)] focus-visible:border-signal/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40"
                             >
                                 <span
                                     aria-hidden

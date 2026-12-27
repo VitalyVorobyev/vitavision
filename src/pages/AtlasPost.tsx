@@ -6,7 +6,7 @@ import { conceptHtmlLoaders } from "../generated/concept-loaders.ts";
 import { buildAlgorithmJsonLd, buildConceptJsonLd, buildModelJsonLd } from "../lib/content/publication.ts";
 import type { ModelFrontmatterSerialized } from "../lib/content/schema.ts";
 import { CALIBRATE_ATLAS_PAGES, CALIBRATE_PATH, CALIBRATE_TITLE } from "../lib/calibrateLink.ts";
-import { buildEditorLink } from "../lib/editorLink.ts";
+import { buildLabRunLink } from "../lib/labRunLink.ts";
 import QualityBadge from "../components/atlas/QualityBadge.tsx";
 import ImplementationsList from "../components/atlas/ImplementationsList.tsx";
 import AtlasPageShell from "./AtlasPageShell.tsx";
@@ -80,9 +80,7 @@ export default function AtlasPost() {
                 badges={fm.quality ? <QualityBadge quality={fm.quality} /> : undefined}
                 afterArticle={
                     fm.editorAlgorithmId ? (
-                        <ToolLink to={buildEditorLink(fm.editorAlgorithmId, undefined, fm.editorPreset)}>
-                            Try in the editor
-                        </ToolLink>
+                        <ToolLink to={buildLabRunLink(fm.editorAlgorithmId, fm.editorPreset)}>Try in the lab</ToolLink>
                     ) : (
                         calibrateLink
                     )

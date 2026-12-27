@@ -24,7 +24,6 @@ function makeRingMarkerFeature(
         type: "ring_marker",
         source: "algorithm",
         algorithmId: "ringgrid",
-        readonly: true,
         x,
         y,
         outerEllipse: DEFAULT_ELLIPSE,
@@ -97,6 +96,18 @@ describe("buildFeatureGroups", () => {
         expect(groups[1]!.features).toHaveLength(1);
     });
 
+    it("lists a drawn region as such, apart from the boxes an algorithm found", () => {
+        const box = { type: "bbox", x: 0, y: 0, width: 9, height: 9, rotation: 0 } as const;
+        const groups = buildFeatureGroups([
+            { ...box, id: "drawn", source: "manual" },
+            { ...box, id: "found", source: "algorithm", meta: { kind: "template_match" } },
+        ]);
+        expect(groups.map(({ label, features }) => [label, features.map((f) => f.id)])).toEqual([
+            ["Region", ["drawn"]],
+            ["Template matches", ["found"]],
+        ]);
+    });
+
     it("preserves insertion order for non-ringgrid groups", () => {
         const features: Feature[] = [
             {
@@ -104,7 +115,6 @@ describe("buildFeatureGroups", () => {
                 type: "aruco_marker",
                 source: "algorithm",
                 algorithmId: "markerboard",
-                readonly: true,
                 x: 0,
                 y: 0,
                 corners: [0, 0, 1, 0, 1, 1, 0, 1],
@@ -115,7 +125,6 @@ describe("buildFeatureGroups", () => {
                 type: "aruco_marker",
                 source: "algorithm",
                 algorithmId: "markerboard",
-                readonly: true,
                 x: 0,
                 y: 0,
                 corners: [0, 0, 1, 0, 1, 1, 0, 1],

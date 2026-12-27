@@ -7,7 +7,7 @@ const CI = Boolean(process.env.CI);
 //
 // Three projects:
 //
-//   screens    Screenshot suites: the main routes (screens.spec.ts) and the editor canvas
+//   screens    Screenshot suites: the main routes (screens.spec.ts) and the run-page canvas
 //              after each algorithm (editor-visual.spec.ts). Opt-in, not a CI gate.
 //                bun run test:screens                      # compare
 //                bun run test:screens --update-snapshots   # capture
@@ -16,17 +16,19 @@ const CI = Boolean(process.env.CI);
 //              renderer migration must not move a pixel. Reduced motion is emulated, so
 //              entrance animations render settled.
 //
-//   e2e        Behavioural specs: the editor (editor-algorithms, editor-drawing, editor-regions,
-//              targetgen-camera-view), the target generator (targetgen, targetgen-preview), the calibration page on its sample set (calibrate), the
-//              Atlas narrative reading strip (narrative-strip), the Graph view's domain map
-//              (domain-map) and a tab left open across a deploy (stale-chunk). The editor specs assert on
+//   e2e        Behavioural specs: the run pages of the labs (editor-algorithms, editor-drawing,
+//              editor-regions, targetgen-camera-view) and the links to them (lab-run), the target
+//              generator (targetgen, targetgen-preview), the calibration page on its sample set
+//              (calibrate), the Atlas narrative reading strip (narrative-strip), the Graph view's
+//              domain map (domain-map) and a tab left open across a deploy (stale-chunk). The
+//              editor specs assert on
 //              exported feature data and on-screen readouts, never on pixels or renderer
 //              internals, so the same specs pass before and after a canvas-renderer change.
 //                bun run test:e2e
 //              A CI gate (job `e2e`), so the runs must agree between macOS and Linux.
 //
 //   e2e-touch  The touch variant of the editor specs (editor-touch): a tablet-sized,
-//              touch-primary viewport, where the editor switches to its touch layout; and the
+//              touch-primary viewport, where the run page switches to its touch layout; and the
 //              calibration page and the target generator on a phone (calibrate-touch, targetgen-touch).
 //              Run by `bun run test:e2e` as well.
 export default defineConfig({
@@ -58,6 +60,7 @@ export default defineConfig({
                 "editor-algorithms.spec.ts",
                 "editor-drawing.spec.ts",
                 "editor-regions.spec.ts",
+                "lab-run.spec.ts",
                 "targetgen.spec.ts",
                 "targetgen-preview.spec.ts",
                 "targetgen-camera-view.spec.ts",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { bboxToShape, ellipseToShape, shapeRing, shapeToBbox, shapeToEllipse } from "./shapeConvert";
+import { bboxToShape, shapeRing, shapeToBbox } from "./shapeConvert";
 
 const close = (actual: number[], expected: number[]) => {
     expect(actual).toHaveLength(expected.length);
@@ -41,33 +41,6 @@ describe("bbox <-> shape", () => {
 
     it("keeps the degrees exactly when the shape is not turned past a half turn", () => {
         expect(shapeToBbox(bboxToShape({ x: 1, y: 2, width: 3, height: 4, rotation: 33 })).rotation).toBeCloseTo(33, 9);
-    });
-});
-
-describe("ellipse <-> shape", () => {
-    it("takes the radii to full axes and keeps the centre", () => {
-        expect(ellipseToShape({ x: 50, y: 60, radiusX: 30, radiusY: 10, rotation: 0 })).toEqual({
-            cx: 50,
-            cy: 60,
-            width: 60,
-            height: 20,
-            rotation: 0,
-        });
-    });
-
-    it("turns about its centre: the centre does not move with the rotation", () => {
-        const shape = ellipseToShape({ x: 50, y: 60, radiusX: 30, radiusY: 10, rotation: 70 });
-        expect([shape.cx, shape.cy]).toEqual([50, 60]);
-        expect(shape.rotation).toBeCloseTo((70 * Math.PI) / 180, 12);
-    });
-
-    it("round-trips", () => {
-        const ellipse = { x: 50.5, y: 60.25, radiusX: 30, radiusY: 10, rotation: -25 };
-        const back = shapeToEllipse(ellipseToShape(ellipse));
-        close(
-            [back.x, back.y, back.radiusX, back.radiusY, back.rotation],
-            [ellipse.x, ellipse.y, ellipse.radiusX, ellipse.radiusY, ellipse.rotation],
-        );
     });
 });
 

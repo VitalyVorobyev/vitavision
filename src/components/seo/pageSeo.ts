@@ -4,12 +4,12 @@ import { CALIBRATE_TITLE } from "../../lib/calibrateLink.ts";
 
 export const DEFAULT_DESCRIPTION = "Computer vision algorithms, interactive tools, and technical deep dives.";
 
-/** Pages whose component cannot render on the server; entry-server.tsx prerenders a stand-in. */
-export const EDITOR_SEO = {
-    title: "Editor",
-    description: "Interactive image annotation editor with computer vision algorithm runner.",
-};
+/** SeoHead props of a lab's run page: a tool, so it stays out of search results; the lab page is indexed. */
+export function labRunSeo(lab: { title: string }) {
+    return { title: `${lab.title} – run`, noindex: true };
+}
 
+/** Pages whose component cannot render on the server; entry-server.tsx prerenders a stand-in. */
 export const TARGET_GENERATOR_SEO = {
     title: "Target Generator",
     description:

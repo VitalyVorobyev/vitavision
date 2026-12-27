@@ -57,7 +57,6 @@
 
     "SpecBlog": "src/components/home/specimens/index.tsx",
     "SpecAlgorithms": "src/components/home/specimens/index.tsx",
-    "SpecEditor": "src/components/home/specimens/index.tsx",
     "SpecTargets": "src/components/home/specimens/index.tsx",
 
     "Panel": "src/components/illustrations/_shared/primitives.tsx",

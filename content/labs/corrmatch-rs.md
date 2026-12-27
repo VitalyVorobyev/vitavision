@@ -22,6 +22,6 @@ A template is compiled once into a pyramid, together with the angles and scales 
 
 The documentation is the generated API reference for the Rust crate. The library also ships as a Python package and a WebAssembly package.
 
-The workbench button opens this site's editor with template matching selected on a rendered image of six identical brackets, turned to different angles and lying between other parts. A box around the upright bracket is the template. Run it to see every copy outlined with its score, then move the box onto another part or change a setting, such as the scale search, and run again. On your own image, draw a box around the pattern to find.
+The workbench button opens template matching on a rendered image of six identical brackets, turned to different angles and lying between other parts. A box around the upright bracket is the template. Run it to see every copy outlined with its score, then move the box onto another part or change a setting, such as the scale search, and run again. On your own image, draw a box around the pattern to find.
 
 The library is for developers who need to locate a known pattern in an image without a learned model, and who care that the same input gives the same answer on every run.

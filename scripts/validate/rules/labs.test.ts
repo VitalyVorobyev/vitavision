@@ -5,6 +5,7 @@ import { labsRule } from "./labs.ts";
 import { crossRefsRule } from "./cross-refs.ts";
 import { imagesRule } from "./images.ts";
 import { linksRule } from "./links.ts";
+import { RUN_LABS, type RunLabEntry } from "../../../src/lib/labRunLink.ts";
 import { labSlug } from "../../lib/content-kinds.ts";
 import type { MarkdownDirEntry } from "../../lib/content-kinds.ts";
 
@@ -69,7 +70,7 @@ describe("lab frontmatter (schemasRule)", () => {
             {
                 level: "error",
                 message:
-                    "[chess-corners.md] lab frontmatter: algorithms — native labs must list at least one editor algorithm id, or name a tool",
+                    "[chess-corners.md] lab frontmatter: algorithms — native labs must list at least one algorithm id, or name a tool",
             },
         ]);
         const empty = createTestContext({ labs: [lab("chess-corners.md", { ...native, algorithms: [] })] });
@@ -111,23 +112,46 @@ describe("lab frontmatter (schemasRule)", () => {
 });
 
 describe("labsRule", () => {
-    it("passes for ids the editor knows", () => {
-        const ctx = createTestContext({
-            labs: [
-                lab("calib-targets.md", {
-                    ...native,
-                    algorithms: ["chessboard", "charuco", "markerboard", "puzzleboard"],
-                }),
-            ],
-        });
-        expect(labsRule(ctx)).toEqual([]);
+    const table = { "chess-corners": { title: "Chess corners", algorithms: ["chess-corners"] } };
+    const run = (labs: MarkdownDirEntry[], runLabs: Record<string, RunLabEntry> = table) =>
+        labsRule(createTestContext({ labs }), runLabs).map((d) => `${d.level}: ${d.message}`);
+
+    it("passes when the run table and the pages agree; a lab without algorithms needs no entry", () => {
+        expect(run([lab("chess-corners.md", native), lab("lab-ui.md", external)])).toEqual([]);
     });
 
-    it("flags an unknown editor algorithm id", () => {
-        const ctx = createTestContext({ labs: [lab("chess-corners.md", { ...native, algorithms: ["chess-corner"] })] });
-        const diagnostics = labsRule(ctx);
-        expect(diagnostics).toHaveLength(1);
-        expect(diagnostics[0]?.message).toContain("[chess-corners.md] unknown editor algorithm id: chess-corner");
+    it("passes on the real run table and lab pages", () => {
+        const labs = Object.entries(RUN_LABS).map(([slug, { title, algorithms }]) =>
+            lab(`${slug}.md`, { ...native, title, algorithms: [...algorithms] }),
+        );
+        expect(run(labs, RUN_LABS)).toEqual([]);
+    });
+
+    it("flags an unknown algorithm id", () => {
+        const algorithms = ["chess-corner"];
+        const errors = run([lab("chess-corners.md", { ...native, algorithms })], {
+            "chess-corners": { title: "Chess corners", algorithms },
+        });
+        expect(errors).toHaveLength(1);
+        expect(errors[0]).toContain("[chess-corners.md] unknown algorithm id: chess-corner (known: ");
+    });
+
+    it("flags a lab page the run table lacks, and an entry without a lab page", () => {
+        expect(run([lab("other.md", native)])).toEqual([
+            "error: [other.md] lab with algorithms is missing from RUN_LABS (src/lib/labRunLink.ts)",
+            "error: [src/lib/labRunLink.ts] RUN_LABS entry has no lab page with algorithms: chess-corners",
+        ]);
+        expect(run([lab("chess-corners.md", external)])).toEqual([
+            "error: [src/lib/labRunLink.ts] RUN_LABS entry has no lab page with algorithms: chess-corners",
+        ]);
+    });
+
+    it("flags a different title, and algorithms that differ or are in another order", () => {
+        const page = lab("chess-corners.md", { ...native, algorithms: ["chessboard", "charuco"] });
+        expect(run([page], { "chess-corners": { title: "Corners", algorithms: ["charuco", "chessboard"] } })).toEqual([
+            'error: [chess-corners.md] title "Chess corners" differs from RUN_LABS: "Corners"',
+            "error: [chess-corners.md] algorithms [chessboard, charuco] differ from RUN_LABS: [charuco, chessboard]",
+        ]);
     });
 });
 
@@ -182,6 +206,24 @@ describe("lab cross-references", () => {
         });
         expect(linksRule(ctx)).toEqual([
             { level: "error", message: "[a.md] broken link: /labs/missing (lab slug not found)" },
+        ]);
+    });
+
+    it("accepts a run link only for a lab with algorithms, and warns on /editor", () => {
+        const ctx = createTestContext({
+            labs: [
+                lab(
+                    "a.md",
+                    native,
+                    "[a](/labs/a/run?algo=chess-corners) [b](/labs/b/run) [c](/labs/missing/run) [e](/editor?algo=charuco)",
+                ),
+                lab("b.md", external),
+            ],
+        });
+        expect(linksRule(ctx)).toEqual([
+            { level: "error", message: "[a.md] broken link: /labs/b/run (the lab lists no algorithms to run)" },
+            { level: "error", message: "[a.md] broken link: /labs/missing/run (lab slug not found)" },
+            { level: "warning", message: "[a.md] legacy link, use /labs/<slug>/run: /editor?algo=charuco" },
         ]);
     });
 });

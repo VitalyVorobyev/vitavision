@@ -9,7 +9,7 @@ import PaperConfig from "./PaperConfig";
 import ScreenConfig from "./ScreenConfig";
 import ScreenGeometryPanel from "./ScreenGeometryPanel";
 import { isScreenSupported, screenUnsupportedMessage } from "../screenTarget";
-import DownloadBar, { type DxfGenerator, type OpenCalibration, type OpenInEditor } from "./DownloadBar";
+import DownloadBar, { type DxfGenerator, type OpenCalibration, type OpenInLab } from "./DownloadBar";
 import type { TargetGeneratorState, TargetGeneratorAction } from "../types";
 import type { PuzzlepolePeriod } from "../puzzlepole/geometry";
 
@@ -21,8 +21,8 @@ interface Props {
     sections?: TargetConfigSection[];
     /** Forwarded to DownloadBar; see DxfGenerator for why it is injected. */
     generateDxf?: DxfGenerator | undefined;
-    /** Forwarded to DownloadBar; injected for the same reason (see OpenInEditor). */
-    openInEditor?: OpenInEditor | undefined;
+    /** Forwarded to DownloadBar; injected for the same reason (see OpenInLab). */
+    openInLab?: OpenInLab | undefined;
     /** Forwarded to DownloadBar; injected for the same reason (see OpenCalibration). */
     calibrate?: OpenCalibration | undefined;
     /**
@@ -45,7 +45,7 @@ export default function TargetConfigPanel({
     dispatch,
     sections = ALL_SECTIONS,
     generateDxf,
-    openInEditor,
+    openInLab,
     calibrate,
     puzzlepolePeriods,
     arucoDictionaries,
@@ -123,12 +123,7 @@ export default function TargetConfigPanel({
 
             {/* Download bar */}
             {visibleSections.has("downloads") && (
-                <DownloadBar
-                    state={state}
-                    generateDxf={generateDxf}
-                    openInEditor={openInEditor}
-                    calibrate={calibrate}
-                />
+                <DownloadBar state={state} generateDxf={generateDxf} openInLab={openInLab} calibrate={calibrate} />
             )}
         </div>
     );

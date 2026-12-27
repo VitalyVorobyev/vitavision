@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { create } from "zustand";
 import type { StageView } from "@vitavision/stage2d";
 import type {
@@ -10,8 +11,8 @@ import type {
     OverlayToggles,
     RunHistoryEntry,
     AlgorithmConfigEntry,
+    RegionFeature,
 } from "./editorTypes";
-import { normalizeFeature, normalizeImportedFeatures, isReadonlyFeature } from "./features";
 import { SAMPLE_GALLERY_IMAGES } from "./galleryImages";
 import type { SimulatedView } from "../../lib/camsim/view";
 import type { HeatmapColormap, HeatmapImage } from "../../lib/heatmap";
@@ -33,9 +34,7 @@ export type {
     PointFeature,
     LineFeature,
     PolylineFeature,
-    PolygonFeature,
     BBoxFeature,
-    EllipseFeature,
     DirectedAxis,
     DirectedPointFeature,
     RingMarkerEllipse,
@@ -44,6 +43,7 @@ export type {
     CircleFeature,
     LabeledPointFeature,
     Feature,
+    RegionFeature,
     GalleryImage,
     PanelMode,
     OverlayVisibilityKey,
@@ -52,7 +52,6 @@ export type {
     RunHistoryEntry,
     AlgorithmConfigEntry,
 } from "./editorTypes";
-export { normalizeImportedFeatures, isReadonlyFeature };
 
 const DEFAULT_OVERLAY_TOGGLES: OverlayToggles = {
     edges: true,
@@ -64,12 +63,27 @@ const MAX_RUN_HISTORY = 20;
 const DEFAULT_OVERLAY_VISIBILITY: Record<OverlayVisibilityKey, boolean> = {
     image: true,
     features: true,
-    annotations: true,
+    region: true,
     algorithmOverlay: true,
     uncertainty: true,
 };
 
+/** What a navigation to a lab's run page asks for. */
+export interface LabLink {
+    /** The router's key of the navigation. */
+    key: string;
+    algorithmId: string;
+    config: unknown;
+    sampleId: SampleId | null;
+}
+
 interface EditorState {
+    /**
+     * The lab the state belongs to; `null` before the first, and for an image handed over by the
+     * target generator, which the next lab to open takes as its own.
+     */
+    labSlug: string | null;
+
     imageSrc: string | null;
     imageName: string | null;
     imageSampleId: SampleId;
@@ -79,11 +93,14 @@ interface EditorState {
     simulation: SimulatedView | null;
 
     activeTool: ToolType;
-    toolVersion: number;
     selectedFeatureId: string | null;
+    /** What the runs on this image found. */
     features: Feature[];
-    /** The algorithms whose sample region has had its turn on this image (see `seedRegion`). */
-    seededRegions: string[];
+    /**
+     * The region of each algorithm that reads one, by algorithm id, on this image. `null`: it had
+     * one or was offered one (see `seedRegion`), and has none now.
+     */
+    regions: Record<string, RegionFeature | null>;
 
     /** The stage's view; `null` until the stage has been measured (it then opens fit). */
     view: StageView | null;
@@ -111,21 +128,19 @@ interface EditorState {
     setImage: (src: string, width: number, height: number, name?: string, sampleId?: SampleId) => void;
     /** Open a simulated camera view: `setImage` plus the view it was rendered from. */
     setSimulatedImage: (src: string, width: number, height: number, name: string, simulation: SimulatedView) => void;
-    /** Swap in a re-rendered view of the same size: keeps the stage view and manual features, drops results. */
+    /** Swap in a re-rendered view of the same size: keeps the stage view, drops results. */
     replaceSimulatedImage: (src: string, simulation: SimulatedView) => void;
     setActiveTool: (tool: ToolType) => void;
     setSelectedFeatureId: (id: string | null) => void;
 
-    addFeature: (f: Feature) => void;
-    updateFeature: (id: string, partial: Partial<Feature>) => void;
-    deleteFeature: (id: string) => void;
-    setFeatures: (features: Feature[]) => void;
     replaceAlgorithmFeatures: (algorithmId: string, features: Feature[]) => void;
+    /** Draw, change or (`null`) delete the region of the selected algorithm. */
+    setRegion: (region: RegionFeature | null) => void;
     /**
-     * Give an algorithm its starting region on this image: adds and selects `region`, or adds
-     * nothing when it is `null`. Once per algorithm and image, so a deleted region stays deleted.
+     * Give an algorithm its starting region on this image, selected, or none when it is `null`.
+     * Once per algorithm and image, so a deleted region stays deleted.
      */
-    seedRegion: (algorithmId: string, region: Feature | null) => void;
+    seedRegion: (algorithmId: string, region: RegionFeature | null) => void;
 
     setView: (view: StageView | null) => void;
 
@@ -136,16 +151,17 @@ interface EditorState {
     setSelectedAlgorithmId: (id: string) => void;
     setAlgorithmConfig: (algorithmId: string, entry: AlgorithmConfigEntry) => void;
     /**
-     * Start from a link's algorithm and config, dropping earlier edits. Once per navigation: opening
-     * the Configure view again under the same `key` keeps what was changed since.
+     * Start from a link to a lab: its algorithm and config, dropping earlier edits. An image of
+     * another lab is closed with its results, and so is one the link's sample replaces. Once per
+     * navigation: the same `key` again keeps what was changed since.
      */
-    applyLink: (key: string, algorithmId: string, config: AlgorithmConfigEntry | null) => void;
+    enterLab: (labSlug: string, link: LabLink) => void;
+    /** Revoke the blob: URLs of the uploads and of a simulated view, and drop those images. */
+    leaveLab: () => void;
     setLastAlgorithmResult: (algorithmId: string, result: unknown) => void;
     addRunToHistory: (entry: RunHistoryEntry) => void;
-    clearRunHistory: () => void;
     clearFeatures: () => void;
     setFeatureGroupVisibility: (key: string, visible: boolean) => void;
-    resetFeatureGroupVisibility: () => void;
     setOverlayVisibility: (key: OverlayVisibilityKey, visible: boolean) => void;
     setOverlayToggle: (key: keyof OverlayToggles, value: boolean) => void;
 
@@ -155,23 +171,13 @@ interface EditorState {
     setHeatmapColormap: (colormap: HeatmapColormap) => void;
 }
 
-/** Everything `setImage` resets: a new image starts with no features, results or overlays. */
-const freshImageState = (
-    src: string,
-    width: number,
-    height: number,
-    name?: string,
-    sampleId?: SampleId,
-): Partial<EditorState> => ({
+/** A new image starts with no regions, results or overlays. */
+const IMAGE_RESET = {
     view: null,
-    imageSrc: src,
-    imageName: name ?? null,
-    imageSampleId: sampleId ?? "upload",
-    imageWidth: width,
-    imageHeight: height,
     simulation: null,
+    activeTool: "SELECT",
     features: [],
-    seededRegions: [],
+    regions: {},
     selectedFeatureId: null,
     lastAlgorithmResult: null,
     runHistory: [],
@@ -183,7 +189,33 @@ const freshImageState = (
     heatmapVisible: false,
     heatmapOpacity: 0.5,
     heatmapColormap: "magma",
+} satisfies Partial<EditorState>;
+
+const NO_IMAGE = {
+    ...IMAGE_RESET,
+    imageSrc: null,
+    imageName: null,
+    imageSampleId: "upload",
+    imageWidth: 0,
+    imageHeight: 0,
+} satisfies Partial<EditorState>;
+
+const openedImage = (src: string, width: number, height: number, name?: string, sampleId?: SampleId) => ({
+    ...IMAGE_RESET,
+    imageSrc: src,
+    imageName: name ?? null,
+    imageSampleId: sampleId ?? "upload",
+    imageWidth: width,
+    imageHeight: height,
+    galleryMode: false,
 });
+
+const isBlobUrl = (src: string | null): src is string => src?.startsWith("blob:") === true;
+
+/** The open simulated view is in no gallery: whatever closes it revokes its URL. */
+const revokeSimulated = ({ simulation, imageSrc }: EditorState) => {
+    if (simulation && isBlobUrl(imageSrc)) URL.revokeObjectURL(imageSrc);
+};
 
 /** What a re-rendered simulated view drops: the results of the image it replaces. */
 const RESULTS_RESET: Partial<EditorState> = {
@@ -194,106 +226,48 @@ const RESULTS_RESET: Partial<EditorState> = {
     heatmapVisible: false,
 };
 
-export const useEditorStore = create<EditorState>((set) => ({
-    imageSrc: null,
-    imageName: null,
-    imageSampleId: "upload",
-    imageWidth: 0,
-    imageHeight: 0,
-    simulation: null,
+export const useEditorStore = create<EditorState>((set, get) => ({
+    labSlug: null,
 
-    activeTool: "SELECT",
-    toolVersion: 0,
-    selectedFeatureId: null,
-    features: [],
-    seededRegions: [],
+    ...NO_IMAGE,
 
-    view: null,
-
-    setImage: (src, width, height, name, sampleId) => set(freshImageState(src, width, height, name, sampleId)),
-    setSimulatedImage: (src, width, height, name, simulation) =>
-        set({ ...freshImageState(src, width, height, name), simulation }),
+    setImage: (...image) => {
+        revokeSimulated(get());
+        set(openedImage(...image));
+    },
+    setSimulatedImage: (src, width, height, name, simulation) => {
+        revokeSimulated(get());
+        set({ ...openedImage(src, width, height, name), simulation, labSlug: null });
+    },
     replaceSimulatedImage: (src, simulation) =>
-        set((state) => {
-            const features = state.features.filter((feature) => feature.source !== "algorithm");
-            return {
-                imageSrc: src,
-                simulation,
-                features,
-                selectedFeatureId: features.some((f) => f.id === state.selectedFeatureId)
-                    ? state.selectedFeatureId
-                    : null,
-                ...RESULTS_RESET,
-            };
-        }),
-    setActiveTool: (tool) =>
-        set((state) => ({
-            activeTool: tool,
-            toolVersion: state.toolVersion + 1,
-            selectedFeatureId: null,
-        })),
+        set({ imageSrc: src, simulation, features: [], selectedFeatureId: null, ...RESULTS_RESET }),
+    setActiveTool: (tool) => set({ activeTool: tool }),
     setSelectedFeatureId: (id) => set({ selectedFeatureId: id }),
-
-    addFeature: (f) => set((state) => ({ features: [...state.features, normalizeFeature(f)] })),
-
-    updateFeature: (id, partial) =>
-        set((state) => ({
-            features: state.features.map((feature) => {
-                if (feature.id !== id || isReadonlyFeature(feature)) {
-                    return feature;
-                }
-                return normalizeFeature({ ...feature, ...partial } as Feature);
-            }),
-        })),
-
-    deleteFeature: (id) =>
-        set((state) => {
-            const feature = state.features.find((candidate) => candidate.id === id);
-            if (!feature || isReadonlyFeature(feature)) {
-                return state;
-            }
-            return {
-                features: state.features.filter((candidate) => candidate.id !== id),
-                selectedFeatureId: state.selectedFeatureId === id ? null : state.selectedFeatureId,
-            };
-        }),
-
-    setFeatures: (features) => set({ features: features.map(normalizeFeature) }),
 
     replaceAlgorithmFeatures: (algorithmId, features) =>
         set((state) => {
-            const retained = state.features.filter(
-                (feature) => !(feature.source === "algorithm" && feature.algorithmId === algorithmId),
-            );
-            const incoming = features.map((feature) =>
-                normalizeFeature({
-                    ...feature,
-                    source: "algorithm",
-                    algorithmId,
-                    readonly: true,
-                }),
-            );
-            const selectedStillExists =
-                state.selectedFeatureId !== null &&
-                (retained.some((feature) => feature.id === state.selectedFeatureId) ||
-                    incoming.some((feature) => feature.id === state.selectedFeatureId));
+            const replaced = (feature: Feature) => feature.algorithmId === algorithmId;
             return {
-                features: [...retained, ...incoming],
-                selectedFeatureId: selectedStillExists ? state.selectedFeatureId : null,
+                features: [
+                    ...state.features.filter((feature) => !replaced(feature)),
+                    ...features.map((feature): Feature => ({ ...feature, source: "algorithm", algorithmId })),
+                ],
+                selectedFeatureId: state.features.some((f) => replaced(f) && f.id === state.selectedFeatureId)
+                    ? null
+                    : state.selectedFeatureId,
             };
         }),
 
+    setRegion: (region) => set((state) => ({ regions: { ...state.regions, [state.selectedAlgorithmId]: region } })),
     seedRegion: (algorithmId, region) =>
-        set((state) => {
-            if (state.seededRegions.includes(algorithmId)) return state;
-            const seededRegions = [...state.seededRegions, algorithmId];
-            if (!region) return { seededRegions };
-            return {
-                seededRegions,
-                features: [...state.features, normalizeFeature(region)],
-                selectedFeatureId: region.id,
-            };
-        }),
+        set((state) =>
+            algorithmId in state.regions
+                ? state
+                : {
+                      regions: { ...state.regions, [algorithmId]: region },
+                      ...(region && { selectedFeatureId: region.id }),
+                  },
+        ),
 
     setView: (view) => set({ view }),
 
@@ -302,30 +276,43 @@ export const useEditorStore = create<EditorState>((set) => ({
     setGalleryMode: (mode) => set({ galleryMode: mode }),
     addGalleryImage: (img) => set((state) => ({ galleryImages: [...state.galleryImages, img] })),
 
-    panelMode: "configure",
     selectedAlgorithmId: "chess-corners",
     algorithmConfigs: {},
     appliedLinkKey: null,
-    lastAlgorithmResult: null,
-    runHistory: [],
-    overlayVisibility: DEFAULT_OVERLAY_VISIBILITY,
-    featureGroupVisibility: {},
-    overlayToggles: DEFAULT_OVERLAY_TOGGLES,
 
     setPanelMode: (mode) => set({ panelMode: mode }),
-    setSelectedAlgorithmId: (id) => set({ selectedAlgorithmId: id }),
+    setSelectedAlgorithmId: (id) => set({ selectedAlgorithmId: id, activeTool: "SELECT" }),
     setAlgorithmConfig: (algorithmId, entry) =>
         set((state) => ({ algorithmConfigs: { ...state.algorithmConfigs, [algorithmId]: entry } })),
-    applyLink: (key, algorithmId, config) =>
-        set((state) =>
-            state.appliedLinkKey === key
-                ? state
-                : {
-                      appliedLinkKey: key,
-                      selectedAlgorithmId: algorithmId,
-                      algorithmConfigs: config ? { [algorithmId]: config } : {},
-                  },
-        ),
+    enterLab: (labSlug, { key, algorithmId, config, sampleId }) => {
+        const state = get();
+        if (state.labSlug === labSlug && state.appliedLinkKey === key) return;
+        const ofAnotherLab = state.labSlug !== null && state.labSlug !== labSlug;
+        const closes = ofAnotherLab || (sampleId !== null && sampleId !== state.imageSampleId);
+        if (closes) revokeSimulated(state);
+        const imageSampleId = closes ? NO_IMAGE.imageSampleId : state.imageSampleId;
+        set({
+            ...(closes && NO_IMAGE),
+            labSlug,
+            appliedLinkKey: key,
+            selectedAlgorithmId: algorithmId,
+            algorithmConfigs:
+                config === null ? {} : { [algorithmId]: { value: config, sampleId: sampleId ?? imageSampleId } },
+            panelMode: "configure",
+            activeTool: "SELECT",
+            galleryMode: sampleId === null && (closes || state.galleryMode),
+        });
+    },
+    leaveLab: () => {
+        const { galleryImages, imageSrc } = get();
+        const urls = new Set([...galleryImages.map((image) => image.src), imageSrc].filter(isBlobUrl));
+        if (urls.size === 0) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        set({
+            galleryImages: galleryImages.filter((image) => !isBlobUrl(image.src)),
+            ...(isBlobUrl(imageSrc) && NO_IMAGE),
+        });
+    },
     setLastAlgorithmResult: (algorithmId, result) =>
         set({
             lastAlgorithmResult: { algorithmId, result },
@@ -334,27 +321,17 @@ export const useEditorStore = create<EditorState>((set) => ({
         set((state) => ({
             runHistory: [entry, ...state.runHistory].slice(0, MAX_RUN_HISTORY),
         })),
-    clearRunHistory: () => set({ runHistory: [] }),
     clearFeatures: () =>
-        set({
-            features: [],
-            selectedFeatureId: null,
-            lastAlgorithmResult: null,
-            runHistory: [],
-            overlayVisibility: DEFAULT_OVERLAY_VISIBILITY,
-            featureGroupVisibility: {},
-            overlayToggles: DEFAULT_OVERLAY_TOGGLES,
-            panelMode: "configure",
-            heatmapData: null,
-            heatmapVisible: false,
-            heatmapOpacity: 0.5,
-            heatmapColormap: "magma",
-        }),
+        set((state) => ({
+            ...IMAGE_RESET,
+            view: state.view,
+            simulation: state.simulation,
+            regions: { ...state.regions, [state.selectedAlgorithmId]: null },
+        })),
     setFeatureGroupVisibility: (key, visible) =>
         set((state) => ({
             featureGroupVisibility: { ...state.featureGroupVisibility, [key]: visible },
         })),
-    resetFeatureGroupVisibility: () => set({ featureGroupVisibility: {} }),
     setOverlayVisibility: (key, visible) =>
         set((state) => ({
             overlayVisibility: { ...state.overlayVisibility, [key]: visible },
@@ -364,22 +341,21 @@ export const useEditorStore = create<EditorState>((set) => ({
             overlayToggles: { ...state.overlayToggles, [key]: value },
         })),
 
-    heatmapData: null,
-    heatmapVisible: false,
-    heatmapOpacity: 0.5,
-    heatmapColormap: "magma",
     setHeatmapData: (data) => set({ heatmapData: data }),
     setHeatmapVisible: (visible) => set({ heatmapVisible: visible }),
     setHeatmapOpacity: (opacity) => set({ heatmapOpacity: opacity }),
     setHeatmapColormap: (colormap) => set({ heatmapColormap: colormap }),
 }));
 
+/** The region of the selected algorithm, and every feature on the canvas: that region, then the results. */
+export function useShownFeatures(): { region: RegionFeature | null; shown: Feature[] } {
+    const region = useEditorStore((s) => s.regions[s.selectedAlgorithmId] ?? null);
+    const features = useEditorStore((s) => s.features);
+    return useMemo(() => ({ region, shown: region ? [region, ...features] : features }), [region, features]);
+}
+
 // Uploads and features live only in this store: a page reload loses them.
 registerUnsavedWork(() => {
     const { imageSrc, galleryImages, features } = useEditorStore.getState();
-    return (
-        features.length > 0 ||
-        imageSrc?.startsWith("blob:") === true ||
-        galleryImages.some((image) => image.src.startsWith("blob:"))
-    );
+    return features.length > 0 || isBlobUrl(imageSrc) || galleryImages.some((image) => isBlobUrl(image.src));
 });

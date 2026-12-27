@@ -61,7 +61,7 @@ export async function validateContent(options?: ValidateContentOptions): Promise
     all.push(...linksRule(ctx)); // Rule 14: internal links (all kinds)
     all.push(...crossRefsRule(ctx)); // Rule 15: relatedPosts/relatedDemos/relatedAlgorithms
     all.push(...authorsRule(ctx)); // Rule 16: author registry integrity
-    all.push(...labsRule(ctx)); // Rule 17: lab editor-algorithm ids
+    all.push(...labsRule(ctx)); // Rule 17: lab run table (algorithm ids, titles)
     all.push(...labGraphRule(ctx)); // Rule 18: lab builtOn graph + published relatedAtlas targets
 
     const errors = all.filter((d) => d.level === "error").map((d) => d.message);

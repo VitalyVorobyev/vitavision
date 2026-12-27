@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useEditorStore, type OverlayToggles, type PanelMode } from "../../../store/editor/useEditorStore";
 import { useShallow } from "zustand/react/shallow";
 import { DensityProvider, Panel, SegmentedControl, ToggleChip } from "@vitavision/ui";
+import type { RunLab } from "../../../hooks/useRunLab";
 import { overlayTogglesOf } from "../overlay/targetDetection";
 
 import ConfigurePanel from "./ConfigurePanel";
@@ -63,7 +64,7 @@ function OverlayTogglePanel({ toggles }: { toggles: (keyof OverlayToggles)[] }) 
 
 /* ── main panel ──────────────────────────────────────────────── */
 
-export default function EditorRightPanel({ variant = "desktop" }: { variant?: "desktop" | "touch" }) {
+export default function EditorRightPanel({ lab, variant = "desktop" }: { lab: RunLab; variant?: "desktop" | "touch" }) {
     const { panelMode, setPanelMode, lastAlgorithmResult } = useEditorStore(
         useShallow((s) => ({
             panelMode: s.panelMode,
@@ -105,7 +106,7 @@ export default function EditorRightPanel({ variant = "desktop" }: { variant?: "d
 
                 <div className="flex-1 overflow-y-auto px-4 py-4">
                     <div className="space-y-4">
-                        {touchTab === "configure" && <ConfigurePanel />}
+                        {touchTab === "configure" && <ConfigurePanel lab={lab} />}
                         {touchTab === "results" && <ResultsPanel />}
                         {touchTab === "features" && (
                             <>
@@ -133,7 +134,7 @@ export default function EditorRightPanel({ variant = "desktop" }: { variant?: "d
                     <ModeToggle value={panelMode} onChange={setPanelMode} />
                 </div>
                 <div className="flex-1 overflow-y-auto space-y-4 pr-0.5">
-                    {panelMode === "configure" && <ConfigurePanel />}
+                    {panelMode === "configure" && <ConfigurePanel lab={lab} />}
                     {panelMode === "results" && <ResultsPanel />}
 
                     {toggles.length > 0 && (

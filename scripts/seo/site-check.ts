@@ -6,6 +6,7 @@ export interface PageHead {
     canonicals: string[];
     ogImages: string[];
     jsonLdCount: number;
+    noindex: boolean;
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#x27": "'", "#39": "'" };
@@ -34,6 +35,7 @@ export function readHead(html: string): PageHead {
         canonicals: links.filter((l) => l.rel === "canonical").map((l) => l.href ?? ""),
         ogImages: metas.filter((m) => m.property === "og:image").map((m) => m.content ?? ""),
         jsonLdCount: html.match(/<script[^>]*type="application\/ld\+json"/g)?.length ?? 0,
+        noindex: metas.some((m) => m.name === "robots" && m.content === "noindex"),
     };
 }
 

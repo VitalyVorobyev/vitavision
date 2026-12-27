@@ -45,44 +45,27 @@ const ALGORITHM_KINDS: Readonly<Record<string, TargetKind>> = {
     puzzlepole: "puzzleboard",
 };
 
-/** The detection kind of an algorithm's features; features with no algorithm (an imported file) are loose corners. */
-export function detectionKindOf(algorithmId: string | null | undefined): TargetKind {
+/** The detection kind of an algorithm's features: loose corners for one that finds no calibration target. */
+export function detectionKindOf(algorithmId: string | undefined): TargetKind {
     return (algorithmId ? ALGORITHM_KINDS[algorithmId] : undefined) ?? "corners";
 }
 
 /** Whether an algorithm's overlay draws lattice edges (the Grid edges toggle means something). */
-export function hasLatticeOverlay(algorithmId: string | null | undefined): boolean {
+export function hasLatticeOverlay(algorithmId: string | undefined): boolean {
     return isLatticeKind(detectionKindOf(algorithmId));
 }
 
 /** The overlay toggles that change what an algorithm's overlay draws. */
-export function overlayTogglesOf(algorithmId: string | null | undefined): (keyof OverlayToggles)[] {
+export function overlayTogglesOf(algorithmId: string | undefined): (keyof OverlayToggles)[] {
     if (hasLatticeOverlay(algorithmId)) return ["edges", "labels"];
     return detectionKindOf(algorithmId) === "ringgrid" ? ["labels"] : [];
-}
-
-/** The feature types that are always a detection's; the hand-drawn types are one only when an algorithm made them. */
-const DETECTION_TYPES = new Set<Feature["type"]>([
-    "directed_point",
-    "ring_marker",
-    "aruco_marker",
-    "circle",
-    "labeled_point",
-]);
-
-/** Whether a feature belongs to a detection overlay rather than to the annotation layers (hand-drawn `point`, `line`, …). */
-export function isDetectionFeature(feature: Feature): boolean {
-    return feature.source === "algorithm" || DETECTION_TYPES.has(feature.type);
 }
 
 /** A box, line or polyline an algorithm made: `MeasurementOverlay` draws these. */
 export type MeasurementFeature = BBoxFeature | LineFeature | PolylineFeature;
 
 export function isMeasurementFeature(feature: Feature): feature is MeasurementFeature {
-    return (
-        feature.source === "algorithm" &&
-        (feature.type === "bbox" || feature.type === "line" || feature.type === "polyline")
-    );
+    return feature.type === "bbox" || feature.type === "line" || feature.type === "polyline";
 }
 
 function directedCorner(feature: DirectedPointFeature): TargetCorner {
@@ -158,15 +141,15 @@ function ringOf(feature: RingMarkerFeature): TargetRing {
 /**
  * The detection an algorithm's features make.
  *
- * @param algorithmId - The algorithm that produced the features, or `null` for features read from a file.
- * @param features - The features to draw (already filtered to the visible ones); annotations are
- *   ignored, and so are `circle` features, which `CircleOverlay` draws at their radius.
+ * @param algorithmId - The algorithm that produced the features.
+ * @param features - The features to draw (already filtered to the visible ones); `circle` features
+ *   are ignored: `CircleOverlay` draws them at their radius.
  * @param result - The algorithm's last result, when the features come from that run. PuzzleBoard
  *   needs it for the decoded edge bits, which no feature carries.
  * @returns The detection `TargetOverlay` takes. Every id is a feature id.
  */
 export function toTargetDetection(
-    algorithmId: string | null,
+    algorithmId: string,
     features: readonly Feature[],
     result?: unknown,
 ): TargetDetection {
@@ -184,7 +167,6 @@ export function toTargetDetection(
                 corners.push(gridCorner(feature));
                 break;
             case "point":
-                if (feature.source !== "algorithm") break;
                 if (isCircleFeature(feature)) circles.push(circleOf(feature));
                 else corners.push(gridCorner(feature));
                 break;
@@ -213,23 +195,21 @@ export function toTargetDetection(
     return detection;
 }
 
-/** The detections of a feature list: one per algorithm that produced features, plus one for features read from a file. */
+/** The detections of a feature list: one per algorithm that produced features. */
 export function detectionGroups(
     features: readonly Feature[],
     lastResult: { algorithmId: string; result: unknown } | null,
-): { key: string; algorithmId: string | null; features: Feature[]; result: unknown }[] {
-    const byAlgorithm = new Map<string | null, Feature[]>();
+): { algorithmId: string; features: Feature[]; result: unknown }[] {
+    const byAlgorithm = new Map<string, Feature[]>();
     for (const feature of features) {
-        if (!isDetectionFeature(feature)) continue;
-        const key = feature.source === "algorithm" ? (feature.algorithmId ?? null) : null;
-        const group = byAlgorithm.get(key);
+        if (feature.algorithmId === undefined) continue;
+        const group = byAlgorithm.get(feature.algorithmId);
         if (group) group.push(feature);
-        else byAlgorithm.set(key, [feature]);
+        else byAlgorithm.set(feature.algorithmId, [feature]);
     }
     return [...byAlgorithm].map(([algorithmId, group]) => ({
-        key: algorithmId ?? "imported",
         algorithmId,
         features: group,
-        result: lastResult && lastResult.algorithmId === algorithmId ? lastResult.result : undefined,
+        result: lastResult?.algorithmId === algorithmId ? lastResult.result : undefined,
     }));
 }

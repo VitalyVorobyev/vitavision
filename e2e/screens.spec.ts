@@ -18,7 +18,7 @@ const ROUTES: [name: string, path: string][] = [
     ["labs", "/labs"],
     ["lab", "/labs/chess-corners"],
     ["demo", "/demos/chess-response"],
-    ["editor", "/editor"],
+    ["lab-run", "/labs/calib-targets/run"],
     ["target-generator", "/tools/target-generator"],
     ["calibrate", "/tools/calibrate"],
     ["about", "/about"],

@@ -18,7 +18,6 @@ const toFeatures = (result: PuzzleBoardDetectResult, runId: string): LabeledPoin
             source: "algorithm" as const,
             algorithmId: "puzzleboard",
             runId,
-            readonly: true,
             x: c.x,
             y: c.y,
             score: c.score,

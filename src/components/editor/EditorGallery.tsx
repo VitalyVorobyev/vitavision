@@ -1,111 +1,68 @@
-import { useMemo } from "react";
-import { useEditorStore } from "../../store/editor/useEditorStore";
-import type { GalleryImage, SampleId } from "../../store/editor/useEditorStore";
-import { useShallow } from "zustand/react/shallow";
-import { Image as ImageIcon } from "lucide-react";
+import { useNavigate } from "react-router";
 import { cn, focusRing, toast } from "@vitavision/ui";
 
-import useEditorLab from "../../hooks/useEditorLab";
+import type { RunLab } from "../../hooks/useRunLab";
+import { useEditorStore, type GalleryImage } from "../../store/editor/useEditorStore";
+import { ALGORITHM_MANIFEST } from "./algorithms/registry";
+import { loadImage } from "./hooks/useImageFiles";
 
-/** The lab's sample images first, in the lab's order; every other image keeps its place after them. */
-function orderForLab(
-    images: GalleryImage[],
-    samples: readonly SampleId[],
-): { first: GalleryImage[]; rest: GalleryImage[] } {
-    const first = samples.flatMap((sampleId) => images.filter((image) => image.sampleId === sampleId));
-    return { first, rest: images.filter((image) => !first.includes(image)) };
+/** The algorithm a sample opens with: the selected one if the sample is for it, else the lab's first that it is for. */
+function algorithmFor(image: GalleryImage, lab: RunLab, selectedId: string): string {
+    const suits = (id: string) => {
+        const title = ALGORITHM_MANIFEST.find((entry) => entry.id === id)?.title;
+        return title !== undefined && image.recommendedAlgorithms?.includes(title) === true;
+    };
+    return suits(selectedId) ? selectedId : (lab.algorithms.find(suits) ?? selectedId);
 }
 
-export default function EditorGallery() {
-    const { galleryImages, setImage, setGalleryMode, setFeatures } = useEditorStore(
-        useShallow((s) => ({
-            galleryImages: s.galleryImages,
-            setImage: s.setImage,
-            setGalleryMode: s.setGalleryMode,
-            setFeatures: s.setFeatures,
-        })),
-    );
-    const lab = useEditorLab();
-    const { first, rest } = useMemo(
-        () => (lab ? orderForLab(galleryImages, lab.samples) : { first: [], rest: galleryImages }),
-        [galleryImages, lab],
-    );
+/** The lab's sample images, in the lab's order, then the user's own. */
+export default function EditorGallery({ lab }: { lab: RunLab }) {
+    const images = useEditorStore((s) => s.galleryImages);
+    const navigate = useNavigate();
 
-    const handleSelectImage = (src: string, name: string, sampleId: SampleId) => {
-        const img = new Image();
-        img.src = src;
-        img.onload = () => {
-            setImage(src, img.width, img.height, name, sampleId);
-            setFeatures([]);
+    const openSample = (image: GalleryImage) => {
+        const { imageSrc, selectedAlgorithmId, setGalleryMode } = useEditorStore.getState();
+        if (image.src === imageSrc) {
             setGalleryMode(false);
-        };
-        img.onerror = () => {
-            toast({ title: "Failed to load image", tone: "error" });
-        };
+            return;
+        }
+        // Through the address, so that a reload and a copied link open the same sample.
+        const algo = algorithmFor(image, lab, selectedAlgorithmId);
+        void navigate({ search: `?${new URLSearchParams({ algo, sample: image.sampleId })}` }, { replace: true });
     };
 
-    const renderGrid = (images: GalleryImage[]) => (
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
-            {images.map((img) => (
-                <li key={img.id} className="flex">
-                    <button
-                        type="button"
-                        onClick={() => handleSelectImage(img.src, img.name, img.sampleId)}
-                        className={cn(
-                            "group flex w-full cursor-pointer flex-col overflow-hidden rounded-panel border border-line bg-surface text-left transition-colors hover:border-signal/50",
-                            focusRing,
-                        )}
-                    >
-                        <div className="aspect-video relative overflow-hidden bg-raised flex items-center justify-center">
-                            <img
-                                src={img.src}
-                                alt=""
-                                loading="lazy"
-                                className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none"
-                            />
-                        </div>
-                        <div className="p-4 flex items-start gap-3">
-                            <div className="p-2 bg-signal/10 rounded-control text-signal shrink-0 mt-0.5">
-                                <ImageIcon size={18} />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                                <span className="font-medium truncate block">{img.name}</span>
-                                {img.description && (
-                                    <p className="text-xs text-fg-muted mt-1 line-clamp-2">{img.description}</p>
-                                )}
-                            </div>
-                        </div>
-                    </button>
-                </li>
-            ))}
-        </ul>
-    );
+    const openUpload = (image: GalleryImage) => {
+        loadImage(image.src).then(
+            ({ width, height }) =>
+                useEditorStore.getState().setImage(image.src, width, height, image.name, image.sampleId),
+            () => toast({ title: `Cannot open ${image.name}`, tone: "error" }),
+        );
+    };
 
-    const sectionHeading = "mb-3 text-xs font-semibold uppercase tracking-wider text-fg-muted";
+    const tiles = [
+        ...lab.samples.flatMap((id) => images.filter((image) => image.sampleId === id)),
+        ...images.filter((image) => image.sampleId === "upload"),
+    ];
 
     return (
         <div className="h-full overflow-y-auto bg-ground p-4 sm:p-8">
-            <div className="max-w-5xl mx-auto space-y-8">
-                <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Image Gallery</h1>
-                    <p className="text-fg-muted mt-1">
-                        Select an image to start exploring algorithms, or drop your own anywhere on the page.
-                    </p>
-                </div>
-
-                {first.length > 0 && (
-                    <section aria-label={`${lab?.title ?? "Lab"} samples`}>
-                        <h2 className={sectionHeading}>{lab?.title} samples</h2>
-                        {renderGrid(first)}
-                    </section>
-                )}
-                {rest.length > 0 && (
-                    <section aria-label={first.length > 0 ? "Other images" : "Images"}>
-                        {first.length > 0 && <h2 className={sectionHeading}>Other images</h2>}
-                        {renderGrid(rest)}
-                    </section>
-                )}
-            </div>
+            <ul aria-label="Images" className="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+                {tiles.map((image) => (
+                    <li key={image.id}>
+                        <button
+                            type="button"
+                            onClick={() => (image.sampleId === "upload" ? openUpload(image) : openSample(image))}
+                            className={cn(
+                                "w-full cursor-pointer overflow-hidden rounded-panel border border-line bg-surface text-left transition-colors hover:border-signal/50",
+                                focusRing,
+                            )}
+                        >
+                            <img src={image.src} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+                            <span className="block truncate px-3 py-2.5 text-sm font-medium">{image.name}</span>
+                        </button>
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }

@@ -1,9 +1,9 @@
-import { useCallback, useMemo } from "react";
-import { useLocation, useSearchParams } from "react-router";
+import { useCallback } from "react";
 import { migrateLegacyConfig } from "../components/editor/algorithms/legacyConfig";
 import { ALGORITHM_MANIFEST, DEFAULT_ALGORITHM_ID } from "../components/editor/algorithms/registry";
-import { toBase64Url } from "../lib/editorLink";
+import { toBase64Url } from "../lib/labRunLink";
 import type { SampleId } from "../store/editor/useEditorStore";
+import type { RunLab } from "./useRunLab";
 
 /* ── base64url helpers ───────────────────────────────────────── */
 
@@ -43,19 +43,20 @@ export interface DeepLinkState {
 }
 
 /**
- * Reads initial deep-link state from URL search params.
- * Call once on mount to seed ConfigurePanel state.
+ * Reads initial deep-link state from URL search params, for the run page of `lab`: an `algo` the lab
+ * does not have falls back to its first algorithm, without the config written for the other one.
  */
-export function readDeepLink(searchParams: URLSearchParams): DeepLinkState {
+export function readDeepLink(searchParams: URLSearchParams, lab: RunLab | null): DeepLinkState {
     const algoParam = searchParams.get("algo");
     const configParam = searchParams.get("config");
     const sampleParam = parseSampleId(searchParams.get("sample"));
 
-    const algorithmId =
-        algoParam && ALGORITHM_MANIFEST.some((e) => e.id === algoParam) ? algoParam : DEFAULT_ALGORITHM_ID;
+    const algorithms = lab?.algorithms ?? ALGORITHM_MANIFEST.map((entry) => entry.id);
+    const known = algoParam !== null && algorithms.includes(algoParam);
+    const algorithmId = known ? algoParam : (lab?.algorithms[0] ?? DEFAULT_ALGORITHM_ID);
 
     let config: unknown = null;
-    if (configParam) {
+    if (configParam && (known || algoParam === null)) {
         try {
             // A link saved before the config forms were generated from the WASM schemas carries
             // the old flat camelCase config; it is rebuilt into the current document here, and
@@ -67,12 +68,6 @@ export function readDeepLink(searchParams: URLSearchParams): DeepLinkState {
     }
 
     return { algorithmId, config, sampleId: sampleParam };
-}
-
-/** The lab the editor is scoped to (`?lab=<slug>`), or `null`. Whether the slug names a real lab is `useEditorLab`'s to say. */
-export function readLabSlug(searchParams: URLSearchParams): string | null {
-    const slug = searchParams.get("lab");
-    return slug !== null && slug.length > 0 ? slug : null;
 }
 
 /** Structural equality of two JSON values; object key order does not matter. */
@@ -93,9 +88,9 @@ function sameJson(a: unknown, b: unknown): boolean {
 }
 
 /**
- * The editor's query string for an algorithm and its config.
+ * The run page's query string for an algorithm and its config.
  *
- * A config equal to `defaultConfig` (what the editor would open with anyway) is left out of
+ * A config equal to `defaultConfig` (what the page would open with anyway) is left out of
  * the URL: the configs are whole WASM documents now, a few kilobytes for ring grids, so only a
  * config someone actually changed is worth carrying.
  */
@@ -123,21 +118,15 @@ export function buildDeepLinkSearch(
 }
 
 /**
- * Hook that syncs editor state → URL search params via history.replaceState.
- * Does not trigger React Router re-renders, so the router keeps the params of the last navigation:
- * `initialState` is that link's state, not the synced one, and `linkKey` tells navigations apart.
+ * The function that writes the run page's state into the address, via history.replaceState. React
+ * Router does not see the change: its params stay those of the last navigation.
  */
 export function useDeepLinkSync() {
-    const [searchParams] = useSearchParams();
-    const { key: linkKey } = useLocation();
-    // oxlint-disable-next-line react/exhaustive-deps -- read once on mount
-    const initialState = useMemo(() => readDeepLink(searchParams), []);
-
     const syncToUrl = useCallback((algorithmId: string, config: unknown, defaultConfig?: unknown) => {
         const search = buildDeepLinkSearch(window.location.search, algorithmId, config, defaultConfig);
         const url = `${window.location.pathname}${search}${window.location.hash}`;
         window.history.replaceState(null, "", url);
     }, []);
 
-    return { initialState, linkKey, syncToUrl };
+    return { syncToUrl };
 }

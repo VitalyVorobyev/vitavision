@@ -43,7 +43,6 @@ const toFeatures = (result: LaserStripeResult, runId: string): PolylineFeature[]
             source: "algorithm",
             algorithmId: "laser-stripe",
             runId,
-            readonly: true,
             points,
             meta: { kind: "laser_stripe", width: widths.reduce((sum, w) => sum + w, 0) / widths.length },
         }));

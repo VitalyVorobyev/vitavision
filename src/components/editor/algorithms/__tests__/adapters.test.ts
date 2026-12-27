@@ -229,14 +229,13 @@ describe("chessCornersAlgorithm", () => {
             expect(f.source).toBe("algorithm");
             expect(f.algorithmId).toBe("chess-corners");
             expect(f.runId).toBe("run-1");
-            expect(f.readonly).toBe(true);
         }
     });
 
     it("keeps the detector's own coordinates (no half-pixel offset)", () => {
         const result = mockChessCornersResult(1);
         const features = chessCornersAlgorithm.toFeatures(result, "run-1");
-        expect(features[0]!.type === "directed_point" && features[0].x).toBe(result.corners[0]!.x);
+        expect(features[0]).toMatchObject({ type: "directed_point", x: result.corners[0]!.x });
     });
 
     it("emits two axes with dx/dy/angleRad/sigmaRad", () => {
@@ -473,7 +472,6 @@ describe("ringgridAlgorithm", () => {
             expect(f.type).toBe("ring_marker");
             expect(f.source).toBe("algorithm");
             expect(f.algorithmId).toBe("ringgrid");
-            expect(f.readonly).toBe(true);
         }
     });
 
@@ -600,20 +598,19 @@ describe("radsymAlgorithm", () => {
             expect(f.meta?.kind).toBe("radsym_circle");
             expect(f.source).toBe("algorithm");
             expect(f.algorithmId).toBe("radsym");
-            expect(f.readonly).toBe(true);
         }
     });
 
     it("keeps the detector's own coordinates (no half-pixel offset)", () => {
         const result = mockRadsymResult(1);
         const features = radsymAlgorithm.toFeatures(result, "run-1");
-        expect(features[0]!.type === "circle" && features[0].x).toBe(result.circles[0]!.x);
+        expect(features[0]).toMatchObject({ type: "circle", x: result.circles[0]!.x });
     });
 
     it("carries score, ringness and coverage for the inspector", () => {
         const result = mockRadsymResult(1);
         const [feature] = radsymAlgorithm.toFeatures(result, "run-1");
-        expect(feature!.type === "circle" && feature.score).toBe(result.circles[0]!.score);
+        expect(feature).toMatchObject({ type: "circle", score: result.circles[0]!.score });
         expect(feature!.meta).toMatchObject({ ringness: 0.95, coverage: 0.8 });
     });
 
@@ -715,7 +712,6 @@ describe("puzzleboardAlgorithm", () => {
             expect(f.source).toBe("algorithm");
             expect(f.algorithmId).toBe("puzzleboard");
             expect(f.runId).toBe("run-pb");
-            expect(f.readonly).toBe(true);
         }
         const first = features[0] as LabeledPointFeature;
         expect(first.gridIndex).toEqual({ i: 0, j: 0 });

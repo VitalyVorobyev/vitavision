@@ -525,6 +525,7 @@ describe("a document saved for the previous library generation", () => {
             btoa(JSON.stringify(value)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
         const state = readDeepLink(
             new URLSearchParams({ algo: "chess-corners", config: b64(oldChess({ saddle_point: saddle })) }),
+            null,
         );
         expect((state.config as Record<string, unknown>).refiner).toEqual({ saddle_point: saddle });
     });
@@ -539,16 +540,16 @@ describe("an old ?config= deep link", () => {
         async (id, entries) => {
             const algo = await loadAlgorithm(id);
             const old = (entries as Entry[])[0]!.old;
-            const state = readDeepLink(new URLSearchParams({ algo: id, config: b64(old) }));
+            const state = readDeepLink(new URLSearchParams({ algo: id, config: b64(old) }), null);
             expect(state.algorithmId).toBe(id);
             expect(state.config).toEqual(REDEFINED.has(id) ? migrateLegacyConfig(id, old) : algo.initialConfig);
         },
     );
 
-    it("a link written by the current editor round-trips untouched", async () => {
+    it("a link written today round-trips untouched", async () => {
         const algo = await loadAlgorithm("charuco");
         const search = buildDeepLinkSearch("", "charuco", algo.initialConfig);
-        expect(readDeepLink(new URLSearchParams(search)).config).toEqual(algo.initialConfig);
+        expect(readDeepLink(new URLSearchParams(search), null).config).toEqual(algo.initialConfig);
     });
 
     it.each(["chessboard", "charuco", "markerboard", "puzzleboard", "puzzlepole"])(
@@ -557,7 +558,7 @@ describe("an old ?config= deep link", () => {
             const algo = await loadAlgorithm(id);
             const config = { ...(algo.initialConfig as Record<string, unknown>), sweep: true };
             const search = buildDeepLinkSearch("", id, config, algo.initialConfig);
-            expect(readDeepLink(new URLSearchParams(search)).config).toEqual(config);
+            expect(readDeepLink(new URLSearchParams(search), null).config).toEqual(config);
 
             const older = { ...config, chess: { strategy: { chess: { refiner: { center_of_mass: { radius: 3 } } } } } };
             const migrated = migrateLegacyConfig(id, { ...older, scan: {}, px_per_square: 60 });
@@ -566,6 +567,6 @@ describe("an old ?config= deep link", () => {
     );
 
     it("an unreadable config is ignored", () => {
-        expect(readDeepLink(new URLSearchParams({ algo: "radsym", config: "!!!" })).config).toBeNull();
+        expect(readDeepLink(new URLSearchParams({ algo: "radsym", config: "!!!" }), null).config).toBeNull();
     });
 });

@@ -14,7 +14,7 @@ import { labCoverAlt, labCoverSrc } from "../lib/content/labGroups.ts";
 import { buildLabGraph } from "../lib/content/labGraph.ts";
 import type { LabFrontmatter } from "../lib/content/schema.ts";
 import { CALIBRATE_PATH, CALIBRATE_TITLE } from "../lib/calibrateLink.ts";
-import { buildEditorLink } from "../lib/editorLink.ts";
+import { buildLabRunLink } from "../lib/labRunLink.ts";
 import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
 import NotFound from "./NotFound.tsx";
 
@@ -44,14 +44,14 @@ function ExternalButton({ href, children }: { href: string; children: string }) 
     );
 }
 
-function PrimaryActions({ lab, slug }: { lab: LabFrontmatter; slug: string }) {
+function PrimaryActions({ lab }: { lab: LabFrontmatter }) {
     if (lab.mode === "native") {
         const algorithms = lab.algorithms ?? [];
         return (
             <div className="flex flex-wrap gap-3">
                 {algorithms.map((id, index) => (
                     <ButtonLink key={id} variant={index === 0 ? "primary" : "secondary"} asChild>
-                        <Link to={buildEditorLink(id, slug)}>
+                        <Link to={buildLabRunLink(id)}>
                             {algorithms.length === 1
                                 ? "Open in the workbench"
                                 : `${algorithmTitle(id)} in the workbench`}
@@ -206,7 +206,7 @@ export default function LabPage() {
             </header>
 
             <div className="mt-8">
-                <PrimaryActions lab={frontmatter} slug={slug} />
+                <PrimaryActions lab={frontmatter} />
             </div>
 
             {frontmatter.cover && (

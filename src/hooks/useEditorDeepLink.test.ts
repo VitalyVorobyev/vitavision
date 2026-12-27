@@ -1,17 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { buildDeepLinkSearch, readDeepLink, readLabSlug } from "./useEditorDeepLink";
+import { buildDeepLinkSearch, readDeepLink } from "./useEditorDeepLink";
+import { toBase64Url } from "../lib/labRunLink";
+import { getRunLab } from "./useRunLab";
 
 describe("readDeepLink", () => {
     it("parses a valid sample id from the query string", () => {
-        const state = readDeepLink(new URLSearchParams("sample=chessboard"));
+        const state = readDeepLink(new URLSearchParams("sample=chessboard"), null);
 
         expect(state.sampleId).toBe("chessboard");
     });
 
     it("ignores unknown sample ids", () => {
-        const state = readDeepLink(new URLSearchParams("sample=not-a-sample"));
+        const state = readDeepLink(new URLSearchParams("sample=not-a-sample"), null);
 
         expect(state.sampleId).toBeNull();
+    });
+
+    it("falls back to the lab's first algorithm, without the config, for an algorithm of another lab", () => {
+        const lab = getRunLab("vision-metrology");
+        const config = toBase64Url(JSON.stringify({ a: 1 }));
+        for (const algo of ["charuco", "unknown"]) {
+            const params = new URLSearchParams({ algo, sample: "plate", config });
+            expect(readDeepLink(params, lab)).toEqual({ algorithmId: "shape-match", sampleId: "plate", config: null });
+        }
+        expect(readDeepLink(new URLSearchParams("algo=caliper"), lab).algorithmId).toBe("caliper");
+        expect(readDeepLink(new URLSearchParams(), lab).algorithmId).toBe("shape-match");
     });
 });
 
@@ -30,7 +43,7 @@ describe("buildDeepLinkSearch", () => {
         const changed = { chess: { threshold: 30 }, radii: [3, 7] };
         const params = new URLSearchParams(buildDeepLinkSearch("", "radsym", changed, base));
 
-        expect(readDeepLink(params).config).toEqual(changed);
+        expect(readDeepLink(params, null).config).toEqual(changed);
     });
 
     it("preserves the current sample parameter when updating algo and config", () => {
@@ -49,18 +62,5 @@ describe("buildDeepLinkSearch", () => {
         expect(params.get("sample")).toBe("chessboard");
         expect(params.get("algo")).toBe("chess-corners");
         expect(params.has("config")).toBe(false);
-    });
-});
-
-describe("readLabSlug", () => {
-    it("reads the lab and leaves the rest of the deep link alone", () => {
-        const params = new URLSearchParams("algo=charuco&sample=charuco&lab=calib-targets");
-        expect(readLabSlug(params)).toBe("calib-targets");
-        expect(readDeepLink(params).algorithmId).toBe("charuco");
-    });
-
-    it("is null without a lab or with an empty one", () => {
-        expect(readLabSlug(new URLSearchParams("algo=charuco"))).toBeNull();
-        expect(readLabSlug(new URLSearchParams("lab="))).toBeNull();
     });
 });

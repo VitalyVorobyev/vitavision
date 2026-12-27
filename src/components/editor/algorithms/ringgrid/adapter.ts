@@ -72,7 +72,6 @@ const toFeatures = (result: RinggridDetectResult, runId: string): Feature[] => {
         source: "algorithm",
         algorithmId: "ringgrid",
         runId,
-        readonly: true,
         x: marker.center.x,
         y: marker.center.y,
         outerEllipse: {

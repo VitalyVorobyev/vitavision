@@ -14,11 +14,11 @@ This file provides guidance to Claude Code when working with this repository.
 
 Work is driven from approved plan files (typically under `~/.claude/plans/`). Atlas work also keeps living state in `docs/atlas/roadmap.md` and `docs/atlas/backlog.md`; edit them only when the task asks.
 
-The main agent (Opus) acts as architect + reviewer. Implementation is delegated to a Sonnet subagent per discrete task.
+The main agent (Opus) acts as architect + reviewer. Implementation is delegated to one subagent per discrete task: **Opus** for UI/UX work (layout, visual design, component composition), **Sonnet** for everything else.
 
 For any substantive change:
 1. **Scope** a discrete task — one focused change, verifiable in isolation, with clear file targets.
-2. **Delegate** implementation to a Sonnet subagent via the Agent tool (`subagent_type: "general-purpose"`, `model: "sonnet"`). The prompt must be self-contained and include: goal, files to touch, reused utilities in the codebase, verification steps, explicit don'ts.
+2. **Delegate** implementation to a subagent via the Agent tool (`subagent_type: "general-purpose"`, `model: "opus"` or `"sonnet"` as above). The prompt must be self-contained and include: goal, files to touch, reused utilities in the codebase, verification steps, explicit don'ts.
 3. **Review** the returned diff: run the verification checklist below; inspect for quality issues (dead code, scope creep, missing edge cases, missed reuse). Fix small issues directly; delegate a second pass for larger ones.
 4. **Commit** only after review passes.
 
@@ -44,6 +44,9 @@ After any code change, run **all** of the following before committing:
 3. `npx vitest run` — unit tests
 4. `bun run scripts/test-wasm-schemas.ts` — WASM integration tests (when touching algorithm configs)
 5. `bun run ds:validate` — design-system boundary (when touching a component exported from `.design-sync/ds-entry.tsx` or a `.design-sync/previews/` file; it also checks that the entry, `config.json` and the previews agree)
+6. `bun run test:e2e` — Playwright against the production build, after `bun run build` (when touching the lab run pages, the target generator, the calibration page, the Atlas graph or narratives, or routing)
+
+CI requires `validate-content`, `build-frontend` and `e2e` on every pull request.
 
 ### Secrets & Credentials
 
@@ -220,7 +223,7 @@ Static computer vision web app: writing, the Atlas, and tools that run WASM algo
 - **UI system**: `@vitavision/ui` — design tokens (`@vitavision/ui/styles.css`: `ground` / `surface` / `raised` / `overlay` / `line` / `fg*` / `signal` + verdicts `normal` / `defect` / `warn`), the theme controller, IBM Plex fonts, and every interactive control (`Button`, `Field` + `NumberInput`, `Select`, `SegmentedControl`, `Checkbox`, `Switch`, `Dialog`, `Callout`, `Tooltip` / `InfoHint`, `toast()` …). It is built in the separate **lab-ui** monorepo (`~/vision/lab-ui`; `docs/plan/PLAN.md` and `docs/visual-language.md` are the source of truth for UI, and its Storybook specifies each component). Use the ui component rather than hand-rolling a control; editorial pages keep their own markup (Source Serif 4, `src/styles/editorial-tokens.css`).
 - **Toolchain**: `@vitavision/config-ts` (strict compiler options, incl. `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`) and `@vitavision/config-oxlint` (type-aware Oxlint via `oxlint-tsgolint` plus the `vitavision/tokens-only` rule on `src/**`, gate G5.1: no raw Tailwind palette classes or hex literals in `src/`; colour data lives in the modules allowlisted with a reason in `.oxlintrc.json`)
 - **State**: Zustand (`src/store/editor/useEditorStore.ts`)
-- **Canvas**: react-konva (colours from `useCanvasTokens()`, since canvas cannot resolve `var(--x)`)
+- **Canvas**: `@vitavision/stage2d` (image stage, overlay layers, shape tools) with `@vitavision/overlays` (detection overlays); `@vitavision/workbench` is the run page's shell. A `<canvas>` cannot resolve `var(--x)`: own canvas code reads token colours through `getComputedStyle` on an element with a token class (`src/components/targetgen/preview/PixelOverlay.tsx`)
 - **CV Processing**: WASM npm packages executed in Web Workers
 - **Auth**: Clerk (sign-in and `/admin` only)
 - **Design sync**: `.design-sync/` curates the components synced to claude.ai/design (`NOTES.md` first)
@@ -241,13 +244,14 @@ Static computer vision web app: writing, the Atlas, and tools that run WASM algo
 ### Run Page Layout (`src/pages/LabRun.tsx`)
 `useRunLab()` gives the lab of the route; the picker and gallery show only its algorithms and samples. The labs are listed in `RUN_LABS` (`src/lib/labRunLink.ts`), which `content:validate` compares with `content/labs/*.md`; every link to a run page goes through `buildLabRunLink`. The code keeps the name `editor` in its folders. Two modes via `galleryMode` in the Zustand store:
 1. **Gallery mode** — `EditorGallery` for browsing/uploading images
-2. **Image mode** — three-panel layout:
-   - Left: select, and the box or line tool when the algorithm runs on a region
-   - Center: `CanvasWorkspace` (stage2d: pan, zoom, result overlays, heatmap)
-   - Right: `EditorRightPanel` — scrollable guided rail (hint → algorithm → config → run/summary → features)
+2. **Image mode** — the image and one panel:
+   - `CanvasWorkspace` (stage2d: pan, zoom, result overlays, heatmap), with `CanvasTools` on it (select, draw a box or a line) only when the algorithm runs on a region
+   - `EditorRightPanel` — Configure (algorithm → presets → config → run) and Results (summary, overlay switches, features, export)
+
+Touch tablets put the panel beside or below the image; phones get a notice. `enterLab` / `leaveLab` in the store keep one lab's image and results out of another.
 
 ### Feature Model
-Every detected item, and the hand-drawn region, is a `Feature` union type with a `source` field (`'manual'` | `'algorithm'`). Algorithm features are tagged with `algorithmId` + `runId`. Use `replaceAlgorithmFeatures(algorithmId, features)` to swap a run's results without touching manual features.
+Every detected item is a `Feature` (a union type) in the store's `features`, tagged with `algorithmId` + `runId`; `replaceAlgorithmFeatures(algorithmId, features)` swaps a run's results. The hand-drawn region is a `RegionFeature` (`source: 'manual'`) kept apart in `regions`, one per algorithm and image.
 
 ### Algorithm Plugin System
 All algorithms run client-side via WASM (`executionModes: ["wasm"]`). Add a new CV algorithm by:
@@ -258,7 +262,7 @@ All algorithms run client-side via WASM (`executionModes: ["wasm"]`). Add a new 
    - `ConfigComponent` → React form for the algorithm's config
    - `region` (optional) → the algorithm runs on a hand-drawn box or line; `sampleRegions` holds the one a sample starts with (`algorithms/region.ts`)
 2. Registering in `src/components/editor/algorithms/registry.ts`, and adding its id to `ALGORITHM_SAMPLES` and its lab in `src/lib/labRunLink.ts` and to the lab's `algorithms` frontmatter
-3. Adding WASM handler in `src/lib/wasm/wasmWorker.ts` — **always start from WASM module defaults and deep-merge user overrides** to avoid missing required fields.
+3. Adding the WASM handler in a module under `src/lib/wasm/worker/` and dispatching to it from `src/lib/wasm/wasmWorker.ts` — **always start from WASM module defaults and deep-merge user overrides** to avoid missing required fields.
 
 Currently registered: `chess-corners`, `chessboard`, `charuco`, `markerboard`, `ringgrid`, `radsym`, `puzzleboard`, `puzzlepole`, `template-match`, `shape-match`, `caliper`, `laser-stripe`.
 
@@ -266,8 +270,8 @@ WASM config schema validation: run `bun run scripts/test-wasm-schemas.ts` to ver
 
 ### WASM Execution Architecture
 - **Worker proxy** (`src/lib/wasm/wasmWorkerProxy.ts`): Main-thread typed API, lazy Worker spawn, zero-copy pixel transfer via `Transferable`
-- **Web Worker** (`src/lib/wasm/wasmWorker.ts`): Lazy-loads WASM modules, runs detection handlers, returns results via `postMessage`
-- **WASM packages**: `@vitavision/chess-corners`, `@vitavision/calib-targets`, `@vitavision/ringgrid`, `@vitavision/radsym`, `@vitavision/corrmatch`, `@vitavision/vision-metrology`
+- **Web Worker** (`src/lib/wasm/wasmWorker.ts`): the entry point only — receives requests, returns results via `postMessage`. The handlers are in `src/lib/wasm/worker/*`; `worker/modules.ts` lazy-loads the WASM modules
+- **WASM packages**: `@vitavision/chess-corners`, `@vitavision/calib-targets`, `@vitavision/ringgrid`, `@vitavision/radsym`, `@vitavision/corrmatch`, `@vitavision/vision-metrology`, `@vitavision/calibration`
 
 ### Type Definitions
 Shared result/config types live in `src/lib/types.ts`. These describe WASM detection result shapes consumed by adapters, overlays, and UI components.
@@ -279,13 +283,13 @@ Shared result/config types live in `src/lib/types.ts`. These describe WASM detec
 - **Dev CSP**: the `<meta>` CSP in `index.html` already includes `wasm-unsafe-eval` and `worker-src 'self' blob:`, so no additional dev-only plugin is needed in `vite.config.ts`.
 
 #### Client-Side Safety
-- Image pixel-count limit: `WASM_MAX_PIXELS=20_000_000` in `useAlgorithmRunner.ts`
+- Image pixel-count limit: `WASM_MAX_PIXELS=20_000_000` in `src/lib/wasm/imageDecoder.ts`, enforced in `useAlgorithmRunner.ts`
 - WASM runs in Web Workers (off main thread, no DOM access)
 - No shared memory — pixel buffers transferred via `Transferable`
 
 ### Touch & mobile interaction
 
-Any interactive SVG, canvas, or react-konva surface that handles drag or in-surface gestures **must** set `touch-action: none` on the interactive element. Without it, the browser claims touches as pan/scroll gestures before pointer-capture can win, and drag becomes impossible on touch devices.
+Any interactive SVG or canvas surface that handles drag or in-surface gestures **must** set `touch-action: none` on the interactive element. Without it, the browser claims touches as pan/scroll gestures before pointer-capture can win, and drag becomes impossible on touch devices.
 
 Hover-only affordances (highlight-on-mouseover, tooltips that require pointermove) **must** have a tap-equivalent on touch. Detect via `e.pointerType === "touch"` or `"pen"` inside the pointer handler — do not branch on viewport width, since touch laptops exist. Reuse the same hit-test code; do not duplicate it.
 

@@ -58,7 +58,7 @@ on every re-sync.
   `src/lib/auth/useIsAdmin.ts` (`useUser`), which throws outside a `ClerkProvider`.
   The publishable key lives only in gitignored `.env.local`, so wiring it would mean
   committing a key. Add it later only if the key is sourced some other way.
-- **Editor / canvas / WASM components**, `TargetPreview` included — coupled to the Zustand editor
+- **Lab run page / canvas / WASM components**, `TargetPreview` included — coupled to the Zustand
   store, the stage2d image stage, or WASM workers; they cannot render standalone in the design
   agent's runtime.
 - **`guidelinesGlob` is `[]` on purpose.** The default globs slurp `docs/*.md`, which here is

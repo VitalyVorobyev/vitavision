@@ -1,8 +1,8 @@
 ## Building with Vitavision
 
 Vitavision is the design system behind a computer-vision **Atlas** (algorithm, model, and
-concept reference pages), a technical blog, an image-annotation editor, and a calibration-target
-generator. Its chrome is **@vitavision/ui**'s *instrument* language: true-neutral greys, one
+concept reference pages), a technical blog, labs that run detection algorithms on images, a calibration-target
+generator and a camera calibration page. Its chrome is **@vitavision/ui**'s *instrument* language: true-neutral greys, one
 accent (`signal`, which means "you can act here"), and IBM Plex Sans with Plex Mono wherever a
 number or an identifier appears. The editorial pages keep Source Serif 4 for body text. It should
 read as *engineered*, not decorative.

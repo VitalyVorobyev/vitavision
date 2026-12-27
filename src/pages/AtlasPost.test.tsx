@@ -39,9 +39,9 @@ describe("AtlasPost", () => {
         expect(jsonLd?.textContent).toContain('"headline":"Harris Corner Detector"');
     });
 
-    it("offers the editor CTA on an algorithm with an editor algorithm", () => {
+    it("offers the lab CTA on an algorithm a lab runs", () => {
         renderAt("/atlas/chess-corners");
-        expect(screen.getByRole("link", { name: /Try in the editor/ })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: /Try in the lab/ })).toBeInTheDocument();
     });
 
     it("renders a model page with its badges and implementations", async () => {
@@ -51,7 +51,7 @@ describe("AtlasPost", () => {
         expect(screen.getByText("cnn")).toBeInTheDocument();
         expect(screen.getAllByText("pytorch/vision").length).toBeGreaterThan(0);
         expect(screen.getByRole("link", { name: /Back to atlas/ })).toHaveAttribute("href", "/atlas?kind=model");
-        expect(screen.queryByRole("link", { name: /Try in the editor/ })).toBeNull();
+        expect(screen.queryByRole("link", { name: /Try in the lab/ })).toBeNull();
         expect(await screen.findByText(/produces a 1000-dimensional probability vector/)).toBeInTheDocument();
         expect(document.querySelector("article[data-atlas-slug]")?.getAttribute("data-atlas-kind")).toBe("model");
     });

@@ -9,7 +9,7 @@ import TargetPreview from "./TargetPreview";
 import { pixelPitchUm } from "./screenTarget";
 import type { TargetGeneratorAction, TargetGeneratorState, TargetType } from "./types";
 import type { PuzzlepolePeriod } from "./puzzlepole/geometry";
-import type { OpenCalibration, OpenInEditor } from "./panels/DownloadBar";
+import type { OpenCalibration, OpenInLab } from "./panels/DownloadBar";
 // Imported here, not in DownloadBar/TargetConfigPanel: both of those are synced
 // to the design system and must not reach the WASM worker proxy at runtime.
 import { generateDxf } from "./dxf";
@@ -63,14 +63,14 @@ export default function TargetGeneratorWizard({
     isPhone,
     puzzlepolePeriods,
     arucoDictionaries,
-    openInEditor,
+    openInLab,
     calibrate,
 }: {
     state: TargetGeneratorState;
     dispatch: React.Dispatch<TargetGeneratorAction>;
     isPhone: boolean;
-    /** From `useOpenInEditor`; handed to the synced config panel as a prop. */
-    openInEditor?: OpenInEditor | undefined;
+    /** From `useOpenInLab`; handed to the synced config panel as a prop. */
+    openInLab?: OpenInLab | undefined;
     calibrate?: OpenCalibration | undefined;
     /** From `useTargetGenerator`; handed to the synced config panel as a prop. */
     puzzlepolePeriods?: readonly PuzzlepolePeriod[] | undefined;
@@ -168,7 +168,7 @@ export default function TargetGeneratorWizard({
                                     dispatch={dispatch}
                                     sections={["validation", "downloads"]}
                                     generateDxf={generateDxf}
-                                    openInEditor={openInEditor}
+                                    openInLab={openInLab}
                                     calibrate={calibrate}
                                 />
                             </div>

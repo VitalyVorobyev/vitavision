@@ -17,8 +17,8 @@ import { pageErrors } from "./helpers/pageErrors";
 
 // Behavioural regression test for the editor's algorithm runs, renderer-agnostic.
 //
-// For each registered algorithm (and each extra sample in RUNS): open /editor?algo=<id>&sample=<sample> (the sample the
-// "Try in the editor" CTA uses), click Run, wait for the results panel, then export the
+// For each registered algorithm (and each extra sample in RUNS): open its lab's run page on the sample (the one the
+// "Try in the lab" link uses), click Run, wait for the results panel, then export the
 // features through the app's own Export button and assert on the DATA - total count, count
 // per feature type, and the first three feature positions - against the committed fixture
 // e2e/fixtures/editor-algorithm-counts.json. No pixels, no canvas internals.

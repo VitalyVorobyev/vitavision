@@ -33,7 +33,6 @@ const toFeatures = (result: RadsymResult, runId: string): Feature[] => {
         source: "algorithm",
         algorithmId: "radsym",
         runId,
-        readonly: true,
         x: c.x,
         y: c.y,
         radius: c.radius,

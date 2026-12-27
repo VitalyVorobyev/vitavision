@@ -44,7 +44,7 @@ const toDiagnostics = ({ rejected }: CaliperResult): DiagnosticEntry[] => {
 };
 
 const toFeatures = (result: CaliperResult, runId: string): Feature[] => {
-    const base = { source: "algorithm", algorithmId: "caliper", runId, readonly: true } as const;
+    const base = { source: "algorithm", algorithmId: "caliper", runId } as const;
 
     const pairs = result.pairs.map(({ first, second, width }, index): LineFeature => ({
         ...base,

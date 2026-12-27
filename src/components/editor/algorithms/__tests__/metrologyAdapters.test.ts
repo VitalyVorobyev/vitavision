@@ -8,7 +8,6 @@ import type {
     TemplateMatchResult,
 } from "../../../../lib/types";
 import type { BBoxFeature, LineFeature, PointFeature, PolylineFeature } from "../../../../store/editor/useEditorStore";
-import { featureSchema } from "../../../../store/editor/featureSchema";
 import { bboxToShape } from "../../annotations/shapeConvert";
 import { caliperAlgorithm } from "../caliper/adapter";
 import { laserStripeAlgorithm } from "../laserStripe/adapter";
@@ -101,7 +100,6 @@ describe("shape-match", () => {
         const features = shapeMatchAlgorithm.toFeatures(result, "r") as BBoxFeature[];
         expect(features).toHaveLength(2);
         expect(features[0]!.contour).toEqual([50, 40, 62, 48]);
-        expect(featureSchema.parse(features[0])).toMatchObject({ contour: [50, 40, 62, 48] });
         expect(row(shapeMatchAlgorithm.summary(result), "Model points")).toBe("2");
     });
 

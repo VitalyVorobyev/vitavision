@@ -111,57 +111,6 @@ export function SpecLabs({ className }: SpecProps) {
     );
 }
 
-/** Editor — image frame with feature points and a dashed bounding box. */
-export function SpecEditor({ className }: SpecProps) {
-    const pts: [number, number][] = [
-        [8, 6],
-        [14, 10],
-        [22, 8],
-        [30, 12],
-        [35, 7],
-        [12, 18],
-        [20, 22],
-        [28, 20],
-        [34, 24],
-        [9, 24],
-        [18, 14],
-    ];
-    return (
-        <svg viewBox="0 0 44 30" width={44} height={30} aria-hidden className={className}>
-            <rect
-                x="0.5"
-                y="0.5"
-                width="43"
-                height="29"
-                rx="2"
-                fill="none"
-                strokeWidth={1}
-                className="stroke-fg-muted/60 transition-colors duration-300 group-hover:stroke-signal group-focus-visible:stroke-signal"
-            />
-            <line x1="2" y1="20" x2="42" y2="18" strokeWidth="0.8" className="stroke-fg-muted/30" />
-            {pts.map(([x, y]) => (
-                <circle
-                    key={`${x}-${y}`}
-                    cx={x}
-                    cy={y}
-                    r={1}
-                    className="fill-fg/80 transition-colors duration-300 group-hover:fill-signal group-focus-visible:fill-signal"
-                />
-            ))}
-            <rect
-                x="16"
-                y="6"
-                width="18"
-                height="10"
-                fill="none"
-                strokeWidth="0.8"
-                strokeDasharray="2 1.5"
-                className="stroke-fg/70 transition-colors duration-300 group-hover:stroke-signal group-focus-visible:stroke-signal"
-            />
-        </svg>
-    );
-}
-
 /** Targets — miniature 7×4 checkerboard. One cell becomes brand on hover. */
 export function SpecTargets({ className }: SpecProps) {
     const cols = 7,

@@ -29,16 +29,13 @@ const KIND_LABELS: Record<string, string> = {
 
 const TYPE_LABELS: Record<string, string> = {
     point: "Points",
-    line: "Lines",
-    polyline: "Polylines",
-    polygon: "Polygons",
-    bbox: "Bounding boxes",
-    ellipse: "Ellipses",
     directed_point: "Directed points",
     labeled_point: "Corners",
     ring_marker: "Ring markers",
     aruco_marker: "ArUco markers",
 };
+
+const REGION_KEY = "region";
 
 const featureSwatch = (feature: Feature): string => {
     if (feature.color) {
@@ -57,14 +54,16 @@ const featureSwatch = (feature: Feature): string => {
 };
 
 export function getFeatureGroupKey(feature: Feature): string {
-    if (feature.source === "algorithm" && feature.meta?.kind) {
+    if (feature.source === "manual") return REGION_KEY;
+    if (feature.meta?.kind) {
         return `algo:${feature.meta.kind}`;
     }
     return `type:${feature.type}`;
 }
 
 function getFeatureGroupLabel(key: string): string {
-    // Keys are built by getFeatureGroupKey as `<prefix>:<value>`.
+    if (key === REGION_KEY) return "Region";
+    // Other keys are built by getFeatureGroupKey as `<prefix>:<value>`.
     const [prefix, value = ""] = key.split(":");
     if (prefix === "algo") {
         return KIND_LABELS[value] ?? value;

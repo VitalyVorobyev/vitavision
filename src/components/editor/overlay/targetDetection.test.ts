@@ -8,15 +8,14 @@ import {
     detectionGroups,
     detectionKindOf,
     hasLatticeOverlay,
-    isDetectionFeature,
     overlayTogglesOf,
     toTargetDetection,
 } from "./targetDetection";
 
-const algo = { source: "algorithm" as const, readonly: true };
+const algo = { source: "algorithm" as const };
 
 describe("detectionKindOf", () => {
-    it("names each algorithm's kind, and loose corners for features read from a file", () => {
+    it("names each algorithm's kind, and loose corners without a target", () => {
         expect(detectionKindOf("chessboard")).toBe("chessboard");
         expect(detectionKindOf("charuco")).toBe("charuco");
         expect(detectionKindOf("markerboard")).toBe("markerboard");
@@ -24,7 +23,7 @@ describe("detectionKindOf", () => {
         expect(detectionKindOf("ringgrid")).toBe("ringgrid");
         expect(detectionKindOf("chess-corners")).toBe("corners");
         expect(detectionKindOf("radsym")).toBe("corners");
-        expect(detectionKindOf(null)).toBe("corners");
+        expect(detectionKindOf(undefined)).toBe("corners");
     });
 
     it("draws lattice edges for the four boards only", () => {
@@ -314,25 +313,11 @@ describe("toTargetDetection: ringgrid and radsym", () => {
             score: 0.9,
             meta: { kind: "radsym_circle" },
         };
-        expect(isDetectionFeature(circle)).toBe(true);
         expect(toTargetDetection("radsym", [circle])).toEqual({ kind: "corners" });
     });
 });
 
-describe("toTargetDetection: features read from a file", () => {
-    it("leaves a bare circle to the circle overlay", () => {
-        const circle: Feature = { id: "c", type: "circle", source: "manual", x: 5, y: 6, radius: 7 };
-        expect(toTargetDetection(null, [circle])).toEqual({ kind: "corners" });
-    });
-
-    it("ignores hand-drawn annotations", () => {
-        const annotation: Feature = { id: "m", type: "point", source: "manual", x: 1, y: 1 };
-        expect(toTargetDetection(null, [annotation])).toEqual({ kind: "corners" });
-    });
-});
-
 describe("detectionGroups", () => {
-    const manualPoint: Feature = { id: "m", type: "point", source: "manual", x: 1, y: 1 };
     const detected = (id: string, algorithmId: string): Feature => ({
         ...algo,
         id,
@@ -341,34 +326,18 @@ describe("detectionGroups", () => {
         x: 1,
         y: 1,
     });
-    const imported: Feature = {
-        id: "i",
-        type: "directed_point",
-        source: "manual",
-        x: 1,
-        y: 1,
-        axes: [
-            { dx: 1, dy: 0 },
-            { dx: 0, dy: 1 },
-        ],
-        score: 1,
-    };
 
-    it("tells annotations from detections", () => {
-        expect(isDetectionFeature(manualPoint)).toBe(false);
-        expect(isDetectionFeature(detected("d", "radsym"))).toBe(true);
-        expect(isDetectionFeature(imported)).toBe(true);
-    });
-
-    it("groups detections by the algorithm that made them, leaving annotations out, and hands the last result to its own run", () => {
+    it("groups detections by the algorithm that made them, and hands the last result to its own run", () => {
         const groups = detectionGroups(
-            [manualPoint, detected("a", "radsym"), detected("b", "chessboard"), detected("c", "radsym"), imported],
-            { algorithmId: "radsym", result: "RESULT" },
+            [detected("a", "radsym"), detected("b", "chessboard"), detected("c", "radsym")],
+            {
+                algorithmId: "radsym",
+                result: "RESULT",
+            },
         );
-        expect(groups.map((g) => [g.key, g.features.map((f) => f.id), g.result])).toEqual([
+        expect(groups.map((g) => [g.algorithmId, g.features.map((f) => f.id), g.result])).toEqual([
             ["radsym", ["a", "c"], "RESULT"],
             ["chessboard", ["b"], undefined],
-            ["imported", ["i"], undefined],
         ]);
     });
 });

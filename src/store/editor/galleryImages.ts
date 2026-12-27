@@ -6,7 +6,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/chessboard.png",
         name: "Chessboard",
         sampleId: "chessboard",
-        description: "Labeled board corners or low-level ChESS keypoints on the same sample.",
         recommendedAlgorithms: ["Chessboard", "ChESS Corners"],
     },
     {
@@ -14,7 +13,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/charuco.png",
         name: "ChArUco",
         sampleId: "charuco",
-        description: "Dense ChArUco board with embedded markers.",
         recommendedAlgorithms: ["ChArUco"],
     },
     {
@@ -22,7 +20,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/markerboard.png",
         name: "Marker Board",
         sampleId: "markerboard",
-        description: "Checkerboard plus fiducial circles for marker-board detection.",
         recommendedAlgorithms: ["Marker Board"],
     },
     {
@@ -30,7 +27,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/ringgrid.png",
         name: "Ring Grid",
         sampleId: "ringgrid",
-        description: "Hex-lattice concentric ring markers with binary code bands.",
         recommendedAlgorithms: ["Ring Grid", "Radial Symmetry"],
     },
     {
@@ -38,7 +34,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/ringgrid-plain.png",
         name: "Plain Ring Grid (rendered)",
         sampleId: "ringgrid-plain",
-        description: "Rings without a code on a hex lattice, with three origin dots.",
         recommendedAlgorithms: ["Ring Grid"],
     },
     {
@@ -46,7 +41,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/author_like_oblique.png",
         name: "PuzzleBoard",
         sampleId: "puzzleboard",
-        description: "Self-identifying checkerboard with embedded edge-bit pattern for absolute (u,v) grid.",
         recommendedAlgorithms: ["PuzzleBoard"],
     },
     {
@@ -54,7 +48,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/puzzlepole.png",
         name: "PuzzlePole (rendered)",
         sampleId: "puzzlepole",
-        description: "Rendered camera view of a 24 × 12 PuzzlePole on a 153 mm cylinder.",
         recommendedAlgorithms: ["PuzzlePole"],
     },
     {
@@ -62,7 +55,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/parts.png",
         name: "Brackets (rendered)",
         sampleId: "parts",
-        description: "Six copies of one bracket at different rotations, between other parts.",
         recommendedAlgorithms: ["Template Match", "Shape Match"],
     },
     {
@@ -70,7 +62,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/plate.png",
         name: "Machined Plate (rendered)",
         sampleId: "plate",
-        description: "A plate with bores and a slot 56.4 px wide.",
         recommendedAlgorithms: ["Caliper"],
     },
     {
@@ -78,7 +69,6 @@ export const SAMPLE_GALLERY_IMAGES: GalleryImage[] = [
         src: "/laser.png",
         name: "Laser Line (rendered)",
         sampleId: "laser",
-        description: "A laser line across a raised step, with a shadowed gap.",
         recommendedAlgorithms: ["Laser Stripe"],
     },
 ];

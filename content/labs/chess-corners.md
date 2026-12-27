@@ -21,6 +21,6 @@ chess-corners-rs is a Rust workspace that detects chessboard X-junctions, the po
 
 The detector offers two responses, the ChESS ring response and a Radon ray-sum response. Each has its own subpixel localizer, followed by default by a saddle-point fit on the image. Three ready-made levels, fast, balanced and thorough, trade speed for smaller squares, and each corner can carry a position covariance that combines noise with the localizer's systematic error. The Rust API, the Python package, the WebAssembly package and the command-line tool all read the same `DetectorConfig` schema.
 
-The workbench button opens this site's editor with the ChESS detector and a chessboard sample image already selected. Press Run to see the detected corners drawn over the image, then change the configuration and run again. The editor runs the WebAssembly package, so the configuration it shows is the library's own.
+The workbench button opens the ChESS detector with a chessboard sample image already selected. Press Run to see the detected corners drawn over the image, then change the configuration and run again. The page runs the WebAssembly package, so the configuration it shows is the library's own.
 
 The library is for anyone who needs chessboard corners as the first step of camera calibration, and for readers who want to see how the ChESS and Radon responses behave on a real image.

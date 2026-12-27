@@ -19,7 +19,6 @@ const NAV_ITEMS = [
         label: "Labs",
         active: (pathname: string) => pathname.startsWith("/labs") || pathname.startsWith("/demos"),
     },
-    { to: "/editor", label: "Editor", active: (pathname: string) => pathname.startsWith("/editor") },
     {
         to: "/tools/target-generator",
         label: "Targets",

@@ -23,6 +23,6 @@ Detection runs in two halves. The per-marker half finds candidate centres with a
 
 The library is pure Rust with no OpenCV. Besides the Rust crate it provides a command-line tool that generates targets and runs detection, and bindings for Python, WebAssembly and C/C++.
 
-The workbench button opens this site's editor with the ring-grid detector and a sample board image selected. Run it to see every ring outlined, and switch on Labels to see the ids. A second sample shows a plain board, where the rings carry no code and each is labelled with its lattice cell, counted from the origin dots.
+The workbench button opens the ring-grid detector with a sample board image selected. Run it to see every ring outlined, and switch on Labels to see the ids. A second sample shows a plain board, where the rings carry no code and each is labelled with its lattice cell, counted from the origin dots.
 
 The library is for calibration setups where the marker centre matters and the target has to be identified under perspective.

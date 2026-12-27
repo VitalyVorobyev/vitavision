@@ -18,6 +18,7 @@ describe("readHead", () => {
             canonicals: [URL_A],
             ogImages: ["https://vitavision.dev/og/atlas/a.png"],
             jsonLdCount: 1,
+            noindex: false,
         });
     });
 });

@@ -1,26 +1,26 @@
 import { StatusBar } from "@vitavision/workbench";
 import { useShallow } from "zustand/react/shallow";
 
-import { useEditorStore } from "../../store/editor/useEditorStore";
+import { useEditorStore, useShownFeatures } from "../../store/editor/useEditorStore";
 import { useCursorReadout } from "./hooks/useCursorReadout";
 
 /** The time of day a run finished, to the second: enough to tell which run the results are from. */
 const RUN_TIME = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
 /**
- * The editor's one line of facts: the image and the pixel under the pointer on the left, the
+ * The page's one line of facts: the image and the pixel under the pointer on the left, the
  * features on the canvas and the latest run on the right. The zoom is the stage's own readout.
  */
 export default function EditorStatusBar() {
-    const { imageName, imageWidth, imageHeight, featureCount, lastRun } = useEditorStore(
+    const { imageName, imageWidth, imageHeight, lastRun } = useEditorStore(
         useShallow((s) => ({
             imageName: s.imageName,
             imageWidth: s.imageWidth,
             imageHeight: s.imageHeight,
-            featureCount: s.features.length,
             lastRun: s.runHistory[0] ?? null,
         })),
     );
+    const featureCount = useShownFeatures().shown.length;
     const pixel = useCursorReadout((s) => s.pixel);
 
     const luma = pixel ? Math.round(0.299 * pixel.r + 0.587 * pixel.g + 0.114 * pixel.b) : null;

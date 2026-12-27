@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from "react-router";
+import { BrowserRouter as Router, Routes, Route, Navigate, matchPath, useLocation, useParams } from "react-router";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/layout/Navbar";
@@ -17,6 +17,7 @@ import { PapersProvider } from "./lib/atlas/papersIndex.tsx";
 import { AuthorsProvider } from "./lib/atlas/authorsIndex.tsx";
 import { ScholarlyProvider } from "./lib/atlas/scholarlyIndex.tsx";
 import { type StaticContentContextValue } from "./lib/content/ssr-content.tsx";
+import { isRunLab } from "./lib/labRunLink.ts";
 import { StaticContentProvider } from "./lib/content/StaticContentProvider.tsx";
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined;
@@ -34,7 +35,8 @@ const PaperPage = lazy(() => import("./pages/PaperPage"));
 const LabsIndex = lazy(() => import("./pages/LabsIndex"));
 const LabPage = lazy(() => import("./pages/LabPage"));
 const DemoPage = lazy(() => import("./pages/DemoPage"));
-const Editor = lazy(() => import("./pages/Editor"));
+const LabRun = lazy(() => import("./pages/LabRun"));
+const EditorRedirect = lazy(() => import("./pages/EditorRedirect"));
 const TargetGenerator = lazy(() => import("./pages/TargetGenerator"));
 const Calibrate = lazy(() => import("./pages/Calibrate"));
 const About = lazy(() => import("./pages/About"));
@@ -50,7 +52,7 @@ function LegacyAtlasRedirect() {
 
 function AppLayout() {
     const { pathname } = useLocation();
-    const isEditor = pathname === "/editor" || pathname.startsWith("/tools/");
+    const isTool = isRunLab(matchPath("/labs/:slug/run", pathname)?.params.slug) || pathname.startsWith("/tools/");
 
     return (
         <div className="min-h-screen flex flex-col font-sans bg-ground text-fg">
@@ -88,8 +90,10 @@ function AppLayout() {
                             <Route path="/demos" element={<Navigate to="/labs" replace />} />
                             <Route path="/labs" element={<LabsIndex />} />
                             <Route path="/labs/:slug" element={<LabPage />} />
+                            <Route path="/labs/:slug/run" element={<LabRun />} />
                             <Route path="/demos/:slug" element={<DemoPage />} />
-                            <Route path="/editor" element={<Editor />} />
+                            {/* The editor became the labs' run pages; its links keep their algorithm, sample and config. */}
+                            <Route path="/editor" element={<EditorRedirect />} />
                             <Route path="/tools/target-generator" element={<TargetGenerator />} />
                             <Route path="/tools/calibrate" element={<Calibrate />} />
                             <Route path="/about" element={<About />} />
@@ -113,7 +117,7 @@ function AppLayout() {
                     </Suspense>
                 </RouteErrorBoundary>
             </main>
-            {!isEditor && <Footer />}
+            {!isTool && <Footer />}
         </div>
     );
 }

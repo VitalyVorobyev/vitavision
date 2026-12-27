@@ -4,19 +4,19 @@
 
 import type { PositionCovariance } from "../../lib/covariance";
 
-export type ToolType = "SELECT" | "POINT" | "LINE" | "POLYLINE" | "POLYGON" | "BBOX" | "ELLIPSE";
+/** What a press on the canvas does: pick a feature, or draw the region the selected algorithm reads. */
+export type ToolType = "SELECT" | "REGION";
 export type FeatureType =
     | "point"
     | "line"
     | "polyline"
-    | "polygon"
     | "bbox"
-    | "ellipse"
     | "directed_point"
     | "ring_marker"
     | "aruco_marker"
     | "circle"
     | "labeled_point";
+/** `manual`: the region the user draws. `algorithm`: a run's result. */
 export type FeatureSource = "manual" | "algorithm";
 export type SampleId =
     | "chessboard"
@@ -79,7 +79,6 @@ export interface BaseFeature {
     source: FeatureSource;
     algorithmId?: string | undefined;
     runId?: string | undefined;
-    readonly?: boolean | undefined;
     color?: string | undefined;
     label?: string | undefined;
     meta?: FeatureMeta | undefined;
@@ -104,12 +103,6 @@ export interface PolylineFeature extends BaseFeature {
     points: number[];
 }
 
-export interface PolygonFeature extends BaseFeature {
-    type: "polygon";
-    points: number[];
-    closed: boolean;
-}
-
 export interface BBoxFeature extends BaseFeature {
     type: "bbox";
     x: number;
@@ -119,15 +112,6 @@ export interface BBoxFeature extends BaseFeature {
     rotation: number;
     /** Points detected on the part in the box, `[x0, y0, x1, y1, …]`, in no particular order. */
     contour?: number[] | undefined;
-}
-
-export interface EllipseFeature extends BaseFeature {
-    type: "ellipse";
-    x: number;
-    y: number;
-    radiusX: number;
-    radiusY: number;
-    rotation: number;
 }
 
 export interface DirectedAxis {
@@ -200,14 +184,15 @@ export type Feature =
     | PointFeature
     | LineFeature
     | PolylineFeature
-    | PolygonFeature
     | BBoxFeature
-    | EllipseFeature
     | DirectedPointFeature
     | RingMarkerFeature
     | ArUcoMarkerFeature
     | CircleFeature
     | LabeledPointFeature;
+
+/** The box or line an algorithm runs on. */
+export type RegionFeature = BBoxFeature | LineFeature;
 
 /** A detected corner whose run computed its position covariance. */
 export type CornerWithCovariance = (PointFeature | DirectedPointFeature | LabeledPointFeature) & {
@@ -219,7 +204,7 @@ export interface GalleryImage {
     src: string;
     name: string;
     sampleId: SampleId;
-    description?: string;
+    /** The titles of the algorithms the image is for (`ALGORITHM_MANIFEST`). */
     recommendedAlgorithms?: string[];
 }
 
@@ -227,17 +212,17 @@ export interface GalleryImage {
 
 export type PanelMode = "configure" | "results";
 
-/**
- * The canvas layers the Layers menu switches: the `image` itself, the `features` a detector found,
- * the manual `annotations`, and the target's `algorithmOverlay` (lattice edges and labels).
- */
 /** An algorithm's edited config and the sample it was edited for; on another sample its own defaults apply. */
 export interface AlgorithmConfigEntry {
     value: unknown;
     sampleId: SampleId;
 }
 
-export type OverlayVisibilityKey = "image" | "features" | "annotations" | "algorithmOverlay" | "uncertainty";
+/**
+ * The canvas layers the Layers menu switches: the `image` itself, the `features` a detector found,
+ * the drawn `region`, and the target's `algorithmOverlay` (lattice edges and labels).
+ */
+export type OverlayVisibilityKey = "image" | "features" | "region" | "algorithmOverlay" | "uncertainty";
 
 export interface OverlayToggles {
     edges: boolean;

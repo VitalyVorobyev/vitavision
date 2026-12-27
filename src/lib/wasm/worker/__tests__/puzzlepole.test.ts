@@ -110,7 +110,6 @@ describe("puzzlepoleAlgorithm", () => {
             type: "labeled_point",
             algorithmId: "puzzlepole",
             runId: "run-pp",
-            readonly: true,
             gridIndex: { i: 11, j: 21 },
             masterId: 284,
             targetPosMm: { x: 220, y: 420 },

@@ -1,13 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import {
-    exportFeatures,
-    openEditor,
-    pickTool,
-    runAlgorithm,
-    viewActualSize,
-    type ExportedFeature,
-} from "./helpers/editor";
+import { exportFeatures, openEditor, runAlgorithm, viewActualSize } from "./helpers/editor";
 
 // Touch variant of the editor specs, renderer-agnostic. Runs in the `e2e-touch` project
 // (playwright.config.ts): a 1024x768 touch-primary viewport, where the editor switches to
@@ -121,26 +114,58 @@ test.describe("editor on touch", () => {
         }).toPass();
     });
 
-    test("a tap with the point tool adds a point, a tap with Select selects it", async ({ page }) => {
-        await openEditor(page, { sample: "chessboard" });
+    test("a finger moves a selected region, pans from anything else, and a tap selects", async ({ page }) => {
+        await openEditor(page, { sample: "parts", algo: "shape-match" });
         const { at } = await viewActualSize(page);
-
-        await pickTool(page, "point");
-        const pointAt = at(300, 200);
-        await page.touchscreen.tap(pointAt.x, pointAt.y);
-
         await page.getByRole("radio", { name: "Features" }).click();
-        const features: ExportedFeature[] = await exportFeatures(page);
-        expect(features).toHaveLength(1);
-        const [point] = features as [ExportedFeature];
-        expect(point.type).toBe("point");
-        expect(Math.abs((point["x"] as number) - 300)).toBeLessThanOrEqual(1);
-        expect(Math.abs((point["y"] as number) - 200)).toBeLessThanOrEqual(1);
+        const box = async () => {
+            const [region] = await exportFeatures(page);
+            return { x: region?.["x"] as number, y: region?.["y"] as number };
+        };
+        // The sample's region is selected on arrival; its centre is (108, 104).
+        const start = await box();
+        await fingerDrag(page, at(108, 104), at(148, 134));
+        const moved = await box();
+        expect(Math.abs(moved.x - start.x - 40)).toBeLessThanOrEqual(2);
+        expect(Math.abs(moved.y - start.y - 30)).toBeLessThanOrEqual(2);
 
-        // Switching tools clears the selection; a tap on the point selects it again.
-        await pickTool(page, "select");
-        await expect(page.getByText("Selected", { exact: true })).toBeHidden();
-        await page.touchscreen.tap(pointAt.x, pointAt.y);
-        await expect(page.getByText("Selected", { exact: true })).toBeVisible();
+        const card = page.getByText("Selected", { exact: true });
+        const empty = at(320, 40);
+        await page.touchscreen.tap(empty.x, empty.y);
+        await expect(card).toBeHidden();
+        await fingerDrag(page, at(148, 134), at(178, 154));
+        expect(await box()).toEqual(moved);
     });
 });
+
+test("a finger beside the end of a selected line takes that end", async ({ page }) => {
+    await openEditor(page, { sample: "plate", algo: "caliper" });
+    const { at } = await viewActualSize(page);
+    await page.getByRole("radio", { name: "Features" }).click();
+    const points = async () => (await exportFeatures(page))[0]?.["points"] as [number, number, number, number];
+    const [x0, y0, x1, y1] = await points();
+    await fingerDrag(page, at(x1 + 7, y1 + 5), at(x1 + 7, y1 + 45));
+    const [x2, y2, x3, y3] = await points();
+    expect([x2, y2]).toEqual([x0, y0]);
+    // The end moves with the finger, or jumps under it: at most the 7 and 5 px it was missed by.
+    expect(Math.abs(x3 - x1)).toBeLessThanOrEqual(8);
+    expect(Math.abs(y3 - y1 - 40)).toBeLessThanOrEqual(6);
+});
+
+for (const [orientation, viewport] of [
+    ["landscape", { width: 1024, height: 768 }],
+    ["portrait", { width: 768, height: 1024 }],
+] as const) {
+    test(`${orientation}: the tools are finger-sized and only there for a region`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await openEditor(page, { sample: "plate", algo: "caliper" });
+        await expect(page.getByTestId("run-region")).toContainText("px");
+        for (const id of ["tool-select", "tool-region"]) {
+            const size = await page.getByTestId(id).boundingBox();
+            expect(Math.min(size?.width ?? 0, size?.height ?? 0)).toBeGreaterThanOrEqual(44);
+        }
+        await openEditor(page, { sample: "laser", algo: "laser-stripe" });
+        await expect(page.getByRole("button", { name: "Run Algorithm" })).toBeEnabled();
+        await expect(page.getByRole("toolbar", { name: "Canvas tools" })).toHaveCount(0);
+    });
+}

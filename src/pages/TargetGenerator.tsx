@@ -12,7 +12,7 @@ import { INITIAL_STATE } from "../components/targetgen/reducer";
 // Injected into the synced config panel (it must not import the WASM-backed
 // generator itself); without it the DXF and ZIP buttons stay disabled.
 import { generateDxf } from "../components/targetgen/dxf";
-import useOpenInEditor from "../components/targetgen/useOpenInEditor";
+import useOpenInLab from "../components/targetgen/useOpenInLab";
 import type { TargetConfig } from "../components/targetgen/types";
 import { calibrationTargetOf } from "../lib/calibration/target";
 import { calibrateLink } from "../lib/calibration/targetParam";
@@ -23,7 +23,7 @@ import { registerUnsavedWork } from "../lib/staleChunk";
 export default function TargetGenerator() {
     const { state, dispatch, puzzlepolePeriods, arucoDictionaries } = useTargetGenerator();
     const { isTouchPrimary, isPhone } = useViewportMode();
-    const openInEditor = useOpenInEditor();
+    const openInLab = useOpenInLab();
     const navigate = useNavigate();
     const calibrate = useCallback(
         (printed: TargetConfig) => {
@@ -53,7 +53,7 @@ export default function TargetGenerator() {
                     isPhone={isPhone}
                     puzzlepolePeriods={puzzlepolePeriods}
                     arucoDictionaries={arucoDictionaries}
-                    openInEditor={openInEditor}
+                    openInLab={openInLab}
                     calibrate={calibrate}
                 />
             ) : (
@@ -81,7 +81,7 @@ export default function TargetGenerator() {
                                 state={state}
                                 dispatch={dispatch}
                                 generateDxf={generateDxf}
-                                openInEditor={openInEditor}
+                                openInLab={openInLab}
                                 calibrate={calibrate}
                                 puzzlepolePeriods={puzzlepolePeriods}
                                 arucoDictionaries={arucoDictionaries}

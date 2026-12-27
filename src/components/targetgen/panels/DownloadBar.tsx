@@ -158,11 +158,11 @@ function ScreenDownloads({
 export type DxfGenerator = (target: TargetConfig, page: PageConfig) => Promise<string>;
 
 /**
- * Opens the editor on a simulated camera view of the target. Injected for the same reason as
+ * Opens the detector's lab on a simulated camera view of the target. Injected for the same reason as
  * `DxfGenerator`: it renders through the WASM worker and navigates. Without it the action is
  * not shown.
  */
-export type OpenInEditor = (target: TargetConfig, page: PageConfig) => Promise<void>;
+export type OpenInLab = (target: TargetConfig, page: PageConfig) => Promise<void>;
 
 /** Opens the calibration page for photos of the target. Injected because it navigates; without it the action is not shown. */
 export type OpenCalibration = (target: TargetConfig) => void;
@@ -170,11 +170,11 @@ export type OpenCalibration = (target: TargetConfig) => void;
 interface Props {
     state: TargetGeneratorState;
     generateDxf?: DxfGenerator | undefined;
-    openInEditor?: OpenInEditor | undefined;
+    openInLab?: OpenInLab | undefined;
     calibrate?: OpenCalibration | undefined;
 }
 
-export default function DownloadBar({ state, generateDxf, openInEditor, calibrate }: Props) {
+export default function DownloadBar({ state, generateDxf, openInLab, calibrate }: Props) {
     const hasErrors = state.validation.errors.length > 0;
     const svg = state.previewSvg;
     const base = printDownloadBase(state.target);
@@ -237,11 +237,11 @@ export default function DownloadBar({ state, generateDxf, openInEditor, calibrat
         }
     };
 
-    const handleOpenInEditor = async () => {
-        if (!openInEditor) return;
+    const handleOpenInLab = async () => {
+        if (!openInLab) return;
         setOpening(true);
         try {
-            await openInEditor(state.target, state.page);
+            await openInLab(state.target, state.page);
         } catch (error) {
             setOpening(false);
             toast({
@@ -285,16 +285,16 @@ export default function DownloadBar({ state, generateDxf, openInEditor, calibrat
                 </Button>
             </div>
             <div className={ACTIONS}>
-                {openInEditor && supportsCameraView(state.target) && (
+                {openInLab && supportsCameraView(state.target) && (
                     <Button
                         className="px-1.5"
-                        onClick={() => void handleOpenInEditor()}
+                        onClick={() => void handleOpenInLab()}
                         disabled={disabled || opening}
                         loading={opening}
-                        title="See the target through a camera and detect it in the editor"
+                        title="See the target through a camera and detect it in the lab"
                         icon={<Camera />}
                     >
-                        Open in editor
+                        Open in lab
                     </Button>
                 )}
                 <CalibrateButton target={state.target} calibrate={calibrate} disabled={disabled} />

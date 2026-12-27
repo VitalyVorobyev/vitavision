@@ -119,7 +119,7 @@ export { default as TargetConfigPanel } from "../src/components/targetgen/panels
 export { default as DownloadBar } from "../src/components/targetgen/panels/DownloadBar.tsx";
 
 /* ── Home specimens ────────────────────────────────────────────────────── */
-export { SpecBlog, SpecAlgorithms, SpecEditor, SpecTargets } from "../src/components/home/specimens/index.tsx";
+export { SpecBlog, SpecAlgorithms, SpecTargets } from "../src/components/home/specimens/index.tsx";
 
 /* ── Illustration primitives ───────────────────────────────────────────── */
 // Editorial-illustration chrome only (article figures, home specimens). Interactive UI uses

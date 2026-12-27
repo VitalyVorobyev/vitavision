@@ -5,17 +5,21 @@
  *
  * Every sitemap URL must answer 200 without a redirect and carry one title, one
  * description, its own canonical link and a reachable share image; unknown URLs must
- * answer 404. --sample N checks N pages spread over the sitemap. --smoke checks one page
- * of each kind and retries for up to 5 minutes, for use right after a deployment.
+ * answer 404, and the lab run pages and /editor 200 with a noindex tag. --sample N checks
+ * N pages spread over the sitemap. --smoke checks one page of each kind and retries for up
+ * to 5 minutes, for use right after a deployment.
  */
 import { parseArgs } from "node:util";
 import { SITE_URL } from "../../src/lib/content/publication.ts";
+import { labRunPath, RUN_LABS } from "../../src/lib/labRunLink.ts";
 import { onBase, pageProblems, readHead, sample, sitemapUrls, smokeUrls } from "./site-check.ts";
 
 const CONCURRENCY = 16;
 const REQUEST_TIMEOUT_MS = 20_000;
 const SMOKE_DEADLINE_MS = 5 * 60_000;
 const SMOKE_INTERVAL_MS = 10_000;
+/** Pages outside the sitemap that must answer 200 and stay out of search results. */
+const NOINDEX_PATHS = ["/editor", ...Object.keys(RUN_LABS).map(labRunPath)];
 const NOT_FOUND_PATHS = ["/nope-xyz", "/assets/nope.js"];
 
 const { values: options, positionals } = parseArgs({
@@ -77,6 +81,13 @@ async function checkSite(): Promise<{ checked: string; failures: string[] }> {
             return response.status === 200 && type === "image/png" ? [] : [`status ${response.status}, ${type}`];
         }),
     );
+    await forEachConcurrently(NOINDEX_PATHS, (path) =>
+        check(path, async () => {
+            const response = await get(SITE_URL + path);
+            if (response.status !== 200) return [`status ${response.status}, expected 200`];
+            return readHead(await response.text()).noindex ? [] : ["no noindex tag"];
+        }),
+    );
     await forEachConcurrently(NOT_FOUND_PATHS, (path) =>
         check(path, async () => {
             const { status } = await get(SITE_URL + path);
@@ -84,7 +95,7 @@ async function checkSite(): Promise<{ checked: string; failures: string[] }> {
         }),
     );
     return {
-        checked: `${urls.length} of ${all.length} pages, ${images.size} share images, ${NOT_FOUND_PATHS.length} unknown URLs`,
+        checked: `${urls.length} of ${all.length} pages, ${images.size} share images, ${NOINDEX_PATHS.length} noindex pages, ${NOT_FOUND_PATHS.length} unknown URLs`,
         failures,
     };
 }

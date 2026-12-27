@@ -1211,8 +1211,7 @@ console.log('PASS: pixel centres: caliper edges at 39.5 and 59.5, match boxes ce
 
 // The region the editor adds to the sample, read back as a run reads it.
 const seeded = (algo, sample, [, width, height]) => {
-    const feature = sampleRegion(algo, sample, []);
-    return resolveRegion(algo.region, [feature], null, { width, height }).region;
+    return resolveRegion(sampleRegion(algo, sample), { width, height });
 };
 const RAD = Math.PI / 180;
 
@@ -1360,8 +1359,8 @@ for (const [id, [algo, file, run]] of Object.entries(algos)) {
     // The editor runs an algorithm with the sample default for its sample, else the initial config.
     const config = algo.sampleDefaults?.[sampleKey] ?? algo.initialConfig;
     // The region the editor adds to the sample comes first in the feature list, as in the browser.
-    const seeded = sampleRegion(algo, sampleKey, []);
-    const region = seeded && resolveRegion(algo.region, [seeded], null, png).region;
+    const seeded = sampleRegion(algo, sampleKey);
+    const region = seeded && resolveRegion(seeded, png);
     const result = await run(new Uint8Array(png.data), png.width, png.height, config, region);
     const features = [...(seeded ? [seeded] : []), ...algo.toFeatures(result, 'run')];
     const kinds = {};
@@ -1588,7 +1587,7 @@ const { unwrapMaps } = await import(W + 'util.ts');
 const { withUncertainty } = await import(A + 'chessDetectorUi.ts');
 const { keepRunConfig } = await import(A + 'runConfig.ts');
 const { hasCovariance } = await import(SRC + 'store/editor/features.ts');
-const { featuresArraySchema } = await import(SRC + 'store/editor/featureSchema.ts');
+const { serializeFeatures } = await import(A + '../featureIo.ts');
 const mod = await import('@vitavision/calib-targets');
 await mod.default();
 
@@ -1677,9 +1676,9 @@ for (const [id, t] of Object.entries(targets)) {
         const notes = t.algo.diagnostics(result);
         const expected = on && !t.covariances ? ['The image noise could not be estimated.'] : [];
         if (!isDeepStrictEqual(notes.map((n) => n.detail ?? n.message), expected)) fail(id + ' ' + label + ': diagnostics ' + JSON.stringify(notes));
-        // The feature file keeps what the overlay draws.
-        const read = featuresArraySchema.parse(JSON.parse(JSON.stringify(features)));
-        if (read.filter(hasCovariance).length !== carried.length) fail(id + ' ' + label + ': the feature schema drops the covariance');
+        // The exported file keeps what the overlay draws.
+        const exported = JSON.parse(JSON.stringify(serializeFeatures(features))).features;
+        if (exported.filter(hasCovariance).length !== carried.length) fail(id + ' ' + label + ': the export drops the covariance');
         counts.push(label + ' ' + corners.length);
         if (label === 'uncertainty' && t.covariances) {
             let tightest = Infinity;

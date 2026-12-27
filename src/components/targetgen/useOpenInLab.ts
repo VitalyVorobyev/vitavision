@@ -3,11 +3,12 @@ import { useNavigate } from "react-router";
 
 import { useEditorStore } from "../../store/editor/useEditorStore";
 import { buildDeepLinkSearch } from "../../hooks/useEditorDeepLink";
+import { labOfAlgorithm, labRunPath } from "../../lib/labRunLink";
 import { DEFAULT_EFFECTS, DEFAULT_POSE } from "../../lib/camsim/camera";
 import { renderCameraView } from "../../lib/camsim/view";
 import { ringgridTargetJsonWasm } from "../../lib/wasm/wasmWorkerProxy";
 import { editorDetectionFor } from "./editorHandoff";
-import type { OpenInEditor } from "./panels/DownloadBar";
+import type { OpenInLab } from "./panels/DownloadBar";
 
 const TITLES: Record<string, string> = {
     chessboard: "chessboard",
@@ -18,12 +19,12 @@ const TITLES: Record<string, string> = {
 };
 
 /**
- * Open the editor on a simulated camera view of a generated target, with its detector selected
- * and configured for the printed board. The image goes through the editor store (a blob: URL),
- * the algorithm and config through the editor's deep link, so a reload keeps the detector and
- * falls back to the gallery.
+ * Open the run page of the detector's lab on a simulated camera view of a generated target, with the
+ * detector configured for the printed board. The image goes through the editor store (a blob: URL),
+ * the algorithm and config through the page's deep link, so a reload keeps the detector and falls
+ * back to the gallery.
  */
-export default function useOpenInEditor(): OpenInEditor {
+export default function useOpenInLab(): OpenInLab {
     const navigate = useNavigate();
     return useCallback(
         async (target, page) => {
@@ -36,7 +37,9 @@ export default function useOpenInEditor(): OpenInEditor {
             store.setSimulatedImage(rendered.url, rendered.width, rendered.height, name, rendered.view);
             store.setSelectedAlgorithmId(detection.algorithmId);
             store.setGalleryMode(false);
-            void navigate(`/editor${buildDeepLinkSearch("", detection.algorithmId, detection.config)}`);
+            const lab = labOfAlgorithm(detection.algorithmId);
+            const search = buildDeepLinkSearch("", detection.algorithmId, detection.config);
+            void navigate(lab === null ? "/labs" : labRunPath(lab) + search);
         },
         [navigate],
     );

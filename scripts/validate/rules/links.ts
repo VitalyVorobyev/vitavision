@@ -5,18 +5,19 @@
  * Scans `](/...)` markdown links and `href="/..."` HTML links, ignoring
  * fenced code blocks and inline code (a link inside a code sample is
  * illustrative text, not a real reference). Recognizes:
- *   - static routes: /, /blog, /atlas, /authors, /demos, /labs, /editor (any query
- *     string), /tools/target-generator, /tools/calibrate, /about
+ *   - static routes: /, /blog, /atlas, /authors, /demos, /labs (any query string), /tools/target-generator, /tools/calibrate, /about
  *   - /atlas/<slug>, /atlas/narratives/<slug> — slug must exist on disk
  *     (draft-inclusive, same namespace as rules/slugs.ts). A `#fragment`
  *     is checked against the target page's heading ids (warning only).
  *   - /blog/<slug>, /demos/<slug>, /labs/<slug> — slug must exist on disk.
+ *   - /labs/<slug>/run — the lab must also list algorithms.
  *   - /authors/<id> — id must exist in docs/papers/authors.yaml (merged-away
  *     ids included: `/authors/<old-id>` still redirects, per CLAUDE.md).
  *   - /papers/<id> — id must be a registry paper (`kind: paper`, or absent,
  *     in docs/papers/index.yaml — the same set `ctx.paperYears` indexes).
  *   - legacy /algorithms, /algorithms/models(/<slug>)?, /algorithms/<slug>,
  *     /concepts/<slug> — still redirect, so only a warning ("use /atlas/…").
+ *   - legacy /editor — redirects to a run page: a warning too ("use /labs/<slug>/run").
  *   - anything else with a leading "/" — error, unknown path prefix.
  *
  * Anchor-id computation uses github-slugger (the same slugger rehype-slug
@@ -38,7 +39,6 @@ const STATIC_ROUTES = new Set([
     "/authors",
     "/demos",
     "/labs",
-    "/editor",
     "/tools/target-generator",
     "/tools/calibrate",
     "/about",
@@ -192,12 +192,18 @@ export function linksRule(ctx: ValidationContext): Diagnostic[] {
                 continue;
             }
 
-            const labMatch = path.match(/^\/labs\/([^/]+)$/);
+            const labMatch = path.match(/^\/labs\/([^/]+?)(\/run)?$/);
             if (labMatch) {
+                const algorithms = bySlugKind.get(`lab:${labMatch[1]}`)?.data.algorithms;
                 if (!ctx.labSlugs.has(labMatch[1])) {
                     diagnostics.push({
                         level: "error",
                         message: `[${e.file}] broken link: ${href} (lab slug not found)`,
+                    });
+                } else if (labMatch[2] && !(Array.isArray(algorithms) && algorithms.length > 0)) {
+                    diagnostics.push({
+                        level: "error",
+                        message: `[${e.file}] broken link: ${href} (the lab lists no algorithms to run)`,
                     });
                 }
                 continue;
@@ -222,6 +228,14 @@ export function linksRule(ctx: ValidationContext): Diagnostic[] {
                         message: `[${e.file}] broken link: ${href} (registry paper not found)`,
                     });
                 }
+                continue;
+            }
+
+            if (path === "/editor") {
+                diagnostics.push({
+                    level: "warning",
+                    message: `[${e.file}] legacy link, use /labs/<slug>/run: ${href}`,
+                });
                 continue;
             }
 

@@ -2,53 +2,55 @@ import { useCallback, useEffect, useRef } from "react";
 import { toast } from "@vitavision/ui";
 import { v4 as uuidv4 } from "uuid";
 
-import { useEditorStore } from "../../../store/editor/useEditorStore";
+import { useEditorStore, type GalleryImage } from "../../../store/editor/useEditorStore";
 
-/** What a `FileDrop` does with the images it is given, in the two places the editor takes them. */
+/** Decode an image, to know that it can be shown and how large it is. */
+export function loadImage(src: string): Promise<HTMLImageElement> {
+    return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error(`Cannot load ${src}`));
+        image.src = src;
+    });
+}
+
+/** What the page does with the images a `FileDrop` gives it: each goes to the gallery, and a single one opens. */
 export function useImageFiles() {
-    const addGalleryImage = useEditorStore((s) => s.addGalleryImage);
-    const setImage = useEditorStore((s) => s.setImage);
+    const { addGalleryImage, setImage, setGalleryMode } = useEditorStore.getState();
 
-    // The blob URL of the image last opened onto the canvas: opening another orphans it, so it is revoked then.
-    const openedUrlRef = useRef<string | null>(null);
-    useEffect(
-        () => () => {
-            // The store revokes blob URLs it still holds when the editor is left; this one is already out of it.
-            if (openedUrlRef.current && useEditorStore.getState().imageSrc !== openedUrlRef.current) {
-                URL.revokeObjectURL(openedUrlRef.current);
-            }
-        },
-        [],
-    );
+    // The store drops the uploads when the page is left; one that decodes after that must not come back.
+    const mountedRef = useRef(false);
+    useEffect(() => {
+        mountedRef.current = true;
+        return () => {
+            mountedRef.current = false;
+        };
+    }, []);
 
-    /** Gallery: every image becomes a gallery entry. */
-    const addToGallery = useCallback(
-        (files: File[]) => {
+    const openFiles = useCallback(
+        async (files: File[]) => {
             for (const file of files) {
-                addGalleryImage({ id: uuidv4(), src: URL.createObjectURL(file), name: file.name, sampleId: "upload" });
+                const src = URL.createObjectURL(file);
+                try {
+                    const { width, height } = await loadImage(src);
+                    if (!mountedRef.current) {
+                        URL.revokeObjectURL(src);
+                        return;
+                    }
+                    const image: GalleryImage = { id: uuidv4(), src, name: file.name, sampleId: "upload" };
+                    addGalleryImage(image);
+                    if (files.length === 1) setImage(src, width, height, image.name, image.sampleId);
+                    else setGalleryMode(true);
+                } catch {
+                    URL.revokeObjectURL(src);
+                    toast({ title: `Cannot open ${file.name}`, tone: "error" });
+                }
             }
         },
-        [addGalleryImage],
-    );
-
-    /** Canvas: the first image replaces the one on the canvas. */
-    const openOnCanvas = useCallback(
-        (files: File[]) => {
-            const file = files[0];
-            if (!file) return;
-            if (openedUrlRef.current) URL.revokeObjectURL(openedUrlRef.current);
-            const url = URL.createObjectURL(file);
-            openedUrlRef.current = url;
-            const img = new Image();
-            // `setImage` clears the view; the stage opens the new image fit.
-            img.onload = () => setImage(url, img.width, img.height, file.name);
-            img.onerror = () => toast({ title: "Failed to load image", tone: "error" });
-            img.src = url;
-        },
-        [setImage],
+        [addGalleryImage, setImage, setGalleryMode],
     );
 
     const onReject = useCallback(() => toast({ title: "Only image files can be opened here", tone: "error" }), []);
 
-    return { addToGallery, openOnCanvas, onReject };
+    return { openFiles, onReject };
 }

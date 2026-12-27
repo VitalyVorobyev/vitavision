@@ -62,7 +62,7 @@ interface AtlasPageShellProps<F extends AtlasShellFrontmatter> {
     badges?: ReactNode;
     /** Rendered between the header and the article (models: implementations). */
     beforeArticle?: ReactNode;
-    /** Rendered right after the article (algorithms: the editor CTA). */
+    /** Rendered right after the article (algorithms: the lab CTA). */
     afterArticle?: ReactNode;
 }
 

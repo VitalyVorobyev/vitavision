@@ -26,6 +26,7 @@ import type { ScholarlyIndex } from "../src/generated/scholarly-index.ts";
 import { DEFAULT_DESCRIPTION } from "../src/components/seo/pageSeo.ts";
 import { domainLabel } from "../src/lib/atlas/domainOptions.ts";
 import { LAB_GROUPS } from "../src/lib/content/labGroups.ts";
+import { labRunPath, RUN_LABS } from "../src/lib/labRunLink.ts";
 import {
     absoluteUrl,
     comparePublicationDateDesc,
@@ -41,7 +42,15 @@ const EMPTY_ROOT = '<div id="root"></div>';
 const SHELL_TITLE = `<title>${SITE_NAME}</title>`;
 
 /** Routes App.tsx renders only on the client; each gets the empty shell so that its URL answers 200. */
-const CLIENT_ONLY_PATHS = ["/sign-in", "/sso-callback", "/admin", "/admin/drafts", "/admin/users", "/admin/analytics"];
+const CLIENT_ONLY_PATHS = [
+    "/editor",
+    "/sign-in",
+    "/sso-callback",
+    "/admin",
+    "/admin/drafts",
+    "/admin/users",
+    "/admin/analytics",
+];
 
 /** The page Vite built, before any prerendered page (the home page is written over it). */
 function readShell(): string {
@@ -155,7 +164,6 @@ async function main(): Promise<void> {
     // navbar, but every source strip and byline links to them.
     const paths = [
         "/",
-        "/editor",
         "/about",
         "/blog",
         ...posts.map((p) => `/blog/${p.slug}`),
@@ -176,11 +184,14 @@ async function main(): Promise<void> {
         "/tools/target-generator",
         "/tools/calibrate",
     ];
+    // The tool pages of the labs: prerendered like the others, but noindex and not in the sitemap.
+    const runPaths = Object.keys(RUN_LABS).map(labRunPath);
     const shell = readShell();
-    for (const path of paths) {
+    for (const path of [...paths, ...runPaths]) {
         const { head, html } = render(path, staticContent, papers, authors, scholarly);
-        if (!head.some((tag) => tag.startsWith('<link rel="canonical"'))) {
-            throw new Error(`${path} rendered without a canonical link: is it a "not found" page?`);
+        const expected = runPaths.includes(path) ? '<meta name="robots" content="noindex"' : '<link rel="canonical"';
+        if (!head.some((tag) => tag.startsWith(expected))) {
+            throw new Error(`${path} rendered without ${expected}>: is it a "not found" page?`);
         }
         writeDist(join(path, "index.html"), fillShell(shell, head, html));
     }
@@ -261,7 +272,7 @@ async function main(): Promise<void> {
     }
 
     console.log(
-        `postbuild: ${paths.length} static page(s), ${shareImages.length} share image(s), sitemap.xml and feeds generated in dist/`,
+        `postbuild: ${paths.length + runPaths.length} static page(s), ${shareImages.length} share image(s), sitemap.xml and feeds generated in dist/`,
     );
 }
 

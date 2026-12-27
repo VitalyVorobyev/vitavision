@@ -21,7 +21,6 @@ export function matchFeature(match: {
         source: "algorithm",
         algorithmId,
         runId,
-        readonly: true,
         ...geometry,
         label: score.toFixed(2),
         ...(contour && { contour }),

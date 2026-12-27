@@ -2,7 +2,7 @@
 
 Living status of the whole site. It overrides the repo's "work is driven from plan files" default (user decision,
 2026-08-23). Page-quality rows are in `backlog.md`, field coverage and ingestion order in `coverage.md` (both in
-`docs/atlas/`). Last refreshed 2026-12-26.
+`docs/atlas/`). Last refreshed 2026-12-27.
 
 ## Session protocol
 
@@ -16,10 +16,12 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 5. **PRs:** Claude opens and merges them, no codex review; one at a time, substantial (every `main` commit deploys).
 6. At the end, update the milestones table and record lasting decisions.
 
-## Current state (2026-12-26)
+## Current state (2026-12-27)
 
-- **Site** (static, Cloudflare): home, blog (3 posts), Atlas, labs (13), demos (2), image editor (12 WASM algorithms),
-  target generator.
+- **Site** (static, Cloudflare): home, blog (3 posts), Atlas, labs (13), demos (2), 12 WASM algorithms on the run pages of six
+  labs (`/labs/<slug>/run`), target generator, camera calibration.
+- **2026-12-27:** `/editor` was retired into the labs. Its old links go to the run page of the algorithm's lab; the
+  manual annotation tools and the import of drawn shapes were removed.
 - **Atlas:** 217 pages (92 algorithms, 83 models, 42 concepts; 13 canonical, 3 historical), 19 narratives, 253 sources
   (251 papers, 2 repos), 231 research notes (122 v2, 109 v1).
 - **Verification:** all 217 pages `verified`, no open finding; 89 note ledgers.
@@ -59,7 +61,7 @@ Done. New pages: `shape-based-matching`, `nister-five-point`, `schweighofer-pinz
 `laser-triangulation`. New narratives: `camera-pose-propose-then-choose`, `measuring-with-a-camera`;
 `calibration-changed-the-target` extended with the wave 5 pages. `bun run atlas:reachability` lists pages that no
 narrative and no concept leads to: none (26 before). A new page ships with a way to reach it, or with a reason in
-`reachability-exceptions.yaml`. `aruco-fiducial-markers` has no editor link: the editor's ChArUco detector reads
+`reachability-exceptions.yaml`. `aruco-fiducial-markers` has no lab link: the site's ChArUco detector reads
 markers inside chessboard cells, not by the page's contour method.
 
 ## Open items
@@ -78,7 +80,7 @@ markers inside chessboard cells, not by the page's contour method.
   a pixel here. Both are questions for the libraries.
 - Calibration, input: a photo turned by a program that left no orientation tag is not recognised. No
   test yet in Safari, Firefox or on a phone.
-- An editor for phones. Faster first paint through hydration.
+- Lab run pages for phones. Faster first paint through hydration.
 - More canonical pages (`pinhole-camera-model`, `homography`, `ransac` first); a second `atlas-audit` pass over BL-001.
 - Page candidates: RSD (Barnes 2008) and position-based visual servoing (ecosystem-map gaps); absolute orientation
   (Horn 1987), which would support a link to `icp-registration`.

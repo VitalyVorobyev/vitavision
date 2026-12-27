@@ -87,7 +87,7 @@ For symmetric relation types (`compared_with`, `alternative_formulation_of`, `pa
 - Omitted = normal published page (default).
 - `quality: "stub"` = public placeholder; reader-visible warning badge.
 - `quality: "canonical"` = flagship reviewed page; reader-visible badge; passes stricter validation (sources, prerequisites, no TODO).
-- `quality: "historical"` = preserved for citation/lineage; method is superseded for practical use. Renders a "Historical" badge and a prominent "Superseded by" link derived from the page's `relations[]`. Body is trimmed to `# Goal` + `# Historical context` + `# References` only — no `# Algorithm`, no `# Implementation`, no `# Remarks`. Requires at least one `relations[]` entry of type `generalized_by` with `confidence: high`. Drops `editorAlgorithmId` (no Try-in-editor CTA) and any `relations[type=compared_with]` entry.
+- `quality: "historical"` = preserved for citation/lineage; method is superseded for practical use. Renders a "Historical" badge and a prominent "Superseded by" link derived from the page's `relations[]`. Body is trimmed to `# Goal` + `# Historical context` + `# References` only — no `# Algorithm`, no `# Implementation`, no `# Remarks`. Requires at least one `relations[]` entry of type `generalized_by` with `confidence: high`. Drops `editorAlgorithmId` (no "Try in the lab" button) and any `relations[type=compared_with]` entry.
 
 `draft: true` remains the publication gate. Do not introduce `status:` or `review:` fields.
 
@@ -213,7 +213,7 @@ section to public pages — never publish from a raw LLM summary.
 
 ## Architecture Overview
 
-Static computer vision web app: image annotation editor + WASM algorithm runner. **No backend** — all processing is client-side.
+Static computer vision web app: writing, the Atlas, and tools that run WASM algorithms on images. **No backend** — all processing is client-side.
 
 ### Tech Stack
 - **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS v4 + react-router
@@ -231,21 +231,23 @@ Static computer vision web app: image annotation editor + WASM algorithm runner.
 - `/blog`, `/blog/:slug` — Blog
 - `/atlas` — the Atlas (views via `?view=`: catalog grid/list, graph, narratives, people, papers; `?kind=` filters); `/atlas/:slug` — algorithm/model/concept page; `/atlas/narratives/:slug` — narrative
 - `/authors/:id`, `/papers/:id` — author and paper pages (unlisted registers; `/authors` redirects to the People view)
-- `/demos`, `/demos/:slug` — Demos
-- `/editor` — Main image editor; `/tools/target-generator` — calibration target generator
+- `/labs`, `/labs/:slug` — Labs hub and one page per library; `/labs/:slug/run` — run page of a lab with algorithms (noindex, not in the sitemap)
+- `/demos/:slug` — Demos (`/demos` redirects to `/labs`)
+- `/tools/target-generator` — calibration target generator; `/tools/calibrate` — camera calibration
+- `/editor` — redirects to the run page of the lab that owns `?algo=` (`src/lib/editorRedirect.ts`)
 - `/about`, `/sign-in`, `/admin/*` (drafts, users, analytics)
 - `/algorithms/*`, `/concepts/*` — legacy redirects into `/atlas`
 
-### Editor Layout (`src/pages/Editor.tsx`)
-Two modes via `galleryMode` in the Zustand store:
+### Run Page Layout (`src/pages/LabRun.tsx`)
+`useRunLab()` gives the lab of the route; the picker and gallery show only its algorithms and samples. The labs are listed in `RUN_LABS` (`src/lib/labRunLink.ts`), which `content:validate` compares with `content/labs/*.md`; every link to a run page goes through `buildLabRunLink`. The code keeps the name `editor` in its folders. Two modes via `galleryMode` in the Zustand store:
 1. **Gallery mode** — `EditorGallery` for browsing/uploading images
-2. **Editor mode** — three-panel layout:
-   - Left: tool palette, zoom, import/export JSON
-   - Center: `CanvasWorkspace` (react-konva, pan/zoom); `FeatureLayer` renders features; `HeatmapLayer` renders FRST heatmap overlay
+2. **Image mode** — three-panel layout:
+   - Left: select, and the box or line tool when the algorithm runs on a region
+   - Center: `CanvasWorkspace` (stage2d: pan, zoom, result overlays, heatmap)
    - Right: `EditorRightPanel` — scrollable guided rail (hint → algorithm → config → run/summary → features)
 
 ### Feature Model
-Every drawn or detected item is a `Feature` union type with a `source` field (`'manual'` | `'algorithm'`). Algorithm features are `readonly: true` and tagged with `algorithmId` + `runId`. Use `replaceAlgorithmFeatures(algorithmId, features)` to swap a run's results without touching manual features.
+Every detected item, and the hand-drawn region, is a `Feature` union type with a `source` field (`'manual'` | `'algorithm'`). Algorithm features are tagged with `algorithmId` + `runId`. Use `replaceAlgorithmFeatures(algorithmId, features)` to swap a run's results without touching manual features.
 
 ### Algorithm Plugin System
 All algorithms run client-side via WASM (`executionModes: ["wasm"]`). Add a new CV algorithm by:
@@ -255,7 +257,7 @@ All algorithms run client-side via WASM (`executionModes: ["wasm"]`). Add a new 
    - `summary(result)` → label/value pairs for the run summary UI
    - `ConfigComponent` → React form for the algorithm's config
    - `region` (optional) → the algorithm runs on a hand-drawn box or line; `sampleRegions` holds the one a sample starts with (`algorithms/region.ts`)
-2. Registering in `src/components/editor/algorithms/registry.ts`
+2. Registering in `src/components/editor/algorithms/registry.ts`, and adding its id to `ALGORITHM_SAMPLES` and its lab in `src/lib/labRunLink.ts` and to the lab's `algorithms` frontmatter
 3. Adding WASM handler in `src/lib/wasm/wasmWorker.ts` — **always start from WASM module defaults and deep-merge user overrides** to avoid missing required fields.
 
 Currently registered: `chess-corners`, `chessboard`, `charuco`, `markerboard`, `ringgrid`, `radsym`, `puzzleboard`, `puzzlepole`, `template-match`, `shape-match`, `caliper`, `laser-stripe`.

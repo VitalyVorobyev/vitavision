@@ -11,20 +11,20 @@ export const FEATURE_FILE_VERSION = 3;
 /** One exported feature: the app's JSON export strips ids and internal flags, keeps the rest. */
 export type ExportedFeature = Record<string, unknown> & { type: string };
 
-/** Algorithm id -> the sample the "Try in the editor" CTA (src/pages/AlgorithmPost.tsx) opens. */
-export const ALGORITHM_SAMPLES: Record<string, { sample: string; title: string }> = {
-    "chess-corners": { sample: "chessboard", title: "ChESS Corners" },
-    chessboard: { sample: "chessboard", title: "Chessboard" },
-    charuco: { sample: "charuco", title: "ChArUco" },
-    markerboard: { sample: "markerboard", title: "Marker Board" },
-    ringgrid: { sample: "ringgrid", title: "Ring Grid" },
-    radsym: { sample: "ringgrid", title: "Radial Symmetry" },
-    puzzleboard: { sample: "puzzleboard", title: "PuzzleBoard" },
-    puzzlepole: { sample: "puzzlepole", title: "PuzzlePole" },
-    "template-match": { sample: "parts", title: "Template Match" },
-    "shape-match": { sample: "parts", title: "Shape Match" },
-    caliper: { sample: "plate", title: "Caliper" },
-    "laser-stripe": { sample: "laser", title: "Laser Stripe" },
+/** Algorithm id -> its lab and the sample the "Try in the lab" link of an Atlas page opens. */
+export const ALGORITHM_SAMPLES: Record<string, { lab: string; sample: string; title: string }> = {
+    "chess-corners": { lab: "chess-corners", sample: "chessboard", title: "ChESS Corners" },
+    chessboard: { lab: "calib-targets", sample: "chessboard", title: "Chessboard" },
+    charuco: { lab: "calib-targets", sample: "charuco", title: "ChArUco" },
+    markerboard: { lab: "calib-targets", sample: "markerboard", title: "Marker Board" },
+    ringgrid: { lab: "ringgrid", sample: "ringgrid", title: "Ring Grid" },
+    radsym: { lab: "radsym", sample: "ringgrid", title: "Radial Symmetry" },
+    puzzleboard: { lab: "calib-targets", sample: "puzzleboard", title: "PuzzleBoard" },
+    puzzlepole: { lab: "calib-targets", sample: "puzzlepole", title: "PuzzlePole" },
+    "template-match": { lab: "corrmatch-rs", sample: "parts", title: "Template Match" },
+    "shape-match": { lab: "vision-metrology", sample: "parts", title: "Shape Match" },
+    caliper: { lab: "vision-metrology", sample: "plate", title: "Caliper" },
+    "laser-stripe": { lab: "vision-metrology", sample: "laser", title: "Laser Stripe" },
 };
 
 export const canvas = (page: Page): Locator => page.getByTestId("editor-canvas");
@@ -32,12 +32,19 @@ export const canvas = (page: Page): Locator => page.getByTestId("editor-canvas")
 /** The stage toolbar's zoom menu button: "Fit" while the view is fit, otherwise the percentage ("100%"). */
 export const zoomReadout = (page: Page): Locator => page.getByRole("button", { name: /^(Fit|\d+(\.\d)?%)$/ });
 
-/** Open the editor on a sample through the deep link (it loads the image, it does not run). */
+/**
+ * Open the run page of the algorithm's lab on a sample through the deep link (it loads the image, it
+ * does not run). Without `algo`, the lab is that of the first algorithm that starts with the sample.
+ */
 export async function openEditor(page: Page, params: { sample: string; algo?: string }): Promise<void> {
     const query = new URLSearchParams();
     if (params.algo) query.set("algo", params.algo);
     query.set("sample", params.sample);
-    await page.goto(`/editor?${query.toString()}`);
+    const algorithm = params.algo
+        ? ALGORITHM_SAMPLES[params.algo]
+        : Object.values(ALGORITHM_SAMPLES).find((entry) => entry.sample === params.sample);
+    if (!algorithm) throw new Error(`no lab for ${query.toString()}`);
+    await page.goto(`/labs/${algorithm.lab}/run?${query.toString()}`);
     // The canvas workspace only exists once the sample is loaded (gallery mode is left).
     await expect(canvas(page)).toBeVisible();
 }
@@ -113,16 +120,9 @@ export async function readPixelReadout(page: Page): Promise<{ x: number; y: numb
     return { x: Number(match[1]), y: Number(match[2]) };
 }
 
-/** Open the collapsible annotation tool group, then pick a tool. */
-export async function pickTool(
-    page: Page,
-    tool: "select" | "point" | "line" | "polyline" | "polygon" | "bbox" | "ellipse",
-): Promise<void> {
+/** Pick a canvas tool; they are there for an algorithm that runs on a drawn region. */
+export async function pickTool(page: Page, tool: "select" | "region"): Promise<void> {
     const target = page.getByTestId(`tool-${tool}`);
-    if (tool !== "select") {
-        const expander = page.getByRole("button", { name: "Annotation tools" });
-        if (await expander.isVisible()) await expander.click();
-    }
     await target.click();
     await expect(target).toHaveAttribute("aria-pressed", "true");
 }

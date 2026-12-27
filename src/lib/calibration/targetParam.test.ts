@@ -22,6 +22,16 @@ describe("a target in the page's address", () => {
         expect(decodeTarget(encodeTarget(target))).toEqual(target);
     });
 
+    it("a sparse ring grid scaled on the screen comes through with readable sizes", () => {
+        const ring = defaultCalibrationTarget("ringgrid") as Extract<CalibrationTarget, { kind: "ringgrid" }>;
+        const third = { ...ring.config, codePeriod: 4, pitchMm: 8 / 3, rows: 140 };
+        expect(decodeTarget(encodeTarget({ ...ring, config: third }))).toEqual({
+            ...ring,
+            config: { ...third, pitchMm: 2.66667 },
+        });
+        expect(decodeTarget(encodeTarget({ ...ring, config: { ...third, codePeriod: 0 } }))).toBeNull();
+    });
+
     it.each([
         ["nothing", null],
         ["other text", "chessboard"],

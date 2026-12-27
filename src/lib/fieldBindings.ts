@@ -78,3 +78,7 @@ export function choiceProps<TValue extends string>(
 export function fieldGridClass(columns?: 1 | 2): string {
     return columns === 2 ? "grid grid-cols-2 gap-x-3 gap-y-2" : "grid gap-y-2";
 }
+
+/** `className` of a `SegmentedControl` that fills its column, its segments sharing the width. */
+export const SEGMENTS_FILL =
+    "flex w-full [&>label]:flex-1 [&>label]:justify-center [&>label]:px-1 [&>label]:text-center";

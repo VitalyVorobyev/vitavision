@@ -1,41 +1,19 @@
 import { useEffect, useState } from "react";
-import { Aperture, Download, Archive, Maximize, Camera } from "lucide-react";
+import { Aperture, Archive, Maximize, Camera } from "lucide-react";
 import JSZip from "jszip";
 import { Button, Callout, toast } from "@vitavision/ui";
 import { supportsCameraView } from "../../../lib/camsim/targetGeometry";
 import { CALIBRATE_TITLE } from "../../../lib/calibrateLink";
 import { downloadBlob } from "../../../lib/downloadBlob";
 import { rasterizeSvgToPng } from "../pngRasterizer";
+import { printDownloadBase } from "../downloadNames";
 import { realisedTarget, screenDownloadBase } from "../screenTarget";
 import FullscreenTarget from "./FullscreenTarget";
 import { useFullscreenWarnings } from "./useFullscreenWarnings";
 import type { TargetConfig, PageConfig, TargetGeneratorState } from "../types";
 
-function buildFilename(state: TargetGeneratorState, ext: string): string {
-    const t = state.target;
-    let dims: string;
-    switch (t.targetType) {
-        case "chessboard":
-            dims = `${t.config.innerRows}x${t.config.innerCols}`;
-            break;
-        case "charuco":
-            dims = `${t.config.rows}x${t.config.cols}`;
-            break;
-        case "markerboard":
-            dims = `${t.config.innerRows}x${t.config.innerCols}`;
-            break;
-        case "ringgrid":
-            dims = `${t.config.rows}x${t.config.longRowCols}`;
-            break;
-        case "puzzleboard":
-            dims = `${t.config.rows}x${t.config.cols}`;
-            break;
-        case "puzzlepole":
-            dims = `${t.config.circumferenceSquares}x${t.config.axialSquares}`;
-            break;
-    }
-    return `vitavision_${t.targetType}_${dims}.${ext}`;
-}
+/** What to do with the target besides saving it: one row, however many actions apply. */
+const ACTIONS = "grid auto-cols-fr grid-flow-col gap-2 empty:hidden";
 
 /** Opens the calibration page with the target filled in; not shown for a target it does not take. */
 function CalibrateButton({
@@ -50,7 +28,7 @@ function CalibrateButton({
     if (!calibrate || target.targetType === "puzzlepole") return null;
     return (
         <Button
-            className="w-full"
+            className="px-1.5"
             onClick={() => calibrate(target)}
             disabled={disabled}
             title="Calibrate from photos of this target"
@@ -104,45 +82,47 @@ function ScreenDownloads({
 
     return (
         <div className="space-y-2">
-            <Button
-                variant="primary"
-                className="w-full"
-                onClick={saveBoth}
-                disabled={disabled}
-                title="Download the PNG and its JSON sidecar"
-                icon={<Archive />}
-            >
-                Download PNG + JSON
-            </Button>
-            <div className="grid grid-cols-2 gap-2">
-                <Button onClick={savePng} disabled={disabled} title="Download PNG" icon={<Download />}>
+            <div className="grid grid-cols-[1fr_auto_auto] gap-2">
+                <Button
+                    variant="primary"
+                    onClick={saveBoth}
+                    disabled={disabled}
+                    title="Download the PNG and its JSON sidecar"
+                    icon={<Archive />}
+                >
+                    Download PNG + JSON
+                </Button>
+                <Button onClick={savePng} disabled={disabled} title="Download PNG">
                     PNG
                 </Button>
-                <Button onClick={saveJson} disabled={disabled} title="Download JSON sidecar" icon={<Download />}>
+                <Button
+                    onClick={saveJson}
+                    disabled={disabled}
+                    title="Download the JSON sidecar: the drawn geometry to calibrate with. Keep it next to the PNG."
+                >
                     JSON
                 </Button>
             </div>
-            <p className="text-[11px] leading-5 text-fg-muted">
-                Keep the JSON next to the PNG: it records the realised geometry to calibrate with.
-            </p>
-            <Button
-                className="w-full"
-                onClick={showFullscreen}
-                disabled={disabled || !document.fullscreenEnabled}
-                title={
-                    document.fullscreenEnabled
-                        ? "Show the target full screen at one image pixel per screen pixel"
-                        : "Fullscreen is not available in this browser"
-                }
-                icon={<Maximize />}
-            >
-                Show fullscreen
-            </Button>
-            <CalibrateButton
-                target={result ? realisedTarget(state.target, result.geometry) : state.target}
-                calibrate={calibrate}
-                disabled={disabled}
-            />
+            <div className={ACTIONS}>
+                <Button
+                    className="px-1.5"
+                    onClick={showFullscreen}
+                    disabled={disabled || !document.fullscreenEnabled}
+                    title={
+                        document.fullscreenEnabled
+                            ? "Show the target full screen at one image pixel per screen pixel"
+                            : "Fullscreen is not available in this browser"
+                    }
+                    icon={<Maximize />}
+                >
+                    Show fullscreen
+                </Button>
+                <CalibrateButton
+                    target={result ? realisedTarget(state.target, result.geometry) : state.target}
+                    calibrate={calibrate}
+                    disabled={disabled}
+                />
+            </div>
             {result && warnings.length > 0 && (
                 <Callout tone="warning" title="Not a 1:1 match for this display" className="text-xs">
                     <ul className="flex flex-col gap-1">
@@ -197,13 +177,14 @@ interface Props {
 export default function DownloadBar({ state, generateDxf, openInEditor, calibrate }: Props) {
     const hasErrors = state.validation.errors.length > 0;
     const svg = state.previewSvg;
+    const base = printDownloadBase(state.target);
     const [generatingDxf, setGeneratingDxf] = useState(false);
     const [zipping, setZipping] = useState(false);
     const [opening, setOpening] = useState(false);
 
     const handleSvg = () => {
         if (!svg) return;
-        downloadBlob(new Blob([svg], { type: "image/svg+xml" }), buildFilename(state, "svg"));
+        downloadBlob(new Blob([svg], { type: "image/svg+xml" }), `${base}.svg`);
     };
 
     // Deliberately rasterizes the app's own preview SVG (which already has
@@ -216,7 +197,7 @@ export default function DownloadBar({ state, generateDxf, openInEditor, calibrat
     const handlePng = async () => {
         if (!svg) return;
         const blob = await rasterizeSvgToPng(svg, state.page.pngDpi);
-        downloadBlob(blob, buildFilename(state, "png"));
+        downloadBlob(blob, `${base}.png`);
     };
 
     const handleDxf = async () => {
@@ -224,7 +205,7 @@ export default function DownloadBar({ state, generateDxf, openInEditor, calibrat
         setGeneratingDxf(true);
         try {
             const dxf = await generateDxf(state.target, state.page);
-            downloadBlob(new Blob([dxf], { type: "application/dxf" }), buildFilename(state, "dxf"));
+            downloadBlob(new Blob([dxf], { type: "application/dxf" }), `${base}.dxf`);
         } catch (error) {
             console.error("Failed to generate DXF", error);
         } finally {
@@ -234,7 +215,7 @@ export default function DownloadBar({ state, generateDxf, openInEditor, calibrat
 
     const handleJson = () => {
         const json = JSON.stringify({ target: state.target, page: state.page }, null, 2);
-        downloadBlob(new Blob([json], { type: "application/json" }), buildFilename(state, "json"));
+        downloadBlob(new Blob([json], { type: "application/json" }), `${base}.json`);
     };
 
     const handleZip = async () => {
@@ -242,7 +223,6 @@ export default function DownloadBar({ state, generateDxf, openInEditor, calibrat
         setZipping(true);
         try {
             const zip = new JSZip();
-            const base = buildFilename(state, "").replace(/\.$/, "");
             zip.file(`${base}.svg`, svg);
             zip.file(`${base}.json`, JSON.stringify({ target: state.target, page: state.page }, null, 2));
             zip.file(`${base}.dxf`, await generateDxf(state.target, state.page));
@@ -279,25 +259,6 @@ export default function DownloadBar({ state, generateDxf, openInEditor, calibrat
 
     return (
         <div className="space-y-2">
-            <div className="grid grid-cols-2 gap-2">
-                <Button onClick={handleSvg} disabled={disabled} title="Download SVG" icon={<Download />}>
-                    SVG
-                </Button>
-                <Button onClick={() => void handlePng()} disabled={disabled} title="Download PNG" icon={<Download />}>
-                    PNG
-                </Button>
-                <Button onClick={handleJson} disabled={disabled} title="Download config JSON" icon={<Download />}>
-                    JSON
-                </Button>
-                <Button
-                    onClick={() => void handleDxf()}
-                    disabled={dxfDisabled}
-                    title="Download DXF"
-                    icon={<Download />}
-                >
-                    DXF
-                </Button>
-            </div>
             <Button
                 variant="primary"
                 className="w-full"
@@ -307,21 +268,37 @@ export default function DownloadBar({ state, generateDxf, openInEditor, calibrat
                 title="Download all formats as ZIP"
                 icon={<Archive />}
             >
-                {zipping ? "Bundling…" : "Download All (ZIP)"}
+                {zipping ? "Bundling…" : "Download all (ZIP)"}
             </Button>
-            {openInEditor && supportsCameraView(state.target) && (
-                <Button
-                    className="w-full"
-                    onClick={() => void handleOpenInEditor()}
-                    disabled={disabled || opening}
-                    loading={opening}
-                    title="See the target through a camera and detect it in the editor"
-                    icon={<Camera />}
-                >
-                    Open in editor
+            <div className="grid grid-cols-4 gap-2">
+                <Button onClick={handleSvg} disabled={disabled} title="Download SVG">
+                    SVG
                 </Button>
-            )}
-            <CalibrateButton target={state.target} calibrate={calibrate} disabled={disabled} />
+                <Button onClick={() => void handlePng()} disabled={disabled} title="Download PNG">
+                    PNG
+                </Button>
+                <Button onClick={() => void handleDxf()} disabled={dxfDisabled} title="Download DXF">
+                    DXF
+                </Button>
+                <Button onClick={handleJson} disabled={disabled} title="Download config JSON">
+                    JSON
+                </Button>
+            </div>
+            <div className={ACTIONS}>
+                {openInEditor && supportsCameraView(state.target) && (
+                    <Button
+                        className="px-1.5"
+                        onClick={() => void handleOpenInEditor()}
+                        disabled={disabled || opening}
+                        loading={opening}
+                        title="See the target through a camera and detect it in the editor"
+                        icon={<Camera />}
+                    >
+                        Open in editor
+                    </Button>
+                )}
+                <CalibrateButton target={state.target} calibrate={calibrate} disabled={disabled} />
+            </div>
         </div>
     );
 }

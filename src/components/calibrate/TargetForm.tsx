@@ -7,10 +7,11 @@ import {
     type CalibrationTarget,
 } from "../../lib/calibration/target";
 import { TARGET_FIELDS, TARGET_LABELS, type NumberField } from "../../lib/calibration/targetFields";
-import { choiceProps, fieldGridClass } from "../../lib/fieldBindings";
+import { choiceProps, fieldGridClass, SEGMENTS_FILL } from "../../lib/fieldBindings";
 import { arucoDictionariesWasm } from "../../lib/wasm/wasmWorkerProxy";
 import { arucoDictionaryLabel, sortArucoDictionaries } from "../targetgen/arucoDictionaries";
 import { defaultCircles, RINGGRID_LATTICE_DEFAULTS } from "../targetgen/reducer";
+import { RINGGRID_CODING_OPTIONS, ringgridCoding, ringgridCodingFields } from "../targetgen/ringgridTarget";
 import type { MarkerBoardConfig } from "../targetgen/types";
 
 const KIND_OPTIONS = CALIBRATION_TARGET_KINDS.map((kind) => ({ value: kind, label: TARGET_LABELS[kind] }));
@@ -118,6 +119,7 @@ export default function TargetForm({ target, onChange }: Props) {
                         <Field label="Lattice" as="group">
                             <SegmentedControl
                                 aria-label="Lattice"
+                                className={SEGMENTS_FILL}
                                 value={target.config.lattice}
                                 options={[
                                     { value: "hex", label: "Hex" },
@@ -129,12 +131,10 @@ export default function TargetForm({ target, onChange }: Props) {
                         <Field label="Markers" as="group">
                             <SegmentedControl
                                 aria-label="Markers"
-                                value={target.config.marking}
-                                options={[
-                                    { value: "coded", label: "Coded" },
-                                    { value: "plain", label: "Plain" },
-                                ]}
-                                onValueChange={(marking) => update({ marking })}
+                                className={SEGMENTS_FILL}
+                                {...choiceProps(ringgridCoding(target.config), RINGGRID_CODING_OPTIONS, (coding) =>
+                                    update(ringgridCodingFields(coding, target.config.codePeriod)),
+                                )}
                             />
                         </Field>
                     </>

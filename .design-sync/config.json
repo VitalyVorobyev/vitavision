@@ -28,7 +28,6 @@
 
     "VitavisionLogo": "src/components/shared/VitavisionLogo.tsx",
     "ZoomControls": "src/components/shared/ZoomControls.tsx",
-    "CanvasControlsHint": "src/components/shared/CanvasControlsHint.tsx",
 
     "DifficultyBadge": "src/components/blog/DifficultyBadge.tsx",
     "TagFilter": "src/components/blog/TagFilter.tsx",
@@ -51,7 +50,6 @@
     "DemoCover": "src/components/demos/DemoCover.tsx",
     "DemoThumbnail": "src/components/demos/DemoThumbnail.tsx",
 
-    "TargetPreview": "src/components/targetgen/TargetPreview.tsx",
     "TargetTypeSelector": "src/components/targetgen/panels/TargetTypeSelector.tsx",
     "PaperConfig": "src/components/targetgen/panels/PaperConfig.tsx",
     "TargetConfigPanel": "src/components/targetgen/panels/TargetConfigPanel.tsx",

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import SeoHead from "../components/seo/SeoHead";
 import { TARGET_GENERATOR_SEO } from "../components/seo/pageSeo.ts";
 import TargetTypeSelector from "../components/targetgen/panels/TargetTypeSelector";
+import { MediumSwitch } from "../components/targetgen/panels/ScreenConfig";
 import TargetConfigPanel from "../components/targetgen/panels/TargetConfigPanel";
 import TargetPreview from "../components/targetgen/TargetPreview";
 import TargetGeneratorWizard from "../components/targetgen/TargetGeneratorWizard";
@@ -57,17 +58,24 @@ export default function TargetGenerator() {
                 />
             ) : (
                 <div className="flex h-[calc(100vh-64px)] overflow-hidden animate-in fade-in">
-                    <div className="w-40 lg:w-56 border-r border-line bg-surface overflow-y-auto shrink-0">
+                    <aside
+                        aria-label="Target"
+                        className="flex w-40 shrink-0 flex-col gap-3 overflow-y-auto border-r border-line bg-surface p-3 lg:w-56"
+                    >
+                        <MediumSwitch medium={state.medium} dispatch={dispatch} />
                         <TargetTypeSelector
                             selected={state.target.targetType}
                             dispatch={dispatch}
                             medium={state.medium}
                         />
-                    </div>
+                    </aside>
 
                     <TargetPreview state={state} dispatch={dispatch} />
 
-                    <div className="w-80 border-l border-line bg-surface overflow-y-auto shrink-0">
+                    <aside
+                        aria-label="Settings"
+                        className="w-80 shrink-0 overflow-y-auto border-l border-line bg-surface"
+                    >
                         <DensityProvider value="compact">
                             <TargetConfigPanel
                                 state={state}
@@ -79,7 +87,7 @@ export default function TargetGenerator() {
                                 arucoDictionaries={arucoDictionaries}
                             />
                         </DensityProvider>
-                    </div>
+                    </aside>
                 </div>
             )}
         </>

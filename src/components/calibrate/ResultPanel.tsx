@@ -32,7 +32,7 @@ import {
 import { WEAK_TILT_DEG } from "../../lib/calibration/tilt";
 import { downloadBlob } from "../../lib/downloadBlob";
 import { exportCalibrationWasm } from "../../lib/wasm/wasmWorkerProxy";
-import Hint from "./Hint";
+import Hint from "../shared/Hint";
 import type { CalibrationRun } from "./useAutoCalibrate";
 import { decimalsFor, fixed, NO_SIGMA_TEXT, problemText, px } from "./text";
 

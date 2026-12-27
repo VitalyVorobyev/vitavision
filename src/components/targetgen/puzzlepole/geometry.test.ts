@@ -9,7 +9,7 @@ import {
 } from "./geometry";
 import { DEFAULT_PUZZLEPOLE } from "../reducer";
 import { toPrintableDocument } from "../printableDocument";
-import { PUZZLEPOLE_PRESETS } from "../presets";
+import { PUZZLEPOLE_CASES } from "../../../test/fixtures/targets";
 
 // A slice of the real `puzzlepole_periods()` table (calib-targets 0.15.1);
 // scripts/test-target-generators.ts checks the app against the full live one.
@@ -89,9 +89,9 @@ describe("puzzlepole geometry", () => {
     });
 
     it("maps onto the library's puzzlepole spec", () => {
-        const preset = PUZZLEPOLE_PRESETS[1];
-        if (!preset) throw new Error("PUZZLEPOLE_PRESETS[1] is missing");
-        const doc = toPrintableDocument(preset.target, preset.page);
+        const medium = PUZZLEPOLE_CASES[1];
+        if (!medium) throw new Error("PUZZLEPOLE_CASES[1] is missing");
+        const doc = toPrintableDocument({ targetType: "puzzlepole", config: medium.config }, medium.page);
         expect(doc.target).toEqual({
             kind: "puzzlepole",
             circumference_squares: 24,
@@ -104,14 +104,12 @@ describe("puzzlepole geometry", () => {
         expect(doc.page.orientation).toBe("portrait");
     });
 
-    it("keeps each preset on a supported period and inside its own page", () => {
-        for (const preset of PUZZLEPOLE_PRESETS) {
-            expect(preset.target.targetType).toBe("puzzlepole");
-            if (preset.target.targetType !== "puzzlepole") continue;
-            const { widthMm, heightMm } = puzzlepoleBoardSizeMm(preset.target.config);
-            const [pageW, pageH] = preset.page.orientation === "landscape" ? [297, 210] : [210, 297];
-            expect(widthMm).toBeLessThanOrEqual(pageW - 2 * preset.page.marginMm);
-            expect(heightMm).toBeLessThanOrEqual(pageH - 2 * preset.page.marginMm);
+    it("keeps each test strip inside its own page", () => {
+        for (const { config, page } of PUZZLEPOLE_CASES) {
+            const { widthMm, heightMm } = puzzlepoleBoardSizeMm(config);
+            const [pageW, pageH] = page.orientation === "landscape" ? [297, 210] : [210, 297];
+            expect(widthMm).toBeLessThanOrEqual(pageW - 2 * page.marginMm);
+            expect(heightMm).toBeLessThanOrEqual(pageH - 2 * page.marginMm);
         }
     });
 });

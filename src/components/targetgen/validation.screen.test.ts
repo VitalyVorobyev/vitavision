@@ -29,7 +29,7 @@ describe("validateScreenConfig", () => {
     });
 
     it("rejects a non-positive pixel pitch and a bad margin, accepts a blank margin", () => {
-        expect(validateScreenConfig(chess, { ...screen, pixelPitchMm: 0 }).errors[0]).toMatch(/Pixel pitch/);
+        expect(validateScreenConfig(chess, { ...screen, pixelPitchMm: 0 }).errors[0]).toMatch(/Pixel pitch.*µm/);
         expect(validateScreenConfig(chess, { ...screen, pixelPitchMm: Number.NaN }).errors[0]).toMatch(/Pixel pitch/);
         expect(validateScreenConfig(chess, { ...screen, marginPx: -1 }).errors[0]).toMatch(/Margin/);
         expect(validateScreenConfig(chess, { ...screen, marginPx: 1.5 }).errors[0]).toMatch(/Margin/);

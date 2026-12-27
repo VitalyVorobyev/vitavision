@@ -17,7 +17,7 @@ const CI = Boolean(process.env.CI);
 //              entrance animations render settled.
 //
 //   e2e        Behavioural specs: the editor (editor-algorithms, editor-drawing, editor-regions,
-//              targetgen-camera-view), the calibration page on its sample set (calibrate), the
+//              targetgen-camera-view), the target generator (targetgen, targetgen-preview), the calibration page on its sample set (calibrate), the
 //              Atlas narrative reading strip (narrative-strip), the Graph view's domain map
 //              (domain-map) and a tab left open across a deploy (stale-chunk). The editor specs assert on
 //              exported feature data and on-screen readouts, never on pixels or renderer
@@ -27,7 +27,7 @@ const CI = Boolean(process.env.CI);
 //
 //   e2e-touch  The touch variant of the editor specs (editor-touch): a tablet-sized,
 //              touch-primary viewport, where the editor switches to its touch layout; and the
-//              calibration page on a phone (calibrate-touch).
+//              calibration page and the target generator on a phone (calibrate-touch, targetgen-touch).
 //              Run by `bun run test:e2e` as well.
 export default defineConfig({
     testDir: "./e2e",
@@ -58,6 +58,8 @@ export default defineConfig({
                 "editor-algorithms.spec.ts",
                 "editor-drawing.spec.ts",
                 "editor-regions.spec.ts",
+                "targetgen.spec.ts",
+                "targetgen-preview.spec.ts",
                 "targetgen-camera-view.spec.ts",
                 "calibrate.spec.ts",
                 "narrative-strip.spec.ts",
@@ -67,7 +69,7 @@ export default defineConfig({
         },
         {
             name: "e2e-touch",
-            testMatch: ["editor-touch.spec.ts", "calibrate-touch.spec.ts"],
+            testMatch: ["editor-touch.spec.ts", "calibrate-touch.spec.ts", "targetgen-touch.spec.ts"],
             use: {
                 ...devices["Desktop Chrome"],
                 viewport: { width: 1024, height: 768 },

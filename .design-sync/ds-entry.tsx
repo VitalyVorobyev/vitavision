@@ -78,7 +78,6 @@ export { default as ErrorBoundary } from "../src/components/ui/ErrorBoundary.tsx
 /* ── Brand / shared chrome ─────────────────────────────────────────────── */
 export { default as VitavisionLogo } from "../src/components/shared/VitavisionLogo.tsx";
 export { default as ZoomControls } from "../src/components/shared/ZoomControls.tsx";
-export { default as CanvasControlsHint } from "../src/components/shared/CanvasControlsHint.tsx";
 
 // Footer is deliberately NOT exported. It hardcodes root-absolute icon srcs
 // (`/github-mark.svg`, `/InBug-Black.png`, and their dark-mode twins) that live in
@@ -113,7 +112,7 @@ export { default as DemoCover } from "../src/components/demos/DemoCover.tsx";
 export { default as DemoThumbnail } from "../src/components/demos/DemoThumbnail.tsx";
 
 /* ── Target generator ──────────────────────────────────────────────────── */
-export { default as TargetPreview } from "../src/components/targetgen/TargetPreview.tsx";
+// TargetPreview is NOT exported: it draws on a stage2d image stage, which does not render standalone.
 export { default as TargetTypeSelector } from "../src/components/targetgen/panels/TargetTypeSelector.tsx";
 export { default as PaperConfig } from "../src/components/targetgen/panels/PaperConfig.tsx";
 export { default as TargetConfigPanel } from "../src/components/targetgen/panels/TargetConfigPanel.tsx";

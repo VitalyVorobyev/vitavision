@@ -1,182 +1,145 @@
 import { useRef } from "react";
-import { Grid3X3, QrCode, CircleDot, Target, Puzzle, Cylinder, Upload } from "lucide-react";
-import type { TargetType, TargetGeneratorAction, TargetConfig, PageConfig, Medium } from "../types";
+import { Grid3X3, QrCode, CircleDot, Target, Puzzle, Cylinder, Upload, type LucideIcon } from "lucide-react";
+import type { TargetType, TargetGeneratorAction, Medium } from "../types";
 import { isScreenSupported } from "../screenTarget";
-import { presetsForType } from "../presets";
-import { defaultConfigForType } from "../reducer";
-import { Button, cn, Select, toast } from "@vitavision/ui";
+import { parseConfigFile } from "../configFile";
+import { Button, cn, toast, Tooltip } from "@vitavision/ui";
+import Hint from "../../shared/Hint";
 
-/** Shape of a config file previously exported via `exportFeaturesAsJson`-style
- *  JSON download. `page` may be missing the fields added after older exports
- *  were written (`pngDpi`, `showScaleLine`), which are defaulted below. */
-interface ImportedTargetConfig {
-    target?: TargetConfig;
-    page?: Partial<PageConfig>;
-}
-
-const TARGET_TYPES: {
-    id: TargetType;
-    label: string;
-    description: string;
-    icon: React.ReactNode;
-}[] = [
+const TARGET_TYPES: { id: TargetType; label: string; description: string; icon: LucideIcon }[] = [
     {
         id: "chessboard",
         label: "Chessboard",
-        description: "Classic checkerboard pattern for camera calibration",
-        icon: <Grid3X3 size={24} />,
+        description: "Plain checkerboard for camera calibration",
+        icon: Grid3X3,
     },
     {
         id: "charuco",
         label: "ChArUco",
-        description: "Checkerboard with embedded ArUco markers",
-        icon: <QrCode size={24} />,
+        description: "Checkerboard with an ArUco marker in every white square, readable when partly hidden",
+        icon: QrCode,
     },
     {
         id: "markerboard",
-        label: "Marker Board",
-        description: "Checkerboard with asymmetric circle markers",
-        icon: <CircleDot size={24} />,
+        label: "Marker board",
+        description: "Checkerboard with three circles that fix its orientation",
+        icon: CircleDot,
     },
     {
         id: "ringgrid",
-        label: "Ring Grid",
-        description: "Concentric ring markers on a hex or square lattice, coded or plain",
-        icon: <Target size={24} />,
+        label: "Ring grid",
+        description: "Concentric rings on a hex or square lattice: coded, sparsely coded or plain",
+        icon: Target,
     },
     {
         id: "puzzleboard",
         label: "PuzzleBoard",
-        description: "Self-identifying checkerboard with embedded edge-bit position code.",
-        icon: <Puzzle size={24} />,
+        description: "Checkerboard with a position code in the edges between squares",
+        icon: Puzzle,
     },
     {
         id: "puzzlepole",
         label: "PuzzlePole",
-        description: "PuzzleBoard wrapped around a cylinder — identifiable through 360°; wrap strip to print and roll",
-        icon: <Cylinder size={24} />,
+        description: "PuzzleBoard strip for a cylinder, identifiable from every side",
+        icon: Cylinder,
     },
 ];
+
+const PRINT_ONLY = "Print only: not available as a screen target";
 
 interface Props {
     selected: TargetType;
     dispatch: React.Dispatch<TargetGeneratorAction>;
-    showPresets?: boolean;
+    /**
+     * `stack`: one row per type, its description in the row's hover tooltip. `grid`: two columns
+     * for touch, with a help mark on each type, since a finger has no hover.
+     */
     layout?: "stack" | "grid";
     /**
      * With `"screen"`, the kinds the screen renderers do not support (marker
-     * board, PuzzlePole) are disabled and annotated rather than hidden, so the
-     * reason is visible. A kind that is already selected stays selected; the
-     * validation step then explains the problem.
+     * board, PuzzlePole) are disabled rather than hidden, with the reason in the
+     * tooltip. A kind that is already selected stays selected; the validation
+     * message then explains the problem.
      */
     medium?: Medium;
 }
 
-export default function TargetTypeSelector({
-    selected,
-    dispatch,
-    showPresets = true,
-    layout = "stack",
-    medium = "print",
-}: Props) {
+export default function TargetTypeSelector({ selected, dispatch, layout = "stack", medium = "print" }: Props) {
     const fileRef = useRef<HTMLInputElement>(null);
-    const presets = presetsForType(selected);
+    const grid = layout === "grid";
 
-    const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
+    const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const input = e.target;
+        const file = input.files?.[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            try {
-                const data = JSON.parse(ev.target?.result as string) as ImportedTargetConfig;
-                if (data.target?.targetType && data.target.config && data.page) {
-                    // Ensure new fields exist for configs from older versions
-                    const page = { pngDpi: 300, showScaleLine: true, ...data.page } as PageConfig;
-                    const target = {
-                        targetType: data.target.targetType,
-                        config: { ...defaultConfigForType(data.target.targetType), ...data.target.config },
-                    } as TargetConfig;
-                    dispatch({
-                        type: "LOAD_PRESET",
-                        target,
-                        page,
-                    });
-                } else {
-                    toast({ title: "Invalid config file: missing target or page fields.", tone: "error" });
-                }
-            } catch {
-                toast({ title: "Failed to parse JSON config file.", tone: "error" });
-            }
-        };
-        reader.readAsText(file);
+        try {
+            const loaded = parseConfigFile(await file.text());
+            if (loaded) dispatch({ type: "LOAD_CONFIG", ...loaded });
+            else toast({ title: "Invalid config file: missing target or page fields.", tone: "error" });
+        } catch {
+            toast({ title: "Failed to parse JSON config file.", tone: "error" });
+        }
         // Reset so re-importing the same file works
-        e.target.value = "";
+        input.value = "";
     };
 
     return (
-        <div className="flex flex-col gap-2 p-3">
-            <h2 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-fg-muted px-1">Target Type</h2>
-            <div className={layout === "grid" ? "grid grid-cols-2 gap-2" : "flex flex-col gap-2"}>
-                {TARGET_TYPES.map((t) => {
-                    const unavailable = medium === "screen" && !isScreenSupported(t.id);
-                    return (
+        <div className="flex flex-col gap-3">
+            <div role="group" aria-label="Target type" className={cn("grid gap-1", grid && "grid-cols-2 gap-2")}>
+                {TARGET_TYPES.map(({ id, label, description, icon: Icon }) => {
+                    const active = selected === id;
+                    const unavailable = medium === "screen" && !isScreenSupported(id);
+                    const explanation = unavailable ? PRINT_ONLY : description;
+                    const button = (
                         <Button
-                            key={t.id}
-                            variant="secondary"
-                            aria-pressed={selected === t.id}
-                            disabled={unavailable}
-                            onClick={() => dispatch({ type: "SET_TARGET_TYPE", targetType: t.id })}
+                            variant={active ? "secondary" : "ghost"}
+                            aria-pressed={active}
+                            // Not `disabled`: a disabled button gets no pointer or focus, so no tooltip.
+                            aria-disabled={unavailable || undefined}
+                            onClick={() => {
+                                if (!unavailable) dispatch({ type: "SET_TARGET_TYPE", targetType: id });
+                            }}
                             className={cn(
-                                "h-auto min-h-[7.25rem] flex-col gap-1.5 whitespace-normal p-3 text-center",
-                                selected === t.id ? "bg-signal/5 ring-signal" : "text-fg-muted",
+                                "w-full justify-start px-2",
+                                grid && "h-11 pr-9",
+                                active && "bg-signal/10 text-fg ring-signal hover:bg-signal/10",
+                                unavailable && "cursor-not-allowed opacity-45",
                             )}
+                            icon={<Icon className={active ? "text-signal" : undefined} />}
                         >
-                            <span className={selected === t.id ? "text-signal" : "text-fg-muted"}>{t.icon}</span>
-                            <span className="text-xs font-medium">{t.label}</span>
-                            <span className="text-[10px] leading-tight text-fg-muted">
-                                {unavailable ? "Print only — not available as a screen target" : t.description}
-                            </span>
+                            <span className="truncate">{label}</span>
                         </Button>
+                    );
+                    return grid ? (
+                        <div key={id} className="relative">
+                            {button}
+                            <span className="absolute inset-y-0 right-3 flex items-center">
+                                <Hint term={label}>{explanation}</Hint>
+                            </span>
+                        </div>
+                    ) : (
+                        <Tooltip key={id} content={explanation}>
+                            {button}
+                        </Tooltip>
                     );
                 })}
             </div>
 
-            {showPresets && (
-                <div className="mt-2">
-                    <h2 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-fg-muted px-1 mb-1.5">
-                        Presets
-                    </h2>
-                    {/* Always unset: choosing a preset loads it, and the picker is ready for the next. */}
-                    <Select
-                        aria-label="Presets"
-                        value=""
-                        placeholder="Choose a preset…"
-                        options={presets.map((p) => ({ value: p.id, label: p.label }))}
-                        onValueChange={(id) => {
-                            const preset = presets.find((p) => p.id === id);
-                            if (preset) {
-                                dispatch({
-                                    type: "LOAD_PRESET",
-                                    target: preset.target,
-                                    page: preset.page,
-                                });
-                            }
-                        }}
-                    />
-                    <p className="text-[10px] text-fg-muted mt-1 px-1">Select a preset to auto-fill config</p>
-                </div>
-            )}
-
-            {/* Import config */}
-            <Button size="sm" className="mt-1" onClick={() => fileRef.current?.click()} icon={<Upload />}>
-                Import Config
+            <Button
+                size={grid ? "md" : "sm"}
+                className={cn(grid && "h-10")}
+                onClick={() => fileRef.current?.click()}
+                title="Load a JSON saved by this page"
+                icon={<Upload />}
+            >
+                Import config
             </Button>
             <input
                 ref={fileRef}
                 type="file"
                 accept="application/json,.json"
                 className="hidden"
-                onChange={handleImport}
+                onChange={(e) => void handleImport(e)}
             />
         </div>
     );

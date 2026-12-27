@@ -1,6 +1,7 @@
-import { Checkbox, Field, InfoHint, NumberInput, Section, SegmentedControl } from "@vitavision/ui";
-import { choiceProps, fieldGridClass, numberInputProps, type ChoiceOption } from "../../../lib/fieldBindings";
+import { Checkbox, Section, SegmentedControl } from "@vitavision/ui";
+import { choiceProps, SEGMENTS_FILL, type ChoiceOption } from "../../../lib/fieldBindings";
 import type { PageConfig, Orientation, PageSizeKind, TargetGeneratorAction } from "../types";
+import { FIELD_GRID, HintField, NumberField } from "./fields";
 
 const PAGE_SIZE_OPTIONS: ChoiceOption<PageSizeKind>[] = [
     { value: "a4", label: "A4" },
@@ -23,96 +24,71 @@ export default function PaperConfig({ page, dispatch }: Props) {
 
     return (
         <Section title="Page">
-            <div className={fieldGridClass()}>
-                <Field
-                    label="Size"
-                    as="group"
-                    annotation={
-                        <InfoHint label="About size">
-                            Paper size for the printed target: A4 is 210 × 297 mm, Letter 8.5 × 11 in.
-                        </InfoHint>
-                    }
-                >
+            <div className={FIELD_GRID}>
+                <HintField label="Size" hint="Paper size: A4 is 210 × 297 mm, Letter 8.5 × 11 in">
                     <SegmentedControl
                         aria-label="Size"
-                        {...choiceProps(page.sizeKind, PAGE_SIZE_OPTIONS, (v) => update({ sizeKind: v }))}
+                        className={SEGMENTS_FILL}
+                        {...choiceProps(page.sizeKind, PAGE_SIZE_OPTIONS, (sizeKind) => update({ sizeKind }))}
                     />
-                </Field>
-                {page.sizeKind === "custom" && (
-                    <>
-                        <Field
-                            label="Width"
-                            as="group"
-                            annotation={<InfoHint label="About width">Custom page width in millimeters</InfoHint>}
-                        >
-                            <NumberInput
-                                unit="mm"
-                                aria-label="Width"
-                                {...numberInputProps(page.customWidthMm, (v) => update({ customWidthMm: v ?? 210 }))}
-                                min={10}
-                                max={2000}
-                                step={1}
-                            />
-                        </Field>
-                        <Field
-                            label="Height"
-                            as="group"
-                            annotation={<InfoHint label="About height">Custom page height in millimeters</InfoHint>}
-                        >
-                            <NumberInput
-                                unit="mm"
-                                aria-label="Height"
-                                {...numberInputProps(page.customHeightMm, (v) => update({ customHeightMm: v ?? 297 }))}
-                                min={10}
-                                max={2000}
-                                step={1}
-                            />
-                        </Field>
-                    </>
-                )}
-                <Field
-                    label="Orientation"
-                    as="group"
-                    annotation={
-                        <InfoHint label="About orientation">Portrait (tall) or landscape (wide) page layout</InfoHint>
-                    }
-                >
+                </HintField>
+                <HintField label="Orientation" hint="Portrait (tall) or landscape (wide) page">
                     <SegmentedControl
                         aria-label="Orientation"
-                        {...choiceProps(page.orientation, ORIENTATION_OPTIONS, (v) => update({ orientation: v }))}
+                        className={SEGMENTS_FILL}
+                        {...choiceProps(page.orientation, ORIENTATION_OPTIONS, (orientation) =>
+                            update({ orientation }),
+                        )}
                     />
-                </Field>
-                <Field
+                </HintField>
+                {page.sizeKind === "custom" && (
+                    <>
+                        <NumberField
+                            label="Width"
+                            hint="Page width in portrait orientation"
+                            unit="mm"
+                            value={page.customWidthMm}
+                            onChange={(customWidthMm) => update({ customWidthMm })}
+                            min={10}
+                            max={2000}
+                            step={1}
+                        />
+                        <NumberField
+                            label="Height"
+                            hint="Page height in portrait orientation"
+                            unit="mm"
+                            value={page.customHeightMm}
+                            onChange={(customHeightMm) => update({ customHeightMm })}
+                            min={10}
+                            max={2000}
+                            step={1}
+                        />
+                    </>
+                )}
+                <NumberField
                     label="Margin"
-                    as="group"
-                    annotation={<InfoHint label="About margin">Minimum margin around the board on all sides</InfoHint>}
-                >
-                    <NumberInput
-                        unit="mm"
-                        aria-label="Margin"
-                        {...numberInputProps(page.marginMm, (v) => update({ marginMm: v ?? 10 }))}
-                        min={0}
-                        max={100}
-                        step={1}
-                    />
-                </Field>
-                <Field
+                    hint="Smallest margin around the board on every side"
+                    unit="mm"
+                    value={page.marginMm}
+                    onChange={(marginMm) => update({ marginMm })}
+                    min={0}
+                    max={100}
+                    step={1}
+                />
+                <NumberField
                     label="PNG DPI"
-                    as="group"
-                    annotation={<InfoHint label="About PNG DPI">Resolution for PNG export (dots per inch)</InfoHint>}
-                >
-                    <NumberInput
-                        aria-label="PNG DPI"
-                        {...numberInputProps(page.pngDpi, (v) => update({ pngDpi: v ?? 300 }))}
-                        min={72}
-                        max={1200}
-                        step={1}
-                    />
-                </Field>
+                    hint="Resolution of the PNG download, in dots per inch"
+                    value={page.pngDpi}
+                    onChange={(pngDpi) => update({ pngDpi })}
+                    min={72}
+                    max={1200}
+                    whole
+                />
                 <Checkbox
+                    className="col-span-2"
                     label="Show scale line"
                     checked={page.showScaleLine}
-                    onCheckedChange={(checked) => update({ showScaleLine: checked })}
+                    onCheckedChange={(showScaleLine) => update({ showScaleLine })}
                 />
             </div>
         </Section>

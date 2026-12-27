@@ -1,7 +1,8 @@
-import { Button, Field, InfoHint, NumberInput, Section } from "@vitavision/ui";
-import { fieldGridClass, numberInputProps } from "../../../lib/fieldBindings";
+import { Button, NumberInput, Section } from "@vitavision/ui";
 import type { MarkerBoardConfig, CircleSpec, TargetGeneratorAction } from "../types";
 import { defaultCircles } from "../reducer";
+import Hint from "../../shared/Hint";
+import { FIELD_GRID, NumberField } from "./fields";
 
 interface Props {
     config: MarkerBoardConfig;
@@ -11,11 +12,8 @@ interface Props {
 export default function MarkerBoardGenConfig({ config, dispatch }: Props) {
     const update = (partial: Partial<MarkerBoardConfig>) => dispatch({ type: "UPDATE_CONFIG", partial });
 
-    const totalRows = config.innerRows + 1;
-    const totalCols = config.innerCols + 1;
-
-    const updateCircleCell = (idx: number, field: "i" | "j", value: number) => {
-        const next = config.circles.map((c, n) => (n === idx ? { cell: { ...c.cell, [field]: value } } : c)) as [
+    const updateCircleCell = (idx: number, axis: "i" | "j", value: number) => {
+        const next = config.circles.map((c, n) => (n === idx ? { cell: { ...c.cell, [axis]: value } } : c)) as [
             CircleSpec,
             CircleSpec,
             CircleSpec,
@@ -23,116 +21,99 @@ export default function MarkerBoardGenConfig({ config, dispatch }: Props) {
         update({ circles: next });
     };
 
-    const resetCircles = () => {
-        update({ circles: defaultCircles(config.innerRows, config.innerCols) });
-    };
-
     /** Polarity label for display: derived from square color. */
     const polarityLabel = (c: CircleSpec) => ((c.cell.i + c.cell.j) % 2 === 0 ? "white" : "black");
 
     return (
         <>
-            <Section title="Marker Board">
-                <div className={fieldGridClass(2)}>
-                    <Field
+            <Section title="Marker board">
+                <div className={FIELD_GRID}>
+                    <NumberField
                         label="Inner rows"
-                        as="group"
-                        annotation={<InfoHint label="About inner rows">Number of inner corner rows</InfoHint>}
-                    >
-                        <NumberInput
-                            aria-label="Inner rows"
-                            {...numberInputProps(config.innerRows, (v) => update({ innerRows: v ?? 7 }))}
-                            min={1}
-                            max={100}
-                            step={1}
-                        />
-                    </Field>
-                    <Field
+                        hint="Number of inner corner rows"
+                        value={config.innerRows}
+                        onChange={(innerRows) => update({ innerRows })}
+                        min={1}
+                        max={100}
+                        whole
+                    />
+                    <NumberField
                         label="Inner cols"
-                        as="group"
-                        annotation={<InfoHint label="About inner cols">Number of inner corner columns</InfoHint>}
-                    >
-                        <NumberInput
-                            aria-label="Inner cols"
-                            {...numberInputProps(config.innerCols, (v) => update({ innerCols: v ?? 10 }))}
-                            min={1}
-                            max={100}
-                            step={1}
-                        />
-                    </Field>
-                    <Field
+                        hint="Number of inner corner columns"
+                        value={config.innerCols}
+                        onChange={(innerCols) => update({ innerCols })}
+                        min={1}
+                        max={100}
+                        whole
+                    />
+                    <NumberField
                         label="Square size"
-                        as="group"
-                        annotation={
-                            <InfoHint label="About square size">Physical size of each square in millimeters</InfoHint>
-                        }
-                    >
-                        <NumberInput
-                            unit="mm"
-                            aria-label="Square size"
-                            {...numberInputProps(config.squareSizeMm, (v) => update({ squareSizeMm: v ?? 20 }))}
-                            min={1}
-                            max={500}
-                            step={0.5}
-                        />
-                    </Field>
-                    <Field
+                        hint="Physical size of each square"
+                        unit="mm"
+                        value={config.squareSizeMm}
+                        onChange={(squareSizeMm) => update({ squareSizeMm })}
+                        min={1}
+                        max={500}
+                        step={0.5}
+                    />
+                    <NumberField
                         label="Circle diameter"
-                        as="group"
-                        annotation={
-                            <InfoHint label="About circle diameter">Circle diameter relative to square size</InfoHint>
-                        }
-                    >
-                        <NumberInput
-                            aria-label="Circle diameter"
-                            {...numberInputProps(config.circleDiameterRel, (v) =>
-                                update({ circleDiameterRel: v ?? 0.5 }),
-                            )}
-                            min={0.1}
-                            max={0.99}
-                            step={0.05}
-                        />
-                    </Field>
+                        hint="Circle diameter relative to the square"
+                        value={config.circleDiameterRel}
+                        onChange={(circleDiameterRel) => update({ circleDiameterRel })}
+                        min={0.1}
+                        max={0.99}
+                        step={0.05}
+                    />
                 </div>
             </Section>
 
-            <Section title="Circle Markers">
-                <div className={fieldGridClass()}>
-                    <div className="col-span-full space-y-2">
-                        <p className="text-[10px] text-fg-muted">
-                            Click a square on the preview to move the nearest circle there. Polarity is automatic
-                            (contrasts with square color).
-                        </p>
-                        {config.circles.map((circ, idx) => (
-                            // oxlint-disable-next-line react/no-array-index-key -- rows are edited in place by index; a value-derived key would remount the inputs and drop focus while typing
-                            <div key={idx} className="flex items-center gap-2">
-                                <Field label="Row">
-                                    <NumberInput
-                                        {...numberInputProps(circ.cell.i, (v) => updateCircleCell(idx, "i", v ?? 0))}
-                                        min={0}
-                                        max={totalRows - 1}
-                                        step={1}
-                                    />
-                                </Field>
-                                <Field label="Col">
-                                    <NumberInput
-                                        {...numberInputProps(circ.cell.j, (v) => updateCircleCell(idx, "j", v ?? 0))}
-                                        min={0}
-                                        max={totalCols - 1}
-                                        step={1}
-                                    />
-                                </Field>
-                                <span className="mt-5 text-[10px] text-fg-muted w-10 shrink-0">
-                                    {polarityLabel(circ)}
-                                </span>
-                            </div>
-                        ))}
-                        <div className="flex gap-2">
-                            <Button size="sm" onClick={resetCircles}>
-                                Reset to default
-                            </Button>
+            <Section
+                title="Circles"
+                hint={
+                    <Hint term="Circles">
+                        Click a square on the preview to move the nearest circle there. A circle is white on a black
+                        square and black on a white one.
+                    </Hint>
+                }
+                actions={
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => update({ circles: defaultCircles(config.innerRows, config.innerCols) })}
+                    >
+                        Reset
+                    </Button>
+                }
+            >
+                <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-x-3 gap-y-1.5 text-[11px]">
+                    <span className="font-medium">Row</span>
+                    <span className="font-medium">Col</span>
+                    <span />
+                    {config.circles.map((circle, idx) => (
+                        // oxlint-disable-next-line react/no-array-index-key -- rows are edited in place by index; a value-derived key would remount the inputs and drop focus while typing
+                        <div key={idx} className="contents">
+                            <NumberInput
+                                aria-label={`Circle ${idx + 1} row`}
+                                value={circle.cell.i}
+                                onValueChange={(v) => updateCircleCell(idx, "i", v)}
+                                validate={Number.isInteger}
+                                min={0}
+                                max={config.innerRows}
+                                step={1}
+                            />
+                            <NumberInput
+                                aria-label={`Circle ${idx + 1} col`}
+                                value={circle.cell.j}
+                                onValueChange={(v) => updateCircleCell(idx, "j", v)}
+                                validate={Number.isInteger}
+                                min={0}
+                                max={config.innerCols}
+                                step={1}
+                            />
+                            <span className="w-8 text-fg-muted">{polarityLabel(circle)}</span>
                         </div>
-                    </div>
+                    ))}
                 </div>
             </Section>
         </>

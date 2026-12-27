@@ -6,6 +6,9 @@ import {
     defaultCircles,
     DEFAULT_PUZZLEBOARD,
     DEFAULT_PUZZLEPOLE,
+    DEFAULT_RINGGRID,
+    ringgridLatticeFields,
+    RINGGRID_LATTICE_DEFAULTS,
 } from "./reducer";
 import type { PuzzleboardConfig } from "./types";
 
@@ -53,6 +56,19 @@ describe("defaultConfigForType", () => {
 
     it("returns puzzlepole config for 'puzzlepole'", () => {
         expect(defaultConfigForType("puzzlepole")).toEqual(DEFAULT_PUZZLEPOLE);
+    });
+});
+
+describe("ringgridLatticeFields", () => {
+    const halved = { ...DEFAULT_RINGGRID, markerOuterRadiusMm: DEFAULT_RINGGRID.markerOuterRadiusMm / 2 };
+
+    it("loads the lattice's defaults in Print", () => {
+        expect(ringgridLatticeFields(halved, "rect", false)).toEqual(RINGGRID_LATTICE_DEFAULTS.rect);
+    });
+
+    it("scales the default pitch to the chosen marker size in Screen", () => {
+        expect(ringgridLatticeFields(halved, "rect", true).pitchMm).toBeCloseTo(7, 12);
+        expect(ringgridLatticeFields(DEFAULT_RINGGRID, "hex", true)).toEqual(RINGGRID_LATTICE_DEFAULTS.hex);
     });
 });
 
@@ -104,15 +120,15 @@ describe("targetGeneratorReducer", () => {
         expect(next.page.sizeKind).toBe("a4"); // untouched
     });
 
-    it("handles LOAD_PRESET by replacing target and page", () => {
-        const preset = {
+    it("handles LOAD_CONFIG by replacing target and page", () => {
+        const loaded = {
             target: { targetType: "charuco" as const, config: defaultConfigForType("charuco") },
             page: { ...INITIAL_STATE.page, marginMm: 5 },
         };
         const next = targetGeneratorReducer(INITIAL_STATE, {
-            type: "LOAD_PRESET",
-            target: preset.target as typeof next.target,
-            page: preset.page,
+            type: "LOAD_CONFIG",
+            target: loaded.target as typeof next.target,
+            page: loaded.page,
         });
         expect(next.target.targetType).toBe("charuco");
         expect(next.page.marginMm).toBe(5);

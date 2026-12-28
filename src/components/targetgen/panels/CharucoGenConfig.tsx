@@ -3,6 +3,7 @@ import { choiceProps, type ChoiceOption } from "../../../lib/fieldBindings";
 import { arucoDictionaryLabel, sortArucoDictionaries } from "../arucoDictionaries";
 import type { CharucoConfig, ScreenGeometry, TargetGeneratorAction } from "../types";
 import DrawnSquare from "./DrawnSquare";
+import FillDisplayButton from "./FillDisplayButton";
 import { FIELD_GRID, HintField, NumberField } from "./fields";
 
 interface Props {
@@ -17,9 +18,11 @@ interface Props {
     dictionaries?: readonly string[] | undefined;
     /** Screen medium: what the library drew, `null` until rendered. `undefined` in Print. */
     screenGeometry?: ScreenGeometry | null | undefined;
+    /** Screen medium: fills the display with squares. Without it the button is not shown. */
+    fillDisplay?: (() => void) | undefined;
 }
 
-export default function CharucoGenConfig({ config, dispatch, dictionaries, screenGeometry }: Props) {
+export default function CharucoGenConfig({ config, dispatch, dictionaries, screenGeometry, fillDisplay }: Props) {
     const update = (partial: Partial<CharucoConfig>) => dispatch({ type: "UPDATE_CONFIG", partial });
     const dictionaryOptions: ChoiceOption<string>[] = sortArucoDictionaries(dictionaries ?? [config.dictionary]).map(
         (name) => ({ value: name, label: arucoDictionaryLabel(name) }),
@@ -57,6 +60,7 @@ export default function CharucoGenConfig({ config, dispatch, dictionaries, scree
                     step={0.5}
                 />
                 {screenGeometry !== undefined && <DrawnSquare geometry={screenGeometry} />}
+                {fillDisplay && <FillDisplayButton fillDisplay={fillDisplay} />}
                 <NumberField
                     label="Marker ratio"
                     hint="Marker size relative to the square"

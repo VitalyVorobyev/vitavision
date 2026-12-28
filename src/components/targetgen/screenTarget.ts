@@ -31,6 +31,7 @@ import type {
     TargetConfig,
     TargetType,
 } from "./types";
+import { PUZZLE_MASTER_SQUARES, PUZZLEBOARD_MIN_SQUARES } from "./puzzleboard/constants";
 import { toPrintableDocument, type PrintableTargetSpec } from "./printableDocument";
 
 /** Kinds the screen renderers support. Marker board and PuzzlePole do not. */
@@ -240,6 +241,72 @@ export function realisedTarget(target: TargetConfig, geometry: ScreenGeometry): 
     }
 }
 
+// ── filling the display ──────────────────────────────────────────────────────
+
+/** Kinds whose rows and columns the user sets. The library fits a ring grid by itself. */
+export type SquareGridTarget = Extract<TargetConfig, { targetType: "chessboard" | "charuco" | "puzzleboard" }>;
+
+export function isSquareGrid(target: TargetConfig): target is SquareGridTarget {
+    return isScreenSupported(target.targetType) && target.targetType !== "ringgrid";
+}
+
+/** The most rows or columns the chessboard (inner corners) and ChArUco (squares) fields accept. */
+const MAX_FIELD_COUNT = 100;
+
+/** The margin the library keeps when none is given. */
+const DEFAULT_MARGIN_PX = 1;
+
+/** Rows and columns the library and the fields accept, in squares. */
+function gridLimits(target: SquareGridTarget): { min: number; maxRows: number; maxCols: number } {
+    switch (target.targetType) {
+        case "chessboard":
+            // Inner corners are one fewer than squares; the library wants at least 2 x 2 of them.
+            return { min: 3, maxRows: MAX_FIELD_COUNT + 1, maxCols: MAX_FIELD_COUNT + 1 };
+        case "charuco":
+            return { min: 2, maxRows: MAX_FIELD_COUNT, maxCols: MAX_FIELD_COUNT };
+        case "puzzleboard":
+            return {
+                min: PUZZLEBOARD_MIN_SQUARES,
+                maxRows: PUZZLE_MASTER_SQUARES - target.config.originRow,
+                maxCols: PUZZLE_MASTER_SQUARES - target.config.originCol,
+            };
+    }
+}
+
+/** `target` with `rows` x `cols` squares, everything else kept. */
+export function withGrid(target: SquareGridTarget, rows: number, cols: number): SquareGridTarget {
+    switch (target.targetType) {
+        case "chessboard":
+            return { ...target, config: { ...target.config, innerRows: rows - 1, innerCols: cols - 1 } };
+        case "charuco":
+            return { ...target, config: { ...target.config, rows, cols } };
+        case "puzzleboard":
+            return { ...target, config: { ...target.config, rows, cols } };
+    }
+}
+
+/**
+ * The smallest board of the same config. The library draws it at the square size it snaps the
+ * requested one to, where a larger board may have to shrink to fit the display.
+ */
+export function smallestBoard(target: SquareGridTarget): SquareGridTarget {
+    const { min } = gridLimits(target);
+    return withGrid(target, min, min);
+}
+
+/** The most rows and columns, in squares, that fit `screen` at `squarePx` pixels a square. */
+export function filledGrid(
+    target: SquareGridTarget,
+    screen: ScreenSettings,
+    squarePx: number,
+): { rows: number; cols: number } {
+    const { min, maxRows, maxCols } = gridLimits(target);
+    const margin = screen.marginPx ?? DEFAULT_MARGIN_PX;
+    const fit = (lengthPx: number, max: number) =>
+        Math.max(min, Math.min(max, Math.floor((lengthPx - 2 * margin) / squarePx)));
+    return { rows: fit(screen.heightPx, maxRows), cols: fit(screen.widthPx, maxCols) };
+}
+
 // ── names ────────────────────────────────────────────────────────────────────
 
 /** `vitavision_<kind>[_<dims>]-screen-<w>x<h>` (no extension). */
@@ -301,38 +368,45 @@ function isWholeRatio(devicePixelRatio: number): boolean {
 }
 
 /**
- * Reasons the image cannot be shown at one pixel per physical pixel on this display. Empty
- * when it can. A warning, never a block: the user may be showing it on a display other than
- * the one the page is on, or accept the compromise.
- *
- * - A non-whole `devicePixelRatio` means browser zoom or OS display scaling is active: a CSS
- *   pixel then covers a fractional number of device pixels, so no CSS size maps the image
- *   onto whole device pixels.
- * - A size that differs from the display's native size (`screen.width|height` x
- *   `devicePixelRatio`) means the image is rendered for a different display.
+ * Same proportions to 0.5 %, which absorbs the rounding of `screen.width|height` to CSS pixels.
+ * Proportions and not sizes: browser zoom changes `devicePixelRatio` but may leave
+ * `screen.width` as it was, so the native size computed from them is then wrong.
  */
-export function fullscreenWarnings(image: { widthPx: number; heightPx: number }, display: DisplayMetrics): string[] {
-    const warnings: string[] = [];
+function sameProportions(image: { widthPx: number; heightPx: number }, display: DisplayMetrics): boolean {
+    const ratio = (image.widthPx * display.screenHeight) / (image.heightPx * display.screenWidth);
+    return Math.abs(ratio - 1) < 5e-3;
+}
+
+/**
+ * Why fullscreen would resample the pattern on this display, or `undefined` when it would not. A
+ * non-whole `devicePixelRatio` means browser zoom or OS display scaling: no CSS size then maps
+ * the image onto whole device pixels. A target with other proportions is made for another
+ * display, where this one's scaling does not matter.
+ */
+export function fullscreenWarning(
+    image: { widthPx: number; heightPx: number },
+    display: DisplayMetrics,
+): string | undefined {
     const { devicePixelRatio } = display;
+    if (isWholeRatio(devicePixelRatio) || !sameProportions(image, display)) return undefined;
+    return (
+        `This page is scaled by ${Number(devicePixelRatio.toFixed(3))}× (browser zoom or OS display scaling), ` +
+        `so one image pixel cannot land on exactly one screen pixel and the pattern will be resampled. ` +
+        `Reset the browser zoom to 100 % and set the display scaling to a whole number (100 %, 200 %).`
+    );
+}
 
-    if (!isWholeRatio(devicePixelRatio)) {
-        warnings.push(
-            `This page is scaled by ${Number(devicePixelRatio.toFixed(3))}× (browser zoom or OS display scaling), ` +
-                `so one image pixel cannot land on exactly one screen pixel and the pattern will be resampled. ` +
-                `Reset the browser zoom to 100 % and set the display scaling to a whole number (100 %, 200 %).`,
-        );
-    }
-
-    const nativeWidth = Math.round(display.screenWidth * devicePixelRatio);
-    const nativeHeight = Math.round(display.screenHeight * devicePixelRatio);
-    if (image.widthPx !== nativeWidth || image.heightPx !== nativeHeight) {
-        const smaller = image.widthPx <= nativeWidth && image.heightPx <= nativeHeight;
-        warnings.push(
-            `The target is ${image.widthPx} × ${image.heightPx} px but this display is ${nativeWidth} × ${nativeHeight} px. ` +
-                (smaller
-                    ? "It will be shown 1:1 and centred, leaving a plain border."
-                    : "It will be shown 1:1 and centred, so its edges will be cropped."),
-        );
-    }
-    return warnings;
+/** How a target of another size than this display appears on it; `undefined` when the sizes match. */
+export function fullscreenSizeNote(
+    image: { widthPx: number; heightPx: number },
+    display: DisplayMetrics,
+): string | undefined {
+    const nativeWidth = Math.round(display.screenWidth * display.devicePixelRatio);
+    const nativeHeight = Math.round(display.screenHeight * display.devicePixelRatio);
+    if (image.widthPx === nativeWidth && image.heightPx === nativeHeight) return undefined;
+    const smaller = image.widthPx <= nativeWidth && image.heightPx <= nativeHeight;
+    return (
+        `This display is ${nativeWidth} × ${nativeHeight} px, the target ${image.widthPx} × ${image.heightPx} px: ` +
+        `shown 1:1 and centred, with ${smaller ? "a plain border" : "its edges cropped"}`
+    );
 }

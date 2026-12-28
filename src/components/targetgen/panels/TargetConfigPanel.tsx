@@ -36,6 +36,11 @@ interface Props {
      * Injected for the same reason as `puzzlepolePeriods`.
      */
     arucoDictionaries?: readonly string[] | undefined;
+    /**
+     * Fills the display with squares (Screen medium only), forwarded to the panels of the kinds
+     * that support it. Injected for the same reason as `puzzlepolePeriods`.
+     */
+    fillDisplay?: (() => void) | undefined;
 }
 
 const ALL_SECTIONS: TargetConfigSection[] = ["pattern", "page", "validation", "downloads"];
@@ -49,17 +54,24 @@ export default function TargetConfigPanel({
     calibrate,
     puzzlepolePeriods,
     arucoDictionaries,
+    fillDisplay,
 }: Props) {
     const { target, validation } = state;
     const visibleSections = new Set(sections);
     const pattern = visibleSections.has("pattern");
     const screenGeometry = state.medium === "screen" ? (state.screenResult?.geometry ?? null) : undefined;
+    const fill = state.medium === "screen" ? fillDisplay : undefined;
 
     return (
         <div className="flex flex-col gap-3 p-3">
             {/* Type-specific config */}
             {pattern && target.targetType === "chessboard" && (
-                <ChessboardGenConfig config={target.config} dispatch={dispatch} screenGeometry={screenGeometry} />
+                <ChessboardGenConfig
+                    config={target.config}
+                    dispatch={dispatch}
+                    screenGeometry={screenGeometry}
+                    fillDisplay={fill}
+                />
             )}
             {pattern && target.targetType === "charuco" && (
                 <CharucoGenConfig
@@ -67,6 +79,7 @@ export default function TargetConfigPanel({
                     dispatch={dispatch}
                     dictionaries={arucoDictionaries}
                     screenGeometry={screenGeometry}
+                    fillDisplay={fill}
                 />
             )}
             {pattern && target.targetType === "markerboard" && (
@@ -76,7 +89,12 @@ export default function TargetConfigPanel({
                 <RingGridGenConfig config={target.config} dispatch={dispatch} screenGeometry={screenGeometry} />
             )}
             {pattern && target.targetType === "puzzleboard" && (
-                <PuzzleboardGenConfig config={target.config} dispatch={dispatch} screenGeometry={screenGeometry} />
+                <PuzzleboardGenConfig
+                    config={target.config}
+                    dispatch={dispatch}
+                    screenGeometry={screenGeometry}
+                    fillDisplay={fill}
+                />
             )}
             {pattern && target.targetType === "puzzlepole" && (
                 <PuzzlepoleGenConfig config={target.config} dispatch={dispatch} periods={puzzlepolePeriods} />

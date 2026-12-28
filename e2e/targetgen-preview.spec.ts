@@ -137,3 +137,39 @@ test("a click on a marker-board cell moves a circle, a drag pans", async ({ page
     expect(Math.min(...boxes.map((c) => Math.hypot(c.x - centre.x, c.y - centre.y)))).toBeLessThan(1);
     expect(errors).toEqual([]);
 });
+
+test("Fill display sets the largest ChArUco grid for another display, without a warning", async ({ page }) => {
+    const errors = pageErrors(page);
+    await page.goto("/tools/target-generator");
+    const settings = page.getByRole("complementary", { name: "Settings" });
+    const field = (name: string) => settings.getByRole("spinbutton", { name, exact: true });
+    const fill = settings.getByRole("button", { name: "Fill display" });
+    const drawn = settings.getByRole("group", { name: "Drawn square" }).getByRole("status");
+
+    await page.getByRole("group", { name: "Target type" }).getByRole("button", { name: "ChArUco" }).click();
+    await expect(settings.getByRole("heading", { name: "ChArUco" })).toBeVisible();
+    await expect(fill).toHaveCount(0);
+    await openScreen(page);
+    for (const [name, value] of [
+        ["Width", "1200"],
+        ["Height", "825"],
+        ["Pixel pitch", "169"],
+    ] as const) {
+        await field(name).fill(value);
+        await field(name).blur();
+    }
+    // The default 8 x 11 board does not fit at 20 mm, so its squares shrink.
+    await expect(drawn).toHaveText(/^102 px/);
+    await expect(settings.getByRole("button", { name: "Show fullscreen" })).toHaveAttribute(
+        "title",
+        /the target 1200 × 825 px: shown 1:1 and centred/,
+    );
+    await expect(settings.getByText("Fullscreen will blur the pattern")).toHaveCount(0);
+
+    await fill.click();
+    await expect(field("Rows")).toHaveValue("6");
+    await expect(field("Cols")).toHaveValue("10");
+    await expect(field("Square size")).toHaveValue("20");
+    await expect(drawn).toHaveText(/^118 px/);
+    expect(errors).toEqual([]);
+});

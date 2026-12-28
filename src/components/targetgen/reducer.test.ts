@@ -264,6 +264,25 @@ describe("screen medium", () => {
         expect(b.screen.marginPx).toBeNull();
     });
 
+    it.each([
+        ["chessboard", { innerRows: 5, innerCols: 9 }],
+        ["charuco", { rows: 6, cols: 10 }],
+        ["puzzleboard", { rows: 6, cols: 10 }],
+    ] as const)("SET_GRID sets 6 x 10 squares of a %s and keeps the rest", (targetType, fields) => {
+        const before = targetGeneratorReducer(INITIAL_STATE, { type: "SET_TARGET_TYPE", targetType });
+        const after = targetGeneratorReducer(before, { type: "SET_GRID", targetType, rows: 6, cols: 10 });
+        expect(after.target).toEqual({ targetType, config: { ...before.target.config, ...fields } });
+    });
+
+    it("SET_GRID is ignored once another target type is selected, and for a ring grid", () => {
+        const grid = { rows: 6, cols: 10 };
+        expect(targetGeneratorReducer(INITIAL_STATE, { type: "SET_GRID", targetType: "charuco", ...grid })).toBe(
+            INITIAL_STATE,
+        );
+        const ring = targetGeneratorReducer(INITIAL_STATE, { type: "SET_TARGET_TYPE", targetType: "ringgrid" });
+        expect(targetGeneratorReducer(ring, { type: "SET_GRID", targetType: "ringgrid", ...grid })).toBe(ring);
+    });
+
     it("SET_SCREEN_PREVIEW stores the result and validation", () => {
         const s = targetGeneratorReducer(INITIAL_STATE, {
             type: "SET_SCREEN_PREVIEW",

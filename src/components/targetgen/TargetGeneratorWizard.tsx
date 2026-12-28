@@ -63,6 +63,7 @@ export default function TargetGeneratorWizard({
     isPhone,
     puzzlepolePeriods,
     arucoDictionaries,
+    fillDisplay,
     openInLab,
     calibrate,
 }: {
@@ -75,6 +76,7 @@ export default function TargetGeneratorWizard({
     /** From `useTargetGenerator`; handed to the synced config panel as a prop. */
     puzzlepolePeriods?: readonly PuzzlepolePeriod[] | undefined;
     arucoDictionaries?: readonly string[] | undefined;
+    fillDisplay?: (() => void) | undefined;
 }) {
     const [activeStep, setActiveStep] = useState<TargetGeneratorStep>("target");
     const [previewOpen, setPreviewOpen] = useState(!isPhone);
@@ -150,13 +152,16 @@ export default function TargetGeneratorWizard({
                             </div>
                         )}
                         {activeStep === "pattern" && (
-                            <TargetConfigPanel
-                                state={state}
-                                dispatch={dispatch}
-                                sections={["pattern"]}
-                                puzzlepolePeriods={puzzlepolePeriods}
-                                arucoDictionaries={arucoDictionaries}
-                            />
+                            <div className="[&_button[data-variant]]:min-h-10">
+                                <TargetConfigPanel
+                                    state={state}
+                                    dispatch={dispatch}
+                                    sections={["pattern"]}
+                                    puzzlepolePeriods={puzzlepolePeriods}
+                                    arucoDictionaries={arucoDictionaries}
+                                    fillDisplay={fillDisplay}
+                                />
+                            </div>
                         )}
                         {activeStep === "page" && (
                             <TargetConfigPanel state={state} dispatch={dispatch} sections={["page"]} />

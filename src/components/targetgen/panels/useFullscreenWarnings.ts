@@ -1,5 +1,5 @@
-import { useMemo, useSyncExternalStore } from "react";
-import { fullscreenWarnings } from "../screenTarget";
+import { useSyncExternalStore } from "react";
+import { fullscreenSizeNote, fullscreenWarning } from "../screenTarget";
 
 /** `devicePixelRatio:screen.width:screen.height` — a string so the store snapshot is stable between reads. */
 function readDisplay(): string {
@@ -12,12 +12,22 @@ function subscribe(onChange: () => void): () => void {
     return () => window.removeEventListener("resize", onChange);
 }
 
-/** Why a `widthPx` x `heightPx` image cannot be shown 1:1 on this display; empty when it can, or before the browser is known. */
-export function useFullscreenWarnings(widthPx: number, heightPx: number): string[] {
-    const display = useSyncExternalStore(subscribe, readDisplay, () => "");
-    return useMemo(() => {
-        const [devicePixelRatio, screenWidth, screenHeight] = display.split(":").map(Number);
-        if (devicePixelRatio === undefined || screenWidth === undefined || screenHeight === undefined) return [];
-        return fullscreenWarnings({ widthPx, heightPx }, { screenWidth, screenHeight, devicePixelRatio });
-    }, [display, widthPx, heightPx]);
+interface FullscreenNotes {
+    /** Why the pattern would be resampled. */
+    warning?: string | undefined;
+    /** What happens when the target and this display differ in size. */
+    sizeNote?: string | undefined;
+}
+
+/** What to know before showing a `widthPx` x `heightPx` image on this display; empty before the browser is known. */
+export function useFullscreenWarnings(widthPx: number, heightPx: number): FullscreenNotes {
+    const [devicePixelRatio, screenWidth, screenHeight] = useSyncExternalStore(subscribe, readDisplay, () => "")
+        .split(":")
+        .map(Number);
+    if (devicePixelRatio === undefined || screenWidth === undefined || screenHeight === undefined) return {};
+    const image = { widthPx, heightPx };
+    const display = { screenWidth, screenHeight, devicePixelRatio };
+    const warning = fullscreenWarning(image, display);
+    // Under browser zoom the display's size is not known, and the warning says what to do first.
+    return warning ? { warning } : { sizeNote: fullscreenSizeNote(image, display) };
 }

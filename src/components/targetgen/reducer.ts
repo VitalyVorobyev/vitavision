@@ -1,4 +1,5 @@
 import { PUZZLE_DEFAULT_DOT_DIAMETER_REL } from "./puzzleboard/constants";
+import { isSquareGrid, withGrid } from "./screenTarget";
 import type {
     TargetGeneratorState,
     TargetGeneratorAction,
@@ -198,6 +199,11 @@ export function targetGeneratorReducer(
                     config: merged,
                 } as TargetGeneratorState["target"],
             };
+        }
+        case "SET_GRID": {
+            const { target } = state;
+            if (target.targetType !== action.targetType || !isSquareGrid(target)) return state;
+            return { ...state, target: withGrid(target, action.rows, action.cols) };
         }
         case "LOAD_CONFIG":
             return {

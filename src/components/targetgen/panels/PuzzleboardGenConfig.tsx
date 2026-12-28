@@ -2,6 +2,7 @@ import { Section } from "@vitavision/ui";
 import { PUZZLE_MASTER_SQUARES, PUZZLEBOARD_MIN_SQUARES, PUZZLEBOARD_QUIET_ZONE_MM } from "../puzzleboard/constants";
 import type { PuzzleboardConfig, ScreenGeometry, TargetGeneratorAction } from "../types";
 import DrawnSquare from "./DrawnSquare";
+import FillDisplayButton from "./FillDisplayButton";
 import { FIELD_GRID, NumberField } from "./fields";
 
 interface Props {
@@ -9,9 +10,11 @@ interface Props {
     dispatch: React.Dispatch<TargetGeneratorAction>;
     /** Screen medium: what the library drew, `null` until rendered. `undefined` in Print. */
     screenGeometry?: ScreenGeometry | null | undefined;
+    /** Screen medium: fills the display with squares. Without it the button is not shown. */
+    fillDisplay?: (() => void) | undefined;
 }
 
-export default function PuzzleboardGenConfig({ config, dispatch, screenGeometry }: Props) {
+export default function PuzzleboardGenConfig({ config, dispatch, screenGeometry, fillDisplay }: Props) {
     const update = (partial: Partial<PuzzleboardConfig>) => dispatch({ type: "UPDATE_CONFIG", partial });
 
     return (
@@ -50,6 +53,7 @@ export default function PuzzleboardGenConfig({ config, dispatch, screenGeometry 
                     step={0.5}
                 />
                 {screenGeometry !== undefined && <DrawnSquare geometry={screenGeometry} />}
+                {fillDisplay && <FillDisplayButton fillDisplay={fillDisplay} />}
                 <NumberField
                     label="Dot diameter"
                     hint="Edge-dot diameter relative to the square, above 0 and at most 1. The library default is 1/3."

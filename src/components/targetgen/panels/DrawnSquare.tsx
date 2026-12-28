@@ -7,7 +7,7 @@ export default function DrawnSquare({ geometry }: { geometry: ScreenGeometry | n
     return (
         <Readout
             label="Drawn square"
-            hint="The library snaps the square to a whole number of pixels. Calibrate with this size, not the requested one."
+            hint="The library snaps the square to a whole number of pixels, and shrinks it when the board does not fit the display. Calibrate with this size, not the requested one."
         >
             {geometry?.kind === "grid"
                 ? `${geometry.squareSizePx} px = ${formatDecimals(geometry.squareSizeMm)} mm`

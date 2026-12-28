@@ -72,6 +72,7 @@ import {
     DEFAULT_PUZZLEPOLE,
     DEFAULT_RINGGRID,
     RINGGRID_LATTICE_DEFAULTS,
+    defaultConfigForType,
 } from "../src/components/targetgen/reducer";
 import { PUZZLEPOLE_CASES, RINGGRID_CASES } from "../src/test/fixtures/targets";
 import { arucoDictionaryLabel, sortArucoDictionaries } from "../src/components/targetgen/arucoDictionaries";
@@ -85,14 +86,18 @@ import {
 import { buildRinggridTarget, renderRinggridScreenWith } from "../src/lib/wasm/worker/ringgrid";
 import {
     buildRinggridSidecar,
+    filledGrid,
     geometryFromCalibSidecar,
     geometryFromRinggridMetadata,
     ringgridDiameterFields,
     ringgridDrawnMarkerDiameterMm,
+    smallestBoard,
     toRinggridScreenOptions,
     toScreenOptions,
     toScreenTargetSpec,
+    withGrid,
     type RinggridScreenMetadata,
+    type SquareGridTarget,
 } from "../src/components/targetgen/screenTarget";
 import { toRinggridRenderOptions } from "../src/components/targetgen/ringgridTarget";
 import type { ScreenSettings } from "../src/components/targetgen/types";
@@ -888,13 +893,6 @@ async function runScreenRoundTrip(
     const screen: ScreenSettings = { widthPx: 1920, heightPx: 1080, pixelPitchMm: 0.2745, marginPx: null };
     const chessCfg = mod.default_chess_config();
 
-    const decodeGray = (png: Uint8Array): Raster => {
-        const img = PNG.sync.read(Buffer.from(png));
-        const gray = new Uint8Array(img.width * img.height);
-        for (let i = 0; i < gray.length; i++) gray[i] = img.data[i * 4];
-        return { width: img.width, height: img.height, gray };
-    };
-
     const calibCases: { name: string; target: TargetConfig }[] = [
         {
             name: "screen/chessboard-8x11-20mm",
@@ -968,50 +966,8 @@ async function runScreenRoundTrip(
                     got === expected,
                 );
             } else if (c.target.targetType === "charuco") {
-                const rows = meta.target.rows as number;
-                const cols = meta.target.cols as number;
-                const dictionary = meta.target.dictionary as string;
-                const params = mod.default_charuco_params(
-                    rows,
-                    cols,
-                    meta.target.marker_size_rel as number,
-                    dictionary,
-                ) as {
-                    board: { border_bits: number };
-                };
-                params.board.border_bits = meta.target.border_bits as number;
-                const result = mod.detect_charuco(width, height, gray, chessCfg, params) as {
-                    corners: unknown[];
-                    markers: { id: number; rotation: number }[];
-                } | null;
-                const markers = result?.markers ?? [];
-                // OpenCV ChArUco layout: marker cells are those with (row + col)
-                // odd, ids running row-major from 0. The detector decodes a
-                // marker only when all four corners of its cell are detected
-                // inner corners, i.e. the cells off the board's outer ring —
-                // (rows-2)*(cols-2)/2 of the rows*cols/2 printed markers. The
-                // ids of exactly those cells are the ground truth.
-                const expectedIds: number[] = [];
-                let nextId = 0;
-                for (let r = 0; r < rows; r++) {
-                    for (let col = 0; col < cols; col++) {
-                        if ((r + col) % 2 !== 1) continue;
-                        if (r >= 1 && r <= rows - 2 && col >= 1 && col <= cols - 2) expectedIds.push(nextId);
-                        nextId++;
-                    }
-                }
-                const expectedMarkers = expectedIds.length;
-                const ids = markers.map((m) => m.id).sort((a, b) => a - b);
-                const idsMatch = ids.length === expectedIds.length && ids.every((id, i) => id === expectedIds[i]);
-                const badRotations = markers.filter((m) => m.rotation !== 0).length;
-                const gotCorners = result?.corners?.length ?? 0;
-                const expectedCorners = (rows - 1) * (cols - 1);
-                const ok = idsMatch && badRotations === 0 && gotCorners === expectedCorners;
-                record(
-                    `${ok ? "PASS" : "FAIL"} ${c.name}: ${head}, interior markers=${markers.length}/${expectedMarkers} (of ${Math.floor((rows * cols) / 2)} printed) idsMatch=${idsMatch} ` +
-                        `nonzeroRotations=${badRotations}, corners=${gotCorners}/${expectedCorners}`,
-                    ok,
-                );
+                const { ok, detail } = readCharuco(mod, bundle);
+                record(`${ok ? "PASS" : "FAIL"} ${c.name}: ${head}, ${detail}`, ok);
             } else {
                 const rows = meta.target.rows as number;
                 const cols = meta.target.cols as number;
@@ -1031,6 +987,8 @@ async function runScreenRoundTrip(
             record(`FAIL ${c.name}: threw: ${e instanceof Error ? e.message : String(e)}`, false);
         }
     }
+
+    runFillDisplay(mod, record);
 
     // Library errors must be catchable strings (the app shows them as validation errors).
     try {
@@ -1141,6 +1099,125 @@ async function runScreenRoundTrip(
             } finally {
                 detector.free();
             }
+        } catch (e) {
+            record(`FAIL ${label}: threw: ${e instanceof Error ? e.message : String(e)}`, false);
+        }
+    }
+}
+
+/** The grayscale pixels of a screen target's PNG, as a detector takes them. */
+function decodeGray(png: Uint8Array): Raster {
+    const img = PNG.sync.read(Buffer.from(png));
+    const gray = new Uint8Array(img.width * img.height);
+    for (let i = 0; i < gray.length; i++) gray[i] = img.data[i * 4];
+    return { width: img.width, height: img.height, gray };
+}
+
+/** Detects a rendered ChArUco screen target: `ok` when every corner and every decodable marker is read back. */
+function readCharuco(
+    mod: typeof CalibTargetsModule,
+    bundle: { png: Uint8Array; json: string },
+): { ok: boolean; detail: string } {
+    const meta = JSON.parse(bundle.json) as { target: Record<string, number | string> };
+    const { width, height, gray } = decodeGray(bundle.png);
+    const rows = meta.target.rows as number;
+    const cols = meta.target.cols as number;
+    const dictionary = meta.target.dictionary as string;
+    const params = mod.default_charuco_params(rows, cols, meta.target.marker_size_rel as number, dictionary) as {
+        board: { border_bits: number };
+    };
+    params.board.border_bits = meta.target.border_bits as number;
+    const result = mod.detect_charuco(width, height, gray, mod.default_chess_config(), params) as {
+        corners: unknown[];
+        markers: { id: number; rotation: number }[];
+    } | null;
+    const markers = result?.markers ?? [];
+    // OpenCV ChArUco layout: marker cells are those with (row + col)
+    // odd, ids running row-major from 0. The detector decodes a
+    // marker only when all four corners of its cell are detected
+    // inner corners, i.e. the cells off the board's outer ring —
+    // (rows-2)*(cols-2)/2 of the rows*cols/2 printed markers. The
+    // ids of exactly those cells are the ground truth.
+    const expectedIds: number[] = [];
+    let nextId = 0;
+    for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+            if ((r + col) % 2 !== 1) continue;
+            if (r >= 1 && r <= rows - 2 && col >= 1 && col <= cols - 2) expectedIds.push(nextId);
+            nextId++;
+        }
+    }
+    const expectedMarkers = expectedIds.length;
+    const ids = markers.map((m) => m.id).sort((a, b) => a - b);
+    const idsMatch = ids.length === expectedIds.length && ids.every((id, i) => id === expectedIds[i]);
+    const badRotations = markers.filter((m) => m.rotation !== 0).length;
+    const gotCorners = result?.corners?.length ?? 0;
+    const expectedCorners = (rows - 1) * (cols - 1);
+    const ok = idsMatch && badRotations === 0 && gotCorners === expectedCorners;
+    return {
+        ok,
+        detail:
+            `interior markers=${markers.length}/${expectedMarkers} (of ${Math.floor((rows * cols) / 2)} printed) ` +
+            `idsMatch=${idsMatch} nonzeroRotations=${badRotations}, corners=${gotCorners}/${expectedCorners}`,
+    };
+}
+
+/**
+ * "Fill display" against the library: the filled grid keeps the square of the smallest board, and
+ * one more row or column makes the library shrink it.
+ */
+function runFillDisplay(mod: typeof CalibTargetsModule, record: (line: string, ok: boolean) => void): void {
+    const display: ScreenSettings = { widthPx: 1200, heightPx: 825, pixelPitchMm: 0.169, marginPx: null };
+    const charuco = defaultConfigForType("charuco") as CharucoConfig;
+    const cases: { name: string; target: SquareGridTarget; screen: ScreenSettings }[] = [
+        {
+            name: "chessboard-20mm",
+            target: { targetType: "chessboard", config: defaultConfigForType("chessboard") as ChessboardConfig },
+            screen: display,
+        },
+        { name: "charuco-20mm", target: { targetType: "charuco", config: charuco }, screen: display },
+        {
+            name: "charuco-10mm",
+            target: { targetType: "charuco", config: { ...charuco, squareSizeMm: 10 } },
+            screen: display,
+        },
+        {
+            name: "charuco-20mm-margin-40px",
+            target: { targetType: "charuco", config: charuco },
+            screen: { ...display, marginPx: 40 },
+        },
+        {
+            name: "puzzleboard-20mm",
+            target: { targetType: "puzzleboard", config: { ...DEFAULT_PUZZLEBOARD, cellSizeMm: 20 } },
+            screen: display,
+        },
+    ];
+
+    for (const { name, target, screen } of cases) {
+        const label = `screen/fill-${name}`;
+        const render = (t: TargetConfig) => {
+            const bundle = renderScreenTargetWith(mod, toScreenTargetSpec(t), toScreenOptions(screen));
+            const geometry = geometryFromCalibSidecar(bundle.json);
+            if (geometry.kind !== "grid") throw new Error("expected grid geometry");
+            return { bundle, squarePx: geometry.squareSizePx };
+        };
+        try {
+            const { squarePx } = render(smallestBoard(target));
+            const { rows, cols } = filledGrid(target, screen, squarePx);
+            const filled = render(withGrid(target, rows, cols));
+            const taller = render(withGrid(target, rows + 1, cols)).squarePx;
+            const wider = render(withGrid(target, rows, cols + 1)).squarePx;
+            const read = target.targetType === "charuco" ? readCharuco(mod, filled.bundle) : undefined;
+            const ok =
+                filled.squarePx === squarePx &&
+                taller < squarePx &&
+                wider < squarePx &&
+                (read === undefined || read.ok);
+            record(
+                `${ok ? "PASS" : "FAIL"} ${label}: ${rows}x${cols} squares of ${filled.squarePx}px (smallest board ${squarePx}px), ` +
+                    `+1 row ${taller}px, +1 col ${wider}px${read ? `, ${read.detail}` : ""}`,
+                ok,
+            );
         } catch (e) {
             record(`FAIL ${label}: threw: ${e instanceof Error ? e.message : String(e)}`, false);
         }

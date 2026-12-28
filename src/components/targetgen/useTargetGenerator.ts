@@ -1,8 +1,10 @@
 import { useReducer, useEffect, useState } from "react";
+import { toast } from "@vitavision/ui";
 import { targetGeneratorReducer, INITIAL_STATE } from "./reducer";
 import { generatePreviewSvg } from "./svg";
 import { validateConfig, validateScreenConfig, screenGeometryWarnings } from "./validation";
 import { renderScreenViaWasm } from "./renderScreenViaWasm";
+import { filledGrid, isSquareGrid, smallestBoard } from "./screenTarget";
 import type { TargetGeneratorState, TargetGeneratorAction } from "./types";
 import { loadPuzzlepolePeriods } from "./puzzlepole/periods";
 import { arucoDictionariesWasm } from "../../lib/wasm/wasmWorkerProxy";
@@ -17,6 +19,8 @@ export function useTargetGenerator(): {
     puzzlepolePeriods: readonly PuzzlepolePeriod[] | undefined;
     /** The library's ArUco / AprilTag dictionary names; `undefined` until loaded. */
     arucoDictionaries: readonly string[] | undefined;
+    /** Sets the most rows and columns that fit the display at the chosen square size. */
+    fillDisplay: () => void;
 } {
     const [state, dispatch] = useReducer(targetGeneratorReducer, INITIAL_STATE);
     const [puzzlepolePeriods, setPuzzlepolePeriods] = useState<readonly PuzzlepolePeriod[]>();
@@ -110,5 +114,26 @@ export function useTargetGenerator(): {
         };
     }, [state.medium, state.target, state.screen]);
 
-    return { state, dispatch, puzzlepolePeriods, arucoDictionaries };
+    // The square's size in pixels comes from the library, which snaps it (for ChArUco by the
+    // marker's bit count too).
+    const fillDisplay = async () => {
+        const { target, screen } = state;
+        if (!isSquareGrid(target)) return;
+        try {
+            const smallest = smallestBoard(target);
+            const { errors } = validateScreenConfig(smallest, screen);
+            if (errors.length > 0) throw new Error(errors.join(" "));
+            const { geometry } = await renderScreenViaWasm(smallest, screen);
+            if (geometry.kind !== "grid") return;
+            const grid = filledGrid(target, screen, geometry.squareSizePx);
+            dispatch({ type: "SET_GRID", targetType: target.targetType, ...grid });
+        } catch (error) {
+            toast({
+                title: `Could not fill the display: ${error instanceof Error ? error.message : String(error)}`,
+                tone: "error",
+            });
+        }
+    };
+
+    return { state, dispatch, puzzlepolePeriods, arucoDictionaries, fillDisplay: () => void fillDisplay() };
 }

@@ -218,6 +218,8 @@ export interface TargetGeneratorState {
 export type TargetGeneratorAction =
     | { type: "SET_TARGET_TYPE"; targetType: TargetType }
     | { type: "UPDATE_CONFIG"; partial: Record<string, unknown> }
+    /** Rows and columns in squares; ignored when another target type is selected by then. */
+    | { type: "SET_GRID"; targetType: TargetType; rows: number; cols: number }
     | { type: "UPDATE_PAGE"; partial: Partial<PageConfig> }
     | { type: "SET_PREVIEW"; svg: string; validation: ValidationResult }
     | { type: "SET_MEDIUM"; medium: Medium; displayPx?: { widthPx: number; heightPx: number } | undefined }

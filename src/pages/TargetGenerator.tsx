@@ -21,7 +21,7 @@ import useViewportMode from "../hooks/useViewportMode";
 import { registerUnsavedWork } from "../lib/staleChunk";
 
 export default function TargetGenerator() {
-    const { state, dispatch, puzzlepolePeriods, arucoDictionaries } = useTargetGenerator();
+    const { state, dispatch, puzzlepolePeriods, arucoDictionaries, fillDisplay } = useTargetGenerator();
     const { isTouchPrimary, isPhone } = useViewportMode();
     const openInLab = useOpenInLab();
     const navigate = useNavigate();
@@ -53,6 +53,7 @@ export default function TargetGenerator() {
                     isPhone={isPhone}
                     puzzlepolePeriods={puzzlepolePeriods}
                     arucoDictionaries={arucoDictionaries}
+                    fillDisplay={fillDisplay}
                     openInLab={openInLab}
                     calibrate={calibrate}
                 />
@@ -85,6 +86,7 @@ export default function TargetGenerator() {
                                 calibrate={calibrate}
                                 puzzlepolePeriods={puzzlepolePeriods}
                                 arucoDictionaries={arucoDictionaries}
+                                fillDisplay={fillDisplay}
                             />
                         </DensityProvider>
                     </aside>

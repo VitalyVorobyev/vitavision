@@ -52,7 +52,7 @@ function ScreenDownloads({
 }) {
     const result = state.screenResult;
     const [shownUrl, setShownUrl] = useState<string>();
-    const warnings = useFullscreenWarnings(result?.widthPx ?? 0, result?.heightPx ?? 0);
+    const { warning, sizeNote } = useFullscreenWarnings(result?.widthPx ?? 0, result?.heightPx ?? 0);
     const disabled = state.validation.errors.length > 0 || !result;
     const base = screenDownloadBase(state.target, state.screen);
 
@@ -110,7 +110,8 @@ function ScreenDownloads({
                     disabled={disabled || !document.fullscreenEnabled}
                     title={
                         document.fullscreenEnabled
-                            ? "Show the target full screen at one image pixel per screen pixel"
+                            ? ((result && sizeNote) ??
+                              "Show the target full screen at one image pixel per screen pixel")
                             : "Fullscreen is not available in this browser"
                     }
                     icon={<Maximize />}
@@ -123,13 +124,9 @@ function ScreenDownloads({
                     disabled={disabled}
                 />
             </div>
-            {result && warnings.length > 0 && (
-                <Callout tone="warning" title="Not a 1:1 match for this display" className="text-xs">
-                    <ul className="flex flex-col gap-1">
-                        {warnings.map((w) => (
-                            <li key={w}>{w}</li>
-                        ))}
-                    </ul>
+            {result && warning && (
+                <Callout tone="warning" title="Fullscreen will blur the pattern" className="text-xs">
+                    {warning}
                 </Callout>
             )}
             {shownUrl && result && (

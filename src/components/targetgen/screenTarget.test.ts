@@ -2,10 +2,13 @@ import { afterEach, describe, it, expect, vi } from "vitest";
 import {
     buildRinggridSidecar,
     detectDisplayPx,
-    fullscreenWarnings,
+    filledGrid,
+    fullscreenSizeNote,
+    fullscreenWarning,
     geometryFromCalibSidecar,
     geometryFromRinggridMetadata,
     isScreenSupported,
+    isSquareGrid,
     oneToOneCssSize,
     pixelPitchMmFromUm,
     pixelPitchUm,
@@ -13,9 +16,11 @@ import {
     ringgridDiameterFields,
     ringgridDrawnMarkerDiameterMm,
     screenDownloadBase,
+    smallestBoard,
     toRinggridScreenOptions,
     toScreenOptions,
     toScreenTargetSpec,
+    type SquareGridTarget,
 } from "./screenTarget";
 import { DEFAULT_RINGGRID, DEFAULT_PUZZLEBOARD, INITIAL_STATE, defaultConfigForType } from "./reducer";
 import type { ChessboardConfig, ScreenGeometry, TargetConfig } from "./types";
@@ -237,53 +242,114 @@ describe("oneToOneCssSize", () => {
     });
 });
 
-describe("fullscreenWarnings", () => {
-    const image = { widthPx: 2880, heightPx: 1800 };
+describe("fullscreen notes", () => {
+    const fullHd = { widthPx: 1920, heightPx: 1080 };
+    const retina = { screenWidth: 1512, screenHeight: 982, devicePixelRatio: 2 };
 
-    it("is silent for a whole ratio and an image that matches the native size", () => {
-        expect(fullscreenWarnings(image, { screenWidth: 1440, screenHeight: 900, devicePixelRatio: 2 })).toEqual([]);
-        expect(
-            fullscreenWarnings(
-                { widthPx: 1920, heightPx: 1080 },
-                { screenWidth: 1920, screenHeight: 1080, devicePixelRatio: 1 },
-            ),
-        ).toEqual([]);
+    it("says nothing for a whole ratio and an image that matches the native size", () => {
+        for (const devicePixelRatio of [1, 1.0000000002]) {
+            const display = { screenWidth: 1920, screenHeight: 1080, devicePixelRatio };
+            expect(fullscreenWarning(fullHd, display)).toBeUndefined();
+            expect(fullscreenSizeNote(fullHd, display)).toBeUndefined();
+        }
+        expect(fullscreenWarning({ widthPx: 3024, heightPx: 1964 }, retina)).toBeUndefined();
+        expect(fullscreenSizeNote({ widthPx: 3024, heightPx: 1964 }, retina)).toBeUndefined();
     });
 
-    it("warns about browser zoom or OS scaling when the ratio is not whole", () => {
-        // 125 % scaling of a 1920 x 1080 panel: screen.width is 1536 CSS px, native size still matches.
-        const warnings = fullscreenWarnings(
-            { widthPx: 1920, heightPx: 1080 },
-            { screenWidth: 1536, screenHeight: 864, devicePixelRatio: 1.25 },
+    it("does not warn about a target made for another display, whatever this one's ratio", () => {
+        const eink = { widthPx: 1200, heightPx: 825 };
+        expect(fullscreenWarning(eink, retina)).toBeUndefined();
+        expect(fullscreenWarning(eink, { ...retina, devicePixelRatio: 2.2 })).toBeUndefined();
+        expect(fullscreenSizeNote(eink, retina)).toBe(
+            "This display is 3024 × 1964 px, the target 1200 × 825 px: shown 1:1 and centred, with a plain border",
         );
-        expect(warnings).toHaveLength(1);
-        expect(warnings[0]).toMatch(/1\.25×.*zoom or OS display scaling/);
     });
 
-    it("tolerates float noise around a whole ratio", () => {
+    it("warns about a fractional ratio: OS scaling", () => {
+        // 125 % scaling of a 1920 x 1080 panel: screen.width is 1536 CSS px.
+        const display = { screenWidth: 1536, screenHeight: 864, devicePixelRatio: 1.25 };
+        expect(fullscreenWarning(fullHd, display)).toMatch(/1\.25×.*zoom or OS display scaling/);
+        // 1366 x 768 at 125 %: 1092.8 x 614.4 CSS px, rounded.
         expect(
-            fullscreenWarnings(
-                { widthPx: 1920, heightPx: 1080 },
-                { screenWidth: 1920, screenHeight: 1080, devicePixelRatio: 1.0000000002 },
+            fullscreenWarning(
+                { widthPx: 1366, heightPx: 768 },
+                { screenWidth: 1093, screenHeight: 614, devicePixelRatio: 1.25 },
             ),
-        ).toEqual([]);
+        ).toBeDefined();
     });
 
-    it("says the border stays when the image is smaller than the display", () => {
-        const warnings = fullscreenWarnings(image, { screenWidth: 1920, screenHeight: 1080, devicePixelRatio: 2 });
-        expect(warnings).toHaveLength(1);
-        expect(warnings[0]).toMatch(/2880 × 1800 px but this display is 3840 × 2160 px.*plain border/);
-    });
-
-    it("says the edges are cropped when the image is larger than the display", () => {
-        const warnings = fullscreenWarnings(image, { screenWidth: 1280, screenHeight: 720, devicePixelRatio: 1 });
-        expect(warnings).toHaveLength(1);
-        expect(warnings[0]).toMatch(/cropped/);
-    });
-
-    it("reports both problems at once", () => {
-        expect(fullscreenWarnings(image, { screenWidth: 1280, screenHeight: 720, devicePixelRatio: 1.5 })).toHaveLength(
-            2,
+    it("warns about browser zoom that leaves screen.width unchanged", () => {
+        expect(fullscreenWarning({ widthPx: 3024, heightPx: 1964 }, { ...retina, devicePixelRatio: 2.2 })).toMatch(
+            /2\.2×/,
         );
+    });
+
+    it("says the edges are cropped when the image is larger than the display in either direction", () => {
+        const display = { screenWidth: 1280, screenHeight: 1200, devicePixelRatio: 1 };
+        expect(fullscreenSizeNote(fullHd, display)).toMatch(/edges cropped$/);
+    });
+});
+
+describe("filling the display", () => {
+    const gridTarget = (targetType: SquareGridTarget["targetType"], partial: object = {}) =>
+        ({ targetType, config: { ...defaultConfigForType(targetType), ...partial } }) as SquareGridTarget;
+    const eink = { widthPx: 1200, heightPx: 825, pixelPitchMm: 0.169, marginPx: null };
+
+    it("fits 6 x 10 squares of 118 px on 1200 x 825", () => {
+        for (const type of ["chessboard", "charuco", "puzzleboard"] as const) {
+            expect(filledGrid(gridTarget(type), eink, 118)).toEqual({ rows: 6, cols: 10 });
+        }
+    });
+
+    it("keeps the margin on both sides: 1 px when blank", () => {
+        const wide = { ...eink, widthPx: 1002, heightPx: 602 };
+        const charuco = gridTarget("charuco");
+        expect(filledGrid(charuco, wide, 100)).toEqual({ rows: 6, cols: 10 });
+        expect(filledGrid(charuco, { ...wide, widthPx: 1001 }, 100)).toEqual({ rows: 6, cols: 9 });
+        expect(filledGrid(charuco, { ...wide, widthPx: 1000, marginPx: 0 }, 100)).toEqual({ rows: 6, cols: 10 });
+        expect(filledGrid(charuco, { ...wide, marginPx: 51 }, 100)).toEqual({ rows: 5, cols: 9 });
+    });
+
+    it("stays within what the fields accept", () => {
+        const huge = { ...eink, widthPx: 16384, heightPx: 16384 };
+        expect(filledGrid(gridTarget("charuco"), huge, 10)).toEqual({ rows: 100, cols: 100 });
+        // 101 squares are 100 inner corners.
+        expect(filledGrid(gridTarget("chessboard"), huge, 10)).toEqual({ rows: 101, cols: 101 });
+        expect(filledGrid(gridTarget("puzzleboard", { originRow: 1, originCol: 400 }), huge, 10)).toEqual({
+            rows: 500,
+            cols: 101,
+        });
+    });
+
+    it("never goes below the smallest board", () => {
+        const tiny = { ...eink, widthPx: 100, heightPx: 100 };
+        expect(filledGrid(gridTarget("charuco"), tiny, 90)).toEqual({ rows: 2, cols: 2 });
+        expect(filledGrid(gridTarget("chessboard"), tiny, 90)).toEqual({ rows: 3, cols: 3 });
+        expect(filledGrid(gridTarget("puzzleboard"), tiny, 90)).toEqual({ rows: 4, cols: 4 });
+    });
+
+    it("takes the smallest board of the same config", () => {
+        expect(smallestBoard(gridTarget("chessboard", { squareSizeMm: 7 })).config).toMatchObject({
+            innerRows: 2,
+            innerCols: 2,
+            squareSizeMm: 7,
+        });
+        expect(smallestBoard(gridTarget("charuco", { borderBits: 2 })).config).toMatchObject({
+            rows: 2,
+            cols: 2,
+            borderBits: 2,
+        });
+        expect(smallestBoard(gridTarget("puzzleboard", { originRow: 9 })).config).toMatchObject({
+            rows: 4,
+            cols: 4,
+            originRow: 9,
+        });
+    });
+
+    it("covers the kinds with their own rows and columns", () => {
+        const kinds = ["chessboard", "charuco", "puzzleboard", "ringgrid", "markerboard", "puzzlepole"] as const;
+        expect(
+            kinds.filter((t) => isSquareGrid({ targetType: t, config: defaultConfigForType(t) } as TargetConfig)),
+        ).toEqual(["chessboard", "charuco", "puzzleboard"]);
     });
 });

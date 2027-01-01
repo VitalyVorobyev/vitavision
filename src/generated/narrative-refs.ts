@@ -23,6 +23,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "calibration-changed-the-target",
       "title": "Calibration Changed the Target"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
   "bundle-adjustment": [
@@ -37,6 +41,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "slam-from-filters-to-learned-bundle-adjustment",
       "title": "SLAM from Filters to Learned Bundle Adjustment"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     },
     {
       "slug": "the-geometry-pipeline-collapses",
@@ -59,12 +67,20 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "calibration-changed-the-target",
       "title": "Calibration Changed the Target"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
   "heikkila-four-step-calibration": [
     {
       "slug": "calibration-changed-the-target",
       "title": "Calibration Changed the Target"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
   "apriltag": [
@@ -89,6 +105,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "calibration-changed-the-target",
       "title": "Calibration Changed the Target"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
   "scaramuzza-omni-calibration": [
@@ -101,6 +121,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "calibration-changed-the-target",
       "title": "Calibration Changed the Target"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
   "fischler-bolles-ransac": [
@@ -201,12 +225,20 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "closing-the-loop-with-a-camera",
       "title": "Closing the Loop with a Camera"
+    },
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
     }
   ],
   "tsai-lenz-handeye": [
     {
       "slug": "closing-the-loop-with-a-camera",
       "title": "Closing the Loop with a Camera"
+    },
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
     }
   ],
   "horaud-dornaika-handeye": [
@@ -237,24 +269,40 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "closing-the-loop-with-a-camera",
       "title": "Closing the Loop with a Camera"
+    },
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
     }
   ],
   "image-based-visual-servoing": [
     {
       "slug": "closing-the-loop-with-a-camera",
       "title": "Closing the Loop with a Camera"
+    },
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
     }
   ],
   "hybrid-2-5d-visual-servoing": [
     {
       "slug": "closing-the-loop-with-a-camera",
       "title": "Closing the Loop with a Camera"
+    },
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
     }
   ],
   "photometric-visual-servoing": [
     {
       "slug": "closing-the-loop-with-a-camera",
       "title": "Closing the Loop with a Camera"
+    },
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
     }
   ],
   "monocular-depth-estimation": [
@@ -409,6 +457,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "finding-a-chessboard",
       "title": "Finding a Chessboard"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
   "topological-grid-recovery": [
@@ -469,6 +521,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "finding-a-chessboard",
       "title": "Finding a Chessboard"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
   "ocpad": [
@@ -823,14 +879,66 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
   ],
   "fast-normalized-cross-correlation": [
     {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
+    },
+    {
       "slug": "measuring-with-a-camera",
       "title": "Measuring With a Camera"
     }
   ],
   "shape-based-matching": [
     {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
+    },
+    {
       "slug": "measuring-with-a-camera",
       "title": "Measuring With a Camera"
+    }
+  ],
+  "point-pair-feature-matching": [
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
+    },
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "object-pose-estimation": [
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
+    },
+    {
+      "slug": "object-pose-from-registration-to-novel-objects",
+      "title": "Object Pose: From Registration to Novel Objects"
+    }
+  ],
+  "trujillo-partial-area-edge": [
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
+    },
+    {
+      "slug": "measuring-with-a-camera",
+      "title": "Measuring With a Camera"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
+    }
+  ],
+  "pose-estimation": [
+    {
+      "slug": "locate-measure-guide",
+      "title": "Locate, Measure, Guide"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
     }
   ],
   "hough-transform": [
@@ -855,28 +963,20 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Where Did the Inductive Bias Go?"
     }
   ],
-  "trujillo-partial-area-edge": [
-    {
-      "slug": "measuring-with-a-camera",
-      "title": "Measuring With a Camera"
-    }
-  ],
   "fitzgibbon-direct-ellipse-fit": [
     {
       "slug": "measuring-with-a-camera",
       "title": "Measuring With a Camera"
+    },
+    {
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
   "laser-triangulation": [
     {
       "slug": "measuring-with-a-camera",
       "title": "Measuring With a Camera"
-    }
-  ],
-  "object-pose-estimation": [
-    {
-      "slug": "object-pose-from-registration-to-novel-objects",
-      "title": "Object Pose: From Registration to Novel Objects"
     }
   ],
   "icp-registration": [
@@ -890,12 +990,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     }
   ],
   "fpfh-sac-ia": [
-    {
-      "slug": "object-pose-from-registration-to-novel-objects",
-      "title": "Object Pose: From Registration to Novel Objects"
-    }
-  ],
-  "point-pair-feature-matching": [
     {
       "slug": "object-pose-from-registration-to-novel-objects",
       "title": "Object Pose: From Registration to Novel Objects"
@@ -1155,13 +1249,13 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "SLAM from Filters to Learned Bundle Adjustment"
     }
   ],
-  "feature-matching": [
+  "yang-sub-pixel-corner-fit": [
     {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
+      "slug": "subpixel-accuracy-from-target-to-solver",
+      "title": "Subpixel Accuracy from Target to Solver"
     }
   ],
-  "pose-estimation": [
+  "feature-matching": [
     {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
@@ -1968,6 +2062,71 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
       }
     ]
   },
+  "locate-measure-guide": {
+    "title": "Locate, Measure, Guide",
+    "pages": [
+      {
+        "slug": "fast-normalized-cross-correlation",
+        "title": "Fast Normalized Cross-Correlation",
+        "step": 1
+      },
+      {
+        "slug": "shape-based-matching",
+        "title": "Shape-Based Matching",
+        "step": 1
+      },
+      {
+        "slug": "point-pair-feature-matching",
+        "title": "Point Pair Feature Matching",
+        "step": 2
+      },
+      {
+        "slug": "object-pose-estimation",
+        "title": "Object Pose Estimation (6-DoF)",
+        "step": 2
+      },
+      {
+        "slug": "trujillo-partial-area-edge",
+        "title": "Partial-Area Subpixel Edge Location",
+        "step": 3
+      },
+      {
+        "slug": "pose-estimation",
+        "title": "Pose Estimation",
+        "step": 3
+      },
+      {
+        "slug": "hand-eye-calibration",
+        "title": "Hand-Eye Calibration",
+        "step": 4
+      },
+      {
+        "slug": "tsai-lenz-handeye",
+        "title": "Tsai-Lenz Hand-Eye Calibration",
+        "step": 4
+      },
+      {
+        "slug": "visual-servoing",
+        "title": "Visual Servoing",
+        "step": 5
+      },
+      {
+        "slug": "image-based-visual-servoing",
+        "title": "Image-Based Visual Servoing",
+        "step": 6
+      },
+      {
+        "slug": "hybrid-2-5d-visual-servoing",
+        "title": "2 1/2 D Visual Servoing",
+        "step": 7
+      },
+      {
+        "slug": "photometric-visual-servoing",
+        "title": "Photometric Visual Servoing",
+        "step": 7
+      }
+    ]
+  },
   "measuring-with-a-camera": {
     "title": "Measuring With a Camera",
     "pages": [
@@ -2290,6 +2449,66 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "droid-slam",
         "title": "DROID-SLAM",
         "step": 6
+      }
+    ]
+  },
+  "subpixel-accuracy-from-target-to-solver": {
+    "title": "Subpixel Accuracy from Target to Solver",
+    "pages": [
+      {
+        "slug": "hessian-saddle-response",
+        "title": "Hessian Saddle Response",
+        "step": 1
+      },
+      {
+        "slug": "rochade",
+        "title": "ROCHADE: Robust Checkerboard Advanced Detection",
+        "step": 1
+      },
+      {
+        "slug": "yang-sub-pixel-corner-fit",
+        "title": "Yang Parametric-Model Sub-Pixel Corner Fit",
+        "step": 2
+      },
+      {
+        "slug": "trujillo-partial-area-edge",
+        "title": "Partial-Area Subpixel Edge Location",
+        "step": 2
+      },
+      {
+        "slug": "fitzgibbon-direct-ellipse-fit",
+        "title": "Direct Least-Squares Ellipse Fitting",
+        "step": 3
+      },
+      {
+        "slug": "heikkila-four-step-calibration",
+        "title": "Heikkilä–Silvén Four-Step Camera Calibration",
+        "step": 3
+      },
+      {
+        "slug": "bundle-adjustment",
+        "title": "Bundle Adjustment",
+        "step": 4
+      },
+      {
+        "slug": "kannala-brandt-model",
+        "title": "Kannala–Brandt Generic Camera Model",
+        "step": 6
+      },
+      {
+        "slug": "steger-tilt-lens-camera-model",
+        "title": "Steger Camera Model for Tilt Lenses",
+        "step": 6
+      },
+      {
+        "slug": "camera-distortion-models",
+        "title": "Camera Distortion Models",
+        "step": 6
+      },
+      {
+        "slug": "zhang-planar-calibration",
+        "title": "Zhang's Planar Camera Calibration",
+        "step": 7
       }
     ]
   },

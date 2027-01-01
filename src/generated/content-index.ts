@@ -11254,6 +11254,90 @@ export const narrativePages: NarrativeIndexEntry[] = [
     }
   },
   {
+    "slug": "locate-measure-guide",
+    "title": "Locate, Measure, Guide",
+    "summary": "An image guides a robot in one of two ways: as a measurement that passes through a chain of calibrations, or as an error that the movement reduces. The choice decides which errors end up in the final position and which, if the loop converges, only affect the way there.",
+    "tagline": "How an image becomes a movement, and where the error of each step ends up.",
+    "date": "2027-01-01",
+    "stats": {
+      "nodes": 13,
+      "steps": 8,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "locate",
+        "label": "Locate the part"
+      },
+      {
+        "id": "measure",
+        "label": "Measure it"
+      },
+      {
+        "id": "relate",
+        "label": "Camera and robot"
+      },
+      {
+        "id": "guide",
+        "label": "Guide the movement"
+      }
+    ],
+    "preview": {
+      "fast-normalized-cross-correlation": [
+        0.20370370370370372,
+        0
+      ],
+      "shape-based-matching": [
+        0.4629629629629629,
+        0
+      ],
+      "point-pair-feature-matching": [
+        0.7222222222222222,
+        0
+      ],
+      "object-pose-estimation": [
+        1,
+        0
+      ],
+      "pose-estimation": [
+        0.6481481481481481,
+        0.25
+      ],
+      "trujillo-partial-area-edge": [
+        0.9074074074074074,
+        0.25
+      ],
+      "tsai-lenz-handeye": [
+        0,
+        0.5
+      ],
+      "hand-eye-calibration": [
+        0.25925925925925924,
+        0.5
+      ],
+      "visual-servoing": [
+        0.5740740740740741,
+        0.75
+      ],
+      "image-based-visual-servoing": [
+        0.1111111111111111,
+        1
+      ],
+      "hybrid-2-5d-visual-servoing": [
+        0.37037037037037035,
+        1
+      ],
+      "photometric-visual-servoing": [
+        0.7777777777777778,
+        1
+      ],
+      "q-built-in-error": [
+        1,
+        1
+      ]
+    }
+  },
+  {
     "slug": "measuring-with-a-camera",
     "title": "Measuring With a Camera",
     "summary": "How an industrial camera measurement is built in stages, from finding the part to placing its edges below a pixel, fitting a shape and taking height from a light plane, and what each stage has to assume.",
@@ -11680,6 +11764,86 @@ export const narrativePages: NarrativeIndexEntry[] = [
         1
       ],
       "q-ba-core": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "subpixel-accuracy-from-target-to-solver",
+    "title": "Subpixel Accuracy from Target to Solver",
+    "summary": "What happens to an error in a corner or a circle centre on its way into the parameters of a calibrated camera. Random scatter is what the solver is built for; a systematic offset of the feature passes into the parameters, and the residual of a real calibration may hardly show it.",
+    "tagline": "Where the error in a corner or a circle centre goes when a camera is calibrated.",
+    "date": "2027-01-01",
+    "stats": {
+      "nodes": 12,
+      "steps": 7,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "corner",
+        "label": "Corners"
+      },
+      {
+        "id": "circle",
+        "label": "Edges and circles"
+      },
+      {
+        "id": "model",
+        "label": "Camera model"
+      },
+      {
+        "id": "solver",
+        "label": "Solver"
+      }
+    ],
+    "preview": {
+      "hessian-saddle-response": [
+        0.4313725490196079,
+        0
+      ],
+      "rochade": [
+        0.7254901960784315,
+        0
+      ],
+      "yang-sub-pixel-corner-fit": [
+        1,
+        0
+      ],
+      "heikkila-four-step-calibration": [
+        0,
+        0.3333333333333333
+      ],
+      "fitzgibbon-direct-ellipse-fit": [
+        0.25490196078431376,
+        0.3333333333333333
+      ],
+      "trujillo-partial-area-edge": [
+        0.627450980392157,
+        0.3333333333333333
+      ],
+      "camera-distortion-models": [
+        0.22549019607843138,
+        0.6666666666666666
+      ],
+      "kannala-brandt-model": [
+        0.45098039215686275,
+        0.6666666666666666
+      ],
+      "steger-tilt-lens-camera-model": [
+        0.8627450980392158,
+        0.6666666666666666
+      ],
+      "bundle-adjustment": [
+        0.15686274509803924,
+        1
+      ],
+      "zhang-planar-calibration": [
+        0.4313725490196079,
+        1
+      ],
+      "q-hidden-bias": [
         1,
         1
       ]

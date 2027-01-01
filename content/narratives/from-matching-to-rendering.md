@@ -1,6 +1,6 @@
 ---
 title: 'Matching Pixels, Rendering Scenes'
-summary: 'Dense reconstruction from photographs asks which pixel matches which, and a rule makes neighbouring answers agree. Radiance fields ask which scene would reproduce the photographs. The second question has not removed the first, because measuring needs a metric surface.'
+summary: 'Dense reconstruction from photographs asks which pixel matches which, and a rule makes neighbouring answers agree. Radiance fields ask which scene would reproduce the photographs. The second question has not removed the first: a scene that reproduces photographs is not yet a surface that can be measured.'
 tagline: 'Two questions about the same photographs, and what each answer can be used for.'
 tags:
   - stereo
@@ -48,7 +48,7 @@ nodes:
     page: colmap
     area: collection
     role: foundational
-    takeaway: 'Structure from motion: recovers camera poses and a sparse point cloud from an unordered image collection. Dense methods and radiance fields take such cameras as input.'
+    takeaway: 'Structure from motion: recovers camera poses and a sparse point cloud from an unordered image collection. Multi-view stereo and radiance fields can take such cameras as input.'
     remark: 'Poses from images alone have no metric unit without a known length or baseline.'
   - id: pixelwise-view-selection-mvs
     page: pixelwise-view-selection-mvs
@@ -77,7 +77,7 @@ nodes:
     area: scene
     role: milestone
     takeaway: 'Stores learned features in hash tables at several resolutions and decodes them with small networks, so that a scene is fitted within minutes.'
-    remark: 'Hash collisions leave a grainy structure.'
+    remark: 'Hash collisions leave a grainy structure, most visible on signed distance functions.'
   - id: gaussian-splatting
     page: gaussian-splatting
     area: scene
@@ -261,7 +261,7 @@ steps:
       - semi-global-matching
   - title: A learned volume
     anchor: a-learned-volume
-    claim: 'GC-Net learns both the description of a pixel and the filter that gathers support over position and disparity. The volume that it filters holds every disparity of every pixel, over a range fixed in advance.'
+    claim: 'GC-Net learns both the description of a pixel and the filter that gathers support over position and disparity. The volume that it filters holds both feature vectors for every candidate disparity, over a range fixed in advance.'
     focus:
       - semi-global-matching
       - gc-net
@@ -280,61 +280,61 @@ steps:
       - pixelwise-view-selection-mvs
   - title: The volume in front of a camera
     anchor: the-volume-in-front-of-a-camera
-    claim: 'MVSNet builds the learned volume on depth planes of a reference camera and merges any number of views by their variance. Compared with the designed method it is much faster and not ahead on every measure or scene.'
+    claim: 'MVSNet builds the learned volume on depth planes of a reference camera and merges the views by their variance, whatever their number. Its authors measure about 100 times the speed of COLMAP, the designed method, on DTU. On Tanks and Temples its mean f-score is higher, and COLMAP is ahead on four of eight scenes.'
     focus:
       - mvsnet
       - gc-net
       - pixelwise-view-selection-mvs
   - title: Which scene reproduces the photographs
     anchor: which-scene-reproduces-the-photographs
-    claim: 'A radiance field is optimised until rendering it from each known camera gives the photograph taken there. No pixel is matched to another one. NeRF holds the field in network weights and pays for it in optimisation and rendering time.'
+    claim: 'A radiance field is optimised until rendering it from each known camera comes close to the photograph taken there. The optimisation matches no pixels, but the cameras often come from matching. NeRF holds the field in network weights and pays for it in optimisation and rendering time.'
     focus:
       - radiance-fields
       - nerf
       - colmap
   - title: What to store
     anchor: what-to-store
-    claim: 'Network weights, hash tables and explicit Gaussians are three places to keep the same kind of scene. The choice moves training time, frame rate, model size and image quality, and no one of the three leads in all of them.'
+    claim: 'Network weights, hash tables and explicit Gaussians are three places to keep the same kind of scene. The choice affects training time, frame rate, model size and image quality. Where hash tables and Gaussians were run on the same data and GPU, neither led in all of these.'
     focus:
       - nerf
       - instant-ngp
       - gaussian-splatting
   - title: What measuring still needs
     anchor: what-measuring-still-needs
-    claim: 'A fitted radiance field is not a surface, and its unit of length is that of the camera poses. Measuring needs a metric surface with a known error, so the question of which pixel matches which has not gone away.'
+    claim: 'A fitted radiance field is not a surface, and its unit of length is that of the camera poses. Measuring needs a metric surface with a known error. A calibrated pair gives metric depth, but how large its error is still depends on the matching.'
     focus:
       - dense-stereo-matching
       - radiance-fields
       - q-checked-surface
 ---
 
-Photographs of a scene taken from several places contain its shape. One way to get it out is to find, for every pixel, the pixel in another image that shows the same point, and to compute the depth from the two. Another way is to look for a scene which, rendered from the same cameras, gives the same photographs. The two questions use the same input and return different things. The first returns depth and needs a rule that makes neighbouring pixels agree. The second returns something that can be rendered from new viewpoints, which is not yet something that can be measured.
+Photographs of a scene taken from several places contain its shape. One way to get it out is to find, for every pixel, the pixel in another image that shows the same point, and to compute the depth from the two. Another way is to look for a scene which, rendered from the same cameras, gives the same photographs. The two questions can start from the same photographs with known cameras, and they return different things. The first returns depth and needs a rule that makes neighbouring pixels agree. The second returns something that can be rendered from new viewpoints, which is not yet something that can be measured.
 
 ## Which pixel matches which
 
 Take two calibrated cameras side by side and [rectify](/atlas/stereo-rectification) their images. A scene point then appears on the same row in both, and its shift along the row is the disparity. For a focal length in pixels, a baseline and equal principal points, the depth is the product of focal length and baseline divided by the disparity. [Dense stereo matching](/atlas/dense-stereo-matching) asks for that shift at every pixel.
 
-The answer starts with a cost that says how badly a pixel agrees with each candidate. The cost alone is rarely enough. A textureless wall gives a flat curve, a repeated pattern gives several similar minima, and an occluded pixel has no correct candidate. The [taxonomy of Scharstein and Szeliski](/papers/scharstein2002-taxonomy) describes stereo methods by up to four steps: the cost, its aggregation over a support, the choice of a disparity and a refinement. A local method aggregates over a window and thereby assumes that the window has one disparity. A global method states the assumption as an energy, the matching costs plus a penalty where neighbours disagree, and minimises it. In two dimensions that minimisation is NP-hard for common penalties. Dynamic programming solves one scanline exactly, but rows that are solved independently show horizontal streaks. What is wanted is a rule that couples neighbours in every direction at an affordable price.
+The answer starts with a cost that says how badly a pixel agrees with each candidate. The cost alone is rarely enough. A textureless wall gives a flat curve, a repeated pattern gives several similar minima, and an occluded pixel has no correct candidate. The [taxonomy of Scharstein and Szeliski](/papers/scharstein2002-taxonomy) describes stereo methods by up to four steps: the cost, its aggregation over a support, the choice of a disparity and a refinement. A local method aggregates over a window and thereby usually assumes that the window has one disparity. A global method states smoothness as an energy, the matching costs plus a penalty where neighbours disagree, and minimises it. In two dimensions that minimisation is NP-hard for common penalties. Dynamic programming solves one scanline exactly, but rows that are solved independently show horizontal streaks. What is wanted is a rule that couples neighbours in every direction at an affordable price.
 
 ## Penalties written by hand
 
-[Semi-global matching](/atlas/semi-global-matching) solves one-dimensional problems along 8 or 16 paths that reach each pixel and adds the results. Along a path, a disparity step of one pixel costs one penalty and any larger step a second, higher one. The small penalty permits slanted and curved surfaces. The higher one does not grow with the size of the jump, which keeps depth edges, and it is lowered where the image intensity changes. Single pixels are compared, either by the measure of Birchfield and Tomasi or by a mutual information table computed from the pair itself. A check between the maps of the two images rejects inconsistent pixels.
+[Semi-global matching](/atlas/semi-global-matching) solves one-dimensional problems along 8 or 16 paths that reach each pixel and adds the results. Along a path, a disparity step of one pixel costs one penalty and any larger step a second one, which is never lower. A small first penalty permits slanted and curved surfaces. The second one does not grow with the size of the jump, which keeps depth edges, and it is lowered where the image intensity changes. Single pixels are compared, either by the measure of Birchfield and Tomasi or by a mutual information table computed from the pair itself. A check between the maps of the two images rejects inconsistent pixels.
 
-On the Middlebury table of October 2006, the method with its mutual information cost, peak removal and interpolation has 3.26, 1.00, 6.02 and 3.06 % of unoccluded pixels more than 1 px from the ground truth on Tsukuba, Venus, Teddy and Cones. On Teddy, with 64 disparities, it runs in 1.8 s on a 2.2 GHz Opteron. The rule is short and needs no training data. What counts as similar, what a step costs and along which paths support travels are all fixed by design.
+On the Middlebury table of October 2006, the method with its mutual information cost, peak removal and interpolation has 3.26, 1.00, 6.02 and 3.06 % of unoccluded pixels more than 1 px from the ground truth on Tsukuba, Venus, Teddy and Cones. On Teddy, with 64 disparities, it runs in 1.8 s on a 2.2 GHz Opteron. The rule is short and needs no training data, but its parameters were selected on these four pairs. What a step costs and along which paths support travels are fixed by design. What counts as similar is either fixed too or, with mutual information, computed from the pair itself.
 
 ## A learned volume
 
-[GC-Net](/atlas/gc-net) replaces these choices by layers trained on stereo pairs with known disparity. A 2-D network shared between the views describes every pixel by a vector of features. The cost volume places the two vectors of each candidate match side by side and does not reduce them to a number. A 3-D encoder-decoder filters the volume over height, width and disparity, so the support of a match is learned too. The disparity is the mean of the candidates, weighted by a softmax that favours low costs. This soft argmin gives sub-pixel values and can be trained.
+[GC-Net](/atlas/gc-net) replaces these choices by layers trained on stereo pairs with known disparity. A 2-D network shared between the views describes every pixel by a vector of features. The cost volume places the two vectors of each candidate match side by side and does not reduce them to a number. A 3-D encoder-decoder filters the volume over height, width and disparity, so the support of a match is learned too. The disparity is the mean of the candidates, weighted by a softmax that favours low costs. This soft argmin gives sub-pixel values and is differentiable, so the layers before it can be trained through it.
 
-On the KITTI 2015 test set the paper reports 2.87 % of outliers over all pixels, an outlier being wrong by more than 3 px and more than 5 % of the true disparity. On foreground pixels the figure is 6.16 %, where DispNetC in the same table has 4.41 %. The mean has a known weakness: between two equally good matches it returns a value that is neither. The volume has a price as well. It holds every disparity for every pixel, its range of disparities is fixed when the network is built, and it grows linearly with that range.
+On the KITTI 2015 test set the paper reports 2.87 % of outliers over all pixels, an outlier being wrong by more than 3 px and more than 5 % of the true disparity. On foreground pixels the figure is 6.16 %, where DispNetC in the same table has 4.41 %. The mean has a known weakness: between two equally good matches it returns a value that is neither. The volume has a price as well. At half resolution it holds two feature vectors for every position and every disparity level. Its range of disparities is fixed when the network is built, and it grows linearly with that range. The images and thresholds differ from those of the previous section, so the two sets of numbers do not order the methods.
 
 ## A sequence of updates
 
-[RAFT](/atlas/raft) estimates optical flow by keeping one flow field and correcting it many times. A recurrent unit reads correlation values around the current estimate and predicts a change. [RAFT-Stereo](/atlas/raft-stereo) carries this design to rectified pairs. Only pixels of the same row are correlated, so the volume has one dimension fewer than that of optical flow and holds one number per candidate. The disparity starts at zero and is updated by recurrent units at three resolutions, with 2-D convolutions and no argmin over a filtered volume.
+[RAFT](/atlas/raft) estimates optical flow by keeping one flow field and correcting it many times. A recurrent unit reads correlation values around the current estimate and predicts a change. [RAFT-Stereo](/atlas/raft-stereo) carries this design to rectified pairs. Only pixels of the same row are correlated, so the volume has one dimension fewer than that of RAFT and holds one number per candidate. The disparity starts at zero and is updated by recurrent units at three resolutions, with 2-D convolutions and no argmin over a filtered volume.
 
 The number of updates is a setting, and stopping early trades accuracy for time. The final model takes 0.338 s for a pair of 1248 × 384 pixels with 32 updates, on a GPU that the paper does not state. Trained on the synthetic Scene Flow data only, run with 80 updates and averaged over six trainings, it has 18.33 % of pixels more than 2 px off on the Middlebury validation images at full resolution, where DSMNet has 21.8 %. At quarter resolution DSMNet is lower, 8.1 against 9.36 %.
 
-Two penalties, a trained filter and a trained update are three places to put the rule that couples neighbours. All three methods look at two images, and a point that only one image shows has no match.
+Two penalties, a trained filter and a trained update are three places to put the rule that couples neighbours. As described here, all three methods match two images, and a point that only one of them shows has no match. Semi-global matching can also fuse the results of several pairs.
 
 ## More than two views
 
@@ -346,24 +346,24 @@ On the Strecha benchmark the raw depth maps have 82.7 % (Fountain) and 69.1 % (H
 
 ## The volume in front of a camera
 
-[MVSNet](/atlas/mvsnet) brings the learned volume to many views. The features of every source image are warped by homographies onto a stack of depth planes in front of the reference camera. Their variance across views is one cost, whatever the number of images. A 3-D encoder-decoder filters it, and the soft argmin of GC-Net turns it into a depth. The cameras, the depth range and the source views still come from a sparse reconstruction.
+[MVSNet](/atlas/mvsnet) brings the learned volume to many views. The features of every source image are warped by homographies onto a stack of depth planes in front of the reference camera. The variance over all views, the reference included, gives one cost volume, whatever the number of images. A 3-D encoder-decoder filters it, and the soft argmin of GC-Net turns it into a depth. The cameras must be known, and the depth range and the source views are taken from a sparse reconstruction.
 
-Every chosen view counts equally in the variance, because the network has no model of per-pixel visibility, and it returns no normals. Doubtful depths are removed afterwards by a probability threshold and a check between views. On the 22 evaluation scans of DTU the mean accuracy is 0.396 mm, the mean completeness 0.527 mm and their average 0.462 mm, lower being better; Gipuma has the better accuracy, 0.283 mm. On the intermediate set of Tanks and Temples, without fine-tuning, the mean f-score is 43.48 against 42.14 for COLMAP, and COLMAP is higher on four of the eight scenes. The authors measure about 100 times the speed of COLMAP on DTU. All of these methods, learned or not, still answer where in space the point seen at a pixel lies.
+Every chosen view counts equally in the variance, because the network has no model of per-pixel visibility, and it returns no normals. Doubtful depths are removed afterwards by a probability threshold and a check between views. On the 22 evaluation scans of DTU the mean accuracy is 0.396 mm, the mean completeness 0.527 mm and their average 0.462 mm, lower being better. Gipuma, a method without training, has the better accuracy, 0.283 mm, and the worse completeness, 0.873 mm. On the intermediate set of Tanks and Temples, without fine-tuning, the mean f-score, higher being better, is 43.48 against 42.14 for COLMAP, whose dense stage is the pixelwise view selection above. COLMAP is higher on four of the eight scenes. On the DTU evaluation set the authors measure about 100 times the speed of COLMAP, on one machine that they do not describe. All of these methods, learned or not, still answer where in space the point seen at a pixel lies.
 
 ## Which scene reproduces the photographs
 
-A [radiance field](/atlas/radiance-fields) asks something else. The scene is a function that gives a density at every point and a colour at every point and viewing direction. A pixel is rendered by adding up colour along its ray, each sample weighted by how much of the ray reaches it and stops there. The parameters are optimised, separately for each scene, until rendering from every camera reproduces its photograph. No pixel is matched to another. The views have to agree because one scene must explain all of them.
+A [radiance field](/atlas/radiance-fields) asks something else. The scene is a function that gives a density at every point and a colour at every point and viewing direction. A pixel is rendered by adding up colour along its ray, each sample weighted by how much of the ray reaches it and stops there. The parameters are optimised, separately for each scene, until rendering from every camera reproduces its photograph as closely as possible. This fit matches no pixel to another, although the cameras often come from matched features. The views have to agree because one scene must explain all of them.
 
-[NeRF](/atlas/nerf) holds the function in the weights of fully connected networks and gives them sines and cosines of the coordinates as input. The cameras are again inputs: exact ones for synthetic images, and those of COLMAP for real ones. On the 8 scenes of its realistic synthetic set it reaches a mean PSNR of 31.01 dB on held-out views with 5 MB of weights per scene. Optimising a scene takes about 1 to 2 days on a V100, and one frame about 30 s. Every sample of every ray goes through a network, which is where the time goes.
+[NeRF](/atlas/nerf) holds the function in the weights of fully connected networks and gives them sines and cosines of the coordinates as input. The cameras are again inputs: exact ones for synthetic images, and those of COLMAP for real ones. On the 8 scenes of its realistic synthetic set it reaches a mean PSNR of 31.01 dB on held-out views with 5 MB of weights per scene. Optimising a scene takes about 1 to 2 days on a V100, and one frame about 30 s. Every sample of every ray goes through a network, 150 to 200 million queries for one frame.
 
 ## What to store
 
-[Instant NGP](/atlas/instant-ngp) keeps the volume rendering and moves most of the scene into hash tables of learned features at 16 resolutions, read by small networks. It also skips empty space. In the same code on the same GPU it reaches 33.18 dB after 5 min, where the sines and cosines with a larger network reach 30.06 dB (mean PSNR over the 8 synthetic scenes; the model sizes differ). Collisions in the tables leave a grainy structure.
+[Instant NGP](/atlas/instant-ngp) keeps the volume rendering and moves most of the scene into hash tables of learned features at 16 resolutions, read by small networks. It also skips empty space. Its authors compare it with a nearly identical version of their code that uses sines and cosines and a larger network. After 5 min the hash tables reach 33.18 dB and the sines and cosines 30.06 dB (mean PSNR over the 8 synthetic scenes; the model sizes differ). Collisions in the tables leave a grainy structure, most visible when the method is fitted to signed distance functions.
 
 [3D Gaussian Splatting](/atlas/gaussian-splatting) has no network and samples no rays. The scene is a set of anisotropic Gaussians with an opacity and a view-dependent colour, started on real scenes from the sparse points of structure from motion. A rasteriser projects them and blends them in depth order. Its authors ran Instant NGP and their method on the same data and GPU. On the 9 Mip-NeRF360 scenes, the Gaussians after 30,000 iterations reach 27.21 dB at 134 frames per second, with 734 MB and about 42 min of training. The smaller Instant NGP model reaches 25.30 dB at 11.7 frames per second, with 13 MB and under 6 min. The Mip-NeRF360 paper's own PSNR on these scenes is higher than both, 27.69 dB, while the Gaussians are better than it in SSIM and LPIPS. Which store is right depends on whether training time, frame rate, memory or a particular image measure decides.
 
 ## What measuring still needs
 
-All of the numbers of the last two chapters compare pictures. A density field or a set of Gaussians that reproduces photographs is not a surface. Extracting one from a density takes a threshold or another rule that the rendering equations do not contain, and the authors of Gaussian splatting leave open whether their Gaussians can be used to reconstruct a mesh. The unit of length is also open. If the scene and the camera positions are scaled together, every pixel stays the same, so the field has the unit of its poses, and poses from images alone have none without a known length or baseline. Multi-view stereo run on such poses inherits the same gap.
+The quality figures of the last two chapters compare rendered pictures with photographs, and the other figures are times, sizes and frame rates. None of them measures a shape. A density field or a set of Gaussians that reproduces photographs is not a surface. Extracting one from a density takes a threshold or another rule that the rendering equations do not contain, and the authors of Gaussian splatting leave open whether their Gaussians can be used to reconstruct a mesh. The unit of length is also open. If the scene and the camera positions are scaled together, and a density is divided by the same factor, every pixel stays the same, so the field has the unit of its poses, and poses from images alone have none without a known length or baseline. Multi-view stereo run on such poses inherits the same gap.
 
-A calibrated stereo pair carries its unit in the baseline, and the way a matching error turns into a depth error can be written down: it grows with the square of the distance. For a focal length of 1000 px, a baseline of 0.12 m and a disparity error of a quarter of a pixel, that is about 8 mm at 2 m and about 0.2 m at 10 m. The formula does not say how large the disparity error is on a given surface. That is still decided by the matching, by its cost, its rule for neighbours and its treatment of what one camera cannot see. A radiance field can serve where the result to be delivered is an image. Where it is a length, a rendering can be checked against a held-out photograph, but against what is a surface checked before a measurement is taken from it?
+A calibrated stereo pair carries its unit in the baseline, and the way a matching error turns into a depth error can be written down: for a fixed matching error it grows, to first order, with the square of the distance. For a focal length of 1000 px, a baseline of 0.12 m and a disparity error of a quarter of a pixel, that is about 8 mm at 2 m and about 0.2 m at 10 m. The formula does not say how large the disparity error is on a given surface. That depends on the calibration and on the matching: its cost, its rule for neighbours and its treatment of what one camera cannot see. A radiance field can serve where the result to be delivered is an image. Where it is a length, a rendering can be checked against a held-out photograph, but against what is a surface checked before a measurement is taken from it?

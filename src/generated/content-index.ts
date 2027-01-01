@@ -106,6 +106,54 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "gaussian-splatting",
+    "frontmatter": {
+      "title": "3D Gaussian Splatting",
+      "summary": "Novel-view synthesis of a static scene from calibrated photos: anisotropic 3D Gaussians are fitted by gradient descent, with cloning, splitting and pruning, and a tile rasteriser blends their projections in depth order.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 13,
+      "prerequisites": [
+        "radiance-fields",
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "nerf",
+          "confidence": "medium",
+          "caution": "Same compositing sum; explicit Gaussians and rasterisation instead of a network sampled along rays."
+        }
+      ],
+      "tags": [
+        "optimization",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "kerbl2023-3dgs",
+        "references": [
+          "mildenhall2020-nerf",
+          "schonberger2016-colmap"
+        ],
+        "impl": {
+          "repo": "https://github.com/graphdeco-inria/gaussian-splatting",
+          "commit": "54c035f7834b564019656c3e3fcc3646292f727d",
+          "files": [
+            "arguments/__init__.py",
+            "train.py",
+            "scene/gaussian_model.py"
+          ]
+        },
+        "notes": "Kerbl et al., ACM TOG 42(4), 2023, arXiv 2308.04079v1. Compositing (Sec. 2.3,\nEqs. 1-3); Gaussian, projection and covariance (Sec. 4, Eqs. 4-6); loss\n(Sec. 5.1, Eq. 7); density control (Sec. 5.2); rasteriser (Sec. 6, App. C);\nwarm-ups (Sec. 7.1); results (Sec. 7.2, Table 1); ablations (Table 3);\nlimits (Sec. 7.4); R(q) (App. A, Eq. 10). The Jacobian of the pinhole\nprojection is not written in the paper. sources.impl pins the commit of the\ndefault values; its licence allows non-commercial research and evaluation\nonly, and no code is taken from it.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2023
+    }
+  },
+  {
     "slug": "apriltag",
     "frontmatter": {
       "title": "AprilTag",
@@ -2784,6 +2832,39 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "pixelwise-view-selection-mvs",
+    "frontmatter": {
+      "title": "Pixelwise View Selection for Multi-View Stereo",
+      "summary": "Dense multi-view stereo that estimates depth, normal and the usable source views for every pixel, then filters and fuses the maps into a point cloud with normals.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 17,
+      "prerequisites": [
+        "dense-stereo-matching",
+        "homography",
+        "epipolar-geometry",
+        "colmap"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "stereo",
+        "probabilistic",
+        "optimization"
+      ],
+      "domain": "depth",
+      "sources": {
+        "primary": "schonberger2016-mvs",
+        "references": [
+          "schonberger2016-colmap"
+        ],
+        "notes": "Base framework (Eqs. 1-4) from Zheng et al. 2014 as reviewed in §3.\nAdditions: normals and seven hypotheses (§4.1), view priors (§4.2),\ntemporal term (§4.3), bilateral NCC (§4.4), geometric consistency\n(§4.5), two-stage schedule (§4.6), filtering and fusion (§4.7).\nConstants from §4.5, §4.7 and §5. COLMAP facts at commit\n670179e812c5a76a20d44aa4ab9388e219e2972d.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2016
+    }
+  },
+  {
     "slug": "point-pair-feature-matching",
     "frontmatter": {
       "title": "Point Pair Feature Matching",
@@ -3126,6 +3207,37 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-12-26",
       "year": 2006
+    }
+  },
+  {
+    "slug": "semi-global-matching",
+    "frontmatter": {
+      "title": "Semi-Global Matching",
+      "summary": "Dense stereo matching from a pixelwise cost: minimum path costs from 8 or 16 directions are summed, and each pixel takes the disparity with the smallest sum.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 16,
+      "prerequisites": [
+        "dense-stereo-matching",
+        "stereo-rectification",
+        "energy-minimization"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "stereo",
+        "optimization"
+      ],
+      "domain": "depth",
+      "sources": {
+        "primary": "hirschmuller2008-sgm",
+        "references": [
+          "scharstein2002-taxonomy"
+        ],
+        "notes": "Hirschmueller, IEEE TPAMI 30(2), 2008. Section and equation numbers follow\nthe author's accepted version. Matching cost (Sec. II-A, Eqs. 1-10);\nenergy, path recursion, sum and integer widths (Sec. II-B, Eqs. 11-14);\nselection and consistency check (Sec. II-C, Eq. 15); later steps\n(Sec. II-D to II-G, Eqs. 16-18); results (Sec. III, Table I). The paper\nprints no formula for the sub-pixel parabola. Boundary handling in d, the\nclamp on P2, the path phase and the integer-disparity check in the code are\nimplementation conventions.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2008
     }
   },
   {
@@ -6222,6 +6334,54 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "gc-net",
+    "frontmatter": {
+      "title": "GC-Net",
+      "summary": "Supervised stereo network that concatenates shared 2D features of a rectified pair into a 4D cost volume, regularises it with a 3D encoder-decoder and regresses sub-pixel disparity by a soft argmin.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 11,
+      "prerequisites": [
+        "dense-stereo-matching",
+        "convolutional-neural-network",
+        "stereo-rectification"
+      ],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "semi-global-matching",
+          "confidence": "medium",
+          "caution": "Replaces the whole stereo pipeline, not only SGM's aggregation; the paper reports no number for plain SGM."
+        },
+        {
+          "type": "feeds_into",
+          "target": "mvsnet",
+          "confidence": "high"
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction",
+        "multi-scale"
+      ],
+      "domain": "depth",
+      "noPublicImpl": true,
+      "arch_family": "encoder-decoder",
+      "params": "3.5M (Table 2)",
+      "sources": {
+        "primary": "kendall2017-gcnet",
+        "references": [
+          "hirschmuller2008-sgm",
+          "he2016-resnet",
+          "bahdanau2014-align"
+        ],
+        "notes": "arXiv 1703.04309v1. Layer inventory Table 1; cost volume §3.2;\n3D encoder-decoder §3.3; soft argmin Eq. 1 (§3.4, Fig. 2); loss\nEq. 2 (§3.5); training §4 and §4.2; Scene Flow ablation Table 2;\nKITTI 2012 and 2015 test results Table 3. The disparity range\nd = 0..D-1, the shift direction, zero filling, padding, masking and\nthe subtraction of the minimum cost are implementation conventions.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2017
+    }
+  },
+  {
     "slug": "googlenet",
     "frontmatter": {
       "title": "GoogLeNet",
@@ -6400,6 +6560,70 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-05-27",
       "year": 2019
+    }
+  },
+  {
+    "slug": "instant-ngp",
+    "frontmatter": {
+      "title": "Instant NGP",
+      "summary": "A coordinate network whose input is encoded by trainable multiresolution hash tables, so that a small MLP suffices; trained per signal or scene by gradient descent for images, signed distance functions, radiance caching and radiance fields.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "advanced",
+      "readingTimeMinutes": 17,
+      "prerequisites": [
+        "radiance-fields",
+        "positional-encoding"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "gaussian-splatting",
+          "confidence": "high",
+          "caution": "InstantNGP models take 13 or 48 MB, Gaussian models several hundred MB."
+        },
+        {
+          "type": "feeds_into",
+          "target": "foundationpose",
+          "confidence": "medium",
+          "caution": "Only the multiresolution hash encoding is reused, in the neural object field of the model-free setup."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "arch_family": "hybrid",
+      "params": "12.2M (Fig. 7)",
+      "sources": {
+        "primary": "muller2022-instant-ngp",
+        "references": [
+          "mildenhall2020-nerf",
+          "kerbl2023-3dgs",
+          "wen2024-foundationpose"
+        ],
+        "notes": "Müller et al., ACM TOG 41(4), 102, 2022, authors' version arXiv 2201.05989v2.\nLevels Eqs. 2-3, spatial hash Eq. 4, Table 1 hyperparameters (Sec. 3);\nimplementation and training (Sec. 4); applications (Sec. 5.1-5.4, Fig. 7,\nFig. 9, Table 2); limits (Sec. 5-6); ray marching and occupancy grids\n(App. E). Comparison with 3D Gaussian Splatting: Kerbl et al., Table 1 and\nSec. 7. NeRF training time: Mildenhall et al., Sec. 5.3. Reuse of the\nencoding: Wen et al., Sec. 3.2 and supplement.\nBoth repository licences read at the pinned commits. No code is taken from\neither repository.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/NVlabs/instant-ngp",
+          "commit": "abe236ee00cf90cfca6e36e65c00435d5b21f50a",
+          "framework": "other",
+          "license": "NVIDIA Source Code License for instant neural graphics primitives"
+        },
+        {
+          "role": "official",
+          "repo": "https://github.com/NVlabs/tiny-cuda-nn",
+          "commit": "3daa6e5b8b8e0fa17971a1a20acfbb3754494b38",
+          "framework": "other",
+          "license": "BSD-3-Clause"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2022
     }
   },
   {
@@ -7275,6 +7499,107 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "mvsnet",
+    "frontmatter": {
+      "title": "MVSNet",
+      "summary": "Multi-view stereo network that takes a reference image, source images and calibrated cameras, builds a variance cost volume by warping shared CNN features with homographies, and regresses a reference depth map with a probability map.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 12,
+      "prerequisites": [
+        "dense-stereo-matching",
+        "homography",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "pixelwise-view-selection-mvs",
+          "confidence": "medium",
+          "caution": "Compared only on Tanks and Temples and on run time, not called a replacement. MVSNet weights all views equally, without per-pixel view selection, and outputs no normals."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "stereo",
+        "dense-prediction"
+      ],
+      "domain": "depth",
+      "arch_family": "cnn",
+      "sources": {
+        "primary": "yao2018-mvsnet",
+        "references": [
+          "schonberger2016-mvs",
+          "kendall2017-gcnet",
+          "ronneberger2015-unet"
+        ],
+        "notes": "§3.1 eight-layer shared 2D CNN, 32 channels, 1/4 size. §3.2 homography\nwarping (Eq. 1, written here as K_i (R + t e_3^T / d) K_1^-1 with\nx_cam = R X + t), variance cost (Eq. 2), four-scale 3D encoder-decoder.\n§3.3 soft argmin (Eq. 3), four-hypothesis probability map, residual\nrefinement. §3.4 L1 loss (Eq. 4), lambda = 1.0. §4.1 DTU training and\nview selection score. §4.2 filtering and fusion. §5.1 Table 1 (DTU),\n§5.2 Table 2 (Tanks and Temples), §5.3 ablations, §5.4 run time and memory.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/YoYo000/MVSNet",
+          "commit": "3ae2cb2b72c6df58ebcb321d7d243d4efd01fbc5",
+          "framework": "tensorflow",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2018
+    }
+  },
+  {
+    "slug": "nerf",
+    "frontmatter": {
+      "title": "NeRF",
+      "summary": "Novel-view synthesis of one static scene: a fully connected network maps position and viewing direction to colour and density, volume rendering composites samples along each camera ray, and the weights are fitted to posed photos.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 15,
+      "prerequisites": [
+        "radiance-fields",
+        "positional-encoding",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "instant-ngp",
+          "confidence": "medium",
+          "caution": "Holds for Instant-NGP's NeRF application; the hash encoding itself is a general input encoding, also used for images, SDFs and radiance caching."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "optimization"
+      ],
+      "domain": "geometry",
+      "params": "1.19M in two networks (our count)",
+      "sources": {
+        "primary": "mildenhall2020-nerf",
+        "references": [
+          "muller2022-instant-ngp",
+          "schonberger2016-colmap"
+        ],
+        "notes": "Mildenhall et al., arXiv 2003.08934v2. Field (Sec. 3), network (Fig. 7,\nApp. A), volume rendering and quadrature (Sec. 4, Eqs. 1-3), positional\nencoding (Sec. 5.1, Eq. 4), hierarchical sampling (Sec. 5.2, Eq. 5), loss\nand optimisation (Sec. 5.3, Eq. 6), bounds and cost (App. A), NDC (App. C),\ndata and results (Secs. 6.1-6.4, Tables 1-2, Tables 3-5). Parameter count\nis computed from the layer widths. Code defaults are properties of\nbmild/nerf at 14c5556, which the paper does not name.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/bmild/nerf",
+          "commit": "14c55567a6d0fbd75d3fd12b0411f98160ba3237",
+          "framework": "tensorflow",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2020
+    }
+  },
+  {
     "slug": "nocs",
     "frontmatter": {
       "title": "NOCS",
@@ -7792,6 +8117,12 @@ export const modelPages: ModelIndexEntry[] = [
           "confidence": "high"
         },
         {
+          "type": "feeds_into",
+          "target": "raft-stereo",
+          "confidence": "high",
+          "caution": "Same recurrent design for rectified stereo: a 3D same-row volume and GRUs at several resolutions."
+        },
+        {
           "type": "learned_alternative_of",
           "target": "horn-schunck",
           "confidence": "medium",
@@ -7824,6 +8155,49 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-09-15",
       "year": 2020
+    }
+  },
+  {
+    "slug": "raft-stereo",
+    "frontmatter": {
+      "title": "RAFT-Stereo",
+      "summary": "Recurrent stereo matching for rectified pairs: a row-wise correlation volume, queried by convolutional GRUs at several resolutions, refines disparity from zero and upsamples it to full resolution; pre-trained on the synthetic Scene Flow data.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 13,
+      "prerequisites": [
+        "raft",
+        "dense-stereo-matching",
+        "stereo-rectification"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "stereo",
+        "dense-prediction"
+      ],
+      "domain": "depth",
+      "arch_family": "hybrid",
+      "params": "11.12M (final model, 1/4 resolution); 11.23M (1/8 resolution) (Table 6)",
+      "sources": {
+        "primary": "lipson2021-raft-stereo",
+        "references": [
+          "teed2020-raft",
+          "kendall2017-gcnet"
+        ],
+        "notes": "Eq. 1: $C_{ijk}=\\sum_h f_{ijh}g_{ikh}$, $H\\times W\\times W$, no\nnormalisation. §3.2: four-level pyramid, 1D average pooling (kernel 2,\nstride 2) along the last axis; 1D lookup with linear interpolation.\n§3.3: $d_0=0$, GRUs at 1/8, 1/16, 1/32, convex upsampling. Eq. 2: $L1$\nsequence loss, $\\gamma=0.9$. Table 1 zero-shot; Tables 2-4 KITTI-2015,\nETH3D, Middlebury test sets; Table 6 ablations, runtime, parameters.\nSign, index, radius, widths, normalisation and training defaults are\nproperties of the official code at 6e93ed2, not statements of the paper.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/princeton-vl/RAFT-Stereo",
+          "commit": "6e93ed2169bd858dbb43033988563f3b0bb49506",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2021
     }
   },
   {
@@ -7892,6 +8266,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "pvnet",
           "confidence": "medium",
           "caution": "PVNet's encoder is a pretrained ResNet-18 kept at stride 8 with dilated convolutions, named in its implementation details (PVNet §4)."
+        },
+        {
+          "type": "feeds_into",
+          "target": "gc-net",
+          "confidence": "medium",
+          "caution": "Eight residual blocks form most of the 2D feature tower; the cost volume and 3D network are GC-Net's own."
         }
       ],
       "tags": [
@@ -8705,6 +9085,14 @@ export const modelPages: ModelIndexEntry[] = [
       "readingTimeMinutes": 8,
       "prerequisites": [],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "mvsnet",
+          "confidence": "medium",
+          "caution": "MVSNet describes its 3D regularisation network only as similar to a 3D version of U-Net."
+        }
+      ],
       "tags": [
         "dense-prediction",
         "deep-learning"
@@ -9450,6 +9838,41 @@ export const conceptPages: ConceptIndexEntry[] = [
     }
   },
   {
+    "slug": "dense-stereo-matching",
+    "frontmatter": {
+      "title": "Dense Stereo Matching",
+      "summary": "Finding a disparity or depth for every pixel from two or more calibrated views: matching costs, local, semi-global and learned regularisation, multi-view fusion and error measures, with five methods in one table.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 23,
+      "prerequisites": [
+        "stereo-rectification",
+        "epipolar-geometry",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "tags": [
+        "stereo",
+        "two-view-geometry",
+        "dense-prediction",
+        "survey"
+      ],
+      "domain": "depth",
+      "sources": {
+        "primary": "scharstein2002-taxonomy",
+        "references": [
+          "hirschmuller2008-sgm",
+          "kendall2017-gcnet",
+          "lipson2021-raft-stereo",
+          "schonberger2016-mvs",
+          "yao2018-mvsnet"
+        ]
+      },
+      "date": "2027-01-01",
+      "year": 2002
+    }
+  },
+  {
     "slug": "dlt-normalisation",
     "frontmatter": {
       "title": "DLT Normalisation",
@@ -10094,10 +10517,10 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "positional-encoding",
     "frontmatter": {
       "title": "Positional Encoding",
-      "summary": "Mechanisms that inject token order into permutation-invariant attention: absolute encodings added to embeddings, learned tables, and rotary schemes that rotate queries and keys so position enters the score.",
+      "summary": "Mechanisms that inject token order into permutation-invariant attention: absolute encodings added to embeddings, learned tables, and rotary schemes that rotate queries and keys so position enters the score. Also covers encodings of continuous coordinates.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 13,
       "prerequisites": [
         "attention-mechanism"
       ],
@@ -10110,11 +10533,44 @@ export const conceptPages: ConceptIndexEntry[] = [
         "references": [
           "su2021-roformer",
           "dosovitskiy2020-vit",
-          "lindenberger2023-lightglue"
+          "lindenberger2023-lightglue",
+          "mildenhall2020-nerf",
+          "muller2022-instant-ngp"
         ]
       },
       "date": "2026-08-23",
       "year": 2017
+    }
+  },
+  {
+    "slug": "radiance-fields",
+    "frontmatter": {
+      "title": "Radiance Fields",
+      "summary": "A scene as density or opacity and view-dependent colour, fitted to posed photographs and rendered by compositing along each viewing ray; a survey of NeRF, Instant NGP and 3D Gaussian Splatting.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 20,
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "tags": [
+        "survey",
+        "optimization"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "mildenhall2020-nerf",
+        "references": [
+          "muller2022-instant-ngp",
+          "kerbl2023-3dgs",
+          "schonberger2016-colmap"
+        ],
+        "notes": "Field, volume rendering, quadrature, encoding, sampling and NeRF results:\nMildenhall et al., arXiv 2003.08934v2 (Sec. 3-6, Eqs. 1-6, Tables 1-2,\nApp. A, C). Hash encoding, marching and Table 2: Müller et al., arXiv\n2201.05989v2. Splats, rasteriser and Tables 1-3: Kerbl et al., arXiv\n2308.04079v1. Structure from motion as the source of cameras: Schönberger\nand Frahm, CVPR 2016. Repository licences and code defaults are stated at\npinned commits. Scale invariance, pose-error displacement and the\norientation dependence of optical depth are derived on the page.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2020
     }
   },
   {
@@ -11555,6 +12011,90 @@ export const narrativePages: NarrativeIndexEntry[] = [
         1
       ],
       "q-built-in-error": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "from-matching-to-rendering",
+    "title": "Matching Pixels, Rendering Scenes",
+    "summary": "Dense reconstruction from photographs asks which pixel matches which, and a rule makes neighbouring answers agree. Radiance fields ask which scene would reproduce the photographs. The second question has not removed the first: a scene that reproduces photographs is not yet a surface that can be measured.",
+    "tagline": "Two questions about the same photographs, and what each answer can be used for.",
+    "date": "2027-01-01",
+    "stats": {
+      "nodes": 13,
+      "steps": 9,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "pair",
+        "label": "Two views"
+      },
+      {
+        "id": "collection",
+        "label": "Many views"
+      },
+      {
+        "id": "scene",
+        "label": "Rendering a scene"
+      }
+    ],
+    "domains": [
+      "depth",
+      "geometry"
+    ],
+    "preview": {
+      "dense-stereo-matching": [
+        0,
+        0
+      ],
+      "semi-global-matching": [
+        0.11363636363636365,
+        0
+      ],
+      "gc-net": [
+        0.33333333333333337,
+        0
+      ],
+      "raft": [
+        0.5454545454545455,
+        0
+      ],
+      "raft-stereo": [
+        0.6590909090909091,
+        0
+      ],
+      "colmap": [
+        0.21212121212121213,
+        0.5
+      ],
+      "pixelwise-view-selection-mvs": [
+        0.32575757575757575,
+        0.5
+      ],
+      "mvsnet": [
+        0.4393939393939394,
+        0.5
+      ],
+      "radiance-fields": [
+        0.5454545454545455,
+        1
+      ],
+      "nerf": [
+        0.6590909090909091,
+        1
+      ],
+      "instant-ngp": [
+        0.7727272727272727,
+        1
+      ],
+      "gaussian-splatting": [
+        0.8863636363636364,
+        1
+      ],
+      "q-checked-surface": [
         1,
         1
       ]

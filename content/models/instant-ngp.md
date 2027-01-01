@@ -7,7 +7,7 @@ domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
 arch_family: hybrid
-params: "hash tables of at most 32T values plus a small MLP; 12.2M in Fig. 7, which fits T = 2^19"
+params: "12.2M (Fig. 7)"
 prerequisites: [radiance-fields, positional-encoding]
 failureModes: []
 sources:

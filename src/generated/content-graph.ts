@@ -31,6 +31,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Hybrid visual servoing that recovers the rotation between the current and desired views from a plane homography and regulates it together with the extended image coordinates of one reference point, giving a block-triangular interaction matrix and a decoupled control law without a 3-D model.",
       "path": "/atlas/hybrid-2-5d-visual-servoing"
     },
+    "gaussian-splatting": {
+      "slug": "gaussian-splatting",
+      "type": "algorithm",
+      "title": "3D Gaussian Splatting",
+      "summary": "Novel-view synthesis of a static scene from calibrated photos: anisotropic 3D Gaussians are fitted by gradient descent, with cloning, splitting and pruning, and a tile rasteriser blends their projections in depth order.",
+      "path": "/atlas/gaussian-splatting"
+    },
     "apriltag": {
       "slug": "apriltag",
       "type": "algorithm",
@@ -514,6 +521,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Drives a 6-DOF camera to a stored desired image by using the luminance of every pixel as the visual feature vector, with an analytic image interaction matrix and a modified Levenberg-Marquardt control law.",
       "path": "/atlas/photometric-visual-servoing"
     },
+    "pixelwise-view-selection-mvs": {
+      "slug": "pixelwise-view-selection-mvs",
+      "type": "algorithm",
+      "title": "Pixelwise View Selection for Multi-View Stereo",
+      "summary": "Dense multi-view stereo that estimates depth, normal and the usable source views for every pixel, then filters and fuses the maps into a point cloud with normals.",
+      "path": "/atlas/pixelwise-view-selection-mvs"
+    },
     "point-pair-feature-matching": {
       "slug": "point-pair-feature-matching",
       "type": "algorithm",
@@ -576,6 +590,13 @@ export const contentGraph: ContentGraph = {
       "title": "Schweighofer–Pinz Planar Pose",
       "summary": "Pose from a planar target with the two-fold ambiguity resolved: locate the second local minimum of the object-space error by a one-angle quartic, refine both, keep the lower.",
       "path": "/atlas/schweighofer-pinz-planar-pose"
+    },
+    "semi-global-matching": {
+      "slug": "semi-global-matching",
+      "type": "algorithm",
+      "title": "Semi-Global Matching",
+      "summary": "Dense stereo matching from a pixelwise cost: minimum path costs from 8 or 16 directions are summed, and each pixel takes the disparity with the smallest sum.",
+      "path": "/atlas/semi-global-matching"
     },
     "shape-based-matching": {
       "slug": "shape-based-matching",
@@ -920,6 +941,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Unified RGB-D 6D pose estimation and tracking for novel objects from either a CAD model or about 16 posed reference images: a neural object field renders the object when no CAD model exists, a transformer refiner updates each of 504 initial hypotheses, and a hierarchical ranker trained with a pose-conditioned triplet loss picks the output; trained on synthetic data only.",
       "path": "/atlas/foundationpose"
     },
+    "gc-net": {
+      "slug": "gc-net",
+      "type": "model",
+      "title": "GC-Net",
+      "summary": "Supervised stereo network that concatenates shared 2D features of a rectified pair into a 4D cost volume, regularises it with a 3D encoder-decoder and regresses sub-pixel disparity by a soft argmin.",
+      "path": "/atlas/gc-net"
+    },
     "googlenet": {
       "slug": "googlenet",
       "type": "model",
@@ -940,6 +968,13 @@ export const contentGraph: ContentGraph = {
       "title": "HRNet",
       "summary": "CNN backbone family for dense prediction that maintains a high-resolution branch throughout the network and runs four parallel multi-resolution streams ($C, 2C, 4C, 8C$ channels) with eight repeated cross-resolution fusions; V1 uses the high-resolution stream only (pose heatmaps), V2 upsamples and concatenates all four streams for per-pixel labelling (semantic segmentation, face landmarks), and V2p adds an FPN-style multi-scale output for object detection and instance segmentation.",
       "path": "/atlas/hrnet"
+    },
+    "instant-ngp": {
+      "slug": "instant-ngp",
+      "type": "model",
+      "title": "Instant NGP",
+      "summary": "A coordinate network whose input is encoded by trainable multiresolution hash tables, so that a small MLP suffices; trained per signal or scene by gradient descent for images, signed distance functions, radiance caching and radiance fields.",
+      "path": "/atlas/instant-ngp"
     },
     "lightglue": {
       "slug": "lightglue",
@@ -1046,6 +1081,20 @@ export const contentGraph: ContentGraph = {
       "summary": "Lightweight SAM family — replaces SAM's heavy ViT-H image encoder (632M params, ~452 ms on a single GPU) with a distilled TinyViT encoder (5.78M params, ~8 ms), keeping SAM's prompt encoder + mask decoder frozen and unchanged; MobileSAMv2 adds an object-aware prompt sampler (YOLOv8-style detector → bounding-box prompts) that replaces SAM's 32×32 grid-prompt + NMS pipeline for the Segment-Everything task, cutting the prompt-encoding + mask-decoding stage of Segment-Everything from ≈1616 ms to ≈97 ms (≥16×, image encoder excluded) at equivalent mask AR.",
       "path": "/atlas/mobilesam"
     },
+    "mvsnet": {
+      "slug": "mvsnet",
+      "type": "model",
+      "title": "MVSNet",
+      "summary": "Multi-view stereo network that takes a reference image, source images and calibrated cameras, builds a variance cost volume by warping shared CNN features with homographies, and regresses a reference depth map with a probability map.",
+      "path": "/atlas/mvsnet"
+    },
+    "nerf": {
+      "slug": "nerf",
+      "type": "model",
+      "title": "NeRF",
+      "summary": "Novel-view synthesis of one static scene: a fully connected network maps position and viewing direction to colour and density, volume rendering composites samples along each camera ray, and the weights are fitted to posed photos.",
+      "path": "/atlas/nerf"
+    },
     "nocs": {
       "slug": "nocs",
       "type": "model",
@@ -1115,6 +1164,13 @@ export const contentGraph: ContentGraph = {
       "title": "RAFT",
       "summary": "Recurrent all-pairs field transform for dense two-frame optical flow: an all-pairs 4D correlation volume queried by a weight-tied convolutional-GRU update operator, refining a single fixed-resolution flow field instead of a coarse-to-fine cascade.",
       "path": "/atlas/raft"
+    },
+    "raft-stereo": {
+      "slug": "raft-stereo",
+      "type": "model",
+      "title": "RAFT-Stereo",
+      "summary": "Recurrent stereo matching for rectified pairs: a row-wise correlation volume, queried by convolutional GRUs at several resolutions, refines disparity from zero and upsamples it to full resolution; pre-trained on the synthetic Scene Flow data.",
+      "path": "/atlas/raft-stereo"
     },
     "resnet": {
       "slug": "resnet",
@@ -1312,6 +1368,13 @@ export const contentGraph: ContentGraph = {
       "summary": "A feed-forward network that builds a spatial hierarchy of learned features by alternating weight-shared convolution layers, pointwise nonlinearities, and spatial downsampling, trained end-to-end by backpropagation.",
       "path": "/atlas/convolutional-neural-network"
     },
+    "dense-stereo-matching": {
+      "slug": "dense-stereo-matching",
+      "type": "concept",
+      "title": "Dense Stereo Matching",
+      "summary": "Finding a disparity or depth for every pixel from two or more calibrated views: matching costs, local, semi-global and learned regularisation, multi-view fusion and error measures, with five methods in one table.",
+      "path": "/atlas/dense-stereo-matching"
+    },
     "dlt-normalisation": {
       "slug": "dlt-normalisation",
       "type": "concept",
@@ -1470,8 +1533,15 @@ export const contentGraph: ContentGraph = {
       "slug": "positional-encoding",
       "type": "concept",
       "title": "Positional Encoding",
-      "summary": "Mechanisms that inject token order into permutation-invariant attention: absolute encodings added to embeddings, learned tables, and rotary schemes that rotate queries and keys so position enters the score.",
+      "summary": "Mechanisms that inject token order into permutation-invariant attention: absolute encodings added to embeddings, learned tables, and rotary schemes that rotate queries and keys so position enters the score. Also covers encodings of continuous coordinates.",
       "path": "/atlas/positional-encoding"
+    },
+    "radiance-fields": {
+      "slug": "radiance-fields",
+      "type": "concept",
+      "title": "Radiance Fields",
+      "summary": "A scene as density or opacity and view-dependent colour, fitted to posed photographs and rendered by compositing along each viewing ray; a survey of NeRF, Instant NGP and 3D Gaussian Splatting.",
+      "path": "/atlas/radiance-fields"
     },
     "ransac": {
       "slug": "ransac",
@@ -1587,6 +1657,29 @@ export const contentGraph: ContentGraph = {
           "target": "image-based-visual-servoing",
           "confidence": "medium",
           "caution": "2 1/2 D needs a homography estimate each iteration (8+ points if the target is not planar); image-based servoing needs only depths.",
+          "mirrored": true
+        }
+      ]
+    },
+    "gaussian-splatting": {
+      "prerequisites": [
+        "radiance-fields",
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "nerf",
+          "confidence": "medium",
+          "caution": "Same compositing sum; explicit Gaussians and rasterisation instead of a network sampled along rays."
+        },
+        {
+          "type": "compared_with",
+          "target": "instant-ngp",
+          "confidence": "high",
+          "caution": "InstantNGP models take 13 or 48 MB, Gaussian models several hundred MB.",
           "mirrored": true
         }
       ]
@@ -2844,6 +2937,16 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "pixelwise-view-selection-mvs": {
+      "prerequisites": [
+        "dense-stereo-matching",
+        "homography",
+        "epipolar-geometry",
+        "colmap"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "point-pair-feature-matching": {
       "prerequisites": [
         "object-pose-estimation"
@@ -3036,6 +3139,15 @@ export const contentGraph: ContentGraph = {
       "prerequisites": [
         "pinhole-camera-model",
         "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
+    "semi-global-matching": {
+      "prerequisites": [
+        "dense-stereo-matching",
+        "stereo-rectification",
+        "energy-minimization"
       ],
       "failureModes": [],
       "relations": []
@@ -4284,6 +4396,27 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "gc-net": {
+      "prerequisites": [
+        "dense-stereo-matching",
+        "convolutional-neural-network",
+        "stereo-rectification"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "semi-global-matching",
+          "confidence": "medium",
+          "caution": "Replaces the whole stereo pipeline, not only SGM's aggregation; the paper reports no number for plain SGM."
+        },
+        {
+          "type": "feeds_into",
+          "target": "mvsnet",
+          "confidence": "high"
+        }
+      ]
+    },
     "googlenet": {
       "prerequisites": [
         "convolutional-neural-network"
@@ -4370,6 +4503,27 @@ export const contentGraph: ContentGraph = {
           "target": "segformer",
           "confidence": "medium",
           "mirrored": true
+        }
+      ]
+    },
+    "instant-ngp": {
+      "prerequisites": [
+        "radiance-fields",
+        "positional-encoding"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "gaussian-splatting",
+          "confidence": "high",
+          "caution": "InstantNGP models take 13 or 48 MB, Gaussian models several hundred MB."
+        },
+        {
+          "type": "feeds_into",
+          "target": "foundationpose",
+          "confidence": "medium",
+          "caution": "Only the multiresolution hash encoding is reused, in the neural object field of the model-free setup."
         }
       ]
     },
@@ -4713,6 +4867,45 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "mvsnet": {
+      "prerequisites": [
+        "dense-stereo-matching",
+        "homography",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "pixelwise-view-selection-mvs",
+          "confidence": "medium",
+          "caution": "Compared only on Tanks and Temples and on run time, not called a replacement. MVSNet weights all views equally, without per-pixel view selection, and outputs no normals."
+        }
+      ]
+    },
+    "nerf": {
+      "prerequisites": [
+        "radiance-fields",
+        "positional-encoding",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "instant-ngp",
+          "confidence": "medium",
+          "caution": "Holds for Instant-NGP's NeRF application; the hash encoding itself is a general input encoding, also used for images, SDFs and radiance caching."
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "gaussian-splatting",
+          "confidence": "medium",
+          "caution": "Same compositing sum; explicit Gaussians and rasterisation instead of a network sampled along rays.",
+          "mirrored": true
+        }
+      ]
+    },
     "nocs": {
       "prerequisites": [
         "object-pose-estimation",
@@ -4927,12 +5120,27 @@ export const contentGraph: ContentGraph = {
           "confidence": "high"
         },
         {
+          "type": "feeds_into",
+          "target": "raft-stereo",
+          "confidence": "high",
+          "caution": "Same recurrent design for rectified stereo: a 3D same-row volume and GRUs at several resolutions."
+        },
+        {
           "type": "learned_alternative_of",
           "target": "horn-schunck",
           "confidence": "medium",
           "caution": "Keeps the single-field iterative-refinement structure of variational flow; data term and update operator are learned."
         }
       ]
+    },
+    "raft-stereo": {
+      "prerequisites": [
+        "raft",
+        "dense-stereo-matching",
+        "stereo-rectification"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "resnet": {
       "prerequisites": [
@@ -4991,6 +5199,12 @@ export const contentGraph: ContentGraph = {
           "target": "pvnet",
           "confidence": "medium",
           "caution": "PVNet's encoder is a pretrained ResNet-18 kept at stride 8 with dilated convolutions, named in its implementation details (PVNet §4)."
+        },
+        {
+          "type": "feeds_into",
+          "target": "gc-net",
+          "confidence": "medium",
+          "caution": "Eight residual blocks form most of the 2D feature tower; the cost volume and 3D network are GC-Net's own."
         },
         {
           "type": "compared_with",
@@ -5348,6 +5562,12 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": [
         {
+          "type": "feeds_into",
+          "target": "mvsnet",
+          "confidence": "medium",
+          "caution": "MVSNet describes its 3D regularisation network only as similar to a 3D version of U-Net."
+        },
+        {
           "type": "compared_with",
           "target": "deeplab-semantic-segmentation",
           "confidence": "medium",
@@ -5649,6 +5869,15 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "dense-stereo-matching": {
+      "prerequisites": [
+        "stereo-rectification",
+        "epipolar-geometry",
+        "pinhole-camera-model"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "dlt-normalisation": {
       "prerequisites": [
         "ransac",
@@ -5817,6 +6046,14 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "radiance-fields": {
+      "prerequisites": [
+        "pinhole-camera-model",
+        "pose-estimation"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "ransac": {
       "prerequisites": [],
       "failureModes": [],
@@ -5938,6 +6175,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "gaussian-splatting": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "apriltag": {
       "usedBy": [],
       "affects": [],
@@ -6035,7 +6280,9 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "colmap": {
-      "usedBy": [],
+      "usedBy": [
+        "pixelwise-view-selection-mvs"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -6715,6 +6962,20 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "pixelwise-view-selection-mvs": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": [
+        {
+          "slug": "mvsnet",
+          "confidence": "medium",
+          "caution": "Compared only on Tanks and Temples and on run time, not called a replacement. MVSNet weights all views equally, without per-pixel view selection, and outputs no normals."
+        }
+      ]
+    },
     "point-pair-feature-matching": {
       "usedBy": [],
       "affects": [],
@@ -6797,6 +7058,20 @@ export const contentGraph: ContentGraph = {
         }
       ],
       "hasLearnedAlternative": []
+    },
+    "semi-global-matching": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": [
+        {
+          "slug": "gc-net",
+          "confidence": "medium",
+          "caution": "Replaces the whole stereo pipeline, not only SGM's aggregation; the paper reports no number for plain SGM."
+        }
+      ]
     },
     "shape-based-matching": {
       "usedBy": [],
@@ -7490,7 +7765,27 @@ export const contentGraph: ContentGraph = {
       "affects": [],
       "generalises": [],
       "extending": [],
-      "fedBy": [],
+      "fedBy": [
+        {
+          "slug": "instant-ngp",
+          "confidence": "medium",
+          "caution": "Only the multiresolution hash encoding is reused, in the neural object field of the model-free setup."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "gc-net": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "resnet",
+          "confidence": "medium",
+          "caution": "Eight residual blocks form most of the 2D feature tower; the cost volume and 3D network are GC-Net's own."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "googlenet": {
@@ -7527,6 +7822,20 @@ export const contentGraph: ContentGraph = {
           "caution": "HRNet's first stage is built from ResNet-50 bottleneck units and follows ResNet's depth-per-stage rule (HRNet §3); the two also remain peer backbones."
         }
       ],
+      "hasLearnedAlternative": []
+    },
+    "instant-ngp": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "nerf",
+          "confidence": "medium",
+          "caution": "Holds for Instant-NGP's NeRF application; the hash encoding itself is a general input encoding, also used for images, SDFs and radiance caching."
+        }
+      ],
+      "fedBy": [],
       "hasLearnedAlternative": []
     },
     "lightglue": {
@@ -7750,6 +8059,32 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "mvsnet": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "gc-net",
+          "confidence": "high"
+        },
+        {
+          "slug": "unet-segmentation",
+          "confidence": "medium",
+          "caution": "MVSNet describes its 3D regularisation network only as similar to a 3D version of U-Net."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "nerf": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "nocs": {
       "usedBy": [],
       "affects": [],
@@ -7900,11 +8235,27 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "raft": {
-      "usedBy": [],
+      "usedBy": [
+        "raft-stereo"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "raft-stereo": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "raft",
+          "confidence": "high",
+          "caution": "Same recurrent design for rectified stereo: a 3D same-row volume and GRUs at several resolutions."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "resnet": {
@@ -8366,6 +8717,7 @@ export const contentGraph: ContentGraph = {
         "efficientad",
         "fast-scnn",
         "fpn",
+        "gc-net",
         "geometric-bev",
         "googlenet",
         "hrnet",
@@ -8375,6 +8727,7 @@ export const contentGraph: ContentGraph = {
         "mnasnet",
         "mobilenetv2",
         "mobilenetv3",
+        "mvsnet",
         "patchcore",
         "pointrend",
         "raft",
@@ -8388,6 +8741,20 @@ export const contentGraph: ContentGraph = {
         "visual-anomaly-detection",
         "vit",
         "wu-deep-checkerboard-detector"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "dense-stereo-matching": {
+      "usedBy": [
+        "gc-net",
+        "mvsnet",
+        "pixelwise-view-selection-mvs",
+        "raft-stereo",
+        "semi-global-matching"
       ],
       "affects": [],
       "generalises": [],
@@ -8410,7 +8777,8 @@ export const contentGraph: ContentGraph = {
     "energy-minimization": {
       "usedBy": [
         "grabcut-iterative-segmentation",
-        "graph-cut-segmentation"
+        "graph-cut-segmentation",
+        "semi-global-matching"
       ],
       "affects": [],
       "generalises": [],
@@ -8421,6 +8789,7 @@ export const contentGraph: ContentGraph = {
     "epipolar-geometry": {
       "usedBy": [
         "colmap",
+        "dense-stereo-matching",
         "depth-anything-3",
         "dso",
         "dust3r",
@@ -8437,6 +8806,7 @@ export const contentGraph: ContentGraph = {
         "nister-five-point",
         "nister-visual-odometry",
         "orb-slam",
+        "pixelwise-view-selection-mvs",
         "pollefeys-polar-rectification",
         "ptam",
         "stereo-rectification",
@@ -8545,7 +8915,9 @@ export const contentGraph: ContentGraph = {
         "laser-triangulation",
         "lin-sva-stitching",
         "loop-zhang-rectification",
+        "mvsnet",
         "orb-slam",
+        "pixelwise-view-selection-mvs",
         "spatially-varying-image-stitching",
         "steger-tilt-lens-camera-model",
         "stereo-rectification",
@@ -8767,6 +9139,7 @@ export const contentGraph: ContentGraph = {
         "bundle-adjustment",
         "camera-distortion-models",
         "cosypose",
+        "dense-stereo-matching",
         "depth-anything-3",
         "dope",
         "droid-slam",
@@ -8775,6 +9148,7 @@ export const contentGraph: ContentGraph = {
         "epnp",
         "feed-forward-3d-reconstruction",
         "fusiello-compact-rectification",
+        "gaussian-splatting",
         "geometric-bev",
         "hand-eye-calibration",
         "hartley-sturm-triangulation",
@@ -8791,12 +9165,14 @@ export const contentGraph: ContentGraph = {
         "monocular-depth-estimation",
         "monoslam",
         "msckf",
+        "nerf",
         "object-pose-estimation",
         "orb-slam3",
         "pose-estimation",
         "posecnn",
         "ptam",
         "pvnet",
+        "radiance-fields",
         "scaramuzza-omni-calibration",
         "schweighofer-pinz-planar-pose",
         "steger-tilt-lens-camera-model",
@@ -8832,6 +9208,7 @@ export const contentGraph: ContentGraph = {
         "feed-forward-3d-reconstruction",
         "foundationpose",
         "fusiello-compact-rectification",
+        "gaussian-splatting",
         "hand-eye-calibration",
         "horaud-dornaika-handeye",
         "hybrid-2-5d-visual-servoing",
@@ -8856,6 +9233,7 @@ export const contentGraph: ContentGraph = {
         "posecnn",
         "ptam",
         "pvnet",
+        "radiance-fields",
         "schweighofer-pinz-planar-pose",
         "stereo-rectification",
         "strobl-hirzinger-handeye",
@@ -8873,7 +9251,21 @@ export const contentGraph: ContentGraph = {
     },
     "positional-encoding": {
       "usedBy": [
+        "instant-ngp",
+        "nerf",
         "transformer"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "radiance-fields": {
+      "usedBy": [
+        "gaussian-splatting",
+        "instant-ngp",
+        "nerf"
       ],
       "affects": [],
       "generalises": [],
@@ -8961,11 +9353,15 @@ export const contentGraph: ContentGraph = {
     },
     "stereo-rectification": {
       "usedBy": [
+        "dense-stereo-matching",
         "fusiello-compact-rectification",
+        "gc-net",
         "hartley-projective-rectification",
         "loop-zhang-rectification",
         "orb-slam2",
-        "pollefeys-polar-rectification"
+        "pollefeys-polar-rectification",
+        "raft-stereo",
+        "semi-global-matching"
       ],
       "affects": [],
       "generalises": [],
@@ -9147,6 +9543,8 @@ export const contentGraph: ContentGraph = {
     "svd-null-space": 0,
     "homography": 1,
     "hybrid-2-5d-visual-servoing": 3,
+    "radiance-fields": 2,
+    "gaussian-splatting": 3,
     "convolution": 0,
     "image-gradient": 1,
     "apriltag": 2,
@@ -9241,6 +9639,8 @@ export const contentGraph: ContentGraph = {
     "park-martin-handeye": 3,
     "trujillo-partial-area-edge": 2,
     "photometric-visual-servoing": 4,
+    "dense-stereo-matching": 4,
+    "pixelwise-view-selection-mvs": 5,
     "point-pair-feature-matching": 4,
     "pollefeys-polar-rectification": 4,
     "ptam": 5,
@@ -9251,6 +9651,7 @@ export const contentGraph: ContentGraph = {
     "rufli-blurred-checkerboard-detection": 3,
     "scaramuzza-omni-calibration": 2,
     "schweighofer-pinz-planar-pose": 2,
+    "semi-global-matching": 5,
     "shape-based-matching": 2,
     "shi-tomasi-corner-detector": 3,
     "sift": 4,
@@ -9311,9 +9712,11 @@ export const contentGraph: ContentGraph = {
     "flamingo": 5,
     "focalclick": 0,
     "foundationpose": 4,
+    "gc-net": 5,
     "googlenet": 2,
     "grounding-dino": 4,
     "hrnet": 2,
+    "instant-ngp": 3,
     "lightglue": 4,
     "llava": 5,
     "loftr": 4,
@@ -9330,6 +9733,8 @@ export const contentGraph: ContentGraph = {
     "mobilenetv3": 2,
     "sam": 2,
     "mobilesam": 3,
+    "mvsnet": 5,
+    "nerf": 3,
     "nocs": 4,
     "octo": 5,
     "siglip": 5,
@@ -9341,6 +9746,7 @@ export const contentGraph: ContentGraph = {
     "posecnn": 4,
     "pvnet": 4,
     "raft": 4,
+    "raft-stereo": 5,
     "resnet": 2,
     "retinanet": 2,
     "rf-detr": 2,

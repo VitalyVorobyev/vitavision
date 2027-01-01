@@ -238,6 +238,17 @@ export const atlasFamilies: AtlasFamily[] = [
     ]
   },
   {
+    "id": "radiance-fields",
+    "label": "Radiance fields",
+    "domain": "geometry",
+    "pages": [
+      "radiance-fields",
+      "nerf",
+      "instant-ngp",
+      "gaussian-splatting"
+    ]
+  },
+  {
     "id": "feed-forward-3d",
     "label": "Feed-forward 3D",
     "domain": "geometry",
@@ -260,6 +271,19 @@ export const atlasFamilies: AtlasFamily[] = [
       "dpt",
       "depth-anything",
       "depth-anything-v2"
+    ]
+  },
+  {
+    "id": "dense-stereo",
+    "label": "Stereo and multi-view stereo",
+    "domain": "depth",
+    "pages": [
+      "dense-stereo-matching",
+      "semi-global-matching",
+      "gc-net",
+      "raft-stereo",
+      "pixelwise-view-selection-mvs",
+      "mvsnet"
     ]
   },
   {
@@ -567,6 +591,10 @@ export const familyOfPage: Record<string, string> = {
   "dso": "slam-and-sfm",
   "vins-mono": "slam-and-sfm",
   "droid-slam": "slam-and-sfm",
+  "radiance-fields": "radiance-fields",
+  "nerf": "radiance-fields",
+  "instant-ngp": "radiance-fields",
+  "gaussian-splatting": "radiance-fields",
   "feed-forward-3d-reconstruction": "feed-forward-3d",
   "dust3r": "feed-forward-3d",
   "mast3r": "feed-forward-3d",
@@ -578,6 +606,12 @@ export const familyOfPage: Record<string, string> = {
   "dpt": "depth",
   "depth-anything": "depth",
   "depth-anything-v2": "depth",
+  "dense-stereo-matching": "dense-stereo",
+  "semi-global-matching": "dense-stereo",
+  "gc-net": "dense-stereo",
+  "raft-stereo": "dense-stereo",
+  "pixelwise-view-selection-mvs": "dense-stereo",
+  "mvsnet": "dense-stereo",
   "spatially-varying-image-stitching": "image-stitching",
   "gao-dual-homography-stitching": "image-stitching",
   "lin-sva-stitching": "image-stitching",

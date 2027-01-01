@@ -217,6 +217,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Camera Pose: Solvers Propose, Tests Choose"
     },
     {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    },
+    {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
     }
@@ -869,6 +873,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
   ],
   "raft": [
     {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    },
+    {
       "slug": "local-versus-global-motion",
       "title": "Local Versus Global Motion"
     },
@@ -939,6 +947,66 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
+    }
+  ],
+  "dense-stereo-matching": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "semi-global-matching": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "gc-net": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "raft-stereo": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "pixelwise-view-selection-mvs": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "mvsnet": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "radiance-fields": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "nerf": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "instant-ngp": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
+    }
+  ],
+  "gaussian-splatting": [
+    {
+      "slug": "from-matching-to-rendering",
+      "title": "Matching Pixels, Rendering Scenes"
     }
   ],
   "hough-transform": [
@@ -2124,6 +2192,71 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "photometric-visual-servoing",
         "title": "Photometric Visual Servoing",
         "step": 7
+      }
+    ]
+  },
+  "from-matching-to-rendering": {
+    "title": "Matching Pixels, Rendering Scenes",
+    "pages": [
+      {
+        "slug": "dense-stereo-matching",
+        "title": "Dense Stereo Matching",
+        "step": 1
+      },
+      {
+        "slug": "semi-global-matching",
+        "title": "Semi-Global Matching",
+        "step": 2
+      },
+      {
+        "slug": "gc-net",
+        "title": "GC-Net",
+        "step": 3
+      },
+      {
+        "slug": "raft",
+        "title": "RAFT",
+        "step": 4
+      },
+      {
+        "slug": "raft-stereo",
+        "title": "RAFT-Stereo",
+        "step": 4
+      },
+      {
+        "slug": "colmap",
+        "title": "COLMAP",
+        "step": 5
+      },
+      {
+        "slug": "pixelwise-view-selection-mvs",
+        "title": "Pixelwise View Selection for Multi-View Stereo",
+        "step": 5
+      },
+      {
+        "slug": "mvsnet",
+        "title": "MVSNet",
+        "step": 6
+      },
+      {
+        "slug": "radiance-fields",
+        "title": "Radiance Fields",
+        "step": 7
+      },
+      {
+        "slug": "nerf",
+        "title": "NeRF",
+        "step": 7
+      },
+      {
+        "slug": "instant-ngp",
+        "title": "Instant NGP",
+        "step": 8
+      },
+      {
+        "slug": "gaussian-splatting",
+        "title": "3D Gaussian Splatting",
+        "step": 8
       }
     ]
   },

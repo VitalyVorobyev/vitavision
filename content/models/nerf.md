@@ -6,7 +6,7 @@ tags: ["deep-learning", "optimization"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-params: "593,924 per network, two networks (our count from the layer widths, with biases; the paper states no count); 5 MB of weights per scene"
+params: "1.19M in two networks (our count)"
 prerequisites: [radiance-fields, positional-encoding, pinhole-camera-model]
 failureModes: []
 implementations:

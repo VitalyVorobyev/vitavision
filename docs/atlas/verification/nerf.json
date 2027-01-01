@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "f55a1e3c28bc5074d8ebe19f025b06dad8f12fd67fef0c68f0daff5857f960f2",
+  "pageHash": "b7be973ac13d023a773bc8a3d25d234a45fc4f042478fd8941089a744f906518",
   "sources": [
     {
       "id": "mildenhall2020-nerf",
@@ -550,7 +550,7 @@
       "sourceLocator": "Fig. 7",
       "sourceId": "mildenhall2020-nerf",
       "quoteVerified": true,
-      "note": "Recounted from the widths with biases: 593,924 (595,844 with 63 and 27 inputs); two networks 4.75 MB in float32, consistent with 5 MB. The label now says that the paper states no count."
+      "note": "Recounted from the widths with biases: 593,924 (595,844 with 63 and 27 inputs); two networks 4.75 MB in float32, consistent with 5 MB. The label gives the sum of both networks, 1,187,848, as our count; the text says that the paper states none. Label shortened after the run, hash refreshed."
     },
     {
       "id": "c014",

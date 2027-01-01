@@ -43,7 +43,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M10 Softer dark theme | Neutral grey instead of near-black, in `@vitavision/ui` 0.14.5 | done |
 | M11 Families and connections | Method families as clusters, a timeline, paths between two items | next |
 | M12 People, papers, narrative links | Full citation data, filters by family and task, shared stops | next |
-| M13 Blog drafts | Six full drafts under `/private` | next |
+| M13 Blog drafts | Six full drafts under `/private` | done, the owner reviews and publishes |
 | M14 Two narratives | Subpixel accuracy; locate, measure, guide | next |
 | M15 Coverage waves | Cached classics, then wave 10 | next |
 
@@ -78,7 +78,7 @@ markers inside chessboard cells, not by the page's contour method.
 - **M11:** every page belongs to exactly one family (`content/families.yaml`, a validator rule). The Graph view opens on
   the families; a family opens on a time axis; `?from=&to=` shows how two pages, papers or people are connected.
 - **M12:** `cites` filled from OpenAlex for registered papers only; a paper without data says so.
-- **M13:** ChESS refiners, ring centres, Radon detector, calipers, covariance weighting, visual servoing laws. Outlines and
+- **M13:** ChESS refiners, ring centres, calipers, covariance weighting, shape matching, visual servoing laws. Outlines and
   schedule: `docs/blog/plan.md`. The owner reviews and publishes.
 - **M15:** first `park1994-axxb` and `strobl2006-optimal` (pages), `lindeberg1994-scale-space`,
   `burt1983-laplacian-pyramid`, Kukelova 2008, Stewénius 2006, Nistér 2004 visual odometry; then wave 10 (stereo, MVS,

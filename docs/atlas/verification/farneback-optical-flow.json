@@ -1,0 +1,776 @@
+{
+  "slug": "farneback-optical-flow",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "aaa0895532ac645b2a7ba5f869e3c69b5a0a00013611d45ceec2159db8e91e98",
+  "sources": [
+    {
+      "id": "farneback2003-polynomial-expansion",
+      "cacheFile": "docs/papers/.cache/farneback2003-polynomial-expansion.txt",
+      "cacheHash": "4cd96a57d501b367bd57a2273dc36558e37dc5e07b6385b355955e65fbe15da3"
+    },
+    {
+      "id": "farneback2003-polynomial-expansion",
+      "cacheFile": "docs/papers/.cache/farneback2003-polynomial-expansion.pdf",
+      "cacheHash": "9e4ba24d4293653983dc8b6dbb44c91968c1232827f462d8e335b4ae547e4013"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 60,
+    "derived": 17,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Dense displacement field and per-pixel residual e(x) that acts as a reversed confidence",
+      "sourceQuote": "minimum value e(x) can be used as a reversed confidence value, with small",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Both frames approximated by quadratic polynomials in every neighbourhood",
+      "sourceQuote": "frames by quadratic polynomials, which can be done efficiently using the",
+      "sourceLocator": "Abstract",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Least squares over a window, optionally a parametric model, refined by iteration",
+      "sourceQuote": "is that we can close the loop and iterate. A better a priori estimate means a",
+      "sourceLocator": "§3.2-3.5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "f2(x) = f1(x - d); content at x in frame 1 is at x + d in frame 2",
+      "sourceQuote": "and construct a new signal f2 by a global displacement by d,",
+      "sourceLocator": "Eq. 3, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "A_i, b_i, c_i are the coefficients around x with x as local origin",
+      "sourceQuote": "giving us the local signal model, expressed in a local coordinate system,",
+      "sourceLocator": "§2, p. 1; §3.1, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Applicability: weight of a neighbourhood offset in the fit",
+      "sourceQuote": "The applicability determines the relative",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Certainty: weight of the signal value",
+      "sourceQuote": "The certainty is coupled to the signal values in the",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "w: weight of the offset in the averaging window",
+      "sourceQuote": "be a weight function for the points in the neighborhood.",
+      "sourceLocator": "Eq. 12, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Local quadratic model with symmetric A, vector b, scalar c",
+      "sourceQuote": "where A is a symmetric matrix, b a vector and c a scalar.",
+      "sourceLocator": "Eq. 1, pp. 1-2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Weighted least-squares fit with the two weights of normalized convolution",
+      "sourceQuote": "These terms are the same as in normalized convolution",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Certainty zero outside the image is advised",
+      "sourceQuote": "For example it is generally a good idea to set the certainty to",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Applicability typically largest at the centre",
+      "sourceQuote": "Typically one wants to give most weight to the center point and let the",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Applicability width sets the scale of the captured structures",
+      "sourceQuote": "The width of the applicability determines the scale of",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The paper states only weighted least squares with two weights and prints no formula",
+      "sourceQuote": "estimated from a weighted least squares fit to the signal values in the neigh-",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "A2 = A1, b2 = b1 - 2 A1 d, d = -1/2 A1^-1 (b2 - b1)",
+      "sourceQuote": "The key observation is that by equation (5) we can solve for the translation d,",
+      "sourceLocator": "Eqs. 4, 5, 8, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Requires a non-singular A1",
+      "sourceQuote": "at least if A1 is non-singular,",
+      "sourceLocator": "§3, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "In real images A1 and A2 differ, the matrices are averaged",
+      "sourceQuote": "give A1 = A2 according to equation (4) but in practice we have to settle for the",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The a priori displacement is rounded to integers",
+      "sourceQuote": "is the a priori displacement field rounded to integer values.",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "A(x) = (A1(x) + A2(x~))/2",
+      "sourceQuote": "This observation is included in the algorithm by replacing equations (9) and",
+      "sourceLocator": "Eq. 21, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Delta b = -1/2 (b2(x~) - b1(x)) + A(x) d~(x), d~ the rounded field",
+      "sourceQuote": "while the last term adds back the rounded a priori displacement.",
+      "sourceLocator": "Eq. 22, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "x~ = x + d~(x)",
+      "sourceQuote": "the polynomial at x in the first signal to the polynomial at x+",
+      "sourceLocator": "Eq. 23, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "A(x) d(x) = Delta b(x)",
+      "sourceQuote": "to obtain the primary constraint",
+      "sourceLocator": "Eq. 11, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "The pointwise solution is too noisy",
+      "sourceQuote": "In principle equation (11) can be solved pointwise, but the results turn out to",
+      "sourceLocator": "§3.2, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Slowly varying field, one displacement per window",
+      "sourceQuote": "only slowly varying, so that we can integrate information over a neighborhood",
+      "sourceLocator": "§3.2, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "d = (sum w A^T A)^-1 sum w A^T Delta b",
+      "sourceQuote": "The minimum is obtained for",
+      "sourceLocator": "Eq. 13, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "e = sum w Delta b^T Delta b - d^T sum w A^T Delta b",
+      "sourceQuote": "The minimum value is given by",
+      "sourceLocator": "Eq. 14, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Small e means high confidence",
+      "sourceQuote": "numbers indicating high confidence.",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "A certainty of the constraints is included by scaling A and Delta b",
+      "sourceQuote": "most easily handled by scaling A and ∆b accordingly.",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Motion model linear in its parameters",
+      "sourceQuote": "are linear in their parameters, like the affine motion model or the eight parameter",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Eight-parameter model",
+      "sourceQuote": "We derive this for the eight parameter model in 2D,",
+      "sourceLocator": "Eq. 15, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "d = S p, matrix S, p = (a1..a8)",
+      "sourceQuote": "We can rewrite this as",
+      "sourceLocator": "Eqs. 16-18, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "p = (sum w S^T A^T A S)^-1 sum w S^T A^T Delta b",
+      "sourceQuote": "where we use i to index the coordinates in a neighborhood. The solution is",
+      "sourceLocator": "Eq. 20, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Pointwise precomputation of the S products",
+      "sourceQuote": "and then average these with w. Naturally (20) reduces to (13) for the constant",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The estimate of one pass is the next a priori field; the first is usually zero",
+      "sourceQuote": "field in the first step would usually be set to zero, unless actual knowledge about",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "At one scale the expansion is computed once",
+      "sourceQuote": "all iterations and need only be computed once.",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Coarse to fine; coefficients recomputed at each scale",
+      "sourceQuote": "A drawback is that we need to recompute the polynomial expansion coefficients",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Subsampling between scales reduces that cost",
+      "sourceQuote": "for each scale, but this cost can be reduced by subsampling between scales.",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Procedure steps 1-4 and 6",
+      "sourceQuote": "pointwise and average these with w before we solve for the displacement.",
+      "sourceLocator": "§3.2, §3.5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The reduced border weight is omitted because its values are not given",
+      "sourceQuote": "tionally pixels close to the borders have been given a reduced weight (see section",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Too large a relative displacement: further iterations do not help",
+      "sourceQuote": "and iterating will be meaningless.",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Wider applicability or lowpass: larger displacements, lower accuracy",
+      "sourceQuote": "estimation algorithm can handle larger displacements but at the same time the",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Multi-scale form not evaluated; factor, levels, filter and iterations per level not given",
+      "sourceQuote": "ation and with three iterations at the same scale.",
+      "sourceLocator": "§3.5, §4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Smooths motion boundaries, named the main weakness",
+      "sourceQuote": "The main weakness of the algorithm is the assumption of a slowly varying",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Solvable unless the whole window is exposed to the aperture problem",
+      "sourceQuote": "unique unless the whole neighborhood is exposed to the aperture problem.",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Synthetic Yosemite sequence, sky excluded, spatiotemporal angular error",
+      "sourceQuote": "spatiotemporal angular error, arccos(",
+      "sourceLocator": "§4, p. 6; Table 1",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Centre frame and the frame before",
+      "sourceQuote": "We have estimated the displacement from the center frame and the frame",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Constant model, 1 iteration: 3.94 (4.23), 100%",
+      "sourceQuote": "Constant motion, 1 iteration       3.94◦     4.23◦   100%",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Constant model, 3 iterations: 2.60 (2.27), 100%",
+      "sourceQuote": "Constant motion, 3 iterations      2.60◦     2.27◦   100%",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Affine model, 1 iteration: 4.19 (6.76), 100%",
+      "sourceQuote": "Affine motion, 1 iteration         4.19◦     6.76◦   100%",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Affine model, 3 iterations: 2.08 (2.45), 100%",
+      "sourceQuote": "Affine motion, 3 iterations        2.08◦     2.45◦   100%",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "All at one scale",
+      "sourceQuote": "ation and with three iterations at the same scale.",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "11x11 Gaussian applicability, standard deviation 1.5",
+      "sourceQuote": "nomial expansion is done with an 11 × 11 Gaussian applicability with standard",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "39x39 Gaussian window, standard deviation 6",
+      "sourceQuote": "before. The averaging over neighborhoods is done using a 39 × 39 Gaussian",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Zero certainty outside the image in the expansion",
+      "sourceQuote": "expansions have been computed with certainty set to zero off the border.",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "The same table lists the author's earlier orientation-tensor methods, different algorithms",
+      "sourceQuote": "In previous work we have developed orientation tensor based algorithms to es-",
+      "sourceLocator": "§1, p. 1; Table 1 rows [1, 6], [2, 6]",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "No running time is reported",
+      "sourceQuote": "The algorithm has been implemented in Matlab, with certain parts in the form",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Prerequisite optical-flow",
+      "sourceQuote": "The algorithm has been evaluated on a commonly used test sequence with",
+      "sourceLocator": "§1, §4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Prerequisite convolution",
+      "sourceQuote": "can be implemented efficiently by a hierarchical scheme of separable convolu-",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Prerequisite image-pyramid",
+      "sourceQuote": "for each scale, but this cost can be reduced by subsampling between scales.",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Author and title of the reference",
+      "sourceQuote": "Two-Frame Motion Estimation Based on",
+      "sourceLocator": "p. 1",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "Each pixel gives a 2x2 linear constraint on d",
+      "sourceQuote": "to obtain the primary constraint",
+      "sourceLocator": "Eq. 11, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "A is 2x2 for a 2-D signal"
+    },
+    {
+      "id": "c005",
+      "claim": "No global smoothness term and no image warping",
+      "sourceQuote": "the polynomial at x in the first signal to the polynomial at x+",
+      "sourceLocator": "§3.2, §3.4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "Eqs. 12 and 19 hold only the constraint residual; only coefficients of image 2 are read at shifted positions"
+    },
+    {
+      "id": "c017",
+      "claim": "Weighted least-squares objective with basis beta and weight a*cert",
+      "sourceQuote": "The weighting has two components called certainty and applicability.",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "follows from Eq. 1 and the definitions; the product of the two weights is the normalized-convolution convention, labelled so on the page. Run: an exact quadratic is recovered to 1e-12 at every pixel, border included"
+    },
+    {
+      "id": "c018",
+      "claim": "c = r1, b = (r2, r3), A = [[r4, r6/2], [r6/2, r5]]",
+      "sourceQuote": "where A is a symmetric matrix, b a vector and c a scalar.",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "u^T A u = a11 ux^2 + 2 a12 ux uy + a22 uy^2, so r6 = 2 a12; numerically confirmed"
+    },
+    {
+      "id": "c019",
+      "claim": "With constant certainty and a separable applicability: separable convolutions followed by one fixed 6x6 matrix",
+      "sourceQuote": "can be implemented efficiently by a hierarchical scheme of separable convolu-",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "the six moments are separable and the normal matrix is constant; equal to the direct fit to 9e-14 in the interior"
+    },
+    {
+      "id": "c028",
+      "claim": "The solution is the total displacement, not an increment",
+      "sourceQuote": "while the last term adds back the rounded a priori displacement.",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "confirmed by the run with a non-zero prior"
+    },
+    {
+      "id": "c029",
+      "claim": "The constant coefficient c is not used",
+      "sourceQuote": "to obtain the primary constraint",
+      "sourceLocator": "Eqs. 9-23",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "c appears in none of these equations; an intensity offset of 20 leaves the estimate unchanged"
+    },
+    {
+      "id": "c036",
+      "claim": "The factor is sqrt(gamma) for a weight gamma on the squared error",
+      "sourceQuote": "most easily handled by scaling A and ∆b accordingly.",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "||s A d - s b||^2 = s^2 ||A d - b||^2"
+    },
+    {
+      "id": "c039",
+      "claim": "Affine is the case a7 = a8 = 0",
+      "sourceQuote": "are linear in their parameters, like the affine motion model or the eight parameter",
+      "sourceLocator": "Eq. 15, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "six parameters remain, linear in x and y"
+    },
+    {
+      "id": "c043",
+      "claim": "This needs one origin for all pixels; the field is S(x) p at the centre; the paper gives no origin",
+      "sourceQuote": "and then average these with w. Naturally (20) reduces to (13) for the constant",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "two different fixed origins give the same field to 1e-15"
+    },
+    {
+      "id": "c049",
+      "claim": "Step 5: with a parametric model the subtracted term of e is p^T sum w S^T A^T Delta b",
+      "sourceQuote": "Inserting into (12) we obtain the weighted least squares problem",
+      "sourceLocator": "Eqs. 14, 19, 20",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "minimum of Eq. 19; equal to the objective at p to 1e-14 on random data"
+    },
+    {
+      "id": "c050",
+      "claim": "Snippet: constant-model estimate at one pixel",
+      "sourceQuote": "The first two terms in ∆b are involved in computing the remaining displacement",
+      "sourceLocator": "Eqs. 13, 21-23",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "compiled as printed with warnings denied; equal to an independent implementation to 1.4e-14 over four passes, border included. None for linear intensity, one-dimensional structure and windows that point outside. A NaN prior gives NaN, a prior of 1e30 overflows the index in a debug build; neither arises from valid input"
+    },
+    {
+      "id": "c051",
+      "claim": "Skipping positions outside the image and the threshold tau are conventions added on the page",
+      "sourceQuote": "The solution given by (13) exists and is",
+      "sourceLocator": "§3.2, §3.4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "the paper gives no rule for x~ outside the image and no numerical threshold; labelled as conventions"
+    },
+    {
+      "id": "c053",
+      "claim": "Work per scale linear in the pixel number; 2x2 and 6x6 solves",
+      "sourceQuote": "pointwise and average these with w before we solve for the displacement.",
+      "sourceLocator": "§2, §3.2, §3.3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "fixed-size kernels and one solve per pixel; the affine model has six parameters"
+    },
+    {
+      "id": "c059",
+      "claim": "Locally linear intensity has A = 0 and adds nothing",
+      "sourceQuote": "where A is a symmetric matrix, b a vector and c a scalar.",
+      "sourceLocator": "Eqs. 1, 13",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "computed: |A| < 5e-13 on a ramp"
+    },
+    {
+      "id": "c060",
+      "claim": "Offset changes only c; gain scales A2 and b2 and is not modelled",
+      "sourceQuote": "and construct a new signal f2 by a global displacement by d,",
+      "sourceLocator": "Eqs. 1-3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "the fit is linear in f. Gain 1.2 raises the mean error from 0.003 to 0.041 px"
+    },
+    {
+      "id": "c073",
+      "claim": "OpenCV's multi-scale form, box window, interpolation and border replication differ from the single-scale setup of the paper's experiments",
+      "sourceQuote": "weighting function (w in equation (19)) with standard deviation 6.",
+      "sourceLocator": "§3.4, §4",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "paper side of the comparison; the repository side is the separate item below"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c078",
+      "claim": "BEFORE CORRECTION: Its usual normalized-convolution form is the printed objective",
+      "location": "Polynomial expansion",
+      "verdict": "not-in-source",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": null,
+      "note": "the paper refers to normalized convolution but prints no form, so the page has to separate the statement from the consequence",
+      "proposedFix": "say what the paper states and what follows from its definitions",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/farneback-optical-flow.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c079",
+      "claim": "BEFORE CORRECTION: the fit reduces to separable convolutions",
+      "location": "Polynomial expansion",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "can be implemented efficiently by a hierarchical scheme of separable convolu-",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "incomplete: convolutions give the moments, the coefficients need the inverse 6x6 normal matrix",
+      "proposedFix": "add the fixed matrix",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/farneback-optical-flow.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c080",
+      "claim": "BEFORE CORRECTION: step 5 solves for d only, although e is an output",
+      "location": "Procedure",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "The minimum value is given by",
+      "sourceLocator": "Eq. 14, p. 3",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "no step produced e, and for the parametric model its formula was missing",
+      "proposedFix": "evaluate e in step 5",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/farneback-optical-flow.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c081",
+      "claim": "BEFORE CORRECTION: OpenCV differs from the paper: it is multi-scale",
+      "location": "Remarks 5",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": "This observation points to the second approach with multiple scales.",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": true,
+      "note": "the paper describes the multi-scale form; only its experiments use one scale",
+      "proposedFix": "compare with the setup of the experiments",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/farneback-optical-flow.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c082",
+      "claim": "OpenCV at f222ae93: levels and pyr_scale arguments, box window unless OPTFLOW_FARNEBACK_GAUSSIAN, bilinear reading of coefficients, border replication, poly_n a radius",
+      "location": "Remarks 5",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": null,
+      "note": "Read in optflowgf.cpp and tracking.hpp at the commit: FarnebackOpticalFlowImpl::calc, FarnebackUpdateMatrices (active branch uses cvFloor and four weights), FarnebackPolyExp (clamped rows, replicated columns, loop from -n to n). Commit of 2026-12-30 on 4.x. All correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "modules/video at opencv/opencv@f222ae939b4662151d88efd43e9557586129d946",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c083",
+      "claim": "SCIA 2003, doi:10.1007/3-540-45103-x_50 and the PDF link",
+      "location": "References",
+      "verdict": "unverifiable",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "farneback2003-polynomial-expansion",
+      "quoteVerified": null,
+      "note": "Not printed in the cached copy. Crossref: same title and author, Image Analysis (LNCS), pp. 363-370, 2003; the PDF link answers 200. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Crossref record 10.1007/3-540-45103-x_50",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 12 first pass; page implemented from its text, snippet compiled and compared, OpenCV read at the commit"
+}

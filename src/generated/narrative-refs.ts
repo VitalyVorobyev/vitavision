@@ -977,7 +977,49 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Local Versus Global Motion"
     }
   ],
+  "farneback-optical-flow": [
+    {
+      "slug": "local-versus-global-motion",
+      "title": "Local Versus Global Motion"
+    }
+  ],
+  "inverse-compositional-alignment": [
+    {
+      "slug": "local-versus-global-motion",
+      "title": "Local Versus Global Motion"
+    }
+  ],
   "black-anandan-robust-flow": [
+    {
+      "slug": "local-versus-global-motion",
+      "title": "Local Versus Global Motion"
+    }
+  ],
+  "brox-warping-flow": [
+    {
+      "slug": "local-versus-global-motion",
+      "title": "Local Versus Global Motion"
+    }
+  ],
+  "tv-l1-optical-flow": [
+    {
+      "slug": "local-versus-global-motion",
+      "title": "Local Versus Global Motion"
+    }
+  ],
+  "classic-nl-flow": [
+    {
+      "slug": "local-versus-global-motion",
+      "title": "Local Versus Global Motion"
+    }
+  ],
+  "flownet": [
+    {
+      "slug": "local-versus-global-motion",
+      "title": "Local Versus Global Motion"
+    }
+  ],
+  "pwc-net": [
     {
       "slug": "local-versus-global-motion",
       "title": "Local Versus Global Motion"
@@ -995,6 +1037,12 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "slam-from-filters-to-learned-bundle-adjustment",
       "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "gmflow": [
+    {
+      "slug": "local-versus-global-motion",
+      "title": "Local Versus Global Motion"
     }
   ],
   "fast-normalized-cross-correlation": [
@@ -2277,14 +2325,54 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "step": 2
       },
       {
+        "slug": "farneback-optical-flow",
+        "title": "Farnebäck Optical Flow",
+        "step": 3
+      },
+      {
+        "slug": "inverse-compositional-alignment",
+        "title": "Inverse Compositional Image Alignment",
+        "step": 3
+      },
+      {
         "slug": "black-anandan-robust-flow",
         "title": "Black-Anandan Robust Optical Flow",
-        "step": 3
+        "step": 4
+      },
+      {
+        "slug": "brox-warping-flow",
+        "title": "Brox Warping Optical Flow",
+        "step": 5
+      },
+      {
+        "slug": "tv-l1-optical-flow",
+        "title": "TV-L1 Optical Flow",
+        "step": 5
+      },
+      {
+        "slug": "classic-nl-flow",
+        "title": "Classic+NL Optical Flow",
+        "step": 6
+      },
+      {
+        "slug": "flownet",
+        "title": "FlowNet",
+        "step": 7
+      },
+      {
+        "slug": "pwc-net",
+        "title": "PWC-Net",
+        "step": 7
       },
       {
         "slug": "raft",
         "title": "RAFT",
-        "step": 4
+        "step": 8
+      },
+      {
+        "slug": "gmflow",
+        "title": "GMFlow",
+        "step": 8
       }
     ]
   },

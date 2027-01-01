@@ -1,9 +1,9 @@
 {
   "slug": "horn-schunck",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "e774b476298be3ccc7c107aa83a2afb64500dd63346efce2772f8123e89e331b",
+  "pageHash": "0f1a8c223e25fed837ab5a6ed425f4f71d8392ecf1e21ffaaad28be79d11b745",
   "sources": [
     {
       "id": "horn1981-horn-schunck",
@@ -49,11 +49,31 @@
       "id": "teed2020-raft",
       "cacheFile": "docs/papers/.cache/teed2020-raft.pdf",
       "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
+    },
+    {
+      "id": "brox2004-warping",
+      "cacheFile": "docs/papers/.cache/brox2004-warping.txt",
+      "cacheHash": "e7f9cd08a9629e0bc08ab993c3805353eaff78233c8da0db54305274a38dbd9b"
+    },
+    {
+      "id": "brox2004-warping",
+      "cacheFile": "docs/papers/.cache/brox2004-warping.pdf",
+      "cacheHash": "3e649e27114c3e2303b5323276e5206480e86cbff0009337bb20def6379ce30c"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.txt",
+      "cacheHash": "4659ca48cd2b5cf0a75644bb1377b7fdb5117d0fd83cbdf35740e89237981610"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.pdf",
+      "cacheHash": "e2351135040b271021dc2deb1129014f83110bb8df824648aa4826c46386927f"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 32,
+    "match": 34,
     "derived": 3,
     "mismatch": 0,
     "not-in-source": 1,
@@ -315,6 +335,22 @@
       "sourceLocator": "§14 Tightness of Constraint, p.194",
       "sourceId": "horn1981-horn-schunck",
       "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "relation extended_by brox-warping-flow (confidence medium); caution: same data-plus-smoothness form; robust penalty, gradient constancy, constraint left non-linearised in the model",
+      "sourceQuote": "the quadratic regulariser in the Horn and Schunck model was replaced by smoothness",
+      "sourceLocator": "§1, p. 1; Eqs. 1-7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "relation extended_by tv-l1-optical-flow (confidence medium); caution: same variational energy with an L1 data term and total variation in place of the quadratic penalties; the solver is different",
+      "sourceQuote": "results in the Horn-Schunck model [13].",
+      "sourceLocator": "§2, Eqs. 2-3",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -385,5 +421,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "2027-01-01: frontmatter change only, relations extended_by brox-warping-flow and tv-l1-optical-flow verified (c039, c040). Other items carried over from 2026-12-22."
 }

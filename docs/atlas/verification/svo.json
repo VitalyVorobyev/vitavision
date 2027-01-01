@@ -1,9 +1,9 @@
 {
   "slug": "svo",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "5c249771de362354ed8928a494ab46b740446e15fbb96554698b2175e5b6bcc6",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "7f08cba33968459fb677b4944ad90b9ac8acc7780366b4f8343bf60729ec640e",
   "sources": [
     {
       "id": "forster2014-svo",
@@ -24,13 +24,23 @@
       "id": "klein2007-ptam",
       "cacheFile": "docs/papers/.cache/klein2007-ptam.pdf",
       "cacheHash": "aeb4e421192c47336ef837f18b25c515578c34c5adf23faaad68c06f6d4de40d"
+    },
+    {
+      "id": "baker2004-lucas-kanade-20",
+      "cacheFile": "docs/papers/.cache/baker2004-lucas-kanade-20.txt",
+      "cacheHash": "cf765bd77f5aeabfff87f76eb189bbdf9b85391f2b1a7c3f8d0af2ca8dd0af39"
+    },
+    {
+      "id": "baker2004-lucas-kanade-20",
+      "cacheFile": "docs/papers/.cache/baker2004-lucas-kanade-20.pdf",
+      "cacheHash": "0cea661c0a5a81dbaaa4ece2c6bc45d1cc90a7609f5b2de07aaddaed654c3ef5"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 68,
-    "derived": 8,
-    "mismatch": 2,
+    "match": 67,
+    "derived": 10,
+    "mismatch": 3,
     "not-in-source": 0,
     "unverifiable": 0
   },
@@ -181,7 +191,7 @@
     },
     {
       "id": "c020",
-      "claim": "It is solved with the inverse compositional formulation of Lucas-Kanade (Baker and Matthews [27] in the paper).",
+      "claim": "It is solved with the inverse compositional formulation (linked to inverse-compositional-alignment) of Lucas-Kanade (Baker and Matthews [27] in the paper).",
       "sourceQuote": "We use the inverse compositional formulation [27] of the",
       "sourceLocator": "Sec. IV-A, p. 4",
       "sourceId": "forster2014-svo",
@@ -216,14 +226,6 @@
       "claim": "J_i = grad delta I(0,u_i) in R^{16x6}",
       "sourceQuote": "The Jacobian Ji := ∇δ I(0, ui ) has the dimension 16 × 6",
       "sourceLocator": "Sec. IV-A, p. 4",
-      "sourceId": "forster2014-svo",
-      "quoteVerified": true
-    },
-    {
-      "id": "c025",
-      "claim": "chain rule d delta I/d xi = dI_{k-1}(a)/da|_{a=u_i} . d pi(b)/db|_{b=p_i} . dT(xi)/d xi|_{xi=0} p_i",
-      "sourceQuote": "because of the 4 × 4 patch-size and is computed with the",
-      "sourceLocator": "Sec. IV-A, chain-rule display, p. 4 (checked on PDF page)",
       "sourceId": "forster2014-svo",
       "quoteVerified": true
     },
@@ -549,7 +551,7 @@
     },
     {
       "id": "c075",
-      "claim": "S. Baker, I. Matthews. Lucas-Kanade 20 Years On: A Unifying Framework. IJCV (printed as 2002 in the paper's reference list).",
+      "claim": "S. Baker, I. Matthews. Lucas-Kanade 20 Years On: A Unifying Framework. IJCV, 2004 (printed as 2002 in the SVO paper's reference list).",
       "sourceQuote": "no. 3, pp. 221–255, 2002.",
       "sourceLocator": "Ref. [27], p. 8",
       "sourceId": "forster2014-svo",
@@ -652,9 +654,45 @@
       "sourceId": "forster2014-svo",
       "quoteVerified": true,
       "note": "Searched the full text: no precision or conditioning discussion. Correct absence claim."
+    },
+    {
+      "id": "c079",
+      "claim": "Eqs. 8-9 are the inverse compositional form: the increment acts on the reference image and its inverse is composed on the right",
+      "sourceQuote": "is inverted before it is composed with the current estimate.",
+      "sourceLocator": "Baker-Matthews Eqs. 31-32, p. 12; SVO Eqs. 8-9",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "With I = I_k, T = I_{k-1}, W(x;p) the transform by T: residual is image minus template, update T <- T T(xi)^-1. Same order and sign."
+    },
+    {
+      "id": "c080",
+      "claim": "chain rule d delta I/d xi = -dI_{k-1}/da . d pi/db . dT/d xi p_i, minus sign from the subtracted reference patch",
+      "sourceQuote": "because of the 4 × 4 patch-size and is computed with the",
+      "sourceLocator": "Sec. IV-A, Eq. (8) and chain-rule display, p. 4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "The paper prints no minus sign, but Eq. 8 subtracts I_{k-1}(pi(T(xi) p_i)), and J is defined as the gradient of delta I. A one-dimensional run of Eqs. 9 and 12 converges with the minus sign and doubles the error without it."
     }
   ],
   "findings": [
+    {
+      "id": "c025",
+      "claim": "chain rule d delta I/d xi = dI_{k-1}/da . d pi/db . dT/d xi p_i without a minus sign",
+      "location": "Motion estimation, step 1",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "because of the 4 × 4 patch-size and is computed with the",
+      "sourceLocator": "Sec. IV-A, chain-rule display, p. 4 (checked on PDF page)",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "The paper prints no minus sign, but Eq. 8 subtracts I_{k-1}(pi(T(xi) p_i)), and J is defined as the gradient of delta I. A one-dimensional run of Eqs. 9 and 12 converges with the minus sign and doubles the error without it.",
+      "proposedFix": "Add the minus sign and say where it comes from.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/svo.md",
+        "date": "2027-01-01"
+      }
+    },
     {
       "id": "c046",
       "claim": "As in PTAM, bootstrapping assumes a locally planar scene and estimates a homography.",
@@ -693,5 +731,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed"
+  "runNote": "wave 9 first pass; fixes applied as dictated; 2026-12-21: frontmatter only, survey concept visual-slam added to prerequisites, body unchanged, pageHash refreshed; 2027-01-01: baker2004-lucas-kanade-20 added as a source, link to inverse-compositional-alignment, sign of the Jacobian chain rule corrected (c020, c025, c075, c079, c080); other items carried over from 2026-12-13"
 }

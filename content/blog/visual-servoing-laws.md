@@ -16,7 +16,7 @@ stage: draft
 
 - [ ] Publish before any measurement on a real robot exists? Every number here is simulated.
 - [ ] Opening: keep the neutral version, or say why you built the platform.
-- [ ] Section 5 disagrees with the book of the project, which says that no law rejects a tilt. An independent audit confirmed it. Correct the book (chapter 5 and `docs/dev/results/pose-reach.md`).
+- [x] Section 5 disagreed with the book of the project, which said that no law rejects a tilt. The book is corrected (vision-guidance pull request 359, merged 2027-01-01).
 - [ ] The table and the fit test of section 5 come from two programs that are not in the repository (`tilt-table/` and `similarity_fit_tilt.py` in `docs/blog/evidence.local/`, on your Mac only). Add them to the repository and link them, or cut the table.
 - [ ] The pose filter trades one robustness for another. Add your own position on it, or leave the plain statement.
 - [ ] Code: shell commands only, because the repository has no Python package. Confirm this exception to the house style.

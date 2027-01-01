@@ -1,0 +1,654 @@
+{
+  "slug": "brox2004-warping",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "313dffb797dac3d3eb50c9ea12d5433b20ba1a35c8dad09fdffc170027bf8afa",
+  "sources": [
+    {
+      "id": "brox2004-warping",
+      "cacheFile": "docs/papers/.cache/brox2004-warping.txt",
+      "cacheHash": "e7f9cd08a9629e0bc08ab993c3805353eaff78233c8da0db54305274a38dbd9b"
+    },
+    {
+      "id": "brox2004-warping",
+      "cacheFile": "docs/papers/.cache/brox2004-warping.pdf",
+      "cacheHash": "3e649e27114c3e2303b5323276e5206480e86cbff0009337bb20def6379ce30c"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 64,
+    "derived": 12,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Cached copy: ECCV 2004, LNCS 3024, vol. 4, pp. 25-36, Longuet-Higgins award line",
+      "sourceQuote": "vol. 4, pp. 25-36, Prague, Czech Republic, May 2004",
+      "sourceLocator": "header p. 1",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Unknown w = (u,v,1)^T between the image at t and at t+1",
+      "sourceQuote": "is the searched displacement vector between an image at time t and another image",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Spatial smoothness for two frames, spatio-temporal for a sequence",
+      "sourceQuote": "or to the spatio-temporal domain, if the displacements in a sequence of",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C1 novel variational approach integrating several concepts",
+      "sourceQuote": "In this paper we propose a novel variational approach that integrates several of the be-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C2 warping implements the non-linearised constraint of [19, 2] and image registration",
+      "sourceQuote": "implements the non-linearised optical flow constraint used in [19, 2] and in image",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Apart from Lefebure and Cohen not many theoretical results on warping",
+      "sourceQuote": "not many theoretical",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C3 gradient constancy novel within variational methods; local use in [23, 22]",
+      "sourceQuote": "their use within variational methods is novel",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C4 accuracy claim",
+      "sourceQuote": "twice as high as the best value known so far",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C4 only a few seconds per frame",
+      "sourceQuote": "computation times of only a few sec-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 1 grey value constancy, non-linearised",
+      "sourceQuote": "I(x, y, t) = I(x + u, y + v, t + 1)",
+      "sourceLocator": "Eq. 1, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 2 linearised constraint, not used in the model",
+      "sourceQuote": "Ix u + Iy v + It = 0",
+      "sourceLocator": "Eq. 2, p. 2",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The model uses the original non-linearised assumption (1)",
+      "sourceQuote": "will use the original, non-linearised grey value constancy assumption (1).",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 3 gradient constancy",
+      "sourceQuote": "∇I(x, y, t) = ∇I(x + u, y + v, t + 1).",
+      "sourceLocator": "Eq. 3, p. 3",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "(3) helpful for translatory motion; 'constraint (2)' for complicated motion",
+      "sourceQuote": "while constraint (2) can be better suited for more complicated motion patterns.",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Functional expected to be multi-modal for displacements over one pixel",
+      "sourceQuote": "In the case of displacements that are larger than one pixel per frame, the cost func-",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Downsampling respecting the sampling theorem",
+      "sourceQuote": "downsample the images respecting the sampling theorem",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 4 quadratic data energy with weight gamma",
+      "sourceQuote": "with γ being a weight between both assumptions.",
+      "sourceLocator": "Eq. 4, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 5 robust data energy, one Psi around the sum",
+      "sourceQuote": "Ψ |I(x + w) − I(x)|2 + γ|∇I(x + w) − ∇I(x)|2 dx (5)",
+      "sourceLocator": "Eq. 5, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Psi can be applied separately to the two terms",
+      "sourceQuote": "also be applied separately to each of these two terms.",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Psi(s^2)=sqrt(s^2+eps^2), modified L1",
+      "sourceQuote": "which results in (modified) L1 minimisation.",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "eps = 0.001, no additional parameter",
+      "sourceQuote": "to be 0.001.",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 6 coupled TV smoothness with nabla_3",
+      "sourceQuote": "Ψ |∇3 u|2 + |∇3 v|2 dx.",
+      "sourceLocator": "Eq. 6, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Spatial gradient replaces nabla_3 for two images",
+      "sourceQuote": "with only two images available it is replaced by the spatial gradient.",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Functional called rotationally invariant",
+      "sourceQuote": "we have investigated a continuous, rotationally invariant energy functional",
+      "sourceLocator": "§6, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 7 total energy, alpha > 0",
+      "sourceQuote": "E(u, v) = EData + αESmooth",
+      "sourceLocator": "Eq. 7, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 8 abbreviations, derivatives of the displaced image",
+      "sourceQuote": "Ixz := ∂x I(x + w) − ∂x I(x),",
+      "sourceLocator": "Eq. 8, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "z marks a difference, not a temporal derivative",
+      "sourceQuote": "that the expression is not a temporal derivative but a difference that is sought to be",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Reflecting boundary conditions",
+      "sourceQuote": "with reflecting boundary conditions.",
+      "sourceLocator": "§3.1, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Arbitrary factor eta instead of 0.5",
+      "sourceQuote": "standard downsampling factor of 0.5 on each level, it is proposed here to use an arbi-",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Image size shrinks by eta^2 (footnote 1)",
+      "sourceQuote": "with a factor η 2 at each scale.",
+      "sourceLocator": "footnote 1, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Full pyramid from the smallest possible image",
+      "sourceQuote": "Moreover, the full pyramid of images is used, starting with the smallest possible im-",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Zero initialisation at the coarsest grid",
+      "sourceQuote": "at the coarsest grid. Further, let",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Eq. 9 and its v counterpart",
+      "sourceQuote": "As soon as a fixed point in wk is reached, we change to the next finer scale and use this",
+      "sourceLocator": "Eq. 9, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Fully implicit smoothness, semi-implicit data term",
+      "sourceQuote": "Notice that we have a fully implicit scheme for the smoothness term and a semi-implicit",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Taylor expansions of Iz, Ixz, Iyz about w^k",
+      "sourceQuote": "Taylor expansions are used:",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Eq. 10 robustness factor and diffusivity",
+      "sourceQuote": "can be interpreted as a robustness factor in the data term, and",
+      "sourceLocator": "Eq. 10, p. 6",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Eq. 11",
+      "sourceQuote": "and the second equation can be expressed in a similar way.",
+      "sourceLocator": "Eq. 11, p. 6",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Remaining problem convex with a unique minimum (paper's statement)",
+      "sourceQuote": "unique minimum solution.",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Eq. 12 linear system, inner initialisation zero",
+      "sourceQuote": "finally the linear system of equations in duk,l+1 , dv k,l+1 reads",
+      "sourceLocator": "Eq. 12, p. 6",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Standard discretisations; Gauss-Seidel or SOR",
+      "sourceQuote": "such as Gauss-Seidel or SOR iterations.",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Bilinear interpolation",
+      "sourceQuote": "by means of bilinear interpolation.",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Equivalence restricted to gamma = 0 and spatial smoothness, as in [17]",
+      "sourceQuote": "model by setting γ = 0. Let us also simplify the model by assuming solely spatial",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Equivalent to the Euler-Lagrange equations of [17]",
+      "sourceQuote": "For a fixed k, this system is equivalent to the Euler–Lagrange equations described in",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Warping minimises a non-linearised constancy assumption by fixed point iterations",
+      "sourceQuote": "non-linearised constancy assumption by means of fixed point iterations on w.",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Increment below one pixel per frame in earlier warping",
+      "sourceQuote": "less than one pixel per frame, independent of the magnitude of the total displacement.",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Both strategies completely equivalent",
+      "sourceQuote": "they are completely equivalent.",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Conclusion on linearisations in model and scheme",
+      "sourceQuote": "tions in the numerical scheme can help to improve convergence to the global minimum.",
+      "sourceLocator": "§6, p. 11",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Angular error according to [5]; formula not printed",
+      "sourceQuote": "The presented angular errors were computed according to [5].",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 1 with clouds: 2D 2.46/7.31, 3D 1.94/6.02, Memin-Perez 4.69/6.89 and the other rows",
+      "sourceQuote": "Our method (2D)           2.46◦ 7.31◦",
+      "sourceLocator": "Table 1, p. 8",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Table 1 without clouds: 2D 1.59, 3D 0.98, Farneback 1.14",
+      "sourceQuote": "1.14◦ 2.14◦",
+      "sourceLocator": "Table 1, p. 8",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Claim 'outperforms all other methods'",
+      "sourceQuote": "As one can see, our variational approach outperforms all other methods.",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Errors below 1 degree first with a full-density method",
+      "sourceQuote": "below 1 degree are reached for the first time with a method that offers full density.",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table 2 noise results",
+      "sourceQuote": "40      4.37◦ 7.12◦                          40      2.40◦ 1.71◦",
+      "sourceLocator": "Table 2, p. 8",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Noise 40 with clouds below all literature results without noise",
+      "sourceQuote": "40 is better than all results from the literature for the sequence without noise.",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Gradient constancy handles brightness changes in the clouds",
+      "sourceQuote": "the gradient constancy assumption is able to handle brightness changes",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Table 3 parameter variation; optimum 0.8 / 80 / 100",
+      "sourceQuote": "0.8       80       100          1.94◦",
+      "sourceLocator": "Table 3, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 4 times and AAE",
+      "sourceQuote": "0.75        14             1         10          1.2s       3.44◦",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Hardware 3.06 GHz Pentium 4, C/C++",
+      "sourceQuote": "have been performed on a 3.06 GHz Intel Pentium 4 processor executing C/C++ code.",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Ettlinger Tor: 50 frames 512x512, qualitative",
+      "sourceQuote": "This sequence consists of 50 frames of size",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Interlacing hardly matters, boundaries usable for segmentation",
+      "sourceQuote": "used directly for segmentation purposes by applying a simple thresholding step.",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "relation horn-schunck extended_by this paper (medium)",
+      "sourceQuote": "the quadratic regulariser in the Horn and Schunck model was replaced by smoothness",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "relation black-anandan-robust-flow feeds_into this paper (low)",
+      "sourceQuote": "applied, leading to a robust energy [7, 16]:",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "relation lucas-kanade: none",
+      "sourceQuote": "as Lucas and Kanade [15], research developed many new concepts for dealing with",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "relation farneback2003: none, [10] is the ICCV 2001 paper",
+      "sourceQuote": "Very high accuracy velocity estimation using orientation tensors, parametric",
+      "sourceLocator": "ref. 10, p. 11",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "Inconsistency 1: (1) presumably meant, possibly a loose reference",
+      "sourceQuote": "while constraint (2) can be better suited for more complicated motion patterns.",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "The same page rejects the linearised (2). Checked numerically: for a 20 degree rotation the grey residual is 0 and the gradient residual 0.77, so the statement is true of grey value constancy. Wording does not prove a misprint; note says so."
+    },
+    {
+      "id": "c023",
+      "claim": "Psi' = 1/(2 sqrt(s^2+eps^2)), maximum 500",
+      "sourceQuote": "to be 0.001.",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "d/d(s^2) of sqrt(s^2+eps^2); 1/(2*0.001)=500"
+    },
+    {
+      "id": "c030",
+      "claim": "Euler-Lagrange equations",
+      "sourceQuote": "According to the calculus of variations, a minimiser of (7) must fulfill the Euler-Lagrange",
+      "sourceLocator": "§3.1, p. 5",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "compared with the page image; finite differences of the energy equal 2x the data part (max error 9e-7) and 2x the smoothness part (2e-8); the factor 2 cancels"
+    },
+    {
+      "id": "c042",
+      "claim": "Inconsistency 6: convexity alone does not give uniqueness",
+      "sourceQuote": "function, the remaining optimisation problem is a convex problem, i.e. there exists a",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "uniform image: all I_x..I_yy = 0 and the smoothness of a constant field is constant, so the minimiser is not unique. Added by the verifier"
+    },
+    {
+      "id": "c047",
+      "claim": "Eq. 13",
+      "sourceQuote": "In order to establish this relation, we restrict ourselves to the grey value constancy",
+      "sourceLocator": "Eq. 13, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "(11) with gamma = 0 written for both components gives (13) with the signs of the note"
+    },
+    {
+      "id": "c054",
+      "claim": "Derived level count: 0.0193, 0.0182, 0.0180, 0.0178; one outer iteration per level",
+      "sourceQuote": "0.95        77             5         10          23.4s      1.94",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "recomputed (note had 0.0183 for 0.9^38 = 0.01825, corrected). gcd(77,38,18,14) = 1. Time per full-image sweep 45.6, 48.5, 48.6, 52.5 ms for one per level against 0.59, 1.28, 2.70, 3.75 ms for that many on every level"
+    },
+    {
+      "id": "c058",
+      "claim": "Inconsistency 2: with clouds true for 2D and 3D, without clouds only for 3D",
+      "sourceQuote": "Our method (2D)          1.59◦ 1.39◦",
+      "sourceLocator": "Table 1, p. 8",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "1.59 > 1.58, 1.46, 1.14; 2.46 and 1.94 < 4.69"
+    },
+    {
+      "id": "c059",
+      "claim": "Inconsistency 3: more than twice as accurate only for 3D",
+      "sourceQuote": "Regarding the sequence with clouds, we achieve results that are more than twice as ac-",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "4.69/1.94 = 2.42; 4.69/2.46 = 1.91"
+    },
+    {
+      "id": "c065",
+      "claim": "sigma and gamma move AAE by at most 0.16, alpha by up to 0.73",
+      "sourceQuote": "0.8       40       100          2.67◦",
+      "sourceLocator": "Table 3, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "2.10-1.94 = 0.16; 2.07-1.94 = 0.13; 2.67-1.94 = 0.73"
+    },
+    {
+      "id": "c066",
+      "claim": "Grey value range not stated; alpha scales with the range",
+      "sourceQuote": "We computed results with parameter settings that deviated by a factor 2 in",
+      "sourceLocator": "§5, p. 9",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "paper searched for a range: none. Own 2D run, shift (3.3,-2.1): EPE 0.017 on 0-255, 3.41 on 0-1 with alpha 80, 0.017 on 0-1 with alpha 80/255"
+    },
+    {
+      "id": "c069",
+      "claim": "Inconsistency 4: 23.4 s for 1.94; a few seconds for 2.09 to 3.44",
+      "sourceQuote": "0.90        38             2         10          5.1s       2.09◦",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "5.1, 2.7, 1.2 s rows"
+    },
+    {
+      "id": "c076",
+      "claim": "Not stated: levels, filters, stencils, SOR factor, stopping, outside-image rule, occlusion, frames used in 3D, 2D parameters and run time",
+      "sourceQuote": "3D - spatio-temporal method",
+      "sourceLocator": "Table 4, p. 10",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true,
+      "note": "full text searched for occlusion, boundary, level, range, stopping, memory; only the reflecting boundary conditions found"
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Corrected before this ledger: 0.9^38 is 0.0182, not 0.0183; the near-constant eta^outer alone does not fix the count per level, now argued from the common divisor and the Table 4 times; the claim 'outperforms all' is now scoped for both sequences. Added: uniqueness overclaim in 3.2, alpha scales with the grey range, no run time for the 2D method, rotational invariance. The 2D method was implemented and run on synthetic images; the 3D method was not."
+}

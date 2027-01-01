@@ -1,9 +1,9 @@
 {
   "slug": "swin",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "46a337119253358dd6ba10a14416e5e1eb7268b376de9693f0cdc4ce9543cd43",
+  "pageHash": "b756e514e73de40b65caa1dd5115229f5100028852170113e3aa616276e8ac15",
   "sources": [
     {
       "id": "liu2021-swin",
@@ -64,11 +64,21 @@
       "id": "xie2021-segformer",
       "cacheFile": "docs/papers/.cache/xie2021-segformer.pdf",
       "cacheHash": "6f8867c9600277fe39e046ad1ef9050f0c7087a24736284b85710265821c1027"
+    },
+    {
+      "id": "xu2022-gmflow",
+      "cacheFile": "docs/papers/.cache/xu2022-gmflow.txt",
+      "cacheHash": "380b10ca1f11b5f212f64b658cef373730681a95aa4bab1fd9f0b30ae547722f"
+    },
+    {
+      "id": "xu2022-gmflow",
+      "cacheFile": "docs/papers/.cache/xu2022-gmflow.pdf",
+      "cacheHash": "7f306f1621387e96f3b5b66b50dc74b617b413c05721661e64eedbb0d42e12d8"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 53,
+    "match": 54,
     "derived": 6,
     "mismatch": 0,
     "not-in-source": 0,
@@ -498,6 +508,14 @@
       "sourceLocator": "Appendix A2.2",
       "sourceId": "liu2021-swin",
       "quoteVerified": true
+    },
+    {
+      "id": "g001",
+      "claim": "relation feeds_into gmflow (confidence medium); caution: fixed number of windows instead of a fixed window size, also for cross-attention",
+      "sourceQuote": "window size, we split the feature to fixed number of local",
+      "sourceLocator": "§3.2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -572,10 +590,10 @@
       "resolution": {
         "status": "fixed",
         "ref": "LICENSE, README at microsoft/Swin-Transformer@f82860b; LICENSE at SwinTransformer/storage",
-        "date": "2026-12-22"
+        "date": "2027-01-01"
       }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "Frontmatter change only: relation feeds_into gmflow checked against the GMFlow paper; other items carried over from 2026-12-22."
 }

@@ -24,6 +24,11 @@ sources:
     for Lorentzian. Outlier threshold: $\tau = \sqrt{2}\,\sigma$ (Lorentzian),
     $\sigma/\sqrt{3}$ (Geman-McClure). Coarse-to-fine pyramid with backward-warp
     image warping (§4.2; §6 eq. 29 for dense flow; Appendix B eqs. 30-34 for affine) handles displacements > 1 px.
+relations:
+  - type: extended_by
+    target: classic-nl-flow
+    confidence: medium
+    caution: "Same form of robust energy, with a mildly non-convex penalty and the optimisation practice of 2010; adds a weighted median step derived from a non-local term."
 ---
 
 # Goal

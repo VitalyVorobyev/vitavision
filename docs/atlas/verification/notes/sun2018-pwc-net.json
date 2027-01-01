@@ -1,0 +1,719 @@
+{
+  "slug": "sun2018-pwc-net",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "92aecb5b4cb309fb9f79cdf57e8e5452c16f15a546bb983b29d6def6574ee4d3",
+  "sources": [
+    {
+      "id": "sun2018-pwc-net",
+      "cacheFile": "docs/papers/.cache/sun2018-pwc-net.txt",
+      "cacheHash": "4e17bad84e63c39d150ac2c33768fcb338428389d7757d40dd4180d8d010faee",
+      "reason": "source_version_mismatch: the cache is arXiv v3; the index entry gives the CVPR 2018 venue and DOI"
+    },
+    {
+      "id": "sun2018-pwc-net",
+      "cacheFile": "docs/papers/.cache/sun2018-pwc-net.pdf",
+      "cacheHash": "1a973af53382a093483df5e46d3caba4699dbb48e3980ba4a72c8ac84f2456b0",
+      "reason": "source_version_mismatch: the cache is arXiv v3; the index entry gives the CVPR 2018 venue and DOI"
+    },
+    {
+      "id": "dosovitskiy2015-flownet",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2015-flownet.txt",
+      "cacheHash": "16592a8a468c914dfae5a330feed1ce992c41d82bf90570abcb2d42c90131a34"
+    },
+    {
+      "id": "dosovitskiy2015-flownet",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2015-flownet.pdf",
+      "cacheHash": "bcab5300942f832b724a619bee2af87c80a5cea946a864e5e344d82a83b7d8d9"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.txt",
+      "cacheHash": "ed6f0f2a658a8745f3409f6a8f3267e841a83e5fb8095f7200163f22840427ae"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.html",
+      "cacheHash": "e73a5945f553e9147ce592bba5346a546f3775026fd425170cf9dca6bcdc050e"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.pdf",
+      "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 49,
+    "derived": 10,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Edition v3, 25 June 2018",
+      "sourceQuote": "arXiv:1709.02371v3 [cs.CV] 25 Jun 2018",
+      "sourceLocator": "p. 1",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Quarter-resolution output, bilinear to full resolution",
+      "sourceQuote": "resolution optical flow and uses bilinear interpolation to ob-",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Warping and cost volume have no learnable parameters",
+      "sourceQuote": "volume layers have no learnable parameters and reduce the",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "17 times smaller than FlowNet2",
+      "sourceQuote": "Net is 17 times smaller in size and easier to train than the",
+      "sourceLocator": "Abstract",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "2 times faster inference",
+      "sourceQuote": "17 times smaller in size and provides 2 times faster",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "35 fps at 1024x436",
+      "sourceQuote": "KITTI 2015 benchmarks, running at about 35 fps on Sintel",
+      "sourceLocator": "Abstract",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Partial cost volumes at several levels",
+      "sourceQuote": "that constructing a partial cost volume at multiple pyramid",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Channels 16, 32, 64, 96, 128, 196",
+      "sourceQuote": "channels are respectively 16, 32, 64, 96, 128, and 196.",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Each level: stride-2 convolution, leaky ReLU, Siamese",
+      "sourceQuote": "Siamese network. Each convolution is followed by a leaky ReLU",
+      "sourceLocator": "App. Fig. 4, p. 15",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "7-level pyramid, level 0 the image, l0 = 2",
+      "sourceQuote": "pyramid and set l0 to be 2, i.e., our model outputs a quarter",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 1, warping",
+      "sourceQuote": "where x is the pixel index and the upsampled flow",
+      "sourceLocator": "Eq. 1, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Zero flow at the top level; bilinear interpolation",
+      "sourceQuote": "up2 (wl+1 ) is set to be zero at the top level. We use bi-",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 2, cost volume with 1/N",
+      "sourceQuote": "where T is the transpose operator and N is the length of the",
+      "sourceLocator": "Eq. 2, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Size printed as d^2 H W",
+      "sourceQuote": "the 3D cost volume is d2×H l×W l , where H l and W l denote",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "One pixel at the top level is 2^(L-1) pixels",
+      "sourceQuote": "the top level corresponds to 2L−1 pixels at the full resolution",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Search range 4 at every level",
+      "sourceQuote": "tain the full-resolution optical flow. We use a search range",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Estimator channels 128, 128, 96, 64, 32, not shared",
+      "sourceQuote": "ers are respectively 128, 128, 96, 64, and 32, which are kept",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Top-level estimator has no upsampled flow",
+      "sourceQuote": "does not have the upsampled optical flow and directly com-",
+      "sourceLocator": "App. §2, p. 11",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "DenseNet rule",
+      "sourceQuote": "layer are the output of and the input to its previous",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Context network: 7 layers, dilations 1, 2, 4, 8, 16, 1, 1",
+      "sourceQuote": "are 1, 2, 4, 8, 16, 1, and 1.",
+      "sourceLocator": "§3, p. 4; App. Fig. 6",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eqs. 3 and 4",
+      "sourceQuote": "where | · | denotes the L1 norm, q < 1 gives less penalty to",
+      "sourceLocator": "Eqs. 3-4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "alpha weights and gamma",
+      "sourceQuote": "loss (3) are set to be α6 = 0.32, α5 = 0.08, α4 = 0.02, α3 =",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "epsilon 0.01, q 0.4",
+      "sourceQuote": "use the robust loss function in Eq. (4) with ǫ = 0.01 and",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Ground truth scaled by 20; factor 5 = 20/4 at level 2",
+      "sourceQuote": "pled flow from the third level by a factor of 5 (= 20/4) be-",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Chairs schedule, 448x384, batch 8",
+      "sourceQuote": "rate by half at 0.4M, 0.6M, 0.8M, and 1M itera",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Things schedule, 768x384, batch 4, 1000 px limit",
+      "sourceQuote": "(magnitude larger than 1000 pixels). The cropped image",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "ft and ft-final",
+      "sourceQuote": "ond one, PWC-Net-ft-final, uses only the final pass for the",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "KITTI crop 896x320, full-resolution loss, invalid pixels excluded",
+      "sourceQuote": "KITTI. When fine-tuning on KITTI, we crop 896 × 320",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Flow on the first grid, second image sampled",
+      "sourceQuote": "Warping layer. At the lth level, we warp features of the",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Table 1, 16 rows",
+      "sourceQuote": "ft-final gives more weight to the final pass during fine-tuning.",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Table 2, 6 rows",
+      "sourceQuote": "PWC-Net 2.44",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table 3, 14 rows; -ft is the KITTI training set",
+      "sourceQuote": "on the KITTI training set and the numbers in the parenthesis are",
+      "sourceLocator": "Table 3, p. 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Table 4, 5 rows",
+      "sourceQuote": "Table 4. Detailed Results on the KITTI 2015 benchmark for the",
+      "sourceLocator": "Table 4, p. 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Less accurate on the clean pass",
+      "sourceQuote": "PWC-Net is less accurate than traditional approaches on",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "5% less accurate, 40% faster",
+      "sourceQuote": "The resulting PWC-Net-small model is about 5% less accu-",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Lowest final-pass EPE",
+      "sourceQuote": "At the time of writing, PWC-Net has lower average",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 5, all sub-tables",
+      "sourceQuote": "Table 5. Ablation experiments. Unless explicitly stated, the models have been trained on the FlyingChairs dataset.",
+      "sourceLocator": "Table 5, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Range 2 covers 200 px",
+      "sourceQuote": "performance on Sintel, because a range of 2 at every level",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 6",
+      "sourceQuote": "() indicates results on the dataset the method has been trained on.",
+      "sourceLocator": "Table 6, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "App. Table 1",
+      "sourceQuote": "Table 1. More ablation experiments. Unless explicitly stated, the models have been trained on the FlyingChairs dataset.",
+      "sourceLocator": "App. Table 1, p. 12",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 7",
+      "sourceQuote": "Table 7. Model size and running time. PWC-Net-small drops",
+      "sourceLocator": "Table 7, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Differences to FlowNet2 and SpyNet",
+      "sourceQuote": "cost volume is a more discriminative representation of the",
+      "sourceLocator": "§4.2, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Repository address",
+      "sourceQuote": "on https://github.com/NVlabs/PWC-Net.",
+      "sourceLocator": "Abstract",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Fails on small fast objects and thin structures",
+      "sourceQuote": "rapidly moving objects, such as the left arm in “Market 5”.",
+      "sourceLocator": "§4.1, p. 5; App. §1",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation flownet feeds_into pwc-net (high)",
+      "sourceQuote": "corresponding supervision signal. We use the same multi-",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Plain convolutions \"slightly better on KITTI\"",
+      "sourceQuote": "and Sintel, and is slightly better on KITTI. We also have in-",
+      "sourceLocator": "App. §1, p. 11",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "App. Fig. 5 drawn without dense connections",
+      "sourceQuote": "Figure 5. The optical flow estimator network at pyramid level 2.",
+      "sourceLocator": "App. Fig. 5, p. 15",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Theta omits the context network",
+      "sourceQuote": "pyramid extractor and the optical flow estimators at differ-",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "FlowNet \"based on the U-Net denoising autoencoder\"",
+      "sourceQuote": "FlowNetC, for estimating optical flow based on the U-Net",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "Ranges: 256 px at level 6, 496 px summed over levels 6 to 2",
+      "sourceQuote": "tain the full-resolution optical flow. We use a search range",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "4 x (64+32+16+8+4) = 496; for d = 2 it is 248, in line with the 200 px of §4.2"
+    },
+    {
+      "id": "c021",
+      "claim": "Input 115 channels, then 243, 371, 467, 531, 563",
+      "sourceQuote": "ers are respectively 128, 128, 96, 64, and 32, which are kept",
+      "sourceLocator": "§3, p. 4; App. Fig. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "81 + 32 + 2 = 115, cumulative sums checked"
+    },
+    {
+      "id": "c023",
+      "claim": "Receptive field 67",
+      "sourceQuote": "are 1, 2, 4, 8, 16, 1, and 1.",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "1 + 2 x 33 = 67"
+    },
+    {
+      "id": "c028",
+      "claim": "Network predicts flow/20 at every level; warp factor 20/2^l = 0.625, 1.25, 2.5, 5",
+      "sourceQuote": "pled flow from the third level by a factor of 5 (= 20/4) be-",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "implemented on a pyramid with shift (88,-52): exact at levels 3 and 2 with these factors, wrong by 42 px with a factor 2; the released files have the same four numbers"
+    },
+    {
+      "id": "c035",
+      "claim": "Rows without -ft are the Chairs-Things model",
+      "sourceQuote": "Chairs-Things",
+      "sourceLocator": "Table 6, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "2.55 and 3.93 in both tables"
+    },
+    {
+      "id": "c037",
+      "claim": "Table 2 shows the -ft variants",
+      "sourceQuote": "PWC-Net 1.45",
+      "sourceLocator": "Table 2, p. 7; App. Fig. 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "unmatched share 0.1092 from App. Fig. 7 reproduces 5.13, 5.74, 8.35, 3.86, 4.16, 6.63"
+    },
+    {
+      "id": "c047",
+      "claim": "Two runs differ by 0.33 px and 1.55 points on KITTI 2012",
+      "sourceQuote": "(d) Two independent runs result in slightly different models.",
+      "sourceLocator": "App. Table 1d, p. 12",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "5.14 - 4.81, 28.67 - 27.12"
+    },
+    {
+      "id": "c057",
+      "claim": "Labels No context and No DenseNet exchanged between Table 5(c) and App. Table 1",
+      "sourceQuote": "(c) Context network consistently helps; DenseNet helps after fine-tuning.",
+      "sourceLocator": "Table 5c, p. 8; Table 1, p. 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "confirmed; Table 1 settles it: PWC-Net-small (no DenseNet) 2.83 / 4.08 equals \"No DenseNet\" of Table 5(c)"
+    },
+    {
+      "id": "c058",
+      "claim": "Full model after Things: 2.34/2.60/3.95 against 2.30/2.55/3.93",
+      "sourceQuote": "2.34",
+      "sourceLocator": "Table 5c; Table 6, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "confirmed on the page images"
+    },
+    {
+      "id": "c060",
+      "claim": "Fig. 1 points differ from Table 1",
+      "sourceQuote": "Figure 1. Left: PWC-Net outperforms all published methods on the MPI Sintel final pass benchmark in both accuracy and running time.",
+      "sourceLocator": "App. Fig. 1, p. 12",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "PWC-Net 5.07, MRFlow 5.32, FlowNetS 7.52 read on the enlarged plot"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c049",
+      "claim": "Parameter counts do not match exactly and do not decide between 192 and 196",
+      "location": "Model size; misprints 2",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "#parameters (M) 38.67",
+      "sourceLocator": "Table 7, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "with the layout of the released PyTorch class for the two-layer pyramid, 196 channels give 8.749 M and 4.080 M, equal to 8.75 and 4.08; 192 gives 8.731 and 4.061",
+      "proposedFix": "Record the count and decide for 196.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c054",
+      "claim": "relation learned_alternative_of horn-schunck (medium)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "duced by Horn and Schunck [19]. However, optimizing a",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "named as the origin; the scheme set beside PWC-Net in Fig. 3 is coarse-to-fine warping, which Horn-Schunck does not have",
+      "proposedFix": "Point the relation at Brox et al. instead.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "relation learned_alternative_of black-anandan-robust-flow (low)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "a robust framework to deal with outliers, i.e., brightness",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "one of four citations in Fig. 3; nothing taken over",
+      "proposedFix": "Set to none.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "relation to Brox et al. 2004: none (no page)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "et al. [9] theoretically justify the warping-based estimation",
+      "sourceLocator": "§2, p. 2; Fig. 3",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "a page is planned in this wave; §3 takes the warping operation from that approach",
+      "proposedFix": "Propose learned_alternative_of, medium.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "Sintel-only training is better than Chairs-Things on KITTI 2012 AEPE",
+      "location": "Suspected misprints 15",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "leads to good “over-fitting” results, but the trained model",
+      "sourceLocator": "§4.2, p. 7; Table 6",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "incomplete: also better on Fl-all of both KITTI sets, worse only on KITTI 2015 AEPE",
+      "proposedFix": "List the four columns.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "FlowNet2.0 3.14 on Sintel Final train was measured on another split",
+      "location": "Table 1; misprints",
+      "sourceQuote": "is evaluated on the standard data",
+      "sourceLocator": "RAFT Table 1, footnote 1, p. 11",
+      "sourceId": "teed2020-raft",
+      "proposedFix": "Add a caution with 3.54.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Split of the Chairs columns is not stated; 2.00 is a training figure",
+      "location": "Not stated",
+      "sourceQuote": "() indicates results on the dataset the method has been trained on.",
+      "sourceLocator": "Table 6, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "proposedFix": "Add to the list.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The cached FlowNet paper does not describe the multi-scale loss attributed to it",
+      "location": "Training loss",
+      "sourceQuote": "which is the standard error measure for optical flow estima-",
+      "sourceLocator": "FlowNet §5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "proposedFix": "Add the remark.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "State, licence and content of the official repository",
+      "location": "Code repositories",
+      "sourceQuote": "on https://github.com/NVlabs/PWC-Net.",
+      "sourceLocator": "Abstract",
+      "sourceId": "sun2018-pwc-net",
+      "proposedFix": "Add head commit, CC BY-NC-SA 4.0 and that the released Caffe model is the larger variant.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "Effect of backward warping at occlusions",
+      "location": "Not stated",
+      "sourceQuote": "for backpropagation according to [24, 25]. For non-",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "proposedFix": "Add the derived statement on duplicated foreground.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o006",
+      "description": "\"At least 3 times faster in training\" is 2.9 with the stated bound",
+      "location": "Suspected misprints 7",
+      "sourceQuote": "3 times faster in training than FlowNet2.",
+      "sourceLocator": "§4.2, p. 8",
+      "sourceId": "sun2018-pwc-net",
+      "proposedFix": "Add the ratio.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sun2018-pwc-net.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass against the PDF on 2027-01-01. All table cells compared by script and on rendered pages; correlation layer, feature warping, partial cost volume and flow scaling implemented and run on synthetic features. Statements on released code come from the group archive dispflownet-release-1.2 and from NVlabs/PWC-Net at 07df6eb, which are not cached sources. Mismatch items and omissions describe the note before the correction; the edited lines were re-read."
+}

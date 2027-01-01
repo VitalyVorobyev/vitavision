@@ -1,9 +1,9 @@
 {
   "slug": "forster2014-svo",
   "kind": "note",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "f7c6d4d69207d25986d56a708c865a07e3924e196e18f6b1d7395f16941b2219",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "54d60721b254de617ed18b230016c4537ea55ae5153b2efae5240474986de348",
   "sources": [
     {
       "id": "forster2014-svo",
@@ -18,9 +18,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 99,
-    "derived": 5,
-    "mismatch": 3,
+    "match": 98,
+    "derived": 6,
+    "mismatch": 4,
     "not-in-source": 3,
     "unverifiable": 0
   },
@@ -254,14 +254,6 @@
       "claim": "J_i := grad deltaI(0,u_i) is 16x6 (4x4 patch)",
       "sourceQuote": "because of the 4 × 4 patch-size and is computed with the",
       "sourceLocator": "§IV-A, PDF p.4",
-      "sourceId": "forster2014-svo",
-      "quoteVerified": true
-    },
-    {
-      "id": "c031",
-      "claim": "Chain rule (unnumbered): d deltaI/d xi = dI_{k-1}(a)/da|_{a=u_i} . dpi(b)/db|_{b=p_i} . dT(xi)/dxi|_{xi=0} . p_i",
-      "sourceQuote": "chain-rule:",
-      "sourceLocator": "§IV-A unnumbered display, PDF p.4",
       "sourceId": "forster2014-svo",
       "quoteVerified": true
     },
@@ -863,9 +855,36 @@
       "sourceId": "forster2014-svo",
       "quoteVerified": true,
       "note": "1000/3.04 = 328.9; 1000/18.17 = 55.04. Correct."
+    },
+    {
+      "id": "c111",
+      "claim": "Chain rule needs a minus sign with eq. 8 (marked derived)",
+      "sourceQuote": "chain-rule:",
+      "sourceLocator": "§IV-A unnumbered display, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "The paper prints no minus sign, but Eq. 8 subtracts I_{k-1}(pi(T(xi) p_i)), and J is defined as the gradient of delta I. A one-dimensional run of Eqs. 9 and 12 converges with the minus sign and doubles the error without it."
     }
   ],
   "findings": [
+    {
+      "id": "c031",
+      "claim": "Chain rule given without the minus sign that eq. 8 requires",
+      "location": "Equations, Gauss-Newton",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "chain-rule:",
+      "sourceLocator": "§IV-A unnumbered display, PDF p.4",
+      "sourceId": "forster2014-svo",
+      "quoteVerified": true,
+      "note": "The paper prints no minus sign, but Eq. 8 subtracts I_{k-1}(pi(T(xi) p_i)), and J is defined as the gradient of delta I. A one-dimensional run of Eqs. 9 and 12 converges with the minus sign and doubles the error without it.",
+      "proposedFix": "State the form as printed and the sign that eq. 8 requires.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/forster2014-svo.md",
+        "date": "2027-01-01"
+      }
+    },
     {
       "id": "c002",
       "claim": "Motivating configuration: a single downward-looking camera, optionally with an IMU (§I).",
@@ -1033,5 +1052,5 @@
       }
     }
   ],
-  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read"
+  "runNote": "wave 9 first pass; fixes applied as dictated, not re-read; 2027-01-01: chain-rule sign corrected (c031), other items carried over"
 }

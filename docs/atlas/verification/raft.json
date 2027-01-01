@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "71221f6827eab7a05f542a93d048b2f63cc0228bdf5bbced7d7d5c55120895c4",
+  "pageHash": "d218d364494b2df666edb2d7ebef34975758bd02003dbd4f31ef9ae5429f93c4",
   "sources": [
     {
       "id": "teed2020-raft",
@@ -31,6 +31,16 @@
       "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
     },
     {
+      "id": "xu2022-gmflow",
+      "cacheFile": "docs/papers/.cache/xu2022-gmflow.txt",
+      "cacheHash": "380b10ca1f11b5f212f64b658cef373730681a95aa4bab1fd9f0b30ae547722f"
+    },
+    {
+      "id": "xu2022-gmflow",
+      "cacheFile": "docs/papers/.cache/xu2022-gmflow.pdf",
+      "cacheHash": "7f306f1621387e96f3b5b66b50dc74b617b413c05721661e64eedbb0d42e12d8"
+    },
+    {
       "id": "lipson2021-raft-stereo",
       "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.txt",
       "cacheHash": "345aab9565c2df883864a5a58afc9b3d8b38861a0675e7f7df96db6656778fd5"
@@ -54,13 +64,28 @@
       "id": "karaev2024-cotracker",
       "cacheFile": "docs/papers/.cache/karaev2024-cotracker.pdf",
       "cacheHash": "408b59f2860fe32fe7c2835d911a87c0624f5ab2e16360b54dd587cd4a6ef965"
+    },
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.txt",
+      "cacheHash": "cfa5e3628a0970bed85e6d3fe6bca484c77057e9546c2d765b499dcd494cce6d"
+    },
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.html",
+      "cacheHash": "1dd594d0c870edff8f9f4f68c487b9364e084a884946e1dec8bb5e6a0ffe70b3"
+    },
+    {
+      "id": "teed2021-droid-slam",
+      "cacheFile": "docs/papers/.cache/teed2021-droid-slam.pdf",
+      "cacheHash": "0e15f20bff5f7ceac468c2899baafc8c114a3018c7a7b213eed7c402e5ccec90"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 39,
-    "derived": 1,
-    "mismatch": 0,
+    "match": 66,
+    "derived": 5,
+    "mismatch": 6,
     "not-in-source": 0,
     "unverifiable": 2
   },
@@ -251,15 +276,15 @@
     },
     {
       "id": "c025",
-      "claim": "A reduced variant with roughly 1M parameters (\"Ours-S\") runs at 20 fps on Sintel-scale imagery while still outperforming prior methods there.",
-      "sourceQuote": "A smaller version of RAFT with 1/5 of the parameters runs at 20 frames per second while still outperforming all prior methods on Sintel.",
-      "sourceLocator": "§1 Introduction; §4.4 ('Ours-S uses only 1M parameters'); Table 4 (Ours small 1.0M, 0.05s)",
+      "claim": "The 1M-parameter variant runs at 20 fps with a lower final-pass error than prior methods trained on the same data (3.37 px on Sintel train, Table 4)",
+      "sourceQuote": "Ours (small)                1.0M                       -                        0.05s                  160k(2)                3.37",
+      "sourceLocator": "Table 4; the other methods have 3.54 to 4.79",
       "sourceId": "teed2020-raft",
       "quoteVerified": true
     },
     {
       "id": "c026",
-      "claim": "The full model processes 1088×436 video at 10 frames per second on a 1080Ti GPU.",
+      "claim": "10 fps at 1088x436 on a 1080Ti (full model) and 20 fps (small model), both for 10 updates (Table 4)",
       "sourceQuote": "RAFT processes 1088×436 videos at 10 frames per second on a 1080Ti GPU.",
       "sourceLocator": "§1 Introduction; Table 4 (0.10s after 10 updates)",
       "sourceId": "teed2020-raft",
@@ -376,6 +401,222 @@
       "sourceLocator": "§2; §3.1 \"similar to RAFT\"",
       "sourceId": "karaev2024-cotracker",
       "quoteVerified": true
+    },
+    {
+      "id": "g001",
+      "claim": "relation feeds_into droid-slam (confidence high)",
+      "sourceQuote": "of recurrent iterative updates, building upon RAFT [49] for optical flow but introducing two key",
+      "sourceLocator": "§1",
+      "sourceId": "teed2021-droid-slam",
+      "quoteVerified": true
+    },
+    {
+      "id": "g002",
+      "claim": "relation compared_with gmflow (confidence high); caution: lower Sintel error against two-frame RAFT, lower RAFT error on KITTI, gap largely in occluded regions",
+      "sourceQuote": "largely lies in occluded regions.",
+      "sourceLocator": "§§4.3-4.4; Tables 3-6",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g003",
+      "claim": "GMFlow: softmax over all frame-2 positions, propagation, one refinement at 1/4",
+      "sourceQuote": "Our full framework achieves compet-",
+      "sourceLocator": "§§3.1-3.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g004",
+      "claim": "GMFlow keeps RAFT's encoder layout and convex upsampling",
+      "sourceQuote": "the original image resolution, we use RAFT’s convex up-",
+      "sourceLocator": "§4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g005",
+      "claim": "GMFlow keeps the exponential loss weighting",
+      "sourceQuote": "later predictions following RAFT [41].",
+      "sourceLocator": "§3.5",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g006",
+      "claim": "Table 3: both on Chairs and Things; RAFT is the officially released model",
+      "sourceQuote": "sets. We use RAFT’s officially released model for evaluation. The inference time is measured on a single V100 and A100 (in parentheses)",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g007",
+      "claim": "GMFlow trains 800,000 iterations on Things",
+      "sourceQuote": "800K iterations. For the final fine-tuning process on Sintel",
+      "sourceLocator": "§4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g008",
+      "claim": "RAFT trains 100,000 iterations on Things",
+      "sourceQuote": "tions on FlyingThings3D with a batch size of 6. We finetune on Sintel for another",
+      "sourceLocator": "§4",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "g010",
+      "claim": "Table 3, rows RAFT 3, 7, 11, 23, 31 (EPE and times)",
+      "sourceQuote": "4.25 0.53 1.31 11.63 1.41 0.32 1.55 8.83 2.69 0.52 3.00 17.45",
+      "sourceLocator": "Table 3 (rendered page; every cell compared)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g011",
+      "claim": "Table 3, rows GMFlow 0 and 1 (EPE and times)",
+      "sourceQuote": "2.80 0.53 1.01 7.31 1.08 0.30 1.25 6.26 2.48 0.51 2.81 15.67 4.7 151 (66)",
+      "sourceLocator": "Table 3 (rendered page; every cell compared)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g013",
+      "claim": "Fewer parameters, 4.7M against 5.3M; 6.26 against 8.83 px above 40 px on Sintel clean",
+      "sourceQuote": "2.80 0.53 1.01 7.31 1.08 0.30 1.25 6.26 2.48 0.51 2.81 15.67 4.7 151 (66)",
+      "sourceLocator": "Table 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g014",
+      "claim": "With 200,000 Things iterations 1.20 and 2.59 px on Sintel",
+      "sourceQuote": "200K 3.24 1.20 2.59 9.32 26.95",
+      "sourceLocator": "Table 2f (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g016",
+      "claim": "RAFT Sintel test 1.94 / 3.18 two frames, 1.61 / 2.86 warm start",
+      "sourceQuote": "Ours (warm-start) (0.77) (1.27) - - 1.61 2.86 -",
+      "sourceLocator": "Table 1 (rendered page)",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "g017",
+      "claim": "32 updates on Sintel, 24 on KITTI",
+      "sourceQuote": "noted, we evaluate after 32 flow updates on Sintel and 24 on KITTI. For every",
+      "sourceLocator": "§4",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "g018",
+      "claim": "GMFlow Sintel test 1.74 / 2.90 px, two frames",
+      "sourceQuote": "GMFlow 1.74 0.65 10.56 2.90 1.32 15.80",
+      "sourceLocator": "Table 5",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g019",
+      "claim": "The dagger rows start from the previous flow, the others use two frames",
+      "sourceQuote": "refinement, while other methods all use two frames only.",
+      "sourceLocator": "Table 5 caption",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g020",
+      "claim": "KITTI 2015 test F1-all: RAFT 5.10 / 3.07, GMFlow 9.32 / 3.80",
+      "sourceQuote": "Table 6. Comparisons on KITTI test set. The metric is F1-all.",
+      "sourceLocator": "Table 6 (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g021",
+      "claim": "KITTI 2015 train, Chairs and Things: 5.32 / 17.46 and 7.77 / 23.40",
+      "sourceQuote": "GMFlow 7.77 23.40 0.74 2.19 20.34",
+      "sourceLocator": "Table 4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g023",
+      "claim": "With Virtual KITTI 2: 2.45 / 7.90 and 2.85 / 10.77; lower GMFlow value only for 10-40 px (1.16 / 1.18)",
+      "sourceQuote": "GMFlow 2.85 10.77 0.49 1.16 6.87",
+      "sourceLocator": "Table 4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g024",
+      "claim": "Matched pixels, final pass: 1.32 against 1.41 px, the only lower GMFlow value against warm start",
+      "sourceQuote": "RAFT† [41] 1.61 0.62 9.65 2.86 1.41 14.68",
+      "sourceLocator": "Table 5",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g025",
+      "claim": "KITTI training-set gap: synthetic to real, data need of Transformers",
+      "sourceQuote": "outperform RAFT, which is mainly caused by the gap be-",
+      "sourceLocator": "§4.3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g026",
+      "claim": "Server deficit largely in occluded regions",
+      "sourceQuote": "largely lies in occluded regions.",
+      "sourceLocator": "§4.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g027",
+      "claim": "Fine-tuning iterations RAFT: 100,000 Sintel, 50,000 KITTI",
+      "sourceQuote": "for an additionally 50k iterations using the weights from the model finetuned on",
+      "sourceLocator": "§4",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "g028",
+      "claim": "Fine-tuning iterations GMFlow: 200,000 Sintel, 100,000 KITTI",
+      "sourceQuote": "train GMFlow for 100K iterations with a batch size of 8",
+      "sourceLocator": "§4.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "g029",
+      "claim": "The RAFT paper gives 5.04 px and 17.4 % on KITTI train after Chairs and Things",
+      "sourceQuote": "Ours (2-view) 1.43 2.71 5.04 17.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "g030",
+      "claim": "Backward flow at 1/8 without a second pass",
+      "sourceQuote": "by transposing the global correlation matrix without requiring to",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "p001",
+      "claim": "Link to the comparison with PWC-Net on the older page; RAFT values there agree with this page (1.94 / 3.18, 1.61 / 2.86, 5.10 %, 5.04 px, 0.10 s with 10 updates, 5.3M)",
+      "sourceQuote": "passing PWC-Net after 3 updates and FlowNet2 after 6 updates, but continues",
+      "sourceLocator": "§4.3",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -387,6 +628,42 @@
       "sourceId": "teed2020-raft",
       "quoteVerified": true,
       "note": "32.5 / 4.8 = 6.77, rounds to ~7x; correct as an approximation (the paper itself gives no ratio)."
+    },
+    {
+      "id": "g009",
+      "claim": "31 refinements are 32 updates",
+      "sourceQuote": "1 4.04 5.45 15.30 44.5 5.3M",
+      "sourceLocator": "Table 2",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "4.04 / 5.45 at 1 update and 1.61 at 8 equal the GMFlow rows 0 and 7"
+    },
+    {
+      "id": "g012",
+      "claim": "GMFlow with one refinement is lower than or equal to RAFT with 31 in every motion range on all three sets",
+      "sourceQuote": "2.80 0.53 1.01 7.31 1.08 0.30 1.25 6.26 2.48 0.51 2.81 15.67 4.7 151 (66)",
+      "sourceLocator": "Table 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "nine pairs compared; one tie, 0.53 on Things 0-10 px"
+    },
+    {
+      "id": "g015",
+      "claim": "At about 57 ms on a V100, GMFlow-0 is lower on Sintel clean (1.50 / 1.61), RAFT-7 on Sintel final (2.80 / 2.96)",
+      "sourceQuote": "4.66 0.55 1.38 12.87 1.61 0.39 1.90 9.61 2.80 0.53 3.30 17.76",
+      "sourceLocator": "Table 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "57 against 58 ms"
+    },
+    {
+      "id": "g022",
+      "claim": "The GMFlow row 7.77 / 23.40 is with one refinement",
+      "sourceQuote": "800K 2.80 1.08 2.48 7.77 23.40",
+      "sourceLocator": "Table 2f",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "same values in the 800K row of the refinement model"
     }
   ],
   "findings": [
@@ -405,7 +682,7 @@
       "resolution": {
         "status": "accepted",
         "ref": "doi:10.1007/978-3-030-58536-5_24",
-        "date": "2026-12-22"
+        "date": "2027-01-01"
       }
     },
     {
@@ -423,10 +700,118 @@
       "resolution": {
         "status": "accepted",
         "ref": "LICENSE at princeton-vl/RAFT@2888e15",
-        "date": "2026-12-22"
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "g031",
+      "claim": "First version: only RAFT with 11 or fewer refinements is named as faster than GMFlow with one",
+      "location": "## When to choose RAFT over GMFlow",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "4.22 0.53 1.32 11.52 1.47 0.36 1.63 9.00 2.69 0.52 3.05 17.28",
+      "sourceLocator": "Table 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "RAFT with 23 is faster on the V100 (133 / 151 ms), slower on the A100 (71 / 66 ms)",
+      "proposedFix": "name both GPUs",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/raft.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "g032",
+      "claim": "First version: RAFT on KITTI train only with 5.32 / 17.46 from the GMFlow paper",
+      "location": "## When to choose RAFT over GMFlow",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Ours (2-view) 1.43 2.71 5.04 17.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "the RAFT paper reports a lower error for the same training data",
+      "proposedFix": "add the RAFT value",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/raft.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "g033",
+      "claim": "First version: time \"down to 39 ms with 3 refinements\", GPU not named",
+      "location": "## When to choose RAFT over GMFlow",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "RAFT’s iterative refinement framework",
+      "sourceLocator": "Table 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "39 ms is the V100 time and not the minimum (25 ms at 0 refinements)",
+      "proposedFix": "as an example, with the GPU",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/raft.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "g034",
+      "claim": "First version: fine-tuning schedules of the server rows differ, without the numbers",
+      "location": "## When to choose RAFT over GMFlow",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "200K iterations with a batch size of 8 and a learning rate of",
+      "sourceLocator": "§4.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "GMFlow has twice the iterations in both stages",
+      "proposedFix": "give them",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/raft.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "g035",
+      "claim": "Older text: 10 and 20 fps without the number of updates",
+      "location": "# Architecture, Complexity; # Assessment, Strengths",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "after 10 updates using a GTX 1080Ti GPU. If possible, we download the code",
+      "sourceLocator": "Table 4 caption",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "the rates hold for 10 updates",
+      "proposedFix": "add it",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/raft.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "p002",
+      "claim": "Older text: the 1M variant outperforms all prior methods on Sintel",
+      "location": "# Architecture, Complexity; # Assessment, Strengths",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "FlowNet2[25]         2.02     3.541    10.08     30.0     3.96      6.02",
+      "sourceLocator": "Table 1",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true,
+      "note": "holds for the final pass (3.35 px); on the clean pass RAFT-S has 2.21 px and FlowNet2 2.02 px",
+      "proposedFix": "limit to the final pass",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/raft.md",
+        "date": "2027-01-01"
       }
     }
   ],
   "omissions": [],
-  "runNote": "frontmatter change only (edge to cotracker) on 2027-01-01: the new relation was checked; other items carried over from the run of the same day and from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "Refresh after the link to the PWC-Net comparison; two sentences on the 1M variant limited to the final pass. Other items carried over from the full verification of the same day. Mismatch findings describe older text."
 }

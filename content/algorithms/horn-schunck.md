@@ -30,6 +30,14 @@ relations:
     target: black-anandan-robust-flow
     confidence: high
     caution: "Robust M-estimator extension of the quadratic data and smoothness terms; non-convex but more tolerant of outliers and motion discontinuities."
+  - type: extended_by
+    target: brox-warping-flow
+    confidence: medium
+    caution: "Same data-plus-smoothness form; robust penalty, gradient constancy and a constraint left non-linearised in the model."
+  - type: extended_by
+    target: tv-l1-optical-flow
+    confidence: medium
+    caution: "Same variational energy with an L1 data term and total variation in place of the quadratic penalties; the solver is different."
 ---
 
 # Goal

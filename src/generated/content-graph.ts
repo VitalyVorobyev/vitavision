@@ -80,6 +80,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Keypoints as maxima of the FAST score across an image pyramid, refined in position and scale, each described by 512 brightness comparisons on a rotated and scaled ring pattern and matched by Hamming distance.",
       "path": "/atlas/brisk"
     },
+    "brox-warping-flow": {
+      "slug": "brox-warping-flow",
+      "type": "algorithm",
+      "title": "Brox Warping Optical Flow",
+      "summary": "Variational optical flow that keeps grey value and gradient constancy non-linearised under a convex robust penalty, and linearises only inside its warping and fixed point iterations.",
+      "path": "/atlas/brox-warping-flow"
+    },
     "canny-edge-detector": {
       "slug": "canny-edge-detector",
       "type": "algorithm",
@@ -100,6 +107,13 @@ export const contentGraph: ContentGraph = {
       "title": "Chessboard Detection via X-Corners and Topology",
       "summary": "Detect every corner of a chessboard calibration pattern and assign it an integer grid coordinate by counting ring-alternations to locate X-junctions, Delaunay-triangulating the corner set, and keeping only triangles that respect the two-colour neighbourhood regularity of the pattern.",
       "path": "/atlas/laureano-topological-chessboard"
+    },
+    "classic-nl-flow": {
+      "slug": "classic-nl-flow",
+      "type": "algorithm",
+      "title": "Classic+NL Optical Flow",
+      "summary": "Dense two-frame optical flow that minimises a robust pairwise energy by warping and graduated non-convexity, and filters the flow after each warp with a median weighted by distance, colour and occlusion.",
+      "path": "/atlas/classic-nl-flow"
     },
     "colmap": {
       "slug": "colmap",
@@ -149,6 +163,13 @@ export const contentGraph: ContentGraph = {
       "title": "EPnP: O(n) Perspective-n-Point",
       "summary": "Non-iterative O(n) solver for the calibrated Perspective-n-Point problem: express the n reference points as weighted sums of four virtual control points, recover their camera-frame coordinates from the null space of a 12×12 matrix, and extract pose by absolute orientation.",
       "path": "/atlas/epnp"
+    },
+    "farneback-optical-flow": {
+      "slug": "farneback-optical-flow",
+      "type": "algorithm",
+      "title": "Farnebäck Optical Flow",
+      "summary": "Dense two-frame displacement estimation that fits a quadratic polynomial to every neighbourhood of both frames and solves for the shift from the change of the polynomial coefficients, averaged over a window and iterated.",
+      "path": "/atlas/farneback-optical-flow"
     },
     "fast-corner-detector": {
       "slug": "fast-corner-detector",
@@ -317,6 +338,13 @@ export const contentGraph: ContentGraph = {
       "title": "Image-Based Visual Servoing",
       "summary": "Closed-loop camera control that regulates the error between current and desired image features to zero, using the pseudoinverse of the interaction matrix (which maps the 6-DOF camera velocity screw to feature velocities) to compute the camera velocity.",
       "path": "/atlas/image-based-visual-servoing"
+    },
+    "inverse-compositional-alignment": {
+      "slug": "inverse-compositional-alignment",
+      "type": "algorithm",
+      "title": "Inverse Compositional Image Alignment",
+      "summary": "Gauss-Newton template alignment that linearises on the template and composes the warp with the inverted increment, so that the Hessian is computed once.",
+      "path": "/atlas/inverse-compositional-alignment"
     },
     "icp-registration": {
       "slug": "icp-registration",
@@ -696,6 +724,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Two-stage 1987 camera calibration that uses the radial alignment constraint to recover extrinsics and image scale linearly from a precision 3D calibration target, then refines focal length, depth translation, and one radial-distortion coefficient by a short nonlinear solve over three unknowns. Superseded for practical use by Zhang's planar method.",
       "path": "/atlas/tsai-versatile-calibration"
     },
+    "tv-l1-optical-flow": {
+      "slug": "tv-l1-optical-flow",
+      "type": "algorithm",
+      "title": "TV-L1 Optical Flow",
+      "summary": "Dense two-frame optical flow with an L1 data term and total variation of each flow component, solved by alternating a pointwise thresholding step with a dual denoising step inside a coarse-to-fine pyramid.",
+      "path": "/atlas/tv-l1-optical-flow"
+    },
     "raguram-usac": {
       "slug": "raguram-usac",
       "type": "algorithm",
@@ -955,6 +990,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Few-shot visual language model that bridges a frozen contrastive vision encoder and a frozen Chinchilla language model with a Perceiver Resampler and gated cross-attention layers; interleaved image/video and text in, free-form text out, adapted to new tasks by prompting alone — Flamingo-80B beats the fine-tuned state of the art on six of 16 benchmarks with 32 examples.",
       "path": "/atlas/flamingo"
     },
+    "flownet": {
+      "slug": "flownet",
+      "type": "model",
+      "title": "FlowNet",
+      "summary": "CNN that takes two frames and regresses dense optical flow at a quarter of the input resolution, trained end to end on the synthetic Flying Chairs set; the FlowNetC variant adds a correlation layer without weights.",
+      "path": "/atlas/flownet"
+    },
     "focalclick": {
       "slug": "focalclick",
       "type": "model",
@@ -975,6 +1017,13 @@ export const contentGraph: ContentGraph = {
       "title": "GC-Net",
       "summary": "Supervised stereo network that concatenates shared 2D features of a rectified pair into a 4D cost volume, regularises it with a 3D encoder-decoder and regresses sub-pixel disparity by a soft argmin.",
       "path": "/atlas/gc-net"
+    },
+    "gmflow": {
+      "slug": "gmflow",
+      "type": "model",
+      "title": "GMFlow",
+      "summary": "Dense optical flow as global matching: a softmax over all positions of the second frame gives the expected match of every Transformer-enhanced feature, self-attention propagates flow to unmatched pixels, and one refinement at 1/4 resolution adds a residual.",
+      "path": "/atlas/gmflow"
     },
     "googlenet": {
       "slug": "googlenet",
@@ -1185,6 +1234,13 @@ export const contentGraph: ContentGraph = {
       "title": "PVNet",
       "summary": "Single-RGB-image 6DoF pose network for known rigid objects: a fully convolutional net predicts per-pixel unit vectors to object keypoints, weighted voting yields a mean and covariance per keypoint, and an uncertainty-driven PnP recovers the pose.",
       "path": "/atlas/pvnet"
+    },
+    "pwc-net": {
+      "slug": "pwc-net",
+      "type": "model",
+      "title": "PWC-Net",
+      "summary": "Dense optical flow from two frames, coarse to fine: at each level of a learned feature pyramid, second-frame features are warped by the coarser flow, compared with first-frame features in a partial cost volume, and decoded by a small CNN.",
+      "path": "/atlas/pwc-net"
     },
     "raft": {
       "slug": "raft",
@@ -1561,7 +1617,7 @@ export const contentGraph: ContentGraph = {
       "slug": "optical-flow",
       "type": "concept",
       "title": "Optical Flow",
-      "summary": "The apparent 2-D velocity field of image brightness between consecutive frames, recovered from the spatio-temporal gradient under the brightness-constancy assumption.",
+      "summary": "The motion of image brightness between two frames: eleven classical and learned estimators in one decision table, how each handles large motion and motion boundaries, the error measures and data sets, and which published numbers can be compared.",
       "path": "/atlas/optical-flow"
     },
     "pinhole-camera-model": {
@@ -1784,7 +1840,14 @@ export const contentGraph: ContentGraph = {
         "optical-flow"
       ],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "classic-nl-flow",
+          "confidence": "medium",
+          "caution": "Same form of robust energy, with a mildly non-convex penalty and the optimisation practice of 2010; adds a weighted median step derived from a non-local term."
+        }
+      ]
     },
     "brief": {
       "prerequisites": [
@@ -1834,6 +1897,23 @@ export const contentGraph: ContentGraph = {
           "target": "surf",
           "confidence": "high",
           "caution": "Measured with the original SURF library; the order changes with the sequence.",
+          "mirrored": true
+        }
+      ]
+    },
+    "brox-warping-flow": {
+      "prerequisites": [
+        "image-gradient",
+        "image-pyramid",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "tv-l1-optical-flow",
+          "confidence": "medium",
+          "caution": "TV-L1 solves the non-smooth L1 terms by duality and thresholding; Brox smooths them and adds gradient constancy. The TV-L1 paper reports no comparison.",
           "mirrored": true
         }
       ]
@@ -1901,6 +1981,14 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "classic-nl-flow": {
+      "prerequisites": [
+        "optical-flow",
+        "image-pyramid"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "colmap": {
       "prerequisites": [
@@ -2013,6 +2101,15 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "farneback-optical-flow": {
+      "prerequisites": [
+        "optical-flow",
+        "convolution",
+        "image-pyramid"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "fast-corner-detector": {
       "prerequisites": [
@@ -2432,6 +2529,18 @@ export const contentGraph: ContentGraph = {
           "target": "black-anandan-robust-flow",
           "confidence": "high",
           "caution": "Robust M-estimator extension of the quadratic data and smoothness terms; non-convex but more tolerant of outliers and motion discontinuities."
+        },
+        {
+          "type": "extended_by",
+          "target": "brox-warping-flow",
+          "confidence": "medium",
+          "caution": "Same data-plus-smoothness form; robust penalty, gradient constancy and a constraint left non-linearised in the model."
+        },
+        {
+          "type": "extended_by",
+          "target": "tv-l1-optical-flow",
+          "confidence": "medium",
+          "caution": "Same variational energy with an L1 data term and total variation in place of the quadratic penalties; the solver is different."
         }
       ]
     },
@@ -2454,6 +2563,27 @@ export const contentGraph: ContentGraph = {
           "target": "hybrid-2-5d-visual-servoing",
           "confidence": "medium",
           "caution": "2 1/2 D needs a homography estimate each iteration (8+ points if the target is not planar); image-based servoing needs only depths."
+        }
+      ]
+    },
+    "inverse-compositional-alignment": {
+      "prerequisites": [
+        "image-gradient",
+        "homography"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "lucas-kanade",
+          "confidence": "high",
+          "caution": "Same steps to first order; the inverse form precomputes the Hessian but needs a warp set that forms a group."
+        },
+        {
+          "type": "feeds_into",
+          "target": "svo",
+          "confidence": "high",
+          "caution": "Used for sparse pose alignment (on SE(3)) and for feature alignment."
         }
       ]
     },
@@ -2702,12 +2832,6 @@ export const contentGraph: ContentGraph = {
         },
         {
           "type": "feeds_into",
-          "target": "svo",
-          "confidence": "medium",
-          "caution": "SVO uses inverse-compositional alignment, citing it through Baker and Matthews."
-        },
-        {
-          "type": "feeds_into",
           "target": "shi-tomasi-corner-detector",
           "confidence": "high",
           "caution": "Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring."
@@ -2729,6 +2853,13 @@ export const contentGraph: ContentGraph = {
           "target": "horn-schunck",
           "confidence": "medium",
           "caution": "Both 1981: dense global variational vs local least-squares; pick by need for a dense field vs reliable estimates at textured points.",
+          "mirrored": true
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "inverse-compositional-alignment",
+          "confidence": "high",
+          "caution": "Same steps to first order; the inverse form precomputes the Hessian but needs a warp set that forms a group.",
           "mirrored": true
         }
       ]
@@ -3530,6 +3661,22 @@ export const contentGraph: ContentGraph = {
           "target": "tsai-lenz-handeye",
           "confidence": "high",
           "caution": "Tsai–Lenz takes each station's camera pose from Tsai's RAC extrinsic calibration, the first method of its calibration trio; the AX = XB solver itself accepts poses from any source."
+        }
+      ]
+    },
+    "tv-l1-optical-flow": {
+      "prerequisites": [
+        "image-gradient",
+        "image-pyramid",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "brox-warping-flow",
+          "confidence": "medium",
+          "caution": "TV-L1 solves the non-smooth L1 terms by duality and thresholding; Brox smooths them and adds gradient constancy. The TV-L1 paper reports no comparison."
         }
       ]
     },
@@ -4453,6 +4600,12 @@ export const contentGraph: ContentGraph = {
           "caution": "Fast-SCNN frames itself as a special case of an FCN encoder-decoder with a single skip connection (§3.3.2); its classifier emits dense per-pixel logits upsampled to full resolution as in FCN."
         },
         {
+          "type": "feeds_into",
+          "target": "flownet",
+          "confidence": "medium",
+          "caution": "FCN is one of two named sources of FlowNet's upconvolutional refinement; FlowNet upconvolves whole feature maps and concatenates contracting-path features and coarser flow."
+        },
+        {
           "type": "alternative_formulation_of",
           "target": "maskformer",
           "confidence": "medium",
@@ -4509,6 +4662,21 @@ export const contentGraph: ContentGraph = {
           "target": "blip-2",
           "confidence": "medium",
           "caution": "BLIP-2 beats Flamingo80B on zero-shot VQAv2 (65.0 vs 56.3) with 108M vs 10.2B trainable parameters, but trails it on zero-shot OK-VQA and shows no gain from in-context examples."
+        }
+      ]
+    },
+    "flownet": {
+      "prerequisites": [
+        "optical-flow",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "pwc-net",
+          "confidence": "high",
+          "caution": "PWC-Net takes FlowNetC's correlation as matching cost and the multi-scale loss; pyramid and warping come from classical flow."
         }
       ]
     },
@@ -4572,6 +4740,23 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "mvsnet",
           "confidence": "high"
+        }
+      ]
+    },
+    "gmflow": {
+      "prerequisites": [
+        "optical-flow",
+        "attention-mechanism",
+        "transformer"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "raft",
+          "confidence": "high",
+          "caution": "GMFlow: lower Sintel error against two-frame RAFT; RAFT: lower error on KITTI, where the gap lies largely in occluded regions.",
+          "mirrored": true
         }
       ]
     },
@@ -5271,6 +5456,28 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "pwc-net": {
+      "prerequisites": [
+        "optical-flow",
+        "convolutional-neural-network",
+        "image-pyramid"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "brox-warping-flow",
+          "confidence": "medium",
+          "caution": "Keeps the coarse-to-fine warping scheme on learned features; CNN layers replace energy minimisation. Brox et al. is not evaluated."
+        },
+        {
+          "type": "compared_with",
+          "target": "raft",
+          "confidence": "medium",
+          "caution": "RAFT has lower error in every shared row. Its paper times PWC-Net+ at 0.04 s, RAFT at 0.10 s and the small RAFT-S at 0.05 s on one GPU, with 10 RAFT updates."
+        }
+      ]
+    },
     "raft": {
       "prerequisites": [
         "optical-flow",
@@ -5278,6 +5485,12 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "compared_with",
+          "target": "gmflow",
+          "confidence": "high",
+          "caution": "GMFlow: lower Sintel error against two-frame RAFT; RAFT: lower error on KITTI, where the gap lies largely in occluded regions."
+        },
         {
           "type": "feeds_into",
           "target": "droid-slam",
@@ -5300,6 +5513,13 @@ export const contentGraph: ContentGraph = {
           "target": "horn-schunck",
           "confidence": "medium",
           "caution": "Keeps the single-field iterative-refinement structure of variational flow; data term and update operator are learned."
+        },
+        {
+          "type": "compared_with",
+          "target": "pwc-net",
+          "confidence": "medium",
+          "caution": "RAFT has lower error in every shared row. Its paper times PWC-Net+ at 0.04 s, RAFT at 0.10 s and the small RAFT-S at 0.05 s on one GPU, with 10 RAFT updates.",
+          "mirrored": true
         }
       ]
     },
@@ -5723,6 +5943,12 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "gmflow",
+          "confidence": "medium",
+          "caution": "Shifted-window attention, with a fixed number of windows instead of a fixed window size, also for cross-attention."
+        },
         {
           "type": "compared_with",
           "target": "resnet",
@@ -6486,6 +6712,26 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "brox-warping-flow": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "horn-schunck",
+          "confidence": "medium",
+          "caution": "Same data-plus-smoothness form; robust penalty, gradient constancy and a constraint left non-linearised in the model."
+        }
+      ],
+      "fedBy": [],
+      "hasLearnedAlternative": [
+        {
+          "slug": "pwc-net",
+          "confidence": "medium",
+          "caution": "Keeps the coarse-to-fine warping scheme on learned features; CNN layers replace energy minimisation. Brox et al. is not evaluated."
+        }
+      ]
+    },
     "canny-edge-detector": {
       "usedBy": [],
       "affects": [],
@@ -6516,6 +6762,20 @@ export const contentGraph: ContentGraph = {
       "affects": [],
       "generalises": [],
       "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "classic-nl-flow": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "black-anandan-robust-flow",
+          "confidence": "medium",
+          "caution": "Same form of robust energy, with a mildly non-convex penalty and the optimisation practice of 2010; adds a weighted median step derived from a non-local term."
+        }
+      ],
       "fedBy": [],
       "hasLearnedAlternative": []
     },
@@ -6593,6 +6853,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "epnp": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "farneback-optical-flow": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -6840,6 +7108,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "image-based-visual-servoing": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "inverse-compositional-alignment": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -7420,9 +7696,9 @@ export const contentGraph: ContentGraph = {
       "extending": [],
       "fedBy": [
         {
-          "slug": "lucas-kanade",
-          "confidence": "medium",
-          "caution": "SVO uses inverse-compositional alignment, citing it through Baker and Matthews."
+          "slug": "inverse-compositional-alignment",
+          "confidence": "high",
+          "caution": "Used for sparse pose alignment (on SE(3)) and for feature alignment."
         },
         {
           "slug": "ptam",
@@ -7459,6 +7735,20 @@ export const contentGraph: ContentGraph = {
       "affects": [],
       "generalises": [],
       "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "tv-l1-optical-flow": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "horn-schunck",
+          "confidence": "medium",
+          "caution": "Same variational energy with an L1 data term and total variation in place of the quadratic penalties; the solver is different."
+        }
+      ],
       "fedBy": [],
       "hasLearnedAlternative": []
     },
@@ -8006,6 +8296,20 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "flownet": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "fcn-semantic-segmentation",
+          "confidence": "medium",
+          "caution": "FCN is one of two named sources of FlowNet's upconvolutional refinement; FlowNet upconvolves whole feature maps and concatenates contracting-path features and coarser flow."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "focalclick": {
       "usedBy": [],
       "affects": [],
@@ -8054,6 +8358,20 @@ export const contentGraph: ContentGraph = {
           "slug": "resnet",
           "confidence": "medium",
           "caution": "Eight residual blocks form most of the 2D feature tower; the cost volume and 3D network are GC-Net's own."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "gmflow": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "swin",
+          "confidence": "medium",
+          "caution": "Shifted-window attention, with a fixed number of windows instead of a fixed window size, also for cross-attention."
         }
       ],
       "hasLearnedAlternative": []
@@ -8504,6 +8822,20 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "pwc-net": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "flownet",
+          "confidence": "high",
+          "caution": "PWC-Net takes FlowNetC's correlation as matching cost and the multi-scale loss; pyramid and warping come from classical flow."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "raft": {
       "usedBy": [
         "raft-stereo"
@@ -8890,6 +9222,7 @@ export const contentGraph: ContentGraph = {
         "dpt",
         "feature-matching",
         "flamingo",
+        "gmflow",
         "grounding-dino",
         "lightglue",
         "llava",
@@ -8992,6 +9325,7 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "canny-edge-detector",
         "convolutional-neural-network",
+        "farneback-optical-flow",
         "fast-normalized-cross-correlation",
         "image-gradient",
         "mobilenetv2",
@@ -9015,6 +9349,7 @@ export const contentGraph: ContentGraph = {
         "droid-slam",
         "efficientad",
         "fast-scnn",
+        "flownet",
         "fpn",
         "gc-net",
         "geometric-bev",
@@ -9029,6 +9364,7 @@ export const contentGraph: ContentGraph = {
         "mvsnet",
         "patchcore",
         "pointrend",
+        "pwc-net",
         "raft",
         "resnet",
         "retinanet",
@@ -9214,6 +9550,7 @@ export const contentGraph: ContentGraph = {
         "geometric-bev",
         "hartley-projective-rectification",
         "hybrid-2-5d-visual-servoing",
+        "inverse-compositional-alignment",
         "kannala-brandt-model",
         "laser-triangulation",
         "lin-sva-stitching",
@@ -9239,6 +9576,7 @@ export const contentGraph: ContentGraph = {
         "apriltag",
         "black-anandan-robust-flow",
         "brief",
+        "brox-warping-flow",
         "canny-edge-detector",
         "ccdn-checkerboard-detector",
         "chess-corners",
@@ -9253,6 +9591,7 @@ export const contentGraph: ContentGraph = {
         "hessian-saddle-response",
         "hog-descriptor",
         "horn-schunck",
+        "inverse-compositional-alignment",
         "klt-tracker",
         "laureano-topological-chessboard",
         "local-feature-detection",
@@ -9276,6 +9615,7 @@ export const contentGraph: ContentGraph = {
         "superpoint",
         "surf",
         "trujillo-partial-area-edge",
+        "tv-l1-optical-flow",
         "xfeat",
         "yang-sub-pixel-corner-fit"
       ],
@@ -9288,17 +9628,22 @@ export const contentGraph: ContentGraph = {
     "image-pyramid": {
       "usedBy": [
         "brisk",
+        "brox-warping-flow",
+        "classic-nl-flow",
         "dso",
+        "farneback-optical-flow",
         "fpn",
         "lsd-slam",
         "orb",
         "ptam",
+        "pwc-net",
         "pyramidal-blur-aware-xcorner",
         "retinanet",
         "shape-based-matching",
         "sift",
         "surf",
         "svo",
+        "tv-l1-optical-flow",
         "visual-slam"
       ],
       "affects": [],
@@ -9443,16 +9788,23 @@ export const contentGraph: ContentGraph = {
     "optical-flow": {
       "usedBy": [
         "black-anandan-robust-flow",
+        "brox-warping-flow",
+        "classic-nl-flow",
         "cotracker",
         "droid-slam",
+        "farneback-optical-flow",
+        "flownet",
+        "gmflow",
         "horn-schunck",
         "klt-tracker",
         "lsd-slam",
         "lucas-kanade",
         "photometric-visual-servoing",
         "point-tracking",
+        "pwc-net",
         "raft",
         "tapir",
+        "tv-l1-optical-flow",
         "visual-slam"
       ],
       "affects": [],
@@ -9774,6 +10126,7 @@ export const contentGraph: ContentGraph = {
         "diffusion-policy",
         "dpt",
         "flamingo",
+        "gmflow",
         "grounding-dino",
         "llava",
         "maskformer",
@@ -9908,11 +10261,13 @@ export const contentGraph: ContentGraph = {
     "local-feature-detection": 2,
     "image-pyramid": 0,
     "brisk": 3,
+    "brox-warping-flow": 4,
     "canny-edge-detector": 2,
     "chess-corners": 2,
     "hessian-saddle-response": 2,
     "topological-grid-recovery": 0,
     "laureano-topological-chessboard": 3,
+    "classic-nl-flow": 4,
     "attention-mechanism": 0,
     "feature-matching": 3,
     "epipolar-geometry": 2,
@@ -9926,6 +10281,7 @@ export const contentGraph: ContentGraph = {
     "visual-slam": 4,
     "dso": 5,
     "epnp": 2,
+    "farneback-optical-flow": 4,
     "fast-corner-detector": 3,
     "fast-normalized-cross-correlation": 1,
     "loy-fast-radial-symmetry": 2,
@@ -9955,6 +10311,7 @@ export const contentGraph: ContentGraph = {
     "horn-schunck": 4,
     "hough-transform": 1,
     "image-based-visual-servoing": 3,
+    "inverse-compositional-alignment": 2,
     "icp-registration": 4,
     "point-tracking": 4,
     "klt-tracker": 5,
@@ -10013,6 +10370,7 @@ export const contentGraph: ContentGraph = {
     "shu-topological-grid": 2,
     "tsai-lenz-handeye": 3,
     "tsai-versatile-calibration": 2,
+    "tv-l1-optical-flow": 4,
     "raguram-usac": 1,
     "vins-mono": 5,
     "viola-jones-detector": 1,
@@ -10061,9 +10419,11 @@ export const contentGraph: ContentGraph = {
     "fcn-semantic-segmentation": 0,
     "fpn": 2,
     "flamingo": 5,
+    "flownet": 4,
     "focalclick": 0,
     "foundationpose": 4,
     "gc-net": 5,
+    "gmflow": 4,
     "googlenet": 2,
     "grounding-dino": 4,
     "hrnet": 2,
@@ -10096,6 +10456,7 @@ export const contentGraph: ContentGraph = {
     "pointrend": 2,
     "posecnn": 4,
     "pvnet": 4,
+    "pwc-net": 4,
     "raft": 4,
     "raft-stereo": 5,
     "resnet": 2,

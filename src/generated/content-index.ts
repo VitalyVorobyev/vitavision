@@ -265,6 +265,14 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "optical-flow"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "extended_by",
+          "target": "classic-nl-flow",
+          "confidence": "medium",
+          "caution": "Same form of robust energy, with a mildly non-convex penalty and the optimisation practice of 2010; adds a weighted median step derived from a non-local term."
+        }
+      ],
       "tags": [
         "optical-flow",
         "robust-estimation",
@@ -393,6 +401,38 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2027-01-01",
       "year": 2011
+    }
+  },
+  {
+    "slug": "brox-warping-flow",
+    "frontmatter": {
+      "title": "Brox Warping Optical Flow",
+      "summary": "Variational optical flow that keeps grey value and gradient constancy non-linearised under a convex robust penalty, and linearises only inside its warping and fixed point iterations.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "image-gradient",
+        "image-pyramid",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "tags": [
+        "optical-flow",
+        "variational",
+        "multi-scale",
+        "robust-estimation"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "brox2004-warping",
+        "references": [
+          "horn1981-horn-schunck",
+          "black1996-robust"
+        ]
+      },
+      "date": "2027-01-01",
+      "year": 2004
     }
   },
   {
@@ -526,6 +566,39 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-04-16",
       "year": 2013
+    }
+  },
+  {
+    "slug": "classic-nl-flow",
+    "frontmatter": {
+      "title": "Classic+NL Optical Flow",
+      "summary": "Dense two-frame optical flow that minimises a robust pairwise energy by warping and graduated non-convexity, and filters the flow after each warp with a median weighted by distance, colour and occlusion.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 12,
+      "prerequisites": [
+        "optical-flow",
+        "image-pyramid"
+      ],
+      "failureModes": [],
+      "tags": [
+        "optical-flow",
+        "variational",
+        "robust-estimation",
+        "multi-scale"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "sun2010-secrets",
+        "references": [
+          "black1996-robust",
+          "horn1981-horn-schunck",
+          "butler2012-sintel"
+        ],
+        "notes": "Energy (Eq. 1), each 4-neighbour pair counted once. Generalized Charbonnier\n(x^2 + eps^2)^a with a = 0.45, eps = 0.001 (Classic++). Non-local objective (Eq. 2),\nmedian formula (Eq. 4), weights (Eq. 9, sigma1 = sigma2 = 7, Lab), weighted median (Eq. 10).\nAblations: Tables 2 and 3, Middlebury training set, Wilcoxon signed-rank against Classic-C.\nEnergies: Tables 4 and 6. Test set: Tables 1 and 8. Sintel numbers: Butler et al., Table 1.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2010
     }
   },
   {
@@ -775,6 +848,33 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-04",
       "year": 2009
+    }
+  },
+  {
+    "slug": "farneback-optical-flow",
+    "frontmatter": {
+      "title": "Farnebäck Optical Flow",
+      "summary": "Dense two-frame displacement estimation that fits a quadratic polynomial to every neighbourhood of both frames and solves for the shift from the change of the polynomial coefficients, averaged over a window and iterated.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 10,
+      "prerequisites": [
+        "optical-flow",
+        "convolution",
+        "image-pyramid"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optical-flow"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "farneback2003-polynomial-expansion",
+        "notes": "Local model f(x) ~ x^T A x + b^T x + c (eq. 1). Displacement constraint\nA d = Δb with A = (A1 + A2)/2 and Δb = -(b2 - b1)/2 + A d~ (eq. 11, 21-23),\nd~ the integer a priori displacement, f2(x) = f1(x - d). Neighbourhood\nleast squares (eq. 12-14), parametric motion model (eq. 15-20). Experiment\nsettings and error values from §4 and Table 1.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2003
     }
   },
   {
@@ -1628,6 +1728,18 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "target": "black-anandan-robust-flow",
           "confidence": "high",
           "caution": "Robust M-estimator extension of the quadratic data and smoothness terms; non-convex but more tolerant of outliers and motion discontinuities."
+        },
+        {
+          "type": "extended_by",
+          "target": "brox-warping-flow",
+          "confidence": "medium",
+          "caution": "Same data-plus-smoothness form; robust penalty, gradient constancy and a constraint left non-linearised in the model."
+        },
+        {
+          "type": "extended_by",
+          "target": "tv-l1-optical-flow",
+          "confidence": "medium",
+          "caution": "Same variational energy with an L1 data term and total variation in place of the quadratic penalties; the solver is different."
         }
       ],
       "tags": [
@@ -1710,6 +1822,50 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-12-13",
       "year": 1992
+    }
+  },
+  {
+    "slug": "inverse-compositional-alignment",
+    "frontmatter": {
+      "title": "Inverse Compositional Image Alignment",
+      "summary": "Gauss-Newton template alignment that linearises on the template and composes the warp with the inverted increment, so that the Hessian is computed once.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 12,
+      "prerequisites": [
+        "image-gradient",
+        "homography"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "lucas-kanade",
+          "confidence": "high",
+          "caution": "Same steps to first order; the inverse form precomputes the Hessian but needs a warp set that forms a group."
+        },
+        {
+          "type": "feeds_into",
+          "target": "svo",
+          "confidence": "high",
+          "caution": "Used for sparse pose alignment (on SE(3)) and for feature alignment."
+        }
+      ],
+      "tags": [
+        "classical",
+        "optical-flow",
+        "optimization"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "baker2004-lucas-kanade-20",
+        "references": [
+          "lucas1981-lucas-kanade"
+        ],
+        "notes": "Template T, image I, warp W(x;p) from the template frame to the image frame.\nInverse compositional objective (eq. 31), update W(p) o W(dp)^-1 (eq. 32),\nsolution and constant Hessian (eqs. 35, 36). Warp conditions from section 3,\ncosts from tables 1-4, noise experiment from section 3.4.5, Hessian\napproximations from section 4.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2004
     }
   },
   {
@@ -2269,12 +2425,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "feeds_into",
           "target": "vins-mono",
           "confidence": "medium"
-        },
-        {
-          "type": "feeds_into",
-          "target": "svo",
-          "confidence": "medium",
-          "caution": "SVO uses inverse-compositional alignment, citing it through Baker and Matthews."
         },
         {
           "type": "feeds_into",
@@ -3710,7 +3860,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "sources": {
         "primary": "forster2014-svo",
         "references": [
-          "klein2007-ptam"
+          "klein2007-ptam",
+          "baker2004-lucas-kanade-20"
         ]
       },
       "date": "2026-12-13",
@@ -3860,6 +4011,47 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-02",
       "year": 1987
+    }
+  },
+  {
+    "slug": "tv-l1-optical-flow",
+    "frontmatter": {
+      "title": "TV-L1 Optical Flow",
+      "summary": "Dense two-frame optical flow with an L1 data term and total variation of each flow component, solved by alternating a pointwise thresholding step with a dual denoising step inside a coarse-to-fine pyramid.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 9,
+      "prerequisites": [
+        "image-gradient",
+        "image-pyramid",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "brox-warping-flow",
+          "confidence": "medium",
+          "caution": "TV-L1 solves the non-smooth L1 terms by duality and thresholding; Brox smooths them and adds gradient constancy. The TV-L1 paper reports no comparison."
+        }
+      ],
+      "tags": [
+        "optical-flow",
+        "variational",
+        "multi-scale",
+        "real-time"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "zach2007-tvl1",
+        "references": [
+          "horn1981-horn-schunck",
+          "brox2004-warping"
+        ],
+        "notes": "Energy (Eq. 3, minimised as Eq. 12 with one TV term per component), linearised residual (§2.2),\nthresholding (Eq. 16), primal update (Eqs. 8, 14), dual update consistent with Eqs. 8 and 10,\ntau <= 1/8. Pyramid factor 2, one warp per level (§3.1). Values of lambda, theta, the tau used,\nintensity normalisation, border rules and resampling are implementation conventions.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2007
     }
   },
   {
@@ -6304,6 +6496,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "fast-scnn",
           "confidence": "medium",
           "caution": "Fast-SCNN frames itself as a special case of an FCN encoder-decoder with a single skip connection (§3.3.2); its classifier emits dense per-pixel logits upsampled to full resolution as in FCN."
+        },
+        {
+          "type": "feeds_into",
+          "target": "flownet",
+          "confidence": "medium",
+          "caution": "FCN is one of two named sources of FlowNet's upconvolutional refinement; FlowNet upconvolves whole feature maps and concatenates contracting-path features and coarser flow."
         }
       ],
       "tags": [
@@ -6458,6 +6656,63 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "flownet",
+    "frontmatter": {
+      "title": "FlowNet",
+      "summary": "CNN that takes two frames and regresses dense optical flow at a quarter of the input resolution, trained end to end on the synthetic Flying Chairs set; the FlowNetC variant adds a correlation layer without weights.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 15,
+      "prerequisites": [
+        "optical-flow",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "pwc-net",
+          "confidence": "high",
+          "caution": "PWC-Net takes FlowNetC's correlation as matching cost and the multi-scale loss; pyramid and warping come from classical flow."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "optical-flow",
+        "dense-prediction"
+      ],
+      "domain": "features",
+      "arch_family": "encoder-decoder",
+      "params": "38.67M FlowNetS, 39.17M FlowNetC (PWC-Net paper, Table 7)",
+      "sources": {
+        "primary": "dosovitskiy2015-flownet",
+        "references": [
+          "long2015-fcn",
+          "sun2018-pwc-net"
+        ],
+        "notes": "arXiv 1504.06852v2. §3 architectures, Eq. 1 correlation layer,\nrefinement and variational step. §4 data sets, Flying Chairs (also\nSuppl. §2), augmentation. §5.1 layer rules, correlation values,\ntraining schedule, test scale. §5.2 Table 2 results and timings.\n§5.3 ablations and large displacements. Parameter counts are from\nTable 7 of the PWC-Net paper. Statements on released code refer to\nrelease 1.2 of the authors' archive and to the pinned repository.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/lmb-freiburg/dispnet-flownet-docker",
+          "commit": "43c6e40fd1f8125c4dc1bbc15447afc031e914f1",
+          "framework": "caffe",
+          "license": "GPL-3.0"
+        },
+        {
+          "role": "community",
+          "repo": "https://github.com/ClementPinard/FlowNetPytorch",
+          "commit": "d5f3292a738209d5f3ea450cf714265034fd033a",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2015
+    }
+  },
+  {
     "slug": "focalclick",
     "frontmatter": {
       "title": "FocalClick",
@@ -6595,6 +6850,49 @@ export const modelPages: ModelIndexEntry[] = [
       },
       "date": "2027-01-01",
       "year": 2017
+    }
+  },
+  {
+    "slug": "gmflow",
+    "frontmatter": {
+      "title": "GMFlow",
+      "summary": "Dense optical flow as global matching: a softmax over all positions of the second frame gives the expected match of every Transformer-enhanced feature, self-attention propagates flow to unmatched pixels, and one refinement at 1/4 resolution adds a residual.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 10,
+      "prerequisites": [
+        "optical-flow",
+        "attention-mechanism",
+        "transformer"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "optical-flow",
+        "dense-prediction"
+      ],
+      "domain": "features",
+      "arch_family": "hybrid",
+      "params": "4.7M (Table 3)",
+      "sources": {
+        "primary": "xu2022-gmflow",
+        "references": [
+          "teed2020-raft",
+          "liu2021-swin"
+        ],
+        "notes": "§3.1 Eqs. 1-4 global softmax matching. §3.2 Eq. 5 Transformer and\nshifted windows. §3.3 Eqs. 6-7 flow propagation. §3.4 and App. D\nrefinement. §3.5 Eq. 8 loss, gamma = 0.9. §4 training. Table 2\nablations, Table 3 refinements and run time, Table 4 KITTI train,\nTables 5-6 test servers, Table A parameters, App. B memory.\nStatements on the official code refer to the pinned commit.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/haofeixu/gmflow",
+          "commit": "b5123431164d01ec14526a1c3d22218aecb62024",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2022
     }
   },
   {
@@ -8321,19 +8619,82 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "pwc-net",
+    "frontmatter": {
+      "title": "PWC-Net",
+      "summary": "Dense optical flow from two frames, coarse to fine: at each level of a learned feature pyramid, second-frame features are warped by the coarser flow, compared with first-frame features in a partial cost volume, and decoded by a small CNN.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 14,
+      "prerequisites": [
+        "optical-flow",
+        "convolutional-neural-network",
+        "image-pyramid"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "brox-warping-flow",
+          "confidence": "medium",
+          "caution": "Keeps the coarse-to-fine warping scheme on learned features; CNN layers replace energy minimisation. Brox et al. is not evaluated."
+        },
+        {
+          "type": "compared_with",
+          "target": "raft",
+          "confidence": "medium",
+          "caution": "RAFT has lower error in every shared row. Its paper times PWC-Net+ at 0.04 s, RAFT at 0.10 s and the small RAFT-S at 0.05 s on one GPU, with 10 RAFT updates."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "optical-flow",
+        "dense-prediction"
+      ],
+      "domain": "features",
+      "arch_family": "cnn",
+      "params": "8.75M (Table 7)",
+      "sources": {
+        "primary": "sun2018-pwc-net",
+        "references": [
+          "teed2020-raft",
+          "dosovitskiy2015-flownet"
+        ],
+        "notes": "§3 Eq. 1 warping, Eq. 2 cost volume, estimator, context network,\nEqs. 3-4 losses. §4 weights, flow scaling, schedules. Tables 1, 3, 4\nbenchmarks, Table 5 ablations, Table 7 size and time, App. Figs. 4-6.\nComparison: RAFT paper Tables 1, 2, 4, Fig. 5, §3.2, §4.3. Statements on the\nofficial code refer to the pinned commit.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/NVlabs/PWC-Net",
+          "commit": "07df6eb8b22b83f4a62d18231ae4ecf9cbecce05",
+          "framework": "caffe",
+          "license": "CC-BY-NC-SA-4.0"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2018
+    }
+  },
+  {
     "slug": "raft",
     "frontmatter": {
       "title": "RAFT",
       "summary": "Recurrent all-pairs field transform for dense two-frame optical flow: an all-pairs 4D correlation volume queried by a weight-tied convolutional-GRU update operator, refining a single fixed-resolution flow field instead of a coarse-to-fine cascade.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 11,
       "prerequisites": [
         "optical-flow",
         "convolutional-neural-network"
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "compared_with",
+          "target": "gmflow",
+          "confidence": "high",
+          "caution": "GMFlow: lower Sintel error against two-frame RAFT; RAFT: lower error on KITTI, where the gap lies largely in occluded regions."
+        },
         {
           "type": "feeds_into",
           "target": "droid-slam",
@@ -8369,7 +8730,8 @@ export const modelPages: ModelIndexEntry[] = [
       "sources": {
         "primary": "teed2020-raft",
         "references": [
-          "horn1981-horn-schunck"
+          "horn1981-horn-schunck",
+          "xu2022-gmflow"
         ],
         "notes": "§3.1 feature encoder $g_\\theta: \\mathbb{R}^{H\\times W\\times 3} \\to\n\\mathbb{R}^{H/8\\times W/8\\times D}$, $D=256$, plus an identical context\nencoder $h_\\theta$ applied only to $I_1$. §3.2 all-pairs 4D correlation\nvolume $C_{ijkl}=\\sum_h g_\\theta(I_1)_{ijh}g_\\theta(I_2)_{klh}$ (Eq. 1),\ncomputed once as a matrix multiply; 4-level pooled pyramid (kernels\n1,2,4,8); local lookup grid $N(x')_r$ (Eq. 2) indexes every level via\nbilinear sampling. §3.3 ConvGRU update operator (Eqs. 3-6), update\n$f_{k+1}=\\Delta f+f_k$, gradient stopped through the $f_k$ branch;\nlearned convex upsampling via `unfold` to full resolution. §3.4 $L1$\nloss over the unrolled sequence with exponential weight $\\gamma=0.8$\n(Eq. 7). Training: FlyingChairs → FlyingThings3D, optional Sintel /\nKITTI-2015 / HD1K finetuning; AdamW, gradient clip $[-1,1]$; unroll\ndepth 12 at training. Headline results (Abstract, Table 1): KITTI\nF1-all 5.10% (16% reduction from 6.10%); Sintel-final EPE 2.855 px (warm-start; 3.18 two-frame)\n(30% reduction from 4.098 px); synthetic-only KITTI EPE 5.04 vs\nVCN's 8.36 (Table 1, C+T row). Ablations (Table 2): lookup radius\n$r=0$ degrades Sintel-clean EPE 3.41 vs 1.63 at $r=4$; untied update\nweights raise parameter count 7x (32.5M vs 4.8M) and hurt accuracy;\ninference-time iteration count 1-200 improves monotonically without\ndivergence (4.04 → 1.40 EPE, Table 2 'Inference Updates').\n"
       },
@@ -9304,6 +9666,12 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "gmflow",
+          "confidence": "medium",
+          "caution": "Shifted-window attention, with a fixed number of windows instead of a fixed window size, also for cross-attention."
+        },
         {
           "type": "compared_with",
           "target": "resnet",
@@ -10800,29 +11168,41 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "optical-flow",
     "frontmatter": {
       "title": "Optical Flow",
-      "summary": "The apparent 2-D velocity field of image brightness between consecutive frames, recovered from the spatio-temporal gradient under the brightness-constancy assumption.",
+      "summary": "The motion of image brightness between two frames: eleven classical and learned estimators in one decision table, how each handles large motion and motion boundaries, the error measures and data sets, and which published numbers can be compared.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 10,
+      "readingTimeMinutes": 24,
       "prerequisites": [
         "image-gradient",
         "structure-tensor"
       ],
+      "failureModes": [],
       "tags": [
-        "optical-flow",
-        "variational"
+        "survey",
+        "optical-flow"
       ],
       "domain": "features",
       "sources": {
         "primary": "horn1981-horn-schunck",
         "references": [
           "lucas1981-lucas-kanade",
-          "black1996-robust",
           "tomasi1991-detection-tracking",
-          "teed2020-raft"
-        ]
+          "black1996-robust",
+          "farneback2003-polynomial-expansion",
+          "baker2004-lucas-kanade-20",
+          "brox2004-warping",
+          "zach2007-tvl1",
+          "sun2010-secrets",
+          "baker2011-middlebury-flow",
+          "butler2012-sintel",
+          "dosovitskiy2015-flownet",
+          "sun2018-pwc-net",
+          "teed2020-raft",
+          "xu2022-gmflow"
+        ],
+        "notes": "Survey of dense two-frame optical flow. Method facts from the cited papers.\nAngular and endpoint error: Baker et al. 2011, Eqs. 22 and 23. KITTI 2015\noutlier rule from the benchmark page at cvlibs.net, read 2027-01-01. Sintel test values: Butler et al. Table 1,\nFlowNet Table 2, PWC-Net Table 1, RAFT Table 1, GMFlow Table 5.\n"
       },
-      "date": "2026-05-16",
+      "date": "2027-01-01",
       "year": 1981
     }
   },
@@ -12380,12 +12760,12 @@ export const narrativePages: NarrativeIndexEntry[] = [
   {
     "slug": "local-versus-global-motion",
     "title": "Local Versus Global Motion",
-    "summary": "Brightness constancy leaves optical flow underdetermined at every pixel, so each method is a choice of where the missing constraint comes from: a local window, a global smoothness prior, a robust version of both, and finally a learned update operator that may or may not still be imposing a prior at all.",
-    "tagline": "One equation, two unknowns, four ways to borrow the rest.",
-    "date": "2026-09-15",
+    "summary": "Brightness gives one equation per pixel for two unknowns. Windows, smoothness terms, median filters and networks supply the rest, until local and global describe the search for a match.",
+    "tagline": "One equation, two unknowns, from a window of 1981 to a match over the whole image.",
+    "date": "2027-01-01",
     "stats": {
-      "nodes": 6,
-      "steps": 4,
+      "nodes": 15,
+      "steps": 9,
       "debt": 0
     },
     "areas": [
@@ -12394,40 +12774,80 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Constraint"
       },
       {
-        "id": "hand-written",
-        "label": "Hand-written prior"
+        "id": "window",
+        "label": "Local window"
+      },
+      {
+        "id": "field",
+        "label": "Whole field"
       },
       {
         "id": "learned",
-        "label": "Learned update"
+        "label": "Networks"
       }
     ],
     "domains": [
       "features"
     ],
     "preview": {
-      "optical-flow": [
-        0,
+      "inverse-compositional-alignment": [
+        0.24193548387096775,
         0
       ],
-      "lucas-kanade": [
-        0.19480519480519481,
-        0.5
-      ],
-      "horn-schunck": [
-        0.38961038961038963,
-        0.5
-      ],
-      "black-anandan-robust-flow": [
-        0.5974025974025974,
-        0.5
-      ],
-      "raft": [
-        0.8051948051948052,
-        1
+      "farneback-optical-flow": [
+        0.12903225806451613,
+        0.2
       ],
       "q-smoothness-prior": [
         1,
+        0.2
+      ],
+      "lucas-kanade": [
+        0,
+        0.4
+      ],
+      "classic-nl-flow": [
+        0.3387096774193548,
+        0.4
+      ],
+      "gmflow": [
+        0.8225806451612904,
+        0.4
+      ],
+      "optical-flow": [
+        0,
+        0.6
+      ],
+      "horn-schunck": [
+        0.03225806451612903,
+        0.6
+      ],
+      "black-anandan-robust-flow": [
+        0.08064516129032258,
+        0.6
+      ],
+      "raft": [
+        0.6129032258064516,
+        0.6
+      ],
+      "tv-l1-optical-flow": [
+        0.27419354838709675,
+        0.8
+      ],
+      "pwc-net": [
+        0.43548387096774194,
+        0.8
+      ],
+      "q-error-at-the-point": [
+        0.03225806451612903,
+        1
+      ],
+      "brox-warping-flow": [
+        0.12903225806451613,
+        1
+      ],
+      "flownet": [
+        0.3870967741935484,
         1
       ]
     }

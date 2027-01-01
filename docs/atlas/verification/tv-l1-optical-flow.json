@@ -1,0 +1,561 @@
+{
+  "slug": "tv-l1-optical-flow",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "04c00e4bf8615aca5f13ab67a6bcc97a9b0bd2951b304df39a2fa2dc5f73b596",
+  "sources": [
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.txt",
+      "cacheHash": "4659ca48cd2b5cf0a75644bb1377b7fdb5117d0fd83cbdf35740e89237981610"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.pdf",
+      "cacheHash": "e2351135040b271021dc2deb1129014f83110bb8df824648aa4826c46386927f"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.txt",
+      "cacheHash": "38509a9d6a3bda1dab3ec8774294c85341c1395f378ed0f9b21b2958ac79a705"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
+      "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    },
+    {
+      "id": "brox2004-warping",
+      "cacheFile": "docs/papers/.cache/brox2004-warping.txt",
+      "cacheHash": "e7f9cd08a9629e0bc08ab993c3805353eaff78233c8da0db54305274a38dbd9b"
+    },
+    {
+      "id": "brox2004-warping",
+      "cacheFile": "docs/papers/.cache/brox2004-warping.pdf",
+      "cacheHash": "3e649e27114c3e2303b5323276e5206480e86cbff0009337bb20def6379ce30c"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 34,
+    "derived": 18,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Dense flow u with I1(x+u) ~ I0(x)",
+      "sourceQuote": "the intensity values of I0 (x) do not change during its motion to I1 (x + u(x)).",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "L1 penalty on the intensity difference plus total variation",
+      "sourceQuote": "consisting of an L1 data penalty term and total variation regularization:",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Allows discontinuities in the flow",
+      "sourceQuote": "preserve discontinuities in the flow field and offers an increased robust-",
+      "sourceLocator": "Abstract",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Neither term is differentiable",
+      "sourceQuote": "are not continuously differentiable. One approach is to",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "lambda weights the data term; larger follows the images more closely",
+      "sourceQuote": "where φ (I0 (x) − I1 (x + u(x))) is the image data fidelity, and ψ(u, ∇u, . . .) de-",
+      "sourceLocator": "Eq. 2, p. 3",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "v is a close approximation of u, theta a small coupling constant",
+      "sourceQuote": "where θ is a small constant, such that v is a close approximation of u. This",
+      "sourceLocator": "§2.1, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Linearised residual rho(u), gradient at x + u0",
+      "sourceQuote": "I1 (x + u) = I1 (x + u0 ) + (u − u0 ) I1x (x + u0 ),",
+      "sourceLocator": "§2.1, p. 3; §2.2, p. 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Coupled energy E_theta(u, v)",
+      "sourceQuote": "Similar to the stereo setting, minimizing this energy can be performed by alter-",
+      "sourceLocator": "Eq. 12, p. 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Derivation based on Aujol et al. (2006)",
+      "sourceQuote": "The following derivation is based on [4], but adapted to the stereo/optical flow",
+      "sourceLocator": "§2.1, p. 3; ref. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Thresholding, three cases with their signs and bounds",
+      "sourceQuote": "following thresholding step:",
+      "sourceLocator": "Eq. 16, p. 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Minimum over v separate at each pixel",
+      "sourceQuote": "This minimization problem can be solved point-wise, since it does not depend",
+      "sourceLocator": "§2.1, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "With v fixed each component is a Rudin-Osher-Fatemi problem",
+      "sourceQuote": "This is the total variation based image denoising model of Rudin, Osher and",
+      "sourceLocator": "§2.1, p. 4; Eq. 13",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Solved with the dual fixed-point iteration of Chambolle (2004)",
+      "sourceQuote": "An efficient solution for the first step (Eq. 6) was proposed in [11], which uses a",
+      "sourceLocator": "§2.1, p. 4; ref. 11",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "u_d = v_d - theta div p_d",
+      "sourceQuote": "procedure. Note, that the dual variables are introduced for every dimension,",
+      "sourceLocator": "Eq. 14, p. 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "p_d starts at 0, tau <= 1/8",
+      "sourceQuote": "where p 0 = 0 and the time step τ ≤ 1/8.",
+      "sourceLocator": "Proposition 1, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Forward differences for the gradient, backward for div",
+      "sourceQuote": "uses backward differences to approximate div p and forward differences for the",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Pyramid with downsampling factor 2",
+      "sourceQuote": "downsampling factor of 2 for this purpose. Beginning with the coarsest level,",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "u = 0 at the coarsest level",
+      "sourceQuote": "tialized with u, and all pd are set to 0. At the coarsest level, the displacement",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Solution passed to the next finer level; one warp per level",
+      "sourceQuote": "mid levels. Hence, the warping step for I1 takes place only once per level. ∇I1",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "grad I1 by central differences",
+      "sourceQuote": "is approximated by central differences. At the beginning of a new level, v is ini-",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "v = u and p_d = 0 at the start of a level",
+      "sourceQuote": "tialized with u, and all pd are set to 0. At the coarsest level, the displacement",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Order of the loop: threshold, primal, dual; a fixed number K per level",
+      "sourceQuote": "We currently use a fixed but tunable number of iterations on each level in",
+      "sourceLocator": "Eq. 17 and below, p. 7",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Iterations per level 50 to 250",
+      "sourceQuote": "50 It. 150 250",
+      "sourceLocator": "Tables 1 and 2, p. 8",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Go 7900 GTX at 50 iterations: 34.1 fps at 256x256, 9.3 at 512x512",
+      "sourceQuote": "256 × 256         18    9.6    5    34.1 17.5   8.9",
+      "sourceLocator": "Table 1, p. 8",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "7800 GS at 50 iterations: 18 and 5 fps",
+      "sourceQuote": "512 × 512          5    2.6  1.3     9.3   4.7  2.3",
+      "sourceLocator": "Table 1, p. 8",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Rates include texture upload and display",
+      "sourceQuote": "the final visualization of the obtained displacement field. The timing results in-",
+      "sourceLocator": "§4, p. 7",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Yosemite frames 8 and 9: 2.85 and 2.89 degrees without sky",
+      "sourceQuote": "Without sky   2.85◦ 2.88◦ 2.89◦",
+      "sourceLocator": "Table 2, p. 8",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "With sky 5.06 and 3.27 degrees",
+      "sourceQuote": "With sky      5.06◦ 3.7◦ 3.27◦",
+      "sourceLocator": "Table 2, p. 8",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Linearisation valid for small displacement, hence the pyramid; the linearised problem is convex",
+      "sourceQuote": "but this linearization is only valid for small displacements. Hence, the energy",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Brightness offset not modelled; textureless regions fill slowly",
+      "sourceQuote": "the sky region converges relatively slowly to the zero displacement.",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Squared terms give the Horn-Schunck energy, residual not linearised",
+      "sourceQuote": "|∇u|2 results in the Horn-Schunck model [13].",
+      "sourceLocator": "§2, p. 3; Eq. 1",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Brox: smooths the L1 terms, adds gradient constancy, couples both components",
+      "sourceQuote": "which results in (modified) L1 minimisation.",
+      "sourceLocator": "Eqs. 5-6, p. 4",
+      "sourceId": "brox2004-warping",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation alternative_formulation_of brox-warping-flow (confidence medium)",
+      "sourceQuote": "In this paper we employ a rather different approach. In [11] Chambolle pro-",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "References: bibliographic data",
+      "sourceQuote": "11. A. Chambolle. An algorithm for total variation minimization and applications.",
+      "sourceLocator": "refs. 4, 7, 11, 13, pp. 9-10",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "An auxiliary field splits the problem into a pointwise and a denoising step; both local, suited to GPUs",
+      "sourceQuote": "on spatial derivatives of v.",
+      "sourceLocator": "§2.1, p. 4; §3.2, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "Eq. 16 uses one pixel; Eqs. 8 and 10 with one-sided differences use nearest neighbours only"
+    },
+    {
+      "id": "c006",
+      "claim": "TV-L1 energy, with one TV term per component",
+      "sourceQuote": "The generalization of Eq. 5 to more dimensions is the following energy:",
+      "sourceLocator": "Eqs. 3 and 12, pp. 3, 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "Page images read. Eq. 3 prints |grad u| for the vector field; Eq. 12, which is the one minimised, has the sum. The page writes the sum"
+    },
+    {
+      "id": "c014",
+      "claim": "Step along grad I1 until the residual vanishes, at most lambda theta |grad I1| long",
+      "sourceQuote": "step from u to v is sufficiently small. Otherwise, v makes a bounded step from",
+      "sourceLocator": "§2.1, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "third case gives rho(v) = 0; its length |rho|/|g| <= lambda theta |g| by its condition"
+    },
+    {
+      "id": "c015",
+      "claim": "Where grad I1 = 0 the third case is undefined; an implementation sets v = u",
+      "sourceQuote": "following thresholding step:",
+      "sourceLocator": "Eq. 16, p. 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "0/0 for rho = 0. With rho != 0 the first two cases give a zero step, so v = u is consistent. Labelled as implementation"
+    },
+    {
+      "id": "c019",
+      "claim": "Dual update with minus sign: p_d <- (p_d - (tau/theta) grad u_d)/(1 + (tau/theta)|grad u_d|)",
+      "sourceQuote": "which can be solved by the following iterative fixed-point scheme:",
+      "sourceLocator": "Eqs. 8-10, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "Eq. 8 gives div p - v/theta = -u/theta; put into Eq. 10 this is the page's formula. Eq. 9 agrees: p = -grad u/|grad u|. Own test with the page's difference pair on a noisy square: energy 325.48 against 325.46 from an independent accelerated dual solver (input 878.9); the plus sign printed in Eq. 17 gives 4785.6 and makes the full method diverge"
+    },
+    {
+      "id": "c022",
+      "claim": "div is the negative adjoint of the gradient",
+      "sourceQuote": "numerical gradient computation in order to have mutually adjoint operators [11].",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "checked to 1e-10 on grids 1x1, 1x7, 7x1, 2x2, 9x13"
+    },
+    {
+      "id": "c023",
+      "claim": "One border rule that keeps the identity on a W x H grid",
+      "sourceQuote": "numerical gradient computation in order to have mutually adjoint operators [11].",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "The paper gives no border rule; the page presents this as one possible rule. Identity confirmed by the same test"
+    },
+    {
+      "id": "c030",
+      "claim": "Procedure as a whole",
+      "sourceQuote": "The minimization procedure alternates one step of the fixed-point scheme to",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "Own implementation from the page text: shift (4.2, -2.7) px on 128x128, end-point error 0.038 px (zero flow 4.99); moving square 0.097 px (1.29). Exchanged frames fail, so the stated direction is right"
+    },
+    {
+      "id": "c031",
+      "claim": "The components are coupled only in the thresholding step",
+      "sourceQuote": "1b. udk+1 ← vdk+1 − θ div pkd",
+      "sourceLocator": "Eq. 17, p. 7",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "steps 1b and 2 are per component"
+    },
+    {
+      "id": "c032",
+      "claim": "The paper gives no value for lambda or theta and does not state the tau used",
+      "sourceQuote": "field and λ is a free parameter. The first term (regularization term)",
+      "sourceLocator": "§1, p. 2; whole paper",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "whole text searched: lambda free, theta a small constant, tau only bounded"
+    },
+    {
+      "id": "c034",
+      "claim": "Implementation choices: lambda 50, theta 0.3, tau 1/8, range [0,1], coarsest side about 16 px",
+      "sourceQuote": "where θ is a small constant, such that v is a close approximation of u. This",
+      "sourceLocator": "§2.1, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "Labelled as choices in a separate column. They work in the own run"
+    },
+    {
+      "id": "c035",
+      "claim": "lambda / 255 for images in [0, 255]",
+      "sourceQuote": "following thresholding step:",
+      "sourceLocator": "Eq. 16, p. 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "rho and grad I1 scale with c, so lambda scales with 1/c. Own run: results equal to 1.4e-12"
+    },
+    {
+      "id": "c036",
+      "claim": "Further conventions: pre-filter, derivative before warping, flow scaled by the size ratio, bilinear warping, zero data term outside",
+      "sourceQuote": "linear residual function ρ by sampling I0 and I1 using the corresponding pyra-",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "The paper states none of them; labelled as conventions. Order of differentiation and warping added in this pass"
+    },
+    {
+      "id": "c037",
+      "claim": "threshold(): the three cases as one clamp",
+      "sourceQuote": "following thresholding step:",
+      "sourceLocator": "Eq. 16, p. 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "Compiled and run as printed: 4000 random cases equal the three-case formula to 1.8e-7; zero gradient returns u"
+    },
+    {
+      "id": "c038",
+      "claim": "tv_step(): primal and dual update",
+      "sourceQuote": "uses backward differences to approximate div p and forward differences for the",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "Compiled and run as printed for 300 steps on 1x1, 1x6, 6x1, 2x2, 11x7, 7x11: equals the page formulas to 1.3e-6. Full flow with the snippet gives the same errors as the page formulas"
+    },
+    {
+      "id": "c039",
+      "claim": "All levels together cost less than 4/3 of the finest",
+      "sourceQuote": "downsampling factor of 2 for this purpose. Beginning with the coarsest level,",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "sum of 4^-k < 4/3 with K fixed"
+    },
+    {
+      "id": "c045",
+      "claim": "Variant not named; no other method compared; illumination, occlusion and noise not tested",
+      "sourceQuote": "Table 2. Average angular error for frame 8 and 9 of the Yosemite sequence at different",
+      "sourceLocator": "§4, pp. 7-9",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "whole results section read"
+    },
+    {
+      "id": "c046",
+      "claim": "Sum of component TV costs up to sqrt(2) times as much for an oblique step; not rotation invariant",
+      "sourceQuote": "Similar to the stereo setting, minimizing this energy can be performed by alter-",
+      "sourceLocator": "Eq. 12, p. 5",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "|a|(|cos| + |sin|) has maximum sqrt(2)|a|"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c050",
+      "claim": "Before correction: 'the splitting follows Aujol et al.'",
+      "location": "Algorithm",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "The following derivation is based on [4], but adapted to the stereo/optical flow",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "The paper says this of the derivation as a whole. Reworded",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "Before correction: 'one projected gradient step on the dual field'",
+      "location": "Dual update",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "which can be solved by the following iterative fixed-point scheme:",
+      "sourceLocator": "Proposition 1, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "The iteration divides by 1 + tau|...|; it does not project on the unit ball. Now 'one step of the fixed-point iteration'",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "Before correction: several warps per level are a 'common' extension",
+      "location": "Remarks",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": null,
+      "note": "No listed source says how common it is. Word removed",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "Before correction: Mermaid figure 'Denoise v1: gives u1 and p1'",
+      "location": "Procedure",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "The minimization procedure alternates one step of the fixed-point scheme to",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "One pass makes a single dual step and does not finish the denoising. The figure also only repeated step 6 and the sentence above it. Removed",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Full verification against the PDF, equations and tables read as page images. Method implemented from the page text and run; printed snippet compiled and run against the page formulas. Mismatch and not-in-source items describe the page before the correction; the edited lines were checked again."
+}

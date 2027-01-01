@@ -23,10 +23,6 @@ relations:
     target: vins-mono
     confidence: medium
   - type: feeds_into
-    target: svo
-    confidence: medium
-    caution: "SVO uses inverse-compositional alignment, citing it through Baker and Matthews."
-  - type: feeds_into
     target: shi-tomasi-corner-detector
     confidence: high
     caution: "Shi-Tomasi derives the feature-selection threshold from the conditioning of the LK normal-equation matrix and adds a 6-DOF affine variant with dissimilarity monitoring."
@@ -168,6 +164,7 @@ The accumulators `a11, a12, a22` form the $2 \times 2$ structure tensor; `b1, b2
 - The estimate assumes a single coherent motion over $R$; windows straddling depth discontinuities or multiple motions land between the motions (Black-Anandan §2.1, generalized aperture problem).
 - Brightness consistency between $F$ and $G$ is assumed; an explicit linear photometric correction can be absorbed into the same quadratic form when exposure or gain differs between the images.
 - The translation, affine, and photometric variants share one derivation: linearise the residual, differentiate the squared error, solve the resulting normal equation, iterate.
+- Exchanging the roles of the image $F$ and the reference (template) $G$, and composing the warp with the inverted increment, makes the normal-equation matrix (the Gauss-Newton Hessian) constant, so that it is computed once. This requires warps that form a group; see [inverse compositional alignment](/atlas/inverse-compositional-alignment).
 - The method is the basis of sparse optical-flow trackers; the dense counterpart built on the same brightness-constancy constraint is Horn-Schunck (a separate, globally regularised method).
 - Replacing the squared photometric residual with a redescending M-estimator (Lorentzian or Geman-McClure) and minimising it by simultaneous over-relaxation within a graduated non-convexity (continuation) schedule yields a robust parametric-motion variant that handles multiple motions and outliers within $R$; see [black-anandan-robust-flow](/atlas/black-anandan-robust-flow). The same machinery extends to the piecewise-smooth dense flow case.
 

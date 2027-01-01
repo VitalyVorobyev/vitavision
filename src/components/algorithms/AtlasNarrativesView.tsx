@@ -1,30 +1,34 @@
 import { useMemo } from "react";
+import { Button, Empty } from "@vitavision/ui";
 import { narrativePages } from "../../generated/content-index.ts";
 import SeoHead from "../seo/SeoHead.tsx";
 import NarrativeCard from "../narratives/NarrativeCard.tsx";
 import AtlasViewTabs from "./AtlasViewTabs.tsx";
-import type { AlgorithmsView } from "../../hooks/useAlgorithmsFilters.ts";
+import { DomainSelect } from "./AtlasTable.tsx";
+import { domainOptions } from "../../lib/atlas/domainOptions.ts";
+import type { AlgorithmsFilters, AlgorithmsView } from "../../hooks/useAlgorithmsFilters.ts";
 
-/**
- * Narratives are long-form essays over a small curated graph — they have no
- * kind/tag/problem facets, so this view ignores the catalog filters entirely
- * and just lists what's published, newest first.
- */
-function NarrativesList() {
+interface NarrativesListProps {
+    /** A domain key, or `""` for any. */
+    domain: string;
+    onClear: () => void;
+}
+
+/** The published narratives of a domain, newest first. */
+function NarrativesList({ domain, onClear }: NarrativesListProps) {
     const entries = useMemo(
-        () => narrativePages.slice().sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
-        [],
+        () =>
+            narrativePages
+                .filter((n) => !domain || n.domains.includes(domain))
+                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+        [domain],
     );
 
     if (entries.length === 0) {
         return (
-            <div className="rounded-[10px] border border-dashed border-line px-6 py-12 text-center">
-                <p className="m-0 text-[14px] font-medium text-fg">Narratives are coming soon</p>
-                <p className="m-0 mt-1.5 text-[13px] text-fg-muted">
-                    Guided walks through the atlas — a handful of pages read in the order they actually build on each
-                    other.
-                </p>
-            </div>
+            <Empty action={domain ? <Button onClick={onClear}>Clear</Button> : undefined}>
+                {domain ? "No narrative is about this domain." : "No narratives yet."}
+            </Empty>
         );
     }
 
@@ -37,48 +41,45 @@ function NarrativesList() {
     );
 }
 
+const DOMAINS = domainOptions(narrativePages.flatMap((n) => n.domains));
+
 interface AtlasNarrativesViewProps {
     isDesktop: boolean;
-    view: AlgorithmsView;
+    filters: AlgorithmsFilters;
     setView: (view: AlgorithmsView) => void;
+    /** Writes filter changes to the URL (`?domain=`). */
+    patch: (changes: Partial<AlgorithmsFilters>) => void;
 }
 
-/** The Atlas narratives view — full-width, no sidebar/facets. */
-export default function AtlasNarrativesView({ isDesktop, view, setView }: AtlasNarrativesViewProps) {
-    if (isDesktop) {
-        return (
-            <div className="flex flex-1 flex-col">
-                <SeoHead
-                    title="Atlas narratives"
-                    description="Guided walks through the computer vision atlas — long-form essays over a curated constellation of pages and papers."
-                />
-                <main className="mx-auto w-full min-w-0 max-w-[1000px] flex-1 px-6 py-5">
-                    <div className="mb-1 flex items-baseline justify-between">
-                        <h1 className="text-[22px] font-bold -tracking-[0.4px]">Narratives</h1>
-                        <AtlasViewTabs view={view} onChange={setView} />
-                    </div>
-                    <p className="mb-4 text-[13px] text-fg-muted">
-                        Long-form walks through the atlas — a constellation of pages and papers, read in the order they
-                        build on each other.
-                    </p>
-                    <NarrativesList />
-                </main>
-            </div>
-        );
-    }
-
-    // Mobile narratives view — card list, no facets
+/** The Atlas narratives view: the published narratives, by domain. */
+export default function AtlasNarrativesView({ isDesktop, filters, setView, patch }: AtlasNarrativesViewProps) {
+    const { view, domain } = filters;
+    // A domain carried over from another view may have no narrative: it stays in the list all the same.
+    const options =
+        DOMAINS.some((d) => d.value === domain) || !domain
+            ? DOMAINS
+            : domainOptions([...DOMAINS.map((d) => d.value), domain]);
     return (
-        <div className="mx-auto w-full min-w-0 max-w-[640px] px-4 py-5">
+        <div className="flex flex-1 flex-col">
             <SeoHead
                 title="Atlas narratives"
                 description="Guided walks through the computer vision atlas — long-form essays over a curated constellation of pages and papers."
             />
-            <div className="mb-4 flex flex-col gap-3">
-                <h1 className="text-[22px] font-bold -tracking-[0.5px]">Narratives</h1>
-                <AtlasViewTabs view={view} onChange={setView} compact />
-            </div>
-            <NarrativesList />
+            <main
+                className={`mx-auto flex w-full min-w-0 flex-col gap-4 py-5 ${isDesktop ? "max-w-[1000px] flex-1 px-6" : "max-w-[640px] px-4"}`}
+            >
+                <div className={isDesktop ? "flex items-baseline justify-between" : "flex flex-col gap-3"}>
+                    <h1 className="text-[22px] font-bold -tracking-[0.4px]">Narratives</h1>
+                    <AtlasViewTabs view={view} onChange={setView} compact={!isDesktop} />
+                </div>
+                <DomainSelect
+                    value={domain}
+                    options={options}
+                    onChange={(d) => patch({ domain: d })}
+                    className="w-full sm:w-52"
+                />
+                <NarrativesList domain={domain} onClear={() => patch({ domain: "" })} />
+            </main>
         </div>
     );
 }

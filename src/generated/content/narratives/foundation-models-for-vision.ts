@@ -47,6 +47,7 @@ export const narrative: ResolvedNarrative = {
       "area": "substrate",
       "year": 2017,
       "quality": "canonical",
+      "domain": "representation-learning",
       "role": "origin",
       "takeaway": "Differentiable soft lookup over a set of values. Born as a translation alignment fix, it became the universal communication fabric of modern networks."
     },
@@ -59,6 +60,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/transformer",
       "area": "substrate",
       "year": 2017,
+      "domain": "representation-learning",
       "role": "origin",
       "takeaway": "Remove recurrence, keep attention: every position talks to every other position in parallel. The block diagram nearly every model in this story reuses."
     },
@@ -71,6 +73,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/knowledge-distillation",
       "area": "substrate",
       "year": 2015,
+      "domain": "representation-learning",
       "role": "recurring device",
       "takeaway": "Train a student on a teacher's softened outputs instead of hard labels. The idea resurfaces in this story four separate times, each time in a new costume.",
       "remark": "Watch this node: it bridges into DeiT (distillation token), DINO (self-distillation), DINOv2/v3 (model families), and student–teacher anomaly detection."
@@ -85,6 +88,7 @@ export const narrative: ResolvedNarrative = {
       "area": "backbone",
       "year": 2020,
       "quality": "canonical",
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "Cut the image into 16×16 patches, embed them as tokens, and run the standard transformer encoder. CNN inductive bias traded for data scale."
     },
@@ -97,6 +101,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/deit",
       "area": "backbone",
       "year": 2020,
+      "domain": "representation-learning",
       "role": "correction",
       "takeaway": "Same architecture as ViT, made competitive on ImageNet-1k alone by a heavy training recipe and a distillation token supervised by a convnet teacher."
     },
@@ -122,6 +127,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/self-supervised-learning",
       "area": "representation",
       "year": 2020,
+      "domain": "representation-learning",
       "role": "survey",
       "takeaway": "Agreement between two augmented views, with or without negatives: SimCLR, MoCo, BYOL and DINO are four answers to the same collapse problem."
     },
@@ -134,6 +140,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mae",
       "area": "representation",
       "year": 2021,
+      "domain": "representation-learning",
       "role": "alternative",
       "takeaway": "Mask 75% of patches and reconstruct the pixels. Cheap to pretrain and superb after fine-tuning — but its frozen features trail the contrastive/distillation family."
     },
@@ -146,6 +153,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/dino",
       "area": "representation",
       "year": 2021,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "Self-distillation with no labels: an EMA teacher, multi-crop views, centering + sharpening. Segmentation structure emerges in attention maps nobody supervised."
     },
@@ -159,6 +167,7 @@ export const narrative: ResolvedNarrative = {
       "area": "representation",
       "year": 2023,
       "quality": "canonical",
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "DINO plus iBOT at 142M curated images: the first self-supervised features that beat text-supervised rivals on dense tasks while staying frozen."
     },
@@ -171,6 +180,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/dinov3",
       "area": "representation",
       "year": 2025,
+      "domain": "representation-learning",
       "role": "frontier",
       "takeaway": "7B teacher, 1.7B images, and gram anchoring to stop patch features degrading over long schedules. One frozen backbone now rivals specialized fine-tuned pipelines."
     },
@@ -183,6 +193,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/clip",
       "area": "language",
       "year": 2021,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "Contrastive image–text pretraining on 400M pairs makes natural language the interface to visual representations: classification by prompt, not by taxonomy."
     },
@@ -195,6 +206,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/siglip-2",
       "area": "language",
       "year": 2025,
+      "domain": "representation-learning",
       "role": "frontier",
       "takeaway": "The CLIP recipe matured: sigmoid loss, multilingual data, and dense-feature objectives narrow the gap to self-supervised backbones on localization tasks."
     },
@@ -208,6 +220,7 @@ export const narrative: ResolvedNarrative = {
       "area": "language",
       "year": 2023,
       "quality": "canonical",
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Segmentation reframed as a promptable interface over an MAE-pretrained encoder and a billion masks. A mature supervised task becomes a foundation interface."
     },
@@ -219,6 +232,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/visual-anomaly-detection",
       "area": "anomaly",
+      "domain": "anomaly-detection",
       "role": "survey",
       "takeaway": "The design space where every foundation idea gets stress-tested: embeddings, memory banks, student–teacher pairs, and prompts, all judged by pixel-level AUROC."
     },
@@ -231,6 +245,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/uninformed-students",
       "area": "anomaly",
       "year": 2020,
+      "domain": "anomaly-detection",
       "role": "origin",
       "takeaway": "Distillation reversed: students regress a frozen teacher's descriptors, and where they fail to imitate is exactly where the anomaly is."
     },
@@ -243,6 +258,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/patchcore",
       "area": "anomaly",
       "year": 2022,
+      "domain": "anomaly-detection",
       "role": "milestone",
       "takeaway": "No training on the target class at all — a coreset memory bank of pretrained patch features and a nearest-neighbour distance is enough for near-saturated MVTec scores."
     },
@@ -255,6 +271,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/efficientad",
       "area": "anomaly",
       "year": 2023,
+      "domain": "anomaly-detection",
       "role": "milestone",
       "takeaway": "The student–teacher idea engineered to the millisecond regime: a distilled patch descriptor teacher and a loss-induced asymmetry, at industrial frame rates."
     },
@@ -280,6 +297,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/anomalyclip",
       "area": "anomaly",
       "year": 2023,
+      "domain": "anomaly-detection",
       "role": "frontier",
       "takeaway": "Learn object-agnostic prompts for generic normality and abnormality, so one model transfers across objects and even from industrial parts to medical images."
     },

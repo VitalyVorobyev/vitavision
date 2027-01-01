@@ -43,6 +43,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fast-normalized-cross-correlation",
       "area": "locate",
       "year": 1995,
+      "domain": "features",
       "role": "foundational",
       "takeaway": "Finds a template by its correlation coefficient at every position of a search window. The output is an image position; rotation, scale and perspective are outside the model."
     },
@@ -55,6 +56,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/shape-based-matching",
       "area": "locate",
       "year": 2001,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Finds a part by the directions of its edges and returns a position and an angle in the image, also when part of the object is hidden.",
       "remark": "The paper reports 1/22 pixel and 1/12 degree on real images, without the object, the image size or the error statistic."
@@ -68,6 +70,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/point-pair-feature-matching",
       "area": "locate",
       "year": 2010,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Finds the 3-D pose of a known object in a point cloud by voting with pairs of oriented points. It needs a model of the surface and no initial pose.",
       "remark": "The poses from the accumulator are approximate and are improved by clustering and averaging."
@@ -81,6 +84,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/object-pose-estimation",
       "area": "locate",
       "year": 2018,
+      "domain": "geometry",
       "role": "concept",
       "takeaway": "Surveys methods that return the full pose of an object in the camera frame, including learned ones that accept an object at test time from a CAD model or a set of reference images.",
       "remark": "The BOP benchmark counts a pose as correct with a misalignment tolerance of 20 mm by default."
@@ -94,6 +98,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/trujillo-partial-area-edge",
       "area": "measure",
       "year": 2013,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Places an edge inside a pixel from the areas the two sides cover. It refines edge pixels that are already known and needs a window with one edge and two homogeneous sides."
     },
@@ -106,6 +111,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/pose-estimation",
       "area": "measure",
       "year": 2009,
+      "domain": "geometry",
       "role": "concept",
       "takeaway": "Turns measured image points and a known 3-D model into the pose of the camera. Needs the intrinsics, and a planar target often leaves two local minima.",
       "remark": "The pose is the feature that position-based servoing regulates, and its noise enters the control law."
@@ -120,6 +126,7 @@ export const narrative: ResolvedNarrative = {
       "area": "relate",
       "year": 1995,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "concept",
       "takeaway": "Gives the fixed transform between the camera and the robot hand. A pose measured by the camera passes through it before the robot can use it.",
       "remark": "In visual servoing a coarse estimate of the same transform is often sufficient."
@@ -134,6 +141,7 @@ export const narrative: ResolvedNarrative = {
       "area": "relate",
       "year": 1989,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Solves for the rotation first and the translation second. The error of the translation is dominated by the rotation error times the distance from camera to target, and by the travel of the gripper between stations.",
       "remark": "The robot's own positioning error can be very large and dominate, so the robot may need calibration first."
@@ -147,6 +155,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/visual-servoing",
       "area": "guide",
       "year": 2006,
+      "domain": "geometry",
       "role": "concept",
       "takeaway": "Uses the image in the feedback loop of the robot. Schemes differ in whether the error is formed between poses, between image features, between both, or between whole images."
     },
@@ -159,6 +168,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/image-based-visual-servoing",
       "area": "guide",
       "year": 1992,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Forms the error between current and desired image features. Depths and the hand-eye transform enter only where the error is turned into a velocity; the intrinsics also enter the feature coordinates."
     },
@@ -171,6 +181,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/hybrid-2-5d-visual-servoing",
       "area": "guide",
       "year": 1999,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Regulates a rotation from a homography and the image position of one point. Under errors of the intrinsics the estimated error is zero exactly when the true one is.",
       "remark": "The analysis assumes that the intrinsics do not change after the desired image is acquired."
@@ -184,6 +195,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/photometric-visual-servoing",
       "area": "guide",
       "year": 2011,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Uses the intensity of every pixel as the error, so no feature is located at all. In the comparison of the paper it ends 0.07 mm from the goal, below the robot precision of 0.1 mm, against 0.87 and 1.28 mm with SURF points.",
       "remark": "Only local convergence is established."

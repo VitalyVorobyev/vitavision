@@ -24,6 +24,9 @@ export interface EdgeGeometry {
     labelY: number;
     start: ExitPoint;
     end: ExitPoint;
+    /** Control points of the cubic from `start` to `end`. */
+    c1: { x: number; y: number };
+    c2: { x: number; y: number };
 }
 
 /** Where a straight line from the box's center toward (toX, toY) crosses the box's border. */
@@ -83,5 +86,7 @@ export function buildEdge(centerBox: Box, nodeBox: Box): EdgeGeometry {
         labelY: start.y * 0.38 + end.y * 0.62,
         start,
         end,
+        c1,
+        c2,
     };
 }

@@ -49,6 +49,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/lucas-kanade",
       "area": "foundations",
       "year": 1981,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Linearises the residual between two images and solves a normal equation per iteration; convergence holds only inside the basin of the linearisation, which is why coarse-to-fine extends the range.",
       "remark": "Brightness consistency between the two images is assumed."
@@ -62,6 +63,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/icp-registration",
       "area": "foundations",
       "year": 1992,
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "Alternates closest-point matching with a least-squares rigid motion. It converges only to a local minimum and is not useful when the data contain many points absent from the model."
     },
@@ -75,6 +77,7 @@ export const narrative: ResolvedNarrative = {
       "area": "foundations",
       "year": 2000,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Joint refinement of cameras and 3-D points under a reprojection cost, maximum-likelihood under i.i.d. Gaussian image noise. The slot that every later system fills with its own variant."
     },
@@ -87,6 +90,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fast-corner-detector",
       "area": "indirect",
       "year": 2006,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Segment test on a 16-pixel ring: a corner when N contiguous ring pixels are all brighter or all darker than the centre by a margin t. Its output depends on the threshold t."
     },
@@ -99,6 +103,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/monoslam",
       "area": "filters",
       "year": 2007,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "One full-covariance EKF over camera and map. The O(N^2) covariance bounds the map to about 100 features at 30 Hz; the covariance correlations are what let a loop closure pull many features into place."
     },
@@ -111,6 +116,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/msckf",
       "area": "inertial",
       "year": 2007,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Keeps a sliding window of camera poses and no feature positions: each lost track becomes a constraint on poses by nullspace projection. No map and no loop closure, so error accumulates.",
       "remark": "Its 3.2 km experiment ended about 10 m (0.31%) from the true position, without GPS or loop closure."
@@ -124,6 +130,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/ptam",
       "area": "indirect",
       "year": 2007,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Tracker and mapper in two threads; the mapper refines keyframes by Tukey-robust bundle adjustment. Practical limit about 6000 points and 150 keyframes; not designed to close large loops."
     },
@@ -136,6 +143,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/kinectfusion",
       "area": "dense",
       "year": 2011,
+      "domain": "depth",
       "role": "milestone",
       "takeaway": "Tracks each depth frame by point-to-plane ICP against a surface raycast from a fused volume, with no global optimisation. A planar scene leaves three of six degrees of freedom unconstrained."
     },
@@ -148,6 +156,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/orb",
       "area": "indirect",
       "year": 2011,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Oriented FAST-9 on a 5-level sqrt(2) pyramid with a 256-bit rBRIEF descriptor; invariant to in-plane rotation only. Gives later SLAM systems one feature for tracking, mapping and recognition."
     },
@@ -160,6 +169,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/lsd-slam",
       "area": "direct",
       "year": 2014,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Tracks image intensities against semi-dense inverse depth maps; keyframes joined by sim(3) edges that represent scale drift. Starts from a random depth map and needs translation to lock on."
     },
@@ -172,6 +182,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/svo",
       "area": "direct",
       "year": 2014,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Sparse photometric alignment of small patches, then feature alignment and reprojection-error refinement, with a depth filter per candidate point. Reports above 300 fps on a laptop in its fast setting."
     },
@@ -184,6 +195,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/orb-slam",
       "area": "indirect",
       "year": 2015,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Three threads with ORB as the single feature; a covisibility graph keeps work local and a Sim(3) pose graph closes loops. On KITTI 09 an Essential Graph cut error from 48.77 m to 8.36 m."
     },
@@ -196,6 +208,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/orb-slam2",
       "area": "indirect",
       "year": 2017,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "The same system for rectified stereo and RGB-D input via close, far and monocular keypoints, plus a fourth thread for full bundle adjustment after a loop closure."
     },
@@ -208,6 +221,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/dso",
       "area": "direct",
       "year": 2018,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Joint photometric optimisation of poses, intrinsics, brightness and inverse depths in a sliding window of keyframes. Pure odometry with no loop closure; likely fails when geometric noise exceeds 1.5."
     },
@@ -220,6 +234,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/vins-mono",
       "area": "inertial",
       "year": 2018,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Tightly coupled sliding window of visual and IMU pre-integration residuals with a 4-DOF pose graph, since roll and pitch are observable with an IMU. Estimates camera-IMU extrinsics online."
     },
@@ -232,6 +247,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/raft",
       "area": "dense",
       "year": 2020,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Refines one fixed-resolution flow field with a weight-tied convolutional GRU over an all-pairs correlation volume. A learned update replaces the hand-derived descent step of variational flow."
     },
@@ -244,6 +260,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/orb-slam3",
       "area": "indirect",
       "year": 2021,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Adds MAP-based IMU initialisation and the Atlas of disconnected maps merged by welding bundle adjustment. Reports 0.043 m against VINS-Mono's 0.110 m on EuRoC monocular-inertial, in its own table."
     },
@@ -256,6 +273,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/droid-slam",
       "area": "dense",
       "year": 2021,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "RAFT-style recurrent update whose state is poses and per-pixel inverse depth; a differentiable dense bundle adjustment layer solves each step by Gauss-Newton with a Schur complement. Needs 24 GB for the global backend."
     },

@@ -1,43 +1,15 @@
-// Camera constants and helpers for NarrativeCanvas's walkthrough framing.
+// Camera helpers for NarrativeCanvas.
 //
-// The canvas opens with the whole constellation fitted (BL-039), exactly as the fit-to-view
-// control frames it. A walkthrough step frames its focused chips instead, never below the
-// legibility floor defined here (BL-034), so a step's titles stay readable without zooming.
+// The canvas opens with the whole map in view (BL-039), which `arrangeLens` lays out to be readable
+// at that scale. A map too large for its canvas opens on its beginning instead; a walkthrough step
+// frames its cards. Neither goes below the smallest legible scale (BL-034).
 //
 // No React, no DOM.
 
 import type { ViewportBounds } from "../graph/useViewport.ts";
+import { MAP_PADDING, MIN_LEGIBLE_SCALE, type NarrativeMap, type Size } from "./arrangeLens.ts";
 
-// ── Legibility floor ─────────────────────────────────────────────────────────
-
-/**
- * CSS font-size (plane/content px) of a chip's title label — must match the
- * `text-[12px]` class on `NodeChip`'s title `<span>` in NarrativeCanvas.tsx.
- * A CSS pixel here is one content unit at camera scale 1, so this is also the
- * label's on-screen size at scale 1.
- */
-export const NARRATIVE_LABEL_FONT_PX = 12;
-
-/**
- * Smallest on-screen label size (px) a reader can make out without zooming
- * in first. ~11px is the commonly cited floor for body-adjacent UI text
- * (WCAG-adjacent readability guidance); below it, a title reads as a grey
- * smudge rather than words.
- */
-export const NARRATIVE_LABEL_LEGIBILITY_FLOOR_PX = 11;
-
-/**
- * Minimum camera scale that keeps the chip title legible: at this scale, a
- * `NARRATIVE_LABEL_FONT_PX` label renders at exactly
- * `NARRATIVE_LABEL_LEGIBILITY_FLOOR_PX` on screen. Derived, not hard-coded —
- * change either constant above and this follows.
- */
-export const NARRATIVE_MIN_LEGIBLE_SCALE = NARRATIVE_LABEL_LEGIBILITY_FLOOR_PX / NARRATIVE_LABEL_FONT_PX;
-
-/** Cap applied when framing a walkthrough step's focus box — never zoom in past 1x on a tight cluster. */
-export const NARRATIVE_STEP_MAX_SCALE = 1;
-
-/** Union bounding box of one or more chip boxes (already in `nodeBox`'s content space). */
+/** Union bounding box of one or more card boxes. */
 export function unionBox(boxes: readonly ViewportBounds[]): ViewportBounds | null {
     if (boxes.length === 0) return null;
     return {
@@ -46,4 +18,16 @@ export function unionBox(boxes: readonly ViewportBounds[]): ViewportBounds | nul
         maxX: Math.max(...boxes.map((b) => b.maxX)),
         maxY: Math.max(...boxes.map((b) => b.maxY)),
     };
+}
+
+/** What the map opens on: all of it, or as much of its beginning as the canvas shows legibly. */
+export function openingBounds(
+    { width, height, scale }: Pick<NarrativeMap, "width" | "height" | "scale">,
+    canvas: Size,
+): ViewportBounds {
+    const whole = { minX: 0, minY: 0, maxX: width, maxY: height };
+    // The opening scale comes out of a division: leave room for its rounding.
+    if (scale > MIN_LEGIBLE_SCALE - 1e-6) return whole;
+    const shown = (side: number) => side / MIN_LEGIBLE_SCALE - 2 * MAP_PADDING;
+    return { ...whole, maxX: Math.min(width, shown(canvas.w)), maxY: Math.min(height, shown(canvas.h)) };
 }

@@ -206,7 +206,7 @@ describe("AtlasPeopleView", () => {
 
     it("shows an empty state whose Clear button resets the filters", () => {
         renderView("/atlas?view=people&q=zzzz");
-        expect(screen.getByText("No matches")).toBeInTheDocument();
+        expect(screen.getByText("Nobody matches these filters.")).toBeInTheDocument();
         fireEvent.click(screen.getByRole("button", { name: "Clear" }));
         expect(bodyNames()).toHaveLength(3);
         expect(screen.getByTestId("search")).not.toHaveTextContent("q=");

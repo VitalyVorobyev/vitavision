@@ -14,7 +14,7 @@ export default function AlgorithmIndex() {
     const isDesktop = useMediaQuery("(min-width: 1024px)", true);
 
     if (filters.view === "narratives") {
-        return <AtlasNarrativesView isDesktop={isDesktop} view={filters.view} setView={setView} />;
+        return <AtlasNarrativesView isDesktop={isDesktop} filters={filters} setView={setView} patch={patch} />;
     }
 
     if (filters.view === "graph") {

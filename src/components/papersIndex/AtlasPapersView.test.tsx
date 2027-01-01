@@ -77,6 +77,16 @@ const scholarly: ScholarlyIndex = {
             narratives: [],
             usedIn: [],
         },
+        // Its reference list was not read.
+        orphan: {
+            primaryPages: [],
+            citingPages: [],
+            cites: [],
+            citesKnown: false,
+            citedBy: [],
+            narratives: [],
+            usedIn: [],
+        },
     },
     authors: {},
     coauthorPapers: {},
@@ -124,7 +134,8 @@ describe("AtlasPapersView", () => {
         renderView();
         expect(screen.getByRole("link", { name: "ResNet" })).toHaveAttribute("href", "/atlas/resnet-page");
         expect(screen.getByText("+1")).toBeInTheDocument();
-        expect(screen.getAllByText("—")).toHaveLength(2);
+        // Two papers without a page, one of them without citation data.
+        expect(screen.getAllByText("—")).toHaveLength(3);
         // No anchor nests another anchor.
         expect(document.querySelectorAll("a a")).toHaveLength(0);
     });
@@ -212,9 +223,16 @@ describe("AtlasPapersView", () => {
         expect(screen.getByRole("columnheader", { name: /^Pages/ })).toHaveAttribute("aria-sort", "ascending");
     });
 
+    it("filters by years from the URL, and says when a paper's references were not read", () => {
+        renderView("/atlas?view=papers&years=2005-2012");
+        expect(titles()).toEqual(["/papers/orphan"]);
+        expect(screen.getByRole("combobox", { name: "From year" })).toHaveTextContent("2005");
+        expect(screen.getByText(/· No citation data$/)).toBeInTheDocument();
+    });
+
     it("shows an empty state whose Clear button resets the filters", () => {
         renderView("/atlas?view=papers&q=zzzz");
-        expect(screen.getByText("No matches")).toBeInTheDocument();
+        expect(screen.getByText("No paper matches these filters.")).toBeInTheDocument();
         fireEvent.click(screen.getByRole("button", { name: "Clear" }));
         expect(titles()).toHaveLength(3);
     });

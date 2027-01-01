@@ -40,17 +40,19 @@ export interface PeopleNetworkProps {
     /** Focused person (canonical author id) or undefined for the overview. */
     focusId: string | undefined;
     onFocusChange: (id: string | undefined) => void;
-    /** The People view's shared Era / Domain filters: authors outside them are dimmed. */
+    /** The People view's shared Era / Domain / Family filters: authors outside them are dimmed. */
     era: Era;
     /** A domain key, or `""` for any. */
     domain: string;
+    /** A family id, or `""` for any. */
+    family: string;
 }
 
 const FOCUS_MAX_SCALE = 3;
 const FIT_PADDING = 64;
 const FIT_SCALE_MIN = 0.25;
 
-export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: PeopleNetworkProps) {
+export default function PeopleNetwork({ focusId, onFocusChange, era, domain, family }: PeopleNetworkProps) {
     const { index: scholarly, status } = useScholarlyIndex();
     const authorsIdx = useAuthorsIndex();
     const isPhone = useMediaQuery("(max-width: 767px)");
@@ -73,7 +75,8 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
         renderNodes,
         labelPeople,
         cameraBounds,
-    } = useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain });
+        matches,
+    } = useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain, family });
 
     // Keep the URL/parent in sync when focusId turns out to be an alias.
     useEffect(() => {
@@ -164,7 +167,9 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
                 contentPerScreenPx: frame.contentPerScreenPx,
             };
         }
-        const candidates = selectOverviewLabelCandidates(labelPeople, labelMode);
+        // Under a filter the names are those of the people it leaves.
+        const named = matches ? labelPeople.filter((p) => matches.has(p.id)) : labelPeople;
+        const candidates = selectOverviewLabelCandidates(named, labelMode);
         return {
             labels: layoutLabels(candidates, canvas, reserved, frame.contentPerScreenPx, { measure }),
             unlabelledTies: [] as CoauthorTie[],
@@ -172,6 +177,7 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
         };
     }, [
         labelPeople,
+        matches,
         activeFocusId,
         ties,
         labelMode,
@@ -236,6 +242,7 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
                     labels={canvasLabels}
                     adjacency={adjacency}
                     ringIds={ringIds}
+                    matches={matches}
                     focusId={activeFocusId}
                     hoveredId={hoveredId}
                     onHover={setHoveredId}
@@ -259,7 +266,9 @@ export default function PeopleNetwork({ focusId, onFocusChange, era, domain }: P
                                     bounds={bounds}
                                     view={view}
                                     vp={vp}
-                                    dimId={(id) => Boolean(activeFocusId) && !hotIds.has(id)}
+                                    dimId={(id) =>
+                                        (Boolean(activeFocusId) && !hotIds.has(id)) || matches?.has(id) === false
+                                    }
                                 />
                             )}
                             <Legend isPhone={isPhone} />

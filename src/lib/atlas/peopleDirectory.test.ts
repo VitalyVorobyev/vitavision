@@ -93,7 +93,7 @@ const PAPERS: PapersById = {
 
 const ROWS = buildPeopleRows(SCHOLARLY, AUTHORS, PAPERS);
 const ids = (rows: { id: string }[]) => rows.map((r) => r.id);
-const NO_FILTER = { query: "", domain: "", era: "all" } as const;
+const NO_FILTER = { query: "", domain: "", family: "", era: "all" } as const;
 
 describe("buildPeopleRows", () => {
     it("joins scholarly domain/page stats with author display fields", () => {
@@ -141,9 +141,18 @@ describe("filterPeopleRows", () => {
         ]);
     });
 
+    it("matches a family filter against ANY of the families of the person's papers", () => {
+        const rows = ROWS.map((r) => (r.id === "ross" ? { ...r, families: ["local-features", "depth"] } : r));
+        expect(ids(filterPeopleRows(rows, { ...NO_FILTER, family: "depth" }))).toEqual(["ross"]);
+    });
+
     it("ANDs search, domain and era", () => {
-        expect(ids(filterPeopleRows(ROWS, { query: "r-cnn", domain: "detection", era: "2012plus" }))).toEqual(["ross"]);
-        expect(ids(filterPeopleRows(ROWS, { query: "r-cnn", domain: "detection", era: "pre2000" }))).toEqual([]);
+        expect(
+            ids(filterPeopleRows(ROWS, { ...NO_FILTER, query: "r-cnn", domain: "detection", era: "2012plus" })),
+        ).toEqual(["ross"]);
+        expect(
+            ids(filterPeopleRows(ROWS, { ...NO_FILTER, query: "r-cnn", domain: "detection", era: "pre2000" })),
+        ).toEqual([]);
     });
 });
 

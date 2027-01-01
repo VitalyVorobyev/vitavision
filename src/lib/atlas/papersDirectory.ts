@@ -11,6 +11,8 @@ import type { ScholarlyIndex } from "./scholarlyTypes.ts";
 import { paperNicknameTags, shortAuthorList } from "./paperView.ts";
 import { directed, type TableOrder } from "./tableOrder.ts";
 import { domainOptions, orderDomains } from "./domainOptions.ts";
+import { familiesOfPaper } from "./paperFamilies.ts";
+import { inYears, type YearRange } from "./yearRange.ts";
 import { normalizeSearchText, searchHaystack } from "./searchText.ts";
 
 export interface PaperPageTag {
@@ -31,8 +33,12 @@ export interface PaperRow {
     pageCount: number;
     /** Domains of those pages (raw domain keys, canonical order). */
     domains: string[];
+    /** Method families (see `familiesOfPaper`), in the order of families.yaml. */
+    families: string[];
     /** Registry papers citing this one (`ScholarlyPaper.citedBy.length`). */
     citedByCount: number;
+    /** False when no reference list of the paper was read. */
+    citesKnown: boolean;
     hasPage: boolean;
     /** Normalized title, venue, author names and id nickname: the haystack of the search box. */
     search: string;
@@ -65,7 +71,9 @@ export function buildPaperRows(papers: PapersById, scholarly: ScholarlyIndex | u
             primaryPages,
             pageCount: pageSlugs.size,
             domains: orderDomains(domains),
+            families: familiesOfPaper(sp),
             citedByCount: sp?.citedBy.length ?? 0,
+            citesKnown: sp?.citesKnown ?? true,
             hasPage: primaryPages.length > 0,
             search: searchHaystack([p.title, p.venue, ...p.authors, ...paperNicknameTags(p.id)]),
         };
@@ -78,16 +86,24 @@ export interface PapersFilterState {
     query: string;
     /** `""` = any domain. */
     domain: string;
+    /** `""` = any family. */
+    family: string;
+    years: YearRange;
     page: PapersFilter;
 }
 
-/** Search, domain-of-citing-pages, and has/lacks-a-page filter, ANDed. */
-export function filterPaperRows(rows: PaperRow[], { query, domain, page }: PapersFilterState): PaperRow[] {
+/** Search, domain-of-citing-pages, family, years, and has/lacks-a-page filter, ANDed. */
+export function filterPaperRows(
+    rows: PaperRow[],
+    { query, domain, family, years, page }: PapersFilterState,
+): PaperRow[] {
     const needle = normalizeSearchText(query.trim());
     return rows.filter(
         (r) =>
             (page === "all" || r.hasPage === (page === "has-page")) &&
             (!domain || r.domains.includes(domain)) &&
+            (!family || r.families.includes(family)) &&
+            inYears(years, r.year) &&
             (!needle || r.search.includes(needle)),
     );
 }
@@ -95,6 +111,22 @@ export function filterPaperRows(rows: PaperRow[], { query, domain, page }: Paper
 /** Domains of the pages citing any paper, in the Atlas's canonical domain order. */
 export function paperDomainOptions(rows: PaperRow[]): { value: string; label: string }[] {
     return domainOptions(rows.flatMap((r) => r.domains));
+}
+
+/** The years papers were published in, newest first, as the options of the two ends of a range. An
+ *  end offers no year beyond the other. */
+export function paperYearOptions(
+    rows: PaperRow[],
+    { from, to }: YearRange,
+): Record<"from" | "to", { value: string; label: string }[]> {
+    const years = [...new Set([...rows.map((r) => r.year), ...[from, to].filter((y) => y !== null)])].sort(
+        (a, b) => b - a,
+    );
+    const options = (list: number[]) => list.map((y) => ({ value: String(y), label: String(y) }));
+    return {
+        from: options(years.filter((y) => to === null || y <= to)),
+        to: options(years.filter((y) => from === null || y >= from)),
+    };
 }
 
 /** `cited` = Pages + Papers: the "Without page" default, a column only on the phone layout. */

@@ -44,6 +44,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/epipolar-geometry",
       "area": "geometry",
+      "domain": "geometry",
       "role": "bridge",
       "takeaway": "A point seen in one view must lie on a specific line in the other, fixed entirely by camera position — the constraint every algorithm below tests residuals against, reducing 2-D correspondence search to a 1-D line search."
     },
@@ -56,6 +57,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/svd-null-space",
       "area": "algebra",
       "year": 1981,
+      "domain": "geometry",
       "role": "survey",
       "takeaway": "Stack one homogeneous linear equation per correspondence and take the design matrix's smallest right-singular vector — the shared computational step behind every linear estimator here, from the 8-point algorithm to the homography DLT."
     },
@@ -69,6 +71,7 @@ export const narrative: ResolvedNarrative = {
       "area": "algebra",
       "year": 1981,
       "quality": "historical",
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "Eight calibrated correspondences fix the essential matrix Q=R·skew(T) up to scale via one linear solve, replacing Thompson's iterative five-point method — but only for calibrated coordinates, where conditioning is not yet a problem.",
       "remark": "Preserved as quality: historical — the citation root for the bilinear epipolar constraint, superseded for practical use by the next node."
@@ -81,6 +84,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/dlt-normalisation",
       "area": "numerics",
+      "domain": "geometry",
       "role": "survey",
       "takeaway": "Translate each point set to its centroid and rescale so the mean distance to the origin is √2 before running any DLT — a two-line fix that drops the design matrix's condition number by roughly eight orders of magnitude."
     },
@@ -93,6 +97,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fundamental-matrix-eight-point",
       "area": "numerics",
       "year": 1997,
+      "domain": "geometry",
       "role": "fix",
       "takeaway": "Applies Longuet-Higgins's linear system to uncalibrated pixel coordinates by preconditioning with normalisation first, turning a system with condition number ~10^11–10^13 into one within experimental reach of the iterative gold standard.",
       "remark": "Not a minimal solver — RANSAC's per-hypothesis sampler uses the 7-point (or 5-point, calibrated) minimal solution; the normalised 8-point is the non-minimal refinement step on the consensus set."
@@ -105,6 +110,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/ransac",
       "area": "robust",
+      "domain": "geometry",
       "role": "survey",
       "takeaway": "Organises the modern robust-estimation family along four independent axes — sampling, verification, local optimisation, and threshold treatment — that the founding paper and its three major extensions each specialise differently."
     },
@@ -117,6 +123,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fischler-bolles-ransac",
       "area": "robust",
       "year": 1981,
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "Draws a minimal random sample, instantiates a candidate model, counts consensus inliers within a fixed threshold, and keeps the largest consensus set — inverting the classical fit-then-prune regression paradigm entirely."
     },
@@ -129,6 +136,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/lo-ransac",
       "area": "robust",
       "year": 2003,
+      "domain": "geometry",
       "role": "correction",
       "takeaway": "Runs a local-optimization refit whenever a new best hypothesis appears, correcting the false assumption that a minimal-sample model already matches every inlier — reaching the same termination guarantee in two to three times fewer samples."
     },
@@ -141,6 +149,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/raguram-usac",
       "area": "robust",
       "year": 2013,
+      "domain": "geometry",
       "role": "survey",
       "takeaway": "Decomposes practical RANSAC into four independently swappable modules — PROSAC sampling, SPRT verification, LO-RANSAC local optimisation, DEGENSAC degeneracy handling — behind one SPRT-corrected stopping criterion, still on a fixed threshold.",
       "remark": "DEGENSAC's model-completion step covers only fundamental-matrix planar degeneracy in USAC-1.0; homography and essential-matrix degeneracy modules are not bundled."
@@ -154,6 +163,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/barath-magsac",
       "area": "thresholds",
       "year": 2019,
+      "domain": "geometry",
       "role": "frontier",
       "takeaway": "Treats the noise scale σ as a random variable on [0, σ_max] and marginalises the RANSAC quality function over it instead of testing against one fixed threshold, then refits by iteratively reweighted least squares.",
       "remark": "Reuses USAC's SPRT pre-screen and PROSAC sampling; the σ-consensus loop replaces only the threshold-and-refit step, not the sampling or verification stages."

@@ -43,6 +43,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/pinhole-camera-model",
       "area": "model",
       "year": 2000,
+      "domain": "image-formation",
       "role": "origin",
       "takeaway": "Projects a 3-D point through a single centre onto the image plane via the map to scale K[R|t]M; the five-DOF intrinsic matrix K and per-view (R,t) are what a pinhole calibration recovers, and depth is what the projection discards."
     },
@@ -54,6 +55,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/homography",
       "area": "model",
+      "domain": "geometry",
       "role": "bridge",
       "takeaway": "A 3x3 matrix mapping a planar target's surface to the image up to scale; Zhang, Sturm-Maybank, and Kannala-Brandt all estimate one homography per view; the first two read K and the pose from it, Kannala-Brandt only the pose."
     },
@@ -65,6 +67,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/camera-distortion-models",
       "area": "model",
+      "domain": "image-formation",
       "role": "survey",
       "takeaway": "Surveys the lineage from Tsai's single radial term, through Weng's full radial-plus-tangential Brown-Conrady polynomial and Zhang's two-term radial, to Kannala-Brandt's odd-power polynomial in incidence angle, the only one that stays finite past 90 degrees."
     },
@@ -78,6 +81,7 @@ export const narrative: ResolvedNarrative = {
       "area": "fit",
       "year": 2000,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "bridge",
       "takeaway": "Joint nonlinear least-squares refinement of intrinsics, distortion, and per-view extrinsics against total reprojection error; most calibration methods below end in such a solve, usually by Levenberg-Marquardt and often from a closed-form linear start."
     },
@@ -91,6 +95,7 @@ export const narrative: ResolvedNarrative = {
       "area": "target",
       "year": 1987,
       "quality": "historical",
+      "domain": "calibration",
       "role": "origin",
       "takeaway": "Recovers extrinsics and image scale linearly via the radial-alignment constraint from a precision 3-D fixture built to roughly 0.1x the desired accuracy, then refines focal length, depth, and one radial term by a short nonlinear solve.",
       "remark": "quality: historical. Superseded for practical use by Zhang's planar method; preserved as the citation root for Tsai-Lenz hand-eye calibration and for the radial-alignment-constraint trick itself."
@@ -104,6 +109,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/sturm-plane-based-calibration",
       "area": "target",
       "year": 1999,
+      "domain": "calibration",
       "role": "alternative",
       "takeaway": "Derives the identical two IAC-on-homography constraints as Zhang, independently, at CVPR 1999, adding an exhaustive singularity catalogue (Tables 1-2) and a variable-intrinsics extension for zooming cameras that Zhang's method does not attempt."
     },
@@ -117,6 +123,7 @@ export const narrative: ResolvedNarrative = {
       "area": "target",
       "year": 2000,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Replaces Tsai's precision 3-D fixture with three or more views of one printed planar pattern at unknown poses, solving two linear constraints on the image of the absolute conic per view by one SVD, then polishing by bundle adjustment."
     },
@@ -129,6 +136,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/heikkila-four-step-calibration",
       "area": "fit",
       "year": 1997,
+      "domain": "calibration",
       "role": "bridge",
       "takeaway": "Fits two radial and two tangential terms from known 3-D control points in four steps, correcting the bias of circular marks and adding a fitted inverse that undistorts images without iteration."
     },
@@ -142,6 +150,7 @@ export const narrative: ResolvedNarrative = {
       "area": "target",
       "year": 2011,
       "quality": "canonical",
+      "domain": "targets",
       "role": "alternative",
       "takeaway": "A small square tag with a coded payload; given the focal lengths and the tag size, the homography from its four corners factors into the tag's 6 DOF pose."
     },
@@ -155,6 +164,7 @@ export const narrative: ResolvedNarrative = {
       "area": "target",
       "year": 2014,
       "quality": "canonical",
+      "domain": "targets",
       "role": "alternative",
       "takeaway": "Square binary markers from a dictionary spread far apart in Hamming distance under rotation, so that a few misread bits can be corrected; pose from the corners assumes a calibrated camera."
     },
@@ -167,6 +177,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mei-rives-omni-calibration",
       "area": "beyond",
       "year": 2007,
+      "domain": "calibration",
       "role": "alternative",
       "takeaway": "Calibrates central omnidirectional cameras from planar grids with the unified sphere model, one mirror parameter, followed by radial and tangential distortion and a generalised camera matrix."
     },
@@ -179,6 +190,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/steger-tilt-lens-camera-model",
       "area": "beyond",
       "year": 2017,
+      "domain": "calibration",
       "role": "correction",
       "takeaway": "Adds a tilt homography after lens distortion for tilted lenses, entocentric or telecentric, and calibrates it from planar circular marks, stating which parameters each configuration cannot determine."
     },
@@ -191,6 +203,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/scaramuzza-omni-calibration",
       "area": "beyond",
       "year": 2006,
+      "domain": "calibration",
       "role": "alternative",
       "takeaway": "Fits a Taylor polynomial in image radius for any central catadioptric or fisheye camera from planar checkerboard views alone, assuming only a single effective viewpoint; no pinhole and no lens model is required a priori."
     },
@@ -204,6 +217,7 @@ export const narrative: ResolvedNarrative = {
       "area": "beyond",
       "year": 2006,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Replaces the pinhole's r=f*tan(theta), which diverges at 90 degrees, with an odd-power polynomial in the incidence angle spanning conventional, wide-angle, and fisheye lenses past 180 degrees FOV, under one Zhang-style planar calibration."
     },

@@ -12,9 +12,11 @@ export interface NetworkEdgesProps {
     positions: Map<string, NetworkPoint>;
     focusId: string | undefined;
     ringIds: Set<string>;
+    /** The people the filters leave, `null` without one: the lines to the others are faint. */
+    matches: Set<string> | null;
 }
 
-export function NetworkEdges({ edges, positions, focusId, ringIds }: NetworkEdgesProps) {
+export function NetworkEdges({ edges, positions, focusId, ringIds, matches }: NetworkEdgesProps) {
     const lines = useMemo(() => {
         return edges.map(([a, b, shared]) => {
             const pa = positions.get(a);
@@ -23,6 +25,7 @@ export function NetworkEdges({ edges, positions, focusId, ringIds }: NetworkEdge
             const hot = focusId !== undefined && (a === focusId || b === focusId);
             const touchesRing = ringIds.has(a) || ringIds.has(b);
             const opacity = hot ? 0.75 : focusId !== undefined ? (touchesRing ? 0.12 : 0.3) : 0.35;
+            const out = matches !== null && !(matches.has(a) && matches.has(b));
             const width = hot ? 1 + shared * 0.5 : 0.7;
             return (
                 <line
@@ -33,12 +36,12 @@ export function NetworkEdges({ edges, positions, focusId, ringIds }: NetworkEdge
                     y2={pb.y}
                     stroke="currentColor"
                     className={hot ? "text-fg" : "text-fg-subtle"}
-                    strokeOpacity={opacity}
+                    strokeOpacity={out ? opacity * 0.3 : opacity}
                     strokeWidth={width}
                 />
             );
         });
-    }, [edges, focusId, ringIds, positions]);
+    }, [edges, focusId, ringIds, matches, positions]);
 
     return <>{lines}</>;
 }

@@ -25,7 +25,8 @@ function PageBadge({ row }: { row: PaperRow }) {
     );
 }
 
-const byline = (r: PaperRow) => [r.authorsShort, r.venue].filter(Boolean).join(" · ");
+const byline = (r: PaperRow) =>
+    [r.authorsShort, r.venue, r.citesKnown ? "" : "No citation data"].filter(Boolean).join(" · ");
 
 /** Desktop: title over byline, each one line (the windowed row is fixed-height). */
 function PaperCell({ row }: { row: PaperRow }) {
@@ -80,7 +81,12 @@ const PAPERS: Column<PaperRow> = {
     width: "5.5rem",
     sortable: true,
     firstSort: "descending",
-    cell: (r) => <Count value={r.citedByCount} />,
+    cell: (r) =>
+        r.citedByCount === 0 && !r.citesKnown ? (
+            <span className="text-fg-subtle">—</span>
+        ) : (
+            <Count value={r.citedByCount} />
+        ),
 };
 
 const TITLE: Column<PaperRow> = { key: "title", header: "Paper", sortable: true, cell: (r) => <PaperCell row={r} /> };

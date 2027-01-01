@@ -27,10 +27,6 @@ export default function StoryRail({ steps, index, chapters, nodesById, areas, on
         return (
             <div className="rounded-panel border border-line bg-surface p-3.5">
                 <h2 className="m-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">Walkthrough</h2>
-                <p className="m-0 mt-1.5 text-[12.5px] leading-[1.55] text-fg-muted">
-                    {steps.length} stops through the constellation. Each one dims the map to the nodes it is about and
-                    pulls up that chapter.
-                </p>
                 <Button variant="primary" className="mt-3" onClick={() => onStep(0)}>
                     Start the walkthrough
                 </Button>

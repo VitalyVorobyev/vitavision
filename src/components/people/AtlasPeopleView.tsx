@@ -2,7 +2,7 @@ import { lazy, Suspense, use, useMemo } from "react";
 import { Button, Empty, SegmentedControl, Select, Skeleton, SkeletonRows } from "@vitavision/ui";
 import SeoHead from "../seo/SeoHead.tsx";
 import AtlasViewTabs from "../algorithms/AtlasViewTabs.tsx";
-import { AtlasSearch, DomainSelect } from "../algorithms/AtlasTable.tsx";
+import { AtlasSearch, DomainSelect, FamilySelect } from "../algorithms/AtlasTable.tsx";
 import PeopleTable from "./directory/PeopleTable.tsx";
 import { useScholarlyIndex } from "../../lib/atlas/useScholarlyIndex.ts";
 import { useAuthorsIndex } from "../../lib/atlas/useAuthorsIndex.ts";
@@ -16,6 +16,7 @@ import {
     sortPeopleRows,
 } from "../../lib/atlas/peopleDirectory.ts";
 import { ERA_OPTIONS, type Era } from "../../lib/atlas/peopleNetwork.ts";
+import { familyOptions } from "../../lib/atlas/paperFamilies.ts";
 import { formatOrder, parseOrder } from "../../lib/atlas/tableOrder.ts";
 import useMediaQuery from "../../hooks/useMediaQuery.ts";
 import type { AlgorithmsFilters, AlgorithmsView, PeopleMode } from "../../hooks/useAlgorithmsFilters.ts";
@@ -33,19 +34,19 @@ interface AtlasPeopleViewProps {
     isDesktop: boolean;
     filters: AlgorithmsFilters;
     setView: (view: AlgorithmsView) => void;
-    /** Writes filter changes to the URL (`?q=`, `?domain=`, `?era=`, `?order=`, `?mode=`, `?person=`). */
+    /** Writes filter changes to the URL (`?q=`, `?domain=`, `?family=`, `?era=`, `?order=`, `?mode=`, `?person=`). */
     patch: (changes: Partial<AlgorithmsFilters>) => void;
 }
 
 /** The Atlas People view: one flat, sortable, filterable table — or, in Network mode, the
- *  co-author graph under the same Domain and Era filters. */
+ *  co-author graph under the same Domain, Family and Era filters. */
 export default function AtlasPeopleView({ isDesktop, filters, setView, patch }: AtlasPeopleViewProps) {
     const { index: scholarly, status } = useScholarlyIndex();
     const authorsIndex = useAuthorsIndex();
     const papersById = use(PapersContext);
     const tablet = useMediaQuery("(min-width: 640px)", true);
 
-    const { query, domain, era, mode, person } = filters;
+    const { query, domain, family, era, mode, person } = filters;
     const order = useMemo(() => parseOrder(filters.order, PEOPLE_SORT_KEYS) ?? PEOPLE_DEFAULT_ORDER, [filters.order]);
 
     const rows = useMemo(
@@ -53,9 +54,10 @@ export default function AtlasPeopleView({ isDesktop, filters, setView, patch }: 
         [scholarly, authorsIndex, papersById],
     );
     const domainOptions = useMemo(() => peopleDomainOptions(rows), [rows]);
+    const families = useMemo(() => familyOptions(rows, domain, family), [rows, domain, family]);
     const visible = useMemo(
-        () => sortPeopleRows(filterPeopleRows(rows, { query, domain, era }), order),
-        [rows, query, domain, era, order],
+        () => sortPeopleRows(filterPeopleRows(rows, { query, domain, family, era }), order),
+        [rows, query, domain, family, era, order],
     );
 
     const directory = mode === "directory";
@@ -79,7 +81,7 @@ export default function AtlasPeopleView({ isDesktop, filters, setView, patch }: 
                             label="Search people"
                             value={query}
                             onChange={(q) => patch({ query: q })}
-                            className="w-full sm:w-64"
+                            className="w-full sm:w-56"
                         />
                     )}
                     <DomainSelect
@@ -88,9 +90,15 @@ export default function AtlasPeopleView({ isDesktop, filters, setView, patch }: 
                         onChange={(d) => patch({ domain: d })}
                         className="min-w-0 flex-1 sm:w-44 sm:flex-none"
                     />
+                    <FamilySelect
+                        value={family}
+                        options={families}
+                        onChange={(f) => patch({ family: f })}
+                        className="min-w-0 flex-1 sm:w-52 sm:flex-none"
+                    />
                     <Select
                         aria-label="Era"
-                        className="min-w-0 flex-1 sm:w-36 sm:flex-none"
+                        className="w-full sm:w-36 pointer-coarse:h-10"
                         value={era}
                         options={ERA_OPTIONS}
                         onValueChange={(v) => patch({ era: v as Era })}
@@ -98,7 +106,7 @@ export default function AtlasPeopleView({ isDesktop, filters, setView, patch }: 
                     <SegmentedControl
                         aria-label="People view"
                         size="md"
-                        className="w-full sm:ml-auto sm:w-fit [&>label]:flex-1 [&>label]:justify-center sm:[&>label]:flex-none"
+                        className="w-full sm:ml-auto sm:w-fit pointer-coarse:h-11.5 [&>label]:flex-1 [&>label]:justify-center sm:[&>label]:flex-none"
                         value={mode}
                         options={MODE_OPTIONS}
                         onValueChange={(v) => patch({ mode: v as PeopleMode })}
@@ -120,12 +128,14 @@ export default function AtlasPeopleView({ isDesktop, filters, setView, patch }: 
                             empty={
                                 <Empty
                                     action={
-                                        <Button onClick={() => patch({ query: "", domain: "", era: "all" })}>
+                                        <Button
+                                            onClick={() => patch({ query: "", domain: "", family: "", era: "all" })}
+                                        >
                                             Clear
                                         </Button>
                                     }
                                 >
-                                    No matches
+                                    Nobody matches these filters.
                                 </Empty>
                             }
                         />
@@ -137,6 +147,7 @@ export default function AtlasPeopleView({ isDesktop, filters, setView, patch }: 
                             onFocusChange={(id) => patch({ person: id })}
                             era={era}
                             domain={domain}
+                            family={family}
                         />
                     </Suspense>
                 )}

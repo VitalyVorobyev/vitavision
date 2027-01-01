@@ -4,8 +4,10 @@ import {
     filterPaperRows,
     sortPaperRows,
     paperDomainOptions,
+    paperYearOptions,
     papersDefaultOrder,
 } from "./papersDirectory.ts";
+import { ANY_YEAR } from "./yearRange.ts";
 import type { PapersById } from "./paperRefTypes.ts";
 import type { ScholarlyIndex } from "./scholarlyTypes.ts";
 import type { PaperRow } from "./papersDirectory.ts";
@@ -137,7 +139,7 @@ describe("buildPaperRows", () => {
     });
 });
 
-const NO_FILTER = { query: "", domain: "", page: "all" } as const;
+const NO_FILTER = { query: "", domain: "", family: "", years: ANY_YEAR, page: "all" } as const;
 
 describe("filterPaperRows", () => {
     const rows = buildPaperRows(PAPERS, SCHOLARLY);
@@ -165,10 +167,27 @@ describe("filterPaperRows", () => {
         expect(ids(filterPaperRows(rows, { ...NO_FILTER, query: "lowe" }))).toEqual(["sift"]);
     });
 
+    it("filters by family and by years", () => {
+        const withFamilies = rows.map((r) => (r.id === "sift" ? { ...r, families: ["local-features"] } : r));
+        expect(ids(filterPaperRows(withFamilies, { ...NO_FILTER, family: "local-features" }))).toEqual(["sift"]);
+        expect(ids(filterPaperRows(rows, { ...NO_FILTER, years: { from: 2006, to: 2016 } }))).toEqual([
+            "fast",
+            "resnet",
+        ]);
+    });
+
+    it("offers no year beyond the other end, and keeps a chosen year no paper has", () => {
+        const options = paperYearOptions(rows, { from: 2005, to: 2016 });
+        expect(options.from.map((o) => o.value)).toEqual(["2016", "2006", "2005", "2004"]);
+        expect(options.to.map((o) => o.value)).toEqual(["2020", "2016", "2006", "2005"]);
+    });
+
     it("ANDs the filters together", () => {
-        expect(filterPaperRows(rows, { query: "image", domain: "features", page: "no-page" }).map((r) => r.id)).toEqual(
-            ["sift"],
-        );
+        expect(
+            filterPaperRows(rows, { ...NO_FILTER, query: "image", domain: "features", page: "no-page" }).map(
+                (r) => r.id,
+            ),
+        ).toEqual(["sift"]);
     });
 });
 

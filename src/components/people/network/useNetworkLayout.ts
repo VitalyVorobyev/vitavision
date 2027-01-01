@@ -22,6 +22,7 @@ import {
     type Era,
     type LabelPerson,
 } from "../../../lib/atlas/peopleNetwork.ts";
+import { familiesOfPapers } from "../../../lib/atlas/paperFamilies.ts";
 import type { RenderNode } from "./NetworkNodes.tsx";
 import type { NetworkPoint } from "./networkTypes.ts";
 
@@ -34,9 +35,11 @@ export interface UseNetworkLayoutArgs {
     era: Era;
     /** A domain key, or `""` for any. */
     domain: string;
+    /** A family id, or `""` for any. */
+    family: string;
 }
 
-export function useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain }: UseNetworkLayoutArgs) {
+export function useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain, family }: UseNetworkLayoutArgs) {
     // Resolve an alias id (e.g. from a deep link) to its canonical id.
     const effectiveFocusId = focusId ? resolveAuthorId(focusId, authorsIdx.aliases) : undefined;
 
@@ -95,15 +98,29 @@ export function useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain }
         return m;
     }, [edges]);
 
+    /** The people the filters leave; `null` without a filter. */
+    const matches = useMemo(() => {
+        if (!scholarly || (era === "all" && !domain && !family)) return null;
+        return new Set(
+            Object.entries(scholarly.authors)
+                .filter(
+                    ([id, person]) =>
+                        eraIntersects(era, person.firstYear, person.lastYear) &&
+                        (!domain || person.domains.some((d) => d.domain === domain)) &&
+                        (!family ||
+                            familiesOfPapers(authorsIdx.authors[id]?.papers ?? [], scholarly.papers).includes(family)),
+                )
+                .map(([id]) => id),
+        );
+    }, [scholarly, authorsIdx, era, domain, family]);
+
     const renderNodes = useMemo<RenderNode[]>(() => {
         const list = nodes.map((n) => {
             const person = scholarly?.authors[n.id];
             const pos = positions.get(n.id) ?? n;
             const isHot = !activeFocusId || hotIds.has(n.id);
-            const eraOk = person ? eraIntersects(era, person.firstYear, person.lastYear) : true;
             let opacity = isHot ? 1 : 0.22;
-            const domainOk = !domain || !person || person.domains.some((d) => d.domain === domain);
-            if (!eraOk || !domainOk) opacity *= 0.3;
+            if (matches?.has(n.id) === false) opacity *= 0.3;
             return {
                 id: n.id,
                 name: authorsIdx.authors[n.id]?.name ?? n.id,
@@ -117,7 +134,7 @@ export function useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain }
         });
         list.sort((a, b) => a.opacity - b.opacity);
         return list;
-    }, [nodes, scholarly, positions, activeFocusId, hotIds, era, domain, authorsIdx]);
+    }, [nodes, scholarly, positions, activeFocusId, hotIds, matches, authorsIdx]);
 
     const labelPeople = useMemo<LabelPerson[]>(
         () =>
@@ -159,5 +176,6 @@ export function useNetworkLayout({ scholarly, authorsIdx, focusId, era, domain }
         renderNodes,
         labelPeople,
         cameraBounds,
+        matches,
     };
 }

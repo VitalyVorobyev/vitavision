@@ -45,6 +45,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/energy-minimization",
       "area": "energy-based",
       "year": 2001,
+      "domain": "segmentation",
       "role": "origin",
       "takeaway": "A per-pixel data term plus a pairwise smoothness term over a pixel graph, minimised globally: the human writes the objective, the algorithm only finds its optimum.",
       "remark": "Graph-cut solves this exactly via min-cut; GrabCut iterates it with a learned appearance model; Felzenszwalb keeps the same weighted graph but drops the global objective for a local greedy criterion."
@@ -58,6 +59,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/graph-cut-segmentation",
       "area": "energy-based",
       "year": 2001,
+      "domain": "segmentation",
       "role": "origin",
       "takeaway": "User-marked seeds become hard constraints; a single s-t min-cut then finds the global optimum of a hand-written region-plus-boundary energy, so any labelling error traces to the cost function, not to a local minimum.",
       "remark": "The result can take any topology, since it comes from a graph cut rather than a fitted curve, but the boundary term's bias toward short cuts still forces per-image tuning of its weight."
@@ -71,6 +73,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/grabcut-iterative-segmentation",
       "area": "energy-based",
       "year": 2004,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Cuts the required user input to a single bounding box by alternating colour-mixture re-fitting with min-cut until a hand-written energy stops decreasing: an appearance model learned per image, not per dataset.",
       "remark": "Border matting extends refinement into a narrow boundary ribbon with a regularised 1-D transparency profile; soft transitions like hair or smoke outside that ribbon stay out of scope."
@@ -84,6 +87,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/felzenszwalb-graph-segmentation",
       "area": "energy-based",
       "year": 2004,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Runs on the same dissimilarity-weighted pixel graph as graph-cut but minimises no global energy at all: a greedy merge with a size-adaptive threshold decides boundaries locally, trading a global guarantee for speed and no seeds."
     },
@@ -96,6 +100,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fcn-semantic-segmentation",
       "area": "dense-prediction",
       "year": 2015,
+      "domain": "segmentation",
       "role": "origin",
       "takeaway": "Reinterprets a classifier's fully-connected layers as 1x1 convolutions, turning any ImageNet network into a dense predictor: the prior shifts from a hand-written energy to whatever the training set and backbone learned.",
       "remark": "Its skip architecture fuses coarse semantic and fine spatial features by element-wise sum rather than concatenation; U-Net's later choice of concatenation is a direct response to that design point."
@@ -109,6 +114,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/unet-segmentation",
       "area": "dense-prediction",
       "year": 2015,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Keeps the fully-convolutional idea but makes the decoder symmetric, concatenating full encoder feature maps at every scale, and trains from scratch on only tens of images via heavy elastic-deformation augmentation."
     },
@@ -121,6 +127,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/deeplab-semantic-segmentation",
       "area": "dense-prediction",
       "year": 2018,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Keeps the classifier-to-predictor conversion but swaps strided downsampling for atrous convolution, adds a multi-scale pooling head, and bolts on a dense conditional-random-field pass to sharpen boundaries the network smooths."
     },
@@ -133,6 +140,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mask-rcnn",
       "area": "instance-query",
       "year": 2017,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Adds a parallel per-pixel mask branch, predicted separately for each detected instance, onto a two-stage detector: the learned prior now has to separate individual objects of the same class, not just label pixels."
     },
@@ -145,6 +153,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/segformer",
       "area": "dense-prediction",
       "year": 2021,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Replaces the convolutional encoder with a hierarchical Transformer that needs no positional encoding, paired with a plain multi-layer-perceptron decoder: attention itself takes over the role a hand-written smoothness term once played."
     },
@@ -157,6 +166,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mask2former",
       "area": "instance-query",
       "year": 2022,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Reframes segmentation as predicting a set of masks plus a class label per mask through a DETR-style decoder, so one architecture handles semantic, instance, and panoptic segmentation without being redesigned for each."
     },
@@ -169,6 +179,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/ritm-interactive-segmentation",
       "area": "interactive",
       "year": 2021,
+      "domain": "segmentation",
       "role": "origin",
       "takeaway": "Feeds the user's click and the previous prediction into a trained network as extra input channels instead of seeding a graph's constraints; one forward pass beats methods that optimise at test time.",
       "remark": "A normalized focal loss keeps the training gradient's magnitude bounded as the model's accuracy improves across successive simulated clicks, which plain focal or cross-entropy losses do not."
@@ -182,6 +193,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/focalclick",
       "area": "interactive",
       "year": 2022,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Runs each click through a small local crop instead of the whole image, then merges back only the changed region: the same click-as-input-channel idea, but fast enough for a CPU and native at correcting an existing mask."
     },
@@ -195,6 +207,7 @@ export const narrative: ResolvedNarrative = {
       "area": "promptable",
       "year": 2023,
       "quality": "canonical",
+      "domain": "segmentation",
       "role": "frontier",
       "takeaway": "Trains one heavy image encoder once, then lets a lightweight decoder answer any point, box, or text prompt against a mask vocabulary learned from 1.1 billion examples: the click now conditions a decoder instead of seeding a unary term.",
       "remark": "Those 1.1 billion masks came from a three-stage data engine rather than manual annotation alone, so the dataset is as much the contribution as the encoder-decoder split itself."
@@ -208,6 +221,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mobilesam",
       "area": "promptable",
       "year": 2023,
+      "domain": "segmentation",
       "role": "frontier",
       "takeaway": "Distils a 632-million-parameter image encoder into a 5.78-million-parameter one in under a single GPU-day, while keeping the frozen prompt encoder and mask decoder unchanged: the prior stays exactly where it was, only its cost shrinks."
     },

@@ -169,37 +169,55 @@ export function AtlasSearch({
                 placeholder="Search"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="pl-8"
+                className="pl-8 pointer-coarse:h-10"
             />
         </div>
     );
 }
 
-/** The value standing for "any domain": the Select's `""` would render as an unset placeholder. */
-const ANY_DOMAIN = "all";
+/** The value standing for "any": the Select's `""` would render as an unset placeholder. */
+const ANY = "all";
 
-export function DomainSelect({
+interface FilterSelectProps {
+    /** A key of `options`, or `""` for any. */
+    value: string;
+    options: { value: string; label: string }[];
+    onChange: (value: string) => void;
+    className?: string | undefined;
+}
+
+/** A filter with a first entry for "any". */
+function FilterSelect({
+    label,
+    any,
     value,
     options,
     onChange,
-    className,
-}: {
-    /** A domain key, or `""` for any. */
-    value: string;
-    options: { value: string; label: string }[];
-    onChange: (domain: string) => void;
-    className?: string;
-}) {
+    className = "",
+}: FilterSelectProps & { label: string; any: string }) {
     return (
         <Select
-            aria-label="Domain"
-            className={className}
-            value={value || ANY_DOMAIN}
-            options={[{ value: ANY_DOMAIN, label: "All domains" }, ...options]}
-            onValueChange={(v) => onChange(v === ANY_DOMAIN ? "" : v)}
+            aria-label={label}
+            className={`pointer-coarse:h-10 [&>span:first-child]:truncate ${className}`}
+            value={value || ANY}
+            options={[{ value: ANY, label: any }, ...options]}
+            onValueChange={(v) => onChange(v === ANY ? "" : v)}
         />
     );
 }
+
+export const DomainSelect = (props: FilterSelectProps) => <FilterSelect label="Domain" any="All domains" {...props} />;
+
+export const FamilySelect = (props: FilterSelectProps) => <FilterSelect label="Family" any="All families" {...props} />;
+
+/** One end of a range of years. */
+export const YearSelect = ({ end, ...props }: FilterSelectProps & { end: "from" | "to" }) => (
+    <FilterSelect
+        label={end === "from" ? "From year" : "To year"}
+        any={end === "from" ? "From year" : "To year"}
+        {...props}
+    />
+);
 
 /** The narrow-layout byline under a row's main link. */
 export function SubLine({ children }: { children: ReactNode }) {

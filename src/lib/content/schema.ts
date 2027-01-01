@@ -505,6 +505,7 @@ export interface NarrativePageNode {
     year?: number;
     path: string;
     quality?: string;
+    domain?: string;
     area: string;
     role?: string;
     takeaway?: string;
@@ -582,6 +583,8 @@ export interface NarrativeIndexEntry {
     date: string;
     stats: { nodes: number; steps: number; debt: number };
     areas: { id: string; label: string }[];
+    /** The domains of at least a quarter of its page stops, the most frequent first. */
+    domains: string[];
     /** `overview` lens coords normalized to [0,1] — for card thumbnails. */
     preview: Record<string, [number, number]>;
 }

@@ -41,6 +41,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/integral-image",
       "area": "cheap-scans-features",
       "year": 1984,
+      "domain": "features",
       "role": "origin",
       "takeaway": "A running-sum table over the whole image turns any rectangle's pixel sum into four array reads, no matter the rectangle's size. That constant-time primitive is what later makes exhaustive window scanning and patch smoothing affordable rather than prohibitive.",
       "remark": "Originated in 1984 for texture-map antialiasing under the name summed-area table; Viola and Jones independently rediscovered the same structure in 2001 and renamed it the integral image for face detection."
@@ -54,6 +55,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/viola-jones-detector",
       "area": "cheap-scans-features",
       "year": 2001,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Sliding a 24x24 window over every position and scale of an image is affordable because each window's rectangle features cost four reads apiece, and a cascade of increasingly strict stages rejects most background after evaluating about ten features per window.",
       "remark": "The cascade is the real budget trick: roughly ten of 6,061 trained features are evaluated per window on average, because early cheap stages reject almost all background before later, costlier stages ever run."
@@ -67,6 +69,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fast-corner-detector",
       "area": "cheap-scans-features",
       "year": 2006,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "A corner test built from a handful of comparisons on a 16-pixel ring, with a four-point early-reject check, replaces the multiplications of gradient-based corner scores with integer comparisons cheap enough to run at every pixel in real time.",
       "remark": "The four-point reject only generalises to the stricter N=12 variant; the paper's answer for the more repeatable N=9 variant is a trained decision tree that reaches a decision after about two ring reads on average."
@@ -80,6 +83,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/brief",
       "area": "cheap-scans-features",
       "year": 2010,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Instead of computing a float descriptor and compressing it afterward, BRIEF builds a compact binary string directly from a fixed table of pixel-brighter-than-pixel tests, matched by an XOR-and-popcount that costs a fraction of a nearest-neighbour search on float vectors.",
       "remark": "The Gaussian smoothing that precedes the binary tests dominates BRIEF's own runtime; approximating it with a box filter on an integral image is the descriptor's own remaining budget lever."
@@ -93,6 +97,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/orb",
       "area": "cheap-scans-features",
       "year": 2011,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "ORB pairs FAST corners with a rotation-steered version of BRIEF's binary tests, replacing BRIEF's random offset table with 256 tests chosen by a greedy search for low correlation, giving a phone-ready detect-and-describe pipeline built on integer comparisons alone.",
       "remark": "Steering the offset table to keypoint orientation without also relearning it collapses the descriptor's variance; the learned, decorrelated test set is what lets rotation invariance and cheap computation coexist."
@@ -106,6 +111,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mobilenetv2",
       "area": "budgeted-backbones",
       "year": 2018,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Rather than trim layer widths on a standard backbone, MobileNetV2 restructures the block itself: expand into a wide interior, filter it depthwise, then project back to a thin bottleneck the residual connects, making the block's shape the object under a compute budget.",
       "remark": "The bottleneck it keeps thin, unlike ResNet's, and drops the nonlinearity on the final projection, because squashing a low-dimensional feature through a ReLU loses information a linear projection would keep."
@@ -119,6 +125,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mnasnet",
       "area": "budgeted-backbones",
       "year": 2019,
+      "domain": "features",
       "role": "bridge",
       "takeaway": "Rather than trust FLOPs as a stand-in for speed, MnasNet measures latency directly on a phone during architecture search and rewards each candidate for the accuracy it buys per millisecond, discovering the block-by-block design MobileNetV3 later inherits.",
       "remark": "FLOPs mislead in practice: a network with fewer multiply-adds than another still ran slower on the real device, because operation count and hardware latency are not the same currency."
@@ -132,6 +139,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mobilenetv3",
       "area": "budgeted-backbones",
       "year": 2019,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "MobileNetV3 fuses MobileNetV2's inverted-residual block, MnasNet's phone-latency search, and a per-layer filter trimmer into one pipeline, then hand-fixes two costly layers the automated search missed and swaps in a nonlinearity cheap enough for integer inference.",
       "remark": "The two costly layers were fixed by inspection, not by search, showing that automated search and hand-tuned architectural judgment still work best combined rather than as substitutes for each other."
@@ -145,6 +153,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/bisenet",
       "area": "budgeted-dense-prediction",
       "year": 2018,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Real-time segmentation splits the work in two: a shallow, wide path keeps spatial detail while a separate, deep path builds receptive field, and a small fusion module merges them, so accuracy and detail no longer trade against each other on the same path.",
       "remark": "The second version removes the ImageNet-pretrained backbone entirely and trains its context branch from scratch, cutting a dependency the first version still needed."
@@ -158,6 +167,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fast-scnn",
       "area": "budgeted-dense-prediction",
       "year": 2019,
+      "domain": "segmentation",
       "role": "milestone",
       "takeaway": "Fast-SCNN notices that two-branch segmenters were paying for early downsampling twice, once per branch, and removes the duplication by sharing one shallow prefix as both the detail skip and the input to the deep context branch.",
       "remark": "Pretraining barely helps this network: fine-tuning from ImageNet weights improves accuracy by only about half a point, evidence that a small enough budgeted network does not need the crutches a large one relies on."
@@ -171,6 +181,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mobilesam",
       "area": "foundation-era-budget",
       "year": 2023,
+      "domain": "segmentation",
       "role": "frontier",
       "takeaway": "SAM's cost lives almost entirely in its encoder, so MobileSAM leaves the prompt encoder and mask decoder untouched and distils only that one component into a much smaller network, recovering most of the speedup for a fraction of the cost of retraining the whole model.",
       "remark": "A later companion piece replaces SAM's brute-force grid of prompts with an object-aware detector that proposes far fewer boxes, cutting the segment-everything pipeline's end-to-end latency by more than sixteen times."
@@ -184,6 +195,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/efficientad",
       "area": "foundation-era-budget",
       "year": 2023,
+      "domain": "anomaly-detection",
       "role": "frontier",
       "takeaway": "Instead of building a different student architecture to catch what a teacher cannot generalise to, EfficientAD shows the same architecture with a harder loss and a pretraining penalty is enough, keeping millisecond latency while still leading its own comparison table.",
       "remark": "The student-teacher branch alone misses logical anomalies a local receptive field cannot see, so a second, feature-space autoencoder branch is added specifically for that failure mode rather than stretching one branch to cover both."
@@ -197,6 +209,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/xfeat",
       "area": "foundation-era-budget",
       "year": 2024,
+      "domain": "features",
       "role": "frontier",
       "takeaway": "XFeat starves a VGG-style backbone at low resolution and pushes channel growth to the smallest stages instead, decouples keypoint detection from the descriptor entirely, and reaches CPU-grade real-time speed while targeting the classic FAST, BRIEF and ORB pipeline it replaces.",
       "remark": "Its keypoint head is trained by distillation from a larger learned detector rather than from hand-labelled corners, borrowing that detector's sense of what a keypoint looks like rather than rediscovering it from scratch."
@@ -210,6 +223,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/rf-detr",
       "area": "foundation-era-budget",
       "year": 2025,
+      "domain": "detection",
       "role": "frontier",
       "takeaway": "Rather than train one fixed-size detector, RF-DETR trains a single weight-sharing network once and searches thousands of sub-network configurations afterward, tracing an entire accuracy-latency frontier from one training run instead of one model per budget.",
       "remark": "Its backbone is a self-supervised ViT pretrained at internet scale by someone else's compute; the search only picks the operating point on top of it, the resolution, patch size, decoder depth and query count."

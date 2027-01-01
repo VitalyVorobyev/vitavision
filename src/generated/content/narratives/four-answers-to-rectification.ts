@@ -35,6 +35,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/epipolar-geometry",
       "area": "constraint",
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "Two views of a scene share one constraint: a point visible in one image must lie on a specific line in the other, fixed entirely by the two camera positions. That collapses stereo search from 2-D to 1-D, but the line is slanted, not a shared row, until the pair is rectified.",
       "remark": "The methods below all turn this epipolar-line search into a same-row scanline search by resampling the pair so conjugate epipolar lines become collinear rows."
@@ -47,6 +48,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/stereo-rectification",
       "area": "constraint",
+      "domain": "geometry",
       "role": "bridge",
       "takeaway": "Rectification warps a stereo pair so corresponding epipolar lines become collinear rows, turning dense correspondence into a scanline search. Four methods solve exactly this problem, differing only in what each assumes about calibration and where the epipole sits.",
       "remark": "The decision table lines the four up on four axes: calibration required, epipole location, shape of the rectifying map, and what, if anything, each one minimises."
@@ -60,6 +62,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/hartley-projective-rectification",
       "area": "uncalibrated",
       "year": 1999,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Needs only the fundamental matrix. Sends the epipole to infinity with a quasi-affine map, then fixes the matching transform by minimising horizontal disparity in closed form. The guarantee holds only when the epipole lies outside the view window.",
       "remark": "Inside the window the only stated remedy is to shrink the window; the rectified pair carries no metric information, only an unknown 3-D projectivity."
@@ -73,6 +76,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/loop-zhang-rectification",
       "area": "uncalibrated",
       "year": 1999,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Starts from the same fundamental matrix as Hartley but asks a different question: not least disparity but least distortion. Each homography is factored into projective, similarity and shearing stages, and the projective part is chosen to minimise distortion.",
       "remark": "Zero distortion is unreachable outside the case where the epipole already starts at infinity, and the criterion needs an iterative degree-7 root-find with no proven bound on the result."
@@ -86,6 +90,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/pollefeys-polar-rectification",
       "area": "calibrated-polar",
       "year": 1999,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Abandons the planar rectified image altogether: each epipolar line is reparametrised in polar coordinates around the epipole, so an epipole sitting inside the frame is simply not a problem. Needs only the oriented fundamental matrix.",
       "remark": "Output is non-rectangular and visibly warped, but its size is bounded purely by the source image dimensions, never by how close the epipole is to the frame."
@@ -99,6 +104,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fusiello-compact-rectification",
       "area": "calibrated-polar",
       "year": 2000,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Trades the other three methods' minimal inputs for a stronger one: both projection matrices already known. In exchange it gets a genuinely closed form, a 22-line construction sharing a new orientation and intrinsics between the two cameras.",
       "remark": "The result is Euclidean, so metric depth is recoverable; it fails only under pure forward motion, when the optical axis runs parallel to the baseline."

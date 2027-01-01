@@ -41,6 +41,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/hessian-saddle-response",
       "area": "corner",
+      "domain": "features",
       "role": "concept",
       "takeaway": "Places a chessboard corner at the saddle point of a second-order Taylor expansion of the smoothed image. One 2x2 solve, with no window fit and no iteration, valid when the true corner lies within half a pixel of the candidate.",
       "remark": "The solve divides by the Hessian determinant, so the offset grows without bound on weak saddles and small fields."
@@ -54,6 +55,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/rochade",
       "area": "corner",
       "year": 2014,
+      "domain": "targets",
       "role": "milestone",
       "takeaway": "Filters the image with a cone kernel, which turns an ideal checkerboard corner into a piecewise quadratic surface, and fits a quadratic over a window. The corner is its stationary point.",
       "remark": "The advantage over OpenCV is largest at low resolution and strong distortion, and almost absent on the high-resolution, low-distortion setup of the paper."
@@ -67,6 +69,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/yang-sub-pixel-corner-fit",
       "area": "corner",
       "year": 2018,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Fits a seven-parameter model of a blurred corner to the raw image patch: corner position, two edge angles, intensity gain and offset, and blur width. The fit residual of each corner is a quality measure used to reject it.",
       "remark": "The model assumes locally straight edges and isotropic Gaussian blur. Comparisons are the authors' own."
@@ -80,6 +83,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/trujillo-partial-area-edge",
       "area": "circle",
       "year": 2013,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Places an edge inside a pixel from the areas that the two sides cover. The estimate is close to exact on ideal edges and depends on how well real pixels obey the area model.",
       "remark": "The paper recommends first order when edges are known to be straight, and gives camera calibration with lines as the example."
@@ -93,6 +97,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fitzgibbon-direct-ellipse-fit",
       "area": "circle",
       "year": 1999,
+      "domain": "geometry",
       "role": "tool",
       "takeaway": "Turns edge points on a circular mark into an ellipse with one generalised eigenproblem. It minimises the algebraic distance, and the paper recommends it as an initial estimate where more accuracy is needed."
     },
@@ -105,6 +110,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/heikkila-four-step-calibration",
       "area": "circle",
       "year": 1997,
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Corrects for the fact that the centre of a projected circle's ellipse is not the projection of the circle's centre. On a real image the offset is about 0.14 px peak to peak and systematic, so it biases the camera parameters.",
       "remark": "The later paper of 2000 builds the circle geometry into the fitted model and separates its effect from that of covariance weights."
@@ -117,6 +123,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/camera-distortion-models",
       "area": "model",
+      "domain": "image-formation",
       "role": "concept",
       "takeaway": "Maps ideal to observed image positions. Its coefficients can be coupled with the other camera parameters, including the image centre, and added radial terms can fit noise on the target."
     },
@@ -130,6 +137,7 @@ export const narrative: ResolvedNarrative = {
       "area": "model",
       "year": 2006,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "A generic lens model whose cost compares observed centroids with the integrated centroid of each projected circle. In simulation, leaving that step out gives an RMS offset of 0.45 px."
     },
@@ -142,6 +150,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/steger-tilt-lens-camera-model",
       "area": "model",
       "year": 2017,
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Calibrates tilted lenses from circular marks and removes two offsets of the ellipse centre, one from perspective and one from lens distortion, before a final recalibration.",
       "remark": "Without tilt the extra length d of the model cannot be determined: the fit returns an arbitrary value and a small residual."
@@ -156,6 +165,7 @@ export const narrative: ResolvedNarrative = {
       "area": "solver",
       "year": 2000,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "concept",
       "takeaway": "Minimises reprojection errors over all parameters together. The result is the maximum-likelihood estimate if the image noise is independent, Gaussian, zero-mean and equal in size, and the target geometry is exact."
     },
@@ -169,6 +179,7 @@ export const narrative: ResolvedNarrative = {
       "area": "solver",
       "year": 2000,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Estimates the camera from several views of a plane. In its simulations the parameter errors grow linearly with random image noise, and systematic non-planarity of the target does more harm than random errors in its points."
     },

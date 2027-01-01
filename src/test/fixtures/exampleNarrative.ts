@@ -26,6 +26,7 @@ export const entry: NarrativeIndexEntry = {
             label: "Architectures",
         },
     ],
+    domains: ["representation-learning"],
     preview: {
         "chess-paper": [0, 0],
         attn: [0.25, 0],

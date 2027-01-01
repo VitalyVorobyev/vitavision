@@ -30,7 +30,7 @@ export interface UseAlgorithmsFiltersReturn {
     setSort: (sort: AlgorithmsSort) => void;
     setProblem: (problem: string) => void;
     /** Applies one or several filter changes in one URL update — the People and Papers views'
-     *  setter (`mode`, `person`, `domain`, `era`, `pageFilter`, `order`, `query`). */
+     *  setter (`mode`, `person`, `domain`, `family`, `years`, `era`, `pageFilter`, `order`, `query`). */
     patch: (changes: Partial<AlgorithmsFilters>) => void;
     /** Resets tags, query, sort, problem — keeps kind and view. */
     reset: () => void;

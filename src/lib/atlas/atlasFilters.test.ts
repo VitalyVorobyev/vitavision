@@ -145,6 +145,23 @@ describe("buildParams / parseFiltersFromParams round-trip", () => {
         expect(parseFiltersFromParams(new URLSearchParams("view=papers&page=with")).pageFilter).toBe("has-page");
     });
 
+    it("shares the family between People, Papers and the Graph view, and keeps the years to Papers", () => {
+        const filters = baseFilters({ view: "papers", family: "depth", years: { from: 1995, to: null } });
+        const params = buildParams(filters);
+        expect(params.get("family")).toBe("depth");
+        expect(params.get("years")).toBe("1995-");
+        expect(parseFiltersFromParams(params)).toEqual(filters);
+        const people = buildParams({ ...filters, view: "people" }, params);
+        expect(people.toString()).toBe("view=people&family=depth");
+        expect(buildParams({ ...filters, view: "graph" }, people).get("family")).toBe("depth");
+        expect(buildParams({ ...filters, family: "" }, params).get("family")).toBeNull();
+        expect(parseFiltersFromParams(new URLSearchParams("view=papers&family=nope")).family).toBe("");
+    });
+
+    it("keeps the domain on the narratives", () => {
+        expect(buildParams(baseFilters({ view: "narratives", domain: "geometry" })).get("domain")).toBe("geometry");
+    });
+
     it("ignores an unknown domain, era or page value", () => {
         const parsed = parseFiltersFromParams(new URLSearchParams("view=people&domain=toString&era=1850&page=maybe"));
         expect(parsed.domain).toBe("");

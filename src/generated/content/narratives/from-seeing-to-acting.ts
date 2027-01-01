@@ -42,6 +42,7 @@ export const narrative: ResolvedNarrative = {
       "area": "encoders",
       "year": 2020,
       "quality": "canonical",
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "A pure transformer encoder over fixed-size image patches; later image encoders in this story take the same patch tokens as input.",
       "remark": "Learned 1D positional encodings were enough in the paper's ablation, with no measurable benefit from 2D-aware or relative variants at patch level."
@@ -55,6 +56,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/clip",
       "area": "encoders",
       "year": 2021,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "Contrastive pretraining on 400M web (image, text) pairs with two towers in one embedding space; a text encoder generates classifier weights from class descriptions, so transfer becomes a text-authoring task.",
       "remark": "Prompt wording is a tunable component of the model, not a presentation detail."
@@ -69,6 +71,7 @@ export const narrative: ResolvedNarrative = {
       "area": "encoders",
       "year": 2023,
       "quality": "canonical",
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "A self-supervised ViT trained on 142M curated images that yields features usable frozen via kNN or linear probes, with no text supervision.",
       "remark": "Against CLIP: the two converge on image-level benchmarks, DINOv2 leads on dense and retrieval tasks, and only CLIP offers text-conditioned inference."
@@ -82,6 +85,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/siglip",
       "area": "encoders",
       "year": 2023,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "Keeps CLIP's dual-encoder recipe and replaces the batch-wide softmax with an independent per-pair sigmoid loss.",
       "remark": "Sigmoid is better below 16k batch size and softmax catches up at large batch (read from plots). OpenVLA later uses SigLIP as one of its two image encoders."
@@ -95,6 +99,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/blip",
       "area": "bridges",
       "year": 2022,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "One mixture-of-encoder-decoder transformer trained with contrastive, matching and language-modeling losses, plus CapFilt, which bootstraps noisy web alt-text with a captioner and a filter.",
       "remark": "Its image encoder is a ViT initialised from ImageNet weights."
@@ -108,6 +113,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/flamingo",
       "area": "bridges",
       "year": 2022,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "Bridges a frozen vision encoder and a frozen Chinchilla language model with a Perceiver Resampler and tanh-gated cross-attention, so the language model's text capability is preserved at initialisation.",
       "remark": "In its ablation, removing the interleaved web-page data drops the overall score from 70.7 to 53.4 (Table 3); the data mixture is part of the method."
@@ -121,6 +127,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/blip-2",
       "area": "bridges",
       "year": 2023,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "Keeps both the image encoder and the LLM frozen in pre-training and trains only a 188M-parameter Q-Former between them, in a representation stage and then a generative stage; task fine-tuning also updates the image encoder.",
       "remark": "Stronger frozen encoders and larger LLMs improve results, so the encoder slot is swappable."
@@ -134,6 +141,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/llava",
       "area": "bridges",
       "year": 2023,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "A frozen CLIP ViT-L/14, one trainable linear projection and a Vicuna LLM, tuned on instruction data written by text-only GPT-4 from captions and boxes.",
       "remark": "The paper's own comparison with BLIP-2 covers only a 24-image benchmark and two qualitative examples."
@@ -147,6 +155,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/rt-1",
       "area": "policies",
       "year": 2023,
+      "domain": "robot-guidance",
       "role": "milestone",
       "takeaway": "A language-conditioned manipulation policy trained from demonstrations: FiLM-conditioned EfficientNet-B3 and TokenLearner feed an 8-layer decoder-only Transformer that emits 256-bin action tokens.",
       "remark": "It is not initialised from a vision-language model; RT-2 later inherits its action tokenisation, robot data and evaluation protocol, not its network."
@@ -160,6 +169,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/palm-e",
       "area": "vla",
       "year": 2023,
+      "domain": "robot-guidance",
       "role": "milestone",
       "takeaway": "Encodes images, scene representations and robot state into the embedding space of a pretrained PaLM and interleaves them with text; its output is text, an answer or a plan executed by a separate low-level policy.",
       "remark": "Its mobile-manipulation experiments use RT-1 as the low-level policy; PaLM-E-12B later serves as a backbone for RT-2."
@@ -173,6 +183,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/rt-2",
       "area": "vla",
       "year": 2023,
+      "domain": "robot-guidance",
       "role": "milestone",
       "takeaway": "Writes robot actions as text tokens (eight integers, 256 bins per dimension) so a web-pretrained vision-language model is co-fine-tuned on robot and web data with no new parameters.",
       "remark": "The RT-2 paper introduces the term vision-language-action model; success rates on seen tasks are similar to RT-1's, and the gain is on unseen generalisation."
@@ -186,6 +197,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/diffusion-policy",
       "area": "policies",
       "year": 2023,
+      "domain": "robot-guidance",
       "role": "milestone",
       "takeaway": "Represents a visuomotor policy as conditional denoising diffusion over a sequence of future actions, executed in receding-horizon fashion, with a ResNet-18 encoder trained end to end.",
       "remark": "The visual representation is extracted once regardless of the number of denoising iterations."
@@ -199,6 +211,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/octo",
       "area": "policies",
       "year": 2024,
+      "domain": "robot-guidance",
       "role": "milestone",
       "takeaway": "A transformer over language, goal-image and observation tokens with a small conditional-diffusion head, pretrained on 800k Open X-Embodiment trajectories and fine-tuned to new observation and action spaces.",
       "remark": "It is not initialised from a vision-language model; its diffusion head reuses conditional denoising of action chunks, not Chi's CNN or transformer denoiser."
@@ -212,6 +225,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/openvla",
       "area": "vla",
       "year": 2024,
+      "domain": "robot-guidance",
       "role": "milestone",
       "takeaway": "An open 7B model: Prismatic-7B with fused SigLIP and DinoV2 encoders, an MLP projector and Llama 2, fine-tuned to emit 7-dimensional actions as 256-bin tokens with quantile bin edges.",
       "remark": "DinoV2 helps in the Bridge-only ablation; the paper notes it helps generalisation 'in only some cases'."
@@ -225,6 +239,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/pi0",
       "area": "vla",
       "year": 2024,
+      "domain": "robot-guidance",
       "role": "milestone",
       "takeaway": "A PaliGemma 3B backbone plus a roughly 300M-parameter action expert that generates 50-step action chunks by conditional flow matching, integrated with 10 Euler steps.",
       "remark": "The paper gives per-task scores only in figures, and its comparisons are on its own tasks."

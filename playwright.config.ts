@@ -20,7 +20,8 @@ const CI = Boolean(process.env.CI);
 //              editor-regions, targetgen-camera-view) and the links to them (lab-run), the target
 //              generator (targetgen, targetgen-preview), the calibration page on its sample set
 //              (calibrate), the Atlas narrative reading strip (narrative-strip), the Atlas Graph
-//              view and a paper's lineage (atlas-graph), a tab left open across a deploy
+//              view and a paper's lineage (atlas-graph), the filters of People, Papers and Narratives
+//              with an author's topics and citations (people-papers), a tab left open across a deploy
 //              (stale-chunk) and the private blog drafts (private-drafts). The editor specs assert on
 //              exported feature data and on-screen readouts, never on pixels or renderer
 //              internals, so the same specs pass before and after a canvas-renderer change.
@@ -30,7 +31,8 @@ const CI = Boolean(process.env.CI);
 //   e2e-touch  The touch variant of the editor specs (editor-touch): a tablet-sized,
 //              touch-primary viewport, where the run page switches to its touch layout; and the
 //              calibration page and the target generator on a phone (calibrate-touch, targetgen-touch); and the
-//              family map of the Atlas by tap (atlas-graph-touch).
+//              family map of the Atlas by tap (atlas-graph-touch); and an author's topics on a phone
+//              (people-papers-touch).
 //              Run by `bun run test:e2e` as well.
 export default defineConfig({
     testDir: "./e2e",
@@ -68,6 +70,7 @@ export default defineConfig({
                 "calibrate.spec.ts",
                 "narrative-strip.spec.ts",
                 "atlas-graph.spec.ts",
+                "people-papers.spec.ts",
                 "stale-chunk.spec.ts",
                 "private-drafts.spec.ts",
             ],
@@ -79,6 +82,7 @@ export default defineConfig({
                 "calibrate-touch.spec.ts",
                 "targetgen-touch.spec.ts",
                 "atlas-graph-touch.spec.ts",
+                "people-papers-touch.spec.ts",
             ],
             use: {
                 ...devices["Desktop Chrome"],

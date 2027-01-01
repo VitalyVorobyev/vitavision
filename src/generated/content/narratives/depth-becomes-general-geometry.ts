@@ -36,6 +36,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/monocular-depth-estimation",
       "area": "task-and-loss",
       "year": 2019,
+      "domain": "depth",
       "role": "origin",
       "takeaway": "One image fixes geometry only up to an unknown scale and shift; most systems predict relative disparity, not metric distance, unless given camera or supervision to fix that ambiguity."
     },
@@ -48,6 +49,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/midas",
       "area": "task-and-loss",
       "year": 2019,
+      "domain": "depth",
       "role": "milestone",
       "takeaway": "MiDaS introduces a scale-and-shift-invariant loss that lets datasets with incompatible depth formats, metric, scale-only, stereo, train together in one loop, enabling zero-shot transfer across domains.",
       "remark": "Its Pareto multi-dataset mixing recipe becomes the training template every later model in this story reuses; the architecture itself, a 2019 CNN encoder-decoder, is soon left behind."
@@ -61,6 +63,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/dpt",
       "area": "features",
       "year": 2021,
+      "domain": "depth",
       "role": "bridge",
       "takeaway": "Swaps MiDaS's convolutional encoder for a Vision Transformer and keeps the MiDaS loss and dataset mixing unchanged; a Reassemble step turns transformer tokens back into image-like maps at four resolutions for a convolutional decoder.",
       "remark": "The architecture change is real, but what outlives it is the decoder: every Depth Anything version and VGGT's dense heads reuse the DPT head, while the encoder underneath keeps changing."
@@ -75,6 +78,7 @@ export const narrative: ResolvedNarrative = {
       "area": "features",
       "year": 2023,
       "quality": "canonical",
+      "domain": "representation-learning",
       "role": "bridge",
       "takeaway": "A self-supervised vision transformer trained on 142 million curated images yields frozen features rich enough to support depth, segmentation, and retrieval without any task-specific fine-tuning.",
       "remark": "Every depth and geometry model later in this story borrows DINOv2's frozen encoder rather than training its own from scratch; features become a shared substrate instead of a per-model choice."
@@ -88,6 +92,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/depth-anything",
       "area": "scaling-the-signal",
       "year": 2024,
+      "domain": "depth",
       "role": "milestone",
       "takeaway": "Depth Anything scales training past labeled data entirely: a teacher pseudo-labels 62 million unlabeled images, and a CutMix challenge keeps the student from simply copying the teacher.",
       "remark": "It also borrows DINOv2's frozen features as an alignment target, tying the feature story directly to the scaling story; data breadth, not new architecture, drives the accuracy gain over MiDaS."
@@ -101,6 +106,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/depth-anything-v2",
       "area": "scaling-the-signal",
       "year": 2024,
+      "domain": "depth",
       "role": "milestone",
       "takeaway": "V2 finds that real labeled images were the bottleneck, not the architecture, so it trains the teacher purely on synthetic images and lets pseudo-labels replace human annotation entirely.",
       "remark": "Pseudo-labels from a synthetic-only teacher beat human-annotated real labels on every measured metric, a stronger and cheaper substitute for ground truth than the ground truth itself."
@@ -114,6 +120,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/vggt",
       "area": "scaling-the-signal",
       "year": 2025,
+      "domain": "geometry",
       "role": "bridge",
       "takeaway": "VGGT predicts cameras, depth, and point maps for one to hundreds of views in a single feed-forward pass, replacing the pairwise matching and global alignment that multi-view geometry used to require.",
       "remark": "It still leans on a frozen DINOv2 tokenizer for stable patch features, the same substrate the monocular depth models share, so the two tracks are already built from common parts."
@@ -127,6 +134,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/depth-anything-3",
       "area": "scaling-the-signal",
       "year": 2025,
+      "domain": "geometry",
       "role": "frontier",
       "takeaway": "Depth Anything 3 predicts one target, depth plus camera rays, from any number of views with or without known poses, so a single model covers both single-image depth and multi-view reconstruction.",
       "remark": "Distilled from Depth Anything V2 as its teacher, it also surpasses V2 on plain monocular depth and outperforms VGGT on multi-view geometry, at which point the two problems are one model apart only in how many images you hand it."

@@ -44,6 +44,8 @@ export interface NetworkCanvasProps {
     labels: PlacedLabel[];
     adjacency: Map<string, { peer: string; shared: number }[]>;
     ringIds: Set<string>;
+    /** The people the filters leave; `null` without a filter. */
+    matches: Set<string> | null;
     focusId: string | undefined;
     hoveredId: string | null;
     onHover: (id: string | null) => void;
@@ -71,6 +73,7 @@ export function NetworkCanvas({
     labels,
     adjacency,
     ringIds,
+    matches,
     focusId,
     hoveredId,
     onHover,
@@ -208,7 +211,13 @@ export function NetworkCanvas({
                     style={{ pointerEvents: "none", overflow: "visible" }}
                     aria-hidden="true"
                 >
-                    <NetworkEdges edges={edges} positions={positions} focusId={focusId} ringIds={ringIds} />
+                    <NetworkEdges
+                        edges={edges}
+                        positions={positions}
+                        focusId={focusId}
+                        ringIds={ringIds}
+                        matches={matches}
+                    />
                     <HoverHighlight hoveredId={hoveredId} adjacency={adjacency} positions={positions} />
                 </svg>
                 <svg

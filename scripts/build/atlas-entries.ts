@@ -42,6 +42,7 @@ export function toAtlasPageLookup(entry: AtlasEntry, kind: AtlasEntryKind): Atla
         pageKind: kind,
         year: extras(entry).year,
         quality: extras(entry).quality,
+        domain: extras(entry).domain,
     };
 }
 

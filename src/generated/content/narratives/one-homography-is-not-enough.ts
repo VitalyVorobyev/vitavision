@@ -34,6 +34,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/homography",
       "area": "the-model",
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "A single 3x3 homography maps one image onto another exactly only when the scene is flat or the camera merely rotates about its center. Any camera translation through a 3-D scene creates parallax that one homography cannot represent, however well it is fit.",
       "remark": "Homography is the baseline every later stitching fix departs from: APAP's per-cell field is a spatially varying homography, and it collapses back to a single global homography wherever the data give it no reason to vary."
@@ -46,6 +47,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/spatially-varying-image-stitching",
       "area": "the-model",
+      "domain": "geometry",
       "role": "bridge",
       "takeaway": "When a photographed scene has real depth structure, one homography leaves visible tears and ghosts. Three methods published between 2011 and 2013 replace it with a warp that changes across the image instead of staying fixed.",
       "remark": "The three methods differ only in how local the warp is allowed to get: two discrete homographies, a continuous affine deviation, or a continuous projective field solved per grid cell."
@@ -60,6 +62,7 @@ export const narrative: ResolvedNarrative = {
       "area": "two-planes-and-smooth-warps",
       "year": 2011,
       "quality": "historical",
+      "domain": "stitching",
       "role": "milestone",
       "takeaway": "Gao's 2011 fix: cluster matched points into a ground plane and a distant plane, fit one homography to each by RANSAC, then blend the two per pixel by inverse distance to the nearest cluster. It works exactly when the scene has two dominant planes.",
       "remark": "The per-pixel blend of two homographies is not itself a valid projective matrix, so straight architectural lines bow near the seam and needed a separate straightening pass; stitching more than two images needed a special rule too, since blended homographies do not compose."
@@ -73,6 +76,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/lin-sva-stitching",
       "area": "two-planes-and-smooth-warps",
       "year": 2011,
+      "domain": "stitching",
       "role": "milestone",
       "takeaway": "Lin's 2011 fix drops the fixed plane count: a smoothly varying affine deviation around a global affine map, estimated jointly with the point correspondences by an EM loop borrowed from point-set registration. It handles gentle depth variation well.",
       "remark": "Its affine extrapolation drifts from the truth outside the overlap where a projective map would not, and a sharp depth discontinuity breaks the smoothness assumption outright, roughly tripling the alignment error versus a smooth-depth scene."
@@ -86,6 +90,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/apap-image-stitching",
       "area": "a-field-of-warps",
       "year": 2013,
+      "domain": "stitching",
       "role": "frontier",
       "takeaway": "APAP fits a homography per cell of a grid, each solved in closed form by a weighted least-squares that favors nearby correspondences. The warp stays projective everywhere and falls back gracefully to one global homography wherever local data run out.",
       "remark": "The fit is still local to the source image: two correspondences that start close together but end up far apart, such as a moving object against a static background, still get averaged into the same local homography and leave a visible seam."

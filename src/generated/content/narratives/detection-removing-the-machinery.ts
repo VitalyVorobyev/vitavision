@@ -36,6 +36,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/integral-image",
       "area": "window-machinery",
       "year": 1984,
+      "domain": "features",
       "role": "origin",
       "takeaway": "A prefix-sum table that returns the pixel sum of any rectangle in four array reads, no matter how large the rectangle: the trick that makes scoring every window of a sliding-window search cheap enough to be practical.",
       "remark": "First published for texture-map filtering in computer graphics in 1984, then independently rediscovered and renamed for face detection in 2001: the same data structure, two different problems."
@@ -49,6 +50,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/viola-jones-detector",
       "area": "window-machinery",
       "year": 2001,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Scans a fixed 24x24 window across every position and scale of an image and scores each one with a cascade of rectangle features, rejecting most background in the first few tests, real-time face detection built entirely from exhaustive search made cheap.",
       "remark": "Nothing here is learned about where objects are: the window grid and the pyramid of scales are exhaustive and hand-designed. Only the rectangle features and their combination are trained; every location still gets tested."
@@ -62,6 +64,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/hog-descriptor",
       "area": "window-machinery",
       "year": 2005,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Replaces Viola-Jones's rectangle-difference tests with a gradient-orientation histogram computed over the same window, giving pedestrians, whose silhouette, not local contrast, is the reliable cue, a template a linear classifier can score.",
       "remark": "Still a sliding window over an image pyramid: the search machinery is untouched. Only the per-window feature changes, from pixel-intensity contrasts to gradient-orientation statistics."
@@ -75,6 +78,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/felzenszwalb-deformable-parts",
       "area": "window-machinery",
       "year": 2010,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Keeps the sliding window and the HOG feature pyramid but replaces one rigid template with a root filter plus several parts that can shift independently at a small cost. The window survives; only the template inside it stops being solid.",
       "remark": "The star-shaped part layout is still hand-designed: a human chose the number of parts and their resolution relative to the root. What is learned is where the parts sit and how the template weights are set."
@@ -88,6 +92,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/faster-rcnn",
       "area": "proposals-regression",
       "year": 2015,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Deletes the exhaustive scan itself: a small trained network proposes a few hundred candidate boxes from shared convolutional features, and only those get classified. The sliding window becomes a learned first stage instead of a fixed grid over the whole image.",
       "remark": "The proposal network still relies on nine hand-chosen anchor-box shapes at every position, so a human-designed prior about typical object sizes and aspect ratios remains baked into the architecture."
@@ -101,6 +106,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fpn",
       "area": "proposals-regression",
       "year": 2017,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Deletes the image pyramid: a top-down pathway with lateral connections builds strong features at every scale from one forward pass of the backbone, and the unchanged proposal and detection heads run on each level.",
       "remark": "The anchors survive, only redistributed: one anchor scale per pyramid level, fifteen anchors across the pyramid, still chosen by hand."
@@ -114,6 +120,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/yolo-v1",
       "area": "proposals-regression",
       "year": 2016,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Discards proposals entirely: one forward pass over the whole image regresses boxes and class scores straight from a coarse grid, trading the two-stage propose-then-classify pipeline for a single-shot read of the picture.",
       "remark": "The grid and its two boxes per cell are still a fixed, hand-set structure, and duplicate detections around the same object still need non-maximum suppression to clean up, box regression per grid cell survives as designed machinery."
@@ -127,6 +134,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/detr",
       "area": "set-prediction",
       "year": 2020,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Removes the anchor boxes and the non-maximum-suppression step: a transformer decodes a fixed set of one hundred learned queries into class-and-box pairs, with a bipartite match, not a hand-tuned overlap threshold, deciding which prediction owns which ground truth.",
       "remark": "What looks like the disappearance of matching machinery is really its relocation: the assignment decision that used to run only at test time, as non-maximum suppression, now runs inside every training step instead."
@@ -140,6 +148,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/rf-detr",
       "area": "set-prediction",
       "year": 2025,
+      "domain": "detection",
       "role": "frontier",
       "takeaway": "Shows the DETR-style set predictor is no longer a slow, bespoke research architecture: bolted onto a pretrained self-supervised backbone and searched over thousands of sub-network configurations in one training run, it becomes the first real-time detector to pass 60 AP on COCO.",
       "remark": "The query-based decoder from DETR is kept in spirit; what is new is treating the backbone and its size as another dial to search, not something to redesign from scratch per method."

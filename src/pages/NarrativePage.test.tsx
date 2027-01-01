@@ -15,6 +15,9 @@ vi.mock("../generated/narrative-loaders.ts", () => ({
 }));
 
 beforeAll(() => {
+    // The map is arranged for the size of its frame, and jsdom has no layout.
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(840);
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(700);
     // jsdom implements neither; the canvas viewport needs both.
     vi.stubGlobal(
         "ResizeObserver",

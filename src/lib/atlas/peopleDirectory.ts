@@ -13,6 +13,7 @@ import { authorSortKey } from "./authorStats.ts";
 import { eraIntersects, type Era } from "./peopleNetwork.ts";
 import { directed, type TableOrder } from "./tableOrder.ts";
 import { domainOptions } from "./domainOptions.ts";
+import { familiesOfPapers } from "./paperFamilies.ts";
 import { normalizeSearchText, searchHaystack } from "./searchText.ts";
 
 export interface PeopleRow {
@@ -26,6 +27,8 @@ export interface PeopleRow {
     primary: number;
     /** Every domain reached, largest-page-count first (raw domain keys). */
     domains: string[];
+    /** The families of their papers, in the order of families.yaml. */
+    families: string[];
     firstYear: number;
     lastYear: number;
     /** Surname-first collation key — `authorStats.ts#authorSortKey`. */
@@ -51,6 +54,7 @@ export function buildPeopleRows(
             pages: author.pageCount,
             primary: author.primaryPages.length,
             domains: author.domains.map((d) => d.domain),
+            families: familiesOfPapers(ref?.papers ?? [], scholarly.papers),
             firstYear: author.firstYear,
             lastYear: author.lastYear,
             sortKey: authorSortKey(name),
@@ -68,16 +72,19 @@ export interface PeopleFilter {
     query: string;
     /** `""` = any domain. */
     domain: string;
+    /** `""` = any family. */
+    family: string;
     era: Era;
 }
 
-/** Name or paper-title search, ANY-domain match, and era-overlap filter, ANDed. */
-export function filterPeopleRows(rows: PeopleRow[], { query, domain, era }: PeopleFilter): PeopleRow[] {
+/** Name or paper-title search, ANY-domain and ANY-family match, and era-overlap filter, ANDed. */
+export function filterPeopleRows(rows: PeopleRow[], { query, domain, family, era }: PeopleFilter): PeopleRow[] {
     const needle = normalizeSearchText(query.trim());
     return rows.filter(
         (r) =>
             (!needle || r.search.includes(needle)) &&
             (!domain || r.domains.includes(domain)) &&
+            (!family || r.families.includes(family)) &&
             eraIntersects(era, r.firstYear, r.lastYear),
     );
 }

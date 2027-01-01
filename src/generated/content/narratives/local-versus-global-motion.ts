@@ -35,6 +35,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/optical-flow",
       "area": "constraint",
       "year": 1981,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Brightness constancy gives one equation per pixel for two velocity unknowns, so every optical-flow method is really a choice of where the missing second constraint comes from.",
       "remark": "Lucas-Kanade borrows the missing constraint from a local window, Horn-Schunck borrows it from a global smoothness prior, and RAFT lets a learned operator decide implicitly."
@@ -48,6 +49,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/lucas-kanade",
       "area": "hand-written",
       "year": 1981,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Assumes the flow is constant inside a small window and solves the resulting least-squares system; the window's structure tensor decides whether the estimate is even well posed.",
       "remark": "It fails by refusing an answer rather than giving a wrong one: on a 1-D edge or a blank patch the normal-equation matrix is rank deficient, so no update is produced there."
@@ -61,6 +63,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/horn-schunck",
       "area": "hand-written",
       "year": 1981,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Borrows the missing constraint from the whole image at once: a global smoothness penalty lets well-defined flow near edges spread into textureless regions by relaxation.",
       "remark": "The same global smoothness that fills in blank regions also blurs real motion boundaries; the worst errors sit exactly at occlusions and never fully disappear."
@@ -74,6 +77,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/black-anandan-robust-flow",
       "area": "hand-written",
       "year": 1996,
+      "domain": "features",
       "role": "bridge",
       "takeaway": "Keeps both the windowed and the global-smoothness ideas but swaps their quadratic penalties for redescending estimators, so outliers at motion boundaries stop wrecking the whole estimate.",
       "remark": "A graduated non-convexity schedule anneals a convex stand-in down to the true robust penalty, sidestepping the local minima that make robust energies hard to optimize directly."
@@ -87,6 +91,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/raft",
       "area": "learned",
       "year": 2020,
+      "domain": "features",
       "role": "frontier",
       "takeaway": "Replaces the hand-written smoothness prior with a learned iterative update operator reading an all-pairs correlation volume, refining one fixed-resolution flow field instead of a coarse-to-fine cascade.",
       "remark": "Trained only on synthetic data, it still generalizes strongly to real scenes, and its accuracy keeps improving for hundreds of inference iterations well past its training unroll depth."

@@ -44,18 +44,8 @@ export default function MobileNarrativeView({
     return (
         <div className="flex flex-col">
             <div className="rounded-panel border border-line bg-surface px-3 py-2.5">
-                <NarrativeLegend
-                    edgeTypes={edgeTypes}
-                    areas={narrative.areas}
-                    variant="block"
-                    hasQuestionNodes={hasQuestionNodes}
-                />
+                <NarrativeLegend edgeTypes={edgeTypes} areas={narrative.areas} hasQuestionNodes={hasQuestionNodes} />
             </div>
-
-            <p className="mt-3 px-1 text-[10.5px] leading-snug text-fg-muted">
-                The constellation map from desktop is reshaped into a reading list here — same stops, same order. Tap
-                any node to see what it contributes.
-            </p>
 
             {steps.map((step, i) => {
                 const chapter = chapters[step.anchor];

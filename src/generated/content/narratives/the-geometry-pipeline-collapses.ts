@@ -46,6 +46,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/feature-matching",
       "area": "pipeline",
       "year": 2004,
+      "domain": "features",
       "role": "origin",
       "takeaway": "The shared middle-end between keypoint front-ends and geometric back-ends: compare descriptors, then resolve correspondences into a consistent partial assignment, from Lowe's ratio test to Sinkhorn optimal transport to detector-free dense matching.",
       "remark": "SuperGlue, LightGlue and LoFTR are three successive answers to this middle-end problem; DUSt3R later removes the stage entirely by matching implicitly in pointmap space."
@@ -58,6 +59,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/epipolar-geometry",
       "area": "pipeline",
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "The projective constraint that a point seen in one image lies on a specific line in the other view, fixed entirely by the two camera positions. Reduces stereo search from 2-D to 1-D and is the relation every two-view pipeline recovers or absorbs."
     },
@@ -69,6 +71,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/ransac",
       "area": "pipeline",
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "Fits a parametric model to correspondences containing an unknown fraction of outliers by sampling minimal subsets, instantiating candidates, and keeping the one with the largest consistent inlier set: the robust-estimation backbone under every classical stage here."
     },
@@ -81,6 +84,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/pose-estimation",
       "area": "pipeline",
       "year": 2009,
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "Recovering the 6-DOF rigid transform relating a camera to a scene or to a second camera, via PnP from 2-D/3-D correspondences or the essential matrix from calibrated 2-D/2-D correspondences: the geometric output every stage in this narrative competes to produce."
     },
@@ -94,6 +98,7 @@ export const narrative: ResolvedNarrative = {
       "area": "pipeline",
       "year": 2000,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "origin",
       "takeaway": "Joint nonlinear least-squares refinement of every camera parameter, and in SfM every 3-D point, minimising total 2-D reprojection error: the final, most accurate stage of every classical calibration pipeline, and the stage DUSt3R explicitly proposes to replace.",
       "remark": "DUSt3R's global alignment substitutes gradient descent on 3-D projection error, runs in seconds rather than minutes, and needs no known camera intrinsics as input."
@@ -107,6 +112,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/colmap",
       "area": "pipeline",
       "year": 2016,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Incremental SfM for unordered, uncalibrated image collections: replaces scene-graph verification, next-best-view selection, multi-view triangulation and bundle adjustment with more robust variants, over 50x faster than Bundler at sub-pixel reprojection error.",
       "remark": "COLMAP consumes feature matching, pose estimation and bundle adjustment as unmodified upstream components rather than extending any of them: it is the mature assembly of the classical stages, not a new stage."
@@ -120,6 +126,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/sift",
       "area": "classical-features",
       "year": 2004,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Detects scale-space extrema in a Difference-of-Gaussian pyramid, refines to sub-pixel by quadratic interpolation, and emits a 128-D gradient-histogram descriptor invariant to scale, rotation and moderate affine change: the hand-crafted target every learned successor replaces."
     },
@@ -132,6 +139,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/orb",
       "area": "classical-features",
       "year": 2011,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Couples FAST-9 keypoints ranked by Harris cornerness with a greedily-learned, steered 256-bit rBRIEF binary descriptor matched by Hamming distance: roughly two orders of magnitude faster than SIFT at 640x480, trading descriptor capacity for real-time compute."
     },
@@ -144,6 +152,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/superpoint",
       "area": "learned-features",
       "year": 2018,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "First fully-convolutional network to jointly detect keypoints and compute descriptors in one forward pass with no human annotation, trained via Homographic Adaptation: the first stage boundary the learned pipeline absorbs, feeding both SuperGlue and LightGlue.",
       "remark": "No sub-pixel localisation (MLE 1.158 px vs SIFT's 0.833 px) and not rotation-invariant beyond its training homographies; the classical stage it replaces handled both natively."
@@ -157,6 +166,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/xfeat",
       "area": "learned-features",
       "year": 2024,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "A featherweight CNN inheriting SuperPoint's shared-encoder two-head design but decoupling the keypoint head onto raw 8x8 pixel blocks, reaching roughly 9x SuperPoint's throughput on CPU: the detector/descriptor stage pushed to hardware-constrained deployment."
     },
@@ -169,6 +179,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/superglue",
       "area": "learned-matching",
       "year": 2020,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "A graph neural network that replaces hand-crafted matching heuristics (ratio test, mutual nearest-neighbour) with a Sinkhorn optimal-transport assignment trained end-to-end over SuperPoint keypoints: the second stage boundary absorbed, matching itself becomes learned."
     },
@@ -181,6 +192,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/loftr",
       "area": "learned-matching",
       "year": 2021,
+      "domain": "features",
       "role": "bridge",
       "takeaway": "Removes the keypoint detector altogether: a shared CNN backbone and Linear-Transformer attention establish confidence-thresholded correspondences directly on dense feature maps, refined to sub-pixel accuracy. Matching goes dense and detector-free."
     },
@@ -193,6 +205,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/lightglue",
       "area": "learned-matching",
       "year": 2023,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "An adaptive-depth Transformer matcher that swaps SuperGlue's Sinkhorn solver for dual-softmax times matchability and exits early on easy pairs: over 2x faster than SuperGlue at equal or better pose accuracy, the practical default for new sparse pipelines."
     },
@@ -205,6 +218,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/dust3r",
       "area": "feed-forward",
       "year": 2023,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Regresses two dense pointmaps in a shared frame from an uncalibrated, unposed image pair in one feed-forward pass, jointly recovering correspondence, relative pose, intrinsics and depth: matching, epipolar geometry, triangulation and bundle adjustment collapse into one network.",
       "remark": "Two classical stages dissolve at once: global alignment on pointmaps replaces reprojection-error bundle adjustment, and implicit nearest-neighbour search in pointmap space replaces explicit keypoint matching."
@@ -218,6 +232,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mast3r",
       "area": "feed-forward",
       "year": 2024,
+      "domain": "geometry",
       "role": "bridge",
       "takeaway": "Adds a dense local-descriptor head and InfoNCE matching loss on top of DUSt3R's pointmap regression, making its 3-D-grounded representations directly matchable at pixel accuracy: explicit correspondence returns, now grounded in learned 3-D geometry, not 2-D appearance."
     },
@@ -230,6 +245,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/vggt",
       "area": "feed-forward",
       "year": 2025,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "A single feed-forward transformer predicting cameras, depth, point maps and tracks for one to hundreds of views at once, removing the pairwise-plus-global-alignment post-processing DUSt3R and MASt3R still require: the whole classical chain now fits in one forward pass."
     },
@@ -242,6 +258,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/depth-anything-3",
       "area": "feed-forward",
       "year": 2025,
+      "domain": "geometry",
       "role": "frontier",
       "takeaway": "A plain DINOv2 transformer with a unified depth-ray target, no separate pose head and no explicit point-map regression, surpassing VGGT by roughly 44% in pose accuracy and 25% in geometric accuracy: the constraint keeps surviving as the machinery enforcing it keeps shrinking."
     },
@@ -254,6 +271,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/feed-forward-3d-reconstruction",
       "area": "feed-forward",
       "year": 2023,
+      "domain": "geometry",
       "role": "bridge",
       "takeaway": "Recovering point maps, depth and camera poses directly from images in a single network pass, replacing the detect-match-triangulate-bundle-adjust pipeline with learned pointmap regression: the paradigm DUSt3R founds and MASt3R, VGGT and Depth Anything 3 each generalise."
     },

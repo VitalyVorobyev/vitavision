@@ -74,5 +74,6 @@ export function keepHidden(href: string, current: URLSearchParams): string {
     return hide === null ? href : `${href}&${new URLSearchParams({ hide }).toString()}`;
 }
 
-/** Parameters only the Graph view reads; switching to another view drops them. */
-export const GRAPH_ONLY_PARAMS = ["family", "select", "connect", "from", "to", "hide"] as const;
+/** Parameters only the Graph view reads; switching to another view drops them. `family` is shared with
+ *  the People and Papers filters (see `buildParams`). */
+export const GRAPH_ONLY_PARAMS = ["select", "connect", "from", "to", "hide"] as const;

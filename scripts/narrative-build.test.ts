@@ -8,6 +8,7 @@ import {
     resolveNode,
     resolveNarrative,
     buildNarrativeIndexEntry,
+    narrativeDomains,
 } from "./narrative-build.ts";
 import type { AtlasPageLookup, PaperLookup } from "./narrative-build.ts";
 import type { NarrativeFrontmatter, ResolvedNarrative } from "../src/lib/content/schema.ts";
@@ -217,6 +218,23 @@ describe("buildNarrativeIndexEntry", () => {
         const entry = buildNarrativeIndexEntry("slug", { title: "T", summary: "S", date: "2024-01-01" }, resolved, 2);
         expect(entry.stats.debt).toBe(1);
         expect(entry.stats.nodes).toBe(3);
+    });
+
+    it("lists the domains of at least a quarter of the page stops, the most frequent first", () => {
+        const page = (slug: string, domain: string) =>
+            ({ id: slug, kind: "page", slug, title: slug, pageKind: "concept", path: "", area: "a", domain }) as const;
+        const nodes = [
+            page("a", "features"),
+            page("b", "geometry"),
+            page("c", "geometry"),
+            page("d", "geometry"),
+            page("e", "geometry"),
+            page("f", "calibration"),
+            page("g", "features"),
+            { id: "q", kind: "question", title: "?", area: "a" } as const,
+        ];
+        expect(narrativeDomains(nodes)).toEqual(["geometry", "features"]);
+        expect(narrativeDomains([])).toEqual([]);
     });
 });
 

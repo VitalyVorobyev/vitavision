@@ -34,6 +34,7 @@ export const narrative: ResolvedNarrative = {
       "area": "handeye",
       "year": 1995,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "concept",
       "takeaway": "Estimates the fixed rigid transform between a hand-mounted camera and the hand from pairs of motions, conjugated by the unknown transform as A X = X B. Variants add a second unknown (A X = Z B) or an unknown scale.",
       "remark": "Hand-eye calibration supplies the constant camera-to-effector transform used in the eye-in-hand Jacobian of visual servoing."
@@ -48,6 +49,7 @@ export const narrative: ResolvedNarrative = {
       "area": "handeye",
       "year": 1989,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Solves A X = X B in two stages, a modified-Rodrigues rotation and then a linear translation. The translation residual inherits any bias in the rotation. Needs three stations and non-collinear inter-station rotation axes.",
       "remark": "When the hand-eye rotation angle is pi, the rotation constraint cannot be used and an explicit branch replaces it."
@@ -61,6 +63,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/horaud-dornaika-handeye",
       "area": "handeye",
       "year": 1995,
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Offers a closed-form unit-quaternion rotation step or a simultaneous non-linear fit of rotation and translation, plus a form M Y = M' Y B that uses perspective matrices directly. In the paper's simulations the joint fit is more accurate.",
       "remark": "On real data set 3 (classical formulation) the decoupled methods have the smaller rotation measure (0.014 and 0.036 against 0.258) while the non-linear fit has the smaller translation measure; the paper still prefers the non-linear technique."
@@ -74,6 +77,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/dornaika-robot-world-handeye",
       "area": "handeye",
       "year": 1998,
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Solves A X = Z B for the hand-eye transform X and the robot-world transform Z together: two rotations from one 4x4 eigenproblem and then linear translations, or a 24-parameter non-linear fit.",
       "remark": "Kinematic parameters must be known, and the paper reports that kinematic errors degrade real-data results."
@@ -87,6 +91,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/daniilidis-dual-quaternion-handeye",
       "area": "handeye",
       "year": 1999,
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Solves rotation and translation jointly in one stage: an SVD null space of a 6M x 8 system plus a quadratic for the dual-quaternion constraints. Needs M >= 2 motion pairs with non-parallel screw axes.",
       "remark": "The method degenerates when all motions share a common screw axis (planar or pure-rotation trajectories), where the null space grows beyond two dimensions."
@@ -100,6 +105,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/andreff-sfm-handeye",
       "area": "handeye",
       "year": 2001,
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Needs no calibration target: camera motions come from structure-from-motion and carry one unknown global scale, estimated with the transform by a linear Kronecker-product system. Requires calibrated intrinsics and known end-effector motions.",
       "remark": "In Experiment 1 the SfM variant has a translation error of 0.322 against 0.018 to 0.149 for the four pose-based methods; the paper evaluates it in only two real experiments."
@@ -113,6 +119,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/visual-servoing",
       "area": "servoing",
       "year": 2006,
+      "domain": "geometry",
       "role": "concept",
       "takeaway": "Regulates an error between current and desired visual features, with the controller outputting a camera velocity through the interaction matrix. Schemes differ in what they need: depth, a 3-D model, a partial pose, or only a desired image and one coarse depth.",
       "remark": "Chaumette and Hutchinson summarise IBVS with a monocular camera as robust to calibration error and image noise but unreliable for large displacements, and PBVS as sensitive to pose error."
@@ -126,6 +133,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/image-based-visual-servoing",
       "area": "servoing",
       "year": 1992,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Regulates image-feature error with the pseudoinverse of the interaction matrix. The matrix depends on point depth, which is unknown during servoing, so a model (here the constant matrix at the goal) replaces it. Convergence is local.",
       "remark": "With more than six feature rows, configurations whose error lies in the kernel of the model pseudoinverse are local minima."
@@ -139,6 +147,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/hybrid-2-5d-visual-servoing",
       "area": "servoing",
       "year": 1999,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Takes the rotation from a plane homography and regulates it with the extended image coordinates of one reference point, giving a block-triangular interaction matrix and no 3-D model. Needs a homography estimate each iteration, with at least 8 points if the target is not planar.",
       "remark": "Local asymptotic stability under intrinsic-calibration error holds exactly when the ratios of estimated to true pixel lengths and of estimated to true d* are positive."
@@ -152,6 +161,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/photometric-visual-servoing",
       "area": "servoing",
       "year": 2011,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Uses the luminance of every pixel as the feature vector, with an analytic interaction matrix that needs only one coarse depth Z* for all pixels. Only local convergence is established; its luminance-constancy form assumes Lambertian scenes and a light fixed to the scene.",
       "remark": "In the paper's experiments Z* = 80 cm, and convergence was also obtained on a non-planar scene with a tower about 30 cm high."

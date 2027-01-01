@@ -10394,6 +10394,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Beyond the pinhole"
       }
     ],
+    "domains": [
+      "calibration"
+    ],
     "preview": {
       "tsai-versatile-calibration": [
         0,
@@ -10490,6 +10493,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Points and refinement"
       }
     ],
+    "domains": [
+      "geometry"
+    ],
     "preview": {
       "fischler-bolles-ransac": [
         0,
@@ -10566,6 +10572,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Visual servoing"
       }
     ],
+    "domains": [
+      "calibration",
+      "geometry"
+    ],
     "preview": {
       "tsai-lenz-handeye": [
         0,
@@ -10638,6 +10648,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Scaling the signal"
       }
     ],
+    "domains": [
+      "depth",
+      "geometry"
+    ],
     "preview": {
       "monocular-depth-estimation": [
         0,
@@ -10701,6 +10715,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "set-prediction",
         "label": "Set prediction"
       }
+    ],
+    "domains": [
+      "detection"
     ],
     "preview": {
       "integral-image": [
@@ -10777,6 +10794,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "targets",
         "label": "Target design"
       }
+    ],
+    "domains": [
+      "features",
+      "targets"
     ],
     "preview": {
       "harris-corner-detector": [
@@ -10886,6 +10907,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Thresholds and beyond"
       }
     ],
+    "domains": [
+      "geometry"
+    ],
     "preview": {
       "epipolar-geometry": [
         0,
@@ -10965,6 +10989,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "anomaly",
         "label": "Anomaly detection"
       }
+    ],
+    "domains": [
+      "representation-learning",
+      "anomaly-detection"
     ],
     "preview": {
       "kd": [
@@ -11078,6 +11106,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Calibrated / Polar"
       }
     ],
+    "domains": [
+      "geometry"
+    ],
     "preview": {
       "epipolar-geometry": [
         0,
@@ -11133,6 +11164,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "vla",
         "label": "Language-model policies"
       }
+    ],
+    "domains": [
+      "representation-learning",
+      "robot-guidance"
     ],
     "preview": {
       "vit": [
@@ -11226,6 +11261,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Learned update"
       }
     ],
+    "domains": [
+      "features"
+    ],
     "preview": {
       "optical-flow": [
         0,
@@ -11281,6 +11319,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "guide",
         "label": "Guide the movement"
       }
+    ],
+    "domains": [
+      "geometry"
     ],
     "preview": {
       "fast-normalized-cross-correlation": [
@@ -11366,6 +11407,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Measure height"
       }
     ],
+    "domains": [
+      "features"
+    ],
     "preview": {
       "hough-transform": [
         0,
@@ -11441,6 +11485,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "render",
         "label": "Render-and-compare"
       }
+    ],
+    "domains": [
+      "geometry"
     ],
     "preview": {
       "icp-registration": [
@@ -11530,6 +11577,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "A field of warps"
       }
     ],
+    "domains": [
+      "stitching",
+      "geometry"
+    ],
     "preview": {
       "homography": [
         0,
@@ -11589,6 +11640,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "promptable",
         "label": "Promptable"
       }
+    ],
+    "domains": [
+      "segmentation"
     ],
     "preview": {
       "energy-minimization": [
@@ -11689,6 +11743,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "dense",
         "label": "Dense and learned"
       }
+    ],
+    "domains": [
+      "geometry"
     ],
     "preview": {
       "lucas-kanade": [
@@ -11798,6 +11855,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Solver"
       }
     ],
+    "domains": [
+      "calibration",
+      "features"
+    ],
     "preview": {
       "hessian-saddle-response": [
         0.4313725490196079,
@@ -11881,6 +11942,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "feed-forward",
         "label": "Feed-forward geometry"
       }
+    ],
+    "domains": [
+      "geometry",
+      "features"
     ],
     "preview": {
       "ransac": [
@@ -11990,6 +12055,9 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "label": "Budget in the foundation era"
       }
     ],
+    "domains": [
+      "features"
+    ],
     "preview": {
       "integral-image": [
         0,
@@ -12081,6 +12149,10 @@ export const narrativePages: NarrativeIndexEntry[] = [
         "id": "tasks",
         "label": "Task Systems"
       }
+    ],
+    "domains": [
+      "features",
+      "representation-learning"
     ],
     "preview": {
       "canny-edge-detector": [

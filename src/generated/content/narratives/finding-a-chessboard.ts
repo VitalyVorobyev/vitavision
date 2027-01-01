@@ -46,6 +46,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/harris-corner-detector",
       "area": "foundations",
       "year": 1988,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Scores every pixel by det(M) − k·tr(M)² over the local structure tensor: general-purpose and rotation-invariant, but blind to X-junction geometry and contrast-unstable (R scales as ρ⁴)."
     },
@@ -57,6 +58,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/hessian-saddle-response",
       "area": "foundations",
+      "domain": "features",
       "role": "survey",
       "takeaway": "The second-order saddle test that is negative at X-corners and near zero at flat regions, edges and blobs — the shared discriminator behind ROCHADE, Laureano and PuzzleBoard's per-pixel saddle detection."
     },
@@ -68,6 +70,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/topological-grid-recovery",
       "area": "foundations",
+      "domain": "features",
       "role": "survey",
       "takeaway": "Verifies candidate corners by building a graph (Delaunay, k-NN or proximity) over them and accepting only configurations matching chessboard topology — structural rules instead of per-pixel thresholds."
     },
@@ -79,6 +82,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/chessboard-x-corner-detection",
       "area": "foundations",
+      "domain": "features",
       "role": "survey",
       "takeaway": "Twenty-five years of X-corner methods organised along four design axes — response, multi-scale, structure recovery, subpixel — with a fourteen-method decision table for picking one.",
       "remark": "Open problems flagged on the page: no method yet handles fisheye-grade distortion plus extreme tilt without pre-rectification, and none bootstraps from heavy occlusion plus low contrast simultaneously."
@@ -92,6 +96,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/geiger-chessboard-detector",
       "area": "response",
       "year": 2012,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Four-quadrant convolution likelihood at three fixed scales plus greedy energy-minimisation grid growth — the libcbdetect workhorse that recovers an unknown number of boards in one pass without a prior on (r, c)."
     },
@@ -104,6 +109,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/chess-corners",
       "area": "response",
       "year": 2013,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "A radius-5, 16-sample ring score tuned to alternating bright–dark X-junctions — the first chessboard-specific response function, faster than graph-based detectors but with no built-in sub-pixel refinement."
     },
@@ -116,6 +122,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/duda-radon-corners",
       "area": "response",
       "year": 2018,
+      "domain": "features",
       "role": "alternative",
       "takeaway": "Approximates a localized Radon transform with rotated 1-D box filters at four angles; the max-minus-min directional integral is noise-robust and reaches about 1/100-pixel accuracy on crisp synthetic corners."
     },
@@ -128,6 +135,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/pyramidal-blur-aware-xcorner",
       "area": "response",
       "year": 2021,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Runs a ChESS-style ring template at every pyramid level and keeps, per corner, the level maximising intensity-per-resolution; level-dependent edge spacing handles corners whose neighbours sit at different blur scales."
     },
@@ -140,6 +148,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/gp-checkerboard-enhancement",
       "area": "response",
       "year": 2023,
+      "domain": "calibration",
       "role": "fix",
       "takeaway": "Wraps any upstream detector: two Gaussian processes learn the board-to-pixel map from whatever partial board is found, predicting occluded or out-of-frame corners and smoothing every allocated one."
     },
@@ -152,6 +161,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/shu-topological-grid",
       "area": "topology",
       "year": 2009,
+      "domain": "targets",
       "role": "origin",
       "takeaway": "Delaunay-triangulates corner candidates, merges same-colour triangle pairs into quads, drops quads failing a degree-4 or aspect-ratio test, and flood-fills integer grid coordinates from a seed — purely combinatorial."
     },
@@ -164,6 +174,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/laureano-topological-chessboard",
       "area": "topology",
       "year": 2013,
+      "domain": "targets",
       "role": "correction",
       "takeaway": "Extends Shu's pipeline with a ring-alternation X-corner detector and a triangle-level (not quad-level) topological filter, adding an explicit Hessian subpixel solve at surviving vertices only."
     },
@@ -176,6 +187,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/rochade",
       "area": "topology",
       "year": 2014,
+      "domain": "targets",
       "role": "milestone",
       "takeaway": "Thins the gradient-magnitude edge map to a single-pixel centreline graph and takes degree-3-or-more nodes as saddle corners, refined by a cone-filtered quadratic fit; 91/103 detections at extreme pose versus OpenCV's 8/103."
     },
@@ -188,6 +200,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/ocpad",
       "area": "topology",
       "year": 2016,
+      "domain": "targets",
       "role": "fix",
       "takeaway": "Reuses ROCHADE's centreline graph verbatim and replaces its strict r-by-c corner-count check with VF2 subgraph isomorphism, recovering the largest matching subgraph from a partially occluded pattern."
     },
@@ -200,6 +213,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mate-checkerboard-detector",
       "area": "learned",
       "year": 2016,
+      "domain": "calibration",
       "role": "origin",
       "takeaway": "A 2,929-parameter, three-convolution CNN trained with a class-balanced squared loss against a binary corner mask. Read out by NMS and a fixed 0.5 threshold; the variant trained on distorted, noisy images gives 492 false positives on the uEye set."
     },
@@ -212,6 +226,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/ccdn-checkerboard-detector",
       "area": "learned",
       "year": 2023,
+      "domain": "calibration",
       "role": "correction",
       "takeaway": "Doubles MATE's depth to six convolutions, swaps the squared loss for cross-entropy, and adds an image-relative threshold and k-means++ cluster pruning to NMS — 93 uEye false positives against MATE's published 492."
     },
@@ -224,6 +239,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/ccs-camera-calibration",
       "area": "learned",
       "year": 2022,
+      "domain": "calibration",
       "role": "alternative",
       "takeaway": "A full learned pipeline: CNN distortion correction, a UNet 2D-Gaussian heatmap detector with SVD sub-pixel fitting, and image-level RANSAC over Zhang calibration — 0.37 px real-data reprojection error."
     },
@@ -237,6 +253,7 @@ export const narrative: ResolvedNarrative = {
       "area": "targets",
       "year": 2024,
       "quality": "canonical",
+      "domain": "targets",
       "role": "frontier",
       "takeaway": "Overlays the checkerboard with binary circles encoding a 501×501 de Bruijn map: any local 3×3 neighbourhood of decoded corners yields an absolute grid position; majority voting absorbs misread bits.",
       "remark": "Backward compatible: the edge-midpoint circles do not interfere with the saddle test, so a generic checkerboard corner detector still locates corners on a PuzzleBoard; position decoding is additive."

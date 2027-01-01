@@ -41,6 +41,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/canny-edge-detector",
       "area": "algorithm",
       "year": 1986,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Canny does not detect edges with a learned rule. The edge model, a Gaussian derivative shaped by an explicit noise and detection tradeoff argument, is the filter itself.",
       "remark": "Detection and localisation trade off through one parameter, sigma, and the tradeoff is provably unbeatable within this model: no choice of sigma improves both at once."
@@ -54,6 +55,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/sift",
       "area": "algorithm",
       "year": 2004,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "SIFT's invariances are handcrafted into the pipeline: a scale space pyramid supplies scale invariance, a dominant orientation histogram supplies rotation invariance, before any weight is learned.",
       "remark": "The descriptor still needs no training data at all. Everything it treats as stable, a blob at a scale, a gradient histogram, was decided by the authors, not learned from images."
@@ -67,6 +69,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/hog-descriptor",
       "area": "algorithm",
       "year": 2005,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "HOG keeps SIFT's idea of local gradient histograms and drops the invariances SIFT worked hardest for: no scale space, no rotation normalization, just dense unsigned gradients on a fixed window.",
       "remark": "Removing prior smoothing and keeping block normalization were not stylistic choices; the paper's own ablations show each one is load bearing for pedestrian detection accuracy."
@@ -80,6 +83,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/convolutional-neural-network",
       "area": "architecture",
       "year": 2012,
+      "domain": "features",
       "role": "bridge",
       "takeaway": "The convolutional network moves the bias out of hand designed filters and into the architecture itself: local connectivity and weight sharing assume a pattern useful in one place is useful everywhere.",
       "remark": "Nobody designs the filters by hand anymore. What gets designed instead is the constraint the filters must obey, locality and sharing, and training fills in the numbers."
@@ -93,6 +97,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/alexnet",
       "area": "architecture",
       "year": 2012,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "AlexNet does not introduce a new prior; it proves the convolutional one, trained end to end on GPUs, beats every hand engineered pipeline that came before it by a wide margin.",
       "remark": "Removing any single middle layer costs about two percent accuracy: the architecture's assumptions are load bearing all the way through, not decorative."
@@ -106,6 +111,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/vgg",
       "area": "architecture",
       "year": 2014,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "VGG keeps AlexNet's architectural bias and varies only depth, showing that stacking small three by three convolutions systematically improves accuracy from eleven to sixteen layers.",
       "remark": "The same convolutional prior, just applied more times: no new assumption is introduced, which is exactly the point of a controlled scaling experiment."
@@ -120,6 +126,7 @@ export const narrative: ResolvedNarrative = {
       "area": "architecture",
       "year": 2016,
       "quality": "canonical",
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Depth alone eventually breaks the convolutional recipe: plain stacks degrade past a point unrelated to vanishing gradients. Identity shortcuts remove that ceiling without touching the underlying prior.",
       "remark": "The shortcut does not change what the architecture assumes about images; it changes what is learnable given that assumption, and that turns out to be the harder problem."
@@ -134,6 +141,7 @@ export const narrative: ResolvedNarrative = {
       "area": "architecture",
       "year": 2020,
       "quality": "canonical",
+      "domain": "representation-learning",
       "role": "bridge",
       "takeaway": "ViT deletes the architectural prior outright: no convolution, no locality, no weight sharing across space, only patches and attention. The bias does not disappear, it becomes a bet on scale.",
       "remark": "Below roughly a hundred million pretraining images the bet loses to ResNet; above it, the lack of a built in assumption stops being a handicap and starts being room to grow."
@@ -147,6 +155,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mae",
       "area": "objective",
       "year": 2021,
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "MAE puts the bias in the training objective instead of the architecture: predict the roughly seventy five percent of an image that is hidden from the fraction that is shown.",
       "remark": "The masking ratio is not a hyperparameter tuned for speed; at seventy five percent it is the single biggest lever on how useful the resulting features turn out to be."
@@ -161,6 +170,7 @@ export const narrative: ResolvedNarrative = {
       "area": "objective",
       "year": 2023,
       "quality": "canonical",
+      "domain": "representation-learning",
       "role": "milestone",
       "takeaway": "DINOv2 chooses a different objective again, matching a student network's output to a teacher's rather than reconstructing pixels, and gets features that work frozen with no fine-tuning at all.",
       "remark": "The choice of objective now decides the product: reconstruction gives features good for fine-tuning, self-distillation gives features good for reuse exactly as they are."
@@ -175,6 +185,7 @@ export const narrative: ResolvedNarrative = {
       "area": "tasks",
       "year": 2023,
       "quality": "canonical",
+      "domain": "segmentation",
       "role": "frontier",
       "takeaway": "SAM is a task system built on someone else's bias: a masked-autoencoder-pretrained encoder plus a lightweight decoder, with almost nothing in its own architecture that assumes anything about images.",
       "remark": "The hard part, the assumption about what an image is, already happened during pretraining. SAM's own job is just to prompt it well."
@@ -188,6 +199,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/vggt",
       "area": "tasks",
       "year": 2025,
+      "domain": "geometry",
       "role": "frontier",
       "takeaway": "VGGT goes further still: a frozen, self-distilled encoder supplies the visual tokens, and one feed-forward pass replaces the optimization loop earlier reconstruction pipelines needed.",
       "remark": "There is no per-scene fitting left, and very little architectural assumption either; nearly everything useful was already decided upstream, during pretraining."

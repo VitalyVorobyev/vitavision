@@ -17,6 +17,9 @@ import { useMermaid } from "../hooks/useMermaid.ts";
 import { useArticleIllustrations } from "../lib/content/useArticleIllustrations.tsx";
 import { useArticleImageZoom } from "../lib/content/useArticleImageZoom.tsx";
 import useMediaQuery from "../hooks/useMediaQuery.ts";
+import { RegisterSection } from "../components/scholarly/Register.tsx";
+import { RelatedNarratives } from "../components/narratives/RelatedNarratives.tsx";
+import { relatedNarratives } from "../lib/narratives/relatedNarratives.ts";
 import NotFound from "./NotFound.tsx";
 import LoadingIndicator, { Spinner } from "../components/shared/LoadingIndicator.tsx";
 
@@ -79,6 +82,8 @@ export default function NarrativePage() {
             ),
         };
     }, [mod, slug, trailSlugs]);
+
+    const related = useMemo(() => (slug ? relatedNarratives(slug, narrativeTrails) : []), [slug]);
 
     const html = linked?.html ?? syncHtml;
 
@@ -212,26 +217,23 @@ export default function NarrativePage() {
                 </div>
             ) : isDesktop ? (
                 <section>
-                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <div className="mb-2">
                         <LensSwitcher
                             lenses={narrative.lenses}
                             activeId={lensId}
                             onChange={(id) => setParam({ lens: id })}
                         />
-                        <span className="text-[10.5px] text-fg-muted">drag to pan · wheel to zoom · click a node</span>
                     </div>
                     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-                        <div className="h-[min(70vh,640px)] min-h-[420px]">
-                            <NarrativeCanvas
-                                narrative={narrative}
-                                lensId={lensId}
-                                focusIds={focusIds}
-                                selectedId={selectedId}
-                                onSelect={setSelected}
-                                walkthrough={walkthrough}
-                                revealedIds={revealedIds}
-                            />
-                        </div>
+                        <NarrativeCanvas
+                            narrative={narrative}
+                            lensId={lensId}
+                            focusIds={focusIds}
+                            selectedId={selectedId}
+                            onSelect={setSelected}
+                            walkthrough={walkthrough}
+                            revealedIds={revealedIds}
+                        />
                         <aside className="flex flex-col gap-3">
                             {selectedNode && (
                                 <NodeInspector
@@ -284,6 +286,12 @@ export default function NarrativePage() {
                     </ErrorBoundary>
                 )}
             </div>
+
+            {related.length > 0 && (
+                <RegisterSection title="Narratives with shared stops" className="mt-10 max-w-[72ch]">
+                    <RelatedNarratives narratives={related} />
+                </RegisterSection>
+            )}
         </div>
     );
 }

@@ -40,6 +40,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fast-normalized-cross-correlation",
       "area": "find",
       "year": 1995,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Finds a translated template by the correlation coefficient of its grey values; invariant to linear brightness changes, not to scale, rotation or perspective."
     },
@@ -52,6 +53,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/shape-based-matching",
       "area": "find",
       "year": 2001,
+      "domain": "detection",
       "role": "milestone",
       "takeaway": "Scores a pose by the mean cosine between model and image gradient directions, searched over translation and rotation, so that a partly hidden object keeps roughly its visible fraction as score."
     },
@@ -64,6 +66,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/hough-transform",
       "area": "find",
       "year": 1972,
+      "domain": "features",
       "role": "origin",
       "takeaway": "Each figure point votes for every quantised line through it; the cells with high counts are the lines. It groups points without regard to contiguity and gives no sub-cell refinement."
     },
@@ -75,6 +78,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/image-gradient",
       "area": "edges",
+      "domain": "features",
       "role": "bridge",
       "takeaway": "The vector of intensity derivatives at a pixel, the shared raw material of the shape matcher, the Canny detector and the gradient test that precedes partial-area refinement."
     },
@@ -87,6 +91,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/canny-edge-detector",
       "area": "edges",
       "year": 1986,
+      "domain": "features",
       "role": "milestone",
       "takeaway": "Smooths, keeps local gradient-magnitude maxima along the gradient and links them by two thresholds into a one-pixel-wide edge map."
     },
@@ -99,6 +104,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/trujillo-partial-area-edge",
       "area": "edges",
       "year": 2013,
+      "domain": "features",
       "role": "frontier",
       "takeaway": "Treats each edge pixel as an area-weighted mix of two intensities and solves in closed form for subpixel position, orientation, curvature and step."
     },
@@ -110,6 +116,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/ransac",
       "area": "fit",
+      "domain": "geometry",
       "role": "survey",
       "takeaway": "Draws minimal random subsets, fits a model to each and keeps the one most data agree with, for data containing an unknown fraction of gross errors."
     },
@@ -122,6 +129,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fitzgibbon-direct-ellipse-fit",
       "area": "fit",
       "year": 1999,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "A least-squares fit on algebraic distance, constrained so that the single closed-form solution is always an ellipse."
     },
@@ -134,6 +142,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/laser-triangulation",
       "area": "height",
       "year": 1987,
+      "domain": "depth",
       "role": "milestone",
       "takeaway": "Intersects the viewing ray of each stripe point with a calibrated plane of light; one image gives one profile, and a range image needs relative motion."
     },

@@ -46,6 +46,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fischler-bolles-ransac",
       "area": "robust",
       "year": 1981,
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "Fits a model to a random minimal sample, counts the data that agree and keeps the largest set. The expected number of draws needed for a clean one is w^-s, for inlier ratio w and sample size s.",
       "remark": "Its founding application is camera pose from aerial-image landmark correspondences."
@@ -59,6 +60,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/kneip-p3p",
       "area": "minimal",
       "year": 2011,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Three 2D-3D correspondences and known intrinsics give up to four poses from a quartic in cos θ, computed without first recovering the point distances. A fourth correspondence selects one."
     },
@@ -71,6 +73,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/lambda-twist-p3p",
       "area": "minimal",
       "year": 2018,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Keeps the three ray distances as unknowns and needs one real root of a cubic instead of a quartic. Infeasible candidates are discarded before they are fully computed.",
       "remark": "Its failure and timing figures against Kneip come from its authors' own benchmark on noise-free synthetic samples."
@@ -84,6 +87,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/epnp",
       "area": "many",
       "year": 2009,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Non-iterative O(n) pose from n ≥ 4 correspondences through four virtual control points (three for a plane). It is a model fitter and does not handle outliers itself."
     },
@@ -96,6 +100,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/lu-orthogonal-iteration",
       "area": "many",
       "year": 2000,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Iterates an object-space error with an SVD rotation update. It converges to a fixed point from any admissible start, and a fixed point need not be the true pose."
     },
@@ -108,6 +113,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/schweighofer-pinz-planar-pose",
       "area": "many",
       "year": 2006,
+      "domain": "geometry",
       "role": "correction",
       "takeaway": "On a planar target, takes the pose of an iterative solver, finds the other local minimum from a one-angle quartic, refines both and keeps the lower error.",
       "remark": "The bound of two minima is numerical evidence, not a proof; the experiments are synthetic."
@@ -120,6 +126,7 @@ export const narrative: ResolvedNarrative = {
       "pageKind": "concept",
       "path": "/atlas/epipolar-geometry",
       "area": "two-view",
+      "domain": "geometry",
       "role": "bridge",
       "takeaway": "Two views of a scene constrain each match to an epipolar line. With known intrinsics the constraint carries rotation and the direction of translation, five degrees of freedom."
     },
@@ -132,6 +139,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fundamental-matrix-eight-point",
       "area": "two-view",
       "year": 1997,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "A normalised linear solve for F from eight or more matches, without intrinsics. It is not a minimal solver."
     },
@@ -144,6 +152,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/nister-five-point",
       "area": "two-view",
       "year": 2004,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Five calibrated matches give up to ten essential matrices as roots of a degree-10 polynomial. Further matches or a third view select one."
     },
@@ -156,6 +165,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/hartley-sturm-triangulation",
       "area": "refine",
       "year": 1997,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "With the cameras known, corrects one noisy match to the global minimum of squared image distance by checking the roots of a degree-6 polynomial and the value at infinity.",
       "remark": "Two views only; optimal under isotropic Gaussian noise of equal variance, with F far more accurate than the points."
@@ -170,6 +180,7 @@ export const narrative: ResolvedNarrative = {
       "area": "refine",
       "year": 2000,
       "quality": "canonical",
+      "domain": "calibration",
       "role": "milestone",
       "takeaway": "Joint refinement of cameras, and points when they are unknown, on reprojection error. Levenberg-Marquardt converges only to a local minimum, so the start matters."
     },
@@ -182,6 +193,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/colmap",
       "area": "refine",
       "year": 2016,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Incremental structure-from-motion: each new image is registered by PnP with RANSAC, points are triangulated inside RANSAC, and bundle adjustment alternates with re-triangulation and filtering."
     },

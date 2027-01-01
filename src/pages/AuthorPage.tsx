@@ -5,11 +5,15 @@ import { ExternalLink } from "lucide-react";
 import SeoHead from "../components/seo/SeoHead.tsx";
 import { ConnectLink } from "../components/atlas/graph/ConnectLink.tsx";
 import AuthorPapersTable from "../components/authors/AuthorPapersTable.tsx";
+import AuthorCitations from "../components/authors/AuthorCitations.tsx";
+import AuthorTopics from "../components/authors/AuthorTopics.tsx";
 import AuthorCoauthorsTable from "../components/authors/AuthorCoauthorsTable.tsx";
 import { LinkList, PageGroups, RegisterHeader, RegisterSection } from "../components/scholarly/Register.tsx";
 import { PapersContext } from "../lib/atlas/papersContext.ts";
 import { useAuthorsIndex } from "../lib/atlas/useAuthorsIndex.ts";
 import { useScholarlyIndex } from "../lib/atlas/useScholarlyIndex.ts";
+import { authorCitations } from "../lib/atlas/authorCitations.ts";
+import { authorTopics } from "../lib/atlas/authorTopics.ts";
 import { coAuthorsOf } from "../lib/atlas/authorStats.ts";
 import {
     authorNarrativesUnion,
@@ -21,6 +25,7 @@ import {
 } from "../lib/atlas/authorView.ts";
 import useMediaQuery from "../hooks/useMediaQuery.ts";
 import NotFound from "./NotFound.tsx";
+import type { CitationRow } from "../lib/atlas/authorCitations.ts";
 import type { ScholarlyPageMeta, ScholarlyPaper } from "../lib/atlas/scholarlyTypes.ts";
 
 // Referentially-stable empty fallbacks, so a `useMemo` dependency array never sees a "new"
@@ -74,6 +79,19 @@ export default function AuthorPage() {
         () => buildCoAuthorRows(coAuthorsOf(id, authorsIndex, coauthorPapers), papers),
         [id, authorsIndex, coauthorPapers, papers],
     );
+
+    const topics = useMemo(
+        () => authorTopics(authorPaperIds, papers, scholarlyPapers),
+        [authorPaperIds, papers, scholarlyPapers],
+    );
+    const [buildsOn, builtUponBy] = useMemo(
+        () =>
+            (["cites", "citedBy"] as const).map((side) =>
+                authorCitations(id, side, authorsIndex, scholarlyPapers, papers),
+            ) as [CitationRow[], CitationRow[]],
+        [id, authorsIndex, scholarlyPapers, papers],
+    );
+    const citesKnown = authorPaperIds.every((p) => scholarlyPapers[p]?.citesKnown !== false);
 
     // The identity index arrives asynchronously on the client (SSR/prerender gets it
     // synchronously). An empty register means "still loading", not "unknown id".
@@ -132,11 +150,19 @@ export default function AuthorPage() {
                 <AuthorPapersTable rows={paperRows} layout={layout} />
             </RegisterSection>
 
+            {topics && (
+                <RegisterSection title="Topics over the years">
+                    <AuthorTopics topics={topics} layout={layout} />
+                </RegisterSection>
+            )}
+
             {pageGroups.length > 0 && (
                 <RegisterSection title="Pages by domain">
                     <PageGroups groups={pageGroups} wide={tablet} />
                 </RegisterSection>
             )}
+
+            <AuthorCitations buildsOn={buildsOn} builtUponBy={builtUponBy} citesKnown={citesKnown} />
 
             {coAuthorRows.length > 0 && (
                 <RegisterSection title="Co-authors" count={coAuthorRows.length}>

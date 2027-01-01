@@ -4,6 +4,8 @@ import { domainLabels } from "../../components/algorithms/domainLabels.ts";
 import { ERA_OPTIONS, type Era } from "./peopleNetwork.ts";
 import { GRAPH_ONLY_PARAMS } from "./graphLinks.ts";
 import type { PapersFilter } from "./papersDirectory.ts";
+import { isFamily } from "./paperFamilies.ts";
+import { ANY_YEAR, formatYearRange, parseYears, type YearRange } from "./yearRange.ts";
 
 // ── Public types ────────────────────────────────────────────────────────────
 
@@ -43,8 +45,12 @@ export interface AlgorithmsFilters {
     /** People-view-only: the focused author id in network mode. Same
      *  drop-when-not-"people" rule as `mode`. */
     person: string | undefined;
-    /** People and Papers tables: a domain key, or `""` for any domain. */
+    /** People and Papers tables, and the narratives: a domain key, or `""` for any domain. */
     domain: string;
+    /** People and Papers views: a family id, or `""` for any family. */
+    family: string;
+    /** Papers view only. */
+    years: YearRange;
     /** People view only: `all` or an era bucket (`pre2000`, `2000-2011`, `2012plus`). */
     era: Era;
     /** Papers view only: all papers, or only those with / without an Atlas page. */
@@ -72,6 +78,8 @@ export const DEFAULTS: AlgorithmsFilters = {
     mode: "directory",
     person: undefined,
     domain: "",
+    family: "",
+    years: ANY_YEAR,
     era: "all",
     pageFilter: "all",
     order: "",
@@ -310,6 +318,9 @@ export function parseFiltersFromParams(params: URLSearchParams): AlgorithmsFilte
     const person = params.get("person") ?? undefined;
     const rawDomain = params.get("domain");
     const domain = rawDomain !== null && Object.hasOwn(domainLabels, rawDomain) ? rawDomain : DEFAULTS.domain;
+    const rawFamily = params.get("family") ?? "";
+    const family = isFamily(rawFamily) ? rawFamily : DEFAULTS.family;
+    const years = parseYears(params.get("years"));
     const rawEra = params.get("era");
     const era = ERA_OPTIONS.find((o) => o.value === rawEra)?.value ?? DEFAULTS.era;
     const rawPage = params.get("page");
@@ -320,7 +331,7 @@ export function parseFiltersFromParams(params: URLSearchParams): AlgorithmsFilte
               ? "no-page"
               : DEFAULTS.pageFilter;
     const order = params.get("order") ?? DEFAULTS.order;
-    return { kind, tags, query, view, sort, problem, mode, person, domain, era, pageFilter, order };
+    return { kind, tags, query, view, sort, problem, mode, person, domain, family, years, era, pageFilter, order };
 }
 
 export function readStoredView(): AlgorithmsView | null {
@@ -371,6 +382,7 @@ const FILTER_PARAM_KEYS = [
     "mode",
     "person",
     "domain",
+    "years",
     "era",
     "page",
     "order",
@@ -393,16 +405,22 @@ export function buildParams(filters: AlgorithmsFilters, current?: URLSearchParam
         if (filters.era !== DEFAULTS.era) p.set("era", filters.era);
     }
     if (filters.view !== "graph") for (const key of GRAPH_ONLY_PARAMS) p.delete(key);
-    // The People and Papers tables share the domain filter and the header sort; the Graph view's
-    // family map keeps the same `domain` as the domain it picks out.
-    if (filters.view === "people" || filters.view === "papers" || filters.view === "graph") {
+    // The People and Papers tables share the domain filter and the header sort; the narratives are
+    // filtered by the same `domain`, and the Graph view's family map picks it out.
+    const table = filters.view === "people" || filters.view === "papers";
+    if (table || filters.view === "graph" || filters.view === "narratives") {
         if (filters.domain !== DEFAULTS.domain) p.set("domain", filters.domain);
     }
-    if (filters.view === "people" || filters.view === "papers") {
+    // The family of the tables is the family the Graph view shows, which reads it itself.
+    if (filters.view !== "graph") p.delete("family");
+    if (table) {
+        if (filters.family !== DEFAULTS.family) p.set("family", filters.family);
         if (filters.order !== DEFAULTS.order) p.set("order", filters.order);
     }
-    if (filters.view === "papers" && filters.pageFilter !== "all") {
-        p.set("page", PAGE_FILTER_PARAM[filters.pageFilter]);
+    if (filters.view === "papers") {
+        if (filters.pageFilter !== "all") p.set("page", PAGE_FILTER_PARAM[filters.pageFilter]);
+        const years = formatYearRange(filters.years);
+        if (years) p.set("years", years);
     }
     return p;
 }

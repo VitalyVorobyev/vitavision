@@ -46,6 +46,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/object-pose-estimation",
       "area": "survey",
       "year": 2018,
+      "domain": "geometry",
       "role": "survey",
       "takeaway": "Rigid pose of an object in the camera frame, six degrees of freedom. The survey sorts eleven methods by what is known about the object at test time and by four back-ends: registration, keypoint-PnP, dense correspondence, render-and-compare."
     },
@@ -58,6 +59,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/icp-registration",
       "area": "registration",
       "year": 1992,
+      "domain": "geometry",
       "role": "origin",
       "takeaway": "Alternate closest-point matching with a closed-form least-squares rigid motion. Convergence is monotone but only to a local minimum; no learning is involved.",
       "remark": "The data shape must match a subset of the model; gross outliers are not handled and removal is a preprocessing step. Equal measurement uncertainty is assumed."
@@ -71,6 +73,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/fpfh-sac-ia",
       "area": "registration",
       "year": 2009,
+      "domain": "geometry",
       "role": "alternative",
       "takeaway": "Coarse alignment of two overlapping partial views: FPFH histograms of Darboux-frame angles, then sample consensus over descriptor-similar correspondences with a Huber penalty. It gives a transform between views, not the pose of a named object.",
       "remark": "The only statistics reported are timings (34 s for 1000 iterations over 10462 points on one outdoor scan pair); no registration error numbers appear."
@@ -84,6 +87,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/point-pair-feature-matching",
       "area": "registration",
       "year": 2010,
+      "domain": "geometry",
       "role": "alternative",
       "takeaway": "Pose of a known free-form model without a pose prior: model point-pair features in a hash table, scene pairs vote in a 2D accumulator per reference point. Geometry only, no learned part.",
       "remark": "On the Mian range scans (objects under 84% occlusion), 97.0% recognition at 85 s per object, or 89.2% at 1.97 s per object with a coarser setting and fewer reference points, so both changes combine."
@@ -97,6 +101,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/epnp",
       "area": "keypoints",
       "year": 2009,
+      "domain": "geometry",
       "role": "back-end",
       "takeaway": "Non-iterative O(n) Perspective-n-Point: the n points are weighted sums of four control points whose camera-frame coordinates come from the null space of a 12x12 matrix. DOPE and PVNet both call it.",
       "remark": "Tilted planar reference points carry an inherent pose ambiguity that neither the closed form nor its Gauss-Newton step breaks."
@@ -110,6 +115,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/dope",
       "area": "keypoints",
       "year": 2018,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "A six-stage fully convolutional network predicts belief maps of the projected cuboid vertices and centroid; PnP gives the pose. At test time it needs camera intrinsics and the cuboid dimensions, and training uses synthetic images only.",
       "remark": "Potted meat can: ADD AUC 39.38 against PoseCNN's 59.55; the synthetic data does not model the reflective can top. Symmetric objects are not handled."
@@ -123,6 +129,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/pvnet",
       "area": "keypoints",
       "year": 2019,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Per-pixel unit vectors vote for keypoints chosen on the 3D model; each keypoint gets a mean and covariance, and an uncertainty-driven PnP initialised by EPnP recovers the pose. About 25 fps on a GTX 1080 Ti for a 480x640 image.",
       "remark": "Requires a 3D model of each object, per-pixel semantic labels for training and known camera parameters; depth is not used."
@@ -136,6 +143,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/mask-rcnn",
       "area": "dense",
       "year": 2017,
+      "domain": "segmentation",
       "role": "component",
       "takeaway": "A parallel FCN mask branch on Faster R-CNN with RoIAlign. In this story it is the detector NOCS builds on."
     },
@@ -148,6 +156,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/posecnn",
       "area": "dense",
       "year": 2018,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Hough voting on per-pixel centre directions gives the 2D centre and Tz, a quaternion branch with ShapeMatch-Loss handles symmetry. YCB-Video: 53.7 ADD / 75.9 ADD-S AUC from colour alone, 79.3 / 93.0 with ICP.",
       "remark": "A 3D model of every object and a fixed class set are required. ICP is not robust to local minima, so several perturbed poses are refined and the best is kept."
@@ -161,6 +170,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/densefusion",
       "area": "dense",
       "year": 2019,
+      "domain": "geometry",
       "role": "correction",
       "takeaway": "RGB-D: per-pixel colour and geometry embeddings are fused, each pixel regresses a pose and a confidence, and a learned refiner replaces ICP. 0.06 s per frame against 10.6 s for PoseCNN+ICP, in the DenseFusion paper's own timing.",
       "remark": "Requires depth and a separate first-stage segmentation (PoseCNN's architecture) whose masks bound the input; symmetric objects must be identified before training."
@@ -174,6 +184,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/nocs",
       "area": "dense",
       "year": 2019,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Category-level pose and size of unseen instances from one RGB-D image: per-pixel normalised object coordinates, then an Umeyama similarity fit inside RANSAC against the masked depth points. No CAD model of the instance is used.",
       "remark": "Depth is required for metric pose and size. On REAL275 the 32-bin network reaches 10.0 mAP at (5 degrees, 5 cm), so strict thresholds stay hard on real data."
@@ -187,6 +198,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/cosypose",
       "area": "render",
       "year": 2020,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "RGB only, camera poses unknown: a DeepIM-style render-and-compare refiner per view, RANSAC-style matching of candidates across views, then an object-level bundle adjustment. It still needs 3D models of all objects and a detector and coarse estimator trained on the target set.",
       "remark": "Needs at least three object candidates in a view to position the camera (two to place it, one to validate)."
@@ -200,6 +212,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/megapose",
       "area": "render",
       "year": 2022,
+      "domain": "geometry",
       "role": "milestone",
       "takeaway": "Objects unseen in training, CAD model given at test time: a coarse network scores rendered hypotheses, a refiner fed four rendered views of the CAD model updates the best one. Trained on 2 million synthetic images; RGB or RGB-D.",
       "remark": "The most common failure is an inaccurate initial pose; the refiner can fail if the initial error is too large (§4.4). A CAD model, a 2D detection and intrinsics are required."
@@ -213,6 +226,7 @@ export const narrative: ResolvedNarrative = {
       "path": "/atlas/foundationpose",
       "area": "render",
       "year": 2024,
+      "domain": "geometry",
       "role": "frontier",
       "takeaway": "RGB-D estimation and tracking of novel objects from a CAD model or about 16 posed reference images; a neural object field renders the object when no CAD exists. 504 initial hypotheses, a transformer refiner, a hierarchical ranker, synthetic training data only.",
       "remark": "Requires an RGB-D sensor and an external 2D detection; false or missing detections frequently bottleneck it. Model-free mode needs reference images with ground-truth poses. About 1.3 s per object."

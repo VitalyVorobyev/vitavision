@@ -42,6 +42,7 @@ export interface AtlasPageLookup {
     pageKind: "algorithm" | "model" | "concept";
     year?: number;
     quality?: string;
+    domain?: string;
 }
 
 /** Minimal paper facts needed to resolve a narrative `paper` node. */
@@ -87,6 +88,7 @@ export function resolveNode(
         };
         if (page?.year !== undefined) out.year = page.year;
         if (page?.quality !== undefined) out.quality = page.quality;
+        if (page?.domain !== undefined) out.domain = page.domain;
         if (node.role !== undefined) out.role = node.role;
         if (node.takeaway !== undefined) out.takeaway = node.takeaway;
         if (node.remark !== undefined) out.remark = node.remark;
@@ -303,6 +305,22 @@ export function resolveNarrative(
     return { areas, nodes, edges, lenses: [...authoredLenses, timelineLens] };
 }
 
+/** Share of a narrative's page stops a domain needs for the narrative to be listed under it. */
+const DOMAIN_SHARE = 0.25;
+
+/** The domains a narrative is about: those of at least a quarter of its page stops, the most frequent first. */
+export function narrativeDomains(nodes: readonly NarrativeNode[]): string[] {
+    const pages = new Map(nodes.flatMap((n) => (n.kind === "page" ? [[n.slug, n.domain] as const] : [])));
+    const counts = new Map<string, number>();
+    for (const domain of pages.values()) {
+        if (domain) counts.set(domain, (counts.get(domain) ?? 0) + 1);
+    }
+    return [...counts]
+        .filter(([, count]) => count >= DOMAIN_SHARE * pages.size)
+        .sort(([a, m], [b, n]) => n - m || a.localeCompare(b))
+        .map(([domain]) => domain);
+}
+
 /** Build the slim NarrativeIndexEntry (card/listing data) for one resolved narrative. */
 export function buildNarrativeIndexEntry(
     slug: string,
@@ -321,6 +339,7 @@ export function buildNarrativeIndexEntry(
         date: fm.date,
         stats: { nodes: resolved.nodes.length, steps: stepsCount, debt },
         areas: resolved.areas,
+        domains: narrativeDomains(resolved.nodes),
         preview,
     };
 }

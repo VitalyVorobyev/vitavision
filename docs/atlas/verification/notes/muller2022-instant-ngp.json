@@ -1,0 +1,1109 @@
+{
+  "slug": "muller2022-instant-ngp",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "fc5eb2f27f3707cef743c585d1c72e9d944ee4ca8d853970bfeb39b1e5565896",
+  "sources": [
+    {
+      "id": "muller2022-instant-ngp",
+      "cacheFile": "docs/papers/.cache/muller2022-instant-ngp.txt",
+      "cacheHash": "f67615a343c7e8820e4c1bd2085a3c4797f29a3ee702634e447dbc7cace9267b"
+    },
+    {
+      "id": "muller2022-instant-ngp",
+      "cacheFile": "docs/papers/.cache/muller2022-instant-ngp.pdf",
+      "cacheHash": "8e1950c40dbee009b37349c77a8858fbfb6a8e9dbf135b5ce2c986b7dac76790"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 103,
+    "derived": 19,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Cached PDF is arXiv 2201.05989v2 (4 May 2022), authors' version of ACM TOG 41, 4, Article 102",
+      "sourceQuote": "ACM Trans. Graph. 41, 4, Article 102 (July 2022), 15 pages.",
+      "sourceLocator": "p. 102:1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Gigapixel image: 2D coordinate to RGB",
+      "sourceQuote": "(1) Gigapixel image: the MLP learns the mapping from 2D coor",
+      "sourceLocator": "§1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "SDF: 3D position to distance to a surface",
+      "sourceQuote": "mapping from 3D coordinates to the distance to a surface.",
+      "sourceLocator": "§1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "NRC: per-pixel feature buffers to colour, trained online from a path tracer",
+      "sourceQuote": "field of a given scene from a Monte Carlo path tracer.",
+      "sourceLocator": "§1; §5.3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "NeRF: 3D position and view direction to density and colour, posed 2D RGB images",
+      "sourceQuote": "marcher driven by 2D RGB images from known camera poses.",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "L levels, each with at most T feature vectors of size F",
+      "sourceQuote": "taining up to 𝑇 feature vectors with dimensionality 𝐹",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Collisions are not handled explicitly; optimisation and the MLP cope with them",
+      "sourceQuote": "no explicit collision handling. We rely instead on the gradient-based",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "No pruning or structural update during training",
+      "sourceQuote": "Unlike prior work, no structural updates to the data structure are",
+      "sourceLocator": "§1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C1: 1:1 mapping at coarse resolutions, hash table at fine ones, the largest gradients dominate",
+      "sourceQuote": "meaning that the largest gradients—those most relevant to the",
+      "sourceLocator": "§1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C2: O(1) lookups without control flow; all levels can be queried in parallel",
+      "sourceQuote": "The hash tables for all resolutions may be queried in parallel.",
+      "sourceLocator": "§1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C3: configured by just two values; state-of-the-art quality is the authors' claim",
+      "sourceQuote": "configured by just two values—the number of parameters 𝑇 and the",
+      "sourceLocator": "§1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C4: combined speedup of several orders of magnitude; tens of milliseconds at 1920x1080",
+      "sourceQuote": "We achieve a combined speedup of several orders of magnitude, enabling",
+      "sourceLocator": "Abstract",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eqs. 2-3: N_l and b",
+      "sourceQuote": "between the coarsest and finest resolutions [𝑁 min, 𝑁 max ]:",
+      "sourceLocator": "Eqs. 2-3 read as image, p. 102:4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "b in [1.26, 2]",
+      "sourceQuote": "Our use cases have 𝑏 ∈ [1.26, 2].",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "N_max is chosen to match the finest detail in the training data",
+      "sourceQuote": "𝑁 max is chosen to match the finest detail in the training data. Due",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Scaling by N_l, rounding down and up, voxel with 2^d vertices",
+      "sourceQuote": "span a voxel with 2𝑑 integer vertices in Z𝑑 . We map",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "(N_l + 1)^d <= T: 1:1 mapping",
+      "sourceQuote": "requires fewer than 𝑇 parameters, i.e. (𝑁𝑙 + 1)𝑑 ≤ 𝑇 , this mapping",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 4: XOR of x_i pi_i, mod T",
+      "sourceQuote": "where ⊕ denotes the bit-wise XOR operation and 𝜋𝑖 are unique,",
+      "sourceLocator": "§3, Eq. 4 read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "pi_1 = 1, pi_2 = 2654435761, pi_3 = 805459861",
+      "sourceQuote": "for better cache coherence, 𝜋 2 = 2 654 435 761, and 𝜋 3 = 805 459 861.",
+      "sourceLocator": "§3, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Only d - 1 of the d dimensions need to be permuted",
+      "sourceQuote": "𝑑 − 1 of the 𝑑 dimensions must be permuted, so we choose 𝜋 1 := 1",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The hash is credited to Teschner et al. 2003",
+      "sourceQuote": "We use a spatial hash function [Teschner et al. 2003] of the form",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "d-linear interpolation with weight x_l - floor(x_l)",
+      "sourceQuote": "i.e. the interpolation weight is w𝑙 := x𝑙 − ⌊x𝑙 ⌋.",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Each level has its own table theta_l",
+      "sourceQuote": "vectors from the hash tables 𝜃𝑙 and (3) linearly interpolate them",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Concatenation to y in R^{LF+E}",
+      "sourceQuote": "y ∈ R𝐿𝐹 +𝐸 , which is the encoded input enc(x; 𝜃 ) to the MLP 𝑚(y; Φ).",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Reasons for concatenation; a default, not a rule",
+      "sourceQuote": "argue for concatenation by default and not as a hard-and-fast rule. In",
+      "sourceLocator": "§6",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Auxiliary inputs: one-blob encoding in NRC, spherical harmonics in NeRF",
+      "sourceQuote": "and the spherical harmonics basis in NeRF, similar to concurrent",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Coarse levels, and thus the encoding as a whole, are injective but low-resolution",
+      "sourceQuote": "other. The coarser levels, and thus the encoding as a whole, are",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "A collision is two different integer coordinates with one index",
+      "sourceQuote": "a collision occurs when different integer coordinates hash to the",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Collisions are pseudo-randomly scattered, unlikely at every level at once",
+      "sourceQuote": "same index. Luckily, such collisions are pseudo-randomly scattered",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Colliding gradients average; a surface point dominates a point in empty space",
+      "sourceQuote": "When training samples collide in this way, their gradients average.",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "N_min is guaranteed to be collision-free; logarithmically many levels",
+      "sourceQuote": "which allows picking a conservatively large value for 𝑁 max .",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "No probing, bucketing or chaining",
+      "sourceQuote": "dle collisions of the hash functions by typical means like probing,",
+      "sourceLocator": "§2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Online adaptivity: concentrated inputs see fewer collisions at fine levels",
+      "sourceQuote": "in a small region, then finer grid levels will experience fewer colli",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Grainy microstructure attributed to collisions, most visible on SDFs",
+      "sourceQuote": "encoding is a small amount of “grainy” microstructure, most visible",
+      "sourceLocator": "§6",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 1: L = 16, T = 2^14 to 2^24, F = 2, N_min = 16, N_max = 512 to 524288",
+      "sourceQuote": "Finest resolution 𝑁 max 512 to 524288",
+      "sourceLocator": "Table 1, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Only T and N_max need tuning to the task",
+      "sourceQuote": "the hash table size 𝑇 and max. resolution 𝑁 max need to be tuned to the task.",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Bound T L F = T 16 2",
+      "sourceQuote": "bounded by 𝑇 · 𝐿 · 𝐹 which in our case is always 𝑇 · 16 · 2 (Table 1).",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "N_max = 2048 x scene size (NeRF, SDF), half the gigapixel image width, 2^19 in radiance caching",
+      "sourceQuote": "functions, to half of the gigapixel image width, and 219 in radiance",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "L and F: Pareto optimum at F T L = 2^24 (SDF, NeRF) and 2^28 (gigapixel)",
+      "sourceQuote": "trainable parameter count, the hash table size 𝑇 is set according to 𝐹 · 𝑇 · 𝐿 = 224 for SDF and NeRF, whereas gigapixel image uses 228 .",
+      "sourceLocator": "Fig. 5 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "F = 1 is slow: atomic half-precision accumulation is efficient only for 2D vectors",
+      "sourceQuote": "atomic half-precision accumulation is only efficient for 2D vectors but not for scalars.",
+      "sourceLocator": "Fig. 5 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Larger T: higher quality, lower performance, memory linear in T",
+      "sourceQuote": "Increasing 𝑇 improves reconstruction, at the cost of higher memory usage and slower training and inference.",
+      "sourceLocator": "Fig. 4 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Eqs. 5-6: smoothstep and its derivative; C^1; offset 1/(2 N_l)",
+      "sourceQuote": "zero-points in the individual levels which are not necessarily more",
+      "sourceLocator": "Appendix A, Eqs. 5-6",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Smooth interpolation is not used in any result",
+      "sourceQuote": "which we however do not employ in any of our results due to a",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "MLP for all tasks except NeRF: two hidden layers of width 64, ReLU, linear output",
+      "sourceQuote": "later, we use an MLP with two hidden layers that have a width",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "NeRF: 1-hidden-layer density MLP, 2-hidden-layer colour MLP, 64 wide",
+      "sourceQuote": "with a 1-hidden-layer density MLP and a 2-hidden-layer color MLP,",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Density MLP gives 16 values, the first is log-space density",
+      "sourceQuote": "first of which we treat as log-space density. The color MLP adds",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Colour MLP input: 16 values and the direction on the first 16 SH coefficients",
+      "sourceQuote": "the view direction projected onto the first 16 coefficients of the",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Sigmoid for LDR, exponential for HDR data; HDR preferred",
+      "sourceQuote": "an exponential activation when it has high dynamic range (linear",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Fig. 10: Lego, 31,000 steps, colour depth 1-3, width 16-256; deeper density MLPs do not help",
+      "sourceQuote": "observe an improvement with deeper density MLPs. The curves sweep the",
+      "sourceLocator": "Fig. 10 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Fig. 11: linear layer against MLP, 1 min; MLP costs 15 % more",
+      "sourceQuote": "the small size and efficient implementation of the MLP, it is only 15% more",
+      "sourceLocator": "Fig. 11 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "CUDA, tiny-cuda-nn; PyTorch bindings; about 10x over a naive Python implementation",
+      "sourceQuote": "We observe speed-ups on the order of 10× compared to a naïve Python implementation.",
+      "sourceLocator": "footnote 1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Half-precision table entries with a full-precision master copy",
+      "sourceQuote": "backpropagation performance, we store hash table entries at half",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Levels are evaluated one after another over the batch",
+      "sourceQuote": "level by level: when processing a batch of input positions, we sched",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Glorot initialisation; table entries from U(-1e-4, 1e-4)",
+      "sourceQuote": "tribution U (−10−4, 10−4 ) to provide a small amount of randomness",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Adam: beta1 = 0.9, beta2 = 0.99, epsilon = 1e-15",
+      "sourceQuote": "we set 𝛽 1 = 0.9, 𝛽 2 = 0.99, 𝜖 = 10−15 , The choice of 𝛽 1 and 𝛽 2 makes",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "L2 regularisation 1e-6 on the MLP weights only",
+      "sourceQuote": "training periods, we apply a weak L2 regularization (factor 10−6 ) to",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Learning rate 1e-4 for SDF, 1e-2 otherwise",
+      "sourceQuote": "We observed fastest convergence with a learning rate of 10−4 for",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Batch size 2^14 for radiance caching, 2^18 otherwise",
+      "sourceQuote": "of 214 for neural radiance caching and 218 otherwise.",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Adam steps skipped for zero gradients, about 10 %",
+      "sourceQuote": "exactly 0. This saves ∼ 10% performance when gradients are sparse,",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Losses: L2 for images and NeRF, MAPE with 0.01 in the denominator for SDF, luminance-relative L2 for NRC",
+      "sourceQuote": "When fitting gigapixel images or NeRFs, we use the L 2 loss. For",
+      "sourceLocator": "§4, formula read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "NeRF: learning rate x 0.33 after 20k steps and every further 10k",
+      "sourceQuote": "20 k steps by a factor of 0.33, which we repeat every further 10 k",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "RTX 3090, 6 MB L2 cache; constant for T <= 2^19, drop beyond",
+      "sourceQuote": "roughly constant as long as the hash table size stays below 𝑇 ≤ 219 .",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Synthetic scenes in the unit cube, step sqrt(3)/1024",
+      "sourceQuote": "we use a fixed ray marching step size equal to Δ𝑡",
+      "sourceLocator": "Appendix E.1, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Other scenes: step t/256, clamped",
+      "sourceQuote": "perceivable loss of quality.",
+      "sourceLocator": "Appendix E.1, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Marching stops at transmittance 1e-4",
+      "sourceQuote": "in our case 𝜖 = 10−4 .",
+      "sourceLocator": "Appendix E.1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "K occupancy grids of 128^3, K = 1 synthetic, 1 to 5 real; one bit, Morton order",
+      "sourceQuote": "scenes (single grid) and 𝐾 ∈ [1, 5] for larger real-world scenes (up to",
+      "sourceLocator": "Appendix E.2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Grid k spans [-2^{k-1}+0.5, 2^{k-1}+0.5]^3",
+      "sourceQuote": "that is centered around (0.5, 0.5, 0.5).",
+      "sourceLocator": "Appendix E.2, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Update every 16 iterations: decay 0.95, maximum with a random sample, threshold",
+      "sourceQuote": "(1) decay the density value in each grid cell by a factor of 0.95,",
+      "sourceLocator": "Appendix E.2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Threshold 0.01 1024/sqrt(3), opacity about 0.01",
+      "sourceQuote": "opacity of a minimal ray marching step by 1 − exp(−0.01) ≈ 0.01.",
+      "sourceLocator": "Appendix E.2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "M = K 128^3 in the first 256 steps, then half, split uniform / occupied",
+      "sourceQuote": "we sample 𝑀 = 𝐾 · 1283 cells uniformly without repetition. For sub",
+      "sourceLocator": "Appendix E.2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Warping of space curves the rays and was worse; inputs are mapped linearly to the unit cube",
+      "sourceQuote": "curve, which leads to a worse reconstruction in our implementation.",
+      "sourceLocator": "Appendix E.1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Table 3: 3.1 to 25.7 samples per ray, 10 Ki to 85 Ki rays, 256 Ki batch",
+      "sourceQuote": "3.1 to 25.7",
+      "sourceLocator": "Table 3, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Table 3: Frequency 2.5 to 9 and 29 Ki to 105 Ki; mip-NeRF 128 + 128, 4 Ki rays, 1 Mi",
+      "sourceQuote": "128 coarse + 128 fine",
+      "sourceLocator": "Table 3, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "SDF positions: 1/8 uniform, 4/8 surface, 3/8 perturbed with sigma r/1024",
+      "sourceQuote": "(4/8ths) uniformly on the surface of the mesh, and the remainder",
+      "sourceLocator": "Appendix C.1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "32 stab rays; positive if any reaches infinity",
+      "sourceQuote": "Next, we sign these distances by tracing 32 “stab rays” [Nooruddin",
+      "sourceLocator": "Appendix C.2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "NGLOD reimplemented: concatenation, F = 8, L = 10, from level 4",
+      "sourceQuote": "(3) look-ups start at level 𝑙 = 4.",
+      "sourceLocator": "Appendix B",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Fig. 2 (a), (b): 411k 11:28 18.56; 438k 12:45 22.90",
+      "sourceQuote": "12:45 / PSNR 22.90",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Fig. 2 (c), (d): 33.6M 1:09 22.35; 16.3M 1:26 23.62",
+      "sourceQuote": "1:26 / PSNR 23.62",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Fig. 2 (e), (f): 494k 1:48 22.61; 12.6M 1:47 24.58",
+      "sourceQuote": "1:47 / PSNR 24.58",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "53,807 cells (2.57 %) of the 128^3 grid touch the surface",
+      "sourceQuote": "(2.57%) of its cells touch the visible surface.",
+      "sourceLocator": "§2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Tokyo: ACORN 38.59 dB after 36.9 h; same PSNR after 2.5 min, 41.9 dB after 4 min",
+      "sourceQuote": "PSNR after 2.5 minutes of training, peaking at 41.9 dB after 4 min.",
+      "sourceLocator": "§5.1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "About 10x comes from the fused kernels, much of the remaining 10x-100x from the smaller MLP",
+      "sourceQuote": "with ACORN, which accounts for much of the remaining",
+      "sourceLocator": "§5.1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Fig. 6: 20,000 x 23,466, T = 2^22, 47.5M parameters, 3.4 %, 29.8 dB",
+      "sourceQuote": "model achieves a reconstruction PSNR of 29.8 dB.",
+      "sourceLocator": "Fig. 6 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Fig. 7 table: parameters, times and IoU of four shapes",
+      "sourceQuote": "NGLOD [Takikawa et al. 2021] achieves the highest visual quality, at the cost of only training the SDF inside the cells of a close-fitting",
+      "sourceLocator": "Fig. 7; all 36 numbers read on the page image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "IoU from the signs at 128 million points",
+      "sourceQuote": "We measure IoU by comparing the signs of the SDFs at 128 million points uniformly",
+      "sourceLocator": "footnote 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "NRC: 133 against 147 FPS at 1920x1080, 0.7 ms for training and evaluation",
+      "sourceQuote": "penalty: 133 versus 147 frames per second at a resolution of 1920×1080px.",
+      "sourceLocator": "Fig. 9 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "NRC budget one millisecond per frame",
+      "sourceQuote": "training has a budget of one millisecond per frame.",
+      "sourceLocator": "Fig. 8 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Table 2, Hash rows, 1 s to 5 min",
+      "sourceQuote": "36.22 33.51 35.00 37.40 29.78 26.02 31.10 36.39 33.176",
+      "sourceLocator": "Table 2; all rows read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Table 2, mip-NeRF, NSVF, NeRF rows",
+      "sourceQuote": "32.91 30.13 33.00 36.18 29.62 25.01 28.65 32.54 31.005",
+      "sourceLocator": "Table 2; agrees with Table 4 of mildenhall2020-nerf",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Table 2, Frequency rows",
+      "sourceQuote": "31.89 28.74 31.02 34.86 28.93 24.18 28.06 32.77 30.056",
+      "sourceLocator": "Table 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Values of the three other methods are taken from their papers",
+      "sourceQuote": "(values taken from the respective papers)",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Competitive with NeRF and NSVF after 15 s, with mip-NeRF after 1 to 5 min",
+      "sourceQuote": "just 15 s of training, and competitive with mip-NeRF after 1 min to",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "mip-NeRF and NSVF are better on view-dependent scenes such as Materials; attributed to the small MLP",
+      "sourceQuote": "reflections, such as Materials; we attribute this to the much smaller",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "About 6 ms per step and 50k steps (Hash), about 30 ms and 10k steps (Frequency)",
+      "sourceQuote": "at ∼6 ms per step. This amounts to 50 k steps after 5 min at which",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Appendix D table: 8/128/10/3e-4; 3/64/10/1e-2; 7 and 1/256/16 and 4/1e-3",
+      "sourceQuote": "For NeRF, the first listed number corresponds to the density MLP",
+      "sourceLocator": "Appendix D, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "HD resolution, seconds of training, 60 FPS",
+      "sourceQuote": "trained in seconds and rendered at 60 FPS, without the need of",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "Fig. 12: 5 s for 128 samples at 1080p; 10 FPS; one RTX 3090",
+      "sourceQuote": "360 scene. The left image took 5 seconds to accumulate 128 samples at 1080p",
+      "sourceLocator": "Fig. 12 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "Fig. 13: 10 s of training, 1024x1024 in 32 ms",
+      "sourceQuote": "Within 32 ms, a 1024×1024 image of our model convincingly",
+      "sourceLocator": "Fig. 13 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "The paper does not separate the effect of the marching scheme",
+      "sourceQuote": "is required to quantify the impact of advanced ray marching schemes",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "Generative use is harder than with a dense grid",
+      "sourceQuote": "of complexity, as the features are not arranged in a regular pattern",
+      "sourceLocator": "§6",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "Repositories nvlabs/instant-ngp and nvlabs/tiny-cuda-nn",
+      "sourceQuote": "primitives at https://github.com/nvlabs/instant-ngp.",
+      "sourceLocator": "§4; reference Müller 2021",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "nerf: extended_by, medium; the NeRF application keeps NeRF's formulation, the encoding is general",
+      "sourceQuote": "of neural network input encodings, it is a drop-in replacement, for",
+      "sourceLocator": "§7; §5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "positional-encoding: concept dependency",
+      "sourceQuote": "from the attention mechanism of transformer networks [Vaswani",
+      "sourceLocator": "§6",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c027",
+      "claim": "pi_2 and pi_3 are primes below 2^32; wrapping 32-bit arithmetic gives the same index when T is a power of two",
+      "sourceQuote": "large prime numbers. Effectively, this formula XORs the results",
+      "sourceLocator": "§3, Eq. 4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Own 64-bit implementation agrees; the argument on the low bits is correct."
+    },
+    {
+      "id": "c028",
+      "claim": "N_min = 16, N_max = 2048, L = 16: b = 1.3819, the listed N_l, first five levels dense for T = 2^19",
+      "sourceQuote": "Our use cases have 𝑏 ∈ [1.26, 2].",
+      "sourceLocator": "§3, Eqs. 2-3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Recomputed, identical: (58+1)^3 = 205,379 <= 524,288 < (80+1)^3 = 531,441."
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 2 in double precision can return N_max - 1 (1024 gives 1023)",
+      "sourceQuote": "between the coarsest and finest resolutions [𝑁 min, 𝑁 max ]:",
+      "sourceLocator": "§3, Eq. 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Reproduced: 16 b^15 = 1023.9999999999993."
+    },
+    {
+      "id": "c030",
+      "claim": "The eight corner weights sum to 1",
+      "sourceQuote": "i.e. the interpolation weight is w𝑙 := x𝑙 − ⌊x𝑙 ⌋.",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Checked on 1000 random points, all levels."
+    },
+    {
+      "id": "c031",
+      "claim": "Sum of min(T, (N_l+1)^3) F with N_max = 2048, T = 2^19 gives 12.20 million, as in Fig. 7",
+      "sourceQuote": "12.2 M",
+      "sourceLocator": "Fig. 7, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "12,197,850; with the 6.2k MLP weights 12.204 M. Correct. It is 73 % of the bound T L F = 16,777,216."
+    },
+    {
+      "id": "c034",
+      "claim": "The index of a vertex inside a dense level is not given by the paper",
+      "sourceQuote": "is 1:1. At finer levels, we use a hash function ℎ : Z𝑑 → Z𝑇 to index",
+      "sourceLocator": "§3; whole paper searched",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Correct: only \"1:1\" is stated."
+    },
+    {
+      "id": "c102",
+      "claim": "At 5 s the average (29.261) is below Frequency at 5 min (30.056), only Mic and Ficus above; at 15 s above on average",
+      "sourceQuote": "our full method after training for a much shorter duration (5 s–15 s),",
+      "sourceLocator": "§5.4, Table 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Correct. At 15 s Materials (28.25) is still below 28.93."
+    },
+    {
+      "id": "c108",
+      "claim": "The paper does not mention an alpha channel, a mask, a background colour or compositing of the training images",
+      "sourceQuote": "reduces the amount of background noise caused by hash collisions. Due to",
+      "sourceLocator": "whole paper, captions and appendices",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Searched for alpha, mask, background, opacity, transparen, composit, white. Hits: \"background noise\" (Fig. 11), \"in the background\" (§5.3, a process), \"opacity\" (E.2) and headings or reference titles. The statement holds."
+    },
+    {
+      "id": "c114",
+      "claim": "Misprint 1: 16 SH coefficients are degrees 0 to 3, not \"up to degree 4\"",
+      "sourceQuote": "spherical harmonics basis (i.e. up to degree 4). This is a natural",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed: the sum of 2l+1 is 16 for l <= 3 and 25 for l <= 4. Four bands are meant."
+    },
+    {
+      "id": "c115",
+      "claim": "Misprint 2: Fig. 9 \"T = 15\"",
+      "sourceQuote": "Multiresolution hash encoding (Ours), 𝑇 = 15, 133 FPS",
+      "sourceLocator": "Fig. 9 heading, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed: Table 1 gives T = 2^14 to 2^24."
+    },
+    {
+      "id": "c116",
+      "claim": "Misprint 3: the cache condition gives T > 1.5 2^20, not T > 2^19",
+      "sourceQuote": "2 · 𝑇 · 𝐹 > 6 · 220 , with 2 being the size of a half-precision entry.",
+      "sourceLocator": "§4, read as image",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed: 2TF = 2, 4, 8 MiB at T = 2^19, 2^20, 2^21 with F = 2."
+    },
+    {
+      "id": "c117",
+      "claim": "Misprint 4: \"over 8x faster\" against 7.1x from the printed times",
+      "sourceQuote": "trains over 8× faster, due to the sparsity of updates to the",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed: 765 s / 108 s = 7.08."
+    },
+    {
+      "id": "c118",
+      "claim": "Misprint 5: \"20x fewer parameters\" matches no pair of Fig. 2",
+      "sourceQuote": "dense grid encoding, despite having 20× fewer parameters.",
+      "sourceLocator": "§2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed: the ratios are 2.7, 1.3, 68 and 33."
+    },
+    {
+      "id": "c119",
+      "claim": "Misprint 6: grid index k has no stated range; k = 0 is the unit cube",
+      "sourceQuote": "that is centered around (0.5, 0.5, 0.5).",
+      "sourceLocator": "Appendix E.2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed by evaluation: k = 0 gives [0, 1], k = 1 gives [-0.5, 1.5]."
+    },
+    {
+      "id": "c120",
+      "claim": "Misprint 7: Eq. 1 with powers of two is attributed to Vaswani et al.",
+      "sourceQuote": "help the neural network to identify the location it is currently pro",
+      "sourceLocator": "§2, Eq. 1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed: that paper prints sin(pos/10000^{2i/d_model})."
+    },
+    {
+      "id": "c121",
+      "claim": "Misprint 8: \"same hyperparameters across all tasks\"",
+      "sourceQuote": "hyperparameters across all tasks and only vary the hash table size which trades off quality and performance.",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed against Table 1, §4 and §5.4."
+    },
+    {
+      "id": "c122",
+      "claim": "Misprint 9: Table 2 caption attributes the improvement to the hash encoding, §5.4 to the encoding and the smaller MLP",
+      "sourceQuote": "amounting to a 20–60× improvement that can be attributed to the hash encoding.",
+      "sourceLocator": "Table 2 caption against §5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Confirmed. 20 and 60 are 5 min / 15 s and 5 min / 5 s."
+    },
+    {
+      "id": "c123",
+      "claim": "Inconsistency 10: Fig. 6 fits half of 23,466, §4 says half of the image width",
+      "sourceQuote": "Approximating an RGB image of resolution 20 000 × 23 466 (469 M RGB pixels)",
+      "sourceLocator": "Fig. 6 caption against §4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "N_max = 10,000 gives 44.8M, 11,733 gives 47.5M (printed 47.5M)."
+    },
+    {
+      "id": "c124",
+      "claim": "Not stated: integer width, dense indexing, split, source of real poses, \"MAPE (dB)\", N_max of Fig. 2, SSIM/LPIPS, range of k",
+      "sourceQuote": "test error vs. training time for a wide range of",
+      "sourceLocator": "whole paper, appendices included",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Searched for integer, 32-bit, COLMAP, valid, split, held, SSIM, LPIPS: none is stated. \"Test error\" is the only word on the split."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c032",
+      "claim": "With N_max = 4096 the count is 12.60 million, matching the 12.6M of Fig. 2(f)",
+      "location": "# Method / Index computation checked",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "10 k + 12.6 M",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "The same N_max gives 496k for (e), where the figure prints 494k. N_max = 2048 gives 493k and 12.2M. No N_max gives both, so 4096 is not identified.",
+      "proposedFix": "State both counts for both values of N_max.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/muller2022-instant-ngp.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c033",
+      "claim": "Not reproduced: the 2D counts of Fig. 6; N_max = 10,000 gives about 110k, 2.46M, 44.8M",
+      "location": "# Method / Index computation checked",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "217 , and 222 the models shown have 117 k, 2.7 M, and 47.5 M trainable parameters respectively.",
+      "sourceLocator": "Fig. 6 caption",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Two of the three are reproduced with N_max = 11,733 (half of 23,466) and the 6.3k MLP weights: 116.7k, 2.52M, 47.5M. Only N_max from 11,692 to 11,751 gives 47.5M. The middle count is not reproduced by any N_max that fits the others.",
+      "proposedFix": "Replace by the partial reproduction.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/muller2022-instant-ngp.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Basis of the comparisons of Table 2: neither time nor size is matched against NeRF, mip-NeRF and NSVF; only Hash against Frequency has equal-time rows",
+      "location": "# Reported results / NeRF",
+      "sourceQuote": "(values taken from the respective papers)",
+      "sourceLocator": "Table 2 and caption",
+      "sourceId": "muller2022-instant-ngp",
+      "proposedFix": "State the basis next to the table.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/muller2022-instant-ngp.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The caption of Table 2 and §5.4 attribute the 20-60x improvement differently",
+      "location": "# Suspected misprints",
+      "sourceQuote": "amounting to a 20–60× improvement that can be attributed to the hash encoding.",
+      "sourceLocator": "Table 2 caption; §5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "proposedFix": "Add as item 9.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/muller2022-instant-ngp.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Figs. 4, 5 and 10 call the plotted quantity test error",
+      "location": "# Not stated",
+      "sourceQuote": "test error vs. training time for a wide range of",
+      "sourceLocator": "§3; Figs. 4, 5, 10",
+      "sourceId": "muller2022-instant-ngp",
+      "proposedFix": "Add to the line on the split.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/muller2022-instant-ngp.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass against the PDF; equations, tables and figures read as images; core of the method implemented and run on synthetic data. The note was corrected in place before this ledger was written: mismatch items and omissions describe the text before the correction, and the edited lines were re-read against the PDF."
+}

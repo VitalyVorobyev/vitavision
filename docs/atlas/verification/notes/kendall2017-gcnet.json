@@ -1,0 +1,931 @@
+{
+  "slug": "kendall2017-gcnet",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "beeba550357d077b3f1e0786b99800ca3b9e20c4506229bb92b7919aad93e863",
+  "sources": [
+    {
+      "id": "kendall2017-gcnet",
+      "cacheFile": "docs/papers/.cache/kendall2017-gcnet.txt",
+      "cacheHash": "cc12ffe4331653372ca6a1bbaec0a8bc01c42163aa04c53526009004318769a4"
+    },
+    {
+      "id": "kendall2017-gcnet",
+      "cacheFile": "docs/papers/.cache/kendall2017-gcnet.pdf",
+      "cacheHash": "bc8c0a3784ecffb6fb272ecff3c99aa90ee033e326251bad278ca1f171dc1978"
+    },
+    {
+      "id": "lipson2021-raft-stereo",
+      "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.txt",
+      "cacheHash": "345aab9565c2df883864a5a58afc9b3d8b38861a0675e7f7df96db6656778fd5"
+    },
+    {
+      "id": "lipson2021-raft-stereo",
+      "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.pdf",
+      "cacheHash": "5867f5510ebe460a241e4a44c60f79bdf9988859c626c9b49f484435361a5732"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 95,
+    "derived": 12,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Input two images H x W x C, output disparity map H x W",
+      "sourceQuote": "Input image                                                H×W×C",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Per-pixel disparity from a single rectified stereo pair",
+      "sourceQuote": "per-pixel disparity from a single rectified image pair",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "no post-processing or regularisation after the network",
+      "sourceQuote": "sub-pixel accuracy without any additional post-processing",
+      "sourceLocator": "Abstract",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "supervised with ground-truth disparity, possibly sparse (LiDAR)",
+      "sourceQuote": "these labels may be sparse. Therefore, we average our loss",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Authors at Skydio Inc.",
+      "sourceQuote": "Skydio Inc.",
+      "sourceLocator": "p. 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "GC-Net = Geometry and Context Network",
+      "sourceQuote": "GC-Net (Geometry and Context Network)",
+      "sourceLocator": "Fig. 1, p. 2",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "3D conv over the volume, two key ideas: learned context regularisation over height x width x disparity",
+      "sourceQuote": "cost volume over height × width × disparity dimen-",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C1 main contribution quote",
+      "sourceQuote": "this paper is an end-to-end deep learning method to estimate",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C3 differentiable soft argmin regresses sub-pixel disparity",
+      "sourceQuote": "We use a soft argmin function, which is fully differ",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "soft argmin similar to soft attention of ref. [4]",
+      "sourceQuote": "tion was first introduced by [4] and referred to as a soft-",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C4 KITTI state of the art while significantly faster",
+      "sourceQuote": "of-the-art benchmark, while being significantly faster than",
+      "sourceLocator": "Abstract",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "blocks of conv, batch norm, ReLU unless stated",
+      "sourceQuote": "represents a block of convolution, batch normalization and",
+      "sourceLocator": "Table 1 caption, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "F = 32, D = 192 for Scene Flow and KITTI",
+      "sourceQuote": "W=960, D=192 and on the KITTI dataset we use F=32,",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Layer 1: 5x5 conv, 32, stride 2, H/2 x W/2 x F",
+      "sourceQuote": "5×5 conv, 32 features, stride 2",
+      "sourceLocator": "Table 1, p. 3 (rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Layers 2 and 3: 3x3 conv, 32, printed H/2 x W/4 x F",
+      "sourceQuote": "3×3 conv, 32 features",
+      "sourceLocator": "Table 1, p. 3 (rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "residual add of layers 1 and 3; layers 2,3 repeated 7 times as 4-17",
+      "sourceQuote": "(repeat layers 2,3 and residual connection) × 7",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Layer 18: 3x3 conv, 32, no ReLU, no BN",
+      "sourceQuote": "3×3 conv, 32 features, (no ReLu or BN)",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Cost volume D/2 x H/2 x W/2 x 2F",
+      "sourceQuote": "1⁄ D×1⁄ H×1⁄ W×2F",
+      "sourceLocator": "Table 1, p. 3 (fractions read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Layers 19, 20: 3x3x3, 32",
+      "sourceQuote": "3-D conv, 3×3×3, 32 features",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Layer 21 from 18, 64, stride 2",
+      "sourceQuote": "From 18: 3-D conv, 3×3×3, 64 features, stride 2",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Layer 24 from 21, 64, stride 2",
+      "sourceQuote": "From 21: 3-D conv, 3×3×3, 64 features, stride 2",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Layer 27 from 24, 64, stride 2",
+      "sourceQuote": "From 24: 3-D conv, 3×3×3, 64 features, stride 2",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Layer 30 from 27, 128, stride 2",
+      "sourceQuote": "From 27: 3-D conv, 3×3×3, 128 features, stride 2",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Layers 31, 32: 128",
+      "sourceQuote": "3-D conv, 3×3×3, 128 features",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Layers 33-35 transposed 3x3x3, 64, stride 2",
+      "sourceQuote": "3×3×3, 3-D transposed conv, 64 features, stride 2",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Layer 36 transposed, 32; skip sums 33+29, 34+26, 35+23, 36+20",
+      "sourceQuote": "add layer 36 and 20 features (residual connection)",
+      "sourceLocator": "Table 1, p. 3; all four add rows read on the rendered page",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Layer 37 transposed, 1 feature, no ReLU/BN, D x H x W x 1",
+      "sourceQuote": "3×3×3, 3-D trans conv, 1 feature (no ReLu or BN)",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "eight residual blocks of two 3x3 convolutions",
+      "sourceQuote": "two 3×3 convolutional filters in series. Our final model ar-",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "towers share parameters 'to more effectively learn corresponding features'",
+      "sourceQuote": "towers to more effectively learn corresponding features.",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "volume height x width x (max disparity + 1) x feature size",
+      "sourceQuote": "parity + 1)×feature size. We achieve this by concatenating",
+      "sourceLocator": "§3.2, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "concatenation better than subtraction or a distance metric, no number",
+      "sourceQuote": "mance over subtracting features or using a distance met-",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "absolute representation carried into the volume",
+      "sourceQuote": "the network has the opportunity to learn an absolute rep-",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Fig. 1: two volumes, shared 3D weights, two disparity maps",
+      "sourceQuote": "Our end-to-end deep stereo regression architecture, GC-Net",
+      "sourceLocator": "Fig. 1, p. 2 (read on the rendered figure)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "uniform regions, sky, flat cost curve and multi-modal curves",
+      "sourceQuote": "cause multi modal matching cost curves across the dispar-",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "four levels of sub-sampling",
+      "sourceQuote": "network with four levels of sub-sampling. As the unaries",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "two 3x3x3 convolutions in series per encoder level",
+      "sourceQuote": "two 3×3×3 convolutions in series for each encoder level.",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "total sub-sampling 32",
+      "sourceQuote": "sub-sampled by a total factor of 32. This allows us to ex-",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "volume reduced by a factor of eight",
+      "sourceQuote": "size by a factor of eight. We form our 3-D regularization",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "higher-resolution map added before up-sampling",
+      "sourceQuote": "lution feature map before up-sampling. These residual lay-",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "final transposed convolution stride 2, one feature, H x W x D",
+      "sourceQuote": "(deconvolution), with stride two and a single feature out-",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "argmin discrete and not differentiable",
+      "sourceQuote": "it is not differentiable and therefore unable to be",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Eq. 1: sum over d = 0..Dmax of d x softmax(-c_d)",
+      "sourceQuote": "We normalize the probability volume across the disparity",
+      "sourceLocator": "§3.4, Eq. 1, p. 4 (equation read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "output influenced by all values, weighted average of modes",
+      "sourceQuote": "most likely. Rather, it will estimate a weighted average",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "network pre-scaling sets the peakiness (temperature)",
+      "sourceQuote": "peakiness (sometimes called temperature) of the normalized",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Fig. 2: (a) agrees, (b) one peak and one flat region, (c) pre-scaled agrees",
+      "sourceQuote": "is uni-modal. (b) demonstrates a failure case when the data is bi-modal with one peak and one flat region. (c) demonstrates",
+      "sourceLocator": "Fig. 2, p. 5 (positions 22 and 15 px read on the rendered figure)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Footnote 1: soft argmax for probabilities",
+      "sourceQuote": "than cost, this function could easily be adapted to a soft argmax operation.",
+      "sourceLocator": "footnote 1, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Eq. 2: mean absolute error over labelled pixels",
+      "sourceQuote": "solute error between the ground truth disparity, dn , and the",
+      "sourceLocator": "§3.5, Eq. 2, p. 5 (rendered)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "unsupervised photometric losses possible, not used",
+      "sourceQuote": "sible to leverage unsupervised learning losses based on pho-",
+      "sourceLocator": "§3.5, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "TensorFlow, RMSProp, constant learning rate 1e-3",
+      "sourceQuote": "end-to-end with RMSProp [42] and a constant learning rate",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "batch 1, 256 x 512 crops",
+      "sourceQuote": "of 1×10−3 . We train with a batch size of 1 using a 256×512",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "intensities normalised to -1..1",
+      "sourceQuote": "ties range from −1 to 1. We trained the network (from",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "about 150k iterations, two days, one Titan-X",
+      "sourceQuote": "150k iterations which takes two days on a single NVIDIA",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "KITTI fine-tuning 50k iterations",
+      "sourceQuote": "els pre-trained on Scene Flow for a further 50k iterations.",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "40 image pairs held out",
+      "sourceQuote": "out 40 image pairs as our validation set.",
+      "sourceLocator": "§4.2, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Scene Flow: 35,454 training, 4,370 test, 960 x 540",
+      "sourceQuote": "which contains 35, 454 training and 4, 370 testing images of size 960 ×",
+      "sourceLocator": "Table 2 caption, p. 6",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table 2 row: Unaries only, regression",
+      "sourceQuote": "97.9       93.7                             89.4          36.6       47.6     0.16M           0.29",
+      "sourceLocator": "Table 2, p. 6 (also read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table 2 row: Unaries only, classification",
+      "sourceQuote": "51.9       24.3                             21.7          13.1       36.0     0.16M           0.29",
+      "sourceLocator": "Table 2, p. 6 (also read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table 2 row: Single-scale",
+      "sourceQuote": "34.6       24.2                             21.2          7.27       20.4     0.24M           0.84",
+      "sourceLocator": "Table 2, p. 6 (also read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table 2 row: Hierarchical / final",
+      "sourceQuote": "16.9       9.34                             7.22          2.51       12.4      3.5M           0.95",
+      "sourceLocator": "Table 2, p. 6 (also read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table 2 row: Classification loss",
+      "sourceQuote": "19.2       12.2                             10.4          5.01       20.3         3.5M        0.95",
+      "sourceLocator": "Table 2, p. 6 (also read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Table 2 row: Soft classification loss",
+      "sourceQuote": "20.6       12.3                             10.4          5.40       25.1         3.5M        0.95",
+      "sourceLocator": "Table 2, p. 6 (also read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "hard = one-hot cross-entropy, soft = Gaussian",
+      "sourceQuote": "smooths this encoding to learn a Gaussian distribution cen-",
+      "sourceLocator": "§4.1, p. 6",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Fig. 3: classification converges faster, regression best; value is percent below 1 px",
+      "sourceQuote": "Validation error (percentage of disparities with",
+      "sourceLocator": "Fig. 3, p. 6 (curve ends read on the rendered figure)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "KITTI 2012 row: SPS-st",
+      "sourceQuote": "4.98     6.28         3.39     4.41         2.33     3.00          0.9 px   1.0 px           2",
+      "sourceLocator": "Table 3a, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "KITTI 2012 row: Deep Embed",
+      "sourceQuote": "5.05     6.47         3.10     4.24         1.92     2.68          0.9 px   1.1 px           3",
+      "sourceLocator": "Table 3a, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "KITTI 2012 row: Content-CNN",
+      "sourceQuote": "4.98     6.51         3.07     4.29         2.03     2.82          0.8 px   1.0 px          0.7",
+      "sourceLocator": "Table 3a, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "KITTI 2012 row: MC-CNN",
+      "sourceQuote": "3.90     5.45         2.43     3.63         1.64     2.39          0.7 px   0.9 px          67",
+      "sourceLocator": "Table 3a, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "KITTI 2012 row: PBCP",
+      "sourceQuote": "3.62     5.01         2.36     3.45         1.62     2.32          0.7 px   0.9 px          68",
+      "sourceLocator": "Table 3a, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "KITTI 2012 row: Displets v2",
+      "sourceQuote": "3.43     4.46         2.37     3.09         1.72     2.17          0.7 px   0.8 px          265",
+      "sourceLocator": "Table 3a, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "KITTI 2012 row: GC-Net",
+      "sourceQuote": "2.71     3.46         1.77     2.30         1.12     1.46          0.6 px   0.7 px          0.9",
+      "sourceLocator": "Table 3a, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "KITTI 2012: 194 training, 195 test grey-scale pairs",
+      "sourceQuote": "This benchmark contains 194 train and 195 test gray-scale image pairs.",
+      "sourceLocator": "Table 3a caption, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "KITTI 2015 row: MBM",
+      "sourceQuote": "4.69    13.05     6.08         4.33   12.12    5.61            0.13",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "KITTI 2015 row: ELAS",
+      "sourceQuote": "7.86    19.04     9.72         6.88   17.73    8.67             0.3",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "KITTI 2015 row: Content-CNN",
+      "sourceQuote": "3.73     8.58     4.54         3.32    7.44    4.00             1.0",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "KITTI 2015 row: DispNetC",
+      "sourceQuote": "4.32     4.41     4.34         4.11    3.72    4.05            0.06",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "KITTI 2015 row: MC-CNN",
+      "sourceQuote": "2.89     8.88     3.89         2.48    7.64    3.33              67",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "KITTI 2015 row: PBCP",
+      "sourceQuote": "2.58     8.74     3.61         2.27    7.71    3.17              68",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "KITTI 2015 row: Displets v2",
+      "sourceQuote": "3.00     5.56     3.43         2.73    4.95    3.09             265",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "KITTI 2015 row: GC-Net",
+      "sourceQuote": "2.21     6.16     2.87         2.02    5.58    2.61             0.9",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "D1 caption wording 'greater than three pixels or 5%'",
+      "sourceQuote": "percentage of pixels which have greater than three pixels or 5% disparity error from all 200 test images.",
+      "sourceLocator": "Table 3b caption, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "improvement 9% (2015) and 22% (2012)",
+      "sourceQuote": "of-the-art by 9% and 22% for KITTI 2015 and 2012 re-",
+      "sourceLocator": "§4.2, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "saliency: occluder offset by the point's disparity, method of [51]",
+      "sourceQuote": "occlusion in each stereo image by the point",
+      "sourceLocator": "§4.3, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "beyond 9x9 patches",
+      "sourceQuote": "9 × 9 local patches like previous",
+      "sourceLocator": "§4.3, p. 9",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "over-fitting on 200 KITTI training images",
+      "sourceQuote": "we observe that the model is susceptible to over-fitting to",
+      "sourceLocator": "§4.1, p. 6",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "difficulties: textureless, reflective, thin, repetitive",
+      "sourceQuote": "often have difficulty with textureless areas, reflective sur-",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Fig. 4: reflective, thin, texture-less, large occlusions, qualitative",
+      "sourceQuote": "scenarios, such as reflective, thin or texture-less surfaces. By explicitly learning geometry in a cost volume, our method",
+      "sourceLocator": "Fig. 4, p. 7",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "BN omitted from the last unary layer so the network learns the scale",
+      "sourceQuote": "batch normalization from the final convolution layer in the",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "3D convolutions are a burden on computational time",
+      "sourceQuote": "tional dimension is a burden on the computational time for",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Fig. 1 label Soft ArgMax against soft argmin in the text",
+      "sourceQuote": "disparity estimate. First, we convert the predicted",
+      "sourceLocator": "§3.4, p. 4; Fig. 1 label read on the rendered page",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "resnet: eight residual blocks [21]",
+      "sourceQuote": "we append eight residual blocks [21] which each consist of",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "attention-mechanism: no edge",
+      "sourceQuote": "attention mechanism. Here, we show how to apply it for the",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "hirschmuller2008-sgm: hand-engineered regularisation",
+      "sourceQuote": "cause they are hand-engineered, shallow functions, which",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "DispNetC closest method",
+      "sourceQuote": "The closest method to our architecture is DispNetC [34],",
+      "sourceLocator": "§4.2, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "patch-based methods noisy, no sub-pixel",
+      "sourceQuote": "based methods [48, 32] which produce noisy unary poten-",
+      "sourceLocator": "§4.2, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "GCNet 'one of the first papers to propose this approach'",
+      "sourceQuote": "one of the first papers to propose this approach. In this",
+      "sourceLocator": "RAFT-Stereo §2, p. 2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c028",
+      "claim": "Strided layers 21, 24, 27, 30 are the downward path; stride-1 pairs are side branches giving the skips",
+      "sourceQuote": "From 24: 3-D conv, 3×3×3, 64 features, stride 2",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "Each 'From' names the previous strided layer (18 -> 21 -> 24 -> 27 -> 30), the adds name 20, 23, 26, 29. Built and run: all shapes agree with the table, output D x H x W."
+    },
+    {
+      "id": "c048",
+      "claim": "output is a convex combination of 0..Dmax",
+      "sourceQuote": "disparity estimate. First, we convert the predicted",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "Softmax weights are positive and sum to 1; correct. Consequence checked: near the ends of the range the estimate is pulled inwards."
+    },
+    {
+      "id": "c066",
+      "claim": "weights 159,072 / 242,880 / 2,841,792; 3.5M not reproduced; variants 2.79M, 3.12M, 3,524,960 with 4x4x4 transposed kernels",
+      "sourceQuote": "Unaries only (omitting all 3-D conv layers 19-36) w Regression Loss",
+      "sourceLocator": "Table 1, p. 3; Table 2, p. 6",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "Recomputed by hand and by building the network in PyTorch: 2,841,792 convolution weights, 2,845,409 with BN and biases. 4x4x4 kernels in layers 33-37: 3,524,960 (3,528,577 with BN), small variants 163,168 and 244,064. Presented in the note as an inference."
+    },
+    {
+      "id": "c085",
+      "claim": "9% does not follow (16.3% all, 15.5% non-occluded); 22% = 4.46 to 3.46",
+      "sourceQuote": "of-the-art by 9% and 22% for KITTI 2015 and 2012 re-",
+      "sourceLocator": "§4.2; Table 3, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "Recomputed for every column: D1-bg 14.3, D1-all 16.3, non-occluded bg 11.0, all 15.5; foreground is worse. No column gives 9%. 22.4% for >2 px All. Confirmed."
+    },
+    {
+      "id": "c086",
+      "claim": "DispNetC and Displets v2 have lower foreground error",
+      "sourceQuote": "4.32     4.41     4.34         4.11    3.72    4.05            0.06",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "4.41 and 5.56 against 6.16; 3.72 and 4.95 against 5.58. Correct."
+    },
+    {
+      "id": "c094",
+      "claim": "volume memory 0.8 GB (crop) and 3.0 GB (KITTI size) in float32",
+      "sourceQuote": "W=960, D=192 and on the KITTI dataset we use F=32,",
+      "sourceLocator": "§4, p. 5; Table 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "96*128*256*64*4 = 0.805e9; 96*194*620*64*4 = 2.956e9 bytes. Correct."
+    },
+    {
+      "id": "c095",
+      "claim": "Table 2 time unit is seconds, not ms",
+      "sourceQuote": "Time (ms)",
+      "sourceLocator": "Table 2 header, p. 6; Table 3, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "0.95 at 540x960 and 0.9 s at 388x1240: pixel ratio 1.08, time ratio 1.06. Milliseconds would be 1000 times faster than Table 3. Confirmed."
+    },
+    {
+      "id": "c096",
+      "claim": "D against Dmax not fixed by the paper",
+      "sourceQuote": "parity + 1)×feature size. We achieve this by concatenating",
+      "sourceLocator": "§3.2, p. 3; Eq. 1; Table 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "Eq. 1 has Dmax + 1 terms, Table 1 prints D output levels, §4 calls D = 192 the maximum disparity. Confirmed."
+    },
+    {
+      "id": "c098",
+      "claim": "faster methods in Table 3: DispNetC, MBM, ELAS, Content-CNN (3a)",
+      "sourceQuote": "4.98     6.51         3.07     4.29         2.03     2.82          0.8 px   1.0 px          0.7",
+      "sourceLocator": "Table 3, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "0.06, 0.13, 0.3 and 0.7 s against 0.9 s. §4.2 itself says 'faster than most'. Confirmed."
+    },
+    {
+      "id": "c099",
+      "claim": "Content-CNN 0.7 s and 1.0 s",
+      "sourceQuote": "3.73     8.58     4.54         3.32    7.44    4.00             1.0",
+      "sourceLocator": "Table 3a and 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "Both values as printed. Confirmed."
+    },
+    {
+      "id": "c106",
+      "claim": "None of 540, 388, 1240 divisible by 32; padding not stated",
+      "sourceQuote": "W=960, D=192 and on the KITTI dataset we use F=32,",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "540/32 = 16.9, 388/32 = 12.1, 1240/32 = 38.75. No padding rule in the text."
+    },
+    {
+      "id": "c107",
+      "claim": "Items listed as not stated: shift direction, fill, which volume enters the loss, C, hardware of runtimes, memory, Scene Flow subsets, augmentation, repeated runs, code",
+      "sourceQuote": "opposite stereo image across each disparity level, and pack-",
+      "sourceLocator": "§3.2, p. 3; whole text searched, 10 pages, no appendix",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "Searched: code, github, available, memory, augment, GPU, pad, clean, final, standard deviation. Only the Titan-X sentence for training and the two URLs of arXiv and KITTI were found."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c108",
+      "claim": "KITTI 2015 benchmark page: correct if <3px or <5%, so an outlier exceeds both",
+      "location": "Misprint 9",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": null,
+      "note": "Outside the cache. Read on cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=stereo, 2027-01-01.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "KITTI 2015 benchmark page, read 2027-01-01; marked in the note as outside the paper",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Describes the corrected note. Corrected in this run: KITTI sizes (none of 540, 388, 1240 is divisible by 32); fine-tuning settings listed as not stated although section 4 gives them for all models; D1 definition completed from the benchmark page; parameter check extended (4x4x4 transposed kernels reproduce 3.5M); time unit argument. Network of Table 1 built and run; soft argmin tested on unimodal and bimodal costs."
+}

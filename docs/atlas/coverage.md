@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 221 — 95 algorithms · 83 models · 43 concepts (0 drafts) |
-| Narratives | 21 published (+ `example-draft`) |
-| Registered sources | 256 — 254 papers · 2 repos · 0 docs |
-| Research notes | 238; every note has an index entry |
+| Published pages | 231 — 98 algorithms · 88 models · 45 concepts (0 drafts) |
+| Narratives | 22 published (+ `example-draft`) |
+| Registered sources | 265 — 263 papers · 2 repos · 0 docs |
+| Research notes | 247; every note has an index entry |
 | Registered, no note | 18 |
 | Note, but not `sources.primary` of any page ("note-only") | 49 |
 | Cited ids missing from the index | 0 |
@@ -31,15 +31,15 @@ Pages by `domain`:
 
 | Domain | Pages |
 |---|---|
-| geometry | 63 |
+| geometry | 67 |
 | features | 47 |
 | calibration | 23 |
 | representation-learning | 21 |
 | segmentation | 18 |
+| depth | 13 |
 | detection | 12 |
 | targets | 8 |
 | robot-guidance | 8 |
-| depth | 7 |
 | anomaly-detection | 6 |
 | image-formation | 5 |
 | stitching | 3 |
@@ -262,20 +262,21 @@ neural-field SLAM, loop-closure place recognition (DBoW2), stereo/event-camera V
 |---|---|---|
 | Rectification: Loop & Zhang 1999, Hartley 1999, Pollefeys 1999, Fusiello 2000 | page | `loop-zhang-rectification`, `hartley-projective-rectification`, `pollefeys-polar-rectification`, `fusiello-compact-rectification` |
 | Boykov, Veksler, Zabih 2001, graph-cut energy minimisation (TPAMI) | missing | (concept `energy-minimization` cites boykov2001 interactive) |
-| Scharstein & Szeliski 2002, dense two-frame stereo taxonomy (IJCV) | missing | |
+| Scharstein & Szeliski 2002, dense two-frame stereo taxonomy (IJCV) | page | `dense-stereo-matching` |
 | Snavely, Seitz, Szeliski 2006, Photo Tourism (SIGGRAPH) | missing | |
-| Hirschmüller 2008, semi-global matching (TPAMI) | missing | |
-| Furukawa & Ponce 2010, PMVS (TPAMI) | missing | |
-| Schönberger et al. 2016, pixelwise view selection MVS (ECCV) | missing | |
-| Kendall et al. 2017, GC-Net (ICCV) | missing | |
-| Yao et al. 2018, MVSNet (ECCV) | missing | |
-| Mildenhall et al. 2020, NeRF (ECCV) | missing | |
-| Lipson, Teed, Deng 2021, RAFT-Stereo (3DV) | missing | |
-| Müller et al. 2022, Instant-NGP (SIGGRAPH) | missing | |
-| Kerbl et al. 2023, 3D Gaussian splatting (SIGGRAPH) | missing | |
+| Hirschmüller 2008, semi-global matching (TPAMI) | page | `semi-global-matching` |
+| Furukawa & Ponce 2010, PMVS (TPAMI) | missing, no open copy | |
+| Schönberger et al. 2016, pixelwise view selection MVS (ECCV) | page | `pixelwise-view-selection-mvs` |
+| Kendall et al. 2017, GC-Net (ICCV) | page | `gc-net` |
+| Yao et al. 2018, MVSNet (ECCV) | page | `mvsnet` |
+| Mildenhall et al. 2020, NeRF (ECCV) | page | `nerf` |
+| Lipson, Teed, Deng 2021, RAFT-Stereo (3DV) | page | `raft-stereo` |
+| Müller et al. 2022, Instant-NGP (SIGGRAPH) | page | `instant-ngp` |
+| Kerbl et al. 2023, 3D Gaussian splatting (SIGGRAPH) | page | `gaussian-splatting` |
 
-Concepts: `stereo-rectification`, `epipolar-geometry`. Coverage: 1 page row (4 pages) / 0 note-only / 12 missing.
-Gaps: dense stereo matching (SGM — none at all), MVS, neural rendering (NeRF, 3DGS).
+Survey concepts: `dense-stereo-matching`, `radiance-fields`; also `stereo-rectification`, `epipolar-geometry`.
+Coverage: 10 page rows (13 pages) / 0 note-only / 3 missing. Gaps: graph-cut stereo, patch-based MVS, and the
+radiance-field works that the pages compare against (mip-NeRF 360).
 
 ### Feed-forward 3D reconstruction
 
@@ -564,7 +565,7 @@ blending and seams, post-APAP warps.
 | Features, matching & tracking | 10 | 0 | 0 | 6 |
 | Optical flow | 4 | 0 | 0 | 9 |
 | SLAM / VO | 13 | 0 | 0 | 0 |
-| Stereo, MVS, NeRF, 3DGS | 1 | 0 | 0 | 12 |
+| Stereo, MVS, NeRF, 3DGS | 10 | 0 | 0 | 3 |
 | Feed-forward 3D | 4 | 0 | 0 | 5 |
 | Object pose (6-DoF) | 12 | 0 | 1 | 0 |
 | Detection | 9 | 0 | 0 | 7 |
@@ -578,7 +579,7 @@ blending and seams, post-APAP warps.
 | VLM / VLA | 16 | 0 | 0 | 0 |
 | Stitching | 3 | 0 | 0 | 9 |
 
-Counts are table rows (a row may bundle several pages). Empty fields: generative. Near-empty: stereo/MVS/neural rendering, image-formation primary sources.
+Counts are table rows (a row may bundle several pages). Empty fields: generative. Near-empty: image-formation primary sources.
 
 ## Reference debt from verification
 
@@ -740,7 +741,7 @@ Links gained: the two hand-eye pages, wave-2 servoing pages, `pose-estimation`, 
 7. Vision-language and vision-language-action models — done
 8. Multi-view geometry & pose (P3P, BA, remaining solvers) — done for the open-access sources
 9. SLAM / visual odometry — done (2026-12-13)
-10. Stereo, MVS, NeRF and 3D Gaussian splatting
+10. Stereo, MVS, NeRF and 3D Gaussian splatting — done (2027-01-01)
 11. Features, matching & tracking
 12. Optical flow
 13. Image formation & low-level processing (beyond wave 0)

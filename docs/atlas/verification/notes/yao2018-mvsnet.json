@@ -1,0 +1,891 @@
+{
+  "slug": "yao2018-mvsnet",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "8b0a40cea0bab24b5f569689f9b137b49d2ce8f74580479ab8a833ee86362d4d",
+  "sources": [
+    {
+      "id": "yao2018-mvsnet",
+      "cacheFile": "docs/papers/.cache/yao2018-mvsnet.txt",
+      "cacheHash": "166e41f13271f20e8dff72d6bb9933f7aea95fa0622f2ba43a6519b19f40b7b7"
+    },
+    {
+      "id": "yao2018-mvsnet",
+      "cacheFile": "docs/papers/.cache/yao2018-mvsnet.pdf",
+      "cacheHash": "c90e70dac3b622796c4a57de7548cc00395b10c0235d631e47dea4fd0d61021c"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 82,
+    "derived": 17,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "one reference and several source images; K, R, t correspond to the feature maps",
+      "sourceQuote": "rotations and translations that correspond to the feature maps",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "output at a quarter of the input width and height",
+      "sourceQuote": "feature maps, which is downsized by four in each dimension compared to input images",
+      "sourceLocator": "§3.3, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "size divisible by 32",
+      "sourceQuote": "must be divisible by a factor of 32",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C1 end-to-end architecture",
+      "sourceQuote": "map inference from multi-view images",
+      "sourceLocator": "Abstract",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C2 differentiable homography encodes camera geometry",
+      "sourceQuote": "implicitly encodes camera geometries in the network to build the 3D cost volumes from 2D image features",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C2 named core contribution in §6",
+      "sourceQuote": "The core contribution of MVSNet is to encode the camera parameters as the differentiable homography",
+      "sourceLocator": "§6, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C3 variance metric for any number of views",
+      "sourceQuote": "we propose a variance-based metric that maps multiple features into one cost feature in the volume",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C4 camera frustum instead of a regular grid; per-view depth",
+      "sourceQuote": "our 3D cost volume is built upon the camera frustum instead of the regular Euclidean space",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C5 DTU completeness and overall; rank before 18 April 2018; run time",
+      "sourceQuote": "times or even several orders of magnitude faster than previous state-of-the-arts",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "eight-layer 2D CNN, layers 3 and 6 stride 2, three scales",
+      "sourceQuote": "An eight-layer 2D CNN is applied, where the strides of layer 3 and 6 are set to two",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "BN and ReLU except for the last layer; shared weights",
+      "sourceQuote": "parameters are shared among all feature towers for efficient learning",
+      "sourceLocator": "§3.1, pp. 4-5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "32 channels, downsized by 4",
+      "sourceQuote": "The outputs of the 2D network are N 32-channel feature maps downsized by four in each dimension",
+      "sourceLocator": "§3.1, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "warp to fronto-parallel planes, x' ~ H_i(d) x",
+      "sourceQuote": "denotes the projective equality",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "differentiable bilinear interpolation",
+      "sourceQuote": "except that the differentiable bilinear interpolation is used to sample pixels from feature maps",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 1 as printed, n_1 the principal axis",
+      "sourceQuote": "be the principle axis of the reference camera, the homography is expressed by a 3 × 3 matrix",
+      "sourceLocator": "Eq. 1, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "homography for F_1 is the identity",
+      "sourceQuote": "the homography for reference feature map F1 itself is an 3 × 3 identity matrix",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "feature volume size W/4 H/4 D F",
+      "sourceQuote": "the feature volume size, our cost metric",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 2 variance, divided by N, element-wise",
+      "sourceQuote": "is the average volume among all feature volumes, and all operations above are element-wise",
+      "sourceLocator": "Eq. 2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "all views contribute equally",
+      "sourceQuote": "all views should contribute equally to the matching cost and gives no preference to the reference image [11]",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "variance over mean of Hartmann et al.",
+      "sourceQuote": "operation itself provides no information about the feature differences",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "four-scale 3D CNN similar to a 3D UNet, inspired by GC-Net and learned MVS",
+      "sourceQuote": "work here is similar to a 3D version UNet [31], which uses the encoder-decoder structure",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "32 to 8 channels after the first 3D convolution; 2 layers per scale instead of 3",
+      "sourceQuote": "we reduce the 32-channel cost volume to 8-channel after the first 3D convolutional layer, and change the convolutions within each scale from 3 layers to 2 layers",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "1-channel output, softmax along depth",
+      "sourceQuote": "We finally apply the softmax operation along the depth direction for probability normalization",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 3 expectation over depth",
+      "sourceQuote": "is the probability estimation for all pixels at depth d",
+      "sourceLocator": "Eq. 3, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "uniform sampling, called soft argmin in GC-Net, continuous output",
+      "sourceQuote": "this operation is also referred to as the soft argmin operation in [17]",
+      "sourceLocator": "§3.3, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "probability over the four nearest hypotheses",
+      "sourceQuote": "take the probability sum over the four nearest depth hypotheses to measure the estimation quality",
+      "sourceLocator": "§3.3, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "standard deviation and entropy no significant improvement",
+      "sourceQuote": "we observe no significant improvement from these measurements for depth map filtering",
+      "sourceLocator": "§3.3, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "refinement because of over-smoothing",
+      "sourceQuote": "oversmoothing due to the large receptive field involved in the regularization",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "4-channel input, three 32-channel layers and one 1-channel layer",
+      "sourceQuote": "32-channel 2D convolutional layers followed by one 1-channel convolutional layer to learn the depth residual",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "last layer without BN and ReLU",
+      "sourceQuote": "The last layer does not contain the BN layer and the ReLU unit as to learn the negative residual",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "pre-scaling to [0, 1]",
+      "sourceQuote": "we pre-scale the initial depth magnitude to range [0, 1], and convert it back after the refinement",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Eq. 4 loss, lambda = 1.0, valid pixels",
+      "sourceQuote": "is set to 1.0 in experiments",
+      "sourceLocator": "Eq. 4, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "DTU, more than 100 scenes",
+      "sourceQuote": "more than 100 scenes with different lighting conditions",
+      "sourceLocator": "§4.1, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "SPSR depth-of-tree 11, trimming factor 9.5",
+      "sourceQuote": "Also, we set the mesh trimming-factor to 9.5",
+      "sourceLocator": "§4.1, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "split of SurfaceNet; validation scans",
+      "sourceQuote": "Validation set: scans {3, 5, 17, 21, 28, 35, 37, 38, 40, 43, 56, 59, 66, 67, 82, 86, 106, 117}",
+      "sourceLocator": "§4.1, footnote 1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "evaluation scans, 79 training scans",
+      "sourceQuote": "62, 75, 77, 110, 114, 118}. Training set: the other 79 scans",
+      "sourceLocator": "§4.1, footnote 1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "27097 training samples",
+      "sourceQuote": "DTU dataset provides 27097 training samples in total",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "N = 3 in training",
+      "sourceQuote": "source images (N = 3) are used in our training",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "1600x1200 to 800x600, crop 640x512",
+      "sourceQuote": "and then crop the image patch with W = 640 and H = 512 from the center as the training input",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "425-935 mm at 2 mm, D = 256",
+      "sourceQuote": "uniformly sampled from 425mm to 935mm with a 2mm resolution (D = 256)",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "TensorFlow, one Tesla P100, about 100,000 iterations",
+      "sourceQuote": "network is trained on one Tesla P100 graphics card for around 100, 000 iterations",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "view score s(i,j) and baseline angle as printed",
+      "sourceQuote": "is a common track in both view i and",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "piecewise Gaussian of Zhang et al.; 5, 1, 10",
+      "sourceQuote": "are set to 5, 1 and 10 respectively",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "photometric threshold 0.8",
+      "sourceQuote": "we regard pixels with probability lower than 0.8 as out",
+      "sourceLocator": "§4.2, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "geometric thresholds 1 px and 0.01",
+      "sourceQuote": "we say the depth estimation d1 of p1 is two-view consistent",
+      "sourceLocator": "§4.2, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "three-view consistent",
+      "sourceQuote": "all depths should be at least three view consis",
+      "sourceLocator": "§4.2, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "fusion after Merrell et al., average of reprojected depths",
+      "sourceQuote": "The visibility-based fusion algorithm [26] is used in our reconstruction",
+      "sourceLocator": "§4.2, p. 10",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "DTU test setting N = 5, 1600x1184, D = 256, 22 scans",
+      "sourceQuote": "set to N = 5, W = 1600, H = 1184 and D = 256 respectively",
+      "sourceLocator": "§5.1, p. 10",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "percentage metric implemented by the authors",
+      "sourceQuote": "we implement the percentage evaluation our",
+      "sourceLocator": "§5.1, p. 10",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "overall is the average of mean accuracy and mean completeness",
+      "sourceQuote": "take the average of mean accuracy and mean completeness as the reconstruction quality",
+      "sourceLocator": "§5.1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table 1, Camp row",
+      "sourceQuote": "0.835 0.554 0.695 71.75 64.94 66.31 84.83 67.82 73.02",
+      "sourceLocator": "Table 1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table 1, Furu row",
+      "sourceQuote": "0.613 0.941 0.777 69.55 61.52 63.26 78.99 67.88 70.93",
+      "sourceLocator": "Table 1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table 1, Tola row",
+      "sourceQuote": "0.342 1.190 0.766 90.49 57.83 68.07 93.94 63.88 73.61",
+      "sourceLocator": "Table 1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table 1, Gipuma row",
+      "sourceQuote": "0.283 0.873 0.578 94.65 59.93 70.64 96.42 63.81 74.16",
+      "sourceLocator": "Table 1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table 1, SurfaceNet row",
+      "sourceQuote": "0.450 1.04 0.745 83.8 63.38 69.95 87.15 67.99 74.4",
+      "sourceLocator": "Table 1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table 1, MVSNet row",
+      "sourceQuote": "0.396 0.527 0.462 86.46 71.13 75.69 91.06 75.31 80.25",
+      "sourceLocator": "Table 1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Gipuma best accuracy, MVSNet best completeness and overall",
+      "sourceQuote": "in the accuracy, our MVSNet outperforms all methods in both the completeness and the overall quality",
+      "sourceLocator": "§5.1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Tanks and Temples setting N = 5, 1920x1056, D = 256, no fine-tuning, OpenMVG",
+      "sourceQuote": "we choose N = 5, W = 1920, H = 1056 and D = 256 for all reconstructions",
+      "sourceLocator": "§5.2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table 2, MVSNet row",
+      "sourceQuote": "3.00 43.48 55.99 28.55 25.07 50.79 53.96 50.86 47.90 34.69",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 2, Pix4D row",
+      "sourceQuote": "3.12 43.24 64.45 31.91 26.43 54.41 50.58 35.37 47.78 34.96",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Table 2, COLMAP row, reference [32]",
+      "sourceQuote": "COLMAP [32] 3.50 42.14 50.41 22.25 25.63 56.43 44.83 46.97 48.53 42.04",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table 2, OpenMVG + OpenMVS row",
+      "sourceQuote": "3.62 41.71 58.86 32.59 26.25 43.12 44.73 46.85 45.97 35.27",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Table 2, OpenMVG + MVE row",
+      "sourceQuote": "6.00 38.00 49.91 28.19 20.75 43.35 44.51 44.76 36.58 35.95",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Table 2, OpenMVG + SMVS row",
+      "sourceQuote": "10.38 30.67 31.93 19.92 15.02 39.38 36.51 41.61 35.89 25.12",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 2, OpenMVG-G + OpenMVS row",
+      "sourceQuote": "10.88 22.86 56.50 29.63 21.69 6.55 39.54 28.48 0.00 0.53",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 2, MVE row",
+      "sourceQuote": "11.25 25.37 48.59 23.84 12.70 5.07 39.62 38.16 5.81 29.19",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 2, OpenMVG + PMVS row",
+      "sourceQuote": "11.88 29.66 41.03 17.70 12.83 36.68 35.93 33.20 31.78 28.10",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "ablation setting",
+      "sourceQuote": "W = 640, H = 512 and D = 256 for the validation loss computation",
+      "sourceLocator": "§5.3, p. 13",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "7x7 convolution with stride 4 as replacement",
+      "sourceQuote": "filter kernel is set to a large number of 7 × 7 and the stride is set to 4",
+      "sourceLocator": "§5.3, p. 13",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "mean metric converges more slowly",
+      "sourceQuote": "that our cost metric results in a faster convergence with lower validation loss",
+      "sourceLocator": "§5.3, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "refinement 75.58 to 75.69 and 79.98 to 80.25",
+      "sourceQuote": "from 75.58 to 75.69 (< 1mm f-score) and from 79.98 to 80.25 (< 2mm f-score)",
+      "sourceLocator": "§5.3, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "230 s per scan, 4.7 s per view",
+      "sourceQuote": "it takes around 230 seconds to reconstruct one scan (4.7 seconds per view)",
+      "sourceLocator": "§5.4, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "about 5, 100 and 160 times faster",
+      "sourceQuote": "faster than Gipuma, ∼ 100× than COLMAP and ∼ 160× than SurfaceNet",
+      "sourceLocator": "§5.4, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "P100 16 GB for Tanks and Temples; GTX 1080 Ti 11 GB for DTU training",
+      "sourceQuote": "one consumer level GTX 1080ti graphics card (11 GB)",
+      "sourceLocator": "§5.4, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "low-textured, specular and reflective regions are hard for traditional methods",
+      "sourceQuote": "gions of the scene make dense matching intractable and thus lead to incomplete reconstructions",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "training data limits",
+      "sourceQuote": "some triangles behind the foreground will be falsely rendered to the depth map as the valid pixels",
+      "sourceLocator": "§5.4, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "no fine-tuning possible on Tanks and Temples",
+      "sourceQuote": "not provide the normal information or mesh surfaces",
+      "sourceLocator": "§5.4, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation: learned counterpart of schonberger2016-mvs",
+      "sourceQuote": "COLMAP [32] and SurfaceNet [14] using the DT U evaluation set",
+      "sourceLocator": "§5.4, p. 14",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation: unet-segmentation feeds into this model",
+      "sourceQuote": "work here is similar to a 3D version UNet [31]",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "relation: kendall2017-gcnet component lineage",
+      "sourceQuote": "Inspired by recent learning-based stereo [17] and MVS [14,15] methods",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "relations: LSM most related; Hartmann mean metric",
+      "sourceQuote": "The most related approach to ours is the LSM [15]",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "relations: SGM, KinectFusion, DeepLab named only as related work",
+      "sourceQuote": "regularizations (e.g., normalized cross correlation and semi-global matching [12])",
+      "sourceLocator": "§1, p. 1; §2; §3.3",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "K_1^T must be K_1^-1",
+      "sourceQuote": "the homography for reference feature map F1 itself is an 3 × 3 identity matrix",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "confirmed: for i = 1 the printed product is K_1 K_1^T; no convention of 12 tested is exact with K_1^T"
+    },
+    {
+      "id": "c018",
+      "claim": "with K_1^-1 exact only for x = R(X + t), t = -C, n_1 in the world frame",
+      "sourceQuote": "be the principle axis of the reference camera",
+      "sourceLocator": "Eq. 1, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "confirmed: 300 random pairs, maximum error 6e-13 px; other conventions 360 px or more"
+    },
+    {
+      "id": "c019",
+      "claim": "wrong for x = R X + t, for t = C and for n_1 in the camera frame",
+      "sourceQuote": "be the principle axis of the reference camera",
+      "sourceLocator": "Eq. 1, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "confirmed: median errors 89, 128 and 48-72 px with K_1^-1"
+    },
+    {
+      "id": "c020",
+      "claim": "K_i (R + t e_3^T / d) K_1^-1 for x = R X + t",
+      "sourceQuote": "different fronto",
+      "sourceLocator": "Eq. 1, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "confirmed, 7e-13 px; a plane sweep over synthetic 32-channel features finds the true depth with it"
+    },
+    {
+      "id": "c042",
+      "claim": "79*49*7 = 27097",
+      "sourceQuote": "Considering each scan contains 49 images with 7 different lighting conditions",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "computed"
+    },
+    {
+      "id": "c049",
+      "claim": "the two vectors need normalisation",
+      "sourceQuote": "is a piecewise Gaussian function [40] that favors a certain baseline angle",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "confirmed: for millimetre coordinates the printed arccos argument is above 1; normalised, a 60 mm baseline at 650 mm gives 5.3 degrees"
+    },
+    {
+      "id": "c064",
+      "claim": "f-scores are not harmonic means of the table (78.05 against 75.69)",
+      "sourceQuote": "0.396 0.527 0.462 86.46 71.13 75.69 91.06 75.31 80.25",
+      "sourceLocator": "Table 1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "recomputed; every row differs by 2 to 3 points"
+    },
+    {
+      "id": "c075",
+      "claim": "first before 18 April 2018; best on two of eight scenes",
+      "sourceQuote": "Our method ranks first before April 18, 2018 among all submissions of the intermediate set",
+      "sourceLocator": "§5.2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "maxima per column: only M60 and Panther"
+    },
+    {
+      "id": "c077",
+      "claim": "view number, 2D feature, mean metric curves",
+      "sourceQuote": "Ablation studies. (a) Validation losses of different input view numbers",
+      "sourceLocator": "Fig. 6, p. 13",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "ranges re-read from a zoomed page image: 2 views 4.2-4.7, 3 views 3.0-3.2, 5 views 2.8-3.0, no 2D 4.9-6.2, mean 3.2-3.9"
+    },
+    {
+      "id": "c084",
+      "claim": "3.9 GB per feature volume at the DTU test size",
+      "sourceQuote": "set to N = 5, W = 1600, H = 1184 and D = 256 respectively",
+      "sourceLocator": "§5.1, p. 10",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "400*296*256*32*4 bytes = 3.88e9"
+    },
+    {
+      "id": "c085",
+      "claim": "no MVSNet repository named; four links for other tools",
+      "sourceQuote": "OpenMVS: open multi-view stereo reconstruction library",
+      "sourceLocator": "refs. 2, 27, 29, 30, pp. 15-16",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "text, footnote, references and the PDF link annotations searched"
+    },
+    {
+      "id": "c090",
+      "claim": "misprint: index on the mean volume",
+      "sourceQuote": "is the average volume among all feature volumes",
+      "sourceLocator": "Eq. 2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "read on the page image"
+    },
+    {
+      "id": "c091",
+      "claim": "misprint: mean absolute difference against a sum",
+      "sourceQuote": "We use the mean absolute difference between the ground truth depth map and the estimated depth map as our training loss",
+      "sourceLocator": "§3.4, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c092",
+      "claim": "curves run to 150k, text says 100,000 iterations",
+      "sourceQuote": "for around 100, 000 iterations",
+      "sourceLocator": "§4.1, p. 9; Fig. 6, p. 13",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "last marker after 140k"
+    },
+    {
+      "id": "c093",
+      "claim": "Gipuma [35] in §5.1; PMVS in Fig. 4 for Furu",
+      "sourceQuote": "While Gipuma [35] performs best",
+      "sourceLocator": "§5.1, p. 11; refs. 8, 35",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c094",
+      "claim": "Fig. 2 axis ends near 125",
+      "sourceQuote": "where the x-axis is the index of depth hypothesis",
+      "sourceLocator": "Fig. 2, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "read on the page image"
+    },
+    {
+      "id": "c095",
+      "claim": "optimiser, learning rate, batch size, kernel sizes, handling outside the image not stated",
+      "sourceQuote": "We use TensorFlow [2] to implement MVSNet",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true,
+      "note": "whole text searched: absent"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c086",
+      "claim": "YoYo000/MVSNet: MIT, not a fork, head commit, README cites this paper",
+      "location": "Code repositories",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "GitHub API, 2027-01-01",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": null,
+      "note": "fact about a repository, not in the cached paper; checked through the GitHub API",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API, YoYo000/MVSNet at 3ae2cb2b72c6df58ebcb321d7d243d4efd01fbc5; labelled in the note as a fact about the repository",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "§5.1 attributes Gipuma to reference [35], which is Tola et al.; Fig. 4 and Table 1 use different names for reference [7]",
+      "location": "Suspected misprints",
+      "sourceQuote": "While Gipuma [35] performs best",
+      "sourceLocator": "§5.1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "proposedFix": "add to the misprint list",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yao2018-mvsnet.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The note said that code must be found at page time; the authors' public repository exists",
+      "location": "Code repositories named",
+      "sourceQuote": null,
+      "sourceLocator": "GitHub API",
+      "sourceId": "yao2018-mvsnet",
+      "proposedFix": "add it as a fact about the repository, separate from the paper",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yao2018-mvsnet.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Equations, tables and figures read on rendered pages; core steps run on synthetic data; mismatches corrected in the note in the same run."
+}

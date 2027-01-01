@@ -1,9 +1,9 @@
 {
   "slug": "raft",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "6e809424127af10c61f71367cab4aecb623f9814e62b85b37f0c98873b7ead64",
+  "pageHash": "0adf15285056270acf425cd4cde517866a29cff450098dffa6b336656254b074",
   "sources": [
     {
       "id": "teed2020-raft",
@@ -29,11 +29,21 @@
       "id": "horn1981-horn-schunck",
       "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
       "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    },
+    {
+      "id": "lipson2021-raft-stereo",
+      "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.txt",
+      "cacheHash": "345aab9565c2df883864a5a58afc9b3d8b38861a0675e7f7df96db6656778fd5"
+    },
+    {
+      "id": "lipson2021-raft-stereo",
+      "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.pdf",
+      "cacheHash": "5867f5510ebe460a241e4a44c60f79bdf9988859c626c9b49f484435361a5732"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 37,
+    "match": 38,
     "derived": 1,
     "mismatch": 0,
     "not-in-source": 0,
@@ -335,6 +345,14 @@
       "sourceLocator": "Abstract; §4 'RAFT is implemented in PyTorch[36]'",
       "sourceId": "teed2020-raft",
       "quoteVerified": true
+    },
+    {
+      "id": "w10-1",
+      "claim": "relation feeds_into raft-stereo (confidence high)",
+      "sourceQuote": "Fig. 1. The overall design is based on RAFT [35]. First, we",
+      "sourceLocator": "RAFT-Stereo §1",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -387,5 +405,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "frontmatter change only (edge to raft-stereo) on 2027-01-01: the new relation was checked; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

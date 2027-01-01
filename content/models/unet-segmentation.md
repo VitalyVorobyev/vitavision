@@ -11,6 +11,11 @@ arch_family: encoder-decoder
 params: "~31M (milesial PyTorch port at v4.0, 1-channel input, 2-class)"
 prerequisites: []
 failureModes: []
+relations:
+  - type: feeds_into
+    target: mvsnet
+    confidence: medium
+    caution: "MVSNet describes its 3D regularisation network only as similar to a 3D version of U-Net."
 sources:
   primary: ronneberger2015-unet
   references:

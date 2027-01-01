@@ -113,6 +113,7 @@ def incremental_reconstruction(images, scene_graph):
 
 # Remarks
 
+- The pipeline described here ends with a sparse model. The dense stage of the COLMAP code base, which estimates per-image depth and normal maps from posed images and fuses them, is a separate method: [pixelwise view selection for multi-view stereo](/atlas/pixelwise-view-selection-mvs).
 - Correspondence search is held constant across the paper's experiments (RootSIFT features, vocabulary-tree matching); the contributions target scene-graph augmentation and the reconstruction stage, not feature detection or matching.
 - On the 17-dataset, 144,953-image benchmark, average reprojection error is consistently sub-pixel (e.g. 0.68 px on Alamo versus 1.47 px for Theia, 2.29 px for Bundler, and 0.70 px for VisualSFM); the pipeline is more than 50 times faster than Bundler and slightly slower than VisualSFM.
 - On the Quad dataset with ground-truth camera positions, camera-position error is 0.85 m, versus 1.16 m (DISCO), 1.01 m (Bundler), and 0.89 m (VisualSFM).

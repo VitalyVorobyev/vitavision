@@ -1,0 +1,795 @@
+{
+  "slug": "gaussian-splatting",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "5b6f4780302500b86e735b3feb4846ce033f641642d62170b2e630d1f5ae2384",
+  "sources": [
+    {
+      "id": "kerbl2023-3dgs",
+      "cacheFile": "docs/papers/.cache/kerbl2023-3dgs.txt",
+      "cacheHash": "288ded5ab599e0275adad99da497cc91a183717f7273e9ad97a6508eb5b06954"
+    },
+    {
+      "id": "kerbl2023-3dgs",
+      "cacheFile": "docs/papers/.cache/kerbl2023-3dgs.pdf",
+      "cacheHash": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11"
+    },
+    {
+      "id": "mildenhall2020-nerf",
+      "cacheFile": "docs/papers/.cache/mildenhall2020-nerf.txt",
+      "cacheHash": "9a9d7a6a683e24876c6da3b8a8036654432f2ad790fdf27560a931343e93d301"
+    },
+    {
+      "id": "mildenhall2020-nerf",
+      "cacheFile": "docs/papers/.cache/mildenhall2020-nerf.pdf",
+      "cacheHash": "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727"
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.txt",
+      "cacheHash": "c85099fb5781d937396524e3587ff3aeb279d6fc311140aee0773de87fe4e25c"
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.pdf",
+      "cacheHash": "30f2b03e75bb53acbb9e8beb8f08fceda53dffd8715537ee5ac107b825257c66"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 52,
+    "derived": 12,
+    "mismatch": 4,
+    "not-in-source": 8,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Input: photographs with calibrated cameras and the sparse SfM point cloud",
+      "sourceQuote": "The input to our method is a set of images of a static scene, together",
+      "sourceLocator": "§3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The scene contains no neural network",
+      "sourceQuote": "rendering speed and better quality without neural components.",
+      "sourceLocator": "§2.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Output: Gaussians with position, covariance, opacity and SH colour",
+      "sourceQuote": "defined by a position (mean), covariance matrix and opacity 𝛼, that",
+      "sourceLocator": "§3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Projected to 2D splats and alpha-blended in depth order",
+      "sourceQuote": "can be easily projected to 2D splats allowing fast 𝛼-blending for",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Scale vector of 3 and quaternion of 4, stored separately",
+      "sourceQuote": "separately: a 3D vector 𝑠 for scaling and a quaternion 𝑞 to represent",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "s = exp(stored)",
+      "sourceQuote": "activation function for the scale of the covariance for similar reasons.",
+      "sourceLocator": "§5.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "alpha = sigmoid(stored)",
+      "sourceQuote": "We use a sigmoid activation function for 𝛼 to constrain it in",
+      "sourceLocator": "§5.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Quaternion normalised to unit length",
+      "sourceQuote": "and combined, making sure to normalize 𝑞 to obtain a valid unit",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "SH coefficients, 4 bands",
+      "sourceQuote": "until all 4 bands of SH are represented.",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Unnormalised Gaussian G with peak 1, multiplied by the opacity",
+      "sourceQuote": "2001a] centered at point (mean) 𝜇:",
+      "sourceLocator": "§4, Eq. 4 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Sigma = R S S^T R^T, chosen because gradient steps can leave the valid matrices",
+      "sourceQuote": "very easily create invalid covariance matrices.",
+      "sourceLocator": "§4, Eq. 6 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "R(q), real part first",
+      "sourceQuote": "conversion from a unit quaternion 𝑞 with real part 𝑞𝑟 and imaginary",
+      "sourceLocator": "App. A, Eq. 10 (page image, all nine entries)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Sigma' = J W Sigma W^T J^T, third row and column dropped; the paper does not write J, axes or intrinsics",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4, Eq. 5 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "a_i = opacity times the projected 2D Gaussian, in words in the paper",
+      "sourceQuote": "2D Gaussian with covariance Σ [Yifan et al. 2019] multiplied with a",
+      "sourceLocator": "§2.3 after Eq. 3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C = sum c_i a_i prod_{j<i}(1-a_j), front to back",
+      "sourceQuote": "overlapping the pixel:",
+      "sourceLocator": "§2.3, Eq. 3 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Volume rendering has the same sum with a_i = 1 - exp(-sigma_i delta_i)",
+      "sourceQuote": "From Eq. 2 and Eq. 3, we can clearly see that the image formation",
+      "sourceLocator": "§2.3, Eqs. 1-2 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "L = (1-lambda) L1 + lambda L_D-SSIM, lambda = 0.2; D-SSIM not defined",
+      "sourceQuote": "We use 𝜆 = 0.2 in all our tests.",
+      "sourceLocator": "§5.1, Eq. 7 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Gradients derived explicitly",
+      "sourceQuote": "during training, we derive the gradients for all parameters explicitly.",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Every 100 iterations after the warm-up; prune alpha < eps_alpha",
+      "sourceQuote": "we densify every 100 iterations and remove any Gaussians that are",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Mean magnitude of the view-space position gradient above tau_pos = 0.0002",
+      "sourceQuote": "gradients above a threshold 𝜏pos , which we set to 0.0002 in our tests.",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Clone: copy of the same size, moved along the gradient",
+      "sourceQuote": "same size, and moving it in the direction of the positional gradient.",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Split: two Gaussians, scales / 1.6, positions sampled from the original",
+      "sourceQuote": "by two new ones, and divide their scale by a factor of 𝜙 = 1.6 which",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Split when ||S|| > tau_S, otherwise clone",
+      "sourceQuote": "Algorithm 1 Optimization and Densification",
+      "sourceLocator": "App. B, Algorithm 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Prune Gaussians very large in world space or with a large view-space footprint",
+      "sourceQuote": "ically remove Gaussians that are very large in worldspace and",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Opacity close to zero every 3000 iterations; limits growth caused by floaters near the cameras",
+      "sourceQuote": "of Gaussians is to set the 𝛼 value close to zero every 𝑁 = 3000",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "16 x 16 tiles",
+      "sourceQuote": "Our method starts by splitting the screen into 16×16 tiles, and",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Cull by the 99% confidence region; guard band for extreme positions",
+      "sourceQuote": "each tile. Specifically, we only keep Gaussians with a 99% confi",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "One radix sort by tile and view-space depth",
+      "sourceQuote": "combines view space depth and tile ID. We then sort Gaussians",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "No per-pixel sort; approximate in some configurations",
+      "sourceQuote": "sorting. As a consequence, our 𝛼-blending can be approximate in",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "No limit on the Gaussians per pixel that receive gradients",
+      "sourceQuote": "of blended primitives that receive gradient updates. We enforce",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Skip a < 1/255, clamp at 0.99",
+      "sourceQuote": "and also clamp 𝛼 with 0.99 from above.",
+      "sourceLocator": "App. C (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Stop before the accumulated opacity exceeds 0.9999",
+      "sourceQuote": "and stop front-to-back blending before it can exceed 0.9999.",
+      "sourceLocator": "App. C",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Initial isotropic Gaussian, axes = mean distance to the three closest points",
+      "sourceQuote": "with axes equal to the mean of the distance to the closest three points.",
+      "sourceLocator": "§5.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Adam; exponential decay for positions only",
+      "sourceQuote": "to Plenoxels [Fridovich-Keil and Yu et al. 2022], but for positions",
+      "sourceLocator": "§5.1; Adam in Algorithm 1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "7000 or 30 000 iterations",
+      "sourceQuote": "and two configurations, 7K and 30K iterations for ours. We show",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Start at 4 times smaller resolution, upsample after 250 and 500 iterations",
+      "sourceQuote": "4 times smaller image resolution and we upsample twice after 250",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Zero-order SH first, one band after every 1000 iterations",
+      "sourceQuote": "and then introduce one band of the SH after every 1000 iterations",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Target: 30 fps or more at 1080p",
+      "sourceQuote": "allow high-quality real-time (≥ 30 fps) novel-view synthesis at 1080p",
+      "sourceLocator": "Abstract",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Every 8th photograph is held out",
+      "sourceQuote": "suggested by Mip-NeRF360, taking every 8th photo for test, for con",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "A6000 GPU",
+      "sourceQuote": "in our evaluation. All results are reported running on an A6000 GPU,",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Table: 3 rows, 18 values of Ours-30K",
+      "sourceQuote": "Table 1. Quantitative evaluation of our method compared to previous work, computed over three datasets.",
+      "sourceLocator": "Table 1 (page image, every value)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Mip-NeRF360 27.69 / 0.792 / 0.237 on its own data set, copied from its paper; better SSIM and LPIPS, worse PSNR for the Gaussians",
+      "sourceQuote": "copied the numbers from the original publication to avoid confusion",
+      "sourceLocator": "§7.2, Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "12 hours on four A100 GPUs, counted as 48 GPU hours",
+      "sourceQuote": "We trained Mip-NeRF360 on a 4-GPU A100 node for 12 hours, equivalent to 48 hours",
+      "sourceLocator": "§7.2, footnote 2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Artifacts in poorly observed regions; elongated or splotchy Gaussians",
+      "sourceQuote": "our method can create elongated artifacts or “splotchy” Gaussians",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Popping with large Gaussians; causes named by the authors: guard band rejection, sudden change of depth order",
+      "sourceQuote": "is the trivial rejection of Gaussians via a guard band in the rasterizer.",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "No regularisation",
+      "sourceQuote": "currently do not apply any regularization to our optimization; doing",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Memory significantly higher than NeRF-based methods",
+      "sourceQuote": "based approaches, our memory consumption is significantly higher",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Rasteriser 30 to 500 MB; training above 20 GB",
+      "sourceQuote": "GPU memory consumption can exceed 20 GB in our unoptimized",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Very large scenes can need a lower position learning rate",
+      "sourceQuote": "early experiments show that reducing the position learning rate can",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Blender: 100 000 random Gaussians, mean 33.32 dB over 8 scenes, white background",
+      "sourceQuote": "Table 2. PSNR scores for Synthetic NeRF, we start with 100K randomly",
+      "sourceLocator": "Table 2 (page image), §7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Random initialisation 20.42 dB against 26.05 dB, downsampled inputs, mainly the background",
+      "sourceQuote": "SfM points. Instead, it degrades mainly in the background, see Fig. 7.",
+      "sourceLocator": "§7.3, Table 3 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "relation alternative_formulation_of nerf (confidence medium)",
+      "sourceQuote": "model is the same. However, the rendering algorithm is very differ",
+      "sourceLocator": "§2.3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "4 bands = 16 coefficients per channel; 59 numbers per Gaussian",
+      "sourceQuote": "until all 4 bands of SH are represented.",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "(3+1)^2 = 16; 3+3+4+1+16*3 = 59. Correct."
+    },
+    {
+      "id": "c013",
+      "claim": "The scales are the standard deviations along the ellipsoid axes",
+      "sourceQuote": "ellipsoid. Given a scaling matrix 𝑆 and rotation matrix 𝑅, we can",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Eigenvalues of R S S^T R^T are s^2; trace checked numerically. Correct."
+    },
+    {
+      "id": "c016",
+      "claim": "Pinhole centre m and Jacobian J with +z forward; only R_W acts on the covariance",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "20 000 random cameras: the snippet agrees with finite differences to 1.4e-10. Correct."
+    },
+    {
+      "id": "c017",
+      "claim": "Sigma' is a first-order approximation",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "The Jacobian linearises a perspective division; the exact image of a Gaussian is not Gaussian. Correct."
+    },
+    {
+      "id": "c018",
+      "claim": "With other axis directions whole rows of J change sign, never a single column",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Checked numerically for a camera along -z with y up: first row negated as a whole, Sigma' equal to 3e-15. The earlier wording on columns did not say what does change."
+    },
+    {
+      "id": "c024",
+      "claim": "The position acts through m and through J",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "J contains x, y, z of the mean. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "tau_S, eps_alpha, size thresholds, reset value, clone step, densification range and gradient units are not stated",
+      "sourceQuote": "essentially transparent, i.e., with 𝛼 less than a threshold 𝜖𝛼 .",
+      "sourceLocator": "§5.2, whole paper searched",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Full text and appendix searched: no value. Correct."
+    },
+    {
+      "id": "c038",
+      "claim": "Backward pass: T_i = T_{i+1}/(1-a_i), same lists back to front",
+      "sourceQuote": "we now traverse them back-to-front.",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Follows from T_{i+1} = T_i (1-a_i). Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "Snippet: covariance and project",
+      "sourceQuote": "ellipsoid. Given a scaling matrix 𝑆 and rotation matrix 𝑅, we can",
+      "sourceLocator": "§4, Eqs. 5-6, App. A Eq. 10",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Compiled without warnings and run as printed: agrees with finite differences; mean behind the near plane and NaN mean give None; zero quaternion gives the identity rotation."
+    },
+    {
+      "id": "c048",
+      "claim": "Snippet: composite drops the splat that would pass the limit",
+      "sourceQuote": "pass, we compute the accumulated opacity if we were to include it",
+      "sourceLocator": "App. C",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "As the appendix: the splat that would push the accumulated opacity over 0.9999 is not blended. Equals the direct formula on 20 000 random lists (2.6e-7, the ridge term); two opaque splats give 0.9999 and the third is dropped; zero scale gives the opacity at the mean and nothing elsewhere."
+    },
+    {
+      "id": "c063",
+      "claim": "Native resolution kept, resolutions not listed",
+      "sourceQuote": "project website, we provide all the renders of test views we used to",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Next sentences: \"we kept the native input resolution for all renders\"; no list of resolutions in the paper. Correct."
+    },
+    {
+      "id": "c071",
+      "claim": "1 to 5 million Gaussians for the real scenes",
+      "sourceQuote": "million Gaussians for all scenes tested",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "§1 says 1-5 million for all scenes tested; §7.2 gives 200-500K for the synthetic scenes, so the range holds for the real ones. Table 1 sizes at 59 floats: 1.7 to 3.1 million. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c043",
+      "claim": "Step 4, before correction: \"clone, split and prune\"",
+      "location": "## Procedure",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Algorithm 1 Optimization and Densification",
+      "sourceLocator": "App. B, Algorithm 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Algorithm 1 tests pruning first, then split or clone. Corrected to \"prune, clone and split\".",
+      "proposedFix": "\"prune, clone and split\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c049",
+      "claim": "Snippet, before correction: clamp, then \"if alpha < 1/255 { continue; }\"",
+      "location": "# Implementation",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "and also clamp 𝛼 with 0.99 from above.",
+      "sourceLocator": "App. C",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "f64::min returns 0.99 for a NaN argument, so a NaN opacity or mean, or an infinite covariance, was blended as an opaque splat. Now the skip is tested first and rejects NaN; the clamp follows. Same result for finite input.",
+      "proposedFix": "skip test first, written to reject NaN, then clamp",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "Iterations 30 000; position rate 1.6e-4 to 1.6e-6 log-linear times extent; SH 2.5e-3 and 1/20; opacity, scale, rotation rates; Adam eps 1e-15",
+      "location": "## Defaults of the official code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Read in arguments/__init__.py, scene/gaussian_model.py (training_setup), utils/general_utils.py at 54c035f. Correct.",
+      "proposedFix": "Keep: labelled on the page as repository defaults at commit 54c035f.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "Scene extent = 1.1 x largest distance of a camera centre from the mean",
+      "location": "## Defaults of the official code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "scene/dataset_readers.py getNerfppNorm at 54c035f. Correct.",
+      "proposedFix": "Keep: labelled on the page as repository defaults at commit 54c035f.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "Densification every 100 iterations, after 500, before 15 000; threshold 2e-4 on the mean gradient norm in units of -1 to 1; split above 0.01 x extent",
+      "location": "## Defaults of the official code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "train.py, gaussian_model.py at 54c035f and backward.cu of the rasteriser at 9c5c202. Correct.",
+      "proposedFix": "Keep: labelled on the page as repository defaults at commit 54c035f.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "Initial opacity 0.1, identity rotation, degree 0 from the SfM colour; SH degree 3, one more every 1000 iterations; loss with (1 - SSIM), window 11, sigma 1.5; black background; 1600 px limit",
+      "location": "## Defaults of the official code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "gaussian_model.py, train.py, utils/loss_utils.py, utils/camera_utils.py at 54c035f. Correct.",
+      "proposedFix": "Keep: labelled on the page as repository defaults at commit 54c035f.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c054",
+      "claim": "Opacity rate 0.05 at ba43a8c, the last commit before the arXiv version; only shared default that differs",
+      "location": "## Defaults of the official code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "GitHub commit list up to 2023-08-08 and the diff of arguments/__init__.py; the constants in train.py are equal. Correct.",
+      "proposedFix": "Keep: labelled on the page as repository defaults at commit 54c035f.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "Initial scale is the root of the mean squared distance to three neighbours; a clone stays at its source; no low-resolution warm-up",
+      "location": "## Defaults of the official code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "simple_knn.cu at 86710c2, gaussian_model.py, train.py and scene/__init__.py (resolution_scales = [1.0]). Correct.",
+      "proposedFix": "Keep: labelled on the page as repository defaults at commit 54c035f.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "Rasteriser adds 0.3 px^2 to the diagonal of Sigma' and limits x/z, y/z to 1.3 tan(half fov) in J",
+      "location": "## Defaults of the official code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "forward.cu at 9c5c202, the submodule commit of 54c035f. Correct.",
+      "proposedFix": "Keep: labelled on the page as repository defaults at commit 54c035f.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c057",
+      "claim": "Licence: non-commercial research or evaluation; commercial use needs consent of the licensors",
+      "location": "## Defaults of the official code",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "LICENSE.md of both repositories at the pinned commits. \"Consent of Inria\" corrected: the licensors are Inria and MPII, Inria is the contact.",
+      "proposedFix": "Keep: labelled on the page as repository defaults at commit 54c035f.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "Pruning, before correction: after iteration 3000 \"also radius above 20 px\"",
+      "location": "## Defaults of the official code",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The code passes a 20 px limit, but densify_and_prune first calls densification_postfix, which sets max_radii2D to zero, and tests the radii afterwards (gaussian_model.py at 54c035f and ba43a8c). The test never selects a Gaussian. Row corrected.",
+      "proposedFix": "state that the limit has no effect",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c059",
+      "claim": "Opacity reset, before correction: every 3000 iterations without an end",
+      "location": "## Defaults of the official code",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "In train.py the reset is inside \"iteration < densify_until_iter\", so the last one is at 12 000. Corrected to \"before 15 000\".",
+      "proposedFix": "\"every 3000 iterations before 15 000\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Every default read in the files of the official code at 54c035f and ba43a8c, and of the rasteriser at 9c5c202. Snippet compiled and run with edge cases. The comparison with Mip-NeRF360 was added at this pass."
+}

@@ -1,0 +1,1065 @@
+{
+  "slug": "scharstein2002-taxonomy",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "71be8f58c1fc5cd80ebc6e53ebf97bbaed9378cccdfa6fa2a8404d4988753edd",
+  "sources": [
+    {
+      "id": "scharstein2002-taxonomy",
+      "cacheFile": "docs/papers/.cache/scharstein2002-taxonomy.txt",
+      "cacheHash": "5d89533133f2dbdcbcc9b3130d6b2640534c0ac97a44a359257d4902b0a9e1b9",
+      "reason": "source_version_mismatch: cache is the authors' version (35 pages); index cites IJCV 47(1-3):7-42, 2002, not compared"
+    },
+    {
+      "id": "scharstein2002-taxonomy",
+      "cacheFile": "docs/papers/.cache/scharstein2002-taxonomy.pdf",
+      "cacheHash": "4633262e64f0091a013b055ee04f60c52d25ef773d94f3d12d79e45f01e9cfd0",
+      "reason": "source_version_mismatch: cache is the authors' version (35 pages); index cites IJCV 47(1-3):7-42, 2002, not compared"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 110,
+    "derived": 5,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Scope: two frames, known geometry, a disparity at each pixel",
+      "sourceQuote": "on two frames under known camera geometry, and (2) pro-",
+      "sourceLocator": "§1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Sparse and feature-based methods out of scope unless a surface fit follows",
+      "sourceQuote": "the scope of this paper, unless they are followed by a surface-",
+      "sourceLocator": "§1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Input is a rectified pair",
+      "sourceQuote": "this paper that we are given a pair of rectified images as",
+      "sourceLocator": "§2.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Univalued disparity map; reference may be cyclopian",
+      "sourceQuote": "which could be one of the input images, or a",
+      "sourceLocator": "§2.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Eq. 1: x' = x + s d(x,y), y' = y, s = +-1",
+      "sourceQuote": "is a sign chosen so that disparities are always",
+      "sourceLocator": "§2.2, Eq. 1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "DSI definition",
+      "sourceQuote": "In general, a DSI is any image or function defined over a con-",
+      "sourceLocator": "§2.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Four steps: cost, aggregation, computation/optimisation, refinement",
+      "sourceQuote": "disparity computation / optimization; and",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Algorithms perform subsets of the steps; order depends on the algorithm",
+      "sourceQuote": "perform (subsets of) the following four steps [97, 96]:",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Local methods: finite window, implicit smoothness by aggregation",
+      "sourceQuote": "intensity values within a finite window, usually make implicit",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Global methods: explicit smoothness, typically no aggregation",
+      "sourceQuote": "problem. Such algorithms typically do not perform an ag-",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Iterative methods in between state no global function",
+      "sourceQuote": "algorithms that do not explicitly state a global function that",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Coarse-to-fine methods on a pyramid",
+      "sourceQuote": "chical (coarse-to-fine) algorithms resemble such iterative al-",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C1, C2: taxonomy and test bed",
+      "sourceQuote": "2. To provide a test bed for the quantitative evaluation",
+      "sourceLocator": "§1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C3: new data sets with ground truth",
+      "sourceQuote": "We have also produced several new",
+      "sourceLocator": "Abstract",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "C6: scanline optimisation called novel to their knowledge",
+      "sourceQuote": "mization (SO), is a simple (and, to our knowledge, novel) ap-",
+      "sourceLocator": "§4.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "SSD in three steps",
+      "sourceQuote": "aggregation is done by summing matching cost over",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "NCC and rank transform merge steps 1 and 2",
+      "sourceQuote": "Some local algorithms, however, combine steps 1 and 2 and",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Costs: SD, AD, robust, NCC, binary",
+      "sourceQuote": "squared intensity differences (SD) [51, 1, 77, 107] and abso-",
+      "sourceLocator": "§3.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "NCC behaves similar to SSD",
+      "sourceQuote": "cross-correlation [51, 93, 19], which behaves similar to sum-",
+      "sourceLocator": "§3.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Gain and bias insensitive: gradient, rank, census",
+      "sourceQuote": "Some costs are insensitive to differences in camera gain",
+      "sourceLocator": "§3.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Birchfield-Tomasi: insensitive to sampling, interpolated function of the other image",
+      "sourceQuote": "each pixel in the reference image against a linearly interpo-",
+      "sourceLocator": "§3.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Support 2-D favours fronto-parallel, 3-D supports slanted surfaces",
+      "sourceQuote": "surfaces), or three-dimensional in x-y-d space (supporting",
+      "sourceLocator": "§3.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 2 convolution",
+      "sourceQuote": "Aggregation with a fixed support region can be performed",
+      "sourceLocator": "§3.2, Eq. 2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Uniqueness enforced only for the reference image under WTA",
+      "sourceQuote": "that uniqueness of matches is only enforced for one image",
+      "sourceLocator": "§3.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eqs. 3-4 energy and data term",
+      "sourceQuote": "where C is the (initial or aggregated) matching cost DSI.",
+      "sourceLocator": "§3.3, Eqs. 3-4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eq. 5 first-order smoothness, rho monotonically increasing",
+      "sourceQuote": "is some monotonically increasing function of dis-",
+      "sourceLocator": "§3.3, Eq. 5",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 6 intensity-dependent smoothness; accounts for some of the performance",
+      "sourceQuote": "and appears to account for some of the good performance of",
+      "sourceLocator": "§3.3, Eq. 6",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "2-D problem NP-hard for common smoothness functions, DP polynomial per scanline",
+      "sourceQuote": "shown to be NP-hard for common classes of smoothness",
+      "sourceLocator": "§3.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Ordering constraint may fail with narrow foreground objects",
+      "sourceQuote": "containing narrow foreground objects.",
+      "sourceLocator": "§3.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Cooperative algorithms",
+      "sourceQuote": "eratively perform local computations, but use nonlinear op-",
+      "sourceLocator": "§3.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Refinement needs smooth intensities and a single surface",
+      "sourceQuote": "being matched must vary smoothly, and the regions over",
+      "sourceLocator": "§3.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Test bed does no clean-up",
+      "sourceQuote": "our implementation we are not performing such clean-up",
+      "sourceLocator": "§3.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Warping with coarse-to-fine refinement is outside the framework",
+      "sourceQuote": "tion. Here, images are successively warped and motion esti-",
+      "sourceLocator": "§3.5",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Table 1, all 34 rows",
+      "sourceQuote": "Summary taxonomy of several dense two-frame stereo correspondence methods",
+      "sourceLocator": "Table 1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Truncation after summing over channels",
+      "sourceQuote": "ence in each channel before applying the clipping. If frac-",
+      "sourceLocator": "§4.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Test bed BT: minimum of the score and the half-step scores, 0 at a sign change",
+      "sourceQuote": "change in either interval. We apply this criterion separately",
+      "sourceLocator": "§4.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Box, binomial 1/16{1,4,6,4,1}",
+      "sourceQuote": "the same ones used in Burt and Adelson",
+      "sourceLocator": "§4.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Box filter plus equal min-filter equals all shifted windows",
+      "sourceQuote": "set of shifted windows, since the value of a shifted window is",
+      "sourceLocator": "§4.2, Fig. 3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Diffusion methods from [97] except local stopping",
+      "sourceQuote": "developed in [97] except for local stopping, i.e., regular dif-",
+      "sourceLocator": "§4.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Eq. 7: p below the gradient threshold, 1 above",
+      "sourceQuote": "is multiplied by p for low intensity gradient to encourage",
+      "sourceLocator": "§4.3, Eq. 7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "DP with states M, L, R and a fixed occlusion cost",
+      "sourceQuote": "states: M (match), L (left-visible only), or R (right-visible",
+      "sourceLocator": "§4.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Occluded pixels filled with the nearest background disparity",
+      "sourceQuote": "map, we fill all occluded pixels with the nearest background",
+      "sourceLocator": "§4.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "SO: no visibility, no ordering, no occlusion cost; equals WTA without smoothness",
+      "sourceQuote": "is asymmetric and does not utilize visibility or ordering con-",
+      "sourceLocator": "§4.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "SO = graph-cut problem without vertical smoothness",
+      "sourceQuote": "the same optimization problem as the graph-cut algorithm",
+      "sourceLocator": "§4.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "SA Metropolis and Gibbs, linear schedule",
+      "sourceQuote": "the Metropolis variant (where downhill steps are always",
+      "sourceLocator": "§4.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "GC: alpha-beta swap",
+      "sourceQuote": "swap move algorithm described in [23, 123]. (We",
+      "sourceLocator": "§4.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Parabola accepted for positive curvature and minimum within half a step",
+      "sourceQuote": "of the parabola is within a half-step of the winning disparity",
+      "sourceLocator": "§4.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Table 2, all parameters",
+      "sourceQuote": "The most important stereo algorithm parameters of our implementation.",
+      "sourceLocator": "Table 2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Eq. 8 RMS error",
+      "sourceQuote": "RMS (root-mean-squared) error (measured in disparity",
+      "sourceLocator": "§5.1, Eq. 8",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Eq. 9 bad pixels with > delta_d",
+      "sourceQuote": "Percentage of bad matching pixels,",
+      "sourceLocator": "§5.1, Eq. 9",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "delta_d = 1.0 in all experiments",
+      "sourceQuote": "since this coincides with some previously published",
+      "sourceLocator": "§5.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Textureless region: averaged squared horizontal gradient below a threshold (3, 4.0)",
+      "sourceQuote": "izontal intensity gradient averaged over a square win-",
+      "sourceLocator": "§5.1, Table 2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Occluded region: forward-mapped disparity lands on a larger one",
+      "sourceQuote": "parity lands at a location with a larger (nearer) disparity;",
+      "sourceLocator": "§5.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Discontinuity region: gap 2.0, dilated by 9",
+      "sourceQuote": "ing disparities differ by more than eval",
+      "sourceLocator": "§5.1, Table 2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Occluded pixels excluded from the T and D statistics",
+      "sourceQuote": "ity statistics, we exclude pixels that are in occluded regions,",
+      "sourceLocator": "§5.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Border 10, and 18 for Tsukuba",
+      "sourceQuote": "We exclude a border of 18 pixels in the Tsukuba",
+      "sourceLocator": "§5.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Three measures: nonocc, textureless, discont",
+      "sourceQuote": "percentage of bad pixels in textureless areas and in areas near",
+      "sourceLocator": "§6",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "B_nonocc < 10 % as an example of \"reasonably well\"",
+      "sourceQuote": "overall performance of an algorithm. For example, an al-",
+      "sourceLocator": "§6",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Forward and inverse prediction error",
+      "sourceQuote": "Inverse warp a new view by the computed disparity map",
+      "sourceLocator": "§5.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "9-image sequences, Canon G1, 2048x1536 to 512x384",
+      "sourceQuote": "filter and finally crop the images to normalize the motion of",
+      "sourceLocator": "§5.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Tsukuba: integer ground truth, d = 5...14",
+      "sourceQuote": "strongly quantized since it only provides integer disparity",
+      "sourceLocator": "§5.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Image sizes and levels",
+      "sourceQuote": "disparity levels",
+      "sourceLocator": "Table 7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Input pair: third and seventh frame",
+      "sourceQuote": "our 9-frame sequences, we use the third and seventh frame",
+      "sourceLocator": "§6",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Corridor set rejected",
+      "sourceQuote": "images are unrealistically easy to solve, while the noise-",
+      "sourceLocator": "§5.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Exp. 1: little difference between AD and SD",
+      "sourceQuote": "tooth, and Venus images. Overall, there is little difference",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Exp. 1: good truncation 5 to 50, typically about 20",
+      "sourceQuote": "wrong matches. Good truncation values range from 5 to 50,",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Exp. 2: non-truncated costs best with shiftable windows",
+      "sourceQuote": "ever, the non-truncated versions perform consistently the",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Exp. 2: shifting preferable to truncating (\"suggest\")",
+      "sourceQuote": "that avoiding outliers by shifting the window is preferable",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Exp. 3: lambda = 20, truncated AD, occlusion cost 20",
+      "sourceQuote": "For the DP algorithm we use a fixed occlusion cost of 20.",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Exp. 3: BT most beneficial for SO, due to lambda",
+      "sourceQuote": "seen that BT is most beneficial for the SO algorithm, how-",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Exp. 4: shiftable windows best, the other four similar",
+      "sourceQuote": "other four methods (square windows, binomial filter, regu-",
+      "sourceLocator": "§6.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Exp. 4: opposite trends of textureless and discontinuity errors",
+      "sourceQuote": "most striking feature of these curves is the opposite trends",
+      "sourceLocator": "§6.2, Fig. 11",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Foreground fattening",
+      "sourceQuote": "This is the explanation for the well-known",
+      "sourceLocator": "§6.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Shiftable windows fail in textureless areas",
+      "sourceQuote": "cal methods, however, shiftable windows fail in textureless",
+      "sourceLocator": "§6.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Exp. 5: GC consistently best, others slightly worse",
+      "sourceQuote": "performs best, while the other three (DP, SO, and SA) per-",
+      "sourceLocator": "§6.3, Fig. 13",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Exp. 5: best lambda about 500 for Map, 20-200 for Tsukuba",
+      "sourceQuote": "only contain two planar regions, require high values (around",
+      "sourceLocator": "§6.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "DP, SO under 2 s; GC, SA 10-30 min",
+      "sourceQuote": "typically run in less than 2 seconds, while GC and SA re-",
+      "sourceLocator": "§6.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "DP and SO solve an easier problem",
+      "sourceQuote": "solve a different (easier) optimization problem, since vertical",
+      "sourceLocator": "§6.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Exp. 6: lambda 20 (Map 50), threshold 8, p 1, 2, 4",
+      "sourceQuote": "smoothness costs are opt",
+      "sourceLocator": "§6.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Exp. 6: gradient penalty and BT improve GC; choice image-specific",
+      "sourceQuote": "the gradient-based smoothness cost improve the perfor-",
+      "sourceLocator": "§6.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Exp. 7: 9x9 SSD on a cropped newsprint plane, 0.8-3.8 px",
+      "sourceQuote": "the order of 0.8",
+      "sourceLocator": "§6.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Fig. 15 RMS values, rows b to h",
+      "sourceQuote": "RMS disparity errors for cropped image sequence (planar region of newspaper)",
+      "sourceLocator": "Fig. 15",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Exp. 7: BT helps at integer sampling, poorer elsewhere",
+      "sourceQuote": "all other instances, it leads to poorer performance (see Fig-",
+      "sourceLocator": "§6.4, Fig. 16a",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Exp. 7: 1/2 px steps appear adequate",
+      "sourceQuote": "uate the matches at a fractional disparity",
+      "sourceLocator": "§6.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "20 algorithms, constant parameters, no sub-pixel step",
+      "sourceQuote": "with constant parameters over all four images. We do not",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Table 4 parameters",
+      "sourceQuote": "Parameters for the five algorithms implemented by us.",
+      "sourceLocator": "Table 4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Table 5, all 220 values and ranks",
+      "sourceQuote": "Comparative performance of stereo algorithms, using the three performance measures",
+      "sourceLocator": "Table 5",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "2-D MRF methods generally best in all regions",
+      "sourceQuote": "global optimization methods based on 2-D MRFs generally",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Local and scanline methods less well, except 14 and 12",
+      "sourceQuote": "perform less well, although (14) which performs additional",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Streaking causes the larger errors of DP and SO",
+      "sourceQuote": "lot of detail, but the larger quantitative errors are clearly a",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Table 6, fixed against best",
+      "sourceQuote": "Overall performance",
+      "sourceLocator": "Table 6",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "\"Best\" is not a true optimisation",
+      "sourceQuote": "that we did not perform a true optimization over all param-",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Table 7, running times",
+      "sourceQuote": "Running times of selected algorithms on the four image pairs.",
+      "sourceLocator": "Table 7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Max-flow code of Boykov and Kolmogorov",
+      "sourceQuote": "implementation. This is due to the new max-flow code",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Simple shiftable-window method if efficiency matters",
+      "sourceQuote": "In summary, if efficiency is an issue, a simple shiftable-",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Lambertian surfaces: one common assumption",
+      "sourceQuote": "mon assumption is that of Lambertian surfaces, i.e., surfaces",
+      "sourceLocator": "§2.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Piecewise-smooth world",
+      "sourceQuote": "smoothness assumptions (often implicit) without which the",
+      "sourceLocator": "§2.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Continuation of Szeliski and Zabih",
+      "sourceQuote": "provide a detailed taxonomy or as complete a coverage of",
+      "sourceLocator": "§2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Lucas-Kanade as future sub-pixel work, reference [122]",
+      "sourceQuote": "whether some other approach, such as Lucas-Kanade, might",
+      "sourceLocator": "§4.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Calibration and rectification references are [130, 70, 131, 52, 39]",
+      "sourceQuote": "rectification include [130, 70, 131, 52, 39].",
+      "sourceLocator": "§2.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "Misprint 1: displayed B_T with \"<\"",
+      "sourceQuote": "The statistics described above are computed for each of",
+      "sourceLocator": "§5.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Misprint 2: bar of T against the bullet definition",
+      "sourceQuote": "textureless",
+      "sourceLocator": "§5.1, Table 3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "Misprint 3: second (e) in the caption of Fig. 1 should be (f)",
+      "sourceQuote": "slice for y = 151 (the dashed line in Figure (b)). Different dark (matching) regions are visible in",
+      "sourceLocator": "Fig. 1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "Misprint 5: \"same objective function\"",
+      "sourceQuote": "optimization algorithms minimize the same objective func-",
+      "sourceLocator": "§4.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "Misprint 6: \"3 and 11\" model occlusions",
+      "sourceQuote": "occlusions (3 and 11), but also (16) which leaves low-",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "Misprint 7: 5-20 in the caption of Fig. 8",
+      "sourceQuote": "for three different image pairs. Intermediate truncation values (5",
+      "sourceLocator": "Fig. 8",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "Misprint 9: no bold in Table 5",
+      "sourceQuote": "performance, and the minimum (best) value in each column is shown in bold",
+      "sourceLocator": "Table 5",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "Misprint 10: Venus errors rise with the penalty",
+      "sourceQuote": "the low-gradient penalty clearly helps recovering the dis-",
+      "sourceLocator": "§6.3, Fig. 14",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "Misprint 11: methods missing in Figs. 17 and 18",
+      "sourceQuote": "Comparative results on the Venus images.",
+      "sourceLocator": "Figs. 17-18",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c115",
+      "claim": "No sequel relation to hirschmuller2008-sgm; method 14 is an earlier work",
+      "sourceQuote": "Realtime method, Hirschm",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c037",
+      "claim": "Derived formula for truncated SD/AD",
+      "sourceQuote": "matching score [16, 97], we truncate the matching score to",
+      "sourceLocator": "§4.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "consistent with the prose"
+    },
+    {
+      "id": "c049",
+      "claim": "Derived parabola formula",
+      "sourceQuote": "values.) A parabola is fit to these three values (the three end-",
+      "sourceLocator": "§4.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "vertex of the parabola; an interior winner always satisfies the half-step condition, so the test acts at the range ends"
+    },
+    {
+      "id": "c106",
+      "claim": "Misprint 4: slices 10, 16, 21 fit half-pixel indices",
+      "sourceQuote": "estimates for a very small disparity range (d = 5",
+      "sourceLocator": "§5.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "10, 16, 21 halves to 5, 8, 10.5, inside 5 to 14; not stated by the paper"
+    },
+    {
+      "id": "c110",
+      "claim": "Misprint 8: 10-30 minutes against 480-829 s",
+      "sourceQuote": "typically run in less than 2 seconds, while GC and SA re-",
+      "sourceLocator": "§6.3, Table 7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "480 s = 8.0 min, 829 s = 13.8 min"
+    },
+    {
+      "id": "c114",
+      "claim": "Misprint 12: rho of a signed difference",
+      "sourceQuote": "is some monotonically increasing function of dis-",
+      "sourceLocator": "§3.3, Eq. 5",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "a monotonic function of the signed difference would not be symmetric"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c116",
+      "claim": "Best lambda about 500 for Map",
+      "location": "Experiment 5",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "only contain two planar regions, require high values (around",
+      "sourceLocator": "§6.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "text of the paper; Fig. 13 shows GC lowest at 50-100, DP (20) near 100, SO near 200, SA at 500",
+      "proposedFix": "add the plotted minima",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/scharstein2002-taxonomy.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "\"Negligible effect\" on the prediction error is not what Fig. 16b shows at integer steps",
+      "location": "Experiment 7 and misprints",
+      "sourceQuote": "RMS disparity error, although it has negligible effect on the",
+      "sourceLocator": "§6.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "proposedFix": "quote the words, add item 13 with the plotted values",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/scharstein2002-taxonomy.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Refinement \"sufficient\" against fractional sampling \"necessary\" for the same artefact",
+      "location": "Suspected misprints",
+      "sourceQuote": "uate the matches at a fractional disparity",
+      "sourceLocator": "§6.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "proposedFix": "add item 14",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/scharstein2002-taxonomy.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The occlusion cost changes DP strongly on Map in Fig. 13",
+      "location": "Experiment 5 and misprints",
+      "sourceQuote": "for the DP algorithm, while not changing the performance",
+      "sourceLocator": "§6.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "proposedFix": "add item 15 with the plotted values",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/scharstein2002-taxonomy.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Typical lambda 1.0 of Table 2 lies outside the range used in the experiments",
+      "location": "Suspected misprints",
+      "sourceQuote": "weight of smoothness term",
+      "sourceLocator": "Table 2",
+      "sourceId": "scharstein2002-taxonomy",
+      "proposedFix": "add item 16",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/scharstein2002-taxonomy.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "Complement of the discontinuity region announced, not listed in Table 3",
+      "location": "Suspected misprints",
+      "sourceQuote": "Table 3 gives a complete list of the statistics we collect.",
+      "sourceLocator": "§5.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "proposedFix": "add item 17",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/scharstein2002-taxonomy.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o006",
+      "description": "Cache edition: TeX date and comparison status",
+      "location": "Cache edition note",
+      "sourceQuote": "IJCV (this issue).",
+      "sourceLocator": "References [49], [53]",
+      "sourceId": "scharstein2002-taxonomy",
+      "proposedFix": "state file metadata, journal not compared",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/scharstein2002-taxonomy.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Shiftable windows, scanline optimisation, BT criterion, parabola and Eq. 9 checked numerically; Table 5 compared by script"
+}

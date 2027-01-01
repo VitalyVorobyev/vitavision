@@ -20,6 +20,10 @@ relations:
   - type: feeds_into
     target: droid-slam
     confidence: high
+  - type: feeds_into
+    target: raft-stereo
+    confidence: high
+    caution: "Same recurrent design for rectified stereo: a 3D same-row volume and GRUs at several resolutions."
   - type: learned_alternative_of
     target: horn-schunck
     confidence: medium

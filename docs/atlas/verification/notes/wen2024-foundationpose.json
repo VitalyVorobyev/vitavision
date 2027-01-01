@@ -3,7 +3,7 @@
   "kind": "note",
   "verifiedAt": "2026-12-13",
   "verifier": "claude-opus-5-5",
-  "pageHash": "33fa100cfef171f1ed08c155bef0b09650d4c39c9d56a427b0675c707aa0fa9b",
+  "pageHash": "18f4f932862d5badb9dde3e50c594e03914cc04d4876db4e1def126c5237217a",
   "sources": [
     {
       "id": "wen2024-foundationpose",
@@ -26,7 +26,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 78,
+    "match": 79,
     "derived": 5,
     "mismatch": 3,
     "not-in-source": 0,
@@ -656,6 +656,14 @@
       "sourceLocator": "§4.1",
       "sourceId": "wen2024-foundationpose",
       "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Instant-NGP [45] (muller2022-instant-ngp): its multi-resolution hash encoding is applied to x in the neural object field; feeds_into, medium; built on, §3.2",
+      "sourceQuote": "hash encoding [45] to x before forwarding to the network.",
+      "sourceLocator": "§3.2; reference list [45]; 4 levels in the supplement",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -861,5 +869,5 @@
       }
     }
   ],
-  "runNote": "wave 6 part 2 first pass; fixes then applied as dictated, not re-read"
+  "runNote": "wave 6 part 2 first pass; fixes then applied as dictated, not re-read; 2027-01-01 (claude-opus-5-6): Instant-NGP and NeRF registered, missing relation to Instant-NGP added and checked (last item), page-existence statements updated, earlier items carried over"
 }

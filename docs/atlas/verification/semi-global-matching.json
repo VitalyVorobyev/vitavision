@@ -1,0 +1,665 @@
+{
+  "slug": "semi-global-matching",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "e2ac67372bff534637ffead10a3a80998f4f062a2a00e096a7079b4d7758bdba",
+  "sources": [
+    {
+      "id": "hirschmuller2008-sgm",
+      "cacheFile": "docs/papers/.cache/hirschmuller2008-sgm.txt",
+      "cacheHash": "13f05d035470a4f9b12118c0a4d4fcedb0b8ee4873ac370fe3315d9f2cdc8e2c",
+      "reason": "source_version_mismatch: cache is the author's accepted version; index cites TPAMI 30(2):328-341, not compared"
+    },
+    {
+      "id": "hirschmuller2008-sgm",
+      "cacheFile": "docs/papers/.cache/hirschmuller2008-sgm.pdf",
+      "cacheHash": "903aace432d5e08028d380fbb9d06c677745808c9e561d2241b55a5f329419b6",
+      "reason": "source_version_mismatch: cache is the author's accepted version; index cites TPAMI 30(2):328-341, not compared"
+    },
+    {
+      "id": "scharstein2002-taxonomy",
+      "cacheFile": "docs/papers/.cache/scharstein2002-taxonomy.txt",
+      "cacheHash": "5d89533133f2dbdcbcc9b3130d6b2640534c0ac97a44a359257d4902b0a9e1b9"
+    },
+    {
+      "id": "scharstein2002-taxonomy",
+      "cacheFile": "docs/papers/.cache/scharstein2002-taxonomy.pdf",
+      "cacheHash": "4633262e64f0091a013b055ee04f60c52d25ef773d94f3d12d79e45f01e9cfd0"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 57,
+    "derived": 8,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Input: two views with known epipolar geometry; rectification not required",
+      "sourceQuote": "Input images are assumed to have a known epipolar geometry,",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Single-pixel cost; 2-D smoothness approximated by many 1-D constraints",
+      "sourceQuote": "a global, 2D smoothness constraint by combining many 1D",
+      "sourceLocator": "§II",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "e_bm(p,d) = (p_x - d, p_y), match image right of base",
+      "sourceQuote": "image on the right of the base image,",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Epipolar curves for a moving line-scan camera",
+      "sourceQuote": "A linear movement causes epipolar lines to be hyperbolas [21],",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Birchfield-Tomasi cost, quoted in words",
+      "sourceQuote": "is calculated as the absolute minimum difference of intensities at",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Joint distribution P_bm (Eq. 6)",
+      "sourceQuote": "The probability distribution of corresponding intensities is",
+      "sourceLocator": "§II-A, Eqs. 4-6",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "h_bm = -1/n log(P*g)*g (Eq. 5); 7x7 kernel",
+      "sourceQuote": "gives practically the same results as larger kernels",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Zeros replaced by a very small number",
+      "sourceQuote": "are replaced by a very small number.",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Marginals are row and column sums of P_bm",
+      "sourceQuote": "the whole images I1 and I2 , but only over the corresponding",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C_MI = -[h_b + h_m - h_bm] (Eqs. 8b, 9a)",
+      "sourceQuote": "This leads to the definition of the MI matching cost.",
+      "sourceLocator": "§II-A, Eqs. 8-9",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Lookup table of 256x256",
+      "sourceQuote": "is the square of the number of intensities, which is constant",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "About 3 iterations from a random disparity",
+      "sourceQuote": "iterations is rather low (e.g. 3), because even wrong disparity",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Coarser disparity only used for P and the costs, rest from scratch",
+      "sourceQuote": "calculated from scratch to avoid passing errors from lower to",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Half resolution is 8 times cheaper",
+      "sourceQuote": "× disparity range), then the runtime at half resolution is reduced",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Runtime factor 1.14 relative to C_BT, MI tables and scaling left out",
+      "sourceQuote": "overhead of MI calculation and image scaling. It is noteworthy",
+      "sourceLocator": "§II-A, Eq. 10",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Energy E(D) (Eq. 11)",
+      "sourceQuote": "for all pixels q in the neighborhood Np of p, for which the",
+      "sourceLocator": "§II-B, Eq. 11",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Small P1 permits slanted and curved surfaces",
+      "sourceQuote": "Using a lower penalty for small changes permits an adaptation",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "P2 = P2'/|I_bp - I_bq|",
+      "sourceQuote": "for neighboring pixels p and q in the base image Ib",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "P2 >= P1",
+      "sourceQuote": "However, it has always to be ensured that P2 ≥ P1",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "2-D minimisation NP-complete for many discontinuity preserving energies",
+      "sourceQuote": "complete for many discontinuity preserving energies [23]. In",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Path recursion (Eq. 13)",
+      "sourceQuote": "This modification does not change the actual path through",
+      "sourceLocator": "§II-B, Eq. 13",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "L(b,d) = C(b,d) at border pixels",
+      "sourceQuote": "initialized by 0 values. The calculation starts for each direction r",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "No visibility or ordering constraint; quote on Scanline Optimization",
+      "sourceQuote": "is more similar to Scanline Optimization [1] than traditional",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "S is the sum over r (Eq. 14)",
+      "sourceQuote": "The upper limit for S is easily determined as",
+      "sourceLocator": "§II-B, Eq. 14",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Number of paths, quoted",
+      "sourceQuote": "number of paths must be at least 8 and should be 16 for providing",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The other eight directions alternate a straight and a diagonal step",
+      "sourceQuote": "one step horizontal or vertical followed by one step diagonally.",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "L <= C_max + P2",
+      "sourceQuote": "as L ≤ Cmax + P2",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "11-bit costs, 16-bit arrays",
+      "sourceQuote": "matching costs C(p, d), down-scaled to 11 bit integer values,",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "D_b = argmin S",
+      "sourceQuote": "through the neighboring costs, i.e., at the next higher and lower",
+      "sourceLocator": "§II-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "D_m = argmin S(e_mb(q,d), d) from the same sums",
+      "sourceQuote": "image. Again, the disparity d is selected, which corresponds",
+      "sourceLocator": "§II-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Quadratic justified only for SSD, used as approximation",
+      "sourceQuote": "a quadratic curve is theoretically justified only for correlation",
+      "sourceLocator": "§II-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "3x3 median on both maps",
+      "sourceQuote": "are filtered from Db and Dm , using a median filter with a small",
+      "sourceLocator": "§II-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Consistency check with tolerance 1 (Eq. 15)",
+      "sourceQuote": "check. Each disparity of Db is compared to its corresponding",
+      "sourceLocator": "§II-C, Eq. 15",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The paper presents the check as enforcing uniqueness",
+      "sourceQuote": "The consistency check enforces the uniqueness constraint, by",
+      "sourceLocator": "§II-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Recomputing D_m: 'slightly better results can be expected'",
+      "sourceQuote": "symmetrically. Slightly better results can be expected, if Dm is",
+      "sourceLocator": "§II-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Some steps are optional, quoted",
+      "sourceQuote": "Some of them are optional, depending on the application.",
+      "sourceLocator": "§II",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Peak removal: post filtering methods 'optionally help'",
+      "sourceQuote": "The presented post filtering methods optionally",
+      "sourceLocator": "§IV",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Interpolation: 8 directions, second lowest or median (Eq. 18)",
+      "sourceQuote": "lower background by selecting the second lowest value, while",
+      "sourceLocator": "§II-E.3, Eq. 18",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Median afterwards 'can be useful'",
+      "sourceQuote": "Finally, median filtering can be useful for removing remaining",
+      "sourceLocator": "§II-E.3",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Tiling with overlap, range from coarser levels",
+      "sourceQuote": "extended by a certain fixed amount to account for small structures",
+      "sourceLocator": "§II-F",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Orthographic fusion into one height map",
+      "sourceQuote": "orthographic projections are fused by selecting the median of",
+      "sourceLocator": "§II-G",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "P1 'usually 4', segmentation bandwidth",
+      "sourceQuote": "Ib . The radiometric bandwidth σr is set to P1 , which is usually 4.",
+      "sourceLocator": "§II-E.2",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Segments under 100 pixels ignored; spatial bandwidth 5",
+      "sourceQuote": "than a certain threshold (i.e. 100 pixels) are ignored, because",
+      "sourceLocator": "§II-E.2",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Disparity segments of 12 pixels or fewer ignored",
+      "sourceQuote": "pixel, are ignored, as it is unlikely that such small patches belong",
+      "sourceLocator": "§II-E.2",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Disparity ranges 16, 32, 64, 64",
+      "sourceQuote": "is 16 pixel for the Tsukuba pair, 32 pixel for the Venus pair and",
+      "sourceLocator": "§III-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Peak threshold 300 on aerial images",
+      "sourceQuote": "been increased to 300 pixel. Furthermore, the intensity consistent",
+      "sourceLocator": "§III-D",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Parameters selected for best performance and kept constant",
+      "sourceQuote": "parameters have been selected for the best performance and",
+      "sourceLocator": "§III-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Error measure: unoccluded pixels above the threshold",
+      "sourceQuote": "disparities that differ by more than a certain threshold from the",
+      "sourceLocator": "§III-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table of errors and ranks, October 2006, 24 entries; 0.5 px ranks 3.6 and 5.0",
+      "sourceQuote": "Currently 16 more entries ...",
+      "sourceLocator": "Table I",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "SGM configuration and C-SGM configuration",
+      "sourceQuote": "steps like cost calculation using HMI, cost aggregation and",
+      "sourceLocator": "§III-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "1.8 s and 2.7 s on Teddy, 2.2 GHz Opteron, SSE2",
+      "sourceQuote": "pair was 1.8s for SGM and 2.7s for C-SGM on a 2.2GHz",
+      "sourceLocator": "§III-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "1.5 s BT, 1.8 s HMI, 4 s MI",
+      "sourceQuote": "BT based matching takes 1.5s on the Teddy images, while MI",
+      "sourceLocator": "§III-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "BT degrades quickly under gain and gamma, MI almost constant",
+      "sourceQuote": "while the performance of MI and HMI is almost constant. They",
+      "sourceLocator": "§III-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Art pairs: BT fails with exposure, HMI nearly unaffected",
+      "sourceQuote": "seen that BT fails completely while HMI is nearly unaffected",
+      "sourceLocator": "§III-B, Fig. 12c",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "O(WHD)",
+      "sourceQuote": "calculated. Each pixel is visited exactly 16 times, which results",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Fuzzy discontinuities, mismatches and peaks",
+      "sourceQuote": "because there are no straight paths from this area to structured",
+      "sourceLocator": "§III-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Paths from one side near tile borders",
+      "sourceQuote": "ignored and those further away are blended linearly as shown",
+      "sourceLocator": "§II-F, Fig. 6",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c012",
+      "claim": "C_MI can be negative and depends on n; needs scale and offset",
+      "sourceQuote": "values. Scaling to 11 bit guarantees that the aggregated costs",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "sign follows from Eq. 8b, magnitude from the factor 1/n"
+    },
+    {
+      "id": "c024",
+      "claim": "Recursion gives the minimum path energy up to a constant; subtraction only bounds growth",
+      "sourceQuote": "disparities of a pixel p. Thus, the position of the minimum",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "induction over the path"
+    },
+    {
+      "id": "c030",
+      "claim": "S <= m (C_max + P2); max(P1, P2') with the adaptive penalty",
+      "sourceQuote": "The upper limit for S is easily determined as",
+      "sourceLocator": "§II-B, Eq. 14",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "jump = max(P1, floor(P2'/max(1,|dI|))) <= max(P1,P2')"
+    },
+    {
+      "id": "c032",
+      "claim": "16 paths: unsigned needs C_max + P2 <= 4095, P2 <= 2048 at 2047; signed <= 2047",
+      "sourceQuote": "in subsequent calculations do not exceed the 16 bit limit. All",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "floor(65535/16) = 4095, floor(32767/16) = 2047; bound attained: 65520 at P2 = 2048, 2049 rejected by the snippet"
+    },
+    {
+      "id": "c035",
+      "claim": "Parabola vertex formula",
+      "sourceQuote": "disparity, and the position of the minimum is calculated. Using",
+      "sourceLocator": "§II-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "vertex of the parabola through three points; offset within 0.5 in the run"
+    },
+    {
+      "id": "c040",
+      "claim": "Tolerance 1 lets up to three base pixels pass; tolerance 0 is one to one",
+      "sourceQuote": "permitting one to one mappings only. The disparity computation",
+      "sourceLocator": "§II-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "d in {D_m-1, D_m, D_m+1}; counted in the run, never more than 1 + 2 tol"
+    },
+    {
+      "id": "c057",
+      "claim": "Snippets implement recursion, sum, selection, sub-pixel fit and check",
+      "sourceQuote": "one step horizontal or vertical followed by one step diagonally.",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "compiled as printed; 400 random volumes (1x1x1 to 7x7x6, 8 and 16 paths) equal an independent evaluation; synthetic square pair without wrong valid pixels"
+    },
+    {
+      "id": "c067",
+      "claim": "1.6 GB at 1 megapixel and D = 400",
+      "sourceQuote": "initialized by 0 values. The calculation starts for each direction r",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "2 volumes x 2 bytes x 4e8"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c043",
+      "claim": "Multi-baseline fusion: 'the method could be extended'",
+      "location": "Later steps",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "matching level, i.e. before aggregation, which is very instable.",
+      "sourceLocator": "§II-D",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "'could be extended' refers to a joint cost over all images, which the paper rejects as very instable; the fusion is what it performs",
+      "proposedFix": "quote \"handled by fusion of disparities\", weighted mean of pairwise results",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/semi-global-matching.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "Intensity consistent selection quoted as 'a special case'",
+      "location": "Later steps",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "It is noteworthy, that this problem is a special case that only",
+      "sourceLocator": "§II-E.2",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "the sentence is about the problem, not about the step",
+      "proposedFix": "\"the problem it solves is ...\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/semi-global-matching.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "Interpolation: 'necessary for fixing errors that the stereo algorithm has caused'",
+      "location": "Later steps",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Post-processing is necessary for fixing errors that the stereo",
+      "sourceLocator": "§III-C",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "the quote stopped before the half that concerns interpolation",
+      "proposedFix": "add \"and providing a dense disparity image without gaps\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/semi-global-matching.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "At low levels of Gaussian noise, Birchfield-Tomasi is slightly better",
+      "location": "Reported results",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "perform better than BT for high noise levels. 10 dB means that",
+      "sourceLocator": "§III-B, Fig. 10c",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "Fig. 10c: BT error about 5 % against 3.5 % at 50 dB; BT is never clearly better, the curves coincide near 20-28 dB",
+      "proposedFix": "state the three ranges of the plot",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/semi-global-matching.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "The paper gives no measurement of each later step",
+      "location": "Remarks",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "parameters have been selected for the best performance and",
+      "sourceLocator": "§III-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "Table I scores C-SGM against SGM, which measures intensity consistent selection (with a lower peak threshold)",
+      "proposedFix": "name the exception",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/semi-global-matching.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Independent check against the PDF (rendered pages 3, 4, 10); both Rust snippets compiled as printed and compared with a separate evaluation; prerequisite energy-minimization added"
+}

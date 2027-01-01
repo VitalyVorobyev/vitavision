@@ -1,9 +1,9 @@
 {
   "slug": "resnet",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "43ba37c301d9060f00392ae72a2b12c458d2b7334e4362ab436d5dfc5093aa4a",
+  "pageHash": "298ec800356060cf397904fbb01139eb21555955b7d63309c93e5ebb1890e1e6",
   "sources": [
     {
       "id": "he2016-resnet",
@@ -179,11 +179,21 @@
       "id": "carion2020-detr",
       "cacheFile": "docs/papers/.cache/carion2020-detr.pdf",
       "cacheHash": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d"
+    },
+    {
+      "id": "kendall2017-gcnet",
+      "cacheFile": "docs/papers/.cache/kendall2017-gcnet.txt",
+      "cacheHash": "cc12ffe4331653372ca6a1bbaec0a8bc01c42163aa04c53526009004318769a4"
+    },
+    {
+      "id": "kendall2017-gcnet",
+      "cacheFile": "docs/papers/.cache/kendall2017-gcnet.pdf",
+      "cacheHash": "bc8c0a3784ecffb6fb272ecff3c99aa90ee033e326251bad278ca1f171dc1978"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 52,
+    "match": 53,
     "derived": 2,
     "mismatch": 1,
     "not-in-source": 0,
@@ -605,6 +615,14 @@
       "sourceLocator": "§4.2",
       "sourceId": "he2016-resnet",
       "quoteVerified": true
+    },
+    {
+      "id": "w10-1",
+      "claim": "relation feeds_into gc-net (confidence medium)",
+      "sourceQuote": "we append eight residual blocks [21] which each consist of",
+      "sourceLocator": "GC-Net §3.1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -720,5 +738,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "frontmatter change only (edge to gc-net) on 2027-01-01: the new relation was checked; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

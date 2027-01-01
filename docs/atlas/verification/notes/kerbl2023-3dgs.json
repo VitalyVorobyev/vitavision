@@ -1,0 +1,973 @@
+{
+  "slug": "kerbl2023-3dgs",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "24321639e5e3a1bc583fbee6f0e00f97d5b16333cffb015441adb1c30e754caf",
+  "sources": [
+    {
+      "id": "kerbl2023-3dgs",
+      "cacheFile": "docs/papers/.cache/kerbl2023-3dgs.txt",
+      "cacheHash": "288ded5ab599e0275adad99da497cc91a183717f7273e9ad97a6508eb5b06954"
+    },
+    {
+      "id": "kerbl2023-3dgs",
+      "cacheFile": "docs/papers/.cache/kerbl2023-3dgs.pdf",
+      "cacheHash": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11"
+    },
+    {
+      "id": "muller2022-instant-ngp",
+      "cacheFile": "docs/papers/.cache/muller2022-instant-ngp.txt",
+      "cacheHash": "f67615a343c7e8820e4c1bd2085a3c4797f29a3ee702634e447dbc7cace9267b"
+    },
+    {
+      "id": "muller2022-instant-ngp",
+      "cacheFile": "docs/papers/.cache/muller2022-instant-ngp.pdf",
+      "cacheHash": "8e1950c40dbee009b37349c77a8858fbfb6a8e9dbf135b5ce2c986b7dac76790"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 91,
+    "derived": 11,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Cached edition is arXiv v1, 8 Aug 2023, typeset as ACM TOG 42(4), Article 1, 14 pages",
+      "sourceQuote": "Article 1 (August 2023), 14 pages",
+      "sourceLocator": "p. 1:1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input: images of a static scene with cameras calibrated by SfM",
+      "sourceQuote": "The input to our method is a set of images of a static scene, together",
+      "sourceLocator": "§3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Snavely et al. 2006 cited for SfM cameras in §1",
+      "sourceQuote": "cameras calibrated with Structure-from-Motion (SfM) [Snavely et al.",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "No normals needed",
+      "sourceQuote": "points without normals. To do this, we need a primitive that inherits",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "No MVS geometry needed",
+      "sourceQuote": "achieve high-quality results with only SfM points as input. Note",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Target: real-time (>= 30 fps) at 1080p",
+      "sourceQuote": "allow high-quality real-time (≥ 30 fps) novel-view synthesis at 1080p",
+      "sourceLocator": "Abstract",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "No neural network",
+      "sourceQuote": "rendering speed and better quality without neural components.",
+      "sourceLocator": "§2.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C1",
+      "sourceQuote": "The introduction of anisotropic 3D Gaussians as a high-quality,",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C2",
+      "sourceQuote": "An optimization method of 3D Gaussian properties, inter",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C3",
+      "sourceQuote": "A fast, differentiable rendering approach for the GPU, which",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Scale: 3D vector, quaternion for rotation",
+      "sourceQuote": "separately: a 3D vector 𝑠 for scaling and a quaternion 𝑞 to represent",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Quaternion normalised to unit length",
+      "sourceQuote": "and combined, making sure to normalize 𝑞 to obtain a valid unit",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Sigmoid for alpha, [0-1)",
+      "sourceQuote": "We use a sigmoid activation function for 𝛼 to constrain it in",
+      "sourceLocator": "§5.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Exponential activation for the scale",
+      "sourceQuote": "activation function for the scale of the covariance for similar reasons.",
+      "sourceLocator": "§5.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "4 SH bands",
+      "sourceQuote": "until all 4 bands of SH are represented.",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 4, unnormalised Gaussian centred at mu, multiplied by alpha",
+      "sourceQuote": "et al. 2001a] centered at point (mean) 𝜇:",
+      "sourceLocator": "§4, Eq. 4 (read on the page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Covariance not optimised directly: gradient steps leave the PSD cone",
+      "sourceQuote": "very easily create invalid covariance matrices.",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 6: Sigma = R S S^T R^T",
+      "sourceQuote": "ellipsoid. Given a scaling matrix 𝑆 and rotation matrix 𝑅, we can",
+      "sourceLocator": "§4, Eq. 6 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 5: Sigma' = J W Sigma W^T J^T, J the Jacobian of the affine approximation",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4, Eq. 5 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Dropping third row and column gives the 2x2 covariance",
+      "sourceQuote": "third row and column of Σ′ , we obtain a 2×2 variance matrix with",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 1 volume rendering",
+      "sourceQuote": "color 𝐶 is given by volumetric rendering along a ray:",
+      "sourceLocator": "§2.3, Eq. 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eq. 3, N ordered points, alpha from a 2D Gaussian times learned opacity",
+      "sourceQuote": "2D Gaussian with covariance Σ [Yifan et al. 2019] multiplied with a",
+      "sourceLocator": "§2.3, Eq. 3 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "\"image formation model is the same\"",
+      "sourceQuote": "From Eq. 2 and Eq. 3, we can clearly see that the image formation",
+      "sourceLocator": "§2.3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "\"an equivalent image formation model as NeRF\"",
+      "sourceQuote": "equivalent image formation model as NeRF.",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Initial covariance isotropic, axes = mean distance to closest three points",
+      "sourceQuote": "with axes equal to the mean of the distance to the closest three points.",
+      "sourceLocator": "§5.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Blender: 100K uniformly random Gaussians in a volume enclosing the scene",
+      "sourceQuote": "random initialization: we start training from 100K uniformly random",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Random-init ablation: cube three times the camera bounding box",
+      "sourceQuote": "uniformly sample a cube with a size equal to three times the extent",
+      "sourceLocator": "§7.3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 7, lambda = 0.2",
+      "sourceQuote": "We use 𝜆 = 0.2 in all our tests. We provide details of the learning",
+      "sourceLocator": "§5.1, Eq. 7 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "SGD techniques in §5.1; Adam only in Algorithm 1",
+      "sourceQuote": "We use Stochastic Gradient Descent techniques for optimization,",
+      "sourceLocator": "§5.1; App. B",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Exponential decay for positions only",
+      "sourceQuote": "to Plenoxels [Fridovich-Keil and Yu et al. 2022], but for positions",
+      "sourceLocator": "§5.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "No learning rate value anywhere; lowering the position rate can be needed in very large scenes",
+      "sourceQuote": "early experiments show that reducing the position learning rate can",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Warm-up from 4 times smaller resolution, upsampled after 250 and 500 iterations",
+      "sourceQuote": "4 times smaller image resolution and we upsample twice after 250",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "One SH band after every 1000 iterations",
+      "sourceQuote": "and then introduce one band of the SH after every 1000 iterations",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Densify every 100 iterations; remove alpha < epsilon_alpha",
+      "sourceQuote": "we densify every 100 iterations and remove any Gaussians that are",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "tau_pos = 0.0002 on the average magnitude of view-space position gradients",
+      "sourceQuote": "gradients above a threshold 𝜏pos , which we set to 0.0002 in our tests.",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Clone: copy of same size moved in the direction of the positional gradient",
+      "sourceQuote": "same size, and moving it in the direction of the positional gradient.",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Split: two Gaussians, scale divided by 1.6, positions sampled from the original",
+      "sourceQuote": "by two new ones, and divide their scale by a factor of 𝜙 = 1.6 which",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Split when ||S|| > tau_S",
+      "sourceQuote": "Over-reconstruction",
+      "sourceLocator": "Algorithm 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Alpha set close to zero every N = 3000 iterations",
+      "sourceQuote": "of Gaussians is to set the 𝛼 value close to zero every 𝑁 = 3000",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Periodic removal of very large Gaussians",
+      "sourceQuote": "ically remove Gaussians that are very large in worldspace and",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "No space compaction, warping or projection",
+      "sourceQuote": "Yu et al. 2022], we do not require space compaction, warping or",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "16x16 tiles",
+      "sourceQuote": "Our method starts by splitting the screen into 16×16 tiles, and",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "99% confidence interval culling and a guard band",
+      "sourceQuote": "each tile. Specifically, we only keep Gaussians with a 99% confi",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Keys combine view-space depth and tile ID",
+      "sourceQuote": "combines view space depth and tile ID. We then sort Gaussians",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "64-bit keys, lower 32 bits depth",
+      "sourceQuote": "each splats instance with up to 64 bits where the lower 32 bits",
+      "sourceLocator": "App. C",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Ranges found by comparing higher 32 bits with two neighbours",
+      "sourceQuote": "one thread per 64-bit array element to compare its higher 32 bits",
+      "sourceLocator": "App. C",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "No per-pixel ordering; blending can be approximate",
+      "sourceQuote": "ing of points, and blending is performed based on this initial",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Alpha saturation is the only stopping criterion",
+      "sourceQuote": "During rasterization, the saturation of 𝛼 is the only stopping cri",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Skip alpha < 1/255, clamp at 0.99, stop before 0.9999; appendix C only",
+      "sourceQuote": "and stop front-to-back blending before it can exceed 0.9999.",
+      "sourceLocator": "App. C (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Backward pass: back to front, constant overhead per pixel",
+      "sourceQuote": "we now traverse them back-to-front.",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "dSigma'/dSigma_ij",
+      "sourceQuote": "Simplifying Eq. 5 using 𝑈 = 𝐽𝑊 and Σ′ being the (symmetric) upper",
+      "sourceLocator": "App. A (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "dSigma/dM = 2 M^T with the symmetry remark; dM_ij/ds_k",
+      "sourceQuote": "pactly found by",
+      "sourceLocator": "App. A (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Eq. 10 and the four matrices of Eq. 11",
+      "sourceQuote": "Deriving gradients for quaternion normalization is straightforward.",
+      "sourceLocator": "App. A, Eqs. 10-11 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Implementation: PyTorch, CUDA kernels, CUB radix sort, SIBR viewer",
+      "sourceQuote": "We implemented our method in Python using the PyTorch frame",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Code and data at the project page; no repository URL and no licence of the code",
+      "sourceQuote": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "13 real scenes and the Blender set",
+      "sourceQuote": "Results. We tested our algorithm on a total of 13 real scenes",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Every 8th photo for test",
+      "sourceQuote": "suggested by Mip-NeRF360, taking every 8th photo for test, for con",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "A6000, except Mip-NeRF360; one hyperparameter configuration",
+      "sourceQuote": "in our evaluation. All results are reported running on an A6000 GPU,",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "INGP Base 35K iterations",
+      "sourceQuote": "basic configuration of InstantNGP (Base) that run for 35K iterations",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table 1, row Plenoxels, all three data sets",
+      "sourceQuote": "0.626 23.08 0.463 25m49s 6.79 2.1GB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 1, row INGP-Base, all three data sets",
+      "sourceQuote": "0.671 25.30 0.371 5m37s 11.7 13MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Table 1, row INGP-Big, all three data sets",
+      "sourceQuote": "0.699 25.59 0.331 7m30s 9.43 48MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table 1, row Mip-NeRF360, all three data sets",
+      "sourceQuote": "0.759 22.22 0.257 48h 0.14 8.6MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Table 1, row Ours-7K, all three data sets",
+      "sourceQuote": "0.770 25.60 0.279 6m25s 160 523MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Table 1, row Ours-30K, all three data sets",
+      "sourceQuote": "0.815 27.21 0.214 41m33s 134 734MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Own Mip-NeRF360 runs average 27.58 / 0.790 / 0.240",
+      "sourceQuote": "Mip-NeRF360 dataset are PSNR 27.58, SSIM 0.790, and LPIPS 0.240.",
+      "sourceLocator": "App. D",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Mip-NeRF360 trained 12 h on a 4-GPU A100 node, counted as 48 h",
+      "sourceQuote": "We trained Mip-NeRF360 on a 4-GPU A100 node for 12 hours, equivalent to 48 hours",
+      "sourceLocator": "§7.2, footnote 2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "On par with and sometimes slightly better than Mip-NeRF360",
+      "sourceQuote": "ity that is on par and sometimes slightly better than the SOTA",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Table 2, all rows",
+      "sourceQuote": "35.36 35.83 30.80 30.00 35.78 26.15 34.87 37.72 33.32",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Pruned to 6-10K, final 200-500K per synthetic scene",
+      "sourceQuote": "iterations reaches about 200–500K Gaussians per scene. We report",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Synthetic scenes at 180-300 FPS",
+      "sourceQuote": "material. The trained synthetic scenes rendered at 180–300 FPS.",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Compactness: 2-4 min, one fourth of points, 3.8 MB vs 9 MB, two SH degrees",
+      "sourceQuote": "of their point count, resulting in an average model size of 3.8 MB,",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "1-5 million Gaussians for all scenes tested",
+      "sourceQuote": "million Gaussians for all scenes tested). The third and final element",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "35-45 min (text); 5-10 min for InstantNGP/Plenoxels quality",
+      "sourceQuote": "ing time was 48 hours2 , compared to our 35-45min, and",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Fig. 6 and Fig. 1 times, rates, PSNR",
+      "sourceQuote": "Train: 51min, PSNR: 25.2",
+      "sourceLocator": "Fig. 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "About 80% of training time in Python",
+      "sourceQuote": "The majority (∼80%) of our training time is spent in Python code,",
+      "sourceLocator": "§8",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Peak training memory can exceed 20 GB",
+      "sourceQuote": "GPU memory consumption can exceed 20 GB in our unoptimized",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "30-500 MB for the rasteriser",
+      "sourceQuote": "large-scale scenes) and an additional 30–500 MB for the rasterizer,",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Table 3, all rows",
+      "sourceQuote": "22.71 25.82 23.18 24.81 27.70 25.65 23.90 26.05",
+      "sourceLocator": "Table 3 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Table 3 uses inputs downsampled by the authors",
+      "sourceQuote": "rendering resolution of our other experiments. Doing so reduces random artifacts",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Limited-BW N = 10, twice the Pulsar default, 11 dB on Truck",
+      "sourceQuote": "11dB in PSNR (see Table 3, Limited-BW), and the visual outcome is",
+      "sourceLocator": "§7.3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Limitations: popping, guard band, blend order",
+      "sourceQuote": "is the trivial rejection of Gaussians via a guard band in the rasterizer.",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "No regularisation",
+      "sourceQuote": "currently do not apply any regularization to our optimization; doing",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Memory higher than NeRF-based solutions",
+      "sourceQuote": "than NeRF-based solutions. During training of large scenes, peak",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Continuous representation \"not strictly necessary\"",
+      "sourceQuote": "widely accepted opinion – a continuous representation is not strictly",
+      "sourceLocator": "§8",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "muller2022-instant-ngp: similar quality at similar training time on Tanks & Temples",
+      "sourceQuote": "similar quality as the basic InstantNGP at a similar training time",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "colmap: SfM gives the sparse cloud as a side-effect; no relation",
+      "sourceQuote": "and Frahm 2016] which produces a sparse point cloud as a side",
+      "sourceLocator": "§3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Pulsar inspired the tile-based and sorting renderer",
+      "sourceQuote": "inspired our tile-based and sorting renderer",
+      "sourceLocator": "§2.3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Zwicker et al. 2001a: source of the projection",
+      "sourceQuote": "Zwicker et al. [2001a] demonstrate how to do this projection to",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Mip-NeRF360: state of the art in image quality",
+      "sourceQuote": "current state-of-the-art in image quality for novel-view synthesis is",
+      "sourceLocator": "§2.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "CullGaussian(p, V) with p not an input; symbol reuse",
+      "sourceQuote": "Frustum Culling",
+      "sourceLocator": "Algorithms 1-2 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "59 scalars per Gaussian for 4 bands and 3 colour channels",
+      "sourceQuote": "until all 4 bands of SH are represented.",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "16 coefficients x 3 = 48; 3+3+4+1+48 = 59. Correct. At 4 bytes each Table 1 memory gives 1.1-3.1 M Gaussians, consistent with \"1-5 million\"."
+    },
+    {
+      "id": "c022",
+      "claim": "Pinhole Jacobian (+z), and its exact negative for the -z convention; J C J^T unchanged; flipping the third column alone is wrong",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Own finite differences, 200 draws: error below 1e-10 for both conventions. Flipped third column: covariance error 11% in my configuration at every size."
+    },
+    {
+      "id": "c023",
+      "claim": "Monte Carlo: Eq. 5 is first order, error about quadratic in size; mean of samples shifts from pi(mu)",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Note's numbers reproduced with its script; own run (other draw) 1.1e-3, 1.0e-4, 1.1e-5, 1.5e-6 and a mean shift of 0.35 px at 0.1."
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 2; the paper prints (1 - alpha_i) inside the product; alpha_j is right",
+      "sourceQuote": "where samples of density 𝜎, transmittance 𝑇 , and color c are taken",
+      "sourceLocator": "§2.3, Eq. 2 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Printed index confirmed on the image. Against Eq. 1 numerically: alpha_j agrees to 1e-16, alpha_i is off by up to 0.38."
+    },
+    {
+      "id": "c029",
+      "claim": "The equivalence is that of the compositing formula",
+      "sourceQuote": "model is the same. However, the rendering algorithm is very differ",
+      "sourceLocator": "§2.3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Eq. 2 and Eq. 3 share the compositing sum; alpha is not derived from sigma*delta in Eq. 3. Correct."
+    },
+    {
+      "id": "c056",
+      "claim": "Backward pass divides by 1 - alpha on the transparency, not by alpha on the opacity as printed",
+      "sourceQuote": "we divide this by each point’s 𝛼 in our back-to-front traversal to",
+      "sourceLocator": "§6; App. C",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Own test, 8 splats: T/(1-alpha) recovers every step to 2e-16; dividing the accumulated opacity by alpha is off by three orders of magnitude. Correct."
+    },
+    {
+      "id": "c097",
+      "claim": "Eq. 4 is printed without mu",
+      "sourceQuote": "et al. 2001a] centered at point (mean) 𝜇:",
+      "sourceLocator": "§4, Eq. 4 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Confirmed. Read with x measured from the mean, the equation is right, so this is a notation gap, not a wrong formula."
+    },
+    {
+      "id": "c098",
+      "claim": "Split does not conserve volume: 2/1.6^3 = 0.49; 2^(1/3) = 1.26 would",
+      "sourceQuote": "in the second case we conserve total volume but increase the num",
+      "sourceLocator": "§5.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Arithmetic confirmed: 0.488 and 1.260."
+    },
+    {
+      "id": "c099",
+      "claim": "1-5 million against 200-500K; 35-45 min against 26m54s; same hardware against A100/A6000; 10 s/frame against 0.06-0.14 FPS",
+      "sourceQuote": "on a single GPU. Note that A100’s are faster than A6000 GPUs.",
+      "sourceLocator": "§1, §7.2, Table 1, footnote 2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "All four confirmed; 0.06/0.09/0.14 FPS are 16.7/11.1/7.1 s per frame."
+    },
+    {
+      "id": "c100",
+      "claim": "Rasterisation as main bottleneck against 80% Python",
+      "sourceQuote": "computational bottleneck of the optimization.",
+      "sourceLocator": "§5.1, §8",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Both statements are in the text."
+    },
+    {
+      "id": "c106",
+      "claim": "§2.2 swaps the SH roles of InstantNGP and Plenoxels (added by this verification)",
+      "sourceQuote": "the view direction projected onto the first 16 coefficients of the",
+      "sourceLocator": "§5.3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "The cached Instant NGP paper feeds the view direction to the colour MLP in an SH basis; Kerbl §2.2 says this of \"the latter\", Plenoxels."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c102",
+      "claim": "The per-scene values of Tables 4-9 average to Table 1 within rounding",
+      "location": "## Table 1",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Plenoxels 0.626 23.08 0.463",
+      "sourceLocator": "Tables 1, 4-9",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Recomputed: true for all rows but Plenoxels (SSIM 0.6253, LPIPS 0.4623 on Mip-NeRF360; PSNR 21.074 on Tanks&Temples).",
+      "proposedFix": "Name the three exceptions.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kerbl2023-3dgs.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c103",
+      "claim": "On Mip-NeRF360 scenes Ours-30K is higher in SSIM and LPIPS",
+      "location": "## Table 1",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "0.815 27.21 0.214 41m33s 134 734MB",
+      "sourceLocator": "Table 1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "LPIPS is lower (0.214 vs 0.237), which is better.",
+      "proposedFix": "Say \"better\", give both values and the direction.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kerbl2023-3dgs.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c104",
+      "claim": "SIBR viewer \"used to measure frame rates\"",
+      "location": "# Implementation and code",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "viewing. We used this implementation to measure our achieved",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "The paper says \"this implementation\"; the referent is not explicit.",
+      "proposedFix": "Quote the sentence.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kerbl2023-3dgs.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c105",
+      "claim": "Ablations at pp. 1:9-1:10, Figs. 7-10",
+      "location": "# Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "We train scenes with Gaussian anisotropy disabled and enabled.",
+      "sourceLocator": "Fig. 10, p. 1:11",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Fig. 10 is on p. 1:11.",
+      "proposedFix": "pp. 1:9-1:11",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kerbl2023-3dgs.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Gradients for position, opacity and SH are not given in appendix A, although §4 says that all are derived explicitly; the covariance also depends on the position through J.",
+      "location": "# Gradients; # Not stated",
+      "sourceQuote": "during training, we derive the gradients for all parameters explicitly.",
+      "sourceLocator": "§4; App. A",
+      "sourceId": "kerbl2023-3dgs",
+      "proposedFix": "State it in both sections.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kerbl2023-3dgs.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The Table 3 caption calls the Mip-NeRF360 inputs pre-downscaled, which qualifies \"native input resolution\".",
+      "location": "# Reported results",
+      "sourceQuote": "pre-downscaled Mip-NeRF360 inputs",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "kerbl2023-3dgs",
+      "proposedFix": "Add the qualifier.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kerbl2023-3dgs.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass against the PDF; equations, Algorithms 1-2 and Tables 1-9 read as images. Appendix A, the projection Jacobian and the backward pass checked by own finite differences and a small renderer. The note was corrected in place before this ledger was written; findings c102-c105 and omissions o001-o002 describe the text before the correction, and the edited lines were re-read against the PDF."
+}

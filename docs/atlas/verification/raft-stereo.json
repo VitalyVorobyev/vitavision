@@ -1,0 +1,805 @@
+{
+  "slug": "raft-stereo",
+  "kind": "model",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "b8489ebb2de7a74aaa3a5e1baa7152bbac2771812d90b121db806473b8a933d8",
+  "sources": [
+    {
+      "id": "lipson2021-raft-stereo",
+      "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.txt",
+      "cacheHash": "345aab9565c2df883864a5a58afc9b3d8b38861a0675e7f7df96db6656778fd5"
+    },
+    {
+      "id": "lipson2021-raft-stereo",
+      "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.pdf",
+      "cacheHash": "5867f5510ebe460a241e4a44c60f79bdf9988859c626c9b49f484435361a5732"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.txt",
+      "cacheHash": "ed6f0f2a658a8745f3409f6a8f3267e841a83e5fb8095f7200163f22840427ae"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.html",
+      "cacheHash": "e73a5945f553e9147ce592bba5346a546f3775026fd425170cf9dca6bcdc050e"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.pdf",
+      "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
+    },
+    {
+      "id": "kendall2017-gcnet",
+      "cacheFile": "docs/papers/.cache/kendall2017-gcnet.txt",
+      "cacheHash": "cc12ffe4331653372ca6a1bbaec0a8bc01c42163aa04c53526009004318769a4"
+    },
+    {
+      "id": "kendall2017-gcnet",
+      "cacheFile": "docs/papers/.cache/kendall2017-gcnet.pdf",
+      "cacheHash": "bc8c0a3784ecffb6fb272ecff3c99aa90ee033e326251bad278ca1f171dc1978"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 65,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 8,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Input I_L, I_R rectified; output horizontal displacement of every pixel of I_L",
+      "sourceQuote": "mate a disparity field d giving the horizontal displacement",
+      "sourceLocator": "§3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Full input resolution by convex combination of the 3x3 coarse neighbours, weights from the highest GRU",
+      "sourceQuote": "nation weights are predicted by the highest resolution GRU.",
+      "sourceLocator": "§3.3 Upsampling",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Recurrent design of RAFT, same-row correlation, several resolutions",
+      "sourceQuote": "replace the all-pairs 4D correlation volume with a 3D vol-",
+      "sourceLocator": "§1",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "2D convolutions and one matrix multiplication, no 3D convolutions",
+      "sourceQuote": "volutions and a lightweight cost volume constructed using a",
+      "sourceLocator": "§1",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Two encoders of identical architecture",
+      "sourceQuote": "The context encoder has identical architecture to the fea-",
+      "sourceLocator": "§3.1",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Feature encoder: instance normalisation, 256 channels, 1/4 or 1/8",
+      "sourceQuote": "256 channels, depending on the number of downsampling",
+      "sourceLocator": "§3.1",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Context encoder: batch normalisation, left image, initialises the state, enters at every iteration",
+      "sourceQuote": "on the left image. The context features are used to initialize",
+      "sourceLocator": "§3.1",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Table: correlation volume, pooling, lookup of RAFT-Stereo",
+      "sourceQuote": "ing with a kernel size of 2 and a stride of 2 producing a new",
+      "sourceLocator": "§3.2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Table: RAFT all pairs, kernels 1, 2, 4, 8 on the last two dimensions",
+      "sourceQuote": "kernel sizes",
+      "sourceLocator": "RAFT §3.2",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Table: RAFT bilinear lookup on a 2D grid",
+      "sourceQuote": "is a grid of real numbers, we use bilinear sampling.",
+      "sourceLocator": "RAFT §3.2",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Table: RAFT one state at a fixed resolution, 1/8",
+      "sourceQuote": "dates entirely at a fixed, high resolution. An issue with this",
+      "sourceLocator": "§3.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Table: RAFT gamma 0.8",
+      "sourceQuote": "0.8 in our experiments",
+      "sourceLocator": "RAFT §3.4",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Table: RAFT 12 updates in training",
+      "sourceQuote": "Although we unroll 12 updates during training, we can",
+      "sourceLocator": "RAFT §4.3",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Table: RAFT 32 updates on Sintel, 24 on KITTI",
+      "sourceQuote": "noted, we evaluate after 32 flow updates on Sintel and 24 on KITTI. For every",
+      "sourceLocator": "RAFT §4",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Table: GRUs at 1/8, 1/16, 1/32 or 1/4, 1/8, 1/16",
+      "sourceQuote": "resolution model, with GRU updates at 1/4, 1/8, and 1/16",
+      "sourceLocator": "§3.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Table: 22 updates in training, 16 in ablations",
+      "sourceQuote": "with 22 updates. We use a one-cycle learning rate sched-",
+      "sourceLocator": "§4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Table: 32 or 80 updates in evaluation",
+      "sourceQuote": "ablation experiments and after 80 updates in table 1.",
+      "sourceLocator": "§4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "C_ijk = sum_h f_ijh g_ikh, H x W x W",
+      "sourceQuote": "fijh · gikh , C ∈ RH×W ×W",
+      "sourceLocator": "§3.2, Eq. 1 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Four levels, 1D average pooling, H x W x W/2^l",
+      "sourceQuote": "the last dimension. The kth level of the pyramid is con-",
+      "sourceLocator": "§3.2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Whole slice computed although only positive disparities are needed",
+      "sourceQuote": "needs to be computed for positive disparities. However, the",
+      "sourceLocator": "§3.2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "On-the-fly correlation for high resolution",
+      "sourceQuote": "implementation to 3D, where correlation features are com-",
+      "sourceLocator": "§4.4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Linear interpolation at integer offsets, concatenation",
+      "sourceQuote": "disparity estimate as shown in Fig. 2. The grid is used to",
+      "sourceLocator": "§3.2, Fig. 2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "d_0 = 0",
+      "sourceQuote": "an initial starting point d0 = 0. During each iteration, we",
+      "sourceLocator": "§3.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Correlation and disparity each through two convolutional layers, concatenated with context",
+      "sourceQuote": "features are passed through 2 convolutional layers. Simi-",
+      "sourceLocator": "§3.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "New state predicts the update",
+      "sourceQuote": "then used to predict the disparity update.",
+      "sourceLocator": "§3.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Cross-connected; lookup and update at the highest resolution only",
+      "sourceQuote": "and the final disparity update is performed by the GRU at",
+      "sourceLocator": "§3.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Coarse states address large textureless regions",
+      "sourceQuote": "atic for scenes with large textureless regions with little local",
+      "sourceLocator": "§3.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Fig. 3 draws disparity into the coarse GRUs and no 1/16 to 1/32 input",
+      "sourceQuote": "which acts on feature maps at 1/32, 1/16, and 1/8 the input im-",
+      "sourceLocator": "Fig. 3 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Table 6 conditions: 1 px error, 100k steps, two runs, 1248 x 384",
+      "sourceQuote": "initialization. The reported the runtime comparisons were made on 1248x384 resolution images",
+      "sourceLocator": "Table 6 caption",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "32 updates for the run times; GPU not stated",
+      "sourceQuote": "hidden state. On KITTI resolution images with 32 GRU",
+      "sourceLocator": "§3.4; whole text searched",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "3 levels 9.40, 0.132, 11.23M; 1 level 9.64, 0.091, 9.46M",
+      "sourceQuote": "3 Levels",
+      "sourceLocator": "Table 6 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Single backbone 9.37, 0.121, 10.75M",
+      "sourceQuote": "Single Backbone",
+      "sourceLocator": "Table 6 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "1/4 resolution 7.92, 0.338, 11.12M, final model",
+      "sourceQuote": "Settings used in our final model are underlined.",
+      "sourceLocator": "Table 6 (rendered; 1/4th underlined)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Slow-Fast 9.98, 0.063, 11.23M",
+      "sourceQuote": "Slow-Fast",
+      "sourceLocator": "Table 6 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "1/4 uses about 4 times the GPU memory",
+      "sourceQuote": "approximately 4x as much GPU memory. This is done by",
+      "sourceLocator": "§4.6",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "1/8 update about 4 times the FLOPs of 1/16",
+      "sourceQuote": "proximately 4x as many FLOPs compared to updating a",
+      "sourceLocator": "§3.4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "30, 20, 10 updates against 32 each; same weights",
+      "sourceQuote": "resolution hidden states 30, 20 and 10 times, respectively,",
+      "sourceLocator": "§4.6",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Real time: 1/8 and 1/16, single backbone, CUDA sampler, 26 FPS",
+      "sourceQuote": "GRUs and a single backbone, RAFT-Stereo runs at 26",
+      "sourceLocator": "§4.7",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "5.91% above 3 px on KITTI-2015, trained on Scene Flow only",
+      "sourceQuote": "formance (5.91 D1 error) is competitive with DSMNet [48]",
+      "sourceLocator": "§4.7; axis of Fig. 6 \"% EPE > 3px\" (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Random initialisation, PyTorch, two RTX 6000",
+      "sourceQuote": "Pytorch [26] and is trained using two RTX 6000 GPUs. All",
+      "sourceLocator": "§4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "AdamW",
+      "sourceQuote": "During training, we use the AdamW [22] optimizer. We",
+      "sourceLocator": "§4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Sequence loss, gamma = 0.9",
+      "sourceQuote": "where γ = 0.9.",
+      "sourceLocator": "§3.5, Eq. 2 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "200k steps, batch 8",
+      "sourceQuote": "data for 200k steps with a batch size of 8, while ablation ex-",
+      "sourceLocator": "§4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Saturation 0 to 1.4, right-image perturbation",
+      "sourceQuote": "justed between 0 (greyscale) and 1.4; the right image was",
+      "sourceLocator": "§4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Stretching by [2^-0.2, 2^0.4]",
+      "sourceQuote": "the images and disparity by random factors in the range",
+      "sourceLocator": "§4 (exponents read on the rendered page)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Ablations use only the perturbation of the right image",
+      "sourceQuote": "100k steps on random 320x720 crops of Sceneflow with vertical perturbations to the right image as the only augmentation",
+      "sourceLocator": "Table 6 caption",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "KITTI: 5k iterations on the training set",
+      "sourceQuote": "board, we fine-tuned our method for 5k iterations on the",
+      "sourceLocator": "§4.2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "ETH3D: grey-scale Scene Flow with gamma adjustment",
+      "sourceQuote": "on additional greyscale Sceneflow images with gamma ad-",
+      "sourceLocator": "§4.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "ETH3D: 80 updates",
+      "sourceQuote": "in table 3, we run RAFT-Stereo for 80 iterations. We show",
+      "sourceLocator": "§4.3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Middlebury: 4000 steps on 23 pairs",
+      "sourceQuote": "of the 23 Middlebury traning images for 4000 steps with a",
+      "sourceLocator": "§4.4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Middlebury: 32 updates at inference",
+      "sourceQuote": "and 32 at inference.",
+      "sourceLocator": "§4.4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table 1 conditions: six runs, thresholds 3, 2, 1 px on end-point error",
+      "sourceQuote": "uation thresholds: 3px for KITTI, 2px for Middlebury, 1px for",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "PSMNet: 16.3, 39.5, 25.1, 14.2, 23.8",
+      "sourceQuote": "PSMNet [4]",
+      "sourceLocator": "Table 1 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "GANet: 11.7, 32.2, 20.3, 11.2, 14.1",
+      "sourceQuote": "GANet [47]",
+      "sourceLocator": "Table 1 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "DSMNet: 6.5, 21.8, 13.8, 8.1, 6.2",
+      "sourceQuote": "DSMNet [48]",
+      "sourceLocator": "Table 1 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "RAFT-Stereo: 5.74, 18.33, 12.59, 9.36, 3.28",
+      "sourceQuote": "5.74",
+      "sourceLocator": "Table 1 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "ETH3D test: bad 1.0 2.44, first among published methods",
+      "sourceQuote": "ods, achieving a bad 1-pixel error (% of pixels with end-",
+      "sourceLocator": "§4.3, Table 3 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Middlebury test: 9.37 and 4.74, first",
+      "sourceQuote": "leaderboard, with a bad 2px error of 4.74%, a 26% reduc-",
+      "sourceLocator": "§4.4, Table 4 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "KITTI-2015: 1.96, 2.89, 1.75",
+      "sourceQuote": "Stereo ranks second on the percentage of erroneous fore-",
+      "sourceLocator": "§4.2, Table 2 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "LEAStereo 1.65, 2.91, 1.40; second on foreground; behind all on all and background",
+      "sourceQuote": "LEAStereo [6]",
+      "sourceLocator": "Table 2 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "RAFT 5.26M and 0.224 s; no accuracy",
+      "sourceQuote": "Collapsed Cost Volume",
+      "sourceLocator": "Table 6 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "GC-Net and later networks filter a cost volume with 3D convolutions",
+      "sourceQuote": "one of the first papers to propose this approach. In this",
+      "sourceLocator": "§2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Megapixel images without resizing or patches; early stopping",
+      "sourceQuote": "for resizing or processing the image in patches. Further-",
+      "sourceLocator": "§1",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "FlyingThings3D test set held out from training but used for all design decisions",
+      "sourceQuote": "evaluated on the held-out FlyingThings3D [23] test set which we used to make all design decisions",
+      "sourceLocator": "Table 6 caption",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Reference 1",
+      "sourceQuote": "RAFT-Stereo: Multilevel Recurrent Field Transforms for Stereo Matching",
+      "sourceLocator": "title page",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c021",
+      "claim": "H W^2 base values, factor H below all-pairs, 1.875 H W^2 in four levels",
+      "sourceQuote": "fijh · gikh , C ∈ RH×W ×W",
+      "sourceLocator": "§3.2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "(HW)^2 / (H W^2) = H; 1 + 1/2 + 1/4 + 1/8 = 1.875."
+    },
+    {
+      "id": "c022",
+      "claim": "70 MB for 1248 x 384, 2.0 GB for 3000 x 1900 at 1/4 in float32",
+      "sourceQuote": "fijh · gikh , C ∈ RH×W ×W",
+      "sourceLocator": "§3.2, §4.4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "96 x 312^2 x 1.875 x 4 B = 70.1 MB; 475 x 750^2 x 1.875 x 4 B = 2.004 GB. \"Pyramid alone\" is stated."
+    },
+    {
+      "id": "c025",
+      "claim": "The paper gives no radius",
+      "sourceQuote": "linear interpolating at the current disparity estimate and at integer",
+      "sourceLocator": "Fig. 2 (rendered); whole text searched",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "Fig. 2 labels r without a value."
+    },
+    {
+      "id": "c026",
+      "claim": "The paper states only that disparities are positive",
+      "sourceQuote": "additional constraints that the x-displacement is always pos-",
+      "sourceLocator": "§1, §3.2; whole text searched",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "No formula for the sign or the index."
+    },
+    {
+      "id": "c027",
+      "claim": "NumPy snippet: pyramid and lookup",
+      "sourceQuote": "ing with a kernel size of 2 and a stride of 2 producing a new",
+      "sourceLocator": "§3.2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "Run as printed, divided by sqrt(D), against CorrBlock1D of the official code: largest difference 1.4e-7 for widths 16, 24 and 37 with disparities outside the row. Shift by 7: peak at the centre sample. W = 7 is rejected, W = 8 runs."
+    },
+    {
+      "id": "c062",
+      "claim": "Not clear whether the ETH3D column includes the grey-scale fine-tuning",
+      "sourceQuote": "cost. To obtain our final validation results in table 1 and",
+      "sourceLocator": "§4.3, Table 1",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "Table 1 says \"trained on SceneFlow\"; §4.3 names both tables after describing the fine-tuning. Not decided by the text."
+    },
+    {
+      "id": "c070",
+      "claim": "Assumes rectification and positive disparity; tolerated vertical error not quantified",
+      "sourceQuote": "perturbed to simulate imperfect rectification that is com-",
+      "sourceLocator": "§4; whole text searched",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "No experiment on vertical error. Correct."
+    },
+    {
+      "id": "c071",
+      "claim": "No combination of Table 5 is best on all three",
+      "sourceQuote": "Synthetic data generalization experiments.",
+      "sourceLocator": "Table 5 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "Best ETH3D 4.44 (row 1), KITTI 5.62 (row 6), Middlebury 20.65 (row 5). Correct."
+    },
+    {
+      "id": "c073",
+      "claim": "So the errors of the chosen settings are not an independent test of those choices",
+      "sourceQuote": "evaluated on the held-out FlyingThings3D [23] test set which we used to make all design decisions",
+      "sourceLocator": "Table 6 caption",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "Selection on the same set. True; labelled on the page as a consequence that the paper does not discuss. Corrected in this run: the page denied \"held-out\" without saying that the paper uses the word."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c075",
+      "claim": "Repository: MIT, PyTorch, commit 6e93ed2169bd858dbb43033988563f3b0bb49506",
+      "location": "implementations",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": null,
+      "note": "GitHub API: commit of 2026-08-03, not a fork, not archived, LICENSE \"MIT License\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API, 2027-01-01",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c076",
+      "claim": "Code: d = x_L - x_R, match at k = j - d, network regresses -d, centre (j - d)/2^l",
+      "location": "Sign and index",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": null,
+      "note": "princeton-vl/RAFT-Stereo@6e93ed2: core/stereo_datasets.py \"flow = np.stack([-disp, ...])\"; core/corr.py \"coords / 2**i\". Run against the snippet.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "princeton-vl/RAFT-Stereo@6e93ed2169bd858dbb43033988563f3b0bb49506; marked on the page as properties of the code",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c077",
+      "claim": "Code: radius 4, 36 channels, sqrt(256), zero outside the row, widths 128, padding to 32, alt correlation slower",
+      "location": "Lookup; Family & shape; Memory",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": null,
+      "note": "princeton-vl/RAFT-Stereo@6e93ed2: train_stereo.py defaults, core/corr.py, evaluate_stereo.py \"divis_by=32\", README.md \"slower than the default\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "princeton-vl/RAFT-Stereo@6e93ed2169bd858dbb43033988563f3b0bb49506; marked on the page as properties of the code",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c078",
+      "claim": "Code: 1/32 GRU takes the pooled 1/16 state, coarse GRUs take no disparity; 7 iterations in the README",
+      "location": "Multilevel GRU; Real-time configuration",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": null,
+      "note": "princeton-vl/RAFT-Stereo@6e93ed2: core/update.py \"self.gru32(net[2], *(inp[2]), pool2x(net[1]))\"; README.md \"--valid_iters 7\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "princeton-vl/RAFT-Stereo@6e93ed2169bd858dbb43033988563f3b0bb49506; marked on the page as properties of the code",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c079",
+      "claim": "Code: 1-level model allocates 9.46M, uses 5.29M",
+      "location": "Variants",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": null,
+      "note": "princeton-vl/RAFT-Stereo@6e93ed2: built and run: 9.457M allocated, 5.289M with gradients; the other three counts 11.227M, 10.751M, 11.116M agree with Table 6.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "princeton-vl/RAFT-Stereo@6e93ed2169bd858dbb43033988563f3b0bb49506; marked on the page as properties of the code",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c080",
+      "claim": "Code: base gamma^(15/(N-1)), stop-gradient, clip 1.0, rate 2e-4, decay 1e-5, crops 320 x 720",
+      "location": "Official code defaults",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": null,
+      "note": "princeton-vl/RAFT-Stereo@6e93ed2: train_stereo.py and core/raft_stereo.py. Wording of the loss weight corrected in this run.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "princeton-vl/RAFT-Stereo@6e93ed2169bd858dbb43033988563f3b0bb49506; marked on the page as properties of the code",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c081",
+      "claim": "KITTI-2015 leaderboard D1: above 3 px and above 5%",
+      "location": "Benchmark table",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": null,
+      "note": "Benchmark page: \"correctly estimated if the disparity or flow end-point error is <3px or <5%\". The caption of Table 2 names 3 px only; link added in this run.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "KITTI 2015 benchmark page, read 2027-01-01; linked on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c082",
+      "claim": "References 2 and 3: venues, years and links",
+      "location": "References",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": null,
+      "note": "Bibliographic data as in docs/papers/index.yaml.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "docs/papers/index.yaml",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Describes the corrected page. Corrected in this run: augmentation of the ablations; statement on the FlyingThings3D test set; base of the loss weights in the official code; benchmark link for the KITTI-2015 definition; training GPUs added. Snippet run against the official CorrBlock1D at 6e93ed2; parameter counts reproduced."
+}

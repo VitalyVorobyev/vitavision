@@ -1,0 +1,940 @@
+{
+  "slug": "mildenhall2020-nerf",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "0be99cf1004e055eb0a279e3b7084c7985b62754c0c8522dfcb9c69abb1125ba",
+  "sources": [
+    {
+      "id": "mildenhall2020-nerf",
+      "cacheFile": "docs/papers/.cache/mildenhall2020-nerf.txt",
+      "cacheHash": "9a9d7a6a683e24876c6da3b8a8036654432f2ad790fdf27560a931343e93d301"
+    },
+    {
+      "id": "mildenhall2020-nerf",
+      "cacheFile": "docs/papers/.cache/mildenhall2020-nerf.pdf",
+      "cacheHash": "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 95,
+    "derived": 13,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The cached PDF is arXiv 2003.08934v2 (3 Aug 2020)",
+      "sourceQuote": "arXiv:2003.08934v2 [cs.CV] 3 Aug 2020",
+      "sourceLocator": "p. 1 margin",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input: RGB images of one static scene with poses, intrinsics and bounds; one optimisation per scene",
+      "sourceQuote": "We optimize a separate neural continuous volume representation network for each scene.",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Poses, intrinsics and bounds: ground truth for synthetic data, COLMAP for real data",
+      "sourceQuote": "and use the COLMAP structure-from-motion package [39] to estimate these parameters for real data",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "F_Theta : (x, d) -> (c, sigma), a fully connected network; rendering is differentiable",
+      "sourceQuote": "scene representation with an MLP network",
+      "sourceLocator": "§3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Two additions are needed for high quality: positional encoding and hierarchical sampling",
+      "sourceQuote": "these components are not sufficient for achieving state-of-the-art quality",
+      "sourceLocator": "§5",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C1 quote: 5D neural radiance fields, parameterized as basic MLP networks",
+      "sourceQuote": "materials as 5D neural radiance fields, parameterized as basic MLP networks.",
+      "sourceLocator": "§1 p. 2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C2: differentiable rendering based on classical volume rendering, with hierarchical sampling",
+      "sourceQuote": "This includes a hierarchical sampling strategy to allocate",
+      "sourceLocator": "§1 p. 2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C3: positional encoding of each input 5D coordinate",
+      "sourceQuote": "A positional encoding to map each input 5D coordinate",
+      "sourceLocator": "§1 p. 3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Priority claim: first continuous neural scene representation rendering high-resolution photorealistic novel views of real scenes",
+      "sourceQuote": "this paper presents the first continuous neural scene representation that is able to render high-resolution photorealistic novel views of real objects and scenes from RGB images captured in natural settings.",
+      "sourceLocator": "§1 p. 3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "\"state-of-the-art results\" is the authors' claim",
+      "sourceQuote": "We present a method that achieves state-of-the-art results",
+      "sourceLocator": "Abstract",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Direction (theta, phi) passed in practice as a 3D Cartesian unit vector d",
+      "sourceQuote": "direction as a 3D Cartesian unit vector d.",
+      "sourceLocator": "§3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "sigma depends on x only, c on x and d; used to encourage multiview consistency",
+      "sourceQuote": "the network to predict the volume density σ as a function of only the location x, while allowing the RGB color c to be predicted as a function of both location and viewing direction.",
+      "sourceLocator": "§3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Layers 1-8: gamma(x) through 8 fully connected ReLU layers, 256 channels each",
+      "sourceQuote": "through 8 fully-connected ReLU layers, each with 256 channels.",
+      "sourceLocator": "Fig. 7 caption, figure read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Skip: gamma(x) is concatenated to the fifth layer's activation (DeepSDF)",
+      "sourceQuote": "input to the fifth layer’s activation.",
+      "sourceLocator": "Fig. 7 caption; the \"+ 60\" block sits on the fifth 256 block in the image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "One further layer outputs sigma (rectified by ReLU) and a 256-d feature vector, no activation on the feature",
+      "sourceQuote": "An additional layer outputs the volume den- sity σ (which is rectified using a ReLU",
+      "sourceLocator": "Fig. 7 caption; orange arrow (no activation) into the ninth block in the image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "View layer: feature concatenated with gamma(d) (24), 128 channels, ReLU",
+      "sourceQuote": "and is processed by an additional fully-connected ReLU layer with 128 channels.",
+      "sourceLocator": "Fig. 7 caption and image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Colour layer: sigmoid, RGB",
+      "sourceQuote": "A final layer (with a sigmoid activation) outputs the emitted RGB radiance",
+      "sourceLocator": "Fig. 7 caption",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "§3 describes the network more briefly: 8 layers output sigma and a 256-d feature vector, then one 128-channel layer",
+      "sourceQuote": "channels per layer), and outputs σ and a 256-dimensional feature vector.",
+      "sourceLocator": "§3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 1: expected colour integral and transmittance",
+      "sourceQuote": "C(r) of camera ray r(t) = o + td with near and far bounds tn and tf is:",
+      "sourceLocator": "Eq. 1 read as image, p. 5",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "sigma(x): differential probability of a ray terminating at an infinitesimal particle",
+      "sourceQuote": "The volume density σ(x) can be interpreted as the differential probability of a ray terminating at an infinitesimal particle at location x.",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "T(t): probability that the ray travels from tn to t without hitting a particle",
+      "sourceQuote": "the probability that the ray travels from tn to t without hitting any other particle.",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 2: stratified sampling, N evenly spaced bins, one uniform sample per bin",
+      "sourceQuote": "sampling approach where we partition [tn , tf ] into N evenly-spaced bins and then draw one sample uniformly at random from within each bin:",
+      "sourceLocator": "Eq. 2 read as image, p. 6",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 3: quadrature rule with T_i and weights 1 - exp(-sigma_i delta_i), taken from Max",
+      "sourceQuote": "discussed in the volume rendering review by Max [26]:",
+      "sourceLocator": "Eq. 3 read as image, p. 6",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "delta_i = t_{i+1} - t_i",
+      "sourceQuote": "is the distance between adjacent samples.",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "alpha_i = 1 - exp(-sigma_i delta_i), alpha compositing",
+      "sourceQuote": "reduces to traditional alpha compositing with alpha values αi = 1 − exp(−σi δi ).",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Stratified sampling evaluates the network at continuous positions over the optimisation",
+      "sourceQuote": "results in the MLP being evaluated at continuous positions over the course of optimization.",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "F_Theta = F'_Theta o gamma, gamma: R -> R^{2L}; Eq. 4",
+      "sourceQuote": "Here γ is a mapping from R into a higher dimensional space R2L",
+      "sourceLocator": "§5.1, Eq. 4 read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "gamma is applied to each of the three coordinates of x, normalised to [-1, 1], and to each component of the unit vector d",
+      "sourceQuote": "(which are normalized to lie in [−1, 1]) and to the three components of the",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "L = 10 for x, L = 4 for d",
+      "sourceQuote": "In our experiments, we set L = 10 for γ(x) and L = 4 for γ(d).",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Rahaman et al.: deep networks are biased towards low-frequency functions",
+      "sourceQuote": "which shows that deep networks are biased towards learning lower fre- quency functions.",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Two networks, coarse and fine, optimised simultaneously",
+      "sourceQuote": "Instead of just using a single network to represent the scene, we simultane- ously optimize two networks",
+      "sourceLocator": "§5.2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 5: coarse colour as weighted sum, w_i = T_i (1 - exp(-sigma_i delta_i))",
+      "sourceQuote": "Eqn. 3 as a weighted sum of all sampled colors ci along the ray:",
+      "sourceLocator": "§5.2, Eq. 5",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Normalised weights give a piecewise-constant PDF; N_f samples by inverse transform sampling; fine network at the union of both sets",
+      "sourceQuote": "using inverse transform sampling, evaluate our “fine” network at the union of the first and second set of samples",
+      "sourceLocator": "§5.2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The final colour uses all N_c + N_f samples with Eq. 3",
+      "sourceQuote": "(r) using Eqn. 3 but using all Nc +Nf samples.",
+      "sourceLocator": "§5.2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Not importance sampling in the sense of independent estimates: nonuniform discretisation of the whole domain",
+      "sourceQuote": "but we use the sampled values as a nonuniform discretization of the whole integration domain rather than treating each sample as an independent probabilistic estimate of the entire integral.",
+      "sourceLocator": "§5.2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "The procedure draws inspiration from Levoy 1990",
+      "sourceQuote": "We draw inspiration from early work in volume rendering [20]",
+      "sourceLocator": "§5.2, reference [20]",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Eq. 6: total squared error of the coarse and the fine colour over the rays of the batch",
+      "sourceQuote": "Our loss is simply the total squared error between the rendered and true pixel colors for both the coarse and fine renderings:",
+      "sourceLocator": "§5.3, Eq. 6",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The coarse term is kept so that the coarse weights can place the fine samples",
+      "sourceQuote": "so that the weight distribution from the coarse network can be used to allocate samples in the fine network.",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "4096 rays per batch, N_c = 64, N_f = 128",
+      "sourceQuote": "In our experiments, we use a batch size of 4096 rays, each sampled at Nc = 64 coordinates in the coarse volume and Nf = 128 additional coordinates in the fine volume.",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Rays are drawn at random from all pixels of the data set",
+      "sourceQuote": "a batch of camera rays from the set of all pixels in the dataset",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Adam, beta1 = 0.9, beta2 = 0.999, epsilon = 1e-7",
+      "sourceQuote": "left at default values of β1 = 0.9, β2 = 0.999,",
+      "sourceLocator": "§5.3; epsilon read on the page image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Learning rate 5e-4 decaying exponentially to 5e-5",
+      "sourceQuote": "and decays exponentially to 5 × 10−5 over the course of optimization",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "About 100-300k iterations, 1-2 days on one NVIDIA V100",
+      "sourceQuote": "300k iterations to converge on a single NVIDIA V100 GPU (about 1–2 days).",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Real scenes: Gaussian noise, zero mean, unit variance, added to sigma before the ReLU; slightly improves visual performance",
+      "sourceQuote": "random Gaussian noise with zero mean and unit variance to the output σ values (before passing them through the ReLU) during optimization",
+      "sourceLocator": "Appendix A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "TensorFlow",
+      "sourceQuote": "our model in Tensorflow [1].",
+      "sourceLocator": "Appendix A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Synthetic scenes lie in a cube of side 2 centred at the origin and are queried only there",
+      "sourceQuote": "we scale the scene so that it lies within a cube of side length 2 centered at the origin, and only query the representation within this bounding volume.",
+      "sourceLocator": "Appendix A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Real scenes: NDC map the depth range to [-1, 1], disparity in place of metric depth",
+      "sourceQuote": "coordinates to map the depth range of these points into [−1, 1].",
+      "sourceLocator": "Appendix A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Eq. 7 and the camera convention (looking along -z); n, f, r, t as defined",
+      "sourceQuote": "where n, f are the near and far clipping planes and r and t are the right and top bounds of the scene at the near clipping plane.",
+      "sourceLocator": "Appendix C, Eq. 7 read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Eqs. 8-9 and the map of the frustum to [-1, 1]^3",
+      "sourceQuote": "The projected point is now in normalized device coordinate (NDC) space, where",
+      "sourceLocator": "Appendix C, Eqs. 8-9 read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Eqs. 17-20: a_x, a_y, a_z, b_z",
+      "sourceQuote": "Going back to the original projection matrix, our constants are:",
+      "sourceLocator": "Appendix C, Eqs. 17-20 read as image, p. 21",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Eqs. 10-11: o' = pi(o) with t' = 0 at t = 0",
+      "sourceQuote": "This is exactly the projection π(o) of the original ray’s origin.",
+      "sourceLocator": "Appendix C, Eqs. 10-11 read as image, p. 20",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Eqs. 12-16: t' and d'",
+      "sourceQuote": "Factoring out a common expression that depends only on t gives us:",
+      "sourceLocator": "Appendix C, Eqs. 12-16 read as image, p. 20",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Eqs. 21-22: a_x = -f_cam/(W/2), a_y = -f_cam/(H/2)",
+      "sourceQuote": "where W and H are the width and height of the image in pixels and fcam is the focal length of the camera.",
+      "sourceLocator": "Appendix C, Eqs. 21-22 read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Eqs. 23-26: far bound at infinity, a_z = 1, b_z = 2n, final o' and d'",
+      "sourceQuote": "In our real forward facing captures, we assume that the far scene bound is infinity",
+      "sourceLocator": "Appendix C, Eqs. 23-26 read as image, p. 21",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Origin moved to the near plane with t_n = -(n + o_z)/d_z; t' linear in [0, 1] samples disparity linearly from n to infinity",
+      "sourceQuote": "sample t0 linearly from 0 to 1 in order to get a linear sampling in disparity from n to ∞ in the original space.",
+      "sourceLocator": "Appendix C",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Test time: 64 coarse and 64 + 128 = 192 fine queries, 256 per ray",
+      "sourceQuote": "ray through the coarse network and 64 + 128 = 192 points per ray through the fine network, for a total of 256 network queries per ray.",
+      "sourceLocator": "Appendix A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "640k rays per synthetic image, 762k per real image, 150-200 million queries per image",
+      "sourceQuote": "dataset requires 640k rays per image, and our real scenes require 762k rays per image, resulting in between 150 and 200 million network queries per rendered image.",
+      "sourceLocator": "Appendix A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "About 30 s per frame on an NVIDIA V100",
+      "sourceQuote": "On an NVIDIA V100, this takes approximately 30 seconds per frame.",
+      "sourceLocator": "Appendix A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "5 MB per scene, 3000x relative to LLFF, which needs over 15 GB for one Realistic Synthetic scene",
+      "sourceQuote": "(over 15GB for one “Realistic Synthetic” scene).",
+      "sourceLocator": "§6.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Less than the input images of any single scene",
+      "sourceQuote": "which is even less memory than the input images alone for a single scene from any of our datasets.",
+      "sourceLocator": "§6.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Diffuse Synthetic: 4 Lambertian objects, 512x512, 479 input, 1000 test, upper hemisphere",
+      "sourceQuote": "from viewpoints sampled on the upper hemisphere (479 as input and 1000 for testing).",
+      "sourceLocator": "§6.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Realistic Synthetic: 8 objects, 100 input, 200 test, 800x800; 6 hemisphere, 2 full sphere",
+      "sourceQuote": "views of each scene as input and 200 for testing, all at 800 × 800 pixels.",
+      "sourceLocator": "§6.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Rendered with Blender Cycles",
+      "sourceQuote": "Lambertian materials, rendered using Blender’s Cycles pathtracer.",
+      "sourceLocator": "Table 4 caption",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Real Forward-Facing: 8 scenes (5 LLFF, 3 new), 20 to 62 images, 1/8 held out, 1008x756",
+      "sourceQuote": "images, and hold out 1/8 of these for the test set. All images are 1008×756 pixels.",
+      "sourceLocator": "§6.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "PSNR, SSIM higher is better; LPIPS lower is better",
+      "sourceQuote": "We report PSNR/SSIM (higher is better) and LPIPS [50] (lower is better).",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 1, SRN row",
+      "sourceQuote": "33.20 0.963 0.073 22.26 0.846 0.170 22.84 0.668 0.378",
+      "sourceLocator": "Table 1, read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 1, NV row",
+      "sourceQuote": "29.62 0.929 0.099 26.05 0.893 0.160",
+      "sourceLocator": "Table 1, read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 1, LLFF row",
+      "sourceQuote": "34.38 0.985 0.048 24.88 0.911 0.114 24.13 0.798 0.212",
+      "sourceLocator": "Table 1, read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Table 1, NeRF row",
+      "sourceQuote": "40.15 0.991 0.023 31.01 0.947 0.081 26.50 0.811 0.250",
+      "sourceLocator": "Table 1, read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "NV is not run on the real data because it reconstructs only objects inside a bounded volume",
+      "sourceQuote": "(NV cannot be evaluated on this data because it only reconstructs objects inside a bounded volume).",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "LLFF has the better mean LPIPS on the real data; the authors point to their video",
+      "sourceQuote": "Though LLFF achieves slightly better LPIPS, we urge readers to view our supplementary video",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "SRN evaluated at 512x512 and 504x376, the others at 800x800 and 1008x752, because of GPU memory",
+      "sourceQuote": "We compute quantitative metrics for SRN at 512 × 512 pixels for our synthetic datasets and 504 × 376 pixels for the real datasets, in comparison to 800 × 800 and 1008 × 752 respectively",
+      "sourceLocator": "Appendix B",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "NV and SRN are optimised per scene, LLFF is pretrained",
+      "sourceQuote": "which trains a single 3D convolutional network on a large dataset",
+      "sourceLocator": "§6.2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "LLFF has lower LPIPS on Hotdog (0.061 vs 0.121)",
+      "sourceQuote": "LLFF [28] 0.064 0.126 0.130 0.061 0.110 0.117 0.084 0.218",
+      "sourceLocator": "Table 4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "LLFF has lower LPIPS on seven of the eight real scenes",
+      "sourceQuote": "LLFF [28] 0.155 0.247 0.216 0.173 0.313 0.174 0.222 0.193",
+      "sourceLocator": "Table 5",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "LLFF has higher SSIM on Leaves, Flower and Horns",
+      "sourceQuote": "LLFF [28] 0.932 0.753 0.697 0.872 0.588 0.844 0.857 0.840",
+      "sourceLocator": "Table 5",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "LLFF has higher SSIM on the DeepVoxels Chair (0.992 vs 0.991)",
+      "sourceQuote": "32.97 0.992 0.983",
+      "sourceLocator": "Table 3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "All compared single-scene methods take at least 12 hours; LLFF under 10 minutes",
+      "sourceQuote": "All compared single scene methods take at least 12 hours to train per scene. In contrast, LLFF can process a small input dataset in under 10 minutes.",
+      "sourceLocator": "§6.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Table 2, rows 1-4",
+      "sourceQuote": "100 - (64, 128) 28.77 0.924 0.108",
+      "sourceLocator": "Table 2, all four rows read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Table 2, rows 5-6 (25 and 50 images)",
+      "sourceQuote": "25 10 (64, 128) 27.78 0.925 0.107",
+      "sourceLocator": "Table 2, read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Table 2, rows 7-9 (L = 5, 15, 10)",
+      "sourceQuote": "100 10 (64, 128) 31.01 0.947 0.081",
+      "sourceLocator": "Table 2, read as image",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "The authors' order: positional encoding and view dependence largest, then hierarchical sampling",
+      "sourceQuote": "encoding (row 2) and view-dependence (row 3) provide the largest quantitative benefit followed by hierarchical sampling (row 4).",
+      "sourceLocator": "§6.4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "With 25 images the method still exceeds NV, SRN and LLFF given 100 images on all three metrics",
+      "sourceQuote": "performance using only 25 input images still exceeds NV, SRN, and LLFF across all metrics when they are provided with 100 images",
+      "sourceLocator": "§6.4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Benefit of L is limited once 2^L exceeds the highest frequency, roughly 1024 in their data",
+      "sourceQuote": "We believe the benefit of increasing L is limited once 2L exceeds the maximum frequency present in the sampled input images (roughly 1024 in our data).",
+      "sourceLocator": "§6.4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Rows 7-8: the maximum frequency for d is scaled proportionally",
+      "sourceQuote": "(the maximum frequency used for d is scaled proportionally).",
+      "sourceLocator": "§6.4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Row 7 is ahead of the complete model on Drums, Ficus and Materials PSNR",
+      "sourceQuote": "32.19 25.29 30.73 36.06 30.77 29.77 31.66 28.26",
+      "sourceLocator": "Table 6",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "The scene is static; no training across scenes",
+      "sourceQuote": "We represent a static scene as a continuous 5D function",
+      "sourceLocator": "§1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Without view dependence specular reflections are not reproduced; without encoding the result is oversmoothed",
+      "sourceQuote": "Removing view dependence prevents the model from recreating the specular reflection on the bulldozer tread.",
+      "sourceLocator": "Fig. 4 caption",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Much progress is still needed in efficient optimisation and rendering",
+      "sourceQuote": "there is still much more progress to be made in investigating techniques to efficiently optimize and ren- der neural radiance fields.",
+      "sourceLocator": "§7",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "It is unclear how to reason about expected quality and failure modes of a scene in network weights",
+      "sourceQuote": "but it is unclear how to analyze these issues when we encode scenes in the weights of a deep neural network.",
+      "sourceLocator": "§7",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "DeepVoxels numbers are quoted from its paper",
+      "sourceQuote": "DeepVoxels method are taken directly from their paper",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Repositories named for NV, SRN and LLFF; none for NeRF",
+      "sourceQuote": "at https://github.com/facebookresearch/neuralvolumes and follow their",
+      "sourceLocator": "Appendix B",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "colmap: none (data flow), supplies poses",
+      "sourceQuote": "and use the COLMAP structure-from-motion package [39]",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "positional-encoding: concept dependency, different goal",
+      "sourceQuote": "However, Transformers use it for a different goal of providing the discrete positions of tokens in a sequence",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "SRN, NV, LLFF: outperformed, LLFF except one metric",
+      "sourceQuote": "We thoroughly outperform both baselines that also optimize a separate network per scene (NV and SRN) in all scenarios.",
+      "sourceLocator": "§6.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c019",
+      "claim": "With biases one network has 593,924 parameters; two are about 4.75 MB in float32, which agrees with 5 MB",
+      "sourceQuote": "method requires only 5 MB for the network weights",
+      "sourceLocator": "§6.3; Fig. 7 widths",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Recomputed: 593,924 with biases, 591,488 without; 2 x 4 bytes = 4.751 MB. Correct."
+    },
+    {
+      "id": "c028",
+      "claim": "delta_N would need a sample t_{N+1}, which is not defined",
+      "sourceQuote": "is the distance between adjacent samples.",
+      "sourceLocator": "§4; whole paper searched",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Correct: samples run i = 1..N and no passage treats the last interval."
+    },
+    {
+      "id": "c032",
+      "claim": "The widths 60 and 24 imply that raw coordinates are not appended",
+      "sourceQuote": "In our experiments, we set L = 10 for γ(x) and L = 4 for γ(d).",
+      "sourceLocator": "§5.1; Fig. 7 image (60, 24)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "3*2*10 = 60 and 3*2*4 = 24. Correct for the paper."
+    },
+    {
+      "id": "c059",
+      "claim": "pi(o + t d) and o' + t' d' agree to about 3e-15",
+      "sourceQuote": "in NDC space such that for every t, there exists a new t0",
+      "sourceLocator": "Appendix C",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Own code, 50,000 rays, f infinite and f = 7: maximum 2.7e-15. Correct."
+    },
+    {
+      "id": "c060",
+      "claim": "After the shift o'_z = -1; for f infinite the end is +1 and t' = 1 - n/Z; for finite f, t' = 1 reaches z' = a_z",
+      "sourceQuote": "In this limit the z constants simplify to:",
+      "sourceLocator": "Appendix C",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Own code: o'_z = -1, end 1.0 (infinite) and 1.3333 = (7+1)/(7-1) (f = 7); t' = 1 - n/Z to 4e-16. Correct."
+    },
+    {
+      "id": "c061",
+      "claim": "Eqs. 21-22 assume a principal point at the centre and one focal length",
+      "sourceQuote": "Using the standard pinhole camera model, we can reparameterize as:",
+      "sourceLocator": "Appendix C",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Correct: one f_cam, symmetric bounds r and t."
+    },
+    {
+      "id": "c084",
+      "claim": "The means of Tables 3-5 reproduce Table 1 to rounding",
+      "sourceQuote": "The per-scene breakdown is consistent with the aggregate quantitative metrics presented in the paper",
+      "sourceLocator": "Appendix D",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Spot checks: Table 4 NeRF PSNR mean 31.005 (31.01), Table 5 NeRF LPIPS 0.250, Table 3 NeRF PSNR 40.15. Correct."
+    },
+    {
+      "id": "c090",
+      "claim": "That order holds for PSNR and SSIM; in LPIPS row 4 (0.109) is slightly worse than row 2 (0.108)",
+      "sourceQuote": "100 10 (256, - ) 30.06 0.938 0.109",
+      "sourceLocator": "Table 2, rows 2 and 4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Correct: losses in LPIPS are 0.036 (VD), 0.028 (H), 0.027 (PE)."
+    },
+    {
+      "id": "c099",
+      "claim": "Eq. 4 has period 2 in its lowest frequency, so points 2 apart have the same encoding; highest frequency for x is 2^9 pi",
+      "sourceQuote": "(which are normalized to lie in [−1, 1])",
+      "sourceLocator": "§5.1, Eq. 4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Checked: gamma(-1) = gamma(1). Correct."
+    },
+    {
+      "id": "c105",
+      "claim": "Misprint 1: NDC \"preserves parallel lines\" is wrong for the projective map",
+      "sourceQuote": "This space is convenient because it preserves parallel lines",
+      "sourceLocator": "Appendix C, p. 19",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Confirmed: two lines with direction (0.2, 0, -1) and origins (0,0,-1), (0.3,0.1,-1) map to lines 14.8 degrees apart. Straight lines stay straight; only lines parallel to the image plane stay parallel."
+    },
+    {
+      "id": "c106",
+      "claim": "Misprint 2: 1008x756 against 1008x752",
+      "sourceQuote": "1008 × 752 respectively for the other methods",
+      "sourceLocator": "Appendix B against §6.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Confirmed: 1008 x 756 = 762,048 matches the 762k rays; 1008 x 752 = 758,016 does not."
+    },
+    {
+      "id": "c107",
+      "claim": "Misprint 3: §3 concatenates the viewing direction, Fig. 7 its encoding, and Fig. 7 has a separate output layer",
+      "sourceQuote": "feature vector is then concatenated with the camera ray’s viewing direction",
+      "sourceLocator": "§3 against Fig. 7",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Confirmed on the page image."
+    },
+    {
+      "id": "c108",
+      "claim": "Not stated: last interval, PDF bins, jitter at test time, background and alpha, pixel centre, initialisation, iteration count of the tables, t_n and t_f, validation split, metric code, L for d in rows 7-8",
+      "sourceQuote": "is the distance between adjacent samples.",
+      "sourceLocator": "whole paper, appendix included",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Searched for alpha, mask, background, opacity, white, jitter, initial, bias, infin, valid: no statement on any of them. \"alpha\" occurs only for compositing and for the RGBalpha grids of NV and LLFF."
+    }
+  ],
+  "findings": [],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Training uses the same number of queries per ray as rendering (64 coarse, 192 fine)",
+      "location": "# Method / Rendering cost and storage",
+      "sourceQuote": "samples from the coarse network and Nc + Nf samples from the fine network.",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "proposedFix": "Add: \"Training uses the same counts per ray (§5.3).\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mildenhall2020-nerf.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The statement that perspective rays become parallel in NDC needs the camera centre in the plane z = 0",
+      "location": "# Method / Normalised device coordinates",
+      "sourceQuote": "camera to parallel rays in the transformed volume",
+      "sourceLocator": "Appendix A",
+      "sourceId": "mildenhall2020-nerf",
+      "proposedFix": "Add the condition. Checked: two rays of a camera at z = 0.2 (n = 1) map to lines 6.0 degrees apart, of a camera at z = 0 to parallel lines.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mildenhall2020-nerf.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass against the PDF; equations, tables and figures read as images; core of the method implemented and run on synthetic data. The note was corrected in place before this ledger was written: mismatch items and omissions describe the text before the correction, and the edited lines were re-read against the PDF."
+}

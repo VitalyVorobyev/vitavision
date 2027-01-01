@@ -1,0 +1,976 @@
+{
+  "slug": "point-tracking",
+  "kind": "concept",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "4bd42d12d1a983c8a534b24429a7cb3da18fbb6489acbc4cf759dfab1f1520f8",
+  "sources": [
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.txt",
+      "cacheHash": "5338dff9731a6b51765c97fd8bc835e8cffb309ef6203481da370a414f45d366"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.html",
+      "cacheHash": "e59a23795663662bfd4fe93d4b721473f26e9842df076f2b760753df48c19223"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.pdf",
+      "cacheHash": "fa9e9e81d0736850f868829f7bf5217719841b56e20ded6d3ce2d0cfaaf4528b"
+    },
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991-detection-tracking.txt",
+      "cacheHash": "21b2b351bb46568907859f97417f3411abfdeaef63183f5f0160ac6e0a52c515"
+    },
+    {
+      "id": "tomasi1991-detection-tracking",
+      "cacheFile": "docs/papers/.cache/tomasi1991.pdf",
+      "cacheHash": "fe69b766e89284fe93b4308d311e179852c3f54b7db8fe737dc2cc5464b71e07"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.txt",
+      "cacheHash": "707af368ca9a02a5956c5af8edc8e65660c9c9b9c353be75b855d68d9d167baa"
+    },
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.html",
+      "cacheHash": "fffaec7c2365561d9a1dff8b75891b89402d22cde1aecc996696e049ec8e99c0"
+    },
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.pdf",
+      "cacheHash": "cf636fc400e06f39e9987e78e100bb6ac0e6d2e72817b04309ad9b948e882569"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.txt",
+      "cacheHash": "c3bb4f611fd843d760f46e87850c33e9afd7ee39d979d2ea2d5681801864957d"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.html",
+      "cacheHash": "8aa65c83bbe7d9d6ed5644e9f04316be32c0a5c4d85815a333999fd5b9831dfa"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.pdf",
+      "cacheHash": "408b59f2860fe32fe7c2835d911a87c0624f5ab2e16360b54dd587cd4a6ef965"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
+      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
+      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
+      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 92,
+    "derived": 13,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "TAP-Vid names the task Tracking Any Point (TAP)",
+      "sourceQuote": "we first formalize the problem, naming it tracking any",
+      "sourceLocator": "Abstract",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input: video and query (x, y, t); output: position per frame and a binary visibility",
+      "sourceQuote": "a binary value ot indicating if the point is occluded on each frame",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Positions on occluded frames are typically assumed meaningless",
+      "sourceQuote": "output is typically assumed to be meaningless",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Annotators end a visible track when the point leaves the frame",
+      "sourceQuote": "outside of the frame) and end the track",
+      "sourceLocator": "App. C, Fig. 13",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "One pixel identifies point and surface; transparent objects, liquids, gases excluded",
+      "sourceQuote": "can be determined unambiguously from a single pixel query",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Queries behind translucent objects or very close to occlusion boundaries may be ambiguous",
+      "sourceQuote": "behind translucent objects or very close to occlusion boundaries",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Optical flow: two frames, limited ability to estimate occlusion",
+      "sourceQuote": "but only over pairs of frames, with limited ability to estimate occlusion",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Structure from motion matching typically ignores occlusion",
+      "sourceQuote": "sparse keypoint matches given image pairs of rigid scenes, and typically ignores occlusion",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "TAP as an extension of optical flow or of keypoint matching",
+      "sourceQuote": "as an extension of optical flow to longer timeframes with occlusion estimation",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "KLT: Newton-Raphson on window intensities, translation model",
+      "sourceQuote": "a linearization of the image intensities leads to a Newton-Raphson style minimization",
+      "sourceLocator": "Abstract",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "KLT: a window whose appearance changed too much is discarded",
+      "sourceQuote": "not changed too much. If it has, we discard the window",
+      "sourceLocator": "Ch. 2, p. 4",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "TAPIR: global match in every frame, then local refinement over time",
+      "sourceQuote": "The initial cost volume is computed using a relatively",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "TAPIR: 7 x 7 patches on a pyramid",
+      "sourceQuote": "we extract a 7 × 7 patch of dot products",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "TAPIR: offline, whole clip, points tracked independently",
+      "sourceQuote": "TAPIR is an offline method with a specifically designed matching module",
+      "sourceLocator": "Table 10 caption; Sec. 1 and Table 1 caption",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "CoTracker: every query visible at its query frame",
+      "sourceQuote": "we assume that each point",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "CoTracker: constant guess in the first window, estimates of the previous window afterwards",
+      "sourceQuote": "The latter is used to initialize estimate",
+      "sourceLocator": "Fig. 4 caption; Sec. 3.3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "CoTracker: 7 x 7 patches at four scales",
+      "sourceQuote": "The dimension of",
+      "sourceLocator": "Sec. 3.1 (Delta = 3, S = 4, dimension 196)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "CoTracker: positions carried through occlusion and out of view",
+      "sourceQuote": "unrolling allows the model to track points through occlusions of duration longer",
+      "sourceLocator": "Sec. 3.3; also Abstract, Fig. 7",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "CoTracker: windows of 8 frames advancing by 4",
+      "sourceQuote": "an overlap of T /2 frames",
+      "sourceLocator": "Sec. 3.3 and Implementation details (T = 8)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "CoTracker suits continuous video",
+      "sourceQuote": "designed for continuous videos",
+      "sourceLocator": "App. C",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "p_{t+1} = p_t + f_t(p_t) with bilinear interpolation",
+      "sourceQuote": "we use bilinear interpolation of the flow to update the query point, move to the next frame",
+      "sourceLocator": "Sec. 6",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Point reported occluded only outside the frame",
+      "sourceQuote": "we simply mark points as occluded if they",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Strided queries, except on Kubric",
+      "sourceQuote": "Kubric is not included, as it",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Chained RAFT 34.5/52.5/79.7, 41.2/58.2/86.4, 30.0/46.3/79.6, 44.0/58.6/90.4",
+      "sourceQuote": "34.5 52.5 79.7 41.2 58.2 86.4 30.0 46.3 79.6 44.0 58.6 90.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "TAP-Net 46.6/60.9/85.0, 65.4/77.7/93.0, 38.4/53.1/82.3, 59.9/72.8/90.4",
+      "sourceQuote": "46.6 60.9 85.0 65.4 77.7 93.0 38.4 53.1 82.3 59.9 72.8 90.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "The authors' reading: chained RAFT accumulates error and cannot easily detect occlusion",
+      "sourceQuote": "RAFT likewise cannot easily detect occlusions",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The flow drives the annotation tool; clicks fix both ends of each segment",
+      "sourceQuote": "we find the path which minimizes the squared discrepancy with the optical flow",
+      "sourceLocator": "Sec. 4.2, eq. (1)",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "G d = e, G = int g g^T w dA, e = int (I - J) g w dA",
+      "sourceQuote": "Gd = e ;",
+      "sourceLocator": "Ch. 3, eq. (3.2)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "min(lambda1, lambda2) > tau",
+      "sourceQuote": "we accept a window if",
+      "sourceLocator": "Ch. 4, eq. (4.1)",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "1991 report: root-mean-square difference between first and current window",
+      "sourceQuote": "During tracking, a cumulative residue is computed for each feature win-",
+      "sourceLocator": "Sec. 5.2, p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Shi-Tomasi: affine map to the first frame, dissimilarity eps = int [J(Ax+d) - I(x)]^2 w dA",
+      "sourceQuote": "translation for tracking, because of its higher reliabil-",
+      "sourceLocator": "Sec. 3, eq. (3); Sec. 5, 7",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "217 of 226 windows survived 100 frames",
+      "sourceQuote": "217 of the 226 features selected in the",
+      "sourceLocator": "Sec. 5.2, p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "about 1 px motion per frame",
+      "sourceQuote": "displacement of about one pixel per frame",
+      "sourceLocator": "Ch. 5, p. 14",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Threshold flagged six occluded windows and some well-tracked ones under strong reflections",
+      "sourceQuote": "Of the features above the threshold, those numbered 7, 8, 12",
+      "sourceLocator": "Sec. 5.2, p. 26",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "A window on the intersection of two edges slides without a residue signal",
+      "sourceQuote": "not change, but its position in space slides along both edges",
+      "sourceLocator": "Sec. 5.2, False Features, p. 26",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Dot product of the query feature with every cell of a stride-8 grid",
+      "sourceQuote": "coarse feature map",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The first stage assumes no continuity; taken from TAP-Net",
+      "sourceQuote": "without enforcing temporal continuity",
+      "sourceLocator": "Sec. 1; Sec. 3",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Refinement updates position, occlusion, uncertainty, query feature, four times; follows PIPs",
+      "sourceQuote": "This architecture is inspired by the MLP-Mixer",
+      "sourceLocator": "Sec. 3.2; App. (4 iterations)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Strided AJ Kinetics/DAVIS: full 57.2/61.3, no refinement 48.1/41.6, no matching 54.7/59.3",
+      "sourceQuote": "No Iterative Refinement",
+      "sourceLocator": "Table 6 (rendered page 8)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Token: position, visibility, appearance, correlation",
+      "sourceQuote": "code for position, visibility, appearance",
+      "sourceLocator": "Sec. 3.1, eq. (1)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "64 learned proxy tracks; cost linear in the number of tracks",
+      "sourceQuote": "Proxy tracks are learned fixed tokens that",
+      "sourceLocator": "Sec. 3.2 (O(NK + K^2 + T^2)); Table 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "J = ceil(2T'/T - 1), half-overlapping windows",
+      "sourceQuote": "we split the video in J =",
+      "sourceLocator": "Sec. 3.3, p. 8",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Next window takes positions and visibilities; appearance restarts from the query",
+      "sourceQuote": "is always initialized with the features Q of the track",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Dynamic Replica: occluded 28.8 to 37.6, all points 54.4 to 61.6",
+      "sourceQuote": "28.8 → 37.6",
+      "sourceLocator": "Table 4, Sec. 4.2",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "The separate variant replaces cross-track attention by time attention",
+      "sourceQuote": "twelve time-attention layers",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Annotators mark frames where the point is not visible",
+      "sourceQuote": "points are not visible). Annotating every other frame",
+      "sourceLocator": "Sec. 4, Stage 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Simulators: behind the rendered depth by 1 %",
+      "sourceQuote": "a sufficient margin (1%), we mark it as occluded",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "TAP-Net: occlusion logit, cross-entropy; threshold not stated",
+      "sourceQuote": "For occlusions, the loss is a standard cross entropy",
+      "sourceLocator": "Sec. 6.1.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "TAPIR: visible if (1-u)(1-o) > 0.5",
+      "sourceQuote": "visible if (1 − ut ) ∗ (1 − ot ) > 0.5",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "CoTracker: visibility computed after the last update; threshold not stated",
+      "sourceQuote": "not updated iteratively, but only once after the last transformer application",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Uncertainty: probability of an error above a threshold; motivated by the Jaccard measure",
+      "sourceQuote": "predictions in the wrong",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "256 x 256; thresholds 1, 2, 4, 8, 16 px",
+      "sourceQuote": "averages across 5 thresholds: 1,2,4,8, and 16 pixels",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "OA: accuracy of the flag on each frame",
+      "sourceQuote": "accuracy for the point occlusion prediction on each frame",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "A_delta on visible frames only, mean over thresholds",
+      "sourceQuote": "only for frames where the point is visible",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "TP, FP, FN and the Jaccard; AJ is the mean over thresholds",
+      "sourceQuote": "points that are predicted visible, but the ground truth is either",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Strict inequality: \"less than\" in the appendix",
+      "sourceQuote": "for which the prediction is less than",
+      "sourceLocator": "Table 5 caption",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "First mode ignores frames before the query",
+      "sourceQuote": "we ignore the predictions for frames earlier than the query frame",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "The appendix says of one baseline that the query points are included",
+      "sourceQuote": "include the query points in the evaluation",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Strided: every 5 frames, every visible point",
+      "sourceQuote": "starting at frame 0, we sample a query for every visible point",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "First is harder because the query is farther on average",
+      "sourceQuote": "on average, the query frame will be farther",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "CoTracker runs causal trackers twice in strided mode",
+      "sourceQuote": "we run them twice, on the video",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Kinetics: 1,189 videos, 26.3 points, 250 frames, >= 720p",
+      "sourceQuote": "1,189 26.3 250",
+      "sourceLocator": "Table 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "DAVIS: 30 videos, 21.7 points, 34-104 frames, 1080p",
+      "sourceQuote": "30 21.7 34-104 1080p",
+      "sourceLocator": "Table 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Kubric 38,325/799, 24 frames; RGB-Stacking 50, 30 points, 250 frames; 256 x 256",
+      "sourceQuote": "38,325/799 flexible 24 256x256",
+      "sourceLocator": "Table 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Dynamic Replica: 500 sequences of 300 frames, people and animals",
+      "sourceQuote": "500 300-frame sequences",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "PointOdyssey: 100 sequences of several thousand frames; second CoTracker model",
+      "sourceQuote": "It contains 100 sequences that are several thousand",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "TAPIR Kubric variant with panning camera",
+      "sourceQuote": "modified the MOVi-E dataset",
+      "sourceLocator": "Sec. 3.3",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "TAP-Net strided to first: DAVIS 38.4 to 33.0, Kinetics 46.6 to 38.5",
+      "sourceQuote": "38.5 54.4 80.6 33.0 48.6 78.8",
+      "sourceLocator": "Table 8",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "TAP-Net panning, DAVIS first: 36.0; Kinetics 39.5",
+      "sourceQuote": "Comparison under query first metrics",
+      "sourceLocator": "Table 3 (rendered page 7)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "CoTracker 0 to 89 support points: 55.6 to 62.2",
+      "sourceQuote": "configuration of 25 global and 64 local points",
+      "sourceLocator": "Table 7 (rendered page 13); App. A",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "TAPIR RGB-Stacking first: 55.5 panning, 56.2 other; 60.3 in CoTracker at every 5th frame",
+      "sourceQuote": "by keeping every 5th frame",
+      "sourceLocator": "TAPIR Table 3; CoTracker Table 1 (rendered)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "TAPIR DAVIS 61.3 to 65.7 at higher resolution",
+      "sourceQuote": "TAPIR at high resolution on TAP-Vid",
+      "sourceLocator": "Table 4 (rendered page 7)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "PIPs DAVIS 42.0 to 48.6 at 1080p; not a fair comparison",
+      "sourceQuote": "found average jaccard improves from 42.0% to 48.6%",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "PIPs on DAVIS strided in TAP-Vid and TAPIR: 42.0/59.4/82.1",
+      "sourceQuote": "42.0 59.4 82.1",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "PIPs on DAVIS strided in CoTracker: 52.4/70.0/83.6, videos resized 256 to 384 x 512",
+      "sourceQuote": "We thus resize videos from",
+      "sourceLocator": "Table 1 and Sec. 4 (rendered page 11)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "One benchmark point at a time; points may be biased towards objects",
+      "sourceQuote": "be biased for objects, which is particularly evident",
+      "sourceLocator": "Sec. 4.2",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Online trackers at a disadvantage on long videos with slow motion",
+      "sourceQuote": "puts online trackers like ours at a disadvantage on long videos with slow motion",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "CoTracker counts 1,144 Kinetics videos, 45 fewer",
+      "sourceQuote": "a dataset of 1144 videos",
+      "sourceLocator": "App. C",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Videos disappear from the web source",
+      "sourceQuote": "may change due to Youtube wipeout policy",
+      "sourceLocator": "Footnote 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Query-first AJ: TAP-Net 38.5/33.0 and 39.5/36.0, TAPIR 49.6/55.3 and 49.6/56.2",
+      "sourceQuote": "Comparison under query first metrics",
+      "sourceLocator": "Table 3 (rendered page 7)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "TAPIR says only that its Kinetics set has over 1,000 videos",
+      "sourceQuote": "over 1000 labeled videos",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "CoTracker 48.8 on Kinetics, 62.2 on DAVIS, 384 x 512 input",
+      "sourceQuote": "The results of CoTracker",
+      "sourceLocator": "Table 10, Table 1 (rendered pages 20, 11)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "TAP-Vid: validate on DAVIS, hold out the others, if many experiments are run",
+      "sourceQuote": "we encourage users to use TAP-Vid-DAVIS as a validation dataset and hold",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "TAP-Net tuning on DAVIS (quoted)",
+      "sourceQuote": "minimal hyperparameter tuning by observing transfer performance primarily on DAVIS",
+      "sourceLocator": "App. G.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "TAPIR selection on DAVIS (quoted), no automated tuning",
+      "sourceQuote": "selected our best model primarily by observing DAVIS",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "CoTracker grid sizes on DAVIS (quoted), kept on all TAP-Vid sets",
+      "sourceQuote": "to find the optimal grid sizes",
+      "sourceLocator": "App. A, Fig. 9 caption",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Two annotations differ by 1.46 px on average",
+      "sourceQuote": "there is only a 1.46 pixel difference between",
+      "sourceLocator": "Sec. 5.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Agreement within 1 px for 51.8 %",
+      "sourceQuote": "95.5 51.8 78.3 92.5 98.7 100.0",
+      "sourceLocator": "Table 6",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Within 1 px: 66.6 % with the assist, 41.2 % without, 10 simulated videos",
+      "sourceQuote": "96.9 49.5 76.1 90.0 95.2 96.0 66.6 87.5",
+      "sourceLocator": "Table 5; Sec. 5.2; App. F.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "KLT stops when the update is below 1/100 px",
+      "sourceQuote": "stabilize the displacement estimate to within one hundredth of a pixel",
+      "sourceLocator": "Sec. 5.2, p. 23",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "KLT report states one tenth of a pixel or better for surface markings",
+      "sourceQuote": "one tenth of a pixel or better",
+      "sourceLocator": "Ch. 6, p. 29",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "VGGT: point-track head with the CoTracker2 architecture",
+      "sourceQuote": "CoTracker2 architecture",
+      "sourceLocator": "Tracking head",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c012",
+      "claim": "KLT: no visibility output, no image pyramid, no way to find a window again is described",
+      "sourceQuote": "we keep checking that the appearance of a window has",
+      "sourceLocator": "Ch. 2, p. 4; whole report",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "Whole report read: no pyramid or coarse-to-fine step, no re-acquisition step; the occlusion test only flags windows by the cumulative residue."
+    },
+    {
+      "id": "c013",
+      "claim": "KLT: one frame pair at a time, so usable online",
+      "sourceQuote": "For every pair of adjacent frames, the matrix",
+      "sourceLocator": "Ch. 3, p. 7",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true,
+      "note": "Each step needs two adjacent frames, and the residue needs the stored first window; no future frame. Correct and labelled as derived; the report does not use the word online."
+    },
+    {
+      "id": "c023",
+      "claim": "None of the cited benchmark tables contains KLT",
+      "sourceQuote": "Kubric-VFS-Like [18]   40.5",
+      "sourceLocator": "TAP-Vid Table 3; TAPIR Tables 2-3; CoTracker Tables 1-3, 10",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "All rows read on the rendered pages; correct."
+    },
+    {
+      "id": "c025",
+      "claim": "e_{t+1} = e_t + [f^_t(p^_t) - f_t(p_t)] while the point is visible",
+      "sourceQuote": "slight inaccuracies on each frame tend to accumulate over time",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Subtract the true recursion from the estimated one; checked numerically to 1e-13 over 99 steps. Valid only where the true flow at the point is the motion of the point; that condition was added."
+    },
+    {
+      "id": "c026",
+      "claim": "While the point is hidden the flow describes the occluder; nothing in the chain corrects the error",
+      "sourceQuote": "way to recover from errors, so slight inaccuracies",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Correct for a two-frame flow."
+    },
+    {
+      "id": "c032",
+      "claim": "AJ mixes the two effects; a position error after an occlusion can come from drift or from the occluder",
+      "sourceQuote": "incorporates both position and occlusion",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "The page said the comparison does not separate the effects at all; the position measure ignores the flag, so the statement was narrowed."
+    },
+    {
+      "id": "c038",
+      "claim": "The comparison rejects a window and does not correct its position",
+      "sourceQuote": "when dissimilarity grows too large the fea-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true,
+      "note": "Both papers track by frame-to-frame translation and use the first frame for monitoring only."
+    },
+    {
+      "id": "c066",
+      "claim": "Examples: OA 0.80, avg 0.92, J 0.5 and 0.8, AJ 0.68; 50 px visible 0.67, occluded 0.80",
+      "sourceQuote": "predicted as occluded or the prediction is farther than the threshold",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Recomputed: 0.8, 0.92, (0.5, 0.5, 0.8, 0.8, 0.8), 0.68; 0.6667; 0.8."
+    },
+    {
+      "id": "c091",
+      "claim": "Conditions for comparing two values",
+      "sourceQuote": "a fair comparison to other methods, which only have access to lower-resolution videos",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Synthesis of the protocol differences listed on the page; each condition has an example above it."
+    },
+    {
+      "id": "c096",
+      "claim": "Errors below 1 px score the same; 0.9 px and 0.01 px cannot be told apart",
+      "sourceQuote": "averages across 5 thresholds: 1,2,4,8, and 16 pixels",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Correct. The former \"say nothing about subpixel accuracy\" was broader than what follows and was narrowed."
+    },
+    {
+      "id": "c097",
+      "claim": "1 px spans 7.5 x 4.2 px of a 1920 x 1080 source",
+      "sourceQuote": "resized to 256x256",
+      "sourceLocator": "Sec. 3.1; 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "1920/256 = 7.5, 1080/256 = 4.22."
+    },
+    {
+      "id": "c101",
+      "claim": "The five A_delta are a coarse cumulative distribution; AJ and the average give no mean error or bias",
+      "sourceQuote": "fraction of points that are within that threshold of their ground truth",
+      "sourceLocator": "Sec. 4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "The former \"no error distribution\" was wrong when A_delta is printed per threshold (Tables 5-7); corrected."
+    },
+    {
+      "id": "c102",
+      "claim": "TAP-Vid reports no confidence intervals and no spread over runs; TAPIR does not state the metric resolution of its higher-resolution runs",
+      "sourceQuote": "TAPIR at high resolution on TAP-Vid",
+      "sourceLocator": "TAP-Vid, whole text; TAPIR Sec. 4, 5.2, Table 4",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true,
+      "note": "Statements of absence; full text searched."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c106",
+      "claim": "Released evaluator (ceedd60b) and README: strict test, query frame excluded, pooling per video, mean over videos, direct resize, raster origin, rule on independent queries; first-mode fix 3c127551 of 2023-07-13",
+      "location": "## Metrics",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repository facts, not in a cached source. Read at both commits through the GitHub API: all confirmed. The raster origin stands in the repository README, not in the evaluator; the page was corrected.",
+      "proposedFix": "keep, attributed to the evaluator or README",
+      "resolution": {
+        "status": "accepted",
+        "ref": "google-deepmind/tapnet@ceedd60b",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Equations and tables read on rendered pages; metric examples recomputed; evaluator read at ceedd60b and 3c127551. Corrections applied to the page in the same run."
+}

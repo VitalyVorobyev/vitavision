@@ -73,6 +73,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Encodes a Gaussian-smoothed image patch around a detected keypoint as a 128/256/512-bit binary string by running a fixed table of pairwise pixel-intensity tests; matched between images by Hamming distance via bitwise XOR + popcount.",
       "path": "/atlas/brief"
     },
+    "brisk": {
+      "slug": "brisk",
+      "type": "algorithm",
+      "title": "BRISK",
+      "summary": "Keypoints as maxima of the FAST score across an image pyramid, refined in position and scale, each described by 512 brightness comparisons on a rotated and scaled ring pattern and matched by Hamming distance.",
+      "path": "/atlas/brisk"
+    },
     "canny-edge-detector": {
       "slug": "canny-edge-detector",
       "type": "algorithm",
@@ -332,6 +339,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Single projection and planar-pattern calibration model spanning conventional, wide-angle, and fish-eye lenses, built on an odd-power polynomial in the incidence angle that stays finite as the field of view approaches and exceeds 180 degrees.",
       "path": "/atlas/kannala-brandt-model"
     },
+    "kaze": {
+      "slug": "kaze",
+      "type": "algorithm",
+      "title": "KAZE Features",
+      "summary": "Detects keypoints as Hessian-determinant maxima in a scale space built by nonlinear diffusion, which smooths less across strong edges than a Gaussian, and describes them with a 64-D M-SURF vector.",
+      "path": "/atlas/kaze"
+    },
     "kinectfusion": {
       "slug": "kinectfusion",
       "type": "algorithm",
@@ -436,6 +450,13 @@ export const contentGraph: ContentGraph = {
       "title": "MSCKF (Multi-State Constraint Kalman Filter)",
       "summary": "Extended Kalman filter for vision-aided inertial navigation that keeps a sliding window of camera poses, never the 3D feature positions, and turns each lost feature track into a state-only constraint by projecting its residual onto the left nullspace of the feature Jacobian.",
       "path": "/atlas/msckf"
+    },
+    "mser": {
+      "slug": "mser",
+      "type": "algorithm",
+      "title": "MSER: Maximally Stable Extremal Regions",
+      "summary": "Region detector: connected regions darker or brighter than their whole boundary whose area changes least over a range of grey-level thresholds, each given by a seed pixel and a threshold.",
+      "path": "/atlas/mser"
     },
     "nister-five-point": {
       "slug": "nister-five-point",
@@ -779,6 +800,13 @@ export const contentGraph: ContentGraph = {
       "title": "CosyPose",
       "summary": "Multi-view, multi-object 6D pose from RGB images with unknown cameras: a DeepIM-style render-and-compare refiner gives per-view candidates, RANSAC-style matching of candidate pairs recovers relative camera poses and groups candidates into objects, and an object-level bundle adjustment refines the whole scene.",
       "path": "/atlas/cosypose"
+    },
+    "cotracker": {
+      "slug": "cotracker",
+      "type": "model",
+      "title": "CoTracker",
+      "summary": "Online point tracker that refines the tracks of many query points together over sliding video windows, with a transformer that attends across time and across tracks, and returns a position and a visibility for each later frame.",
+      "path": "/atlas/cotracker"
     },
     "deeplab-semantic-segmentation": {
       "slug": "deeplab-semantic-segmentation",
@@ -1200,6 +1228,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Feedforward click-based interactive segmentation: HRNet+OCR model taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes.",
       "path": "/atlas/ritm-interactive-segmentation"
     },
+    "roma": {
+      "slug": "roma",
+      "type": "model",
+      "title": "RoMa",
+      "summary": "Dense feature matcher that returns a warp and a certainty for every pixel of an image pair, from frozen DINOv2 coarse features, VGG19 fine features, anchor-classification coarse matching and convolutional warp refinement.",
+      "path": "/atlas/roma"
+    },
     "rt-1": {
       "slug": "rt-1",
       "type": "model",
@@ -1263,6 +1298,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Hierarchical vision transformer with shifted-window attention: linear complexity in image area, CNN-style multi-scale feature maps, and a drop-in backbone for dense prediction — with relative position bias replacing absolute embeddings.",
       "path": "/atlas/swin"
     },
+    "tapir": {
+      "slug": "tapir",
+      "type": "model",
+      "title": "TAPIR",
+      "summary": "Offline point tracker: a global match in every frame gives a first position, occlusion and uncertainty, and an iterative refinement that is convolutional in time corrects the track and the query feature.",
+      "path": "/atlas/tapir"
+    },
     "unet-segmentation": {
       "slug": "unet-segmentation",
       "type": "model",
@@ -1288,7 +1330,7 @@ export const contentGraph: ContentGraph = {
       "slug": "vggt",
       "type": "model",
       "title": "VGGT (Visual Geometry Grounded Transformer)",
-      "summary": "A large feed-forward transformer that predicts cameras, depth maps, point maps and 3D point tracks for one to hundreds of views in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require.",
+      "summary": "A large feed-forward transformer that predicts cameras, depth maps, point maps and 2D point tracks for one to hundreds of views in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require.",
       "path": "/atlas/vggt"
     },
     "vit": {
@@ -1473,6 +1515,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Range sensing with a camera and a calibrated plane of laser light: each sub-pixel stripe point back-projects to a ray whose intersection with the plane is a 3-D surface point.",
       "path": "/atlas/laser-triangulation"
     },
+    "local-feature-detection": {
+      "slug": "local-feature-detection",
+      "type": "concept",
+      "title": "Local Feature Detection",
+      "summary": "Finding points and regions that can be found again in another view: response functions, scale and affine shape, repeatability as a measure, and nine detectors in one table.",
+      "path": "/atlas/local-feature-detection"
+    },
     "minimal-solvers": {
       "slug": "minimal-solvers",
       "type": "concept",
@@ -1521,6 +1570,13 @@ export const contentGraph: ContentGraph = {
       "title": "Pinhole Camera Model",
       "summary": "The projective map from 3-D scene points to 2-D image pixels through a single centre of projection, parameterised by an intrinsic matrix and an extrinsic pose.",
       "path": "/atlas/pinhole-camera-model"
+    },
+    "point-tracking": {
+      "slug": "point-tracking",
+      "type": "concept",
+      "title": "Point Tracking",
+      "summary": "Following a queried surface point through every frame of a video, with a position and a visibility per frame: KLT, TAPIR and CoTracker in one table, the TAP-Vid metrics, and which published numbers can be compared.",
+      "path": "/atlas/point-tracking"
     },
     "pose-estimation": {
       "slug": "pose-estimation",
@@ -1745,6 +1801,12 @@ export const contentGraph: ContentGraph = {
           "caution": "rBRIEF steers BRIEF via a 30-bin orientation LUT and replaces the random offset table with 256 learned, low-correlation tests."
         },
         {
+          "type": "feeds_into",
+          "target": "brisk",
+          "confidence": "medium",
+          "caution": "BRISK keeps brightness-test bits and Hamming matching; its sampling pattern, smoothing and orientation are its own."
+        },
+        {
           "type": "compared_with",
           "target": "sift",
           "confidence": "medium",
@@ -1755,6 +1817,24 @@ export const contentGraph: ContentGraph = {
           "target": "surf",
           "confidence": "medium",
           "caution": "BRIEF is descriptor-only; SIFT/SURF bundle a detector."
+        }
+      ]
+    },
+    "brisk": {
+      "prerequisites": [
+        "local-feature-detection",
+        "feature-descriptors",
+        "image-pyramid",
+        "integral-image"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "surf",
+          "confidence": "high",
+          "caution": "Measured with the original SURF library; the order changes with the sequence.",
+          "mirrored": true
         }
       ]
     },
@@ -1936,6 +2016,7 @@ export const contentGraph: ContentGraph = {
     },
     "fast-corner-detector": {
       "prerequisites": [
+        "local-feature-detection",
         "image-gradient",
         "non-maximum-suppression"
       ],
@@ -1950,6 +2031,12 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "orb",
           "confidence": "high"
+        },
+        {
+          "type": "feeds_into",
+          "target": "brisk",
+          "confidence": "high",
+          "caution": "BRISK uses the FAST 9-16 score as its saliency measure across the layers of an image pyramid."
         },
         {
           "type": "compared_with",
@@ -2181,6 +2268,7 @@ export const contentGraph: ContentGraph = {
     },
     "harris-corner-detector": {
       "prerequisites": [
+        "local-feature-detection",
         "image-gradient",
         "structure-tensor",
         "non-maximum-suppression"
@@ -2387,7 +2475,8 @@ export const contentGraph: ContentGraph = {
       "prerequisites": [
         "image-gradient",
         "structure-tensor",
-        "optical-flow"
+        "optical-flow",
+        "point-tracking"
       ],
       "failureModes": [],
       "relations": [
@@ -2412,6 +2501,23 @@ export const contentGraph: ContentGraph = {
           "target": "scaramuzza-omni-calibration",
           "confidence": "medium",
           "caution": "Same year, different fit: polynomial in incidence angle vs Taylor polynomial in image radius."
+        }
+      ]
+    },
+    "kaze": {
+      "prerequisites": [
+        "local-feature-detection",
+        "scale-space",
+        "feature-descriptors"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "sift",
+          "confidence": "high",
+          "caution": "The KAZE paper tests the VLFeat SIFT; KAZE keeps full resolution in every octave.",
+          "mirrored": true
         }
       ]
     },
@@ -2694,6 +2800,13 @@ export const contentGraph: ContentGraph = {
           "caution": "VINS-Mono's paper positions filter-based and optimisation-based tightly coupled VIO as alternatives; it reports no head-to-head comparison with MSCKF."
         }
       ]
+    },
+    "mser": {
+      "prerequisites": [
+        "local-feature-detection"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "nister-five-point": {
       "prerequisites": [
@@ -3171,6 +3284,7 @@ export const contentGraph: ContentGraph = {
     },
     "shi-tomasi-corner-detector": {
       "prerequisites": [
+        "local-feature-detection",
         "image-gradient",
         "structure-tensor",
         "non-maximum-suppression"
@@ -3193,6 +3307,7 @@ export const contentGraph: ContentGraph = {
     },
     "sift": {
       "prerequisites": [
+        "local-feature-detection",
         "scale-space",
         "image-gradient",
         "image-pyramid",
@@ -3220,6 +3335,12 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "orb",
           "confidence": "high"
+        },
+        {
+          "type": "compared_with",
+          "target": "kaze",
+          "confidence": "high",
+          "caution": "The KAZE paper tests the VLFeat SIFT; KAZE keeps full resolution in every octave."
         },
         {
           "type": "compared_with",
@@ -3278,6 +3399,7 @@ export const contentGraph: ContentGraph = {
     },
     "surf": {
       "prerequisites": [
+        "local-feature-detection",
         "scale-space",
         "image-gradient",
         "integral-image",
@@ -3299,6 +3421,12 @@ export const contentGraph: ContentGraph = {
           "type": "compared_with",
           "target": "orb",
           "confidence": "high"
+        },
+        {
+          "type": "compared_with",
+          "target": "brisk",
+          "confidence": "high",
+          "caution": "Measured with the original SURF library; the order changes with the sequence."
         },
         {
           "type": "compared_with",
@@ -3795,6 +3923,30 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "cotracker": {
+      "prerequisites": [
+        "point-tracking",
+        "attention-mechanism",
+        "transformer",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "vggt",
+          "confidence": "high",
+          "caution": "VGGT's tracking head uses the CoTracker2 architecture on VGGT's own features."
+        },
+        {
+          "type": "compared_with",
+          "target": "tapir",
+          "confidence": "high",
+          "caution": "Offline and per-point against online and joint; CoTracker's TAP-Vid numbers use 89 support points per target.",
+          "mirrored": true
+        }
+      ]
+    },
     "deeplab-semantic-segmentation": {
       "prerequisites": [],
       "failureModes": [],
@@ -4051,6 +4203,12 @@ export const contentGraph: ContentGraph = {
           "type": "feeds_into",
           "target": "openvla",
           "confidence": "high"
+        },
+        {
+          "type": "feeds_into",
+          "target": "roma",
+          "confidence": "high",
+          "caution": "RoMa takes its coarse features from a frozen DINOv2 ViT-L/14; fine features come from a separate VGG19."
         },
         {
           "type": "compared_with",
@@ -4590,6 +4748,12 @@ export const contentGraph: ContentGraph = {
         },
         {
           "type": "compared_with",
+          "target": "roma",
+          "confidence": "medium",
+          "caution": "LoFTR returns matches selected on a coarse grid and refined; RoMa returns a warp and a certainty for every pixel. Run times were not measured together."
+        },
+        {
+          "type": "compared_with",
           "target": "mast3r",
           "confidence": "medium",
           "caution": "MASt3R grounds matching in 3D and wins under extreme viewpoint change; LoFTR is a 2D detector-free matcher.",
@@ -5126,6 +5290,12 @@ export const contentGraph: ContentGraph = {
           "caution": "Same recurrent design for rectified stereo: a 3D same-row volume and GRUs at several resolutions."
         },
         {
+          "type": "feeds_into",
+          "target": "cotracker",
+          "confidence": "medium",
+          "caution": "Takes RAFT's correlation lookup and iterated updates; the update network is a transformer and the task is point tracking."
+        },
+        {
           "type": "learned_alternative_of",
           "target": "horn-schunck",
           "confidence": "medium",
@@ -5286,6 +5456,22 @@ export const contentGraph: ContentGraph = {
           "target": "sam",
           "confidence": "medium",
           "caution": "Both are click-prompted interactive segmenters; different sub-paradigms — SAM is a foundation model with a prompt-conditioned decoder, RITM is iterative-mask refinement on a per-image encoder.",
+          "mirrored": true
+        }
+      ]
+    },
+    "roma": {
+      "prerequisites": [
+        "feature-matching",
+        "attention-mechanism"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "loftr",
+          "confidence": "medium",
+          "caution": "LoFTR returns matches selected on a coarse grid and refined; RoMa returns a warp and a certainty for every pixel. Run times were not measured together.",
           "mirrored": true
         }
       ]
@@ -5488,6 +5674,7 @@ export const contentGraph: ContentGraph = {
     },
     "superpoint": {
       "prerequisites": [
+        "local-feature-detection",
         "image-gradient"
       ],
       "failureModes": [],
@@ -5554,6 +5741,22 @@ export const contentGraph: ContentGraph = {
           "confidence": "high",
           "caution": "Direct head-to-head backbone comparison at matched complexity; Swin follows most of DeiT's training recipe (without repeated augmentation or EMA) but is a different, hierarchical architecture.",
           "mirrored": true
+        }
+      ]
+    },
+    "tapir": {
+      "prerequisites": [
+        "point-tracking",
+        "optical-flow",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "cotracker",
+          "confidence": "high",
+          "caution": "Offline and per-point against online and joint; CoTracker's TAP-Vid numbers use 89 support points per target."
         }
       ]
     },
@@ -5981,6 +6184,15 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "local-feature-detection": {
+      "prerequisites": [
+        "image-gradient",
+        "scale-space",
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "minimal-solvers": {
       "prerequisites": [
         "ransac",
@@ -6029,6 +6241,15 @@ export const contentGraph: ContentGraph = {
     },
     "pinhole-camera-model": {
       "prerequisites": [],
+      "failureModes": [],
+      "relations": []
+    },
+    "point-tracking": {
+      "prerequisites": [
+        "optical-flow",
+        "image-gradient",
+        "structure-tensor"
+      ],
       "failureModes": [],
       "relations": []
     },
@@ -6244,6 +6465,25 @@ export const contentGraph: ContentGraph = {
       "generalises": [],
       "extending": [],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "brisk": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "brief",
+          "confidence": "medium",
+          "caution": "BRISK keeps brightness-test bits and Hamming matching; its sampling pattern, smoothing and orientation are its own."
+        },
+        {
+          "slug": "fast-corner-detector",
+          "confidence": "high",
+          "caution": "BRISK uses the FAST 9-16 score as its saliency measure across the layers of an image pyramid."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "canny-edge-detector": {
@@ -6647,6 +6887,14 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "kaze": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "kinectfusion": {
       "usedBy": [],
       "affects": [],
@@ -6786,6 +7034,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "msckf": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "mser": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -7398,6 +7654,20 @@ export const contentGraph: ContentGraph = {
       "generalises": [],
       "extending": [],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "cotracker": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "raft",
+          "confidence": "medium",
+          "caution": "Takes RAFT's correlation lookup and iterated updates; the update network is a transformer and the task is point tracking."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "deeplab-semantic-segmentation": {
@@ -8317,6 +8587,20 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "roma": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "dinov2",
+          "confidence": "high",
+          "caution": "RoMa takes its coarse features from a frozen DINOv2 ViT-L/14; fine features come from a separate VGG19."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "rt-1": {
       "usedBy": [],
       "affects": [],
@@ -8460,6 +8744,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "tapir": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "unet-segmentation": {
       "usedBy": [],
       "affects": [],
@@ -8502,6 +8794,11 @@ export const contentGraph: ContentGraph = {
       "generalises": [],
       "extending": [],
       "fedBy": [
+        {
+          "slug": "cotracker",
+          "confidence": "high",
+          "caution": "VGGT's tracking head uses the CoTracker2 architecture on VGGT's own features."
+        },
         {
           "slug": "dinov2",
           "confidence": "high"
@@ -8585,6 +8882,7 @@ export const contentGraph: ContentGraph = {
         "blip",
         "blip-2",
         "clip",
+        "cotracker",
         "detr",
         "diffusion-policy",
         "dino",
@@ -8607,6 +8905,7 @@ export const contentGraph: ContentGraph = {
         "pi0",
         "positional-encoding",
         "rf-detr",
+        "roma",
         "rt-1",
         "rt-2",
         "sam",
@@ -8736,6 +9035,7 @@ export const contentGraph: ContentGraph = {
         "rf-detr",
         "sam",
         "segformer",
+        "tapir",
         "uninformed-students",
         "vgg",
         "visual-anomaly-detection",
@@ -8824,9 +9124,11 @@ export const contentGraph: ContentGraph = {
     "feature-descriptors": {
       "usedBy": [
         "brief",
+        "brisk",
         "feature-matching",
         "fpfh-sac-ia",
         "hog-descriptor",
+        "kaze",
         "mast3r",
         "object-pose-estimation",
         "orb",
@@ -8849,6 +9151,7 @@ export const contentGraph: ContentGraph = {
         "orb-slam",
         "orb-slam3",
         "ptam",
+        "roma",
         "sift",
         "superglue",
         "visual-slam"
@@ -8952,6 +9255,7 @@ export const contentGraph: ContentGraph = {
         "horn-schunck",
         "klt-tracker",
         "laureano-topological-chessboard",
+        "local-feature-detection",
         "loy-fast-radial-symmetry",
         "lucas-kanade",
         "mate-checkerboard-detector",
@@ -8960,6 +9264,7 @@ export const contentGraph: ContentGraph = {
         "optical-flow",
         "orb",
         "photometric-visual-servoing",
+        "point-tracking",
         "puzzleboard",
         "pyramidal-blur-aware-xcorner",
         "rochade",
@@ -8982,6 +9287,7 @@ export const contentGraph: ContentGraph = {
     },
     "image-pyramid": {
       "usedBy": [
+        "brisk",
         "dso",
         "fpn",
         "lsd-slam",
@@ -9004,6 +9310,7 @@ export const contentGraph: ContentGraph = {
     "integral-image": {
       "usedBy": [
         "brief",
+        "brisk",
         "fast-normalized-cross-correlation",
         "orb",
         "surf",
@@ -9032,6 +9339,24 @@ export const contentGraph: ContentGraph = {
     },
     "laser-triangulation": {
       "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "local-feature-detection": {
+      "usedBy": [
+        "brisk",
+        "fast-corner-detector",
+        "harris-corner-detector",
+        "kaze",
+        "mser",
+        "shi-tomasi-corner-detector",
+        "sift",
+        "superpoint",
+        "surf"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -9071,6 +9396,7 @@ export const contentGraph: ContentGraph = {
         "fast-corner-detector",
         "harris-corner-detector",
         "hough-transform",
+        "local-feature-detection",
         "nister-visual-odometry",
         "retinanet",
         "shape-based-matching",
@@ -9117,13 +9443,16 @@ export const contentGraph: ContentGraph = {
     "optical-flow": {
       "usedBy": [
         "black-anandan-robust-flow",
+        "cotracker",
         "droid-slam",
         "horn-schunck",
         "klt-tracker",
         "lsd-slam",
         "lucas-kanade",
         "photometric-visual-servoing",
+        "point-tracking",
         "raft",
+        "tapir",
         "visual-slam"
       ],
       "affects": [],
@@ -9183,6 +9512,18 @@ export const contentGraph: ContentGraph = {
         "visual-servoing",
         "visual-slam",
         "zhang-planar-calibration"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "point-tracking": {
+      "usedBy": [
+        "cotracker",
+        "klt-tracker",
+        "tapir"
       ],
       "affects": [],
       "generalises": [],
@@ -9313,6 +9654,8 @@ export const contentGraph: ContentGraph = {
     "scale-space": {
       "usedBy": [
         "black-anandan-robust-flow",
+        "kaze",
+        "local-feature-detection",
         "orb",
         "pyramidal-blur-aware-xcorner",
         "sift",
@@ -9376,6 +9719,7 @@ export const contentGraph: ContentGraph = {
         "lucas-kanade",
         "nister-visual-odometry",
         "optical-flow",
+        "point-tracking",
         "shi-tomasi-corner-detector"
       ],
       "affects": [],
@@ -9426,6 +9770,7 @@ export const contentGraph: ContentGraph = {
         "blip",
         "blip-2",
         "clip",
+        "cotracker",
         "diffusion-policy",
         "dpt",
         "flamingo",
@@ -9560,6 +9905,9 @@ export const contentGraph: ContentGraph = {
     "integral-image": 0,
     "brief": 3,
     "non-maximum-suppression": 0,
+    "local-feature-detection": 2,
+    "image-pyramid": 0,
+    "brisk": 3,
     "canny-edge-detector": 2,
     "chess-corners": 2,
     "hessian-saddle-response": 2,
@@ -9575,11 +9923,10 @@ export const contentGraph: ContentGraph = {
     "felzenszwalb-deformable-parts": 2,
     "fitzgibbon-direct-ellipse-fit": 1,
     "dornaika-robot-world-handeye": 3,
-    "image-pyramid": 0,
     "visual-slam": 4,
     "dso": 5,
     "epnp": 2,
-    "fast-corner-detector": 2,
+    "fast-corner-detector": 3,
     "fast-normalized-cross-correlation": 1,
     "loy-fast-radial-symmetry": 2,
     "felzenszwalb-graph-segmentation": 0,
@@ -9609,8 +9956,10 @@ export const contentGraph: ContentGraph = {
     "hough-transform": 1,
     "image-based-visual-servoing": 3,
     "icp-registration": 4,
-    "klt-tracker": 4,
+    "point-tracking": 4,
+    "klt-tracker": 5,
     "kannala-brandt-model": 2,
+    "kaze": 3,
     "kinectfusion": 5,
     "minimal-solvers": 3,
     "kneip-p3p": 4,
@@ -9627,6 +9976,7 @@ export const contentGraph: ContentGraph = {
     "mei-rives-omni-calibration": 2,
     "monoslam": 5,
     "msckf": 5,
+    "mser": 3,
     "nister-five-point": 4,
     "nister-visual-odometry": 5,
     "fundamental-matrix-eight-point": 3,
@@ -9658,7 +10008,7 @@ export const contentGraph: ContentGraph = {
     "steger-tilt-lens-camera-model": 2,
     "strobl-hirzinger-handeye": 3,
     "sturm-plane-based-calibration": 2,
-    "surf": 2,
+    "surf": 3,
     "svo": 5,
     "shu-topological-grid": 2,
     "tsai-lenz-handeye": 3,
@@ -9686,6 +10036,7 @@ export const contentGraph: ContentGraph = {
     "ccdn-checkerboard-detector": 2,
     "ccs-camera-calibration": 3,
     "cosypose": 4,
+    "cotracker": 5,
     "deeplab-semantic-segmentation": 0,
     "deit": 3,
     "densefusion": 4,
@@ -9751,13 +10102,15 @@ export const contentGraph: ContentGraph = {
     "retinanet": 2,
     "rf-detr": 2,
     "ritm-interactive-segmentation": 0,
+    "roma": 4,
     "rt-1": 5,
     "rt-2": 5,
     "segformer": 2,
     "siglip-2": 6,
     "superglue": 4,
-    "superpoint": 2,
+    "superpoint": 3,
     "swin": 3,
+    "tapir": 5,
     "unet-segmentation": 0,
     "uninformed-students": 3,
     "vgg": 2,

@@ -72,7 +72,7 @@ The key insight is that DoG with s = 3 intervals per octave (k = 2^(1/3)) balanc
 
 - **Use when:** matching images at different resolutions or under significant (but not extreme) rotation; building feature databases for object recognition or place recognition; panorama assembly where precise pixel correspondence at a uniform scale is unavailable; any pipeline step that needs Euclidean-space feature vectors matching across viewpoints.
 - **Don't use when:** scene is textureless (calibration targets with uniform fields); real-time hard constraints below ~30 ms on embedded hardware without SIMD acceleration; matching under extreme affine distortion (>50° tilt) where affine-invariant detectors are required; dense correspondence (every pixel) is needed — SIFT is sparse by design.
-- **Compared against:** Harris corner detector (fixed-scale, not scale-invariant; Harris is older and more restricted), Shi-Tomasi (similar to Harris, min-eigenvalue criterion, not scale-invariant), FAST (rotation-insensitive, scale-insensitive, faster but less distinctive), affine-invariant detectors (Harris-Affine, MSER — better for extreme planar tilt but higher cost and lower repeatability for moderate viewpoint change).
+- **Compared against:** Harris corner detector (fixed-scale, not scale-invariant; Harris is older and more restricted), Shi-Tomasi (similar to Harris, min-eigenvalue criterion, not scale-invariant), FAST (rotation-insensitive, scale-insensitive, faster but less distinctive), affine-invariant detectors (Harris-Affine — better for extreme planar tilt but higher cost and lower repeatability for moderate viewpoint change, §6.3; MSER is cited in §2 only for producing many matching features with good stability, without such a comparison).
 
 # Connections
 

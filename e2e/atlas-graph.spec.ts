@@ -81,6 +81,8 @@ test("prerequisites are off in a family and on in a page's neighbourhood; the UR
 
     await page.getByRole("link", { name: "Neighbours" }).click();
     await expect(page).toHaveURL(/focus=orb-slam$/);
+    // The URL changes before the family's chart goes; both views have this button and this switch.
+    await expect(chart).toHaveCount(0);
     await expect(page.getByRole("button", { name: /^Bundle Adjustment/ })).toBeVisible();
     await prerequisite.click();
     await expect(page).toHaveURL(/focus=orb-slam&hide=prerequisite$/);
@@ -113,7 +115,7 @@ test("connections: papers and people", async ({ page }) => {
 });
 
 test("connections: people without a common co-author, through a citation", async ({ page }) => {
-    await page.goto(`${GRAPH}&connect=people&from=A5108118480&to=A5043355670`);
+    await page.goto(`${GRAPH}&connect=people&from=A5060441291&to=A5076168268`);
     await expect(path(page, 1).getByText("wrote", { exact: true })).toBeVisible();
     await expect(path(page, 1).getByText(/^(cites|is cited by)$/)).toBeVisible();
     await expect(path(page, 1).getByText("was written by")).toBeVisible();

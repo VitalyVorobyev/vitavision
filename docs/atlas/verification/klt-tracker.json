@@ -1,9 +1,9 @@
 {
   "slug": "klt-tracker",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "4899a2d4704419984ee756c33523b6f897a8db35d44ba726a2c143a93de0cf73",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "95216b07428e98edfafb153c56ba5859614c9876a14ce40595fdb64266a89fcd",
   "sources": [
     {
       "id": "tomasi1991-detection-tracking",
@@ -38,7 +38,7 @@
   ],
   "status": "verified",
   "counts": {
-    "match": 39,
+    "match": 40,
     "derived": 4,
     "mismatch": 0,
     "not-in-source": 0,
@@ -356,6 +356,14 @@
       "sourceLocator": "Shi-Tomasi 1994, Sec. 4, eq. (8); References [1]-[18]",
       "sourceId": "shi-tomasi1994-features",
       "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "prerequisite point-tracking: KLT is one of the methods of the point-tracking survey",
+      "sourceQuote": "how to track them from frame to frame",
+      "sourceLocator": "Ch. 1, report p. 1",
+      "sourceId": "tomasi1991-detection-tracking",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -398,5 +406,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "wave 1 new page, final"
+  "runNote": "frontmatter change only: new prerequisite point-tracking checked against the 1991 report; other items carried over from 2026-12-12 (claude-opus-5-5)"
 }

@@ -18,7 +18,7 @@ function add(id: string, year: number, page: string) {
     };
 }
 add("a", 2004, "sift");
-add("b", 1999, "superpoint");
+add("b", 1999, "surf");
 add("c", 1986, "canny-edge-detector");
 add("d", 1970, "");
 

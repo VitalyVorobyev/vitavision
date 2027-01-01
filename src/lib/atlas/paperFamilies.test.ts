@@ -30,7 +30,7 @@ describe("familiesOfPaper", () => {
 describe("familiesOfPapers", () => {
     it("joins the families of several papers without repeats", () => {
         const page = (slug: string) => ({ primaryPages: [slug], citingPages: [] });
-        const papers = { a: page("superpoint"), b: page("sift"), c: page("canny-edge-detector") };
+        const papers = { a: page("surf"), b: page("sift"), c: page("canny-edge-detector") };
         expect(familiesOfPapers(["c", "a", "b", "missing"], papers)).toEqual(["local-features", "edges-and-shapes"]);
     });
 });

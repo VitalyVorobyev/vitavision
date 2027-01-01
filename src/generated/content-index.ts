@@ -305,6 +305,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "caution": "rBRIEF steers BRIEF via a 30-bin orientation LUT and replaces the random offset table with 256 learned, low-correlation tests."
         },
         {
+          "type": "feeds_into",
+          "target": "brisk",
+          "confidence": "medium",
+          "caution": "BRISK keeps brightness-test bits and Hamming matching; its sampling pattern, smoothing and orientation are its own."
+        },
+        {
           "type": "compared_with",
           "target": "sift",
           "confidence": "medium",
@@ -337,6 +343,56 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-09",
       "year": 2010
+    }
+  },
+  {
+    "slug": "brisk",
+    "frontmatter": {
+      "title": "BRISK",
+      "summary": "Keypoints as maxima of the FAST score across an image pyramid, refined in position and scale, each described by 512 brightness comparisons on a rotated and scaled ring pattern and matched by Hamming distance.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 14,
+      "prerequisites": [
+        "local-feature-detection",
+        "feature-descriptors",
+        "image-pyramid",
+        "integral-image"
+      ],
+      "failureModes": [],
+      "tags": [
+        "keypoint-detection",
+        "local-descriptors",
+        "binary-descriptor",
+        "multi-scale",
+        "real-time"
+      ],
+      "domain": "features",
+      "tasks": [
+        "feature-detection",
+        "local-feature-matching"
+      ],
+      "sources": {
+        "primary": "leutenegger2011-brisk",
+        "references": [
+          "rosten2006-fast",
+          "calonder2010-brief",
+          "bay2006-surf",
+          "lowe2004-sift"
+        ],
+        "impl": {
+          "repo": "https://github.com/ethz-mrl/brisk",
+          "commit": "fc746314179ca916357fa40151a8cda989944251",
+          "files": [
+            "src/brisk-descriptor-extractor.cc",
+            "src/brisk-scale-space.cc",
+            "src/brisk-layer.cc"
+          ]
+        },
+        "notes": "Leutenegger, Chli, Siegwart, ICCV 2011. Layers and FAST score, suppression\nand refinement (Sec. 3.1); pattern, pair sets, Eqs. 1-5 (Sec. 3.2);\nHamming matching (Sec. 3.3); box smoothing and look-up table (Sec. 3.4);\nresults (Sec. 4, Figs. 5-7, Tables 1-2). The radii of the pattern are not in\nthe text; they come from the authors' release at the commit in sources.impl,\nBSD 3-clause. No code is taken from it.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2011
     }
   },
   {
@@ -730,6 +786,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
       "prerequisites": [
+        "local-feature-detection",
         "image-gradient",
         "non-maximum-suppression"
       ],
@@ -744,6 +801,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "feeds_into",
           "target": "orb",
           "confidence": "high"
+        },
+        {
+          "type": "feeds_into",
+          "target": "brisk",
+          "confidence": "high",
+          "caution": "BRISK uses the FAST 9-16 score as its saliency measure across the layers of an image pyramid."
         }
       ],
       "tags": [
@@ -1305,6 +1368,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
       "prerequisites": [
+        "local-feature-detection",
         "image-gradient",
         "structure-tensor",
         "non-maximum-suppression"
@@ -1693,7 +1757,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "prerequisites": [
         "image-gradient",
         "structure-tensor",
-        "optical-flow"
+        "optical-flow",
+        "point-tracking"
       ],
       "failureModes": [],
       "relations": [
@@ -1761,6 +1826,51 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-09-15",
       "year": 2006
+    }
+  },
+  {
+    "slug": "kaze",
+    "frontmatter": {
+      "title": "KAZE Features",
+      "summary": "Detects keypoints as Hessian-determinant maxima in a scale space built by nonlinear diffusion, which smooths less across strong edges than a Gaussian, and describes them with a 64-D M-SURF vector.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 17,
+      "prerequisites": [
+        "local-feature-detection",
+        "scale-space",
+        "feature-descriptors"
+      ],
+      "failureModes": [],
+      "tags": [
+        "keypoint-detection",
+        "local-descriptors",
+        "multi-scale",
+        "blob-detection"
+      ],
+      "domain": "features",
+      "tasks": [
+        "feature-detection",
+        "local-feature-matching"
+      ],
+      "sources": {
+        "primary": "alcantarilla2012-kaze",
+        "references": [
+          "lowe2004-sift",
+          "bay2006-surf"
+        ],
+        "impl": {
+          "repo": "https://github.com/pablofdezalc/kaze",
+          "commit": "93f358f5807d1f7eb32a871918aa424babc898b5",
+          "files": [
+            "src/lib/KAZE.cpp",
+            "src/lib/nldiffusion_functions.cpp"
+          ]
+        },
+        "notes": "Variable-conductance diffusion dL/dt = div(c grad L), c = g(|grad L_sigma|)\n(Eqs. 1-4), k = 70th percentile of the gradient histogram. Levels\nsigma_i = sigma_0 2^(o+s/S), t_i = sigma_i^2 / 2 (Eqs. 7-8), O = 4, S = 3,\nall at full resolution. One AOS step per level, written as the mean of\none-dimensional implicit solves with step m*tau. Hessian determinant\nmaxima (Eq. 10), SURF-style orientation, M-SURF 64-D descriptor.\nThe official code has other defaults (FED, 4 sub-levels).\n"
+      },
+      "date": "2027-01-01",
+      "year": 2012
     }
   },
   {
@@ -2339,6 +2449,37 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-12-13",
       "year": 2007
+    }
+  },
+  {
+    "slug": "mser",
+    "frontmatter": {
+      "title": "MSER: Maximally Stable Extremal Regions",
+      "summary": "Region detector: connected regions darker or brighter than their whole boundary whose area changes least over a range of grey-level thresholds, each given by a seed pixel and a threshold.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 14,
+      "prerequisites": [
+        "local-feature-detection"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "region-based"
+      ],
+      "domain": "features",
+      "tasks": [
+        "feature-detection"
+      ],
+      "sources": {
+        "primary": "matas2002-mser",
+        "references": [
+          "mikolajczyk2005-affine-regions"
+        ],
+        "notes": "Matas et al., BMVC 2002, pp. 384-393 (conference edition). Definitions and\nq from Table 1, sweep, merge rule, complexity and the timing from Section 2,\nmatching pipeline from Section 3, results from Section 4. The index of q is\nread as the threshold. The range of t, the area outside the life of a\nsequence, the definition of a local minimum, the tie rule for merges and\nthe invariance statements marked as derived are not in the paper.\nComparison results: Mikolajczyk et al., IJCV 2005, repeatability at 40 %\noverlap error.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2002
     }
   },
   {
@@ -3281,6 +3422,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
       "prerequisites": [
+        "local-feature-detection",
         "image-gradient",
         "structure-tensor",
         "non-maximum-suppression"
@@ -3311,8 +3453,9 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Detects keypoints as scale-space extrema in a Difference-of-Gaussian image pyramid, refines location and scale by 3D quadratic interpolation, assigns canonical orientation from local gradient histograms, and emits a 128-D descriptor invariant to scale, rotation, and moderate affine and illumination change.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 13,
       "prerequisites": [
+        "local-feature-detection",
         "scale-space",
         "image-gradient",
         "image-pyramid",
@@ -3340,6 +3483,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "compared_with",
           "target": "orb",
           "confidence": "high"
+        },
+        {
+          "type": "compared_with",
+          "target": "kaze",
+          "confidence": "high",
+          "caution": "The KAZE paper tests the VLFeat SIFT; KAZE keeps full resolution in every octave."
         }
       ],
       "tags": [
@@ -3355,7 +3504,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "primary": "lowe2004-sift",
         "references": [
           "harris1988-corner",
-          "bay2006-surf"
+          "bay2006-surf",
+          "alcantarilla2012-kaze"
         ],
         "notes": "Four-stage cascade. Stage 1 (§3): Gaussian pyramid with s=3 intervals/octave\n(k=2^(1/3)), σ=1.6 initial blur, optional 2× upsampling for fine-scale\nrecovery; DoG D(x,y,σ) = L(x,y,kσ) − L(x,y,σ) (Eq. 1) approximates\nσ²∇²G; 26-neighbor extrema in (x,y,σ). Stage 2 (§4): Taylor expansion to\nsecond order (Eq. 2); sub-pixel offset x̂ = −H⁻¹·∂D/∂x (Eq. 3); reject\n|D(x̂)| < 0.03 (low-contrast); reject Tr(H_2D)²/Det(H_2D) ≥ (r+1)²/r with\nr=10 → threshold 12.1 (edge response, Eq. 4). Stage 3 (§5): 36-bin\ngradient-orientation histogram in Gaussian window σ_w = 1.5×σ_keypoint;\nsecondary peaks within 80% of dominant peak emit additional keypoints\n(~15% multi-orientation rate). Stage 4 (§6.1): 16×16 sample grid rotated\nto keypoint frame; 4×4 array of 8-bin orientation histograms with\ntrilinear interpolation; Gaussian weighting σ = half-window; L2-normalize,\nclamp to 0.2 (illumination robustness), renormalize → 128-D vector.\nMatching (§7.1): nearest/second-nearest ratio < 0.8 discards ~90% false\nmatches with <5% correct-match loss.\n"
       },
@@ -3475,8 +3625,9 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Detects scale- and rotation-invariant blob keypoints as scale-space maxima of the Hessian determinant, approximated with box filters on an integral image, and emits a 64-D Haar-wavelet response descriptor matched by Euclidean distance with a Laplacian-sign pre-filter.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 7,
+      "readingTimeMinutes": 10,
       "prerequisites": [
+        "local-feature-detection",
         "scale-space",
         "image-gradient",
         "integral-image",
@@ -3498,6 +3649,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "type": "compared_with",
           "target": "orb",
           "confidence": "high"
+        },
+        {
+          "type": "compared_with",
+          "target": "brisk",
+          "confidence": "high",
+          "caution": "Measured with the original SURF library; the order changes with the sequence."
         }
       ],
       "tags": [
@@ -3515,7 +3672,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "lowe2004-sift",
           "harris1988-corner",
-          "viola2001-detector"
+          "viola2001-detector",
+          "leutenegger2011-brisk"
         ],
         "notes": "Three pillars (Bay et al. 2006). Pillar 1 — Fast-Hessian detector (§3):\nintegral image $I_\\Sigma(x,y) = \\sum_{i \\le x, j \\le y} I(i, j)$ enables\nconstant-time rectangular sums; box filters $D_{xx}, D_{yy}, D_{xy}$\napproximate Gaussian second derivatives with balancing factor 0.9\n$\\det(\\mathcal{H}_\\text{approx}) = D_{xx} D_{yy} - (0.9\\, D_{xy})^2$\n(Eq. 2). The factor 0.9 ≈ $|L_{xy}(1.2)|_F |D_{xx}(9)|_F / (|L_{xx}(1.2)|_F |D_{xy}(9)|_F) = 0.912$,\na ratio of Frobenius norms of the Gaussian and box-filter kernels;\nsquared as 0.81 in the cross-term. Scale-space upscales filters\ninstead of downsampling: octave 1 uses 9×9, 15×15, 21×21, 27×27\n(σ = 1.2 at 9×9, σ = 3.6 at 27×27); octave step doubles per octave\n(6, 12, 24). NMS in 3×3×3 (image+scale); sub-pixel/sub-scale via\nquadratic fit (Brown). Pillar 2 — Orientation (§4.1): Haar-wavelet\nresponses $d_x, d_y$ at sample step $s$ in a $6s$-radius circular\nneighbourhood (wavelet side $4s$), Gaussian-weighted with σ = 2.5s,\nsliding 60° (π/3) angular window picks the longest summed vector.\nU-SURF skips this step (~28% speed gain). Pillar 3 — Descriptor\n(§4.2): aligned 20s × 20s window, 4×4 sub-region grid, 5×5 sample\npoints per sub-region, Haar size 2s, Gaussian σ = 3.3s; per\nsub-region $v = (\\sum d_x, \\sum d_y, \\sum |d_x|, \\sum |d_y|)$ ⇒ 64-D\nvector; L2-normalized to unit length. Laplacian-sign of the keypoint\nindexes matching for early reject. SURF-128 splits sums by sign of\nthe orthogonal axis. Matching: nearest-neighbour-ratio at 0.7.\n"
       },
@@ -4993,6 +5151,58 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "cotracker",
+    "frontmatter": {
+      "title": "CoTracker",
+      "summary": "Online point tracker that refines the tracks of many query points together over sliding video windows, with a transformer that attends across time and across tracks, and returns a position and a visibility for each later frame.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 16,
+      "prerequisites": [
+        "point-tracking",
+        "attention-mechanism",
+        "transformer",
+        "optical-flow"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "vggt",
+          "confidence": "high",
+          "caution": "VGGT's tracking head uses the CoTracker2 architecture on VGGT's own features."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "optical-flow"
+      ],
+      "domain": "features",
+      "arch_family": "hybrid",
+      "sources": {
+        "primary": "karaev2024-cotracker",
+        "references": [
+          "doersch2022-tap-vid",
+          "doersch2023-tapir"
+        ],
+        "notes": "arXiv 2307.07635v3. §3.1 features, correlation, token (Eq. 1), updates.\n§3.2 factorised attention and proxies. §3.3 windows, Eq. 2, visibility\nloss. §3.4 and §4.2 support points. Tables 1-11, Figs. 9-11, §B, §D.\nMetrics from doersch2022-tap-vid §4.3.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/facebookresearch/co-tracker",
+          "commit": "f8fab323c4f4d3aeaa797670554a957ff2a7e9a7",
+          "framework": "pytorch",
+          "license": "CC-BY-NC-4.0",
+          "weights_url": "https://huggingface.co/facebook/cotracker",
+          "weights_license": "CC-BY-NC-4.0"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2024
+    }
+  },
+  {
     "slug": "deeplab-semantic-segmentation",
     "frontmatter": {
       "title": "DeepLab",
@@ -5545,6 +5755,12 @@ export const modelPages: ModelIndexEntry[] = [
           "type": "feeds_into",
           "target": "openvla",
           "confidence": "high"
+        },
+        {
+          "type": "feeds_into",
+          "target": "roma",
+          "confidence": "high",
+          "caution": "RoMa takes its coarse features from a frozen DINOv2 ViT-L/14; fine features come from a separate VGG19."
         }
       ],
       "tags": [
@@ -6723,7 +6939,7 @@ export const modelPages: ModelIndexEntry[] = [
       "summary": "Detector-free dense feature matcher: shared CNN backbone produces coarse and fine feature maps, a Linear Transformer with interleaved self- and cross-attention establishes confidence-thresholded mutual nearest-neighbour correspondences, and a fine module refines each match to sub-pixel accuracy.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 11,
       "prerequisites": [
         "feature-matching",
         "attention-mechanism"
@@ -6741,6 +6957,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "lightglue",
           "confidence": "high",
           "caution": "Different paradigm: LoFTR is detector-free dense; LightGlue is detector-based sparse with adaptive depth. LoFTR wins in textureless regions; LightGlue on speed (~8× faster, Lindenberger Fig. 1)."
+        },
+        {
+          "type": "compared_with",
+          "target": "roma",
+          "confidence": "medium",
+          "caution": "LoFTR returns matches selected on a coarse grid and refined; RoMa returns a warp and a certainty for every pixel. Run times were not measured together."
         }
       ],
       "tags": [
@@ -6759,6 +6981,7 @@ export const modelPages: ModelIndexEntry[] = [
           "detone2018-superpoint",
           "potje2024-xfeat",
           "lindenberger2023-lightglue",
+          "edstedt2024-roma",
           "he2016-resnet",
           "katharopoulos2020-linear-attention"
         ],
@@ -8123,6 +8346,12 @@ export const modelPages: ModelIndexEntry[] = [
           "caution": "Same recurrent design for rectified stereo: a 3D same-row volume and GRUs at several resolutions."
         },
         {
+          "type": "feeds_into",
+          "target": "cotracker",
+          "confidence": "medium",
+          "caution": "Takes RAFT's correlation lookup and iterated updates; the update network is a transformer and the task is point tracking."
+        },
+        {
           "type": "learned_alternative_of",
           "target": "horn-schunck",
           "confidence": "medium",
@@ -8482,6 +8711,49 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-05-27",
       "year": 2021
+    }
+  },
+  {
+    "slug": "roma",
+    "frontmatter": {
+      "title": "RoMa",
+      "summary": "Dense feature matcher that returns a warp and a certainty for every pixel of an image pair, from frozen DINOv2 coarse features, VGG19 fine features, anchor-classification coarse matching and convolutional warp refinement.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 13,
+      "prerequisites": [
+        "feature-matching",
+        "attention-mechanism"
+      ],
+      "failureModes": [],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "features",
+      "tasks": [
+        "local-feature-matching"
+      ],
+      "arch_family": "hybrid",
+      "sources": {
+        "primary": "edstedt2024-roma",
+        "references": [
+          "oquab2023-dinov2",
+          "sun2021-loftr"
+        ],
+        "notes": "§3.1 warp and matchability, GP match encoder, refiners. §3.2 and\nTable 1 encoders and frozen-feature probe. §3.3 Eqs. 8-9 anchors and\ndecoding. §3.4 Eqs. 10-19 losses, alpha = 0.5, c = 0.03. §4 and\nTables 2-8 ablation and benchmarks; §4.5 run time; §5 limitations.\nSupp. §B architecture, §D metrics, §F balanced sampling.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/Parskatt/RoMa",
+          "commit": "77f8d68803526dcddfd9b7a46bc76125bdc25f15",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2024
     }
   },
   {
@@ -8941,6 +9213,7 @@ export const modelPages: ModelIndexEntry[] = [
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
       "prerequisites": [
+        "local-feature-detection",
         "image-gradient"
       ],
       "failureModes": [],
@@ -9072,6 +9345,55 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-08-23",
       "year": 2021
+    }
+  },
+  {
+    "slug": "tapir",
+    "frontmatter": {
+      "title": "TAPIR",
+      "summary": "Offline point tracker: a global match in every frame gives a first position, occlusion and uncertainty, and an iterative refinement that is convolutional in time corrects the track and the query feature.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 16,
+      "prerequisites": [
+        "point-tracking",
+        "optical-flow",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "cotracker",
+          "confidence": "high",
+          "caution": "Offline and per-point against online and joint; CoTracker's TAP-Vid numbers use 89 support points per target."
+        }
+      ],
+      "tags": [
+        "deep-learning"
+      ],
+      "domain": "features",
+      "arch_family": "cnn",
+      "params": "29.3M (main model, Table 1)",
+      "sources": {
+        "primary": "doersch2023-tapir",
+        "references": [
+          "doersch2022-tap-vid",
+          "karaev2024-cotracker"
+        ],
+        "notes": "TAPIR arXiv:2306.08637v2. §3.1 cost volume, soft argmax, occlusion and\nuncertainty logits, loss Eq. 1, visibility rule. §3.2 score maps and\ndepthwise update network. §C.1 implementation, §C.2 panning data.\nTable 1 parameters; Table 2 strided, Table 3 query-first, Table 4 high\nresolution, Tables 5-7 ablations, Table 8 released model, Table 9 run\ntime. TAP-Vid §6.1 for the TAP-Net constants. CoTracker Tables 1, 3, 7,\n10 and Fig. 10 for the comparison.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/google-deepmind/tapnet",
+          "commit": "e8236e9f08d8bf362d2727c5a73be11b43120329",
+          "framework": "jax",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2027-01-01",
+      "year": 2023
     }
   },
   {
@@ -9273,7 +9595,7 @@ export const modelPages: ModelIndexEntry[] = [
     "slug": "vggt",
     "frontmatter": {
       "title": "VGGT (Visual Geometry Grounded Transformer)",
-      "summary": "A large feed-forward transformer that predicts cameras, depth maps, point maps and 3D point tracks for one to hundreds of views in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require.",
+      "summary": "A large feed-forward transformer that predicts cameras, depth maps, point maps and 2D point tracks for one to hundreds of views in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
@@ -9958,7 +10280,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Fixed-length vectors encoding the local image appearance around a keypoint, built so the same physical point yields similar descriptors across views — the basis for descriptor matching.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 15,
       "prerequisites": [
         "image-gradient"
       ],
@@ -9972,7 +10294,10 @@ export const conceptPages: ConceptIndexEntry[] = [
         "references": [
           "dalal2005-hog",
           "calonder2010-brief",
-          "rublee2011-orb"
+          "rublee2011-orb",
+          "mikolajczyk2005-descriptors",
+          "leutenegger2011-brisk",
+          "alcantarilla2012-kaze"
         ]
       },
       "date": "2026-05-16",
@@ -9986,7 +10311,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Establishing keypoint correspondences between two images by comparing descriptors and resolving them into a consistent partial assignment — from the ratio test to learned optimal-transport matchers.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 12,
       "prerequisites": [
         "feature-descriptors",
         "attention-mechanism"
@@ -10001,7 +10326,9 @@ export const conceptPages: ConceptIndexEntry[] = [
           "sarlin2020-superglue",
           "lindenberger2023-lightglue",
           "sun2021-loftr",
-          "detone2018-superpoint"
+          "detone2018-superpoint",
+          "mikolajczyk2005-descriptors",
+          "edstedt2024-roma"
         ]
       },
       "date": "2026-05-16",
@@ -10270,6 +10597,46 @@ export const conceptPages: ConceptIndexEntry[] = [
     }
   },
   {
+    "slug": "local-feature-detection",
+    "frontmatter": {
+      "title": "Local Feature Detection",
+      "summary": "Finding points and regions that can be found again in another view: response functions, scale and affine shape, repeatability as a measure, and nine detectors in one table.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 25,
+      "prerequisites": [
+        "image-gradient",
+        "scale-space",
+        "non-maximum-suppression"
+      ],
+      "tags": [
+        "survey",
+        "keypoint-detection",
+        "blob-detection",
+        "multi-scale"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "mikolajczyk2005-affine-regions",
+        "references": [
+          "mikolajczyk2005-descriptors",
+          "harris1988-corner",
+          "shi-tomasi1994-features",
+          "rosten2006-fast",
+          "lowe2004-sift",
+          "bay2006-surf",
+          "matas2002-mser",
+          "leutenegger2011-brisk",
+          "alcantarilla2012-kaze",
+          "detone2018-superpoint",
+          "bennett2013-chess"
+        ]
+      },
+      "date": "2027-01-01",
+      "year": 2005
+    }
+  },
+  {
     "slug": "minimal-solvers",
     "frontmatter": {
       "title": "Minimal Solvers",
@@ -10482,6 +10849,39 @@ export const conceptPages: ConceptIndexEntry[] = [
       },
       "date": "2026-05-16",
       "year": 2000
+    }
+  },
+  {
+    "slug": "point-tracking",
+    "frontmatter": {
+      "title": "Point Tracking",
+      "summary": "Following a queried surface point through every frame of a video, with a position and a visibility per frame: KLT, TAPIR and CoTracker in one table, the TAP-Vid metrics, and which published numbers can be compared.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 22,
+      "prerequisites": [
+        "optical-flow",
+        "image-gradient",
+        "structure-tensor"
+      ],
+      "failureModes": [],
+      "tags": [
+        "survey",
+        "optical-flow"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "doersch2022-tap-vid",
+        "references": [
+          "tomasi1991-detection-tracking",
+          "shi-tomasi1994-features",
+          "doersch2023-tapir",
+          "karaev2024-cotracker"
+        ],
+        "notes": "Survey of point tracking. Task, metrics, data sets and TAP-Net from TAP-Vid\n(arXiv 2211.03726v2). Frame set and averaging of the metrics from\ngoogle-deepmind/tapnet at ceedd60b, tapnet/tapvid/evaluation_datasets.py.\nKLT from CMU-CS-91-132 (residue monitoring) and Shi-Tomasi 1994 (affine\ndissimilarity). TAPIR arXiv 2306.08637v2, CoTracker arXiv 2307.07635v3.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2022
     }
   },
   {
@@ -11508,6 +11908,109 @@ export const narrativePages: NarrativeIndexEntry[] = [
       ],
       "q-target-robustness": [
         1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "finding-the-same-point-again",
+    "title": "Finding the Same Point Again",
+    "summary": "A camera moves, and a point of the first image has to be found in the next. Corners and windows, scale and affine regions, descriptors, learned matchers and video point trackers, and what the trackers' benchmark leaves unmeasured.",
+    "tagline": "From a window around a corner to a position in every frame of a video.",
+    "date": "2027-01-01",
+    "stats": {
+      "nodes": 16,
+      "steps": 8,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "window",
+        "label": "Points and windows"
+      },
+      {
+        "id": "region",
+        "label": "Scale and shape"
+      },
+      {
+        "id": "binary",
+        "label": "Bit strings"
+      },
+      {
+        "id": "learned",
+        "label": "Learned matching"
+      },
+      {
+        "id": "video",
+        "label": "Video"
+      }
+    ],
+    "domains": [
+      "features"
+    ],
+    "preview": {
+      "klt-tracker": [
+        0.12307692307692308,
+        0
+      ],
+      "harris-corner-detector": [
+        0,
+        0.125
+      ],
+      "mser": [
+        0.12615384615384614,
+        0.25
+      ],
+      "local-feature-detection": [
+        0.4307692307692308,
+        0.25
+      ],
+      "sift": [
+        0.18461538461538463,
+        0.375
+      ],
+      "kaze": [
+        0.5076923076923077,
+        0.375
+      ],
+      "brief": [
+        0.4461538461538462,
+        0.5
+      ],
+      "brisk": [
+        0.47692307692307695,
+        0.5
+      ],
+      "superpoint": [
+        0.5107692307692309,
+        0.625
+      ],
+      "loftr": [
+        0.6,
+        0.625
+      ],
+      "superglue": [
+        0.5692307692307692,
+        0.75
+      ],
+      "roma": [
+        1,
+        0.75
+      ],
+      "q-error-in-source-pixels": [
+        0.15384615384615385,
+        0.875
+      ],
+      "tapir": [
+        0.9692307692307692,
+        0.875
+      ],
+      "point-tracking": [
+        0.8461538461538461,
+        1
+      ],
+      "cotracker": [
+        0.9723076923076923,
         1
       ]
     }

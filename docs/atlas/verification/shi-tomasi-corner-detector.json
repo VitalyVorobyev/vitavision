@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "8ece773eadbb652458e96b9359042a2f53ae526bdb9777742ab29cfff6a916c7",
+  "pageHash": "651d24fd7175d362201e1b6ddd23f19e453932eb09263daae58a7c2e4872462a",
   "sources": [
     {
       "id": "shi-tomasi1994-features",
@@ -319,5 +319,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "batch 4, after two fix rounds; 2027-01-01: prerequisite local-feature-detection added (the survey covers this page), frontmatter line only, hash refreshed"
 }

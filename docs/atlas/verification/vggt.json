@@ -1,9 +1,9 @@
 {
   "slug": "vggt",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "c5f2b67f4d3a5026e60ff3cd5f0abbc8ac2a8498f78b6987eab498436e903422",
+  "pageHash": "9f99b0465cc79002d959da99deaf2c0f0b97a0a477843020ab52279f7e0956ff",
   "sources": [
     {
       "id": "wang2025-vggt",
@@ -113,16 +113,16 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 79,
+    "match": 80,
     "derived": 5,
-    "mismatch": 2,
+    "mismatch": 3,
     "not-in-source": 0,
     "unverifiable": 2
   },
   "matches": [
     {
       "id": "c001",
-      "claim": "A large feed-forward transformer that predicts cameras, depth maps, point maps and 3D point tracks ... in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require.",
+      "claim": "A large feed-forward transformer that predicts cameras, depth maps, point maps and 2D point tracks ... in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require.",
       "sourceQuote": "these networks can only process two images at",
       "sourceLocator": "§1 Introduction, p.2",
       "sourceId": "wang2025-vggt",
@@ -751,6 +751,14 @@
       "sourceLocator": "VGGT Table 10, Appendix C",
       "sourceId": "wang2025-vggt",
       "quoteVerified": true
+    },
+    {
+      "id": "r101",
+      "claim": "The output tracks consist of 2D points",
+      "sourceQuote": "corresponding 2D points",
+      "sourceLocator": "§3.1; §3.3 \"predicts the set of 2D points\"",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -872,8 +880,26 @@
         "ref": "README.md at facebookresearch/vggt@a288dd0",
         "date": "2026-12-22"
       }
+    },
+    {
+      "id": "r102",
+      "claim": "Summary: the model predicts 3D point tracks",
+      "location": "frontmatter summary",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": null,
+      "note": "The abstract and §1 name \"3D point tracks\", but §3.1 and §3.3 define the output as 2D points in every image, and the loss compares 2D points. The summary says 2D now; the rest of the page already did.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/vggt.md; wang2025-vggt §3.1, §3.3",
+        "date": "2027-01-01"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "summary change only (2D point tracks) on 2027-01-01, checked against sections 3.1 and 3.3; the rest of the page was read for statements about the tracks; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

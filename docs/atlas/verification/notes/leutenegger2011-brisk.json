@@ -1,0 +1,542 @@
+{
+  "slug": "leutenegger2011-brisk",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "cf2c02cb29b519d82c152d255d83daed826ce26df793f5577d9cf5ba9d4fb4c0",
+  "sources": [
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.txt",
+      "cacheHash": "1f01061064761b8e6996536e527f8f02a3625458c38908ceaac44185e21b0465"
+    },
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.pdf",
+      "cacheHash": "a6cc91aea95a13c18d7e6d1bf24aa199a2def841879d32d84a0a4198c739e574"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 31,
+    "derived": 8,
+    "mismatch": 8,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Keypoints detected in octave layers and layers in between; location and scale in the continuous domain by quadratic fitting",
+      "sourceQuote": "the continuous domain via quadratic function fitting.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "n octaves and n intra-octaves, typically n = 4",
+      "sourceQuote": "and typically n = 4.",
+      "sourceLocator": "§3.1, p. 2",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "t(d_i) = 2^i · 1.5; t(c_i) = 2^i; d_0 is c_0 down-sampled by 1.5",
+      "sourceQuote": "t(di ) = 2i · 1.5.",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "FAST 9-16 mask: at least 9 consecutive pixels of 16",
+      "sourceQuote": "Initially, the FAST 9-16 detector is applied on each oc-",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Score s is the maximum threshold still considering the point a corner",
+      "sourceQuote": "defined as the maximum threshold still considering an im-",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Patch side 2 pixels in the layer with the suspected maximum",
+      "sourceQuote": "2 pixels in the layer with the suspected maximum. Since the",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Virtual intra-octave d_-1 from the FAST 5-8 mask on c_0",
+      "sourceQuote": "a virtual intra-octave d−1 below c0 , we apply the FAST 5-8",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Scores of d_-1 need not be lower than the score in c_0",
+      "sourceQuote": "case not required to be lower than the score of the examined",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "3 x 3 score patch per layer, 2-D least-squares quadratic",
+      "sourceQuote": "maxima. In order to avoid resampling, we consider a 3 by",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Order: 2-D fits in three layers, then a 1-D parabola along scale, then re-interpolation of the coordinates",
+      "sourceQuote": "used to fit a 1D parabola along the scale axis yielding the",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 1 local gradient",
+      "sourceQuote": "I(pj , σj ) − I(pi , σi )",
+      "sourceLocator": "Eq. 1, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "delta_max = 9.75 t",
+      "sourceQuote": "The threshold distances are set to δmax = 9.75t and",
+      "sourceLocator": "§3.2.1, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "delta_min = 13.67 t",
+      "sourceQuote": "δmin = 13.67t (t is the scale of k). Iterating through the",
+      "sourceLocator": "§3.2.1, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "sigma_i proportional to the distance between the points on the circle",
+      "sourceQuote": "sian smoothing with standard deviation σi proportional to",
+      "sourceLocator": "§3.2.1, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eqs. 2-5: pair sets, mean over long pairs, arctan2(g_y, g_x), bit is 1 when I(p_j) > I(p_i)",
+      "sourceQuote": "scriptor, BRISK applies the sampling pattern rotated by",
+      "sourceLocator": "Eqs. 2-5, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Descriptor length 512 bits, same as BRIEF64",
+      "sourceQuote": "a bit-string of length 512. The bit-string of BRIEF64 also",
+      "sourceLocator": "§3.2.2, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Box mean filter of side 2.6 sigma with floating-point boundaries",
+      "sourceQuote": "floating point boundaries and side length ρ = 2.6 · σ.",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Look-up table about 40 MB",
+      "sourceQuote": "short distance pairings) consuming around 40MB of RAM",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "SSE Hamming matcher 6 times the OpenCV speed",
+      "sourceQuote": "calculator achieving matching at 6 times the speed of the",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "SIFT is the OpenCV 2.2 implementation, SURF the original one",
+      "sourceQuote": "of BRISK compared to SIFT (OpenCV2.2 implementation)",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Similarity matching: every pair below a distance threshold",
+      "sourceQuote": "tion uses similarity matching which considers any pair of",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Correspondence needs intersection larger than 50 % of the union",
+      "sourceQuote": "of intersection is larger than 50% of the union of the two",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Regions detected on Trees: SURF 2606 and 2624, BRISK 5949 and 2004",
+      "sourceQuote": "tector performance: while SURF detects 2606 and 2624 re-",
+      "sourceLocator": "§4.2, p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Table 1 detection: 1611, 107.9, 17.20 ms",
+      "sourceQuote": "1611 107.9 17.20",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Table 1 description: 9784, 559.1, 22.08 ms",
+      "sourceQuote": "9784 559.1 22.08",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Timing hardware: i7 2.67 GHz, one core, Ubuntu 10.04 32-bit, mean of 100 runs",
+      "sourceQuote": "core i7 2.67 GHz processor (only using one core, however)",
+      "sourceLocator": "§4.3, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Example: detection threshold 70, Hamming threshold 90 of 512",
+      "sourceQuote": "Figure 8. BRISK matching example: a detection threshold of 70 is used and a matching Hamming distance threshold of 90.",
+      "sourceLocator": "Fig. 8, p. 8",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "SU-BRISK above BRIEF64 on Boat 1-2",
+      "sourceQuote": "this experiment demonstrates some advantage of the SU-",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "relation feeds_into fast-corner-detector to brisk (confidence high), proposed",
+      "sourceQuote": "Initially, the FAST 9-16 detector is applied on each oc-",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "relation feeds_into brief to brisk (confidence medium), proposed",
+      "sourceQuote": "tion of their Hamming distance as done in BRIEF [4]: the",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "relation compared_with surf (confidence high), proposed",
+      "sourceQuote": "equivalent repeatability as the SURF detector as long as the",
+      "sourceLocator": "§4.1, p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c032",
+      "claim": "The pattern of Fig. 3 gives 512 short and 870 long pairs of 1770",
+      "sourceQuote": "The threshold distances are set to δmax = 9.75t and",
+      "sourceLocator": "Fig. 3; §3.2.1, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "re-measured on the vector paths, and counted again on the constants of the released code: both 512 and 870"
+    },
+    {
+      "id": "c033",
+      "claim": "Ratios SURF to BRISK 17.0, 6.3, 25.3, 11.5, 3.2",
+      "sourceQuote": "1611 107.9 17.20",
+      "sourceLocator": "Tables 1, 2, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "recomputed: 16.98, 6.27, 25.3, 11.46, 3.22; sums and per-unit rows of both tables consistent"
+    },
+    {
+      "id": "c034",
+      "claim": "Standard deviation of the box is 0.75 sigma",
+      "sourceQuote": "floating point boundaries and side length ρ = 2.6 · σ.",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "2.6/sqrt(12) = 0.7506"
+    },
+    {
+      "id": "c035",
+      "claim": "Radii 4.11, 6.94, 10.48, 15.30 measured from Fig. 3",
+      "sourceQuote": "are drawn at a radius σ corresponding to the standard deviation of the",
+      "sourceLocator": "Fig. 3, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "released constants divided by 0.6 give 4.108, 6.942, 10.483, 15.300"
+    },
+    {
+      "id": "c036",
+      "claim": "Item 2: on Leuven SURF is higher at all five pairs",
+      "sourceQuote": "equivalent repeatability as the SURF detector as long as the",
+      "sourceLocator": "Fig. 5(d), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "confirmed on the vector bars: 6.3, 10.3, 8.5, 8.8, 4.7 points"
+    },
+    {
+      "id": "c037",
+      "claim": "Item 1: Bikes correspondences 660 against 465 and 476",
+      "sourceQuote": "SIFT(660), SURF(465), BRISK(476)",
+      "sourceLocator": "Fig. 6(e), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "confirmed"
+    },
+    {
+      "id": "c038",
+      "claim": "Item 4: detection alone is 6.3 times faster than SURF, not an order of magnitude",
+      "sourceQuote": "1611 107.9 17.20",
+      "sourceLocator": "§4.3, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "confirmed, one image"
+    },
+    {
+      "id": "c039",
+      "claim": "Item 5: a side of 2 pixel units spans three sample centres",
+      "sourceQuote": "2 pixels in the layer with the suspected maximum. Since the",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "a possible reading, labelled as such"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c040",
+      "claim": "Leuven 1-4, recall at 0.4: SIFT 0.44, BRISK 0.43, SURF 0.3; Trees: BRISK 0.13, SIFT 0.05",
+      "location": "Reported results, precision-recall",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "SIFT(458), SURF(467), BRISK(467)",
+      "sourceLocator": "Fig. 6(f, g), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "Vector curves give 0.46, 0.44, 0.33 on Leuven and 0.14, 0.06 on Trees.",
+      "proposedFix": "Replace by the measured values.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c041",
+      "claim": "Fig. 5: Wall BRISK 80 and 52, SURF 76; Boat BRISK 43, SURF 77 and 72; Leuven BRISK 72 at image 4",
+      "location": "Reported results, repeatability",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Figure 5. Repeatability scores for 50% overlap error of the BRISK and the",
+      "sourceLocator": "Fig. 5, p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "Vector bars give 80.6, 52.6, 76.5, 43.5, 77.5, 72.6, 72.7.",
+      "proposedFix": "Replace by the measured values.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c042",
+      "claim": "Large viewpoint change: repeatability below SURF",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "equivalent repeatability as the SURF detector as long as the",
+      "sourceLocator": "Fig. 5(a), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "True on Wall only; on Graffiti at 40 and 50 degrees BRISK is above SURF (58.7 against 56.3, 29.1 against 21.8).",
+      "proposedFix": "Name the sequence.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "relation compared_with sift (confidence high)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "of BRISK compared to SIFT (OpenCV2.2 implementation)",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "The SIFT is a re-implementation and has no repeatability curve.",
+      "proposedFix": "Confidence medium.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "brief: compared_with is the alternative",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "this experiment demonstrates some advantage of the SU-",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "Two image pairs, no timing: too thin for a hosted comparison.",
+      "proposedFix": "Keep feeds_into, medium.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "Boat abscissa: scale about 1.1, 1.3, 1.9, 2.3, 2.8",
+      "location": "Fig. 5(c), p. 6",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "equivalent repeatability as the SURF detector as long as the",
+      "sourceLocator": "Fig. 5(c), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "bar centres 1.13, 1.36, 1.88, 2.36, 2.79",
+      "proposedFix": "1.1, 1.4, 1.9, 2.4, 2.8",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "Recall at 0.4: Wall 1-4 0.54 and 0.34, rotation 0.73 and 0.52, Bikes 0.63 and 0.32",
+      "location": "Fig. 6, p. 6",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "recall curves using threshold-based similarity matching for",
+      "sourceLocator": "Fig. 6, p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "interpolated on the vector curves: 0.533, 0.346, 0.724, 0.525, 0.638, 0.325",
+      "proposedFix": "0.53, 0.35, 0.72, 0.53, 0.64, 0.33",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "Boat, SURF repeatability at the second image: 78 %",
+      "location": "Fig. 5(c), p. 6",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "equivalent repeatability as the SURF detector as long as the",
+      "sourceLocator": "Fig. 5(c), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "the bar measures 77.4",
+      "proposedFix": "77",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The reference implementation that the paper names is missing from the note",
+      "location": "Implementation notes",
+      "sourceQuote": "1 The reference implementation of BRISK can be downloaded from",
+      "sourceLocator": "Footnote 1, p. 1",
+      "sourceId": "leutenegger2011-brisk",
+      "proposedFix": "Add the address, its state, and the release by the first author.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The pattern constants rest on a figure measurement although the authors publish them in their release",
+      "location": "Sampling pattern",
+      "sourceQuote": "sian smoothing with standard deviation σi proportional to",
+      "sourceLocator": "§3.2.1, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "proposedFix": "Add the constants as repository facts with commit and licence.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Eq. 4 returns about half the gradient of a linear ramp; only its direction is meaningful",
+      "location": "Gradient and orientation",
+      "sourceQuote": "are drawn at a radius σ corresponding to the standard deviation of the",
+      "sourceLocator": "Eq. 4, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "proposedFix": "Add the derivation.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/leutenegger2011-brisk.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Second pass from the verification of the BRISK page: figure values measured again on the vector paths of Figs. 5-7, abscissae and a few rounded values corrected (c045-c047). Other items carried over from the first pass of 2027-01-01; mismatch items and omissions describe the note before the correction."
+}

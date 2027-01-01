@@ -1,0 +1,1354 @@
+{
+  "slug": "doersch2022-tap-vid",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "1cca739579e85b53ca0adcc03800ec72a5c18be744702f1ce0cdd87b3c782de3",
+  "sources": [
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.txt",
+      "cacheHash": "5338dff9731a6b51765c97fd8bc835e8cffb309ef6203481da370a414f45d366"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.html",
+      "cacheHash": "e59a23795663662bfd4fe93d4b721473f26e9842df076f2b760753df48c19223"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.pdf",
+      "cacheHash": "fa9e9e81d0736850f868829f7bf5217719841b56e20ded6d3ce2d0cfaaf4528b"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 137,
+    "derived": 9,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 2
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Cached PDF is arXiv 2211.03726v2, 31 Mar 2023",
+      "sourceQuote": "arXiv:2211.03726v2 [cs.CV] 31 Mar 2023",
+      "sourceLocator": "p. 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Footer: NeurIPS 2022 Track on Datasets and Benchmarks",
+      "sourceQuote": "36th Conference on Neural Information Processing Systems (NeurIPS 2022) Track on Datasets and Benchmarks",
+      "sourceLocator": "p. 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "TAP: long-term motion of points on physical surfaces in real scenes",
+      "sourceQuote": "long-term motion estimation of points on generic physical surfaces in real scenes",
+      "sourceLocator": "§1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Extension of optical flow to longer timeframes with occlusion estimation",
+      "sourceQuote": "as an extension of optical flow to longer timeframes with occlusion estimation",
+      "sourceLocator": "§1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Input: video and query points (x, y, t)",
+      "sourceQuote": "x, y for 2d position and t for time",
+      "sourceLocator": "§3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Output: one position per frame and a binary occlusion value",
+      "sourceQuote": "a binary value",
+      "sourceLocator": "§3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Positions during occlusion are assumed to be meaningless",
+      "sourceQuote": "output is typically assumed to be meaningless",
+      "sourceLocator": "§3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Same physical point on the same surface",
+      "sourceQuote": "the same physical point on the same surface",
+      "sourceLocator": "Fig. 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Point must be determinable from a single pixel query; no transparent objects, liquids, gases",
+      "sourceQuote": "can be determined unambiguously from a single pixel query",
+      "sourceLocator": "§1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Synthetic benchmarks track textureless points too",
+      "sourceQuote": "where even textureless points can be tracked",
+      "sourceLocator": "§1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Leaving the frame counts as occlusion in the guidelines",
+      "sourceQuote": "because the object moves",
+      "sourceLocator": "Fig. 13",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Labelled points need only be a sufficiently random sample",
+      "sourceQuote": "the points must simply be a sufficiently random sample of all trackable",
+      "sourceLocator": "§3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C1 quote",
+      "sourceQuote": "we design and validate an algorithm which",
+      "sourceLocator": "§1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C2: 31,951 (31,301+650) points, 1,219 (1,189 + 30) videos",
+      "sourceQuote": "31,951 (31,301+650) points tracked across 1,219 (1,189 + 30) real videos",
+      "sourceLocator": "§1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "C3 quote: JHMDB comparison",
+      "sourceQuote": "of the problem can increase performance on this far more limited dataset",
+      "sourceLocator": "§1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "C4: no data set or benchmark existed",
+      "sourceQuote": "no dataset or benchmark for evaluation existed",
+      "sourceLocator": "Abstract",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "C5: first end-to-end deep learning algorithm for tracking any point",
+      "sourceQuote": "This is the first end-to-end deep learning algorithm we are aware of for",
+      "sourceLocator": "§6.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Suggested protocol: train only on Kubric",
+      "sourceQuote": "users are encouraged to train only on TAP-Vid-Kubric",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Thresholds relative to 256x256 images, in pixels; PCK scales to a body",
+      "sourceQuote": "our metric simply assumes images are resized to",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Five thresholds 1, 2, 4, 8, 16 px",
+      "sourceQuote": "averages across 5 thresholds: 1,2,4,8, and 16 pixels",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "OA: classification accuracy on each frame",
+      "sourceQuote": "accuracy for the point occlusion prediction on each frame",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Position accuracy only on visible frames",
+      "sourceQuote": "only for frames where the point is visible",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "True positives within the threshold of visible ground truth",
+      "sourceQuote": "points within the threshold of any visible ground truth points",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "False positives: predicted visible but occluded or too far",
+      "sourceQuote": "points that are predicted visible, but the ground truth is either",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "False negatives: visible points predicted occluded or too far",
+      "sourceQuote": "predicted as occluded or the prediction is farther than the threshold",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "AJ averages over the same thresholds",
+      "sourceQuote": "Average Jaccard (AJ) averages",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "App. F words the threshold as \"less than\"",
+      "sourceQuote": "ground truth for which the prediction is less than",
+      "sourceLocator": "Table 5 caption",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "First mode ignores predictions before the query frame",
+      "sourceQuote": "we ignore the predictions for frames earlier than the query frame",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Strided: every 5 frames from frame 0, a query for every visible point",
+      "sourceQuote": "starting at frame 0, we sample a query for every visible point",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "First mode is harder",
+      "sourceQuote": "this setting is harder, because on average, the query frame will be farther",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Kubric uses a randomized sampling",
+      "sourceQuote": "uses a different, randomized sampling strategy detailed in the original paper",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Table 8, strided row",
+      "sourceQuote": "Strided 46.6 60.9 85.0 38.4 53.1 82.3 59.9 72.8 90.4",
+      "sourceLocator": "Table 8",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Table 8, first row",
+      "sourceQuote": "First 38.5 54.4 80.6 33.0 48.6 78.8 53.5 68.1 86.3",
+      "sourceLocator": "Table 8",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Ambiguous queries behind translucent objects or near occlusion boundaries",
+      "sourceQuote": "behind translucent objects or very close to occlusion boundaries",
+      "sourceLocator": "App. H",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Kinetics row of Table 2",
+      "sourceQuote": "TAP-Vid-Kinetics 1,189 26.3 250",
+      "sourceLocator": "Table 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "DAVIS row of Table 2",
+      "sourceQuote": "TAP-Vid-DAVIS 30 21.7 34-104 1080p Real 256x256",
+      "sourceLocator": "Table 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Kubric row of Table 2",
+      "sourceQuote": "38,325/799 flexible 24 256x256 Sim 256x256",
+      "sourceLocator": "Table 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "RGB-Stacking row of Table 2",
+      "sourceQuote": "TAP-Vid-RGB-Stacking 50 30 250 256x256 Sim 256x256",
+      "sourceLocator": "Table 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Functionally unlimited points per Kubric video",
+      "sourceQuote": "there are functionally unlimited points per Kubric video",
+      "sourceLocator": "Table 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "CC BY 4.0",
+      "sourceQuote": "under a Creative Commons Attribution 4.0 License",
+      "sourceLocator": "§3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Kinetics at 25 fps, 250 frames",
+      "sourceQuote": "which we resample at 25 fps, resulting in 250-frame clips",
+      "sourceLocator": "§3.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Video count may change",
+      "sourceQuote": "The exact number may change due to Youtube wipeout policy",
+      "sourceLocator": "footnote 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "DAVIS: up to 5 objects, 5 points per object",
+      "sourceQuote": "we ask annotators to label up to 5 objects and 5 points per",
+      "sourceLocator": "§3.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Kubric: about 20 objects, Bullet, Blender",
+      "sourceQuote": "with physics from Bullet [9] and raytraced rendering from Blender",
+      "sourceLocator": "§3.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Augmentation: aspect ratio up to 2:1, 30 % of the pixels",
+      "sourceQuote": "as little as 30% of the pixels",
+      "sourceLocator": "§3.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "RGB-Stacking: 30 points, 20 moving, 10 static",
+      "sourceQuote": "We sample 30 points per video from the first frame (20 on moving",
+      "sourceLocator": "§3.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Only rigid objects in the simulators",
+      "sourceQuote": "both Kubric and RGB-Stacking contain only rigid",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Occlusion by depth margin 1 %, maximum of the 4 nearest pixels",
+      "sourceQuote": "the max depth of the 4 nearest pixels to the reprojected point",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "256 query points per Kubric video",
+      "sourceQuote": "For Kubric, we sample exactly 256 query points from each video",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Cap 0.16 % of pixels, smallest object first",
+      "sourceQuote": "we limit sampling to 0.16% of the total pixels on each object",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "N = floor(min(0.0016 P, 256/K))",
+      "sourceQuote": "Then we reduce 256 by N , reduce K by 1, and repeat",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "RGB-Stacking: 600 query points, then 30",
+      "sourceQuote": "we sample exactly 600 query points uniformly from the first frame",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "15 annotators, paid hourly",
+      "sourceQuote": "work was performed by 15 annotators in Google’s crowdsourcing pool, paid hourly",
+      "sourceLocator": "§4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "K = 10 Kinetics, 5 DAVIS; box every 30 frames",
+      "sourceQuote": "draw a box around each object once every 30 frames",
+      "sourceLocator": "§4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "M = 3 Kinetics, 5 DAVIS",
+      "sourceQuote": "points (M = 3 for Kinetics and M = 5 for DAVIS)",
+      "sourceLocator": "§4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Refinement until the last annotator agrees",
+      "sourceQuote": "iterative refinement continues until the last annotator agrees with all previous labels",
+      "sourceLocator": "§4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "3.3 hours for 10 s, 4-5 annotators",
+      "sourceQuote": "video takes approximately 3.3 hours to finish, often with 4–5 annotators working on the refinement",
+      "sourceLocator": "§4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "ENTER, MOVE, EXIT points",
+      "sourceQuote": "Each track begins with an ENTER point, continues with MOVE points",
+      "sourceLocator": "§4.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Eq. 1 and its graph solution",
+      "sourceQuote": "where each node corresponds to a pixel in a given frame",
+      "sourceLocator": "§4.2, Eq. 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Linear interpolation below 5 frames",
+      "sourceQuote": "If two points chosen by the annotators are closer than 5 frames apart",
+      "sourceLocator": "§4.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "10.2 clicks and about 57 points per segment",
+      "sourceQuote": "click 10.2 points per each track-segment",
+      "sourceLocator": "§4.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "10 Kubric videos of 2 s for validation",
+      "sourceQuote": "videos with length 2 seconds (50 frames at 25 FPS)",
+      "sourceLocator": "§5.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Annotated at 1024, evaluated at 256",
+      "sourceQuote": "annotation was performed at 1024 × 1024 resolution",
+      "sourceLocator": "App. F.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table 5 without flow",
+      "sourceQuote": "No OF 74.7 83.1 97.4 25.8 64.2 90.5 96.2 96.9 41.2 78.8 96.3 99.5 100.0",
+      "sourceLocator": "Table 5",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Table 5 with flow",
+      "sourceQuote": "With OF 81.4 90.0 96.9 49.5 76.1 90.0 95.2 96.0 66.6 87.5 96.2 99.5 100.0",
+      "sourceLocator": "Table 5",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "50 to 36 minutes, 28 %",
+      "sourceQuote": "assistance improve annotation speed by 28%, from 50 minutes per video to 36 minutes per video",
+      "sourceLocator": "§5.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 6",
+      "sourceQuote": "95.5 51.8 78.3 92.5 98.7 100.0",
+      "sourceLocator": "Table 6",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "1.46 px between two human tracks",
+      "sourceQuote": "there is only a 1.46 pixel difference between",
+      "sourceLocator": "§5.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Most tracks span 250 frames, 55 % not occluded, > 70 % at most 2 segments",
+      "sourceQuote": "entire duration of the clip (250 frames), are not occluded (55%)",
+      "sourceLocator": "§5.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "85 % of videos with 5 clusters, 532 categories",
+      "sourceQuote": "categories (532 unique) are represented in the videos",
+      "sourceLocator": "§5.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Clustering threshold 2/256",
+      "sourceQuote": "def greedy_cluster(xy, occ, dist_thresh=2/256)",
+      "sourceLocator": "Listing 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Object shares 26.1, 23.4, 50.4 %",
+      "sourceQuote": "found 26.1% are on humans, 23.4%",
+      "sourceLocator": "App. J",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "TSM-ResNet-18 with shifting in the first two layers",
+      "sourceQuote": "with time shifting in only the first two layers",
+      "sourceLocator": "§6.1.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "9-frame receptive field, 256 channels",
+      "sourceQuote": "meaning that each output has a temporal receptive field of 9 frames",
+      "sourceLocator": "App. G",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Feature grid h/8, w/8",
+      "sourceQuote": "Features for all video frames are extracted",
+      "sourceLocator": "Fig. 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Cost volume F_q^T F_ijt, then ReLU",
+      "sourceQuote": "we apply a ReLU",
+      "sourceLocator": "§6.1.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Each frame processed independently",
+      "sourceQuote": "independently for each frame",
+      "sourceLocator": "§6.1.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Shared conv 16 units 3x3 stride 1",
+      "sourceQuote": "and 16 hidden units, followed by a ReLU",
+      "sourceLocator": "App. G",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Occlusion branch: stride 2, 32 units, pooling, 16, ReLU, logit",
+      "sourceQuote": "followed by average pooling, a linear layer with 16 hidden units, ReLU",
+      "sourceLocator": "App. G",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Eq. 2: soft argmax in a radius, renormalized",
+      "sourceQuote": "by a spatial average position of the activations within a radius around that argmax location",
+      "sourceLocator": "§6.1.2, Eq. 2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "tau typically 5 grid cells",
+      "sourceQuote": "typically equal to 5 grid cells",
+      "sourceLocator": "§6.1.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Eq. 3 as printed",
+      "sourceQuote": "the loss is a standard cross entropy",
+      "sourceLocator": "§6.1.3, Eq. 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Huber threshold 1/32, 4 px at 256",
+      "sourceQuote": "which corresponds to 4 pixels error in the 256 × 256 images we train on",
+      "sourceLocator": "App. G",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "lambda = 100 and its reason",
+      "sourceQuote": "much smaller than the sigmoid cross entropy, so we set λ = 100",
+      "sourceLocator": "App. G",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "64 TPU-v3 cores, batch 4, 24 frames",
+      "sourceQuote": "on 64 TPU-v3 cores with a batch size of 4 MOVi-E 24-frame videos per core",
+      "sourceLocator": "App. G.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "50,000 steps",
+      "sourceQuote": "for 50,000 steps",
+      "sourceLocator": "App. G.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Peak learning rate 2e-3, 5,000 warmup steps",
+      "sourceQuote": "We use a cosine learning rate schedule with a peak rate of",
+      "sourceLocator": "App. G.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "AdamW, weight decay after the Adam rescaling",
+      "sourceQuote": "applied after the Adam rescaling",
+      "sourceLocator": "App. G.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "24 h per experiment, about 25 experiments",
+      "sourceQuote": "Roughly 25 full-scale experiments were required to arrive at the final",
+      "sourceLocator": "App. G.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Hyperparameters tuned primarily on DAVIS",
+      "sourceQuote": "We performed minimal hyperparameter tuning by observing transfer performance primarily on DAVIS",
+      "sourceLocator": "App. G.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Table 7 full model",
+      "sourceQuote": "Full Model 46.6 60.9 85.0 11.3 31.6 53.3 65.8 71.2 19.8 46.4 69.3 81.7 87.4",
+      "sourceLocator": "Table 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Table 7 ResNet-18",
+      "sourceQuote": "ResNet-18 46.0 60.7 85.8",
+      "sourceLocator": "Table 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Table 7 Full TSM",
+      "sourceQuote": "Full TSM 45.4 60.1 83.7",
+      "sourceLocator": "Table 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Table 7 no soft argmax; MLP with 128 units",
+      "sourceQuote": "No Soft Argmax 45.8 59.0 84.6",
+      "sourceLocator": "Table 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Interpretations: memorized motion, segmentation, matching",
+      "sourceQuote": "is that it gives the network an opportunity to memorize motions in the Kubric dataset",
+      "sourceLocator": "App. G.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "Kubric-VFS-Like: contrastive features, ResNet-18",
+      "sourceQuote": "is the same, but we used a ResNet-18 backbone to match this paper",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "RAFT: flow integrated frame by frame, nearest visible pixel outside",
+      "sourceQuote": "If the point is outside the frame, we use the flow value at",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "COTR: 48 px cycle consistency",
+      "sourceQuote": "to the original query is greater than 48 pixels, we mark the point as occluded",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "COTR: 1 s per pair with 30 points, single query frame",
+      "sourceQuote": "benchmark and take only queries from a single frame",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "PIPs: 8-frame segments, threshold 0.5, forward and backward",
+      "sourceQuote": "0.5 to estimate occlusion",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "PIPs: 30 min per video, 167 random videos",
+      "sourceQuote": "only had time to run on 167",
+      "sourceLocator": "App. I",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "PIPs trained on FlyingThings3D",
+      "sourceQuote": "PIPs is trained on FlyingThings3D",
+      "sourceLocator": "§7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "Table 3 COTR",
+      "sourceQuote": "40.1 60.7 78.5 35.4 51.3 80.2 6.8 13.5 79.1",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "Table 3 Kubric-VFS-Like",
+      "sourceQuote": "40.5 59.0 80.0 51.9 69.8 84.6 33.1 48.5 79.4 57.9 72.6 91.9",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c114",
+      "claim": "Table 3 RAFT",
+      "sourceQuote": "34.5 52.5 79.7 41.2 58.2 86.4 30.0 46.3 79.6 44.0 58.6 90.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c115",
+      "claim": "Table 3 PIPs",
+      "sourceQuote": "35.1 54.8 77.1 59.1 74.8 88.6 42.0 59.4 82.1 37.3 51.0 91.6",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c116",
+      "claim": "Table 3 TAP-Net",
+      "sourceQuote": "46.6 60.9 85.0 65.4 77.7 93.0 38.4 53.1 82.3 59.9 72.8 90.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c117",
+      "claim": "Starred entries are a random subset",
+      "sourceQuote": "so we ran on a random subset",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c118",
+      "claim": "PIPs best on DAVIS; local search",
+      "sourceQuote": "performs only local searches",
+      "sourceLocator": "§7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c119",
+      "claim": "Full-resolution PIPs on DAVIS: AJ 42.0 to 48.6",
+      "sourceQuote": "average jaccard improves from 42.0% to 48.6%",
+      "sourceLocator": "§7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c120",
+      "claim": "Full resolution is not a fair comparison, a separate challenge",
+      "sourceQuote": "isn’t a fair comparison to other methods, which only have access to lower-resolution videos",
+      "sourceLocator": "§7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c121",
+      "claim": "JHMDB fine-tuning: 128 queries, no augmentation",
+      "sourceQuote": "we sample 128 queries from each video uniformly",
+      "sourceLocator": "§7.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c122",
+      "claim": "JHMDB fine-tuning: 5,000 steps, 100 warmup",
+      "sourceQuote": "We train for only 5000 steps (100 warmup steps followed by a",
+      "sourceLocator": "§7.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c123",
+      "claim": "Fine-tuned on train+val, evaluated on val",
+      "sourceQuote": "For JHMDB, we fine-tune on the full train+val dataset",
+      "sourceLocator": "§7.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c124",
+      "claim": "Table 4, Kubric only",
+      "sourceQuote": "59.9 72.8 90.4 62.3 79.8",
+      "sourceLocator": "Table 4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c125",
+      "claim": "Table 4, Kinetics",
+      "sourceQuote": "51.6 64.9 90.4 59.9 73.1 90.8 41.5 56.0 82.4 63.2 74.7 90.2 63.4 80.1",
+      "sourceLocator": "Table 4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c126",
+      "claim": "Table 4, JHMDB",
+      "sourceQuote": "36.4 58.6 71.3 51.4 69.9 83.9 31.6 49.0 77.0 53.0 69.1 90.9 71.3 87.7",
+      "sourceLocator": "Table 4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c127",
+      "claim": "JHMDB: joints inside the body, no occlusion information",
+      "sourceQuote": "as JHMDB contains no information about occlusion",
+      "sourceLocator": "§7.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c128",
+      "claim": "Kubric may not correlate very well with other sets",
+      "sourceQuote": "TAP-Vid-Kubric performance may not correlate very well with performance on",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c129",
+      "claim": "DAVIS recommended for validation; automated validation discouraged",
+      "sourceQuote": "we encourage users to use TAP-Vid-DAVIS as a validation dataset and hold",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c130",
+      "claim": "Limits: no liquids or transparent objects, textured points only",
+      "sourceQuote": "as they are limited to textured points and even then may make occasional errors",
+      "sourceLocator": "§8",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c132",
+      "claim": "RAFT quote of the relations table",
+      "sourceQuote": "Given an initial point, modern optical flow algorithms like RAFT [70] can track a point somewhat",
+      "sourceLocator": "§4.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c133",
+      "claim": "Optical flow works only between image pairs",
+      "sourceQuote": "Optical Flow estimates dense motion, but only between image pairs",
+      "sourceLocator": "§2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c134",
+      "claim": "PIPs is concurrent work, inspired by Particle Videos",
+      "sourceQuote": "is a concurrent work PIPs [20]",
+      "sourceLocator": "§2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c135",
+      "claim": "Early hand-engineered works are brittle",
+      "sourceQuote": "though without learning, these approaches",
+      "sourceLocator": "§2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c136",
+      "claim": "SfM relies on sparse matches and ignores occlusion",
+      "sourceQuote": "typically ignores occlusion",
+      "sourceLocator": "§2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c137",
+      "claim": "TAP-Net is inspired by cost volumes",
+      "sourceQuote": "Our approach is inspired by cost volumes [23, 58, 90]",
+      "sourceLocator": "§6.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c139",
+      "claim": "Misprint 2: hats on the wrong terms, \"each coordinate\"",
+      "sourceQuote": "For each coordinate, we compute the Euclidean distance",
+      "sourceLocator": "App. G",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c140",
+      "claim": "Misprint 4: 1,280 in §7.1",
+      "sourceQuote": "Note that the two datasets have similar scale: 928 clips for JHMDB",
+      "sourceLocator": "§7.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c141",
+      "claim": "Misprint 5: reversed comparison values",
+      "sourceQuote": "versus 46.6 and 60.9 respectively training purely on synthetic data",
+      "sourceLocator": "§7.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c142",
+      "claim": "Misprint 6: bold 82.1 (PIPs) against 82.3 in Table 3, seen on the rendered page",
+      "sourceQuote": "35.1 54.8 77.1 59.1 74.8 88.6 42.0 59.4 82.1 37.3 51.0 91.6",
+      "sourceLocator": "Table 3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c143",
+      "claim": "Misprint 7: \"AO\" and \"outperforms all prior works\"",
+      "sourceQuote": "outperforms all prior works, often by a wide margin",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c145",
+      "claim": "Misprint 10: annotate every other frame, then prohibitive",
+      "sourceQuote": "Then they must annotate every other frame in",
+      "sourceLocator": "§4",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c146",
+      "claim": "Misprint 11: <= 10 against less than 10",
+      "sourceQuote": "if there are less than 10 frames of overlap",
+      "sourceLocator": "App. E, Listing 1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c147",
+      "claim": "Misprint 12: \"increased by over 25%\" after the error rate",
+      "sourceQuote": "it has increased by over 25% in",
+      "sourceLocator": "App. F.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c148",
+      "claim": "Misprint 13: held out exclusively for testing",
+      "sourceQuote": "exclusively for testing",
+      "sourceLocator": "§3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c149",
+      "claim": "Misprint 14: F_t instead of the frame of the query",
+      "sourceQuote": "via bilinear interpolation on the grid",
+      "sourceLocator": "§6.1.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c027",
+      "claim": "Formulas for OA, <delta, TP, FP, FN and the consequences (a far visible prediction is FP and FN; TP+FN = visible pairs)",
+      "sourceQuote": "plus ‘false negatives’ (groundtruth visible points that are",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Implemented and run on synthetic tracks; equal to the released evaluator in 300 random cases"
+    },
+    {
+      "id": "c036",
+      "claim": "Table 3 is strided for TAP-Net; query mode moves AJ by 5.4 to 8.1",
+      "sourceQuote": "Strided 46.6 60.9 85.0 38.4 53.1 82.3 59.9 72.8 90.4",
+      "sourceLocator": "Table 8",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Row equals Table 3; 46.6-38.5 = 8.1, 38.4-33.0 = 5.4, 59.9-53.5 = 6.4"
+    },
+    {
+      "id": "c055",
+      "claim": "0.16 % of a 256x256 frame is about 105 pixels",
+      "sourceQuote": "we limit sampling to 0.16% of the total pixels on each object",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "0.0016 * 65536 = 104.9"
+    },
+    {
+      "id": "c066",
+      "claim": "Most real ground-truth positions are interpolated",
+      "sourceQuote": "There are about 57",
+      "sourceLocator": "§4.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "(57 - 10.2)/57 = 82 %"
+    },
+    {
+      "id": "c073",
+      "claim": "Mean of the five values of Table 6 is 84.3",
+      "sourceQuote": "95.5 51.8 78.3 92.5 98.7 100.0",
+      "sourceLocator": "Table 6",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "421.3/5 = 84.26"
+    },
+    {
+      "id": "c088",
+      "claim": "5 cells are 40 px; features 32x32x256",
+      "sourceQuote": "typically equal to 5 grid cells",
+      "sourceLocator": "§6.1.2",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "stride 8: 5*8 = 40; 256/8 = 32"
+    },
+    {
+      "id": "c131",
+      "claim": "1 px at 256x256 is 7.5 and 4.2 px of 1920x1080",
+      "sourceQuote": "are resized to",
+      "sourceLocator": "§4.3",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "1920/256 = 7.5; 1080/256 = 4.22"
+    },
+    {
+      "id": "c138",
+      "claim": "lambda probably belongs to the position term",
+      "sourceQuote": "much smaller than the sigmoid cross entropy, so we set λ = 100",
+      "sourceLocator": "App. G",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Huber at 4 px is 1/2048, its maximum on [-1,1]^2 is 0.088, ln 2 = 0.693; the released code multiplies the Huber term by 100"
+    },
+    {
+      "id": "c150",
+      "claim": "Misprint 15: last bin of the track-length histogram under 0.4",
+      "sourceQuote": "Most tracks span the",
+      "sourceLocator": "§5.1, Fig. 6",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Rendered figure: last bin about 0.37"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c029",
+      "claim": "The query points are included in the evaluation (given as a general rule)",
+      "location": "# Metrics",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "include the query points in the evaluation",
+      "sourceLocator": "App. I, Kubric-VFS-Like",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "The sentence is about the Kubric-VFS-Like baseline against its original publication, not a rule of the benchmark; the released evaluator excludes the query frame",
+      "proposedFix": "State the scope of the sentence and that the released evaluator excludes the query frame",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/doersch2022-tap-vid.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c098",
+      "claim": "Number of query points per training video is not stated",
+      "location": "# TAP-Net, Training",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "For Kubric, we sample exactly 256 query points from each video",
+      "sourceLocator": "App. D",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "App. D states 256 per Kubric video and their sampling",
+      "proposedFix": "Give the value and say that the training split is not named separately",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/doersch2022-tap-vid.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c103",
+      "claim": "Ablation differences are about 1 point",
+      "location": "# Ablations",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "No Soft Argmax 45.8 59.0 84.6",
+      "sourceLocator": "Table 7",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "AJ differs by 0.6, 1.2, 0.8; position accuracy by 0.2, 0.8, 1.9",
+      "proposedFix": "Give both ranges",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/doersch2022-tap-vid.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c144",
+      "claim": "Misprint 9: 50 frames in §5.2 contradicts 24 frames in App. F.1",
+      "location": "# Suspected misprints",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "increase the framerate from 12 FPS to 25, to match our real videos",
+      "sourceLocator": "App. F.1",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "24 frames at 12 fps and 50 at 25 fps are both 2 s; the paragraph itself explains the change",
+      "proposedFix": "Describe as unclear wording, not a contradiction",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/doersch2022-tap-vid.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c151",
+      "claim": "Repository facts on the metrics: strict test, query frame excluded, first-mode bug before 3c12755, pooling per video, direct resize, raster coordinates, README rule on independent queries",
+      "location": "# Repository facts",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "fact about a repository, not in the cached paper; read at the named commits through the GitHub API and run against an own implementation",
+      "proposedFix": "keep under a heading that separates it from the paper",
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API, 2027-01-01; commits named in the note",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c152",
+      "claim": "Repository facts on TAP-Net: 100 x Huber, logit above 0, unit-length features, factor 10, no ReLU on the cost volume, 48 px at 256x256, 100,000 steps",
+      "location": "# Repository facts",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "fact about a repository, not in the cached paper; read at the named commits through the GitHub API",
+      "proposedFix": "keep under a heading that separates it from the paper",
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API, 2027-01-01; commits named in the note",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The wrong bold value in Table 4 (RGB-Stacking OA 90.4 against 90.9) and its conflict with the caption were missing",
+      "location": "# Suspected misprints",
+      "sourceQuote": "53.0 69.1 90.9 71.3 87.7",
+      "sourceLocator": "Table 4",
+      "sourceId": "doersch2022-tap-vid",
+      "proposedFix": "Add to item 6",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/doersch2022-tap-vid.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "What the released evaluator does where the paper is silent was missing",
+      "location": "# Repository facts",
+      "sourceQuote": "Code and data are available at the following URL",
+      "sourceLocator": "Abstract",
+      "sourceId": "doersch2022-tap-vid",
+      "proposedFix": "Add a section",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/doersch2022-tap-vid.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Equations, tables and Fig. 6 read on rendered pages; metrics implemented and compared with the released evaluator at three commits on synthetic tracks; loss scale checked. Corrections applied to the note in the same run."
+}

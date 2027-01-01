@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "0adf15285056270acf425cd4cde517866a29cff450098dffa6b336656254b074",
+  "pageHash": "71221f6827eab7a05f542a93d048b2f63cc0228bdf5bbced7d7d5c55120895c4",
   "sources": [
     {
       "id": "teed2020-raft",
@@ -39,11 +39,26 @@
       "id": "lipson2021-raft-stereo",
       "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.pdf",
       "cacheHash": "5867f5510ebe460a241e4a44c60f79bdf9988859c626c9b49f484435361a5732"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.txt",
+      "cacheHash": "c3bb4f611fd843d760f46e87850c33e9afd7ee39d979d2ea2d5681801864957d"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.html",
+      "cacheHash": "8aa65c83bbe7d9d6ed5644e9f04316be32c0a5c4d85815a333999fd5b9831dfa"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.pdf",
+      "cacheHash": "408b59f2860fe32fe7c2835d911a87c0624f5ab2e16360b54dd587cd4a6ef965"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 38,
+    "match": 39,
     "derived": 1,
     "mismatch": 0,
     "not-in-source": 0,
@@ -353,6 +368,14 @@
       "sourceLocator": "RAFT-Stereo §1",
       "sourceId": "lipson2021-raft-stereo",
       "quoteVerified": true
+    },
+    {
+      "id": "r101",
+      "claim": "relation feeds_into cotracker (confidence medium); caution: 'Takes RAFT's correlation lookup and iterated updates; the update network is a transformer and the task is point tracking.'",
+      "sourceQuote": "also uses 4D cost volumes and iterated updates but is applied to tracking",
+      "sourceLocator": "§2; §3.1 \"similar to RAFT\"",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -405,5 +428,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "frontmatter change only (edge to raft-stereo) on 2027-01-01: the new relation was checked; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "frontmatter change only (edge to cotracker) on 2027-01-01: the new relation was checked; other items carried over from the run of the same day and from 2026-12-22 (claude-opus-5-6)"
 }

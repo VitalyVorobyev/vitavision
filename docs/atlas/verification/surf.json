@@ -1,9 +1,9 @@
 {
   "slug": "surf",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "67d376adf3c3ffc262a3104d130588c30692cd0b1cdf0814935a766dc3524894",
+  "pageHash": "0814448dc8ec4fb13e3faa7f66d119b88f7f0d03461ecb138750b70ae681c7f6",
   "sources": [
     {
       "id": "bay2006-surf",
@@ -46,6 +46,16 @@
       "cacheHash": "f5cd97ab447857694bce52c7bef16d436068f4e3f52a264ee5fe63e78223d3f1"
     },
     {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.txt",
+      "cacheHash": "1f01061064761b8e6996536e527f8f02a3625458c38908ceaac44185e21b0465"
+    },
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.pdf",
+      "cacheHash": "a6cc91aea95a13c18d7e6d1bf24aa199a2def841879d32d84a0a4198c739e574"
+    },
+    {
       "id": "rublee2011-orb",
       "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
       "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
@@ -58,9 +68,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 52,
-    "derived": 7,
-    "mismatch": 0,
+    "match": 60,
+    "derived": 11,
+    "mismatch": 3,
     "not-in-source": 1,
     "unverifiable": 0
   },
@@ -480,6 +490,70 @@
       "sourceLocator": "References [2]",
       "sourceId": "bay2006-surf",
       "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "relation compared_with brisk (confidence high); caution: Measured with the original SURF library; the order changes with the sequence.",
+      "sourceQuote": "as well as SURF (original implementation). Our evalua-",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Blur result attributed to the sensitivity of the FAST score, compared with blob-like detectors",
+      "sourceQuote": "tive to blur than blob-like detectors. We therefore also show",
+      "sourceLocator": "§4.2, p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "In-plane rotation: BRISK higher than SURF (0.63 against 0.53 at 0.4)",
+      "sourceQuote": "pure in-plane rotation very well and better than SURF.",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "667 ms for 1557 SURF keypoints, 39.3 ms for 1051 BRISK keypoints; 0.43 and 0.037 ms per keypoint",
+      "sourceQuote": "667.0 39.28",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "One core of a 2.67 GHz i7 laptop, 100 runs",
+      "sourceQuote": "core i7 2.67 GHz processor (only using one core, however)",
+      "sourceLocator": "§4.3, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Matching 66.2 against 20.6 ns per comparison",
+      "sourceQuote": "67.12 66.20 20.55",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Standard SURF descriptor has 64 dimensions",
+      "sourceQuote": "speed. Moreover, only 64 dimensions are used, reducing the time for feature com-",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "BRISK descriptor is 64 bytes, compared by Hamming distance",
+      "sourceQuote": "a bit-string of length 512. The bit-string of BRIEF64 also",
+      "sourceLocator": "§3.2.2, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -545,6 +619,42 @@
       "sourceId": "rublee2011-orb",
       "quoteVerified": true,
       "note": "256 bits = 32 bytes; SURF 64 dims × 4-byte float = 256 bytes (assumes float32 storage, not stated in Bay et al.). Correct."
+    },
+    {
+      "id": "c064",
+      "claim": "Leuven: repeatability of SURF higher on all five pairs by 5 to 10 points",
+      "sourceQuote": "equivalent repeatability as the SURF detector as long as the",
+      "sourceLocator": "Fig. 5(d), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "vector bars: 6.3, 10.3, 8.6, 8.8, 4.7"
+    },
+    {
+      "id": "c068",
+      "claim": "Wall 43 against 33 % at 60 degrees; Graffiti 59 against 56 % and 29 against 22 %; Boat 1-4 recall 0.38 against 0.27",
+      "sourceQuote": "equivalent repeatability as the SURF detector as long as the",
+      "sourceLocator": "Figs. 5, 6, p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "43.2/33.4; 58.7/56.3; 29.1/21.8; 0.380/0.271"
+    },
+    {
+      "id": "c069",
+      "claim": "Blur: 0.64 against 0.42 on Bikes 1-4, 0.29 against 0.14 on Trees 1-4",
+      "sourceQuote": "recall curves using threshold-based similarity matching for",
+      "sourceLocator": "Fig. 6(e), (f), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "0.638/0.424, 0.287/0.137"
+    },
+    {
+      "id": "c074",
+      "claim": "Factor 17 in total, 6.3 for detection alone",
+      "sourceQuote": "1611 107.9 17.20",
+      "sourceLocator": "Table 1, p. 7",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "16.98 and 6.27"
     }
   ],
   "findings": [
@@ -565,8 +675,62 @@
         "ref": "labelled editorial; page label",
         "date": "2026-12-22"
       }
+    },
+    {
+      "id": "c065",
+      "claim": "\"The whole pipeline reverses the order on Leuven 1-4\"",
+      "location": "When to choose SURF over BRISK, Brightness change",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "recall curves using threshold-based similarity matching for",
+      "sourceLocator": "Fig. 6(g), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "True at 1 - precision = 0.4 (0.33 against 0.44); SURF is above BRISK between 0.48 and 0.85.",
+      "proposedFix": "Give the values and the crossing.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/surf.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "On Boat, SURF repeatability is higher at every scale change, 73 against 61 % at about 2.3",
+      "location": "When to choose SURF over BRISK, Scale and viewpoint",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "equivalent repeatability as the SURF detector as long as the",
+      "sourceLocator": "Fig. 5(c), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "75.6 against 75.1 at 1.1 is a tie within the reading; the bar sits at 2.36.",
+      "proposedFix": "Higher from 1.4 up; about 2.4.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/surf.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "Viewpoint change described by repeatability only",
+      "location": "When to choose SURF over BRISK, Scale and viewpoint",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "recall curves using threshold-based similarity matching for",
+      "sourceLocator": "Fig. 6(a), (b), p. 6",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "The pipeline result for viewpoint is left out: Graffiti 1-3 near 0 for SURF against 0.22, Wall 1-4 0.53 against 0.35.",
+      "proposedFix": "Add both.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/surf.md",
+        "date": "2027-01-01"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "2027-01-01: section When to choose SURF over BRISK, its relation and reference verified (c063-c077); mismatch items describe the section before the correction. Other items carried over from 2026-12-22.; 2027-01-01: prerequisite local-feature-detection added (the survey covers this page), frontmatter line only, hash refreshed"
 }

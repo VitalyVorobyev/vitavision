@@ -1,0 +1,545 @@
+{
+  "slug": "alcantarilla2012-kaze",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "6b08a8c8ea5a75f3e615c42655a49ad8124209b66f2963b66268592ea73af288",
+  "sources": [
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.txt",
+      "cacheHash": "1ac1bd9844539d878e950ead3c252b05346238e5b1fbaa48d4f81256f58cd007"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.pdf",
+      "cacheHash": "bf76297e13f6064de7c7af4a02cf1183ddeacfc763e177ccc78206ff6f12b2ca"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 28,
+    "derived": 9,
+    "mismatch": 9,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Eq. 1 dL/dt = div(c grad L)",
+      "sourceQuote": "= div (c (x, y, t) · ∇L) ,",
+      "sourceLocator": "Eq. 1, p. 217",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Eq. 2 c = g(|grad L_sigma|)",
+      "sourceQuote": "c (x, y, t) = g (|∇Lσ (x, y, t)|) ,",
+      "sourceLocator": "Eq. 2, p. 217",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Eqs. 3, 4: g1, g2, g3 with constant 3.315 and exponent 8",
+      "sourceQuote": "two different formulations for the",
+      "sourceLocator": "Eqs. 3, 4, p. 217",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "g1 promotes high-contrast edges, g2 wide regions",
+      "sourceQuote": "tion g1 promotes high-contrast edges, whereas g2 promotes wide regions over smaller",
+      "sourceLocator": "§3.1, p. 217",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "k is the 70 % percentile of the gradient histogram of a smoothed image",
+      "sourceQuote": "value for k as the 70% percentile of the gradient histogram of a smoothed version",
+      "sourceLocator": "§3.1, p. 218",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "k is computed once from the base image smoothed with sigma_0",
+      "sourceQuote": "dard deviation σ0 to reduce noise and possible image artefacts. From that base image",
+      "sourceLocator": "§4.1, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Eqs. 5, 6, 9: semi-implicit step with the inverse of I - tau sum A_l",
+      "sourceQuote": "where Al is a matrix that encodes the image conductivities for each dimension. In the",
+      "sourceLocator": "Eqs. 5, 6, 9, pp. 218, 220",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Scheme absolutely stable; discrete nonlinear scale space for arbitrarily large steps",
+      "sourceQuote": "a discrete nonlinear diffusion scale-space for arbitrarily large time steps. In the semi-",
+      "sourceLocator": "§3.2, p. 218",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "No down-sampling between octaves",
+      "sourceQuote": "with the original image resolution, without performing any downsampling at each new",
+      "sourceLocator": "§4.1, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 8 and t = sigma^2/2; the times do not give the Gaussian image",
+      "sourceQuote": "set of evolution times from which we build the nonlinear scale space. In general, in the",
+      "sourceLocator": "§4.1, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 7, N the total number of filtered images",
+      "sourceQuote": "where σ0 is the base scale level and N is the total number of filtered images. Now, we",
+      "sourceLocator": "Eq. 7, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 10 multiplies the determinant by sigma^2",
+      "sourceQuote": "LHessian = σ 2",
+      "sourceLocator": "Eq. 10, p. 220",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Search in all filtered images except i = 0 and i = N, window sigma_i x sigma_i on three levels",
+      "sourceQuote": "in all the filtered images except i = 0 and i = N",
+      "sourceLocator": "§4.2, p. 220",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "3 x 3 Scharr filters with derivative step sigma_i, second derivatives by consecutive filters",
+      "sourceQuote": "Scharr filters of different derivative step sizes σi . Second order derivatives are approx-",
+      "sourceLocator": "§4.2, p. 221",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Orientation: radius 6 sigma_i, step sigma_i, segment pi/3",
+      "sourceQuote": "of radius 6σi with a sampling step of size σi",
+      "sourceLocator": "§4.3, p. 221",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Descriptor: 24 sigma_i grid, 4 x 4 subregions of 9 sigma_i with an overlap of 2 sigma_i",
+      "sourceQuote": "into 4 × 4 subregions of size 9σi × 9σi with an overlap of 2σi",
+      "sourceLocator": "§4.3, p. 221",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "O = 4, S = 3",
+      "sourceQuote": "same number of scales O = 4, and sublevels S = 3 for the SIFT and KAZE cases",
+      "sourceLocator": "§5, p. 222",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Iguazu noise values 2.55, 12.75, 15.00, 51.00, 102, called variances",
+      "sourceQuote": "Image 4 ± N (0, 15.00), Image 5 ± N (0, 51.00) and Image 6 ± N (0, 102)",
+      "sourceLocator": "§5, p. 222",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Correspondence below 50 % overlap error",
+      "sourceQuote": "error between two regions is smaller than 50%, a correspondence is considered.",
+      "sourceLocator": "§5.1, p. 222",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Fig. 4 readings (eight rows)",
+      "sourceQuote": "Detector repeatability score for an overlap area error 50%",
+      "sourceLocator": "Fig. 4, p. 223",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Fig. 5 legends and highest recall",
+      "sourceQuote": "and the number of found correspondences",
+      "sourceLocator": "Fig. 5, p. 224",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Fig. 6(c) at ratio 0.8: 405, 378, 365, 308, 285, 215",
+      "sourceQuote": "yielding a higher number of inliers than their competitors",
+      "sourceLocator": "Fig. 6, p. 225",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Table 1: scale space 1.14 and 1.53 s",
+      "sourceQuote": "1.14 1.53",
+      "sourceLocator": "Table 1, p. 225",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Table 1: total 2.20 and 2.66 s; SURF 0.89, 0.63; SIFT 2.66, 2.77; STAR 0.25, 0.32",
+      "sourceQuote": "2.20 2.66",
+      "sourceLocator": "Table 1, p. 225",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Core 2 Duo 2.4 GHz laptop",
+      "sourceQuote": "Core 2 Duo 2.4GHz laptop computer",
+      "sourceLocator": "§5.4, p. 225",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "relation compared_with sift (confidence high), proposed",
+      "sourceQuote": "We take a similar approach as done in SIFT, discretizing the scale space in logarithmic",
+      "sourceLocator": "§4.1, p. 219; §5",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "relation compared_with surf (confidence high), proposed",
+      "sourceQuote": "Similar to SURF, we find the dominant orientation",
+      "sourceLocator": "§4.3, p. 221; §5",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "no typed relation to scale-space; prerequisite",
+      "sourceQuote": "with the convolution of the original image with a Gaussian of standard deviation",
+      "sourceLocator": "§4.1, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c029",
+      "claim": "Eqs. 6 and 9 are not the additive splitting; the matrix has five non-zero diagonals for m = 2",
+      "sourceQuote": "matrix is tridiagonal and diagonally dominant. Such systems can be solved very ef-",
+      "sourceLocator": "§3.2, p. 218; §5.4, p. 226",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "confirmed: assembled matrix has 5 diagonals; first-order expansion of the mean of inverses with step m tau equals that of Eq. 6; released code computes the mean with step 2 tau on half-sum conductivities"
+    },
+    {
+      "id": "c030",
+      "claim": "Level table for sigma_0 = 1.6, O = 4, S = 3",
+      "sourceQuote": "ti = 5.12",
+      "sourceLocator": "Fig. 2, p. 220",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "recomputed, all twelve times"
+    },
+    {
+      "id": "c031",
+      "claim": "One-step runs: mean, range, extrema, large steps, accuracy, explicit scheme",
+      "sourceQuote": "The semi-implicit scheme is absolutely stable for any step size. In addition, it creates",
+      "sourceLocator": "§3.2, p. 218",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "the script reproduced every number; an independent implementation on 64 x 64 and 16 x 16 images gives the same conclusions; 2000 further 1-D trials, no new extremum"
+    },
+    {
+      "id": "c032",
+      "claim": "Item 2: the overlap of 2 sigma_i does not give 24 sigma_i",
+      "sourceQuote": "into 4 × 4 subregions of size 9σi × 9σi with an overlap of 2σi",
+      "sourceLocator": "§4.3, p. 221",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "confirmed: 4 x 9 - 3 x 2 = 30; starts 5 apart give 9 + 15 = 24, the layout of the released code"
+    },
+    {
+      "id": "c033",
+      "claim": "Item 3: sigma^2 det H peaks at s/sqrt(3), sigma^4 det H at s",
+      "sourceQuote": "amplitude of spatial derivatives decrease with scale",
+      "sourceLocator": "Eq. 10, p. 220",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "confirmed numerically 0.577 and 1.000; released code uses sigma^4 with derivatives divided by the step"
+    },
+    {
+      "id": "c034",
+      "claim": "Item 4: sigma_2 in pixels gives corner weights near 1e-10",
+      "sourceQuote": "Then, each subregion vector is weighted using a Gaussian",
+      "sourceLocator": "§4.3, p. 221",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "2.2e-10; in units of subregions 0.41, as in the released code"
+    },
+    {
+      "id": "c035",
+      "claim": "Item 5: N + 1 values of i against O S pairs",
+      "sourceQuote": "where σ0 is the base scale level and N is the total number of filtered images. Now, we",
+      "sourceLocator": "Eq. 7, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "confirmed; the code numbers the levels 0 to O S - 1"
+    },
+    {
+      "id": "c036",
+      "claim": "KAZE takes 2.5 and 4.2 times SURF, 0.83 and 0.96 times SIFT",
+      "sourceQuote": "2.20 2.66",
+      "sourceLocator": "Table 1, p. 225",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "recomputed"
+    },
+    {
+      "id": "c037",
+      "claim": "Item 7: on Graffiti images 3-5 the margin is a few points",
+      "sourceQuote": "tors by a large margin for all the analyzed sequences",
+      "sourceLocator": "§5.1, p. 222",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "3.8, 2.9 and about 1 point over STAR"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c038",
+      "claim": "The Scharr normalisation is open and would change the scale factor of Eq. 10",
+      "location": "Suspected misprints, item 3",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "amplitude of spatial derivatives decrease with scale",
+      "sourceLocator": "Eq. 10, p. 220",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "With derivatives divided by the step, as in the released code, the factor is sigma^4; the printed sigma^2 normalises one second derivative only.",
+      "proposedFix": "State that sigma^4 is the form for true derivatives.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/alcantarilla2012-kaze.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c039",
+      "claim": "Iguazu: the numbers may be standard deviations",
+      "location": "Suspected misprints, item 6",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Image 4 ± N (0, 15.00), Image 5 ± N (0, 51.00) and Image 6 ± N (0, 102)",
+      "sourceLocator": "§5, p. 222",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "Released images differ from image 1 by 26, 35, 47, 62, 77 grey levels (standard deviation): neither reading fits.",
+      "proposedFix": "Record the measurement; the noise levels are not quotable.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/alcantarilla2012-kaze.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c040",
+      "claim": "KAZE finds about twice as many correspondences",
+      "location": "Reported results, precision-recall",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "number of found correspondences by KAZE is approximately two times higher than",
+      "sourceLocator": "Fig. 5, p. 224; §5.2, p. 223",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "Against SURF and SIFT only, and 1.5-1.9 on Boat; against STAR 1.0-1.2.",
+      "proposedFix": "Add the factors and STAR.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/alcantarilla2012-kaze.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c041",
+      "claim": "With g = 1 the framework gives the Gaussian scale space",
+      "location": "Nonlinear scale space",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "that we can obtain the equations for the Gaussian scale space by setting the diffusion",
+      "sourceLocator": "§4.1, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "The paper speaks of the equations. One discrete step per level keeps the variance but not the Gaussian shape (up to 0.68 of the peak for the splitting, 0.25 for Eq. 9).",
+      "proposedFix": "Say equations; add the check.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/alcantarilla2012-kaze.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c042",
+      "claim": "The splitting formula is written from background knowledge",
+      "location": "Nonlinear scale space",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "the AOS schemes computation for each image dimension, since AOS schemes split the",
+      "sourceLocator": "§5.4, p. 226",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "It can be derived and is what the released code computes.",
+      "proposedFix": "Add the derivation and the repository fact.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/alcantarilla2012-kaze.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "Fig. 4 table, before correction: Boat 4 SIFT 28 and KAZE g2 40, UBC 6 SURF 57",
+      "location": "Repeatability",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Detector repeatability score for an overlap area error 50%",
+      "sourceLocator": "Fig. 4, p. 223",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "Measured on the embedded plot: 28.7, 40.6, 57.6.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "Fig. 5 table, before correction: Graffiti KAZE 0.83-0.86, Iguazu STAR 0.43, UBC KAZE 0.97-0.99",
+      "location": "Precision-recall",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Recall vs 1-precision graphs for nearest neighbor matching strategy",
+      "sourceLocator": "Fig. 5, p. 224",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "Measured at the last marker: 0.823-0.854, 0.442, 0.965-0.984.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "Before correction: the README attributes Fast Explicit Diffusion to a BMVC 2013 paper",
+      "location": "Repository facts",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "It points to papers of BMVC 2013 and DAGM 2010.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "pablofdezalc/kaze@93f358f README.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "Before correction: weaker of two points on neighbouring levels; image of the detector derivatives not named",
+      "location": "Repository facts",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The same level counts too; the derivatives are taken on level i-1 smoothed with 1 px.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "pablofdezalc/kaze@93f358f src/lib/KAZE.cpp",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "State of the official code: owner, licence, commit, defaults that differ from the paper",
+      "location": "Parameters",
+      "sourceQuote": "www.robesafe.com/personal/pablo.alcantarilla/kaze.html",
+      "sourceLocator": "§5.4, p. 225",
+      "sourceId": "alcantarilla2012-kaze",
+      "proposedFix": "Add repository facts.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/alcantarilla2012-kaze.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The reason for stability and for the range and mean properties",
+      "location": "Nonlinear scale space",
+      "sourceQuote": "The semi-implicit scheme is absolutely stable for any step size. In addition, it creates",
+      "sourceLocator": "§3.2, p. 218",
+      "sourceId": "alcantarilla2012-kaze",
+      "proposedFix": "Add the non-negative, unit-row-sum argument.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/alcantarilla2012-kaze.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The conductivity tends to a constant for most pixels as the evolution proceeds",
+      "location": "Nonlinear scale space",
+      "sourceQuote": "through the nonlinear scale space the conductivity function tends to be constant for most",
+      "sourceLocator": "§4.1, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "proposedFix": "Add one sentence.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/alcantarilla2012-kaze.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass against the PDF on 2027-01-01, then corrections found while verifying the page: five figure readings and three repository facts. Mismatch items and omissions describe the note before the correction; the edited lines were re-read."
+}

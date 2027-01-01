@@ -16,6 +16,7 @@ export const narrativeLoaders: Record<string, () => Promise<GeneratedNarrativeMo
   "depth-becomes-general-geometry": () => import("./content/narratives/depth-becomes-general-geometry.ts"),
   "detection-removing-the-machinery": () => import("./content/narratives/detection-removing-the-machinery.ts"),
   "finding-a-chessboard": () => import("./content/narratives/finding-a-chessboard.ts"),
+  "finding-the-same-point-again": () => import("./content/narratives/finding-the-same-point-again.ts"),
   "forty-years-against-outliers": () => import("./content/narratives/forty-years-against-outliers.ts"),
   "foundation-models-for-vision": () => import("./content/narratives/foundation-models-for-vision.ts"),
   "four-answers-to-rectification": () => import("./content/narratives/four-answers-to-rectification.ts"),

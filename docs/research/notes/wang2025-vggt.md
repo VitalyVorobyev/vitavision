@@ -120,7 +120,7 @@ Domain: geometry
 arch_family: vit
 Primary source: this paper
 
-**Goal:** One large feed-forward transformer that, given 1–hundreds of views, predicts all key 3D quantities (camera intrinsics+extrinsics, depth maps, point maps, 3D point tracks) in one forward pass in under a second — eliminating the optimization post-processing that DUSt3R/MASt3R/VGGSfM require.
+**Goal:** One large feed-forward transformer that, given 1–hundreds of views, predicts all key 3D quantities (camera intrinsics+extrinsics, depth maps, point maps, and point tracks, which the abstract calls 3D and the tracking head outputs as 2D points, §3.1, §3.3) in one forward pass in under a second — eliminating the optimization post-processing that DUSt3R/MASt3R/VGGSfM require.
 
 **Architecture:**
 - Alternating-Attention (AA) transformer: 24 blocks alternating frame-wise self-attention and global self-attention; ViT-L scale (1024-dim, 16 heads, ~1.2B params total).

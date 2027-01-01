@@ -6,7 +6,7 @@ tags: ["optical-flow", "classical"]
 domain: features
 author: "Vitaly Vorobyev"
 difficulty: intermediate
-prerequisites: [image-gradient, structure-tensor, optical-flow]
+prerequisites: [image-gradient, structure-tensor, optical-flow, point-tracking]
 relations:
   - type: extended_by
     target: shi-tomasi-corner-detector

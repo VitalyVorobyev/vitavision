@@ -1,9 +1,9 @@
 {
   "slug": "dinov2",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "385f0b1d38abbab8f960f81ddd9707fdd33903ae0eb9c9911035c4d2e02364f5",
+  "pageHash": "a1a60a12a3419678e5eb1861708cd3c5842b4a43c2dd4daa85c16b65c28122d2",
   "sources": [
     {
       "id": "oquab2023-dinov2",
@@ -154,11 +154,26 @@
       "id": "wang2025-vggt",
       "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
       "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    },
+    {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.txt",
+      "cacheHash": "94b31c9c88914e4891e407c350606096b5ff868b3dbc57bcdb210e7207b4b160"
+    },
+    {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.html",
+      "cacheHash": "8ad617ed63e3d33993da73e89c7f18760f899577319655c64bfc2b44c4bcf41c"
+    },
+    {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.pdf",
+      "cacheHash": "9243778869375cf98c1354ce9c6f196eee674fef12df20facb3c42539578832f"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 64,
+    "match": 65,
     "derived": 6,
     "mismatch": 0,
     "not-in-source": 0,
@@ -676,6 +691,14 @@
       "sourceLocator": "§2 Related work; Tables 4-11 (MAE ViT-H/14 baseline)",
       "sourceId": "oquab2023-dinov2",
       "quoteVerified": true
+    },
+    {
+      "id": "r001",
+      "claim": "relation feeds_into roma (confidence high); caution: 'RoMa takes its coarse features from a frozen DINOv2 ViT-L/14; fine features come from a separate VGG19.'",
+      "sourceQuote": "We integrate frozen features from the foundation model DINOv2",
+      "sourceLocator": "§1 (a); §3.2; supp. §B (ViT-L-14)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -755,5 +778,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "frontmatter change only: new feeds_into edge to roma checked against the RoMa paper; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

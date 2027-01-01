@@ -1,0 +1,621 @@
+{
+  "slug": "mser",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "719e4fae5fea9f8829b82befbedc00e8f00d4fab969fcb38d50fc38d07352c4e",
+  "sources": [
+    {
+      "id": "matas2002-mser",
+      "cacheFile": "docs/papers/.cache/matas2002-mser.txt",
+      "cacheHash": "f364f0b1f16df665cd3462ad71fd154ea65358f785c2f8a15c8615fe9de5c3df"
+    },
+    {
+      "id": "matas2002-mser",
+      "cacheFile": "docs/papers/.cache/matas2002-mser.pdf",
+      "cacheHash": "e440b2a71df82c148fe368d420e6c15a0f1bb585d7a243b80f6505caaa4fbf1b"
+    },
+    {
+      "id": "mikolajczyk2005-affine-regions",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-affine-regions.txt",
+      "cacheHash": "328f83e74a03c78ccfae3d433d1488c8ccccdc6375bab7640357b6c7dcea89de"
+    },
+    {
+      "id": "mikolajczyk2005-affine-regions",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-affine-regions.pdf",
+      "cacheHash": "c4d0a33d9bbb44c6736f1fe7a39c36c65e1f379441f863dab54425b04a8aab69"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 45,
+    "derived": 16,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Image I: D subset Z^2 to totally ordered S, here {0..255}",
+      "sourceQuote": "exists. In this paper only S = {0, 1, . . . , 255} is considered, but extremal regions",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Output: seed pixel and threshold per region",
+      "sourceQuote": "output, each MSER is represented by position of a local intensity minimum (or maximum)",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Regions can be nested",
+      "sourceQuote": "thresholds exist and a system of nested subsets is output in this case. Finally we remark",
+      "sourceLocator": "§2, p. 388",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The image is not smoothed; regions of all sizes from one image",
+      "sourceQuote": "Multi-scale detection. Since no smoothing is involved, both very fine and very",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "4-neighbour adjacency",
+      "sourceQuote": "4-neighbourhoods are used, i.e. p, q ∈ D are adjacent (pAq) iff",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Outer boundary",
+      "sourceQuote": "Q is the set of pixels being adjacent to at least one pixel of Q but not belonging to Q.",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Extremal region, both strict inequalities",
+      "sourceQuote": "(maximum intensity region) or I(p) < I(q) (minimum intensity region).",
+      "sourceLocator": "Table 1, read as image",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Bright regions from the inverted image",
+      "sourceQuote": "maximal regions; minimal regions could be obtained by inverting the intensity of I and",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Components appear, grow and merge as t rises",
+      "sourceQuote": "black spots corresponding to local intensity minima will appear and grow. At some point",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "q = |Q_{i+D} \\ Q_{i-D}| / |Q_i|, local minimum",
+      "sourceQuote": "is a parameter of the method.",
+      "sourceLocator": "Table 1, read as image",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Counting sort",
+      "sourceQuote": "small, e.g. the typical {0, . . . , 255}, since the sort can be implemented as BINSORT [12].",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Union-find over components and areas in increasing order",
+      "sourceQuote": "After sorting, pixels are placed in the image (either in decreasing or increasing order) and",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "At a merge the larger component continues, the smaller ends",
+      "sourceQuote": "a function of intensity. A merge of two components is viewed as termination of existence",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Sort O(n) for a small range",
+      "sourceQuote": "sity. The computational complexity of this step is O(n) if the range of image values S is",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Union-find O(n log log n)",
+      "sourceQuote": "find algorithm [12]. The complexity of our union-find implementation is O(n log log n),",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Variants O(n alpha(n))",
+      "sourceQuote": "even faster (but more complex) connected component algorithms exist with O(nα(n)) complexity, where",
+      "sourceLocator": "footnote 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Closed under continuous coordinate maps and monotonic intensity maps",
+      "sourceQuote": "The set is closed under continuous (and thus perspective) transformation of image coor-",
+      "sourceLocator": "§1, p. 385",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Measurement regions: the region, hull scaled 1.5, 2, 3",
+      "sourceQuote": "DR itself, 1.5, 2 and 3 times scaled convex hull of the DR. Since matching is accomplished",
+      "sourceLocator": "§3, p. 388",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "216 invariants per scale, 864 in total",
+      "sourceQuote": "ants at each scale, i.e. a total of 864 measurements are used (i ∈ [1, 864]). The DRs with",
+      "sourceLocator": "§3, p. 388",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "k = 1 % of the number of regions",
+      "sourceQuote": "tally, we found that k set to 1% of the number of regions gives good results.",
+      "sourceLocator": "§3, p. 388",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Correlation over all rotations",
+      "sourceQuote": "resulting circular regions are correlated (for all relative rotations). This procedure is done",
+      "sourceLocator": "§3, p. 389",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "RANSAC on centres of gravity",
+      "sourceQuote": "Rough epipolar geometry (EG) is estimated by applying RANSAC to the centers of",
+      "sourceLocator": "§3, p. 389",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Rough geometry guides a search along epipolar lines",
+      "sourceQuote": "the search for further region matches. It restricts location to epipolar lines and provides",
+      "sourceLocator": "§1, p. 385",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Second RANSAC, narrow threshold",
+      "sourceQuote": "step, RANSAC is applied again, but this time with a very narrow threshold. The final im-",
+      "sourceLocator": "§3, p. 389",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Hull centres, then linear eight-point fit",
+      "sourceQuote": "are precise enough. The precision of the final EG, estimated linearly by the eight point",
+      "sourceLocator": "§3, p. 389",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "0.14 s on 530x350, Athlon XP 1600+",
+      "sourceQuote": "tion takes only 0.14 seconds on a Linux PC with the Athlon XP 1600+ processor for an",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "63 to 185 correspondences, 0.08 to 0.09 pixels",
+      "sourceQuote": "Table 3: Experimental results. For details see the text, at the beginning of Section 4.",
+      "sourceLocator": "Table 3, read as image",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Six detectors, authors' binaries and default parameters",
+      "sourceQuote": "the default parameters supplied by the authors. To give",
+      "sourceLocator": "§4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Ellipse with the same first and second moments",
+      "sourceQuote": "first and second moments as the originally detected",
+      "sourceLocator": "§2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Overlap threshold 40 %, radius 30 pixels",
+      "sourceQuote": "a radius of 30 pixels, and check the repeatability of",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Repeatability: correspondences over the smaller number of regions in the common part",
+      "sourceQuote": "computed as the ratio between the number of region-to-",
+      "sourceLocator": "§4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Graffiti and Wall: MSER highest at all angles",
+      "sourceQuote": "MSER detector for both scene types. This is due to",
+      "sourceLocator": "§4.2, Figs. 13, 14 read as images",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Leuven: MSER highest at all levels",
+      "sourceQuote": "illumination changes, although the MSER obtains the",
+      "sourceLocator": "§4.2, Fig. 20 read as image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Boat and Bark: Hessian-Affine at all levels",
+      "sourceQuote": "followed by MSER and Harris-Affine detectors. This",
+      "sourceLocator": "§4.2, Figs. 15, 16 read as images",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Bikes: Hessian-Affine at all levels, MSER second to fifth; Trees: Hessian-Affine 2 to 5, Harris-Affine 6, MSER third",
+      "sourceQuote": "blur, except for the MSER detector, which is clearly",
+      "sourceLocator": "§4.2, Figs. 17, 18 read as images",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "UBC: Hessian-Affine at all levels, MSER third to fifth",
+      "sourceQuote": "JPEG compression sequence from Fig. 9(g). For this",
+      "sourceLocator": "§4.2, Fig. 19 read as image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Order depends on the overlap threshold: led to 40 %, tied at 50 %, below at 60 %",
+      "sourceQuote": "with increasing overlap error, which means that these",
+      "sourceLocator": "§4.3, Fig. 21(a) read as image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "No detector best for all scenes and changes",
+      "sourceQuote": "There does not exist one detector which outperforms",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Valid for planar scenes or a fixed camera centre",
+      "sourceQuote": "are only valid for planar scenes or in the case of camera",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "40 degree Graffiti pair: MSER and IBR highest share of correct matches among the first 100 or so",
+      "sourceQuote": "MSER and IBR provide a large number of correct",
+      "sourceLocator": "§5, Fig. 22(a) read as image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "0.66 s, 1.43 s, 2.73 s; Pentium 4 2 GHz, 800x640, code not heavily optimised",
+      "sourceQuote": "have all been measured on a Pentium 4 2 GHz Linux",
+      "sourceLocator": "§3.1, Table 1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Blur: smooth boundaries, less accurate segmentation",
+      "sourceQuote": "because the region boundaries become smooth, and the",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "No orientation: ellipses matched up to a rotation",
+      "sourceQuote": "ellipses can only be matched up to a rotational",
+      "sourceLocator": "§2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Structure of a watershed algorithm, different output",
+      "sourceQuote": "[17] is essentially identical. However, the structure of the output of the two algorithms",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Needs only totally ordered values",
+      "sourceQuote": "that MSERs can be defined on any image (even high-dimensional) whose pixel values are",
+      "sourceLocator": "§2, p. 388",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "Region: any two pixels joined by a path inside Q",
+      "sourceQuote": "Region Q is a contiguous subset of D, i.e. for each p, q ∈ Q there is a sequence",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "\"Inside Q\" is needed for contiguity. Correct."
+    },
+    {
+      "id": "c009",
+      "claim": "Dark extremal regions are the components of {I<t}; max_Q I < t <= min_boundary I",
+      "sourceQuote": "Every extremal region is a connected component of a",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Checked against flood fill at all 256 thresholds."
+    },
+    {
+      "id": "c013",
+      "claim": "q = (|Q_{t+D}| - |Q_{t-D}|)/|Q_t|",
+      "sourceQuote": "of nested extremal regions, i.e.",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "By nesting."
+    },
+    {
+      "id": "c014",
+      "claim": "Index read as the threshold, Delta in grey levels",
+      "sourceQuote": "The process produces a data structure storing the area of each connected component as",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "The area is a function of intensity and Delta is in S."
+    },
+    {
+      "id": "c016",
+      "claim": "Figure: minima of q at t = 88 and t = 162 for Delta = 10, jump near t = 120",
+      "sourceQuote": "multiple stable",
+      "sourceLocator": "§2, p. 388",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Regenerated byte for byte. No raster content. Light panel in both themes, readable at 350 px. Mathtext labels replaced by plain text with a font fallback: they rendered with broken spacing where DejaVu Sans is missing."
+    },
+    {
+      "id": "c021",
+      "claim": "Convention: area 0 before the start, merged component after the end",
+      "sourceQuote": "with frame t corresponding to threshold t, we would see first a white image. Subsequently",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Marked as an implementation convention on the page."
+    },
+    {
+      "id": "c022",
+      "claim": "Flat square selected once iff contrast > 2 Delta; constant image none; whole image never",
+      "sourceQuote": "of thresholds that leaves the watershed basin effectively unchanged. Detection of MSER",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Plateau of c - 2 Delta thresholds with q = 0. Once the region is D, q cannot rise. Tested for contrasts 1 to 3 Delta + 5, Delta 1, 5, 10, 20, three offsets, both polarities, inner and border squares, a square larger than half the image."
+    },
+    {
+      "id": "c023",
+      "claim": "q >= 1 while t-D is before the start or t+D after the end",
+      "sourceQuote": "highly unstable – after merge, the region area jumps. In MSER detection, we seek a range",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "First case: numerator is the area at t+D. Second: the merged area exceeds twice the area at t. Asserted in the brute-force test."
+    },
+    {
+      "id": "c024",
+      "claim": "Bright output contains the background when the square is selected",
+      "sourceQuote": "(maximum intensity region) or I(p) < I(q) (minimum intensity region).",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Tested."
+    },
+    {
+      "id": "c025",
+      "claim": "Tie rules, plateau rule, exact fractions marked as conventions; pixel-wise comparison can depend on order",
+      "sourceQuote": "of the smaller component and an insertion of all pixels of the smaller component into the",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "The paper names no rule. Brute force without any pixel order gives the same output as the code."
+    },
+    {
+      "id": "c026",
+      "claim": "The definition would also let the smaller sequence report after a merge",
+      "sourceQuote": "of nested extremal regions, i.e.",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Any nested sequence is allowed."
+    },
+    {
+      "id": "c030",
+      "claim": "Cost of the page code: O(m|S|) storage and find operations",
+      "sourceQuote": "a function of intensity. A merge of two components is viewed as termination of existence",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "At most one entry per threshold and sequence. Measured on 800x640: 15.8 entries per pixel on noise, 1.3 on a smooth image."
+    },
+    {
+      "id": "c031",
+      "claim": "Delta, area limits, bound on q, duplicate removal absent from the paper; q > 1 possible",
+      "sourceQuote": "is a parameter of the method.",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Text searched. In the random test 4424 of 162068 regions had q > 1 and 295 were repeated."
+    },
+    {
+      "id": "c034",
+      "claim": "Table: offset, scaling, increasing maps, inversion, merged levels",
+      "sourceQuote": "Invariance to affine transformation of image intensities.",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Offset and integer scaling with a*Delta gave identical selections; fixed Delta did not. \"Only a subset\" changed to \"a subset, some can be lost\"; \"only offsets\" restricted to strictly increasing maps."
+    },
+    {
+      "id": "c035",
+      "claim": "Affine map leaves q unchanged in the continuous case; projective does not",
+      "sourceQuote": "Covariance to adjacency preserving (continuous) transformation T : D → D on",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Areas scale by |det A|. Labelled as derived."
+    },
+    {
+      "id": "c061",
+      "claim": "Code: sweep, stability test, flood fill",
+      "sourceQuote": "D, Rj ∩ Rk = ∅. In watershed computation, focus is on the thresholds where regions",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Printed snippet compiled without warnings. Equal to an independent brute force on 10000 random cases (both polarities, plateaus, 1-pixel sides, values to 255), and on flat, border, nested, equal and unequal separate squares, ramps, constant and empty images."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c015",
+      "claim": "Before correction: the area stays nearly constant inside one edge contrast; two flat stretches",
+      "location": "Figure, text and alt",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The computed area rises from 224 to 560 pixels in the first stretch. Now \"grows slowly\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c020",
+      "claim": "Before correction: q only where t-D and t+D both belong to the sequence; a flat dark square gives no region",
+      "location": "Procedure 5; conventions",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Both pages of definitions leave this open. Table 1 admits the empty set vacuously and the movie of thresholds starts white, so area 0 before the start is consistent. A nested sequence may continue into the merged region, so the merged component may give Q_{t+D}. With the old rule a flat square and the smaller of two flat squares were lost. Repository facts: OpenCV 1f6d728 modules/features/src/mser.cpp measures between the region at val+delta (through parents, so through merges) and the oldest region at val-delta, and a region without a child passes; VLFeat 1b9075f vl/mser.c uses (area(+delta) - area)/area through parents. Both find a flat square.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c033",
+      "claim": "Before correction: the paper calls \"the regions\" (read: extremal regions) invariant to affine intensity maps",
+      "location": "Changes of view and intensity",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "image coordinates and invariant to affine transformation of intensity. An efficient (near",
+      "sourceLocator": "§5, p. 392",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "The statement is about the MSERs. Corrected.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "Before correction: authors include those of MSER and of the two affine point detectors",
+      "location": "Reported results",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Kadir, T., Zisserman, A., and Brady, M. 2004. An affine invariant",
+      "sourceLocator": "References",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Tuytelaars and Van Gool (EBR, IBR), Kadir and Zisserman (salient regions) are authors too. Now \"all six detectors\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Full verification against both PDFs, plots and tables read as images. Rule for thresholds outside the life of a sequence changed and labelled as an implementation convention; page text, code and figure labels corrected. No relations; the survey links back to the page."
+}

@@ -56,6 +56,7 @@ import {
 } from "./build/atlas-entries.ts";
 import { makePrimaryYearResolver, makePrimaryDisplayResolver, collectUsedPrimaryIds } from "./build/primary-source.ts";
 import { buildScholarlyIndex, emitScholarlyIndex } from "./build/scholarly.ts";
+import { emitFamilies, loadFamilies } from "./build/families.ts";
 import type {
     ScholarlyPageInput,
     ScholarlyPaperInput,
@@ -339,6 +340,7 @@ async function main(): Promise<void> {
     );
 
     emitContentGraph(contentGraph, GENERATED_DIR);
+    emitFamilies(loadFamilies(), GENERATED_DIR);
 
     const searchEntries: SearchEntry[] = [
         ...buildAtlasSearchEntries(algorithmPages, modelPages, conceptPages, resolvePrimary),

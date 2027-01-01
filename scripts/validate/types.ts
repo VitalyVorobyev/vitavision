@@ -106,6 +106,8 @@ export interface ValidationContext {
     /** Tag slugs declared in content/tags.yaml, or `null` when the file is
      *  absent or has no `tags` key (both cases skip Rule 8 entirely). */
     tagsYamlSlugs: Set<string> | null;
+    /** Raw content/families.yaml text; `null` only in test fixtures without one (Rule 19 skips). */
+    familiesYamlText: string | null;
 
     /** Raw (gray-matter parsed, NOT zod-validated) blog/demo entries — schema
      *  errors are a rule (`rules/schemas.ts`), not a context-build failure,

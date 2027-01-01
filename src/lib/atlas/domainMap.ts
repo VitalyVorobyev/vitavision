@@ -11,11 +11,29 @@
 // other page, so it is not counted twice). Edges are undirected for the map.
 
 import { domainOrder } from "../../components/algorithms/domainLabels.ts";
+import { forEachForwardEdge } from "./atlasEdges.ts";
+import {
+    CLUSTER_LABEL_GEOMETRY,
+    CLUSTER_PAGE_KINDS,
+    byTitle,
+    footprint,
+    labelBox,
+    labelInside,
+    labelWidth,
+    lcg,
+    linkCounter,
+    linkThreshold,
+    strongLinks,
+    type ClusterLink,
+    type ClusterPage,
+    type ClusterPageKind,
+} from "./clusterMap.ts";
 import { domainLabel } from "./domainOptions.ts";
 
-export type DomainPageKind = "algorithm" | "model" | "concept";
+export { footprint, labelInside, linkThreshold };
+export type DomainPageKind = ClusterPageKind;
 
-export const DOMAIN_PAGE_KINDS: readonly DomainPageKind[] = ["algorithm", "model", "concept"];
+export const DOMAIN_PAGE_KINDS = CLUSTER_PAGE_KINDS;
 
 /** What the aggregation reads from an index entry. */
 export interface DomainPageInput {
@@ -30,11 +48,7 @@ export interface DomainEdgeInput {
     relations: readonly { target: string; mirrored?: boolean | undefined }[];
 }
 
-export interface DomainPage {
-    slug: string;
-    title: string;
-    kind: DomainPageKind;
-}
+export type DomainPage = ClusterPage;
 
 export interface DomainCluster {
     domain: string;
@@ -46,13 +60,7 @@ export interface DomainCluster {
 }
 
 /** An unordered domain pair, `a` before `b` in cluster order, with the edges crossing it. */
-export interface DomainLink {
-    a: string;
-    b: string;
-    relations: number;
-    prerequisites: number;
-    count: number;
-}
+export type DomainLink = ClusterLink;
 
 export interface DomainMapData {
     /** Largest first; ties in the Atlas's canonical domain order. */
@@ -64,9 +72,6 @@ export interface DomainMapData {
     /** Edges whose ends are in different domains (the sum of `links[].count`). */
     across: number;
 }
-
-const byTitle = (a: { title: string }, b: { title: string }) =>
-    a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
 
 function canonicalRank(domain: string): number {
     const i = (domainOrder as readonly string[]).indexOf(domain);
@@ -106,42 +111,12 @@ export function aggregateDomains(
     for (const cluster of ordered) cluster.pages.sort(byTitle);
     const rank = new Map(ordered.map((c, i) => [c.domain, i]));
 
-    const pairs = new Map<string, DomainLink>();
-    let within = 0;
-    let across = 0;
-    const count = (from: string, to: string, field: "relations" | "prerequisites") => {
-        const da = domainOf.get(from);
-        const db = domainOf.get(to);
-        if (!da || !db) return;
-        if (da === db) {
-            within += 1;
-            return;
-        }
-        across += 1;
-        const [a, b] = rank.get(da)! < rank.get(db)! ? [da, db] : [db, da];
-        const key = `${a} ${b}`;
-        const link = pairs.get(key) ?? { a, b, relations: 0, prerequisites: 0, count: 0 };
-        link[field] += 1;
-        link.count += 1;
-        pairs.set(key, link);
-    };
-    for (const [slug, edges] of Object.entries(forward)) {
-        for (const target of edges.prerequisites) count(slug, target, "prerequisites");
-        for (const rel of edges.relations) if (!rel.mirrored) count(slug, rel.target, "relations");
-    }
-
-    const links = [...pairs.values()].sort(
-        (x, y) => y.count - x.count || rank.get(x.a)! - rank.get(y.a)! || rank.get(x.b)! - rank.get(y.b)!,
-    );
-    return { clusters: ordered, links, within, across };
-}
-
-/** Median of the pair counts — the least weight a link needs to be drawn. */
-export function linkThreshold(links: readonly DomainLink[]): number {
-    if (links.length === 0) return Infinity;
-    const counts = links.map((l) => l.count).sort((x, y) => x - y);
-    const mid = Math.floor(counts.length / 2);
-    return counts.length % 2 === 1 ? counts[mid]! : (counts[mid - 1]! + counts[mid]!) / 2;
+    const counter = linkCounter(domainOf, rank);
+    forEachForwardEdge(forward, (from, to, relation) => {
+        counter.add(from, to, relation ? "relations" : "prerequisites");
+    });
+    const within = [...counter.within.values()].reduce((sum, n) => sum + n, 0);
+    return { clusters: ordered, links: counter.links(), within, across: counter.across() };
 }
 
 /**
@@ -149,14 +124,10 @@ export function linkThreshold(links: readonly DomainLink[]): number {
  * strongest link, so no cluster floats free of the rest. Strongest first.
  */
 export function drawnLinks(data: Pick<DomainMapData, "clusters" | "links">): DomainLink[] {
-    const threshold = linkThreshold(data.links);
-    const keep = new Set<DomainLink>(data.links.filter((l) => l.count >= threshold));
-    for (const { domain } of data.clusters) {
-        // `links` is strongest first, so the first link touching a domain is its strongest.
-        const strongest = data.links.find((l) => l.a === domain || l.b === domain);
-        if (strongest) keep.add(strongest);
-    }
-    return data.links.filter((l) => keep.has(l));
+    return strongLinks(
+        data.clusters.map((c) => c.domain),
+        data.links,
+    );
 }
 
 /** A cluster's pages bucketed by kind (algorithm, model, concept), empty kinds left out. */
@@ -170,14 +141,9 @@ export function pagesByKind(cluster: DomainCluster): { kind: DomainPageKind; pag
 
 /** Geometry shared with the renderer. */
 export const DOMAIN_MAP_GEOMETRY = {
+    ...CLUSTER_LABEL_GEOMETRY,
     /** Radius of the largest cluster; the others scale by √count so area follows page count. */
     maxRadius: 100,
-    labelFontPx: 12,
-    /** IBM Plex Mono advance width at `labelFontPx`. */
-    labelCharPx: 12 * 0.6,
-    /** From the circle's bottom to the label's top. */
-    labelGap: 7,
-    labelHeight: 14,
     /** Clear space kept around every cluster's footprint (circle + label). */
     pad: 10,
     margin: 8,
@@ -196,37 +162,6 @@ export interface DomainMapLayout {
     width: number;
     height: number;
     nodes: PlacedCluster[];
-}
-
-const labelWidth = (label: string) => label.length * G.labelCharPx;
-
-/**
- * Whether a cluster's name fits inside its circle, above the count: the name's line (its far
- * edge 13 px above the centre) must sit inside the circle with 5 px to spare on each side.
- * Otherwise the count stays inside and the name goes under the circle.
- */
-export function labelInside(r: number, label: string): boolean {
-    return r >= 28 && Math.sqrt(r * r - 13 * 13) - 5 >= labelWidth(label) / 2;
-}
-
-/** The rectangle under a circle that its name takes when the name does not fit inside. */
-function labelBox(node: PlacedCluster, label: string) {
-    const half = labelWidth(label) / 2;
-    const top = node.y + node.r + G.labelGap;
-    return { left: node.x - half, right: node.x + half, top, bottom: top + G.labelHeight };
-}
-
-/** The rectangle a cluster claims: its circle, and the name under it when that is outside. */
-export function footprint(node: PlacedCluster, label: string) {
-    const circle = { left: node.x - node.r, right: node.x + node.r, top: node.y - node.r, bottom: node.y + node.r };
-    if (labelInside(node.r, label)) return circle;
-    const box = labelBox(node, label);
-    return {
-        left: Math.min(circle.left, box.left),
-        right: Math.max(circle.right, box.right),
-        top: circle.top,
-        bottom: box.bottom,
-    };
 }
 
 const round1 = (v: number) => Math.round(v * 10) / 10;
@@ -253,15 +188,6 @@ function extentsOf(nodes: readonly PlacedCluster[], labels: readonly string[]): 
         const inside = labelInside(node.r, labels[i]!);
         return { half: f.right, below: f.bottom, nameHalf: inside ? 0 : labelWidth(labels[i]!) / 2 };
     });
-}
-
-/** Park–Miller minimal standard generator: a fixed sequence per seed, the same on every engine. */
-function lcg(seed: number): () => number {
-    let state = seed % 2147483647 || 1;
-    return () => {
-        state = (state * 16807) % 2147483647;
-        return (state - 1) / 2147483646;
-    };
 }
 
 /**

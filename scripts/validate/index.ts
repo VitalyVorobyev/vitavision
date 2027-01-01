@@ -33,6 +33,7 @@ import { blogStageRule } from "./rules/blog-stage.ts";
 import { labsRule } from "./rules/labs.ts";
 import { labGraphRule } from "./rules/lab-graph.ts";
 import { authorsRule } from "./rules/authors.ts";
+import { familiesRule } from "./rules/families.ts";
 
 export type { ValidateContentOptions };
 
@@ -65,6 +66,7 @@ export async function validateContent(options?: ValidateContentOptions): Promise
     all.push(...authorsRule(ctx)); // Rule 16: author registry integrity
     all.push(...labsRule(ctx)); // Rule 17: lab run table (algorithm ids, titles)
     all.push(...labGraphRule(ctx)); // Rule 18: lab builtOn graph + published relatedAtlas targets
+    all.push(...familiesRule(ctx)); // Rule 19: every published Atlas page in exactly one family
 
     const errors = all.filter((d) => d.level === "error").map((d) => d.message);
     const warnings = all.filter((d) => d.level === "warning").map((d) => d.message);

@@ -44,7 +44,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M11 Families and connections | Method families as clusters, a timeline, paths between two items | done |
 | M12 People, papers, narrative links | Full citation data, filters by family and task, shared stops | next |
 | M13 Blog drafts | Six full drafts under `/private` | done, the owner reviews and publishes |
-| M14 Two narratives | Subpixel accuracy; locate, measure, guide | next |
+| M14 Two narratives | Subpixel accuracy; locate, measure, guide | done |
 | M15 Coverage waves | Cached classics, then wave 10 | next |
 
 ### M6: front door and safe deploys

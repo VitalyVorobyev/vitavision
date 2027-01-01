@@ -3579,3 +3579,95 @@
   pdf: steger1996-curvilinear-report.pdf
   cites: [canny1986-edge]
   notes: "Technical report; distinct from the journal paper steger1998-curvilinear."
+
+- id: matas2002-mser
+  title: "Robust Wide Baseline Stereo from Maximally Stable Extremal Regions"
+  authors: ["J. Matas", "O. Chum", "M. Urban", "T. Pajdla"]
+  authorIds: [A5007656938, A5019409717, A5085167941, A5043222506]
+  year: 2002
+  venue: British Machine Vision Conference (BMVC)
+  url: https://bmva-archive.org.uk/bmvc/2002/papers/113/full_113.pdf
+  doi: "10.5244/C.16.36"
+  pdf: matas2002-mser.pdf
+  cites: []
+  notes: "The conference paper. The journal version is Image and Vision Computing 22(10), 2004, doi 10.1016/j.imavis.2004.02.006."
+
+- id: mikolajczyk2005-descriptors
+  title: "A performance evaluation of local descriptors"
+  authors: ["K. Mikolajczyk", "C. Schmid"]
+  authorIds: [A5024769212, A5110279104]
+  year: 2005
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://www.robots.ox.ac.uk/~vgg/research/affine/det_eval_files/mikolajczyk_pami2004.pdf
+  doi: "10.1109/tpami.2005.188"
+  pdf: mikolajczyk2005-descriptors.pdf
+  cites: [harris1988-corner, canny1986-edge, lowe2004-sift]
+
+- id: mikolajczyk2005-affine-regions
+  title: "A Comparison of Affine Region Detectors"
+  authors: ["K. Mikolajczyk", "T. Tuytelaars", "C. Schmid", "A. Zisserman", "J. Matas", "F. Schaffalitzky", "T. Kadir", "L. Van Gool"]
+  authorIds: [A5024769212, A5074816094, A5109890544, A5057678172, A5007656938, A5109051304, A5068774836, A5001254143]
+  year: 2005
+  venue: International Journal of Computer Vision
+  url: https://www.robots.ox.ac.uk/~vgg/research/affine/det_eval_files/vibes_ijcv2004.pdf
+  doi: "10.1007/s11263-005-3848-x"
+  pdf: mikolajczyk2005-affine-regions.pdf
+  cites: [harris1988-corner, canny1986-edge, lowe2004-sift, matas2002-mser, mikolajczyk2005-descriptors]
+
+- id: leutenegger2011-brisk
+  title: "BRISK: Binary Robust Invariant Scalable Keypoints"
+  authors: ["S. Leutenegger", "M. Chli", "R. Siegwart"]
+  authorIds: [A5006726091, A5055582765, A5083003222]
+  year: 2011
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/d66fc09b-57a1-40ec-b38c-28239a91c785/content
+  doi: "10.1109/iccv.2011.6126542"
+  pdf: leutenegger2011-brisk.pdf
+  cites: [calonder2010-brief, rosten2006-fast, bay2006-surf, harris1988-corner, lowe2004-sift, davison2007-monoslam]
+
+- id: alcantarilla2012-kaze
+  title: "KAZE Features"
+  authors: ["P. F. Alcantarilla", "A. Bartoli", "A. J. Davison"]
+  authorIds: [A5054810781, A5027206821, A5108137333]
+  year: 2012
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://www.doc.ic.ac.uk/~ajd/Publications/alcantarilla_etal_eccv2012.pdf
+  doi: "10.1007/978-3-642-33783-3_16"
+  pdf: alcantarilla2012-kaze.pdf
+  cites: [lowe2004-sift]
+
+- id: edstedt2024-roma
+  title: "RoMa: Robust Dense Feature Matching"
+  authors: ["J. Edstedt", "Q. Sun", "G. Bökman", "M. Wadenbäck", "M. Felsberg"]
+  authorIds: [A5056741172, A5064255140, A5084356187, A5052501521, A5042087981]
+  year: 2024
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://arxiv.org/pdf/2305.15404
+  arxiv: "2305.15404"
+  doi: "10.1109/cvpr52733.2024.01871"
+  pdf: edstedt2024-roma.pdf
+  cites: [bay2006-surf, lindeberg1994-scale-space, black1996-robust, lowe2004-sift, he2016-resnet, schonberger2016-colmap, detone2018-superpoint, sarlin2020-superglue, caron2021-dino, sun2021-loftr, he2021-mae, oquab2023-dinov2, lindenberger2023-lightglue]
+
+- id: doersch2023-tapir
+  title: "TAPIR: Tracking Any Point with per-frame Initialization and temporal Refinement"
+  authors: ["C. Doersch", "Y. Yang", "M. Vecerik", "D. Gokay", "A. Gupta", "Y. Aytar", "J. Carreira", "A. Zisserman"]
+  authorIds: [A5081047759, A5032877928, A5077133757, A5056410851, A5057909195, A5057678172]
+  year: 2023
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV)
+  url: https://arxiv.org/pdf/2306.08637
+  arxiv: "2306.08637"
+  doi: "10.1109/iccv51070.2023.00923"
+  pdf: doersch2023-tapir.pdf
+  cites: [horn1981-horn-schunck, bay2006-surf, newcombe2011-kinectfusion, lucas1981-lucas-kanade, lowe2004-sift, zhang2000-flexible, schonberger2016-colmap, detone2018-superpoint, teed2020-raft]
+
+- id: karaev2024-cotracker
+  title: "CoTracker: It Is Better to Track Together"
+  authors: ["N. Karaev", "I. Rocco", "B. Graham", "N. Neverova", "A. Vedaldi", "C. Rupprecht"]
+  authorIds: [A5005136810, A5058904682, A5036438597, A5060511349, A5083153177]
+  year: 2024
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://arxiv.org/pdf/2307.07635
+  arxiv: "2307.07635"
+  doi: "10.1007/978-3-031-73033-7_2"
+  pdf: karaev2024-cotracker.pdf
+  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, lowe2004-sift, vaswani2017-attention, carion2020-detr, teed2020-raft, darcet2023-registers, doersch2023-tapir]

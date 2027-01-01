@@ -1,9 +1,9 @@
 {
   "slug": "hand-eye-calibration",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "ac93e6451df42cd0e20446f3b22bd1d09fc6ead4bdc24eb0de6ec414ab1fd856",
+  "pageHash": "46aae2f01996eb09882e7d1fb257fe00fc20c422bf21e973da7db95ef70d68a7",
   "sources": [
     {
       "id": "horaud1995-hand-eye",
@@ -70,13 +70,33 @@
       "id": "chaumette2007-visual-servo-control-2",
       "cacheFile": "docs/papers/.cache/chaumette2007-visual-servo-control-2.pdf",
       "cacheHash": "1cec812588d7eca2ed1d18a0e8859e4a0d9f654e4fa8b9fd079f897cf42c689d"
+    },
+    {
+      "id": "park1994-axxb",
+      "cacheFile": "docs/papers/.cache/park1994-axxb.txt",
+      "cacheHash": "ad332ff0fbcc226cfa005ccc85f6e7aca292aca5970873a5ddd9d5930982db57"
+    },
+    {
+      "id": "park1994-axxb",
+      "cacheFile": "docs/papers/.cache/park1994-axxb.pdf",
+      "cacheHash": "a8827d5e2c305c13159a124114f9fc0397f8eb21b503ef43f756473eed9e211b"
+    },
+    {
+      "id": "strobl2006-optimal",
+      "cacheFile": "docs/papers/.cache/strobl2006-optimal.txt",
+      "cacheHash": "5a0b839afeab48aa2f141fdbe5f36a9a8314081facb1119294e3e3604c66fcad"
+    },
+    {
+      "id": "strobl2006-optimal",
+      "cacheFile": "docs/papers/.cache/strobl2006-optimal.pdf",
+      "cacheHash": "88b8106ffd0d0532b8ea6cdfc95585345ed71e6d3582322f6293343669b61b37"
     }
   ],
-  "status": "verified",
+  "status": "verified-with-findings",
   "counts": {
-    "match": 103,
-    "derived": 21,
-    "mismatch": 0,
+    "match": 113,
+    "derived": 23,
+    "mismatch": 1,
     "not-in-source": 0,
     "unverifiable": 0
   },
@@ -306,14 +326,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c035",
-      "claim": "camera motion is A in the papers of Horaud-Dornaika, Andreff et al. and Daniilidis, but B in the Tsai-Lenz page",
-      "sourceQuote": "the screw of a camera motion, and",
-      "sourceLocator": "Daniilidis Sec. 5 and Eq. 1; Horaud-Dornaika Sec. 2.1; Andreff Sec. 2.2; Tsai-Lenz Lemma I",
-      "sourceId": "daniilidis1999-hand-eye",
-      "quoteVerified": true
-    },
-    {
       "id": "c036",
       "claim": "R_A R_X = R_X R_B, (R_A - I) t_X = R_X t_B - t_A",
       "sourceQuote": "(RA − I)tX = RX tB − tA",
@@ -414,22 +426,6 @@
       "claim": "Taking the first motion to have non-zero translation lets u_a1 be a unit vector, so λ = ||t_a1||",
       "sourceQuote": "motion with non zero translation allows to arbitrarily choose",
       "sourceLocator": "Sec. 2.3, after Eq. 6",
-      "sourceId": "andreff2001-sfm",
-      "quoteVerified": true
-    },
-    {
-      "id": "c049",
-      "claim": "Tsai-Lenz, the closed-form method of Horaud-Dornaika, that of Dornaika-Horaud and the two-step solver of Andreff et al. all estimate rotation from the rotation equation alone and then solve a linear least-squares problem for translation (and scale)",
-      "sourceQuote": "least-squares problem that can be easily solved using standard linear",
-      "sourceLocator": "Dornaika-Horaud Sec. III.A; Horaud-Dornaika Sec. 5.1; Andreff Sec. 4.4; Tsai-Lenz Sec. II.B",
-      "sourceId": "dornaika1998-robot-world",
-      "quoteVerified": true
-    },
-    {
-      "id": "c050",
-      "claim": "rotation parameterisations: modified Rodrigues vector, unit quaternion, full orthogonal matrix R_x",
-      "sourceQuote": "Instead, we prefer to use orthogonal matrices, that are",
-      "sourceLocator": "Andreff Sec. 1; Horaud-Dornaika Sec. 5; Tsai-Lenz Eq. 9",
       "sourceId": "andreff2001-sfm",
       "quoteVerified": true
     },
@@ -786,14 +782,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c100",
-      "claim": "closed forms reduce to a 4 × 4 symmetric eigenproblem (Horaud-Dornaika, Dornaika-Horaud) or an SVD null space (Andreff et al., Daniilidis)",
-      "sourceQuote": "Therefore q Z is an eigenvector of the symmetric positive semi-",
-      "sourceLocator": "Sec. III.A; Horaud-Dornaika Sec. 5.1; Andreff Sec. 4.2; Daniilidis Sec. 6",
-      "sourceId": "dornaika1998-robot-world",
-      "quoteVerified": true
-    },
-    {
       "id": "c101",
       "claim": "Dornaika-Horaud assume C has full rank and describe rank-deficient configurations as very rare",
       "sourceQuote": "one may assume that C has always full rank. The function f (q X , q Z )",
@@ -904,6 +892,118 @@
       "sourceLocator": "HAL cover page",
       "sourceId": "chaumette2007-visual-servo-control-2",
       "quoteVerified": true
+    },
+    {
+      "id": "c126",
+      "claim": "camera motion is A in the papers of Horaud-Dornaika, Andreff et al. and Daniilidis, but B in the paper of Park and Martin and in the Tsai-Lenz and Daniilidis pages",
+      "sourceQuote": "orientation of the sensor frame relative to the wrist frame. Calibration",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c127",
+      "claim": "Tsai-Lenz, Park-Martin, the closed forms of Horaud-Dornaika and Dornaika-Horaud and the two-step solver of Andreff et al. estimate rotation from the rotation equation alone, then a linear least-squares translation",
+      "sourceQuote": "generated are independent of the choice of length scale for physical",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c128",
+      "claim": "Rotation parameterisations: modified Rodrigues vector, rotation logarithm (axis vector of length angle), unit quaternion, full orthogonal matrix",
+      "sourceQuote": "set the inverse of the exponential map, or logarithm, is well-defined:",
+      "sourceLocator": "Lemma 2, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c129",
+      "claim": "Closed forms reduce to a 4 x 4 symmetric eigenproblem, an SVD null space, or a 3 x 3 inverse matrix square root (Park-Martin)",
+      "sourceQuote": "where the square root is the symmetric, positive definite square root",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c130",
+      "claim": "Park-Martin row: camera-to-hand X; two motions with non-parallel axes determine X, the printed formula needs three with independent axes; rotation from logarithms, then linear translation",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "§III-§V",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c131",
+      "claim": "Strobl-Hirzinger row: X and Z from AX = ZB, AX = XB variant also run; n >= 3 stations, two movements with non-parallel axes; camera poses exact; iterative fit with re-estimated weight",
+      "sourceQuote": "at least n = 3 stations – specifically two movements with",
+      "sourceLocator": "§II-§IV",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c132",
+      "claim": "Park-Martin frames: A hand motion, B camera motion, X camera frame relative to the hand frame, camera to hand coordinates, AX = XB",
+      "sourceQuote": "orientation of the sensor frame relative to the wrist frame. Calibration",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c133",
+      "claim": "Strobl-Hirzinger frames: A_i camera pose in world, B_i TCP pose in base, X TCP to camera, Z base to world",
+      "sourceQuote": "are the eye-hand and world-base transformations to be",
+      "sourceLocator": "§I item 2; Eq. 1, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c134",
+      "claim": "Strobl-Hirzinger also write AX = XB with either motion on the left",
+      "sourceQuote": "classical approach. Early solutions regard the rotational part",
+      "sourceLocator": "§I item 1 (TCP motion left); Eq. 3 (camera motion left)",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c135",
+      "claim": "Strobl-Hirzinger fit X and Z to the measured robot poses by iterative minimisation of rotation angles and translation distances",
+      "sourceQuote": "Numerical optimization procedures are to be applied to find",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c137",
+      "claim": "Strobl-Hirzinger: at least three stations, two movements with non-parallel axes",
+      "sourceQuote": "at least n = 3 stations – specifically two movements with",
+      "sourceLocator": "§II, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c138",
+      "claim": "Strobl-Hirzinger take the robot pose as the only noisy measurement",
+      "sourceQuote": "much larger than the ones in",
+      "sourceLocator": "§II-C, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c140",
+      "claim": "Where it appears: Park-Martin and Strobl-Hirzinger bullets",
+      "sourceQuote": "this is here the only required parameter for optimal estimation.",
+      "sourceLocator": "§III; Park-Martin §IV",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c141",
+      "claim": "References 7 and 8",
+      "sourceQuote": "TRANSACTIONS ON ROBOTICS AND AUTOMATION, VOL. 10, NO. 5, OCTOBER 1994",
+      "sourceLocator": "running head; Strobl-Hirzinger title page",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -924,15 +1024,6 @@
       "sourceId": "tsai1989-handeye",
       "quoteVerified": true,
       "note": "Correct."
-    },
-    {
-      "id": "c022",
-      "claim": "All five treat the camera as already calibrated for intrinsics except Horaud-Dornaika's MY = M'YB form, which uses the perspective matrices directly",
-      "sourceQuote": "uses the 3×4 perspective matrices available with camera",
-      "sourceLocator": "Sec. 8; Tsai-Lenz p. 348 (extrinsic calibration); Dornaika-Horaud Sec. II; Andreff Sec. 2.3",
-      "sourceId": "horaud1995-hand-eye",
-      "quoteVerified": true,
-      "note": "Correct for the formulations. Daniilidis also runs his solver on the MY form (his Eq. 5-6 and 'projective mode'), but that is Horaud-Dornaika's form."
     },
     {
       "id": "c030",
@@ -1070,15 +1161,6 @@
       "note": "Correct; the page's own rule. From q_Ai q_X = s_i q_Z q_Bi: conj(q_X) [conj(q_A1) q_Ai] q_X = s_1 s_i conj(q_B1) q_Bi, and conjugation keeps the scalar part, so the parts are equal when s_1 = s_i and opposite otherwise; the common sign s_1 goes into q_X or q_Z. Tested with random initial signs: exact recovery (to about 4e-6 degrees) in all 3600 noise-free sets of 4 or 10 stations. It fails only near a half-turn between stations 1 and i: see the omission."
     },
     {
-      "id": "c122",
-      "claim": "Statements about Tsai-Lenz are those of its own page; those about Daniilidis come from his page, except the Frame conventions row and the sentence on his simulations, which come from the paper. The visual-servoing bullet follows Chaumette-Hutchinson 2007.",
-      "sourceQuote": "by X the transformation from camera to gripper, by Ai the",
-      "sourceLocator": "Sec. 1; Sec. 7; Chaumette-Hutchinson Part II p. 116",
-      "sourceId": "daniilidis1999-hand-eye",
-      "quoteVerified": true,
-      "note": "Correct: every remaining statement about Daniilidis (two motion pairs with non-parallel screw axes, 6M x 8 null space plus quadratic, rank 6 to 5 for parallel axes and planar motion, joint solution) is on his page and agrees with his paper; the Tsai-Lenz statements are on the Tsai-Lenz page."
-    },
-    {
       "id": "c123",
       "claim": "The sign rule for AX = ZB quaternions is derived, not quoted.",
       "sourceQuote": "The matrix equation RA RX = RZ RB is equivalent to the following",
@@ -1095,9 +1177,64 @@
       "sourceId": "dornaika1998-robot-world",
       "quoteVerified": true,
       "note": "Correct: the scalar part of conj(q_A1) q_Ai is cos of half the inter-station angle, 0 at a half-turn, and the same identity holds with any station j of known sign as reference. In 1000 noise-free sets built with such a station, the test against station 1 was undecided every time and the comparison with another fixed station recovered X and Z exactly."
+    },
+    {
+      "id": "c125",
+      "claim": "All seven treat the camera as already calibrated for intrinsics (Park-Martin implicitly, camera motions given), except the MY = M'YB form",
+      "sourceQuote": "extrinsic parameters of the camera calibration process, cf. [19].",
+      "sourceLocator": "§II, p. 4648; Park-Martin §I",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Seven rows counted. Strobl-Hirzinger take camera poses from calibration; Park-Martin start from the sensor motion B and do not mention intrinsics. The other five as verified before."
+    },
+    {
+      "id": "c136",
+      "claim": "Park-Martin: two motions with non-parallel axes (Theorem 2), angles below pi, data that admit a solution; printed formula: three pairs asked for, independent axes also needed",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "Theorem 2; §V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Count from the paper; independence from rank M = 3, checked numerically."
+    },
+    {
+      "id": "c139",
+      "claim": "The re-estimated ratio rescales with the unit of length, so the converged estimate does not depend on the unit",
+      "sourceQuote": "optimally weight its objective",
+      "sourceLocator": "§III-D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "d/rho is invariant under a change of unit. Checked: mm and m runs agree to 1e-3 mm and 3e-6 after six rounds."
+    },
+    {
+      "id": "c142",
+      "claim": "Frontmatter: survey mainly from three papers and two published pages; Park-Martin and Strobl-Hirzinger statements come from those two papers",
+      "sourceQuote": "The hand-eye calibration problem consists of computing",
+      "sourceLocator": "whole papers",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true,
+      "note": "Provenance statement, consistent with the sources cited by the items."
     }
   ],
-  "findings": [],
+  "findings": [
+    {
+      "id": "c143",
+      "claim": "All seven treat the camera as already calibrated for intrinsics.",
+      "location": "Decision table",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "orientation of the sensor frame relative to the wrist frame. Calibration",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Park-Martin take sensor motions as given and say nothing about camera calibration.",
+      "proposedFix": "Mark Park-Martin as implicit.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "page edit 2027-01-01",
+        "date": "2027-01-01"
+      }
+    }
+  ],
   "omissions": [],
-  "runNote": "Canonical review 2026-12-22: page edited, verified by an independent agent, edits re-checked by the same verifier (rounds 2 and 3)."
+  "runNote": "Rows and statements on Park-Martin and Strobl-Hirzinger, and every counted or 'all' statement they touch, checked; the rest carried over from the 2026-12-22 pass."
 }

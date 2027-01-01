@@ -565,7 +565,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Solve AX = ZB for the hand-eye transform X and the robot-world transform Z together, either in closed form with unit quaternions (two rotations from one 4x4 eigenproblem, then linear translations) or by non-linear constrained minimisation.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 13,
       "prerequisites": [
         "pose-estimation",
         "hand-eye-calibration"
@@ -583,7 +583,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "primary": "dornaika1998-robot-world",
         "references": [
           "zhuang1994-axyb",
-          "tsai1989-handeye"
+          "tsai1989-handeye",
+          "strobl2006-optimal"
         ],
         "notes": "Page tracks Dornaika & Horaud 1998 §II-§VI. Problem AX = ZB (Eq. 1) split into\nR_A R_X = R_Z R_B and R_A t_X + t_A = R_Z t_B + t_Z (Eq. 2, 3). Closed form:\nq_A * q_X = q_Z * q_B (Eq. 4), S_i = [[I, C_i],[C_i^T, I]] (Eq. 9), C = sum C_i,\nC^T C q_Z = (l - n)^2 q_Z (Eq. 15), l = n +/- sqrt(alpha_i) smallest positive.\nNon-linear: 24 parameters, weights mu = (1, 1, 1e6, 1e6), Levenberg-Marquardt.\nSufficient condition: two motions with distinct rotation axes. Real-data results\nfrom Tables I and II.\n"
       },
@@ -1283,6 +1284,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "target": "orb",
           "confidence": "medium",
           "caution": "Used only as a corner-strength filter to rank FAST keypoints, not as a detector."
+        },
+        {
+          "type": "feeds_into",
+          "target": "nister-visual-odometry",
+          "confidence": "medium",
+          "caution": "Front end with its own filters and bucketed saturation, without a global threshold."
         }
       ],
       "tags": [
@@ -1751,7 +1758,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 13,
       "prerequisites": [
         "pinhole-camera-model",
-        "pose-estimation"
+        "pose-estimation",
+        "minimal-solvers"
       ],
       "failureModes": [],
       "relations": [
@@ -1820,7 +1828,8 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "readingTimeMinutes": 14,
       "prerequisites": [
         "pinhole-camera-model",
-        "pose-estimation"
+        "pose-estimation",
+        "minimal-solvers"
       ],
       "failureModes": [],
       "tags": [
@@ -2296,9 +2305,18 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "epipolar-geometry",
         "pose-estimation",
         "svd-null-space",
-        "ransac"
+        "ransac",
+        "minimal-solvers"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "nister-visual-odometry",
+          "confidence": "high",
+          "caution": "Used in the monocular scheme only; that paper cites the CVPR 2003 version of the solver."
+        }
+      ],
       "tags": [
         "two-view-geometry",
         "pose-estimation",
@@ -2310,11 +2328,52 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "references": [
           "longuet-higgins1981-eight-point",
           "hartley1997-eight-point",
-          "fischler1981-ransac"
+          "fischler1981-ransac",
+          "stewenius2006-relative-orientation"
         ],
         "notes": "Nistér, TPAMI 2004; section and equation numbers follow the author's\nmanuscript. Constraints det E = 0 and E E^T E - tr(E E^T) E / 2 = 0\n(Eqs. 5, 6); null space of the 5×9 system (Eqs. 7-10); Gauss-Jordan on\nthe 10×20 system, B(z) and det B(z) of degree ten (Eqs. 11-14, 24-28);\nR, t from the SVD of E with a cheirality test (Sec. 3.1). Experiments\ncited for behaviour are synthetic (Sec. 6).\n"
       },
       "date": "2026-12-26",
+      "year": 2004
+    }
+  },
+  {
+    "slug": "nister-visual-odometry",
+    "frontmatter": {
+      "title": "Nistér Visual Odometry",
+      "summary": "Real-time visual odometry from a calibrated stereo rig or a single camera: Harris corners matched by normalised correlation, motion by preemptive RANSAC over minimal solvers with iterative refinement, and firewalls that bound the reuse of old observations.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 7,
+      "prerequisites": [
+        "visual-slam",
+        "structure-tensor",
+        "non-maximum-suppression",
+        "feature-matching",
+        "epipolar-geometry",
+        "pose-estimation",
+        "ransac",
+        "minimal-solvers",
+        "bundle-adjustment"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "pose-estimation",
+        "robust-estimation",
+        "stereo",
+        "real-time"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "nister2004-visual-odometry",
+        "references": [
+          "harris1988-corner",
+          "nister2004-five-point"
+        ],
+        "notes": "Nistér, Naroditsky and Bergen, CVPR 2004; page numbers are those of the\n8-page PDF. Detector (Sec. 2); matching and correlation (Sec. 3, Eqs. 1-5);\nmonocular scheme and firewall (Sec. 4.1); stereo scheme (Sec. 4.2);\npreemptive RANSAC and grouped Cauchy score (Sec. 4.3, Eq. 6); vehicle\nresults (Sec. 5, Tables 1-2, Fig. 5). All quantitative results are stereo.\n"
+      },
+      "date": "2027-01-01",
       "year": 2004
     }
   },
@@ -2622,6 +2681,49 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-12-13",
       "year": 2000
+    }
+  },
+  {
+    "slug": "park-martin-handeye",
+    "frontmatter": {
+      "title": "Park–Martin Hand-Eye Calibration",
+      "summary": "Recover the camera pose in the robot hand frame from AX=XB in closed form: rotation from an orthogonal fit of rotation logarithms, then translation by linear least squares.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "hand-eye-calibration",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "tsai-lenz-handeye",
+          "confidence": "medium",
+          "caution": "Same rotation-first scheme and translation system. Tsai-Lenz solves in modified Rodrigues vectors; Park fits rotation logarithms by an orthogonal matrix."
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "horaud-dornaika-handeye",
+          "confidence": "medium",
+          "caution": "Same axis-fitting problem; Park scales each axis by its rotation angle."
+        }
+      ],
+      "tags": [
+        "classical",
+        "linear-algebra"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "hand-eye-calibration"
+      ],
+      "sources": {
+        "primary": "park1994-axxb",
+        "notes": "Page tracks Park & Martin 1994. A = hand (wrist) motion, B = camera motion, X = camera\nframe relative to wrist frame (section I). SO(3) logarithm (Lemma 2), existence\n(Lemma 5), one-parameter family (Theorem 1), two-motion uniqueness (Theorem 2) and\nexact formula (Eq. 4), translation (Eq. 5, 6), R_X = (M^T M)^(-1/2) M^T with\nM = sum beta_i alpha_i^T (section IV), simulation (section V). The SVD form with the\ndeterminant factor, the rank test and the logarithm safeguards are implementation\nconventions that the paper does not contain.\n"
+      },
+      "date": "2027-01-01",
+      "year": 1994
     }
   },
   {
@@ -3179,6 +3281,48 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-12-13",
       "year": 2017
+    }
+  },
+  {
+    "slug": "strobl-hirzinger-handeye",
+    "frontmatter": {
+      "title": "Strobl–Hirzinger Hand-Eye Calibration",
+      "summary": "Estimate the hand-eye and robot-world transforms of AX = ZB by a non-linear fit to the measured robot poses, with the weight between rotation and translation errors re-estimated from the residuals.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 7,
+      "prerequisites": [
+        "pose-estimation",
+        "hand-eye-calibration"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "dornaika-robot-world-handeye",
+          "confidence": "medium",
+          "caution": "Strobl and Hirzinger's own simulation and one real data set."
+        }
+      ],
+      "tags": [
+        "optimization",
+        "classical"
+      ],
+      "domain": "calibration",
+      "tasks": [
+        "hand-eye-calibration"
+      ],
+      "sources": {
+        "primary": "strobl2006-optimal",
+        "references": [
+          "dornaika1998-robot-world",
+          "horaud1995-hand-eye",
+          "daniilidis1999-hand-eye"
+        ],
+        "notes": "Page tracks Strobl and Hirzinger, IROS 2006. Loop A_i X = Z B_i (Eq. 1); rotation\nangle and two-sided translation distance (Sec. III-A, B); objective for AX = ZB\n(Sec. III-C); re-estimation of sigma_tra / sigma_rot (Sec. III-D). The predicted\npose Z^-1 A_i X follows from Eq. 1 and is not printed. Optimiser, parameters,\nstart and stopping rule are conventions of the page. Simulation values are read\nfrom Figs. 3 and 4; real-data values from Table I.\n"
+      },
+      "date": "2027-01-01",
+      "year": 2006
     }
   },
   {
@@ -9480,7 +9624,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "Estimating the fixed rigid transform between a camera mounted on a robot hand and the hand itself from pairs of robot and camera motions, with the AX = XB, AX = ZB and unknown-scale variants, their solution structure and motion degeneracies.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 23,
+      "readingTimeMinutes": 26,
       "prerequisites": [
         "pose-estimation",
         "pinhole-camera-model",
@@ -9499,9 +9643,11 @@ export const conceptPages: ConceptIndexEntry[] = [
           "andreff2001-sfm",
           "tsai1989-handeye",
           "daniilidis1999-hand-eye",
-          "chaumette2007-visual-servo-control-2"
+          "chaumette2007-visual-servo-control-2",
+          "park1994-axxb",
+          "strobl2006-optimal"
         ],
-        "notes": "Survey of the hand-eye problem family, mainly from three research notes\n(Horaud-Dornaika 1995, Dornaika-Horaud 1998, Andreff-Horaud-Espiau 2001)\nand the published pages tsai-lenz-handeye and daniilidis-dual-quaternion-handeye.\nStatements about Tsai-Lenz are those of its own page; those about Daniilidis come\nfrom his page, except the Frame conventions row and the sentence on his simulations,\nwhich come from the paper. The visual-servoing bullet follows Chaumette-Hutchinson\n2007. The sign rule for AX = ZB quaternions is derived, not quoted. Locators\nfor the three papers are section, equation and table numbers of the authors'\nmanuscripts, as recorded in the notes.\n"
+        "notes": "Survey of the hand-eye problem family, mainly from three papers\n(Horaud-Dornaika 1995, Dornaika-Horaud 1998, Andreff-Horaud-Espiau 2001)\nand the published pages tsai-lenz-handeye and daniilidis-dual-quaternion-handeye.\nStatements about Tsai-Lenz are those of its own page; those about Daniilidis come\nfrom his page, except the Frame conventions row and the sentence on his simulations,\nwhich come from the paper. The visual-servoing bullet follows Chaumette-Hutchinson\n2007. The sign rule for AX = ZB quaternions is derived, not quoted. Locators\nfor the three papers are section, equation and table numbers of the authors'\nmanuscripts. Statements about Park-Martin and\nStrobl-Hirzinger come from those two papers.\n"
       },
       "date": "2026-12-13",
       "year": 1995
@@ -9698,6 +9844,41 @@ export const conceptPages: ConceptIndexEntry[] = [
       },
       "date": "2026-12-26",
       "year": 1987
+    }
+  },
+  {
+    "slug": "minimal-solvers",
+    "frontmatter": {
+      "title": "Minimal Solvers",
+      "summary": "Solving a geometry problem from the smallest number of correspondences that leaves finitely many solutions, by elimination, action matrices or problem-specific structure, mainly to generate RANSAC hypotheses.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 15,
+      "prerequisites": [
+        "ransac",
+        "epipolar-geometry",
+        "pose-estimation",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "tags": [
+        "robust-estimation",
+        "pose-estimation",
+        "two-view-geometry",
+        "linear-algebra"
+      ],
+      "domain": "geometry",
+      "sources": {
+        "primary": "kukelova2008-minimal-solvers",
+        "references": [
+          "stewenius2006-relative-orientation",
+          "nister2004-five-point",
+          "kneip2011-p3p",
+          "persson2018-lambda-twist"
+        ]
+      },
+      "date": "2027-01-01",
+      "year": 2008
     }
   },
   {
@@ -10354,7 +10535,8 @@ export const conceptPages: ConceptIndexEntry[] = [
           "murartal2017-orb-slam2",
           "engel2018-dso",
           "qin2018-vins-mono",
-          "teed2021-droid-slam"
+          "teed2021-droid-slam",
+          "nister2004-visual-odometry"
         ],
         "notes": "Survey of twelve SLAM and visual-odometry methods, drafted from the verified research\nnotes of their papers. Each equation is in its own paper's notation; each statement\nabout a method is that method's own paper's.\n"
       },

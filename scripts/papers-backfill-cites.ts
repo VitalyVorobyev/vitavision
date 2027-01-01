@@ -425,6 +425,16 @@ async function main(): Promise<void> {
     const unknown = (args.only ?? []).filter((id) => !papers.some((p) => p.id === id));
     if (unknown.length > 0) throw new Error(`--only: not a registered paper: ${unknown.join(", ")}`);
 
+    // A paper whose PDF is missing takes its OpenAlex references unchecked, so a partial cache adds wrong ones.
+    const edited = args.only ?? papers.map((p) => p.id);
+    const cached = new Set(pdfs);
+    const withoutPdf = edited.filter((id) => !cached.has(`${id}.pdf`)).length;
+    if (args.write && withoutPdf > edited.length / 2) {
+        throw new Error(
+            `refusing to write: ${withoutPdf} of ${edited.length} papers have no PDF in ${args.pdfDir}; pass --pdf-dir`,
+        );
+    }
+
     const get = createOpenAlexGet({
         cacheDir: join(PAPERS_CACHE_DIR, "openalex"),
         userAgent: userAgent("papers:backfill-cites"),

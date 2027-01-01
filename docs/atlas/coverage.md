@@ -3,7 +3,7 @@
 Working document: what the Atlas covers per field, what is missing, and the order in which to ingest.
 Feeds the coverage waves in `docs/atlas/roadmap.md`.
 
-**Inventory date: 2026-12-26.** Produced from the repo, not from memory:
+**Inventory date: 2027-01-01.** Produced from the repo, not from memory:
 
 - Pages: frontmatter of every `content/{algorithms,models,concepts}/*.md` parsed with gray-matter
   (kind, `draft`, `quality`, `domain`, `tags`, `sources.primary`, `sources.references`).
@@ -18,12 +18,12 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 213 — 89 algorithms · 83 models · 41 concepts (0 drafts) |
-| Narratives | 17 published (+ `example-draft`) |
-| Registered sources | 248 — 246 papers · 2 repos · 0 docs |
-| Research notes | 223 (114 v2 · 109 v1); every note has an index entry |
-| Registered, no note | 25 |
-| Note, but not `sources.primary` of any page ("note-only") | 43 |
+| Published pages | 221 — 95 algorithms · 83 models · 43 concepts (0 drafts) |
+| Narratives | 21 published (+ `example-draft`) |
+| Registered sources | 256 — 254 papers · 2 repos · 0 docs |
+| Research notes | 238; every note has an index entry |
+| Registered, no note | 18 |
+| Note, but not `sources.primary` of any page ("note-only") | 49 |
 | Cited ids missing from the index | 0 |
 | Concept pages without a `sources:` block | 0 |
 
@@ -31,28 +31,26 @@ Pages by `domain`:
 
 | Domain | Pages |
 |---|---|
-| geometry | 59 |
+| geometry | 63 |
 | features | 47 |
-| calibration | 21 |
+| calibration | 23 |
 | representation-learning | 21 |
 | segmentation | 18 |
-| detection | 11 |
+| detection | 12 |
 | targets | 8 |
 | robot-guidance | 8 |
-| depth | 6 |
+| depth | 7 |
 | anomaly-detection | 6 |
 | image-formation | 5 |
 | stitching | 3 |
 
-Registered, no note (25): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `burt1983-laplacian-pyramid`,
-`chou1991-finding`, `cordella2004-vf2`, `dao2022-flashattention`, `devernay1995-subpixel-nms`,
-`halir1998-ellipse`, `hinterstoisser2012-linemod`, `jeong2023-winclip`, `kasa1976-circle-fit`,
-`lindeberg1994-scale-space`, `liu2023-simplenet`, `lucchese2003-saddle`, `nister2004-five-point`,
-`park1994-axxb`, `schweighofer2006-planar-pose`, `shiu1989-calibration`, `sinzinger2007-model-based`,
-`steger1998-curvilinear`, `steger2001-similarity`, `strobl2006-optimal`, `tabatabai1984-subpixel-edge`,
+Registered, no note (18): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `chou1991-finding`,
+`cordella2004-vf2`, `dao2022-flashattention`, `devernay1995-subpixel-nms`, `halir1998-ellipse`,
+`hinterstoisser2012-linemod`, `jeong2023-winclip`, `kasa1976-circle-fit`, `liu2023-simplenet`, `lucchese2003-saddle`,
+`shiu1989-calibration`, `sinzinger2007-model-based`, `steger1998-curvilinear`, `tabatabai1984-subpixel-edge`,
 `wilson1996-relative-control`, `zhuang1994-axyb`.
 
-Note-only (43), grouped by what they are:
+Note-only (49), grouped by what they are:
 
 | Group | Ids | Cited as reference by |
 |---|---|---|
@@ -128,8 +126,10 @@ Coverage: 21 page / 2 note-only / 1 registered / 0 missing. Gaps: a fiducial-mar
 | Hartley & Zisserman 2003, Multiple View Geometry (2nd ed.) | missing | |
 | Gao et al. 2003, P3P solution classification (TPAMI) | missing, no open copy | |
 | Chum, Matas, Kittler 2003, LO-RANSAC | page | `lo-ransac` |
-| Nistér 2004, five-point relative pose (TPAMI) | registered, copy cached | `nister2004-five-point` |
-| Schweighofer & Pinz 2006, robust pose from a planar target (TPAMI) | registered, copy cached | `schweighofer2006-planar-pose` |
+| Nistér 2004, five-point relative pose (TPAMI) | page | `nister-five-point` |
+| Stewénius, Engels, Nistér 2006, direct relative orientation (ISPRS) | note-only | `stewenius2006-relative-orientation` (`minimal-solvers`, `nister-five-point`) |
+| Schweighofer & Pinz 2006, robust pose from a planar target (TPAMI) | page | `schweighofer-pinz-planar-pose` |
+| Kukelova, Bujnak, Pajdla 2008, generator of minimal solvers (ECCV) | page | `minimal-solvers` (primary source `kukelova2008-minimal-solvers`) |
 | Lepetit, Moreno-Noguer, Fua 2009, EPnP | page | `epnp` |
 | Kneip, Scaramuzza, Siegwart 2011, P3P parametrisation (CVPR) | page | `kneip-p3p` |
 | Raguram et al. 2013, USAC | page | `raguram-usac` |
@@ -139,13 +139,10 @@ Coverage: 21 page / 2 note-only / 1 registered / 0 missing. Gaps: a fiducial-mar
 | Abbas & Zisserman 2019, bird's-eye view from a single image | page | `geometric-bev` |
 
 Concepts: `epipolar-geometry`, `homography`, `dlt-normalisation`, `svd-null-space`, `ransac`,
-`pose-estimation`, `bundle-adjustment`.
+`pose-estimation`, `bundle-adjustment`, `minimal-solvers`.
 
-Coverage: 14 page / 0 note-only / 2 registered / 2 missing. Gaps: five-point relative pose (Nistér),
-planar pose ambiguity (Schweighofer–Pinz), both cached, ingestion in roadmap M8; Gao's P3P classification (no open
-copy); the MVG textbook. Open copies of Kukelova 2008 (minimal-solver generator) and Stewénius 2006 (relative
-orientation) are cached; neither is registered. A `triangulation` concept and a P3P survey concept wait for a
-third source each.
+Coverage: 17 page / 1 note-only / 0 registered / 2 missing. Gaps: Gao's P3P classification (no open copy); the MVG
+textbook. A `triangulation` concept waits for a third source.
 
 ### Hand-eye and robot-camera calibration
 
@@ -154,17 +151,16 @@ third source each.
 | Shiu & Ahmad 1989, AX = XB | registered | `shiu1989-calibration` |
 | Tsai & Lenz 1989 | page | `tsai-lenz-handeye` |
 | Chou & Kamel 1991, quaternion hand-eye (IJRR) | registered, no open copy | `chou1991-finding` |
-| Park & Martin 1994, AX = XB on the Euclidean group (IEEE T-RA) | registered, copy cached | `park1994-axxb` |
+| Park & Martin 1994, AX = XB on the Euclidean group (IEEE T-RA) | page | `park-martin-handeye` |
 | Zhuang, Roth, Sudhakar 1994, robot-world AX = YB (IEEE T-RA) | registered, no open copy | `zhuang1994-axyb` |
 | Horaud & Dornaika 1995, hand-eye calibration (IJRR) | page | `horaud-dornaika-handeye` |
 | Dornaika & Horaud 1998, simultaneous robot-world and hand-eye (IEEE T-RA) | page | `dornaika-robot-world-handeye` |
 | Daniilidis 1999, dual quaternions | page | `daniilidis-dual-quaternion-handeye` |
 | Andreff, Horaud, Espiau 2001, hand-eye from structure-from-motion (IJRR) | page | `andreff-sfm-handeye` |
-| Strobl & Hirzinger 2006, optimal hand-eye calibration (IROS) | registered, copy cached | `strobl2006-optimal` |
+| Strobl & Hirzinger 2006, optimal hand-eye calibration (IROS) | page | `strobl-hirzinger-handeye` |
 
-Coverage: 5 page / 0 note-only / 5 registered / 0 missing, plus the survey concept `hand-eye-calibration`.
-Gaps: five registered papers without a note. Park–Martin and Strobl–Hirzinger have cached copies; Shiu–Ahmad,
-Chou–Kamel and Zhuang have no open copy.
+Coverage: 7 page / 0 note-only / 3 registered / 0 missing, plus the survey concept `hand-eye-calibration`.
+Gaps: Shiu–Ahmad, Chou–Kamel and Zhuang have no note and no open copy.
 
 ### Visual servoing & robot guidance
 
@@ -241,7 +237,7 @@ line (Brox, TV-L1), the CNN line before RAFT (FlowNet, PWC-Net), transformer flo
 
 | Work | Status | Ref |
 |---|---|---|
-| Nistér, Naroditsky, Bergen 2004, visual odometry (CVPR) | missing, copy cached | |
+| Nistér, Naroditsky, Bergen 2004, visual odometry (CVPR) | page | `nister-visual-odometry` |
 | Davison et al. 2007, MonoSLAM (TPAMI) | page | `monoslam` |
 | Klein & Murray 2007, PTAM (ISMAR) | page | `ptam` |
 | Mourikis & Roumeliotis 2007, MSCKF (ICRA) | page | `msckf` |
@@ -255,7 +251,7 @@ line (Brox, TV-L1), the CNN line before RAFT (FlowNet, PWC-Net), transformer flo
 | Campos et al. 2021, ORB-SLAM3 (IEEE T-RO) | page | `orb-slam3` |
 | Teed & Deng 2021, DROID-SLAM (NeurIPS) | page | `droid-slam` |
 
-Coverage: 12 page / 0 note-only / 0 registered / 1 missing (Nistér 2004, open manuscript cached, not registered), plus the survey
+Coverage: 13 page / 0 note-only / 0 registered / 0 missing, plus the survey
 concept `visual-slam`. Gaps: dense and
 neural-field SLAM, loop-closure place recognition (DBoW2), stereo/event-camera VO. Anchors gaining links:
 `orb`, `bundle-adjustment`, `lucas-kanade`, `fast-corner-detector`, `icp-registration`, `raft`.
@@ -447,14 +443,14 @@ detector), `image-gradient`, `non-maximum-suppression`, `integral-image`.
 | Brown 1971, close-range camera calibration (distortion model) | missing | |
 | Marr & Hildreth 1980, theory of edge detection | missing | |
 | Witkin 1983, scale-space filtering (IJCAI) | missing | |
-| Burt & Adelson 1983, Laplacian pyramid (IEEE T-Comm) | registered, copy cached | `burt1983-laplacian-pyramid` |
+| Burt & Adelson 1983, Laplacian pyramid (IEEE T-Comm) | note-only | `burt1983-laplacian-pyramid` |
 | Koenderink 1984, the structure of images | missing | |
 | Crow 1984, summed-area tables | page | `integral-image` |
 | Förstner & Gülch 1987, fast interest operator | missing | |
 | Bigün & Granlund 1987, linear-symmetry orientation | missing | |
 | Knutsson 1989, local structure tensors (SCIA) | missing | |
 | Perona & Malik 1990, anisotropic diffusion (TPAMI) | missing | |
-| Lindeberg 1994, scale-space theory (book; J. Applied Statistics paper) | registered, copy cached | `lindeberg1994-scale-space` (cited as primary by `scale-space`, no note) |
+| Lindeberg 1994, scale-space theory (book; J. Applied Statistics paper) | page | `scale-space` (primary source `lindeberg1994-scale-space`, the paper) |
 | Tomasi & Manduchi 1998, bilateral filter (ICCV) | missing | |
 | Scharr 2000, optimal derivative filters (thesis) | missing | |
 | Buades, Coll, Morel 2005, non-local means (CVPR) | missing | |
@@ -562,12 +558,12 @@ blending and seams, post-APAP warps.
 | Field | page | note-only | registered | missing |
 |---|---|---|---|---|
 | Camera calibration & targets | 21 | 2 | 1 | 0 |
-| Multi-view geometry & pose | 14 | 0 | 2 | 2 |
-| Hand-eye & robot-camera | 5 | 0 | 5 | 0 |
+| Multi-view geometry & pose | 17 | 1 | 0 | 2 |
+| Hand-eye & robot-camera | 7 | 0 | 3 | 0 |
 | Visual servoing & robot guidance | 4 | 4 | 1 | 5 |
 | Features, matching & tracking | 10 | 0 | 0 | 6 |
 | Optical flow | 4 | 0 | 0 | 9 |
-| SLAM / VO | 12 | 0 | 0 | 1 |
+| SLAM / VO | 13 | 0 | 0 | 0 |
 | Stereo, MVS, NeRF, 3DGS | 1 | 0 | 0 | 12 |
 | Feed-forward 3D | 4 | 0 | 0 | 5 |
 | Object pose (6-DoF) | 12 | 0 | 1 | 0 |
@@ -576,7 +572,7 @@ blending and seams, post-APAP warps.
 | Depth | 3 | 0 | 0 | 9 |
 | Anomaly detection | 5 | 3 | 2 | 5 |
 | Metrology | 6 | 0 | 7 | 1 |
-| Image formation & low-level | 1 | 0 | 2 | 12 |
+| Image formation & low-level | 2 | 1 | 0 | 12 |
 | Representation learning | 8 | 2 | 0 | 6 |
 | Generative (diffusion) | 0 | 0 | 0 | 12 |
 | VLM / VLA | 16 | 0 | 0 | 0 |
@@ -598,15 +594,12 @@ a registered open paper or reword it.
 | Hartley & Zisserman, Multiple View Geometry (2nd ed. 2003) | epipolar-geometry, homography, dlt-normalisation, svd-null-space, pose-estimation, bundle-adjustment | register as book (precedent: `rasmussen2006-gpml`); no open PDF — cite open papers for each statement where possible |
 | Szeliski, Computer Vision: Algorithms and Applications (2nd ed. 2022) | low-level concepts, stitching, stereo | register; author-hosted PDF exists → `paper-ingest` |
 | Gonzalez & Woods, Digital Image Processing | convolution, image-gradient | register as book; no open PDF — re-source or reword |
-| Lindeberg, Scale-Space Theory in Computer Vision (1994 book) and 1994 J. Applied Statistics paper | scale-space, image-pyramid, hessian-saddle-response | paper registered and cached → `paper-ingest`; book as reference only |
-| Burt & Adelson 1983, Laplacian pyramid | image-pyramid | registered and cached → `paper-ingest` |
+| Lindeberg, Scale-Space Theory in Computer Vision (1994 book) | scale-space, image-pyramid, hessian-saddle-response | reference only; the 1994 J. Applied Statistics paper has a note |
 | Förstner & Gülch 1987 | structure-tensor, harris/shi-tomasi | `paper-ingest` (ISPRS proceedings; locate PDF) |
 | Knutsson 1989 | structure-tensor | `paper-ingest` |
 | Bigün & Granlund 1987 | structure-tensor | `paper-ingest` |
 | Scharr (2000 thesis; derivative filters) | image-gradient | `paper-ingest` |
 | Prewitt 1970 | image-gradient | register; book chapter — locate PDF |
-| Nistér 2004, five-point | epipolar-geometry, pose-estimation | registered and cached → `paper-ingest`; later page |
-| Schweighofer & Pinz 2006 | pose-estimation, epnp | registered and cached → `paper-ingest` |
 
 ### Source-less concept pages
 
@@ -651,17 +644,7 @@ on it. The last one is not registered yet: any file name will do. Other editions
 
 | Id | Copy | Edition |
 |---|---|---|
-| `lindeberg1994-scale-space` | people.kth.se/~tony/papers/scsptheory-review.jas94.pdf | author version |
-| `burt1983-laplacian-pyramid` | web.archive.org/web/20100703133150id_/http://persci.mit.edu/pub_pdfs/pyramid83.pdf | journal scan |
-| `nister2004-five-point` | web.archive.org/web/20100612101656id_/http://vis.uky.edu/~dnister/Publications/2004/5pointJournal/SINGLES2.pdf | manuscript of the TPAMI paper |
-| `schweighofer2006-planar-pose` | web.archive.org/web/20130515074237id_/http://www.emt.tugraz.at/~pinz/onlinepapers/TPAMI-0247-0505-reprint.pdf | reprint |
-| `park1994-axxb` | web.archive.org/web/20170829185547id_/http://robotics.snu.ac.kr/fcp/files/_pdf_files_publications/7_c/robot_sensor_calibration.pdf | journal scan; OCR text cached |
-| `strobl2006-optimal` | web.archive.org/web/20240420091633id_/https://www.robotic.dlr.de/fileadmin/robotic/stroblk/publications/strobl_2006iros.pdf | proceedings |
-| `steger2001-similarity` | mv.in.tum.de/_media/members/steger/publications/2001/dagm-2001-steger.pdf | author version |
 | `hinterstoisser2012-linemod` | web.archive.org/web/20230802000529id_/https://campar.in.tum.de/pub/hinterstoisser2012accv/hinterstoisser2012accv.pdf | author version |
-| not registered | cmp.felk.cvut.cz/~kukelova/webthesis/publications/Kukelova-etal-ECCV-2008.pdf | Kukelova 2008, minimal problem solvers |
-| not registered | web.archive.org/web/20060827141151id_/http://www.vis.uky.edu:80/%7Estewe/publications/stewenius_engels_nister_5pt_isprs.pdf | Stewénius 2006, preprint |
-| not registered | web.archive.org/web/20100612113952id_/http://vis.uky.edu/~dnister/Publications/2004/VisualOdometry/nister_d_146.pdf | Nistér 2004, visual odometry |
 
 ## Ingestion order
 
@@ -678,8 +661,8 @@ Split in two PRs if it exceeds 10 sources.
 
 | # | Source | Status | Outcome |
 |---|---|---|---|
-| 0a | Lindeberg 1994, J. Applied Statistics scale-space paper | registered | `scale-space` sources |
-| 0a | Burt & Adelson 1983, Laplacian pyramid | registered | `image-pyramid`, stitching |
+| 0a | Lindeberg 1994, J. Applied Statistics scale-space paper | done | `scale-space` sources |
+| 0a | Burt & Adelson 1983, Laplacian pyramid | done | `image-pyramid`, stitching |
 | 0a | Förstner & Gülch 1987 | missing | `structure-tensor` |
 | 0a | Bigün & Granlund 1987 | missing | `structure-tensor` |
 | 0a | Knutsson 1989 | missing | `structure-tensor` |
@@ -687,8 +670,8 @@ Split in two PRs if it exceeds 10 sources.
 | 0a | Prewitt 1970 | missing | `image-gradient`, BL-027 peer |
 | 0a | Szeliski 2022 (2nd ed.) | missing | low-level + stitching references |
 | 0a | Hartley & Zisserman 2003; Gonzalez & Woods | missing | book registration; re-source per statement |
-| 0b | Nistér 2004, five-point | registered | `epipolar-geometry`, `pose-estimation`; page |
-| 0b | Schweighofer & Pinz 2006 | registered | `pose-estimation` |
+| 0b | Nistér 2004, five-point | done | `epipolar-geometry`, `pose-estimation`; page |
+| 0b | Schweighofer & Pinz 2006 | done | `pose-estimation` |
 | 0b | Chen et al. 2017, DeepLabV3 (arXiv 1706.05587) | note-only | note ingested |
 | 0b | Chen et al. 2018, DeepLabV3+ (arXiv 1802.02611) | note-only | note ingested |
 | 0b | Çiçek et al. 2016, 3D U-Net (arXiv 1606.06650) | note-only | `unet-segmentation` reference |
@@ -749,7 +732,7 @@ Links gained: `pose-estimation`, `epnp`, `homography`, `tsai-lenz-handeye`,
 
 Links gained: the two hand-eye pages, wave-2 servoing pages, `pose-estimation`, `bundle-adjustment`.
 
-### Later waves (field order; waves are paused, see the roadmap)
+### Later waves (field order; the roadmap says which ones may run)
 
 4. Metrology (subpixel edges, calipers, shape/template matching, circle/ellipse fitting) — first pass done
 5. Camera calibration & targets extension (fiducial markers, circular/ring targets, Scheimpflug, Mei) — done

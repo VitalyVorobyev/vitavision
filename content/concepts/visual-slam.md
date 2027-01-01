@@ -30,6 +30,7 @@ sources:
     - engel2018-dso
     - qin2018-vins-mono
     - teed2021-droid-slam
+    - nister2004-visual-odometry
   notes: |
     Survey of twelve SLAM and visual-odometry methods, drafted from the verified research
     notes of their papers. Each equation is in its own paper's notation; each statement
@@ -38,7 +39,7 @@ sources:
 
 # Definition
 
-Visual simultaneous localization and mapping (visual SLAM) estimates the pose of a moving camera and a map of its surroundings from an image stream. The ORB-SLAM3 paper states the goal as using on-board sensors to build a map of the environment and compute in real time the pose of the agent in that map, and distinguishes it from visual odometry, which focuses on ego-motion and does not build a map. The DSO paper describes its own method as pure visual odometry, with no loop closure and no relocalisation.
+Visual simultaneous localization and mapping (visual SLAM) estimates the pose of a moving camera and a map of its surroundings from an image stream. The ORB-SLAM3 paper states the goal as using on-board sensors to build a map of the environment and compute in real time the pose of the agent in that map, and distinguishes it from visual odometry, which focuses on ego-motion and does not build a map. An earlier system outside this survey, [Nistér visual odometry](/atlas/nister-visual-odometry) (2004), uses the term visual odometry for motion estimates from visual input alone. The DSO paper describes its own method as pure visual odometry, with no loop closure and no relocalisation.
 
 The estimated state consists of camera poses and map elements. The ORB-SLAM and DROID-SLAM papers write a camera pose as an element of $SE(3)$; the MonoSLAM paper stores position, an orientation quaternion, and linear and angular velocity. Map elements differ by method: sparse 3D points (MonoSLAM, PTAM, the ORB-SLAM family, SVO, DSO), semi-dense inverse depth maps attached to keyframes (LSD-SLAM), a dense per-pixel inverse depth for each frame (DROID-SLAM) and a truncated signed distance volume (KinectFusion). MSCKF keeps no feature positions in its state.
 
@@ -237,3 +238,4 @@ Prerequisite concepts:
 10. T. Qin, P. Li, S. Shen. *VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator.* IEEE Transactions on Robotics, 2018. [doi](https://doi.org/10.1109/tro.2018.2853729)
 11. C. Campos, R. Elvira, J. J. G. Rodríguez, J. M. M. Montiel, J. D. Tardós. *ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial, and Multimap SLAM.* IEEE Transactions on Robotics, 2021. [doi](https://doi.org/10.1109/tro.2021.3075644)
 12. Z. Teed, J. Deng. *DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras.* Advances in Neural Information Processing Systems, 2021. [arXiv](https://arxiv.org/pdf/2108.10869)
+13. D. Nistér, O. Naroditsky, J. Bergen. *Visual odometry.* IEEE Conference on Computer Vision and Pattern Recognition, 2004. [doi](https://doi.org/10.1109/CVPR.2004.1315094)

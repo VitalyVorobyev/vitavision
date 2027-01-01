@@ -1,0 +1,390 @@
+{
+  "slug": "park-martin-handeye",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "4bdf7a820bc16cf0e22b48031cbf220ed5b58a1c2f339f1b128bf8a6233f4be9",
+  "sources": [
+    {
+      "id": "park1994-axxb",
+      "cacheFile": "docs/papers/.cache/park1994-axxb.txt",
+      "cacheHash": "ad332ff0fbcc226cfa005ccc85f6e7aca292aca5970873a5ddd9d5930982db57"
+    },
+    {
+      "id": "park1994-axxb",
+      "cacheFile": "docs/papers/.cache/park1994-axxb.pdf",
+      "cacheHash": "a8827d5e2c305c13159a124114f9fc0397f8eb21b503ef43f756473eed9e211b"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.txt",
+      "cacheHash": "fa40e7f5e950618b4e1338377e1d4418afd4a15d17b31be92357a4266656e8e7"
+    },
+    {
+      "id": "tsai1989-handeye",
+      "cacheFile": "docs/papers/.cache/tsai1989-handeye.pdf",
+      "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.txt",
+      "cacheHash": "356882ff0a2dd8f7ea098113dbcd672ffbb9551c490a7383dae89f2206e7ff81"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.pdf",
+      "cacheHash": "aec3cc7a3970ec159497f0fc5f3111a22d40b1a006d8da1dd0de9ccb28d77d60"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 16,
+    "derived": 17,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c003",
+      "claim": "A_i hand (wrist) motion, B_i camera motion, X pose of the camera frame in the hand frame, maps camera to hand coordinates; A_i X = X B_i",
+      "sourceQuote": "orientation of the sensor frame relative to the wrist frame. Calibration",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Goal: closed-form solution; logarithms turn the rotation equation into a vector equation solved by an orthogonal matrix fit; translation from a linear system",
+      "sourceQuote": "of linear least-squares fitting, in which the solution assumes a",
+      "sourceLocator": "§IV, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "R_A R_X = R_X R_B; R_A t_X + t_A = R_X t_B + t_X",
+      "sourceQuote": "This equation can be rewritten as the pair",
+      "sourceLocator": "Eq. 2, 3, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "phi = arccos((tr R - 1)/2), log R = phi/(2 sin phi)(R - R^T), phi < pi; length phi in radians along the axis",
+      "sourceQuote": "set the inverse of the exponential map, or logarithm, is well-defined:",
+      "sourceLocator": "Lemma 2, p. 718 (page image)",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "R_X beta_i = alpha_i",
+      "sourceQuote": "exists if and only if",
+      "sourceLocator": "Lemma 5, proof, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "A single pair has a solution exactly when |alpha_i| = |beta_i|",
+      "sourceQuote": "exists if and only if",
+      "sourceLocator": "Lemma 5, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "For a non-zero angle a single pair then has a one-parameter family of solutions",
+      "sourceQuote": "Because 4X = XB has a one-parameter family of solutions",
+      "sourceLocator": "§I; Theorem 1, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Two motions with non-parallel rotation axes determine X, for angles below pi and data that admit a solution",
+      "sourceQuote": "B; is that their axes of rotation not be parallel. As noted in the proof,",
+      "sourceLocator": "Theorem 2, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "R_X = [a1 a2 a1xa2][b1 b2 b1xb2]^-1",
+      "sourceQuote": "where A and 8 are matrices whose columns are the vectors",
+      "sourceLocator": "Eq. 4, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "R_X minimises sum |R_X beta_i - alpha_i|^2 over orthogonal matrices; M = sum beta_i alpha_i^T, R_X = (M^T M)^(-1/2) M^T, symmetric positive-definite root",
+      "sourceQuote": "where the square root is the symmetric, positive definite square root",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "(I - R_Ai) t_X = t_Ai - R_X t_Bi, linear least squares over all pairs",
+      "sourceQuote": "just obtained) is then the standard least-squares solution bx =",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "The square-root formula needs at least three pairs with independent axes: count stated by the paper, independence from the rank of M; exact formula suggested for two noisy pairs",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Simulation only; uniform noise +-pi/100 rad on logarithm components, +-5 on translation components, +-pi/20 and +-10 in the second case; no unit of length",
+      "sourceQuote": "component of a; and 3;, where",
+      "sourceLocator": "§V, pp. 720-721 (page images)",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Error averaged over ten simulations falls fast up to about ten pairs",
+      "sourceQuote": "k approaches 10. The estimated X for a single simulation, after 100",
+      "sourceLocator": "§V, p. 721; Fig. 1, 2",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "One run with 100 pairs at the smaller noise: translation (11.07, 49.52, 100.26) against (10, 50, 100)",
+      "sourceQuote": "-0.0017 0.1974 0.9803 100.2557",
+      "sourceLocator": "§V, p. 721; Eq. 9",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Reference: Park and Martin, IEEE T-RA 1994, pp. 717-721",
+      "sourceQuote": "TRANSACTIONS ON ROBOTICS AND AUTOMATION, VOL. 10, NO. 5, OCTOBER 1994",
+      "sourceLocator": "running head",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c001",
+      "claim": "relation alternative_formulation_of tsai-lenz-handeye (confidence medium), caution: same rotation-first scheme and translation system; modified Rodrigues vectors against logarithms and an orthogonal fit",
+      "sourceQuote": "for the systems of linear equations in (12) used to solve for",
+      "sourceLocator": "Eq. 12-15 of Tsai-Lenz; §IV of Park-Martin",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "Derivation checked: same A X = X B with the hand motion on the left, rotation first, then the same linear system (R_A - I) t = R t_B - t_A. Both coded from the equations: equal to 1e-14 on 200 exact data sets. Park-Martin do not name Tsai-Lenz, so medium is right; no supersession or experiment."
+    },
+    {
+      "id": "c002",
+      "claim": "relation alternative_formulation_of horaud-dornaika-handeye (confidence medium), caution: same axis-fitting problem; Park scales each axis by its rotation angle",
+      "sourceQuote": "In order to minimize f1 given by eq. (27) we represent",
+      "sourceLocator": "Eq. 18, 25, 29 of Horaud-Dornaika; §IV of Park-Martin",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true,
+      "note": "Derivation checked: both minimise sum |R v - v'|^2. The quaternion eigenvector solution fed with the logarithm vectors equals the SVD form to 6e-15 (200 noisy sets), and fed with unit axes equals the orthogonal fit of unit axes. Only the scaling differs. Neither paper cites the other; medium."
+    },
+    {
+      "id": "c005",
+      "claim": "Same letter order as Tsai-Lenz, where A_i, B_i, X are H_gij, H_cij, H_cg",
+      "sourceQuote": "systems of linear equations in (15) used to solve for Tcg.",
+      "sourceLocator": "Eq. 5-8 of Tsai-Lenz",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "H_gij H_cg = H_cg H_cij: gripper motion on the left, H_cg camera to gripper."
+    },
+    {
+      "id": "c006",
+      "claim": "Horaud-Dornaika page uses A for the camera motion and B for the hand motion; its X is the inverse",
+      "sourceQuote": "between the hand frame and the sensor frame. A, B, and X",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "horaud1995-hand-eye",
+      "quoteVerified": true,
+      "note": "X maps hand to sensor there; swapping the sides of AX = XB inverts X."
+    },
+    {
+      "id": "c014",
+      "claim": "With noisy data this product is not in general a rotation matrix",
+      "sourceQuote": "where A and 8 are matrices whose columns are the vectors",
+      "sourceLocator": "Eq. 4",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Checked: with 0.03 rad noise X X^T differs from I by up to 0.06."
+    },
+    {
+      "id": "c017",
+      "claim": "With M = U S V^T the square-root formula equals V U^T; its determinant is the sign of det M",
+      "sourceQuote": "where the square root is the symmetric, positive definite square root",
+      "sourceLocator": "§IV",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "(M^T M)^(-1/2) M^T = V S^-1 V^T V S U^T = V U^T. Confirmed numerically."
+    },
+    {
+      "id": "c018",
+      "claim": "Table: three independent exact axes and noisy det M > 0 give a proper rotation; noisy det M < 0 a reflection",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Exact: M = R^T sum(a a^T), det > 0. Noisy: determinant equals sign det M in all full-rank trials."
+    },
+    {
+      "id": "c019",
+      "claim": "Table: two motions or coplanar axes give rank 2 and the formula fails although R_X is determined; all axes parallel give rank 1 and X is not unique",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "§V; Theorem 2",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Rank 2 in 300 two-pair sets with R_X recovered by the SVD form to 3e-14; parallel axes give singular values 2.9, 1e-16, 2e-18."
+    },
+    {
+      "id": "c020",
+      "claim": "Warning: safe only with at least three independent axes and det M > 0; noise on nearly coplanar axes can make det M negative and the result a reflection",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "§V",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Trials of three pairs with +-pi/100 noise: reflections in 490 of 1000 (coplanar), 56 (nearly coplanar), 11 (axes uniform in the ball)."
+    },
+    {
+      "id": "c021",
+      "claim": "SVD form V diag(1,1,det(V U^T)) U^T always returns a proper rotation, covers rank 2 and does not square the condition number; labelled as a convention outside the published method",
+      "sourceQuote": "where the square root is the symmetric, positive definite square root",
+      "sourceLocator": "§IV",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Determinant 1 in all trials; the paper has no determinant factor, as the page says."
+    },
+    {
+      "id": "c022",
+      "claim": "Procedure steps 1-5, k >= 2, rejection on the second singular value",
+      "sourceQuote": "of linear least-squares fitting, in which the solution assumes a",
+      "sourceLocator": "§IV",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Implemented from the page text alone; exact recovery with two and with three pairs; parallel axes rejected."
+    },
+    {
+      "id": "c023",
+      "claim": "Conventions: clamp arccos, series limit near 0, avoid pairs near pi (the symmetric part gives the axis, not its sign), QR or SVD for the translation",
+      "sourceQuote": "when Tr(Q) = —1: denoting by & the unit length eigenvector of",
+      "sourceLocator": "§II, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "At trace -1 the logarithm is +-pi times the axis, so the sign is undetermined. Labelled as conventions."
+    },
+    {
+      "id": "c024",
+      "claim": "Rust snippet: log_rot, M, SVD form, rank test, stacked translation solve",
+      "sourceQuote": "where the square root is the symmetric, positive definite square root",
+      "sourceLocator": "§IV",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Compiled and run as printed (nalgebra 0.33): 2, 3 and 4 coplanar pairs and pairs with zero rotation recovered to 1e-13; parallel axes return None."
+    },
+    {
+      "id": "c025",
+      "claim": "Noisy parallel axes leave the second singular value small but not zero, so the threshold follows the noise level",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "§V",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Noise adds off-axis components to M."
+    },
+    {
+      "id": "c026",
+      "claim": "Rotation does not depend on the unit of length, the translation rescales with it; an R_X error enters t_X through R_X t_B",
+      "sourceQuote": "generated are independent of the choice of length scale for physical",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The translation system is linear in the translations."
+    },
+    {
+      "id": "c028",
+      "claim": "Each pair enters the sum of squares with its angle squared as weight; small rotations contribute little to R_X and t_X",
+      "sourceQuote": "of linear least-squares fitting, in which the solution assumes a",
+      "sourceLocator": "§IV",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "|R b - a|^2 = phi^2 |R n_b - n_a|^2 for equal angles; rows of I - R_A are of order phi."
+    },
+    {
+      "id": "c029",
+      "claim": "Tsai-Lenz: rotation first, then the same linear translation system, modified Rodrigues vectors; Horaud-Dornaika closed form fits the same axes at unit length",
+      "sourceQuote": "least squares solutions of (12) and (15). It takes about 3 X",
+      "sourceLocator": "Eq. 12-15; Horaud-Dornaika Eq. 18, 29",
+      "sourceId": "tsai1989-handeye",
+      "quoteVerified": true,
+      "note": "See the two relation items."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c034",
+      "claim": "For one pair: then it has a one-parameter family of them, without excluding the zero angle",
+      "location": "Axis constraint",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "Because 4X = XB has a one-parameter family of solutions",
+      "sourceLocator": "Theorem 1, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Theorem 1 divides by |alpha|; for zero angle every rotation solves the equation.",
+      "proposedFix": "Restrict to a non-zero angle.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "page edit 2027-01-01",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c035",
+      "claim": "Each pair is weighted by its angle",
+      "location": "Remarks; relation caution",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "of linear least-squares fitting, in which the solution assumes a",
+      "sourceLocator": "§IV",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The axis is scaled by the angle; the weight in the sum of squares is the angle squared.",
+      "proposedFix": "State the squared angle; \"scales\" in the caution.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "page edit 2027-01-01",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c036",
+      "claim": "Near pi, take the axis from the symmetric part of R as an alternative to avoiding the pair",
+      "location": "Procedure",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": "when Tr(Q) = —1: denoting by & the unit length eigenvector of",
+      "sourceLocator": "§II, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The symmetric part gives the axis without its sign, so it does not remove the ambiguity.",
+      "proposedFix": "Say so.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "page edit 2027-01-01",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Independent pass against the PDF page images; both forms re-implemented from the page text, snippet compiled and run. Wrong statements corrected on the page and re-read by the same verifier."
+}

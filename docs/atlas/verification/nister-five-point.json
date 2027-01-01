@@ -1,9 +1,9 @@
 {
   "slug": "nister-five-point",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-26",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "f15815a408cf15c2dc0e0bbb61f7b35bbb67d2f760b6a36fd66aa4187a75da60",
+  "pageHash": "26a8a7789dbed043da2f7dbd7509e83ae64ec0e479dfedf94221a07aea7fe8cb",
   "sources": [
     {
       "id": "nister2004-five-point",
@@ -44,11 +44,31 @@
       "id": "fischler1981-ransac",
       "cacheFile": "docs/papers/.cache/fischler1981-ransac.pdf",
       "cacheHash": "4e9b54d87b08fe5a998339b543f532b08b60ac1ee91dbc408a9694c384a85969"
+    },
+    {
+      "id": "stewenius2006-relative-orientation",
+      "cacheFile": "docs/papers/.cache/stewenius2006-relative-orientation.txt",
+      "cacheHash": "39d6a4e0e122af8a096480415ff552e2f281477b7f49abdbaf699ffe7ca01336"
+    },
+    {
+      "id": "stewenius2006-relative-orientation",
+      "cacheFile": "docs/papers/.cache/stewenius2006-relative-orientation.pdf",
+      "cacheHash": "d69f5c4bf14396fa56c8271078e60cec7ac289fc1a88b0d1b2319c0ea76d4fbc"
+    },
+    {
+      "id": "nister2004-visual-odometry",
+      "cacheFile": "docs/papers/.cache/nister2004-visual-odometry.txt",
+      "cacheHash": "893a8869c43064d7338ba2181d286ba5a8fac559663e623b6234fce75699530d"
+    },
+    {
+      "id": "nister2004-visual-odometry",
+      "cacheFile": "docs/papers/.cache/nister2004-visual-odometry.pdf",
+      "cacheHash": "1a0298d3208f9329adc523c62d566344670ddcb82413e6ff9041125ab47fa055"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 28,
+    "match": 32,
     "derived": 3,
     "mismatch": 0,
     "not-in-source": 0,
@@ -278,6 +298,38 @@
       "sourceLocator": "Sec. 3",
       "sourceId": "nister2004-five-point",
       "quoteVerified": true
+    },
+    {
+      "id": "n001",
+      "claim": "relation feeds_into nister-visual-odometry (confidence high), caution: monocular scheme only; cites the CVPR 2003 version",
+      "sourceQuote": "using the 5-point algorithm [13] and preemptive",
+      "sourceLocator": "Sec. 4.1 step 1; ref. 13",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "n002",
+      "claim": "Action-matrix variant: monomials ordered by degree before the elimination, 10x10 matrix of multiplication by x, left eigenvectors give (x, y, z)",
+      "sourceQuote": "are ordered in GrLex order and represented in a 10 × 20 matrix, where",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "n003",
+      "claim": "It removes the large errors seen in a few trials with the companion matrix (noise-free, double precision)",
+      "sourceQuote": "errors, whereas the new method eliminates the larger errors, and the largest",
+      "sourceLocator": "Sec. 6.1",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "n004",
+      "claim": "It still assumes a non-zero coefficient of W",
+      "sourceQuote": "A weakness in this scheme is that it is assumed that w",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -311,5 +363,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "full verification; equations checked on the rendered PDF pages; both listings extracted from the page and run"
+  "runNote": "targeted: new relation and action-matrix remark checked, the remark corrected (monomial order); other items carried over from 2026-12-26"
 }

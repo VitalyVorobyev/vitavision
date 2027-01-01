@@ -1,0 +1,310 @@
+{
+  "slug": "strobl-hirzinger-handeye",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "8bb0201ec8645ae57ce569b3fd807f36282dc1773c3371b063a576f7cde3f1f1",
+  "sources": [
+    {
+      "id": "strobl2006-optimal",
+      "cacheFile": "docs/papers/.cache/strobl2006-optimal.txt",
+      "cacheHash": "5a0b839afeab48aa2f141fdbe5f36a9a8314081facb1119294e3e3604c66fcad"
+    },
+    {
+      "id": "strobl2006-optimal",
+      "cacheFile": "docs/papers/.cache/strobl2006-optimal.pdf",
+      "cacheHash": "88b8106ffd0d0532b8ea6cdfc95585345ed71e6d3582322f6293343669b61b37"
+    },
+    {
+      "id": "dornaika1998-robot-world",
+      "cacheFile": "docs/papers/.cache/dornaika1998-robot-world.txt",
+      "cacheHash": "4ddd8487e9c1f866bcf1eb69afcb9dbe48d7e0305e68b4cddad553b14ac8f8be"
+    },
+    {
+      "id": "dornaika1998-robot-world",
+      "cacheFile": "docs/papers/.cache/dornaika1998-robot-world.pdf",
+      "cacheHash": "0efed559a892645f7da862012009c87ce4d7a5234173b7995b351d10bc5fd66a"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.txt",
+      "cacheHash": "356882ff0a2dd8f7ea098113dbcd672ffbb9551c490a7383dae89f2206e7ff81"
+    },
+    {
+      "id": "horaud1995-hand-eye",
+      "cacheFile": "docs/papers/.cache/horaud1995-hand-eye.pdf",
+      "cacheHash": "aec3cc7a3970ec159497f0fc5f3111a22d40b1a006d8da1dd0de9ccb28d77d60"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
+      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
+      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 24,
+    "derived": 6,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "relation compared_with dornaika-robot-world-handeye (confidence medium), caution: own simulation and one real data set",
+      "sourceQuote": "solution in rotation (“LI ”) and nonlinear minimization of",
+      "sourceLocator": "§IV, p. 4650; Table I",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "n >= 3 stations; estimate X and Z of A_i X = Z B_i",
+      "sourceQuote": "at least n = 3 stations – specifically two movements with",
+      "sourceLocator": "§II, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Camera poses taken as exact, robot poses the noisy measurement",
+      "sourceQuote": "much larger than the ones in",
+      "sourceLocator": "§II-C, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "A_i camera pose in the world frame, maps camera to world coordinates, from extrinsic calibration",
+      "sourceQuote": "extrinsic parameters of the camera calibration process, cf. [19].",
+      "sourceLocator": "§II, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "B_i measured TCP pose in the base frame, from forward kinematics or a tracker",
+      "sourceQuote": "the robot, the encoder readings of every joint, and possibly",
+      "sourceLocator": "§II, p. 4648; §V",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "X from TCP to camera coordinates, Z from base to world coordinates",
+      "sourceQuote": "are the eye-hand and world-base transformations to be",
+      "sourceLocator": "§I item 2; Eq. 1, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "theta_i = arccos((tr(R~^T R^) - 1)/2); the axis is ignored",
+      "sourceQuote": "This geometrically-defined metric",
+      "sourceLocator": "§III-A, p. 4650 (page image)",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "d_i = (|t^ - t~| + |t^' - t~'|)/2, TCP position error in the base frame and base position error in the TCP frame; a single distance is not frame invariant",
+      "sourceQuote": "distances as a metric for translational residual error:",
+      "sourceLocator": "§III-B, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Objective sum theta^2 + d^2/rho^2, rho = sigma_tra/sigma_rot; only the ratio is needed",
+      "sourceQuote": "this is here the only required parameter for optimal estimation.",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Errors zero-mean Gaussian and independent between rotation and translation; presented as the maximum-likelihood estimate",
+      "sourceQuote": "errors with zero-mean Gaussian error distributions, the ML",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "sigma_rot^2 = sum theta^2/n, sigma_tra^2 = sum d^2/n at the optimum",
+      "sourceQuote": "optimally weight its objective",
+      "sourceLocator": "§III-D, p. 4650 (page image)",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Iterative re-weighting from an arbitrary start ratio, for example one-to-one; steps 1-4",
+      "sourceQuote": "Both experiments and",
+      "sourceLocator": "§III-D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The paper applies the metric to AX = XB motions but prints no objective and no choice of station pairs",
+      "sourceQuote": "both the AX = XB and the AX = ZB formulations.",
+      "sourceLocator": "§III, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The paper names no optimiser, parameterisation, initial value or stopping rule for its method",
+      "sourceQuote": "Numerical optimization procedures are to be applied to find",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Outliers not handled; noisier camera motions: the paper proposes AX = XB and leaves it to future work",
+      "sourceQuote": "metric and moreover much larger than the ones in",
+      "sourceLocator": "§II-C, p. 4649; §VI",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "AX = ZB for independent pose errors, AX = XB for independent motion errors such as accumulating drift",
+      "sourceQuote": "inaccurate pose data since it implies growing pose innacuracy",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Simulation errors are standard deviations over 100 repetitions, read from plots, each weighted method at or near its best weighting",
+      "sourceQuote": "Figs. 3 and 4 show the standard deviations in position and",
+      "sourceLocator": "§IV-A, p. 4651; Fig. 3, 4",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "18 stations, rotation noise 0.15 deg, offsets 0.35 mm",
+      "sourceQuote": "altogether are used for calibration. They all focus on S0 .",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Independent pose errors: 0.22 mm (proposed), 0.24 mm (Frobenius norm), 0.32 mm (AX = XB variant)",
+      "sourceQuote": "Figs. 3 and 4 show the standard deviations in position and",
+      "sourceLocator": "Fig. 3, left, top",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Independent motion errors: 0.09 mm for the AX = XB fit and the re-weighted Horaud-Dornaika fit, 0.45 mm for the AX = ZB fit, 0.42 mm Frobenius norm",
+      "sourceQuote": "Figs. 3 and 4 show the standard deviations in position and",
+      "sourceLocator": "Fig. 4, left, top",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Rotation error about 0.021 deg for the linear and dual-quaternion methods against 0.029 deg for the proposed AX = XB fit",
+      "sourceQuote": "Figs. 3 and 4 show the standard deviations in position and",
+      "sourceLocator": "Fig. 4, left, bottom",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Real data: 10 stations, 27 further stations: 0.210 deg, 1.343 mm against 0.213 deg, 1.388 mm",
+      "sourceQuote": "the form of 27 additional TCP stations and their corresponding",
+      "sourceLocator": "Table I, p. 4653 (page image)",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Weights settle after about three rounds in experiments and simulations; no proof",
+      "sourceQuote": "(see Fig. 2), so that after about 3 iterations the results become",
+      "sourceLocator": "§III-D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "References: Strobl-Hirzinger IROS 2006; Dornaika-Horaud 1998; Horaud-Dornaika 1995; Daniilidis 1999",
+      "sourceQuote": "October 9 - 15, 2006, Beijing, China",
+      "sourceLocator": "title page; refs [11], [13], [18]",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "Predicted pose Z^-1 A_i X",
+      "sourceQuote": "This first formulation directly reproduces the rigid transfor",
+      "sourceLocator": "Eq. 1, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "From Eq. 1; loop verified numerically to 1e-13."
+    },
+    {
+      "id": "c014",
+      "claim": "(A_j^-1 A_i) X = X (B_j^-1 B_i)",
+      "sourceQuote": "most approaches eliminate the latter by writing Eq. (1) at two",
+      "sourceLocator": "Eq. 3, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Z = A_i X B_i^-1 = A_j X B_j^-1; checked numerically to 2e-13. Eq. 3 with i and j exchanged."
+    },
+    {
+      "id": "c017",
+      "claim": "Conventions: four residuals per station, twelve parameters, closed-form start with Z^-1 averaged from B_i X^-1 A_i^-1, stopping and tolerances, units of rho",
+      "sourceQuote": "Numerical optimization procedures are to be applied to find",
+      "sourceLocator": "§III-C",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Labelled as conventions. The logarithm has norm theta; Z^-1 = B X^-1 A^-1 follows from Eq. 1; the start is exact on exact data."
+    },
+    {
+      "id": "c018",
+      "claim": "Rust snippet: station_residuals and reweight",
+      "sourceQuote": "distances as a metric for translational residual error:",
+      "sourceLocator": "§III-A, B, D",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Compiled and run as printed: exact loop gives 3e-16 rad and 1e-13; an injected 0.01 rad and 0.3 offset give theta = 0.01 and the mean of the two distances; the floor holds for zero residuals."
+    },
+    {
+      "id": "c027",
+      "claim": "These are prediction residuals of the robot pose, the quantity minimised, not errors against a ground truth",
+      "sourceQuote": "since ground-truth information is",
+      "sourceLocator": "§V, p. 4652",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Table I holds the §III metrics, which are the terms of the objective."
+    },
+    {
+      "id": "c029",
+      "claim": "The base-position term contains the rotation error times the base-TCP distance, so the residual and rho depend on the placement of the origins",
+      "sourceQuote": "distances as a metric for translational residual error:",
+      "sourceLocator": "§III-B",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "t' = -R^T t, so its error is about |dR| |t|; numeric example 0.5 mm against 2.2 mm."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Independent pass against the PDF page images; method re-implemented from the page text, snippet compiled and run; plot values re-read at 400 dpi."
+}

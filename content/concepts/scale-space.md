@@ -36,7 +36,7 @@ Scale space is not an algorithm; it is a representation. Algorithms that detect 
 
 ## Axiomatic characterization
 
-Koenderink (1984) and Lindeberg (1994) showed that, under a small set of axioms (linearity, shift invariance, the semigroup property, scale invariance, rotational symmetry and non-enhancement of local extrema), the Gaussian is the only possible scale-space kernel.
+Beyond linearity and shift invariance, several separate axiom sets each single out the Gaussian kernel (reviewed in Lindeberg 1994): causality, equivalently non-enhancement of local extrema, with isotropy and homogeneity (Koenderink 1984); in 1-D, non-creation of extrema with a symmetric, normalized semigroup; scale invariance with a semigroup and rotational symmetry.
 
 ## Heat equation connection
 
@@ -80,15 +80,15 @@ $$
 $$
 :::
 
-Anti-aliasing requires that before downsampling from octave $o$ to $o+1$, the image be blurred to $\sigma \geq 0.5$ pixel at the new resolution ($\sigma \geq 1.0$ at the current resolution). In practice, the image at $\sigma = 2\sigma_0$ (index $S$, two below the top of the stack) is downsampled and used as the input to octave $o+1$.
+By Lowe's minimum against significant aliasing, before downsampling from octave $o$ to $o+1$ the image is blurred to $\sigma \geq 0.5$ pixel at the new resolution ($\sigma \geq 1.0$ at the current resolution). In practice, the image at $\sigma = 2\sigma_0$ (index $S$, two below the top of the stack) is downsampled and used as the input to octave $o+1$.
 
 ## Characteristic scale
 
-The characteristic scale of a feature is the scale $\hat{\sigma}$ at which the scale-normalized Laplacian $\sigma^2 \nabla^2 L$ achieves a local extremum (maximum of $|\sigma^2 \nabla^2 L|$) over $\sigma$. For a circular blob of radius $r$, $\hat{\sigma} = r / \sqrt{2}$. Selecting features at their characteristic scale makes descriptors invariant to scale change between images.
+The characteristic scale of a feature is the scale $\hat{\sigma}$ at which the scale-normalized Laplacian $\sigma^2 \nabla^2 L$ achieves a local extremum (maximum of $|\sigma^2 \nabla^2 L|$) over $\sigma$. At the centre of a uniform disc of radius $r$, $\hat{\sigma} = r / \sqrt{2}$. Selecting features at their characteristic scale makes descriptors invariant to scale change between images.
 
 # Numerical Concerns
 
-**Octave structure and anti-aliasing.** Downsampling by 2 without prior blurring introduces aliasing. The input image at each octave must be pre-blurred to at least $\sigma = 1.0$ pixel before halving the resolution. SIFT assumes the input already carries $\sigma \geq 0.5$ blur (the minimum to prevent significant aliasing), doubles the image by linear interpolation ($\sigma = 1.0$ at the new spacing), and smooths it to $\sigma_0 = 1.6$ for the first octave.
+**Octave structure and anti-aliasing.** Downsampling by 2 without prior blurring introduces aliasing. By Lowe's minimum, each octave is pre-blurred to at least $\sigma = 1.0$ pixel before halving the resolution. SIFT assumes the input already carries $\sigma \geq 0.5$ blur (the minimum to prevent significant aliasing), doubles the image by linear interpolation ($\sigma = 1.0$ at the new spacing), and smooths it to $\sigma_0 = 1.6$ for the first octave.
 
 **Separable implementation.** The 2-D Gaussian $G_\sigma(x, y)$ is separable into $g_\sigma(x) \cdot g_\sigma(y)$. Taking a $(6\sigma+1)$-tap kernel as a convention, convolving with a 2-D kernel of size $(6\sigma+1)^2$ has complexity $O(\sigma^2)$ per pixel; the separable implementation runs two 1-D passes each of length $6\sigma+1$, giving $O(\sigma)$ per pixel. For $\sigma = 4$ (25-tap kernel) this is 625 vs 50 operations per pixel, a $\sim 12\times$ speedup.
 
@@ -106,13 +106,13 @@ Scale space underlies every algorithm that must detect or describe features cons
 
 - **chess-corners** — ChESS as published (Bennett and Lasenby) is a single-scale detector with a fixed ring of radius 5 px sized to the image blur; multi-scale application over a pyramid is an implementation extension, and because corner responses are roughly constant across scale, the level is chosen by other criteria than a response peak.
 - **pyramidal-blur-aware-xcorner** — explicitly constructs an image pyramid and runs its X-corner detector at each pyramid level; the "pyramidal" in the name refers to this multi-scale search; it selects, per corner, the level maximising intensity/(level+1), i.e. the finest level with a strong response; blur awareness enters through level-dependent edge validation.
-- **sift** — the canonical worked example of DoG scale-space extrema detection. SIFT uses $s = 3$ intervals per octave ($k = 2^{1/3}$), $\sigma_0 = 1.6$ initial blur, and constructs a complete Gaussian pyramid before differencing adjacent levels — a direct practical instantiation of Lindeberg's scale-normalized Laplacian theory.
+- **sift** — the canonical worked example of DoG scale-space extrema detection. SIFT uses $s = 3$ intervals per octave ($k = 2^{1/3}$), $\sigma_0 = 1.6$ initial blur, and differences adjacent Gaussian levels within each octave to approximate the scale-normalized Laplacian.
 
 # References
 
 1. T. Lindeberg. "Scale-space theory: A basic tool for analysing structures at different scales." *Journal of Applied Statistics* 21(2):225–270, 1994.
 2. D. G. Lowe. "Distinctive Image Features from Scale-Invariant Keypoints." *International Journal of Computer Vision* 60(2), 2004. Uses the DoG pyramid for keypoint detection with automatic scale selection; SIFT descriptors computed at the characteristic scale.
 3. R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. Chapter 3 covers image processing.
-4. J. Koenderink. "The Structure of Images." *Biological Cybernetics* 50(5), 1984. Early scale-space paper showing that the Gaussian is the only kernel consistent with local image measurements.
+4. J. Koenderink. "The Structure of Images." *Biological Cybernetics* 50(5), 1984. First proof that Gaussian smoothing is necessary, from causality, isotropy and homogeneity.
 5. P. Abeles. "Pyramidal Blur Aware X-Corner Chessboard Detector." arXiv (Cornell University), 2021.
 6. T. Lindeberg. "Feature Detection with Automatic Scale Selection." *International Journal of Computer Vision* 30(2):79–116, 1998. Defines the γ-normalized derivatives.

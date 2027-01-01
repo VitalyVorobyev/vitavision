@@ -21,8 +21,10 @@ sources:
     - tsai1989-handeye
     - daniilidis1999-hand-eye
     - chaumette2007-visual-servo-control-2
+    - park1994-axxb
+    - strobl2006-optimal
   notes: |
-    Survey of the hand-eye problem family, mainly from three research notes
+    Survey of the hand-eye problem family, mainly from three papers
     (Horaud-Dornaika 1995, Dornaika-Horaud 1998, Andreff-Horaud-Espiau 2001)
     and the published pages tsai-lenz-handeye and daniilidis-dual-quaternion-handeye.
     Statements about Tsai-Lenz are those of its own page; those about Daniilidis come
@@ -30,7 +32,8 @@ sources:
     which come from the paper. The visual-servoing bullet follows Chaumette-Hutchinson
     2007. The sign rule for AX = ZB quaternions is derived, not quoted. Locators
     for the three papers are section, equation and table numbers of the authors'
-    manuscripts, as recorded in the notes.
+    manuscripts. Statements about Park-Martin and
+    Strobl-Hirzinger come from those two papers.
 ---
 
 # Definition
@@ -53,9 +56,11 @@ Two extensions share the same structure. When the robot-world transform $Z$ (bet
 | [Daniilidis dual quaternion](/atlas/daniilidis-dual-quaternion-handeye) | camera-to-gripper transform $X$ | $M \ge 2$ motion pairs with non-parallel screw axes | one stage, rotation and translation jointly; SVD null space of a $6M \times 8$ system plus a quadratic for the dual-quaternion constraints |
 | [Horaud-Dornaika](/atlas/horaud-dornaika-handeye) | $X$ (hand to sensor) from $AX = XB$, or $Y$ (hand to calibration frame) from $MY = M'YB$ | $n \ge 2$ independent motions (three positions): calibration-frame-to-camera transforms $A_i$, or $3 \times 4$ perspective matrices $M_i$, plus hand motions $B$ | closed-form unit-quaternion rotation then linear translation, or simultaneous non-linear fit (Levenberg-Marquardt) |
 | [Dornaika-Horaud robot-world](/atlas/dornaika-robot-world-handeye) | $X$ (hand-eye) and $Z$ (robot-world) from $AX = ZB$ | $n$ stations with $A_i$ from camera calibration and $B_i$ from kinematics; two motions with distinct rotation axes for uniqueness | closed-form two-quaternion eigenproblem then linear translations, or 24-parameter non-linear fit |
+| [Park-Martin](/atlas/park-martin-handeye) | camera-to-hand transform $X$ | motion pairs (hand, camera); two motions with non-parallel rotation axes determine $X$, the printed formula needs three with independent axes | two stages, rotation in closed form from the rotation logarithms, then linear least-squares translation |
+| [Strobl-Hirzinger](/atlas/strobl-hirzinger-handeye) | $X$ and $Z$ from $AX = ZB$ (an $AX = XB$ variant is also run) | $n \ge 3$ stations giving two movements with non-parallel rotation axes; camera poses taken as exact | iterative non-linear fit of rotation angles and translation distances, with their relative weight re-estimated from the residuals |
 | [Andreff et al. SfM](/atlas/andreff-sfm-handeye) | $R_x$, $t_x$ and global scale $\lambda$ | end-effector motions plus camera motions from multi-frame Euclidean SfM on an unknown scene; calibrated intrinsics | linear: null space of a Kronecker-product system for $R_x$, then linear least squares for $(t_x, \lambda)$ |
 
-All five treat the camera as already calibrated for intrinsics except Horaud-Dornaika's $MY = M'YB$ form, which uses the perspective matrices directly. It still assumes the intrinsic parameters stay constant during calibration, an assumption the authors call not very realistic.
+All seven treat the camera as already calibrated for intrinsics (Park-Martin only implicitly, by taking the camera motions as given), except Horaud-Dornaika's $MY = M'YB$ form, which uses the perspective matrices directly. That form still assumes the intrinsic parameters stay constant during calibration, an assumption the authors call not very realistic.
 
 # Mathematical Description
 
@@ -69,9 +74,11 @@ The sources define their transforms differently, and no unified convention is im
 | Daniilidis (paper) | $A_i$ is the camera-world transform from extrinsic calibration and $B_i$ the transform between robot base and gripper from kinematics; $A = A_2 A_1^{-1}$ is the camera motion and $B = B_2^{-1} B_1$ the hand motion. The paper names $X$ the transformation "from camera to gripper"; in this equation it takes gripper coordinates to camera coordinates. The [published page](/atlas/daniilidis-dual-quaternion-handeye) uses the other order: $A$ is the gripper motion, $B$ the camera motion and $X$ camera-to-gripper. |
 | Horaud-Dornaika (paper) | $A_i$ is the transform from the calibration frame to the camera frame, with $A = A_2 A_1^{-1}$; $B = B_2^{-1} B_1$ is the hand motion; $X$ maps the hand frame to the sensor frame. In the new form $Y$ maps the hand frame to the calibration frame at position 1, $X = A_1 Y$, and $M_i = C A_i$ with $C$ the intrinsic matrix. |
 | Dornaika-Horaud (paper and page) | $X$ is gripper-to-camera. The paper names $Z$ both "from world frame to robot base frame" (Abstract) and "the robot-to-world rigid transformation" (Section I). The published page reads Fig. 1 (arrows from the hand to the camera, camera to world, hand to base, base to world) as $Z$ taking base coordinates to world coordinates. The paper does not state the direction of $A_i$ in words. |
+| Park-Martin (paper) | $A$ is the hand (wrist) motion, $B$ the camera motion and $X$ the camera frame relative to the hand frame, which takes camera coordinates to hand coordinates, in $AX = XB$. |
+| Strobl-Hirzinger (paper) | In $A_i X = Z B_i$, $A_i$ is the camera pose in the world frame, $B_i$ the tool-center-point (TCP) pose in the robot base frame, $X$ takes TCP coordinates to camera coordinates and $Z$ base coordinates to world coordinates. The paper also writes $AX = XB$, with either motion on the left. |
 | Andreff et al. (paper) | $X = (R_x, t_x)$ is the fixed transform between the camera and the end-effector frame; $A = (R_a, t_a)$ is the camera motion, $B = (R_b, t_b)$ the end-effector motion, $AX = XB$. The paper does not state the direction of $X$ in words; its figures draw $X$ from the camera to the gripper, and in this equation it takes gripper coordinates to camera coordinates. |
 
-The Tsai-Lenz page already notes that its camera-to-gripper $H_{cg}$ is the inverse of Horaud-Dornaika's $X$. The meaning of $A$ and $B$ also differs: camera motion is $A$ in the papers of Horaud-Dornaika, Andreff et al. and Daniilidis, but $B$ in the Tsai-Lenz and Daniilidis pages.
+The Tsai-Lenz page already notes that its camera-to-gripper $H_{cg}$ is the inverse of Horaud-Dornaika's $X$. The meaning of $A$ and $B$ also differs: camera motion is $A$ in the papers of Horaud-Dornaika, Andreff et al. and Daniilidis, but $B$ in the paper of Park and Martin and in the Tsai-Lenz and Daniilidis pages.
 
 ## Problem statements
 
@@ -117,9 +124,9 @@ with unknowns $R_x$, $t_x$ and $\lambda$. Taking the first motion to have non-ze
 
 ## Common solution structure
 
-**Rotation first, then translation.** Tsai-Lenz, the closed-form method of Horaud-Dornaika, the closed-form method of Dornaika-Horaud and the two-step solver of Andreff et al. all estimate rotation from the rotation equation alone and then solve a linear least-squares problem for translation (and, for Andreff et al., the scale). The rotation parameterisations differ: modified Rodrigues vector (Tsai-Lenz page), unit quaternion (Horaud-Dornaika, Dornaika-Horaud), or the full orthogonal matrix $R_x$ (Andreff et al.).
+**Rotation first, then translation.** Tsai-Lenz, Park-Martin, the closed-form method of Horaud-Dornaika, the closed-form method of Dornaika-Horaud and the two-step solver of Andreff et al. all estimate rotation from the rotation equation alone and then solve a linear least-squares problem for translation (and, for Andreff et al., the scale). The rotation parameterisations differ: modified Rodrigues vector (Tsai-Lenz page), rotation logarithm (Park-Martin; a vector along the axis with the angle as its length), unit quaternion (Horaud-Dornaika, Dornaika-Horaud), or the full orthogonal matrix $R_x$ (Andreff et al.).
 
-**Simultaneous estimation.** The Daniilidis page solves rotation and translation jointly from one dual-quaternion null space. Horaud and Dornaika minimise $f_1 + f_2$ over a unit quaternion $q$ and the translation $t$ with a penalty on $\|q\|$, which they say they could not solve in closed form and solve by Levenberg-Marquardt. Dornaika and Horaud estimate 24 parameters (two rotation matrices and two translations) with penalty terms forcing the two rotation matrices to be orthogonal, initialised from a closed-form or linear solution.
+**Simultaneous estimation.** The Daniilidis page solves rotation and translation jointly from one dual-quaternion null space. Horaud and Dornaika minimise $f_1 + f_2$ over a unit quaternion $q$ and the translation $t$ with a penalty on $\|q\|$, which they say they could not solve in closed form and solve by Levenberg-Marquardt. Dornaika and Horaud estimate 24 parameters (two rotation matrices and two translations) with penalty terms forcing the two rotation matrices to be orthogonal, initialised from a closed-form or linear solution. Strobl and Hirzinger fit $X$ and $Z$ to the measured robot poses by iterative minimisation of the rotation angles and translation distances.
 
 **Closed form versus non-linear.** The Horaud-Dornaika closed form minimises $f_1(q) = q^T A q$ with $A = \sum_i A_i$ and takes the eigenvector for the smallest eigenvalue of this $4 \times 4$ matrix. The Dornaika-Horaud closed form builds an $8 \times 8$ quadratic form in the two unit quaternions $(q_X, q_Z)$ and reduces it to an eigenproblem for $C^T C$ with $C = \sum_i C_i$, $C_i = -Q(q_{A_i})^T W(q_{B_i})$.
 
@@ -137,6 +144,8 @@ Minimum motion counts as stated by each source:
 
 - Tsai-Lenz page: three stations (two motion pairs), with inter-station rotation axes not collinear across pairs.
 - Daniilidis page: two motion pairs with non-parallel screw axes.
+- Park-Martin: two motions with non-parallel rotation axes determine $X$ (their Theorem 2), for angles below $\pi$ and data that admit a solution. The printed least-squares formula is a separate matter: the paper asks for at least three motion pairs, and the formula also needs their rotation axes to be linearly independent.
+- Strobl-Hirzinger: at least three stations, giving two movements with non-parallel rotation axes.
 - Horaud-Dornaika: at least two independent hand-eye motions (three positions); the authors note that previous authors also found at least three positions necessary.
 - Dornaika-Horaud: a unique solution provided the robot performs two motions with distinct rotation axes, stated as a sufficient condition.
 - Andreff et al.: two general motions with non-parallel axes recover $R_x$, $t_x$ and $\lambda$ (their Proposition 5), the same sufficient condition they attribute to earlier work.
@@ -170,10 +179,10 @@ All comparisons below are the authors' own simulations and small real data sets.
 # Numerical Concerns
 
 - **Decoupling bias.** Two-stage methods propagate rotation error into translation, since the translation equation uses the estimated $R_X$. The Tsai-Lenz page states this for its solver; Dornaika-Horaud list error propagation from the first stage as a disadvantage of the sequential methods, and Horaud-Dornaika conclude from their simulations that decoupling rotation and translation introduces a bias.
-- **Kinematic error in $B$.** Both Horaud-Dornaika and Dornaika-Horaud report that on real data the robot's kinematic chain is not perfectly calibrated, so translation errors do not follow the simulation noise models. The Tsai-Lenz page adds that the robot's own positioning error can dominate and may call for precalibration.
-- **Unit dependence of translation.** Andreff et al. cite the observation that a simultaneous estimate of hand-eye rotation and translation can depend on the physical unit of translation, and argue that solving the full linear system in one step may show the same dependence. This, and the fact that a one-step solution does not guarantee an orthogonal $R_x$ (whose correction is non-linear, so that the authors think it improbable to find the matching correction of $t_x$), are the stated reasons for their two-step solver.
+- **Kinematic error in $B$.** Both Horaud-Dornaika and Dornaika-Horaud report that on real data the robot's kinematic chain is not perfectly calibrated, so translation errors do not follow the simulation noise models. The Tsai-Lenz page adds that the robot's own positioning error can dominate and may call for precalibration. Strobl and Hirzinger make that error their noise model: the robot pose is taken as the only noisy measurement.
+- **Unit dependence of translation.** Andreff et al. cite the observation that a simultaneous estimate of hand-eye rotation and translation can depend on the physical unit of translation, and argue that solving the full linear system in one step may show the same dependence. This, and the fact that a one-step solution does not guarantee an orthogonal $R_x$ (whose correction is non-linear, so that the authors think it improbable to find the matching correction of $t_x$), are the stated reasons for their two-step solver. Strobl and Hirzinger instead re-estimate the ratio of translation to rotation error from the residuals; it follows from their formulas that this ratio rescales with the unit of length, so that the converged estimate does not depend on the unit.
 - **Orthogonality of the rotation estimate.** The null-space vector of Andreff et al. is non-orthogonal under noise and is orthogonalised afterwards. Horaud-Dornaika enforce $\|q\| = 1$ by a penalty weight $\lambda = 2 \times 10^6$ and Dornaika-Horaud enforce orthogonality by weights $\mu_3 = \mu_4 = 10^6$ against $\mu_1 = \mu_2 = 1$; neither paper analyses the conditioning of its penalty.
-- **Eigen and SVD steps.** The closed forms reduce to a $4 \times 4$ symmetric eigenproblem (Horaud-Dornaika, Dornaika-Horaud) or an SVD null space (Andreff et al., Daniilidis page). Dornaika-Horaud assume $C$ has full rank and describe rank-deficient configurations as very rare. When a camera rotation has angle $\pi$ (purely imaginary quaternion), its sign is ambiguous and Dornaika-Horaud evaluate two error functions and keep the smaller minimum; their closed form stays feasible in the configurations ($a_0 = 0$, $z_0 = 0$) where the linear method of Zhuang et al. fails. For $AX = ZB$ the relation $q_A q_X = q_Z q_B$ holds only up to sign at any angle, because $A$ and $B$ have different angles, so the signs must be made consistent before the $C_i$ are summed: flip $q_{B_i}$ whenever the scalar parts of $\bar q_{A_1} q_{A_i}$ and $\bar q_{B_1} q_{B_i}$, which are equal for consistent signs, have opposite signs. The test is undecided when the rotation between stations $1$ and $i$ is a half-turn; compare such a station with another one whose sign is already fixed.
+- **Eigen and SVD steps.** The closed forms reduce to a $4 \times 4$ symmetric eigenproblem (Horaud-Dornaika, Dornaika-Horaud), an SVD null space (Andreff et al., Daniilidis page) or a $3 \times 3$ inverse matrix square root (Park-Martin). Dornaika-Horaud assume $C$ has full rank and describe rank-deficient configurations as very rare. When a camera rotation has angle $\pi$ (purely imaginary quaternion), its sign is ambiguous and Dornaika-Horaud evaluate two error functions and keep the smaller minimum; their closed form stays feasible in the configurations ($a_0 = 0$, $z_0 = 0$) where the linear method of Zhuang et al. fails. For $AX = ZB$ the relation $q_A q_X = q_Z q_B$ holds only up to sign at any angle, because $A$ and $B$ have different angles, so the signs must be made consistent before the $C_i$ are summed: flip $q_{B_i}$ whenever the scalar parts of $\bar q_{A_1} q_{A_i}$ and $\bar q_{B_1} q_{B_i}$, which are equal for consistent signs, have opposite signs. The test is undecided when the rotation between stations $1$ and $i$ is a half-turn; compare such a station with another one whose sign is already fixed.
 - **Small or extreme rotation angles.** Andreff et al. motivate the orthogonal-matrix representation by the difficulty of estimating a rotation axis when the angle is small. The Tsai-Lenz page notes that pairs with near-zero rotation contribute almost no information and that $\theta_{cg} = \pi$ needs an explicit branch. The block $I_9 - R_a \otimes R_b$ loses its stated rank-6 property when the angle is a multiple of $\pi$.
 - **Scale from SfM.** The single shared $\lambda$ requires one consistent Euclidean reconstruction over the whole sequence; the Euclidean reconstruction they use (Christy and Horaud 1996) needs the same points tracked from the beginning to the end of the trajectory, which they call a hard constraint.
 - **Open question.** Andreff et al. state that which motions give the highest numerical accuracy is a pending question.
@@ -184,6 +193,8 @@ All comparisons below are the authors' own simulations and small real data sets.
 - [`daniilidis-dual-quaternion-handeye`](/atlas/daniilidis-dual-quaternion-handeye): joint rotation and translation from a dual-quaternion null space.
 - [`horaud-dornaika-handeye`](/atlas/horaud-dornaika-handeye): the $AX = XB$ and $MY = M'YB$ formulations, with closed-form and non-linear unit-quaternion solvers.
 - [`dornaika-robot-world-handeye`](/atlas/dornaika-robot-world-handeye): $AX = ZB$ with the robot-world transform as a second unknown.
+- [`park-martin-handeye`](/atlas/park-martin-handeye): closed-form rotation from the logarithms of the motion rotations, then linear translation.
+- [`strobl-hirzinger-handeye`](/atlas/strobl-hirzinger-handeye): $AX = ZB$ fitted to the measured robot poses with weights estimated from the residuals.
 - [`andreff-sfm-handeye`](/atlas/andreff-sfm-handeye): linear Kronecker-product formulation with an unknown SfM scale and an analysis of singular motions.
 - [`visual-servoing`](/atlas/visual-servoing): with a robot-mounted camera, hand-eye calibration gives an accurate estimate of the constant camera-to-effector transform in the control law, where a coarse one is often sufficient.
 
@@ -195,3 +206,5 @@ All comparisons below are the authors' own simulations and small real data sets.
 4. R. Y. Tsai, R. K. Lenz. *A new technique for fully autonomous and efficient 3D robotics hand/eye calibration.* IEEE Transactions on Robotics and Automation 5(3):345-358, 1989. [doi](https://doi.org/10.1109/70.34770)
 5. K. Daniilidis. *Hand-Eye Calibration Using Dual Quaternions.* The International Journal of Robotics Research 18(3):286-298, 1999.
 6. F. Chaumette, S. Hutchinson. *Visual servo control. II. Advanced approaches.* IEEE Robotics & Automation Magazine, 2007.
+7. F. C. Park, B. J. Martin. *Robot sensor calibration: solving AX = XB on the Euclidean group.* IEEE Transactions on Robotics and Automation, 1994. [doi](https://doi.org/10.1109/70.326576)
+8. K. H. Strobl, G. Hirzinger. *Optimal Hand-Eye Calibration.* IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2006. [doi](https://doi.org/10.1109/iros.2006.282250)

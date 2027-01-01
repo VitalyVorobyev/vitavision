@@ -1,9 +1,9 @@
 {
   "slug": "harris-corner-detector",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "d58dafbcaccd8909cfba3c01be913a0942e4c8c4c8a5f02fa91722695508504d",
+  "pageHash": "5ad7112d09cf03e0519debc33cdc4def491be8113c3bb8aeaa11c2367bf3b9ca",
   "sources": [
     {
       "id": "harris1988-corner",
@@ -69,11 +69,21 @@
       "id": "lowe2004-sift",
       "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
       "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "nister2004-visual-odometry",
+      "cacheFile": "docs/papers/.cache/nister2004-visual-odometry.txt",
+      "cacheHash": "893a8869c43064d7338ba2181d286ba5a8fac559663e623b6234fce75699530d"
+    },
+    {
+      "id": "nister2004-visual-odometry",
+      "cacheFile": "docs/papers/.cache/nister2004-visual-odometry.pdf",
+      "cacheHash": "1a0298d3208f9329adc523c62d566344670ddcb82413e6ff9041125ab47fa055"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 51,
+    "match": 52,
     "derived": 13,
     "mismatch": 0,
     "not-in-source": 1,
@@ -487,6 +497,14 @@
       "sourceLocator": "Lowe 2004, Sec. 2",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
+    },
+    {
+      "id": "n001",
+      "claim": "relation feeds_into nister-visual-odometry (confidence medium), caution: own filters and bucketed saturation, without a global threshold",
+      "sourceQuote": "In each frame, we detect Harris corners [7]. This type of",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -624,10 +642,10 @@
       "resolution": {
         "status": "accepted",
         "ref": "labelled editorial; page label; harris1988-corner",
-        "date": "2026-12-22"
+        "date": "2027-01-01"
       }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "targeted: new feeds_into edge checked; other items carried over from 2026-12-22"
 }

@@ -14,6 +14,7 @@ sources:
   references:
     - zhuang1994-axyb
     - tsai1989-handeye
+    - strobl2006-optimal
   notes: |
     Page tracks Dornaika & Horaud 1998 §II-§VI. Problem AX = ZB (Eq. 1) split into
     R_A R_X = R_Z R_B and R_A t_X + t_A = R_Z t_B + t_Z (Eq. 2, 3). Closed form:
@@ -151,8 +152,19 @@ fn closed_form_quaternions(c: &Matrix4<f64>) -> (Vector4<f64>, Vector4<f64>) {
 - In both tables the non-linear method has the smallest translation error $E_t$ and a larger rotation error $E_R$ than the closed-form method. The paper attributes the non-linear method's slightly larger rotation errors to an imperfectly calibrated robot kinematic chain (errors in the robot's translation parameters that the simulated noise models do not represent) and concludes that the non-linear method is the most accurate, while noting that the real data do not show the closed-form method outperforming the linear one (the linear method has the smaller $E_t$ on the 17-position set).
 - Scope: kinematic parameters must be known; the paper reports that kinematic errors degrade real-data results.
 
+## When to choose Dornaika-Horaud over Strobl-Hirzinger
+
+[Strobl-Hirzinger](/atlas/strobl-hirzinger-handeye) (2006) solves the same $AX = ZB$ problem by a non-linear fit of another cost: the rotation angle and translation distance between measured and predicted robot poses, with their relative weight re-estimated from the residuals. Choose the method of this page when a closed-form solution without iteration or starting value is needed, or when fixed weights are acceptable. Choose Strobl-Hirzinger when the robot pose is the dominant error, the errors are independent between stations and an iterative fit is acceptable.
+
+Strobl and Hirzinger compare their fit with the Frobenius-norm fit of this page, in their own simulation and on one real data set. They also run a linear $AX = ZB$ method, but cite no source for it, so it cannot be identified with the closed form of this page. Simulation values are standard deviations of the parameter errors, read from their plots, with the weighting of the Frobenius-norm fit varied and taken near its best.
+
+- With independent pose errors in simulation, the translation error of the hand-eye transform is about 0.24 mm for this fit against 0.22 mm for theirs; the rotation errors are about equal.
+- With independent motion errors, this fit is slightly better: about 0.42 against 0.45 mm and $0.051^\circ$ against $0.056^\circ$. Methods for $AX = XB$ were better than both for the hand-eye transform.
+- On real data calibrated from 10 stations and evaluated at 27 others, the residuals are $0.213^\circ$ and 1.388 mm for this fit against $0.210^\circ$ and 1.343 mm for theirs; the paper does not state the weighting of this fit there. These are prediction residuals of the robot pose, which their method minimises, not errors against a ground truth.
+
 # References
 
 1. F. Dornaika and R. Horaud. *Simultaneous robot-world and hand-eye calibration.* IEEE Transactions on Robotics and Automation 14(4), 1998. [doi](https://doi.org/10.1109/70.704233)
 2. H. Zhuang, Z. S. Roth and R. Sudhakar. *Simultaneous robot/world and tool/flange calibration by solving homogeneous transformation equations of the form AX=YB.* IEEE Transactions on Robotics and Automation, 1994. [doi](https://doi.org/10.1109/70.313105)
 3. R. Y. Tsai and R. K. Lenz. *A new technique for fully autonomous and efficient 3D robotics hand/eye calibration.* IEEE Transactions on Robotics and Automation 5(3):345-358, 1989.
+4. K. H. Strobl and G. Hirzinger. *Optimal Hand-Eye Calibration.* IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2006. [doi](https://doi.org/10.1109/iros.2006.282250)

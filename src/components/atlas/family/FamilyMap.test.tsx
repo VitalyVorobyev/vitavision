@@ -48,7 +48,8 @@ describe("FamilyMap, wide", () => {
             const status = id === "slam-and-sfm" ? "active" : near.has(id) ? "near" : "off";
             expect(family(label)).toHaveAttribute("data-status", status);
         }
-        expect(screen.getByText(/^15 pages · /)).toBeInTheDocument();
+        const total = map.data.families.find((f) => f.id === "slam-and-sfm")?.total;
+        expect(screen.getByText(new RegExp(`^${total} pages · `))).toBeInTheDocument();
         fireEvent.blur(family("SLAM and structure from motion"));
         expect(family("Depth")).toHaveAttribute("data-status", "idle");
     });

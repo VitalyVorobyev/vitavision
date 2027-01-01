@@ -1,0 +1,886 @@
+{
+  "slug": "strobl2006-optimal",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "0c9ecd6d311c0f300e2a624c777671dec7b858f0dba4161a712ea9a99303079f",
+  "sources": [
+    {
+      "id": "strobl2006-optimal",
+      "cacheFile": "docs/papers/.cache/strobl2006-optimal.txt",
+      "cacheHash": "5a0b839afeab48aa2f141fdbe5f36a9a8314081facb1119294e3e3604c66fcad"
+    },
+    {
+      "id": "strobl2006-optimal",
+      "cacheFile": "docs/papers/.cache/strobl2006-optimal.pdf",
+      "cacheHash": "88b8106ffd0d0532b8ea6cdfc95585345ed71e6d3582322f6293343669b61b37"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 69,
+    "derived": 16,
+    "mismatch": 7,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "eye-in-hand calibration: camera pose with respect to the TCP together with the robot-world pose",
+      "sourceQuote": "eye-in-hand systems in order to estimate the hand-eye and the",
+      "sourceLocator": "Abstract, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "bTt from forward kinematics",
+      "sourceQuote": "results from the calibrated forward kinematic model of",
+      "sourceLocator": "§II, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "0Tc from the extrinsic parameters of camera calibration",
+      "sourceQuote": "extrinsic parameters of the camera calibration process, cf. [19].",
+      "sourceLocator": "§II, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "at least n = 3 stations, two movements with non-parallel axes",
+      "sourceQuote": "at least n = 3 stations – specifically two movements with",
+      "sourceLocator": "§II, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "outputs tTc and 0Tb",
+      "sourceQuote": "There remain two unknown transformations t T c and 0 T b to",
+      "sourceLocator": "§II, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "convention table, row §I item 1: A is the TCP motion, X = tTc",
+      "sourceQuote": "the eye: or AX = XB, where A is the robot TCP motion",
+      "sourceLocator": "§I, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "convention table, row §I item 2: A = 0Tc, B = bTt, X = cTt, Z = 0Tb",
+      "sourceQuote": "determined, i.e. c T t and 0 T b respectively. To the best of our",
+      "sourceLocator": "§I, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "convention table, row §II-B: camera motion on the left, unknown cTt",
+      "sourceQuote": "different instants i and j yielding the well-known hand-eye",
+      "sourceLocator": "Eq. 3, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "the robot pose is taken to be much noisier than the camera pose",
+      "sourceQuote": "much larger than the ones in 0 T c and therefore the latter shall",
+      "sourceLocator": "§II-C, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 1-2: 0Tc cTt = 0Tb bTt and its two parts",
+      "sourceQuote": "This first formulation directly reproduces the rigid transfor-",
+      "sourceLocator": "Eq. 1-2, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 3-4: motion form for stations i and j",
+      "sourceQuote": "most approaches eliminate the latter by writing Eq. (1) at two",
+      "sourceLocator": "Eq. 3-4, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "rotation error: angle of tR~b bR^t, +-arccos((trace - 1)/2), equal in both frames",
+      "sourceQuote": "residual rotation error and proves to be frame-invariant. In [6]",
+      "sourceLocator": "§III-A, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "the residual axis is ignored",
+      "sourceQuote": "here irrelevant. In addition, data-driven over-special models",
+      "sourceLocator": "§III-A, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "a single Euclidean distance is not frame invariant when there is a rotation error",
+      "sourceQuote": "However, the metric for the translation residual error of a",
+      "sourceLocator": "§III-B, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "two translation differences, in the base and in the TCP frame",
+      "sourceQuote": "Euclidean residual distance, since this measure is not frame-",
+      "sourceLocator": "§III-B, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "O_tra is the mean of the two distances",
+      "sourceQuote": "equitable balance between these two symmetrical Euclidean",
+      "sourceLocator": "§III-B, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "O_i = O_rot^2/sigma_rot^2 + O_tra^2/sigma_tra^2",
+      "sourceQuote": "transformation error cost function results:",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "arg min over tTc and bT0 with the squared ratio sigma_tra/sigma_rot",
+      "sourceQuote": "translation error. Eventually for the AX = ZB formulation:",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "only the ratio is required",
+      "sourceQuote": "this is here the only required parameter for optimal estimation.",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "sigma^2 are the means of the squared residuals at the optimum",
+      "sourceQuote": "D. Automatic optimal weighting",
+      "sourceLocator": "§III-D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "re-estimation from an arbitrary prior weighting, e.g. one-to-one",
+      "sourceQuote": "one-to-one weighting) yield",
+      "sourceLocator": "§III-D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "optimal after about 3 iterations; convergence suggested, not proven",
+      "sourceQuote": "(see Fig. 2), so that after about 3 iterations the results become",
+      "sourceLocator": "§III-D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C1-C3: optimally reduce errors, natural weighting, autonomous adjustment",
+      "sourceQuote": "errors, ii) to allow for a natural weighting of the rotational and",
+      "sourceLocator": "§III, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C4: the metric works with both formulations",
+      "sourceQuote": "nonlinear optimization. This novel metric works well with both",
+      "sourceLocator": "Abstract, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "C5: a weighting policy for the method of Horaud and Dornaika, without a formula",
+      "sourceQuote": "novel weighting policy in order to boost performance: it aims",
+      "sourceLocator": "§IV, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "C6: comparison of the two families",
+      "sourceQuote": "parison of these very different approaches is missing. This",
+      "sourceLocator": "§I, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "assumption 2: zero-mean Gaussian in this metric, from FaroArm Gold and ARTtrack2 experiments",
+      "sourceQuote": "Gold [21] and ARTtrack2 [22] have actually shown zero-mean",
+      "sourceLocator": "§II-C, footnote 5, pp. 4649-4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "footnote 4: the squared translation metric shows a chi-squared distribution",
+      "sourceQuote": "The metric in translation error actually shows χ2 distribution in its",
+      "sourceLocator": "footnote 4, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "assumption 4: independent pose errors for AX = ZB, independent motion errors for AX = XB",
+      "sourceQuote": "lated: noise model #1 applies for general time-independent",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "AX = ZB better under noise #1, AX = XB better for tTc under noise #2",
+      "sourceQuote": "differ in the fact that in Fig. 3 the AX = ZB approaches",
+      "sourceLocator": "§IV-A, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "neither family is optimal for 0Tb under noise #2",
+      "sourceQuote": "do not show relevant findings, since for this model neither of",
+      "sourceLocator": "§IV-A, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "proper weighting crucial; nl worse with one-to-one weighting",
+      "sourceQuote": "Note that without this weighting policy but with λ1 = λ2 = 1",
+      "sourceLocator": "§IV-A, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "noisy camera poses: AX = XB is proposed for pose-from-motion and left for the future",
+      "sourceQuote": "that the latter may be ignored. Research in this direction shall",
+      "sourceLocator": "§II-C, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "two-stage methods are uncomplex, fast, but error-prone",
+      "sourceQuote": "uncomplex, fast, but error-prone formulations, since rotation",
+      "sourceLocator": "§I, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "variable scaling and preconditioning are crucial for convergence",
+      "sourceQuote": "ters to use) are crucial for convergence and unfortunately play",
+      "sourceLocator": "§III, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "footnote 11: unbiased only with numerous data",
+      "sourceQuote": "11 Optimal estimation provides unbiased results only for numerous erro-",
+      "sourceLocator": "footnote 11, p. 4653",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "seven method labels SE, se, li, nl, dq, LI, FN and their formulations",
+      "sourceQuote": "AX = XB) with the 5 well-known methods briefly presented",
+      "sourceLocator": "§IV, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Horaud-Dornaika objective with lambda1 = lambda2 = 1, lambda = 2e6",
+      "sourceQuote": "with weights λ1 = λ2 = 1 and λ = 2·106 . The latter factor guar-",
+      "sourceLocator": "§III b, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "v_i, v'_i are the rotation axes of the TCP and camera motions",
+      "sourceQuote": "v i and v 0i are the eigenvectors associated with the unitary",
+      "sourceLocator": "§III b, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Dornaika-Horaud objective with lambda3 = lambda4 = 1e6",
+      "sourceQuote": "again with weights λ1 = λ2 = 1 and λ3 = λ4 = 106 . This",
+      "sourceLocator": "§III c, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "18 stations: 9 at each of 25 and 45 cm, x and y in {-30, 0, 30} cm, all looking at S0",
+      "sourceQuote": "were generated at each altitude 0 z of 25 and 45 cm w.r.t. S0",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "100 Monte-Carlo repetitions",
+      "sourceQuote": "this series was randomly repeated 100 times in the form of",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "both unknown translations have length 30 cm",
+      "sourceQuote": "generated for every calibration, being the only restriction",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "21 weighting factors for nl, FN, SE, se",
+      "sourceQuote": "nl, FN, SE, and se were repeated 21 times with different",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "noise #1: sigma_theta = 0.15 deg",
+      "sourceQuote": "with Gaussian pdfs with σθ = 0.15",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "noise #1: sigma_t = 0.35 mm, random directions",
+      "sourceQuote": "with σt = 0.35 mm, and their directions are again uniformly",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "footnote 7: the noise model does not completely match the metric",
+      "sourceQuote": "7 Note that this error model does not completely correspond to the metric",
+      "sourceLocator": "footnote 7, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "noise #2: independent motion errors, with the printed residual definitions",
+      "sourceQuote": "distributed. For noise model #2 we use ti R",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "bias at least 10 times smaller than the standard deviation",
+      "sourceQuote": "are much larger than the biases – at least 10 times. In",
+      "sourceLocator": "§IV-A, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "other noise levels not reported",
+      "sourceQuote": "does not critically depend on the noise level. So these studies",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "the paper states highest precision for SE and se",
+      "sourceQuote": "both approaches the methods developed here (SE and se) show",
+      "sourceLocator": "§IV-A, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Figs. 5-6: 20 % and 2 % (noise #1), 10 % and 50 % (noise #2)",
+      "sourceQuote": "20% Ds !",
+      "sourceLocator": "Figs. 5-6, p. 4652",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "dq does not work better than the linear methods; suggested for X-from-motion",
+      "sourceQuote": "not work any better than the linear estimation methods do.",
+      "sourceLocator": "§IV-A, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "bTt from ARTtrack2; 0Tc from a stereo calibration derived from Zhang's method",
+      "sourceQuote": "from readings in the ARTtrack2 system [22]. 0 T c is in turn",
+      "sourceLocator": "§V, p. 4652",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "calibration with 10 stations; Fig. 7 resembles Fig. 5",
+      "sourceQuote": "ment consisting of 10 stations. Results in Fig. 7 resemble to a",
+      "sourceLocator": "§V-A, p. 4652",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Fig. 7: 75 % and 5 %",
+      "sourceQuote": "75% Ds !",
+      "sourceLocator": "Fig. 7, p. 4652",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Table I, sigma_theta, both calibrations, seven methods",
+      "sourceQuote": "σθ     0.210    0.213    0.213     0.227     0.239    0.516    0.270       0.199     0.200   0.200    0.215     0.216     0.341      0.241",
+      "sourceLocator": "Table I, p. 4653",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Table I, sigma_t, both calibrations, seven methods",
+      "sourceQuote": "σt     1.343    1.388    1.386     2.401     2.597    3.735    1.969       1.171     1.217   1.216    1.463     1.390     2.424      1.549",
+      "sourceLocator": "Table I, p. 4653",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "27 verification stations; no ground truth",
+      "sourceQuote": "the form of 27 additional TCP stations and their corresponding",
+      "sourceLocator": "§V-B, p. 4653",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "inconsistency 3: §I calls Park and Martin a nonlinear optimisation",
+      "sourceQuote": "1994 [9] perform nonlinear optimization in the same way, but",
+      "sourceLocator": "§I, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "stated relation: dornaika-robot-world-handeye, compared_with, medium",
+      "sourceQuote": "parts by one-to-one minimizing of Frobenius norms and two",
+      "sourceLocator": "§I, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "stated relation: horaud-dornaika-handeye, compared_with, low",
+      "sourceQuote": "Marquardt algorithm. This method considerably improved the",
+      "sourceLocator": "§III b, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "stated relation: daniilidis-dual-quaternion-handeye, compared_with, low",
+      "sourceQuote": "However, it is worth noting the absence of any posi-",
+      "sourceLocator": "§III d, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "stated relation: tsai-lenz-handeye, none",
+      "sourceQuote": "and Tsai and Lenz 1989 [2] (similar to [1] with closed-",
+      "sourceLocator": "§I, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "stated relation: andreff-sfm-handeye, none",
+      "sourceQuote": "do the job properly, employing this particular formulation for",
+      "sourceLocator": "§I, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "stated relation: park1994-axxb, none",
+      "sourceQuote": "again in the detached formulation. Lu and Chou 1995 [10]",
+      "sourceLocator": "§I, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "stated relation: shiu1989-calibration, none",
+      "sourceQuote": "articles are Shiu and Ahmad 1989 [1] (least squares fitting",
+      "sourceLocator": "§I, p. 4647",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Wang 1992 is credited with the AX = ZB formulation",
+      "sourceQuote": "knowledge it was Wang in 1992 [6] who first submitted this",
+      "sourceLocator": "§I, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Ref. [23] implements the algorithm (CalLab)",
+      "sourceQuote": "optimal. The work in Ref. [23] implements this algorithm.",
+      "sourceLocator": "§III-D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "aTb is the pose of frame b with respect to frame a and maps b to a coordinates",
+      "sourceQuote": "A is the pose of the camera frame SC w.r.t. S0 0 T c, B",
+      "sourceLocator": "§I and Eq. 1-2, p. 4648",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Eq. 2, 0Rc ct^t + 0t^c, composes only under this reading. Correct."
+    },
+    {
+      "id": "c013",
+      "claim": "predicted pose bT^ti = bT0 0Tci cTt (note's inference)",
+      "sourceQuote": "by e.g. Eq. (1) present small angles θ. Experiments5 show to",
+      "sourceLocator": "Eq. 1 and §III-A, pp. 4648, 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Eq. 1 multiplied by bT0. Correct."
+    },
+    {
+      "id": "c025",
+      "claim": "Fig. 2: ratio near 3.05 from initial ratios 1e-2 to 1e2",
+      "sourceQuote": "Fig. 2. Weighting ratio adaption.",
+      "sourceLocator": "Fig. 2, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Read on the page image: third iteration flat at about 3.05. Data and unit are not stated."
+    },
+    {
+      "id": "c026",
+      "claim": "note's check: exact data recovered; ratio settled in 2-3 iterations from 0.01 to 100 mm/deg",
+      "sourceQuote": "simulations suggest that this process in general converges",
+      "sourceLocator": "§III-D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Own code: exact data to 2e-7; from five starts the ratio is 5.10-5.65, 5.346-5.376, 5.359-5.362 after one, two and three iterations."
+    },
+    {
+      "id": "c027",
+      "claim": "the optimiser, its parameterisation, initial value and stopping rule are not given",
+      "sourceQuote": "Numerical optimization procedures are to be applied to find",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Full text read: Levenberg-Marquardt is named only for Horaud-Dornaika; the only start named is the prior weighting. Confirmed."
+    },
+    {
+      "id": "c028",
+      "claim": "the AX = XB objective is not given as a formula, nor the station pairs",
+      "sourceQuote": "translation error. Eventually for the AX = ZB formulation:",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Only the AX = ZB arg min is printed; the residual names appear in Figs. 5-7. Confirmed."
+    },
+    {
+      "id": "c029",
+      "claim": "no outlier handling; the camera pose error is neglected",
+      "sourceQuote": "not be considered [2]. These experiments make it clear, that for",
+      "sourceLocator": "§II-C, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Full text read."
+    },
+    {
+      "id": "c043",
+      "claim": "the translation residual depends on frame placement; 0.15 deg at 0.5 m is about 1.3 mm (note's inference)",
+      "sourceQuote": "with Gaussian pdfs with σθ = 0.15",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "0.002618 rad x 500 mm = 1.309 mm. Correct."
+    },
+    {
+      "id": "c046",
+      "claim": "arccos loses precision near zero; residuals not differentiable at zero; the rotation vector has the same norm (note's inference)",
+      "sourceQuote": "residual rotation error and proves to be frame-invariant. In [6]",
+      "sourceLocator": "§III-A, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "d arccos(c)/dc diverges at c = 1; norms have a kink at zero. Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "the squared mean of two norms is not the sum of their squares (note's inference)",
+      "sourceQuote": "distances as a metric for translational residual error:",
+      "sourceLocator": "§III-B, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "((a+b)/2)^2 differs from a^2 + b^2. Correct."
+    },
+    {
+      "id": "c062",
+      "claim": "the paper does not say how both sides are combined into one perturbed pose",
+      "sourceQuote": "transformations. In turn, random errors provide b T",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "§IV read in full; confirmed."
+    },
+    {
+      "id": "c067",
+      "claim": "table of Figs. 3-4, noise #1 columns, all seven methods",
+      "sourceQuote": "Fig. 3. Standard deviations of the parameter errors with noise model #1.",
+      "sourceLocator": "Fig. 3, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Read again at 260 dpi; within reading accuracy."
+    },
+    {
+      "id": "c068",
+      "claim": "table of Figs. 3-4, noise #2 columns except FN",
+      "sourceQuote": "Fig. 4. Standard deviations of the parameter errors with noise model #2.",
+      "sourceLocator": "Fig. 4, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Read again at 260 dpi: SE 0.45/0.056, LI 0.43/0.052, se 0.09/0.029, nl 0.09/0.027, li 0.12/0.021, dq 0.14/0.021."
+    },
+    {
+      "id": "c080",
+      "claim": "the paper does not say whether the 37 stations include the 27; 10 + 27 = 37 (note's inference)",
+      "sourceQuote": "extensive hand-eye calibration with 37 stations were used. The",
+      "sourceLocator": "§V-B, p. 4653",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Arithmetic correct; §V-B read, not stated."
+    },
+    {
+      "id": "c081",
+      "claim": "inconsistency 1: pdf(beta) proportional to arcsin(beta/90) is negative for beta < 0; uniform axes need cos beta",
+      "sourceQuote": "with pdf (β) ∝ arcsin(β/90) [◦ ]−1 . In position, the Euclidean",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "arcsin is odd; the area element on the sphere is cos(beta) d beta. Confirmed on the page image."
+    },
+    {
+      "id": "c082",
+      "claim": "inconsistency 2: 0.35 mm against about 1.5 mm in Fig. 5, explained by rotation errors over the base-TCP distance (note's inference)",
+      "sourceQuote": "with σt = 0.35 mm, and their directions are again uniformly",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Fig. 5 reads 1.54 and 1.49 mm. Own simulation with 0.35 mm offsets gives 1.27 mm at a mean base-TCP distance of 0.61 m. Confirmed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c035",
+      "claim": "assumption 2: independence of rotation and translation, attributed to the experiments of §II-C",
+      "location": "Assumptions",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "are the 2nd moments of the independent",
+      "sourceLocator": "§III-C, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "The independence is stated with the objective in §III-C; the experiments are reported only for the zero-mean Gaussian form.",
+      "proposedFix": "(independence: §III-C)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c037",
+      "claim": "assumption 3: \"residual rotation axes are uniformly random\"",
+      "location": "Assumptions",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "a great extent arbitrary (randomly distributed) axes of rotation",
+      "sourceLocator": "§III-A, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "The paper says to a great extent arbitrary (randomly distributed); uniform axes are only the simulation's noise model.",
+      "proposedFix": "\"to a great extent\" randomly distributed",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "the ML statements \"(zero bias, lowest variance) rest on the Gaussian assumption and a flat prior\"",
+      "location": "Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "lowest variance, and maximum probability if flat prior [20].",
+      "sourceLocator": "§II-C, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "The flat prior is the condition for maximum probability only.",
+      "proposedFix": "flat prior only for maximum probability",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c054",
+      "claim": "tRc is read as the transpose of the free matrix cRt, without a mark that this is the note's reading",
+      "location": "Reference objectives",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "again with weights λ1 = λ2 = 1 and λ3 = λ4 = 106 . This",
+      "sourceLocator": "§III c, p. 4649",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "The reading is right (an exact inverse makes the penalty zero) but the paper does not say it.",
+      "proposedFix": "add (note's reading)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "note's check: \"about 1.4 mm\", ratio \"about 7 mm/deg (25 runs)\", errors \"about twice those of Fig. 3\"",
+      "location": "Simulation",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "with σt = 0.35 mm, and their directions are again uniformly",
+      "sourceLocator": "§IV, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Own code, 200 runs: 0.203 deg, 1.27 mm, median ratio 5.9 mm/deg (5-95 %: 3.9-8.9); errors 0.039 deg and 0.34 mm per axis, 0.068 deg and 0.58 mm as norms, that is 1.4 to 2.6 times Fig. 3 by the aggregation chosen, which the paper does not state.",
+      "proposedFix": "give the larger run, both aggregations, and what is not stated",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "FN under noise #2: 0.43 mm and 0.052 deg",
+      "location": "Simulation",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Fig. 4. Standard deviations of the parameter errors with noise model #2.",
+      "sourceLocator": "Fig. 4, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "The lowest FN values read 0.42 mm and 0.051 deg, just below LI.",
+      "proposedFix": "0.42 and 0.051",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "exception in Fig. 4: only li and dq have a smaller rotation error than se",
+      "location": "Simulation",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Fig. 4. Standard deviations of the parameter errors with noise model #2.",
+      "sourceLocator": "Fig. 4, tTc, p. 4651",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "The exception is real (li, dq 0.021 against se 0.029 deg), but nl at its mark (0.027) is also below se. Under the same noise FN and LI are also slightly below SE.",
+      "proposedFix": "li, dq and nl, at the marked weightings",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The residuals of the AX = XB variant are named in Figs. 5-7, which the note's list of unspecified points left out.",
+      "location": "What the paper does not specify",
+      "sourceQuote": "Std. deviations of different error metrics with noise model #1.",
+      "sourceLocator": "Fig. 5, p. 4652",
+      "sourceId": "strobl2006-optimal",
+      "proposedFix": "name the two residuals",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Table I scores every method on the robot-pose residual that SE minimises; a reader could take it for a neutral accuracy measure.",
+      "location": "Real data",
+      "sourceQuote": "camera pose estimations. Tab. I presents the 2nd moments of",
+      "sourceLocator": "§V-B, p. 4653",
+      "sourceId": "strobl2006-optimal",
+      "proposedFix": "one sentence after the table",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/strobl2006-optimal.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass; equations, tables and figures read on page images; metric, objective, re-weighting and both noise models re-implemented. Findings fixed in the note; edited lines re-read against the PDF by the same verifier."
+}

@@ -6,14 +6,20 @@ tags: ["two-view-geometry", "pose-estimation", "classical"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [epipolar-geometry, pose-estimation, svd-null-space, ransac]
+prerequisites: [epipolar-geometry, pose-estimation, svd-null-space, ransac, minimal-solvers]
 failureModes: []
+relations:
+  - type: feeds_into
+    target: nister-visual-odometry
+    confidence: high
+    caution: "Used in the monocular scheme only; that paper cites the CVPR 2003 version of the solver."
 sources:
   primary: nister2004-five-point
   references:
     - longuet-higgins1981-eight-point
     - hartley1997-eight-point
     - fischler1981-ransac
+    - stewenius2006-relative-orientation
   notes: |
     Nistér, TPAMI 2004; section and equation numbers follow the author's
     manuscript. Constraints det E = 0 and E E^T E - tr(E E^T) E / 2 = 0
@@ -200,7 +206,7 @@ fn xy(p: &[Poly; 3], z: f64) -> (f64, f64) {
 
 # Remarks
 
-- Five points in two views generally leave several solutions, up to ten. Random synthetic configurations average 4.55 real roots and 2.74 hypotheses after cheirality. Further correspondences or a third view select one; five points in three views in general give a unique solution.
+- Five points in two views generally leave several solutions, up to ten. Random synthetic configurations average 4.55 real roots and 2.74 hypotheses after cheirality. Further correspondences or a third view select one; five points in three views in general give a unique solution. An action-matrix variant replaces the degree-ten polynomial: it orders the twenty monomials by degree before the elimination, reads the $10 \times 10$ matrix of multiplication by $x$ from the reduced rows, and takes $(x, y, z)$ from the left eigenvectors. In noise-free double-precision tests it is reported to remove the large errors that the companion-matrix form shows in a few trials, while still assuming a non-zero coefficient of $W$.
 - Coplanar scene points do not defeat the solver. With known intrinsics, two views of a plane admit two essential matrices, or one when the baseline is perpendicular to the plane. Cheirality separates the two unless all visible points are closer to one viewpoint than to the other.
 - Both intrinsic matrices are required. In synthetic tests, the focal length had to be accurate to within 10 % for calibrated solving to pay off over uncalibrated methods.
 - The translation is recovered only as a direction and requires a baseline; accuracy degrades as the baseline shrinks.
@@ -213,3 +219,4 @@ fn xy(p: &[Poly; 3], z: f64) -> (f64, f64) {
 2. H. C. Longuet-Higgins. *A computer algorithm for reconstructing a scene from two projections.* Nature, 293:133–135, 1981. [doi:10.1038/293133a0](https://doi.org/10.1038/293133a0)
 3. R. Hartley. *In Defense of the Eight-Point Algorithm.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 19(6):580–593, 1997.
 4. M. A. Fischler, R. C. Bolles. *Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography.* Communications of the ACM, 24(6):381–395, 1981. [dl.acm.org](https://dl.acm.org/doi/pdf/10.1145/358669.358692)
+5. H. Stewénius, C. Engels, D. Nistér. *Recent developments on direct relative orientation.* ISPRS Journal of Photogrammetry and Remote Sensing, 60(4):284–294, 2006. [doi:10.1016/j.isprsjprs.2006.03.005](https://doi.org/10.1016/j.isprsjprs.2006.03.005)

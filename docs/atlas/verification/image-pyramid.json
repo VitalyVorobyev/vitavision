@@ -1,9 +1,9 @@
 {
   "slug": "image-pyramid",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "ae67e5247078a6475b8c83ebc5522002287e88a14b1a1e02905c03c738b04d5b",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a679bc79087d604aa7172e5af655d93cad1499c4e0e49f9b308494538bf9bd93",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -53,7 +53,7 @@
   ],
   "status": "verified",
   "counts": {
-    "match": 32,
+    "match": 33,
     "derived": 10,
     "mismatch": 0,
     "not-in-source": 0,
@@ -270,9 +270,9 @@
     },
     {
       "id": "c039",
-      "claim": "The continuous object the pyramid samples is the scale space L(x,y;sigma) = G_sigma * I",
-      "sourceQuote": "L(x, y, σ) = G(x, y, σ) ∗ I(x, y),",
-      "sourceLocator": "Sec. 3, p. 5",
+      "claim": "The continuous object this Gaussian pyramid samples is the scale space L(x,y;sigma) = G_sigma * I; the pyramid is its sampled, downsampled realisation",
+      "sourceQuote": "Figure 1: For each octave of scale space, the initial image is repeatedly convolved with Gaussians to",
+      "sourceLocator": "Sec. 3, Figure 1 caption, p. 6; L = G * I on p. 5",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
@@ -314,6 +314,14 @@
       "sourceQuote": "there is a cost to using a large σ in terms of efficiency, so we have chosen to use σ = 1.6,",
       "sourceLocator": "Sec. 3.3, p. 9",
       "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "The continuous object the Gaussian pyramid discretises is the scale-space concept.",
+      "sourceQuote": "Scale spaces are usually implemented as image pyramids. The images are",
+      "sourceLocator": "Sec. 3, p. 5",
+      "sourceId": "bay2006-surf",
       "quoteVerified": true
     }
   ],
@@ -411,5 +419,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "Targeted re-check: the two statements that the pyramid samples Gaussian scale space narrowed to the Gaussian pyramid; the page cites neither Lindeberg 1994 nor Burt and Adelson 1983. Other items carried over from the previous ledger."
 }

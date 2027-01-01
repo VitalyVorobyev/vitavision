@@ -1,9 +1,9 @@
 {
   "slug": "scale-space",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "a793b3682fa2a9075296c93fb3482f6fe9d9655c3db15b9326b6fe2b9184b55f",
+  "pageHash": "1697d777274f4e0b4ec073e687e7b12c6fc7352d6b89ea2f466fc8dd8c185a01",
   "sources": [
     {
       "id": "lindeberg1994-scale-space",
@@ -68,10 +68,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 31,
+    "match": 39,
     "derived": 10,
     "mismatch": 0,
-    "not-in-source": 6,
+    "not-in-source": 5,
     "unverifiable": 0
   },
   "matches": [
@@ -101,10 +101,18 @@
     },
     {
       "id": "c006",
-      "claim": "Koenderink (1984) and Lindeberg (1994) showed that, under a small set of axioms (linearity, shift invariance, the semigroup property, scale invariance, rotational symmetry and non-enhancement of local extrema), the Gaussian is the only possible scale-space kernel.",
-      "sourceQuote": "reasonable assumptions the only possible scale-space kernel is the Gaussian function",
-      "sourceLocator": "Lowe 2004, Section 3, p. 5",
-      "sourceId": "lowe2004-sift",
+      "claim": "Beyond linearity and shift invariance, several separate axiom sets each single out the Gaussian kernel (reviewed in Lindeberg 1994)",
+      "sourceQuote": "can be derived in a variety of di erent ways, non-creation of new level curves in scale-",
+      "sourceLocator": "Sec. 4.9, p. 28; also Sec. 2, p. 3",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "the maximum principle for the heat equation means local extrema of L are not enhanced as t increases (maxima do not increase, minima do not decrease)",
+      "sourceQuote": "it is closely related to the maximum principle for parabolic di erential equations",
+      "sourceLocator": "Sec. 4.8, pp. 24-25",
+      "sourceId": "lindeberg1994-scale-space",
       "quoteVerified": true
     },
     {
@@ -245,7 +253,7 @@
     },
     {
       "id": "c037",
-      "claim": "RING5 corresponds to a ring radius of 5 pixels",
+      "claim": "a fixed ring of radius 5 px (ChESS)",
       "sourceQuote": "a radius 5 px ring will be considered henceforth",
       "sourceLocator": "Bennett & Lasenby, Section 3, p. 4",
       "sourceId": "bennett2013-chess",
@@ -277,23 +285,23 @@
     },
     {
       "id": "c042",
-      "claim": "sift — constructs a complete Gaussian pyramid before differencing adjacent levels — a direct practical instantiation of Lindeberg's scale-normalized Laplacian theory.",
-      "sourceQuote": "Adjacent image scales are subtracted to produce",
-      "sourceLocator": "Lowe 2004, Section 3 and Figure 1, p. 6-7",
+      "claim": "sift: differences adjacent Gaussian levels within each octave to approximate the scale-normalized Laplacian",
+      "sourceQuote": "stant factor it already incorporates the σ 2 scale normalization required for the scale-invariant",
+      "sourceLocator": "Lowe 2004, Section 3, pp. 6-7 and Figure 1",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
     {
       "id": "c044",
-      "claim": "T. Lindeberg. 'Scale-space theory: A basic tool for analysing structures at different scales.' Journal of Applied Statistics 21(2):224–270, 1994.",
-      "sourceQuote": "Lindeberg, T. 1994. Scale-space theory: A basic tool for analysing structures at different scales.",
-      "sourceLocator": "Lowe 2004, References (next line: Journal of Applied Statistics, 21(2):224-270.)",
-      "sourceId": "lowe2004-sift",
+      "claim": "T. Lindeberg. 'Scale-space theory: A basic tool for analysing structures at different scales.' Journal of Applied Statistics 21(2):225–270, 1994.",
+      "sourceQuote": "Journal of Applied Statistics, vol. 21, no. 2, pp. 225{270, 1994.",
+      "sourceLocator": "title page",
+      "sourceId": "lindeberg1994-scale-space",
       "quoteVerified": true
     },
     {
       "id": "c045",
-      "claim": "J. Koenderink. 'The Structure of Images.' Biological Cybernetics 50(5), 1984. Early scale-space paper showing that the Gaussian is the only kernel consistent with local image measurements.",
+      "claim": "J. Koenderink. 'The Structure of Images.' Biological Cybernetics 50(5), 1984.",
       "sourceQuote": "Koenderink, J.J. 1984. The structure of images. Biological Cybernetics, 50:363-396.",
       "sourceLocator": "Lowe 2004, References",
       "sourceId": "lowe2004-sift",
@@ -321,6 +329,62 @@
       "sourceQuote": "Pyramidal Blur Aware X-Corner Chessboard Detector",
       "sourceLocator": "Abeles 2021, title (cache line 1)",
       "sourceId": "abeles2021-pyramidal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "causality with isotropy and homogeneity (Koenderink 1984)",
+      "sourceQuote": "scale-space representation was given by Koenderink (1984), who also gave a formal",
+      "sourceLocator": "Sec. 4.2, pp. 15-16",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "causality, equivalently non-enhancement of local extrema",
+      "sourceQuote": "It is clear that this formulation is equivalent to the formulation in terms of level",
+      "sourceLocator": "Sec. 4.8, p. 24",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "in 1-D, non-creation of extrema with a symmetric, normalized semigroup",
+      "sourceQuote": "parameter, and if the kernels are required to be symmetric and normalized, then the",
+      "sourceLocator": "Sec. 4.4, Eq. 21, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "scale invariance with a semigroup and rotational symmetry",
+      "sourceQuote": "tially by combining the earlier mentioned linearity, shift invariance and semi-group",
+      "sourceLocator": "Sec. 4.5, pp. 18-19",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "In 1-D no new extrema are created, but in 2-D they can be.",
+      "sourceQuote": "The property that new local extrema can be created with increasing scale is inherent in two and higher dimensions.",
+      "sourceLocator": "Sec. 4.4, p. 18 (1-D: Sec. 4.1, p. 12)",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Koenderink 1984: first proof that Gaussian smoothing is necessary, from causality, isotropy and homogeneity.",
+      "sourceQuote": "tions and all scale levels must be treated in a similar manner, he showed that the",
+      "sourceLocator": "Sec. 4.2, pp. 15-16 ('The first proof of the necessity of Gaussian smoothing')",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "sampling σ at a geometric progression (constant ratio between successive scales)",
+      "sourceQuote": "and that the ratio between successive scale values should be constant.",
+      "sourceLocator": "Sec. 8.1, Eq. 87, p. 41",
+      "sourceId": "lindeberg1994-scale-space",
       "quoteVerified": true
     }
   ],
@@ -363,30 +427,30 @@
     },
     {
       "id": "c019",
-      "claim": "Anti-aliasing requires that before downsampling from octave o to o+1, the image be blurred to σ ≥ 0.5 pixel at the new resolution (σ ≥ 1.0 at the current resolution).",
+      "claim": "By Lowe's minimum against significant aliasing, before downsampling from octave o to o+1 the image is blurred to σ ≥ 0.5 pixel at the new resolution (σ ≥ 1.0 at the current resolution).",
       "sourceQuote": "(the minimum needed to prevent significant aliasing), and that therefore the doubled image",
       "sourceLocator": "Lowe 2004, Section 3.3, p. 10 (σ = 0.5 assumption on the preceding line)",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
-      "note": "Fixed. Check: Lowe's minimum is σ = 0.5 at the sampling grid, and halving the resolution maps σ = 1.0 to 0.5. Consistent with Numerical Concerns (c025)."
+      "note": "Lowe's minimum is σ = 0.5 at the sampling grid (Sec. 3.3); halving the resolution maps σ = 1.0 to 0.5. Now attributed to Lowe: neither Lindeberg 1994 nor Burt and Adelson 1983 gives a threshold."
     },
     {
       "id": "c023",
-      "claim": "For a circular blob of radius r, σ̂ = r/√2.",
+      "claim": "At the centre of a uniform disc of radius r, σ̂ = r/√2.",
       "sourceQuote": "scale-normalized Laplacian of Gaussian, σ 2 ∇2 G, as studied by Lindeberg (1994). Lindeberg",
       "sourceLocator": "Lowe 2004, Section 3, p. 6",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
-      "note": "Check for a binary disk of radius r, at its centre: L(0;σ) = 1 − exp(−r²/2σ²). From ∂G/∂σ = σ∇²G, σ²∇²L = σ∂L/∂σ = −(r²/σ²)exp(−r²/2σ²). Setting u = r²/σ², |u e^{−u/2}| is largest at u = 2, so σ̂ = r/√2. Correct (it is a minimum of the signed response, see c022)."
+      "note": "No cited source states it; derivation: L(0;σ) = 1 − exp(−r²/2σ²), σ²∇²L = σ∂L/∂σ = −(r²/σ²)exp(−r²/2σ²), and |u e^{−u/2}| with u = r²/σ² is largest at u = 2. Confirmed numerically (0.7071 r). Narrowed from 'circular blob', for which the value depends on the profile."
     },
     {
       "id": "c025",
-      "claim": "Downsampling by 2 without prior blurring introduces aliasing. The input image at each octave must be pre-blurred to at least σ = 1.0 pixel before halving the resolution.",
+      "claim": "Downsampling by 2 without prior blurring introduces aliasing. By Lowe's minimum, each octave is pre-blurred to at least σ = 1.0 pixel before halving the resolution.",
       "sourceQuote": "We assume that the original image has a blur of at least σ = 0.5",
       "sourceLocator": "Lowe 2004, Section 3.3, p. 10",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
-      "note": "Check: σ = 1.0 before halving is σ = 0.5 after halving, which is Lowe's minimum to prevent significant aliasing. Consistent with Lowe, but inconsistent with c019 on the same page."
+      "note": "σ = 1.0 before halving is σ = 0.5 after halving, Lowe's minimum. Consistent with c019."
     },
     {
       "id": "c029",
@@ -417,24 +481,6 @@
     }
   ],
   "findings": [
-    {
-      "id": "c009",
-      "claim": "makes the non-enhancement property transparent: the maximum principle for the heat equation means local extrema of L are not enhanced as t increases (maxima do not increase, minima do not decrease). In 1-D no new extrema are created, but in 2-D they can be.",
-      "location": "Mathematical Description > Heat equation connection (also 'causality (no new features are created as σ increases)' in Axiomatic characterization)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Resolved: lindeberg1994-scale-space Sec. 4.8: \"x0 is a local maximum ... then its value must not increase when the scale parameter increases. Analogously, if a point is a local minimum then its value must not decrease\", \"closely related to the maximum principle for parabolic differential equations\"; Sec. 4.1: \"new local extrema cannot be created in this family\" (1-D); Sec. 4.4: \"The property that new local extrema can be created with increasing scale is inherent in two and higher dimensions.\"",
-      "proposedFix": null,
-      "resolution": {
-        "status": "accepted",
-        "ref": "lindeberg1994-scale-space Secs. 4.1, 4.4, 4.8",
-        "date": "2026-12-22"
-      }
-    },
     {
       "id": "c010",
       "claim": "(general form after Lindeberg 1998, Eq. 9, whose scale parameter is $\\sigma^2$, not the $t$ above; Lowe 2004",
@@ -527,5 +573,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "Targeted re-check of attributions to Lindeberg 1994, now read directly: single six-axiom theorem replaced by the separate axiom sets; anti-aliasing threshold attributed to Lowe; r/sqrt2 restricted to a uniform disc; 'Lindeberg's scale-normalized Laplacian theory' cut; Koenderink entry corrected. Other items carried over from 2026-12-22."
 }

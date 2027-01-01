@@ -1,9 +1,9 @@
 {
   "slug": "visual-slam",
   "kind": "concept",
-  "verifiedAt": "2026-12-21",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "08f503e33e3d2c72d0eba5a1ef8124c426ae3f374a523f9fb67972e5b489752c",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "3e48ccb9801c18792fb6996ca2b84c8b4820a6879fdecfa791d0423a52eddcde",
   "sources": [
     {
       "id": "campos2021-orb-slam3",
@@ -154,11 +154,21 @@
       "id": "teed2021-droid-slam",
       "cacheFile": "docs/papers/.cache/teed2021-droid-slam.pdf",
       "cacheHash": "0e15f20bff5f7ceac468c2899baafc8c114a3018c7a7b213eed7c402e5ccec90"
+    },
+    {
+      "id": "nister2004-visual-odometry",
+      "cacheFile": "docs/papers/.cache/nister2004-visual-odometry.txt",
+      "cacheHash": "893a8869c43064d7338ba2181d286ba5a8fac559663e623b6234fce75699530d"
+    },
+    {
+      "id": "nister2004-visual-odometry",
+      "cacheFile": "docs/papers/.cache/nister2004-visual-odometry.pdf",
+      "cacheHash": "1a0298d3208f9329adc523c62d566344670ddcb82413e6ff9041125ab47fa055"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 156,
+    "match": 157,
     "derived": 0,
     "mismatch": 0,
     "not-in-source": 0,
@@ -1412,10 +1422,18 @@
       "sourceLocator": "Sec. VI-A, step 3",
       "sourceId": "campos2021-orb-slam3",
       "quoteVerified": true
+    },
+    {
+      "id": "n001",
+      "claim": "Nister visual odometry (2004), an earlier system outside the survey, uses the term visual odometry for motion estimates from visual input alone",
+      "sourceQuote": "call visual odometry, i.e. motion estimates from visual input",
+      "sourceLocator": "Abstract",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
     }
   ],
   "derived": [],
   "findings": [],
   "omissions": [],
-  "runNote": "M1 survey concept; first pass 4 mismatches and 1 omission, fixed as dictated, targeted re-check of the fix diff; PTAM reference number replaced by the authors' names"
+  "runNote": "targeted: one new sentence and its reference; the other items carried over from 2026-12-21 (claude-opus-5-5)"
 }

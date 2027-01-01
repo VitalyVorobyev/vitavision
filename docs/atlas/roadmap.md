@@ -45,7 +45,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M12 People, papers, narrative links | Filters by family and years, citations between authors, shared stops, readable narrative maps | done |
 | M13 Blog drafts | Six full drafts under `/private` | done, the owner reviews and publishes |
 | M14 Two narratives | Subpixel accuracy; locate, measure, guide | done |
-| M15 Coverage waves | Cached classics, then wave 10 | next |
+| M15 Coverage waves | Cached classics (done), then wave 10 | in progress |
 
 ### M6: front door and safe deploys
 
@@ -80,9 +80,9 @@ markers inside chessboard cells, not by the page's contour method.
 - **M12:** `cites` filled from OpenAlex for registered papers only; a paper without data says so.
 - **M13:** ChESS refiners, ring centres, calipers, covariance weighting, shape matching, visual servoing laws. Outlines and
   schedule: `docs/blog/plan.md`. The owner reviews and publishes.
-- **M15:** first `park1994-axxb` and `strobl2006-optimal` (pages), `lindeberg1994-scale-space`,
-  `burt1983-laplacian-pyramid`, Kukelova 2008, Stewénius 2006, Nistér 2004 visual odometry; then wave 10 (stereo, MVS,
-  NeRF, 3D Gaussian splatting). Stop and report before wave 11.
+- **M15:** the cached classics are in: pages `park-martin-handeye`, `strobl-hirzinger-handeye`, `nister-visual-odometry`
+  and the concept `minimal-solvers`; notes for Lindeberg 1994, Burt–Adelson 1983 and Stewénius 2006. Next: wave 10
+  (stereo, MVS, NeRF, 3D Gaussian splatting). Stop and report before wave 11.
 
 ## Open items
 

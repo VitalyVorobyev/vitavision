@@ -22,6 +22,7 @@ export const conceptHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModul
   "integral-image": () => import("./content/concepts/integral-image.ts"),
   "knowledge-distillation": () => import("./content/concepts/knowledge-distillation.ts"),
   "laser-triangulation": () => import("./content/concepts/laser-triangulation.ts"),
+  "minimal-solvers": () => import("./content/concepts/minimal-solvers.ts"),
   "monocular-depth-estimation": () => import("./content/concepts/monocular-depth-estimation.ts"),
   "non-maximum-suppression": () => import("./content/concepts/non-maximum-suppression.ts"),
   "normalization": () => import("./content/concepts/normalization.ts"),

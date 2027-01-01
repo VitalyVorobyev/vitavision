@@ -1,9 +1,9 @@
 {
   "slug": "dornaika-robot-world-handeye",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "25727eaad32b7c8713fda91b289262d83d573c89d2e9de01f1c1f6f864e35c08",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ea295f297cee19579a4455f2f064c1a4d57bd753095d7f223325aecff05db6cc",
   "sources": [
     {
       "id": "dornaika1998-robot-world",
@@ -19,7 +19,7 @@
       "id": "zhuang1994-axyb",
       "cacheFile": null,
       "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/zhuang1994-axyb.txt, docs/papers/.cache/zhuang1994-axyb.pdf); cache_missing: docs/papers/.cache/zhuang1994-axyb.{txt,pdf} MISSING; all page statements about Zhuang et al. are framed as this paper's description and were checked against dornaika1998-robot-world only."
+      "reason": "no cache file present (expected docs/papers/.cache/zhuang1994-axyb.txt, docs/papers/.cache/zhuang1994-axyb.pdf)"
     },
     {
       "id": "tsai1989-handeye",
@@ -32,19 +32,33 @@
       "cacheHash": "31e4207e781342a53abe8cc6975740f901399b3b0d7a9429ae0cb21981a9f3cb"
     },
     {
+      "id": "strobl2006-optimal",
+      "cacheFile": "docs/papers/.cache/strobl2006-optimal.txt",
+      "cacheHash": "5a0b839afeab48aa2f141fdbe5f36a9a8314081facb1119294e3e3604c66fcad"
+    },
+    {
+      "id": "strobl2006-optimal",
+      "cacheFile": "docs/papers/.cache/strobl2006-optimal.pdf",
+      "cacheHash": "88b8106ffd0d0532b8ea6cdfc95585345ed71e6d3582322f6293343669b61b37"
+    },
+    {
       "id": "daniilidis1999-hand-eye",
-      "cacheFile": null,
-      "cacheHash": null,
-      "reason": "no cache file present (expected docs/papers/.cache/daniilidis1999-hand-eye.txt, docs/papers/.cache/daniilidis1999-hand-eye.pdf); cache_missing: Related source (inline link) MISSING; the 'Daniilidis is an AX = XB method' aside is unverifiable."
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.txt",
+      "cacheHash": "8a5fdc29bbfe73335638bcd243e32851f7b398e7638cf4f335b599bbe588ff1a"
+    },
+    {
+      "id": "daniilidis1999-hand-eye",
+      "cacheFile": "docs/papers/.cache/daniilidis1999-hand-eye.pdf",
+      "cacheHash": "756231f89cd1e38fb0c8cbfc11abbe500aa9512ee1bbb24f13dba0fffdb70ea4"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 30,
-    "derived": 12,
-    "mismatch": 1,
+    "match": 40,
+    "derived": 15,
+    "mismatch": 2,
     "not-in-source": 0,
-    "unverifiable": 1
+    "unverifiable": 0
   },
   "matches": [
     {
@@ -286,6 +300,86 @@
       "sourceLocator": "Ref. [1], p.6",
       "sourceId": "dornaika1998-robot-world",
       "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Daniilidis is an AX = XB hand-eye method",
+      "sourceQuote": "by X the transformation from camera to gripper, by Ai the",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "daniilidis1999-hand-eye",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Strobl-Hirzinger (2006) solve the same AX = ZB by a non-linear fit of rotation angle and translation distance between measured and predicted robot poses, weight re-estimated from the residuals",
+      "sourceQuote": "this is here the only required parameter for optimal estimation.",
+      "sourceLocator": "§III-A to D, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "The comparison is by Strobl and Hirzinger, with the Frobenius-norm fit, one simulation study and one real data set",
+      "sourceQuote": "Frobenius norms [18] (“FN ”) approaches for AX = ZB.",
+      "sourceLocator": "§IV, p. 4650; §V",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "They also run a linear AX = ZB method but cite no source for it",
+      "sourceQuote": "solution in rotation (“LI ”) and nonlinear minimization of",
+      "sourceLocator": "§IV, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Simulation values are standard deviations of the parameter errors, read from plots; weighting of the Frobenius-norm fit varied",
+      "sourceQuote": "nl, FN, SE, and se were repeated 21 times with different",
+      "sourceLocator": "§IV, p. 4651; Fig. 3, 4",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Independent pose errors: 0.24 mm against 0.22 mm; rotation errors about equal",
+      "sourceQuote": "Figs. 3 and 4 show the standard deviations in position and",
+      "sourceLocator": "Fig. 3, left",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Independent motion errors: 0.42 against 0.45 mm and 0.051 against 0.056 deg; AX = XB methods better than both for the hand-eye transform",
+      "sourceQuote": "Figs. 3 and 4 show the standard deviations in position and",
+      "sourceLocator": "Fig. 4, left",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Real data, 10 stations, 27 others: 0.213 deg, 1.388 mm against 0.210 deg, 1.343 mm; weighting of the Frobenius-norm fit not stated there",
+      "sourceQuote": "the form of 27 additional TCP stations and their corresponding",
+      "sourceLocator": "Table I, p. 4653",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Mirrored relation compared_with strobl-hirzinger-handeye (confidence medium)",
+      "sourceQuote": "Frobenius norms [18] (“FN ”) approaches for AX = ZB.",
+      "sourceLocator": "§IV, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Reference 4: Strobl and Hirzinger, IROS 2006",
+      "sourceQuote": "October 9 - 15, 2006, Beijing, China",
+      "sourceLocator": "title page",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -396,27 +490,36 @@
       "sourceId": "dornaika1998-robot-world",
       "quoteVerified": true,
       "note": "Check: ||C||_2 <= sum ||C_i||_2 = n, so every singular value of C, sqrt(alpha_i), is <= n; hence n - sqrt(alpha_i) >= 0 and the smallest admissible l is n - sqrt(alpha_max). Noise-free: C q_Z = -n q_X, so alpha_max = n^2 and l = 0, matching f = l_1 + l_2 = 0. Confirmed numerically (alpha_max = 9.000000 for n = 3 exact data)."
+    },
+    {
+      "id": "c047",
+      "claim": "Choose this page for a closed form without iteration or starting value, or when fixed weights are acceptable",
+      "sourceQuote": "better than the closed-form method which in turn performs slightly",
+      "sourceLocator": "Sec. I, III, IV",
+      "sourceId": "dornaika1998-robot-world",
+      "quoteVerified": true,
+      "note": "The closed form is an eigenproblem; the non-linear cost has fixed weights 1, 1, 10^6, 10^6."
+    },
+    {
+      "id": "c048",
+      "claim": "Choose Strobl-Hirzinger when the robot pose dominates the error, errors are independent between stations and iteration is acceptable",
+      "sourceQuote": "much larger than the ones in",
+      "sourceLocator": "§II-C; §IV noise model #1",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Conditions of their noise model, not a general ranking."
+    },
+    {
+      "id": "c055",
+      "claim": "Prediction residuals of the robot pose, which their method minimises, not errors against a ground truth",
+      "sourceQuote": "since ground-truth information is",
+      "sourceLocator": "§V, p. 4652",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "Table I holds the §III metrics, the terms of their objective."
     }
   ],
   "findings": [
-    {
-      "id": "c008",
-      "claim": "[Daniilidis](/atlas/daniilidis-dual-quaternion-handeye) is an AX = XB hand-eye method.",
-      "location": "Goal (line 29)",
-      "verdict": "unverifiable",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": "daniilidis1999-hand-eye",
-      "quoteVerified": null,
-      "note": "Daniilidis 1999 is not cited by the 1998 paper and its cache (daniilidis1999-hand-eye) is MISSING; needs that source.",
-      "proposedFix": null,
-      "resolution": {
-        "status": "accepted",
-        "ref": "cross-link to the published daniilidis-dual-quaternion-handeye page, whose own text states it solves AX = XB; Daniilidis 1999 has no readable copy",
-        "date": "2026-12-13"
-      }
-    },
     {
       "id": "c044",
       "claim": "3. Among l = n +/- sqrt(alpha_i) choose the smallest positive l; set q_Z = e_i for its eigenvalue and q_X = C q_Z / (l - n).",
@@ -431,11 +534,29 @@
       "proposedFix": "\"choose the smallest positive $l$; set $q_Z = e_i$ for its eigenvalue\" -> \"choose the smallest non-negative $l$ (always $l = n - \\sqrt{\\alpha_{\\max}}$); set $q_Z = e_i$ for its eigenvalue\"",
       "resolution": {
         "status": "fixed",
-        "ref": "content/algorithms/dornaika-robot-world-handeye.md",
-        "date": "2026-12-13"
+        "ref": "wave 3",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "They do not run the closed-form method.",
+      "location": "When to choose Dornaika-Horaud over Strobl-Hirzinger",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "solution in rotation (“LI ”) and nonlinear minimization of",
+      "sourceLocator": "§IV, p. 4650",
+      "sourceId": "strobl2006-optimal",
+      "quoteVerified": true,
+      "note": "The paper runs a linear AX = ZB method (LI) without a citation; it may be the closed form, so the denial is unsupported.",
+      "proposedFix": "Say that a linear AX = ZB method is run without a cited source.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "page edit 2027-01-01",
+        "date": "2027-01-01"
       }
     }
   ],
   "omissions": [],
-  "runNote": "wave 3: re-check after fixes; c044 then fixed as dictated, not re-read; ledger refreshed after a frontmatter-only edit (hand-eye-calibration added to prerequisites)"
+  "runNote": "Comparison section with Strobl-Hirzinger checked; statements on the unchanged part of the page carried over from the 2026-12-13 pass. c008 of that pass is now verified against the cached paper."
 }

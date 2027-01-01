@@ -1,0 +1,780 @@
+{
+  "slug": "park1994-axxb",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "48dc357028cd7449b130339cc2b612add6a173112180914798370269c513f723",
+  "sources": [
+    {
+      "id": "park1994-axxb",
+      "cacheFile": "docs/papers/.cache/park1994-axxb.txt",
+      "cacheHash": "ad332ff0fbcc226cfa005ccc85f6e7aca292aca5970873a5ddd9d5930982db57"
+    },
+    {
+      "id": "park1994-axxb",
+      "cacheFile": "docs/papers/.cache/park1994-axxb.pdf",
+      "cacheHash": "a8827d5e2c305c13159a124114f9fc0397f8eb21b503ef43f756473eed9e211b"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 56,
+    "derived": 23,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "constant rigid transform of a wrist-mounted sensor from arm movements, through AX = XB on SE(3)",
+      "sourceQuote": "problem of calibrating wrist-mounted robotic sensors. Typically the",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "A is the wrist frame relative to itself after a movement",
+      "sourceQuote": "matrix describes the position and orientation of the wrist frame",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "B is the sensor frame relative to itself after the same movement",
+      "sourceQuote": "position and orientation of the sensor (e.g., camera) frame relative to",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "X is the sensor frame relative to the wrist frame",
+      "sourceQuote": "orientation of the sensor frame relative to the wrist frame. Calibration",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "SE(3) elements are written [Theta b; 0 1]",
+      "sourceQuote": "group of rigid-body motions, as consisting of matrices of the form",
+      "sourceLocator": "§II, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "[omega] is the 3 x 3 skew-symmetric matrix with entries as printed in the note",
+      "sourceQuote": "skew-symmetric matrices of the form",
+      "sourceLocator": "§II, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "logarithm length is the rotation angle in radians",
+      "sourceQuote": "a rotation (in the right hand sense) by an angle |||] radians about",
+      "sourceLocator": "§II, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "two pairs are needed for the exact solution",
+      "sourceQuote": "family of solutions, a minimum of two equations is required to",
+      "sourceLocator": "§III-A, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Theta_A Theta_X = Theta_X Theta_B becomes Theta_X beta = alpha through the logarithm",
+      "sourceQuote": "©x Oz can be recast via the logarithm mapping as Oy 3 = a, where",
+      "sourceLocator": "§IV, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Lemma 1: exp[w] = I + sin|w|/|w| [w] + (1-cos|w|)/|w|^2 [w]^2",
+      "sourceQuote": "Lemma 1: Given [w] € so(3), exp[w] is an element of SO(3) given",
+      "sourceLocator": "Lemma 1, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Lemma 2: log Theta = phi/(2 sin phi)(Theta - Theta^T), |phi| < pi, |log Theta|^2 = phi^2",
+      "sourceQuote": "where 6 satisfies 1+2 cos @ = Tr(Q), |4| < z, and ||log Ol? = @”.",
+      "sourceLocator": "Lemma 2, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "for trace -1 the logarithm has two values +-pi[w]",
+      "sourceQuote": "n that corresponds to a particular rotation. log © has two solutions",
+      "sourceLocator": "§II, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Lemma 3: exp on SE(3) with A = I + (1-cos)/|w|^2 [w] + (|w|-sin)/|w|^3 [w]^2",
+      "sourceQuote": "is an element of SE(3), where exp[.'] is as given in Lemma 1, and",
+      "sourceLocator": "Lemma 3, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Lemma 4: A^-1 = I - [w]/2 + (2 sin - |w|(1+cos))/(2|w|^2 sin) [w]^2",
+      "sourceQuote": "|lw||?[~], 47? is a quadratic matrix polynomial in [w]. An",
+      "sourceLocator": "Lemma 4, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 2-3: rotation and translation parts",
+      "sourceQuote": "This equation can be rewritten as the pair",
+      "sourceLocator": "Eq. 2-3, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Lemma 5: a solution on SO(3) exists iff the logarithm norms are equal",
+      "sourceQuote": "Lemma 5: A solution to AX = XB on SO(3) exists if and only",
+      "sourceLocator": "Lemma 5, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "the proof uses Theta[w]Theta^T = [Theta w] and gives alpha = X beta",
+      "sourceQuote": "established identity O[w]O7 = [Ow] for © € SO(3) and [w] E so(3),",
+      "sourceLocator": "Lemma 5 proof, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Theorem 1: one-parameter family X = X_p exp([beta^]t), 0 <= t <= 2 pi",
+      "sourceQuote": "solution set forms a one-parameter family.",
+      "sourceLocator": "§III and Theorem 1, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Remark 1: particular solution exp([beta^ x alpha^] theta_p), theta_p = phi/sin phi, with the cases alpha = beta and alpha = -beta",
+      "sourceQuote": "where o is the angle from 3 to a. This particular solution is valid",
+      "sourceLocator": "Remark 1, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Theorem 2: uniqueness iff both cross products of logarithms are non-zero",
+      "sourceQuote": "AX = XB;, i = 1,2, will be unique if and only if log Ai x",
+      "sourceLocator": "Theorem 2, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 4: Theta_X = A B^-1 with columns a1, a2, a1 x a2 and b1, b2, b1 x b2",
+      "sourceQuote": "where A and 8 are matrices whose columns are the vectors",
+      "sourceLocator": "Eq. 4, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eq. 5-6: (Theta_A - I) b_X = Theta_X b_B - b_A, stacked over two pairs",
+      "sourceQuote": "(O4 —TI)bx =Oxbp— ba (5)",
+      "sourceLocator": "Eq. 5-6, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "the 6 x 3 matrix has rank 3 when the axes differ",
+      "sourceQuote": "in (6) is of rank 3, and the solution is unique.",
+      "sourceLocator": "§III-B, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "criterion eta = sum d(A_i X, X B_i) over SE(3) (Eq. 7)",
+      "sourceQuote": "where d(-,-) is some suitably defined distance metric on SE(3).",
+      "sourceLocator": "Eq. 7, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 8: d^2 = |log Theta_A^T Theta_B|^2 + |b_B - b_A|^2 is an example metric and is not used",
+      "sourceQuote": "this metric to our problem we are then faced with a difficult nonlinear",
+      "sourceLocator": "Eq. 8 and after, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "rotation step: minimise eta_1 = sum |Theta_X beta_i - alpha_i|^2",
+      "sourceQuote": "as follows. Suppose we have f& sets of measurements",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Theta_X = (M^T M)^(-1/2) M^T with M = sum beta_i alpha_i^T",
+      "sourceQuote": "The optimal value of Ox is given by Ox = (M7 MM)? MT,",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "symmetric positive-definite square root",
+      "sourceQuote": "where the square root is the symmetric, positive definite square root",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "(M^T M)^(-1/2) = Q Lambda^(-1/2) Q^-1 with positive roots",
+      "sourceQuote": "and each square root is positive. The translation component bx can",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "the orthogonal fit is after Nádas (1978)",
+      "sourceQuote": "motion,” IBM Research Report RC6945, IBM, Yorktown Heights, NY,",
+      "sourceLocator": "§IV and Ref. [6], pp. 720-721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "translation step: b_X = (C^T C)^-1 C^T d with C rows I - Theta_Ai, d rows b_Ai - Theta_X b_Bi",
+      "sourceQuote": "just obtained) is then the standard least-squares solution bx =",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C1: closed-form exact solution that can be visualized geometrically and a closed-form least-squares solution",
+      "sourceQuote": "can be visualized geometrically, and a closed-form least squares solution",
+      "sourceLocator": "Abstract, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "C2: canonical coordinates lead to a particularly simple characterisation",
+      "sourceQuote": "coordinates for the Euclidean group that leads to a particularly simple",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C3: existence and uniqueness conditions stated compactly",
+      "sourceQuote": "can be stated in a compact, elegant way, and the solution can",
+      "sourceLocator": "§VI, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "C4: solutions are independent of the length scale because the rotation is found first",
+      "sourceQuote": "generated are independent of the choice of length scale for physical",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "C4: this would in general not hold for a simultaneous estimate",
+      "sourceQuote": "would in general not be the case if the optimal Oy, and bx were",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "assumption 1: both motions belong to one movement and one X",
+      "sourceQuote": "itself after the same movement. X then describes the position and",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "assumption 2: rotation axes not parallel",
+      "sourceQuote": "B; is that their axes of rotation not be parallel. As noted in the proof,",
+      "sourceLocator": "§III-A, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "assumption 3: three pairs for a nonsingular M; with two, the exact formula as a least-squares estimate",
+      "sourceQuote": "for AZ to be nonsingular (with only two data pairs the formula for",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "assumption 4: uniqueness if M^T M is nonsingular and has no repeated eigenvalues",
+      "sourceQuote": "The choice of © is unique if M7 Af is nonsingular and has no",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "assumption 5: angles below pi; Remark 2 treats trace -1 without a sign rule",
+      "sourceQuote": "trace equal to —1. If 4 and B both have trace —1, then log A = +74",
+      "sourceLocator": "Lemma 2 and Remark 2, pp. 718-719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "parallel axes: no unique solution",
+      "sourceQuote": "scalar constant c. Now, if X is a solution, i.e., XB; = a;.i = 1,2.",
+      "sourceLocator": "Theorem 2 proof, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "the example is from Shiu and Ahmad",
+      "sourceQuote": "(41. B,) and (Ao, Ba) are (from an example in [8])",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "A1: 3 rad about z, zero translation; A2: 1.5 rad about y, translation (-400, 0, 400)",
+      "sourceQuote": "0.070737 0.000000 0.997495 —400.000",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "printed logarithms of A1, B1, A2, B2",
+      "sourceQuote": "a = (0, 0. 3)7, 31 = (0. 0.596, 2.9402)\", a2 = (0, 1.5, 0)F,",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Eq. 9: rotation of about 0.2 rad about x, translation (10, 50, 100)",
+      "sourceQuote": "k= 0.000000 0.980067 —0.198669 50 (9)",
+      "sourceLocator": "Eq. 9, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "translations of A_i up to 400 sqrt(3); alpha_i uniform over the ball of radius pi",
+      "sourceQuote": "over the solid ball of radius 7.",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "noise is independent, zero-mean, uniform, added to each component of the logarithms and translations",
+      "sourceQuote": "zero-mean, independent, uniformly-distributed random variable € is",
+      "sourceLocator": "§V, pp. 720-721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "small noise: pi/100 and 5; large noise: pi/20 and 10",
+      "sourceQuote": "added to the (.4;. Bi) are increased: —3 S¢ < Hand -10 <",
+      "sourceLocator": "§V, pp. 720-721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "curves are averages of ten simulations with 100 measurements each",
+      "sourceQuote": "The plot represents the average of ten independent simulations, each",
+      "sourceLocator": "§V, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "one estimate: translation (11.0696, 49.5175, 100.2557) and the rotation rows",
+      "sourceQuote": "1.0000 —0.0012 0.0019 11.0696",
+      "sourceLocator": "§V, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "the error falls rapidly as k approaches 10 and decreases asymptotically",
+      "sourceQuote": "k approaches 10. The estimated X for a single simulation, after 100",
+      "sourceLocator": "§V, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "geometric measures lead to difficult nonlinear problems; the engineering solution is offered instead",
+      "sourceQuote": "difficult nonlinear optimization problems. The proposed engineering",
+      "sourceLocator": "§VI, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "stated relation: shiu1989-calibration, none, direct antecedent, first showed the one-parameter family",
+      "sourceQuote": "(as first shown by Shiu and Ahmad [8]), two pairs of (A;, B;)",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "stated relation: chou1991-finding, none, quaternion method",
+      "sourceQuote": "for solving this equation using quaternions. In this paper we present",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Eq. 8 metric from Park, Murray and McCarthy (1993)",
+      "sourceQuote": "et al. [7] the following metric is used for mechanism design: if",
+      "sourceLocator": "§IV, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "X maps sensor coordinates to wrist coordinates (note's reading)",
+      "sourceQuote": "orientation of the sensor frame relative to the wrist frame. Calibration",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The pose of frame s in frame w maps s coordinates to w coordinates; with A the wrist motion, A X = X B closes. Correct."
+    },
+    {
+      "id": "c006",
+      "claim": "the order is that of the tsai-lenz and daniilidis pages and the opposite of the papers of Horaud-Dornaika, Andreff et al. and Daniilidis",
+      "sourceQuote": "matrix describes the position and orientation of the wrist frame",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Checked against both pages (gripper motion on the left) and the three cached papers (camera motion on the left)."
+    },
+    {
+      "id": "c018",
+      "claim": "Lemmas 3 and 4 are not used in §III-§IV (note's observation)",
+      "sourceQuote": "We first consider the equation AX = X B on SQO(3) only, ie., A, B,",
+      "sourceLocator": "§III, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "§III-§IV use only the SO(3) logarithm and Eq. 5; no later reference to Lemma 3 or 4."
+    },
+    {
+      "id": "c045",
+      "claim": "the condition on repeated eigenvalues is sufficient but not needed (note's inference)",
+      "sourceQuote": "repeated eigenvalues.",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The polar factor of a nonsingular matrix is unique. With axes e1, e2, e3, M^T M = I has a triple eigenvalue and the formula returns X exactly."
+    },
+    {
+      "id": "c048",
+      "claim": "coplanar axes: M has rank 2 and the formula fails although Theta_X is determined; three pairs are necessary, not sufficient (note's inference)",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "M = (sum beta beta^T) X^T, so rank M = dim span(beta_i). Two exact pairs: eigenvalues of M^T M -1e-15, 0.13, 29. Correct."
+    },
+    {
+      "id": "c049",
+      "claim": "SVD form V diag(1,1,det(VU^T)) U^T handles rank 2 and is not in the paper",
+      "sourceQuote": "where the square root is the symmetric, positive definite square root",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "It maximises tr(Theta M) over SO(3) and is unique for rank 2. Two exact pairs give X to 2e-6 degrees. Correct."
+    },
+    {
+      "id": "c050",
+      "claim": "the formula gives an orthogonal matrix with determinant sign det M; the paper does not discuss the determinant",
+      "sourceQuote": "Euclidean n-space, then the translation 6 and orthogonal matrix O",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "(M^T M)^(-1/2) M^T = V U^T for M = U S V^T, so det = sign det M; for exact data det M = det(sum beta beta^T) > 0. Correct."
+    },
+    {
+      "id": "c051",
+      "claim": "three pairs with coplanar axes and noise pi/100: about half of 1,000 trials give a reflection",
+      "sourceQuote": "independent, uniformly-distributed random variable ¢ is added to each",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Own code: 51.5 % of 1,000; 47-53 % for 4 to 100 pairs. With axes uniform in the ball and three pairs: 1 % (small noise), 6 % (large noise)."
+    },
+    {
+      "id": "c052",
+      "claim": "with two noisy pairs A B^-1 is in general not a rotation (note's inference)",
+      "sourceQuote": "the exact solution can be used to obtain a least-squares estimate). For",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Median largest entry of X^T X - I is 0.056 over 1,000 noisy pairs (pi/100). Correct."
+    },
+    {
+      "id": "c054",
+      "claim": "angles near pi: noise can flip the sign of a logarithm and corrupt the fit (note's inference)",
+      "sourceQuote": "it can be seen that antipodal points on the boundary represent the",
+      "sourceLocator": "§II, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "0.01 rad matrix noise, six pairs: median error 0.19 degrees at 2.9-3.0 rad; at 3.1 rad and above the 95th percentile is 3 degrees and the maximum 180. Correct."
+    },
+    {
+      "id": "c055",
+      "claim": "no real data, no outlier handling, no comparison with another method",
+      "sourceQuote": "We now present simulation examples for finding an exact solution",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "§V holds simulations only; the whole text was read."
+    },
+    {
+      "id": "c056",
+      "claim": "the logarithm is 0/0 at phi = 0 and ill-conditioned near pi",
+      "sourceQuote": "Lemma 2: Let © € SO(3) such that Tr(Q) # —1. Then",
+      "sourceLocator": "Lemma 2, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "sin phi is zero at both ends. Correct."
+    },
+    {
+      "id": "c058",
+      "claim": "forming M^T M squares the condition number",
+      "sourceQuote": "We assume that 147 M has distinct eigenvalues, so that the solution",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Eigenvalues of M^T M are squared singular values of M. Correct."
+    },
+    {
+      "id": "c059",
+      "claim": "the translation rescales with the unit of length",
+      "sourceQuote": "of whether 64, and bp, are expressed in inches, meters, etc. This",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "d is linear in the translations. Correct."
+    },
+    {
+      "id": "c070",
+      "claim": "vertical axes reach about 8 (Fig. 1) and 30 (Fig. 2)",
+      "sourceQuote": "Fig. 1. Error for & samples, with small noise added.",
+      "sourceLocator": "Figs. 1-2, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Read on the page image; the first point is at k = 2."
+    },
+    {
+      "id": "c071",
+      "claim": "misprint 1: the second expression of Theorem 1 has X_p^T where X_p is needed",
+      "sourceQuote": "X, € SO(3) is a particular solution to AX = XB, then",
+      "sourceLocator": "Theorem 1, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "X_p exp([b]t) = exp([X_p b]t) X_p. Numerically the two sides agree to 3e-16 with X_p and differ by 0.5 with X_p^T, which also violates AX = XB. Confirmed."
+    },
+    {
+      "id": "c072",
+      "claim": "misprint 2: Lemma 3 prints [w] in SO(3) for so(3)",
+      "sourceQuote": "Lemma 3: Let [w] € SO(3) and v € R*. Then",
+      "sourceLocator": "Lemma 3, p. 718",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "[w] is skew-symmetric by the definition of §II. Confirmed on the page image."
+    },
+    {
+      "id": "c073",
+      "claim": "misprint 3: B2(1,3) is printed 0.997612 and should be 0.977612",
+      "sourceQuote": "By = —0.198172 0.963323 —0.180936 59.0244",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "X^-1 A2 X gives 0.977611. Printed block: orthogonality error 0.040 and logarithm (0, 1.485, -0.298); corrected: 1.2e-6 and the printed (0, 1.4701, -0.298). Confirmed."
+    },
+    {
+      "id": "c076",
+      "claim": "inconsistency 5: uncentred M together with a free translation b",
+      "sourceQuote": "In fact the best values of © and 6 do not even depend on NV and are",
+      "sourceLocator": "§IV, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Exact data y = Theta x + b with offset centroids: uncentred M errs by 35 degrees, centred M by 2e-6. Confirmed; eta_1 has no b, so the application is correct."
+    },
+    {
+      "id": "c078",
+      "claim": "the paper does not mention Tsai and Lenz",
+      "sourceQuote": "Shiu and Ahmad [8] first motivate this equation in the context",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Text and the eight references read; neither name occurs."
+    },
+    {
+      "id": "c082",
+      "claim": "cited by dornaika1998-robot-world and strobl2006-optimal",
+      "sourceQuote": "Robot Sensor Calibration: Solving",
+      "sourceLocator": "title, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Ref. [4] of the first and Ref. [9] of the second, read in both caches."
+    },
+    {
+      "id": "c083",
+      "claim": "proposals: alternative_formulation_of tsai-lenz, horaud-dornaika, daniilidis, marked as not stated by the paper",
+      "sourceQuote": "both exact and least-squares solutions to this equation using methods",
+      "sourceLocator": "§I, p. 717",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Labelled as the note's reading. Own check: with the logarithm vectors, the quaternion eigenvector solution equals Park's rotation to 6e-13; the two methods differ in weighting (unit axes against angle-scaled axes)."
+    },
+    {
+      "id": "c085",
+      "claim": "the fit scales each axis by its angle, so the weight in the squared cost is phi_i^2 (note's inference)",
+      "sourceQuote": "©x Oz can be recast via the logarithm mapping as Oy 3 = a, where",
+      "sourceLocator": "§IV, p. 719",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "|beta_i| = phi_i, so the squared residual scales with phi_i^2."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c011",
+      "claim": "k >= 3 pairs for the least-squares formula, located at \"(§III-A, §IV)\"",
+      "location": "Setting: Inputs",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "Note that a minimum of three (.4;, B,) pairs are needed in order",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The number is right; the paper states it in §V, not §IV.",
+      "proposedFix": "(§III-A, §V)",
+      "resolution": {
+        "status": "fixed",
+        "ref": "paper-ingest 2027-01-01",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "\"The paper states Eq. 4 for data that admit an exact solution.\"",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "the exact solution can be used to obtain a least-squares estimate). For",
+      "sourceLocator": "§V, p. 720",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "Incomplete: §V also suggests the formula for two noisy pairs, which the note itself quotes in Assumption 3.",
+      "proposedFix": "derives Eq. 4 for exact data, and §V also suggests it for two noisy pairs",
+      "resolution": {
+        "status": "fixed",
+        "ref": "paper-ingest 2027-01-01",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "misprint 4: eta = sum |X^ - X_s|^2 \"grows linearly with k\"",
+      "location": "Suspected misprints 4",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "n= SOX - XS?",
+      "sourceLocator": "§V, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The summand is independent of i (confirmed), but X^ depends on k and its squared error falls about as 1/k, so the product stays roughly constant: medians 24, 25, 23, 26 at k = 10, 20, 50, 100. The print also has a hat on X_s. The growth claim is wrong; that the formula does not describe the falling curves stays right.",
+      "proposedFix": "k times the squared error of the k-sample estimate, near-constant from k = 10",
+      "resolution": {
+        "status": "fixed",
+        "ref": "paper-ingest 2027-01-01",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "\"What was plotted is not clear from the print.\"",
+      "location": "Suspected misprints 4",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "n= SOX - XS?",
+      "sourceLocator": "Figs. 1-2, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The vertical axis labels appear to read error norm: X - Xs, which the note did not mention. Own medians of the norm (8.7, 3.8, 2.4, 1.6 at k = 2, 3, 5, 10) are close to Fig. 1.",
+      "proposedFix": "mention the axis label; the norm may be what was plotted",
+      "resolution": {
+        "status": "fixed",
+        "ref": "paper-ingest 2027-01-01",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c084",
+      "claim": "provenance: noise model on p. 720",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "added to each of the translation components 64, and bg,, where",
+      "sourceLocator": "§V, p. 721",
+      "sourceId": "park1994-axxb",
+      "quoteVerified": true,
+      "note": "The translation noise and the large-noise case are on p. 721.",
+      "proposedFix": "pp. 720-721",
+      "resolution": {
+        "status": "fixed",
+        "ref": "paper-ingest 2027-01-01",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Independent pass; equations, tables and numbers read on page images; closed form, example and noise model re-implemented. The angle-weighting sentence made precise during page verification."
+}

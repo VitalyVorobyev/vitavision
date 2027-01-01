@@ -1,0 +1,532 @@
+{
+  "slug": "burt1983-laplacian-pyramid",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9e4de9eb7e83200f1510f6eb281d0320f6a51d15d2e0afe0c023b0bff12feafd",
+  "sources": [
+    {
+      "id": "burt1983-laplacian-pyramid",
+      "cacheFile": "docs/papers/.cache/burt1983-laplacian-pyramid.txt",
+      "cacheHash": "225c3fea3e84400f165efc76499f256058624e94566d7be6c785fd07be3532d2",
+      "reason": "retypeset-copy: the cached PDF is a 1997 re-typeset copy of the 1983 article, not a scan"
+    },
+    {
+      "id": "burt1983-laplacian-pyramid",
+      "cacheFile": "docs/papers/.cache/burt1983-laplacian-pyramid.pdf",
+      "cacheHash": "304d0bf108d6781b7c98dc95367d5441daf28aa7f4fd60c78d77a98580786cb1",
+      "reason": "retypeset-copy: the cached PDF is a 1997 re-typeset copy of the 1983 article, not a scan"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.txt",
+      "cacheHash": "318b30d3fe74a0821c354fe2537221d47a22ce294daa2252fa873ccd40e6dd68"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.pdf",
+      "cacheHash": "41af9e475ede93837ba7198f21cd9c1dca97e2d7ed2b605111815cf7f7a72add"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 46,
+    "derived": 11,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Coding by removing pixel-to-pixel correlation",
+      "sourceQuote": "Pixel-to-pixel correlations are first removed by subtracting a low-",
+      "sourceLocator": "Abstract, p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "g_0 has C columns and R rows of integers between 0 and K-1",
+      "sourceQuote": "which contains C columns and R rows of pixels. Each pixel",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "g_0 is recovered exactly from unquantized L_l",
+      "sourceQuote": "It can be shown that the original image can be recovered",
+      "sourceLocator": "p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "The code is lossy after quantization; r_0 is the reconstructed image",
+      "sourceQuote": "the place of L values. Here we designate the reconstructed image",
+      "sourceLocator": "p. 539",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Noncausal prediction from a symmetric neighbourhood, local computation",
+      "sourceQuote": "Noncausal prediction, based on a symmetric neighborhood",
+      "sourceLocator": "p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Eq. 1 REDUCE: g_l(i,j) = sum sum w(m,n) g_{l-1}(2i+m, 2j+n), 5 by 5",
+      "sourceQuote": "average of values in level 0 within a 5-by-5 window. Each value",
+      "sourceLocator": "Eq. 1, p. 533 (read on the page image)",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "The kernel is separable, normalized and symmetric",
+      "sourceQuote": "certain constraints [2]. For simpticity we make w separable:",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Equal contribution: each node contributes total weight 1/4 in two dimensions; a + 2c = 2b",
+      "sourceQuote": "same total weight (=1/4) to nodes at the next higher level. Let",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Iterated generation equals convolution with equivalent weighting functions h_l",
+      "sourceQuote": "Iterative pyramid generation is equivalent to convolving the",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The shape of h_l converges rapidly and depends on a",
+      "sourceQuote": "of the equivalent function converges rapidly to a characteristic",
+      "sourceLocator": "p. 534, Fig. 2",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Shapes: 0.3 broader, 0.4 Gaussian-like, 0.5 triangular, 0.6 trimodal",
+      "sourceQuote": "choice of parameter a. For a = 0.5, the function is triangular; for a =",
+      "sourceLocator": "Fig. 3 caption and text, p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 2 EXPAND with factor 4, only integer (i-m)/2, (j-n)/2; (M+1)x(N+1) to (2M+1)x(2N+1)",
+      "sourceQuote": "(2M + 1)-by-(2N + 1) array by interpolating new node values",
+      "sourceLocator": "Eq. 2, p. 534 (ranges read on the page image)",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "L_l = g_l - EXPAND(g_{l+1}) for 0 <= l < N; L_N = g_N",
+      "sourceQuote": "Since there is no image gN + 1 to serve as the prediction image for",
+      "sourceLocator": "p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Entropy H = - sum f(i) log2 f(i), under statistical independence",
+      "sourceQuote": "are statistically independent, then the minimum number of bits",
+      "sourceLocator": "pp. 535, 537",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 5: C_l = mn if (m-1/2)n < L_l <= (m+1/2)n",
+      "sourceQuote": "value of the bin which contains Ll(i, j)",
+      "sourceLocator": "Eq. 5, pp. 537-538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Bit rate of a level is entropy times sample density; the image rate is the sum",
+      "sourceQuote": "estimated entropy times its sample density, and the bit rate for",
+      "sourceLocator": "p. 539",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C1: local operators of many scales and identical shape",
+      "sourceQuote": "local operators of many scales but identical shape serve as the basis",
+      "sourceLocator": "Abstract, p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C1 quote: \"localized in spatial frequency as well as in\" space",
+      "sourceQuote": "localized in spatial frequency as well as in",
+      "sourceLocator": "Abstract, p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C2: combines predictive and transform coding, noncausal, \"yet computations\" simple and local",
+      "sourceQuote": "yet computations",
+      "sourceLocator": "p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C3: fast algorithms; the pyramid algorithm is from Burt 1981 (reference [2])",
+      "sourceQuote": "developed [2] and will be described in the next section.",
+      "sourceLocator": "p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C4 and Fig. 8: 1.58 and 0.73 bits/pixel; mean square errors 0.88 and 0.43 percent",
+      "sourceQuote": "corresponding mean square errors were 0.88 percent and 0.43 percent, respectively.",
+      "sourceLocator": "Fig. 8 caption, p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C5: suitability for progressive transmission",
+      "sourceQuote": "particularly well suited for progressive image transmission. In",
+      "sourceLocator": "p. 539",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C6: suited \"for many image analysis tasks\"; no analysis experiment",
+      "sourceQuote": "for many image analysis tasks",
+      "sourceLocator": "Abstract, p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Neighbouring pixels are highly correlated",
+      "sourceQuote": "pixels are highly correlated. To represent the image",
+      "sourceLocator": "p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Rates are entropy estimates with assumed variable-length code words",
+      "sourceQuote": "We assume that variable-length code words",
+      "sourceLocator": "p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Bin sizes chosen at a viewing distance of about five times the image width, pixel separation about 3 min arc",
+      "sourceQuote": "a distance of approximately five times the image width",
+      "sourceLocator": "p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Quantization degradation may be made almost imperceptible",
+      "sourceQuote": "number and distribution of quantization levels. the degra-",
+      "sourceLocator": "p. 537",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Observers are more sensitive to contrast errors at low and medium frequencies",
+      "sourceQuote": "contrast perturbations at low and medium spatial frequencies, but",
+      "sourceLocator": "p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Corrected: sensitivity and growing data variance together require more quantization levels at high levels",
+      "sourceQuote": "This increased observer sensitivity along with the increased",
+      "sourceLocator": "p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Fig. 7: entropy and variance of level 0 smallest near a = 0.6, sampled 0.4 to 0.7; same estimate at other levels and images",
+      "sourceQuote": "reduction is obtained for a",
+      "sourceLocator": "Fig. 7 and caption, p. 538 (graph read on the page image)",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Gaussian levels appeared crisper with a = 0.6 than with 0.4; a = 0.6 selected",
+      "sourceQuote": "as well as computational advantages. The first four levels of the",
+      "sourceLocator": "p. 537",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Fig. 4 uses a = 0.4, 257 by 257; Fig. 6 uses a = 0.6",
+      "sourceQuote": "(b)-(e) give histograms for levels 0-3 of the Laplacian pyramid with generating parameter a=0.6.",
+      "sourceLocator": "Fig. 6 caption, p. 537; Fig. 4 example, p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Fig. 6 table: original 2736 and 7.57 bits; levels 71/133/255/439, 4.48/5.01/5.63/6.21, quantized 0.77/1.99/3.36/4.71",
+      "sourceQuote": "entropy estimate for \"Lady\" is slightly less than this, at 7.57.",
+      "sourceLocator": "Fig. 6, p. 537 (all numbers read on the page image)",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Fig. 7 plots about 4.2 for level 0 at a = 0.6, lower than 4.48 in Fig. 6",
+      "sourceQuote": "Fig 7. Entropy and variance of pixel values in Laplacian pyramid level 0 as a function of the parameter",
+      "sourceLocator": "Fig. 7, p. 538 (graph read on the page image)",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Predictive and transform coding: combined features, qualitative comparison; no typed relation",
+      "sourceQuote": "correlation which combines features of predictive and trans-",
+      "sourceLocator": "p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Laplacian operators of image enhancement [13]: similar; no typed relation",
+      "sourceQuote": "is similar to the",
+      "sourceLocator": "p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Burt 1981 [2]: source of the fast algorithm; \"The size of the weighting function is not critical\"",
+      "sourceQuote": "The size of the weighting function is not critical",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The paper does not mention scale space or a continuous Gaussian family",
+      "sourceQuote": "of this family resembles the Gaussian probability distribution,",
+      "sourceLocator": "p. 533; whole text searched for 'scale space' and 'scale-space': no hit",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Lindeberg 1994 Sec. 3.2 reports a = 0.4 for Burt and Adelson; this paper selects a = 0.6 for coding",
+      "sourceQuote": "Burt and Adelson (1983) argued that a should be selected such that the equivalent",
+      "sourceLocator": "Lindeberg 1994, Sec. 3.2, p. 10",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "p. 532: L_2 = g_1 - g_2 should be L_1",
+      "sourceQuote": "and a second error image is obtained",
+      "sourceLocator": "p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "p. 533: dot instead of comma in the equivalent-weighting sum",
+      "sourceQuote": "Equivalent Weighting Functions",
+      "sourceLocator": "p. 533 (read on the page image)",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "pp. 535, 539: Eq. (3) is cited but no equation carries that number",
+      "sourceQuote": "From (3) we see that",
+      "sourceLocator": "p. 535; also p. 539",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "The cached PDF is a re-typeset copy, so the misprints may not be in the published article",
+      "sourceQuote": "Gaussian pyramid levels",
+      "sourceLocator": "Fig. 10 caption, p. 540",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Density of nodes is reduced to a fourth in two dimensions per level",
+      "sourceQuote": "or by a fourth in two dimensions from level to level. The di-",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Fig. 9 uses levels up to 8",
+      "sourceQuote": "the leftmost figure shows reconstruction using pyramid levels 4-8, or just 0.03 bits/pixel.",
+      "sourceLocator": "Fig. 9 caption, p. 539",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "The filter band limit drops by an octave per level",
+      "sourceQuote": "age. The pyramid algorithm reduces the filter band limit by an",
+      "sourceLocator": "p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "Dimensions C = M_C 2^N + 1, R = M_R 2^N + 1, level sizes with 2^(N-l); 3, 3, 5 gives 97 by 97",
+      "sourceQuote": "are both 3 and N is 5, then images measure 97 by 97 pixels.)",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "3 * 32 + 1 = 97. The formulas were read on the page image."
+    },
+    {
+      "id": "c010",
+      "claim": "w^(0) = a, w^(+-1) = 1/4, w^(+-2) = 1/4 - a/2",
+      "sourceQuote": "case equal contribution requires that a + 2c = 2b. These three",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "a + 2b + 2c = 1 and a + 2c = 2b give b = 1/4 and c = 1/4 - a/2."
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 4: g_0 = sum L_{l,l}, or the recursion g_l = L_l + EXPAND(g_{l+1})",
+      "sourceQuote": "A more efficient procedure is to expand LN once and add it",
+      "sourceLocator": "Eq. 4, p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "EXPAND is linear, so the recursion unrolls to the sum; confirmed numerically to 2e-13."
+    },
+    {
+      "id": "c039",
+      "claim": "Fig. 9 cumulative rates 0.03, 0.10, 0.31, 0.81, 1.58; reproduced from the quantized entropies and sample densities",
+      "sourceQuote": "The following four figures show the reconstruction after pyramid levels 3, 2, 1, and 0 have been added.",
+      "sourceLocator": "Fig. 9, p. 539",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "0.77 + 1.99/4 + 3.36/16 + 4.71/64 = 1.551; cumulative with 0.03: 0.104, 0.314, 0.811, 1.581."
+    },
+    {
+      "id": "c040",
+      "claim": "Variance of w^ is 2.5 - 4a; non-negative for 0 <= a <= 0.5; end weights -0.05 at a = 0.6; binomial at 0.375",
+      "sourceQuote": "constraints are satisfied when",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "2(1/4) + 8(1/4 - a/2) = 2.5 - 4a; numerically 0.9, 0.1, 1.0 at a = 0.4, 0.6, 0.375."
+    },
+    {
+      "id": "c041",
+      "claim": "Half-widths 2, 6, 14, 30; doubling holds only asymptotically",
+      "sourceQuote": "The size Ml of the equivalent weighting function doubles",
+      "sourceLocator": "p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "M_l = 2(2^l - 1)."
+    },
+    {
+      "id": "c042",
+      "claim": "Factor 4 gives unit gain: each parity sums to 1/2 per dimension",
+      "sourceQuote": "included in this sum.",
+      "sourceLocator": "Eq. 2, p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "Odd: 1/4 + 1/4; even: a + 2(1/4 - a/2) = 1/2."
+    },
+    {
+      "id": "c043",
+      "claim": "Exact reconstruction does not depend on kernel or border rule; numerical check",
+      "sourceQuote": "simply reverses the steps in Laplacian pyramid generation.",
+      "sourceLocator": "p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "Repeated with mirrored borders, 97x97 and 33x49, five values of a: errors up to 2e-13 for both forms."
+    },
+    {
+      "id": "c044",
+      "claim": "L_0 impulse response at an even node differs from delta - h_1 by up to 0.051 at a = 0.4",
+      "sourceQuote": "difference between the convolutions of two equivalent weight-",
+      "sourceLocator": "p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "Recomputed in 2-D: maximum difference 0.0511."
+    },
+    {
+      "id": "c051",
+      "claim": "p. 533: REDUCE range 0 < l < N omits level N, which exists",
+      "sourceQuote": "Here N refers to the number of levels in the pyramid, while",
+      "sourceLocator": "p. 533 (relation signs read on the page image)",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "L_N = g_N (p. 535) and g_0 ... g_N (p. 539) need l <= N. With N read as the number of levels the printed range would be consistent, so the note now states both. Holds as an inconsistency."
+    },
+    {
+      "id": "c053",
+      "claim": "p. 534: sample interval is said to be reduced; it doubles",
+      "sourceQuote": "octave from level to level, and reduces the sample interval by the",
+      "sourceLocator": "p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "Fig. 1 caption: node spacing doubles from level to level. So the density is reduced, not the interval. Holds."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c032",
+      "claim": "Higher levels need more quantization levels because of observer sensitivity alone",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "data variance noted above means that more quantization levels",
+      "sourceLocator": "p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "The paper gives two reasons: the observer sensitivity and the increased data variance of high levels. The note gave only the first.",
+      "proposedFix": "Add the data variance.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-laplacian-pyramid.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Independent verification at ingestion; equations, Fig. 6 and Fig. 9 read on the PDF page images; derived properties recomputed. c032 was corrected in the note; the REDUCE range item was qualified and a re-typeset caveat added."
+}

@@ -133,10 +133,12 @@ export const atlasFamilies: AtlasFamily[] = [
     "pages": [
       "hand-eye-calibration",
       "tsai-lenz-handeye",
+      "park-martin-handeye",
       "horaud-dornaika-handeye",
       "dornaika-robot-world-handeye",
       "daniilidis-dual-quaternion-handeye",
-      "andreff-sfm-handeye"
+      "andreff-sfm-handeye",
+      "strobl-hirzinger-handeye"
     ]
   },
   {
@@ -161,6 +163,7 @@ export const atlasFamilies: AtlasFamily[] = [
     "domain": "geometry",
     "pages": [
       "ransac",
+      "minimal-solvers",
       "fischler-bolles-ransac",
       "lo-ransac",
       "raguram-usac",
@@ -221,6 +224,7 @@ export const atlasFamilies: AtlasFamily[] = [
       "colmap",
       "monoslam",
       "ptam",
+      "nister-visual-odometry",
       "msckf",
       "kinectfusion",
       "lsd-slam",
@@ -503,10 +507,12 @@ export const familyOfPage: Record<string, string> = {
   "ccs-camera-calibration": "camera-calibration",
   "hand-eye-calibration": "hand-eye",
   "tsai-lenz-handeye": "hand-eye",
+  "park-martin-handeye": "hand-eye",
   "horaud-dornaika-handeye": "hand-eye",
   "dornaika-robot-world-handeye": "hand-eye",
   "daniilidis-dual-quaternion-handeye": "hand-eye",
   "andreff-sfm-handeye": "hand-eye",
+  "strobl-hirzinger-handeye": "hand-eye",
   "homography": "two-view-geometry",
   "epipolar-geometry": "two-view-geometry",
   "svd-null-space": "two-view-geometry",
@@ -517,6 +523,7 @@ export const familyOfPage: Record<string, string> = {
   "hartley-sturm-triangulation": "two-view-geometry",
   "geometric-bev": "two-view-geometry",
   "ransac": "robust-estimation",
+  "minimal-solvers": "robust-estimation",
   "fischler-bolles-ransac": "robust-estimation",
   "lo-ransac": "robust-estimation",
   "raguram-usac": "robust-estimation",
@@ -549,6 +556,7 @@ export const familyOfPage: Record<string, string> = {
   "colmap": "slam-and-sfm",
   "monoslam": "slam-and-sfm",
   "ptam": "slam-and-sfm",
+  "nister-visual-odometry": "slam-and-sfm",
   "msckf": "slam-and-sfm",
   "kinectfusion": "slam-and-sfm",
   "lsd-slam": "slam-and-sfm",

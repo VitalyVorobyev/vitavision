@@ -1,8 +1,8 @@
 // graphTrail.ts — pure back/forward/navigate/jump trail state machine for the
-// GraphExplorer, plus a React hook wiring it to component state, hover reset,
-// and the ⌘[ / ⌘] keyboard shortcut. Extracted from GraphExplorer.tsx.
+// GraphExplorer, plus a React hook wiring it to component state and the
+// ⌘[ / ⌘] keyboard shortcut.
 
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import { contentGraph } from "../../generated/content-graph.ts";
 
 export interface TrailState {
@@ -90,8 +90,6 @@ export interface UseGraphTrailResult {
     history: string[];
     current: string;
     future: string[];
-    hover: string | null;
-    setHover: (slug: string | null) => void;
     back: () => void;
     forward: () => void;
     navigate: (slug: string) => void;
@@ -100,7 +98,6 @@ export interface UseGraphTrailResult {
 
 export function useGraphTrail(initialSlug: string | null): UseGraphTrailResult {
     const [state, dispatch] = useReducer(trailReducer, initialSlug ?? "", initialTrailState);
-    const [hover, setHover] = useState<string | null>(null);
     // Destructured so `currentSlug` doesn't end in `.current` — the lint's
     // exhaustive-deps rule treats any `x.current` member access as a ref read
     // (and thus an invalid hook dependency), which is a false positive here
@@ -110,27 +107,23 @@ export function useGraphTrail(initialSlug: string | null): UseGraphTrailResult {
     const backFn = useCallback(() => {
         if (history.length === 0) return;
         dispatch({ type: "back" });
-        setHover(null);
     }, [history.length]);
 
     const forwardFn = useCallback(() => {
         if (future.length === 0) return;
         dispatch({ type: "forward" });
-        setHover(null);
     }, [future.length]);
 
     const navigateFn = useCallback(
         (slug: string) => {
             if (!(slug in contentGraph.nodes) || slug === currentSlug) return;
             dispatch({ type: "navigate", slug });
-            setHover(null);
         },
         [currentSlug],
     );
 
     const jumpToHistory = useCallback((i: number) => {
         dispatch({ type: "jump", index: i });
-        setHover(null);
     }, []);
 
     // Keep stable refs so the keydown handler can reach the latest callbacks
@@ -165,8 +158,6 @@ export function useGraphTrail(initialSlug: string | null): UseGraphTrailResult {
         history: state.history,
         current: state.current,
         future: state.future,
-        hover,
-        setHover,
         back: backFn,
         forward: forwardFn,
         navigate: navigateFn,

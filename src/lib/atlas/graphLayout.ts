@@ -1,108 +1,33 @@
-// graphLayout.ts — pure layout/data logic for the Atlas GraphExplorer.
-//
-// No React here: constants, relation metadata, the lane layout algorithm,
-// the single categorize() used by both the desktop canvas and the mobile
-// list view, and initial-focus resolution. Extracted from GraphExplorer.tsx
-// so the algorithm can be unit-tested without mounting the component tree.
+// graphLayout.ts — pure layout logic of the one-page graph: the page in the centre, its neighbours
+// in a lane per side. No React, so the algorithm is unit-tested without mounting the tree.
 
 import { contentGraph } from "../../generated/content-graph.ts";
 import { algorithmPages } from "../../generated/content-index.ts";
 import type { ViewportBounds } from "../graph/useViewport.ts";
-import { graphKindAccent, graphRelColor } from "../graph/graphTheme.ts";
-import { getNeighbors } from "./graphNeighbors.ts";
-
-// ── Constants (ported verbatim from direction-2-graph.jsx) ─────────────────────
+import { graphKindAccent } from "../graph/graphTheme.ts";
+import type { Neighbor, NeighborGroup, NeighborLane } from "./graphNeighbors.ts";
 
 export const GG = {
-    canvasMinW: 1020,
-    canvasMinH: 580,
     centerW: 220,
     centerH: 96,
-    nodeW: 184,
-    nodeH: 68,
-    pad: 24,
+    nodeW: 196,
+    nodeH: 64,
     gap: 12,
-    laneOff: 20,
+    /** Between cards of neighbouring columns, or of neighbouring rows above and below: an edge to the
+     *  far one turns here. */
+    turnGap: 44,
+    /** Between the centre card and a side lane: room for the edges. */
+    sideGap: 110,
+    /** Between the centre card (or a taller side lane) and the lanes above and below. */
+    rowGap: 64,
+    pad: 24,
+    /** A side lane takes another column past this many cards, up to `sideColumns`. */
+    sideRows: 6,
+    sideColumns: 3,
+    /** Cards in a row above or below. */
+    rowCards: 5,
     trailMaxVisible: 4,
 } as const;
-
-// ── Relation metadata (ported verbatim from direction-2-graph.jsx) ─────────────
-
-export interface RelationMeta {
-    label: string;
-    short: string;
-    color: string;
-    arrow: "in" | "out" | "none";
-    dashed?: boolean;
-}
-
-export const RELATION_V3: Record<string, RelationMeta> = {
-    prerequisites: { label: "builds on", short: "prereq", color: graphRelColor("prerequisites"), arrow: "in" },
-    extended_from: { label: "extended from", short: "ext from", color: graphRelColor("extended_from"), arrow: "in" },
-    compared_with: {
-        label: "compared with",
-        short: "vs",
-        color: graphRelColor("compared_with"),
-        arrow: "none",
-        dashed: true,
-    },
-    extended_by: { label: "extended by", short: "ext by", color: graphRelColor("extended_by"), arrow: "out" },
-    feeds_into: { label: "feeds into", short: "feeds", color: graphRelColor("feeds_into"), arrow: "out" },
-    learned_by: { label: "learned alt of", short: "learn", color: graphRelColor("learned_by"), arrow: "out" },
-    used_by: { label: "used by", short: "used by", color: graphRelColor("used_by"), arrow: "out" },
-    fed_by: { label: "fed by", short: "fed by", color: graphRelColor("fed_by"), arrow: "in" },
-    learned_alternative_of: {
-        label: "learned alternative of",
-        short: "learns",
-        color: graphRelColor("learned_alternative_of"),
-        arrow: "out",
-    },
-};
-
-export const LANES_V3 = [
-    "prerequisites",
-    "extended_from",
-    "compared_with",
-    "extended_by",
-    "feeds_into",
-    "learned_by",
-    "used_by",
-    "fed_by",
-    "learned_alternative_of",
-] as const;
-
-export type RelKey = (typeof LANES_V3)[number];
-
-// ── Data types ─────────────────────────────────────────────────────────────────
-
-export interface PositionedNode {
-    slug: string;
-    rel: RelKey;
-    x: number;
-    y: number;
-}
-
-export interface Layout {
-    positions: PositionedNode[];
-    canvasW: number;
-    canvasH: number;
-    cx: number;
-    cy: number;
-}
-
-export interface ByRel {
-    prerequisites: string[];
-    extended_from: string[];
-    compared_with: string[];
-    extended_by: string[];
-    feeds_into: string[];
-    learned_by: string[];
-    used_by: string[];
-    fed_by: string[];
-    learned_alternative_of: string[];
-}
-
-// ── KIND_LABEL / KIND_ACCENT — shared entry-kind presentation ──────────────────
 
 export const KIND_LABEL: Record<string, string> = {
     algorithm: "Algorithm",
@@ -116,165 +41,146 @@ export const KIND_ACCENT: Record<string, string> = {
     concept: graphKindAccent("concept"),
 };
 
-// ── Mobile relation metadata ───────────────────────────────────────────────────
-
-export const REL_M: Record<RelKey, { label: string; color: string }> = {
-    prerequisites: { label: "Builds on", color: graphRelColor("prerequisites") },
-    extended_from: { label: "Extended from", color: graphRelColor("extended_from") },
-    compared_with: { label: "Compared with", color: graphRelColor("compared_with") },
-    extended_by: { label: "Extended by", color: graphRelColor("extended_by") },
-    feeds_into: { label: "Feeds into", color: graphRelColor("feeds_into") },
-    learned_by: { label: "Learned alternatives", color: graphRelColor("learned_by") },
-    used_by: { label: "Used by", color: graphRelColor("used_by") },
-    fed_by: { label: "Fed by", color: graphRelColor("fed_by") },
-    learned_alternative_of: { label: "Learned alternative of", color: graphRelColor("learned_alternative_of") },
-};
-
-// ── categorize ─────────────────────────────────────────────────────────────────
-
-/**
- * Buckets a slug's neighbors by relation, filtered to known (non-draft)
- * content-graph nodes and deduplicated across buckets (in LANES_V3 order —
- * first bucket a slug appears in wins). Shared by the desktop canvas and the
- * mobile list view; `getNeighbors` already dedups across its own priority
- * order, so this second pass is a defensive no-op in practice but kept for
- * parity with the original implementation.
- */
-export function categorize(slug: string): ByRel | null {
-    const n = getNeighbors(slug);
-    if (!n) return null;
-    const seen = new Set<string>([slug]);
-    const out: Partial<ByRel> = {};
-    for (const rel of LANES_V3) {
-        out[rel] = [];
-        for (const s of n[rel] ?? []) {
-            // Only include nodes that exist in the content graph (non-draft)
-            if (seen.has(s) || !(s in contentGraph.nodes)) continue;
-            seen.add(s);
-            out[rel].push(s);
-        }
-    }
-    return out as ByRel;
+export interface PositionedNode extends Neighbor {
+    /** Top-left corner. */
+    x: number;
+    y: number;
+    /** SVG path of its edge, from the centre card to this one, around the cards between them. */
+    path: string;
 }
 
-// ── computeLayout ──────────────────────────────────────────────────────────────
+export interface Layout {
+    positions: PositionedNode[];
+    canvasW: number;
+    canvasH: number;
+    /** Centre of the focused page's card. */
+    cx: number;
+    cy: number;
+}
 
-export function computeLayout(byRel: ByRel): Layout {
-    const wList: Array<{ slug: string; rel: RelKey }> = [
-        ...byRel.prerequisites.map((s): { slug: string; rel: RelKey } => ({ slug: s, rel: "prerequisites" })),
-        ...byRel.extended_from.map((s): { slug: string; rel: RelKey } => ({ slug: s, rel: "extended_from" })),
-        ...byRel.fed_by.map((s): { slug: string; rel: RelKey } => ({ slug: s, rel: "fed_by" })),
-    ];
-    const eList: Array<{ slug: string; rel: RelKey }> = [
-        ...byRel.extended_by.map((s): { slug: string; rel: RelKey } => ({ slug: s, rel: "extended_by" })),
-        ...byRel.feeds_into.map((s): { slug: string; rel: RelKey } => ({ slug: s, rel: "feeds_into" })),
-        ...byRel.used_by.map((s): { slug: string; rel: RelKey } => ({ slug: s, rel: "used_by" })),
-    ];
-    const nList: Array<{ slug: string; rel: RelKey }> = byRel.compared_with.map((s) => ({
-        slug: s,
-        rel: "compared_with",
-    }));
-    const sList: Array<{ slug: string; rel: RelKey }> = [
-        ...byRel.learned_by.map((s): { slug: string; rel: RelKey } => ({ slug: s, rel: "learned_by" })),
-        ...byRel.learned_alternative_of.map((s): { slug: string; rel: RelKey } => ({
-            slug: s,
-            rel: "learned_alternative_of",
-        })),
-    ];
+const span = (count: number, size: number, gap: number = GG.gap) => count * size + Math.max(0, count - 1) * gap;
 
-    const wrapAt = 5;
-    const nRowsReal = nList.length ? Math.ceil(nList.length / wrapAt) : 0;
-    const sRowsReal = sList.length ? Math.ceil(sList.length / wrapAt) : 0;
+const clamp = (v: number, limit: number) => Math.max(-limit, Math.min(limit, v));
 
-    const wHeight = wList.length * (GG.nodeH + GG.gap);
-    const eHeight = eList.length * (GG.nodeH + GG.gap);
-    const vNeeded = Math.max(wHeight, eHeight, GG.centerH + 80);
-    const nBlock = nRowsReal * (GG.nodeH + GG.gap) + (nRowsReal ? 40 : 0);
-    const sBlock = sRowsReal * (GG.nodeH + GG.gap) + (sRowsReal ? 40 : 0);
-    const canvasH = Math.max(GG.canvasMinH, vNeeded + nBlock + sBlock + GG.pad * 2);
+/** Cards per column of a side lane: as few columns as `sideRows` allows, at most `sideColumns`. */
+const sideRows = (count: number) => Math.max(GG.sideRows, Math.ceil(count / GG.sideColumns));
 
-    const nW = Math.min(wrapAt, nList.length) * (GG.nodeW + GG.gap);
-    const sW = Math.min(wrapAt, sList.length) * (GG.nodeW + GG.gap);
-    const middleNeeded = Math.max(GG.centerW + 80, nW, sW);
-    const canvasW = Math.max(GG.canvasMinW, middleNeeded + 2 * (GG.pad + GG.nodeW + 40));
+const clampIndex = (i: number, last: number) => Math.max(0, Math.min(last, i));
 
-    const cx = canvasW / 2;
-    const cy = canvasH / 2;
+/** Curves from stop to stop, running straight for `through` past each card on the way. */
+function edgePath(start: [number, number], stops: [number, number][], through: number, axis: "x" | "y"): string {
+    let [x, y] = start;
+    let d = `M${round(x)} ${round(y)}`;
+    stops.forEach(([tx, ty], i) => {
+        d +=
+            axis === "x"
+                ? `C${round((x + tx) / 2)} ${round(y)} ${round((x + tx) / 2)} ${round(ty)} ${round(tx)} ${round(ty)}`
+                : `C${round(x)} ${round((y + ty) / 2)} ${round(tx)} ${round((y + ty) / 2)} ${round(tx)} ${round(ty)}`;
+        [x, y] = [tx, ty];
+        if (i === stops.length - 1) return;
+        if (axis === "x") x += through;
+        else y += through;
+        d += `L${round(x)} ${round(y)}`;
+    });
+    return d;
+}
+
+const round = (v: number) => Math.round(v * 10) / 10;
+
+export function computeLayout(groups: readonly NeighborGroup[]): Layout {
+    const lane = (side: NeighborLane) => groups.filter((g) => g.lane === side).flatMap((g) => g.neighbors);
+    const [west, east, north, south] = [lane("west"), lane("east"), lane("north"), lane("south")];
+
+    const sideWidth = (count: number) =>
+        count === 0 ? 0 : GG.sideGap + span(Math.ceil(count / sideRows(count)), GG.nodeW, GG.turnGap);
+    const sideHeight = (count: number) => span(Math.min(count, sideRows(count)), GG.nodeH);
+    const rowsHeight = (count: number) =>
+        count === 0 ? 0 : GG.rowGap + span(Math.ceil(count / GG.rowCards), GG.nodeH, GG.turnGap);
+    const rowWidth = (count: number) => span(Math.min(count, GG.rowCards), GG.nodeW);
+
+    // A row wider than the centre card clears the side lanes only above their full height.
+    const wide = Math.max(rowWidth(north.length), rowWidth(south.length)) > GG.centerW + GG.sideGap;
+    const middle = Math.max(GG.centerH, ...(wide ? [sideHeight(west.length), sideHeight(east.length)] : []));
+    const halfW = Math.max(
+        GG.centerW / 2 + Math.max(sideWidth(west.length), sideWidth(east.length)),
+        rowWidth(north.length) / 2,
+        rowWidth(south.length) / 2,
+    );
+    const halfH = Math.max(
+        middle / 2 + Math.max(rowsHeight(north.length), rowsHeight(south.length)),
+        sideHeight(west.length) / 2,
+        sideHeight(east.length) / 2,
+    );
+    const cx = GG.pad + halfW;
+    const cy = GG.pad + halfH;
 
     const positions: PositionedNode[] = [];
+    const placeSide = (items: Neighbor[], sign: 1 | -1) => {
+        const rows = sideRows(items.length);
+        const top = (column: number) => cy - span(Math.min(rows, items.length - column * rows), GG.nodeH) / 2;
+        items.forEach((item, i) => {
+            const column = Math.floor(i / rows);
+            const near = (c: number) => cx + sign * (GG.centerW / 2 + GG.sideGap + c * (GG.nodeW + GG.turnGap));
+            const y = top(column) + (i % rows) * (GG.nodeH + GG.gap);
+            const mid = y + GG.nodeH / 2;
+            const startX = cx + (sign * GG.centerW) / 2;
+            const startY = cy + clamp((mid - cy) * 0.2, GG.centerH / 2 - 12);
+            const stops = Array.from({ length: column }, (_, c): [number, number] => {
+                // The space between two cards of column `c` nearest to the far card.
+                const pitch = GG.nodeH + GG.gap;
+                const first = top(c) - GG.gap / 2;
+                return [near(c), first + clampIndex(Math.round((mid - first) / pitch), rows) * pitch];
+            });
+            positions.push({
+                ...item,
+                x: sign === 1 ? near(column) : near(column) - GG.nodeW,
+                y,
+                path: edgePath([startX, startY], [...stops, [near(column), mid]], sign * GG.nodeW, "x"),
+            });
+        });
+    };
+    const placeRows = (items: Neighbor[], sign: 1 | -1) => {
+        const left = (row: number) => cx - span(Math.min(GG.rowCards, items.length - row * GG.rowCards), GG.nodeW) / 2;
+        items.forEach((item, i) => {
+            const row = Math.floor(i / GG.rowCards);
+            const near = (r: number) => cy + sign * (middle / 2 + GG.rowGap + r * (GG.nodeH + GG.turnGap));
+            const x = left(row) + (i % GG.rowCards) * (GG.nodeW + GG.gap);
+            const mid = x + GG.nodeW / 2;
+            const startX = cx + clamp((mid - cx) * 0.2, GG.centerW / 2 - 16);
+            const startY = cy + (sign * GG.centerH) / 2;
+            const stops = Array.from({ length: row }, (_, r): [number, number] => {
+                const pitch = GG.nodeW + GG.gap;
+                const first = left(r) - GG.gap / 2;
+                return [first + clampIndex(Math.round((mid - first) / pitch), GG.rowCards) * pitch, near(r)];
+            });
+            positions.push({
+                ...item,
+                x,
+                y: sign === 1 ? near(row) : near(row) - GG.nodeH,
+                path: edgePath([startX, startY], [...stops, [mid, near(row)]], sign * GG.nodeH, "y"),
+            });
+        });
+    };
+    placeSide(west, -1);
+    placeSide(east, 1);
+    placeRows(north, -1);
+    placeRows(south, 1);
 
-    // West stack
-    {
-        const totalH = wList.length * GG.nodeH + Math.max(0, wList.length - 1) * GG.gap;
-        let y = cy - totalH / 2;
-        for (const item of wList) {
-            positions.push({ ...item, x: GG.pad, y });
-            y += GG.nodeH + GG.gap;
-        }
-    }
-    // East stack
-    {
-        const totalH = eList.length * GG.nodeH + Math.max(0, eList.length - 1) * GG.gap;
-        let y = cy - totalH / 2;
-        for (const item of eList) {
-            positions.push({ ...item, x: canvasW - GG.pad - GG.nodeW, y });
-            y += GG.nodeH + GG.gap;
-        }
-    }
-    // North rows
-    for (let r = 0; r < nRowsReal; r++) {
-        const row = nList.slice(r * wrapAt, (r + 1) * wrapAt);
-        const rowW = row.length * GG.nodeW + Math.max(0, row.length - 1) * GG.gap;
-        let x = cx - rowW / 2;
-        const y = GG.pad + r * (GG.nodeH + GG.gap);
-        for (const item of row) {
-            positions.push({ ...item, x, y });
-            x += GG.nodeW + GG.gap;
-        }
-    }
-    // South rows
-    for (let r = 0; r < sRowsReal; r++) {
-        const row = sList.slice(r * wrapAt, (r + 1) * wrapAt);
-        const rowW = row.length * GG.nodeW + Math.max(0, row.length - 1) * GG.gap;
-        let x = cx - rowW / 2;
-        const y = canvasH - GG.pad - GG.nodeH - r * (GG.nodeH + GG.gap);
-        for (const item of row) {
-            positions.push({ ...item, x, y });
-            x += GG.nodeW + GG.gap;
-        }
-    }
-
-    return { positions, canvasW, canvasH, cx, cy };
+    return { positions, canvasW: 2 * cx, canvasH: 2 * cy, cx, cy };
 }
 
-// ── layoutBounds — bbox of a layout, for useViewport's fitView ────────────────
-
+/** The box around the centre card and every neighbour, for `useViewport`. */
 export function layoutBounds(layout: Layout): ViewportBounds {
-    let minX = layout.cx - GG.centerW / 2;
-    let minY = layout.cy - GG.centerH / 2;
-    let maxX = layout.cx + GG.centerW / 2;
-    let maxY = layout.cy + GG.centerH / 2;
-
-    for (const pos of layout.positions) {
-        minX = Math.min(minX, pos.x);
-        minY = Math.min(minY, pos.y);
-        maxX = Math.max(maxX, pos.x + GG.nodeW);
-        maxY = Math.max(maxY, pos.y + GG.nodeH);
-    }
-    return { minX, minY, maxX, maxY };
+    return {
+        minX: Math.min(layout.cx - GG.centerW / 2, ...layout.positions.map((p) => p.x)),
+        minY: Math.min(layout.cy - GG.centerH / 2, ...layout.positions.map((p) => p.y)),
+        maxX: Math.max(layout.cx + GG.centerW / 2, ...layout.positions.map((p) => p.x + GG.nodeW)),
+        maxY: Math.max(layout.cy + GG.centerH / 2, ...layout.positions.map((p) => p.y + GG.nodeH)),
+    };
 }
 
-// ── Default focus resolution ───────────────────────────────────────────────────
-
+/** `focusSlug` when the graph has it, else the first algorithm page. */
 export function resolveInitialSlug(focusSlug: string | undefined): string | null {
-    if (focusSlug && focusSlug in contentGraph.nodes && getNeighbors(focusSlug) !== null) {
-        return focusSlug;
-    }
-    // Fall back to first algorithmPage with non-null getNeighbors
-    for (const page of algorithmPages) {
-        if (getNeighbors(page.slug) !== null) {
-            return page.slug;
-        }
-    }
-    return null;
+    if (focusSlug && Object.hasOwn(contentGraph.nodes, focusSlug)) return focusSlug;
+    return algorithmPages.find((page) => Object.hasOwn(contentGraph.nodes, page.slug))?.slug ?? null;
 }

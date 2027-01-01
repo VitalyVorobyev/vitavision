@@ -2,6 +2,7 @@ import type { AlgorithmIndexEntry, ModelIndexEntry, ConceptIndexEntry } from "..
 import { taskOrder } from "../content/taskLabels.ts";
 import { domainLabels } from "../../components/algorithms/domainLabels.ts";
 import { ERA_OPTIONS, type Era } from "./peopleNetwork.ts";
+import { GRAPH_ONLY_PARAMS } from "./graphLinks.ts";
 import type { PapersFilter } from "./papersDirectory.ts";
 
 // ── Public types ────────────────────────────────────────────────────────────
@@ -391,8 +392,9 @@ export function buildParams(filters: AlgorithmsFilters, current?: URLSearchParam
         if (filters.person) p.set("person", filters.person);
         if (filters.era !== DEFAULTS.era) p.set("era", filters.era);
     }
+    if (filters.view !== "graph") for (const key of GRAPH_ONLY_PARAMS) p.delete(key);
     // The People and Papers tables share the domain filter and the header sort; the Graph view's
-    // domain map keeps the same `domain` as its selected domain.
+    // family map keeps the same `domain` as the domain it picks out.
     if (filters.view === "people" || filters.view === "papers" || filters.view === "graph") {
         if (filters.domain !== DEFAULTS.domain) p.set("domain", filters.domain);
     }

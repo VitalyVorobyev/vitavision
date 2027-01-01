@@ -41,7 +41,7 @@
   url: https://arxiv.org/pdf/1301.5491v1
   arxiv: "1301.5491"
   pdf: bennett2013-chess.pdf
-  cites: [rosten2006-fast]
+  cites: [rosten2006-fast, canny1986-edge, harris1988-corner, zhang2000-flexible, lucchese2003-saddle, klein2007-ptam]
 
 - id: rosten2006-fast
   title: "Machine Learning for High-Speed Corner Detection"
@@ -51,7 +51,7 @@
   venue: ECCV
   url: https://www.edwardrosten.com/work/rosten_2006_machine.pdf
   pdf: rosten2006-fast.pdf
-  cites: []
+  cites: [harris1988-corner, shi-tomasi1994-features, lowe2004-sift]
 
 - id: harris1988-corner
   title: "A Combined Corner and Edge Detector"
@@ -73,7 +73,7 @@
   url: https://www.ces.clemson.edu/~stb/klt/shi-tomasi-good-features-cvpr1994.pdf
   doi: "10.1109/cvpr.1994.323794"
   pdf: shi-tomasi1994-features.pdf
-  cites: []
+  cites: [lucas1981-lucas-kanade]
 
 - id: shu2009-topological
   title: "A topological approach to finding grids in calibration patterns"
@@ -84,7 +84,7 @@
   url: https://people.scs.carleton.ca/~c_shu/Publications/find-grids-MVA2010.pdf
   doi: "10.1007/s00138-009-0202-2"
   pdf: shu2009-topological.pdf
-  cites: [harris1988-corner]
+  cites: [harris1988-corner, tsai1987-versatile, sturm2003-plane-based, zhang2000-flexible]
 
 - id: stelldinger2024-puzzleboard
   title: "PuzzleBoard: A New Camera Calibration Pattern with Position Encoding"
@@ -96,7 +96,7 @@
   arxiv: "2409.20127"
   doi: "10.48550/arxiv.2409.20127"
   pdf: stelldinger2024-puzzleboard.pdf
-  cites: [harris1988-corner]
+  cites: [harris1988-corner, heikkila2000-circular, zhang2000-flexible, chen2005-xcorner, geiger2012-automatic, garrido-jurado2014-aruco, placht2014-rochade, fuersattel2016-ocpad, steger2017-tilt-lens, duda2018-accurate, abeles2021-pyramidal, wu2021-highly, chen2023-ccdn, hillen2023-enhanced]
 
 - id: laureano2013-topological
   title: "Topological Detection of Chessboard Pattern for Camera Calibration"
@@ -105,7 +105,7 @@
   venue: IPCV (WorldComp)
   url: https://worldcomp-proceedings.com/proc/p2013/IPC3656.pdf
   pdf: laureano2013-topological.pdf
-  cites: [shu2009-topological, rosten2006-fast, bennett2013-chess, harris1988-corner, shi-tomasi1994-features]
+  cites: [shu2009-topological, rosten2006-fast, bennett2013-chess, harris1988-corner, shi-tomasi1994-features, zhang2000-flexible, chen2005-xcorner]
 
 - id: fuersattel2016-ocpad
   title: "OCPAD — Occluded Checkerboard Pattern Detector"
@@ -116,7 +116,7 @@
   url: https://www5.informatik.uni-erlangen.de/Forschung/Publikationen/2016/Fuersattel16-OCP.pdf
   doi: "10.1109/WACV.2016.7477565"
   pdf: fuersattel2016-ocpad.pdf
-  cites: [placht2014-rochade, cordella2004-vf2, bennett2013-chess]
+  cites: [placht2014-rochade, cordella2004-vf2, bennett2013-chess, niblack1992-skeleton, zhang2000-flexible, kannala2006-generic, scaramuzza2006-omni, klein2007-ptam, rufli2008-blurred]
 
 - id: placht2014-rochade
   title: "ROCHADE: Robust Checkerboard Advanced Detection for Camera Calibration"
@@ -127,7 +127,7 @@
   url: https://www5.informatik.uni-erlangen.de/Forschung/Publikationen/2014/Placht14-RRC.pdf
   doi: "10.1007/978-3-319-10593-2_50"
   pdf: placht2014-rochade.pdf
-  cites: [lucchese2003-saddle, chen2005-xcorner, rufli2008-blurred, niblack1992-skeleton]
+  cites: [lucchese2003-saddle, chen2005-xcorner, rufli2008-blurred, niblack1992-skeleton, tsai1987-versatile, heikkila2000-circular, zhang2000-flexible]
 
 - id: cordella2004-vf2
   title: "A (Sub)Graph Isomorphism Algorithm for Matching Large Graphs"
@@ -156,7 +156,6 @@
   url: https://ieeexplore.ieee.org/document/1115151
   doi: "10.1109/apccas.2002.1115151"
   pdf: lucchese2003-saddle.pdf
-  cites: []
   notes: |
     Introduces the saddle-point model for subpixel localization of
     chessboard X-junctions: fit a second-order polynomial in a window
@@ -172,7 +171,7 @@
   venue: WSCG Short Papers
   url: https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.87.5833&rep=rep1&type=pdf
   pdf: chen2005-xcorner.pdf
-  cites: []
+  cites: [harris1988-corner, heikkila2000-circular, zhang2000-flexible, lucchese2003-saddle]
 
 - id: rufli2008-blurred
   title: "Automatic detection of checkerboards on blurred and distorted images"
@@ -183,7 +182,7 @@
   url: https://rpg.ifi.uzh.ch/docs/IROS08_scaramuzza_b.pdf
   doi: "10.1109/iros.2008.4650703"
   pdf: rufli2008-blurred.pdf
-  cites: []
+  cites: [zhang2000-flexible, scaramuzza2006-omni, mei2007-omnidirectional]
 
 - id: niblack1992-skeleton
   title: "Generating skeletons and centerlines from the distance transform"
@@ -214,6 +213,11 @@
   - rufli2008-blurred
   - shi-tomasi1994-features
   - bennett2013-chess
+  - zhang2000-flexible
+  - scaramuzza2006-omni
+  - geiger2012-automatic
+  - donne2016-mate
+  - duda2018-accurate
 
 - id: chen2023-ccdn
   title: "CCDN: Checkerboard Corner Detection Network for Robust Camera Calibration"
@@ -232,6 +236,12 @@
   - rufli2008-blurred
   - harris1988-corner
   - rosten2006-fast
+  - tsai1987-versatile
+  - heikkila2000-circular
+  - lucchese2003-saddle
+  - krizhevsky2012-alexnet
+  - ren2015-faster
+  - redmon2016-yolo
 
 - id: donne2016-mate
   title: "MATE: Machine Learning for Adaptive Calibration Template Detection"
@@ -248,6 +258,12 @@
   - lucchese2003-saddle
   - bennett2013-chess
   - rufli2008-blurred
+  - tsai1987-versatile
+  - harris1988-corner
+  - heikkila1997-four-step
+  - sturm2003-plane-based
+  - zhang2000-flexible
+  - kannala2006-generic
 
 - id: potje2024-xfeat
   title: "XFeat: Accelerated Features for Lightweight Image Matching"
@@ -266,6 +282,18 @@
   pdf: potje2024-xfeat.pdf
   cites:
   - detone2018-superpoint
+  - harris1988-corner
+  - lowe2004-sift
+  - rublee2011-orb
+  - simonyan2014-vgg
+  - he2016-resnet
+  - schonberger2016-colmap
+  - lin2017-fpn
+  - murartal2017-orb-slam2
+  - vaswani2017-attention
+  - sarlin2020-superglue
+  - sun2021-loftr
+  - lindenberger2023-lightglue
 
 - id: detone2018-superpoint
   title: "SuperPoint: Self-Supervised Interest Point Detection and Description"
@@ -279,6 +307,12 @@
   pdf: detone2018-superpoint.pdf
   cites:
   - rosten2006-fast
+  - harris1988-corner
+  - shi-tomasi1994-features
+  - lowe2004-sift
+  - rublee2011-orb
+  - simonyan2014-vgg
+  - murartal2015-orb-slam
 
 - id: zhang2000-flexible
   title: "A Flexible New Technique for Camera Calibration"
@@ -303,7 +337,7 @@
   url: https://cecas.clemson.edu/~stb/ece847/internal/classic_vision_papers/tsai_calibration1987.pdf
   doi: "10.1109/jra.1987.1087109"
   pdf: tsai1987-versatile.pdf
-  cites: []
+  cites: [fischler1981-ransac]
 
 - id: weng1992-camera
   title: "Camera calibration with distortion models and accuracy evaluation"
@@ -314,7 +348,7 @@
   url: https://www.cs.auckland.ac.nz/courses/compsci773s1c/lectures/camera%20distortion.pdf
   doi: "10.1109/34.159901"
   pdf: weng1992-camera.pdf
-  cites: []
+  cites: [tsai1987-versatile]
 
 - id: sturm2003-plane-based
   title: "On plane-based camera calibration: A general algorithm, singularities, applications"
@@ -325,7 +359,7 @@
   url: https://inria.hal.science/inria-00525681/document
   doi: "10.1109/cvpr.1999.786974"
   pdf: sturm2003-plane-based.pdf
-  cites: []
+  cites: [tsai1987-versatile]
 
 - id: tsai1989-handeye
   title: "A new technique for fully autonomous and efficient 3D robotics hand/eye calibration"
@@ -349,7 +383,7 @@
   url: https://doi.org/10.1109/70.88014
   doi: "10.1109/70.88014"
   pdf: shiu1989-calibration.pdf
-  cites: []
+  cites: [fischler1981-ransac]
   notes: |
     Defining formulation of the hand-eye problem as the homogeneous
     matrix equation AX = XB, where A and B are pairs of relative motions
@@ -375,6 +409,8 @@
   cites:
   - shiu1989-calibration
   - tsai1989-handeye
+  - chou1991-finding
+  - horaud1995-hand-eye
 
 - id: kumar2014-grac
   title: "Generalized Radial Alignment Constraint for Camera Calibration"
@@ -388,6 +424,8 @@
   cites:
   - tsai1987-versatile
   - weng1992-camera
+  - heikkila1997-four-step
+  - scaramuzza2006-omni
 
 - id: duda2018-accurate
   title: "Accurate Detection and Localization of Checkerboard Corners for Calibration"
@@ -398,7 +436,7 @@
   url: https://bmvc2018.org/contents/papers/0508.pdf
   doi: "openalex:W2894330449"
   pdf: duda2018-accurate.pdf
-  cites: [harris1988-corner, rufli2008-blurred, zhang2000-flexible, sinzinger2007-model-based]
+  cites: [harris1988-corner, rufli2008-blurred, zhang2000-flexible, sinzinger2007-model-based, fisher1996-subpixel-peak, geiger2012-automatic]
 
 - id: sinzinger2007-model-based
   title: "A model-based approach to junction detection using radial energy"
@@ -441,7 +479,7 @@
   url: https://users.cecs.anu.edu.au/~hartley/Papers/fundamental/ICCV-final/fundamental.pdf
   doi: "10.1109/34.601246"
   pdf: hartley1997-eight-point.pdf
-  cites: []
+  cites: [longuet-higgins1981-eight-point]
 
 - id: schaefer2006-mls
   title: "Image Deformation Using Moving Least Squares"
@@ -452,7 +490,7 @@
   url: https://people.engr.tamu.edu/schaefer/research/mls.pdf
   doi: "10.1145/1141911.1141920"
   pdf: schaefer2006-mls.pdf
-  cites: []
+  cites: [igarashi2005-arap]
 
 - id: gao2011-dual-homography
   title: "Constructing Image Panoramas Using Dual-Homography Warping"
@@ -463,7 +501,7 @@
   url: http://www.cse.yorku.ca/~mbrown/pdf/cvpr_dualhomography2011.pdf
   doi: "10.1109/cvpr.2011.5995433"
   pdf: gao2011-dual-homography.pdf
-  cites: []
+  cites: [fischler1981-ransac, lowe2004-sift]
 
 - id: lin2011-svastitching
   title: "Smoothly Varying Affine Stitching"
@@ -474,7 +512,7 @@
   url: https://www.ece.nus.edu.sg/stfpage/eleclf/Lin_CVPR11.pdf
   doi: "10.1109/cvpr.2011.5995314"
   pdf: lin2011-svastitching.pdf
-  cites: []
+  cites: [fischler1981-ransac, lowe2004-sift, igarashi2005-arap]
 
 - id: igarashi2005-arap
   title: "As-Rigid-As-Possible Shape Manipulation"
@@ -501,6 +539,11 @@
     - harris1988-corner
     - rufli2008-blurred
     - shi-tomasi1994-features
+    - besl1992-icp
+    - heikkila1997-four-step
+    - lowe2004-sift
+    - bay2006-surf
+    - scaramuzza2006-omni
 
 - id: rasmussen2006-gpml
   title: "Gaussian Processes for Machine Learning"
@@ -528,6 +571,10 @@
     - duda2018-accurate
     - fuersattel2016-ocpad
     - placht2014-rochade
+    - scaramuzza2006-omni
+    - wu2021-highly
+    - zhang2022-learning-based
+    - chen2023-ccdn
 
 - id: zhang2022-learning-based
   title: "Learning-Based Distortion Correction and Feature Detection for High Precision and Robust Camera Calibration"
@@ -548,6 +595,10 @@
     - zhang2000-flexible
     - donne2016-mate
     - chen2023-ccdn
+    - fischler1981-ransac
+    - ronneberger2015-unet
+    - engel2018-dso
+    - wu2021-highly
 
 - id: wu2021-highly
   title: "A highly accurate and robust deep checkerboard corner detector"
@@ -591,6 +642,7 @@
   pdf: ni2012-gfrs.pdf
   cites:
     - loy2003-frst
+    - ballard1981-generalized-hough
 
 - id: fischler1981-ransac
   title: "Random sample consensus: a paradigm for model fitting with applications to image analysis and automated cartography"
@@ -614,6 +666,8 @@
   pdf: raguram2013-usac.pdf
   cites:
     - fischler1981-ransac
+    - chum2003-lo-ransac
+    - nister2004-five-point
 
 - id: barath2019-magsac
   title: "MAGSAC: marginalizing sample consensus"
@@ -628,6 +682,8 @@
   cites:
     - fischler1981-ransac
     - raguram2013-usac
+    - hartley1997-eight-point
+    - chum2003-lo-ransac
 
 - id: lepetit2009-epnp
   title: "EPnP: An Accurate O(n) Solution to the PnP Problem"
@@ -640,6 +696,8 @@
   pdf: lepetit2009-epnp.pdf
   cites:
     - fischler1981-ransac
+    - lu2000-orthogonal-iteration
+    - schweighofer2006-planar-pose
 
 - id: scaramuzza2006-omni
   title: "A Toolbox for Easily Calibrating Omnidirectional Cameras"
@@ -661,7 +719,7 @@
   url: https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf
   doi: "10.1023/B:VISI.0000029664.99615.94"
   pdf: lowe2004-sift.pdf
-  cites: [harris1988-corner]
+  cites: [harris1988-corner, ballard1981-generalized-hough, lindeberg1994-scale-space]
 
 - id: canny1986-edge
   title: "A Computational Approach to Edge Detection"
@@ -683,7 +741,7 @@
   url: https://link.springer.com/content/pdf/10.1007/11744023_32.pdf
   doi: "10.1007/11744023_32"
   pdf: bay2006-surf.pdf
-  cites: [harris1988-corner, lowe2004-sift]
+  cites: [harris1988-corner, lowe2004-sift, viola2001-detector]
 
 - id: calonder2010-brief
   title: "BRIEF: Binary Robust Independent Elementary Features"
@@ -705,7 +763,7 @@
   url: https://doi.org/10.1109/ICCV.2011.6126544
   doi: "10.1109/ICCV.2011.6126544"
   pdf: rublee2011-orb.pdf
-  cites: [calonder2010-brief, rosten2006-fast, bay2006-surf, harris1988-corner, lowe2004-sift, lepetit2009-epnp]
+  cites: [calonder2010-brief, rosten2006-fast, bay2006-surf, harris1988-corner, lowe2004-sift, lepetit2009-epnp, klein2007-ptam]
 
 - id: sarlin2020-superglue
   title: "SuperGlue: Learning Feature Matching with Graph Neural Networks"
@@ -717,7 +775,7 @@
   arxiv: "1911.11763"
   doi: "10.1109/cvpr42600.2020.00499"
   pdf: sarlin2020-superglue.pdf
-  cites: [detone2018-superpoint, lowe2004-sift, rublee2011-orb, fischler1981-ransac]
+  cites: [detone2018-superpoint, lowe2004-sift, rublee2011-orb, fischler1981-ransac, schonberger2016-colmap, vaswani2017-attention]
 
 - id: sun2021-loftr
   title: "LoFTR: Detector-Free Local Feature Matching with Transformers"
@@ -729,7 +787,7 @@
   arxiv: "2104.00680"
   doi: "10.1109/cvpr46437.2021.00881"
   pdf: sun2021-loftr.pdf
-  cites: [detone2018-superpoint, sarlin2020-superglue, lowe2004-sift, rublee2011-orb]
+  cites: [detone2018-superpoint, sarlin2020-superglue, lowe2004-sift, rublee2011-orb, he2016-resnet, schonberger2016-colmap, lin2017-fpn, vaswani2017-attention, carion2020-detr, dosovitskiy2020-vit, katharopoulos2020-linear-attention]
 
 - id: lindenberger2023-lightglue
   title: "LightGlue: Local Feature Matching at Light Speed"
@@ -741,7 +799,7 @@
   arxiv: "2306.13643"
   doi: "10.48550/arxiv.2306.13643"
   pdf: lindenberger2023-lightglue.pdf
-  cites: [sarlin2020-superglue, detone2018-superpoint, sun2021-loftr, lowe2004-sift]
+  cites: [sarlin2020-superglue, detone2018-superpoint, sun2021-loftr, lowe2004-sift, fischler1981-ransac, harris1988-corner, chum2003-lo-ransac, bay2006-surf, rosten2006-fast, rublee2011-orb, murartal2015-orb-slam, schonberger2016-colmap, vaswani2017-attention, barath2019-magsac, dosovitskiy2020-vit, katharopoulos2020-linear-attention, caron2021-dino, su2021-roformer, dao2022-flashattention]
 
 - id: felzenszwalb2004-graph-segm
   title: "Efficient Graph-Based Image Segmentation"
@@ -780,6 +838,7 @@
   - lucchese2003-saddle
   - lepetit2009-epnp
   - zhang2000-flexible
+  - harris1988-corner
 
 - id: longuet-higgins1981-eight-point
   title: "A computer algorithm for reconstructing a scene from two projections"
@@ -814,7 +873,7 @@
   arxiv: "1411.4038"
   doi: "10.1109/cvpr.2015.7298965"
   pdf: long2015-fcn.pdf
-  cites: []
+  cites: [krizhevsky2012-alexnet, simonyan2014-vgg, szegedy2015-inception]
 
 - id: ronneberger2015-unet
   title: "U-Net: Convolutional Networks for Biomedical Image Segmentation"
@@ -828,6 +887,8 @@
   pdf: ronneberger2015-unet.pdf
   cites:
   - long2015-fcn
+  - krizhevsky2012-alexnet
+  - simonyan2014-vgg
 
 - id: chen2018-deeplab
   title: "DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs"
@@ -842,6 +903,12 @@
   cites:
   - long2015-fcn
   - ronneberger2015-unet
+  - rother2004-grabcut
+  - krizhevsky2012-alexnet
+  - simonyan2014-vgg
+  - ren2015-faster
+  - szegedy2015-inception
+  - he2016-resnet
 
 - id: he2017-maskrcnn
   title: "Mask R-CNN"
@@ -855,6 +922,10 @@
   pdf: he2017-maskrcnn.pdf
   cites:
   - long2015-fcn
+  - krizhevsky2012-alexnet
+  - ren2015-faster
+  - he2016-resnet
+  - lin2017-fpn
 
 - id: kirillov2023-sam
   title: "Segment Anything"
@@ -872,6 +943,20 @@
   - ronneberger2015-unet
   - he2017-maskrcnn
   - chen2018-deeplab
+  - canny1986-edge
+  - ren2015-faster
+  - ba2016-layernorm
+  - he2016-resnet
+  - lin2017-retinanet
+  - vaswani2017-attention
+  - carion2020-detr
+  - dosovitskiy2020-vit
+  - cheng2021-maskformer
+  - he2021-mae
+  - radford2021-clip
+  - sofiiuk2021-ritm
+  - chen2022-focalclick
+  - cheng2022-mask2former
 
 - id: viola2001-detector
   title: "Rapid object detection using a boosted cascade of simple features"
@@ -882,6 +967,7 @@
   url: https://www.cs.cmu.edu/~efros/courses/LBMV07/Papers/viola-cvpr-01.pdf
   doi: "10.1109/CVPR.2001.990517"
   pdf: viola2001-detector.pdf
+  cites: [crow1984-summed-area]
 
 - id: dalal2005-hog
   title: "Histograms of Oriented Gradients for Human Detection"
@@ -918,6 +1004,7 @@
   url: https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf
   doi: "10.1145/3065386"
   pdf: krizhevsky2012-alexnet.pdf
+  cites: []
 
 - id: simonyan2014-vgg
   title: "Very Deep Convolutional Networks for Large-Scale Image Recognition"
@@ -932,6 +1019,7 @@
   cites:
   - krizhevsky2012-alexnet
   - long2015-fcn
+  - szegedy2015-inception
 
 - id: szegedy2015-inception
   title: "Going deeper with convolutions"
@@ -961,6 +1049,8 @@
   - simonyan2014-vgg
   - szegedy2015-inception
   - long2015-fcn
+  - ioffe2015-batchnorm
+  - ren2015-faster
 
 - id: ren2015-faster
   title: "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks"
@@ -975,6 +1065,10 @@
   cites:
   - long2015-fcn
   - krizhevsky2012-alexnet
+  - felzenszwalb2010-detection
+  - simonyan2014-vgg
+  - szegedy2015-inception
+  - he2016-resnet
 
 - id: redmon2016-yolo
   title: "You Only Look Once: Unified, Real-Time Object Detection"
@@ -1012,6 +1106,8 @@
   - ren2015-faster
   - he2017-maskrcnn
   - felzenszwalb2010-detection
+  - redmon2016-yolo
+  - lin2017-fpn
 
 - id: lucas1981-lucas-kanade
   title: "An Iterative Image Registration Technique with an Application to Stereo Vision"
@@ -1021,6 +1117,7 @@
   venue: IJCAI 1981
   url: https://www.ri.cmu.edu/pub_files/pub3/lucas_bruce_d_1981_2/lucas_bruce_d_1981_2.pdf
   pdf: lucas1981-lucas-kanade.pdf
+  cites: []
 
 - id: tomasi1991-detection-tracking
   title: "Detection and Tracking of Point Features"
@@ -1040,6 +1137,7 @@
   url: http://hdl.handle.net/1721.1/6337
   doi: "10.1016/0004-3702(81)90024-2"
   pdf: horn1981-horn-schunck.pdf
+  cites: []
 
 - id: black1996-robust
   title: "The Robust Estimation of Multiple Motions: Parametric and Piecewise-Smooth Flow Fields"
@@ -1064,6 +1162,7 @@
   url: https://doi.org/10.1145/964965.808600
   doi: "10.1145/964965.808600"
   pdf: crow1984-summed-area.pdf
+  cites: []
 
 - id: abbas2019-bev
   title: "A Geometric Approach to Obtain a Bird's Eye View From an Image"
@@ -1089,7 +1188,7 @@
   arxiv: "2102.06583"
   doi: "10.48550/arxiv.2102.06583"
   pdf: sofiiuk2021-ritm.pdf
-  cites: []
+  cites: [boykov2001-graph-cut-segmentation, rother2004-grabcut, lin2017-retinanet, chen2018-deeplab, chen2018-deeplabv3plus, wang2020-hrnet-journal]
 
 - id: sun2019-hrnet
   title: "Deep High-Resolution Representation Learning for Human Pose Estimation"
@@ -1104,6 +1203,8 @@
   cites:
   - he2016-resnet
   - szegedy2015-inception
+  - he2017-maskrcnn
+  - chen2018-deeplab
 
 - id: sun2019-hrnetv2
   title: "High-Resolution Representations for Labeling Pixels and Regions"
@@ -1119,6 +1220,15 @@
   - sun2019-hrnet
   - he2016-resnet
   - he2017-maskrcnn
+  - long2015-fcn
+  - ren2015-faster
+  - ronneberger2015-unet
+  - chen2017-deeplabv3
+  - lin2017-fpn
+  - lin2017-retinanet
+  - chen2018-deeplab
+  - chen2018-deeplabv3plus
+  - yu2018-bisenet
 
 - id: wang2020-hrnet-journal
   title: "Deep High-Resolution Representation Learning for Visual Recognition"
@@ -1134,6 +1244,19 @@
   - sun2019-hrnet
   - sun2019-hrnetv2
   - he2016-resnet
+  - krizhevsky2012-alexnet
+  - simonyan2014-vgg
+  - long2015-fcn
+  - ren2015-faster
+  - ronneberger2015-unet
+  - szegedy2015-inception
+  - chen2017-deeplabv3
+  - he2017-maskrcnn
+  - lin2017-fpn
+  - lin2017-retinanet
+  - chen2018-deeplab
+  - chen2018-deeplabv3plus
+  - yu2018-bisenet
 
 - id: zhang2023-mobilesam
   title: "Faster Segment Anything: Towards Lightweight SAM for Mobile Applications"
@@ -1147,6 +1270,15 @@
   pdf: zhang2023-mobilesam.pdf
   cites:
   - kirillov2023-sam
+  - hinton2015-distillation
+  - lin2017-retinanet
+  - sandler2018-mobilenetv2
+  - he2019-moco
+  - howard2019-mobilenetv3
+  - dosovitskiy2020-vit
+  - touvron2020-deit
+  - radford2021-clip
+  - liu2024-grounding-dino
 
 - id: zhang2023-mobilesamv2
   title: "MobileSAMv2: Faster Segment Anything to Everything"
@@ -1161,6 +1293,9 @@
   cites:
   - kirillov2023-sam
   - zhang2023-mobilesam
+  - he2019-moco
+  - radford2021-clip
+  - liu2024-grounding-dino
 
 - id: ravi2024-sam2
   title: "SAM 2: Segment Anything in Images and Videos"
@@ -1174,6 +1309,11 @@
   pdf: ravi2024-sam2.pdf
   cites:
   - kirillov2023-sam
+  - lin2017-fpn
+  - he2021-mae
+  - sofiiuk2021-ritm
+  - su2021-roformer
+  - zhang2023-mobilesam
 
 - id: carion2025-sam3
   title: "SAM 3: Segment Anything with Concepts"
@@ -1188,6 +1328,16 @@
   cites:
   - kirillov2023-sam
   - ravi2024-sam2
+  - vaswani2017-attention
+  - carion2020-detr
+  - cheng2021-maskformer
+  - he2021-mae
+  - radford2021-clip
+  - su2021-roformer
+  - minderer2022-owlvit
+  - li2023-blip2
+  - oquab2023-dinov2
+  - liu2024-grounding-dino
 
 - id: dosovitskiy2020-vit
   title: "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
@@ -1199,7 +1349,7 @@
   arxiv: "2010.11929"
   doi: "10.48550/arxiv.2010.11929"
   pdf: dosovitskiy2020-vit.pdf
-  cites: []
+  cites: [krizhevsky2012-alexnet, ioffe2015-batchnorm, he2016-resnet, vaswani2017-attention, wu2018-groupnorm, he2019-moco, carion2020-detr, chen2020-simclr]
 
 - id: carion2020-detr
   title: "End-to-End Object Detection with Transformers"
@@ -1213,6 +1363,13 @@
   pdf: carion2020-detr.pdf
   cites:
   - he2016-resnet
+  - bahdanau2014-align
+  - ren2015-faster
+  - redmon2016-yolo
+  - he2017-maskrcnn
+  - lin2017-fpn
+  - lin2017-retinanet
+  - vaswani2017-attention
 
 - id: cheng2021-maskformer
   title: "Per-Pixel Classification is Not All You Need for Semantic Segmentation"
@@ -1227,6 +1384,17 @@
   cites:
   - he2016-resnet
   - carion2020-detr
+  - long2015-fcn
+  - chen2017-deeplabv3
+  - he2017-maskrcnn
+  - lin2017-fpn
+  - lin2017-retinanet
+  - vaswani2017-attention
+  - chen2018-deeplab
+  - chen2018-deeplabv3plus
+  - wu2018-groupnorm
+  - dosovitskiy2020-vit
+  - liu2021-swin
 
 - id: cheng2022-mask2former
   title: "Masked-attention Mask Transformer for Universal Image Segmentation"
@@ -1242,6 +1410,20 @@
   - cheng2021-maskformer
   - carion2020-detr
   - he2016-resnet
+  - long2015-fcn
+  - ren2015-faster
+  - chen2017-deeplabv3
+  - he2017-maskrcnn
+  - lin2017-fpn
+  - lin2017-retinanet
+  - vaswani2017-attention
+  - chen2018-deeplab
+  - chen2018-deeplabv3plus
+  - dosovitskiy2020-vit
+  - kirillov2020-pointrend
+  - wang2020-hrnet-journal
+  - liu2021-swin
+  - xie2021-segformer
 
 - id: he2021-mae
   title: "Masked Autoencoders Are Scalable Vision Learners"
@@ -1256,6 +1438,18 @@
   cites:
   - dosovitskiy2020-vit
   - he2016-resnet
+  - krizhevsky2012-alexnet
+  - simonyan2014-vgg
+  - ioffe2015-batchnorm
+  - ba2016-layernorm
+  - he2017-maskrcnn
+  - lin2017-fpn
+  - vaswani2017-attention
+  - he2019-moco
+  - chen2020-simclr
+  - grill2020-byol
+  - touvron2020-deit
+  - caron2021-dino
 
 - id: chen2022-focalclick
   title: "FocalClick: Towards Practical Interactive Image Segmentation"
@@ -1267,7 +1461,7 @@
   arxiv: "2204.02574"
   doi: "10.48550/arxiv.2204.02574"
   pdf: chen2022-focalclick.pdf
-  cites: []
+  cites: [boykov2001-graph-cut-segmentation, rother2004-grabcut, long2015-fcn, he2017-maskrcnn, chen2018-deeplab, wang2020-hrnet-journal, sofiiuk2021-ritm, xie2021-segformer]
 
 - id: xie2021-segformer
   title: "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers"
@@ -1285,6 +1479,12 @@
   - he2016-resnet
   - chen2018-deeplab
   - dosovitskiy2020-vit
+  - krizhevsky2012-alexnet
+  - vaswani2017-attention
+  - chen2018-deeplabv3plus
+  - carion2020-detr
+  - liu2021-swin
+  - radford2021-clip
 
 - id: yu2018-bisenet
   title: "BiSeNet: Bilateral Segmentation Network for Real-time Semantic Segmentation"
@@ -1303,6 +1503,8 @@
   - krizhevsky2012-alexnet
   - he2016-resnet
   - chen2018-deeplab
+  - ioffe2015-batchnorm
+  - chen2017-deeplabv3
 
 - id: yu2020-bisenet
   title: "BiSeNet V2: Bilateral Network with Guided Aggregation for Real-time Semantic Segmentation"
@@ -1325,6 +1527,13 @@
   - chen2018-deeplab
   - yu2018-bisenet
   - wang2020-hrnet-journal
+  - ioffe2015-batchnorm
+  - chen2017-deeplabv3
+  - chen2018-deeplabv3plus
+  - sandler2018-mobilenetv2
+  - howard2019-mobilenetv3
+  - poudel2019-fast-scnn
+  - tan2019-mnasnet
 
 - id: poudel2019-fast-scnn
   title: "Fast-SCNN: Fast Semantic Segmentation Network"
@@ -1343,6 +1552,9 @@
   - chen2018-deeplab
   - yu2018-bisenet
   - long2015-fcn
+  - ioffe2015-batchnorm
+  - redmon2016-yolo
+  - sandler2018-mobilenetv2
 
 - id: howard2019-mobilenetv3
   title: "Searching for MobileNetV3"
@@ -1357,6 +1569,11 @@
   cites:
   - chen2018-deeplab
   - long2015-fcn
+  - hinton2015-distillation
+  - chen2017-deeplabv3
+  - chen2018-deeplabv3plus
+  - sandler2018-mobilenetv2
+  - tan2019-mnasnet
 
 - id: sandler2018-mobilenetv2
   title: "MobileNetV2: Inverted Residuals and Linear Bottlenecks"
@@ -1373,6 +1590,9 @@
   - he2016-resnet
   - ren2015-faster
   - chen2018-deeplab
+  - krizhevsky2012-alexnet
+  - simonyan2014-vgg
+  - chen2017-deeplabv3
 
 - id: tan2019-mnasnet
   title: "MnasNet: Platform-Aware Neural Architecture Search for Mobile"
@@ -1397,7 +1617,7 @@
   arxiv: "2511.09554"
   doi: "10.48550/arxiv.2511.09554"
   pdf: robinson2025-rf-detr.pdf
-  cites: []
+  cites: [felzenszwalb2010-detection, ren2015-faster, redmon2016-yolo, he2017-maskrcnn, tan2019-mnasnet, carion2020-detr, oquab2023-dinov2, liu2024-grounding-dino, ravi2024-sam2, simeoni2025-dinov3]
 
 - id: lin2025-depth-anything-3
   title: "Depth Anything 3: Recovering the Visual Space from Any Views"
@@ -1408,7 +1628,7 @@
   arxiv: "2511.10647"
   doi: "10.48550/arxiv.2511.10647"
   pdf: lin2025-depth-anything-3.pdf
-  cites: []
+  cites: [murartal2015-orb-slam, schonberger2016-colmap, detone2018-superpoint, ranftl2021-dpt, oquab2023-dinov2, wang2023-dust3r, leroy2024-mast3r, yang2024-depth-anything-v2, wang2025-vggt]
 
 - id: oquab2023-dinov2
   title: "DINOv2: Learning Robust Visual Features without Supervision"
@@ -1420,7 +1640,7 @@
   arxiv: "2304.07193"
   doi: "10.48550/arxiv.2304.07193"
   pdf: oquab2023-dinov2.pdf
-  cites: []
+  cites: [hinton2015-distillation, chen2018-deeplabv3plus, he2019-moco, chen2020-simclr, dosovitskiy2020-vit, grill2020-byol, caron2021-dino, he2021-mae, radford2021-clip, ranftl2021-dpt, cheng2022-mask2former, dao2022-flashattention]
 
 - id: ranftl2019-midas
   title: "Towards Robust Monocular Depth Estimation: Mixing Datasets for Zero-shot Cross-dataset Transfer"
@@ -1432,7 +1652,7 @@
   arxiv: "1907.01341"
   doi: "10.48550/arxiv.1907.01341"
   pdf: ranftl2019-midas.pdf
-  cites: []
+  cites: [he2016-resnet]
 
 - id: yang2024-depth-anything
   title: "Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data"
@@ -1444,7 +1664,7 @@
   arxiv: "2401.10891"
   doi: "10.48550/arxiv.2401.10891"
   pdf: yang2024-depth-anything.pdf
-  cites: []
+  cites: [ranftl2019-midas, dosovitskiy2020-vit, grill2020-byol, liu2021-swin, radford2021-clip, ranftl2021-dpt, xie2021-segformer, cheng2022-mask2former, kirillov2023-sam, oquab2023-dinov2, liu2024-grounding-dino]
 
 - id: yang2024-depth-anything-v2
   title: "Depth Anything V2"
@@ -1456,7 +1676,7 @@
   arxiv: "2406.09414"
   doi: "10.48550/arxiv.2406.09414"
   pdf: yang2024-depth-anything-v2.pdf
-  cites: []
+  cites: [hinton2015-distillation, ranftl2019-midas, dosovitskiy2020-vit, liu2021-swin, ranftl2021-dpt, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, kirillov2023-sam, liu2023-llava, oquab2023-dinov2, yang2024-depth-anything]
 
 - id: wang2023-dust3r
   title: "DUSt3R: Geometric 3D Vision Made Easy"
@@ -1468,7 +1688,7 @@
   arxiv: "2312.14132"
   doi: "10.48550/arxiv.2312.14132"
   pdf: wang2023-dust3r.pdf
-  cites: []
+  cites: [fischler1981-ransac, harris1988-corner, lowe2004-sift, bay2006-surf, rosten2006-fast, lepetit2009-epnp, murartal2015-orb-slam, schonberger2016-colmap, detone2018-superpoint, ranftl2019-midas, dosovitskiy2020-vit, sarlin2020-superglue, campos2021-orb-slam3, he2021-mae, ranftl2021-dpt, sun2021-loftr, teed2021-droid-slam, lindenberger2023-lightglue, oquab2023-dinov2]
 
 - id: leroy2024-mast3r
   title: "Grounding Image Matching in 3D with MASt3R"
@@ -1480,7 +1700,7 @@
   arxiv: "2406.09756"
   doi: "10.48550/arxiv.2406.09756"
   pdf: leroy2024-mast3r.pdf
-  cites: []
+  cites: [fischler1981-ransac, lowe2004-sift, rublee2011-orb, murartal2015-orb-slam, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, teed2020-raft, campos2021-orb-slam3, ranftl2021-dpt, sun2021-loftr, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r]
 
 - id: wang2025-vggt
   title: "VGGT: Visual Geometry Grounded Transformer"
@@ -1492,7 +1712,7 @@
   arxiv: "2503.11651"
   doi: "10.48550/arxiv.2503.11651"
   pdf: wang2025-vggt.pdf
-  cites: []
+  cites: [fischler1981-ransac, lepetit2009-epnp, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, touvron2020-deit, caron2021-dino, radford2021-clip, ranftl2021-dpt, sun2021-loftr, teed2021-droid-slam, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r, leroy2024-mast3r, yang2024-depth-anything, yang2024-depth-anything-v2]
 
 - id: hartley1999-projective-rectification
   title: "Theory and Practice of Projective Rectification"
@@ -1536,7 +1756,7 @@
   url: https://fusiello.github.io/papers/mva99.pdf
   doi: "10.1007/s001380050120"
   pdf: fusiello2000-compact-rectification.pdf
-  cites: [hartley1999-projective-rectification, loop1999-rectifying-homographies, pollefeys1999-polar-rectification]
+  cites: [hartley1999-projective-rectification, loop1999-rectifying-homographies, pollefeys1999-polar-rectification, hartley1997-triangulation]
 
 - id: batzner2023-efficientad
   title: "EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies"
@@ -1548,7 +1768,7 @@
   arxiv: "2303.14535"
   doi: "10.48550/arxiv.2303.14535"
   pdf: batzner2023-efficientad.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, rudolph2023-ast, zou2022-visa]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, rudolph2023-ast, zou2022-visa, ronneberger2015-unet, he2016-resnet, redmon2016-yolo, sandler2018-mobilenetv2, liu2021-swin, liu2023-simplenet]
 
 - id: bergmann2019-mvtec-ad
   title: "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection"
@@ -1559,7 +1779,7 @@
   url: https://openaccess.thecvf.com/content_CVPR_2019/papers/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.pdf
   doi: "10.1109/CVPR.2019.00982"
   pdf: bergmann2019-mvtec-ad.pdf
-  cites: []
+  cites: [steger2001-similarity, krizhevsky2012-alexnet, he2016-resnet]
 
 - id: bergmann2020-uninformed-students
   title: "Uninformed Students: Student-Teacher Anomaly Detection With Discriminative Latent Embeddings"
@@ -1571,7 +1791,7 @@
   arxiv: "1911.02357"
   doi: "10.1109/CVPR42600.2020.00424"
   pdf: bergmann2020-uninformed-students.pdf
-  cites: [bergmann2019-mvtec-ad]
+  cites: [bergmann2019-mvtec-ad, krizhevsky2012-alexnet]
 
 - id: bergmann2022-mvtec-loco
   title: "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization"
@@ -1582,7 +1802,7 @@
   url: https://mediatum.ub.tum.de/download/1782820/1782820.pdf
   doi: "10.1007/s11263-022-01578-9"
   pdf: bergmann2022-mvtec-loco.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, steger2001-similarity, krizhevsky2012-alexnet, ronneberger2015-unet, he2016-resnet]
 
 - id: roth2022-patchcore
   title: "Towards Total Recall in Industrial Anomaly Detection"
@@ -1594,7 +1814,7 @@
   arxiv: "2106.08265"
   doi: "10.1109/CVPR52688.2022.01392"
   pdf: roth2022-patchcore.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, hinton2015-distillation, he2016-resnet]
 
 - id: rudolph2023-ast
   title: "Asymmetric Student-Teacher Networks for Industrial Anomaly Detection"
@@ -1606,7 +1826,7 @@
   arxiv: "2210.07829"
   doi: "10.1109/WACV56688.2023.00262"
   pdf: rudolph2023-ast.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, roth2022-patchcore]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, roth2022-patchcore, rusu2009-fpfh, hinton2015-distillation, ioffe2015-batchnorm, vaswani2017-attention, bergmann2022-mvtec-loco]
 
 - id: zou2022-visa
   title: "SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation"
@@ -1618,7 +1838,7 @@
   arxiv: "2207.14315"
   doi: "10.1007/978-3-031-20056-4_23"
   pdf: zou2022-visa.pdf
-  cites: [bergmann2019-mvtec-ad]
+  cites: [bergmann2019-mvtec-ad, ronneberger2015-unet, he2016-resnet, lin2017-retinanet, he2019-moco, bergmann2020-uninformed-students, chen2020-simclr, grill2020-byol, roth2022-patchcore]
 
 - id: vaswani2017-attention
   title: "Attention Is All You Need"
@@ -1629,7 +1849,7 @@
   url: https://arxiv.org/pdf/1706.03762
   arxiv: "1706.03762"
   pdf: vaswani2017-attention.pdf
-  cites: [bahdanau2014-align]
+  cites: [bahdanau2014-align, ba2016-layernorm, he2016-resnet]
 
 - id: bahdanau2014-align
   title: "Neural Machine Translation by Jointly Learning to Align and Translate"
@@ -1640,6 +1860,7 @@
   url: https://arxiv.org/pdf/1409.0473
   arxiv: "1409.0473"
   pdf: bahdanau2014-align.pdf
+  cites: []
 
 - id: katharopoulos2020-linear-attention
   title: "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention"
@@ -1650,7 +1871,7 @@
   url: https://arxiv.org/pdf/2006.16236
   arxiv: "2006.16236"
   pdf: katharopoulos2020-linear-attention.pdf
-  cites: [vaswani2017-attention]
+  cites: [vaswani2017-attention, bahdanau2014-align]
 
 - id: darcet2023-registers
   title: "Vision Transformers Need Registers"
@@ -1661,7 +1882,7 @@
   url: https://arxiv.org/pdf/2309.16588
   arxiv: "2309.16588"
   pdf: darcet2023-registers.pdf
-  cites: [dosovitskiy2020-vit, oquab2023-dinov2]
+  cites: [dosovitskiy2020-vit, oquab2023-dinov2, lowe2004-sift, krizhevsky2012-alexnet, he2019-moco, carion2020-detr, caron2021-dino, he2021-mae, radford2021-clip, kirillov2023-sam]
 
 - id: dao2022-flashattention
   title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
@@ -1672,7 +1893,7 @@
   url: https://arxiv.org/pdf/2205.14135
   arxiv: "2205.14135"
   pdf: dao2022-flashattention.pdf
-  cites: [vaswani2017-attention]
+  cites: [vaswani2017-attention, dosovitskiy2020-vit, katharopoulos2020-linear-attention]
 
 - id: su2021-roformer
   title: "RoFormer: Enhanced Transformer with Rotary Position Embedding"
@@ -1683,7 +1904,7 @@
   url: https://arxiv.org/pdf/2104.09864
   arxiv: "2104.09864"
   pdf: su2021-roformer.pdf
-  cites: [vaswani2017-attention]
+  cites: [vaswani2017-attention, katharopoulos2020-linear-attention]
 
 - id: ainslie2023-gqa
   title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
@@ -1694,7 +1915,7 @@
   url: https://arxiv.org/pdf/2305.13245
   arxiv: "2305.13245"
   pdf: ainslie2023-gqa.pdf
-  cites: [vaswani2017-attention]
+  cites: [vaswani2017-attention, hinton2015-distillation, dao2022-flashattention]
 
 - id: ioffe2015-batchnorm
   title: "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
@@ -1705,6 +1926,7 @@
   url: https://arxiv.org/pdf/1502.03167
   arxiv: "1502.03167"
   pdf: ioffe2015-batchnorm.pdf
+  cites: [szegedy2015-inception]
 
 - id: ba2016-layernorm
   title: "Layer Normalization"
@@ -1715,7 +1937,7 @@
   url: https://arxiv.org/pdf/1607.06450
   arxiv: "1607.06450"
   pdf: ba2016-layernorm.pdf
-  cites: [ioffe2015-batchnorm]
+  cites: [ioffe2015-batchnorm, krizhevsky2012-alexnet, simonyan2014-vgg]
 
 - id: wu2018-groupnorm
   title: "Group Normalization"
@@ -1726,7 +1948,7 @@
   url: https://arxiv.org/pdf/1803.08494
   arxiv: "1803.08494"
   pdf: wu2018-groupnorm.pdf
-  cites: [ioffe2015-batchnorm, ba2016-layernorm]
+  cites: [ioffe2015-batchnorm, ba2016-layernorm, lowe2004-sift, dalal2005-hog, krizhevsky2012-alexnet, simonyan2014-vgg, long2015-fcn, ren2015-faster, szegedy2015-inception, he2016-resnet, he2017-maskrcnn, lin2017-fpn, lin2017-retinanet]
 
 - id: caron2021-dino
   title: "Emerging Properties in Self-Supervised Vision Transformers"
@@ -1738,7 +1960,7 @@
   arxiv: "2104.14294"
   doi: "10.48550/arxiv.2104.14294"
   pdf: caron2021-dino.pdf
-  cites: [dosovitskiy2020-vit, touvron2020-deit, chen2020-simclr, he2019-moco, grill2020-byol, he2016-resnet]
+  cites: [dosovitskiy2020-vit, touvron2020-deit, chen2020-simclr, he2019-moco, grill2020-byol, he2016-resnet, bahdanau2014-align, hinton2015-distillation, vaswani2017-attention]
 
 - id: simeoni2025-dinov3
   title: "DINOv3"
@@ -1749,7 +1971,7 @@
   arxiv: "2508.10104"
   doi: "10.48550/arxiv.2508.10104"
   pdf: simeoni2025-dinov3.pdf
-  cites: [oquab2023-dinov2, caron2021-dino, dosovitskiy2020-vit]
+  cites: [oquab2023-dinov2, caron2021-dino, dosovitskiy2020-vit, krizhevsky2012-alexnet, simonyan2014-vgg, ren2015-faster, szegedy2015-inception, he2016-resnet, lin2017-retinanet, vaswani2017-attention, he2019-moco, ranftl2019-midas, carion2020-detr, chen2020-simclr, grill2020-byol, touvron2020-deit, he2021-mae, radford2021-clip, ranftl2021-dpt, su2021-roformer, cheng2022-mask2former, darcet2023-registers, driess2023-palme, kirillov2023-sam, liu2023-llava, zhai2023-siglip, kim2024-openvla, ravi2024-sam2, yang2024-depth-anything, yang2024-depth-anything-v2, tschannen2025-siglip2, wang2025-vggt]
 
 - id: hinton2015-distillation
   title: "Distilling the Knowledge in a Neural Network"
@@ -1773,7 +1995,7 @@
   arxiv: "2012.12877"
   doi: "10.48550/arxiv.2012.12877"
   pdf: touvron2020-deit.pdf
-  cites: [dosovitskiy2020-vit, hinton2015-distillation, he2016-resnet]
+  cites: [dosovitskiy2020-vit, hinton2015-distillation, he2016-resnet, krizhevsky2012-alexnet, simonyan2014-vgg, ba2016-layernorm, vaswani2017-attention, carion2020-detr]
 
 - id: liu2021-swin
   title: "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows"
@@ -1785,7 +2007,7 @@
   arxiv: "2103.14030"
   doi: "10.48550/arxiv.2103.14030"
   pdf: liu2021-swin.pdf
-  cites: [dosovitskiy2020-vit, vaswani2017-attention, touvron2020-deit, he2016-resnet]
+  cites: [dosovitskiy2020-vit, vaswani2017-attention, touvron2020-deit, he2016-resnet, krizhevsky2012-alexnet, simonyan2014-vgg, ronneberger2015-unet, szegedy2015-inception, he2017-maskrcnn, lin2017-fpn, chen2018-deeplabv3plus, carion2020-detr, wang2020-hrnet-journal, radford2021-clip]
 
 - id: chen2020-simclr
   title: "A Simple Framework for Contrastive Learning of Visual Representations"
@@ -1797,7 +2019,7 @@
   arxiv: "2002.05709"
   doi: "10.48550/arxiv.2002.05709"
   pdf: chen2020-simclr.pdf
-  cites: [simonyan2014-vgg, szegedy2015-inception, krizhevsky2012-alexnet, he2016-resnet, ioffe2015-batchnorm]
+  cites: [simonyan2014-vgg, szegedy2015-inception, krizhevsky2012-alexnet, he2016-resnet, ioffe2015-batchnorm, he2019-moco]
 
 - id: he2019-moco
   title: "Momentum Contrast for Unsupervised Visual Representation Learning"
@@ -1809,7 +2031,7 @@
   arxiv: "1911.05722"
   doi: "10.48550/arxiv.1911.05722"
   pdf: he2019-moco.pdf
-  cites: [ioffe2015-batchnorm, long2015-fcn, he2016-resnet, ren2015-faster, chen2018-deeplab]
+  cites: [ioffe2015-batchnorm, long2015-fcn, he2016-resnet, ren2015-faster, chen2018-deeplab, simonyan2014-vgg, he2017-maskrcnn, lin2017-fpn, chen2020-simclr]
 
 - id: grill2020-byol
   title: "Bootstrap your own latent: A new approach to self-supervised Learning"
@@ -1821,7 +2043,7 @@
   arxiv: "2006.07733"
   doi: "10.48550/arxiv.2006.07733"
   pdf: grill2020-byol.pdf
-  cites: [simonyan2014-vgg, ioffe2015-batchnorm, long2015-fcn, he2016-resnet, ren2015-faster]
+  cites: [simonyan2014-vgg, ioffe2015-batchnorm, long2015-fcn, he2016-resnet, ren2015-faster, wu2018-groupnorm, he2019-moco, chen2020-simclr]
 
 - id: radford2021-clip
   title: "Learning Transferable Visual Models From Natural Language Supervision"
@@ -1833,7 +2055,7 @@
   arxiv: "2103.00020"
   doi: "10.48550/arxiv.2103.00020"
   pdf: radford2021-clip.pdf
-  cites: [he2016-resnet, dosovitskiy2020-vit, vaswani2017-attention, chen2020-simclr]
+  cites: [he2016-resnet, dosovitskiy2020-vit, vaswani2017-attention, chen2020-simclr, krizhevsky2012-alexnet, ioffe2015-batchnorm, he2019-moco, grill2020-byol]
 
 - id: tschannen2025-siglip2
   title: "SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features"
@@ -1845,7 +2067,7 @@
   arxiv: "2502.14786"
   doi: "10.48550/arxiv.2502.14786"
   pdf: tschannen2025-siglip2.pdf
-  cites: [radford2021-clip, dosovitskiy2020-vit]
+  cites: [radford2021-clip, dosovitskiy2020-vit, caron2021-dino, ranftl2021-dpt, minderer2022-owlvit, li2023-blip2, liu2023-llava, oquab2023-dinov2, zhai2023-siglip]
 
 - id: jeong2023-winclip
   title: "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation"
@@ -1857,7 +2079,7 @@
   arxiv: "2303.14814"
   doi: "10.48550/arxiv.2303.14814"
   pdf: jeong2023-winclip.pdf
-  cites: [radford2021-clip, roth2022-patchcore]
+  cites: [radford2021-clip, roth2022-patchcore, krizhevsky2012-alexnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, chen2020-simclr, touvron2020-deit, he2021-mae, alayrac2022-flamingo, bergmann2022-mvtec-loco, zou2022-visa]
 
 - id: zhou2023-anomalyclip
   title: "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection"
@@ -1869,7 +2091,7 @@
   arxiv: "2310.18961"
   doi: "10.48550/arxiv.2310.18961"
   pdf: zhou2023-anomalyclip.pdf
-  cites: [radford2021-clip, jeong2023-winclip]
+  cites: [radford2021-clip, jeong2023-winclip, lin2017-retinanet, vaswani2017-attention, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, dosovitskiy2020-vit, roth2022-patchcore, zou2022-visa, kirillov2023-sam]
 
 - id: liu2023-simplenet
   title: "SimpleNet: A Simple Network for Image Anomaly Detection and Localization"
@@ -1881,7 +2103,7 @@
   arxiv: "2303.15140"
   doi: "10.48550/arxiv.2303.15140"
   pdf: liu2023-simplenet.pdf
-  cites: [roth2022-patchcore, he2016-resnet]
+  cites: [roth2022-patchcore, he2016-resnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students]
 
 - id: teed2020-raft
   title: "RAFT: Recurrent All-Pairs Field Transforms for Optical Flow"
@@ -1904,7 +2126,7 @@
   url: https://demuc.de/papers/schoenberger2016sfm.pdf
   doi: "10.1109/cvpr.2016.445"
   pdf: schonberger2016-colmap.pdf
-  cites: [lepetit2009-epnp, fischler1981-ransac, lowe2004-sift]
+  cites: [lepetit2009-epnp, fischler1981-ransac, lowe2004-sift, hartley1997-triangulation, triggs2000-bundle-adjustment]
 
 - id: kannala2006-generic
   title: "A Generic Camera Model and Calibration Method for Conventional, Wide-Angle, and Fish-Eye Lenses"
@@ -1915,7 +2137,7 @@
   url: https://web.archive.org/web/2018id_/http://www.ee.oulu.fi/~jkannala/calibration/Kannala_Brandt_calibration.pdf
   doi: "10.1109/tpami.2006.153"
   pdf: kannala2006-generic.pdf
-  cites: [zhang2000-flexible]
+  cites: [zhang2000-flexible, heikkila2000-circular]
 
 - id: chum2003-lo-ransac
   title: "Locally Optimized RANSAC"
@@ -1963,6 +2185,8 @@
   - he2016-resnet
   - he2017-maskrcnn
   - ren2015-faster
+  - krizhevsky2012-alexnet
+  - simonyan2014-vgg
 
 - id: ranftl2021-dpt
   title: "Vision Transformers for Dense Prediction"
@@ -1984,6 +2208,9 @@
   - ranftl2019-midas
   - dosovitskiy2020-vit
   - touvron2020-deit
+  - bahdanau2014-align
+  - chen2017-deeplabv3
+  - vaswani2017-attention
 
 - id: kirillov2020-pointrend
   title: "PointRend: Image Segmentation As Rendering"
@@ -2004,6 +2231,9 @@
   - chen2018-deeplab
   - sun2019-hrnetv2
   - he2017-maskrcnn
+  - chen2017-deeplabv3
+  - lin2017-fpn
+  - chen2018-deeplabv3plus
 
 - id: bertoldo2024-aupimo
   title: "AUPIMO: Redefining Visual Anomaly Detection Benchmarks with High Speed and Low Tolerance"
@@ -2015,7 +2245,7 @@
   arxiv: "2401.01984"
   doi: "10.48550/arxiv.2401.01984"
   pdf: bertoldo2024-aupimo.pdf
-  cites: []
+  cites: [bergmann2019-mvtec-ad, roth2022-patchcore, batzner2023-efficientad, jeong2023-winclip, liu2023-simplenet]
 
 - id: baitieva2024-segad
   title: "Supervised Anomaly Detection for Complex Industrial Images"
@@ -2027,7 +2257,7 @@
   arxiv: "2405.04953"
   doi: "10.48550/arxiv.2405.04953"
   pdf: baitieva2024-segad.pdf
-  cites: []
+  cites: [lin2017-retinanet, bergmann2019-mvtec-ad, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, batzner2023-efficientad]
 
 - id: li2024-mulsen-ad
   title: "Multi-Sensor Object Anomaly Detection: Unifying Appearance, Geometry, and Internal Properties"
@@ -2039,7 +2269,7 @@
   arxiv: "2412.14592"
   doi: "10.48550/arxiv.2412.14592"
   pdf: li2024-mulsen-ad.pdf
-  cites: []
+  cites: [bergmann2019-mvtec-ad, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, liu2023-simplenet]
 
 - id: mokhtar2025-velm
   title: "Detect, Classify, Act: Categorizing Industrial Anomalies with Multi-Modal Large Language Models"
@@ -2051,7 +2281,7 @@
   arxiv: "2505.02626"
   doi: "10.48550/arxiv.2505.02626"
   pdf: mokhtar2025-velm.pdf
-  cites: []
+  cites: [he2016-resnet, bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, jeong2023-winclip, zhou2023-anomalyclip]
 
 - id: zhang2025-superad
   title: "SuperAD: A Training-free Anomaly Classification and Segmentation Method for CVPR 2025 VAND 3.0 Workshop Challenge Track 1: Adapt & Detect"
@@ -2062,7 +2292,7 @@
   arxiv: "2505.19750"
   doi: "10.48550/arxiv.2505.19750"
   pdf: zhang2025-superad.pdf
-  cites: []
+  cites: [dosovitskiy2020-vit, roth2022-patchcore, batzner2023-efficientad, liu2023-simplenet, oquab2023-dinov2]
 
 - id: gao2026-uniadet
   title: "One Language-Free Foundation Model Is Enough for Universal Vision Anomaly Detection"
@@ -2074,7 +2304,7 @@
   arxiv: "2601.05552"
   doi: "10.48550/arxiv.2601.05552"
   pdf: gao2026-uniadet.pdf
-  cites: []
+  cites: [bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, darcet2023-registers, jeong2023-winclip, liu2023-simplenet, zhou2023-anomalyclip, simeoni2025-dinov3]
 
 - id: fucka2026-anomalyvfm
   title: "AnomalyVFM -- Transforming Vision Foundation Models into Zero-Shot Anomaly Detectors"
@@ -2086,7 +2316,7 @@
   arxiv: "2601.20524"
   doi: "10.48550/arxiv.2601.20524"
   pdf: fucka2026-anomalyvfm.pdf
-  cites: []
+  cites: [lin2017-retinanet, wu2018-groupnorm, bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, jeong2023-winclip, kirillov2023-sam, liu2023-simplenet, oquab2023-dinov2, wang2023-dust3r, zhou2023-anomalyclip, liu2024-grounding-dino, simeoni2025-dinov3]
 
 - id: sugawara2024-puad
   title: "PUAD: Frustratingly Simple Method for Robust Anomaly Detection"
@@ -2098,7 +2328,7 @@
   arxiv: "2402.15143"
   doi: "10.1109/icip51287.2024.10647438"
   pdf: sugawara2024-puad.pdf
-  cites: []
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, batzner2023-efficientad]
 
 - id: zhang2026-logico
   title: "LogiCo: A Unified Framework for Logical and Structural Anomaly Detection"
@@ -2109,7 +2339,7 @@
   url: https://arxiv.org/pdf/2606.28688
   arxiv: "2606.28688"
   pdf: zhang2026-logico.pdf
-  cites: []
+  cites: [lin2017-retinanet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, kirillov2023-sam, sugawara2024-puad, simeoni2025-dinov3]
 
 - id: lindeberg1994-scale-space
   title: "Scale-space theory: a basic tool for analyzing structures at different scales"
@@ -2122,6 +2352,7 @@
   pdf: lindeberg1994-scale-space.pdf
   cites:
   - canny1986-edge
+  - burt1983-laplacian-pyramid
 
 - id: burt1983-laplacian-pyramid
   title: "The Laplacian Pyramid as a Compact Image Code"
@@ -2147,6 +2378,7 @@
   - longuet-higgins1981-eight-point
   - fischler1981-ransac
   - hartley1997-eight-point
+  - triggs2000-bundle-adjustment
 
 - id: schweighofer2006-planar-pose
   title: "Robust Pose Estimation from a Planar Target"
@@ -2159,6 +2391,7 @@
   pdf: schweighofer2006-planar-pose.pdf
   cites:
   - fischler1981-ransac
+  - lu2000-orthogonal-iteration
 
 - id: chen2017-deeplabv3
   title: "Rethinking Atrous Convolution for Semantic Image Segmentation"
@@ -2201,6 +2434,8 @@
   - lin2017-fpn
   - krizhevsky2012-alexnet
   - simonyan2014-vgg
+  - hinton2015-distillation
+  - ioffe2015-batchnorm
 
 - id: cicek2016-3d-unet
   title: "3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation"
@@ -2226,6 +2461,7 @@
   url: https://inria.hal.science/hal-05850710v1/file/1992_itra_espiau.pdf
   doi: "10.1109/70.143350"
   pdf: espiau1992-visual-servoing.pdf
+  cites: []
 
 - id: hutchinson1996-tutorial
   title: "A tutorial on visual servo control"
@@ -2242,6 +2478,7 @@
   - tsai1987-versatile
   - shi-tomasi1994-features
   - tsai1989-handeye
+  - espiau1992-visual-servoing
 
 - id: wilson1996-relative-control
   title: "Relative end-effector control using Cartesian position based visual servoing"
@@ -2252,6 +2489,7 @@
   url: https://doi.org/10.1109/70.538974
   doi: "10.1109/70.538974"
   pdf: wilson1996-relative-control.pdf
+  cites: []
 
 - id: chaumette1998-potential-problems
   title: "Potential problems of stability and convergence in image-based and position-based visual servoing"
@@ -2262,6 +2500,7 @@
   url: https://inria.hal.science/inria-00352553/document
   doi: "10.1007/bfb0109663"
   pdf: chaumette1998-potential-problems.pdf
+  cites: [espiau1992-visual-servoing, hutchinson1996-tutorial, wilson1996-relative-control]
 
 - id: malis1999-2-5d-visual-servoing
   title: "2 1/2 D visual servoing"
@@ -2274,6 +2513,10 @@
   pdf: malis1999-2-5d-visual-servoing.pdf
   cites:
   - hartley1997-eight-point
+  - espiau1992-visual-servoing
+  - hutchinson1996-tutorial
+  - wilson1996-relative-control
+  - chaumette1998-potential-problems
 
 - id: flandin2000-eye-in-hand-eye-to-hand
   title: "Eye-in-hand/eye-to-hand cooperation for visual servoing"
@@ -2284,6 +2527,7 @@
   url: https://hal.inria.fr/inria-00352159/document
   doi: "10.1109/robot.2000.846442"
   pdf: flandin2000-eye-in-hand-eye-to-hand.pdf
+  cites: [espiau1992-visual-servoing, hutchinson1996-tutorial, chaumette1998-potential-problems]
 
 - id: corke2001-partitioned
   title: "A new partitioned approach to image-based visual servo control"
@@ -2294,6 +2538,7 @@
   url: https://faculty.cc.gatech.edu/~seth/ResPages/pdfs/CorHut01.pdf
   doi: "10.1109/70.954764"
   pdf: corke2001-partitioned.pdf
+  cites: [espiau1992-visual-servoing, hutchinson1996-tutorial, chaumette1998-potential-problems, malis1999-2-5d-visual-servoing]
 
 - id: chaumette2006-visual-servo-control-1
   title: "Visual servo control. I. Basic approaches"
@@ -2306,6 +2551,12 @@
   pdf: chaumette2006-visual-servo-control-1.pdf
   cites:
   - fischler1981-ransac
+  - espiau1992-visual-servoing
+  - hutchinson1996-tutorial
+  - wilson1996-relative-control
+  - chaumette1998-potential-problems
+  - malis1999-2-5d-visual-servoing
+  - corke2001-partitioned
 
 - id: chaumette2007-visual-servo-control-2
   title: "Visual servo control. II. Advanced approaches [Tutorial]"
@@ -2318,6 +2569,9 @@
   pdf: chaumette2007-visual-servo-control-2.pdf
   cites:
   - tsai1989-handeye
+  - espiau1992-visual-servoing
+  - malis1999-2-5d-visual-servoing
+  - corke2001-partitioned
 
 - id: collewet2011-photometric
   title: "Photometric Visual Servoing"
@@ -2330,6 +2584,7 @@
   pdf: collewet2011-photometric.pdf
   cites:
   - horn1981-horn-schunck
+  - chaumette2006-visual-servo-control-1
 
 - id: chou1991-finding
   title: "Finding the Position and Orientation of a Sensor on a Robot Manipulator Using Quaternions"
@@ -2340,6 +2595,7 @@
   url: https://doi.org/10.1177/027836499101000305
   doi: "10.1177/027836499101000305"
   pdf: chou1991-finding.pdf
+  cites: []
 
 - id: park1994-axxb
   title: "Robot sensor calibration: solving AX=XB on the Euclidean group"
@@ -2352,6 +2608,7 @@
   pdf: park1994-axxb.pdf
   cites:
   - shiu1989-calibration
+  - chou1991-finding
 
 - id: zhuang1994-axyb
   title: "Simultaneous robot/world and tool/flange calibration by solving homogeneous transformation equations of the form AX=YB"
@@ -2380,6 +2637,7 @@
   - tsai1987-versatile
   - tsai1989-handeye
   - espiau1992-visual-servoing
+  - chou1991-finding
 
 - id: dornaika1998-robot-world
   title: "Simultaneous robot-world and hand-eye calibration"
@@ -2393,6 +2651,9 @@
   cites:
   - shiu1989-calibration
   - tsai1989-handeye
+  - park1994-axxb
+  - zhuang1994-axyb
+  - horaud1995-hand-eye
 
 - id: andreff2001-sfm
   title: "Robot Hand-Eye Calibration Using Structure-from-Motion"
@@ -2407,6 +2668,8 @@
   - shiu1989-calibration
   - tsai1989-handeye
   - espiau1992-visual-servoing
+  - chou1991-finding
+  - horaud1995-hand-eye
 
 - id: strobl2006-optimal
   title: "Optimal Hand-Eye Calibration"
@@ -2422,6 +2685,12 @@
   - daniilidis1999-hand-eye
   - tsai1989-handeye
   - zhang2000-flexible
+  - chou1991-finding
+  - park1994-axxb
+  - zhuang1994-axyb
+  - horaud1995-hand-eye
+  - dornaika1998-robot-world
+  - andreff2001-sfm
 
 
 - id: duda1972-hough
@@ -2433,6 +2702,7 @@
   url: https://www.cse.unr.edu/~bebis/CS474/Handouts/HoughTransformPaper.pdf
   doi: "10.1145/361237.361242"
   pdf: duda1972-hough.pdf
+  cites: []
 
 - id: kasa1976-circle-fit
   title: "A circle fitting procedure and its error analysis"
@@ -2453,6 +2723,7 @@
   url: https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemId=13504&itemFileId=31267
   doi: "10.1016/0031-3203(81)90009-1"
   pdf: ballard1981-generalized-hough.pdf
+  cites: [duda1972-hough]
 
 - id: tabatabai1984-subpixel-edge
   title: "Edge location to subpixel values in digital imagery"
@@ -2463,6 +2734,7 @@
   url: https://doi.org/10.1109/tpami.1984.4767502
   doi: "10.1109/tpami.1984.4767502"
   pdf: tabatabai1984-subpixel-edge.pdf
+  cites: []
 
 - id: devernay1995-subpixel-nms
   title: "A non-maxima suppression method for edge detection with sub-pixel accuracy"
@@ -2472,6 +2744,7 @@
   venue: INRIA Research Report RR-2724
   url: https://inria.hal.science/inria-00073970/document
   pdf: devernay1995-subpixel-nms.pdf
+  cites: [tabatabai1984-subpixel-edge, canny1986-edge]
 
 - id: lewis1995-fast-ncc
   title: "Fast normalized cross-correlation"
@@ -2481,6 +2754,7 @@
   venue: Vision Interface (expanded version of the 1995 paper)
   url: http://scribblethink.org/Work/nvisionInterface/nip.pdf
   pdf: lewis1995-fast-ncc.pdf
+  cites: [lucas1981-lucas-kanade, crow1984-summed-area, shi-tomasi1994-features]
 
 - id: steger1998-curvilinear
   title: "An unbiased detector of curvilinear structures"
@@ -2491,6 +2765,7 @@
   url: https://doi.org/10.1109/34.659930
   doi: "10.1109/34.659930"
   pdf: steger1998-curvilinear.pdf
+  cites: [canny1986-edge]
 
 - id: halir1998-ellipse
   title: "Numerically stable direct least squares fitting of ellipses"
@@ -2510,6 +2785,7 @@
   url: https://microsoft.com/en-us/research/wp-content/uploads/2016/02/ellipse-pami.pdf
   doi: "10.1109/34.765658"
   pdf: fitzgibbon1999-ellipse.pdf
+  cites: []
 
 - id: steger2001-similarity
   title: "Similarity measures for occlusion, clutter, and illumination invariant object recognition"
@@ -2520,6 +2796,7 @@
   url: https://doi.org/10.1007/3-540-45404-7_20
   doi: "10.1007/3-540-45404-7_20"
   pdf: steger2001-similarity.pdf
+  cites: [ballard1981-generalized-hough, canny1986-edge, steger1998-curvilinear]
 
 - id: trujillo2013-partial-area
   title: "Accurate subpixel edge location based on partial area effect"
@@ -2530,6 +2807,7 @@
   url: https://accedacris.ulpgc.es/server/api/core/bitstreams/6fa8677b-a0bf-429d-aca6-d87b2b3a2b5b/content
   doi: "10.1016/j.imavis.2012.10.005"
   pdf: trujillo2013-partial-area.pdf
+  cites: [tabatabai1984-subpixel-edge, devernay1995-subpixel-nms]
 
 - id: heikkila1997-four-step
   title: "A four-step camera calibration procedure with implicit image correction"
@@ -2540,6 +2818,7 @@
   url: http://robots.stanford.edu/cs223b04/JeanYvesCalib/papers/heikkila97.pdf
   doi: "10.1109/cvpr.1997.609468"
   pdf: heikkila1997-four-step.pdf
+  cites: [tsai1987-versatile, weng1992-camera]
 
 - id: heikkila2000-circular
   title: "Geometric camera calibration using circular control points"
@@ -2550,6 +2829,7 @@
   url: https://bibbase.org/service/mendeley/bddcf02d-403b-3b06-9def-6d15cc293e20/file/091e8721-0bb5-eed1-4dcc-c081b46bcaf3/00879788.pdf.pdf
   doi: "10.1109/34.879788"
   pdf: heikkila2000-circular.pdf
+  cites: [tsai1987-versatile, weng1992-camera]
 
 - id: mei2007-omnidirectional
   title: "Single view point omnidirectional camera calibration from planar grids"
@@ -2560,6 +2840,7 @@
   url: https://inria.hal.science/hal-00767674v1/file/omni_calib.pdf
   doi: "10.1109/robot.2007.364084"
   pdf: mei2007-omnidirectional.pdf
+  cites: [weng1992-camera, heikkila1997-four-step, lucchese2003-saddle, scaramuzza2006-omni]
 
 - id: steger2017-tilt-lens
   title: "A comprehensive and versatile camera model for cameras with tilt lenses"
@@ -2570,6 +2851,7 @@
   url: https://link.springer.com/content/pdf/10.1007%2Fs11263-016-0964-8.pdf
   doi: "10.1007/s11263-016-0964-8"
   pdf: steger2017-tilt-lens.pdf
+  cites: [fitzgibbon1999-ellipse, sturm2003-plane-based, heikkila2000-circular, kumar2014-grac]
 
 - id: olson2011-apriltag
   title: "AprilTag: A robust and flexible visual fiducial system"
@@ -2580,6 +2862,7 @@
   url: https://april.eecs.umich.edu/media/pdfs/olson2011tags.pdf
   doi: "10.1109/icra.2011.5979561"
   pdf: olson2011-apriltag.pdf
+  cites: [felzenszwalb2004-graph-segm, lowe2004-sift]
 
 - id: garrido-jurado2014-aruco
   title: "Automatic generation and detection of highly reliable fiducial markers under occlusion"
@@ -2590,6 +2873,7 @@
   url: https://cs-courses.mines.edu/csci507/schedule/24/ArUco.pdf
   doi: "10.1016/j.patcog.2014.01.005"
   pdf: garrido-jurado2014-aruco.pdf
+  cites: [canny1986-edge, harris1988-corner, klein2007-ptam]
 
 - id: besl1992-icp
   title: "A method for registration of 3-D shapes"
@@ -2600,6 +2884,7 @@
   url: https://graphics.stanford.edu/courses/cs164-09-spring/Handouts/paper_icp.pdf
   doi: "10.1109/34.121791"
   pdf: besl1992-icp.pdf
+  cites: []
 
 - id: rusu2009-fpfh
   title: "Fast Point Feature Histograms (FPFH) for 3D registration"
@@ -2610,6 +2895,7 @@
   url: https://www.cvl.iis.u-tokyo.ac.jp/class2016/2016w/papers/6.3DdataProcessing/Rusu_FPFH_ICRA2009.pdf
   doi: "10.1109/robot.2009.5152473"
   pdf: rusu2009-fpfh.pdf
+  cites: [besl1992-icp]
 
 - id: drost2010-ppf
   title: "Model globally, match locally: Efficient and robust 3D object recognition"
@@ -2620,6 +2906,7 @@
   url: https://cvg.cit.tum.de/_media/teaching/ss2019/seminar_3dcv/material/drost2010cvpr.pdf
   doi: "10.1109/cvpr.2010.5540108"
   pdf: drost2010-ppf.pdf
+  cites: [rusu2009-fpfh]
 
 - id: hinterstoisser2012-linemod
   title: "Model Based Training, Detection and Pose Estimation of Texture-Less 3D Objects in Heavily Cluttered Scenes"
@@ -2630,6 +2917,7 @@
   url: https://doi.org/10.1007/978-3-642-37331-2_42
   doi: "10.1007/978-3-642-37331-2_42"
   pdf: hinterstoisser2012-linemod.pdf
+  cites: [dalal2005-hog, rusu2009-fpfh, drost2010-ppf, newcombe2011-kinectfusion]
 
 - id: hodan2018-bop
   title: "BOP: Benchmark for 6D Object Pose Estimation"
@@ -2641,6 +2929,7 @@
   arxiv: "1808.08319"
   doi: "10.48550/arxiv.1808.08319"
   pdf: hodan2018-bop.pdf
+  cites: [drost2010-ppf, newcombe2011-kinectfusion, hinterstoisser2012-linemod, krizhevsky2012-alexnet]
 
 - id: xiang2018-posecnn
   title: "PoseCNN: A Convolutional Neural Network for 6D Object Pose Estimation in Cluttered Scenes"
@@ -2652,6 +2941,7 @@
   arxiv: "1711.00199"
   doi: "10.15607/rss.2018.xiv.019"
   pdf: xiang2018-posecnn.pdf
+  cites: [hinterstoisser2012-linemod, simonyan2014-vgg, long2015-fcn]
 
 - id: tremblay2018-dope
   title: "Deep Object Pose Estimation for Semantic Robotic Grasping of Household Objects"
@@ -2663,6 +2953,7 @@
   arxiv: "1809.10790"
   doi: "10.48550/arxiv.1809.10790"
   pdf: tremblay2018-dope.pdf
+  cites: [lepetit2009-epnp, hinterstoisser2012-linemod, simonyan2014-vgg, xiang2018-posecnn]
 
 - id: peng2019-pvnet
   title: "PVNet: Pixel-Wise Voting Network for 6DoF Pose Estimation"
@@ -2674,6 +2965,7 @@
   arxiv: "1812.11788"
   doi: "10.1109/cvpr.2019.00469"
   pdf: peng2019-pvnet.pdf
+  cites: [fischler1981-ransac, bay2006-surf, lepetit2009-epnp, hinterstoisser2012-linemod, he2016-resnet, xiang2018-posecnn]
 
 - id: wang2019-densefusion
   title: "DenseFusion: 6D Object Pose Estimation by Iterative Dense Fusion"
@@ -2685,6 +2977,7 @@
   arxiv: "1901.04780"
   doi: "10.1109/cvpr.2019.00346"
   pdf: wang2019-densefusion.pdf
+  cites: [fischler1981-ransac, besl1992-icp, drost2010-ppf, hinterstoisser2012-linemod, tremblay2018-dope, xiang2018-posecnn]
 
 - id: wang2019-nocs
   title: "Normalized Object Coordinate Space for Category-Level 6D Object Pose and Size Estimation"
@@ -2696,6 +2989,7 @@
   arxiv: "1901.02970"
   doi: "10.1109/cvpr.2019.00275"
   pdf: wang2019-nocs.pdf
+  cites: [fischler1981-ransac, besl1992-icp, ren2015-faster, he2016-resnet, he2017-maskrcnn, lin2017-fpn, xiang2018-posecnn]
 
 - id: labbe2020-cosypose
   title: "CosyPose: Consistent Multi-view Multi-object 6D Pose Estimation"
@@ -2707,6 +3001,7 @@
   arxiv: "2008.08465"
   doi: "10.1007/978-3-030-58520-4_34"
   pdf: labbe2020-cosypose.pdf
+  cites: [triggs2000-bundle-adjustment, dalal2005-hog, bay2006-surf, drost2010-ppf, hinterstoisser2012-linemod, ren2015-faster, schonberger2016-colmap, lin2017-retinanet, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, peng2019-pvnet, wang2019-densefusion, wang2019-nocs]
 
 - id: labbe2022-megapose
   title: "MegaPose: 6D Pose Estimation of Novel Objects via Render & Compare"
@@ -2718,6 +3013,7 @@
   arxiv: "2212.06870"
   doi: "10.48550/arxiv.2212.06870"
   pdf: labbe2022-megapose.pdf
+  cites: [bay2006-surf, lepetit2009-epnp, drost2010-ppf, olson2011-apriltag, hinterstoisser2012-linemod, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, peng2019-pvnet, wang2019-densefusion, wang2019-nocs, labbe2020-cosypose]
 
 - id: wen2024-foundationpose
   title: "FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects"
@@ -2729,6 +3025,7 @@
   arxiv: "2312.08344"
   doi: "10.1109/cvpr52733.2024.01692"
   pdf: wen2024-foundationpose.pdf
+  cites: [he2016-resnet, schonberger2016-colmap, he2017-maskrcnn, vaswani2017-attention, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, wang2019-nocs, dosovitskiy2020-vit, labbe2020-cosypose, sun2021-loftr, teed2021-droid-slam, labbe2022-megapose]
 
 - id: li2022-blip
   title: "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation"
@@ -2740,6 +3037,7 @@
   arxiv: "2201.12086"
   doi: "10.48550/arxiv.2201.12086"
   pdf: li2022-blip.pdf
+  cites: [hinton2015-distillation, dosovitskiy2020-vit, touvron2020-deit, radford2021-clip]
 
 - id: li2023-blip2
   title: "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models"
@@ -2751,6 +3049,7 @@
   arxiv: "2301.12597"
   doi: "10.48550/arxiv.2301.12597"
   pdf: li2023-blip2.pdf
+  cites: [radford2021-clip, alayrac2022-flamingo, li2022-blip]
 
 - id: alayrac2022-flamingo
   title: "Flamingo: A Visual Language Model for Few-Shot Learning"
@@ -2762,6 +3061,7 @@
   arxiv: "2204.14198"
   doi: "10.52202/068431-1723"
   pdf: alayrac2022-flamingo.pdf
+  cites: [vaswani2017-attention, carion2020-detr, radford2021-clip, li2022-blip]
 
 - id: minderer2022-owlvit
   title: "Simple Open-Vocabulary Object Detection with Vision Transformers"
@@ -2773,6 +3073,7 @@
   arxiv: "2205.06230"
   doi: "10.1007/978-3-031-20080-9_42"
   pdf: minderer2022-owlvit.pdf
+  cites: [ren2015-faster, he2016-resnet, he2017-maskrcnn, carion2020-detr, dosovitskiy2020-vit, touvron2020-deit, radford2021-clip]
 
 - id: zhai2023-siglip
   title: "Sigmoid Loss for Language Image Pre-Training"
@@ -2784,6 +3085,7 @@
   arxiv: "2303.15343"
   doi: "10.1109/iccv51070.2023.01100"
   pdf: zhai2023-siglip.pdf
+  cites: [vaswani2017-attention, chen2020-simclr, dosovitskiy2020-vit, he2021-mae, radford2021-clip, li2022-blip, minderer2022-owlvit]
 
 - id: liu2023-llava
   title: "Visual Instruction Tuning"
@@ -2795,6 +3097,7 @@
   arxiv: "2304.08485"
   doi: "10.52202/075280-1516"
   pdf: liu2023-llava.pdf
+  cites: [radford2021-clip, alayrac2022-flamingo, driess2023-palme, li2023-blip2, liu2024-grounding-dino]
 
 - id: liu2024-grounding-dino
   title: "Grounding DINO: Marrying DINO with Grounded Pre-training for Open-Set Object Detection"
@@ -2806,6 +3109,7 @@
   arxiv: "2303.05499"
   doi: "10.1007/978-3-031-72970-6_3"
   pdf: liu2024-grounding-dino.pdf
+  cites: [ren2015-faster, he2016-resnet, lin2017-retinanet, carion2020-detr, liu2021-swin, minderer2022-owlvit]
 
 - id: brohan2023-rt1
   title: "RT-1: Robotics Transformer for Real-World Control at Scale"
@@ -2816,6 +3120,7 @@
   url: https://arxiv.org/pdf/2212.06817
   arxiv: "2212.06817"
   pdf: brohan2023-rt1.pdf
+  cites: [vaswani2017-attention, radford2021-clip]
 
 - id: driess2023-palme
   title: "PaLM-E: An Embodied Multimodal Language Model"
@@ -2826,6 +3131,7 @@
   url: https://arxiv.org/pdf/2303.03378
   arxiv: "2303.03378"
   pdf: driess2023-palme.pdf
+  cites: [dosovitskiy2020-vit, alayrac2022-flamingo, brohan2023-rt1]
 
 - id: brohan2023-rt2
   title: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control"
@@ -2836,6 +3142,7 @@
   url: https://arxiv.org/pdf/2307.15818
   arxiv: "2307.15818"
   pdf: brohan2023-rt2.pdf
+  cites: [radford2021-clip, alayrac2022-flamingo, minderer2022-owlvit, brohan2023-rt1, driess2023-palme, kirillov2023-sam, li2023-blip2]
 
 - id: chi2023-diffusion-policy
   title: "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
@@ -2846,6 +3153,7 @@
   url: https://arxiv.org/pdf/2303.04137
   arxiv: "2303.04137"
   pdf: chi2023-diffusion-policy.pdf
+  cites: [ronneberger2015-unet, he2016-resnet, vaswani2017-attention, wu2018-groupnorm, he2019-moco, dosovitskiy2020-vit, radford2021-clip]
 
 - id: octo2024-octo
   title: "Octo: An Open-Source Generalist Robot Policy"
@@ -2856,6 +3164,7 @@
   url: https://arxiv.org/pdf/2405.12213
   arxiv: "2405.12213"
   pdf: octo2024-octo.pdf
+  cites: [he2016-resnet, dosovitskiy2020-vit, brohan2023-rt1, brohan2023-rt2, chi2023-diffusion-policy, driess2023-palme, kirillov2023-sam]
 
 - id: kim2024-openvla
   title: "OpenVLA: An Open-Source Vision-Language-Action Model"
@@ -2867,6 +3176,7 @@
   arxiv: "2406.09246"
   doi: "10.48550/arxiv.2406.09246"
   pdf: kim2024-openvla.pdf
+  cites: [radford2021-clip, li2022-blip, brohan2023-rt1, brohan2023-rt2, chi2023-diffusion-policy, driess2023-palme, li2023-blip2, liu2023-llava, oquab2023-dinov2, zhai2023-siglip, octo2024-octo]
 
 - id: black2024-pi0
   title: "π₀: A Vision-Language-Action Flow Model for General Robot Control"
@@ -2878,6 +3188,7 @@
   arxiv: "2410.24164"
   doi: "10.15607/rss.2025.xxi.010"
   pdf: black2024-pi0.pdf
+  cites: [vaswani2017-attention, radford2021-clip, alayrac2022-flamingo, brohan2023-rt2, chi2023-diffusion-policy, driess2023-palme, liu2023-llava, kim2024-openvla, octo2024-octo]
 
 - id: lu2000-orthogonal-iteration
   title: "Fast and Globally Convergent Pose Estimation from Video Images"
@@ -2888,6 +3199,7 @@
   url: https://www.cs.jhu.edu/~hager/Public/Publications/PoseLuPAMI98.pdf
   doi: "10.1109/34.862199"
   pdf: lu2000-orthogonal-iteration.pdf
+  cites: []
 
 - id: triggs2000-bundle-adjustment
   title: "Bundle Adjustment — A Modern Synthesis"
@@ -2898,6 +3210,7 @@
   url: https://inria.hal.science/inria-00548290/document
   doi: "10.1007/3-540-44480-7_21"
   pdf: triggs2000-bundle-adjustment.pdf
+  cites: []
 
 - id: kneip2011-p3p
   title: "A Novel Parametrization of the Perspective-Three-Point Problem for a Direct Computation of Absolute Camera Position and Orientation"
@@ -2908,6 +3221,7 @@
   url: https://rpg.ifi.uzh.ch/docs/CVPR11_kneip.pdf
   doi: "10.1109/cvpr.2011.5995464"
   pdf: kneip2011-p3p.pdf
+  cites: [fischler1981-ransac, lepetit2009-epnp]
 
 - id: hartley1997-triangulation
   title: "Triangulation"
@@ -2918,6 +3232,7 @@
   url: https://users.cecs.anu.edu.au/~hartley/Papers/triangulation/triangulation.pdf
   doi: "10.1006/cviu.1997.0547"
   pdf: hartley1997-triangulation.pdf
+  cites: [longuet-higgins1981-eight-point]
 
 - id: persson2018-lambda-twist
   title: "Lambda Twist: An Accurate Fast Robust Perspective Three Point (P3P) Solver"
@@ -2928,6 +3243,7 @@
   url: https://openaccess.thecvf.com/content_ECCV_2018/papers/Mikael_Persson_Lambda_Twist_An_ECCV_2018_paper.pdf
   doi: "10.1007/978-3-030-01225-0_20"
   pdf: persson2018-lambda-twist.pdf
+  cites: [klein2007-ptam, kneip2011-p3p]
 
 - id: davison2007-monoslam
   title: "MonoSLAM: Real-Time Single Camera SLAM"
@@ -2938,6 +3254,7 @@
   url: https://www.doc.ic.ac.uk/~ajd/Publications/davison_etal_pami2007.pdf
   doi: "10.1109/tpami.2007.1049"
   pdf: davison2007-monoslam.pdf
+  cites: [shi-tomasi1994-features]
 
 - id: klein2007-ptam
   title: "Parallel Tracking and Mapping for Small AR Workspaces"
@@ -2948,6 +3265,7 @@
   url: https://www.robots.ox.ac.uk/~gk/publications/KleinMurray2007ISMAR.pdf
   doi: "10.1109/ismar.2007.4538852"
   pdf: klein2007-ptam.pdf
+  cites: [fischler1981-ransac, shi-tomasi1994-features, rosten2006-fast, davison2007-monoslam]
 
 - id: mourikis2007-msckf
   title: "A Multi-State Constraint Kalman Filter for Vision-aided Inertial Navigation"
@@ -2958,6 +3276,7 @@
   url: https://www-users.cse.umn.edu/~stergios/papers/ICRA07-MSCKF.pdf
   doi: "10.1109/robot.2007.364024"
   pdf: mourikis2007-msckf.pdf
+  cites: [triggs2000-bundle-adjustment, lowe2004-sift]
 
 - id: newcombe2011-kinectfusion
   title: "KinectFusion: Real-Time Dense Surface Mapping and Tracking"
@@ -2968,6 +3287,7 @@
   url: https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf
   doi: "10.1109/ismar.2011.6092378"
   pdf: newcombe2011-kinectfusion.pdf
+  cites: [besl1992-icp, klein2007-ptam]
 
 - id: engel2014-lsd-slam
   title: "LSD-SLAM: Large-Scale Direct Monocular SLAM"
@@ -2978,6 +3298,7 @@
   url: https://vision.in.tum.de/_media/spezial/bib/engel14eccv.pdf
   doi: "10.1007/978-3-319-10605-2_54"
   pdf: engel2014-lsd-slam.pdf
+  cites: [klein2007-ptam, forster2014-svo]
 
 - id: forster2014-svo
   title: "SVO: Fast Semi-Direct Monocular Visual Odometry"
@@ -2988,6 +3309,7 @@
   url: https://rpg.ifi.uzh.ch/docs/ICRA14_Forster.pdf
   doi: "10.1109/icra.2014.6906584"
   pdf: forster2014-svo.pdf
+  cites: [klein2007-ptam]
 
 - id: murartal2015-orb-slam
   title: "ORB-SLAM: A Versatile and Accurate Monocular SLAM System"
@@ -2999,6 +3321,7 @@
   arxiv: "1502.00956"
   doi: "10.1109/tro.2015.2463671"
   pdf: murartal2015-orb-slam.pdf
+  cites: [triggs2000-bundle-adjustment, lowe2004-sift, nister2004-five-point, bay2006-surf, rosten2006-fast, davison2007-monoslam, klein2007-ptam, lepetit2009-epnp, calonder2010-brief, rublee2011-orb, engel2014-lsd-slam, forster2014-svo]
 
 - id: murartal2017-orb-slam2
   title: "ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras"
@@ -3010,6 +3333,7 @@
   arxiv: "1610.06475"
   doi: "10.1109/tro.2017.2705103"
   pdf: murartal2017-orb-slam2.pdf
+  cites: [newcombe2011-kinectfusion, rublee2011-orb, murartal2015-orb-slam]
 
 - id: engel2018-dso
   title: "Direct Sparse Odometry"
@@ -3021,6 +3345,7 @@
   arxiv: "1607.02565"
   doi: "10.1109/tpami.2017.2658577"
   pdf: engel2018-dso.pdf
+  cites: [davison2007-monoslam, klein2007-ptam, engel2014-lsd-slam, forster2014-svo, murartal2015-orb-slam]
 
 - id: qin2018-vins-mono
   title: "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator"
@@ -3032,6 +3357,7 @@
   arxiv: "1708.03852"
   doi: "10.1109/tro.2018.2853729"
   pdf: qin2018-vins-mono.pdf
+  cites: [lucas1981-lucas-kanade, shi-tomasi1994-features, triggs2000-bundle-adjustment, nister2004-five-point, klein2007-ptam, mei2007-omnidirectional, mourikis2007-msckf, lepetit2009-epnp, calonder2010-brief, engel2014-lsd-slam, forster2014-svo, murartal2015-orb-slam, engel2018-dso]
 
 - id: campos2021-orb-slam3
   title: "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial, and Multimap SLAM"
@@ -3043,6 +3369,7 @@
   arxiv: "2007.11898"
   doi: "10.1109/tro.2021.3075644"
   pdf: campos2021-orb-slam3.pdf
+  cites: [tsai1987-versatile, lowe2004-sift, kannala2006-generic, davison2007-monoslam, klein2007-ptam, mourikis2007-msckf, lepetit2009-epnp, engel2014-lsd-slam, forster2014-svo, murartal2015-orb-slam, murartal2017-orb-slam2, engel2018-dso, qin2018-vins-mono]
 
 - id: teed2021-droid-slam
   title: "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras"
@@ -3054,6 +3381,7 @@
   arxiv: "2108.10869"
   doi: "10.48550/arxiv.2108.10869"
   pdf: teed2021-droid-slam.pdf
+  cites: [davison2007-monoslam, mourikis2007-msckf, engel2014-lsd-slam, murartal2015-orb-slam, schonberger2016-colmap, murartal2017-orb-slam2, detone2018-superpoint, engel2018-dso, sarlin2020-superglue, teed2020-raft, campos2021-orb-slam3]
 
 - id: curless1995-spacetime
   title: "Better optical triangulation through spacetime analysis"
@@ -3064,6 +3392,7 @@
   url: https://doi.org/10.1109/iccv.1995.466772
   doi: "10.1109/iccv.1995.466772"
   pdf: curless1995-spacetime.pdf
+  cites: []
 
 - id: fisher1996-subpixel-peak
   title: "A comparison of algorithms for subpixel peak detection"
@@ -3074,6 +3403,7 @@
   url: https://homepages.inf.ed.ac.uk/rbf/PAPERS/peaktest.pdf
   doi: "10.1007/978-3-642-58288-2_15"
   pdf: fisher1996-subpixel-peak.pdf
+  cites: []
 
 - id: trucco1998-laser-striper
   title: "Calibration, data consistency and model acquisition with laser stripers"
@@ -3084,6 +3414,7 @@
   url: https://homepages.inf.ed.ac.uk/rbf/MY_DAI_OLD_FTP/rp719.pdf
   doi: "10.1080/095119298130642"
   pdf: trucco1998-laser-striper.pdf
+  cites: []
   notes: "The url is the 1994 University of Edinburgh report version (DAI Research Paper 719), not the 1998 journal typeset."
 
 - id: chen1987-structured-light
@@ -3095,6 +3426,7 @@
   url: https://engineering.purdue.edu/RVL/Publications/Chen87MOdeling.pdf
   doi: "10.1109/robot.1987.1087958"
   pdf: chen1987-structured-light.pdf
+  cites: []
 
 - id: steger1996-curvilinear-report
   title: "An unbiased detector of curvilinear structures"
@@ -3104,4 +3436,5 @@
   venue: "Technical Report FGBV-96-03, Informatik IX, Technische Universität München"
   url: https://iuks.in.tum.de/_media/members/steger/publications/1996/fgbv-96-03-steger.pdf
   pdf: steger1996-curvilinear-report.pdf
+  cites: [canny1986-edge]
   notes: "Technical report; distinct from the journal paper steger1998-curvilinear."

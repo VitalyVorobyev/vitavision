@@ -1,14 +1,14 @@
-// ⌘K node search overlay — extracted from GraphExplorer.tsx.
+// Search field with a result list, for the graph views (⌘K) and the ends of a connection.
 //
 // Generic over the item shape: the caller supplies a `search(query)` function
 // that returns already-filtered/ranked/capped results (icon, title, subtitle
 // all pre-built by the caller), and an `onSelect(id)` callback. This keeps
 // the component reusable outside the Atlas content graph (e.g. NarrativeCanvas).
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Search } from "lucide-react";
-import { Input } from "@vitavision/ui";
+import { Input, cn } from "@vitavision/ui";
 
 export interface NodeFinderItem {
     id: string;
@@ -22,9 +22,19 @@ export interface NodeFinderProps {
     search: (query: string) => NodeFinderItem[];
     onSelect: (id: string) => void;
     placeholder?: string;
+    /** ⌘K focuses the field. One finder on a page at most. Default true. */
+    hotkey?: boolean;
+    className?: string;
 }
 
-export function NodeFinder({ search, onSelect, placeholder = "Find a node…" }: NodeFinderProps) {
+export function NodeFinder({
+    search,
+    onSelect,
+    placeholder = "Find a page…",
+    hotkey = true,
+    className,
+}: NodeFinderProps) {
+    const listId = useId();
     const [query, setQuery] = useState("");
     const [open, setOpen] = useState(false);
     const [highlightIndex, setHighlightIndex] = useState(0);
@@ -37,6 +47,7 @@ export function NodeFinder({ search, onSelect, placeholder = "Find a node…" }:
 
     // ⌘K / Ctrl+K global shortcut — focuses the input
     useEffect(() => {
+        if (!hotkey) return;
         const onKey = (e: KeyboardEvent) => {
             if ((e.metaKey || e.ctrlKey) && e.key === "k") {
                 e.preventDefault();
@@ -46,7 +57,7 @@ export function NodeFinder({ search, onSelect, placeholder = "Find a node…" }:
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    }, []);
+    }, [hotkey]);
 
     const pick = (id: string) => {
         onSelect(id);
@@ -74,8 +85,7 @@ export function NodeFinder({ search, onSelect, placeholder = "Find a node…" }:
     const showDropdown = open && query.trim().length > 0 && results.length > 0;
 
     return (
-        <div className="absolute top-3 left-3 z-20 w-64">
-            {/* Input */}
+        <div className={cn("relative", className)}>
             <div className="relative">
                 <Search
                     size={13}
@@ -85,7 +95,11 @@ export function NodeFinder({ search, onSelect, placeholder = "Find a node…" }:
                 <Input
                     ref={inputRef}
                     type="search"
+                    role="combobox"
                     aria-label={placeholder}
+                    aria-expanded={showDropdown}
+                    aria-controls={listId}
+                    aria-autocomplete="list"
                     placeholder={placeholder}
                     value={query}
                     onChange={(e) => {
@@ -96,32 +110,41 @@ export function NodeFinder({ search, onSelect, placeholder = "Find a node…" }:
                     onFocus={() => setOpen(true)}
                     onBlur={() => setTimeout(() => setOpen(false), 120)}
                     onKeyDown={handleKeyDown}
-                    className="bg-surface/90 pl-8 text-xs shadow-sm backdrop-blur"
+                    className="w-full pl-8 text-[13px] pointer-coarse:h-10"
                 />
             </div>
 
-            {/* Dropdown */}
             {showDropdown && (
-                <div className="mt-1 rounded-panel border border-line bg-surface/90 backdrop-blur shadow-sm overflow-y-auto max-h-[280px]">
+                <div
+                    id={listId}
+                    role="listbox"
+                    aria-label="Results"
+                    className="absolute inset-x-0 top-full z-30 mt-1 max-h-[320px] min-w-64 overflow-y-auto rounded-panel border border-line bg-surface shadow-lg"
+                >
                     {results.map((item, idx) => {
                         const isHighlighted = idx === highlightIndex;
                         return (
                             <button
                                 key={item.id}
                                 type="button"
+                                role="option"
+                                aria-selected={isHighlighted}
+                                tabIndex={-1}
                                 onMouseDown={(e) => {
                                     e.preventDefault();
                                     pick(item.id);
                                 }}
                                 onMouseEnter={() => setHighlightIndex(idx)}
-                                className={`w-full flex items-center gap-2 px-2.5 py-1.5 text-left transition-colors ${
+                                className={`w-full flex items-center gap-2 px-2.5 py-1.5 text-left transition-colors pointer-coarse:min-h-11 ${
                                     isHighlighted ? "bg-line/60" : "hover:bg-line/60"
                                 }`}
                             >
                                 {item.icon}
-                                <span className="flex-1 min-w-0 text-xs text-fg truncate">{item.title}</span>
+                                <span className="flex-1 min-w-0 text-[13px] leading-snug text-fg line-clamp-2">
+                                    {item.title}
+                                </span>
                                 {item.subtitle && (
-                                    <span className="shrink-0 text-[10px] text-fg-muted">{item.subtitle}</span>
+                                    <span className="shrink-0 text-[11px] text-fg-muted">{item.subtitle}</span>
                                 )}
                             </button>
                         );

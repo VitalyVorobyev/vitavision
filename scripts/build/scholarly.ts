@@ -57,8 +57,9 @@ export interface ScholarlyPageInput {
 export interface ScholarlyPaperInput {
     id: string;
     year: number;
-    /** Raw `cites:` list from index.yaml — unknown/non-registry ids are dropped by the builder. */
-    cites: string[];
+    /** Raw `cites:` list from index.yaml — unknown/non-registry ids are dropped by the
+     *  builder. `undefined` when the entry has no such key: no reference list was found. */
+    cites: string[] | undefined;
 }
 
 /** The subset of `AuthorsIndex` (scripts/authors-build.ts) the builder consumes.
@@ -158,7 +159,7 @@ export function buildScholarlyIndex(input: BuildScholarlyIndexInput): ScholarlyI
     // ---- reverse citation map (registry papers only, no self-citations) ----
     const citedByMap = new Map<string, Set<string>>();
     for (const p of papers) {
-        for (const c of p.cites) {
+        for (const c of p.cites ?? []) {
             if (!paperIdSet.has(c) || c === p.id) continue;
             addTo(citedByMap, c, p.id);
         }
@@ -206,7 +207,8 @@ export function buildScholarlyIndex(input: BuildScholarlyIndexInput): ScholarlyI
         papersOut[p.id] = {
             primaryPages: sortSlugsByTitle(primarySet),
             citingPages: sortSlugsByTitle(citingSet),
-            cites: sortPaperIds(p.cites.filter((c) => paperIdSet.has(c) && c !== p.id)),
+            cites: sortPaperIds((p.cites ?? []).filter((c) => paperIdSet.has(c) && c !== p.id)),
+            citesKnown: p.cites !== undefined,
             citedBy: sortPaperIds(citedByMap.get(p.id) ?? []),
             narratives: narrativeRefsForPaper(p.id, primarySet, citingSet),
             usedIn: usedInOf(primarySet),

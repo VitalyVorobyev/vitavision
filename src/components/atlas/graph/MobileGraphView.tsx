@@ -1,30 +1,38 @@
 // MobileGraphView — below-lg focused-entry hero card + grouped neighbor
-// lists (the mobile shape of the graph explorer). Extracted from
-// GraphExplorer.tsx.
+// lists (the mobile shape of the graph explorer).
 
-import { useMemo } from "react";
-import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ChevronLeft } from "lucide-react";
 import { ButtonLink, IconButton } from "@vitavision/ui";
 import { contentGraph } from "../../../generated/content-graph.ts";
 import { entryMeta, getFocusEntry } from "../../../lib/atlas/focusEntry.ts";
-import { shortTitle } from "../../../lib/atlas/graphNeighbors.ts";
+import { EDGE_TYPES, type EdgeType } from "../../../lib/atlas/edgeTypes.ts";
+import { shortTitle, type Neighbor, type NeighborGroup } from "../../../lib/atlas/graphNeighbors.ts";
 import { usePaperById } from "../../../lib/atlas/usePaperById.ts";
 import { taskLabel } from "../../../lib/content/taskLabels.ts";
-import { categorize, KIND_ACCENT, KIND_LABEL, LANES_V3, REL_M } from "../../../lib/atlas/graphLayout.ts";
+import { KIND_ACCENT, KIND_LABEL } from "../../../lib/atlas/graphLayout.ts";
 import { domainLabels } from "../../algorithms/domainLabels.ts";
 import TagBadge from "../../blog/TagBadge.tsx";
 import { EntryIcon } from "../EntryIcon.tsx";
+import { ConnectLink } from "./ConnectLink.tsx";
+import { FamilyLink } from "./FamilyLink.tsx";
+import { MapLink } from "./GraphBar.tsx";
+import { RelationNote } from "./RelationFacts.tsx";
+import { RelationFilter } from "./RelationFilter.tsx";
+import { RelationSample } from "./RelationLine.tsx";
+import type { RelationFilterState } from "./useRelationFilter.ts";
 
 // ── MobileNeighborRow ─────────────────────────────────────────────────────────
 
 interface MobileNeighborRowProps {
-    slug: string;
+    neighbor: Neighbor;
     onClick: (slug: string) => void;
 }
 
-function MobileNeighborRow({ slug, onClick }: MobileNeighborRowProps) {
+function MobileNeighborRow({ neighbor, onClick }: MobileNeighborRowProps) {
+    const { slug, links } = neighbor;
+    // The first link names the group the row is in; the others are named here.
+    const [first, ...others] = links;
     const node = contentGraph.nodes[slug];
     if (!node) return null;
 
@@ -42,10 +50,8 @@ function MobileNeighborRow({ slug, onClick }: MobileNeighborRowProps) {
             <span aria-hidden className="absolute inset-y-0 left-0 w-[3px]" style={{ background: KIND_ACCENT[kind] }} />
             <EntryIcon slug={slug} kind={kind} size={32} />
             <div className="min-w-0 flex-1">
-                <div className="text-[13.5px] font-semibold text-fg leading-tight truncate -tracking-[0.1px]">
-                    {shortTitle(node.title)}
-                </div>
-                <div className="text-[10.5px] text-fg-muted uppercase tracking-[0.06em] truncate mt-0.5">
+                <div className="text-[13.5px] font-semibold text-fg leading-tight -tracking-[0.1px]">{node.title}</div>
+                <div className="text-[11px] text-fg-muted uppercase tracking-[0.06em] truncate mt-0.5">
                     {rowDomainLabel ?? KIND_LABEL[kind]}
                     {year != null && (
                         <>
@@ -54,6 +60,13 @@ function MobileNeighborRow({ slug, onClick }: MobileNeighborRowProps) {
                         </>
                     )}
                 </div>
+                {first && <RelationNote confidence={first.confidence} caution={first.caution} />}
+                {others.map((link) => (
+                    <div key={link.type} className="mt-1 text-[12px] text-fg-muted">
+                        {EDGE_TYPES[link.type].heading[link.direction]}
+                        <RelationNote confidence={link.confidence} caution={link.caution} />
+                    </div>
+                ))}
             </div>
             <svg
                 width="13"
@@ -77,11 +90,14 @@ export interface MobileGraphViewProps {
     current: string;
     onBack: () => void;
     onNavigate: (slug: string) => void;
-    /** The way back to the domain map, above the trail. */
-    mapLink?: ReactNode;
+    /** The neighbours without the hidden edge types. */
+    groups: NeighborGroup[];
+    filter: RelationFilterState;
+    /** Every edge type the page has. */
+    types: ReadonlySet<EdgeType>;
 }
 
-export function MobileGraphView({ history, current, onBack, onNavigate, mapLink }: MobileGraphViewProps) {
+export function MobileGraphView({ history, current, groups, filter, types, onBack, onNavigate }: MobileGraphViewProps) {
     const node = contentGraph.nodes[current];
     const entry = getFocusEntry(current);
     const kind = entry?.kind ?? "concept";
@@ -91,14 +107,12 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
     const primarySourceId = (fm as { sources?: { primary?: string } } | undefined)?.sources?.primary;
     const paper = usePaperById(primarySourceId);
 
-    const cat = useMemo(() => categorize(current), [current]);
-
-    if (!node || !fm || !cat) return null;
+    if (!node || !fm) return null;
 
     const tagline = (fm as { tagline?: string }).tagline;
     const bodyText = tagline ?? node.summary.slice(0, 200);
     const tasks = (fm as { tasks?: string[] }).tasks ?? [];
-    const year = (fm as { year?: number }).year;
+    const { year } = entryMeta(current);
     const heroDomain = fm.domain as string | undefined;
     const heroDomainLabel = heroDomain
         ? (domainLabels[heroDomain as keyof typeof domainLabels] ?? undefined)
@@ -117,7 +131,7 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
         citationText = primarySourceId;
     }
 
-    const totalNeighbors = LANES_V3.reduce((n, r) => n + cat[r].length, 0);
+    const totalNeighbors = groups.reduce((n, g) => n + g.neighbors.length, 0);
 
     // Trail — capped at 3 visible + +N earlier
     const TRAIL_MAX = 3;
@@ -131,7 +145,13 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
 
     return (
         <div className="flex flex-col min-h-0">
-            {mapLink && <div className="mb-2 flex">{mapLink}</div>}
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-y-1">
+                <span className="flex items-center">
+                    <MapLink />
+                    <FamilyLink slug={current} />
+                </span>
+                <ConnectLink kind="pages" from={current} size="sm" />
+            </div>
 
             {/* Trail breadcrumb */}
             {history.length > 0 && (
@@ -144,12 +164,9 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
                         disabled={history.length === 0}
                         className="shrink-0 text-fg"
                     />
-                    <span className="font-mono uppercase tracking-wider text-[9px] text-fg-muted/60 mr-1 shrink-0">
-                        Trail
-                    </span>
                     {hidden > 0 && (
                         <>
-                            <span className="text-[10px] font-mono text-fg-muted/60 whitespace-nowrap">
+                            <span className="text-[11px] font-mono text-fg-muted whitespace-nowrap">
                                 +{hidden} earlier
                             </span>
                             <span className="text-fg-muted/60">·</span>
@@ -176,9 +193,7 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
                 <div className="flex items-start gap-3">
                     <EntryIcon slug={current} kind={kind} size={44} />
                     <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 text-[9.5px] uppercase tracking-[0.12em] text-fg-muted">
-                            <span className="text-signal font-semibold">Focused</span>
-                            <span className="text-fg-muted/60">·</span>
+                        <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-fg-muted">
                             <span>{KIND_LABEL[kind]}</span>
                             {year != null && (
                                 <>
@@ -194,7 +209,7 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
                 </div>
                 <p className="text-[12.5px] text-fg leading-[1.5] mt-3">{bodyText}</p>
                 {citationText && (
-                    <div className="flex items-center gap-1.5 mt-2 text-[10.5px] text-fg-muted">
+                    <div className="flex items-center gap-1.5 mt-2 text-[11px] text-fg-muted">
                         <svg
                             width="11"
                             height="11"
@@ -214,7 +229,7 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
                 )}
                 {heroDomainLabel && (
                     <div className="mt-3">
-                        <div className="text-[9.5px] uppercase tracking-[0.12em] text-fg-muted mb-1">Domain</div>
+                        <div className="text-[11px] uppercase tracking-[0.08em] text-fg-muted mb-1">Domain</div>
                         <span className="inline-flex items-center rounded px-2 py-0.5 text-[11px] bg-raised text-fg-muted">
                             {heroDomainLabel}
                         </span>
@@ -222,12 +237,12 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
                 )}
                 {tasks.length > 0 && (
                     <div className="mt-3">
-                        <div className="text-[9.5px] uppercase tracking-[0.12em] text-fg-muted mb-1">Problems</div>
+                        <div className="text-[11px] uppercase tracking-[0.08em] text-fg-muted mb-1">Problems</div>
                         <div className="flex flex-wrap gap-1.5">
                             {tasks.slice(0, 3).map((t) => (
                                 <span
                                     key={t}
-                                    className="inline-flex items-center h-[20px] px-2 rounded-[3px] border border-signal/40 bg-signal/10 text-[10.5px] text-signal"
+                                    className="inline-flex items-center h-[20px] px-2 rounded-[3px] border border-signal/40 bg-signal/10 text-[11px] text-signal"
                                 >
                                     {taskLabel(t)}
                                 </span>
@@ -237,7 +252,7 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
                 )}
                 {heroTags.length > 0 && (
                     <div className="mt-3">
-                        <div className="text-[9.5px] uppercase tracking-[0.12em] text-fg-muted mb-1">Tags</div>
+                        <div className="text-[11px] uppercase tracking-[0.08em] text-fg-muted mb-1">Tags</div>
                         <div className="flex flex-wrap gap-1.5">
                             {heroTags.map((t) => (
                                 <TagBadge key={t} tag={t} to={`/atlas?tags=${encodeURIComponent(t)}`} />
@@ -246,44 +261,30 @@ export function MobileGraphView({ history, current, onBack, onNavigate, mapLink 
                     </div>
                 )}
                 <ButtonLink variant="primary" asChild className="mt-4 h-10 w-full">
-                    <Link to={node.path}>Open page →</Link>
+                    <Link to={node.path}>Open page</Link>
                 </ButtonLink>
             </div>
 
             {/* Neighbor sections */}
-            <div className="mt-5 flex items-baseline justify-between">
-                <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
-                    Related · {totalNeighbors}
-                </h2>
-                <span className="text-[10.5px] text-fg-muted">tap to navigate</span>
-            </div>
+            <h2 className="mt-5 text-[13px] font-semibold text-fg-muted">Related · {totalNeighbors}</h2>
+            <RelationFilter filter={filter} types={types} className="mt-2" />
 
-            {LANES_V3.map((rel) => {
-                const list = cat[rel];
-                if (!list.length) return null;
-                const meta = REL_M[rel];
-                return (
-                    <section key={rel} className="mt-3">
-                        <div className="flex items-center gap-1.5 mb-1.5 px-1">
-                            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: meta.color }} />
-                            <span className="text-[11px] font-semibold" style={{ color: meta.color }}>
-                                {meta.label}
-                            </span>
-                            <span className="text-[10.5px] text-fg-muted/60 tabular-nums ml-auto">{list.length}</span>
-                        </div>
-                        <div className="flex flex-col gap-1.5">
-                            {list.map((s) => (
-                                <MobileNeighborRow key={`${rel}-${s}`} slug={s} onClick={onNavigate} />
-                            ))}
-                        </div>
-                    </section>
-                );
-            })}
-
-            <p className="mt-6 mb-2 px-1 text-[10.5px] text-fg-muted leading-snug">
-                The visual graph from desktop is reshaped into a list here. Same data, same navigation — tap any entry
-                to recenter, back arrow in the trail to backtrack.
-            </p>
+            {groups.map(({ type, direction, neighbors }) => (
+                <section key={`${type} ${direction}`} className="mt-4">
+                    <h3 className="mb-1.5 flex items-center gap-2 px-1 text-[13px] font-semibold text-fg">
+                        <RelationSample type={type} flipped={direction === "in"} />
+                        {EDGE_TYPES[type].heading[direction]}
+                        <span className="ml-auto font-mono text-[12px] font-normal tabular-nums text-fg-muted">
+                            {neighbors.length}
+                        </span>
+                    </h3>
+                    <div className="flex flex-col gap-1.5">
+                        {neighbors.map((neighbor) => (
+                            <MobileNeighborRow key={neighbor.slug} neighbor={neighbor} onClick={onNavigate} />
+                        ))}
+                    </div>
+                </section>
+            ))}
         </div>
     );
 }

@@ -16,6 +16,7 @@ export const REPO_ROOT = join(LIB_DIR, "..", "..");
 
 export const CONTENT_DIR = join(REPO_ROOT, "content");
 export const IMAGES_DIR = join(CONTENT_DIR, "images");
+export const FAMILIES_PATH = join(CONTENT_DIR, "families.yaml");
 
 export const DOCS_DIR = join(REPO_ROOT, "docs");
 export const PAPERS_DIR = join(DOCS_DIR, "papers");

@@ -20,7 +20,7 @@ import {
 import type { ContentEntry } from "../content-graph.ts";
 import { buildContentGraph } from "../content-graph.ts";
 import { computeReadingTimeMinutes } from "../reading-time.ts";
-import { CONTENT_DIR, IMAGES_DIR } from "../lib/paths.ts";
+import { CONTENT_DIR, FAMILIES_PATH, IMAGES_DIR } from "../lib/paths.ts";
 import { PAPERS_INDEX_PATH } from "../lib/paths.ts";
 import { loadIndexEntries, paperYears as papersIndexYears, sourceKeyMap } from "../lib/papers-index.ts";
 import type { RawIndexEntry } from "../lib/papers-index.ts";
@@ -83,6 +83,8 @@ interface RawContextInput {
     indexEntries: RawIndexEntry[];
     /** Raw content/tags.yaml text, or `null` if the file does not exist. */
     tagsYamlText: string | null;
+    /** Raw content/families.yaml text, or `null` if the file does not exist. */
+    familiesYamlText: string | null;
     /** Paths relative to content/images/, POSIX-separated. */
     imagePaths: string[];
     authorRecords: AuthorRecord[];
@@ -339,6 +341,7 @@ function buildContextCore(input: RawContextInput): ValidationContext {
         paperYears,
         atlasBySlug,
         tagsYamlSlugs,
+        familiesYamlText: input.familiesYamlText,
         blogEntries,
         demoEntries,
         labEntries,
@@ -374,8 +377,9 @@ export function buildValidationContext(options: ValidateContentOptions = {}): Va
 
     const imagePaths = listFilesRecursive(IMAGES_DIR);
     const authorRecords = loadAuthorsYaml();
+    const familiesYamlText = existsSync(FAMILIES_PATH) ? readFileSync(FAMILIES_PATH, "utf-8") : null;
 
-    return buildContextCore({
+    const ctx = buildContextCore({
         algorithms,
         models,
         concepts,
@@ -385,10 +389,15 @@ export function buildValidationContext(options: ValidateContentOptions = {}): Va
         labs,
         indexEntries,
         tagsYamlText,
+        familiesYamlText,
         imagePaths,
         authorRecords,
         includeDrafts,
     });
+    if (familiesYamlText === null) {
+        ctx.loaderDiagnostics.push({ level: "error", message: "[content/families.yaml] file is missing" });
+    }
+    return ctx;
 }
 
 // ── In-memory builder (tests) ────────────────────────────────────────────────
@@ -410,6 +419,8 @@ export interface CreateContextInput {
     indexEntries?: RawIndexEntry[];
     /** Raw content/tags.yaml text; omit or pass `null` to simulate an absent file. */
     tagsYaml?: string | null;
+    /** Raw content/families.yaml text; omit or pass `null` to skip the families rule. */
+    families?: string | null;
     /** Fixture image paths (relative to content/images/, POSIX-separated) — backs `ctx.imageExists`. */
     images?: string[];
     /** Fixture docs/papers/authors.yaml rows — backs `ctx.authorIds`. */
@@ -431,6 +442,7 @@ export function createTestContext(input: CreateContextInput = {}): ValidationCon
         labs: input.labs ?? [],
         indexEntries: input.indexEntries ?? [],
         tagsYamlText: input.tagsYaml ?? null,
+        familiesYamlText: input.families ?? null,
         imagePaths: input.images ?? [],
         authorRecords: input.authorRecords ?? [],
         includeDrafts: input.includeDrafts ?? false,

@@ -93,17 +93,18 @@ export function paperYears(entries: RawIndexEntry[]): Map<string, number> {
     return years;
 }
 
-/** Map<paperId, cites> — raw `cites:` list (unfiltered/unresolved ids, defaulting
- *  to `[]` when absent) for entries with kind "paper" (or absent). Callers that
- *  need only registry-resolved ids (e.g. scripts/build/scholarly.ts) filter
- *  against the known id set themselves. */
+/** Map<paperId, cites> — raw `cites:` list (unfiltered/unresolved ids) for entries
+ *  with kind "paper" (or absent) that have the key. A paper without it is not in
+ *  the map: nothing is known about what it cites, which `cites: []` (no
+ *  registered paper) is not. Callers that need only registry-resolved ids
+ *  (e.g. scripts/build/scholarly.ts) filter against the known id set themselves. */
 export function paperCites(entries: RawIndexEntry[]): Map<string, string[]> {
     const cites = new Map<string, string[]>();
     for (const e of entries) {
         if (!e.id) continue;
         const kind = e.kind ?? "paper";
         if (kind !== "paper") continue;
-        cites.set(e.id, e.cites ?? []);
+        if (Array.isArray(e.cites)) cites.set(e.id, e.cites);
     }
     return cites;
 }

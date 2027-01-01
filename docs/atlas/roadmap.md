@@ -41,7 +41,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M8 Atlas gaps | Every page reachable, including the laser field | done |
 | M9 Private drafts | Blog ideas on the site behind Cloudflare Access, Clerk removed | done |
 | M10 Softer dark theme | Neutral grey instead of near-black, in `@vitavision/ui` 0.14.5 | done |
-| M11 Families and connections | Method families as clusters, a timeline, paths between two items | next |
+| M11 Families and connections | Method families as clusters, a timeline, paths between two items | done |
 | M12 People, papers, narrative links | Full citation data, filters by family and task, shared stops | next |
 | M13 Blog drafts | Six full drafts under `/private` | done, the owner reviews and publishes |
 | M14 Two narratives | Subpixel accuracy; locate, measure, guide | next |

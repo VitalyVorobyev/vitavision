@@ -166,6 +166,8 @@ Additionally check the multi-source rule: at least 3 of the 5 sections must draw
 
 Opus assembles `--- frontmatter --- \n <body string from Sonnet>` and calls `Write` once. Frontmatter `prerequisites` (this concept's own dependencies on other concepts) and any `relations[]` entries (concept-to-concept lineage, e.g. `alternative_formulation_of`) come from the notes' `Connections` sections, NOT from the body string. Do not add a forward link to the algorithm/model pages that use this concept — those pages carry it in their own `prerequisites`, and the build derives this page's `usedBy` bucket automatically.
 
+Add the slug to one family in `content/families.yaml` (every published page belongs to exactly one).
+
 ### Step 6 — Verify
 
 ```bash

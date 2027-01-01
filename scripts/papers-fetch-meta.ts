@@ -327,11 +327,10 @@ async function main(): Promise<void> {
     if (arxivId) lines.push(`  arxiv: "${arxivId}"`);
     if (doi) lines.push(`  doi: "${doi}"`);
     lines.push(`  pdf: ${candidateId}.pdf`);
+    // No key when OpenAlex has no reference list: `cites: []` would claim one was read.
     if (citesLines.length > 0) {
         lines.push("  cites:");
         lines.push(...citesLines);
-    } else {
-        lines.push("  cites: []");
     }
     lines.push("  notes: # TODO: add notes");
 

@@ -3,6 +3,8 @@
 // have a single implementation.
 
 import { Link } from "react-router";
+import { EDGE_TYPES, type EdgeType } from "../../lib/atlas/edgeTypes.ts";
+import { focusHref } from "../../lib/atlas/graphLinks.ts";
 import { getNeighbors, shortTitle } from "../../lib/atlas/graphNeighbors.ts";
 import { contentGraph } from "../../generated/content-graph.ts";
 import { KIND_TEXT_CLASSES, KIND_LABEL } from "./cardText.ts";
@@ -26,7 +28,7 @@ export function NewBadge({ date }: { date: string }) {
 export function GraphChip({ slug }: { slug: string }) {
     return (
         <Link
-            to={`/atlas?view=graph&focus=${slug}`}
+            to={focusHref(slug)}
             className="relative z-[1] shrink-0 w-6 h-6 grid place-items-center rounded-control border border-line bg-surface text-fg-muted transition-colors hover:text-signal hover:border-signal/40 hover:bg-signal/10"
             title="Open in graph explorer"
             aria-label="Open in graph explorer"
@@ -82,25 +84,28 @@ export function CardMeta({
     );
 }
 
+/** What the relation line may show: the first of these the page has. */
+const LINE_TYPES: readonly EdgeType[] = [
+    "generalized_by",
+    "extended_by",
+    "alternative_formulation_of",
+    "parallel_foundation_with",
+    "compared_with",
+];
+
 /**
- * Bottom relation line: `→ extended by A · B · C +N`. Prefers the `extended_by`
- * bucket, falls back to `compared_with`. Each name links to the target's
- * canonical `/atlas/<slug>` page (kind-agnostic — a relation target may be an
+ * Bottom relation line: `→ extended by A · B · C +N`, for the first of `LINE_TYPES` the page has.
+ * Each name links to the target in the graph (kind-agnostic — a relation target may be an
  * algorithm, model, or concept).
  */
 export function RelationLine({ slug }: { slug: string }) {
-    const neighbors = getNeighbors(slug);
-    if (!neighbors) return null;
-
-    const { extended_by, compared_with } = neighbors;
-    const [label, targetSlugs] =
-        extended_by.length > 0
-            ? (["extended by", extended_by] as const)
-            : compared_with.length > 0
-              ? (["compared with", compared_with] as const)
-              : (["", [] as string[]] as const);
-
-    if (targetSlugs.length === 0) return null;
+    const neighbors = getNeighbors(slug) ?? [];
+    const targetsOf = (type: EdgeType) =>
+        neighbors.filter((n) => n.links.some((l) => l.type === type && l.direction === "out")).map((n) => n.slug);
+    const type = LINE_TYPES.find((t) => targetsOf(t).length > 0);
+    if (type === undefined) return null;
+    const label = EDGE_TYPES[type].heading.out.toLowerCase();
+    const targetSlugs = targetsOf(type);
 
     const shown = targetSlugs.slice(0, 3);
     const extra = targetSlugs.length - shown.length;
@@ -115,7 +120,7 @@ export function RelationLine({ slug }: { slug: string }) {
                     return (
                         <span key={targetSlug} className="flex items-center gap-1">
                             <Link
-                                to={`/atlas?view=graph&focus=${targetSlug}`}
+                                to={focusHref(targetSlug)}
                                 className="relative z-[1] text-fg font-medium truncate hover:underline"
                                 onClick={(e) => e.stopPropagation()}
                             >

@@ -39,6 +39,8 @@
     --graph-rel-compare: hsl(215 16% 44%);
     --graph-rel-flow: hsl(215 25% 45%);
     --graph-rel-learn: hsl(191 55% 32%);
+    --graph-rel-lineage: hsl(226 48% 44%);
+    --graph-rel-practice: hsl(160 55% 26%);
 
     /* ── Atlas graph: entry kinds ─────────────────────────────────────────── */
     --graph-icon-tint-algorithm: hsl(191 55% 32%);
@@ -123,6 +125,8 @@
     --graph-rel-compare: hsl(215 18% 62%);
     --graph-rel-flow: hsl(215 30% 72%);
     --graph-rel-learn: hsl(191 60% 62%);
+    --graph-rel-lineage: hsl(226 75% 78%);
+    --graph-rel-practice: hsl(156 42% 62%);
 
     --graph-icon-tint-algorithm: hsl(191 55% 68%);
     --graph-icon-tint-model: hsl(263 60% 76%);

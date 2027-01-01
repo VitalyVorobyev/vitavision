@@ -20,6 +20,7 @@
     "papers:fetch-meta": "bun run scripts/papers-fetch-meta.ts",
     "papers:query": "bun run scripts/papers-query.ts",
     "papers:backfill-authors": "bun run scripts/papers-backfill-authors.ts",
+    "papers:backfill-cites": "bun run scripts/papers-backfill-cites.ts",
     "sources:fetch-doc": "bun run scripts/sources-fetch-doc.ts",
     "sources:fetch-repo": "bun run scripts/sources-fetch-repo.ts",
     "vault:build": "bun run scripts/atlas-vault-build.ts",

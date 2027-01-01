@@ -99,6 +99,7 @@ const scholarly: ScholarlyIndex = {
             primaryPages: ["resnet"],
             citingPages: ["alpha-model", "beta-concept"],
             cites: ["krizhevsky2012-alexnet", "simonyan2014-vgg"],
+            citesKnown: true,
             citedBy: citedByIds,
             narratives: [{ slug: "n1", title: "Where Did the Inductive Bias Go?", via: "page" }],
             usedIn: [
@@ -110,6 +111,7 @@ const scholarly: ScholarlyIndex = {
             primaryPages: [],
             citingPages: [],
             cites: [],
+            citesKnown: true,
             citedBy: ["he2016-resnet"],
             narratives: [],
             usedIn: [],
@@ -118,11 +120,20 @@ const scholarly: ScholarlyIndex = {
             primaryPages: [],
             citingPages: [],
             cites: [],
+            citesKnown: true,
             citedBy: ["he2016-resnet"],
             narratives: [],
             usedIn: [],
         },
-        "he2017-maskrcnn": { primaryPages: [], citingPages: [], cites: [], citedBy: [], narratives: [], usedIn: [] },
+        "he2017-maskrcnn": {
+            primaryPages: [],
+            citingPages: [],
+            cites: [],
+            citesKnown: true,
+            citedBy: [],
+            narratives: [],
+            usedIn: [],
+        },
         ...Object.fromEntries(
             citedByIds.map((id) => [
                 id,
@@ -130,6 +141,7 @@ const scholarly: ScholarlyIndex = {
                     primaryPages: [],
                     citingPages: [],
                     cites: ["he2016-resnet"],
+                    citesKnown: true,
                     citedBy: [],
                     narratives: [],
                     usedIn: [],
@@ -206,20 +218,55 @@ describe("PaperPage", () => {
         expect(pages.getByText("Detection")).toBeInTheDocument();
     });
 
-    it("shows the newest 8 'built upon by' papers and the rest on 'All'", () => {
+    it("draws the papers before and after it, each a link, within the steps asked for", () => {
+        renderAt("/papers/he2016-resnet?steps=1");
+        const chart = within(screen.getByRole("group", { name: "Citations by year" }));
+        expect(chart.getAllByRole("link")).toHaveLength(12);
+        expect(screen.getByText("12 papers")).toBeInTheDocument();
+        expect(
+            chart.getByRole("link", { name: /^ImageNet Classification .*, 2012, cited by this paper$/ }),
+        ).toHaveAttribute("href", "/papers/krizhevsky2012-alexnet");
+        expect(chart.getByRole("link", { name: /^Deep Residual Learning/ })).toHaveAttribute("aria-current", "page");
+        expect(
+            screen.getByText("A Citing Paper 0 cites Deep Residual Learning for Image Recognition"),
+        ).toBeInTheDocument();
+        // Nothing is two steps away, so there is nothing to choose.
+        expect(screen.queryByRole("radiogroup", { name: "Citation steps" })).not.toBeInTheDocument();
+    });
+
+    it("follows more citation steps on request", () => {
+        renderAt("/papers/krizhevsky2012-alexnet?steps=1");
+        const papersShown = () =>
+            within(screen.getByRole("group", { name: "Citations by year" })).getAllByRole("link").length;
+        expect(papersShown()).toBe(2);
+        fireEvent.click(screen.getByRole("radio", { name: "2" }));
+        expect(papersShown()).toBe(11);
+    });
+
+    it("lists the lineage on narrow screens: the newest 8 and the rest on 'All'", () => {
+        const wide = window.matchMedia;
+        vi.stubGlobal("matchMedia", (query: string) => ({ ...wide(query), matches: false }));
         renderAt("/papers/he2016-resnet");
+        vi.stubGlobal("matchMedia", wide);
         const lineage = within(screen.getByRole("region", { name: "Lineage" }));
+        expect(lineage.queryByRole("group", { name: "Citations by year" })).not.toBeInTheDocument();
+        expect(
+            lineage.getByRole("link", { name: "ImageNet Classification with Deep Convolutional Neural Networks" }),
+        ).toHaveAttribute("href", "/papers/krizhevsky2012-alexnet");
         expect(lineage.getByText("A Citing Paper 7")).toBeInTheDocument();
         expect(lineage.queryByText("A Citing Paper 0")).not.toBeInTheDocument();
         fireEvent.click(lineage.getByRole("button", { name: "All 9" }));
         expect(lineage.getByText("A Citing Paper 0")).toBeInTheDocument();
     });
 
-    it("links the papers it builds on", () => {
-        renderAt("/papers/he2016-resnet");
-        expect(
-            screen.getByRole("link", { name: "ImageNet Classification with Deep Convolutional Neural Networks" }),
-        ).toHaveAttribute("href", "/papers/krizhevsky2012-alexnet");
+    it("says so when no reference list of the paper was read", () => {
+        const row = scholarly.papers["he2017-maskrcnn"]!;
+        row.citesKnown = false;
+        renderAt("/papers/he2017-maskrcnn");
+        row.citesKnown = true;
+        const lineage = within(screen.getByRole("region", { name: "Lineage" }));
+        expect(lineage.getByRole("heading", { name: "Builds on" })).toBeInTheDocument();
+        expect(lineage.getByText("No citation data")).toBeInTheDocument();
     });
 
     it("lists the labs, posts and demos using it, with their kind", () => {

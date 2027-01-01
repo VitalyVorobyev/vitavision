@@ -1,13 +1,11 @@
 // CenterCard — compact focused-node card at the layout's center. Details
-// live in FocusedEntryPanel; this card is just the canvas anchor + link to
-// the full page. Extracted from GraphExplorer.tsx.
+// live in FocusedEntryPanel; this card is the canvas anchor + link to the full page.
 
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
-import { getFocusEntry } from "../../../lib/atlas/focusEntry.ts";
+import { entryMeta, getFocusEntry } from "../../../lib/atlas/focusEntry.ts";
 import { GG, KIND_ACCENT, KIND_LABEL, type Layout } from "../../../lib/atlas/graphLayout.ts";
 import { EntryIcon } from "../EntryIcon.tsx";
-import { shortTitle } from "../../../lib/atlas/graphNeighbors.ts";
 
 export interface CenterCardProps {
     slug: string;
@@ -18,14 +16,14 @@ export function CenterCard({ slug, layout }: CenterCardProps) {
     const entry = getFocusEntry(slug);
     if (!entry) return null;
 
-    const { node, kind, fm } = entry;
-    const year = (fm as { year?: number }).year;
+    const { node, kind } = entry;
+    const { year } = entryMeta(slug);
 
     return (
         <Link
             to={node.path}
             aria-label={`Open ${node.title}`}
-            className="absolute group cursor-pointer rounded-xl border-2 border-line-strong bg-surface shadow-[0_12px_32px_-12px_rgba(15,23,42,0.22)] flex items-center gap-2.5 px-3 transition-colors hover:border-signal overflow-hidden"
+            className="absolute group cursor-pointer rounded-xl border-2 border-signal bg-surface flex items-center gap-2.5 px-3 transition-colors hover:bg-raised overflow-hidden"
             style={{
                 left: layout.cx - GG.centerW / 2,
                 top: layout.cy - GG.centerH / 2,
@@ -40,7 +38,7 @@ export function CenterCard({ slug, layout }: CenterCardProps) {
             />
             <EntryIcon slug={slug} kind={kind} size={28} />
             <div className="min-w-0 flex-1">
-                <div className="text-[9px] uppercase tracking-[0.1em] text-fg-muted leading-none mb-0.5">
+                <div className="text-[12px] text-fg-muted leading-none mb-1">
                     {KIND_LABEL[kind]}
                     {year != null && (
                         <>
@@ -49,7 +47,7 @@ export function CenterCard({ slug, layout }: CenterCardProps) {
                         </>
                     )}
                 </div>
-                <div className="text-[13px] font-semibold text-fg leading-tight">{shortTitle(node.title)}</div>
+                <div className="line-clamp-3 pr-4 text-[13px] font-semibold text-fg leading-tight">{node.title}</div>
             </div>
         </Link>
     );

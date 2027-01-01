@@ -1,31 +1,16 @@
 // Graph canvas theme tokens — extracted from GraphExplorer.tsx.
 //
-// Maps relation keys / entry kinds to the `--graph-*` CSS custom properties
-// defined in the site's stylesheet, so both GraphExplorer and other graph
-// canvases (e.g. NarrativeCanvas) resolve the same tokens the same way.
+// Maps the narrative edge keys / entry kinds to the `--graph-*` CSS custom properties defined in
+// the site's stylesheet. The Atlas relation types have their own definition: lib/atlas/edgeTypes.ts.
 
-export type GraphRelKey =
-    | "prerequisites"
-    | "extended_from"
-    | "compared_with"
-    | "extended_by"
-    | "feeds_into"
-    | "learned_by"
-    | "used_by"
-    | "fed_by"
-    | "learned_alternative_of";
+export type GraphRelKey = "prerequisites" | "compared_with" | "extended_by" | "feeds_into";
 
 /** relation key → `--graph-rel-*` custom property name (without `var()`). */
 export const GRAPH_REL_COLOR_VAR: Record<GraphRelKey, string> = {
     prerequisites: "--graph-rel-prereq",
-    extended_from: "--graph-rel-extend",
     compared_with: "--graph-rel-compare",
     extended_by: "--graph-rel-extend",
     feeds_into: "--graph-rel-flow",
-    learned_by: "--graph-rel-learn",
-    used_by: "--graph-rel-flow",
-    fed_by: "--graph-rel-flow",
-    learned_alternative_of: "--graph-rel-learn",
 };
 
 /** Resolved `var(--graph-rel-*)` color string for a relation key. */

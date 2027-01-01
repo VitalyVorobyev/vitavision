@@ -1,0 +1,33 @@
+# Method families of the Atlas: every published algorithm, model and concept page belongs to exactly one.
+# `domain` is the map region the family is drawn in; a member page may have another `domain` in its frontmatter.
+families:
+  - { id: image-operators, label: "Image operators and scale", domain: image-formation, pages: [convolution, image-gradient, structure-tensor, integral-image, non-maximum-suppression, image-pyramid, scale-space] }
+  - { id: local-features, label: "Corners and local features", domain: features, pages: [feature-descriptors, feature-matching, harris-corner-detector, shi-tomasi-corner-detector, fast-corner-detector, sift, surf, brief, orb, superpoint, xfeat, superglue, lightglue, loftr] }
+  - { id: edges-and-shapes, label: "Edges, lines and circles", domain: features, pages: [canny-edge-detector, trujillo-partial-area-edge, hough-transform, fitzgibbon-direct-ellipse-fit, loy-fast-radial-symmetry, ni-generalized-fast-radial-symmetry] }
+  - { id: optical-flow-and-tracking, label: "Optical flow and tracking", domain: features, pages: [optical-flow, horn-schunck, lucas-kanade, klt-tracker, black-anandan-robust-flow, raft] }
+  - { id: chessboard-corners, label: "Chessboard corners", domain: targets, pages: [chessboard-x-corner-detection, hessian-saddle-response, chess-corners, duda-radon-corners, pyramidal-blur-aware-xcorner, yang-sub-pixel-corner-fit, rochade, rufli-blurred-checkerboard-detection, gp-checkerboard-enhancement, mate-checkerboard-detector, ccdn-checkerboard-detector, wu-deep-checkerboard-detector] }
+  - { id: target-grids-and-codes, label: "Target grids and codes", domain: targets, pages: [topological-grid-recovery, shu-topological-grid, laureano-topological-chessboard, geiger-chessboard-detector, ocpad, puzzleboard, apriltag, aruco-fiducial-markers] }
+  - { id: camera-models, label: "Camera models", domain: calibration, pages: [pinhole-camera-model, camera-distortion-models, kannala-brandt-model, scaramuzza-omni-calibration, mei-rives-omni-calibration, steger-tilt-lens-camera-model] }
+  - { id: camera-calibration, label: "Camera calibration", domain: calibration, pages: [tsai-versatile-calibration, heikkila-four-step-calibration, zhang-planar-calibration, sturm-plane-based-calibration, kumar-generalized-rac, ccs-camera-calibration] }
+  - { id: hand-eye, label: "Hand-eye calibration", domain: calibration, pages: [hand-eye-calibration, tsai-lenz-handeye, horaud-dornaika-handeye, dornaika-robot-world-handeye, daniilidis-dual-quaternion-handeye, andreff-sfm-handeye] }
+  - { id: two-view-geometry, label: "Two-view geometry", domain: geometry, pages: [homography, epipolar-geometry, svd-null-space, dlt-normalisation, longuet-higgins-eight-point, fundamental-matrix-eight-point, nister-five-point, hartley-sturm-triangulation, geometric-bev] }
+  - { id: robust-estimation, label: "Robust estimation", domain: geometry, pages: [ransac, fischler-bolles-ransac, lo-ransac, raguram-usac, barath-magsac] }
+  - { id: rectification, label: "Stereo rectification", domain: geometry, pages: [stereo-rectification, hartley-projective-rectification, loop-zhang-rectification, pollefeys-polar-rectification, fusiello-compact-rectification] }
+  - { id: camera-pose, label: "Camera pose", domain: geometry, pages: [pose-estimation, lu-orthogonal-iteration, schweighofer-pinz-planar-pose, epnp, kneip-p3p, lambda-twist-p3p] }
+  - { id: object-pose, label: "Object pose", domain: geometry, pages: [object-pose-estimation, icp-registration, fpfh-sac-ia, point-pair-feature-matching, posecnn, pvnet, densefusion, dope, nocs, cosypose, megapose, foundationpose] }
+  - { id: slam-and-sfm, label: "SLAM and structure from motion", domain: geometry, pages: [visual-slam, bundle-adjustment, colmap, monoslam, ptam, msckf, kinectfusion, lsd-slam, svo, orb-slam, orb-slam2, orb-slam3, dso, vins-mono, droid-slam] }
+  - { id: feed-forward-3d, label: "Feed-forward 3D", domain: geometry, pages: [feed-forward-3d-reconstruction, dust3r, mast3r, vggt, depth-anything-3] }
+  - { id: depth, label: "Depth", domain: depth, pages: [monocular-depth-estimation, laser-triangulation, midas, dpt, depth-anything, depth-anything-v2] }
+  - { id: image-stitching, label: "Image stitching", domain: stitching, pages: [spatially-varying-image-stitching, gao-dual-homography-stitching, lin-sva-stitching, apap-image-stitching] }
+  - { id: visual-servoing-laws, label: "Visual servoing", domain: robot-guidance, pages: [visual-servoing, image-based-visual-servoing, hybrid-2-5d-visual-servoing, photometric-visual-servoing] }
+  - { id: robot-policies, label: "Robot policies", domain: robot-guidance, pages: [vision-language-action-models, rt-1, palm-e, rt-2, diffusion-policy, octo, openvla, pi0] }
+  - { id: templates-and-parts, label: "Templates and parts", domain: detection, pages: [fast-normalized-cross-correlation, shape-based-matching, viola-jones-detector, hog-descriptor, felzenszwalb-deformable-parts] }
+  - { id: object-detectors, label: "Object detectors", domain: detection, pages: [faster-rcnn, yolo-v1, fpn, retinanet, detr, rf-detr, owl-vit, grounding-dino] }
+  - { id: graph-segmentation, label: "Graph-based segmentation", domain: segmentation, pages: [energy-minimization, graph-cut-segmentation, grabcut-iterative-segmentation, felzenszwalb-graph-segmentation] }
+  - { id: semantic-segmentation, label: "Semantic segmentation", domain: segmentation, pages: [fcn-semantic-segmentation, unet-segmentation, deeplab-semantic-segmentation, bisenet, fast-scnn, segformer] }
+  - { id: mask-segmentation, label: "Masks and prompts", domain: segmentation, pages: [mask-rcnn, pointrend, maskformer, mask2former, ritm-interactive-segmentation, focalclick, sam, mobilesam] }
+  - { id: anomaly-detectors, label: "Anomaly detection", domain: anomaly-detection, pages: [visual-anomaly-detection, uninformed-students, patchcore, efficientad, asymmetric-student-teacher, anomalyclip] }
+  - { id: convolutional-backbones, label: "Convolutional backbones", domain: representation-learning, pages: [convolutional-neural-network, normalization, alexnet, vgg, googlenet, resnet, mobilenetv2, mobilenetv3, mnasnet, hrnet] }
+  - { id: vision-transformers, label: "Vision transformers", domain: representation-learning, pages: [attention-mechanism, positional-encoding, transformer, vit, deit, swin] }
+  - { id: self-supervision, label: "Self-supervision & distillation", domain: representation-learning, pages: [self-supervised-learning, knowledge-distillation, dino, dinov2, dinov3, mae] }
+  - { id: vision-language, label: "Vision and language", domain: representation-learning, pages: [vision-language-models, clip, siglip, siglip-2, blip, blip-2, flamingo, llava] }

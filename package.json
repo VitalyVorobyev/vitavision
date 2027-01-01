@@ -47,7 +47,7 @@
     "@vitavision/radsym": "^0.8.1",
     "@vitavision/ringgrid": "^0.20.4",
     "@vitavision/stage2d": "^0.17.0",
-    "@vitavision/ui": "^0.14.3",
+    "@vitavision/ui": "^0.14.5",
     "@vitavision/vision-metrology": "0.4.2",
     "@vitavision/workbench": "^0.3.4",
     "d3-delaunay": "^6.0.6",

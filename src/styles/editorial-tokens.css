@@ -170,4 +170,8 @@
     --ink-green: hsl(156 60% 55%);
     --ink-violet: hsl(263 70% 77%);
     --ink-slate: hsl(215 20% 66%);
+
+    --scholar-recognition: #3b7cc4;
+    --scholar-representation: #8b63d3;
+    --scholar-calibration: #c1517f;
 }

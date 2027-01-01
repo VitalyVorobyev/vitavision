@@ -40,7 +40,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M7 Camera calibration in the browser | Target to intrinsics with an error report | done (#308) |
 | M8 Atlas gaps | Every page reachable, including the laser field | done |
 | M9 Private drafts | Blog ideas on the site behind Cloudflare Access, Clerk removed | done |
-| M10 Softer dark theme | Neutral grey instead of near-black, in `@vitavision/ui` | in progress |
+| M10 Softer dark theme | Neutral grey instead of near-black, in `@vitavision/ui` 0.14.5 | done |
 | M11 Families and connections | Method families as clusters, a timeline, paths between two items | next |
 | M12 People, papers, narrative links | Full citation data, filters by family and task, shared stops | next |
 | M13 Blog drafts | Six full drafts under `/private` | next |

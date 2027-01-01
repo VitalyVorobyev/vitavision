@@ -395,7 +395,7 @@ article pre.shiki {
 }
 
 .dark article pre.shiki {
-    background-color: var(--shiki-dark-bg) !important;
+    background-color: var(--surface) !important;
 }
 
 /* --------------------------------------------------------------------------

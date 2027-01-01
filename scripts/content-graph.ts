@@ -62,7 +62,6 @@ export interface ContentEntry {
     type: NodeType;
     title: string;
     summary: string;
-    draft?: boolean;
     prerequisites?: string[];
     failureModes?: string[];
     relations?: TypedRelation[];
@@ -159,7 +158,6 @@ export function buildContentGraph(entries: ContentEntry[]): ContentGraph {
             title: e.title,
             summary: e.summary,
             path: nodePath(e.slug, e.type),
-            draft: e.draft === true,
         };
         forward[e.slug] = emptyForward();
         reverse[e.slug] = emptyReverse();

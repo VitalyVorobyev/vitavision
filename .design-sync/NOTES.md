@@ -54,10 +54,8 @@ on every re-sync.
 
 ## Deliberately excluded
 
-- **RelationsSidebar / RelationshipPanel** — reaches Clerk via
-  `src/lib/auth/useIsAdmin.ts` (`useUser`), which throws outside a `ClerkProvider`.
-  The publishable key lives only in gitignored `.env.local`, so wiring it would mean
-  committing a key. Add it later only if the key is sourced some other way.
+- **RelationsSidebar / RelationshipPanel** — left out while it needed the sign-in provider. That is
+  gone, so nothing known stops it from being added.
 - **Lab run page / canvas / WASM components**, `TargetPreview` included — coupled to the Zustand
   store, the stage2d image stage, or WASM workers; they cannot render standalone in the design
   agent's runtime.
@@ -235,7 +233,7 @@ passes on everything is worse than no check, because it buys false confidence.
   breaks the `tsc` step loudly (good), but a *new* component worth syncing will never
   appear on its own — the entry is a hand-curated list.
 - **Coupling can change under you.** A component that is standalone today starts
-  throwing the moment someone adds a store/WASM/stage2d/Clerk import to it or to one of
+  throwing the moment someone adds a store/WASM/stage2d import to it or to one of
   its children. Symptom is `[RENDER] root empty` on a component that used to pass —
   i.e. a blank card with a clean log, the most expensive failure mode here.
   `bun run ds:validate` (`scripts/validate-ds-boundary.ts`) now guards this in CI: it

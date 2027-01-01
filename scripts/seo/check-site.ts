@@ -6,13 +6,14 @@
  * Every sitemap URL must answer 200 without a redirect and carry one title, one
  * description, its own canonical link and a reachable share image; unknown URLs must
  * answer 404, and the lab run pages and /editor 200 with a noindex tag. --sample N checks
- * N pages spread over the sitemap. --smoke checks one page of each kind and retries for up
+ * N pages spread over the sitemap. On the production host, /private must answer with a redirect to
+ * the Cloudflare Access login; a local build has no Access in front of it. --smoke checks one page of each kind and retries for up
  * to 5 minutes, for use right after a deployment.
  */
 import { parseArgs } from "node:util";
 import { SITE_URL } from "../../src/lib/content/publication.ts";
 import { labRunPath, RUN_LABS } from "../../src/lib/labRunLink.ts";
-import { onBase, pageProblems, readHead, sample, sitemapUrls, smokeUrls } from "./site-check.ts";
+import { accessProblems, onBase, pageProblems, readHead, sample, sitemapUrls, smokeUrls } from "./site-check.ts";
 
 const CONCURRENCY = 16;
 const REQUEST_TIMEOUT_MS = 20_000;
@@ -21,6 +22,8 @@ const SMOKE_INTERVAL_MS = 10_000;
 /** Pages outside the sitemap that must answer 200 and stay out of search results. */
 const NOINDEX_PATHS = ["/editor", ...Object.keys(RUN_LABS).map(labRunPath)];
 const NOT_FOUND_PATHS = ["/nope-xyz", "/assets/nope.js"];
+/** Behind Cloudflare Access, which answers before the file is looked up: the draft need not exist. */
+const ACCESS_PATHS = ["/private", "/private/drafts.json", "/private/drafts/any.json"];
 
 const { values: options, positionals } = parseArgs({
     allowPositionals: true,
@@ -94,8 +97,15 @@ async function checkSite(): Promise<{ checked: string; failures: string[] }> {
             return status === 404 ? [] : [`status ${status}, expected 404`];
         }),
     );
+    const accessPaths = baseUrl === SITE_URL ? ACCESS_PATHS : [];
+    await forEachConcurrently(accessPaths, (path) =>
+        check(path, async () => {
+            const { status, headers } = await get(SITE_URL + path);
+            return accessProblems(status, headers.get("location"));
+        }),
+    );
     return {
-        checked: `${urls.length} of ${all.length} pages, ${images.size} share images, ${NOINDEX_PATHS.length} noindex pages, ${NOT_FOUND_PATHS.length} unknown URLs`,
+        checked: `${urls.length} of ${all.length} pages, ${images.size} share images, ${NOINDEX_PATHS.length} noindex pages, ${NOT_FOUND_PATHS.length} unknown URLs, ${accessPaths.length} private paths`,
         failures,
     };
 }

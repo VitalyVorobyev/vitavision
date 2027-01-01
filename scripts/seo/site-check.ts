@@ -79,6 +79,13 @@ export function smokeUrls(urls: string[]): string[] {
     return [...byKind.values()];
 }
 
+/** What is wrong with the answer to a request without a session for a path that Cloudflare Access guards. */
+export function accessProblems(status: number, location: string | null): string[] {
+    const host = location && URL.canParse(location) ? new URL(location).hostname : "";
+    if (status >= 300 && status < 400 && host.endsWith(".cloudflareaccess.com")) return [];
+    return [`status ${status} ${location ?? ""}`.trimEnd() + ", expected a redirect to the Access login"];
+}
+
 /** The address to request for a production URL when the site is served from `baseUrl`. */
 export function onBase(url: string, siteUrl: string, baseUrl: string): string {
     return url === siteUrl || url.startsWith(`${siteUrl}/`) ? baseUrl + url.slice(siteUrl.length) : url;

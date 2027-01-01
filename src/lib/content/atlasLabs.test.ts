@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { LabIndexEntry } from "./schema.ts";
 import { buildAtlasLabIndex } from "./atlasLabs.ts";
 
-function lab(slug: string, relatedAtlas: string[], draft = false): LabIndexEntry {
+function lab(slug: string, relatedAtlas: string[]): LabIndexEntry {
     return {
         slug,
         frontmatter: {
@@ -14,7 +14,6 @@ function lab(slug: string, relatedAtlas: string[], draft = false): LabIndexEntry
             mode: "external",
             links: { repo: `https://github.com/example/${slug}`, docs: "https://example.org/" },
             relatedAtlas,
-            ...(draft && { draft }),
         },
     };
 }
@@ -30,8 +29,8 @@ describe("buildAtlasLabIndex", () => {
         expect(index.get("unlisted")).toBeUndefined();
     });
 
-    it("skips draft labs and repeated slugs", () => {
-        const index = buildAtlasLabIndex([lab("a", ["zhang", "zhang"]), lab("hidden", ["zhang"], true)]);
+    it("skips repeated slugs", () => {
+        const index = buildAtlasLabIndex([lab("a", ["zhang", "zhang"])]);
         expect(index.get("zhang")?.map((l) => l.slug)).toEqual(["a"]);
     });
 });

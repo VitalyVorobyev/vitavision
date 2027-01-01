@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { absoluteUrl, buildAlgorithmJsonLd, canonicalPath, shareImagePath } from "./publication.ts";
-import type { AlgorithmFrontmatterSerialized } from "./schema.ts";
 
 describe("page addresses", () => {
     it("builds absolute URLs on the production origin", () => {
@@ -25,7 +24,7 @@ describe("page addresses", () => {
 
     it("identifies a page in JSON-LD by its absolute URL", () => {
         const frontmatter = { title: "T", summary: "S", date: "2026-01-01", tags: [] };
-        const jsonLd = buildAlgorithmJsonLd(frontmatter as unknown as AlgorithmFrontmatterSerialized, "t");
+        const jsonLd = buildAlgorithmJsonLd(frontmatter, "t");
         expect(jsonLd.mainEntityOfPage).toEqual({ "@type": "WebPage", "@id": "https://vitavision.dev/atlas/t" });
         expect(jsonLd.image).toBe("https://vitavision.dev/og/atlas/t.png");
     });

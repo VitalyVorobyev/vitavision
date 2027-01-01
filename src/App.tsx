@@ -12,18 +12,12 @@ import "./index.css";
 import { MotionConfig, useReducedMotion } from "motion/react";
 import { Toaster, TooltipProvider } from "@vitavision/ui";
 import { HelmetProvider } from "react-helmet-async";
-import { ClerkProvider, SignIn, AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
 import { PapersProvider } from "./lib/atlas/papersIndex.tsx";
 import { AuthorsProvider } from "./lib/atlas/authorsIndex.tsx";
 import { ScholarlyProvider } from "./lib/atlas/scholarlyIndex.tsx";
 import { type StaticContentContextValue } from "./lib/content/ssr-content.tsx";
 import { isRunLab } from "./lib/labRunLink.ts";
 import { StaticContentProvider } from "./lib/content/StaticContentProvider.tsx";
-
-const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined;
-if (!PUBLISHABLE_KEY) {
-    throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY environment variable. Add it to .env.local.");
-}
 
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -40,10 +34,8 @@ const EditorRedirect = lazy(() => import("./pages/EditorRedirect"));
 const TargetGenerator = lazy(() => import("./pages/TargetGenerator"));
 const Calibrate = lazy(() => import("./pages/Calibrate"));
 const About = lazy(() => import("./pages/About"));
-const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
-const AdminDrafts = lazy(() => import("./pages/admin/Drafts"));
-const AdminUsers = lazy(() => import("./pages/admin/Users"));
-const AdminAnalytics = lazy(() => import("./pages/admin/Analytics"));
+const PrivateDrafts = lazy(() => import("./pages/PrivateDrafts"));
+const PrivatePost = lazy(() => import("./pages/PrivatePost"));
 
 function LegacyAtlasRedirect() {
     const { slug } = useParams<{ slug: string }>();
@@ -97,21 +89,9 @@ function AppLayout() {
                             <Route path="/tools/target-generator" element={<TargetGenerator />} />
                             <Route path="/tools/calibrate" element={<Calibrate />} />
                             <Route path="/about" element={<About />} />
-                            <Route
-                                path="/sign-in/*"
-                                element={
-                                    <div className="flex flex-1 items-center justify-center py-20">
-                                        <SignIn routing="path" path="/sign-in" />
-                                    </div>
-                                }
-                            />
-                            <Route path="/sso-callback" element={<AuthenticateWithRedirectCallback />} />
-                            <Route path="/admin" element={<AdminLayout />}>
-                                <Route index element={<Navigate to="/admin/drafts" replace />} />
-                                <Route path="drafts" element={<AdminDrafts />} />
-                                <Route path="users" element={<AdminUsers />} />
-                                <Route path="analytics" element={<AdminAnalytics />} />
-                            </Route>
+                            {/* Blog drafts. Cloudflare Access guards these paths (docs/private-area.md). */}
+                            <Route path="/private" element={<PrivateDrafts />} />
+                            <Route path="/private/blog/:slug" element={<PrivatePost />} />
                             <Route path="*" element={<NotFound />} />
                         </Routes>
                     </Suspense>
@@ -128,27 +108,25 @@ function App({ ssrSnapshot = {} }: { ssrSnapshot?: StaticContentContextValue }) 
     const skipAnimations = useReducedMotion() ?? false;
 
     return (
-        <ClerkProvider publishableKey={PUBLISHABLE_KEY!}>
-            <HelmetProvider>
-                <StaticContentProvider value={ssrSnapshot}>
-                    {/* ui's ThemeToggle, Tooltip and InfoHint throw without it. */}
-                    <TooltipProvider>
-                        <PapersProvider>
-                            <AuthorsProvider>
-                                <ScholarlyProvider>
-                                    <Router>
-                                        <MotionConfig skipAnimations={skipAnimations}>
-                                            <AppLayout />
-                                        </MotionConfig>
-                                    </Router>
-                                </ScholarlyProvider>
-                            </AuthorsProvider>
-                        </PapersProvider>
-                        <Toaster />
-                    </TooltipProvider>
-                </StaticContentProvider>
-            </HelmetProvider>
-        </ClerkProvider>
+        <HelmetProvider>
+            <StaticContentProvider value={ssrSnapshot}>
+                {/* ui's ThemeToggle, Tooltip and InfoHint throw without it. */}
+                <TooltipProvider>
+                    <PapersProvider>
+                        <AuthorsProvider>
+                            <ScholarlyProvider>
+                                <Router>
+                                    <MotionConfig skipAnimations={skipAnimations}>
+                                        <AppLayout />
+                                    </MotionConfig>
+                                </Router>
+                            </ScholarlyProvider>
+                        </AuthorsProvider>
+                    </PapersProvider>
+                    <Toaster />
+                </TooltipProvider>
+            </StaticContentProvider>
+        </HelmetProvider>
     );
 }
 

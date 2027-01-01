@@ -5,7 +5,6 @@ import AtlasGraphView from "../components/algorithms/AtlasGraphView.tsx";
 import AtlasNarrativesView from "../components/algorithms/AtlasNarrativesView.tsx";
 import AtlasPeopleView from "../components/people/AtlasPeopleView.tsx";
 import AtlasPapersView from "../components/papersIndex/AtlasPapersView.tsx";
-import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
 import useMediaQuery from "../hooks/useMediaQuery.ts";
 
 export default function AlgorithmIndex() {
@@ -16,10 +15,9 @@ export default function AlgorithmIndex() {
 
     // Per handoff: `lg` and up (≥1024px) = sidebar layout; below = sheet layout.
     const isDesktop = useMediaQuery("(min-width: 1024px)", true);
-    const isAdmin = useIsAdmin();
 
     if (filters.view === "narratives") {
-        return <AtlasNarrativesView isDesktop={isDesktop} view={filters.view} setView={setView} isAdmin={isAdmin} />;
+        return <AtlasNarrativesView isDesktop={isDesktop} view={filters.view} setView={setView} />;
     }
 
     if (filters.view === "graph") {
@@ -37,7 +35,6 @@ export default function AlgorithmIndex() {
     return (
         <AtlasCatalogView
             isDesktop={isDesktop}
-            isAdmin={isAdmin}
             filters={filters}
             setKind={setKind}
             setQuery={setQuery}

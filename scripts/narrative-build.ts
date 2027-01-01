@@ -306,7 +306,7 @@ export function resolveNarrative(
 /** Build the slim NarrativeIndexEntry (card/listing data) for one resolved narrative. */
 export function buildNarrativeIndexEntry(
     slug: string,
-    fm: { title: string; summary: string; tagline?: string; date: string; draft?: boolean },
+    fm: { title: string; summary: string; tagline?: string; date: string },
     resolved: ResolvedNarrative,
     stepsCount: number,
 ): NarrativeIndexEntry {
@@ -319,7 +319,6 @@ export function buildNarrativeIndexEntry(
         summary: fm.summary,
         ...(fm.tagline !== undefined ? { tagline: fm.tagline } : {}),
         date: fm.date,
-        ...(fm.draft === true ? { draft: true } : {}),
         stats: { nodes: resolved.nodes.length, steps: stepsCount, debt },
         areas: resolved.areas,
         preview,

@@ -95,7 +95,7 @@ export interface ValidationContext {
     /** Full (draft-inclusive) slug namespace — used for relationship-field resolution. */
     knownSlugs: Set<string>;
     fullGraph: ContentGraph;
-    /** Published-only graph (or `options.publishedGraph`, when supplied) — used for cycle detection. */
+    /** Graph of the validated set (published pages, plus drafts under includeDrafts) — used for cycle detection. */
     graph: ContentGraph;
 
     sourceIndex: Map<string, IndexEntry>;

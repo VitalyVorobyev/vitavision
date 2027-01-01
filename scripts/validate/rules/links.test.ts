@@ -91,4 +91,31 @@ describe("linksRule", () => {
         });
         expect(linksRule(ctx)).toEqual([]);
     });
+
+    it("resolves /private/blog/<slug> only from a draft to a draft", () => {
+        const blog = (file: string, content: string, draft: boolean): MarkdownDirEntry => ({
+            file,
+            slug: file.replace(/\.md$/, ""),
+            data: { title: "T", date: "2020-01-01", summary: "S", tags: ["cv"], ...(draft && { draft }) },
+            content,
+        });
+        const ctx = createTestContext({
+            blog: [
+                blog("idea.md", "[ok](/private/blog/other) [live](/private/blog/live) [no](/private/blog/ghost)", true),
+                blog("other.md", "body", true),
+                blog("live.md", "[leak](/private/blog/other)", false),
+            ],
+        });
+        expect(linksRule(ctx)).toEqual([
+            {
+                level: "error",
+                message: "[idea.md] broken link: /private/blog/live (the post is published, use /blog/live)",
+            },
+            { level: "error", message: "[idea.md] broken link: /private/blog/ghost (blog slug not found)" },
+            {
+                level: "error",
+                message: "[live.md] broken link: /private/blog/other (a published page links to a draft)",
+            },
+        ]);
+    });
 });

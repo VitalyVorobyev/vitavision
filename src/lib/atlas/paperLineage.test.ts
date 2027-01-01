@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { primaryPagesLineage } from "./paperLineage.ts";
 import type { ContentGraph } from "../../generated/content-graph.ts";
 
-function node(slug: string, draft = false): ContentGraph["nodes"][string] {
-    return { slug, type: "algorithm", title: `Title of ${slug}`, summary: "", path: `/atlas/${slug}`, draft };
+function node(slug: string): ContentGraph["nodes"][string] {
+    return { slug, type: "algorithm", title: `Title of ${slug}`, summary: "", path: `/atlas/${slug}` };
 }
 
 const graph: ContentGraph = {
@@ -13,7 +13,7 @@ const graph: ContentGraph = {
         successor: node("successor"),
         peer: node("peer"),
         extender: node("extender"),
-        hidden: node("hidden", true),
+        // "hidden", the draft target of a relation below, has no node.
     },
     forward: {
         a: {

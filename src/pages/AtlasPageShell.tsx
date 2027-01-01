@@ -13,8 +13,6 @@ import { proseClasses } from "../lib/prose-classes";
 import { useStaticContent, type StaticContentContextValue } from "../lib/content/ssr-content.tsx";
 import { useArticleIllustrations } from "../lib/content/useArticleIllustrations.tsx";
 import { useArticleImageZoom } from "../lib/content/useArticleImageZoom.tsx";
-import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
-import NotFound from "./NotFound.tsx";
 import LoadingIndicator from "../components/shared/LoadingIndicator.tsx";
 
 export type AtlasPageKind = "algorithm" | "model" | "concept";
@@ -28,8 +26,6 @@ export interface AtlasShellFrontmatter {
     readingTimeMinutes?: number | undefined;
     difficulty?: "beginner" | "intermediate" | "advanced" | undefined;
     tags: string[];
-    draft?: boolean | undefined;
-    dev?: boolean | undefined;
     coverImage?: string | undefined;
     quality?: "stub" | "canonical" | "historical" | undefined;
     relations?: { type: string; target: string; confidence: string }[] | undefined;
@@ -78,7 +74,6 @@ export default function AtlasPageShell<F extends AtlasShellFrontmatter>({
     afterArticle,
 }: AtlasPageShellProps<F>) {
     const { slug, frontmatter } = page;
-    const isAdmin = useIsAdmin();
     const staticContent = useStaticContent();
     const articleRef = useRef<HTMLElement>(null);
 
@@ -96,12 +91,8 @@ export default function AtlasPageShell<F extends AtlasShellFrontmatter>({
         setAsyncFailed(false);
     }
 
-    // Draft gating must happen before the async loader fires, otherwise non-admins
-    // download the draft HTML chunk even when the UI renders NotFound.
-    const isDraftBlocked = Boolean(frontmatter.draft || frontmatter.dev) && !isAdmin;
-
-    const html = isDraftBlocked ? null : (syncHtml ?? asyncHtml);
-    const loadFailed = !isDraftBlocked && html === null && (!(slug in loaders) || asyncFailed);
+    const html = syncHtml ?? asyncHtml;
+    const loadFailed = html === null && (!(slug in loaders) || asyncFailed);
 
     useMermaid(articleRef, [html]);
     useArticleIllustrations(articleRef, [html]);
@@ -109,7 +100,6 @@ export default function AtlasPageShell<F extends AtlasShellFrontmatter>({
 
     // Load content asynchronously when not available from SSR or hydration.
     useEffect(() => {
-        if (isDraftBlocked) return;
         if (syncHtml !== null) return;
         const loader = loaders[slug];
         if (!loader) return;
@@ -125,11 +115,7 @@ export default function AtlasPageShell<F extends AtlasShellFrontmatter>({
         return () => {
             cancelled = true;
         };
-    }, [slug, syncHtml, isDraftBlocked, loaders]);
-
-    if (isDraftBlocked) {
-        return <NotFound />;
-    }
+    }, [slug, syncHtml, loaders]);
 
     const jsonLd = buildJsonLd(frontmatter, slug);
 

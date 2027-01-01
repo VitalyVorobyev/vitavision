@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { Lock } from "lucide-react";
 import type { BlogIndexEntry } from "../../lib/content/schema.ts";
 import TagBadge from "./TagBadge.tsx";
 import DifficultyBadge from "./DifficultyBadge.tsx";
@@ -16,17 +15,7 @@ export default function PostCard({ post }: PostCardProps) {
             to={`/blog/${slug}`}
             className="block p-6 rounded-xl border border-line hover:border-fg/20 transition-colors group"
         >
-            <h2 className="text-2xl font-semibold group-hover:underline flex items-center gap-2">
-                {frontmatter.draft && (
-                    <span className="text-xs font-mono uppercase tracking-wider text-ink-amber border border-ink-amber/40 rounded px-1.5 py-0.5 align-middle">
-                        draft
-                    </span>
-                )}
-                {frontmatter.title}
-                {frontmatter.access === "members" && (
-                    <Lock className="inline-block h-4 w-4 text-fg-muted shrink-0" aria-label="Members only" />
-                )}
-            </h2>
+            <h2 className="text-2xl font-semibold group-hover:underline">{frontmatter.title}</h2>
             <p className="text-fg-muted mt-2">{frontmatter.summary}</p>
             <div className="flex items-center justify-between mt-4">
                 <div className="flex flex-wrap items-center gap-1.5">

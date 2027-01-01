@@ -8,33 +8,13 @@ import { contentGraph } from "../../generated/content-graph.ts";
 import { KIND_TEXT_CLASSES, KIND_LABEL } from "./cardText.ts";
 import { isRecentlyAdded } from "../../lib/atlas/recency.ts";
 
-/** Reader-visible warning that a page is an unpublished draft. */
-function DraftBadge() {
-    return (
-        <span className="inline-block text-[9px] font-bold tracking-wider uppercase bg-line text-fg px-1.5 py-px rounded-[3px] mr-1.5 align-[1px]">
-            DRAFT
-        </span>
-    );
-}
-
-/** Reader-visible accent that a page was added within the recency window. */
-function NewBadge() {
+/** Reader-visible accent that a page was added within the recency window; nothing for an older page. */
+export function NewBadge({ date }: { date: string }) {
+    if (!isRecentlyAdded(date)) return null;
     return (
         <span className="inline-block text-[9px] font-bold tracking-wider uppercase bg-signal/10 text-signal px-1.5 py-px rounded-[3px] mr-1.5 align-[1px]">
             NEW
         </span>
-    );
-}
-
-/** Renders DRAFT then NEW badges for a card based on its frontmatter. */
-export function CardBadges({ draft, date }: { draft?: boolean | undefined; date: string }) {
-    const fresh = isRecentlyAdded(date);
-    if (!draft && !fresh) return null;
-    return (
-        <>
-            {draft && <DraftBadge />}
-            {fresh && <NewBadge />}
-        </>
     );
 }
 

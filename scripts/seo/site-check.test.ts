@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onBase, pageProblems, readHead, sample, sitemapUrls, smokeUrls } from "./site-check.ts";
+import { accessProblems, onBase, pageProblems, readHead, sample, sitemapUrls, smokeUrls } from "./site-check.ts";
 
 const URL_A = "https://vitavision.dev/atlas/a";
 const PAGE = `<!doctype html><html><head>
@@ -82,5 +82,22 @@ describe("URL selection", () => {
         expect(onBase("https://vitavision.development/x", site, "http://localhost:8787")).toBe(
             "https://vitavision.development/x",
         );
+    });
+});
+
+describe("accessProblems", () => {
+    const login = "https://vitavision.cloudflareaccess.com/cdn-cgi/access/login/vitavision.dev?redirect_url=%2Fprivate";
+
+    it("accepts a redirect to the Access login", () => {
+        expect(accessProblems(302, login)).toEqual([]);
+    });
+
+    it("reports a file served without a login, a missing file and a redirect elsewhere", () => {
+        expect(accessProblems(200, null)).toEqual(["status 200, expected a redirect to the Access login"]);
+        expect(accessProblems(404, null)).toHaveLength(1);
+        expect(accessProblems(307, "/private")).toHaveLength(1);
+        expect(accessProblems(302, "https://example.com/?x=.cloudflareaccess.com")).toHaveLength(1);
+        expect(accessProblems(302, "https://evilcloudflareaccess.com/")).toHaveLength(1);
+        expect(accessProblems(200, login)).toHaveLength(1);
     });
 });

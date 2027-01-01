@@ -20,7 +20,13 @@ Frontend-only security review. No backend exists — all processing is client-si
 
 **1.2 Dev CSP (`<meta>` in `index.html`)**
 - Relaxes only what's needed for WASM/workers (`wasm-unsafe-eval`, `worker-src 'self' blob:`)
-- `connect-src` lists only `'self'`, `blob:`, and the Clerk origins
+- `connect-src` lists only `'self'` and `blob:`; no directive names a third-party origin
+
+**1.3 Private area (`docs/private-area.md`)**
+- `/private` and `/private/*` have `Cache-Control: private, no-store` in `public/_headers`
+- On the live site `/private`, `/private/drafts.json` and `/private/drafts/<slug>.json` redirect to
+  `*.cloudflareaccess.com` without a session (`bun run scripts/seo/check-site.ts https://vitavision.dev --smoke`)
+- `bun run build` reports no draft text in the public build (`scripts/build/draft-leaks.ts`)
 
 ---
 

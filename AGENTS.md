@@ -70,7 +70,7 @@ The number of pages that will reference the concept via `prerequisites` is **not
 
 Do not add `status:` or `review:` fields — these are not in the schema.
 
-`draft: true` is the publication gate. A draft page is excluded from the atlas index and validation (unless `INCLUDE_DRAFTS=true`).
+`draft: true` is the publication gate. A draft is not in the public build; `bun run build` and `INCLUDE_DRAFTS=true bun run content:validate` still validate it. Blog drafts are shown under `/private` (`docs/private-area.md`).
 
 ## Narratives
 
@@ -100,7 +100,7 @@ INCLUDE_DRAFTS=true bun run content:validate  # all pages
 
 There is one validator (`scripts/validate-content.ts`, aliased as `content:validate`). Run it before opening a PR. It checks slug resolution (including `relations[].target`), prerequisite cycles, source-id existence, canonical-quality gates, image references, internal links, and cross-content references (`relatedPosts`/`relatedDemos`/legacy `relatedAlgorithms`), across every content kind — see `.claude/CLAUDE.md` → "Validation" for the full list.
 
-`bun run build` (`INCLUDE_DRAFTS=true bun run content:build && tsc -b && vite build`) already runs this validator with drafts included, via `scripts/content-build.ts`, and fails the build on any validation error — so, consistent with unknown slugs failing `bun run build` above, a local build succeeding is proof the graph validates against the include-drafts set.
+`bun run build` (`bun run content:build && tsc -b && vite build`) already runs this validator with drafts included, via `scripts/content-build.ts`, and fails the build on any validation error — so, consistent with unknown slugs failing `bun run build` above, a local build succeeding is proof the graph validates with drafts.
 
 CI's `validate-content` job runs `bun run content:validate` on published pages only (no `INCLUDE_DRAFTS`) — the one case `bun run build` doesn't cover.
 

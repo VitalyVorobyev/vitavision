@@ -2,20 +2,19 @@ import { describe, expect, it } from "vitest";
 import { buildRelationDisplay, hasRawGraphEdges, SECTION_ORDER } from "./relationDisplay.ts";
 import type { ContentGraph } from "../../generated/content-graph.ts";
 
-function node(slug: string, draft = false): ContentGraph["nodes"][string] {
+function node(slug: string): ContentGraph["nodes"][string] {
     return {
         slug,
         type: "algorithm",
         title: `Title of ${slug}`,
         summary: "summary",
         path: `/atlas/${slug}`,
-        draft,
     };
 }
 
 /** A small synthetic graph exercising forward relations, mirrored symmetric
  * entries, all four asymmetric reverse buckets, plain slug edges, and a
- * draft target. Shaped like `src/generated/content-graph.ts`. */
+ * draft target, which has no node. Shaped like `src/generated/content-graph.ts`. */
 function makeGraph(): ContentGraph {
     return {
         nodes: {
@@ -27,7 +26,6 @@ function makeGraph(): ContentGraph {
             extender: node("extender"),
             feeder: node("feeder"),
             learner: node("learner"),
-            "draft-target": node("draft-target", true),
         },
         forward: {
             a: {
@@ -72,7 +70,7 @@ describe("hasRawGraphEdges", () => {
 describe("buildRelationDisplay", () => {
     it("includes forward relations under their forward label", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("a", { showDrafts: false, graph });
+        const result = buildRelationDisplay("a", { graph });
         expect(result.grouped.get("Compared with")).toEqual([
             { label: "Compared with", target: "peer", confidence: "medium", caution: "nuanced" },
         ]);
@@ -80,23 +78,20 @@ describe("buildRelationDisplay", () => {
 
     it("suppresses the forward generalized_by/high entry matching supersededBy", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("a", { showDrafts: false, supersededBy: "successor", graph });
+        const result = buildRelationDisplay("a", { supersededBy: "successor", graph });
         expect(result.grouped.get("Generalised by")).toBeUndefined();
         expect(result.hasSuccessor).toBe(true);
     });
 
-    it("surfaces draft targets when showDrafts is true", () => {
+    it("leaves draft targets out of the typed relations", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("a", { showDrafts: true, graph });
-        const generalisedBy = result.grouped.get("Generalised by") ?? [];
-        expect(generalisedBy.map((r) => r.target)).toContain("draft-target");
-        expect(result.prerequisites).toContain("draft-target");
-        expect(result.usedBy).toContain("draft-target");
+        const result = buildRelationDisplay("a", { graph });
+        expect(result.grouped.get("Generalised by")?.map((r) => r.target)).toEqual(["successor"]);
     });
 
     it("maps each asymmetric reverse bucket to its reverse label", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("a", { showDrafts: false, graph });
+        const result = buildRelationDisplay("a", { graph });
         expect(result.grouped.get("Extends")).toEqual([
             { label: "Extends", target: "extender", confidence: "high", caution: undefined },
         ]);
@@ -108,9 +103,9 @@ describe("buildRelationDisplay", () => {
         ]);
     });
 
-    it("filters draft targets out of plain slug lists by default", () => {
+    it("filters draft targets out of plain slug lists", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("a", { showDrafts: false, graph });
+        const result = buildRelationDisplay("a", { graph });
         expect(result.prerequisites).toEqual(["b"]);
         expect(result.usedBy).toEqual(["c"]);
         expect(result.failureModes).toEqual(["c"]);
@@ -119,13 +114,13 @@ describe("buildRelationDisplay", () => {
 
     it("reports hasGraphContent true when any list or grouped relation is non-empty", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("a", { showDrafts: false, graph });
+        const result = buildRelationDisplay("a", { graph });
         expect(result.hasGraphContent).toBe(true);
     });
 
     it("reports hasGraphContent false and hasSuccessor false for a slug with no edges", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("nowhere", { showDrafts: false, graph });
+        const result = buildRelationDisplay("nowhere", { graph });
         expect(result.hasGraphContent).toBe(false);
         expect(result.hasSuccessor).toBe(false);
         expect(result.grouped.size).toBe(0);
@@ -133,13 +128,13 @@ describe("buildRelationDisplay", () => {
 
     it("hasSuccessor is false when supersededBy targets an unknown slug", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("a", { showDrafts: false, supersededBy: "ghost", graph });
+        const result = buildRelationDisplay("a", { supersededBy: "ghost", graph });
         expect(result.hasSuccessor).toBe(false);
     });
 
     it("SECTION_ORDER contains every label produced for this fixture", () => {
         const graph = makeGraph();
-        const result = buildRelationDisplay("a", { showDrafts: true, graph });
+        const result = buildRelationDisplay("a", { graph });
         for (const label of result.grouped.keys()) {
             expect(SECTION_ORDER).toContain(label);
         }

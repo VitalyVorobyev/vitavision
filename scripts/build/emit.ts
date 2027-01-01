@@ -31,7 +31,7 @@ import type {
 import { buildNarrativeIndexEntry, emitNarrativeModule, emitNarrativeLoaders } from "../narrative-build.ts";
 import { HTML_LOADER_KIND_DESCRIPTORS } from "../lib/content-kinds.ts";
 import type { HtmlLoaderKindDescriptor } from "../lib/content-kinds.ts";
-import { GENERATED_DIR, PUBLIC_DIR } from "../lib/paths.ts";
+import { GENERATED_DIR, PRIVATE_DIR, PUBLIC_DIR } from "../lib/paths.ts";
 import type { PaperRefRecord } from "../lib/papers-index.ts";
 
 /** Removes every generated `.ts` html module in `dir` (a stale-slug cleanup ahead of a fresh write). */
@@ -77,6 +77,7 @@ function toIndexEntries<E extends { slug: string; frontmatter: unknown }>(
     return entries.map(({ slug, frontmatter }) => ({ slug, frontmatter }));
 }
 
+/** Published entries only: whatever is emitted here ships in the public bundle. */
 export interface GenerateOutputInput {
     blogPosts: BlogEntry[];
     algorithmPages: AlgorithmEntry[];
@@ -84,32 +85,16 @@ export interface GenerateOutputInput {
     labPages: LabEntry[];
     modelPages: ModelEntry[];
     conceptPages: ConceptEntry[];
-    /** Published-only subsets (excludes dev:true pages). Used for index + search listings only. */
-    algorithmPublished: AlgorithmEntry[];
-    modelPublished: ModelEntry[];
-    conceptPublished: ConceptEntry[];
-    /** Fully resolved narratives (html + chapters + narrative graph). No separate "published" subset — narratives have no `dev` flag. */
+    /** Fully resolved narratives (html + chapters + narrative graph). */
     narrativePages: NarrativeEntry[];
 }
 
 export function generateOutput(input: GenerateOutputInput): void {
-    const {
-        blogPosts,
-        algorithmPages,
-        demoPages,
-        labPages,
-        modelPages,
-        conceptPages,
-        algorithmPublished,
-        modelPublished,
-        conceptPublished,
-        narrativePages,
-    } = input;
+    const { blogPosts, algorithmPages, demoPages, labPages, modelPages, conceptPages, narrativePages } = input;
 
     if (!existsSync(GENERATED_DIR)) mkdirSync(GENERATED_DIR, { recursive: true });
 
-    // 1. Per-slug html modules for lazy client-side loading — routable set, dev
-    // pages included (they stay directly reachable by URL, just not listed).
+    // 1. Per-slug html modules for lazy client-side loading.
     const kindGroups: { descriptor: HtmlLoaderKindDescriptor; entries: { slug: string; html: string }[] }[] = [
         { descriptor: HTML_LOADER_KIND_DESCRIPTORS.blog, entries: blogPosts },
         { descriptor: HTML_LOADER_KIND_DESCRIPTORS.algorithm, entries: algorithmPages },
@@ -133,13 +118,13 @@ export function generateOutput(input: GenerateOutputInput): void {
         emitNarrativeModule(narrative, narrativeHtmlDir);
     }
 
-    // 2. Metadata-only index (no html) — dev:true pages excluded from all indexes.
+    // 2. Metadata-only index (no html).
     const blogIndex: BlogIndexEntry[] = toIndexEntries(blogPosts);
-    const algoIndex: AlgorithmIndexEntry[] = toIndexEntries(algorithmPublished);
+    const algoIndex: AlgorithmIndexEntry[] = toIndexEntries(algorithmPages);
     const demoIndex: DemoIndexEntry[] = toIndexEntries(demoPages);
     const labIndex: LabIndexEntry[] = toIndexEntries(labPages);
-    const modelIndex: ModelIndexEntry[] = toIndexEntries(modelPublished);
-    const conceptIndex: ConceptIndexEntry[] = toIndexEntries(conceptPublished);
+    const modelIndex: ModelIndexEntry[] = toIndexEntries(modelPages);
+    const conceptIndex: ConceptIndexEntry[] = toIndexEntries(conceptPages);
     // Narratives have no separate {slug, frontmatter} wrapper — the index entry is
     // a slim, flattened NarrativeIndexEntry (see CLAUDE.md-adjacent design in schema.ts).
     const narrativeIndex: NarrativeIndexEntry[] = narrativePages.map((e) =>
@@ -183,6 +168,23 @@ export function generateOutput(input: GenerateOutputInput): void {
         narrativePages.map(({ slug }) => ({ slug })),
         GENERATED_DIR,
     );
+}
+
+/**
+ * Blog drafts as static JSON under `public/private/`: the list without bodies and one file per
+ * draft. The folder is emptied first, so that a published or deleted draft leaves no file behind.
+ */
+export function emitPrivateDrafts(drafts: BlogEntry[]): void {
+    rmSync(PRIVATE_DIR, { recursive: true, force: true });
+    mkdirSync(join(PRIVATE_DIR, "drafts"), { recursive: true });
+    writeFileSync(join(PRIVATE_DIR, "drafts.json"), JSON.stringify(toIndexEntries(drafts)), "utf-8");
+    for (const { slug, frontmatter, html } of drafts) {
+        writeFileSync(
+            join(PRIVATE_DIR, "drafts", `${slug}.json`),
+            JSON.stringify({ slug, frontmatter, html }),
+            "utf-8",
+        );
+    }
 }
 
 export function emitPapersIndex(papers: PaperRefRecord[], usedPrimaryIds: Set<string>): void {

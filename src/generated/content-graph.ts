@@ -29,1736 +29,1519 @@ export const contentGraph: ContentGraph = {
       "type": "algorithm",
       "title": "2 1/2 D Visual Servoing",
       "summary": "Hybrid visual servoing that recovers the rotation between the current and desired views from a plane homography and regulates it together with the extended image coordinates of one reference point, giving a block-triangular interaction matrix and a decoupled control law without a 3-D model.",
-      "path": "/atlas/hybrid-2-5d-visual-servoing",
-      "draft": false
+      "path": "/atlas/hybrid-2-5d-visual-servoing"
     },
     "apriltag": {
       "slug": "apriltag",
       "type": "algorithm",
       "title": "AprilTag",
       "summary": "Detect small square planar fiducials in a single image and recover their id and 6 DOF pose: gradient-based graph clustering into line segments, a depth-four quad search, a DLT homography factored into rotation and translation, and a lexicode-based coding system that reduces the false positives the permissive detector lets through.",
-      "path": "/atlas/apriltag",
-      "draft": false
+      "path": "/atlas/apriltag"
     },
     "aruco-fiducial-markers": {
       "slug": "aruco-fiducial-markers",
       "type": "algorithm",
       "title": "ArUco Fiducial Markers",
       "summary": "Generate a dictionary of square binary fiducial markers by stochastic word selection that maximises inter-marker Hamming distance over rotations, detect them with dictionary-based error correction of up to $\\lfloor(\\hat\\tau-1)/2\\rfloor$ bits, and mask occluders on marker boards with a hue colour map.",
-      "path": "/atlas/aruco-fiducial-markers",
-      "draft": false
+      "path": "/atlas/aruco-fiducial-markers"
     },
     "apap-image-stitching": {
       "slug": "apap-image-stitching",
       "type": "algorithm",
       "title": "As-Projective-As-Possible Image Stitching",
       "summary": "Replace a global homography with a spatially varying field of homographies, each fit by a per-cell weighted DLT (Moving DLT) on the same point correspondences, so the warp stays globally projective but adapts locally where the projective model is inadequate.",
-      "path": "/atlas/apap-image-stitching",
-      "draft": false
+      "path": "/atlas/apap-image-stitching"
     },
     "black-anandan-robust-flow": {
       "slug": "black-anandan-robust-flow",
       "type": "algorithm",
       "title": "Black-Anandan Robust Optical Flow",
       "summary": "Optical flow that replaces the quadratic data and smoothness penalties of variational flow with redescending M-estimators, solved by SOR within a graduated non-convexity continuation; recovers piecewise-smooth flow without explicit line processes and a robust affine variant for multiple parametric motions.",
-      "path": "/atlas/black-anandan-robust-flow",
-      "draft": false
+      "path": "/atlas/black-anandan-robust-flow"
     },
     "brief": {
       "slug": "brief",
       "type": "algorithm",
       "title": "BRIEF: Binary Robust Independent Elementary Features",
       "summary": "Encodes a Gaussian-smoothed image patch around a detected keypoint as a 128/256/512-bit binary string by running a fixed table of pairwise pixel-intensity tests; matched between images by Hamming distance via bitwise XOR + popcount.",
-      "path": "/atlas/brief",
-      "draft": false
+      "path": "/atlas/brief"
     },
     "canny-edge-detector": {
       "slug": "canny-edge-detector",
       "type": "algorithm",
       "title": "Canny Edge Detector",
       "summary": "Detect thin step edges in greyscale images by smoothing with a Gaussian, computing gradient magnitude and direction, suppressing non-maxima along the gradient direction, then linking surviving pixels via hysteresis double-thresholding; the filter shape is derived as the variational optimum of three criteria — detection SNR, localisation, and single-response spacing — under an additive-white-Gaussian-noise step-edge model.",
-      "path": "/atlas/canny-edge-detector",
-      "draft": false
+      "path": "/atlas/canny-edge-detector"
     },
     "chess-corners": {
       "slug": "chess-corners",
       "type": "algorithm",
       "title": "ChESS Corners",
       "summary": "A chessboard-specific corner detector: scores each pixel by how well its local neighborhood matches an alternating bright-dark X-junction pattern, using 16 fixed integer offsets on a radius-5 ring.",
-      "path": "/atlas/chess-corners",
-      "draft": false
+      "path": "/atlas/chess-corners"
     },
     "laureano-topological-chessboard": {
       "slug": "laureano-topological-chessboard",
       "type": "algorithm",
       "title": "Chessboard Detection via X-Corners and Topology",
       "summary": "Detect every corner of a chessboard calibration pattern and assign it an integer grid coordinate by counting ring-alternations to locate X-junctions, Delaunay-triangulating the corner set, and keeping only triangles that respect the two-colour neighbourhood regularity of the pattern.",
-      "path": "/atlas/laureano-topological-chessboard",
-      "draft": false
+      "path": "/atlas/laureano-topological-chessboard"
     },
     "colmap": {
       "slug": "colmap",
       "type": "algorithm",
       "title": "COLMAP",
       "summary": "Incremental structure-from-motion pipeline for unordered, uncalibrated image collections, replacing four stages of the classical incremental pipeline — scene-graph augmentation, next-best-view selection, multi-view triangulation, and bundle adjustment — with more robust and efficient variants.",
-      "path": "/atlas/colmap",
-      "draft": false
+      "path": "/atlas/colmap"
     },
     "daniilidis-dual-quaternion-handeye": {
       "slug": "daniilidis-dual-quaternion-handeye",
       "type": "algorithm",
       "title": "Daniilidis Dual-Quaternion Hand-Eye Calibration",
       "summary": "Solve the hand-eye equation AX=XB jointly for rotation and translation by parametrising rigid motions as unit dual quaternions and extracting X from the right null space of a single linear system.",
-      "path": "/atlas/daniilidis-dual-quaternion-handeye",
-      "draft": false
+      "path": "/atlas/daniilidis-dual-quaternion-handeye"
     },
     "felzenszwalb-deformable-parts": {
       "slug": "felzenszwalb-deformable-parts",
       "type": "algorithm",
       "title": "Deformable Part Models",
       "summary": "Detect a target object class in arbitrary images by scoring every position and scale in a HOG feature pyramid with a mixture of star-structured part-based templates — a coarse root filter and $n=6$ finer-resolution part filters with quadratic deformation costs — trained as a latent SVM with hard-negative mining.",
-      "path": "/atlas/felzenszwalb-deformable-parts",
-      "draft": false
+      "path": "/atlas/felzenszwalb-deformable-parts"
     },
     "fitzgibbon-direct-ellipse-fit": {
       "slug": "fitzgibbon-direct-ellipse-fit",
       "type": "algorithm",
       "title": "Direct Least-Squares Ellipse Fitting",
       "summary": "Fit an ellipse to scattered 2D points by minimising the algebraic distance of a general conic under the quadratic constraint 4ac − b² = 1, which reduces to a generalised eigenproblem Sa = λCa with exactly one positive eigenvalue; its eigenvector is the unique solution and is always an ellipse, in one closed-form step without iteration or initial estimate.",
-      "path": "/atlas/fitzgibbon-direct-ellipse-fit",
-      "draft": false
+      "path": "/atlas/fitzgibbon-direct-ellipse-fit"
     },
     "dornaika-robot-world-handeye": {
       "slug": "dornaika-robot-world-handeye",
       "type": "algorithm",
       "title": "Dornaika-Horaud Simultaneous Robot-World and Hand-Eye Calibration",
       "summary": "Solve AX = ZB for the hand-eye transform X and the robot-world transform Z together, either in closed form with unit quaternions (two rotations from one 4x4 eigenproblem, then linear translations) or by non-linear constrained minimisation.",
-      "path": "/atlas/dornaika-robot-world-handeye",
-      "draft": false
+      "path": "/atlas/dornaika-robot-world-handeye"
     },
     "dso": {
       "slug": "dso",
       "type": "algorithm",
       "title": "DSO (Direct Sparse Odometry)",
       "summary": "Monocular visual odometry that jointly minimises a photometric error over poses, intrinsics, affine brightness parameters and per-point inverse depths in a sliding window of keyframes, with no keypoints and no geometry prior.",
-      "path": "/atlas/dso",
-      "draft": false
+      "path": "/atlas/dso"
     },
     "epnp": {
       "slug": "epnp",
       "type": "algorithm",
       "title": "EPnP: O(n) Perspective-n-Point",
       "summary": "Non-iterative O(n) solver for the calibrated Perspective-n-Point problem: express the n reference points as weighted sums of four virtual control points, recover their camera-frame coordinates from the null space of a 12×12 matrix, and extract pose by absolute orientation.",
-      "path": "/atlas/epnp",
-      "draft": false
+      "path": "/atlas/epnp"
     },
     "fast-corner-detector": {
       "slug": "fast-corner-detector",
       "type": "algorithm",
       "title": "FAST Corner Detector",
       "summary": "Segment-test corner detector on a 16-pixel Bresenham ring of radius 3 around each candidate; classifies a point as a corner when N contiguous ring pixels are all brighter (or all darker) than the centre by a margin t.",
-      "path": "/atlas/fast-corner-detector",
-      "draft": false
+      "path": "/atlas/fast-corner-detector"
     },
     "fast-normalized-cross-correlation": {
       "slug": "fast-normalized-cross-correlation",
       "type": "algorithm",
       "title": "Fast Normalized Cross-Correlation",
       "summary": "Locates a rigid template in a search window by maximising the normalised correlation coefficient, evaluating the numerator by an FFT correlation with the zero-mean template and the per-position denominator from running-sum tables of the image and its square.",
-      "path": "/atlas/fast-normalized-cross-correlation",
-      "draft": false
+      "path": "/atlas/fast-normalized-cross-correlation"
     },
     "loy-fast-radial-symmetry": {
       "slug": "loy-fast-radial-symmetry",
       "type": "algorithm",
       "title": "Fast Radial Symmetry Transform",
       "summary": "Gradient-vote operator that highlights pixels of high local radial symmetry — bright/dark blobs and approximately circular features. Each pixel votes along its gradient direction at one or more radii into orientation and magnitude projection maps; the per-radius contribution is the magnitude projection weighted by a power of the orientation count and Gaussian-smoothed; the cumulative response across radii localises feature centres at $O(K \\cdot |N|)$ cost for bounded radii.",
-      "path": "/atlas/loy-fast-radial-symmetry",
-      "draft": false
+      "path": "/atlas/loy-fast-radial-symmetry"
     },
     "felzenszwalb-graph-segmentation": {
       "slug": "felzenszwalb-graph-segmentation",
       "type": "algorithm",
       "title": "Felzenszwalb–Huttenlocher Graph-Based Image Segmentation",
       "summary": "Partition an image into perceptually coherent regions by a Kruskal-style greedy merge over a pixel graph, accepting an inter-component edge as a non-boundary when its weight does not exceed the components' internal variation plus a size-adaptive threshold $\\tau(C) = k/|C|$; runs in $O(m \\log m)$ time and produces partitions that are simultaneously not too fine and not too coarse.",
-      "path": "/atlas/felzenszwalb-graph-segmentation",
-      "draft": false
+      "path": "/atlas/felzenszwalb-graph-segmentation"
     },
     "fischler-bolles-ransac": {
       "slug": "fischler-bolles-ransac",
       "type": "algorithm",
       "title": "Fischler–Bolles RANSAC",
       "summary": "Founding random-sample-consensus paradigm: fit a parametric model to data containing an unknown fraction of gross outliers by drawing minimal random subsets, instantiating candidate models, counting consensus inliers, and retaining the largest consensus set.",
-      "path": "/atlas/fischler-bolles-ransac",
-      "draft": false
+      "path": "/atlas/fischler-bolles-ransac"
     },
     "fpfh-sac-ia": {
       "slug": "fpfh-sac-ia",
       "type": "algorithm",
       "title": "FPFH and SAC-IA: Fast Point Feature Histograms for 3D Registration",
       "summary": "Coarse rigid alignment of two overlapping 3D point clouds: describe each point by a histogram of three Darboux-frame angles over its neighbourhood, computed in O(nk) through a simplified, re-weighted form (FPFH), then search for the rigid transform by sample consensus over descriptor-similar correspondences (SAC-IA), scored with a Huber penalty.",
-      "path": "/atlas/fpfh-sac-ia",
-      "draft": false
+      "path": "/atlas/fpfh-sac-ia"
     },
     "fusiello-compact-rectification": {
       "slug": "fusiello-compact-rectification",
       "type": "algorithm",
       "title": "Fusiello Compact Stereo Rectification",
       "summary": "Calibrated Euclidean rectification that builds a new pair of projection matrices sharing a common orientation from the two known PPMs, yielding a per-image rectifying homography.",
-      "path": "/atlas/fusiello-compact-rectification",
-      "draft": false
+      "path": "/atlas/fusiello-compact-rectification"
     },
     "gao-dual-homography-stitching": {
       "slug": "gao-dual-homography-stitching",
       "type": "algorithm",
       "title": "Gao Dual-Homography Stitching",
       "summary": "Stitch two-plane outdoor panoramas by clustering SIFT correspondences into a ground group and a distant group via spatial K-means, fitting one homography per group, and blending per pixel by inverse-distance weights. Superseded for practical use by APAP's continuous per-cell grid.",
-      "path": "/atlas/gao-dual-homography-stitching",
-      "draft": false
+      "path": "/atlas/gao-dual-homography-stitching"
     },
     "geiger-chessboard-detector": {
       "slug": "geiger-chessboard-detector",
       "type": "algorithm",
       "title": "Geiger Chessboard Corner Detector",
       "summary": "Detect checkerboard X-corners by computing a four-quadrant corner likelihood at each pixel using axis-aligned and 45°-rotated prototype filters at three fixed scales, verifying candidates by gradient-orientation statistics, and refining to subpixel accuracy via gradient-orthogonality weighted least squares — the libcbdetect detector.",
-      "path": "/atlas/geiger-chessboard-detector",
-      "draft": false
+      "path": "/atlas/geiger-chessboard-detector"
     },
     "ni-generalized-fast-radial-symmetry": {
       "slug": "ni-generalized-fast-radial-symmetry",
       "type": "algorithm",
       "title": "Generalised Fast Radial Symmetry",
       "summary": "Affine extension of FRST: each pixel votes along a corrected direction $\\hat V = G M G^{-1} M^{-1} \\nabla I$ at radius $n$, where $G = R D \\in A(2)$ is a rotation–anisotropic-scale pair from a sampled grid, so circles seen as ellipses under bounded perspective converge into a single peak in the per-pixel-max response stack while keeping FRS's $O(K)$ per-radius cost per $G_i$.",
-      "path": "/atlas/ni-generalized-fast-radial-symmetry",
-      "draft": false
+      "path": "/atlas/ni-generalized-fast-radial-symmetry"
     },
     "geometric-bev": {
       "slug": "geometric-bev",
       "type": "algorithm",
       "title": "Geometric Bird's-Eye-View Rectification",
       "summary": "Rectifies a monocular image to a metric overhead (bird's-eye) view by constructing the rectifying homography in closed form from two CNN-regressed projective entities — the vertical vanishing point and the ground-plane horizon line.",
-      "path": "/atlas/geometric-bev",
-      "draft": false
+      "path": "/atlas/geometric-bev"
     },
     "gp-checkerboard-enhancement": {
       "slug": "gp-checkerboard-enhancement",
       "type": "algorithm",
       "title": "GP Checkerboard Enhancement (PyCBD)",
       "summary": "Post-process a partially detected checkerboard by training two Gaussian processes (one per pixel coordinate) on the allocated (boardXY, boardUV) pairs to allocate unassigned detections to grid positions, predict UV for occluded or out-of-frame corners, and apply a global-consistency refinement to every allocated corner.",
-      "path": "/atlas/gp-checkerboard-enhancement",
-      "draft": false
+      "path": "/atlas/gp-checkerboard-enhancement"
     },
     "grabcut-iterative-segmentation": {
       "slug": "grabcut-iterative-segmentation",
       "type": "algorithm",
       "title": "GrabCut Iterative Segmentation",
       "summary": "Extract a foreground from a colour image using a single bounding rectangle as the only required input by alternating Gaussian mixture component assignment, GMM parameter re-estimation, and global s-t min-cut on a contrast-weighted MRF — the iteration decreases a Gibbs energy $E(\\alpha, k, \\theta, z) = U + V$ monotonically — then refine the contour with a regularised 1-D $\\alpha$-profile in a $\\pm 6$-pixel border ribbon.",
-      "path": "/atlas/grabcut-iterative-segmentation",
-      "draft": false
+      "path": "/atlas/grabcut-iterative-segmentation"
     },
     "graph-cut-segmentation": {
       "slug": "graph-cut-segmentation",
       "type": "algorithm",
       "title": "Graph-Cut Interactive Segmentation",
       "summary": "Compute the global minimum of a binary region-and-boundary MRF energy as a single s-t min-cut on a pixel graph; user-marked seeds enter as hard constraints, the output is a binary labelling $A : P \\to \\{\\text{obj}, \\text{bkg}\\}$ with topology-free segments.",
-      "path": "/atlas/graph-cut-segmentation",
-      "draft": false
+      "path": "/atlas/graph-cut-segmentation"
     },
     "andreff-sfm-handeye": {
       "slug": "andreff-sfm-handeye",
       "type": "algorithm",
       "title": "Hand-Eye Calibration from Structure-from-Motion (Andreff)",
       "summary": "Calibrate the camera-to-end-effector transform from known robot motions and structure-from-motion camera motions that carry one unknown global scale, by a linear Kronecker-product system whose rotation block is solved by a null space and then orthogonalised.",
-      "path": "/atlas/andreff-sfm-handeye",
-      "draft": false
+      "path": "/atlas/andreff-sfm-handeye"
     },
     "harris-corner-detector": {
       "slug": "harris-corner-detector",
       "type": "algorithm",
       "title": "Harris Corner Detector",
       "summary": "Scores each pixel by the Harris response R = det(M) − k·tr(M)², where M is the gradient covariance matrix summed over a Gaussian window; returns integer pixel locations where R is positive (in practice above a threshold) and an 8-way local maximum.",
-      "path": "/atlas/harris-corner-detector",
-      "draft": false
+      "path": "/atlas/harris-corner-detector"
     },
     "hartley-projective-rectification": {
       "slug": "hartley-projective-rectification",
       "type": "algorithm",
       "title": "Hartley Projective Rectification",
       "summary": "Computes a rectifying homography pair from the fundamental matrix and the point correspondences, sending the epipole to infinity with a perspectivity that is locally rigid near a chosen point (and quasi-affine on the view window when the epipole is far enough outside it) and fixing the matching transform by least-squares disparity minimisation.",
-      "path": "/atlas/hartley-projective-rectification",
-      "draft": false
+      "path": "/atlas/hartley-projective-rectification"
     },
     "hartley-sturm-triangulation": {
       "slug": "hartley-sturm-triangulation",
       "type": "algorithm",
       "title": "Hartley–Sturm Optimal Two-View Triangulation",
       "summary": "Triangulate a point from one noisy correspondence in two views with a known fundamental matrix: find the globally optimal corrected image points by minimising a one-variable rational function whose stationary points are the roots of a degree-6 polynomial.",
-      "path": "/atlas/hartley-sturm-triangulation",
-      "draft": false
+      "path": "/atlas/hartley-sturm-triangulation"
     },
     "heikkila-four-step-calibration": {
       "slug": "heikkila-four-step-calibration",
       "type": "algorithm",
       "title": "Heikkilä–Silvén Four-Step Camera Calibration",
       "summary": "Calibrate a camera with radial and tangential distortion from a known 3-D target in four steps: DLT initialisation, nonlinear refinement, correction of the circular-control-point bias, and a fitted eight-parameter implicit inverse of the distortion.",
-      "path": "/atlas/heikkila-four-step-calibration",
-      "draft": false
+      "path": "/atlas/heikkila-four-step-calibration"
     },
     "hog-descriptor": {
       "slug": "hog-descriptor",
       "type": "algorithm",
       "title": "HOG: Histograms of Oriented Gradients",
       "summary": "Compute a fixed-length descriptor for an image window by binning pixel gradients into 8×8 cells of 9 unsigned-orientation histograms, normalising overlapping 2×2-cell blocks with L2-Hys, and concatenating the 3780 block values into a single vector fed to a linear SVM — the Dalal–Triggs pedestrian detector, which won the 2006 PASCAL object detection challenge.",
-      "path": "/atlas/hog-descriptor",
-      "draft": false
+      "path": "/atlas/hog-descriptor"
     },
     "horaud-dornaika-handeye": {
       "slug": "horaud-dornaika-handeye",
       "type": "algorithm",
       "title": "Horaud-Dornaika Hand-Eye Calibration",
       "summary": "Recover the rigid transform between a hand-mounted sensor and the robot hand from AX=XB or from perspective matrices (MY=M'YB), by a closed-form unit-quaternion rotation step or a simultaneous non-linear fit of rotation and translation.",
-      "path": "/atlas/horaud-dornaika-handeye",
-      "draft": false
+      "path": "/atlas/horaud-dornaika-handeye"
     },
     "horn-schunck": {
       "slug": "horn-schunck",
       "type": "algorithm",
       "title": "Horn-Schunck Optical Flow",
       "summary": "Dense optical flow recovered by minimising a variational energy that combines the brightness-constancy constraint with a global smoothness prior on the velocity field, solved by iterative Jacobi-style relaxation (the paper suggests Gauss-Seidel-type methods).",
-      "path": "/atlas/horn-schunck",
-      "draft": false
+      "path": "/atlas/horn-schunck"
     },
     "hough-transform": {
       "slug": "hough-transform",
       "type": "algorithm",
       "title": "Hough Transform for Lines",
       "summary": "Detect colinear or nearly colinear figure points in a binary picture by mapping each point to a sinusoid in a quantised (θ, ρ) accumulator, using the normal line parameterisation, and reading lines as cells with high counts; cost grows linearly with the number of points, and the same recipe extends to circles and other parametric curves at the price of a higher-dimensional accumulator.",
-      "path": "/atlas/hough-transform",
-      "draft": false
+      "path": "/atlas/hough-transform"
     },
     "image-based-visual-servoing": {
       "slug": "image-based-visual-servoing",
       "type": "algorithm",
       "title": "Image-Based Visual Servoing",
       "summary": "Closed-loop camera control that regulates the error between current and desired image features to zero, using the pseudoinverse of the interaction matrix (which maps the 6-DOF camera velocity screw to feature velocities) to compute the camera velocity.",
-      "path": "/atlas/image-based-visual-servoing",
-      "draft": false
+      "path": "/atlas/image-based-visual-servoing"
     },
     "icp-registration": {
       "slug": "icp-registration",
       "type": "algorithm",
       "title": "Iterative Closest Point (ICP) Registration",
       "summary": "Register a 3-D data shape to a model shape by alternating closest-point matching with a closed-form least-squares rigid motion (unit-quaternion eigenproblem), with a monotone-convergence guarantee to a local minimum, a line-search acceleration, and global matching by multiple initial rotations.",
-      "path": "/atlas/icp-registration",
-      "draft": false
+      "path": "/atlas/icp-registration"
     },
     "klt-tracker": {
       "slug": "klt-tracker",
       "type": "algorithm",
       "title": "Kanade-Lucas-Tomasi Feature Tracker",
       "summary": "Selects point-feature windows whose 2x2 gradient matrix has a large minimum eigenvalue, then tracks each window across frames by Newton-Raphson iteration on a pure-translation displacement.",
-      "path": "/atlas/klt-tracker",
-      "draft": false
+      "path": "/atlas/klt-tracker"
     },
     "kannala-brandt-model": {
       "slug": "kannala-brandt-model",
       "type": "algorithm",
       "title": "Kannala–Brandt Generic Camera Model",
       "summary": "Single projection and planar-pattern calibration model spanning conventional, wide-angle, and fish-eye lenses, built on an odd-power polynomial in the incidence angle that stays finite as the field of view approaches and exceeds 180 degrees.",
-      "path": "/atlas/kannala-brandt-model",
-      "draft": false
+      "path": "/atlas/kannala-brandt-model"
     },
     "kinectfusion": {
       "slug": "kinectfusion",
       "type": "algorithm",
       "title": "KinectFusion",
       "summary": "Real-time dense tracking and mapping of room-sized scenes from a handheld depth camera: each frame is aligned by a coarse-to-fine point-to-plane ICP against a surface raycast from a fused truncated signed distance volume, then fused into that volume by a weighted running average.",
-      "path": "/atlas/kinectfusion",
-      "draft": false
+      "path": "/atlas/kinectfusion"
     },
     "kneip-p3p": {
       "slug": "kneip-p3p",
       "type": "algorithm",
       "title": "Kneip P3P: Direct Perspective-Three-Point Solver",
       "summary": "Closed-form minimal solver for absolute camera pose from three 2D-3D correspondences: two intermediate frames reduce the relative pose to two angles, which are found from a quartic in cos θ and back-substituted directly into the camera centre and rotation.",
-      "path": "/atlas/kneip-p3p",
-      "draft": false
+      "path": "/atlas/kneip-p3p"
     },
     "kumar-generalized-rac": {
       "slug": "kumar-generalized-rac",
       "type": "algorithm",
       "title": "Kumar-Ahuja Generalized Radial Alignment Constraint",
       "summary": "Extend Tsai's radial alignment constraint to a non-frontal sensor by modelling lens–sensor tilt as a 2-DoF rotation, projecting observations onto a hypothesized frontal sensor, and solving a seven-parameter linear system for the extrinsic rotation and tilt.",
-      "path": "/atlas/kumar-generalized-rac",
-      "draft": false
+      "path": "/atlas/kumar-generalized-rac"
     },
     "lambda-twist-p3p": {
       "slug": "lambda-twist-p3p",
       "type": "algorithm",
       "title": "Lambda Twist: Cubic-Based Perspective-Three-Point Solver",
       "summary": "Minimal solver for absolute camera pose from three 2D-3D correspondences: eliminate the pose to leave the three ray distances, diagonalise a pencil of two quadratic forms through one real root of a cubic, and recover up to four geometrically feasible poses without ever solving a quartic.",
-      "path": "/atlas/lambda-twist-p3p",
-      "draft": false
+      "path": "/atlas/lambda-twist-p3p"
     },
     "lin-sva-stitching": {
       "slug": "lin-sva-stitching",
       "type": "algorithm",
       "title": "Lin Smoothly Varying Affine Stitching",
       "summary": "Stitch two images under moderate parallax by replacing the global affine with a per-feature deviation field, regularised to be smooth via a Gaussian-kernel CPD-style EM that jointly estimates correspondence and warp — the contemporary affine-model competitor to APAP's per-cell projective grid.",
-      "path": "/atlas/lin-sva-stitching",
-      "draft": false
+      "path": "/atlas/lin-sva-stitching"
     },
     "duda-radon-corners": {
       "slug": "duda-radon-corners",
       "type": "algorithm",
       "title": "Localized Radon Checkerboard Corners",
       "summary": "Detect checkerboard X-junctions by approximating a localized Radon transform with 1-D box filters on rotated copies of the image; the per-pixel response is the squared difference between the maximum and minimum directional line integrals over four discrete angles.",
-      "path": "/atlas/duda-radon-corners",
-      "draft": false
+      "path": "/atlas/duda-radon-corners"
     },
     "lo-ransac": {
       "slug": "lo-ransac",
       "type": "algorithm",
       "title": "Locally Optimized RANSAC (LO-RANSAC)",
       "summary": "RANSAC extension that corrects the false assumption that a minimal-sample model is consistent with all inliers, by running a local optimization step on every new best hypothesis — reaching the same termination guarantee in two to three times fewer samples.",
-      "path": "/atlas/lo-ransac",
-      "draft": false
+      "path": "/atlas/lo-ransac"
     },
     "longuet-higgins-eight-point": {
       "slug": "longuet-higgins-eight-point",
       "type": "algorithm",
       "title": "Longuet-Higgins Linear Eight-Point Algorithm",
       "summary": "1981 closed-form linear method for relative orientation of two viewpoints from eight calibrated point correspondences, introducing the bilinear epipolar constraint x'^T Q x = 0 and the matrix Q = R·skew(T) later known as the essential matrix. In modern practice the linear solve is preceded by Hartley's 1997 coordinate normalisation.",
-      "path": "/atlas/longuet-higgins-eight-point",
-      "draft": false
+      "path": "/atlas/longuet-higgins-eight-point"
     },
     "loop-zhang-rectification": {
       "slug": "loop-zhang-rectification",
       "type": "algorithm",
       "title": "Loop-Zhang Rectifying Homographies",
       "summary": "Computes a rectifying homography pair from a known fundamental matrix by factoring each homography as shearing × similarity × projective, choosing the projective component to minimize image distortion.",
-      "path": "/atlas/loop-zhang-rectification",
-      "draft": false
+      "path": "/atlas/loop-zhang-rectification"
     },
     "lsd-slam": {
       "slug": "lsd-slam",
       "type": "algorithm",
       "title": "LSD-SLAM",
       "summary": "Direct (feature-less) monocular SLAM that tracks each frame against a keyframe's semi-dense inverse depth map with a depth-variance-normalised photometric error, and keeps a global pose graph of keyframes joined by scale-aware sim(3) edges.",
-      "path": "/atlas/lsd-slam",
-      "draft": false
+      "path": "/atlas/lsd-slam"
     },
     "lucas-kanade": {
       "slug": "lucas-kanade",
       "type": "algorithm",
       "title": "Lucas-Kanade Image Registration",
       "summary": "Iterative Newton-Raphson method that estimates the parametric warp between two images by linearising the residual and solving the resulting weighted normal equation per iteration.",
-      "path": "/atlas/lucas-kanade",
-      "draft": false
+      "path": "/atlas/lucas-kanade"
     },
     "barath-magsac": {
       "slug": "barath-magsac",
       "type": "algorithm",
       "title": "MAGSAC: Marginalising Sample Consensus",
       "summary": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a single weighted least-squares fit using σ-marginalised point weights (σ-consensus).",
-      "path": "/atlas/barath-magsac",
-      "draft": false
+      "path": "/atlas/barath-magsac"
     },
     "mei-rives-omni-calibration": {
       "slug": "mei-rives-omni-calibration",
       "type": "algorithm",
       "title": "Mei–Rives Omnidirectional Camera Calibration",
       "summary": "Calibrate a central catadioptric, wide-angle or spherical-mirror camera from a few planar-grid views with the unified sphere projection model plus radial and tangential distortion, initialised from four clicked grid corners and refined by non-linear least squares.",
-      "path": "/atlas/mei-rives-omni-calibration",
-      "draft": false
+      "path": "/atlas/mei-rives-omni-calibration"
     },
     "monoslam": {
       "slug": "monoslam",
       "type": "algorithm",
       "title": "MonoSLAM",
       "summary": "Real-time single-camera SLAM as a full-covariance extended Kalman filter: one Gaussian over the camera state and a sparse map of 3D patch landmarks, a constant-velocity motion prior, active gated patch search, and ray-with-depth-hypotheses initialization of new features.",
-      "path": "/atlas/monoslam",
-      "draft": false
+      "path": "/atlas/monoslam"
     },
     "msckf": {
       "slug": "msckf",
       "type": "algorithm",
       "title": "MSCKF (Multi-State Constraint Kalman Filter)",
       "summary": "Extended Kalman filter for vision-aided inertial navigation that keeps a sliding window of camera poses, never the 3D feature positions, and turns each lost feature track into a state-only constraint by projecting its residual onto the left nullspace of the feature Jacobian.",
-      "path": "/atlas/msckf",
-      "draft": false
+      "path": "/atlas/msckf"
     },
     "nister-five-point": {
       "slug": "nister-five-point",
       "type": "algorithm",
       "title": "Nistér Five-Point Relative Pose",
       "summary": "Minimal solver for calibrated two-view relative pose: from five point correspondences, compute up to ten essential matrices as the real roots of a tenth-degree polynomial.",
-      "path": "/atlas/nister-five-point",
-      "draft": false
+      "path": "/atlas/nister-five-point"
     },
     "fundamental-matrix-eight-point": {
       "slug": "fundamental-matrix-eight-point",
       "type": "algorithm",
       "title": "Normalised Eight-Point Algorithm",
       "summary": "Compute the fundamental matrix from n ≥ 8 point correspondences by conditioning the linear DLT system via a similarity normalisation, recovering accuracy comparable to iterative methods at a fraction of the cost.",
-      "path": "/atlas/fundamental-matrix-eight-point",
-      "draft": false
+      "path": "/atlas/fundamental-matrix-eight-point"
     },
     "ocpad": {
       "slug": "ocpad",
       "type": "algorithm",
       "title": "OCPAD: Occluded Checkerboard Pattern Detection",
       "summary": "Recover the largest visible checkerboard subgraph from a partially occluded pattern by running VF2 subgraph isomorphism against a model graph under a binary-search driver over vertex counts, then closing gaps by breadth-first region growing from a quad-density anchor.",
-      "path": "/atlas/ocpad",
-      "draft": false
+      "path": "/atlas/ocpad"
     },
     "orb-slam": {
       "slug": "orb-slam",
       "type": "algorithm",
       "title": "ORB-SLAM",
       "summary": "Monocular feature-based SLAM that uses one feature, ORB, for tracking, mapping, relocalization and loop closing: three parallel threads, a covisibility graph that keeps work local, automatic homography-or-fundamental initialization, and Sim(3) pose-graph loop closing over a sparse Essential Graph.",
-      "path": "/atlas/orb-slam",
-      "draft": false
+      "path": "/atlas/orb-slam"
     },
     "orb-slam2": {
       "slug": "orb-slam2",
       "type": "algorithm",
       "title": "ORB-SLAM2",
       "summary": "Feature-based visual SLAM for monocular, rectified-stereo and RGB-D cameras: stereo and depth input are reduced to close, far and monocular ORB keypoints, tracked, mapped and loop-closed with motion-only, local and full bundle adjustment on a CPU.",
-      "path": "/atlas/orb-slam2",
-      "draft": false
+      "path": "/atlas/orb-slam2"
     },
     "orb-slam3": {
       "slug": "orb-slam3",
       "type": "algorithm",
       "title": "ORB-SLAM3",
       "summary": "Feature-based visual, visual-inertial and multi-map SLAM for pin-hole and fisheye cameras: adds a MAP-based IMU initialisation, a higher-recall place recognition and the Atlas of disconnected maps merged by welding bundle adjustment to the ORB-SLAM2 pipeline.",
-      "path": "/atlas/orb-slam3",
-      "draft": false
+      "path": "/atlas/orb-slam3"
     },
     "orb": {
       "slug": "orb",
       "type": "algorithm",
       "title": "ORB: Oriented FAST and Rotated BRIEF",
       "summary": "Detects rotation-invariant oriented keypoints by running FAST-9 on a √2 image pyramid, ranking by Harris cornerness, and assigning orientation from the intensity centroid; describes each keypoint with a 256-bit rBRIEF binary string formed by greedy selection of low-correlation, high-variance pairwise pixel-intensity tests on a smoothed 31×31 patch.",
-      "path": "/atlas/orb",
-      "draft": false
+      "path": "/atlas/orb"
     },
     "lu-orthogonal-iteration": {
       "slug": "lu-orthogonal-iteration",
       "type": "algorithm",
       "title": "Orthogonal Iteration: Globally Convergent PnP",
       "summary": "Iterative solver for calibrated Perspective-n-Point pose from n ≥ 3 correspondences: minimise an object-space collinearity error by alternating a closed-form translation with an SVD absolute-orientation update that keeps the rotation exactly orthogonal.",
-      "path": "/atlas/lu-orthogonal-iteration",
-      "draft": false
+      "path": "/atlas/lu-orthogonal-iteration"
     },
     "trujillo-partial-area-edge": {
       "slug": "trujillo-partial-area-edge",
       "type": "algorithm",
       "title": "Partial-Area Subpixel Edge Location",
       "summary": "Subpixel edge localisation from an acquisition model rather than a gradient maximum: each pixel value is the area-weighted mix of the two intensities either side of the edge, so three column sums of a 5x3 window, together with two three-pixel corner averages that give the side intensities, determine in closed form the edge position, orientation, curvature and intensity step. Variants handle smoothed images, nearby edges (floating column limits) and high noise (iterative restoration).",
-      "path": "/atlas/trujillo-partial-area-edge",
-      "draft": false
+      "path": "/atlas/trujillo-partial-area-edge"
     },
     "photometric-visual-servoing": {
       "slug": "photometric-visual-servoing",
       "type": "algorithm",
       "title": "Photometric Visual Servoing",
       "summary": "Drives a 6-DOF camera to a stored desired image by using the luminance of every pixel as the visual feature vector, with an analytic image interaction matrix and a modified Levenberg-Marquardt control law.",
-      "path": "/atlas/photometric-visual-servoing",
-      "draft": false
+      "path": "/atlas/photometric-visual-servoing"
     },
     "point-pair-feature-matching": {
       "slug": "point-pair-feature-matching",
       "type": "algorithm",
       "title": "Point Pair Feature Matching",
       "summary": "Recover the rigid pose of a known free-form 3D model in a point cloud without a pose prior: store a four-component feature of every model point pair in a hash table, then let scene point pairs vote for a model reference point and a rotation angle about its normal.",
-      "path": "/atlas/point-pair-feature-matching",
-      "draft": false
+      "path": "/atlas/point-pair-feature-matching"
     },
     "pollefeys-polar-rectification": {
       "slug": "pollefeys-polar-rectification",
       "type": "algorithm",
       "title": "Pollefeys Polar Rectification",
       "summary": "Rectification by polar reparametrisation around the epipole, requiring only the oriented fundamental matrix and remaining bounded even when the epipole lies inside the image.",
-      "path": "/atlas/pollefeys-polar-rectification",
-      "draft": false
+      "path": "/atlas/pollefeys-polar-rectification"
     },
     "ptam": {
       "slug": "ptam",
       "type": "algorithm",
       "title": "PTAM (Parallel Tracking and Mapping)",
       "summary": "Monocular keyframe SLAM for small, mostly static workspaces: a frame-rate tracker and a separately scheduled mapper run in two threads, the mapper refining a map of thousands of patch features by Tukey-robust bundle adjustment on keyframes, initialised from a five-point stereo pair.",
-      "path": "/atlas/ptam",
-      "draft": false
+      "path": "/atlas/ptam"
     },
     "puzzleboard": {
       "slug": "puzzleboard",
       "type": "algorithm",
       "title": "PuzzleBoard",
       "summary": "Detect and decode a self-identifying checkerboard calibration pattern: saddle-point corners from a Hessian response, grid reconstruction via Kruskal minimum spanning forest over the direct-neighbour edges selected from each corner's 9 nearest neighbours, absolute corner position on a $501 \\times 501$ grid from cross-correlation against two binary de Bruijn factor maps.",
-      "path": "/atlas/puzzleboard",
-      "draft": false
+      "path": "/atlas/puzzleboard"
     },
     "pyramidal-blur-aware-xcorner": {
       "slug": "pyramidal-blur-aware-xcorner",
       "type": "algorithm",
       "title": "Pyramidal Blur-Aware X-Corner Chessboard Detector",
       "summary": "Detect chessboard X-junctions in heavily blurred or high-resolution images by computing a 16-sample circular x-corner intensity at every level of an image pyramid, selecting per corner the level that maximises intensity per resolution, then assembling a chessboard graph with blur-aware edge validation.",
-      "path": "/atlas/pyramidal-blur-aware-xcorner",
-      "draft": false
+      "path": "/atlas/pyramidal-blur-aware-xcorner"
     },
     "rochade": {
       "slug": "rochade",
       "type": "algorithm",
       "title": "ROCHADE: Robust Checkerboard Advanced Detection",
       "summary": "Detect a full planar checkerboard in an image by reducing the gradient-magnitude edge set to a single-pixel centreline graph, extracting inner corners as graph saddle points, then refining each corner to subpixel accuracy by fitting a bivariate quadratic to a cone-filtered neighbourhood and solving for its stationary point.",
-      "path": "/atlas/rochade",
-      "draft": false
+      "path": "/atlas/rochade"
     },
     "rufli-blurred-checkerboard-detection": {
       "slug": "rufli-blurred-checkerboard-detection",
       "type": "algorithm",
       "title": "Rufli Blurred-Checkerboard Detector",
       "summary": "Detect a checkerboard of known size in a blurred, radially distorted, low-resolution image by thresholding, eroding and extracting quadrangles at several erosion levels, then linking them with a distortion-tolerant midline test and stitching the levels into one pattern.",
-      "path": "/atlas/rufli-blurred-checkerboard-detection",
-      "draft": false
+      "path": "/atlas/rufli-blurred-checkerboard-detection"
     },
     "scaramuzza-omni-calibration": {
       "slug": "scaramuzza-omni-calibration",
       "type": "algorithm",
       "title": "Scaramuzza Omnidirectional Camera Calibration",
       "summary": "Calibrate any central catadioptric or fisheye camera from a few planar checkerboard views by fitting a radially-symmetric Taylor-polynomial imaging function with a linear estimate followed by maximum-likelihood refinement.",
-      "path": "/atlas/scaramuzza-omni-calibration",
-      "draft": false
+      "path": "/atlas/scaramuzza-omni-calibration"
     },
     "schweighofer-pinz-planar-pose": {
       "slug": "schweighofer-pinz-planar-pose",
       "type": "algorithm",
       "title": "Schweighofer–Pinz Planar Pose",
       "summary": "Pose from a planar target with the two-fold ambiguity resolved: locate the second local minimum of the object-space error by a one-angle quartic, refine both, keep the lower.",
-      "path": "/atlas/schweighofer-pinz-planar-pose",
-      "draft": false
+      "path": "/atlas/schweighofer-pinz-planar-pose"
     },
     "shape-based-matching": {
       "slug": "shape-based-matching",
       "type": "algorithm",
       "title": "Shape-Based Matching",
       "summary": "Locates a 2-D model under translation and rotation by averaging the cosine between model and image gradient directions, searched coarse-to-fine with an early-termination bound.",
-      "path": "/atlas/shape-based-matching",
-      "draft": false
+      "path": "/atlas/shape-based-matching"
     },
     "shi-tomasi-corner-detector": {
       "slug": "shi-tomasi-corner-detector",
       "type": "algorithm",
       "title": "Shi-Tomasi Corner Detector",
       "summary": "Scores each pixel by the smaller eigenvalue of the gradient structure tensor M; returns integer pixel locations where that eigenvalue exceeds a threshold, derived from a feature-tracking quality criterion.",
-      "path": "/atlas/shi-tomasi-corner-detector",
-      "draft": false
+      "path": "/atlas/shi-tomasi-corner-detector"
     },
     "sift": {
       "slug": "sift",
       "type": "algorithm",
       "title": "SIFT: Scale-Invariant Feature Transform",
       "summary": "Detects keypoints as scale-space extrema in a Difference-of-Gaussian image pyramid, refines location and scale by 3D quadratic interpolation, assigns canonical orientation from local gradient histograms, and emits a 128-D descriptor invariant to scale, rotation, and moderate affine and illumination change.",
-      "path": "/atlas/sift",
-      "draft": false
+      "path": "/atlas/sift"
     },
     "steger-tilt-lens-camera-model": {
       "slug": "steger-tilt-lens-camera-model",
       "type": "algorithm",
       "title": "Steger Camera Model for Tilt Lenses",
       "summary": "Calibrate cameras whose lens is tilted against the sensor, for entocentric and telecentric lenses, by inserting a tilt homography after the lens distortion and fitting all parameters from planar circular-mark images.",
-      "path": "/atlas/steger-tilt-lens-camera-model",
-      "draft": false
+      "path": "/atlas/steger-tilt-lens-camera-model"
     },
     "sturm-plane-based-calibration": {
       "slug": "sturm-plane-based-calibration",
       "type": "algorithm",
       "title": "Sturm-Maybank Plane-Based Calibration",
       "summary": "Recover camera intrinsics from one or more views of one or more planar targets via the same two IAC-on-homography constraints as Zhang's method, with an exhaustive singularity catalogue and a generalisation to variable intrinsics (zooming cameras) — the concurrent CVPR 1999 derivation of plane-based calibration.",
-      "path": "/atlas/sturm-plane-based-calibration",
-      "draft": false
+      "path": "/atlas/sturm-plane-based-calibration"
     },
     "surf": {
       "slug": "surf",
       "type": "algorithm",
       "title": "SURF: Speeded Up Robust Features",
       "summary": "Detects scale- and rotation-invariant blob keypoints as scale-space maxima of the Hessian determinant, approximated with box filters on an integral image, and emits a 64-D Haar-wavelet response descriptor matched by Euclidean distance with a Laplacian-sign pre-filter.",
-      "path": "/atlas/surf",
-      "draft": false
+      "path": "/atlas/surf"
     },
     "svo": {
       "slug": "svo",
       "type": "algorithm",
       "title": "SVO (Semi-Direct Visual Odometry)",
       "summary": "Monocular visual odometry that estimates frame-to-frame pose by sparse photometric alignment of small patches, refines each feature position by patch alignment against a keyframe, then minimises reprojection error; a mapping thread keeps a depth filter per candidate point whose measurement model is a Gaussian plus uniform mixture.",
-      "path": "/atlas/svo",
-      "draft": false
+      "path": "/atlas/svo"
     },
     "shu-topological-grid": {
       "slug": "shu-topological-grid",
       "type": "algorithm",
       "title": "Topological Grid Finding",
       "summary": "Recover the integer $(i, j)$ grid coordinate of every corner in a checkerboard calibration image by Delaunay-triangulating the corners, merging same-colour triangle pairs into quads, topologically and geometrically filtering illegal quads, and flood-filling coordinates through the resulting mesh.",
-      "path": "/atlas/shu-topological-grid",
-      "draft": false
+      "path": "/atlas/shu-topological-grid"
     },
     "tsai-lenz-handeye": {
       "slug": "tsai-lenz-handeye",
       "type": "algorithm",
       "title": "Tsai-Lenz Hand-Eye Calibration",
       "summary": "Recover the constant rigid transform from a rigidly mounted camera to the robot gripper (camera-to-gripper) by solving the AX=XB equation in two stages — modified Rodrigues rotation, then translation.",
-      "path": "/atlas/tsai-lenz-handeye",
-      "draft": false
+      "path": "/atlas/tsai-lenz-handeye"
     },
     "tsai-versatile-calibration": {
       "slug": "tsai-versatile-calibration",
       "type": "algorithm",
       "title": "Tsai's Versatile Camera Calibration",
       "summary": "Two-stage 1987 camera calibration that uses the radial alignment constraint to recover extrinsics and image scale linearly from a precision 3D calibration target, then refines focal length, depth translation, and one radial-distortion coefficient by a short nonlinear solve over three unknowns. Superseded for practical use by Zhang's planar method.",
-      "path": "/atlas/tsai-versatile-calibration",
-      "draft": false
+      "path": "/atlas/tsai-versatile-calibration"
     },
     "raguram-usac": {
       "slug": "raguram-usac",
       "type": "algorithm",
       "title": "USAC: Universal RANSAC Framework",
       "summary": "Unifying framework for practical RANSAC (stages 0–4); USAC-1.0 fills four modules — sampling (PROSAC), model verification (SPRT), degeneracy handling (DEGENSAC), and local optimisation (LO-RANSAC) — in a single reference C++ implementation, with an SPRT-corrected stopping criterion.",
-      "path": "/atlas/raguram-usac",
-      "draft": false
+      "path": "/atlas/raguram-usac"
     },
     "vins-mono": {
       "slug": "vins-mono",
       "type": "algorithm",
       "title": "VINS-Mono",
       "summary": "Monocular visual-inertial state estimator: KLT tracking and IMU pre-integration feed a vision-only SfM plus visual-inertial alignment initialiser, a tightly coupled sliding-window optimisation with marginalisation, tightly coupled relocalisation, and a 4-DOF pose graph.",
-      "path": "/atlas/vins-mono",
-      "draft": false
+      "path": "/atlas/vins-mono"
     },
     "viola-jones-detector": {
       "slug": "viola-jones-detector",
       "type": "algorithm",
       "title": "Viola–Jones Object Detector",
       "summary": "Real-time frontal-face detection by sliding a fixed 24×24 sub-window across a grayscale image at multiple scales, scoring each position with an AdaBoost-selected ensemble of integral-image rectangle features arranged in a 38-stage attentional cascade that rejects most background regions after evaluating ~10 features per sub-window.",
-      "path": "/atlas/viola-jones-detector",
-      "draft": false
+      "path": "/atlas/viola-jones-detector"
     },
     "yang-sub-pixel-corner-fit": {
       "slug": "yang-sub-pixel-corner-fit",
       "type": "algorithm",
       "title": "Yang Parametric-Model Sub-Pixel Corner Fit",
       "summary": "Refine pixel-level chessboard corner positions to sub-pixel accuracy by nonlinear least-squares fitting a seven-parameter ideal blurred-corner model directly to the raw image patch, then reject unreliable corners via a boxplot-based fit-quality self-check before passing to PnP.",
-      "path": "/atlas/yang-sub-pixel-corner-fit",
-      "draft": false
+      "path": "/atlas/yang-sub-pixel-corner-fit"
     },
     "zhang-planar-calibration": {
       "slug": "zhang-planar-calibration",
       "type": "algorithm",
       "title": "Zhang's Planar Camera Calibration",
       "summary": "Recover camera intrinsics, radial distortion, and per-view extrinsics from at least three images of a planar pattern at different orientations.",
-      "path": "/atlas/zhang-planar-calibration",
-      "draft": false
+      "path": "/atlas/zhang-planar-calibration"
     },
     "alexnet": {
       "slug": "alexnet",
       "type": "model",
       "title": "AlexNet",
       "summary": "Eight-layer convolutional neural network for 1000-class image classification on ImageNet, trained end-to-end on two GPUs with ReLU activations, local response normalisation, overlapping max-pooling, and dropout; the first deep CNN to win ILSVRC by a large margin.",
-      "path": "/atlas/alexnet",
-      "draft": false
+      "path": "/atlas/alexnet"
     },
     "anomalyclip": {
       "slug": "anomalyclip",
       "type": "model",
       "title": "AnomalyCLIP",
       "summary": "Zero-shot anomaly detection and segmentation on a frozen CLIP: two learned object-agnostic text prompts (normal, abnormal), trained once on auxiliary data with a global-plus-local loss and V-V attention in the visual encoder, then applied to unseen domains with no target images.",
-      "path": "/atlas/anomalyclip",
-      "draft": false
+      "path": "/atlas/anomalyclip"
     },
     "asymmetric-student-teacher": {
       "slug": "asymmetric-student-teacher",
       "type": "model",
       "title": "Asymmetric Student-Teacher (AST)",
       "summary": "Image-level industrial anomaly detection from defect-free images only, scoring each position by the distance between a conventional CNN student and a bijective normalizing-flow teacher whose outputs it regresses, on RGB and/or depth input.",
-      "path": "/atlas/asymmetric-student-teacher",
-      "draft": false
+      "path": "/atlas/asymmetric-student-teacher"
     },
     "bisenet": {
       "slug": "bisenet",
       "type": "model",
       "title": "BiSeNet",
       "summary": "Two-branch (bilateral) CNN for real-time semantic segmentation: a wide shallow path preserves spatial detail while a deep narrow path with global pooling supplies receptive field, merged by a learned fusion module. V1 (2018) pairs a Spatial Path and a Context Path (ARM + FFM) on an ImageNet-pretrained backbone; V2 (2020) redesigns it with a Detail Branch, a from-scratch Semantic Branch of Gather-and-Expansion layers, Bilateral Guided Aggregation, and a training-only Booster — 72.6% mIoU at 156 FPS on Cityscapes test (V2, Table 7).",
-      "path": "/atlas/bisenet",
-      "draft": false
+      "path": "/atlas/bisenet"
     },
     "blip": {
       "slug": "blip",
       "type": "model",
       "title": "BLIP",
       "summary": "Vision-language pre-training with one mixture-of-encoder-decoder transformer that serves both understanding and generation, plus CapFilt, which bootstraps noisy web alt-text with a finetuned captioner and filter — 80.6 / 63.1 COCO retrieval R@1 at 14M images, against 77.6 / 60.7 for ALBEF.",
-      "path": "/atlas/blip",
-      "draft": false
+      "path": "/atlas/blip"
     },
     "blip-2": {
       "slug": "blip-2",
       "type": "model",
       "title": "BLIP-2",
       "summary": "Vision-language pre-training that keeps both a pre-trained image encoder and a large language model frozen and trains only a 188M-parameter Querying Transformer between them in two stages — 65.0 zero-shot VQAv2 test-dev with a FlanT5-XXL backbone, and instructed zero-shot image-to-text generation.",
-      "path": "/atlas/blip-2",
-      "draft": false
+      "path": "/atlas/blip-2"
     },
     "ccdn-checkerboard-detector": {
       "slug": "ccdn-checkerboard-detector",
       "type": "model",
       "title": "CCDN",
       "summary": "Fully convolutional network that regresses a per-pixel checkerboard-corner response map; trained with weighted cross-entropy and paired with threshold + NMS + k-means post-processing.",
-      "path": "/atlas/ccdn-checkerboard-detector",
-      "draft": false
+      "path": "/atlas/ccdn-checkerboard-detector"
     },
     "ccs-camera-calibration": {
       "slug": "ccs-camera-calibration",
       "type": "model",
       "title": "CCS",
       "summary": "Three-stage learning-based camera calibration pipeline: a CNN regresses radial-distortion-correction parameters, a UNet predicts per-corner Gaussian heatmaps refined by surface-fit subpixel localisation, and an image-level RANSAC accepts inlier views before Zhang-style intrinsic estimation.",
-      "path": "/atlas/ccs-camera-calibration",
-      "draft": false
+      "path": "/atlas/ccs-camera-calibration"
     },
     "clip": {
       "slug": "clip",
       "type": "model",
       "title": "CLIP",
       "summary": "Contrastive image–text pretraining on 400M web pairs: dual encoders in one embedding space make natural language the classifier — zero-shot ImageNet at 76.2% via prompts, with much higher effective robustness than equal-accuracy ImageNet models under distribution shift.",
-      "path": "/atlas/clip",
-      "draft": false
+      "path": "/atlas/clip"
     },
     "cosypose": {
       "slug": "cosypose",
       "type": "model",
       "title": "CosyPose",
       "summary": "Multi-view, multi-object 6D pose from RGB images with unknown cameras: a DeepIM-style render-and-compare refiner gives per-view candidates, RANSAC-style matching of candidate pairs recovers relative camera poses and groups candidates into objects, and an object-level bundle adjustment refines the whole scene.",
-      "path": "/atlas/cosypose",
-      "draft": false
+      "path": "/atlas/cosypose"
     },
     "deeplab-semantic-segmentation": {
       "slug": "deeplab-semantic-segmentation",
       "type": "model",
       "title": "DeepLab",
       "summary": "Dense semantic segmentation by repurposing an ImageNet classifier with atrous (dilated) convolution to preserve spatial resolution, an Atrous Spatial Pyramid Pooling head for multi-scale context, and a fully-connected CRF post-processor for boundary refinement — state of the art on PASCAL VOC 2012 at publication (79.7% test mIoU).",
-      "path": "/atlas/deeplab-semantic-segmentation",
-      "draft": false
+      "path": "/atlas/deeplab-semantic-segmentation"
     },
     "deit": {
       "slug": "deit",
       "type": "model",
       "title": "DeiT",
       "summary": "Data-efficient image transformers: ViT's architecture unchanged, made ImageNet-1k-competitive by a heavy augmentation/regularization recipe and distillation through attention — a dedicated distillation token supervised by a convnet teacher's hard decisions.",
-      "path": "/atlas/deit",
-      "draft": false
+      "path": "/atlas/deit"
     },
     "densefusion": {
       "slug": "densefusion",
       "type": "model",
       "title": "DenseFusion",
       "summary": "RGB-D 6D pose estimator for known objects: per-pixel colour and point-cloud embeddings are fused with a global feature, each fused pixel regresses a pose and a confidence, and a learned residual network refines the highest-confidence pose without ICP.",
-      "path": "/atlas/densefusion",
-      "draft": false
+      "path": "/atlas/densefusion"
     },
     "depth-anything": {
       "slug": "depth-anything",
       "type": "model",
       "title": "Depth Anything",
       "summary": "A monocular relative-depth foundation model that scales training to 62M unlabeled images via a teacher pseudo-labeling data engine, a CutMix challenge for the student, and a DINOv2 semantic-feature alignment loss.",
-      "path": "/atlas/depth-anything",
-      "draft": false
+      "path": "/atlas/depth-anything"
     },
     "depth-anything-3": {
       "slug": "depth-anything-3",
       "type": "model",
       "title": "Depth Anything 3",
       "summary": "A single plain-transformer model that predicts spatially consistent geometry — depth plus camera rays — from one to many images, with or without known poses, trained with pseudo-depth from a new synthetic-data teacher (DA3-Teacher, built on the Depth Anything 2 framework), via a unified depth-ray target.",
-      "path": "/atlas/depth-anything-3",
-      "draft": false
+      "path": "/atlas/depth-anything-3"
     },
     "depth-anything-v2": {
       "slug": "depth-anything-v2",
       "type": "model",
       "title": "Depth Anything V2",
       "summary": "A monocular depth foundation model that trains its teacher purely on synthetic images for label precision, then distills to a student over 62M pseudo-labeled real images, sharpening detail over V1 while staying far faster than diffusion-based depth.",
-      "path": "/atlas/depth-anything-v2",
-      "draft": false
+      "path": "/atlas/depth-anything-v2"
     },
     "detr": {
       "slug": "detr",
       "type": "model",
       "title": "DETR",
       "summary": "End-to-end object detector that recasts detection as direct set prediction — CNN backbone (ResNet-50/101) extracts $H/32 \\times W/32$ feature map; transformer encoder-decoder with 6+6 layers and $N=100$ learned object queries outputs (class, box) pairs; bipartite-matching loss via Hungarian algorithm eliminates anchor boxes, region proposals, and NMS. Comparable COCO AP to Faster R-CNN at simpler pipeline; better large-object AP, worse small-object AP, and a much longer training schedule (300–500 epochs vs 36–109 for the Faster R-CNN baselines in Table 1).",
-      "path": "/atlas/detr",
-      "draft": false
+      "path": "/atlas/detr"
     },
     "diffusion-policy": {
       "slug": "diffusion-policy",
       "type": "model",
       "title": "Diffusion Policy",
       "summary": "Visuomotor policy represented as a conditional denoising diffusion process over a sequence of robot actions, conditioned on the latest observations and executed in receding-horizon fashion, with a 1D temporal CNN or a time-series transformer as the noise-prediction network and an end-to-end ResNet-18 encoder — 46.9% average improvement over baselines, as reported by the paper for its simulation benchmarks (Tables 1, 2 and 4).",
-      "path": "/atlas/diffusion-policy",
-      "draft": false
+      "path": "/atlas/diffusion-policy"
     },
     "dino": {
       "slug": "dino",
       "type": "model",
       "title": "DINO",
       "summary": "Self-distillation with no labels: an EMA teacher, multi-crop training, and centering+sharpening yield ViT features whose frozen k-NN accuracy nearly matches a linear probe and whose attention maps segment objects without supervision.",
-      "path": "/atlas/dino",
-      "draft": false
+      "path": "/atlas/dino"
     },
     "dinov2": {
       "slug": "dinov2",
       "type": "model",
       "title": "DINOv2",
       "summary": "A self-supervised ViT trained on a curated 142M-image dataset that yields general-purpose visual features usable frozen — via kNN or linear probes — for classification, dense depth and segmentation without finetuning.",
-      "path": "/atlas/dinov2",
-      "draft": false
+      "path": "/atlas/dinov2"
     },
     "dinov3": {
       "slug": "dinov3",
       "type": "model",
       "title": "DINOv3",
       "summary": "A 6.7B-parameter self-supervised ViT trained on 1.7B curated images, with gram anchoring to stop dense-feature degradation at scale — one frozen backbone whose patch features match or beat specialized fine-tuned pipelines on detection, segmentation, and depth.",
-      "path": "/atlas/dinov3",
-      "draft": false
+      "path": "/atlas/dinov3"
     },
     "dope": {
       "slug": "dope",
       "type": "model",
       "title": "DOPE",
       "summary": "Single-RGB-image 6-DoF pose estimation of known household objects: a six-stage fully convolutional network predicts belief maps for the projected 3D bounding-cuboid vertices and centroid plus vertex-to-centroid vector fields, PnP recovers the pose, and training uses only synthetic domain-randomised and photorealistic images.",
-      "path": "/atlas/dope",
-      "draft": false
+      "path": "/atlas/dope"
     },
     "dpt": {
       "slug": "dpt",
       "type": "model",
       "title": "DPT (Dense Prediction Transformer)",
       "summary": "ViT encoder whose tokens from four layers are reassembled into image-like feature maps at multiple resolutions and fused by a convolutional decoder into full-resolution dense predictions; trained for monocular depth with the MiDaS protocol and for semantic segmentation.",
-      "path": "/atlas/dpt",
-      "draft": false
+      "path": "/atlas/dpt"
     },
     "droid-slam": {
       "slug": "droid-slam",
       "type": "model",
       "title": "DROID-SLAM",
       "summary": "Deep visual SLAM for monocular, stereo and RGB-D video: a RAFT-style recurrent update operator whose state is camera poses and per-pixel inverse depth, with a differentiable dense bundle adjustment layer that turns predicted flow revisions into Gauss-Newton pose and depth updates.",
-      "path": "/atlas/droid-slam",
-      "draft": false
+      "path": "/atlas/droid-slam"
     },
     "dust3r": {
       "slug": "dust3r",
       "type": "model",
       "title": "DUSt3R",
       "summary": "A feed-forward network that regresses two dense pointmaps in a shared coordinate frame from an uncalibrated, unposed image pair, jointly recovering correspondence, relative pose, intrinsics and depth without prior calibration.",
-      "path": "/atlas/dust3r",
-      "draft": false
+      "path": "/atlas/dust3r"
     },
     "efficientad": {
       "slug": "efficientad",
       "type": "model",
       "title": "EfficientAD",
       "summary": "Millisecond-latency one-class anomaly detection combining a loss-induced-asymmetric student-teacher branch for structural defects with a feature-space autoencoder branch for logical defects, running 2.2 ms (S) / 4.5 ms (M) per image on an RTX A6000.",
-      "path": "/atlas/efficientad",
-      "draft": false
+      "path": "/atlas/efficientad"
     },
     "fast-scnn": {
       "slug": "fast-scnn",
       "type": "model",
       "title": "Fast-SCNN",
       "summary": "Real-time semantic segmentation CNN whose shared shallow 'Learning to Downsample' prefix feeds both a deep low-resolution global-feature branch and a high-resolution detail skip, merged by a feature-fusion module — eliminating the duplicate early downsampling that two-branch segmenters pay. Built from depthwise-separable and MobileNetV2 inverted-residual blocks; ~1.11M parameters; 68.0% mIoU at 123.5 FPS on Cityscapes test (1024×2048, Titan Xp, Table 5).",
-      "path": "/atlas/fast-scnn",
-      "draft": false
+      "path": "/atlas/fast-scnn"
     },
     "faster-rcnn": {
       "slug": "faster-rcnn",
       "type": "model",
       "title": "Faster R-CNN",
       "summary": "Two-stage CNN object detector that replaces external Selective Search / EdgeBoxes proposals with a learned Region Proposal Network sharing conv features with the Fast R-CNN head — yielding near-real-time multi-class detection on GPU (5 fps with VGG-16) and ImageNet-pretrained backbones swapped freely from ZF through ResNet-101.",
-      "path": "/atlas/faster-rcnn",
-      "draft": false
+      "path": "/atlas/faster-rcnn"
     },
     "fcn-semantic-segmentation": {
       "slug": "fcn-semantic-segmentation",
       "type": "model",
       "title": "FCN: Fully Convolutional Networks",
       "summary": "Encoder-decoder CNN for dense pixel-wise classification — converts ImageNet classifiers into fully convolutional networks via convolutionalisation of the fully-connected layers (fc6 → 7×7 conv, fc7 → 1×1 conv), then upsamples via learnable bilinear-initialised deconvolution with skip connections from earlier pooling stages.",
-      "path": "/atlas/fcn-semantic-segmentation",
-      "draft": false
+      "path": "/atlas/fcn-semantic-segmentation"
     },
     "fpn": {
       "slug": "fpn",
       "type": "model",
       "title": "Feature Pyramid Network (FPN)",
       "summary": "Builds a multi-scale feature pyramid inside a single-scale CNN via a top-down pathway with lateral connections, giving every level strong semantics at a fraction of the cost of image pyramids; drives RPN and Fast R-CNN heads per level.",
-      "path": "/atlas/fpn",
-      "draft": false
+      "path": "/atlas/fpn"
     },
     "flamingo": {
       "slug": "flamingo",
       "type": "model",
       "title": "Flamingo",
       "summary": "Few-shot visual language model that bridges a frozen contrastive vision encoder and a frozen Chinchilla language model with a Perceiver Resampler and gated cross-attention layers; interleaved image/video and text in, free-form text out, adapted to new tasks by prompting alone — Flamingo-80B beats the fine-tuned state of the art on six of 16 benchmarks with 32 examples.",
-      "path": "/atlas/flamingo",
-      "draft": false
+      "path": "/atlas/flamingo"
     },
     "focalclick": {
       "slug": "focalclick",
       "type": "model",
       "title": "FocalClick",
       "summary": "Practical click-based interactive segmentation that runs each click as a small local-crop forward pass (Segmentor on a Target Crop, Refiner on a Focus Crop) and composits results back via Progressive Merge — sub-300 ms per click on CPU (hrnet18s-S2) with first-class support for refining preexisting masks.",
-      "path": "/atlas/focalclick",
-      "draft": false
+      "path": "/atlas/focalclick"
     },
     "foundationpose": {
       "slug": "foundationpose",
       "type": "model",
       "title": "FoundationPose",
       "summary": "Unified RGB-D 6D pose estimation and tracking for novel objects from either a CAD model or about 16 posed reference images: a neural object field renders the object when no CAD model exists, a transformer refiner updates each of 504 initial hypotheses, and a hierarchical ranker trained with a pose-conditioned triplet loss picks the output; trained on synthetic data only.",
-      "path": "/atlas/foundationpose",
-      "draft": false
+      "path": "/atlas/foundationpose"
     },
     "googlenet": {
       "slug": "googlenet",
       "type": "model",
       "title": "GoogLeNet",
       "summary": "Twenty-two-layer CNN built from Inception modules — parallel 1×1, 3×3, 5×5 convolutions and 3×3 max-pool concatenated along the channel axis, with 1×1 bottlenecks reducing dimensionality before the larger spatial convs. ILSVRC-2014 classification winner at 6.67% top-5 error with 7M parameters (the paper reports 12× fewer than AlexNet).",
-      "path": "/atlas/googlenet",
-      "draft": false
+      "path": "/atlas/googlenet"
     },
     "grounding-dino": {
       "slug": "grounding-dino",
       "type": "model",
       "title": "Grounding DINO",
       "summary": "Open-set text-prompted detector: an (image, text) pair in, boxes with phrase labels out; language is fused into a DINO-style DETR detector at the neck, query initialization and head, then pre-trained on detection, grounding and caption data for zero-shot transfer (Swin-L: 52.5 AP on COCO zero-shot).",
-      "path": "/atlas/grounding-dino",
-      "draft": false
+      "path": "/atlas/grounding-dino"
     },
     "hrnet": {
       "slug": "hrnet",
       "type": "model",
       "title": "HRNet",
       "summary": "CNN backbone family for dense prediction that maintains a high-resolution branch throughout the network and runs four parallel multi-resolution streams ($C, 2C, 4C, 8C$ channels) with eight repeated cross-resolution fusions; V1 uses the high-resolution stream only (pose heatmaps), V2 upsamples and concatenates all four streams for per-pixel labelling (semantic segmentation, face landmarks), and V2p adds an FPN-style multi-scale output for object detection and instance segmentation.",
-      "path": "/atlas/hrnet",
-      "draft": false
+      "path": "/atlas/hrnet"
     },
     "lightglue": {
       "slug": "lightglue",
       "type": "model",
       "title": "LightGlue",
       "summary": "Adaptive-depth Transformer matcher for sparse local features: stacks 9 self+cross-attention layers with rotary positional encoding and a per-token confidence head, exits early on easy image pairs, and replaces SuperGlue's Sinkhorn solver with a dual-softmax × matchability assignment head — over 2× faster than SuperGlue at equivalent or better pose-estimation accuracy.",
-      "path": "/atlas/lightglue",
-      "draft": false
+      "path": "/atlas/lightglue"
     },
     "llava": {
       "slug": "llava",
       "type": "model",
       "title": "LLaVA",
       "summary": "Visual instruction tuning: a frozen CLIP ViT-L/14 encoder, one trainable linear projection and a Vicuna LLM, trained in two stages (projection-only alignment on 595K filtered CC3M caption pairs, then end-to-end tuning on 158K image-grounded instruction samples written by text-only GPT-4 from captions and boxes) — 85.1 relative score on LLaVA-Bench (COCO) and 92.53% on ScienceQA when ensembled with GPT-4.",
-      "path": "/atlas/llava",
-      "draft": false
+      "path": "/atlas/llava"
     },
     "loftr": {
       "slug": "loftr",
       "type": "model",
       "title": "LoFTR",
       "summary": "Detector-free dense feature matcher: shared CNN backbone produces coarse and fine feature maps, a Linear Transformer with interleaved self- and cross-attention establishes confidence-thresholded mutual nearest-neighbour correspondences, and a fine module refines each match to sub-pixel accuracy.",
-      "path": "/atlas/loftr",
-      "draft": false
+      "path": "/atlas/loftr"
     },
     "mae": {
       "slug": "mae",
       "type": "model",
       "title": "MAE",
       "summary": "Masked Autoencoder — self-supervised pretraining for Vision Transformers: randomly mask 75 % of input patches, feed the visible 25 % through a ViT encoder, then run a lightweight ViT decoder over the full sequence (visible + shared learnable mask tokens) to reconstruct the masked patches' raw pixel values under MSE on per-patch-normalised targets. The asymmetric encoder-decoder design (encoder operates only on visible tokens, decoder is much smaller and discarded after pretraining) gives a 2.8–4.1× pretraining speedup vs full-sequence masked-ViT baselines and reaches 87.8 % ImageNet-1k top-1 with ViT-H fine-tuning.",
-      "path": "/atlas/mae",
-      "draft": false
+      "path": "/atlas/mae"
     },
     "mask-rcnn": {
       "slug": "mask-rcnn",
       "type": "model",
       "title": "Mask R-CNN",
       "summary": "Two-stage instance segmentation by adding a parallel FCN mask branch to Faster R-CNN — per-class binary masks predicted at each RoI under a decoupled per-pixel sigmoid loss, with RoIAlign's bilinear-sampling replacement for RoIPool's quantization that recovers pixel-accurate alignment.",
-      "path": "/atlas/mask-rcnn",
-      "draft": false
+      "path": "/atlas/mask-rcnn"
     },
     "mask2former": {
       "slug": "mask2former",
       "type": "model",
       "title": "Mask2Former",
       "summary": "Universal image segmentation family — MaskFormer (v1, NeurIPS 2021) reframes semantic segmentation as **mask classification**: predict a set of $N$ binary masks plus per-mask class labels via a DETR-style transformer decoder over pixel-decoder features, supervised by bipartite matching. Mask2Former (v2, CVPR 2022) extends v1 with **masked attention** (cross-attention restricted to each query's predicted mask foreground), multi-scale round-robin features (queries cross-attend to 1/32, 1/16, 1/8 maps across consecutive layers), and point-sampled mask loss for 3× memory reduction. A single architecture, trained per-dataset, beats specialised models on COCO panoptic (PQ 57.8), COCO instance (AP 50.1), and ADE20K semantic (mIoU 57.7) with Swin-L.",
-      "path": "/atlas/mask2former",
-      "draft": false
+      "path": "/atlas/mask2former"
     },
     "maskformer": {
       "slug": "maskformer",
       "type": "model",
       "title": "MaskFormer",
       "summary": "Mask-classification segmenter — backbone, FPN-style pixel decoder and a DETR-style transformer decoder with $N=100$ queries predict $N$ (binary mask, class) pairs trained by bipartite matching; one model, loss and recipe serve semantic and panoptic segmentation, with 55.6 mIoU on ADE20K and 52.7 PQ on COCO panoptic (Swin-L).",
-      "path": "/atlas/maskformer",
-      "draft": false
+      "path": "/atlas/maskformer"
     },
     "mast3r": {
       "slug": "mast3r",
       "type": "model",
       "title": "MASt3R",
       "summary": "A 3D-grounded image matcher that adds a dense local-descriptor head and an InfoNCE matching loss on top of DUSt3R's pointmap regression, with a fast reciprocal matching scheme, yielding correspondences robust to extreme viewpoint change.",
-      "path": "/atlas/mast3r",
-      "draft": false
+      "path": "/atlas/mast3r"
     },
     "mate-checkerboard-detector": {
       "slug": "mate-checkerboard-detector",
       "type": "model",
       "title": "MATE",
       "summary": "Three-layer convolutional network with 2,929 parameters that maps a grayscale image to a dense checkerboard-corner response map; trained with a class-balanced one-sided squared loss and read out by non-maximum suppression and a 0.5 threshold.",
-      "path": "/atlas/mate-checkerboard-detector",
-      "draft": false
+      "path": "/atlas/mate-checkerboard-detector"
     },
     "megapose": {
       "slug": "megapose",
       "type": "model",
       "title": "MegaPose",
       "summary": "6D pose of objects unseen in training from a CAD model given only at test time: a coarse network scores rendered pose hypotheses, a render-and-compare refiner fed with four rendered views of the CAD model updates the best one, both trained on 2 million synthetic images; RGB or RGB-D input.",
-      "path": "/atlas/megapose",
-      "draft": false
+      "path": "/atlas/megapose"
     },
     "midas": {
       "slug": "midas",
       "type": "model",
       "title": "MiDaS",
       "summary": "A monocular depth network trained for zero-shot cross-dataset transfer by mixing incompatible depth datasets under a scale-and-shift-invariant loss, predicting relative inverse depth up to an unknown global scale and shift.",
-      "path": "/atlas/midas",
-      "draft": false
+      "path": "/atlas/midas"
     },
     "mnasnet": {
       "slug": "mnasnet",
       "type": "model",
       "title": "MnasNet",
       "summary": "Mobile-CPU CNN image classifier discovered by platform-aware neural architecture search: an RNN controller trained with reinforcement learning samples architectures from a factorized hierarchical search space and maximizes a multi-objective reward trading ImageNet top-1 accuracy against latency measured directly on a phone.",
-      "path": "/atlas/mnasnet",
-      "draft": false
+      "path": "/atlas/mnasnet"
     },
     "mobilenetv2": {
       "slug": "mobilenetv2",
       "type": "model",
       "title": "MobileNetV2",
       "summary": "Efficient mobile CNN backbone built from inverted-residual blocks with a linear bottleneck — depthwise-separable convolution expanded to a wide interior and projected back to a thin, non-linearity-free bottleneck that the residual connects — for on-device classification, detection (SSDLite), and segmentation (Mobile DeepLabv3).",
-      "path": "/atlas/mobilenetv2",
-      "draft": false
+      "path": "/atlas/mobilenetv2"
     },
     "mobilenetv3": {
       "slug": "mobilenetv3",
       "type": "model",
       "title": "MobileNetV3",
       "summary": "Mobile-CPU-latency-targeted CNN backbone found by combined platform-aware NAS and NetAdapt, built from MobileNetV2 inverted-residual blocks augmented with squeeze-and-excitation and the h-swish nonlinearity, plus a Lite Reduced ASPP segmentation decoder; trained on ImageNet-1k and adapted to detection and segmentation.",
-      "path": "/atlas/mobilenetv3",
-      "draft": false
+      "path": "/atlas/mobilenetv3"
     },
     "mobilesam": {
       "slug": "mobilesam",
       "type": "model",
       "title": "MobileSAM",
       "summary": "Lightweight SAM family — replaces SAM's heavy ViT-H image encoder (632M params, ~452 ms on a single GPU) with a distilled TinyViT encoder (5.78M params, ~8 ms), keeping SAM's prompt encoder + mask decoder frozen and unchanged; MobileSAMv2 adds an object-aware prompt sampler (YOLOv8-style detector → bounding-box prompts) that replaces SAM's 32×32 grid-prompt + NMS pipeline for the Segment-Everything task, cutting the prompt-encoding + mask-decoding stage of Segment-Everything from ≈1616 ms to ≈97 ms (≥16×, image encoder excluded) at equivalent mask AR.",
-      "path": "/atlas/mobilesam",
-      "draft": false
+      "path": "/atlas/mobilesam"
     },
     "nocs": {
       "slug": "nocs",
       "type": "model",
       "title": "NOCS",
       "summary": "Category-level 6D pose and size estimation of unseen object instances from one RGB-D image: a Mask R-CNN network with three added heads predicts a Normalized Object Coordinate Space (NOCS) map per instance, and a similarity fit (Umeyama with RANSAC) between that map and the masked depth points gives rotation, translation and scale.",
-      "path": "/atlas/nocs",
-      "draft": false
+      "path": "/atlas/nocs"
     },
     "octo": {
       "slug": "octo",
       "type": "model",
       "title": "Octo",
       "summary": "Open-source generalist robot policy: a transformer over language, goal-image and observation tokens with a small conditional-diffusion action head, pretrained on 800k Open X-Embodiment trajectories (Octo-Small 27M, Octo-Base 93M) and finetuned to new observations and action spaces from about 100 demonstrations — 72% average success over six finetuning domains against 20% for a from-scratch baseline (Table I).",
-      "path": "/atlas/octo",
-      "draft": false
+      "path": "/atlas/octo"
     },
     "openvla": {
       "slug": "openvla",
       "type": "model",
       "title": "OpenVLA",
       "summary": "Open 7B vision-language-action model: a Prismatic-7B vision-language model (fused SigLIP and DinoV2 encoders, 2-layer MLP projector, Llama 2) fine-tuned on 970k Open X-Embodiment trajectories to emit 7-dimensional robot actions as 256-bin language tokens — 70.6% mean success on 17 BridgeData V2 tasks against 50.6% for the 55B RT-2-X (Table 4).",
-      "path": "/atlas/openvla",
-      "draft": false
+      "path": "/atlas/openvla"
     },
     "owl-vit": {
       "slug": "owl-vit",
       "type": "model",
       "title": "OWL-ViT",
       "summary": "Open-vocabulary detector built from an image-text pre-trained ViT: pooling removed, one box and one class embedding per output token, text-query embeddings as classifier weights, no decoder and no image-text fusion; fine-tuned end-to-end with a bipartite matching loss. 34.6 AP / 31.2 AP_rare on LVIS (ViT-L/14, CLIP initialisation), and image-conditioned one-shot detection with no model change.",
-      "path": "/atlas/owl-vit",
-      "draft": false
+      "path": "/atlas/owl-vit"
     },
     "palm-e": {
       "slug": "palm-e",
       "type": "model",
       "title": "PaLM-E",
       "summary": "Embodied multimodal language model: images, object-centric scene representations and state vectors are encoded into the embedding space of a pre-trained PaLM decoder-only LLM and interleaved with text tokens as 'multi-modal sentences', then trained on robot and internet-scale vision-language data; output is text (answers or plans for separate low-level policies) — PaLM-E-562B scores 80.0 on VQAv2 test-dev and 66.1 on OK-VQA (Table 5).",
-      "path": "/atlas/palm-e",
-      "draft": false
+      "path": "/atlas/palm-e"
     },
     "patchcore": {
       "slug": "patchcore",
       "type": "model",
       "title": "PatchCore",
       "summary": "Training-free industrial anomaly detection: a single forward pass over defect-free images builds a coreset-subsampled memory bank of locally aware mid-level CNN patch features, and test images are scored by reweighted nearest-neighbour distance in that feature space.",
-      "path": "/atlas/patchcore",
-      "draft": false
+      "path": "/atlas/patchcore"
     },
     "pointrend": {
       "slug": "pointrend",
       "type": "model",
       "title": "PointRend",
       "summary": "Treats mask prediction as rendering: starts from a coarse mask and refines it by predicting labels only at adaptively selected uncertain points with a small point-wise MLP over fine-grained and coarse features, giving sharp boundaries at a fraction of dense-upsampling cost.",
-      "path": "/atlas/pointrend",
-      "draft": false
+      "path": "/atlas/pointrend"
     },
     "posecnn": {
       "slug": "posecnn",
       "type": "model",
       "title": "PoseCNN",
       "summary": "Single-image 6D object pose network that decouples translation from rotation: a Hough voting layer on per-pixel centre directions and depths gives the 2D centre and Tz, and a quaternion branch trained with ShapeMatch-Loss handles symmetric objects; 53.7 / 75.9 ADD / ADD-S AUC on YCB-Video from colour alone.",
-      "path": "/atlas/posecnn",
-      "draft": false
+      "path": "/atlas/posecnn"
     },
     "pvnet": {
       "slug": "pvnet",
       "type": "model",
       "title": "PVNet",
       "summary": "Single-RGB-image 6DoF pose network for known rigid objects: a fully convolutional net predicts per-pixel unit vectors to object keypoints, weighted voting yields a mean and covariance per keypoint, and an uncertainty-driven PnP recovers the pose.",
-      "path": "/atlas/pvnet",
-      "draft": false
+      "path": "/atlas/pvnet"
     },
     "raft": {
       "slug": "raft",
       "type": "model",
       "title": "RAFT",
       "summary": "Recurrent all-pairs field transform for dense two-frame optical flow: an all-pairs 4D correlation volume queried by a weight-tied convolutional-GRU update operator, refining a single fixed-resolution flow field instead of a coarse-to-fine cascade.",
-      "path": "/atlas/raft",
-      "draft": false
+      "path": "/atlas/raft"
     },
     "resnet": {
       "slug": "resnet",
       "type": "model",
       "title": "ResNet",
       "summary": "Family of very deep CNN image classifiers (18 to 152 layers) built from residual blocks $y = \\mathcal{F}(x, \\{W_i\\}) + x$ that reformulate each block as learning a residual mapping rather than a direct one, resolving the depth-degradation problem and enabling 152-layer training. ILSVRC-2015 classification winner (3.57% top-5 test ensemble) and a widely used backbone for downstream detection and segmentation (e.g. Faster R-CNN, FPN, Mask R-CNN, DeepLab).",
-      "path": "/atlas/resnet",
-      "draft": false
+      "path": "/atlas/resnet"
     },
     "retinanet": {
       "slug": "retinanet",
       "type": "model",
       "title": "RetinaNet",
       "summary": "One-stage anchor-based CNN object detector on a ResNet-FPN backbone, trained on all ~100k anchors per image with the focal loss, which down-weights easy background anchors and lifts one-stage COCO accuracy to two-stage levels (39.1 AP test-dev).",
-      "path": "/atlas/retinanet",
-      "draft": false
+      "path": "/atlas/retinanet"
     },
     "rf-detr": {
       "slug": "rf-detr",
       "type": "model",
       "title": "RF-DETR",
       "summary": "Light-weight specialist real-time detection transformer that discovers an accuracy-latency Pareto frontier for any target dataset from a single training run: a DINOv2-ViT backbone feeds an LW-DETR-style set-prediction decoder, and weight-sharing NAS evaluates thousands of sub-network configurations without retraining. First real-time detector to exceed 60 AP on COCO.",
-      "path": "/atlas/rf-detr",
-      "draft": false
+      "path": "/atlas/rf-detr"
     },
     "ritm-interactive-segmentation": {
       "slug": "ritm-interactive-segmentation",
       "type": "model",
       "title": "RITM",
       "summary": "Feedforward click-based interactive segmentation: HRNet+OCR model taking RGB + positive/negative disk-encoded clicks + previous mask, trained with iterative click simulation and Normalized Focal Loss on COCO+LVIS — sets a new state of the art without inference-time backward passes.",
-      "path": "/atlas/ritm-interactive-segmentation",
-      "draft": false
+      "path": "/atlas/ritm-interactive-segmentation"
     },
     "rt-1": {
       "slug": "rt-1",
       "type": "model",
       "title": "RT-1",
       "summary": "Robotics Transformer: a language-conditioned manipulation policy that turns a history of six camera images and an instruction into 48 tokens with a FiLM-conditioned EfficientNet-B3 and TokenLearner, then emits 256-bin action tokens with an 8-layer decoder-only Transformer (35M parameters, 3 Hz) — 97% on seen training instructions and 76% on held-out instructions (Table 2), trained on about 130k demonstrations.",
-      "path": "/atlas/rt-1",
-      "draft": false
+      "path": "/atlas/rt-1"
     },
     "rt-2": {
       "slug": "rt-2",
       "type": "model",
       "title": "RT-2",
       "summary": "Vision-language-action model: robot actions written as text tokens (eight integers, 256 bins per continuous dimension) so that a web-pretrained vision-language model (PaLI-X 5B/55B or PaLM-E 12B) is co-fine-tuned on robot trajectories and web data with no new parameters — on unseen-generalisation trials RT-2-PaLI-X-55B averages 62 against 32 for RT-1 (Table 4).",
-      "path": "/atlas/rt-2",
-      "draft": false
+      "path": "/atlas/rt-2"
     },
     "sam": {
       "slug": "sam",
       "type": "model",
       "title": "SAM",
       "summary": "Promptable segmentation foundation model family — SAM (v1, 2023) introduces image-prompt segmentation with a heavy ViT-H encoder and lightweight transformer decoder trained on the 1.1B-mask SA-1B dataset; SAM 2 (2024) extends to video via a streaming memory module on a Hiera hierarchical-ViT encoder; SAM 3 (2025) generalises from single-object prompts to *concept* prompts (free-form noun phrases or visual exemplars) via a presence token, segmenting all matching instances on images and videos.",
-      "path": "/atlas/sam",
-      "draft": false
+      "path": "/atlas/sam"
     },
     "segformer": {
       "slug": "segformer",
       "type": "model",
       "title": "SegFormer",
       "summary": "Hierarchical Transformer encoder (MiT) producing multi-scale features at $1/4, 1/8, 1/16, 1/32$ without positional encodings, plus an all-MLP decoder that fuses per-stage features into a per-pixel prediction. Six variants MiT-B0..B5 trade compute for accuracy; B5 reaches 51.8 mIoU on ADE20K and 84.0 mIoU on Cityscapes (Tables 1 and 2).",
-      "path": "/atlas/segformer",
-      "draft": false
+      "path": "/atlas/segformer"
     },
     "siglip": {
       "slug": "siglip",
       "type": "model",
       "title": "SigLIP",
       "summary": "CLIP-style image-text dual encoder trained with an independent per-pair sigmoid loss instead of batch-wide softmax: no global normalization, a chunked multi-device implementation, better than softmax below 16k batch and equal at large batch, with SigLiT reaching 79.8% ImageNet zero-shot on four TPUv4 chips in one day.",
-      "path": "/atlas/siglip",
-      "draft": false
+      "path": "/atlas/siglip"
     },
     "siglip-2": {
       "slug": "siglip-2",
       "type": "model",
       "title": "SigLIP 2",
       "summary": "Multilingual image-text dual encoder that keeps SigLIP's architecture and sigmoid loss and adds a captioning decoder loss, self-distillation, masked prediction, active data curation for small sizes and a native-aspect-ratio NaFlex variant, released at four sizes (86M to 1B); 82.5% zero-shot ImageNet-1k at L/16 256 versus 80.5% for SigLIP.",
-      "path": "/atlas/siglip-2",
-      "draft": false
+      "path": "/atlas/siglip-2"
     },
     "superglue": {
       "slug": "superglue",
       "type": "model",
       "title": "SuperGlue",
       "summary": "Graph neural network that matches two sets of sparse local features by jointly finding correspondences and rejecting unmatched keypoints in one differentiable forward pass, trained end-to-end with a Sinkhorn optimal-transport assignment over augmented dustbin scores.",
-      "path": "/atlas/superglue",
-      "draft": false
+      "path": "/atlas/superglue"
     },
     "superpoint": {
       "slug": "superpoint",
       "type": "model",
       "title": "SuperPoint",
       "summary": "Fully-convolutional CNN that jointly detects interest points and computes 256-D descriptors in a single forward pass, trained without human annotations via Homographic Adaptation on synthetic shapes and MS-COCO images.",
-      "path": "/atlas/superpoint",
-      "draft": false
+      "path": "/atlas/superpoint"
     },
     "swin": {
       "slug": "swin",
       "type": "model",
       "title": "Swin Transformer",
       "summary": "Hierarchical vision transformer with shifted-window attention: linear complexity in image area, CNN-style multi-scale feature maps, and a drop-in backbone for dense prediction — with relative position bias replacing absolute embeddings.",
-      "path": "/atlas/swin",
-      "draft": false
+      "path": "/atlas/swin"
     },
     "unet-segmentation": {
       "slug": "unet-segmentation",
       "type": "model",
       "title": "U-Net",
       "summary": "Symmetric encoder-decoder fully-convolutional network for dense pixel-wise biomedical image segmentation — contracting path with channel-doubling 3×3 convs and max-pool downsampling, expansive path with up-convs and skip concatenation of cropped encoder features, trained from scratch on tens of images via heavy elastic-deformation augmentation and a distance-weighted cross-entropy loss that learns inter-instance separation borders.",
-      "path": "/atlas/unet-segmentation",
-      "draft": false
+      "path": "/atlas/unet-segmentation"
     },
     "uninformed-students": {
       "slug": "uninformed-students",
       "type": "model",
       "title": "Uninformed Students",
       "summary": "Pixel-precise anomaly segmentation from an ensemble of student networks trained only on anomaly-free images to regress a fixed off-domain teacher's dense descriptors, scoring each pixel by regression error against the mixture mean plus the ensemble's predictive variance, across three receptive-field scales.",
-      "path": "/atlas/uninformed-students",
-      "draft": false
+      "path": "/atlas/uninformed-students"
     },
     "vgg": {
       "slug": "vgg",
       "type": "model",
       "title": "VGG",
       "summary": "Family of very deep CNN image classifiers (11 to 19 weight layers) built from stacked 3×3 convolutions with stride 1 and 2×2 max-pool stride 2, trained on ImageNet with SGD + dropout. ILSVRC-2014 localisation winner and classification runner-up.",
-      "path": "/atlas/vgg",
-      "draft": false
+      "path": "/atlas/vgg"
     },
     "vggt": {
       "slug": "vggt",
       "type": "model",
       "title": "VGGT (Visual Geometry Grounded Transformer)",
       "summary": "A large feed-forward transformer that predicts cameras, depth maps, point maps and 3D point tracks for one to hundreds of views in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require.",
-      "path": "/atlas/vggt",
-      "draft": false
+      "path": "/atlas/vggt"
     },
     "vit": {
       "slug": "vit",
       "type": "model",
       "title": "ViT",
       "summary": "Vision Transformer — a pure-transformer image classification backbone that treats an image as a sequence of fixed-size patches: split RGB image into $N = HW/P^2$ patches of $P{\\times}P$ pixels (P=16 for ViT-B/L, P=14 for ViT-H), linearly project to $D$-dim tokens, prepend a learnable [CLS] token, add learned positional embeddings, and feed through a standard transformer encoder; classification head reads the [CLS] token's final-layer output. ViT-B/16 86M params, ViT-L/16 307M, ViT-H/14 632M. With large-scale pretraining (JFT-300M) ViT matches or exceeds ResNet-based BiT-L on ImageNet at lower compute.",
-      "path": "/atlas/vit",
-      "draft": false
+      "path": "/atlas/vit"
     },
     "wu-deep-checkerboard-detector": {
       "slug": "wu-deep-checkerboard-detector",
       "type": "model",
       "title": "Wu-Wan Deep Checkerboard Corner Detector",
       "summary": "Small CNN that scores every 15×15 grayscale patch for the confidence that its centre is a checkerboard corner, trained entirely on synthetic images rendered with exact sub-pixel corner ground truth, and converted to detections by a 7×7 non-maximum suppression.",
-      "path": "/atlas/wu-deep-checkerboard-detector",
-      "draft": false
+      "path": "/atlas/wu-deep-checkerboard-detector"
     },
     "xfeat": {
       "slug": "xfeat",
       "type": "model",
       "title": "XFeat",
       "summary": "Lightweight CNN that jointly detects keypoints, extracts 64-D dense descriptors, and refines semi-dense matches from coarse descriptor pairs, targeting CPU-grade inference on hardware-constrained devices.",
-      "path": "/atlas/xfeat",
-      "draft": false
+      "path": "/atlas/xfeat"
     },
     "yolo-v1": {
       "slug": "yolo-v1",
       "type": "model",
       "title": "YOLOv1",
       "summary": "Single-stage CNN object detector that frames detection as one regression problem from full-image pixels to a 7×7×30 tensor of grid-cell box offsets, objectness, and 20-class probabilities — trained end-to-end and inferring 98 boxes per image at 45 fps on a Titan X.",
-      "path": "/atlas/yolo-v1",
-      "draft": false
+      "path": "/atlas/yolo-v1"
     },
     "pi0": {
       "slug": "pi0",
       "type": "model",
       "title": "π0",
       "summary": "Vision-language-action flow model: a pre-trained PaliGemma 3B VLM plus a roughly 300M-parameter action expert (3.3B in total) that generates 50-step continuous action chunks by conditional flow matching, integrated with 10 forward-Euler steps, pre-trained on about 10,000 hours of multi-robot data and then post-trained on task-specific data.",
-      "path": "/atlas/pi0",
-      "draft": false
+      "path": "/atlas/pi0"
     },
     "attention-mechanism": {
       "slug": "attention-mechanism",
       "type": "concept",
       "title": "Attention Mechanism",
       "summary": "Computes each output element as a learned, input-dependent weighted average of value vectors, letting every element aggregate information from any other regardless of distance.",
-      "path": "/atlas/attention-mechanism",
-      "draft": false
+      "path": "/atlas/attention-mechanism"
     },
     "bundle-adjustment": {
       "slug": "bundle-adjustment",
       "type": "concept",
       "title": "Bundle Adjustment",
       "summary": "Joint refinement of all camera parameters — and, in structure-from-motion, all 3-D points — that minimises a cost on the reprojection errors, classically their sum of squares.",
-      "path": "/atlas/bundle-adjustment",
-      "draft": false
+      "path": "/atlas/bundle-adjustment"
     },
     "camera-distortion-models": {
       "slug": "camera-distortion-models",
       "type": "concept",
       "title": "Camera Distortion Models",
       "summary": "Mathematical models for departures from the ideal pinhole projection — radial barrel/pincushion, tangential decentering, thin-prism — and the historical lineage from Brown's photogrammetric polynomial through Tsai's one-term radial, Weng's radial + decentering + thin-prism model, and Zhang's two-term planar formulation.",
-      "path": "/atlas/camera-distortion-models",
-      "draft": false
+      "path": "/atlas/camera-distortion-models"
     },
     "chessboard-x-corner-detection": {
       "slug": "chessboard-x-corner-detection",
       "type": "concept",
       "title": "Chessboard X-Corner Detection",
       "summary": "Fifteen-plus years of methods for finding the inner corners of a planar checkerboard calibration target — from Harris-on-thresholded-images through hand-crafted ring/quadrant/Hessian responses (ChESS, Geiger, Shu, Laureano, ROCHADE) to learned per-pixel CNNs (MATE, CCDN) and learned heatmap pipelines (CCS), grouped by the four design axes that drive the trade-off: per-pixel response operator, multi-scale strategy, structure recovery, and subpixel refinement.",
-      "path": "/atlas/chessboard-x-corner-detection",
-      "draft": false
+      "path": "/atlas/chessboard-x-corner-detection"
     },
     "convolution": {
       "slug": "convolution",
       "type": "concept",
       "title": "Convolution",
       "summary": "The linear, shift-invariant operation that produces each output pixel as a kernel-weighted sum of input pixels in a local neighbourhood.",
-      "path": "/atlas/convolution",
-      "draft": false
+      "path": "/atlas/convolution"
     },
     "convolutional-neural-network": {
       "slug": "convolutional-neural-network",
       "type": "concept",
       "title": "Convolutional Neural Network",
       "summary": "A feed-forward network that builds a spatial hierarchy of learned features by alternating weight-shared convolution layers, pointwise nonlinearities, and spatial downsampling, trained end-to-end by backpropagation.",
-      "path": "/atlas/convolutional-neural-network",
-      "draft": false
+      "path": "/atlas/convolutional-neural-network"
     },
     "dlt-normalisation": {
       "slug": "dlt-normalisation",
       "type": "concept",
       "title": "DLT Normalisation",
       "summary": "A two-line similarity transform — translate the point centroid to the origin, isotropically scale so the average distance is √2 — that conditions the design matrix of any DLT-based estimator (homography, fundamental matrix, Moving DLT) — by ~10⁸ in Hartley's F-matrix experiment — and is the difference between unusable and reliable linear solutions.",
-      "path": "/atlas/dlt-normalisation",
-      "draft": false
+      "path": "/atlas/dlt-normalisation"
     },
     "energy-minimization": {
       "slug": "energy-minimization",
       "type": "concept",
       "title": "Energy Minimization",
       "summary": "The framework that poses image labelling and segmentation as minimising an objective combining a per-pixel data term and a pairwise smoothness term over a graph of pixels.",
-      "path": "/atlas/energy-minimization",
-      "draft": false
+      "path": "/atlas/energy-minimization"
     },
     "epipolar-geometry": {
       "slug": "epipolar-geometry",
       "type": "concept",
       "title": "Epipolar Geometry",
       "summary": "The intrinsic projective geometry of two views of a scene, encoding the constraint that a point visible in one image must lie on a specific line in the other image determined entirely by the two cameras (intrinsics and relative pose), independent of the scene structure.",
-      "path": "/atlas/epipolar-geometry",
-      "draft": false
+      "path": "/atlas/epipolar-geometry"
     },
     "feature-descriptors": {
       "slug": "feature-descriptors",
       "type": "concept",
       "title": "Feature Descriptors",
       "summary": "Fixed-length vectors encoding the local image appearance around a keypoint, built so the same physical point yields similar descriptors across views — the basis for descriptor matching.",
-      "path": "/atlas/feature-descriptors",
-      "draft": false
+      "path": "/atlas/feature-descriptors"
     },
     "feature-matching": {
       "slug": "feature-matching",
       "type": "concept",
       "title": "Feature Matching",
       "summary": "Establishing keypoint correspondences between two images by comparing descriptors and resolving them into a consistent partial assignment — from the ratio test to learned optimal-transport matchers.",
-      "path": "/atlas/feature-matching",
-      "draft": false
+      "path": "/atlas/feature-matching"
     },
     "feed-forward-3d-reconstruction": {
       "slug": "feed-forward-3d-reconstruction",
       "type": "concept",
       "title": "Feed-Forward 3D Reconstruction",
       "summary": "Recovering 3D geometry — point maps, depth, and camera poses — directly from images in a single network pass, replacing the detect-match-triangulate-bundle-adjust pipeline of classical structure-from-motion with learned pointmap regression.",
-      "path": "/atlas/feed-forward-3d-reconstruction",
-      "draft": false
+      "path": "/atlas/feed-forward-3d-reconstruction"
     },
     "hand-eye-calibration": {
       "slug": "hand-eye-calibration",
       "type": "concept",
       "title": "Hand-Eye Calibration",
       "summary": "Estimating the fixed rigid transform between a camera mounted on a robot hand and the hand itself from pairs of robot and camera motions, with the AX = XB, AX = ZB and unknown-scale variants, their solution structure and motion degeneracies.",
-      "path": "/atlas/hand-eye-calibration",
-      "draft": false
+      "path": "/atlas/hand-eye-calibration"
     },
     "hessian-saddle-response": {
       "slug": "hessian-saddle-response",
       "type": "concept",
       "title": "Hessian Saddle Response",
       "summary": "A scalar response computed from the determinant of the image Hessian, negative at saddle points (X-corners), positive at blobs and near zero at edges and flat regions — a common X-corner discriminator (Chen-Zhang, PuzzleBoard; Laureano for refinement).",
-      "path": "/atlas/hessian-saddle-response",
-      "draft": false
+      "path": "/atlas/hessian-saddle-response"
     },
     "homography": {
       "slug": "homography",
       "type": "concept",
       "title": "Homography",
       "summary": "An invertible projective transformation of the plane, represented by a 3×3 matrix defined up to a non-zero scalar, mapping points between two images of a planar surface or capturing a pure camera rotation.",
-      "path": "/atlas/homography",
-      "draft": false
+      "path": "/atlas/homography"
     },
     "image-gradient": {
       "slug": "image-gradient",
       "type": "concept",
       "title": "Image Gradient",
       "summary": "The 2-vector of partial derivatives of image intensity with respect to spatial coordinates, measuring the rate and direction of brightness change at each pixel.",
-      "path": "/atlas/image-gradient",
-      "draft": false
+      "path": "/atlas/image-gradient"
     },
     "image-pyramid": {
       "slug": "image-pyramid",
       "type": "concept",
       "title": "Image Pyramid",
       "summary": "A discrete multi-resolution representation — a sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor.",
-      "path": "/atlas/image-pyramid",
-      "draft": false
+      "path": "/atlas/image-pyramid"
     },
     "integral-image": {
       "slug": "integral-image",
       "type": "concept",
       "title": "Integral Image",
       "summary": "A precomputed prefix-sum array that returns the sum of pixel values over any axis-aligned rectangle in constant time with four array reads.",
-      "path": "/atlas/integral-image",
-      "draft": false
+      "path": "/atlas/integral-image"
     },
     "knowledge-distillation": {
       "slug": "knowledge-distillation",
       "type": "concept",
       "title": "Knowledge Distillation",
       "summary": "Training a student network to match a teacher's softened output distribution — the temperature softmax, the T² gradient scaling, hard-label distillation, and self-distillation with a momentum teacher.",
-      "path": "/atlas/knowledge-distillation",
-      "draft": false
+      "path": "/atlas/knowledge-distillation"
     },
     "laser-triangulation": {
       "slug": "laser-triangulation",
       "type": "concept",
       "title": "Laser Triangulation",
       "summary": "Range sensing with a camera and a calibrated plane of laser light: each sub-pixel stripe point back-projects to a ray whose intersection with the plane is a 3-D surface point.",
-      "path": "/atlas/laser-triangulation",
-      "draft": false
+      "path": "/atlas/laser-triangulation"
     },
     "monocular-depth-estimation": {
       "slug": "monocular-depth-estimation",
       "type": "concept",
       "title": "Monocular Depth Estimation",
       "summary": "Predicting per-pixel scene depth from a single image — the scale ambiguity that forces relative (affine-invariant) versus metric formulations, the scale-and-shift-invariant training that lets incompatible datasets be mixed, and the foundation-model recipe that scaled it to zero-shot generalization.",
-      "path": "/atlas/monocular-depth-estimation",
-      "draft": false
+      "path": "/atlas/monocular-depth-estimation"
     },
     "non-maximum-suppression": {
       "slug": "non-maximum-suppression",
       "type": "concept",
       "title": "Non-Maximum Suppression",
       "summary": "Reducing a dense response map or a set of overlapping detections to a sparse set of local maxima by discarding every element that is not strongest in its neighbourhood.",
-      "path": "/atlas/non-maximum-suppression",
-      "draft": false
+      "path": "/atlas/non-maximum-suppression"
     },
     "normalization": {
       "slug": "normalization",
       "type": "concept",
       "title": "Normalization",
       "summary": "Standardises intermediate activations over a chosen index set, then restores capacity with a learned affine transform; batch, layer, instance, and group normalization differ mainly in which indices are pooled.",
-      "path": "/atlas/normalization",
-      "draft": false
+      "path": "/atlas/normalization"
     },
     "object-pose-estimation": {
       "slug": "object-pose-estimation",
       "type": "concept",
       "title": "Object Pose Estimation (6-DoF)",
       "summary": "Estimating the rigid pose of an object in the camera frame: instance-level, category-level and novel-object settings, input modalities, pose-error metrics and symmetry handling, and the registration, keypoint-PnP, dense-correspondence and render-and-compare back-ends of eleven methods.",
-      "path": "/atlas/object-pose-estimation",
-      "draft": false
+      "path": "/atlas/object-pose-estimation"
     },
     "optical-flow": {
       "slug": "optical-flow",
       "type": "concept",
       "title": "Optical Flow",
       "summary": "The apparent 2-D velocity field of image brightness between consecutive frames, recovered from the spatio-temporal gradient under the brightness-constancy assumption.",
-      "path": "/atlas/optical-flow",
-      "draft": false
+      "path": "/atlas/optical-flow"
     },
     "pinhole-camera-model": {
       "slug": "pinhole-camera-model",
       "type": "concept",
       "title": "Pinhole Camera Model",
       "summary": "The projective map from 3-D scene points to 2-D image pixels through a single centre of projection, parameterised by an intrinsic matrix and an extrinsic pose.",
-      "path": "/atlas/pinhole-camera-model",
-      "draft": false
+      "path": "/atlas/pinhole-camera-model"
     },
     "pose-estimation": {
       "slug": "pose-estimation",
       "type": "concept",
       "title": "Pose Estimation",
       "summary": "Recovery of the 6-DOF rigid transformation — rotation and translation — relating a camera to a scene, an object, or a second camera.",
-      "path": "/atlas/pose-estimation",
-      "draft": false
+      "path": "/atlas/pose-estimation"
     },
     "positional-encoding": {
       "slug": "positional-encoding",
       "type": "concept",
       "title": "Positional Encoding",
       "summary": "Mechanisms that inject token order into permutation-invariant attention: absolute encodings added to embeddings, learned tables, and rotary schemes that rotate queries and keys so position enters the score.",
-      "path": "/atlas/positional-encoding",
-      "draft": false
+      "path": "/atlas/positional-encoding"
     },
     "ransac": {
       "slug": "ransac",
       "type": "concept",
       "title": "RANSAC",
       "summary": "Random sample consensus — a paradigm for fitting a parametric model to data containing an unknown fraction of gross outliers, by drawing minimal random subsets, instantiating candidate models, and selecting the one with the largest globally consistent inlier set.",
-      "path": "/atlas/ransac",
-      "draft": false
+      "path": "/atlas/ransac"
     },
     "scale-space": {
       "slug": "scale-space",
       "type": "concept",
       "title": "Scale Space",
       "summary": "A one-parameter family of images obtained by progressively blurring an input image with Gaussians of increasing standard deviation, providing a principled multi-scale representation for detecting and describing image features.",
-      "path": "/atlas/scale-space",
-      "draft": false
+      "path": "/atlas/scale-space"
     },
     "self-supervised-learning": {
       "slug": "self-supervised-learning",
       "type": "concept",
       "title": "Self-Supervised Learning",
       "summary": "Survey of label-free visual representation learning: contrastive objectives (SimCLR, MoCo) and negative-free self-distillation (BYOL, DINO), with a decision table and the collapse mechanics that separate them.",
-      "path": "/atlas/self-supervised-learning",
-      "draft": false
+      "path": "/atlas/self-supervised-learning"
     },
     "spatially-varying-image-stitching": {
       "slug": "spatially-varying-image-stitching",
       "type": "concept",
       "title": "Spatially Varying Image Stitching",
       "summary": "A 2011–2013 lineage of stitching methods that replace the single global homography with a spatially varying warp field — fitted as either two homographies + spatial blend (Gao 2011), a smooth affine deviation field (Lin 2011), or a per-cell weighted-DLT projective grid (Zaragoza 2013, APAP) — to absorb parallax and non-rotational camera motion that no single homography can represent.",
-      "path": "/atlas/spatially-varying-image-stitching",
-      "draft": false
+      "path": "/atlas/spatially-varying-image-stitching"
     },
     "stereo-rectification": {
       "slug": "stereo-rectification",
       "type": "concept",
       "title": "Stereo Rectification",
       "summary": "Warping a stereo pair so corresponding epipolar lines become collinear image rows, reducing dense correspondence to a scanline search; calibrated Euclidean methods and uncalibrated projective methods solve the same problem under different input assumptions.",
-      "path": "/atlas/stereo-rectification",
-      "draft": false
+      "path": "/atlas/stereo-rectification"
     },
     "structure-tensor": {
       "slug": "structure-tensor",
       "type": "concept",
       "title": "Structure Tensor",
       "summary": "A symmetric 2×2 matrix formed by summing the outer products of the image gradient over a local window, encoding the dominant orientation and anisotropy of local image structure.",
-      "path": "/atlas/structure-tensor",
-      "draft": false
+      "path": "/atlas/structure-tensor"
     },
     "svd-null-space": {
       "slug": "svd-null-space",
       "type": "concept",
       "title": "SVD Null-Space Estimation",
       "summary": "Estimating a geometric entity defined only up to scale by stacking constraints into a homogeneous linear system and taking the smallest right-singular vector of the design matrix.",
-      "path": "/atlas/svd-null-space",
-      "draft": false
+      "path": "/atlas/svd-null-space"
     },
     "topological-grid-recovery": {
       "slug": "topological-grid-recovery",
       "type": "concept",
       "title": "Topological Grid Recovery",
       "summary": "Verify candidate calibration-pattern corners by constructing a graph over them (Delaunay triangulation, k-nearest-neighbours, or proximity) and accepting only configurations that match the expected chessboard topology — false positives are eliminated by structural rules rather than per-pixel response thresholds.",
-      "path": "/atlas/topological-grid-recovery",
-      "draft": false
+      "path": "/atlas/topological-grid-recovery"
     },
     "transformer": {
       "slug": "transformer",
       "type": "concept",
       "title": "Transformer",
       "summary": "Sequence-to-sequence architecture assembled entirely from attention and position-wise feedforward sublayers, each wrapped in a residual connection and layer normalisation — no recurrence, no convolution.",
-      "path": "/atlas/transformer",
-      "draft": false
+      "path": "/atlas/transformer"
     },
     "vision-language-models": {
       "slug": "vision-language-models",
       "type": "concept",
       "title": "Vision-Language Models",
       "summary": "Models that pair images with text: dual encoders trained with a contrastive loss, bridges from a frozen image encoder to a language model, and detectors queried by text, with what each of nine methods trains and what it keeps frozen.",
-      "path": "/atlas/vision-language-models",
-      "draft": false
+      "path": "/atlas/vision-language-models"
     },
     "vision-language-action-models": {
       "slug": "vision-language-action-models",
       "type": "concept",
       "title": "Vision-Language-Action Models",
       "summary": "Policies that map camera images, a language instruction and optionally proprioception to robot actions, described by action representation (discretised tokens, diffusion denoising, flow matching, text plans), backbone, action-chunk horizon, training data and control rate.",
-      "path": "/atlas/vision-language-action-models",
-      "draft": false
+      "path": "/atlas/vision-language-action-models"
     },
     "visual-anomaly-detection": {
       "slug": "visual-anomaly-detection",
       "type": "concept",
       "title": "Visual Anomaly Detection",
       "summary": "One-class detection and localisation of defects from defect-free training images only, organised by the structural-versus-logical anomaly distinction and surveying the student-teacher, memory-bank, and feature-space-autoencoder method families.",
-      "path": "/atlas/visual-anomaly-detection",
-      "draft": false
+      "path": "/atlas/visual-anomaly-detection"
     },
     "visual-servoing": {
       "slug": "visual-servoing",
       "type": "concept",
       "title": "Visual Servoing",
       "summary": "Closed-loop control of a camera or robot motion by regulating an error between current and desired visual features, built on the interaction matrix that maps camera velocity to feature velocity.",
-      "path": "/atlas/visual-servoing",
-      "draft": false
+      "path": "/atlas/visual-servoing"
     },
     "visual-slam": {
       "slug": "visual-slam",
       "type": "concept",
       "title": "Visual SLAM and Visual Odometry",
       "summary": "Estimating camera poses and a map from images: reprojection, photometric and depth error models, filtering, sliding-window and keyframe optimisation, pose graphs, scale and sensor handling, with twelve methods from MonoSLAM to DROID-SLAM in one table.",
-      "path": "/atlas/visual-slam",
-      "draft": false
+      "path": "/atlas/visual-slam"
     }
   },
   "forward": {

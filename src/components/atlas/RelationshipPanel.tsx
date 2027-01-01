@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { blogPosts, demoPages } from "../../generated/content-index.ts";
 import { narrativeRefs } from "../../generated/narrative-refs.ts";
-import { useIsAdmin } from "../../lib/auth/useIsAdmin.ts";
 import { labsForAtlasPage } from "../../lib/content/atlasLabs.ts";
 import { buildRelationDisplay, hasRawGraphEdges } from "../../lib/atlas/relationDisplay.ts";
 import type { TypedRelation } from "../../lib/atlas/relationDisplay.ts";
@@ -30,8 +29,6 @@ export default function RelationshipPanel({
     relatedDemos,
     supersededBy,
 }: RelationshipPanelProps) {
-    const isAdmin = useIsAdmin();
-
     const [sectionsOpen] = useState<boolean>(() =>
         typeof window !== "undefined" && typeof window.matchMedia === "function"
             ? window.matchMedia("(min-width: 1024px)").matches
@@ -50,7 +47,7 @@ export default function RelationshipPanel({
 
     if (!hasRawGraphEdges(slug) && resolvedNarratives.length === 0 && libraries.length === 0) return null;
 
-    const result = buildRelationDisplay(slug, { supersededBy, showDrafts: isAdmin });
+    const result = buildRelationDisplay(slug, { supersededBy });
 
     // ── Resolve blog post + demo links ───────────────────────────────────────
     const resolvedPosts = (relatedPosts ?? [])

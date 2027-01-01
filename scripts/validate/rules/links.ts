@@ -11,6 +11,7 @@
  *     is checked against the target page's heading ids (warning only).
  *   - /blog/<slug>, /demos/<slug>, /labs/<slug> — slug must exist on disk.
  *   - /labs/<slug>/run — the lab must also list algorithms.
+ *   - /private/blog/<slug> — only from a draft, to a blog draft: the page exists for no other post.
  *   - /authors/<id> — id must exist in docs/papers/authors.yaml (merged-away
  *     ids included: `/authors/<old-id>` still redirects, per CLAUDE.md).
  *   - /papers/<id> — id must be a registry paper (`kind: paper`, or absent,
@@ -177,6 +178,21 @@ export function linksRule(ctx: ValidationContext): Diagnostic[] {
                         level: "error",
                         message: `[${e.file}] broken link: ${href} (blog slug not found)`,
                     });
+                }
+                continue;
+            }
+
+            const privateMatch = path.match(/^\/private\/blog\/([^/]+)$/);
+            if (privateMatch) {
+                const problem = !e.isDraft
+                    ? "a published page links to a draft"
+                    : !ctx.blogSlugs.has(privateMatch[1])
+                      ? "blog slug not found"
+                      : !bySlugKind.get(`blog:${privateMatch[1]}`)?.isDraft
+                        ? `the post is published, use /blog/${privateMatch[1]}`
+                        : undefined;
+                if (problem) {
+                    diagnostics.push({ level: "error", message: `[${e.file}] broken link: ${href} (${problem})` });
                 }
                 continue;
             }

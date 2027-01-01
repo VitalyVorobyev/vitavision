@@ -30,3 +30,5 @@ export const ATLAS_VAULT_DIR = join(DOCS_DIR, "atlas-vault");
 
 export const GENERATED_DIR = join(REPO_ROOT, "src", "generated");
 export const PUBLIC_DIR = join(REPO_ROOT, "public");
+/** Blog drafts; served under `/private/`, which Cloudflare Access guards. */
+export const PRIVATE_DIR = join(PUBLIC_DIR, "private");

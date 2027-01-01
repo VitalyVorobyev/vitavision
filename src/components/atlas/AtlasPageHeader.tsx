@@ -15,8 +15,6 @@ interface AtlasFrontmatter {
     readingTimeMinutes?: number | undefined;
     difficulty?: Difficulty | undefined;
     tags: string[];
-    draft?: boolean | undefined;
-    dev?: boolean | undefined;
     sources?: { primary?: string | undefined } | undefined;
 }
 
@@ -63,22 +61,6 @@ export default function AtlasPageHeader({ backTo, backLabel, frontmatter, badges
                         className={`text-sm font-mono uppercase tracking-wider border rounded px-2 py-1 mr-3 align-middle ${KIND_CLASSES[kind]}`}
                     >
                         {kind}
-                    </span>
-                )}
-                {frontmatter.dev && (
-                    <span
-                        aria-hidden="true"
-                        className="text-sm font-mono uppercase tracking-wider text-ink-blue border border-ink-blue/40 rounded px-2 py-1 mr-3 align-middle"
-                    >
-                        dev sample
-                    </span>
-                )}
-                {frontmatter.draft && (
-                    <span
-                        aria-hidden="true"
-                        className="text-sm font-mono uppercase tracking-wider text-ink-amber border border-ink-amber/40 rounded px-2 py-1 mr-3 align-middle"
-                    >
-                        draft
                     </span>
                 )}
                 {frontmatter.title}

@@ -5,15 +5,11 @@ import LabCard from "../components/labs/LabCard.tsx";
 import EcosystemMap from "../components/labs/EcosystemMap.tsx";
 import DemoCard from "../components/demos/DemoCard.tsx";
 import { groupLabs } from "../lib/content/labGroups.ts";
-import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
 
 const sectionHeading = "text-sm font-semibold uppercase tracking-wider text-fg-muted";
 
 export default function LabsIndex() {
-    const isAdmin = useIsAdmin();
-    const visible = useMemo(() => labPages.filter((lab) => isAdmin || !lab.frontmatter.draft), [isAdmin]);
-    const groups = useMemo(() => groupLabs(visible), [visible]);
-    const explainers = demoPages.filter((demo) => isAdmin || !demo.frontmatter.draft);
+    const groups = useMemo(() => groupLabs(labPages), []);
 
     return (
         <div className="max-w-screen-xl mx-auto py-16 px-4 lg:px-8 space-y-12 animate-in fade-in">
@@ -23,7 +19,7 @@ export default function LabsIndex() {
             />
             <header className="space-y-8">
                 <h1 className="text-4xl font-bold tracking-tight">Labs</h1>
-                <EcosystemMap labs={visible} />
+                <EcosystemMap labs={labPages} />
             </header>
 
             {groups.map((group) => (
@@ -39,14 +35,14 @@ export default function LabsIndex() {
                 </section>
             ))}
 
-            {explainers.length > 0 && (
+            {demoPages.length > 0 && (
                 <section aria-labelledby="labs-explainers" className="space-y-4">
                     <h2 id="labs-explainers" className={sectionHeading}>
                         Explainers
                     </h2>
                     <p className="max-w-[68ch] text-fg-muted">Interactive figures that show how a method behaves.</p>
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        {explainers.map((demo) => (
+                        {demoPages.map((demo) => (
                             <DemoCard key={demo.slug} slug={demo.slug} frontmatter={demo.frontmatter} />
                         ))}
                     </div>

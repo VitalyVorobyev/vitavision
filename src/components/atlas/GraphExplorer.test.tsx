@@ -4,10 +4,6 @@ import { TooltipProvider } from "@vitavision/ui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import GraphExplorer from "./GraphExplorer";
 
-// vi.mock("@clerk/clerk-react", ...) is unnecessary here — nothing under
-// GraphExplorer gates on auth (unlike NarrativePage). See NarrativePage.test.tsx
-// for the pattern this file borrows the jsdom stubs from.
-
 beforeAll(() => {
     // jsdom implements neither; the pan/zoom viewport (useViewport) needs both.
     vi.stubGlobal(

@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { blogPosts, algorithmPages, demoPages, modelPages } from "../../generated/content-index.ts";
-import { useIsAdmin } from "../../lib/auth/useIsAdmin.ts";
 
 interface RelatedPostsProps {
     slugs?: string[] | undefined;
@@ -8,8 +7,6 @@ interface RelatedPostsProps {
 }
 
 export default function RelatedPosts({ slugs, type }: RelatedPostsProps) {
-    const isAdmin = useIsAdmin();
-
     if (!slugs || slugs.length === 0) return null;
 
     const items = slugs
@@ -17,24 +14,20 @@ export default function RelatedPosts({ slugs, type }: RelatedPostsProps) {
             if (type === "blog") {
                 const entity = blogPosts.find((p) => p.slug === slug);
                 if (!entity) return null;
-                if (entity.frontmatter.draft && !isAdmin) return null;
                 return { slug, title: entity.frontmatter.title, path: `/blog/${slug}` };
             }
             if (type === "demo") {
                 const entity = demoPages.find((p) => p.slug === slug);
                 if (!entity) return null;
-                if (entity.frontmatter.draft && !isAdmin) return null;
                 return { slug, title: entity.frontmatter.title, path: `/demos/${slug}` };
             }
             if (type === "model") {
                 const entity = modelPages.find((p) => p.slug === slug);
                 if (!entity) return null;
-                if (entity.frontmatter.draft && !isAdmin) return null;
                 return { slug, title: entity.frontmatter.title, path: `/atlas/${slug}` };
             }
             const entity = algorithmPages.find((p) => p.slug === slug);
             if (!entity) return null;
-            if (entity.frontmatter.draft && !isAdmin) return null;
             return { slug, title: entity.frontmatter.title, path: `/atlas/${slug}` };
         })
         .filter((item): item is NonNullable<typeof item> => item !== null);

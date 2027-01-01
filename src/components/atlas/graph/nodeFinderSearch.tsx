@@ -15,7 +15,7 @@ export function nodeFinderSearch(query: string): NodeFinderItem[] {
     for (const slug of matched) {
         if (out.length >= NODE_FINDER_MAX) break;
         const node = contentGraph.nodes[slug];
-        if (!node || node.draft) continue;
+        if (!node) continue;
         // failure-mode nodes don't have a matching EntryIcon kind — fall back to algorithm
         const iconKind =
             node.type === "algorithm" || node.type === "model" || node.type === "concept"

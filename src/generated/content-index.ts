@@ -13,7 +13,6 @@ export const blogPosts: BlogIndexEntry[] = [
       ],
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "tags": [
         "feature-detection",
         "calibration-targets"
@@ -30,28 +29,6 @@ export const blogPosts: BlogIndexEntry[] = [
     }
   },
   {
-    "slug": "03-puzzleboard",
-    "frontmatter": {
-      "title": "PuzzleBoard",
-      "summary": "s",
-      "author": "Vitaly Vorobyev",
-      "draft": true,
-      "repoLinks": [
-        "https://github.com/VitalyVorobyev/calib-targets-rs"
-      ],
-      "difficulty": "intermediate",
-      "readingTimeMinutes": 1,
-      "access": "public",
-      "tags": [
-        "feature-detection",
-        "calibration-targets"
-      ],
-      "relatedAlgorithms": [],
-      "relatedDemos": [],
-      "date": "2026-08-01"
-    }
-  },
-  {
     "slug": "01-chesscorners",
     "frontmatter": {
       "title": "ChESS Corners Detector",
@@ -62,7 +39,6 @@ export const blogPosts: BlogIndexEntry[] = [
       ],
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "tags": [
         "feature-detection"
       ],
@@ -86,26 +62,9 @@ export const blogPosts: BlogIndexEntry[] = [
       "summary": "Vitavision is a place for practical computer vision: a combination of technical writing, interactive demos, and production-grade implementations",
       "author": "Vitaly Vorobyev",
       "readingTimeMinutes": 2,
-      "access": "public",
       "tags": [
         "meta",
         "computer-vision"
-      ],
-      "date": "2026-03-22"
-    }
-  },
-  {
-    "slug": "demo-blocks",
-    "frontmatter": {
-      "title": "Rich Content Demo: Semantic Blocks, Math, and Code",
-      "summary": "A demonstration of all supported content features including semantic blocks, math rendering, syntax highlighting, and typography.",
-      "author": "Vitaly Vorobyev",
-      "draft": true,
-      "readingTimeMinutes": 5,
-      "access": "public",
-      "tags": [
-        "meta",
-        "demo"
       ],
       "date": "2026-03-22"
     }
@@ -121,7 +80,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "visual-servoing",
@@ -155,7 +113,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 13,
-      "access": "public",
       "prerequisites": [
         "homography",
         "pose-estimation",
@@ -188,7 +145,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "homography",
         "pose-estimation",
@@ -218,7 +174,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "homography",
         "dlt-normalisation",
@@ -256,7 +211,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "scale-space",
@@ -289,7 +243,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "feature-descriptors",
@@ -346,7 +299,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "non-maximum-suppression",
@@ -373,7 +325,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -439,7 +390,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "hessian-saddle-response",
@@ -482,7 +432,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "feature-matching",
         "epipolar-geometry",
@@ -521,7 +470,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "hand-eye-calibration"
       ],
@@ -553,7 +501,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -593,7 +540,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "svd-null-space"
       ],
@@ -620,7 +566,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "pose-estimation",
         "hand-eye-calibration"
@@ -654,7 +599,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 18,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "bundle-adjustment",
@@ -692,7 +636,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "pose-estimation",
@@ -737,7 +680,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "non-maximum-suppression"
@@ -778,7 +720,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "convolution",
         "integral-image"
@@ -819,7 +760,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -856,7 +796,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "relations": [
@@ -890,7 +829,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "ransac"
       ],
@@ -934,7 +872,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "feature-descriptors",
@@ -963,7 +900,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "stereo-rectification",
         "pinhole-camera-model",
@@ -1007,7 +943,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 3,
-      "access": "public",
       "prerequisites": [
         "homography",
         "ransac",
@@ -1052,7 +987,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -1095,7 +1029,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -1131,7 +1064,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       ],
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "homography",
         "pinhole-camera-model",
@@ -1163,7 +1095,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -1209,7 +1140,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "energy-minimization"
       ],
@@ -1242,7 +1172,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 5,
-      "access": "public",
       "prerequisites": [
         "energy-minimization"
       ],
@@ -1279,7 +1208,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "svd-null-space",
         "pose-estimation",
@@ -1327,7 +1255,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "structure-tensor",
@@ -1384,7 +1311,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "stereo-rectification",
         "epipolar-geometry",
@@ -1431,7 +1357,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [
         "epipolar-geometry",
         "pinhole-camera-model",
@@ -1460,7 +1385,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "camera-distortion-models"
@@ -1492,7 +1416,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "feature-descriptors"
@@ -1536,7 +1459,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "pose-estimation",
         "hand-eye-calibration"
@@ -1570,7 +1492,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 5,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "optical-flow"
@@ -1614,7 +1535,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "non-maximum-suppression"
       ],
@@ -1643,7 +1563,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "visual-servoing"
@@ -1682,7 +1601,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 16,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation"
       ],
@@ -1717,7 +1635,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "structure-tensor",
@@ -1757,7 +1674,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "camera-distortion-models",
@@ -1800,7 +1716,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "icp-registration",
@@ -1834,7 +1749,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 13,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "pose-estimation"
@@ -1873,7 +1787,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "camera-distortion-models"
       ],
@@ -1905,7 +1818,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "pose-estimation"
@@ -1933,7 +1845,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "homography",
         "ransac",
@@ -1976,7 +1887,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -2012,7 +1922,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "ransac"
       ],
@@ -2055,7 +1964,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 4,
-      "access": "public",
       "prerequisites": [
         "epipolar-geometry",
         "svd-null-space",
@@ -2097,7 +2005,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "stereo-rectification",
         "epipolar-geometry",
@@ -2135,7 +2042,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "image-pyramid",
@@ -2185,7 +2091,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "structure-tensor",
@@ -2246,7 +2151,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "ransac"
       ],
@@ -2272,7 +2176,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "camera-distortion-models",
@@ -2302,7 +2205,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 18,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "pinhole-camera-model",
@@ -2346,7 +2248,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "pose-estimation",
@@ -2391,7 +2292,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "epipolar-geometry",
         "pose-estimation",
@@ -2426,7 +2326,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "epipolar-geometry",
         "homography",
@@ -2471,7 +2370,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "topological-grid-recovery"
@@ -2505,7 +2403,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 18,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "orb",
@@ -2560,7 +2457,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "orb",
@@ -2604,7 +2500,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 18,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "orb-slam",
@@ -2646,7 +2541,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "scale-space",
@@ -2693,7 +2587,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 16,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "pose-estimation",
@@ -2739,7 +2632,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 17,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "convolution"
@@ -2766,7 +2658,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "visual-servoing",
         "image-gradient",
@@ -2798,7 +2689,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation"
       ],
@@ -2825,7 +2715,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "stereo-rectification",
         "epipolar-geometry"
@@ -2857,7 +2746,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "bundle-adjustment",
@@ -2913,7 +2801,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "hessian-saddle-response",
@@ -2950,7 +2837,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "scale-space",
@@ -2987,7 +2873,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "hessian-saddle-response"
@@ -3030,7 +2915,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 5,
-      "access": "public",
       "prerequisites": [
         "chessboard-x-corner-detection",
         "camera-distortion-models"
@@ -3078,7 +2962,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "camera-distortion-models",
@@ -3120,7 +3003,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "pose-estimation"
@@ -3152,7 +3034,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "image-pyramid",
@@ -3185,7 +3066,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "structure-tensor",
@@ -3218,7 +3098,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "scale-space",
         "image-gradient",
@@ -3278,7 +3157,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 16,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "camera-distortion-models",
@@ -3311,7 +3189,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "homography"
@@ -3343,7 +3220,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "scale-space",
         "image-gradient",
@@ -3399,7 +3275,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "lucas-kanade",
@@ -3436,7 +3311,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "topological-grid-recovery"
@@ -3482,7 +3356,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "hand-eye-calibration"
       ],
@@ -3529,7 +3402,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 4,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "camera-distortion-models",
@@ -3584,7 +3456,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "ransac"
       ],
@@ -3609,7 +3480,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 21,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "bundle-adjustment",
@@ -3659,7 +3529,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "integral-image"
       ],
@@ -3684,7 +3553,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -3746,7 +3614,6 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "homography",
@@ -3802,7 +3669,6 @@ export const demoPages: DemoIndexEntry[] = [
       "summary": "Interactive exploration of the ChESS corner detector response. Adjust rotation, blur, and contrast to see how SR, DR, and MR terms shape the score.",
       "author": "Vitaly Vorobyev",
       "readingTimeMinutes": 1,
-      "access": "public",
       "tags": [
         "feature-detection"
       ],
@@ -3824,7 +3690,6 @@ export const demoPages: DemoIndexEntry[] = [
       "summary": "Interactive construction of Delaunay triangulations and dual Voronoi diagrams, with a draggable projective grid to explore how calibration patterns deform under perspective.",
       "author": "Vitaly Vorobyev",
       "readingTimeMinutes": 1,
-      "access": "public",
       "tags": [
         "geometry",
         "graph"
@@ -4265,7 +4130,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 5,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -4327,7 +4191,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "visual-anomaly-detection",
         "clip",
@@ -4374,7 +4237,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "visual-anomaly-detection",
         "convolutional-neural-network"
@@ -4429,7 +4291,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism"
@@ -4509,7 +4370,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "transformer",
@@ -4560,7 +4420,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "transformer",
@@ -4614,7 +4473,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -4668,7 +4526,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "chessboard-x-corner-detection",
         "camera-distortion-models",
@@ -4731,7 +4588,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "transformer",
@@ -4831,7 +4687,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "advanced",
       "readingTimeMinutes": 16,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "pose-estimation",
@@ -4890,7 +4745,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "relations": [
@@ -4953,7 +4807,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "vit",
         "knowledge-distillation"
@@ -5006,7 +4859,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "pose-estimation"
@@ -5047,7 +4899,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "monocular-depth-estimation",
         "vit"
@@ -5096,7 +4947,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "monocular-depth-estimation",
         "feed-forward-3d-reconstruction",
@@ -5144,7 +4994,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "monocular-depth-estimation",
         "vit"
@@ -5196,7 +5045,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism"
@@ -5275,7 +5123,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 15,
-      "access": "public",
       "prerequisites": [
         "vision-language-action-models",
         "transformer",
@@ -5337,7 +5184,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "vit",
         "attention-mechanism",
@@ -5396,7 +5242,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "vit",
         "attention-mechanism",
@@ -5482,7 +5327,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "dinov2",
         "knowledge-distillation"
@@ -5524,7 +5368,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "pose-estimation",
@@ -5570,7 +5413,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "monocular-depth-estimation",
         "transformer",
@@ -5646,7 +5488,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "visual-slam",
         "bundle-adjustment",
@@ -5693,7 +5534,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "epipolar-geometry",
         "pose-estimation",
@@ -5755,7 +5595,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "visual-anomaly-detection",
         "convolutional-neural-network"
@@ -5812,7 +5651,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -5883,7 +5721,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "relations": [
@@ -5957,7 +5794,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "relations": [
@@ -6044,7 +5880,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "image-pyramid",
         "convolutional-neural-network"
@@ -6114,7 +5949,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "transformer",
@@ -6160,7 +5994,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "relations": [
@@ -6212,7 +6045,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "advanced",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "pose-estimation"
@@ -6254,7 +6086,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -6329,7 +6160,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "detr",
@@ -6374,7 +6204,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -6437,7 +6266,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "feature-matching",
         "attention-mechanism"
@@ -6485,7 +6313,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "transformer",
@@ -6529,7 +6356,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "feature-matching",
         "attention-mechanism"
@@ -6594,7 +6420,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism"
@@ -6646,7 +6471,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "relations": [
@@ -6710,7 +6534,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism"
@@ -6781,7 +6604,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism",
@@ -6844,7 +6666,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "feature-matching",
         "feature-descriptors",
@@ -6905,7 +6726,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -6963,7 +6783,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "advanced",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "pose-estimation"
@@ -7014,7 +6833,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "monocular-depth-estimation",
         "pinhole-camera-model"
@@ -7067,7 +6885,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 5,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -7127,7 +6944,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 5,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "convolution"
@@ -7201,7 +7017,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "convolution",
@@ -7270,7 +7085,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "sam",
         "attention-mechanism"
@@ -7325,7 +7139,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "pose-estimation",
@@ -7370,7 +7183,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 13,
-      "access": "public",
       "prerequisites": [
         "vision-language-action-models",
         "transformer",
@@ -7431,7 +7243,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "vision-language-action-models",
         "transformer",
@@ -7489,7 +7300,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 13,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "vit",
@@ -7542,7 +7352,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "vision-language-action-models",
         "transformer",
@@ -7586,7 +7395,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "visual-anomaly-detection",
         "convolutional-neural-network"
@@ -7649,7 +7457,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "advanced",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -7702,7 +7509,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 18,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "pose-estimation",
@@ -7775,7 +7581,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [
         "object-pose-estimation",
         "pose-estimation",
@@ -7831,7 +7636,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "optical-flow",
         "convolutional-neural-network"
@@ -7887,7 +7691,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -7998,7 +7801,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "image-pyramid",
@@ -8064,7 +7866,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "advanced",
       "readingTimeMinutes": 5,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism"
@@ -8105,7 +7906,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "relations": [
@@ -8168,7 +7968,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "vision-language-action-models",
         "transformer",
@@ -8223,7 +8022,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "vision-language-action-models",
         "transformer",
@@ -8263,7 +8061,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism"
@@ -8355,7 +8152,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism"
@@ -8447,7 +8243,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "clip",
@@ -8512,7 +8307,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "vision-language-models",
         "siglip",
@@ -8562,7 +8356,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "feature-matching",
         "attention-mechanism"
@@ -8623,7 +8416,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -8708,7 +8500,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "vit",
         "attention-mechanism",
@@ -8768,7 +8559,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "tags": [
@@ -8818,7 +8608,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "visual-anomaly-detection",
         "convolutional-neural-network"
@@ -8870,7 +8659,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -8957,7 +8745,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "epipolar-geometry",
         "pose-estimation",
@@ -9015,7 +8802,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network",
         "attention-mechanism"
@@ -9125,7 +8911,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [
         "chessboard-x-corner-detection",
         "convolutional-neural-network"
@@ -9177,7 +8962,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -9239,7 +9023,6 @@ export const modelPages: ModelIndexEntry[] = [
       "draft": false,
       "difficulty": "intermediate",
       "readingTimeMinutes": 5,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "relations": [
@@ -9303,7 +9086,6 @@ export const modelPages: ModelIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "vision-language-action-models",
         "transformer",
@@ -9351,7 +9133,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [],
       "quality": "canonical",
       "tags": [
@@ -9384,7 +9165,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 13,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
       ],
@@ -9414,7 +9194,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 15,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
       ],
@@ -9444,7 +9223,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -9482,7 +9260,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "beginner",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "classical"
@@ -9509,7 +9286,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "convolution"
       ],
@@ -9537,7 +9313,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "ransac",
         "svd-null-space"
@@ -9564,7 +9339,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "graph-based"
@@ -9589,7 +9363,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "homography",
@@ -9619,7 +9392,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -9648,7 +9420,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "feature-descriptors",
         "attention-mechanism"
@@ -9678,7 +9449,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "epipolar-geometry",
         "bundle-adjustment",
@@ -9711,7 +9481,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 23,
-      "access": "public",
       "prerequisites": [
         "pose-estimation",
         "pinhole-camera-model",
@@ -9746,7 +9515,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -9774,7 +9542,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [
         "ransac",
         "svd-null-space"
@@ -9804,7 +9571,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "convolution"
       ],
@@ -9832,7 +9598,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "multi-scale"
@@ -9857,7 +9622,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "beginner",
       "readingTimeMinutes": 7,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "classical"
@@ -9884,7 +9648,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [],
       "failureModes": [],
       "tags": [
@@ -9910,7 +9673,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 13,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "homography",
@@ -9946,7 +9708,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 13,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
       ],
@@ -9976,7 +9737,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "keypoint-detection"
@@ -10006,7 +9766,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 12,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "deep-learning"
@@ -10032,7 +9791,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 20,
-      "access": "public",
       "prerequisites": [
         "pose-estimation",
         "pinhole-camera-model",
@@ -10075,7 +9833,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "image-gradient",
         "structure-tensor"
@@ -10106,7 +9863,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "camera-model"
@@ -10132,7 +9888,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 8,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model"
       ],
@@ -10162,7 +9917,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "attention-mechanism"
       ],
@@ -10190,7 +9944,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "robust-estimation"
@@ -10215,7 +9968,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "convolution"
       ],
@@ -10242,7 +9994,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [
         "normalization"
       ],
@@ -10272,7 +10023,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 10,
-      "access": "public",
       "prerequisites": [
         "homography",
         "ransac"
@@ -10301,7 +10051,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 18,
-      "access": "public",
       "prerequisites": [
         "epipolar-geometry",
         "homography",
@@ -10334,7 +10083,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [
         "image-gradient"
       ],
@@ -10360,7 +10108,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 9,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "linear-algebra"
@@ -10386,7 +10133,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 6,
-      "access": "public",
       "prerequisites": [],
       "tags": [
         "chessboard",
@@ -10412,7 +10158,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 11,
-      "access": "public",
       "prerequisites": [
         "attention-mechanism",
         "positional-encoding",
@@ -10442,7 +10187,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 14,
-      "access": "public",
       "prerequisites": [
         "transformer",
         "attention-mechanism",
@@ -10481,7 +10225,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 16,
-      "access": "public",
       "prerequisites": [
         "transformer",
         "attention-mechanism",
@@ -10517,7 +10260,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
       "readingTimeMinutes": 18,
-      "access": "public",
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -10549,7 +10291,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 21,
-      "access": "public",
       "prerequisites": [
         "pinhole-camera-model",
         "pose-estimation"
@@ -10583,7 +10324,6 @@ export const conceptPages: ConceptIndexEntry[] = [
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
       "readingTimeMinutes": 19,
-      "access": "public",
       "prerequisites": [
         "pose-estimation",
         "bundle-adjustment",
@@ -11000,51 +10740,6 @@ export const narrativePages: NarrativeIndexEntry[] = [
         1
       ],
       "q-nms-training": [
-        1,
-        1
-      ]
-    }
-  },
-  {
-    "slug": "example-draft",
-    "title": "Example Narrative (draft fixture)",
-    "summary": "A minimal draft fixture exercising the narrative content kind's parse and validation paths — not intended for publication.",
-    "tagline": "Backend test fixture",
-    "date": "2026-08-23",
-    "draft": true,
-    "stats": {
-      "nodes": 5,
-      "steps": 2,
-      "debt": 1
-    },
-    "areas": [
-      {
-        "id": "foundations",
-        "label": "Foundations"
-      },
-      {
-        "id": "architectures",
-        "label": "Architectures"
-      }
-    ],
-    "preview": {
-      "chess-paper": [
-        0,
-        0
-      ],
-      "attn": [
-        0.25,
-        0
-      ],
-      "vit-node": [
-        0.5,
-        1
-      ],
-      "dinov2-node": [
-        0.75,
-        1
-      ],
-      "open-question": [
         1,
         1
       ]

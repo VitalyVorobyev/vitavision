@@ -36,8 +36,6 @@ export interface GraphNode {
     title: string;
     summary: string;
     path: string;
-    /** True if the source page is marked draft. Public UI must hide these from non-admin users. */
-    draft: boolean;
 }
 
 export interface ForwardEdges {

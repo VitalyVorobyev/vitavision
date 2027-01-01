@@ -21,33 +21,28 @@ export interface UseAtlasCatalogReturn {
 }
 
 /**
- * Derived catalog data for the Atlas grid/list views: draft-gated visible
- * entries, MiniSearch-matched slugs, faceted counts, filtered+grouped
- * results, and the "recently added" strip. Pure derivation over
- * `algorithmPages`/`modelPages`/`conceptPages` (generated content index) plus
- * the current filter state — no view-specific (desktop/mobile) branching.
+ * Derived catalog data for the Atlas grid/list views: MiniSearch-matched
+ * slugs, faceted counts, filtered+grouped results, and the "recently added"
+ * strip. Pure derivation over `algorithmPages`/`modelPages`/`conceptPages`
+ * (generated content index) plus the current filter state — no view-specific
+ * (desktop/mobile) branching.
  */
-export default function useAtlasCatalog(filters: AlgorithmsFilters, isAdmin: boolean): UseAtlasCatalogReturn {
+export default function useAtlasCatalog(filters: AlgorithmsFilters): UseAtlasCatalogReturn {
     // ── MiniSearch: derive slug set from query (client-side only) ───────────
     const searchMatchedSlugs = useMemo<Set<string> | null>(() => searchSlugs(filters.query), [filters.query]);
-
-    // ── Visible items (draft-gated) ──────────────────────────────────────────
-    const visibleAlgorithms = useMemo(() => algorithmPages.filter((p) => isAdmin || !p.frontmatter.draft), [isAdmin]);
-    const visibleModels = useMemo(() => modelPages.filter((p) => isAdmin || !p.frontmatter.draft), [isAdmin]);
-    const visibleConcepts = useMemo(() => conceptPages.filter((p) => isAdmin || !p.frontmatter.draft), [isAdmin]);
 
     const recentEntries = useMemo<UnifiedEntry[]>(
         () =>
             selectRecentlyAdded<UnifiedEntry>([
-                ...visibleAlgorithms.map((e) => ({
+                ...algorithmPages.map((e) => ({
                     kind: "algorithm" as const,
                     slug: e.slug,
                     frontmatter: e.frontmatter,
                 })),
-                ...visibleModels.map((e) => ({ kind: "model" as const, slug: e.slug, frontmatter: e.frontmatter })),
-                ...visibleConcepts.map((e) => ({ kind: "concept" as const, slug: e.slug, frontmatter: e.frontmatter })),
+                ...modelPages.map((e) => ({ kind: "model" as const, slug: e.slug, frontmatter: e.frontmatter })),
+                ...conceptPages.map((e) => ({ kind: "concept" as const, slug: e.slug, frontmatter: e.frontmatter })),
             ]),
-        [visibleAlgorithms, visibleModels, visibleConcepts],
+        [],
     );
 
     const showRecentlyAdded =
@@ -58,21 +53,21 @@ export default function useAtlasCatalog(filters: AlgorithmsFilters, isAdmin: boo
         recentEntries.length > 0;
 
     const facets = useMemo(
-        () => computeFacets(visibleAlgorithms, visibleModels, visibleConcepts, filters, searchMatchedSlugs),
-        [visibleAlgorithms, visibleModels, visibleConcepts, filters, searchMatchedSlugs],
+        () => computeFacets(algorithmPages, modelPages, conceptPages, filters, searchMatchedSlugs),
+        [filters, searchMatchedSlugs],
     );
 
     const filteredAlgorithms = useMemo(
-        () => filterAlgorithms(visibleAlgorithms, filters, searchMatchedSlugs),
-        [visibleAlgorithms, filters, searchMatchedSlugs],
+        () => filterAlgorithms(algorithmPages, filters, searchMatchedSlugs),
+        [filters, searchMatchedSlugs],
     );
     const filteredModels = useMemo(
-        () => filterModels(visibleModels, filters, searchMatchedSlugs),
-        [visibleModels, filters, searchMatchedSlugs],
+        () => filterModels(modelPages, filters, searchMatchedSlugs),
+        [filters, searchMatchedSlugs],
     );
     const filteredConcepts = useMemo(
-        () => filterConcepts(visibleConcepts, filters, searchMatchedSlugs),
-        [visibleConcepts, filters, searchMatchedSlugs],
+        () => filterConcepts(conceptPages, filters, searchMatchedSlugs),
+        [filters, searchMatchedSlugs],
     );
 
     // ── Unified grouped results ──────────────────────────────────────────────

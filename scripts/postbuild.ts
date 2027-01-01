@@ -35,22 +35,18 @@ import {
     SITE_NAME,
     SITE_URL,
 } from "../src/lib/content/publication.ts";
+import type { BlogIndexEntry } from "../src/lib/content/schema.ts";
 import { createShareImageRenderer, type ShareImage } from "./seo/share-image.ts";
+import { draftTexts, leaksUnder } from "./build/draft-leaks.ts";
+import { blogSlug, loadMarkdownDir } from "./lib/content-kinds.ts";
+import { CONTENT_DIR, GENERATED_DIR, PRIVATE_DIR } from "./lib/paths.ts";
 
 const DIST = join(import.meta.dir, "..", "dist");
 const EMPTY_ROOT = '<div id="root"></div>';
 const SHELL_TITLE = `<title>${SITE_NAME}</title>`;
 
 /** Routes App.tsx renders only on the client; each gets the empty shell so that its URL answers 200. */
-const CLIENT_ONLY_PATHS = [
-    "/editor",
-    "/sign-in",
-    "/sso-callback",
-    "/admin",
-    "/admin/drafts",
-    "/admin/users",
-    "/admin/analytics",
-];
+const CLIENT_ONLY_PATHS = ["/editor", "/private"];
 
 /** The page Vite built, before any prerendered page (the home page is written over it). */
 function readShell(): string {
@@ -105,8 +101,25 @@ function buildSitemap(paths: string[]): string {
     ].join("\n");
 }
 
-function isPublished(entry: { frontmatter: { draft?: boolean | undefined } }): boolean {
-    return !entry.frontmatter.draft;
+/** Throws when a file the public can download contains text of a draft. */
+function checkDraftLeaks(): void {
+    const load = (dir: string) => draftTexts(loadMarkdownDir(join(CONTENT_DIR, dir), blogSlug));
+    const blog = load("blog");
+    const others = ["algorithms", "models", "concepts", "narratives", "demos", "labs"].flatMap(load);
+    // A phrase that is not in the rendered draft either would find nothing anywhere.
+    for (const { file, phrase } of blog) {
+        const rendered = readFileSync(join(DIST, "private", "drafts", `${blogSlug(file)}.json`), "utf-8");
+        if (phrase !== undefined && !rendered.includes(phrase))
+            throw new Error(`${file}: "${phrase}" is not in the rendered draft`);
+    }
+    const drafts = [...blog, ...others];
+    const leaks = [...leaksUnder(DIST, drafts, ["private"]), ...leaksUnder(GENERATED_DIR, drafts)];
+    if (leaks.length > 0) throw new Error(`The public build contains drafts:\n  ${leaks.join("\n  ")}`);
+    const blind = drafts.filter(({ title, phrase }) => title === undefined && phrase === undefined);
+    console.log(
+        `postbuild: no text of ${drafts.length - blind.length} draft(s) in the public build` +
+            (blind.length > 0 ? `; too little text to check: ${blind.map(({ file }) => file).join(", ")}` : ""),
+    );
 }
 
 function atlasShareImage(
@@ -118,18 +131,6 @@ function atlasShareImage(
 }
 
 async function main(): Promise<void> {
-    // Drafts (present because the content build runs with INCLUDE_DRAFTS) are not
-    // prerendered, listed or syndicated: their URLs answer 404, and the app shows them to admins.
-    const posts = blogPosts.filter(isPublished);
-    const algorithms = algorithmPages.filter(isPublished);
-    const models = modelPages.filter(isPublished);
-    const concepts = conceptPages.filter(isPublished);
-    const demos = demoPages.filter(isPublished);
-    const labs = labPages.filter(isPublished);
-    const narratives = narrativePages.filter((n) => !n.draft);
-    const publishedNarrativeLoaders = Object.fromEntries(
-        narratives.filter((n) => n.slug in narrativeLoaders).map((n) => [n.slug, narrativeLoaders[n.slug]]),
-    );
     const staticContent: StaticContentContextValue = {
         blogHtmlBySlug: await loadHtmlMap(blogHtmlLoaders),
         algorithmHtmlBySlug: await loadHtmlMap(algorithmHtmlLoaders),
@@ -137,7 +138,7 @@ async function main(): Promise<void> {
         labHtmlBySlug: await loadHtmlMap(labHtmlLoaders),
         modelHtmlBySlug: await loadHtmlMap(modelHtmlLoaders),
         conceptHtmlBySlug: await loadHtmlMap(conceptHtmlLoaders),
-        narrativeHtmlBySlug: await loadHtmlMap(publishedNarrativeLoaders),
+        narrativeHtmlBySlug: await loadHtmlMap(narrativeLoaders),
     };
     // Read the lazily-loaded papers index from disk so SSR can render the
     // SourceStrip on every prerendered page without an HTTP fetch.
@@ -166,12 +167,12 @@ async function main(): Promise<void> {
         "/",
         "/about",
         "/blog",
-        ...posts.map((p) => `/blog/${p.slug}`),
+        ...blogPosts.map((p) => `/blog/${p.slug}`),
         "/atlas",
-        ...algorithms.map((p) => `/atlas/${p.slug}`),
-        ...models.map((m) => `/atlas/${m.slug}`),
-        ...concepts.map((c) => `/atlas/${c.slug}`),
-        ...narratives.map((n) => `/atlas/narratives/${n.slug}`),
+        ...algorithmPages.map((p) => `/atlas/${p.slug}`),
+        ...modelPages.map((m) => `/atlas/${m.slug}`),
+        ...conceptPages.map((c) => `/atlas/${c.slug}`),
+        ...narrativePages.map((n) => `/atlas/narratives/${n.slug}`),
         ...Object.keys(authors.authors)
             .sort()
             .map((a) => `/authors/${a}`),
@@ -179,8 +180,8 @@ async function main(): Promise<void> {
             .sort()
             .map((p) => `/papers/${p}`),
         "/labs",
-        ...labs.map((l) => `/labs/${l.slug}`),
-        ...demos.map((d) => `/demos/${d.slug}`),
+        ...labPages.map((l) => `/labs/${l.slug}`),
+        ...demoPages.map((d) => `/demos/${d.slug}`),
         "/tools/target-generator",
         "/tools/calibrate",
     ];
@@ -200,18 +201,21 @@ async function main(): Promise<void> {
     // boots from it, so routes that exist only on the client work at any depth.
     const clientOnly = fillShell(shell, [SHELL_TITLE, '<meta name="robots" content="noindex" />']);
     writeDist("404.html", clientOnly);
-    for (const path of CLIENT_ONLY_PATHS) writeDist(join(path, "index.html"), clientOnly);
+    const drafts = JSON.parse(readFileSync(join(PRIVATE_DIR, "drafts.json"), "utf-8")) as BlogIndexEntry[];
+    for (const path of [...CLIENT_ONLY_PATHS, ...drafts.map(({ slug }) => `/private/blog/${slug}`)]) {
+        writeDist(join(path, "index.html"), clientOnly);
+    }
 
     writeDist("sitemap.xml", buildSitemap(paths));
 
     const shareImages: (ShareImage & { path: string })[] = [
         { path: "/", title: DEFAULT_DESCRIPTION.replace(/\.$/, ""), kicker: new URL(SITE_URL).host },
-        ...posts.map((p) => ({ path: `/blog/${p.slug}`, title: p.frontmatter.title, kicker: "Blog" })),
-        ...algorithms.map((p) => atlasShareImage(p, "Algorithm")),
-        ...models.map((p) => atlasShareImage(p, "Model")),
-        ...concepts.map((p) => atlasShareImage(p, "Concept")),
-        ...narratives.map((n) => ({ path: `/atlas/narratives/${n.slug}`, title: n.title, kicker: "Narrative" })),
-        ...labs.map(({ slug, frontmatter }) => ({
+        ...blogPosts.map((p) => ({ path: `/blog/${p.slug}`, title: p.frontmatter.title, kicker: "Blog" })),
+        ...algorithmPages.map((p) => atlasShareImage(p, "Algorithm")),
+        ...modelPages.map((p) => atlasShareImage(p, "Model")),
+        ...conceptPages.map((p) => atlasShareImage(p, "Concept")),
+        ...narrativePages.map((n) => ({ path: `/atlas/narratives/${n.slug}`, title: n.title, kicker: "Narrative" })),
+        ...labPages.map(({ slug, frontmatter }) => ({
             path: `/labs/${slug}`,
             title: frontmatter.title,
             kicker: `Lab · ${LAB_GROUPS.find((group) => group.id === frontmatter.group)?.label ?? frontmatter.group}`,
@@ -234,11 +238,11 @@ async function main(): Promise<void> {
         },
     });
     const feedEntries = [
-        ...posts.map((post) => ({ kind: "blog" as const, ...post })),
-        ...algorithms.map((page) => ({ kind: "algorithm" as const, ...page })),
-        ...demos.map((demo) => ({ kind: "demo" as const, ...demo })),
-        ...models.map((model) => ({ kind: "model" as const, ...model })),
-        ...concepts.map((page) => ({ kind: "concept" as const, ...page })),
+        ...blogPosts.map((post) => ({ kind: "blog" as const, ...post })),
+        ...algorithmPages.map((page) => ({ kind: "algorithm" as const, ...page })),
+        ...demoPages.map((demo) => ({ kind: "demo" as const, ...demo })),
+        ...modelPages.map((model) => ({ kind: "model" as const, ...model })),
+        ...conceptPages.map((page) => ({ kind: "concept" as const, ...page })),
     ].sort(comparePublicationDateDesc);
 
     for (const entry of feedEntries) {
@@ -270,6 +274,8 @@ async function main(): Promise<void> {
         cpSync(contentImagesDir, destDir, { recursive: true });
         console.log(`postbuild: copied content/images/ → dist/content/images/`);
     }
+
+    checkDraftLeaks();
 
     console.log(
         `postbuild: ${paths.length + runPaths.length} static page(s), ${shareImages.length} share image(s), sitemap.xml and feeds generated in dist/`,

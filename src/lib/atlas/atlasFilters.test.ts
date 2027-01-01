@@ -30,7 +30,6 @@ function algo(
             title,
             date: opts.date ?? "2026-01-01",
             summary: opts.summary ?? `${title} summary`,
-            access: "public",
             tags: opts.tags ?? ["classical"],
             tasks: opts.tasks,
         },
@@ -48,7 +47,6 @@ function model(
             title,
             date: opts.date ?? "2026-01-01",
             summary: opts.summary ?? `${title} summary`,
-            access: "public",
             tags: opts.tags ?? ["deep-learning"],
             tasks: opts.tasks,
         },
@@ -66,7 +64,6 @@ function concept(
             title,
             date: opts.date ?? "2026-01-01",
             summary: opts.summary ?? `${title} summary`,
-            access: "public",
             tags: opts.tags ?? ["classical"],
         },
     } as unknown as ConceptIndexEntry;

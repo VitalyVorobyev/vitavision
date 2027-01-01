@@ -20,6 +20,8 @@ interface SeoHeadProps {
     url?: string | undefined;
     /** For pages that must stay out of search results: no canonical link, robots noindex. */
     noindex?: boolean | undefined;
+    /** For the pages under /private: the title and robots noindex, no description and no share tags. */
+    isPrivate?: boolean | undefined;
 }
 
 /**
@@ -34,6 +36,7 @@ export default function SeoHead({
     ogType = "website",
     url,
     noindex = false,
+    isPrivate = false,
 }: SeoHeadProps) {
     const { pathname } = useLocation();
     const path = canonicalPath(url ?? pathname);
@@ -46,6 +49,15 @@ export default function SeoHead({
     useLayoutEffect(() => {
         for (const tag of document.head.querySelectorAll("[data-prerendered]")) tag.remove();
     }, []);
+
+    if (isPrivate) {
+        return (
+            <Helmet>
+                <title>{fullTitle}</title>
+                <meta name="robots" content="noindex" />
+            </Helmet>
+        );
+    }
 
     return (
         <Helmet>

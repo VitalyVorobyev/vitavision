@@ -133,7 +133,6 @@ function applySort<T extends { frontmatter: { title: string; date: string } }>(i
 
 /**
  * Filter a list of entries by tags, search query, and (optionally) problem/task.
- * Caller must pre-filter out drafts if needed.
  *
  * @param opts.hasTasks - false for entry kinds with no `tasks` field (concepts):
  *   a specific problem filter then excludes all of them, matching the old
@@ -162,7 +161,6 @@ function filterEntries<T extends FilterableEntry>(
 
 /**
  * Filter algorithms by tags, query, and problem (no kind — kind is implicit).
- * Caller must pre-filter out drafts if needed.
  */
 export function filterAlgorithms(
     items: AlgorithmIndexEntry[],
@@ -174,7 +172,6 @@ export function filterAlgorithms(
 
 /**
  * Filter models by tags, query, and problem.
- * Caller must pre-filter out drafts if needed.
  */
 export function filterModels(
     items: ModelIndexEntry[],
@@ -187,7 +184,6 @@ export function filterModels(
 /**
  * Filter concepts by tags and query.
  * Concepts have no `tasks` field; a specific problem filter excludes all concepts.
- * Caller must pre-filter out drafts if needed.
  */
 export function filterConcepts(
     items: ConceptIndexEntry[],

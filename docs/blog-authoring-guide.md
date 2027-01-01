@@ -15,7 +15,8 @@ date: 2026-03-22
 summary: "One or two sentences shown on the blog index card."
 tags: ["computer-vision", "calibration"]
 author: "Vitaly Vorobyev"
-draft: true          # optional — hidden from production, visible with INCLUDE_DRAFTS=true
+draft: true          # optional — not published; shown only under /private (docs/private-area.md)
+stage: outline       # optional, only with draft: true — outline | draft
 updated: 2026-04-01  # optional — shown in the metadata bar
 coverImage: "https://..."  # optional — used for og:image
 repoLinks: ["https://github.com/..."]  # optional — shown in footer
@@ -199,11 +200,10 @@ The label text becomes the attribution, prefixed with an em dash. The body is re
 ```bash
 bun run content:build          # rebuild content manifest only
 bun run build                  # full build (content + typecheck + vite)
-INCLUDE_DRAFTS=true bun run content:build  # include draft posts
 bun run dev                    # dev server at localhost:5173
 ```
 
-Content changes require re-running `content:build` (or the full `build`). The dev server does not auto-reload on markdown changes.
+Content changes require re-running `content:build` (or the full `build`). The dev server does not auto-reload on markdown changes. A draft is at `/private/blog/<slug>`; another draft links to it by that address.
 
 ---
 

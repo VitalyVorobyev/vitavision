@@ -19,6 +19,9 @@
   name: "Aditya Ramesh"
   orcid: "0000-0001-5984-8282"
 
+- id: A5020406406
+  name: "Adrià Recasens"
+
 - id: A5025313946
   name: "Adrian Li"
   orcid: "0009-0006-3523-6285"
@@ -211,6 +214,9 @@
 - id: A5014498545
   name: "Anima Anandkumar"
   orcid: "0000-0002-6974-6797"
+
+- id: A5127815358
+  name: "Ankush Gupta"
 
 - id: A5114636781
   name: "Anna Walling"
@@ -892,9 +898,6 @@
   name: "Ezio Malis"
   orcid: "0000-0002-6584-6790"
 
-- id: A5109051304
-  name: "Frederik Schaffalitzky"
-
 - id: A5006401089
   name: "Fabian Manhardt"
   orcid: "0000-0002-4577-4590"
@@ -972,6 +975,9 @@
 - id: A5082264407
   name: "Frédéric Devernay"
   orcid: "0000-0002-7061-4898"
+
+- id: A5109051304
+  name: "Frederik Schaffalitzky"
 
 - id: A5108118480
   name: "Gabriel Goh"
@@ -1651,6 +1657,10 @@
 - id: A5000407379
   name: "Lahav Lipson"
 
+- id: A5003799439
+  name: "Larisa Markeeva"
+  orcid: "0000-0002-7453-0827"
+
 - id: A5025338546
   name: "Lars Heckler"
 
@@ -1727,6 +1737,9 @@
 
 - id: A5018953170
   name: "Lucas Manuelli"
+
+- id: A5061684299
+  name: "Lucas Smaira"
 
 - id: A5113862737
   name: "Lucy Shi"
@@ -3176,6 +3189,9 @@
 - id: A5101985050
   name: "Yi Wan"
   orcid: "0000-0001-6777-6047"
+
+- id: A5127820416
+  name: "Yi Yang"
 
 - id: A5100694323
   name: "Yilei Zhang"

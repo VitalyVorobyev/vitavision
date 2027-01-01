@@ -3658,7 +3658,7 @@
   arxiv: "2306.08637"
   doi: "10.1109/iccv51070.2023.00923"
   pdf: doersch2023-tapir.pdf
-  cites: [horn1981-horn-schunck, bay2006-surf, newcombe2011-kinectfusion, lucas1981-lucas-kanade, lowe2004-sift, zhang2000-flexible, schonberger2016-colmap, detone2018-superpoint, teed2020-raft]
+  cites: [horn1981-horn-schunck, bay2006-surf, newcombe2011-kinectfusion, lucas1981-lucas-kanade, lowe2004-sift, zhang2000-flexible, schonberger2016-colmap, detone2018-superpoint, teed2020-raft, doersch2022-tap-vid]
 
 - id: karaev2024-cotracker
   title: "CoTracker: It Is Better to Track Together"
@@ -3670,4 +3670,15 @@
   arxiv: "2307.07635"
   doi: "10.1007/978-3-031-73033-7_2"
   pdf: karaev2024-cotracker.pdf
-  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, lowe2004-sift, vaswani2017-attention, carion2020-detr, teed2020-raft, darcet2023-registers, doersch2023-tapir]
+  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, lowe2004-sift, vaswani2017-attention, carion2020-detr, teed2020-raft, darcet2023-registers, doersch2022-tap-vid, doersch2023-tapir]
+
+- id: doersch2022-tap-vid
+  title: "TAP-Vid: A Benchmark for Tracking Any Point in a Video"
+  authors: ["C. Doersch", "A. Gupta", "L. Markeeva", "A. Recasens", "L. Smaira", "Y. Aytar", "J. Carreira", "A. Zisserman", "Y. Yang"]
+  authorIds: [A5081047759, A5127815358, A5003799439, A5020406406, A5061684299, A5056410851, A5057909195, A5057678172, A5127820416]
+  year: 2022
+  venue: Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track
+  url: https://arxiv.org/pdf/2211.03726
+  arxiv: "2211.03726"
+  pdf: doersch2022-tap-vid.pdf
+  cites: []

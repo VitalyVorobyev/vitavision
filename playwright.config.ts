@@ -20,8 +20,8 @@ const CI = Boolean(process.env.CI);
 //              editor-regions, targetgen-camera-view) and the links to them (lab-run), the target
 //              generator (targetgen, targetgen-preview), the calibration page on its sample set
 //              (calibrate), the Atlas narrative reading strip (narrative-strip), the Graph view's
-//              domain map (domain-map) and a tab left open across a deploy (stale-chunk). The
-//              editor specs assert on
+//              domain map (domain-map), a tab left open across a deploy (stale-chunk) and the
+//              private blog drafts (private-drafts). The editor specs assert on
 //              exported feature data and on-screen readouts, never on pixels or renderer
 //              internals, so the same specs pass before and after a canvas-renderer change.
 //                bun run test:e2e
@@ -68,6 +68,7 @@ export default defineConfig({
                 "narrative-strip.spec.ts",
                 "domain-map.spec.ts",
                 "stale-chunk.spec.ts",
+                "private-drafts.spec.ts",
             ],
         },
         {

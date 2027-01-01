@@ -21,7 +21,7 @@ export const DOMAIN_PAGE_KINDS: readonly DomainPageKind[] = ["algorithm", "model
 export interface DomainPageInput {
     slug: string;
     kind: DomainPageKind;
-    frontmatter: { title: string; domain?: string | undefined; draft?: boolean | undefined };
+    frontmatter: { title: string; domain?: string | undefined };
 }
 
 /** What the aggregation reads from the content graph: authored forward edges per slug. */
@@ -80,8 +80,8 @@ export function aggregateDomains(
     const domainOf = new Map<string, string>();
     const clusters = new Map<string, DomainCluster>();
     for (const page of pages) {
-        const { domain, draft, title } = page.frontmatter;
-        if (draft || !domain) continue;
+        const { domain, title } = page.frontmatter;
+        if (!domain) continue;
         domainOf.set(page.slug, domain);
         let cluster = clusters.get(domain);
         if (!cluster) {

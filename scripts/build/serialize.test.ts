@@ -4,9 +4,11 @@ import {
     serializeContentEntry,
     serializeNarrativeFrontmatter,
     byTitleAsc,
+    byDateAsc,
     byDateDesc,
     byOrderAsc,
-    serializeFilterSort,
+    isPublished,
+    serializeSort,
 } from "./serialize.ts";
 
 describe("serializeDate", () => {
@@ -78,42 +80,34 @@ describe("byTitleAsc / byDateDesc", () => {
     it("sorts descending by ISO date string", () => {
         const items = [{ frontmatter: { date: "2024-01-01" } }, { frontmatter: { date: "2025-01-01" } }];
         expect(items.sort(byDateDesc).map((i) => i.frontmatter.date)).toEqual(["2025-01-01", "2024-01-01"]);
+        expect(items.sort(byDateAsc).map((i) => i.frontmatter.date)).toEqual(["2024-01-01", "2025-01-01"]);
     });
 });
 
-describe("serializeFilterSort", () => {
-    it("serializes, drops drafts, and sorts in one pass", () => {
-        const raw = [
-            { slug: "b", frontmatter: { title: "Bravo", summary: "s", date: new Date("2024-01-01") }, html: "" },
-            {
-                slug: "a",
-                frontmatter: { title: "Alpha", summary: "s", date: new Date("2024-01-01"), draft: true },
-                html: "",
-            },
-            { slug: "c", frontmatter: { title: "Charlie", summary: "s", date: new Date("2024-01-01") }, html: "" },
-        ];
-        const out = serializeFilterSort<{
-            slug: string;
-            frontmatter: { title: string; draft?: boolean };
-            html: string;
-        }>(raw, false, byTitleAsc);
-        expect(out.map((e) => e.slug)).toEqual(["b", "c"]);
+describe("serializeSort / isPublished", () => {
+    const entry = (slug: string, title: string, extra: Record<string, unknown> = {}) => ({
+        slug,
+        frontmatter: { title, summary: "s", date: new Date("2024-01-01"), ...extra },
+        html: "",
+    });
+    type Out = { slug: string; frontmatter: { title: string; date: string }; html: string };
+    const all = serializeSort<Out>(
+        [
+            entry("b", "Bravo"),
+            entry("a", "Alpha", { draft: true }),
+            entry("d", "Delta", { dev: true }),
+            entry("c", "Charlie", { draft: false }),
+        ],
+        byTitleAsc,
+    );
+
+    it("serializes and sorts, keeping drafts", () => {
+        expect(all.map((e) => e.slug)).toEqual(["a", "b", "c", "d"]);
+        expect(all[0].frontmatter.date).toBe("2024-01-01");
     });
 
-    it("keeps drafts when includeDrafts is true", () => {
-        const raw = [
-            {
-                slug: "a",
-                frontmatter: { title: "Alpha", summary: "s", date: new Date("2024-01-01"), draft: true },
-                html: "",
-            },
-        ];
-        const out = serializeFilterSort<{
-            slug: string;
-            frontmatter: { title: string; draft?: boolean };
-            html: string;
-        }>(raw, true, byTitleAsc);
-        expect(out).toHaveLength(1);
+    it("counts neither draft nor dev entries as published", () => {
+        expect(all.filter(isPublished).map((e) => e.slug)).toEqual(["b", "c"]);
     });
 });
 

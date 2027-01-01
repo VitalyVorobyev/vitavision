@@ -16,7 +16,6 @@ import { useStaticContent } from "../lib/content/ssr-content.tsx";
 import { useMermaid } from "../hooks/useMermaid.ts";
 import { useArticleIllustrations } from "../lib/content/useArticleIllustrations.tsx";
 import { useArticleImageZoom } from "../lib/content/useArticleImageZoom.tsx";
-import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
 import useMediaQuery from "../hooks/useMediaQuery.ts";
 import NotFound from "./NotFound.tsx";
 import LoadingIndicator, { Spinner } from "../components/shared/LoadingIndicator.tsx";
@@ -28,7 +27,6 @@ function clamp(v: number, lo: number, hi: number): number {
 export default function NarrativePage() {
     const { slug } = useParams<{ slug: string }>();
     const entry = narrativePages.find((p) => p.slug === slug);
-    const isAdmin = useIsAdmin();
     const staticContent = useStaticContent();
     const isDesktop = useMediaQuery("(min-width: 1024px)", true);
     const articleRef = useRef<HTMLElement>(null);
@@ -48,10 +46,8 @@ export default function NarrativePage() {
         setLoadFailed(false);
     }
 
-    const isDraftBlocked = Boolean(entry?.draft) && !isAdmin;
-
     useEffect(() => {
-        if (isDraftBlocked || !slug) return;
+        if (!slug) return;
         const loader = narrativeLoaders[slug];
         if (!loader) return;
         let cancelled = false;
@@ -65,7 +61,7 @@ export default function NarrativePage() {
         return () => {
             cancelled = true;
         };
-    }, [slug, isDraftBlocked]);
+    }, [slug]);
 
     // Prose links to pages on this narrative's trail carry `?narrative=`, so the page opens with
     // the reading strip. Only the client-loaded module is rewritten: the prerendered essay keeps
@@ -84,7 +80,7 @@ export default function NarrativePage() {
         };
     }, [mod, slug, trailSlugs]);
 
-    const html = isDraftBlocked ? null : (linked?.html ?? syncHtml);
+    const html = linked?.html ?? syncHtml;
 
     useMermaid(articleRef, [html]);
     useArticleIllustrations(articleRef, [html]);
@@ -166,7 +162,7 @@ export default function NarrativePage() {
         [stepIndex, steps],
     );
 
-    if (!entry || isDraftBlocked) return <NotFound />;
+    if (!entry) return <NotFound />;
 
     return (
         <div className="mx-auto w-full max-w-[1240px] px-4 py-8 sm:px-8 lg:py-12 animate-in fade-in">
@@ -189,14 +185,6 @@ export default function NarrativePage() {
                     >
                         narrative
                     </span>
-                    {entry.draft && (
-                        <span
-                            aria-hidden="true"
-                            className="mr-3 rounded border border-ink-amber/40 px-2 py-1 align-middle font-mono text-sm uppercase tracking-wider text-ink-amber"
-                        >
-                            draft
-                        </span>
-                    )}
                     {entry.title}
                 </h1>
                 {entry.tagline && (

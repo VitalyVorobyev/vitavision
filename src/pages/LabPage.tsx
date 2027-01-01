@@ -15,7 +15,6 @@ import { buildLabGraph } from "../lib/content/labGraph.ts";
 import type { LabFrontmatter } from "../lib/content/schema.ts";
 import { CALIBRATE_PATH, CALIBRATE_TITLE } from "../lib/calibrateLink.ts";
 import { buildLabRunLink } from "../lib/labRunLink.ts";
-import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
 import NotFound from "./NotFound.tsx";
 
 const LINK_LABELS: readonly { key: keyof LabFrontmatter["links"]; label: string }[] = [
@@ -83,7 +82,7 @@ function resolveAtlas(slug: string): RelatedLink | null {
 
 function resolvePost(slug: string): RelatedLink | null {
     const post = blogPosts.find((entry) => entry.slug === slug);
-    return post && !post.frontmatter.draft ? { to: `/blog/${slug}`, title: post.frontmatter.title } : null;
+    return post ? { to: `/blog/${slug}`, title: post.frontmatter.title } : null;
 }
 
 function RelatedList({ heading, items }: { heading: string; items: RelatedLink[] }) {
@@ -126,11 +125,7 @@ function DependencySection({ builtOn, usedBy }: { builtOn: RelatedLink[]; usedBy
 export default function LabPage() {
     const { slug } = useParams<{ slug: string }>();
     const lab = labPages.find((entry) => entry.slug === slug);
-    const isAdmin = useIsAdmin();
-    const graph = useMemo(
-        () => buildLabGraph(labPages.filter((entry) => isAdmin || !entry.frontmatter.draft)),
-        [isAdmin],
-    );
+    const graph = useMemo(() => buildLabGraph(labPages), []);
     const staticContent = useStaticContent();
 
     // Prerendered HTML is available synchronously from the SSR context; on the client the loader runs.
@@ -146,12 +141,11 @@ export default function LabPage() {
         setAsyncFailed(false);
     }
 
-    const isDraftBlocked = Boolean(lab?.frontmatter.draft) && !isAdmin;
-    const html = isDraftBlocked ? null : (syncHtml ?? asyncHtml);
-    const loadFailed = !isDraftBlocked && html === null && (!slug || !(slug in labHtmlLoaders) || asyncFailed);
+    const html = syncHtml ?? asyncHtml;
+    const loadFailed = html === null && (!slug || !(slug in labHtmlLoaders) || asyncFailed);
 
     useEffect(() => {
-        if (isDraftBlocked || syncHtml !== null || !slug) return;
+        if (syncHtml !== null || !slug) return;
         const loader = labHtmlLoaders[slug];
         if (!loader) return;
 
@@ -166,9 +160,9 @@ export default function LabPage() {
         return () => {
             cancelled = true;
         };
-    }, [slug, syncHtml, isDraftBlocked]);
+    }, [slug, syncHtml]);
 
-    if (!lab || !slug || isDraftBlocked) {
+    if (!lab || !slug) {
         return <NotFound />;
     }
 

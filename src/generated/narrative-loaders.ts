@@ -15,7 +15,6 @@ export const narrativeLoaders: Record<string, () => Promise<GeneratedNarrativeMo
   "closing-the-loop-with-a-camera": () => import("./content/narratives/closing-the-loop-with-a-camera.ts"),
   "depth-becomes-general-geometry": () => import("./content/narratives/depth-becomes-general-geometry.ts"),
   "detection-removing-the-machinery": () => import("./content/narratives/detection-removing-the-machinery.ts"),
-  "example-draft": () => import("./content/narratives/example-draft.ts"),
   "finding-a-chessboard": () => import("./content/narratives/finding-a-chessboard.ts"),
   "forty-years-against-outliers": () => import("./content/narratives/forty-years-against-outliers.ts"),
   "foundation-models-for-vision": () => import("./content/narratives/foundation-models-for-vision.ts"),

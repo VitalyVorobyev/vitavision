@@ -54,8 +54,6 @@ export interface DisplayRelation {
 export interface RelationDisplayOptions {
     /** When set, suppresses the forward `generalized_by`/high-confidence entry that drives the "Superseded by" section. */
     supersededBy?: string | undefined;
-    /** Whether draft-page targets should be included (admin-only view). */
-    showDrafts: boolean;
     /** Content graph to read from; defaults to the build-generated graph. Overridable for tests. */
     graph?: ContentGraph;
 }
@@ -78,30 +76,28 @@ export function hasRawGraphEdges(slug: string, graph: ContentGraph = defaultCont
     return graph.forward[slug] !== undefined || graph.reverse[slug] !== undefined;
 }
 
-function visibleSlugs(slugs: string[], graph: ContentGraph, showDrafts: boolean): string[] {
-    return slugs.filter((s) => {
-        const node = graph.nodes[s];
-        return node !== undefined && (showDrafts || !node.draft);
-    });
+/** The slugs that are in the graph. An edge may name a draft, which the build leaves out of the nodes. */
+function visibleSlugs(slugs: string[], graph: ContentGraph): string[] {
+    return slugs.filter((s) => graph.nodes[s] !== undefined);
 }
 
 /**
  * Builds the grouped, filtered relation-display data for `slug`: plain slug
  * lists (prerequisites/usedBy/failureModes/affects) and typed relations
  * (forward + asymmetric reverse buckets), suppressing the entry driving a
- * "Superseded by" section and filtering out draft targets for non-admins.
+ * "Superseded by" section and leaving out targets that are not published.
  */
-export function buildRelationDisplay(slug: string, options: RelationDisplayOptions): RelationDisplayResult {
+export function buildRelationDisplay(slug: string, options: RelationDisplayOptions = {}): RelationDisplayResult {
     const graph = options.graph ?? defaultContentGraph;
-    const { showDrafts, supersededBy } = options;
+    const { supersededBy } = options;
 
     const fwd = graph.forward[slug];
     const rev = graph.reverse[slug];
 
-    const prerequisites = visibleSlugs(fwd?.prerequisites ?? [], graph, showDrafts);
-    const usedBy = visibleSlugs(rev?.usedBy ?? [], graph, showDrafts);
-    const failureModes = visibleSlugs(fwd?.failureModes ?? [], graph, showDrafts);
-    const affects = visibleSlugs(rev?.affects ?? [], graph, showDrafts);
+    const prerequisites = visibleSlugs(fwd?.prerequisites ?? [], graph);
+    const usedBy = visibleSlugs(rev?.usedBy ?? [], graph);
+    const failureModes = visibleSlugs(fwd?.failureModes ?? [], graph);
+    const affects = visibleSlugs(rev?.affects ?? [], graph);
 
     const display: DisplayRelation[] = [];
 
@@ -142,10 +138,7 @@ export function buildRelationDisplay(slug: string, options: RelationDisplayOptio
         }
     }
 
-    const visibleDisplay = display.filter((d) => {
-        const node = graph.nodes[d.target];
-        return node !== undefined && (showDrafts || !node.draft);
-    });
+    const visibleDisplay = display.filter((d) => graph.nodes[d.target] !== undefined);
 
     // Group by relation label in SECTION_ORDER.
     const grouped = new Map<string, DisplayRelation[]>();

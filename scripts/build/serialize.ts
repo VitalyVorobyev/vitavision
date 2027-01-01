@@ -66,19 +66,21 @@ export function byDateDesc<T extends { frontmatter: { date: string } }>(a: T, b:
     return b.frontmatter.date.localeCompare(a.frontmatter.date);
 }
 
-/**
- * The serialize → draft-filter → sort pipeline every content kind applies to its
- * `processDirectory` output before use. Replaces six previously near-identical
- * `.map(serialize*Entry).filter(...).sort(...)` chains in content-build.ts (one
- * per content kind) with one call each.
- */
-export function serializeFilterSort<TOut extends { frontmatter: { draft?: boolean } }>(
+/** Ascending by `frontmatter.date` — the order of the private drafts list. */
+export function byDateAsc<T extends { frontmatter: { date: string } }>(a: T, b: T): number {
+    return byDateDesc(b, a);
+}
+
+/** True for an entry the public site ships: neither `draft: true` nor `dev: true`. */
+export function isPublished(entry: { frontmatter: object }): boolean {
+    const { draft, dev } = entry.frontmatter as { draft?: boolean; dev?: boolean };
+    return !draft && !dev;
+}
+
+/** The serialize → sort step every content kind applies to its `processDirectory` output; drafts are kept. */
+export function serializeSort<TOut extends { slug: string; frontmatter: unknown; html: string }>(
     raw: { slug: string; frontmatter: Record<string, unknown>; html: string }[],
-    includeDrafts: boolean,
     compare: (a: TOut, b: TOut) => number,
 ): TOut[] {
-    return raw
-        .map((e) => serializeContentEntry<TOut>(e))
-        .filter((e) => includeDrafts || !e.frontmatter.draft)
-        .sort(compare);
+    return raw.map((e) => serializeContentEntry<TOut>(e)).sort(compare);
 }

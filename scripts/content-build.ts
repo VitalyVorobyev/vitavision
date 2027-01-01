@@ -4,7 +4,9 @@
  * Loads every content kind (blog, algorithm, demo, model, concept, narrative)
  * from `content/**`, renders markdown to sanitized HTML, serializes frontmatter,
  * resolves cross-content graphs (atlas relations, narratives), and emits
- * everything under `src/generated/**` + `public/*-index.json`. The actual work
+ * everything under `src/generated/**` + `public/*-index.json`. Drafts of every
+ * kind are rendered and validated too, but never reach those outputs: blog drafts
+ * go to `public/private/`, which Cloudflare Access guards. The actual work
  * is split across `scripts/build/**` (render pipeline, serialization,
  * generated-output emission, atlas-entry mapping, build guards) plus the
  * existing `content-graph.ts` / `content-search.ts` / `narrative-build.ts` /
@@ -36,14 +38,16 @@ import type {
 
 import { processDirectory, createShikiHighlighter } from "./build/render.ts";
 import {
-    serializeFilterSort,
+    serializeSort,
+    isPublished,
     serializeNarrativeFrontmatter,
     byTitleAsc,
+    byDateAsc,
     byDateDesc,
     byOrderAsc,
 } from "./build/serialize.ts";
 import { checkEmptyDivGuard } from "./build/guards.ts";
-import { generateOutput, emitPapersIndex } from "./build/emit.ts";
+import { generateOutput, emitPapersIndex, emitPrivateDrafts } from "./build/emit.ts";
 import {
     buildAtlasBySlug,
     buildAtlasGraphEntries,
@@ -109,11 +113,9 @@ async function main(): Promise<void> {
         highlighter,
     );
 
-    const includeDrafts = process.env.INCLUDE_DRAFTS === "true";
-    const notDev = (e: { frontmatter: { dev?: boolean } }) => !e.frontmatter.dev;
-
-    // Serialize dates, filter drafts, and sort by date descending
-    const blogPosts = serializeFilterSort<BlogEntry>(rawBlogPosts, includeDrafts, byDateDesc);
+    const allBlogPosts = serializeSort<BlogEntry>(rawBlogPosts, byDateDesc);
+    const blogPosts = allBlogPosts.filter(isPublished);
+    const blogDrafts = allBlogPosts.filter((e) => !isPublished(e)).sort(byDateAsc);
 
     const rawAlgorithmPages = await processDirectory(
         join(CONTENT_DIR, "algorithms"),
@@ -122,10 +124,9 @@ async function main(): Promise<void> {
         highlighter,
     );
 
-    // algorithmPages: routable set (used for per-slug HTML loaders). Dev pages stay here.
-    const algorithmPages = serializeFilterSort<AlgorithmEntry>(rawAlgorithmPages, includeDrafts, byTitleAsc);
-    // algorithmPublished: published index/graph/search set — excludes dev: true pages.
-    const algorithmPublished = algorithmPages.filter(notDev);
+    // The `all*` atlas sets keep drafts, so that a draft narrative can name a draft page.
+    const allAlgorithmPages = serializeSort<AlgorithmEntry>(rawAlgorithmPages, byTitleAsc);
+    const algorithmPages = allAlgorithmPages.filter(isPublished);
 
     const rawDemoPages = await processDirectory(
         join(CONTENT_DIR, "demos"),
@@ -133,10 +134,10 @@ async function main(): Promise<void> {
         demoSlug,
         highlighter,
     );
-    const demoPages = serializeFilterSort<DemoEntry>(rawDemoPages, includeDrafts, byTitleAsc);
+    const demoPages = serializeSort<DemoEntry>(rawDemoPages, byTitleAsc).filter(isPublished);
 
     const rawLabPages = await processDirectory(join(CONTENT_DIR, "labs"), labFrontmatterSchema, labSlug, highlighter);
-    const labPages = serializeFilterSort<LabEntry>(rawLabPages, includeDrafts, byOrderAsc);
+    const labPages = serializeSort<LabEntry>(rawLabPages, byOrderAsc).filter(isPublished);
 
     const rawModelPages = await processDirectory(
         join(CONTENT_DIR, "models"),
@@ -144,8 +145,8 @@ async function main(): Promise<void> {
         modelSlug,
         highlighter,
     );
-    const modelPages = serializeFilterSort<ModelEntry>(rawModelPages, includeDrafts, byTitleAsc);
-    const modelPublished = modelPages.filter(notDev);
+    const allModelPages = serializeSort<ModelEntry>(rawModelPages, byTitleAsc);
+    const modelPages = allModelPages.filter(isPublished);
 
     const rawConceptPages = await processDirectory(
         join(CONTENT_DIR, "concepts"),
@@ -153,8 +154,8 @@ async function main(): Promise<void> {
         conceptSlug,
         highlighter,
     );
-    const conceptPages = serializeFilterSort<ConceptEntry>(rawConceptPages, includeDrafts, byTitleAsc);
-    const conceptPublished = conceptPages.filter(notDev);
+    const allConceptPages = serializeSort<ConceptEntry>(rawConceptPages, byTitleAsc);
+    const conceptPages = allConceptPages.filter(isPublished);
 
     const rawNarrativePages = await processDirectory(
         join(CONTENT_DIR, "narratives"),
@@ -163,8 +164,8 @@ async function main(): Promise<void> {
         highlighter,
     );
 
-    // Serialize + draft-filter now; graph resolution (page/paper lookups, the
-    // generated timeline lens) happens below once atlas years are known.
+    // Serialize now; graph resolution (page/paper lookups, the generated
+    // timeline lens) happens below once atlas years are known.
     const narrativeFrontmatters = rawNarrativePages
         .map((e) => ({
             slug: e.slug,
@@ -173,32 +174,31 @@ async function main(): Promise<void> {
                 e.frontmatter as Record<string, unknown>,
             ),
         }))
-        .filter((e) => includeDrafts || !e.frontmatter.draft)
         .sort(byTitleAsc);
 
     // Load papers once, early, so we can derive `year` before emitting the index.
     const { papers, citesById } = loadPapersRegistry();
     const papersById = new Map(papers.map((p) => [p.id, p]));
     const resolvePrimaryYear = makePrimaryYearResolver(papersById);
-    for (const e of [...algorithmPages, ...modelPages, ...conceptPages]) {
+    for (const e of [...allAlgorithmPages, ...allModelPages, ...allConceptPages]) {
         const y = resolvePrimaryYear(e.frontmatter as { sources?: { primary?: string } });
         if (y !== undefined) (e.frontmatter as { year?: number }).year = y;
     }
 
     // Resolve narrative graphs now that atlas page years are known. Uses the
-    // full (draft-inclusive under INCLUDE_DRAFTS=true) algorithm/model/concept
-    // sets so a narrative can reference any page; validate-content.ts is the
-    // gate that rejects a `page` node pointing at an unpublished/draft slug.
-    const atlasBySlug = buildAtlasBySlug(algorithmPages, modelPages, conceptPages);
+    // full, draft-inclusive algorithm/model/concept sets; validate-content.ts is
+    // the gate that rejects a `page` node pointing at an unpublished/draft slug.
+    const atlasBySlug = buildAtlasBySlug(allAlgorithmPages, allModelPages, allConceptPages);
     const narrativePapersById = new Map<string, PaperLookup>(
         papers.map((p) => [p.id, { id: p.id, title: p.title, authors: p.authors, year: p.year, url: p.url }]),
     );
 
-    const narrativePages: NarrativeEntry[] = narrativeFrontmatters.map((e) => {
+    const allNarrativePages: NarrativeEntry[] = narrativeFrontmatters.map((e) => {
         const chapters = sliceChapters(e.html);
         const narrative = resolveNarrative(e.frontmatter, atlasBySlug, narrativePapersById);
         return { slug: e.slug, frontmatter: e.frontmatter, html: e.html, chapters, narrative };
     });
+    const narrativePages = allNarrativePages.filter(isPublished);
 
     checkEmptyDivGuard([
         ...rawBlogPosts,
@@ -210,19 +210,12 @@ async function main(): Promise<void> {
         ...rawNarrativePages,
     ]);
 
-    // Build content graph from all non-draft, non-dev entries.
-    // dev:true pages are excluded from relationship edges and slug lookups so
-    // they do not appear in navigation. They remain routable via direct URL.
-    const graphEntries = buildAtlasGraphEntries(algorithmPublished, modelPublished, conceptPublished);
-    const contentGraph = buildContentGraph(graphEntries);
+    const contentGraph = buildContentGraph(buildAtlasGraphEntries(algorithmPages, modelPages, conceptPages));
 
     // Validate before writing anything: a failing build must not leave a
     // half-updated src/generated/ behind.
     const { validateContent } = await import("./validate-content.ts");
-    const validationErrors = await validateContent({
-        includeDrafts,
-        publishedGraph: contentGraph,
-    });
+    const validationErrors = await validateContent({ includeDrafts: true });
 
     if (validationErrors.length > 0) {
         for (const err of validationErrors) {
@@ -238,26 +231,19 @@ async function main(): Promise<void> {
         labPages,
         modelPages,
         conceptPages,
-        algorithmPublished,
-        modelPublished,
-        conceptPublished,
         narrativePages,
     });
-
-    // Draft narratives are excluded from every downstream reverse index (refs,
-    // search): unlike atlas pages, narratives are not content-graph nodes, so
-    // those consumers have no downstream draft flag to filter on themselves.
-    const publishedNarratives = narrativePages.filter((e) => e.frontmatter.draft !== true);
+    emitPrivateDrafts(blogDrafts);
 
     // Reverse index: which narratives reference a given atlas page. Small
     // standalone module — not part of content-graph.ts (narratives are
     // deliberately not content-graph nodes).
     emitNarrativeRefs(
         buildNarrativeRefs(
-            publishedNarratives.map((e) => ({ slug: e.slug, title: e.frontmatter.title, narrative: e.narrative })),
+            narrativePages.map((e) => ({ slug: e.slug, title: e.frontmatter.title, narrative: e.narrative })),
         ),
         buildNarrativeTrails(
-            publishedNarratives.map((e) => ({
+            narrativePages.map((e) => ({
                 slug: e.slug,
                 title: e.frontmatter.title,
                 narrative: e.narrative,
@@ -269,14 +255,14 @@ async function main(): Promise<void> {
 
     // Emit a typed lookup for paper IDs referenced by `sources.primary`.
     // Source-strip rendering (Atlas page redesign) reads this on the client.
-    const usedPrimaryIds = collectUsedPrimaryIds([algorithmPublished, modelPublished, conceptPublished]);
+    const usedPrimaryIds = collectUsedPrimaryIds([algorithmPages, modelPages, conceptPages]);
     emitPapersIndex(papers, usedPrimaryIds);
 
     // Emit the authors index: author metadata (once docs/papers/authors.yaml
     // exists) plus a reverse lookup of which published atlas pages cite a
     // given paper. Empty inputs (no authors.yaml, no authorIds yet) produce
     // an empty-but-valid index — see scripts/authors-build.ts.
-    const authorsIndex = emitAuthorsIndex(buildAtlasAuthorPages(algorithmPublished, modelPublished, conceptPublished));
+    const authorsIndex = emitAuthorsIndex(buildAtlasAuthorPages(algorithmPages, modelPages, conceptPages));
     const resolvePrimary = makePrimaryDisplayResolver(papersById);
 
     // Emit the scholarly index: derived people/papers/narratives relationships
@@ -306,38 +292,36 @@ async function main(): Promise<void> {
         }));
 
     const scholarlyPages: ScholarlyPageInput[] = [
-        ...toScholarlyPageInput(algorithmPublished, "algorithm"),
-        ...toScholarlyPageInput(modelPublished, "model"),
-        ...toScholarlyPageInput(conceptPublished, "concept"),
+        ...toScholarlyPageInput(algorithmPages, "algorithm"),
+        ...toScholarlyPageInput(modelPages, "model"),
+        ...toScholarlyPageInput(conceptPages, "concept"),
     ];
     const scholarlyPapers: ScholarlyPaperInput[] = papers.map((p) => ({
         id: p.id,
         year: p.year,
         cites: citesById.get(p.id) ?? [],
     }));
-    const scholarlyNarratives: ScholarlyNarrativeInput[] = publishedNarratives.map((e) => ({
+    const scholarlyNarratives: ScholarlyNarrativeInput[] = narrativePages.map((e) => ({
         slug: e.slug,
         title: e.frontmatter.title,
         pageSlugs: e.narrative.nodes.filter((n): n is NarrativePageNode => n.kind === "page").map((n) => n.slug),
         paperIds: e.narrative.nodes.filter((n): n is NarrativePaperNode => n.kind === "paper").map((n) => n.paperId),
     }));
-    // Labs, posts and demos naming Atlas pages; drafts are left out even under INCLUDE_DRAFTS,
-    // since a paper page links to them.
-    const published = (e: { frontmatter: { draft?: boolean } }) => e.frontmatter.draft !== true;
+    // Labs, posts and demos naming Atlas pages.
     const scholarlyUses: ScholarlyUseInput[] = [
-        ...labPages.filter(published).map((e) => ({
+        ...labPages.map((e) => ({
             kind: "lab" as const,
             slug: e.slug,
             title: e.frontmatter.title,
             pages: e.frontmatter.relatedAtlas ?? [],
         })),
-        ...blogPosts.filter(published).map((e) => ({
+        ...blogPosts.map((e) => ({
             kind: "post" as const,
             slug: e.slug,
             title: e.frontmatter.title,
             pages: e.frontmatter.relatedAlgorithms ?? [],
         })),
-        ...demoPages.filter(published).map((e) => ({
+        ...demoPages.map((e) => ({
             kind: "demo" as const,
             slug: e.slug,
             title: e.frontmatter.title,
@@ -356,10 +340,9 @@ async function main(): Promise<void> {
 
     emitContentGraph(contentGraph, GENERATED_DIR);
 
-    // Build search records from all non-draft, non-dev entries.
     const searchEntries: SearchEntry[] = [
-        ...buildAtlasSearchEntries(algorithmPublished, modelPublished, conceptPublished, resolvePrimary),
-        ...publishedNarratives.map((e) => ({
+        ...buildAtlasSearchEntries(algorithmPages, modelPages, conceptPages, resolvePrimary),
+        ...narrativePages.map((e) => ({
             slug: e.slug,
             type: "narrative" as const,
             title: e.frontmatter.title,
@@ -389,7 +372,7 @@ async function main(): Promise<void> {
     emitContentSearch(searchRecords, GENERATED_DIR);
 
     console.log(
-        `content:build — ${blogPosts.length} blog post(s), ${algorithmPages.length} algorithm page(s), ${demoPages.length} demo page(s), ${labPages.length} lab page(s), ${modelPages.length} model page(s), ${conceptPages.length} concept page(s), ${narrativePages.length} narrative(s) → ${GENERATED_DIR}`,
+        `content:build — ${blogPosts.length} blog post(s), ${blogDrafts.length} private draft(s), ${algorithmPages.length} algorithm page(s), ${demoPages.length} demo page(s), ${labPages.length} lab page(s), ${modelPages.length} model page(s), ${conceptPages.length} concept page(s), ${narrativePages.length} narrative(s) → ${GENERATED_DIR}`,
     );
 
     highlighter.dispose();

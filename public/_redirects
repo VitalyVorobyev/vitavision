@@ -23,3 +23,8 @@
 # The Demos index became the Labs hub; /demos/:slug pages are unchanged.
 /demos                     /labs                   301
 /demos/                    /labs                   301
+
+# The admin area became /private.
+/admin                     /private                302
+/admin/                    /private                302
+/admin/*                   /private                302

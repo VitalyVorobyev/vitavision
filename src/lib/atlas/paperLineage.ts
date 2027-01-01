@@ -35,7 +35,7 @@ export function primaryPagesLineage(
     return primarySlugs.flatMap((slug) => {
         const node = graph.nodes[slug];
         if (!node) return [];
-        const { grouped } = buildRelationDisplay(slug, { showDrafts: false, graph });
+        const { grouped } = buildRelationDisplay(slug, { graph });
         const groups = SECTION_ORDER.flatMap((label) => {
             const seen = new Set<string>();
             const relations = (grouped.get(label) ?? []).flatMap((rel) => {

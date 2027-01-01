@@ -14,7 +14,6 @@ import type { AlgorithmsFilters, AlgorithmsKind, AlgorithmsView } from "../../ho
 
 interface AtlasCatalogViewProps {
     isDesktop: boolean;
-    isAdmin: boolean;
     filters: AlgorithmsFilters;
     setKind: (kind: AlgorithmsKind) => void;
     setQuery: (q: string) => void;
@@ -28,7 +27,6 @@ interface AtlasCatalogViewProps {
 /** The default Atlas view — sidebar/sheet facets + a filtered, grouped card grid or list. */
 export default function AtlasCatalogView({
     isDesktop,
-    isAdmin,
     filters,
     setKind,
     setQuery,
@@ -39,7 +37,7 @@ export default function AtlasCatalogView({
     reset,
 }: AtlasCatalogViewProps) {
     const [filterSheetOpen, setFilterSheetOpen] = useState(false);
-    const { facets, unifiedGroups, recentEntries, showRecentlyAdded } = useAtlasCatalog(filters, isAdmin);
+    const { facets, unifiedGroups, recentEntries, showRecentlyAdded } = useAtlasCatalog(filters);
 
     // Mobile active filter badge count (problem filter only)
     const activeCount = filters.problem !== "all" ? 1 : 0;

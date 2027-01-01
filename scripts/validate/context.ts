@@ -17,7 +17,7 @@ import {
     conceptFrontmatterSchema,
     narrativeFrontmatterSchema,
 } from "../../src/lib/content/schema.ts";
-import type { ContentGraph, ContentEntry } from "../content-graph.ts";
+import type { ContentEntry } from "../content-graph.ts";
 import { buildContentGraph } from "../content-graph.ts";
 import { computeReadingTimeMinutes } from "../reading-time.ts";
 import { CONTENT_DIR, IMAGES_DIR } from "../lib/paths.ts";
@@ -64,8 +64,6 @@ function listFilesRecursive(dir: string, base: string = dir): string[] {
 export interface ValidateContentOptions {
     /** Override the draft filter. Defaults to INCLUDE_DRAFTS env var. */
     includeDrafts?: boolean;
-    /** Pre-built published graph (from content-build.ts). Used for cycle detection only. */
-    publishedGraph?: ContentGraph;
 }
 
 // ── Shared core input/logic (disk-loader and in-memory builder converge here) ──
@@ -89,7 +87,6 @@ interface RawContextInput {
     imagePaths: string[];
     authorRecords: AuthorRecord[];
     includeDrafts: boolean;
-    publishedGraph?: ContentGraph;
 }
 
 /** Backfills `readingTimeMinutes` (mutating `data` in place) when absent, same
@@ -219,15 +216,14 @@ function buildContextCore(input: RawContextInput): ValidationContext {
     const fullGraph = buildContentGraph(allGraphEntries);
     const knownSlugs = new Set(Object.keys(fullGraph.nodes));
 
-    // Build the published-only graph entries for cycle detection (uses filtered set).
+    // Graph of the validated set, for cycle detection.
     const filteredGraphEntries: ContentEntry[] = [
         ...algoFiltered.map((e) => entryToContentEntry(e, "algorithm")),
         ...modelFiltered.map((e) => entryToContentEntry(e, "model")),
         ...conceptFiltered.map((e) => entryToContentEntry(e, "concept")),
     ];
 
-    // Use pre-built published graph if supplied, otherwise build from filtered entries.
-    const graph = input.publishedGraph ?? buildContentGraph(filteredGraphEntries);
+    const graph = buildContentGraph(filteredGraphEntries);
 
     const paperYears = papersIndexYears(input.indexEntries);
 
@@ -392,7 +388,6 @@ export function buildValidationContext(options: ValidateContentOptions = {}): Va
         imagePaths,
         authorRecords,
         includeDrafts,
-        publishedGraph: options.publishedGraph,
     });
 }
 
@@ -420,7 +415,6 @@ export interface CreateContextInput {
     /** Fixture docs/papers/authors.yaml rows — backs `ctx.authorIds`. */
     authorRecords?: AuthorRecord[];
     includeDrafts?: boolean;
-    publishedGraph?: ContentGraph;
 }
 
 /** Builds a `ValidationContext` from in-memory fixtures, for rule unit tests.
@@ -440,6 +434,5 @@ export function createTestContext(input: CreateContextInput = {}): ValidationCon
         imagePaths: input.images ?? [],
         authorRecords: input.authorRecords ?? [],
         includeDrafts: input.includeDrafts ?? false,
-        publishedGraph: input.publishedGraph,
     });
 }

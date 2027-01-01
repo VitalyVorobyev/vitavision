@@ -21,6 +21,9 @@ bun run dev
 
 Open `http://localhost:5173/labs/calib-targets/run`, upload an image or pick a sample, choose an algorithm, and run it.
 
+Blog drafts are at `http://localhost:5173/private` after `bun run content:build`
+([docs/private-area.md](docs/private-area.md)).
+
 ---
 
 ## Tests & Quality Gates

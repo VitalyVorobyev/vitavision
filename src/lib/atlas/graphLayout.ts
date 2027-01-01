@@ -272,7 +272,7 @@ export function resolveInitialSlug(focusSlug: string | undefined): string | null
     }
     // Fall back to first algorithmPage with non-null getNeighbors
     for (const page of algorithmPages) {
-        if (!page.frontmatter.draft && getNeighbors(page.slug) !== null) {
+        if (getNeighbors(page.slug) !== null) {
             return page.slug;
         }
     }

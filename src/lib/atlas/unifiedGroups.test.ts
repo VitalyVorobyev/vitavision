@@ -11,21 +11,21 @@ import type { AlgorithmIndexEntry, ModelIndexEntry, ConceptIndexEntry } from "..
 function algo(slug: string, title: string, date: string, domain?: string): AlgorithmIndexEntry {
     return {
         slug,
-        frontmatter: { title, date, summary: `${title} summary`, access: "public", tags: ["classical"], domain },
+        frontmatter: { title, date, summary: `${title} summary`, tags: ["classical"], domain },
     } as unknown as AlgorithmIndexEntry;
 }
 
 function model(slug: string, title: string, date: string, domain?: string): ModelIndexEntry {
     return {
         slug,
-        frontmatter: { title, date, summary: `${title} summary`, access: "public", tags: ["deep-learning"], domain },
+        frontmatter: { title, date, summary: `${title} summary`, tags: ["deep-learning"], domain },
     } as unknown as ModelIndexEntry;
 }
 
 function concept(slug: string, title: string, date: string, domain?: string): ConceptIndexEntry {
     return {
         slug,
-        frontmatter: { title, date, summary: `${title} summary`, access: "public", tags: ["classical"], domain },
+        frontmatter: { title, date, summary: `${title} summary`, tags: ["classical"], domain },
     } as unknown as ConceptIndexEntry;
 }
 

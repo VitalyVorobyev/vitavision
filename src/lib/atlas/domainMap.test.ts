@@ -21,8 +21,8 @@ const page = (
     slug: string,
     kind: DomainPageInput["kind"],
     domain: string | undefined,
-    extra: { title?: string; draft?: boolean } = {},
-): DomainPageInput => ({ slug, kind, frontmatter: { title: extra.title ?? slug, domain, draft: extra.draft } });
+    extra: { title?: string } = {},
+): DomainPageInput => ({ slug, kind, frontmatter: { title: extra.title ?? slug, domain } });
 
 const edges = (
     prerequisites: string[] = [],
@@ -37,7 +37,6 @@ const PAGES: DomainPageInput[] = [
     page("tsai", "algorithm", "calibration", { title: "Tsai" }),
     page("harris", "algorithm", "features", { title: "Harris" }),
     page("superpoint", "model", "features", { title: "SuperPoint" }),
-    page("draft-page", "algorithm", "features", { draft: true }),
     page("no-domain", "concept", undefined),
 ];
 
@@ -47,7 +46,6 @@ const FORWARD: Record<string, DomainEdgeInput> = {
     tsai: edges([], [{ target: "zhang", mirrored: true }]), // mirror of zhang → tsai: not counted
     harris: edges(["homography"], [{ target: "superpoint" }]), // features–geometry, within features
     superpoint: edges([], [{ target: "harris", mirrored: true }, { target: "zhang" }]), // features–calibration
-    "draft-page": edges(["homography"]), // draft source: ignored
     "no-domain": edges(["homography"]), // no domain: ignored
     homography: edges(["missing-slug"]), // unknown target: ignored
 };
@@ -55,7 +53,7 @@ const FORWARD: Record<string, DomainEdgeInput> = {
 describe("aggregateDomains", () => {
     const data = aggregateDomains(PAGES, FORWARD);
 
-    it("counts published pages per domain and kind, leaving drafts and domain-less pages out", () => {
+    it("counts published pages per domain and kind, leaving domain-less pages out", () => {
         expect(data.clusters.map((c) => [c.domain, c.total, c.byKind])).toEqual([
             ["geometry", 3, { algorithm: 2, model: 0, concept: 1 }],
             // calibration and features tie at 2: the canonical domain order puts features first.
@@ -146,7 +144,7 @@ describe("layoutDomainMap", () => {
 
 describe("atlasDomainMap (the generated Atlas)", () => {
     const map = atlasDomainMap();
-    const published = [...algorithmPages, ...modelPages, ...conceptPages].filter((p) => !p.frontmatter.draft);
+    const published = [...algorithmPages, ...modelPages, ...conceptPages];
 
     it("places every published page in exactly one domain", () => {
         expect(map.data.clusters.reduce((n, c) => n + c.total, 0)).toBe(published.length);

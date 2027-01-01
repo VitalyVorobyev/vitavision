@@ -10,14 +10,10 @@ import type { AlgorithmsView } from "../../hooks/useAlgorithmsFilters.ts";
  * kind/tag/problem facets, so this view ignores the catalog filters entirely
  * and just lists what's published, newest first.
  */
-function NarrativesList({ showDrafts }: { showDrafts: boolean }) {
+function NarrativesList() {
     const entries = useMemo(
-        () =>
-            narrativePages
-                .filter((n) => showDrafts || !n.draft)
-                .slice()
-                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
-        [showDrafts],
+        () => narrativePages.slice().sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+        [],
     );
 
     if (entries.length === 0) {
@@ -45,11 +41,10 @@ interface AtlasNarrativesViewProps {
     isDesktop: boolean;
     view: AlgorithmsView;
     setView: (view: AlgorithmsView) => void;
-    isAdmin: boolean;
 }
 
 /** The Atlas narratives view — full-width, no sidebar/facets. */
-export default function AtlasNarrativesView({ isDesktop, view, setView, isAdmin }: AtlasNarrativesViewProps) {
+export default function AtlasNarrativesView({ isDesktop, view, setView }: AtlasNarrativesViewProps) {
     if (isDesktop) {
         return (
             <div className="flex flex-1 flex-col">
@@ -66,7 +61,7 @@ export default function AtlasNarrativesView({ isDesktop, view, setView, isAdmin 
                         Long-form walks through the atlas — a constellation of pages and papers, read in the order they
                         build on each other.
                     </p>
-                    <NarrativesList showDrafts={isAdmin} />
+                    <NarrativesList />
                 </main>
             </div>
         );
@@ -83,7 +78,7 @@ export default function AtlasNarrativesView({ isDesktop, view, setView, isAdmin 
                 <h1 className="text-[22px] font-bold -tracking-[0.5px]">Narratives</h1>
                 <AtlasViewTabs view={view} onChange={setView} compact />
             </div>
-            <NarrativesList showDrafts={isAdmin} />
+            <NarrativesList />
         </div>
     );
 }

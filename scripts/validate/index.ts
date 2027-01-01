@@ -29,6 +29,7 @@ import { schemasRule } from "./rules/schemas.ts";
 import { imagesRule } from "./rules/images.ts";
 import { linksRule } from "./rules/links.ts";
 import { crossRefsRule } from "./rules/cross-refs.ts";
+import { blogStageRule } from "./rules/blog-stage.ts";
 import { labsRule } from "./rules/labs.ts";
 import { labGraphRule } from "./rules/lab-graph.ts";
 import { authorsRule } from "./rules/authors.ts";
@@ -57,6 +58,7 @@ export async function validateContent(options?: ValidateContentOptions): Promise
     all.push(...proseRefsRule(ctx)); // Rule 10: prose references (warning only)
     all.push(...(await narrativesRule(ctx))); // Rule 11: narratives
     all.push(...schemasRule(ctx)); // Rule 12: blog/demo frontmatter schemas
+    all.push(...blogStageRule(ctx)); // Rule 12b: `stage` only on drafts
     all.push(...imagesRule(ctx)); // Rule 13: image references (all kinds)
     all.push(...linksRule(ctx)); // Rule 14: internal links (all kinds)
     all.push(...crossRefsRule(ctx)); // Rule 15: relatedPosts/relatedDemos/relatedAlgorithms

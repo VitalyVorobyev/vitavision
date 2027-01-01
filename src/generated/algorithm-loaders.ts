@@ -75,7 +75,6 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "ptam": () => import("./content/algorithms/ptam.ts"),
   "puzzleboard": () => import("./content/algorithms/puzzleboard.ts"),
   "pyramidal-blur-aware-xcorner": () => import("./content/algorithms/pyramidal-blur-aware-xcorner.ts"),
-  "02-demo-blocks": () => import("./content/algorithms/02-demo-blocks.ts"),
   "rochade": () => import("./content/algorithms/rochade.ts"),
   "rufli-blurred-checkerboard-detection": () => import("./content/algorithms/rufli-blurred-checkerboard-detection.ts"),
   "scaramuzza-omni-calibration": () => import("./content/algorithms/scaramuzza-omni-calibration.ts"),

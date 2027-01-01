@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "INCLUDE_DRAFTS=true bun run content:build && tsc -b && vite build",
+    "build": "bun run content:build && tsc -b && vite build",
     "lint": "oxlint --max-warnings 0",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "preview": "vite preview",
-    "content:build": "INCLUDE_DRAFTS=true bun run scripts/content-build.ts",
+    "content:build": "bun run scripts/content-build.ts",
     "authors:build": "bun run scripts/authors-build.ts",
     "authors:dupes": "bun run scripts/authors-dupes.ts",
     "content:validate": "bun run scripts/validate-content.ts",
@@ -37,7 +37,6 @@
     "test:e2e": "playwright test --project=e2e --project=e2e-touch"
   },
   "dependencies": {
-    "@clerk/clerk-react": "^5.61.12",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "@vitavision/calib-targets": "^0.18.2",
     "@vitavision/calibration": "^1.7.0",

@@ -12,7 +12,6 @@ export interface AtlasLab {
 export function buildAtlasLabIndex(labs: readonly LabIndexEntry[]): Map<string, AtlasLab[]> {
     const index = new Map<string, AtlasLab[]>();
     for (const lab of labs) {
-        if (lab.frontmatter.draft) continue;
         for (const atlasSlug of new Set(lab.frontmatter.relatedAtlas ?? [])) {
             const list = index.get(atlasSlug) ?? [];
             list.push({ slug: lab.slug, title: lab.frontmatter.title, href: `/labs/${lab.slug}` });

@@ -2,7 +2,7 @@
 
 Living status of the whole site. It overrides the repo's "work is driven from plan files" default (user decision,
 2026-08-23). Page-quality rows are in `backlog.md`, field coverage and ingestion order in `coverage.md` (both in
-`docs/atlas/`). Last refreshed 2026-12-27.
+`docs/atlas/`). Last refreshed 2027-01-01.
 
 ## Session protocol
 
@@ -39,6 +39,13 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M6 Front door and safe deploys | The site is findable and safe to deploy | done (#306) |
 | M7 Camera calibration in the browser | Target to intrinsics with an error report | done (#308) |
 | M8 Atlas gaps | Every page reachable, including the laser field | done |
+| M9 Private drafts | Blog ideas on the site behind Cloudflare Access, Clerk removed | done |
+| M10 Softer dark theme | Neutral grey instead of near-black, in `@vitavision/ui` | in progress |
+| M11 Families and connections | Method families as clusters, a timeline, paths between two items | next |
+| M12 People, papers, narrative links | Full citation data, filters by family and task, shared stops | next |
+| M13 Blog drafts | Six full drafts under `/private` | next |
+| M14 Two narratives | Subpixel accuracy; locate, measure, guide | next |
+| M15 Coverage waves | Cached classics, then wave 10 | next |
 
 ### M6: front door and safe deploys
 
@@ -63,6 +70,19 @@ Done. New pages: `shape-based-matching`, `nister-five-point`, `schweighofer-pinz
 narrative and no concept leads to: none (26 before). A new page ships with a way to reach it, or with a reason in
 `reachability-exceptions.yaml`. `aruco-fiducial-markers` has no lab link: the site's ChArUco detector reads
 markers inside chessboard cells, not by the page's contour method.
+
+### M9 to M15
+
+- **M9:** drafts are static JSON under `/private`, guarded by Cloudflare Access (`docs/private-area.md`). The build fails
+  when text of a draft reaches a public file.
+- **M11:** every page belongs to exactly one family (`content/families.yaml`, a validator rule). The Graph view opens on
+  the families; a family opens on a time axis; `?from=&to=` shows how two pages, papers or people are connected.
+- **M12:** `cites` filled from OpenAlex for registered papers only; a paper without data says so.
+- **M13:** ChESS refiners, ring centres, Radon detector, calipers, covariance weighting, visual servoing laws. Outlines and
+  schedule: `docs/blog/plan.md`. The owner reviews and publishes.
+- **M15:** first `park1994-axxb` and `strobl2006-optimal` (pages), `lindeberg1994-scale-space`,
+  `burt1983-laplacian-pyramid`, Kukelova 2008, Stewénius 2006, Nistér 2004 visual odometry; then wave 10 (stereo, MVS,
+  NeRF, 3D Gaussian splatting). Stop and report before wave 11.
 
 ## Open items
 
@@ -90,9 +110,9 @@ markers inside chessboard cells, not by the page's contour method.
   Lindeberg 1998 (`scale-space`). Register them when the pages are next revised.
 - State a model's weights licence only if the repository or model card gives one; else write "not stated separately".
 
-## Coverage waves (paused)
+## Coverage waves
 
-Paused until the owner resumes them. Each future wave ships its survey concept and narrative update in the same PR.
+Resumed by the owner on 2027-01-01 for M15 only. Each wave ships its survey concept and narrative update in the same PR.
 
 - **0, reference debt (partial):** notes for DeepLabV3, DeepLabV3+ and 3D U-Net; textbooks and classics open.
 - **1:** `retinanet`, `maskformer`, `klt-tracker`, `asymmetric-student-teacher`, `anomalyclip`, `rufli-blurred-checkerboard-detection`, `wu-deep-checkerboard-detector`.
@@ -137,6 +157,8 @@ Maintained with `bun run narratives:debt` after narrative changes. Paper-only no
 
 ## Decisions log
 
+- 2027-01-01 (owner): drafts stay in the public repository, so Access hides them on the site only. All blog ideas are
+  pages under `/private`; six of them get full drafts. The dark theme is a softer neutral grey for all apps.
 - 2026-12-26 (owner): M6, M7, M8 are the next run, without blog drafts. Calibration gets its own page,
   `/tools/calibrate`. CI checks become required on `main`. The merge and tag mandate covers calibration-rs; the owner
   does the first npm publish.

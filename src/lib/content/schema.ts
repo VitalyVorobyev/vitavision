@@ -13,7 +13,6 @@ const publicationFrontmatterBaseObjectSchema = z.object({
     demoLinks: z.array(z.string().url()).optional(),
     difficulty: z.enum(["beginner", "intermediate", "advanced"]).optional(),
     readingTimeMinutes: z.number().int().positive().optional(),
-    access: z.enum(["public", "members"]).default("public"),
 });
 
 /**
@@ -83,6 +82,8 @@ export const blogFrontmatterSchema = publicationFrontmatterBaseObjectSchema.exte
     /** Atlas slugs (algorithm/model/concept) referenced by this post. Untyped — blog posts mention atlas pages, they don't author atlas relations. */
     relatedAlgorithms: z.array(z.string().min(1)).optional(),
     relatedDemos: z.array(z.string().min(1)).optional(),
+    /** How far a draft is: its outline, or the written text. Only with `draft: true` (validator rule). */
+    stage: z.enum(["outline", "draft"]).optional(),
 });
 
 export type BlogFrontmatter = z.infer<typeof blogFrontmatterSchema>;
@@ -579,8 +580,6 @@ export interface NarrativeIndexEntry {
     summary: string;
     tagline?: string;
     date: string;
-    /** Present (true) for drafts — emitted under INCLUDE_DRAFTS=true; UI consumers must filter. */
-    draft?: boolean;
     stats: { nodes: number; steps: number; debt: number };
     areas: { id: string; label: string }[];
     /** `overview` lens coords normalized to [0,1] — for card thumbnails. */

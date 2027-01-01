@@ -137,7 +137,7 @@ You: Use concept-page to evaluate whether "epipolar geometry" meets the
 
 ### Path C — blog post
 
-Blog is outside the atlas. Just create `content/blog/<slug>.md` with the standard frontmatter (`title`, `date`, `summary`, `tags`, `author`). See `docs/blog-authoring-guide.md` for the long form.
+Blog is outside the atlas. Just create `content/blog/<slug>.md` with the standard frontmatter (`title`, `date`, `summary`, `tags`, `author`). See `docs/blog-authoring-guide.md` for the long form, and `docs/private-area.md` for drafts (`draft: true`), which are shown only under `/private`.
 
 ### Path D — narrative
 
@@ -227,7 +227,7 @@ date: 2026-04-30
 summary: "One sentence. Subject-first."
 tags: ["..."]
 author: "Vitaly Vorobyev"
-draft: true                # default: false (public). Hides until INCLUDE_DRAFTS=true.
+draft: true                # default: false (public). A draft is validated but not in the public build.
 quality: stub | canonical | historical  # optional. Stub = visible placeholder; canonical = strict gate; historical = superseded, trimmed body.
 difficulty: beginner | intermediate | advanced
 
@@ -283,5 +283,6 @@ The vault is a derived artifact: never edit it by hand, never author from it. It
 - `.claude/CLAUDE.md` — atlas authoring policy (machine-readable for Claude).
 - `AGENTS.md` — concise operating guide for agent sessions.
 - `docs/atlas/roadmap.md` — living state of the narratives/authors initiative.
+- `docs/private-area.md` — blog drafts behind Cloudflare Access.
 - `docs/atlas/backlog.md` — known page-quality and tech-debt issues.
 - `~/.claude/plans/i-want-you-to-tingly-matsumoto.md` — the current implementation plan (approved 2026-09-15), useful as historical context.

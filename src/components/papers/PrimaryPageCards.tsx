@@ -7,7 +7,7 @@ import { LINK_FOCUS } from "../scholarly/Register.tsx";
 export default function PrimaryPageCards({ slugs }: { slugs: string[] }) {
     const nodes = slugs.flatMap((slug) => {
         const node = contentGraph.nodes[slug];
-        return node && !node.draft ? [node] : [];
+        return node ? [node] : [];
     });
     if (nodes.length === 0) return null;
     return (

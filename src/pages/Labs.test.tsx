@@ -5,11 +5,6 @@ import { describe, expect, it, vi } from "vitest";
 import LabPage from "./LabPage";
 import LabsIndex from "./LabsIndex";
 
-vi.mock("@clerk/clerk-react", () => ({
-    useAuth: () => ({ isLoaded: true, isSignedIn: false }),
-    useUser: () => ({ isLoaded: true, user: null }),
-}));
-
 const fixtures = vi.hoisted(() => ({
     labs: [
         {
@@ -58,20 +53,6 @@ const fixtures = vi.hoisted(() => ({
                 tool: "calibrate",
             },
         },
-        {
-            slug: "draft-lab",
-            frontmatter: {
-                title: "Draft lab",
-                summary: "Not published.",
-                group: "tooling",
-                mode: "external",
-                order: 1,
-                languages: ["python"],
-                links: { repo: "https://github.com/example/draft", demo: "https://example.github.io/draft/" },
-                builtOn: ["native-lab"],
-                draft: true,
-            },
-        },
     ],
 }));
 
@@ -86,7 +67,6 @@ vi.mock("../generated/content-index.ts", () => ({
                 summary: "An interactive figure.",
                 tags: ["feature-detection"],
                 category: "interactive-figure",
-                access: "public",
             },
         },
     ],
@@ -135,19 +115,17 @@ describe("LabsIndex", () => {
         expect(within(detection).getByText("TypeScript")).toBeInTheDocument();
     });
 
-    it("hides draft labs and groups that end up empty", () => {
+    it("hides groups that end up empty", () => {
         renderAt("/labs");
-        expect(screen.queryByText("Draft lab")).not.toBeInTheDocument();
         expect(screen.queryByRole("heading", { name: "Tooling" })).not.toBeInTheDocument();
     });
 
-    it("maps the labs that build on one another, leaving drafts off", () => {
+    it("maps the labs that build on one another", () => {
         renderAt("/labs");
         const map = screen.getByRole("navigation", { name: "Library map" });
         const [native] = within(map).getAllByRole("link", { name: "Native lab" });
         expect(native).toHaveAttribute("href", "/labs/native-lab");
         expect(within(map).getAllByRole("link", { name: "External lab" }).length).toBeGreaterThan(0);
-        expect(within(map).queryByText("Draft lab")).not.toBeInTheDocument();
     });
 
     it("emphasises a node on the first tap and leaves the page only on the second", () => {
@@ -219,16 +197,12 @@ describe("LabPage", () => {
         expect(book).toHaveAttribute("target", "_blank");
         expect(screen.queryByRole("link", { name: /workbench/ })).not.toBeInTheDocument();
         expect(screen.queryByRole("heading", { name: "In the Atlas" })).not.toBeInTheDocument();
-        // The draft lab built on native-lab stays hidden; native-lab is built on this one.
         expect(screen.getByRole("link", { name: "Native lab" })).toHaveAttribute("href", "/labs/native-lab");
         expect(screen.queryByRole("heading", { name: "Built on" })).not.toBeInTheDocument();
     });
 
-    it("renders the not-found state for an unknown or draft lab", () => {
-        const { unmount } = renderAt("/labs/missing");
-        expect(screen.getByRole("heading", { name: "404" })).toBeInTheDocument();
-        unmount();
-        renderAt("/labs/draft-lab");
+    it("renders the not-found state for an unknown lab", () => {
+        renderAt("/labs/missing");
         expect(screen.getByRole("heading", { name: "404" })).toBeInTheDocument();
     });
 });

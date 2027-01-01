@@ -31,8 +31,8 @@ jobs:
 
       # `bun run build` (below, in build-frontend) already runs this same
       # validator with drafts included (scripts/content-build.ts calls it).
-      # This step re-runs it on published pages only (no INCLUDE_DRAFTS),
-      # which is the coverage `bun run build` doesn't give.
+      # This step re-runs it on published pages only, which is
+      # the coverage `bun run build` does not give.
       - name: Validate content (Atlas graph)
         run: bun run content:validate
 
@@ -59,7 +59,7 @@ jobs:
         run: bun run format:check
 
       # Guards the components synced to claude.ai/design against reaching the
-      # editor store, the WASM proxy, stage2d, or Clerk. Those break a design
+      # editor store, the WASM proxy, or stage2d. Those break a design
       # render SILENTLY — the preview card comes up blank with no error in any
       # log — so nothing else in CI would catch it. Deliberately runs BEFORE the
       # build: it needs no build artifacts (see the `external` note in the
@@ -90,10 +90,6 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      # The app throws without a key. This is the placeholder of src/entry-server.tsx:
-      # well formed, for a host that does not exist, so no spec depends on Clerk.
-      VITE_CLERK_PUBLISHABLE_KEY: pk_test_Y2xlcmsuZXhhbXBsZS5jb20k
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

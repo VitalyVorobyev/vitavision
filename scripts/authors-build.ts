@@ -207,9 +207,10 @@ export function emitAuthorsIndex(pages: PageSourcesEntry[]): AuthorsIndex {
 // ── Standalone entry point ────────────────────────────────────────────────────
 if (import.meta.main) {
     const { algorithmPages, modelPages, conceptPages } = await import("../src/generated/content-index.ts");
-    const pages: PageSourcesEntry[] = [...algorithmPages, ...modelPages, ...conceptPages]
-        .filter((e) => e.frontmatter.draft !== true)
-        .map((e) => ({ slug: e.slug, sources: e.frontmatter.sources }));
+    const pages: PageSourcesEntry[] = [...algorithmPages, ...modelPages, ...conceptPages].map((e) => ({
+        slug: e.slug,
+        sources: e.frontmatter.sources,
+    }));
     const index = emitAuthorsIndex(pages);
     console.log(
         `authors:build — wrote public/authors-index.json ` +

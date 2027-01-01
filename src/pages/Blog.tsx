@@ -3,23 +3,19 @@ import { blogPosts } from "../generated/content-index.ts";
 import PostCard from "../components/blog/PostCard.tsx";
 import TagFilter from "../components/blog/TagFilter.tsx";
 import SeoHead from "../components/seo/SeoHead.tsx";
-import { useIsAdmin } from "../lib/auth/useIsAdmin.ts";
 
 export default function Blog() {
     const [selectedTag, setSelectedTag] = useState<string | null>(null);
-    const isAdmin = useIsAdmin();
-
-    const visiblePosts = useMemo(() => blogPosts.filter((p) => isAdmin || !p.frontmatter.draft), [isAdmin]);
 
     const allTags = useMemo(() => {
         const tagSet = new Set<string>();
-        for (const post of visiblePosts) {
+        for (const post of blogPosts) {
             for (const tag of post.frontmatter.tags) tagSet.add(tag);
         }
         return [...tagSet].sort();
-    }, [visiblePosts]);
+    }, []);
 
-    const filtered = selectedTag ? visiblePosts.filter((p) => p.frontmatter.tags.includes(selectedTag)) : visiblePosts;
+    const filtered = selectedTag ? blogPosts.filter((p) => p.frontmatter.tags.includes(selectedTag)) : blogPosts;
 
     return (
         <div className="max-w-[800px] mx-auto py-16 space-y-8 animate-in fade-in px-4">
@@ -39,7 +35,7 @@ export default function Blog() {
             <div className="space-y-6">
                 {filtered.length > 0 ? (
                     filtered.map((post) => <PostCard key={post.slug} post={post} />)
-                ) : visiblePosts.length === 0 ? (
+                ) : blogPosts.length === 0 ? (
                     <p className="text-fg-muted">No posts yet. Stay tuned!</p>
                 ) : (
                     <p className="text-fg-muted">No posts match the selected tag.</p>

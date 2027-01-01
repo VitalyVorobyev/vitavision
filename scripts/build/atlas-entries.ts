@@ -65,7 +65,6 @@ export function toContentGraphEntry(entry: AtlasEntry, kind: AtlasEntryKind): Co
         type: kind,
         title: entry.frontmatter.title,
         summary: entry.frontmatter.summary,
-        draft: entry.frontmatter.draft === true,
         prerequisites: extras(entry).prerequisites,
         failureModes: extras(entry).failureModes,
         relations: extras(entry).relations,

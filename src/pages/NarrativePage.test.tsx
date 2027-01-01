@@ -5,13 +5,13 @@ import { TooltipProvider } from "@vitavision/ui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import NarrativePage from "./NarrativePage";
 
-// The only narrative on disk is the draft fixture, so the reader must be an
-// admin for the page to render at all — same gate every other atlas kind uses.
-vi.mock("@clerk/clerk-react", () => ({
-    useAuth: () => ({ isLoaded: true, isSignedIn: true }),
-    useUser: () => ({ isLoaded: true, user: { publicMetadata: { role: "admin" } } }),
-    // oxlint-disable-next-line typescript/no-explicit-any
-    SignInButton: ({ children }: { children: any }) => <>{children}</>,
+vi.mock("../generated/content-index.ts", async () => {
+    const { entry } = await import("../test/fixtures/exampleNarrative.ts");
+    return { narrativePages: [entry] };
+});
+
+vi.mock("../generated/narrative-loaders.ts", () => ({
+    narrativeLoaders: { "example-draft": () => import("../test/fixtures/exampleNarrative.ts") },
 }));
 
 beforeAll(() => {

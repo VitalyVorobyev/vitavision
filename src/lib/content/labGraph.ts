@@ -35,8 +35,8 @@ function compareHub(a: LabIndexEntry, b: LabIndexEntry): number {
 }
 
 /**
- * Builds the graph. `builtOn` entries naming a lab that is not in `labs` (a draft hidden from
- * this reader, say) are dropped. The data is assumed acyclic — the validator enforces it — but a
+ * Builds the graph. `builtOn` entries naming a lab that is not in `labs` (an unpublished
+ * lab, say) are dropped. The data is assumed acyclic — the validator enforces it — but a
  * cycle cannot hang the layering: a node's layer is capped at the node count.
  */
 export function buildLabGraph(labs: readonly LabIndexEntry[]): LabGraph {

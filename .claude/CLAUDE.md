@@ -44,7 +44,7 @@ After any code change, run **all** of the following before committing:
 3. `npx vitest run` — unit tests
 4. `bun run scripts/test-wasm-schemas.ts` — WASM integration tests (when touching algorithm configs)
 5. `bun run ds:validate` — design-system boundary (when touching a component exported from `.design-sync/ds-entry.tsx` or a `.design-sync/previews/` file; it also checks that the entry, `config.json` and the previews agree)
-6. `bun run test:e2e` — Playwright against the production build, after `bun run build` (when touching the lab run pages, the target generator, the calibration page, the Atlas graph or narratives, or routing)
+6. `bun run test:e2e` — Playwright against the production build, after `bun run build` (when touching the lab run pages, the target generator, the calibration page, the Atlas graph or narratives, the private drafts, or routing)
 
 CI requires `validate-content`, `build-frontend` and `e2e` on every pull request.
 
@@ -54,7 +54,6 @@ CI requires `validate-content`, `build-frontend` and `e2e` on every pull request
 
 Currently present:
 
-- `VITE_CLERK_PUBLISHABLE_KEY` — Clerk dev publishable key (safe in client bundle).
 - `OPENALEX_EMAIL` — contact email for the OpenAlex polite pool; used by `bun papers:fetch-meta` (`scripts/papers-fetch-meta.ts`) to raise rate limits.
 - `OPENALEX_API_KEY` — OpenAlex premium API key; appended as `?api_key=…` by `withAuth()` in `scripts/papers-fetch-meta.ts` when set. Leave unset on the free tier.
 
@@ -92,7 +91,7 @@ For symmetric relation types (`compared_with`, `alternative_formulation_of`, `pa
 - `quality: "canonical"` = flagship reviewed page; reader-visible badge; passes stricter validation (sources, prerequisites, no TODO).
 - `quality: "historical"` = preserved for citation/lineage; method is superseded for practical use. Renders a "Historical" badge and a prominent "Superseded by" link derived from the page's `relations[]`. Body is trimmed to `# Goal` + `# Historical context` + `# References` only — no `# Algorithm`, no `# Implementation`, no `# Remarks`. Requires at least one `relations[]` entry of type `generalized_by` with `confidence: high`. Drops `editorAlgorithmId` (no "Try in the lab" button) and any `relations[type=compared_with]` entry.
 
-`draft: true` remains the publication gate. Do not introduce `status:` or `review:` fields.
+`draft: true` remains the publication gate: nothing of a draft reaches `src/generated/**` or the public build (`scripts/postbuild.ts` checks). Do not introduce `status:` or `review:` fields. Blog drafts are shown under `/private` (`docs/private-area.md`) and may carry `stage: outline | draft`; `stage` is an error on a published post.
 
 ### Relations field
 
@@ -171,18 +170,18 @@ It checks, across all content kinds it applies to: slug resolution (`prerequisit
 form), prerequisite cycles, source-id existence, canonical-quality gates, typed-relation/historical
 gates, feeds_into chronology, model implementations requirements, domain/tag drift, prose
 references (warning only), narrative rules (node XOR, page/paper resolution, lens/step
-completeness, edge-vs-Atlas-relations warnings), blog/demo frontmatter schemas, image references
-(existence + empty-alt warning, all kinds), internal links (`/atlas/...`, `/blog/...`,
-`/demos/...`, `/authors/...`, `/papers/...`, static routes, legacy-redirect warnings, unresolved-anchor
+completeness, edge-vs-Atlas-relations warnings), blog/demo frontmatter schemas, `stage` only on blog
+drafts, image references (existence + empty-alt warning, all kinds), internal links (`/atlas/...`,
+`/blog/...`, `/private/blog/...` from draft to draft, `/demos/...`, `/authors/...`, `/papers/...`, static routes, legacy-redirect warnings, unresolved-anchor
 warnings), cross-content references (`relatedPosts`, `relatedDemos`, legacy
 `relatedAlgorithms`), and author registry integrity (`authorIds` resolve against
 `docs/papers/authors.yaml`, a paper missing `authorIds` warns, an `authorIds`/`authors`
 length mismatch warns, and a `mergedInto` target must exist and be acyclic).
 
-`bun run build` (`INCLUDE_DRAFTS=true bun run content:build && tsc -b && vite build`)
+`bun run build` (`bun run content:build && tsc -b && vite build`)
 already runs this same validator with drafts included, via `scripts/content-build.ts`, and
 throws on any validation error — a local build succeeding on its own IS proof the graph
-validates against the include-drafts set.
+validates with drafts.
 
 CI's `validate-content` job runs `bun run content:validate` on published pages only
 (no `INCLUDE_DRAFTS`) — the one case `bun run build` doesn't cover.
@@ -225,7 +224,7 @@ Static computer vision web app: writing, the Atlas, and tools that run WASM algo
 - **State**: Zustand (`src/store/editor/useEditorStore.ts`)
 - **Canvas**: `@vitavision/stage2d` (image stage, overlay layers, shape tools) with `@vitavision/overlays` (detection overlays); `@vitavision/workbench` is the run page's shell. A `<canvas>` cannot resolve `var(--x)`: own canvas code reads token colours through `getComputedStyle` on an element with a token class (`src/components/targetgen/preview/PixelOverlay.tsx`)
 - **CV Processing**: WASM npm packages executed in Web Workers
-- **Auth**: Clerk (sign-in and `/admin` only)
+- **Private area**: blog drafts as static JSON under `/private`, guarded by Cloudflare Access at the edge; no auth code in the app (`docs/private-area.md`)
 - **Design sync**: `.design-sync/` curates the components synced to claude.ai/design (`NOTES.md` first)
 - **Hosting**: Cloudflare Pages (static)
 
@@ -238,7 +237,8 @@ Static computer vision web app: writing, the Atlas, and tools that run WASM algo
 - `/demos/:slug` — Demos (`/demos` redirects to `/labs`)
 - `/tools/target-generator` — calibration target generator; `/tools/calibrate` — camera calibration
 - `/editor` — redirects to the run page of the lab that owns `?algo=` (`src/lib/editorRedirect.ts`)
-- `/about`, `/sign-in`, `/admin/*` (drafts, users, analytics)
+- `/about`
+- `/private`, `/private/blog/:slug` — blog drafts behind Cloudflare Access (noindex; `/admin*` redirects there)
 - `/algorithms/*`, `/concepts/*` — legacy redirects into `/atlas`
 
 ### Run Page Layout (`src/pages/LabRun.tsx`)

@@ -62,19 +62,14 @@ describe("buildAtlasBySlug", () => {
 describe("buildAtlasGraphEntries", () => {
     it("carries prerequisites/failureModes/relations through per kind, in algorithm/model/concept order", () => {
         const entries = buildAtlasGraphEntries(
-            [algo({ prerequisites: ["ransac"], draft: true })],
+            [algo({ prerequisites: ["ransac"] })],
             [model({ failureModes: ["overfitting"] })],
             [concept({ relations: [{ type: "compared_with", target: "x", confidence: "high" }] })],
         );
         expect(entries.map((e) => e.type)).toEqual(["algorithm", "model", "concept"]);
-        expect(entries[0]).toMatchObject({ slug: "chess-corners", draft: true, prerequisites: ["ransac"] });
+        expect(entries[0]).toMatchObject({ slug: "chess-corners", prerequisites: ["ransac"] });
         expect(entries[1]).toMatchObject({ slug: "alexnet", failureModes: ["overfitting"] });
         expect(entries[2].relations).toEqual([{ type: "compared_with", target: "x", confidence: "high" }]);
-    });
-
-    it("defaults draft to false when frontmatter.draft is not exactly true", () => {
-        const [entry] = buildAtlasGraphEntries([algo()], [], []);
-        expect(entry.draft).toBe(false);
     });
 });
 

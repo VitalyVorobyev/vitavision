@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@vitavision/ui";
 import VitavisionLogo from "../shared/VitavisionLogo";
 import { THEME_STORAGE_KEY } from "../../lib/theme.ts";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react";
+import { PRIVATE_PATH, useDraftsLink } from "../../lib/privateDrafts.ts";
 
 const NAV_ITEMS = [
     { to: "/blog", label: "Blog", active: (pathname: string) => pathname.startsWith("/blog") },
@@ -31,6 +31,13 @@ function NavDivider() {
     return <span className="h-4 w-px bg-line opacity-60" aria-hidden="true" />;
 }
 
+const navLinkClass = (active: boolean) => `transition-colors hover:text-fg ${active ? "text-fg" : "text-fg-muted"}`;
+
+const mobileLinkClass = (active: boolean) =>
+    `rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
+        active ? "border-signal/30 bg-signal/10 text-fg" : "border-line/70 bg-ground text-fg hover:bg-line/60"
+    }`;
+
 function NavLinkItem({
     to,
     label,
@@ -43,11 +50,7 @@ function NavLinkItem({
     onClick?: () => void;
 }) {
     return (
-        <Link
-            to={to}
-            onClick={onClick}
-            className={`transition-colors hover:text-fg ${active ? "text-fg" : "text-fg-muted"}`}
-        >
+        <Link to={to} onClick={onClick} className={navLinkClass(active)}>
             {label}
         </Link>
     );
@@ -61,6 +64,8 @@ export default function Navbar() {
         () => NAV_ITEMS.map((item) => ({ ...item, active: item.active(location.pathname) })),
         [location.pathname],
     );
+    const draftsLink = useDraftsLink();
+    const onDrafts = location.pathname.startsWith(PRIVATE_PATH);
     const mobileOpen = mobileOpenPath === location.pathname;
     const openMobileNav = () => setMobileOpenPath(location.pathname);
     const closeMobileNav = () => setMobileOpenPath(null);
@@ -98,21 +103,14 @@ export default function Navbar() {
                     {navItems.map((item) => (
                         <NavLinkItem key={item.to} to={item.to} label={item.label} active={item.active} />
                     ))}
+                    {/* A full page load, not a route change: Access can show its login only to a navigation. */}
+                    {draftsLink && (
+                        <a href={PRIVATE_PATH} className={`${navLinkClass(onDrafts)} pointer-coarse:py-2.5`}>
+                            Drafts
+                        </a>
+                    )}
                     <NavDivider />
                     <ThemeToggle storageKey={THEME_STORAGE_KEY} />
-                    <SignedOut>
-                        <SignInButton mode="modal">
-                            <button
-                                type="button"
-                                className="rounded-control px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:bg-line/60 hover:text-fg"
-                            >
-                                Sign in
-                            </button>
-                        </SignInButton>
-                    </SignedOut>
-                    <SignedIn>
-                        <UserButton afterSignOutUrl="/" />
-                    </SignedIn>
                 </div>
 
                 <div className="flex items-center gap-1 md:hidden">
@@ -169,33 +167,16 @@ export default function Navbar() {
                                     key={item.to}
                                     to={item.to}
                                     onClick={closeMobileNav}
-                                    className={`rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
-                                        item.active
-                                            ? "border-signal/30 bg-signal/10 text-fg"
-                                            : "border-line/70 bg-ground text-fg hover:bg-line/60"
-                                    }`}
+                                    className={mobileLinkClass(item.active)}
                                 >
                                     {item.label}
                                 </Link>
                             ))}
-                            <div className="mt-2 border-t border-line pt-3">
-                                <SignedOut>
-                                    <SignInButton mode="modal">
-                                        <button
-                                            type="button"
-                                            className="w-full rounded-xl border border-line/70 bg-ground px-4 py-3 text-left text-sm font-medium text-fg transition-colors hover:bg-line/60"
-                                        >
-                                            Sign in
-                                        </button>
-                                    </SignInButton>
-                                </SignedOut>
-                                <SignedIn>
-                                    <div className="flex items-center gap-3 rounded-xl border border-line/70 bg-ground px-4 py-3">
-                                        <UserButton afterSignOutUrl="/" />
-                                        <span className="text-sm text-fg-muted">Account</span>
-                                    </div>
-                                </SignedIn>
-                            </div>
+                            {draftsLink && (
+                                <a href={PRIVATE_PATH} className={mobileLinkClass(onDrafts)}>
+                                    Drafts
+                                </a>
+                            )}
                         </div>
                     </div>
                 </div>

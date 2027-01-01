@@ -1,7 +1,7 @@
 /**
- * Up to k shortest simple paths in an undirected weighted graph (Yen over Dijkstra). Paths are
- * ordered by cost, then number of steps, then node ids, so the result does not depend on the order
- * the graph was given in.
+ * Up to k different routes between two nodes of an undirected weighted graph: each is the shortest
+ * one around the stops of those before it. Equal ones are told apart by number of steps, then node
+ * ids, so the result does not depend on the order the graph was given in.
  */
 export interface PathLink<E> {
     a: string;
@@ -135,33 +135,21 @@ function costOf<E>(graph: PathGraph<E>, nodes: readonly number[]): number {
     return cost;
 }
 
-function compareNodes(a: readonly number[], b: readonly number[]): number {
-    for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i]! - b[i]!;
-    return a.length - b.length;
-}
-
-/** Whether two stops that are not neighbours on the path are linked: a shorter way was there. */
-function hasDetour<E>({ arcs }: PathGraph<E>, nodes: readonly number[]): boolean {
-    return nodes.some((node, i) => {
-        const later = new Set(nodes.slice(i + 2));
-        return arcs[node]!.some(({ to }) => later.has(to));
-    });
-}
-
-/** Paths looked at before giving up on finding k without a detour. */
-const MAX_TRIED = 24;
-
 export interface PathOptions {
     k?: number;
-    /** Leave out a path through two linked stops that goes around by a third. */
-    skipDetours?: boolean;
+    /** How many more steps than the first path another one may have. */
+    extraSteps?: number;
 }
 
+/**
+ * The shortest path and then, while there is one, the shortest that shares no stop between the two
+ * ends with those before it.
+ */
 export function shortestPaths<E>(
     graph: PathGraph<E>,
     from: string,
     to: string,
-    { k = 3, skipDetours = false }: PathOptions = {},
+    { k = 3, extraSteps = 2 }: PathOptions = {},
 ): PathResult<E> {
     const source = graph.index.get(from);
     const target = graph.index.get(to);
@@ -169,33 +157,20 @@ export function shortestPaths<E>(
         return { status: "unknown", ids: [...new Set([from, to])].filter((id) => !graph.index.has(id)) };
     }
     if (source === target) return { status: "same" };
-    const first = dijkstra(graph, source, target, new Set(), new Set());
-    if (!first) return { status: "unconnected" };
 
-    const found = [first];
-    const kept = () => (skipDetours ? found.filter((nodes) => !hasDetour(graph, nodes)) : found);
-    const candidates = new Map<string, { nodes: number[]; cost: number }>();
-    while (kept().length < k && found.length < MAX_TRIED) {
-        const previous = found[found.length - 1]!;
-        for (let i = 0; i < previous.length - 1; i++) {
-            const root = previous.slice(0, i + 1);
-            const taken = new Set(
-                found.filter((p) => compareNodes(p.slice(0, i + 1), root) === 0).map((p) => p[i + 1]!),
-            );
-            const spur = dijkstra(graph, previous[i]!, target, new Set(root.slice(0, i)), taken);
-            if (!spur) continue;
-            const nodes = [...root.slice(0, i), ...spur];
-            candidates.set(nodes.join(), { nodes, cost: costOf(graph, nodes) });
-        }
-        const next = [...candidates.values()].sort(
-            (x, y) => x.cost - y.cost || x.nodes.length - y.nodes.length || compareNodes(x.nodes, y.nodes),
-        )[0];
-        if (!next) break;
-        candidates.delete(next.nodes.join());
-        found.push(next.nodes);
+    const found: number[][] = [];
+    const passed = new Set<number>();
+    const direct = new Set<number>();
+    while (found.length < k) {
+        const next = dijkstra(graph, source, target, passed, direct);
+        if (!next || (found[0] && next.length > found[0].length + extraSteps)) break;
+        found.push(next);
+        for (const stop of next.slice(1, -1)) passed.add(stop);
+        if (next.length === 2) direct.add(target);
     }
+    if (found.length === 0) return { status: "unconnected" };
 
-    const paths = kept().map((nodes): Path<E> => ({
+    const paths = found.map((nodes): Path<E> => ({
         cost: costOf(graph, nodes),
         nodes: nodes.map((n) => graph.ids[n]!),
         steps: nodes.slice(1).map((n, i): PathStep<E> => ({

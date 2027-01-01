@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Badge, Button, SegmentedControl } from "@vitavision/ui";
+import { Badge, Button, Disclosure, SegmentedControl } from "@vitavision/ui";
 import useMediaQuery from "../../hooks/useMediaQuery.ts";
 import type { PageLineage } from "../../lib/atlas/paperLineage.ts";
+import { lineagePicture } from "../../lib/atlas/lineagePicture.ts";
 import { paperLineageGraph, type PaperLineageNode } from "../../lib/atlas/paperLineageGraph.ts";
 import type { PapersById } from "../../lib/atlas/paperRefTypes.ts";
 import type { ScholarlyIndex } from "../../lib/atlas/scholarlyTypes.ts";
@@ -12,19 +13,32 @@ import { LineageTimeline } from "./LineageTimeline.tsx";
 /** Rows shown before "All n". */
 const SHOWN = 8;
 /** Citation steps followed when the URL (`?steps=`) does not say. */
-const DEFAULT_STEPS = 2;
+const DEFAULT_STEPS = 1;
+const NO_DATA = "No citation data";
+/** Further out the papers are no longer about this one. */
+const MAX_STEPS = 3;
+
+interface PaperListProps {
+    title: string;
+    papers: PaperLineageNode[];
+    /** False: no reference list was read, so an empty list says nothing. */
+    known?: boolean;
+}
 
 /** One side of the lineage as a list, the newest first. */
-function PaperList({ title, papers }: { title: string; papers: PaperLineageNode[] }) {
+function PaperList({ title, papers, known = true }: PaperListProps) {
     const [all, setAll] = useState(false);
-    if (papers.length === 0) return null;
+    if (papers.length === 0 && known) return null;
     const shown = all ? papers : papers.slice(0, SHOWN);
     return (
         <div className="flex min-w-0 flex-col gap-1.5">
             <h3 className="flex items-baseline gap-2 text-sm font-medium text-fg-muted">
                 {title}
-                <span className="font-mono text-xs font-normal text-fg-subtle">{papers.length}</span>
+                {papers.length > 0 && (
+                    <span className="font-mono text-xs font-normal text-fg-subtle">{papers.length}</span>
+                )}
             </h3>
+            {papers.length === 0 && <p className="m-0 text-sm text-fg-muted">{NO_DATA}</p>}
             <ul className="m-0 flex list-none flex-col p-0">
                 {shown.map((p) => (
                     <li
@@ -97,15 +111,17 @@ function PageRelations({ lineage }: { lineage: PageLineage }) {
 function Citations({ paperId, papers, citations }: Omit<PaperLineageProps, "pages">) {
     const wide = useMediaQuery("(min-width: 1024px)", true);
     const [params, setParams] = useSearchParams();
-    const whole = useMemo(() => paperLineageGraph(paperId, Infinity, citations, papers), [paperId, citations, papers]);
-    const depth = Math.max(0, ...(whole?.nodes ?? []).map((n) => n.distance));
+    const whole = useMemo(() => paperLineageGraph(paperId, MAX_STEPS, citations, papers), [paperId, citations, papers]);
+    const depth = Math.min(MAX_STEPS, Math.max(0, ...(whole?.nodes ?? []).map((n) => n.distance)));
     const asked = Number(params.get("steps"));
     const steps = Math.min(depth, Number.isInteger(asked) && asked >= 1 ? asked : DEFAULT_STEPS);
     const graph = useMemo(
         () => paperLineageGraph(paperId, steps, citations, papers),
         [paperId, steps, citations, papers],
     );
-    if (!graph || depth === 0) return null;
+    const picture = useMemo(() => graph && lineagePicture(graph, citations), [graph, citations]);
+    const known = citations[paperId]?.citesKnown ?? true;
+    if (!graph || !picture || (depth === 0 && known)) return null;
 
     const setSteps = (value: string) =>
         setParams(
@@ -123,6 +139,8 @@ function Citations({ paperId, papers, citations }: Omit<PaperLineageProps, "page
             <span aria-hidden="true">Steps</span>
             <SegmentedControl
                 aria-label="Citation steps"
+                size="md"
+                className="pointer-coarse:h-11.5"
                 value={String(steps)}
                 options={Array.from({ length: depth }, (_, i) => ({ value: `${i + 1}`, label: `${i + 1}` }))}
                 onValueChange={setSteps}
@@ -130,18 +148,35 @@ function Citations({ paperId, papers, citations }: Omit<PaperLineageProps, "page
         </div>
     );
 
+    const lists = (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <PaperList title="Builds on" papers={side("ancestor")} known={known} />
+            <PaperList title="Built upon by" papers={side("descendant")} />
+        </div>
+    );
+    if (!wide || depth === 0) {
+        return (
+            <div className="flex min-w-0 flex-col gap-3">
+                {control}
+                {lists}
+            </div>
+        );
+    }
+
+    const all = graph.nodes.length;
+    const drawn = picture.nodes.length;
+    const summary = drawn < all ? `${drawn} of ${all} papers` : `${all} papers`;
     return (
         <div className="flex min-w-0 flex-col gap-3">
-            {wide ? (
-                <LineageTimeline key={paperId} graph={graph} paperId={paperId} control={control} />
-            ) : (
-                <>
-                    {control}
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                        <PaperList title="Builds on" papers={side("ancestor")} />
-                        <PaperList title="Built upon by" papers={side("descendant")} />
-                    </div>
-                </>
+            <LineageTimeline
+                key={paperId}
+                picture={picture}
+                paperId={paperId}
+                control={control}
+                summary={known ? summary : `${summary} · Builds on: ${NO_DATA.toLowerCase()}`}
+            />
+            {drawn < all && (
+                <Disclosure summary={<span className="text-sm text-fg">All {all} papers</span>}>{lists}</Disclosure>
             )}
         </div>
     );

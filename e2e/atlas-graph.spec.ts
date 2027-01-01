@@ -59,26 +59,32 @@ test("links from before the families keep working", async ({ page }) => {
     await expect(map(page)).toHaveCount(0);
 });
 
-test("the relation filter is in the URL and goes along to the next graph view", async ({ page }) => {
+test("prerequisites are off in a family and on in a page's neighbourhood; the URL says otherwise", async ({ page }) => {
     await page.goto(`${GRAPH}&family=slam-and-sfm`);
     const relations = page.getByRole("list", { name: "Relations between the pages" }).getByRole("listitem");
+    const prerequisite = page.getByRole("switch", { name: "Prerequisite" });
+    await expect(prerequisite).toHaveAttribute("aria-checked", "false");
     await expect(relations.first()).toBeAttached();
-    const all = await relations.count();
-    await page.getByRole("switch", { name: "Prerequisite" }).click();
-    await expect(page).toHaveURL(/&hide=prerequisite$/);
-    await expect.poll(() => relations.count()).toBeLessThan(all);
+    const typed = await relations.count();
+    await prerequisite.click();
+    await expect(page).toHaveURL(/&hide=none$/);
+    await expect.poll(() => relations.count()).toBeGreaterThan(typed);
     await page.reload();
-    await expect(page.getByRole("switch", { name: "Prerequisite" })).toHaveAttribute("aria-checked", "false");
+    await expect(prerequisite).toHaveAttribute("aria-checked", "true");
+    await prerequisite.click();
+    await expect(page).toHaveURL(/&family=slam-and-sfm$/);
 
-    await page
-        .getByRole("group", { name: /by year$/ })
-        .getByRole("button", { name: /^ORB-SLAM,/ })
-        .click();
+    // A selected page shows its prerequisites all the same.
+    const chart = page.getByRole("group", { name: /by year$/ });
+    await chart.getByRole("button", { name: /^ORB-SLAM,/ }).click();
+    await expect(chart.getByRole("button", { name: /^Bundle Adjustment/ })).toHaveAttribute("data-status", "near");
+
     await page.getByRole("link", { name: "Neighbours" }).click();
+    await expect(page).toHaveURL(/focus=orb-slam$/);
+    await expect(page.getByRole("button", { name: /^Bundle Adjustment/ })).toBeVisible();
+    await prerequisite.click();
     await expect(page).toHaveURL(/focus=orb-slam&hide=prerequisite$/);
     await expect(page.getByRole("button", { name: /^Bundle Adjustment/ })).toHaveCount(0);
-    await page.getByRole("switch", { name: "Prerequisite" }).click();
-    await expect(page.getByRole("button", { name: /^Bundle Adjustment/ })).toBeVisible();
 });
 
 test("connections: pages, from a page's own link", async ({ page }) => {
@@ -106,9 +112,16 @@ test("connections: papers and people", async ({ page }) => {
     await expect(path(page, 1).locator('a[href^="/papers/"]').first()).toBeVisible();
 });
 
+test("connections: people without a common co-author, through a citation", async ({ page }) => {
+    await page.goto(`${GRAPH}&connect=people&from=A5108118480&to=A5043355670`);
+    await expect(path(page, 1).getByText("wrote", { exact: true })).toBeVisible();
+    await expect(path(page, 1).getByText(/^(cites|is cited by)$/)).toBeVisible();
+    await expect(path(page, 1).getByText("was written by")).toBeVisible();
+});
+
 test("connections: not connected, the same end twice and an unknown id each say so", async ({ page }) => {
     await page.goto(`${GRAPH}&connect=people&from=A5007656938&to=A5060441291`);
-    await expect(page.getByText("Jiří Matas and Stuart Bennett are not connected.")).toBeVisible();
+    await expect(page.getByText("No shared papers or citations connect Jiří Matas and Stuart Bennett.")).toBeVisible();
     await page.goto(`${GRAPH}&connect=papers&from=long2015-fcn&to=long2015-fcn`);
     await expect(page.getByText("Both ends are the same paper.")).toBeVisible();
     // Without a kind the ends are pages.
@@ -120,10 +133,16 @@ test("a paper's lineage scrolls in its own box and follows more steps on request
     await page.goto("/papers/long2015-fcn");
     const chart = page.getByRole("group", { name: "Citations by year" });
     await expect(chart.getByRole("link", { name: /this paper$/ }).first()).toBeVisible();
-    const before = await chart.getByRole("link").count();
-    await page.getByRole("radiogroup", { name: "Citation steps" }).getByRole("radio", { name: "1" }).click();
-    await expect(page).toHaveURL(/\/papers\/long2015-fcn\?steps=1$/);
-    await expect.poll(() => chart.getByRole("link").count()).toBeLessThan(before);
+    await expect(page.getByRole("radio", { name: "1" })).toBeChecked();
+    const all = page.getByText(/^All \d+ papers$/);
+    const before = await all.textContent();
+    await page.getByRole("radiogroup", { name: "Citation steps" }).getByRole("radio", { name: "2" }).click();
+    await expect(page).toHaveURL(/\/papers\/long2015-fcn\?steps=2$/);
+    await expect(all).not.toHaveText(before!);
+    await expect(chart.getByRole("link")).toHaveCount(30);
+    await expect(page.getByText(/^30 of \d+ papers$/)).toBeVisible();
+    await all.click();
+    await expect(page.getByRole("heading", { name: /^Built upon by/ })).toBeVisible();
 
     const [inner, outer] = await chart.evaluate((el) => [el.scrollWidth, el.clientWidth]);
     expect(inner!).toBeGreaterThan(outer!);

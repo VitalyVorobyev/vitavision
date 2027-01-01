@@ -4,7 +4,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router";
 import { focusRing } from "@vitavision/ui";
-import type { PaperLineageGraph, PaperLineageNode } from "../../lib/atlas/paperLineageGraph.ts";
+import type { LineagePicture } from "../../lib/atlas/lineagePicture.ts";
+import type { PaperLineageNode } from "../../lib/atlas/paperLineageGraph.ts";
 import { useEmphasis } from "../atlas/graph/useEmphasis.ts";
 import { TimelineChart } from "../atlas/timeline/TimelineChart.tsx";
 import { timelineBoxClass, type TimelineStatus } from "../atlas/timeline/timelineBox.ts";
@@ -17,15 +18,18 @@ function standing({ role, distance }: PaperLineageNode): string {
 }
 
 interface LineageTimelineProps {
-    graph: PaperLineageGraph;
+    picture: LineagePicture;
+    /** The line above the chart while no paper is picked out. */
+    summary: string;
     paperId: string;
     /** Before the readout line above the chart. */
     control: ReactNode;
 }
 
-export function LineageTimeline({ graph, paperId, control }: LineageTimelineProps) {
+export function LineageTimeline({ picture, summary, paperId, control }: LineageTimelineProps) {
     const emphasis = useEmphasis();
-    const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+    const { nodes, edges, implied } = picture;
+    const byId = new Map(nodes.map((n) => [n.id, n]));
     const active = emphasis.active === null ? undefined : byId.get(emphasis.active);
 
     const renderNode = (node: PaperLineageNode, status: TimelineStatus, style: CSSProperties) => (
@@ -54,14 +58,15 @@ export function LineageTimeline({ graph, paperId, control }: LineageTimelineProp
                             {active.title} <span className="font-mono text-xs text-fg-muted">{active.year}</span>
                         </>
                     ) : (
-                        <span className="font-mono text-xs text-fg-muted">{graph.nodes.length} papers</span>
+                        <span className="font-mono text-xs text-fg-muted">{summary}</span>
                     )}
                 </p>
             </div>
             <TimelineChart
                 label="Citations by year"
-                nodes={graph.nodes}
-                edges={graph.edges}
+                nodes={nodes}
+                edges={edges}
+                moreEdges={implied}
                 nodeWidth={184}
                 nodeHeight={58}
                 rowGap={26}
@@ -87,7 +92,7 @@ export function LineageTimeline({ graph, paperId, control }: LineageTimelineProp
                 onBackground={emphasis.clear}
             />
             <ul className="sr-only" aria-label="Citations between the papers">
-                {graph.edges.map(({ from, to }) => (
+                {[...edges, ...implied].map(({ from, to }) => (
                     <li key={`${from} ${to}`}>
                         {byId.get(from)?.title} cites {byId.get(to)?.title}
                     </li>

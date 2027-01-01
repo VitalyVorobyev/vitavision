@@ -72,7 +72,7 @@ export default function PaperPage() {
     const narratives = scholarlyPaper?.narratives ?? [];
     const usedIn = scholarlyPaper?.usedIn ?? [];
     const citations = (scholarlyPaper?.cites.length ?? 0) + (scholarlyPaper?.citedBy.length ?? 0);
-    const hasLineage = citations + pagesLineage.length > 0;
+    const hasLineage = citations + pagesLineage.length > 0 || scholarlyPaper?.citesKnown === false;
     const pageCount = primaryPages.length + (scholarlyPaper?.citingPages.length ?? 0);
     const hasMain = pageCount + usedIn.length + narratives.length > 0 || hasLineage;
 

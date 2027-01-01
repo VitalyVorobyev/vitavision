@@ -40,7 +40,7 @@ function FamilyName({ node, label, total }: { node: Circle; label: string; total
                 x={x}
                 y={inside ? y - 4 : y + r + G.labelGap}
                 dominantBaseline={inside ? undefined : "hanging"}
-                strokeWidth={4}
+                strokeWidth={7}
                 strokeLinejoin="round"
                 className={inside ? undefined : "stroke-surface [paint-order:stroke]"}
                 style={{ fontSize: NAME_SIZE }}
@@ -120,7 +120,7 @@ function RegionName({ region, selected, count }: { region: FamilyRegion; selecte
             <text
                 x={region.x + 10}
                 y={region.y + 19}
-                strokeWidth={4}
+                strokeWidth={7}
                 strokeLinejoin="round"
                 style={{ fontSize: NAME_SIZE }}
                 className={cn(
@@ -196,6 +196,7 @@ export function FamilyMapSvg({ map, domain, emphasis }: FamilyMapSvgProps) {
                             ? link.a === active || link.b === active
                             : domain !== null && (inDomain(link.a) || inDomain(link.b));
                     const idle = active === null && domain === null;
+                    const strokeWidth = Math.max(1, (7 * link.count) / maxCount);
                     return (
                         <line
                             key={`${link.a} ${link.b}`}
@@ -203,11 +204,11 @@ export function FamilyMapSvg({ map, domain, emphasis }: FamilyMapSvgProps) {
                             y1={p.y}
                             x2={q.x}
                             y2={q.y}
-                            strokeWidth={Math.max(1, (7 * link.count) / maxCount)}
+                            strokeWidth={strokeWidth}
                             className={cn(
                                 "transition-opacity",
                                 on ? "stroke-signal opacity-70" : "stroke-fg-muted",
-                                !on && (idle ? "opacity-30" : "opacity-10"),
+                                !on && (idle ? (strokeWidth < 1.5 ? "opacity-20" : "opacity-30") : "opacity-10"),
                             )}
                         />
                     );

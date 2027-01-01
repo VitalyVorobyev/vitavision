@@ -22,15 +22,16 @@ function renderView(wide: boolean, query = "", familyId = "slam-and-sfm") {
     );
 }
 const url = () => screen.getByTestId("url").textContent;
+const typed = view.edges.filter((e) => e.type !== "prerequisite");
 const chart = () => within(screen.getByRole("group", { name: "SLAM and structure from motion by year" }));
 const told = () => within(screen.getByRole("list", { name: "Relations between the pages" })).getAllByRole("listitem");
 
 describe("FamilyView, wide", () => {
-    it("has a box for every page, a sentence for every edge and the linked families", () => {
+    it("has a box for every page, a sentence for every typed relation and the linked families", () => {
         renderView(true);
         expect(screen.getByRole("heading", { name: "SLAM and structure from motion" })).toBeInTheDocument();
         expect(chart().getAllByRole("button")).toHaveLength(view.nodes.length);
-        expect(told()).toHaveLength(view.edges.length);
+        expect(told()).toHaveLength(typed.length);
         expect(told().map((li) => li.textContent)).toContain("ORB-SLAM is extended by ORB-SLAM2");
         const linked = within(screen.getByRole("region", { name: "Links to other families" }));
         expect(linked.getByRole("link", { name: "Camera pose" })).toHaveAttribute(
@@ -57,14 +58,29 @@ describe("FamilyView, wide", () => {
         expect(url()).toBe("?view=graph&family=slam-and-sfm");
     });
 
-    it("switches an edge type off and on again through the URL", () => {
+    it("starts without prerequisites, which the legend switches on through the URL", () => {
         renderView(true);
         const toggle = () => fireEvent.click(screen.getByRole("switch", { name: "Prerequisite" }));
+        expect(screen.getByRole("switch", { name: "Prerequisite" })).not.toBeChecked();
         toggle();
-        expect(url()).toBe("?view=graph&family=slam-and-sfm&hide=prerequisite");
-        expect(told()).toHaveLength(view.edges.filter((e) => e.type !== "prerequisite").length);
-        toggle();
+        expect(url()).toBe("?view=graph&family=slam-and-sfm&hide=none");
         expect(told()).toHaveLength(view.edges.length);
+        toggle();
+        expect(url()).toBe("?view=graph&family=slam-and-sfm");
+        expect(told()).toHaveLength(typed.length);
+    });
+
+    it("relates a selected page to its prerequisites even while they are switched off", () => {
+        renderView(true, "&select=orb-slam");
+        expect(chart().getByRole("button", { name: /^Bundle Adjustment, / })).toHaveAttribute("data-status", "near");
+        const panel = within(screen.getByRole("complementary", { name: "Selected page" }));
+        expect(panel.getByRole("link", { name: "Bundle Adjustment" })).toBeInTheDocument();
+    });
+
+    it("shows the prerequisites of a family that has no other relations", () => {
+        renderView(true, "", "image-operators");
+        expect(screen.getByRole("switch", { name: "Prerequisite" })).toBeChecked();
+        expect(told()).toHaveLength(atlasFamilyMap().view("image-operators")!.edges.length);
     });
 
     it("says that there is no such family", () => {
@@ -76,7 +92,7 @@ describe("FamilyView, wide", () => {
 
 describe("FamilyView, narrow", () => {
     it("lists the pages by year, each edge told once", () => {
-        renderView(false);
+        renderView(false, "&hide=none");
         const list = within(screen.getByRole("list", { name: "Pages by year" }));
         expect(list.getByText("Foundations")).toBeInTheDocument();
         expect(list.getByText("2007")).toBeInTheDocument();

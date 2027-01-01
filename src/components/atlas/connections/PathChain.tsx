@@ -14,7 +14,7 @@ const LINK = cn("rounded-[2px] text-fg no-underline hover:underline", focusRing)
 
 function Step({ step }: { step: ChainStep }) {
     if (step.kind === "relation") return <RelationFacts links={[step.link]} />;
-    if (step.kind === "cites") return step.phrase;
+    if (step.kind === "phrase") return step.phrase;
     const shown = step.papers.slice(0, PAPERS_SHOWN);
     const rest = step.papers.length - shown.length;
     return (

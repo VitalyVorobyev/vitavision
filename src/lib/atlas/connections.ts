@@ -4,7 +4,7 @@
  */
 import type { NeighborLink } from "./graphNeighbors.ts";
 import { edgeDirection } from "./edgeTypes.ts";
-import type { PagePathEdge, PaperPathEdge, Path, PathResult, PersonPathEdge } from "./paths.ts";
+import type { CitationLink, PagePathEdge, PaperPathEdge, Path, PathResult, PersonPathEdge } from "./paths.ts";
 import type { PapersById } from "./paperRefTypes.ts";
 import { normalizeSearchText, searchHaystack } from "./searchText.ts";
 
@@ -22,7 +22,7 @@ export interface ChainStop {
 /** What joins two neighbouring stops: `relation` is read from the upper one. */
 export type ChainStep =
     | { kind: "relation"; link: NeighborLink }
-    | { kind: "cites"; phrase: "cites" | "is cited by" }
+    | { kind: "phrase"; phrase: string }
     | { kind: "wrote"; papers: { id: string; title: string }[] };
 
 export interface Chain {
@@ -45,11 +45,29 @@ export function pageStep({ edge, from }: { from: string } & PagePathEdge): Chain
 }
 
 export function paperStep({ citing, from }: { from: string } & PaperPathEdge): ChainStep {
-    return { kind: "cites", phrase: citing === from ? "cites" : "is cited by" };
+    return { kind: "phrase", phrase: citing === from ? "cites" : "is cited by" };
 }
 
 export function personStep({ paperIds }: PersonPathEdge, papers: Readonly<PapersById>): ChainStep {
     return { kind: "wrote", papers: paperIds.map((id) => ({ id, title: papers[id]?.title ?? id })) };
+}
+
+/** Two people joined through a citation between their papers: who wrote what, and what cites what. */
+export function citationChain(
+    { paperIds, direction }: CitationLink,
+    from: ChainStop,
+    to: ChainStop,
+    paper: (id: string) => ChainStop,
+): Chain {
+    const phrase = direction === "cites" ? "cites" : "is cited by";
+    return {
+        stops: [from, ...paperIds.map(paper), to],
+        steps: [
+            { kind: "phrase", phrase: "wrote" },
+            ...paperIds.slice(1).map((): ChainStep => ({ kind: "phrase", phrase })),
+            { kind: "phrase", phrase: "was written by" },
+        ],
+    };
 }
 
 export function toConnection<E>(

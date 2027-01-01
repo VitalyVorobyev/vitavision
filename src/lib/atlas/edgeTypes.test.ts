@@ -53,12 +53,23 @@ describe("graph URLs", () => {
         expect(parseConnect(new URLSearchParams("view=graph&family=x"))).toBeNull();
     });
 
-    it("reads and writes the hidden types, unknown names dropped", () => {
-        const params = new URLSearchParams("view=graph&hide=prerequisite,nonsense,compared_with");
-        const hidden = parseHidden(params);
-        expect([...hidden]).toEqual(["prerequisite", "compared_with"]);
-        expect(withHidden(params, hidden).get("hide")).toBe("compared_with,prerequisite");
-        expect(withHidden(params, new Set()).has("hide")).toBe(false);
+    it("reads and writes the hidden types, unknown names dropped; no parameter means the view's defaults", () => {
+        const defaults = new Set(["prerequisite"] as const);
+        const none = new Set<never>();
+        const read = (text: string, view: Parameters<typeof parseHidden>[1]) => [
+            ...parseHidden(new URLSearchParams(text), view),
+        ];
+        expect(read("", defaults)).toEqual(["prerequisite"]);
+        expect(read("hide=nonsense", defaults)).toEqual(["prerequisite"]);
+        expect(read("hide=none", defaults)).toEqual([]);
+        expect(read("hide=prerequisite,nonsense,compared_with", none)).toEqual(["prerequisite", "compared_with"]);
+
+        const write = (hidden: Parameters<typeof withHidden>[1], view: Parameters<typeof withHidden>[2]) =>
+            withHidden(new URLSearchParams("hide=x"), hidden, view).get("hide");
+        expect(write(new Set(["prerequisite", "compared_with"]), none)).toBe("compared_with,prerequisite");
+        expect(write(none, none)).toBeNull();
+        expect(write(defaults, defaults)).toBeNull();
+        expect(write(none, defaults)).toBe("none");
     });
 
     it("carries the filter to another graph view", () => {

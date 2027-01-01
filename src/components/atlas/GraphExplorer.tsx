@@ -22,7 +22,7 @@ import { NeighborCard } from "./graph/NeighborCard.tsx";
 import { PannableViewport } from "./graph/PannableViewport.tsx";
 import { RelationFacts } from "./graph/RelationFacts.tsx";
 import { RelationFilter } from "./graph/RelationFilter.tsx";
-import { useHiddenTypes } from "./graph/useHiddenTypes.ts";
+import { useRelationFilter } from "./graph/useRelationFilter.ts";
 import { TrailStrip } from "./graph/TrailStrip.tsx";
 import { useEmphasis } from "./graph/useEmphasis.ts";
 
@@ -37,11 +37,11 @@ export default function GraphExplorer({ focusSlug }: GraphExplorerProps) {
     const isDesktop = useMediaQuery("(min-width: 1024px)");
     const initialSlug = useMemo(() => resolveInitialSlug(focusSlug), [focusSlug]);
     const { history, current, future, back, forward, navigate, jumpToHistory } = useGraphTrail(initialSlug);
-    const hidden = useHiddenTypes();
+    const filter = useRelationFilter();
 
     const neighbors = useMemo(() => getNeighbors(current) ?? [], [current]);
     const types = useMemo(() => new Set(neighbors.flatMap((n) => n.links.map((l) => l.type))), [neighbors]);
-    const groups = useMemo(() => groupNeighbors(neighbors, hidden), [neighbors, hidden]);
+    const groups = useMemo(() => groupNeighbors(neighbors, filter.hidden), [neighbors, filter.hidden]);
     const layout = useMemo(() => computeLayout(groups), [groups]);
     const bounds = useMemo(() => layoutBounds(layout), [layout]);
 
@@ -72,6 +72,7 @@ export default function GraphExplorer({ focusSlug }: GraphExplorerProps) {
                 history={history}
                 current={current}
                 groups={groups}
+                filter={filter}
                 types={types}
                 onBack={back}
                 onNavigate={navigate}
@@ -132,7 +133,11 @@ export default function GraphExplorer({ focusSlug }: GraphExplorerProps) {
                             />
                         ))}
                     </PannableViewport>
-                    <RelationFilter types={types} className="border-t border-line bg-surface px-4 py-2.5" />
+                    <RelationFilter
+                        filter={filter}
+                        types={types}
+                        className="border-t border-line bg-surface px-4 py-2.5"
+                    />
                 </div>
 
                 {/* The focused page, or the neighbour picked out with its relations to it. */}

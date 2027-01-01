@@ -11,7 +11,6 @@ import { getNeighbors, groupNeighbors, type Neighbor } from "../../../lib/atlas/
 import { familyHref, focusHref, keepHidden } from "../../../lib/atlas/graphLinks.ts";
 import { FocusedEntryPanel } from "../FocusedEntryPanel.tsx";
 import { RelationFacts } from "../graph/RelationFacts.tsx";
-import { useHiddenTypes } from "../graph/useHiddenTypes.ts";
 
 interface FamilyPagePanelProps {
     slug: string;
@@ -22,10 +21,9 @@ interface FamilyPagePanelProps {
 export function FamilyPagePanel({ slug, familyId, onClose }: FamilyPagePanelProps) {
     const map = atlasFamilyMap();
     const [params] = useSearchParams();
-    const hidden = useHiddenTypes();
     const neighbors = useMemo(
-        () => groupNeighbors(getNeighbors(slug) ?? [], hidden).flatMap((group) => group.neighbors),
-        [slug, hidden],
+        () => groupNeighbors(getNeighbors(slug) ?? []).flatMap((group) => group.neighbors),
+        [slug],
     );
     const familyOf = (other: string) => map.familyOf(other)?.id;
     const inside = neighbors.filter((n) => familyOf(n.slug) === familyId);

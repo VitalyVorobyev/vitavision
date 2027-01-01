@@ -10,38 +10,29 @@ import type { FamilyView as FamilyData } from "../../../lib/atlas/familyView.ts"
 import { ConnectLink } from "../graph/ConnectLink.tsx";
 import { GraphBar, MapLink } from "../graph/GraphBar.tsx";
 import { RelationFilter } from "../graph/RelationFilter.tsx";
-import { useHiddenTypes } from "../graph/useHiddenTypes.ts";
+import { useRelationFilter } from "../graph/useRelationFilter.ts";
 import { FamilyLinks } from "./FamilyLinks.tsx";
 import { FamilyPagePanel } from "./FamilyPagePanel.tsx";
 import { FamilyPagesByYear } from "./FamilyPagesByYear.tsx";
 import { FamilyTimeline } from "./FamilyTimeline.tsx";
 import { countLabel } from "./counts.ts";
 
-/** `view` without the edges of the hidden types, and every type it has. */
-function useFiltered(view: FamilyData | null) {
-    const hidden = useHiddenTypes();
-    return useMemo(() => {
-        if (!view) return null;
-        const shown = (edge: { type: EdgeType }) => !hidden.has(edge.type);
-        const external = view.external.flatMap((group) => {
-            const links = group.links.filter(shown);
-            return links.length > 0 ? [{ ...group, links, count: links.length }] : [];
-        });
-        return {
-            types: new Set([...view.edges, ...view.external.flatMap((g) => g.links)].map((e) => e.type)),
-            edges: view.edges.filter(shown),
-            external: external.sort((a, b) => b.count - a.count),
-        };
-    }, [view, hidden]);
-}
+const PREREQUISITES: ReadonlySet<EdgeType> = new Set(["prerequisite"]);
+
+/**
+ * The view tells how the methods followed from each other, which prerequisites do not; they are off
+ * at the start unless the family has nothing else.
+ */
+const hiddenAtStart = (view: FamilyData | null) =>
+    view?.edges.some((edge) => edge.type !== "prerequisite") ? PREREQUISITES : undefined;
 
 export default function FamilyView({ familyId, wide }: { familyId: string; wide: boolean }) {
     const map = atlasFamilyMap();
     const view = useMemo(() => map.view(familyId), [map, familyId]);
-    const filtered = useFiltered(view);
+    const filter = useRelationFilter(hiddenAtStart(view));
     const [params, setParams] = useSearchParams();
 
-    if (!view || !filtered) {
+    if (!view) {
         return (
             <div className="flex flex-col items-start gap-3">
                 <MapLink />
@@ -50,6 +41,8 @@ export default function FamilyView({ familyId, wide }: { familyId: string; wide:
         );
     }
 
+    const types = new Set(view.edges.map((edge) => edge.type));
+    const shown = view.edges.filter((edge) => !filter.hidden.has(edge.type));
     const asked = params.get("select");
     const selected = view.nodes.some((n) => n.id === asked) ? asked : null;
     const select = (slug: string | null) =>
@@ -80,9 +73,9 @@ export default function FamilyView({ familyId, wide }: { familyId: string; wide:
                     <ConnectLink kind="pages" size="sm" />
                 </div>
                 <div className="flex items-baseline gap-3">{title}</div>
-                <RelationFilter types={filtered.types} />
-                <FamilyPagesByYear nodes={view.nodes} edges={filtered.edges} />
-                <FamilyLinks groups={filtered.external} />
+                <RelationFilter filter={filter} types={types} />
+                <FamilyPagesByYear nodes={view.nodes} edges={shown} />
+                <FamilyLinks groups={view.external} />
             </div>
         );
     }
@@ -99,18 +92,23 @@ export default function FamilyView({ familyId, wide }: { familyId: string; wide:
                     <FamilyTimeline
                         label={`${view.label} by year`}
                         nodes={view.nodes}
-                        edges={filtered.edges}
+                        edges={shown}
+                        hiddenEdges={view.edges.filter((edge) => filter.hidden.has(edge.type))}
                         selected={selected}
                         onSelect={select}
                     />
-                    <RelationFilter types={filtered.types} className="border-t border-line bg-surface px-4 py-2.5" />
+                    <RelationFilter
+                        filter={filter}
+                        types={types}
+                        className="border-t border-line bg-surface px-4 py-2.5"
+                    />
                 </div>
                 <aside
                     aria-label={selected === null ? "Linked families" : "Selected page"}
                     className="w-[300px] shrink-0 overflow-y-auto border-l border-line bg-surface p-5"
                 >
                     {selected === null ? (
-                        <FamilyLinks groups={filtered.external} />
+                        <FamilyLinks groups={view.external} />
                     ) : (
                         <FamilyPagePanel slug={selected} familyId={view.id} onClose={() => select(null)} />
                     )}

@@ -20,6 +20,7 @@ import { MapLink } from "./GraphBar.tsx";
 import { RelationNote } from "./RelationFacts.tsx";
 import { RelationFilter } from "./RelationFilter.tsx";
 import { RelationSample } from "./RelationLine.tsx";
+import type { RelationFilterState } from "./useRelationFilter.ts";
 
 // ── MobileNeighborRow ─────────────────────────────────────────────────────────
 
@@ -91,11 +92,12 @@ export interface MobileGraphViewProps {
     onNavigate: (slug: string) => void;
     /** The neighbours without the hidden edge types. */
     groups: NeighborGroup[];
+    filter: RelationFilterState;
     /** Every edge type the page has. */
     types: ReadonlySet<EdgeType>;
 }
 
-export function MobileGraphView({ history, current, groups, types, onBack, onNavigate }: MobileGraphViewProps) {
+export function MobileGraphView({ history, current, groups, filter, types, onBack, onNavigate }: MobileGraphViewProps) {
     const node = contentGraph.nodes[current];
     const entry = getFocusEntry(current);
     const kind = entry?.kind ?? "concept";
@@ -265,7 +267,7 @@ export function MobileGraphView({ history, current, groups, types, onBack, onNav
 
             {/* Neighbor sections */}
             <h2 className="mt-5 text-[13px] font-semibold text-fg-muted">Related · {totalNeighbors}</h2>
-            <RelationFilter types={types} className="mt-2" />
+            <RelationFilter filter={filter} types={types} className="mt-2" />
 
             {groups.map(({ type, direction, neighbors }) => (
                 <section key={`${type} ${direction}`} className="mt-4">

@@ -44,26 +44,34 @@ export function parseConnect(params: URLSearchParams): ConnectParams | null {
 
 // ── Hidden edge types ────────────────────────────────────────────────────────
 
-/** `?hide=`: the edge types switched off, comma-separated; unknown names are ignored. */
-export function parseHidden(params: URLSearchParams): ReadonlySet<EdgeType> {
-    return new Set((params.get("hide") ?? "").split(",").filter(isEdgeType));
+/** `?hide=` when the reader switched everything on in a view that hides some types at the start. */
+const NONE = "none";
+
+/** `?hide=`: the edge types switched off, comma-separated, or `none`; without it, the view's `defaults`. */
+export function parseHidden(params: URLSearchParams, defaults: ReadonlySet<EdgeType>): ReadonlySet<EdgeType> {
+    const asked = params.get("hide");
+    if (asked === NONE) return new Set();
+    const types = (asked ?? "").split(",").filter(isEdgeType);
+    return types.length > 0 ? new Set(types) : defaults;
 }
 
-/** `params` with `hidden` written to it. */
-export function withHidden(params: URLSearchParams, hidden: ReadonlySet<EdgeType>): URLSearchParams {
+/** `params` with `hidden` written to it; nothing is written for the view's `defaults`. */
+export function withHidden(
+    params: URLSearchParams,
+    hidden: ReadonlySet<EdgeType>,
+    defaults: ReadonlySet<EdgeType>,
+): URLSearchParams {
     const next = new URLSearchParams(params);
-    next.delete("hide");
-    const names = EDGE_TYPE_ORDER.filter((type) => hidden.has(type));
-    if (names.length > 0) next.set("hide", names.join(","));
+    const names = (types: ReadonlySet<EdgeType>) => EDGE_TYPE_ORDER.filter((type) => types.has(type)).join(",");
+    if (names(hidden) === names(defaults)) next.delete("hide");
+    else next.set("hide", names(hidden) || NONE);
     return next;
 }
 
 /** `href` with the filter of the current URL, for a link from one filtered view to another. */
 export function keepHidden(href: string, current: URLSearchParams): string {
-    const hidden = parseHidden(current);
-    if (hidden.size === 0) return href;
-    const [path, query] = href.split("?");
-    return `${path}?${withHidden(new URLSearchParams(query), hidden).toString()}`;
+    const hide = current.get("hide");
+    return hide === null ? href : `${href}&${new URLSearchParams({ hide }).toString()}`;
 }
 
 /** Parameters only the Graph view reads; switching to another view drops them. */

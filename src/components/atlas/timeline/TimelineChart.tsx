@@ -8,13 +8,18 @@ import { routeTimeline, type TimelineRoute } from "../../../lib/atlas/timelineRo
 import type { TimelineStatus } from "./timelineBox.ts";
 
 const PAD_X = 20;
+/** Lines within the last column bulge out to its right. */
+const PAD_RIGHT = 32;
 const AXIS_HEIGHT = 30;
 
 export interface TimelineChartProps<N extends TimelineNode, E extends TimelineEdge> {
     /** Names the chart. */
     label: string;
     nodes: readonly N[];
+    /** They also decide the lanes. */
     edges: readonly E[];
+    /** Drawn only for the picked-out node. */
+    moreEdges?: readonly E[];
     nodeWidth: number;
     nodeHeight: number;
     /** Between lanes, and above and below them: the room for lines that pass. */
@@ -32,10 +37,13 @@ export interface TimelineChartProps<N extends TimelineNode, E extends TimelineEd
     className?: string;
 }
 
+const joins = ({ from, to }: TimelineEdge, id: string) => from === id || to === id;
+
 export function TimelineChart<N extends TimelineNode, E extends TimelineEdge>({
     label,
     nodes,
     edges,
+    moreEdges,
     nodeWidth,
     nodeHeight,
     rowGap,
@@ -56,11 +64,17 @@ export function TimelineChart<N extends TimelineNode, E extends TimelineEdge>({
         () => routeTimeline(layout, edges, { nodeWidth, nodeHeight, rowGap }),
         [layout, edges, nodeWidth, nodeHeight, rowGap],
     );
-    const byId = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
-    const near = useMemo(
-        () => new Set(edges.flatMap((e) => (e.from === active ? [e.to] : e.to === active ? [e.from] : []))),
-        [edges, active],
+    const own = useMemo(
+        () => (active === null ? [] : [...edges, ...(moreEdges ?? [])].filter((e) => joins(e, active))),
+        [edges, moreEdges, active],
     );
+    // Routed by themselves, so that lines that come and go leave the others in place.
+    const ownRoutes = useMemo(
+        () => routeTimeline(layout, own, { nodeWidth, nodeHeight, rowGap }),
+        [layout, own, nodeWidth, nodeHeight, rowGap],
+    );
+    const byId = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
+    const near = new Set(own.flatMap((e) => [e.from, e.to]));
 
     // Scrolls the chart only, never the page.
     useEffect(() => {
@@ -77,12 +91,10 @@ export function TimelineChart<N extends TimelineNode, E extends TimelineEdge>({
         }
     }, [layout, inView, nodeWidth, nodeHeight, rowGap]);
 
-    const width = layout.width + 2 * PAD_X;
+    const width = layout.width + PAD_X + PAD_RIGHT;
     const height = layout.height + 2 * rowGap;
     const nodeStatus = (id: string): TimelineStatus =>
         active === null ? "idle" : id === active ? "active" : near.has(id) ? "near" : "off";
-    const edgeStatus = ({ from, to }: TimelineEdge): TimelineStatus =>
-        active === null ? "idle" : from === active || to === active ? "near" : "off";
 
     const handleBackground = (e: MouseEvent) => {
         if (e.target instanceof Element && !e.target.closest("a, button")) onBackground?.();
@@ -133,12 +145,10 @@ export function TimelineChart<N extends TimelineNode, E extends TimelineEdge>({
                         className="pointer-events-none absolute inset-0"
                     >
                         {defs}
-                        {/* The picked-out lines last, on top. */}
-                        {[...routes]
-                            .sort(
-                                (a, b) => Number(edgeStatus(a.edge) === "near") - Number(edgeStatus(b.edge) === "near"),
-                            )
-                            .map((route) => renderEdge(route, edgeStatus(route.edge)))}
+                        {routes
+                            .filter(({ edge }) => active === null || !joins(edge, active))
+                            .map((route) => renderEdge(route, active === null ? "idle" : "off"))}
+                        {ownRoutes.map((route) => renderEdge(route, "near"))}
                     </svg>
                     {layout.nodes.map(({ id, x, y }) =>
                         renderNode(byId.get(id)!, nodeStatus(id), {

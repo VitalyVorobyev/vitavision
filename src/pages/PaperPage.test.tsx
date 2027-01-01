@@ -222,6 +222,7 @@ describe("PaperPage", () => {
         renderAt("/papers/he2016-resnet?steps=1");
         const chart = within(screen.getByRole("group", { name: "Citations by year" }));
         expect(chart.getAllByRole("link")).toHaveLength(12);
+        expect(screen.getByText("12 papers")).toBeInTheDocument();
         expect(
             chart.getByRole("link", { name: /^ImageNet Classification .*, 2012, cited by this paper$/ }),
         ).toHaveAttribute("href", "/papers/krizhevsky2012-alexnet");
@@ -256,6 +257,16 @@ describe("PaperPage", () => {
         expect(lineage.queryByText("A Citing Paper 0")).not.toBeInTheDocument();
         fireEvent.click(lineage.getByRole("button", { name: "All 9" }));
         expect(lineage.getByText("A Citing Paper 0")).toBeInTheDocument();
+    });
+
+    it("says so when no reference list of the paper was read", () => {
+        const row = scholarly.papers["he2017-maskrcnn"]!;
+        row.citesKnown = false;
+        renderAt("/papers/he2017-maskrcnn");
+        row.citesKnown = true;
+        const lineage = within(screen.getByRole("region", { name: "Lineage" }));
+        expect(lineage.getByRole("heading", { name: "Builds on" })).toBeInTheDocument();
+        expect(lineage.getByText("No citation data")).toBeInTheDocument();
     });
 
     it("lists the labs, posts and demos using it, with their kind", () => {

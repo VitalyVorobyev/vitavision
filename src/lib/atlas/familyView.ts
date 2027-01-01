@@ -33,7 +33,7 @@ export interface FamilyExternalGroup {
     familyId: string;
     label: string;
     count: number;
-    /** By inside page, then other page. */
+    /** Prerequisites last; then by inside page, then other page. */
     links: FamilyExternalLink[];
 }
 
@@ -93,7 +93,13 @@ export function buildFamilyView(
     const external = families.flatMap((f): FamilyExternalGroup[] => {
         const links = outward.get(f.id);
         if (!links) return [];
-        links.sort((x, y) => x.page.localeCompare(y.page) || x.other.localeCompare(y.other) || byEnds(x, y));
+        links.sort(
+            (x, y) =>
+                Number(x.type === "prerequisite") - Number(y.type === "prerequisite") ||
+                x.page.localeCompare(y.page) ||
+                x.other.localeCompare(y.other) ||
+                byEnds(x, y),
+        );
         return [{ familyId: f.id, label: f.label, count: links.length, links }];
     });
     external.sort((a, b) => b.count - a.count);

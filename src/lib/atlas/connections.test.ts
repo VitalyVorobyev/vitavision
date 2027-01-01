@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageStep, paperStep, personStep, searchPapers, toConnection } from "./connections";
+import { citationChain, pageStep, paperStep, personStep, searchPapers, toConnection } from "./connections";
 import type { PaperRef } from "./paperRefTypes";
 
 const paper = (id: string, title: string, authors: string[], year: number): PaperRef => ({
@@ -43,6 +43,19 @@ describe("steps are read in the direction of travel", () => {
     });
 });
 
+describe("citationChain", () => {
+    it("joins two people by who wrote what and what cites what", () => {
+        const stop = (id: string) => ({ id, title: id, href: `/${id}` });
+        const chain = citationChain({ paperIds: ["p", "q"], direction: "citedBy" }, stop("a"), stop("b"), stop);
+        expect(chain.stops.map((s) => s.id)).toEqual(["a", "p", "q", "b"]);
+        expect(chain.steps.map((s) => s.kind === "phrase" && s.phrase)).toEqual([
+            "wrote",
+            "is cited by",
+            "was written by",
+        ]);
+    });
+});
+
 describe("toConnection", () => {
     const stop = (id: string) => ({ id, title: id.toUpperCase(), href: `/${id}` });
 
@@ -57,7 +70,7 @@ describe("toConnection", () => {
         );
         expect(result).toEqual({
             status: "ok",
-            chains: [{ stops: [stop("a"), stop("b")], steps: [{ kind: "cites", phrase: "cites" }] }],
+            chains: [{ stops: [stop("a"), stop("b")], steps: [{ kind: "phrase", phrase: "cites" }] }],
         });
     });
 

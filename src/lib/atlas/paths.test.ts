@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { lcg } from "./clusterMap";
 import type { ForwardEdges, GraphNode } from "./contentGraphTypes";
-import { findPagePaths, findPaperPaths, findPersonPaths, type PathResult } from "./paths";
+import { findCitationLink, findPagePaths, findPaperPaths, findPersonPaths, type PathResult } from "./paths";
 import { buildPathGraph, shortestPaths, type PathLink } from "./shortestPaths";
 import { contentGraph } from "../../generated/content-graph";
 
@@ -24,7 +24,7 @@ describe("shortestPaths", () => {
     ];
     const graph = buildPathGraph(["a", "b", "c", "d", "e", "f", "x", "y"], links);
 
-    it("returns up to k simple paths, shortest first, ties by node id", () => {
+    it("returns up to k paths, shortest first, ties by node id", () => {
         expect(routes(shortestPaths(graph, "a", "d"))).toEqual([
             ["abd", 2],
             ["acd", 2],
@@ -51,21 +51,36 @@ describe("shortestPaths", () => {
         ]);
     });
 
-    it("can leave out a path that goes around a direct link", () => {
-        const triangle = buildPathGraph(
-            ["a", "b", "c", "d"],
-            [link("a", "b"), link("b", "c"), link("a", "c"), link("c", "d"), link("a", "d")],
+    it("shares no inner stop between two paths", () => {
+        //   s — a — {b, c, d} — t   only differ in one stop; s — x — y — z — t is another way
+        const copies = buildPathGraph(
+            ["a", "b", "c", "d", "s", "t", "x", "y", "z"],
+            [
+                link("s", "a"),
+                ...["b", "c", "d"].flatMap((m) => [link("a", m), link(m, "t")]),
+                link("s", "x"),
+                link("x", "y"),
+                link("y", "z"),
+                link("z", "t"),
+            ],
         );
-        expect(routes(shortestPaths(triangle, "b", "d"))).toEqual([
-            ["bad", 2],
-            ["bcd", 2],
-            ["bacd", 3],
+        expect(routes(shortestPaths(copies, "s", "t"))).toEqual([
+            ["sabt", 3],
+            ["sxyzt", 4],
         ]);
-        expect(routes(shortestPaths(triangle, "b", "d", { skipDetours: true }))).toEqual([
-            ["bad", 2],
-            ["bcd", 2],
-        ]);
-        expect(routes(shortestPaths(triangle, "a", "d", { skipDetours: true }))).toEqual([["ad", 1]]);
+    });
+
+    it("leaves out a path more than two steps longer than the first", () => {
+        const ring = (length: number) => {
+            const ids = ["a", ...Array.from({ length: length - 1 }, (_, i) => `n${i}`), "b"];
+            return [...ids.slice(1).map((id, i) => link(ids[i]!, id))];
+        };
+        const paths = (length: number) => {
+            const ids = ["a", "b", ...Array.from({ length }, (_, i) => `n${i}`)];
+            return routes(shortestPaths(buildPathGraph(ids, [link("a", "b"), ...ring(length)]), "a", "b")).length;
+        };
+        expect(paths(3)).toBe(2);
+        expect(paths(4)).toBe(1);
     });
 
     it("says why there is no path", () => {
@@ -157,13 +172,32 @@ describe("findPersonPaths", () => {
         expect(findPersonPaths("a", "alone", scholarly)).toEqual({ status: "unconnected" });
     });
 
+    it("does not repeat a route with another author of the same papers", () => {
+        // a wrote p1 with x and y; both wrote p2 with b. Another way goes by z: q1, q2.
+        const row = (...pairs: [string, string][]) => Object.fromEntries(pairs.map(([id, p]) => [id, [p]]));
+        const coauthorPapers = {
+            a: row(["x", "p1"], ["y", "p1"], ["z", "q1"]),
+            x: row(["a", "p1"], ["y", "p1"], ["b", "p2"]),
+            y: row(["a", "p1"], ["x", "p1"], ["b", "p2"]),
+            b: row(["x", "p2"], ["y", "p2"], ["z", "q2"]),
+            z: row(["a", "q1"], ["b", "q2"]),
+        };
+        const authors = Object.fromEntries(Object.keys(coauthorPapers).map((id) => [id, author]));
+        expect(routes(findPersonPaths("a", "b", { authors, coauthorPapers }))).toEqual([
+            ["axb", 2],
+            ["azb", 2],
+        ]);
+        expect(routes(findPersonPaths("a", "x", { authors, coauthorPapers }))).toEqual([["ax", 1]]);
+    });
+
     it("answers fast enough for a click on 860 people and 5,900 ties", () => {
         const random = lcg(7);
         const ids = Array.from({ length: 860 }, (_, i) => `A${i}`);
         const coauthorPapers: Record<string, Record<string, string[]>> = {};
         const tie = (a: string, b: string) => {
-            (coauthorPapers[a] ??= {})[b] = ["p"];
-            (coauthorPapers[b] ??= {})[a] = ["p"];
+            const paper = `p${Math.floor(random() * 250)}`;
+            (coauthorPapers[a] ??= {})[b] = [paper];
+            (coauthorPapers[b] ??= {})[a] = [paper];
         };
         ids.slice(1).forEach((id, i) => tie(id, ids[i]!));
         for (let i = 0; i < 5000; i++) {
@@ -179,5 +213,28 @@ describe("findPersonPaths", () => {
             return performance.now() - start;
         });
         expect(Math.min(...times)).toBeLessThan(50);
+    });
+});
+
+describe("findCitationLink", () => {
+    const row = (cites: string[], citedBy: string[]) => ({ cites, citedBy });
+    const papers = {
+        old: row([], ["mid"]),
+        mid: row(["old"], ["new", "other"]),
+        new: row(["mid"], []),
+        other: row(["mid"], []),
+    };
+
+    it("finds a citation between two lists of papers, in its direction", () => {
+        expect(findCitationLink(["new"], ["mid"], papers)).toEqual({ paperIds: ["new", "mid"], direction: "cites" });
+        expect(findCitationLink(["old"], ["new"], papers)).toEqual({
+            paperIds: ["old", "mid", "new"],
+            direction: "citedBy",
+        });
+    });
+
+    it("does not count two papers that only cite the same third one, nor an empty list", () => {
+        expect(findCitationLink(["new"], ["other"], papers)).toBeNull();
+        expect(findCitationLink([], ["new"], papers)).toBeNull();
     });
 });

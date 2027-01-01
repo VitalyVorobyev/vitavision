@@ -36,7 +36,7 @@ function Result({ source, from, to }: { source: ConnectSource; from: string; to:
         <p role="status" className="m-0 text-[14px] text-fg-muted">
             {connection.status === "same"
                 ? `Both ends are the same ${source.noun}.`
-                : `${a.title} and ${b.title} are not connected.`}
+                : `No ${source.links} connect ${a.title} and ${b.title}.`}
         </p>
     );
 }
@@ -89,6 +89,8 @@ export default function ConnectionsView({ params }: { params: ConnectParams }) {
                 <h2 className="m-0 mr-auto text-[16px] font-semibold text-fg">Connections</h2>
                 <SegmentedControl
                     aria-label="Between"
+                    size="md"
+                    className="pointer-coarse:h-11.5"
                     value={params.kind}
                     options={KINDS}
                     onValueChange={(kind) => void navigate(connectHref({ kind: kind as ConnectKind }))}

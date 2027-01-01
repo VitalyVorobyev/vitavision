@@ -17,7 +17,7 @@ const papers: PapersById = {
     new: ref("new", "New Paper", 2010),
     lone: ref("lone", "Lone Paper", 2001),
 };
-const paperRow = { primaryPages: [], citingPages: [], narratives: [], usedIn: [] };
+const paperRow = { citesKnown: true, primaryPages: [], citingPages: [], narratives: [], usedIn: [] };
 const authorRow = {
     firstYear: 2000,
     lastYear: 2000,
@@ -33,7 +33,7 @@ const scholarly: ScholarlyIndex = {
         new: { ...paperRow, cites: ["old"], citedBy: [] },
         lone: { ...paperRow, cites: [], citedBy: [] },
     },
-    authors: { A1: authorRow, A2: authorRow, A3: authorRow },
+    authors: { A1: authorRow, A2: authorRow, A3: authorRow, A4: authorRow },
     coauthorPapers: { A1: { A2: ["old"] }, A2: { A1: ["old"] } },
     network: { nodes: [], edges: [], bounds: { minX: 0, minY: 0, maxX: 0, maxY: 0 } },
 };
@@ -42,6 +42,7 @@ const authors: AuthorsIndex = {
         A1: { name: "Ada One", papers: ["old"] },
         A2: { name: "Ben Two", papers: ["old"] },
         A3: { name: "Cy Three", papers: ["lone"] },
+        A4: { name: "Di Four", papers: ["new"] },
     },
     paperAuthors: {},
     pagesByPaper: {},
@@ -115,6 +116,17 @@ describe("ConnectionsView", () => {
         expect(path(1).getByRole("link", { name: "Ben Two" })).toBeInTheDocument();
     });
 
+    it("joins two people without a common co-author by a citation between their papers", () => {
+        renderAt("connect=people&from=A1&to=A4");
+        expect(
+            path(1)
+                .getAllByRole("link")
+                .map((a) => a.textContent),
+        ).toEqual(["Ada One", "Old Paper", "New Paper", "Di Four"]);
+        expect(path(1).getByText("is cited by")).toBeInTheDocument();
+        expect(screen.queryByRole("region", { name: "Path 2" })).not.toBeInTheDocument();
+    });
+
     it("answers in one sentence when there is nothing to draw", () => {
         const answer = (query: string) => {
             const { unmount } = renderAt(query);
@@ -123,7 +135,10 @@ describe("ConnectionsView", () => {
             unmount();
             return text;
         };
-        expect(answer("connect=people&from=A1&to=A3")).toBe("Ada One and Cy Three are not connected.");
+        expect(answer("connect=people&from=A1&to=A3")).toBe(
+            "No shared papers or citations connect Ada One and Cy Three.",
+        );
+        expect(answer("connect=papers&from=old&to=lone")).toBe("No citations connect Old Paper and Lone Paper.");
         expect(answer("connect=papers&from=old&to=old")).toBe("Both ends are the same paper.");
         expect(answer("connect=people&from=A1&to=A0")).toBe("Both ends are the same person.");
         expect(answer("connect=papers&from=nope&to=old")).toBe("No paper “nope”.");

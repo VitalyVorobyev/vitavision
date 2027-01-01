@@ -15,12 +15,14 @@ interface FamilyTimelineProps {
     label: string;
     nodes: FamilyViewNode[];
     edges: AtlasEdge[];
+    /** Of the types switched off: drawn only for the page picked out or selected. */
+    hiddenEdges: AtlasEdge[];
     selected: string | null;
     onSelect: (slug: string | null) => void;
 }
 
 /** A family's pages on the time axis; a click or tap selects one, hover and focus pick it out. */
-export function FamilyTimeline({ label, nodes, edges, selected, onSelect }: FamilyTimelineProps) {
+export function FamilyTimeline({ label, nodes, edges, hiddenEdges, selected, onSelect }: FamilyTimelineProps) {
     const markers = useId();
     const emphasis = useEmphasis();
     const titles = new Map(nodes.map((n) => [n.id, n.title]));
@@ -60,6 +62,7 @@ export function FamilyTimeline({ label, nodes, edges, selected, onSelect }: Fami
                 label={label}
                 nodes={nodes}
                 edges={edges}
+                moreEdges={hiddenEdges}
                 nodeWidth={164}
                 nodeHeight={56}
                 rowGap={36}

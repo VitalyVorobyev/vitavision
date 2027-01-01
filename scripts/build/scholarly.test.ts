@@ -83,6 +83,14 @@ describe("buildScholarlyIndex — pages", () => {
 });
 
 describe("buildScholarlyIndex — cites/citedBy", () => {
+    it("tells a paper that cites no registry paper from one without citation data", () => {
+        const result = build({
+            papers: [paper({ id: "read", cites: [] }), paper({ id: "unknown", cites: undefined })],
+        });
+        expect(result.papers.read).toMatchObject({ cites: [], citesKnown: true });
+        expect(result.papers.unknown).toMatchObject({ cites: [], citesKnown: false });
+    });
+
     it("filters cites to registry ids, dedupes, sorts oldest-first; citedBy is the reverse, same sort", () => {
         const result = build({
             papers: [

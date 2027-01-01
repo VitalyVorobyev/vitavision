@@ -48,6 +48,9 @@ export interface ScholarlyPaper {
     citingPages: string[];
     /** Registry papers this paper cites (`cites:` in index.yaml, unknown ids dropped), oldest first. */
     cites: string[];
+    /** False when no reference list of this paper was read (`cites:` is absent), so an
+     *  empty `cites` says nothing. True with an empty `cites`: it cites no registry paper. */
+    citesKnown: boolean;
     /** Registry papers citing this one, oldest first. */
     citedBy: string[];
     /** Narratives the paper reaches, directly or through its pages; `paper` entries first, then by title. */

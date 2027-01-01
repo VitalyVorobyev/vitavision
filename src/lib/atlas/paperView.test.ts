@@ -19,6 +19,7 @@ function paper(overrides: Partial<ScholarlyPaper> = {}): ScholarlyPaper {
         primaryPages: [],
         citingPages: [],
         cites: [],
+        citesKnown: true,
         citedBy: [],
         narratives: [],
         usedIn: [],

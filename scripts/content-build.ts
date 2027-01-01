@@ -300,7 +300,7 @@ async function main(): Promise<void> {
     const scholarlyPapers: ScholarlyPaperInput[] = papers.map((p) => ({
         id: p.id,
         year: p.year,
-        cites: citesById.get(p.id) ?? [],
+        cites: citesById.get(p.id),
     }));
     const scholarlyNarratives: ScholarlyNarrativeInput[] = narrativePages.map((e) => ({
         slug: e.slug,

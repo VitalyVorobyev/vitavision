@@ -52,6 +52,7 @@ const scholarlyPapers: Record<string, ScholarlyPaper> = {
         primaryPages: ["resnet"],
         citingPages: ["fpn"],
         cites: [],
+        citesKnown: true,
         citedBy: [],
         narratives: [{ slug: "n1", title: "Narrative One", via: "page" }],
         usedIn: [],
@@ -60,12 +61,21 @@ const scholarlyPapers: Record<string, ScholarlyPaper> = {
         primaryPages: ["mask-rcnn"],
         citingPages: [],
         cites: [],
+        citesKnown: true,
         citedBy: [],
         narratives: [{ slug: "n2", title: "Narrative Two", via: "page" }],
         usedIn: [],
     },
-    p3: { primaryPages: [], citingPages: ["fpn"], cites: [], citedBy: [], narratives: [], usedIn: [] },
-    p4: { primaryPages: [], citingPages: [], cites: [], citedBy: [], narratives: [], usedIn: [] },
+    p3: {
+        primaryPages: [],
+        citingPages: ["fpn"],
+        cites: [],
+        citesKnown: true,
+        citedBy: [],
+        narratives: [],
+        usedIn: [],
+    },
+    p4: { primaryPages: [], citingPages: [], cites: [], citesKnown: true, citedBy: [], narratives: [], usedIn: [] },
 };
 
 const authorsIndex = {
@@ -116,8 +126,24 @@ describe("groupContributionByDomain", () => {
 
     it("promotes a page to primary if any paper makes it primary, even if seen as reference-only first", () => {
         const both: Record<string, ScholarlyPaper> = {
-            a: { primaryPages: [], citingPages: ["resnet"], cites: [], citedBy: [], narratives: [], usedIn: [] },
-            b: { primaryPages: ["resnet"], citingPages: [], cites: [], citedBy: [], narratives: [], usedIn: [] },
+            a: {
+                primaryPages: [],
+                citingPages: ["resnet"],
+                cites: [],
+                citesKnown: true,
+                citedBy: [],
+                narratives: [],
+                usedIn: [],
+            },
+            b: {
+                primaryPages: ["resnet"],
+                citingPages: [],
+                cites: [],
+                citesKnown: true,
+                citedBy: [],
+                narratives: [],
+                usedIn: [],
+            },
         };
         expect(groupContributionByDomain(["a", "b"], both, pages)[0]?.entries[0]?.isPrimary).toBe(true);
     });

@@ -1,10 +1,8 @@
 /**
- * What the domain map and the family map share: clusters of pages, the links between them, which
- * links are drawn, and the geometry of a labelled circle.
+ * Clusters of pages, the links between them, which links are drawn, and the geometry of a labelled
+ * circle.
  */
 export type ClusterPageKind = "algorithm" | "model" | "concept";
-
-export const CLUSTER_PAGE_KINDS: readonly ClusterPageKind[] = ["algorithm", "model", "concept"];
 
 export interface ClusterPage {
     slug: string;

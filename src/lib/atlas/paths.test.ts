@@ -30,7 +30,7 @@ describe("shortestPaths", () => {
             ["acd", 2],
             ["aefd", 3],
         ]);
-        expect(routes(shortestPaths(graph, "a", "d", 1))).toEqual([["abd", 2]]);
+        expect(routes(shortestPaths(graph, "a", "d", { k: 1 }))).toEqual([["abd", 2]]);
         expect(routes(shortestPaths(graph, "x", "y"))).toEqual([["xy", 1]]);
     });
 
@@ -49,6 +49,23 @@ describe("shortestPaths", () => {
             ["ad", 2],
             ["abd", 2],
         ]);
+    });
+
+    it("can leave out a path that goes around a direct link", () => {
+        const triangle = buildPathGraph(
+            ["a", "b", "c", "d"],
+            [link("a", "b"), link("b", "c"), link("a", "c"), link("c", "d"), link("a", "d")],
+        );
+        expect(routes(shortestPaths(triangle, "b", "d"))).toEqual([
+            ["bad", 2],
+            ["bcd", 2],
+            ["bacd", 3],
+        ]);
+        expect(routes(shortestPaths(triangle, "b", "d", { skipDetours: true }))).toEqual([
+            ["bad", 2],
+            ["bcd", 2],
+        ]);
+        expect(routes(shortestPaths(triangle, "a", "d", { skipDetours: true }))).toEqual([["ad", 1]]);
     });
 
     it("says why there is no path", () => {

@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Route } from "lucide-react";
 import TagBadge from "../blog/TagBadge.tsx";
 import SourceStrip from "./SourceStrip.tsx";
+import { connectHref, focusHref } from "../../lib/atlas/graphLinks.ts";
 import { narrativeRefs } from "../../generated/narrative-refs.ts";
 
 type Difficulty = "beginner" | "intermediate" | "advanced";
@@ -26,7 +27,7 @@ interface AtlasPageHeaderProps {
     badges?: ReactNode;
     /** Page kind shown as a badge to the left of the title. */
     kind?: PageKind;
-    /** When provided, renders a "View in graph" link at the end of the meta row. */
+    /** When provided, renders the "View in graph" and "Find a connection" links at the end of the meta row. */
     slug?: string;
 }
 
@@ -101,7 +102,7 @@ export default function AtlasPageHeader({ backTo, backLabel, frontmatter, badges
                     <>
                         <span aria-hidden="true">·</span>
                         <Link
-                            to={`/atlas?view=graph&focus=${slug}`}
+                            to={focusHref(slug)}
                             className="inline-flex items-center gap-1.5 text-fg-muted hover:text-fg transition-colors"
                         >
                             <svg
@@ -126,6 +127,14 @@ export default function AtlasPageHeader({ backTo, backLabel, frontmatter, badges
                                 <line x1="17" y1="17.5" x2="14" y2="14" />
                             </svg>
                             View in graph
+                        </Link>
+                        <span aria-hidden="true">·</span>
+                        <Link
+                            to={connectHref({ kind: "pages", from: slug })}
+                            className="inline-flex items-center gap-1.5 text-fg-muted hover:text-fg transition-colors"
+                        >
+                            <Route size={13} aria-hidden="true" />
+                            Find a connection
                         </Link>
                     </>
                 )}

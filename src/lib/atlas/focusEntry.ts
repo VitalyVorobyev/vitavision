@@ -42,6 +42,7 @@ export function getFocusEntry(slug: string): FocusEntry | null {
 
 export interface EntryMeta {
     kind: FocusKind;
+    /** None for a concept: its frontmatter year is that of a source, not of the idea. */
     year: number | undefined;
 }
 
@@ -56,6 +57,6 @@ export function entryMeta(slug: string): EntryMeta {
     const entry = getFocusEntry(slug);
     return {
         kind: entry?.kind ?? "concept",
-        year: entry ? (entry.fm as { year?: number }).year : undefined,
+        year: entry && entry.kind !== "concept" ? (entry.fm as { year?: number }).year : undefined,
     };
 }

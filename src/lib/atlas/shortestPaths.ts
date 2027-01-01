@@ -140,7 +140,29 @@ function compareNodes(a: readonly number[], b: readonly number[]): number {
     return a.length - b.length;
 }
 
-export function shortestPaths<E>(graph: PathGraph<E>, from: string, to: string, k = 3): PathResult<E> {
+/** Whether two stops that are not neighbours on the path are linked: a shorter way was there. */
+function hasDetour<E>({ arcs }: PathGraph<E>, nodes: readonly number[]): boolean {
+    return nodes.some((node, i) => {
+        const later = new Set(nodes.slice(i + 2));
+        return arcs[node]!.some(({ to }) => later.has(to));
+    });
+}
+
+/** Paths looked at before giving up on finding k without a detour. */
+const MAX_TRIED = 24;
+
+export interface PathOptions {
+    k?: number;
+    /** Leave out a path through two linked stops that goes around by a third. */
+    skipDetours?: boolean;
+}
+
+export function shortestPaths<E>(
+    graph: PathGraph<E>,
+    from: string,
+    to: string,
+    { k = 3, skipDetours = false }: PathOptions = {},
+): PathResult<E> {
     const source = graph.index.get(from);
     const target = graph.index.get(to);
     if (source === undefined || target === undefined) {
@@ -151,8 +173,9 @@ export function shortestPaths<E>(graph: PathGraph<E>, from: string, to: string, 
     if (!first) return { status: "unconnected" };
 
     const found = [first];
+    const kept = () => (skipDetours ? found.filter((nodes) => !hasDetour(graph, nodes)) : found);
     const candidates = new Map<string, { nodes: number[]; cost: number }>();
-    while (found.length < k) {
+    while (kept().length < k && found.length < MAX_TRIED) {
         const previous = found[found.length - 1]!;
         for (let i = 0; i < previous.length - 1; i++) {
             const root = previous.slice(0, i + 1);
@@ -172,7 +195,7 @@ export function shortestPaths<E>(graph: PathGraph<E>, from: string, to: string, 
         found.push(next.nodes);
     }
 
-    const paths = found.map((nodes): Path<E> => ({
+    const paths = kept().map((nodes): Path<E> => ({
         cost: costOf(graph, nodes),
         nodes: nodes.map((n) => graph.ids[n]!),
         steps: nodes.slice(1).map((n, i): PathStep<E> => ({

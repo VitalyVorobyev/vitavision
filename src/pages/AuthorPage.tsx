@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router";
 import { ButtonLink, SkeletonRows } from "@vitavision/ui";
 import { ExternalLink } from "lucide-react";
 import SeoHead from "../components/seo/SeoHead.tsx";
+import { ConnectLink } from "../components/atlas/graph/ConnectLink.tsx";
 import AuthorPapersTable from "../components/authors/AuthorPapersTable.tsx";
 import AuthorCoauthorsTable from "../components/authors/AuthorCoauthorsTable.tsx";
 import { LinkList, PageGroups, RegisterHeader, RegisterSection } from "../components/scholarly/Register.tsx";
@@ -122,6 +123,7 @@ export default function AuthorPage() {
                         <ButtonLink asChild>
                             <Link to={`/atlas?view=people&mode=network&person=${id}`}>Network</Link>
                         </ButtonLink>
+                        <ConnectLink kind="people" from={id} />
                     </>
                 }
             />

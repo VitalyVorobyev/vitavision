@@ -1,4 +1,3 @@
-import { useSearchParams } from "react-router";
 import useAlgorithmsFilters from "../hooks/useAlgorithmsFilters.ts";
 import AtlasCatalogView from "../components/algorithms/AtlasCatalogView.tsx";
 import AtlasGraphView from "../components/algorithms/AtlasGraphView.tsx";
@@ -10,8 +9,6 @@ import useMediaQuery from "../hooks/useMediaQuery.ts";
 export default function AlgorithmIndex() {
     const { filters, setKind, setQuery, setView, setProblem, patch, toggleTag, setTags, reset } =
         useAlgorithmsFilters();
-    const [searchParams] = useSearchParams();
-    const focusParam = searchParams.get("focus") ?? undefined;
 
     // Per handoff: `lg` and up (≥1024px) = sidebar layout; below = sheet layout.
     const isDesktop = useMediaQuery("(min-width: 1024px)", true);
@@ -21,7 +18,7 @@ export default function AlgorithmIndex() {
     }
 
     if (filters.view === "graph") {
-        return <AtlasGraphView isDesktop={isDesktop} view={filters.view} setView={setView} focusParam={focusParam} />;
+        return <AtlasGraphView isDesktop={isDesktop} view={filters.view} setView={setView} />;
     }
 
     if (filters.view === "people") {

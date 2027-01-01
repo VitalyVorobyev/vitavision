@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { TooltipProvider } from "@vitavision/ui";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -22,9 +22,9 @@ beforeAll(() => {
     }));
 });
 
-function renderExplorer(focusSlug: string) {
+function renderExplorer(focusSlug: string, url = "/atlas?view=graph") {
     return render(
-        <MemoryRouter>
+        <MemoryRouter initialEntries={[url]}>
             <TooltipProvider>
                 <GraphExplorer focusSlug={focusSlug} />
             </TooltipProvider>
@@ -51,5 +51,21 @@ describe("GraphExplorer (desktop canvas)", () => {
         fireEvent.keyDown(window, { key: "[", ctrlKey: true });
 
         expect(screen.getByRole("link", { name: "Open Feature Pyramid Network (FPN)" })).toBeInTheDocument();
+    });
+
+    it("names the relation, its confidence and its caution while a neighbour is picked out", () => {
+        renderExplorer("orb-slam");
+        fireEvent.focus(screen.getByRole("button", { name: /^PTAM/ }));
+        const panel = within(screen.getByRole("complementary"));
+        expect(panel.getByText("generalises")).toBeInTheDocument();
+        expect(panel.getByText(/Medium confidence\./)).toBeInTheDocument();
+        expect(panel.getByText(/Adds loop closing/)).toBeInTheDocument();
+    });
+
+    it("drops the neighbours whose only relations are switched off", () => {
+        renderExplorer("orb-slam", "/atlas?view=graph&hide=compared_with");
+        expect(screen.queryByRole("button", { name: /^LSD-SLAM/ })).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole("switch", { name: "Compared with" }));
+        expect(screen.getByRole("button", { name: /^LSD-SLAM/ })).toBeInTheDocument();
     });
 });

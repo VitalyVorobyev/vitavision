@@ -1,22 +1,34 @@
 import { lazy, Suspense } from "react";
+import { useSearchParams } from "react-router";
 import SeoHead from "../seo/SeoHead.tsx";
 import AtlasViewTabs from "./AtlasViewTabs.tsx";
 import type { AlgorithmsView } from "../../hooks/useAlgorithmsFilters.ts";
+import { parseConnect } from "../../lib/atlas/graphLinks.ts";
 
-// Code-split: the graph explorer is only needed when the reader picks the
-// graph view, so it ships as its own chunk.
+// Code-split: each graph view ships as its own chunk, loaded when the reader opens it.
 const GraphExplorer = lazy(() => import("../atlas/GraphExplorer.tsx"));
-const DomainMap = lazy(() => import("../atlas/DomainMap.tsx"));
+const FamilyMap = lazy(() => import("../atlas/family/FamilyMap.tsx"));
+const FamilyView = lazy(() => import("../atlas/family/FamilyView.tsx"));
+const ConnectionsView = lazy(() => import("../atlas/connections/ConnectionsView.tsx"));
 
-/** No page focused: the domain map. A focus (even one that does not resolve) is the focused graph. */
-function GraphBody({ focusParam, isDesktop }: { focusParam: string | undefined; isDesktop: boolean }) {
-    if (focusParam === undefined) return <DomainMap wide={isDesktop} />;
+/**
+ * The view the URL asks for: the connections, one page with its neighbours (a focus that does not
+ * resolve included), one family, or the map of all families.
+ */
+function GraphBody({ isDesktop }: { isDesktop: boolean }) {
+    const [params] = useSearchParams();
+    const connect = parseConnect(params);
+    const focus = params.get("focus");
+    const family = params.get("family");
+    if (connect) return <ConnectionsView params={connect} />;
     // key remounts on external ?focus= change so the graph re-centers; internal trail nav never
     // touches ?focus=, so it does not trigger a remount.
-    return <GraphExplorer key={focusParam} focusSlug={focusParam} />;
+    if (focus !== null) return <GraphExplorer key={focus} focusSlug={focus} />;
+    if (family !== null) return <FamilyView key={family} familyId={family} wide={isDesktop} />;
+    return <FamilyMap wide={isDesktop} />;
 }
 
-// Same box as GraphExplorer's own root container, so the Suspense fallback
+// Same box as the graph views' own root container, so the Suspense fallback
 // doesn't cause a layout jump while the chunk loads.
 const GRAPH_BOX_CLASS = "flex flex-col h-[calc(100vh-11rem)] min-h-[460px]";
 
@@ -30,11 +42,10 @@ interface AtlasGraphViewProps {
     isDesktop: boolean;
     view: AlgorithmsView;
     setView: (view: AlgorithmsView) => void;
-    focusParam?: string | undefined;
 }
 
 /** The Atlas graph-explorer view — full-width, no sidebar/facets. */
-export default function AtlasGraphView({ isDesktop, view, setView, focusParam }: AtlasGraphViewProps) {
+export default function AtlasGraphView({ isDesktop, view, setView }: AtlasGraphViewProps) {
     if (isDesktop) {
         return (
             <div className="flex flex-1 flex-col">
@@ -48,14 +59,14 @@ export default function AtlasGraphView({ isDesktop, view, setView, focusParam }:
                         <AtlasViewTabs view={view} onChange={setView} />
                     </div>
                     <Suspense fallback={<GraphFallback />}>
-                        <GraphBody focusParam={focusParam} isDesktop={isDesktop} />
+                        <GraphBody isDesktop={isDesktop} />
                     </Suspense>
                 </main>
             </div>
         );
     }
 
-    // Mobile graph view — render focused entry + neighbor lists, skip catalog
+    // Mobile graph view — render lists in place of the charts
     return (
         <div className="w-full min-w-0 max-w-[640px] mx-auto px-4 py-5">
             <SeoHead title="Atlas" description="Practical computer vision atlas — algorithms, models, and concepts." />
@@ -67,7 +78,7 @@ export default function AtlasGraphView({ isDesktop, view, setView, focusParam }:
             </div>
 
             <Suspense fallback={<GraphFallback />}>
-                <GraphBody focusParam={focusParam} isDesktop={isDesktop} />
+                <GraphBody isDesktop={isDesktop} />
             </Suspense>
         </div>
     );

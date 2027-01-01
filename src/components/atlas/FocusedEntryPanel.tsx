@@ -1,12 +1,10 @@
-// FocusedEntryPanel — right-rail panel for the desktop graph view.
-//
-// Shows the full focused-entry details (title, description, source, tasks, page link)
-// that were previously crammed into the in-canvas center card.
-// When isPreview=true the eyebrow reads "Preview" (muted) instead of "Focused" (brand).
+// FocusedEntryPanel — one Atlas page in the side rail of the graph views: title, description,
+// source, tasks and the way to the page.
 
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ButtonLink } from "@vitavision/ui";
-import { getFocusEntry } from "../../lib/atlas/focusEntry.ts";
+import { entryMeta, getFocusEntry } from "../../lib/atlas/focusEntry.ts";
 import { EntryIcon } from "./EntryIcon.tsx";
 import { SourceCard } from "./SourceCard.tsx";
 import { taskLabel } from "../../lib/content/taskLabels.ts";
@@ -21,16 +19,19 @@ const KIND_LABEL: Record<string, string> = {
 
 interface FocusedEntryPanelProps {
     slug: string;
-    isPreview?: boolean;
+    /** Under the title: how the page relates to what the view shows. */
+    children?: ReactNode;
+    /** Beside "Open page". */
+    actions?: ReactNode;
 }
 
-export function FocusedEntryPanel({ slug, isPreview }: FocusedEntryPanelProps) {
+export function FocusedEntryPanel({ slug, children, actions }: FocusedEntryPanelProps) {
     const entry = getFocusEntry(slug);
     if (!entry) return null;
 
     const { node, kind, fm } = entry;
 
-    const year = (fm as { year?: number }).year;
+    const { year } = entryMeta(slug);
     const tagline = (fm as { tagline?: string }).tagline;
     const tasks = (fm as { tasks?: string[] }).tasks ?? [];
     const sources = (fm as { sources?: { primary?: string } }).sources;
@@ -46,13 +47,7 @@ export function FocusedEntryPanel({ slug, isPreview }: FocusedEntryPanelProps) {
                 <EntryIcon slug={slug} kind={kind} size={44} />
                 <div className="min-w-0 flex-1">
                     {/* Eyebrow */}
-                    <div className="flex items-center gap-1 text-[9.5px] uppercase tracking-[0.12em] text-fg-muted flex-wrap">
-                        {isPreview ? (
-                            <span className="text-fg-muted font-semibold">Preview</span>
-                        ) : (
-                            <span className="text-signal font-semibold">Focused</span>
-                        )}
-                        <span className="text-fg-muted/60">·</span>
+                    <div className="flex items-center gap-1 text-[11px] uppercase tracking-[0.08em] text-fg-muted flex-wrap">
                         <span>{KIND_LABEL[kind]}</span>
                         {year != null && (
                             <>
@@ -67,6 +62,8 @@ export function FocusedEntryPanel({ slug, isPreview }: FocusedEntryPanelProps) {
                 </div>
             </div>
 
+            {children}
+
             {/* Description — full, no line-clamp */}
             <p className="text-[12.5px] text-fg-muted leading-[1.5]">{description}</p>
 
@@ -76,7 +73,7 @@ export function FocusedEntryPanel({ slug, isPreview }: FocusedEntryPanelProps) {
             {/* Domain chip */}
             {domain && domainLabels[domain as keyof typeof domainLabels] && (
                 <div>
-                    <div className="text-[9.5px] uppercase tracking-[0.12em] text-fg-muted mb-1">Domain</div>
+                    <div className="text-[11px] uppercase tracking-[0.08em] text-fg-muted mb-1">Domain</div>
                     <span className="inline-flex items-center rounded px-2 py-0.5 text-[11px] bg-raised text-fg-muted">
                         {domainLabels[domain as keyof typeof domainLabels]}
                     </span>
@@ -86,12 +83,12 @@ export function FocusedEntryPanel({ slug, isPreview }: FocusedEntryPanelProps) {
             {/* Task badges — all tasks */}
             {tasks.length > 0 && (
                 <div>
-                    <div className="text-[9.5px] uppercase tracking-[0.12em] text-fg-muted mb-1">Problems</div>
+                    <div className="text-[11px] uppercase tracking-[0.08em] text-fg-muted mb-1">Problems</div>
                     <div className="flex flex-wrap gap-1.5">
                         {tasks.map((t) => (
                             <span
                                 key={t}
-                                className="inline-flex items-center h-[20px] px-2 rounded-[3px] border border-signal/40 bg-signal/10 text-[10.5px] text-signal whitespace-nowrap"
+                                className="inline-flex items-center h-[20px] px-2 rounded-[3px] border border-signal/40 bg-signal/10 text-[11px] text-signal whitespace-nowrap"
                             >
                                 {taskLabel(t)}
                             </span>
@@ -103,7 +100,7 @@ export function FocusedEntryPanel({ slug, isPreview }: FocusedEntryPanelProps) {
             {/* Tags */}
             {tags.length > 0 && (
                 <div>
-                    <div className="text-[9.5px] uppercase tracking-[0.12em] text-fg-muted mb-1">Tags</div>
+                    <div className="text-[11px] uppercase tracking-[0.08em] text-fg-muted mb-1">Tags</div>
                     <div className="flex flex-wrap gap-1.5">
                         {tags.map((t) => (
                             <TagBadge key={t} tag={t} to={`/atlas?tags=${encodeURIComponent(t)}`} />
@@ -112,10 +109,12 @@ export function FocusedEntryPanel({ slug, isPreview }: FocusedEntryPanelProps) {
                 </div>
             )}
 
-            {/* Footer — open page button */}
-            <ButtonLink variant="primary" asChild className="w-full">
-                <Link to={node.path}>Open page →</Link>
-            </ButtonLink>
+            <div className="flex flex-wrap gap-2">
+                <ButtonLink variant="primary" asChild className="flex-1">
+                    <Link to={node.path}>Open page</Link>
+                </ButtonLink>
+                {actions}
+            </div>
         </div>
     );
 }

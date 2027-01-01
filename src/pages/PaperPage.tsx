@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { ButtonLink, SkeletonRows } from "@vitavision/ui";
 import { ExternalLink } from "lucide-react";
 import SeoHead from "../components/seo/SeoHead.tsx";
+import { ConnectLink } from "../components/atlas/graph/ConnectLink.tsx";
 import PrimaryPageCards from "../components/papers/PrimaryPageCards.tsx";
 import PaperLineage from "../components/papers/PaperLineage.tsx";
 import PaperRail, { type RailAuthor } from "../components/papers/PaperRail.tsx";
@@ -30,7 +31,6 @@ import {
 } from "../lib/atlas/paperView.ts";
 import useMediaQuery from "../hooks/useMediaQuery.ts";
 import NotFound from "./NotFound.tsx";
-import type { PaperRef } from "../generated/papers-index.ts";
 
 const CONTAINER = "mx-auto flex w-full min-w-0 max-w-[1180px] flex-col gap-10 px-4 py-6 lg:px-6";
 
@@ -71,11 +71,8 @@ export default function PaperPage() {
     const citingGroups = groupCitingPagesByDomain(scholarlyPaper?.citingPages ?? [], scholarly.pages);
     const narratives = scholarlyPaper?.narratives ?? [];
     const usedIn = scholarlyPaper?.usedIn ?? [];
-    const registry = (ids: string[]): PaperRef[] => ids.flatMap((pid) => papers[pid] ?? []);
-    // Newest first, as every paper list on the page.
-    const buildsOn = registry(scholarlyPaper?.cites ?? []).reverse();
-    const builtUponBy = registry(scholarlyPaper?.citedBy ?? []).reverse();
-    const hasLineage = buildsOn.length + builtUponBy.length + pagesLineage.length > 0;
+    const citations = (scholarlyPaper?.cites.length ?? 0) + (scholarlyPaper?.citedBy.length ?? 0);
+    const hasLineage = citations + pagesLineage.length > 0;
     const pageCount = primaryPages.length + (scholarlyPaper?.citingPages.length ?? 0);
     const hasMain = pageCount + usedIn.length + narratives.length > 0 || hasLineage;
 
@@ -102,11 +99,19 @@ export default function PaperPage() {
                 titleClassName="max-w-[52rem] text-[24px] leading-tight font-bold text-balance -tracking-[0.5px] sm:text-[30px]"
                 readout={paperReadout(scholarlyPaper)}
                 actions={
-                    host && (
-                        <ButtonLink href={paper.url} target="_blank" rel="noopener noreferrer" icon={<ExternalLink />}>
-                            {host}
-                        </ButtonLink>
-                    )
+                    <>
+                        {host && (
+                            <ButtonLink
+                                href={paper.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                icon={<ExternalLink />}
+                            >
+                                {host}
+                            </ButtonLink>
+                        )}
+                        <ConnectLink kind="papers" from={id} />
+                    </>
                 }
             >
                 {paper.authors.length > 0 && (
@@ -150,7 +155,12 @@ export default function PaperPage() {
 
                         {hasLineage && (
                             <RegisterSection title="Lineage">
-                                <PaperLineage buildsOn={buildsOn} builtUponBy={builtUponBy} pages={pagesLineage} />
+                                <PaperLineage
+                                    paperId={id}
+                                    papers={papers}
+                                    citations={scholarly.papers}
+                                    pages={pagesLineage}
+                                />
                             </RegisterSection>
                         )}
 

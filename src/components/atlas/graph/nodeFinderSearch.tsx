@@ -1,5 +1,4 @@
 // nodeFinderSearch — NodeFinder search adapter for the Atlas content graph.
-// Extracted from GraphExplorer.tsx.
 
 import { searchSlugs } from "../../../lib/atlas/searchClient.ts";
 import { contentGraph } from "../../../generated/content-graph.ts";

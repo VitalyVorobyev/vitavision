@@ -1,9 +1,7 @@
-// TrailStrip — full-width back/forward + breadcrumb trail bar above the
-// desktop graph canvas. Extracted from GraphExplorer.tsx.
+// TrailStrip — back/forward and the pages visited, in the bar above the one-page graph.
 
-import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button, IconButton, Kbd } from "@vitavision/ui";
+import { Button, IconButton } from "@vitavision/ui";
 import { contentGraph } from "../../../generated/content-graph.ts";
 import { shortTitle } from "../../../lib/atlas/graphNeighbors.ts";
 import { GG } from "../../../lib/atlas/graphLayout.ts";
@@ -15,11 +13,9 @@ export interface TrailStripProps {
     onBack: () => void;
     onForward: () => void;
     onJump: (i: number) => void;
-    /** A control before back/forward (the way back to the domain map). */
-    leading?: ReactNode;
 }
 
-export function TrailStrip({ history, current, future, onBack, onForward, onJump, leading }: TrailStripProps) {
+export function TrailStrip({ history, current, future, onBack, onForward, onJump }: TrailStripProps) {
     const max = GG.trailMaxVisible;
 
     const histHidden = Math.max(0, history.length - max);
@@ -34,13 +30,7 @@ export function TrailStrip({ history, current, future, onBack, onForward, onJump
     };
 
     return (
-        <div className="flex items-center gap-2 h-10 px-4 border-y border-line bg-surface shrink-0">
-            {leading && (
-                <>
-                    {leading}
-                    <span className="w-px h-4 bg-line mx-1.5" />
-                </>
-            )}
+        <>
             <IconButton
                 label="Back"
                 shortcut="⌘["
@@ -58,16 +48,11 @@ export function TrailStrip({ history, current, future, onBack, onForward, onJump
                 disabled={future.length === 0}
             />
 
-            <span className="w-px h-4 bg-line mx-1.5" />
-
-            <div className="text-[10px] uppercase tracking-[0.14em] text-fg-muted mr-2">Trail</div>
-
-            {/* Trail entries */}
             <div className="flex items-center gap-1.5 text-[12px] overflow-x-auto min-w-0">
                 {histHidden > 0 && (
                     <>
                         <span
-                            className="text-[10.5px] font-mono text-fg-muted/60 whitespace-nowrap"
+                            className="text-[11.5px] font-mono text-fg-muted whitespace-nowrap"
                             title={`${histHidden} earlier`}
                         >
                             +{histHidden} earlier
@@ -81,38 +66,30 @@ export function TrailStrip({ history, current, future, onBack, onForward, onJump
                             variant="ghost"
                             size="sm"
                             onClick={() => onJump(histStart + i)}
-                            className="h-6 min-w-0 shrink px-1.5 text-[11.5px] text-fg"
+                            className="h-6 min-w-0 shrink px-1.5 text-[12px] text-fg"
                         >
                             <span className="truncate">{nodeTitle(s)}</span>
                         </Button>
                         <span className="text-fg-muted/60">›</span>
                     </span>
                 ))}
-                <span className="text-fg font-semibold whitespace-nowrap text-[11.5px]">{nodeTitle(current)}</span>
+                <span className="text-fg font-semibold whitespace-nowrap text-[12px]">{nodeTitle(current)}</span>
                 {futVisible.map((s, i) => (
                     // oxlint-disable-next-line react/no-array-index-key -- the trail may revisit a slug, so slug alone is not unique; the list is append-only display
                     <span key={`f-${s}-${i}`} className="contents">
                         <span className="text-fg-muted/60">›</span>
-                        <span className="text-fg-muted/60 whitespace-nowrap text-[11.5px]">{nodeTitle(s)}</span>
+                        <span className="text-fg-muted whitespace-nowrap text-[12px]">{nodeTitle(s)}</span>
                     </span>
                 ))}
                 {futHidden > 0 && (
                     <>
                         <span className="text-fg-muted/60">·</span>
-                        <span className="text-[10.5px] font-mono text-fg-muted/60 whitespace-nowrap">
+                        <span className="text-[11.5px] font-mono text-fg-muted whitespace-nowrap">
                             +{futHidden} later
                         </span>
                     </>
                 )}
             </div>
-
-            {/* Keyboard shortcut hint */}
-            <div className="ml-auto flex items-center gap-1.5 text-[10.5px] text-fg-muted shrink-0">
-                <Kbd>⌘[</Kbd>
-                <span className="-ml-0.5">back</span>
-                <Kbd className="ml-1.5">⌘]</Kbd>
-                <span className="-ml-0.5">forward</span>
-            </div>
-        </div>
+        </>
     );
 }

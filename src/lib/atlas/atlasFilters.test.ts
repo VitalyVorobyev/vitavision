@@ -120,13 +120,20 @@ describe("buildParams / parseFiltersFromParams round-trip", () => {
         expect(elsewhere.get("order")).toBeNull();
     });
 
-    it("keeps the domain on the Graph view (the domain map's selection) and drops the table sort", () => {
+    it("keeps the domain on the Graph view (the domain the family map picks out) and drops the table sort", () => {
         const filters = baseFilters({ view: "graph", domain: "calibration", order: "pages:desc" });
         const params = buildParams(filters, new URLSearchParams("focus=homography"));
         expect(params.get("domain")).toBe("calibration");
         expect(params.get("order")).toBeNull();
         expect(params.get("focus")).toBe("homography");
         expect(parseFiltersFromParams(params).domain).toBe("calibration");
+    });
+
+    it("keeps what the Graph view holds in the URL there and drops it elsewhere", () => {
+        const current = new URLSearchParams("family=depth&select=midas&hide=prerequisite&connect=papers&from=a&to=b");
+        expect(buildParams(baseFilters({ view: "graph" }), current).get("family")).toBe("depth");
+        const elsewhere = buildParams(baseFilters({ view: "list" }), current);
+        expect([...elsewhere.keys()]).toEqual(["view"]);
     });
 
     it("round-trips the Papers table filters (domain, page, order); era is People-only", () => {

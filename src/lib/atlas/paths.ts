@@ -63,5 +63,6 @@ export function findPersonPaths(
             if (a < b) links.push({ a, b, cost: 1, data: { paperIds } });
         }
     }
-    return shortestPaths(buildPathGraph(Object.keys(scholarly.authors), links), from, to);
+    // The authors of one paper are all linked, so most other ways between two people go around it.
+    return shortestPaths(buildPathGraph(Object.keys(scholarly.authors), links), from, to, { skipDetours: true });
 }

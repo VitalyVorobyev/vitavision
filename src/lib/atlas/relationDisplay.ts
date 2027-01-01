@@ -6,42 +6,18 @@
  */
 import { contentGraph as defaultContentGraph } from "../../generated/content-graph.ts";
 import type { ContentGraph, RelationType, ReverseRelation, TypedRelation } from "../../generated/content-graph.ts";
+import { EDGE_TYPES, EDGE_TYPE_ORDER } from "./edgeTypes.ts";
 
 export type { TypedRelation };
 
-// ── Type → display label ─────────────────────────────────────────────────────
-
-/** Forward-direction label: how to describe a typed relation that the page itself authored. */
-export const FORWARD_LABEL: Record<RelationType, string> = {
-    generalized_by: "Generalised by",
-    alternative_formulation_of: "Alternative formulation of",
-    parallel_foundation_with: "Parallel foundation with",
-    extended_by: "Extended by",
-    compared_with: "Compared with",
-    feeds_into: "Feeds into",
-    learned_alternative_of: "Learned alternative of",
-};
-
-/** Reverse-direction label for asymmetric types (when target's panel renders the entry). */
-const REVERSE_LABEL: Partial<Record<RelationType, string>> = {
-    generalized_by: "Generalises",
-    extended_by: "Extends",
-    feeds_into: "Fed by",
-    learned_alternative_of: "Has learned alternative",
-};
-
+/** The headings of the typed relations, each followed by its reverse where the type has one. */
 export const SECTION_ORDER: readonly string[] = [
-    "Generalised by",
-    "Generalises",
-    "Alternative formulation of",
-    "Parallel foundation with",
-    "Extended by",
-    "Extends",
-    "Compared with",
-    "Feeds into",
-    "Fed by",
-    "Learned alternative of",
-    "Has learned alternative",
+    ...new Set(
+        EDGE_TYPE_ORDER.filter((type) => type !== "prerequisite").flatMap((type) => [
+            EDGE_TYPES[type].heading.out,
+            EDGE_TYPES[type].heading.in,
+        ]),
+    ),
 ];
 
 export interface DisplayRelation {
@@ -111,7 +87,7 @@ export function buildRelationDisplay(slug: string, options: RelationDisplayOptio
         )
             continue;
         display.push({
-            label: FORWARD_LABEL[rel.type],
+            label: EDGE_TYPES[rel.type].heading.out,
             target: rel.target,
             confidence: rel.confidence,
             caution: rel.caution,
@@ -126,8 +102,7 @@ export function buildRelationDisplay(slug: string, options: RelationDisplayOptio
         { entries: rev?.hasLearnedAlternative ?? [], type: "learned_alternative_of" },
     ];
     for (const bucket of reverseBuckets) {
-        const label = REVERSE_LABEL[bucket.type];
-        if (!label) continue;
+        const label = EDGE_TYPES[bucket.type].heading.in;
         for (const entry of bucket.entries) {
             display.push({
                 label,

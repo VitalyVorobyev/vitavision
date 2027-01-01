@@ -1,22 +1,7 @@
 import { contentGraph } from "../../generated/content-graph";
-import { algorithmPages, modelPages, conceptPages } from "../../generated/content-index";
-import type { AlgorithmIndexEntry, ModelIndexEntry, ConceptIndexEntry } from "../content/schema";
-
-export type AtlasIndexEntry = AlgorithmIndexEntry | ModelIndexEntry | ConceptIndexEntry;
-
-export interface Neighbors {
-    focus: AtlasIndexEntry;
-    kind: "algorithm" | "model" | "concept";
-    prerequisites: string[];
-    extended_from: string[];
-    compared_with: string[];
-    extended_by: string[];
-    feeds_into: string[];
-    learned_by: string[];
-    used_by: string[];
-    fed_by: string[];
-    learned_alternative_of: string[];
-}
+import { atlasEdges } from "./atlasEdges.ts";
+import { edgeDirection, type EdgeDirection, type EdgeType } from "./edgeTypes.ts";
+import type { TypedRelation } from "./contentGraphTypes.ts";
 
 /**
  * Returns the short display title for a page: the text before ':' or '–',
@@ -44,144 +29,104 @@ export function shortTitle(title: string): string {
     return words.slice(0, 2).join(" ");
 }
 
-/**
- * Returns the full neighbor structure for the given slug, or null if the slug
- * is not a published node in the content graph.
- *
- * Bucket mapping:
- *   prerequisites          — forward[slug].prerequisites
- *   extended_from          — reverse[slug].extending ∪ reverse[slug].generalises (by .slug)
- *   extended_by            — forward[slug].relations where type ∈ {extended_by, generalized_by}
- *   compared_with          — forward[slug].relations where type ∈ {compared_with,
- *                            alternative_formulation_of, parallel_foundation_with}
- *   feeds_into             — forward[slug].relations where type = feeds_into
- *   learned_by             — reverse[slug].hasLearnedAlternative (by .slug)
- *   used_by                — reverse[slug].usedBy (plain string[])
- *   fed_by                 — reverse[slug].fedBy (by .slug)
- *   learned_alternative_of — forward[slug].relations where type = learned_alternative_of
- *
- * Note: reverse[slug].affects and forward[slug].failureModes are intentionally
- * NOT surfaced — failure-mode pages are deferred per project policy.
- *
- * All buckets are filtered to known nodes then deduplicated across buckets
- * with priority (highest first):
- *   learned_by > learned_alternative_of > extended_by > extended_from >
- *   prerequisites > used_by > feeds_into > fed_by > compared_with.
- */
-export function getNeighbors(slug: string): Neighbors | null {
-    if (!(slug in contentGraph.nodes)) {
-        return null;
-    }
-
-    // Resolve focus entry and kind
-    const algoEntry = algorithmPages.find((e) => e.slug === slug);
-    if (algoEntry) {
-        return _buildNeighbors(slug, algoEntry, "algorithm");
-    }
-    const modelEntry = modelPages.find((e) => e.slug === slug);
-    if (modelEntry) {
-        return _buildNeighbors(slug, modelEntry, "model");
-    }
-    const conceptEntry = conceptPages.find((e) => e.slug === slug);
-    if (conceptEntry) {
-        return _buildNeighbors(slug, conceptEntry, "concept");
-    }
-
-    // Node exists in the graph but is not in any published index — shouldn't
-    // happen for published pages, but guard per the spec.
-    return null;
+/** One edge between a page and its neighbour, read from the page. */
+export interface NeighborLink {
+    type: EdgeType;
+    direction: EdgeDirection;
+    /** Absent on a prerequisite. */
+    confidence?: TypedRelation["confidence"];
+    caution?: string;
 }
 
-function _buildNeighbors(slug: string, focus: AtlasIndexEntry, kind: "algorithm" | "model" | "concept"): Neighbors {
-    const forward = contentGraph.forward[slug] ?? { prerequisites: [], failureModes: [], relations: [] };
-    const reverse = contentGraph.reverse[slug] ?? {
-        usedBy: [],
-        affects: [],
-        generalises: [],
-        extending: [],
-        fedBy: [],
-        hasLearnedAlternative: [],
-    };
+export interface Neighbor {
+    slug: string;
+    /** Every edge between the two pages, the most telling first (`NEIGHBOR_GROUPS`). */
+    links: NeighborLink[];
+}
 
-    // --- raw buckets (before dedup) ---
-    const rawPrerequisites = forward.prerequisites;
+export type NeighborLane = "west" | "east" | "north" | "south";
 
-    const rawExtendedFrom = [...reverse.extending.map((r) => r.slug), ...reverse.generalises.map((r) => r.slug)];
+/** How a neighbour can stand to a page, the most telling first, with its side on the canvas. */
+export const NEIGHBOR_GROUPS: readonly { type: EdgeType; direction: EdgeDirection; lane: NeighborLane }[] = [
+    { type: "learned_alternative_of", direction: "in", lane: "south" },
+    { type: "learned_alternative_of", direction: "out", lane: "south" },
+    { type: "generalized_by", direction: "out", lane: "east" },
+    { type: "generalized_by", direction: "in", lane: "west" },
+    { type: "extended_by", direction: "out", lane: "east" },
+    { type: "extended_by", direction: "in", lane: "west" },
+    { type: "alternative_formulation_of", direction: "out", lane: "north" },
+    { type: "parallel_foundation_with", direction: "out", lane: "north" },
+    { type: "compared_with", direction: "out", lane: "north" },
+    { type: "feeds_into", direction: "out", lane: "east" },
+    { type: "feeds_into", direction: "in", lane: "west" },
+    { type: "prerequisite", direction: "out", lane: "west" },
+    { type: "prerequisite", direction: "in", lane: "east" },
+];
 
-    const rawExtendedBy = forward.relations
-        .filter((r) => r.type === "extended_by" || r.type === "generalized_by")
-        .map((r) => r.target);
+/** A symmetric type reads the same from both ends, so it has one group, `out`. */
+const ONE_SIDED = new Set(
+    NEIGHBOR_GROUPS.filter((g) => !NEIGHBOR_GROUPS.some((o) => o.type === g.type && o.direction === "in")).map(
+        (g) => g.type,
+    ),
+);
 
-    const rawComparedWith = forward.relations
-        .filter(
-            (r) =>
-                r.type === "compared_with" ||
-                r.type === "alternative_formulation_of" ||
-                r.type === "parallel_foundation_with",
-        )
-        .map((r) => r.target);
+export const groupIndex = ({ type, direction }: Pick<NeighborLink, "type" | "direction">) =>
+    NEIGHBOR_GROUPS.findIndex((g) => g.type === type && g.direction === direction);
 
-    const rawFeedsInto = forward.relations.filter((r) => r.type === "feeds_into").map((r) => r.target);
+let cached: Map<string, Map<string, NeighborLink[]>> | null = null;
 
-    const rawLearnedBy = reverse.hasLearnedAlternative.map((r) => r.slug);
-
-    const rawUsedBy = reverse.usedBy; // already string[]
-
-    const rawFedBy = reverse.fedBy.map((r) => r.slug);
-
-    const rawLearnedAlternativeOf = forward.relations
-        .filter((r) => r.type === "learned_alternative_of")
-        .map((r) => r.target);
-
-    // --- filter to known nodes ---
-    const known = (slugs: string[]) => slugs.filter((s) => s in contentGraph.nodes);
-
-    const filteredLearnedBy = known(rawLearnedBy);
-    const filteredLearnedAlternativeOf = known(rawLearnedAlternativeOf);
-    const filteredExtendedBy = known(rawExtendedBy);
-    const filteredExtendedFrom = known(rawExtendedFrom);
-    const filteredPrereqs = known(rawPrerequisites);
-    const filteredUsedBy = known(rawUsedBy);
-    const filteredFeedsInto = known(rawFeedsInto);
-    const filteredFedBy = known(rawFedBy);
-    const filteredComparedWith = known(rawComparedWith);
-
-    // --- cross-bucket deduplication ---
-    // Priority (highest first): learned_by > learned_alternative_of > extended_by >
-    //   extended_from > prerequisites > used_by > feeds_into > fed_by > compared_with
-    const seen = new Set<string>();
-    const dedup = (slugs: string[]): string[] => {
-        const result: string[] = [];
-        for (const s of slugs) {
-            if (!seen.has(s)) {
-                seen.add(s);
-                result.push(s);
-            }
+function neighborIndex(): Map<string, Map<string, NeighborLink[]>> {
+    if (cached) return cached;
+    const index = new Map(
+        Object.keys(contentGraph.nodes).map((slug) => [slug, new Map<string, NeighborLink[]>()] as const),
+    );
+    for (const edge of atlasEdges(contentGraph.forward)) {
+        const { from, to, type, confidence, caution } = edge;
+        if (from === to || !index.has(from) || !index.has(to)) continue;
+        for (const [page, other] of [
+            [from, to],
+            [to, from],
+        ] as const) {
+            const row = index.get(page)!;
+            const links = row.get(other) ?? [];
+            links.push({
+                type,
+                direction: ONE_SIDED.has(type) ? "out" : edgeDirection(edge, page),
+                ...(confidence === undefined ? {} : { confidence }),
+                ...(caution === undefined ? {} : { caution }),
+            });
+            row.set(other, links);
         }
-        return result;
-    };
+    }
+    for (const row of index.values())
+        for (const links of row.values()) links.sort((a, b) => groupIndex(a) - groupIndex(b));
+    cached = index;
+    return index;
+}
 
-    const learned_by = dedup(filteredLearnedBy);
-    const learned_alternative_of = dedup(filteredLearnedAlternativeOf);
-    const extended_by = dedup(filteredExtendedBy);
-    const extended_from = dedup(filteredExtendedFrom);
-    const prerequisites = dedup(filteredPrereqs);
-    const used_by = dedup(filteredUsedBy);
-    const feeds_into = dedup(filteredFeedsInto);
-    const fed_by = dedup(filteredFedBy);
-    const compared_with = dedup(filteredComparedWith);
+/** The published pages with an edge to `slug`, each once; `null` for a slug the graph does not have. */
+export function getNeighbors(slug: string): Neighbor[] | null {
+    const row = neighborIndex().get(slug);
+    return row ? [...row].map(([other, links]) => ({ slug: other, links })) : null;
+}
 
-    return {
-        focus,
-        kind,
-        prerequisites,
-        extended_from,
-        compared_with,
-        extended_by,
-        feeds_into,
-        learned_by,
-        used_by,
-        fed_by,
-        learned_alternative_of,
-    };
+/** The neighbours under the first relation that is not in `hidden`; empty groups are left out. */
+export interface NeighborGroup {
+    type: EdgeType;
+    direction: EdgeDirection;
+    lane: NeighborLane;
+    /** `links` without the hidden types. */
+    neighbors: Neighbor[];
+}
+
+export function groupNeighbors(
+    neighbors: readonly Neighbor[],
+    hidden: ReadonlySet<EdgeType> = new Set(),
+): NeighborGroup[] {
+    const groups = NEIGHBOR_GROUPS.map((group): NeighborGroup => ({ ...group, neighbors: [] }));
+    for (const { slug, links } of neighbors) {
+        const shown = links.filter((link) => !hidden.has(link.type));
+        if (shown[0]) groups[groupIndex(shown[0])]!.neighbors.push({ slug, links: shown });
+    }
+    return groups.filter((group) => group.neighbors.length > 0);
 }

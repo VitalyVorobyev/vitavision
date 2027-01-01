@@ -5,73 +5,190 @@ summary: "Why a detector's own subpixel step is biased, how an image refiner rem
 tags: ["feature-detection", "calibration-targets", "subpixel"]
 author: "Vitaly Vorobyev"
 repoLinks: ["https://github.com/VitalyVorobyev/chess-corners-rs"]
-demoLinks: ["https://vitalyvorobyev.github.io/chess-corners-rs/demo/"]
-relatedAlgorithms: ["chess-corners", "yang-sub-pixel-corner-fit", "hessian-saddle-response", "chessboard-x-corner-detection", "duda-radon-corners"]
+relatedAlgorithms: ["chess-corners", "yang-sub-pixel-corner-fit", "hessian-saddle-response", "chessboard-x-corner-detection"]
 relatedDemos: ["chess-response"]
 difficulty: intermediate
 draft: true
-stage: outline
+stage: draft
 ---
 
-**Target length.** 1700 to 1900 words.
+## For the author
 
+- [ ] Opening: keep the neutral version, or replace it with a calibration case of your own.
+- [ ] Post 01: correct the CNN promise there too, or only here. Its Rust and Python snippets also use an API that 2.x no longer has.
+- [ ] Section 5: confirm that this post announces the removal of the covariance in 3.0, ahead of the post on weighting.
+- [ ] Optional: a real photograph with a high-zoom crop where the center of mass and the refined corner visibly differ. The repository has only synthetic ones.
+- [ ] Section 4, stereo set: these errors were computed on corners that the Radon detector also finds, about 70% of the board corners. The post says only that the most blurred corners are left out.
 
-**Sources read.** `chess-rs/book/src/part-05-refiners.md`, `chess-rs/book/src/part-08-uncertainty.md`, `chess-rs/book/src/part-09-benchmarks.md`, `chess-rs/book/src/part-12-migrating-to-2.0.md`, `chess-rs/README.md`.
+# Introduction
 
-**Opening move.** Proposed, grounded in the first paragraph of post 01: the author calibrates multi-camera rigs with strong distortion and tilted optics, and post 01 ended with a centre-of-mass refinement that "works well" and a promise of a CNN refiner. The situation: a calibration residual that does not shrink below a floor, and the question of whether the corner detector or the lens model owns it. Author to confirm the personal framing.
+The [first post on ChESS](/blog/01-chesscorners) said that a simple center-of-mass refinement "works well", and promised a separate discussion of the other refiners, including one based on a CNN. This post revises both statements. The center of mass has a systematic error of 0.05 to 0.1 px on the evenly lit synthetic boards used below, and the CNN refiner has been removed from the library.
 
-**Framing question.** "How close to the true junction does a refined ChESS corner land, and can the detector say how far off it is?"
+How close to the true junction does a refined corner land, and can the detector say how far off it is?
 
-**Sections.**
+OpenCV users know this step as `cornerSubPix`, which iterates on the image gradients around an approximate corner. It serves as the reference here. A refiner for [chessboard corners](/atlas/chessboard-x-corner-detection) can use their known structure.
 
-1. **The response peak is not the corner.** A response map is a smoothed picture of corner-ness, and its peak position depends on blur, rotation and the corner's offset from the pixel grid. Introduces the named quantity *localizer bias* as distinct from scatter. Takeaway: a localizer that only reads the response map inherits the response's shape.
-2. **Two layers: response-map localizers and an image refiner.** Part V §5.1 splits the step: the detector's own localizer (ChESS centre of mass, Radon peak fit) and an optional image refiner set once on `DetectorConfig`. Introduces the centre-of-mass formula already shown in post 01 (do not repeat it, link to it). Takeaway: the refiner is a one-line switch, so the comparison is cheap to repeat on your own images.
-3. **SaddlePoint: fit a quadratic, re-centre, repeat.** The refiner fits $f(x,y)=ax^2+bxy+cy^2+dx+ey+g$ to a $(2r+1)^2$ patch and returns the critical point where $\nabla f=0$. A quadratic fitted off-centre pulls the saddle towards the window centre, so the window moves by Newton steps until the saddle is within 0.001 px of the window centre. The rejection test is the Hessian determinant $4ac-b^2$, which must be negative for an X-junction. Introduces *re-centred window* and *Hessian determinant*. Takeaway: re-centring is what removes the pull toward the seed pixel.
-4. **Measuring it: a fixture you can rerun.** The fixture is a 45 by 45 image of a periodic checkerboard rendered with 8 by 8 sub-pixel samples per pixel, Gaussian blur, Gaussian noise, and the true corner placed on a 6 by 6 grid of sub-pixel offsets (36 offsets). Results: clean, versus blur, and on real calibration images. Introduces the named quantity *corner-local error*. Takeaway: the ordering of localizers holds on synthetic and real data, the sizes are indicative.
-5. **Two kinds of error, shown on one corner.** The figure of 600 noise draws shows centre-of-mass scatter 0.017 px landing 0.10 px off, SaddlePoint landing on the truth with scatter 0.020 px. Introduces *precision* (scatter) and *bias* (distance of the cloud centre from truth). Takeaway: bias does not average out over frames or corners.
-6. **A covariance per corner.** `Uncertainty::Propagated` reports a 2 by 2 position covariance in px²: image noise propagated through the localizer plus a systematic term. Introduces the *variance factor* $\hat\sigma_0^2 = \frac{1}{2N}\sum_i e_i^\top \Sigma_i^{-1} e_i$, which is 1 when the covariances are right, above 1 when overconfident. Interpretation sentence after the formula: it is the number a weighted calibration would see in its own residuals. Takeaway: the covariance ranks blurred corners worse than sharp ones, and that is the signal it carries best.
-7. **The CNN refiner I promised, and why it is gone.** One short section: the ML refiner was removed in 2.0 because the saddle-point refiner is more accurate in 15 of 16 synthetic conditions and on rotated boards, at about 800 times less cost per corner. Deferral with a promise: whether to weight a calibration by this covariance is answered in [post 5](/private/blog/covariance-weighting-negative-result) (Mar 1). Takeaway: a refiner that is cheaper and more accurate than a learned one is the better default, and the removal is documented.
+All numbers come from the repository of [chess-corners](https://github.com/VitalyVorobyev/chess-corners-rs) at version 2.4.0. SaddlePoint, the refiner discussed here, fits a $5 \times 5$ window in all tests unless a $7 \times 7$ one is mentioned.
 
-**Figures.**
+# 1. The response peak is not the corner
 
-- Refined positions of one corner over 600 noise draws, three localizers, with their predicted ellipses. Exists: `chess-rs/book/src/img/uncertainty_bias_precision.png`.
-- Predicted against measured error per localizer, two generators. Exists: `chess-rs/book/src/img/uncertainty_calibration.png`.
-- Real-data residual decomposition and corner-local error. Exists: `chess-rs/book/src/img/uncertainty_real_data.png`.
-- Accuracy against blur, noise and cell size. Exist: `chess-rs/book/src/img/bench/accuracy_vs_blur.png`, `accuracy_vs_noise.png`, `accuracy_vs_cell.png`, `throughput_vs_accuracy.png`.
-- Fixture panels. Exist: `chess-rs/book/src/img/bench/synth_grid.png`.
-- The quadratic fit and re-centring: must be generated (a three-panel sketch of the window moving toward the corner). Optional.
+[ChESS](/atlas/chess-corners) finds corners as local maxima of a response map, on whole pixels. The center of mass then takes the response-weighted centroid of a $5 \times 5$ window around each maximum. It does not look at the image again.
 
-**Interactive element.** Link to the library's deployed demo, `https://vitalyvorobyev.github.io/chess-corners-rs/demo/` (the URL is the "Live demo" badge in `chess-rs/README.md`; the demo source under `chess-rs/demo/src` references refiner and Radon settings, so it can switch refiner). The existing `chess-response` illustration can be reused for a one-line reminder of the response, with `pattern="corner"`. Proposed new illustration `refiner-bias`: the reader drags the sub-pixel offset and sets blur and board rotation, and sees the centre-of-mass and SaddlePoint estimates as two markers with error vectors, using a small JavaScript port of the two estimators. Needs a component and an entry in `scripts/remark-vv-embeds.ts`.
+The response map is a smoothed picture of how corner-like each pixel is. Its shape depends on the blur, on the rotation of the board, and on where the corner sits between pixels. The centroid inherits all three. Its error has two parts.
 
-**Numbers.** All from `chess-rs/book/src/`.
+:::definition[Scatter]
+The spread of the estimated position over repeated images of the same corner with fresh noise, given as a standard deviation per axis.
+:::
 
-- Noise-free RMS error (px) of each refiner on synthetic 8 px cells aligned with the pixel grid, by lens-blur sigma (part-08, section 8.1): CenterOfMass 0.085, 0.057, 0.061, 0.063 and SaddlePoint 0.000, 0.002, 0.006, 0.007, at blur sigma 0, 0.8, 1.5, 2.5.
-- 600-draw figure (part-08, section 8.1): "CenterOfMass scatters by 0.017 px and lands 0.10 px off", "SaddlePoint lands on the truth of this symmetric corner and scatters by 0.020 px", "The Radon peak fit scatters more (0.072 px)". Conditions: one synthetic corner under 600 draws of white noise; the noise sigma is not stated in that passage, so "conditions not recorded, needs author" for the noise level.
-- Clean-fixture accuracy (part-09, section 9.2): SaddlePoint "0.045 px mean, 0.06 px worst"; `cv2.cornerSubPix` "mean around 0.06 px and p95 around 0.12–0.13 px"; CenterOfMass "around 0.08 px mean / 0.12 px p95". Conditions: cell 8 px, no blur, no noise, 36 offsets.
-- Source inconsistency to resolve before quoting: the throughput table in part-09 section 9.7 lists `cv2.cornerSubPix` clean-data mean error as 0.07 px, while section 9.2 says "around 0.06 px". Rerun `tools/book/opencv_subpix_sweep.py` and quote one value.
-- Real calibration images (part-09, section 9.6; part-08, section 8.4.2): corner-local error, RMS per axis, Radon + SaddlePoint 0.038 px, SaddlePoint 0.040 px, `cv2.cornerSubPix` with an 11 by 11 window 0.045 px, Radon peak fit 0.056 px, CenterOfMass 0.103 px. Conditions: real stereo calibration set on an accurate ChArUco target, about 9 500 corner observations that every localizer finds, in well-exposed views, "one dataset, one camera type and one target".
-- Lens-model and target terms: "0.23 px per axis" and a per-view common error of "about 0.06 px per axis" (part-08, section 8.4.2).
-- Variance factor medians (part-08, section 8.4.1): "0.14 for SaddlePoint, 0.37 for CenterOfMass and 0.64 for the Radon peak fit". Conditions: synthetic conditions from two generators, white noise sigma 1, 2 or 8 grey levels.
-- Rank correlation between reported sigma and corner-local error: "0.13–0.19" for SaddlePoint, CenterOfMass and the Radon peak fit, "0.23–0.36" with blurred corners included (part-08, section 8.4.2).
-- Cost of the covariance (part-08, section 8.2.1): ChESS single scale "+6.9 / +2.1 / +1.5%" on the small, mid and large test images, "default build, median". Hardware not stated in that section; part-09 opens with "All absolute numbers are measured on a MacBook Pro M4 with a release build of the current tree", so state that as the source's scope.
-- ML refiner removal (part-12, section 12.5): "more accurate in 15 of the 16 synthetic conditions of the refiner benchmark (the exception is the heaviest noise row, 0.100 against 0.093 px)", the ML model "0.64–0.90 px RMS against at most 0.057 px" on rotated boards, "about 800× less per corner". Conditions of the ML numbers are not recorded in this chapter.
+:::definition[Bias]
+The distance from the true corner to the average estimated position.
+:::
 
-**Code.** Verified against `chess-rs/README.md`, `chess-rs/crates/chess-corners/src/config/detection.rs` and `chess-rs/crates/chess-corners-py/python/chess_corners/__init__.pyi`.
+The figure shows both for one synthetic corner under 600 draws of white noise with $\sigma = 2$ gray levels. The squares are 8 px, rotated by 20°, with a lens blur of $\sigma = 1.5$ px. The cross `+` marks the true corner, and `×` marks the center of each cloud.
 
-- Rust: `DetectorConfig::chess_multiscale()`, `.with_refiner(ImageRefiner::saddle_point())`, `.with_uncertainty(Uncertainty::Propagated { noise: NoiseLevel::Estimate })`, `Detector::new(cfg)?`, `detector.detect(&img)?`, reading `c.x`, `c.y`, `c.position_covariance`.
-- Python: `chess_corners.DetectorConfig.chess_multiscale()`, `cfg.refiner = chess_corners.ImageRefiner.saddle_point()`, `cfg.with_uncertainty(chess_corners.Uncertainty.propagated())`, `chess_corners.Detector(cfg)`, `det.xy`, `det.position_covariance` (shape `(N, 2, 2)`, `NaN` rows when absent).
-- Not verified: the exact Rust path that constructs `NoiseLevel`; confirm the import before writing the snippet.
+![Refined positions of one corner over 600 noise draws for the center of mass and for SaddlePoint, with predicted ellipses](../images/chess-corner-refiners/uncertainty_bias_precision.svg)
 
-**Only you can supply.**
+The center of mass, on the left, scatters by only 0.017 px per axis, but its cloud sits 0.10 px away from the corner. The right panel shows the refiner of the next section.
 
-- A decision: whether to correct post 01's CNN promise in place or only in this post.
-- A fresh run of the `cornerSubPix` sweep to settle 0.06 against 0.07 px.
-- A real photograph of a board where the response peak and the refined corner visibly differ, with a crop at high zoom. The repo has synthetic fixtures only.
-- The noise sigma used in the 600-draw figure.
-- Your opinion on how much of Part VIII's systematic-floor construction belongs in a 1800-word post (a decision between two framings: "covariance as a tool" versus "covariance as a caution").
+Averaging many frames reduces scatter and leaves bias untouched.
 
-**Risks.**
+# 2. Fit the image, not the response
 
-- The covariance includes "a per-localizer floor measured on real images that usually dominates it there" (README, Python section). A reader who skips that sentence will read the covariance as pure noise propagation. The post must say it plainly.
-- The floors were fitted on one stereo rig, so agreement of 0.5 to 1.0 on that set "is by construction, not a test" (part-08, section 8.4.2). Do not present it as validation.
-- chess-corners is at 2.1.1; a 2.2 release that changes defaults would stale the code blocks.
+The image still holds the exact geometry, two edges that cross. The library therefore has an image refiner called `SaddlePoint`, which replaces the center of mass. It starts from the same whole-pixel maximum and fits a quadratic surface to the image pixels around it:
+
+$$
+f(x,y) = ax^2 + bxy + cy^2 + dx + ey + g.
+$$
+
+The six coefficients come from a linear least-squares fit to a window of $(2r+1)^2$ pixels. Around an X-junction, two opposite quadrants are bright and two are dark, so the surface is a saddle, and the estimated corner is the point where its gradient vanishes. For a saddle, the [determinant of the Hessian](/atlas/hessian-saddle-response), $4ac - b^2$, must be negative.
+
+## Re-centering
+
+When the window is not centered on the corner, the fitted saddle is pulled back toward the window center. On a sharp corner it reports only about 70% of the true offset.
+
+![One quadratic fit on a window centered on the seed pixel, and the same fit after re-centering](../images/chess-corner-refiners/recentering.svg)
+
+On the left, the corner lies at (0.40, 0.30) px from the center of the seed pixel, and the fitted saddle at (0.28, 0.22) px. On sharp, grid-aligned 8 px squares, a single fit has an RMS error of 0.119 px over 25 subpixel positions, more than the center of mass (0.085 px).
+
+The refiner therefore moves the window by Newton steps, resamples the pixels bilinearly, and fits again. It stops when the saddle lies within 0.001 px of the window center, typically after four to six fits. At that point the pattern in the window is point-symmetric about the corner, and the pull vanishes, as on the right.
+
+The right panel of the first figure shows the result. The bias is 0.007 px, and the scatter of 0.020 px per axis is close to that of the center of mass.
+
+# 3. Measuring the bias
+
+Without noise, every error is bias. The table gives the RMS error in pixels on 8 px squares aligned with the pixel grid, over 25 subpixel positions. The blur is applied before the pattern is integrated exactly over each pixel, as in a camera.
+
+| Lens blur $\sigma$, px | 0 | 0.8 | 1.5 | 2.5 |
+|---|---:|---:|---:|---:|
+| Center of mass | 0.085 | 0.057 | 0.061 | 0.063 |
+| SaddlePoint | 0.000 | 0.002 | 0.006 | 0.007 |
+
+These corners are ideal, with straight edges, symmetric blur and uniform light. The table does not predict errors on real images.
+
+## A benchmark with a floor
+
+A second benchmark includes OpenCV. It renders a $45 \times 45$ px checkerboard with $8 \times 8$ samples per pixel and places the corner on a $6 \times 6$ grid of subpixel offsets. `cornerSubPix` runs with `winSize=(5, 5)`, which is an $11 \times 11$ window.
+
+![Mean error against Gaussian blur for the center of mass, SaddlePoint and cornerSubPix on 8 px squares without noise](../images/chess-corner-refiners/accuracy_vs_blur.png)
+
+Lines show the mean error, and the colored bands reach up to the 95th percentile. The gray "shipping band" is the accuracy range the library aims for. On sharp squares the mean is 0.080 px for the center of mass, 0.067 px for `cornerSubPix` and 0.045 px for SaddlePoint. The SaddlePoint line then stays flat at every blur, while the table above has errors near zero. Mean against RMS does not explain that gap.
+
+The cause is the rendering: the offsets are multiples of 1/6 px, but an edge can only be drawn at multiples of 1/8 px. Most corners are therefore drawn 0.04 to 0.06 px away from their nominal position. On average this alone gives 0.045 px, the whole score of SaddlePoint. From a blur of about 0.7 px on, the mean of `cornerSubPix` reaches the same floor. Only its 95th percentile stays higher, up to a blur of 2 px.
+
+A separate generator takes $16 \times 16$ samples per pixel. On 10 px squares with blur $\sigma = 1$ px and noise $\sigma = 2$ gray levels, the RMS error is 0.022 px for SaddlePoint, 0.035 px for `cornerSubPix` and 0.099 px for the center of mass. Over 19 conditions, including defocus, coma, perspective and JPEG compression, SaddlePoint always has the lowest error of the three. Its weak point is strong uneven lighting, ±15% over five squares, which breaks the symmetry that re-centering relies on. The error then grows to 0.103 px. A $7 \times 7$ window is more sensitive to it.
+
+# 4. Real images
+
+On a real image the true corner is unknown, and a calibration residual mixes several errors. On a private stereo set with an accurate ChArUco target, the residual was split into a lens part (smooth over the image), a target part (fixed for each target corner), a part common to one view, and the rest. The rest, the *corner-local error*, ranks the methods.
+
+![Parts of a real calibration residual for SaddlePoint, and the corner-local error of SaddlePoint, cornerSubPix and the center of mass](../images/chess-corner-refiners/uncertainty_real_data.svg)
+
+The numbers are RMS per axis, smaller by $\sqrt{2}$ than the RMS distances of section 3 for the same error. They cover about 9,500 observations in well-exposed views, about 70% of the corners there, without the most blurred ones. The lens model and the target contribute 0.23 px. The corner-local error is 0.040 px for SaddlePoint, 0.045 px for `cornerSubPix` and 0.103 px for the center of mass. With one target and one type of camera, the ordering is more reliable than the sizes. Most of the residual comes from the lens model and the target, and no corner refiner can remove that.
+
+A later benchmark on private photographs takes its reference from the printed pattern, fitted to all pixels around the corner. Compared with the center of mass, SaddlePoint reduces the error by 78% on sharp ChArUco images reduced to 43 px squares, and by 71% on another sharp ChArUco board with squares of 25 to 40 px. On a partly defocused ChArUco board there is no measurable gain (+5%, 95% interval −5% to +13%), and on a partly defocused PuzzleBoard the error falls by 46%. The reference is weaker there, so both numbers are only hints. The report does not state the window size for this comparison.
+
+# 5. Can the detector report its own error?
+
+The refiner is a known function of the pixels, so image noise can be propagated through it to a $2 \times 2$ covariance $\Sigma_i$ for each corner. The ellipses in the first figure are drawn from it.
+
+Real images add errors beyond noise, so the reported covariance also includes a constant floor, 0.053 px per axis for SaddlePoint. This is why its ellipse in the first figure is about three times wider than the cloud. The floor is larger than the 0.040 px of section 4 because it was fitted with the most blurred corners included. To check the covariances, compare them with the actual errors $e_i$ of $N$ corners:
+
+$$
+\hat\sigma_0^2 = \frac{1}{2N}\sum_{i=1}^{N} e_i^\top \Sigma_i^{-1} e_i.
+$$
+
+This *variance factor* is 1 when the covariances are right and above 1 when they are overconfident. On the stereo set it lies between 0.5 and 1.0. This agreement is by construction, because the floors were fitted on that set, from one stereo rig.
+
+An independent test added four public calibration sets, with a pass rule and a $7 \times 7$ window. The covariance had to rank the corners by their residuals in held-out views, or predict the size of those residuals. It did neither. The rank correlation is at most 0.04 on the public sets, against 0.15 on the private set. Almost all of the reported variance, 97 to 99%, is the constant floor, so $\sigma$ hardly varies. A repaired model, with a floor that grows with the edge width, failed the same test.
+
+The covariance is deprecated since 2.3 and will be removed in 3.0. One number replaces it, the floor rounded to about 0.05 px per axis, and the library recommends equal weights for all corners in a calibration. Weighting by the covariance has [its own post](/private/blog/covariance-weighting-negative-result).
+
+# 6. What happened to the CNN refiner
+
+The CNN refiner was removed in version 2.0. SaddlePoint is cheaper, and more accurate in almost every test:
+
+- On the second benchmark of section 3, SaddlePoint had the lower mean error in 15 of 16 conditions. The exception was the strongest noise, $\sigma = 12$ gray levels, with 0.100 px against 0.093 px.
+- On boards rotated by 0.3 rad (about 17°), the network was off by 0.64 to 0.90 px RMS, while SaddlePoint stayed within 0.057 px.
+- The network took about 151 µs per corner, SaddlePoint about 0.18 µs.
+
+These results are for one trained network only.
+
+# 7. Using it
+
+SaddlePoint is on by default. In Rust:
+
+```bash
+cargo add chess-corners image
+```
+
+```rust
+use chess_corners::{Detector, DetectorConfig};
+use image::ImageReader;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let img = ImageReader::open("board.png")?.decode()?.to_luma8();
+
+    let refined = Detector::new(DetectorConfig::balanced())?.detect(&img)?;
+    let center_of_mass = Detector::new(DetectorConfig::balanced().without_refiner())?.detect(&img)?;
+
+    for c in &refined {
+        println!("({:.3}, {:.3})", c.x, c.y);
+    }
+    println!("{} refined, {} center of mass", refined.len(), center_of_mass.len());
+    Ok(())
+}
+```
+
+The same in Python:
+
+```bash
+uv pip install chess-corners pillow
+```
+
+```python
+import numpy as np
+from PIL import Image
+import chess_corners as cc
+
+img = np.asarray(Image.open("board.png").convert("L"), dtype=np.uint8)
+
+refined = cc.Detector(cc.DetectorConfig.balanced()).detect(img)
+center_of_mass = cc.Detector(cc.DetectorConfig.balanced().without_refiner()).detect(img)
+
+print(refined.xy[:5])
+print(len(refined.xy), "refined,", len(center_of_mass.xy), "center of mass")
+```
+
+The two lists can differ in length. With `balanced()` the refiner drops candidates that are not saddles or whose saddle lies more than 1.5 px away. `thorough()` keeps them at their center of mass.
+
+`balanced()` fits a $7 \times 7$ window, and `thorough()` a $5 \times 5$ one. The smaller window is better on sharp ChArUco boards with small squares, where the larger one reaches the markers. On blurred ChArUco images it has 45% more error, and on faint synthetic boards it finds fewer corners.
+
+To try the refiner in the browser, open the [run page](/labs/chess-corners/run?algo=chess-corners) and switch the image refiner on and off under Advanced.
+
+# Conclusion
+
+* The center of mass is precise but biased, because it reads only the response map.
+* SaddlePoint removes that bias on symmetric corners, because its window moves until it is centered on the corner.
+* On the five real sets tested, all with low noise, one constant of about 0.05 px per axis says as much as a covariance per corner.
+
+The [next post](/private/blog/ring-centres-under-blur) asks the same question for ring markers under blur.

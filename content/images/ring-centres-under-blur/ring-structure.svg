@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="sans-serif" role="img">
+<title>A coded ring marker printed with default and with thin strokes</title>
+<rect width="760" height="420" rx="6" fill="#ffffff"/>
+<circle cx="190" cy="214" r="150.53" fill="#191919"/>
+<circle cx="190" cy="214" r="73.47" fill="#ffffff"/>
+<path d="M 273.63 130.37 A 118.27 118.27 0 0 0 144.74 104.73 L 149.54 116.32 A 105.73 105.73 0 0 1 264.76 139.24 Z" fill="#ffffff"/>
+<path d="M 106.37 130.37 A 118.27 118.27 0 0 0 80.73 168.74 L 92.32 173.54 A 105.73 105.73 0 0 1 115.24 139.24 Z" fill="#ffffff"/>
+<path d="M 71.73 214.00 A 118.27 118.27 0 0 0 106.37 297.63 L 115.24 288.76 A 105.73 105.73 0 0 1 84.27 214.00 Z" fill="#ffffff"/>
+<path d="M 308.27 214.00 A 118.27 118.27 0 0 0 299.27 168.74 L 287.68 173.54 A 105.73 105.73 0 0 1 295.73 214.00 Z" fill="#ffffff"/>
+<circle cx="190" cy="214" r="3" fill="#666666"/>
+<text x="190.0" y="36.0" fill="#191919" text-anchor="middle" font-size="14">Default strokes, 1.152 mm</text>
+<text x="190.0" y="400.0" fill="#666666" text-anchor="middle" font-size="13">code band 0.45 mm wide</text>
+<circle cx="570" cy="214" r="150.53" fill="#191919"/>
+<circle cx="570" cy="214" r="71.30" fill="#ffffff"/>
+<path d="M 659.83 124.17 A 127.04 127.04 0 0 0 521.39 96.63 L 533.72 126.42 A 94.79 94.79 0 0 1 637.03 146.97 Z" fill="#ffffff"/>
+<path d="M 480.17 124.17 A 127.04 127.04 0 0 0 452.63 165.39 L 482.42 177.72 A 94.79 94.79 0 0 1 502.97 146.97 Z" fill="#ffffff"/>
+<path d="M 442.96 214.00 A 127.04 127.04 0 0 0 480.17 303.83 L 502.97 281.03 A 94.79 94.79 0 0 1 475.21 214.00 Z" fill="#ffffff"/>
+<path d="M 697.04 214.00 A 127.04 127.04 0 0 0 687.37 165.39 L 657.58 177.72 A 94.79 94.79 0 0 1 664.79 214.00 Z" fill="#ffffff"/>
+<circle cx="570" cy="214" r="3" fill="#666666"/>
+<text x="570.0" y="36.0" fill="#191919" text-anchor="middle" font-size="14">Thin strokes, 0.839 mm</text>
+<text x="570.0" y="400.0" fill="#666666" text-anchor="middle" font-size="13">code band 1.15 mm wide</text>
+</svg>

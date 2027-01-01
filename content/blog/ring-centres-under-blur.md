@@ -1,86 +1,196 @@
 ---
-title: "Ring centres under blur"
+title: "Ring centers under blur"
 date: 2027-01-26
-summary: "Why the centre of an ellipse fitted to a ring's edges drifts when the image is defocused, and how fitting the blurred print itself removes the drift."
+summary: "How defocus biases the center of a ring marker, how fitting both rims together removes most of the error, and when a fit of the whole blurred print is worth its cost."
 tags: ["feature-detection", "calibration-targets", "subpixel"]
 author: "Vitaly Vorobyev"
 repoLinks: ["https://github.com/VitalyVorobyev/ringgrid"]
-demoLinks: ["https://vitalyvorobyev.github.io/ringgrid/demo/"]
-relatedAlgorithms: ["chessboard-x-corner-detection", "pyramidal-blur-aware-xcorner", "zhang-planar-calibration", "camera-distortion-models"]
+relatedAlgorithms: ["fitzgibbon-direct-ellipse-fit", "chessboard-x-corner-detection", "pyramidal-blur-aware-xcorner", "zhang-planar-calibration", "camera-distortion-models"]
 difficulty: advanced
 draft: true
-stage: outline
+stage: draft
 ---
 
-**Target length.** 1800 to 2000 words (the source material is dense; keep the error model to one section).
+## For the author
 
+- Confirm the opening: defocus on tilted-sensor captures as the motivation.
+- The bias and scatter numbers in sections 2 and 5 come from a test written for this draft (source in `docs/blog/evidence.local/`, on your Mac only): add it to ringgrid, or cut them.
+- The outline's 0.449 to 0.736 px for release 0.20.0 does not reproduce on its tag; section 5 quotes a rerun. Confirm.
+- Supply a real photograph pair, one sharp and one defocused, or publish with synthetic figures only.
+- Approve citing two private captures as aggregates: the plain-ring plate (section 5) and the tilted-sensor capture (section 7).
+- The post describes ringgrid 0.21.0 and the site's lab runs 0.20.4: update the lab before publishing.
 
-There is no Atlas page for ring-grid markers; the list above uses the nearest existing pages. Do not add a slug that does not exist.
+# Introduction
 
-**Sources read.** `ringgrid/book/src/photometric.md`, `ringgrid/docs/studies/center-precision.md`, `ringgrid/docs/studies/negative-results.md`, `ringgrid/book/src/marker-design.md`, `ringgrid/README.md`.
+In the [post on ChESS corners](/blog/01-chesscorners) I listed tilted optics among the setups I calibrate. With a tilted sensor the plane of focus cuts across the calibration target, so one band of the target is sharp and the rest is defocused. The defocused features still enter the calibration, and any error that grows with blur enters with them.
 
-**Opening move.** Proposed: the author calibrates tilted-optics cameras where the depth of field is a band across the image, so some target markers are always out of focus. A calibration target whose detected centres are biased exactly where the image is blurred feeds that bias into the lens model. Author to confirm; the repository material places the motivating case in a six-camera tilted-sensor capture of a displayed ring target (`ringgrid/docs/studies/negative-results.md`, first section), which is private data.
+Two terms from the post on ChESS corner refiners return here. The *scatter* of a localizer is how much its result varies when the same view is exposed again with new noise. Its *bias* is the distance between the average result and the truth. Averaging more frames reduces scatter and leaves bias unchanged.
 
-**Framing question.** "Why does the centre of an ellipse fitted to a ring's edges drift under defocus, and what should replace it?"
+This post asks the same question for ring markers: where does the estimated center land when the image is blurred? The examples use [ringgrid](https://github.com/VitalyVorobyev/ringgrid), my detector for ring targets, version 0.21.0.
 
-**Sections.**
+# 1. A ring marker
 
-1. **A ring marker, and why it is not a corner.** A coded marker is two dark rings with a 16-sector code band between them. Default geometry: outer ring centre line radius 4.8 mm, inner 3.2 mm, stroke 1.152 mm, giving a code band 0.448 mm wide. A ring offers many edge points, where a chessboard corner offers one. Introduces *code band* and *projective centre* (the centre recovered from two fitted ellipses). Takeaway: more edge points do not help if the edges move.
-2. **Why edge-based centres fail under blur.** Every edge point is the peak of a radial intensity derivative. Once the blur is comparable to the ring and code-band widths, the blurred code sectors pull each edge point in or out depending on whether the neighbouring sector is paper or ink. Introduces the named quantity *code-dependent edge offset*. Interpretation: the offset depends on the marker's code and the blur, so it does not average out across the board, and the projective centre inherits it from both ellipses. Takeaway: the error is systematic, so more markers do not fix it.
-3. **Fit the print, not the edges.** The model is $I(x) = B(x) - A(x)\,P(u(x);\sigma)$: $B$ is the affine paper level, $A$ the affine contrast, $P$ the ink the target prints blurred by a Gaussian PSF of width $\sigma$ with fitted anisotropy, and $u(x)$ the board point a pixel sees through the board homography corrected by a free translation $p$. The reported centre is $p$, so no ellipse centre is involved. Takeaway: because the centre is a parameter of the model and not a property of an edge, perspective causes no bias.
-4. **What the fit reports about itself.** Each accepted marker carries a 2 by 2 statistical covariance, a predicted systematic displacement $b = \kappa\,\sigma\,\nabla\sigma$ from a blur gradient across the marker, and a fitted blur sigma. The total error covariance is $\mathrm{cov} + b b^\top$. Introduces *blur-gradient bias*. Interpretation: $b$ bounds the bias's size; it is an uncertainty to add, not a correction to apply. Takeaway: weight a calibration by the total, not by the statistical covariance alone.
-5. **Accuracy on synthetic blur, and on a real plate.** The benchmark table, then the real precision plate result as a consistency measure and not an error against truth. Takeaway: photometric RMS stays between 0.008 and 0.040 px while the projective centre stays between 0.449 and 0.736 px.
-6. **What it costs, and when to turn it on.** Per marker the fit takes milliseconds, so it is opt-in. Use it when centre accuracy matters more than milliseconds, such as calibration and metrology, and especially when the images are not sharp. Takeaway: on sharp images it still removes the code-dependent bias of edge fits.
-7. **Where the model stops.** The fit is rejected when the blur sigma exceeds a quarter of the outer radius. Near sigma over radius of 0.2 to 0.25 the real blur-gradient bias is larger than the bound. A richer blur model was tried on a tilted-sensor capture and not adopted, because the centre shift stays partly unexplained. Deferral with a promise: the tilted-sensor shift belongs to [post 11](/private/blog/tilted-sensor-calibration). Takeaway: state the validity limit next to the number.
+OpenCV's circle grids take the centroid of each dark blob as the feature. That is simple, but the blobs are anonymous, and once the board is tilted the centroid of an imaged disc is not the image of the disc's center. A coded ring marker addresses both points. Two prints, to scale:
 
-**Figures.**
+![A coded ring marker printed twice, with default strokes of 1.152 mm and a narrow code band, and with thin strokes of 0.839 mm and a wide code band. In both the band touches the strokes on either side](./images/ring-centres-under-blur/ring-structure.svg)
 
-- Ring structure with radii. Exists: `ringgrid/book/src/assets/ring-structure.svg`.
-- Code band with sector indices. Exists: `ringgrid/book/src/assets/coding-scheme.svg`.
-- Coded and plain marker from a blurred synthetic view with fitted ellipses and both centres against truth. Exists: `ringgrid/book/src/assets/marker-zoom.png`.
-- Why rings: `ringgrid/book/src/assets/why-rings.svg`. Hero image: `ringgrid/book/src/assets/hero.png`. Target families: `ringgrid/book/src/assets/targets.png`.
-- A one-dimensional sketch of a blurred code band and the radial derivative argmax moving in or out depending on the neighbouring sector's bit: must be generated. This is the figure the argument rests on and it does not exist in the repo.
-- Centre RMS against blur, projective against photometric, from the six-row table: must be generated.
+Between the outer and the inner ink stroke, touching both, lies the *code band*, 16 sectors of paper or ink that identify the marker. The default geometry, on the left, has strokes of 1.152 mm and a code band 0.448 mm wide. The thinner strokes on the right leave a wider band, which stays readable under more blur.
 
-**Interactive element.** The deployed demo `https://vitalyvorobyev.github.io/ringgrid/demo/` runs detection in the browser. The strings "photometric" and "refine" do not occur in `ringgrid/book/src/demo/app.js` or `ringgrid/book/src/demo/index.html`, so the demo probably does not expose the photometric stage; verify before promising a reader they can toggle it. Proposed new illustration `ring-blur`: the reader sets blur sigma and the code word of one marker, and sees a radial intensity profile, the argmax edge points for the outer ring, the resulting ellipse centre offset in pixels, and the photometric centre (zero offset by construction in the noise-free case). Needs a component and an entry in `scripts/remark-vv-embeds.ts`.
+The two circles also solve the perspective problem. Each one images as an ellipse, and neither ellipse center is the projected center of the marker. Because the circles are concentric on the board, the projected center can be [computed from the two ellipses](https://vitalyvorobyev.github.io/ringgrid/book/math.html) without camera intrinsics. I will call the result the *projective center*.
 
-**Numbers.**
+The construction is exact for exact ellipses. Real ones are [fitted to edge points](/atlas/fitzgibbon-direct-ellipse-fit), so the center can only be as good as those points.
 
-- Synthetic blur benchmark (`ringgrid/book/src/photometric.md`, section Accuracy; same table in `ringgrid/docs/studies/center-precision.md`). Conditions as stated: "720 × 540 views of the default hex board printed with 0.84 mm strokes, markers about 33 px across, tilts 0/20/30°, an illumination gradient, a saturated glare blob, noise σ 2 grey levels, adaptive detection. Centre RMS / p95 over decoded markers, px". Columns are blur sigma, contrast, projective centre, photometric:
+# 2. What blur does to the edges
 
-| Blur sigma | Contrast | Projective centre | Photometric |
+The detector casts rays from the candidate center and takes the peak of the radial intensity derivative as the edge point. In a sharp image the peak sits on the printed edge. In a blurred one it also depends on what is printed nearby.
+
+One such effect follows directly from the print. Consider the outer edge, at radius $R$. Just inside it lies the stroke of width $w$, and behind the stroke a code sector. If the sector is ink, the ray crosses one edge. If it is paper, the ray crosses a second edge of opposite sign at $R - w$. For a Gaussian blur $G_\sigma$ with standard deviation $\sigma$, the derivative near the outer edge is proportional to
+
+$$
+G_\sigma(r - R) - s\,G_\sigma(r - R + w),
+$$
+
+where $s$ is 1 for a paper sector and 0 for an ink sector. The second term lowers the inner side of the peak, so the maximum moves outward. I call this shift the *code-dependent edge offset*.
+
+![Blurred brightness and its radial derivative along two rays, one through an ink sector and one through a paper sector. The derivative peak of the paper-sector ray lies 0.74 px outside the true edge](./images/ring-centres-under-blur/code-edge-offset.svg)
+
+The figure shows a one-dimensional model at $\sigma = 2$ px with a stroke of 2.9 px, including the edges of the inner stroke. Next to an ink sector the edge point stays in place, and next to a paper sector it moves by 0.74 px. At $\sigma = 0.8$ px the shift is below 0.01 px. The code is not symmetric, so the offsets do not cancel around the ring.
+
+To see how much of this reaches the center, one rendered frontal view was exposed 24 times with different noise, at a blur of 2.5 px. With the thin strokes, the center of the fitted outer ellipse has a scatter of 0.20 px per axis and a bias of 0.34 px. With every code sector painted black, the bias falls to 0.23 px. With the default strokes, 4.0 px wide in this view, the code hardly matters: the bias is 0.24 px with it and 0.22 px without.
+
+The code therefore biases the center when strokes are thin compared with the blur. The cause of the remaining bias has not been isolated. In practice the ellipse center is biased under blur with either print, and averaging more frames will not correct it.
+
+# 3. First repair: balance the two rims
+
+The first remedy avoids locating the edge. Around the right center, two opposite points at the same offset from a rim have the same brightness under any symmetric blur, as long as their surroundings match. If one is darker, the estimate has to move. The default estimator in ringgrid uses this once the board is identified:
+
+- It samples 48 opposite pairs on the paper side of each rim, outside the outer stroke and inside the hole, where the blurred code contributes least.
+- It solves for one center for both rims. The board [homography](/atlas/homography) supplies the small perspective offset between that center and each ellipse center.
+- It fits a common brightness gradient, so that uneven illumination is not mistaken for a shift.
+
+I call this the *joint rim fit*. It starts from an ellipse-based center that is already partly balanced in the same way. On a set of synthetic views with lens distortion and no lens model, it reduced the RMS error of that start from 0.141 px to 0.027 px. This *lens test* uses default strokes, rings 32 px across at the middle of the outer stroke, blur from 1 to 3 px and tilts up to 45°. On a frame with 102 markers the fit added about half a millisecond on one thread.
+
+# 4. Second repair: fit the whole print
+
+The joint rim fit avoids the code band. The alternative is to model it, because everything printed around an identified marker is known, including its code word. The *photometric fit* predicts each pixel $x$ of a patch around the marker as
+
+$$
+I(x) = B(x) - A(x)\,P\bigl(u(x);\sigma\bigr).
+$$
+
+Here $P$ is the printed ink pattern, blurred by a Gaussian of width $\sigma$ that may be wider in one direction than in the other. $B$ is the paper brightness and $A$ the contrast, both allowed to vary linearly across the patch. The map $u(x)$ gives the board point that pixel $x$ sees: the board homography, corrected for each marker by a small linear map and a free translation $p$.
+
+The reported center is $p$. No ellipse is involved, so a tilted view causes no perspective bias, and the code sectors are now part of the prediction. Saturated pixels and their neighbors are left out, so a glare spot removes data instead of distorting the fit. The printed radii are estimated from the image, because real prints differ from the drawing and a code band modeled at the wrong radius biases the center.
+
+# 5. How much each repair gains
+
+The table uses the library's [blur benchmark](https://github.com/VitalyVorobyev/ringgrid/blob/main/crates/ringgrid/tests/blur_center_accuracy.rs): synthetic $720 \times 540$ views of a coded hex board printed with the thin strokes, rings 33 px across at the middle of the outer stroke, tilts of 0°, 20° and 30°, an illumination gradient, a saturated glare spot, a contrast of 80 gray levels and noise of 2 gray levels. Values are center RMS errors in pixels over the identified markers, all measured with version 0.21.0.
+
+| Blur $\sigma$, px | Outer ellipse center | Joint rim fit (default) | Photometric fit |
 |---:|---:|---:|---:|
-| 0.8 | 40 | 0.485 / 0.559 | 0.013 / 0.023 |
-| 1.5 | 40 | 0.449 / 0.693 | 0.022 / 0.038 |
-| 0.8 | 80 | 0.614 / 0.924 | 0.008 / 0.014 |
-| 1.5 | 80 | 0.715 / 1.095 | 0.013 / 0.022 |
-| 2.5 | 80 | 0.600 / 1.118 | 0.028 / 0.052 |
-| 3.0 | 80 | 0.736 / 1.387 | 0.040 / 0.073 |
+| 0.8 | 0.133 | 0.020 | 0.008 |
+| 1.5 | 0.254 | 0.037 | 0.013 |
+| 2.5 | 0.536 | 0.099 | 0.027 |
+| 3.0 | 0.592 | 0.168 | 0.039 |
 
-  The source adds: "The decoded markers are the same for both methods; at contrast 40 with blur ≥ 2.5, and at blur 4, the decoder loses most markers for either." Quote that sentence with the table.
-- Real plate (`photometric.md`): "A precision plate (58 × 58 rings, rect 2 mm pitch, origin dots), 2 cameras × 28 views at 2048 × 1536, rings 80–120 px across, fitted blur σ 0.8–6 px: all 6356 reported markers got a photometric centre, and the leave-one-out residual against a smooth degree-4 board-to-image polynomial is 0.0163 px over the 6210 accepted ones (a consistency measure, not an error against ground truth)."
-- Error model (`photometric.md`): on synthetic scenes the statistical covariance matches the error against truth with "χ²/dof 1.06–1.46 for every target kind, outer radius 8.5–33 px, blur up to a fifth of the radius"; the total covariance gives "χ²/dof ≤ 1.8 in every cell, where `cov` alone reaches 9.5" on scenes with a blur gradient. Without the sandwich correction the scatter would be understated "about threefold".
-- Blur-gradient coefficient $\kappa$ by sigma over outer radius (`photometric.md`): −3.0 at 0.025, −2.0 at 0.075, −1.5 at 0.15, −1.4 at 0.19, −1.85 at 0.25; linear between the points.
-- Cost per marker fit (`photometric.md`): coded 20 px, blur sigma 1: 3.7–4.4 ms; blur sigma 3: 5.4–5.9 ms; plain 20 px: 2.4–2.6 ms and 3.2–3.4 ms; coded 45 px: 14.8–15.1 ms and 15.6–25.6 ms; plain 45 px: 10.2–10.4 ms and 14.8–16.1 ms. Conditions: "release build" only; hardware and thread count are "conditions not recorded, needs author". The page also says the stage runs "5–8 × faster" with the `parallel` feature "on a multi-core machine", with the core count not recorded.
-- Validity limit (`center-precision.md`, Limits): "Near the validity limit (σ/R 0.2–0.25) the real blur-gradient bias is 1.3–5× the bound and the synthetic covariance on coded markers is 1.6–2.25× short".
-- Optional, from `center-precision.md`: calibration with a patch fit, "held-out geometric RMS 0.1804 px with ringgrid-initialized centres against 0.0550 px (constant width) and 0.0573 px (varying width)", four synthetic views, 36 spatially held-out markers; the source itself says it "gives no basis for a free blur slope or for a focal-accuracy claim". Quote only with that caveat.
+The marker sets differ slightly: at a blur of 3 px the default identified 959 of 1001 visible markers and the photometric fit 991.
 
-**Code.** Verified against `ringgrid/README.md`, `ringgrid/crates/ringgrid/examples/book_modes.rs` (anchor `photometric`) and `ringgrid/crates/ringgrid-py/python/ringgrid/__init__.pyi`.
+Correcting perspective alone is not enough. Release 0.20.0 stopped at the projective center. On the same scenes at a blur of 2.5 px, its projective center and its outer ellipse center both had an error of 0.53 px.
 
-- Rust: `TargetLayout::from_json_file`, `DetectConfig::from_target(target)`, `config.circle_refinement = CircleRefinementMethod::Photometric`, `Detector::with_config(config).detect(&image)?`, then per marker `m.photometric()` and `m.center_error_cov()`.
-- Python: `ringgrid.TargetLayout.from_json(...)`, `cfg = ringgrid.DetectConfig(target)`, `cfg.circle_refinement = ringgrid.CircleRefinementMethod.PHOTOMETRIC`, `ringgrid.Detector(cfg)` or `ringgrid.Detector.from_target(target)`, and `m.center_error_cov()`.
-- Not verified: the Python call that takes a `DetectConfig` into a detector. The README shows `ringgrid.Detector.from_target(target).detect("photo.png")`; the constructor taking a config must be read from `ringgrid/crates/ringgrid-py/python/ringgrid/_api.py` before writing the snippet.
-- CLI alternative: `ringgrid detect --image photo.png --target target_spec.json --out result.json --refine photometric`.
+This benchmark is hard on the default in two ways, glare and thin strokes. In the frontal view of section 2, which has neither glare nor uneven light, the bias of the joint rim fit at a blur of 3 px is 0.11 px with the thin strokes and 0.01 px with the default ones. The photometric fit stays at 0.02 px in both cases.
 
-**Only you can supply.**
+With default strokes and no glare the two methods have about the same RMS error. In the lens test, rendered without distortion, it was 0.028 px for the default and 0.029 px for the photometric fit. The photometric fit has the lower median, 0.007 px against 0.013 px, and a few rejected fits account for most of its RMS. The figure below shows extreme cases: the coded and the plain marker of another synthetic view, tilted by 30° with a blur of 1.3 px, on which the two estimates disagree most. On both the default is closer to the truth:
 
-- A real photograph pair: one sharp and one defocused view of the same board, with the two centre estimates drawn, at a zoom that shows the drift. The repo has a synthetic zoom only.
-- Which real calibration you want to cite. The tilted-sensor and displayed-target captures are private; the published plate result is "a consistency measure".
-- A decision: lead with the failure mechanism (section 2) or with the fix (section 3). The material supports both; the first is closer to the voice of post 01.
-- Hardware and thread count for the cost table.
+![An enlarged coded marker and an enlarged plain marker with fitted ellipses, the centers from the joint rim fit and the photometric fit, and the true center. The joint rim fit is 0.030 px and 0.004 px from the truth, the photometric fit 0.098 px and 0.032 px](./images/ring-centres-under-blur/marker-zoom.png)
 
-**Risks.**
+The synthetic images match the photometric model, so real precision is worse. For real images there is only a consistency check. In 56 views of a precision plate with plain rings 80 to 120 px across and a fitted blur of 0.8 to 6 px, the photometric centers deviate from a smooth board-to-image polynomial by 0.016 px RMS. This is not an error against ground truth.
 
-- ringgrid is at 0.20.0 and the studies cite ADR-022, -029 and -030; the error model has changed across those ADRs. Re-run the benchmark tests listed in `center-precision.md` (section Reproduce) before quoting and check the numbers still match.
-- The page states that synthetic scenes "are optimistic for real images" (Limits). The post must carry that sentence.
-- The floor `center_floor_rel` of 0.0015 times the outer radius is "an empirical constant from one displayed-target capture; its cause is unknown". Do not present it as derived.
+# 6. What the fit says about its own error
+
+Each accepted photometric center comes with a covariance $\Sigma$, which describes the scatter. It cannot describe a bias of the whole marker, and defocus produces one. The model uses a single blur width per marker, so when the blur changes across the marker, the fitted center moves toward the sharper side.
+
+The library estimates the blur gradient $\nabla\sigma$ from the neighboring markers and predicts a *blur-gradient bias*
+
+$$
+b = \kappa\,\sigma\,\nabla\sigma,
+\qquad
+\Sigma_{\mathrm{total}} = \Sigma + b\,b^\top.
+$$
+
+The coefficient $\kappa$ lies between $-3.0$ and $-1.4$, depending on the ratio of blur to marker radius. It is a conservative envelope over several blur shapes and marker kinds, so $b$ is added to the uncertainty and never subtracted from the center.
+
+The squared error divided by the reported variance should be about 1. On synthetic scenes with a blur gradient it reached 9.5 with $\Sigma$ alone and stayed below 1.8 with $\Sigma_{\mathrm{total}}$. These figures predate a small change to the code-sector model.
+
+$\Sigma$ also contains an empirical floor of 0.0015 of the outer radius, because sharp markers on targets shown on a display scattered more than the fit predicted, for a reason still unknown. To weight a calibration by detector uncertainty, use the total covariance.
+
+# 7. Cost, choice and limits
+
+On a $720 \times 540$ image with 104 to 113 detected markers, detection takes 13 ms with the default and 181 ms with photometric centers (Apple M4 Pro, 12 threads), or 33 ms and 1.34 s on one thread. The photometric fit is therefore opt-in.
+
+- **Keep the default** for most work, and whenever the lens distorts and you have no lens model. In the lens test the photometric error was 0.071 px against 0.027 px, because its model does not bend with the lens. A camera model or self-undistortion removes the difference.
+- **Use the photometric fit** when the image has glare or low contrast, when the blur is close to the stroke width, or when you need a covariance for each center.
+- **Check `center_source`** on each marker. A marker whose photometric fit is rejected keeps the ellipse-based start and does not receive the joint rim fit.
+
+The photometric fit is rejected when $\sigma$ exceeds a quarter of the marker's outer radius, because beyond that the blur itself is measured wrongly. Between 0.2 and 0.25 of the radius it is accepted, but on a real capture the blur-gradient bias of plain markers was 1.3 to 5 times the predicted size.
+
+On one private tilted-sensor capture the calibration residual of the photometric centers still followed the blur. Adding a skewed blur shape to the model raised the held-out error on coded markers from 0.165 px to 0.198 px and hardly changed it on plain ones, so it was [not adopted](https://github.com/VitalyVorobyev/ringgrid/blob/main/docs/studies/negative-results.md).
+
+# 8. Using it
+
+The estimator is one setting. In Rust:
+
+```bash
+cargo add ringgrid image
+```
+
+```rust
+use ringgrid::{CircleRefinementMethod, DetectConfig, Detector, TargetLayout};
+use std::path::Path;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let target = TargetLayout::from_json_file(Path::new("board/target_spec.json"))?;
+    let mut config = DetectConfig::from_target(target);
+    config.circle_refinement = CircleRefinementMethod::Photometric;
+
+    let image = image::open("photo.png")?.to_luma8();
+    let result = Detector::with_config(config).detect(&image)?;
+    for m in &result.detected_markers {
+        // None when the photometric fit was rejected.
+        let Some(fit) = m.photometric() else { continue };
+        println!("{:?} {:?} blur {:.2} px", m.id, m.center, fit.blur.sigma_px);
+        println!("  error covariance {:?}", m.center_error_cov());
+    }
+    Ok(())
+}
+```
+
+In Python:
+
+```bash
+uv pip install ringgrid
+```
+
+```python
+import ringgrid
+
+target = ringgrid.TargetLayout.from_json("board/target_spec.json")
+config = ringgrid.DetectConfig(target)
+config.circle_refinement = ringgrid.CircleRefinementMethod.PHOTOMETRIC
+
+result = ringgrid.Detector(config).detect("photo.png")
+for m in result.detected_markers:
+    if m.photometric is not None:
+        print(m.id, m.center, m.photometric.blur.sigma_px)
+        print("  error covariance", m.center_error_cov())
+```
+
+Both read the target description that `ringgrid gen` writes next to the printable files. Without the `circle_refinement` line you get the joint rim fit. The [ringgrid lab](/labs/ringgrid/run?algo=ringgrid) runs the detector in the browser, and its Advanced settings include the same choice.
+
+# Conclusion
+
+- Blur biases the center of an ellipse fitted to a ring's edges, and the code adds to this bias when the strokes are thin compared with the blur.
+- Correcting perspective does not correct blur.
+- Comparing opposite points on both rims removes most of the error at almost no cost, so it is the default.
+- Modeling the whole blurred print is the most accurate option under glare or when blur approaches the stroke width, and it costs milliseconds per marker.
+
+Before choosing a method, compare the blur in your images with the stroke width of your target.

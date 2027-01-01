@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="150.0" y="32.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">Shifted sideways</text>
+<text x="150.0" y="372.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">error cancels</text>
+<line x1="30.0" y1="318.0" x2="270.0" y2="318.0" stroke="#57606a" stroke-width="2" />
+<text x="450.0" y="32.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">Shifted 3 mm along the axis</text>
+<text x="450.0" y="372.0" font-size="14" fill="#d1242f" text-anchor="middle" font-weight="600">3 mm too close</text>
+<line x1="330.0" y1="318.0" x2="570.0" y2="318.0" stroke="#57606a" stroke-width="2" />
+<text x="750.0" y="32.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">Tilted by 1°</text>
+<text x="750.0" y="372.0" font-size="14" fill="#d1242f" text-anchor="middle" font-weight="600">1° and 5.3 mm off</text>
+<line x1="630.0" y1="318.0" x2="870.0" y2="318.0" stroke="#57606a" stroke-width="2" />
+<polygon points="94.0,306.0 162.0,306.0 162.0,318.0 94.0,318.0" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="111.0,96.0 145.0,96.0 145.0,120.0 111.0,120.0" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="121.0,120.0 135.0,120.0 139.0,130.0 117.0,130.0" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<line x1="128.0" y1="130.0" x2="128.0" y2="306.0" stroke="#57606a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<polygon points="138.0,306.0 206.0,306.0 206.0,318.0 138.0,318.0" fill="#dfe3e8" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<polygon points="155.0,96.0 189.0,96.0 189.0,120.0 155.0,120.0" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<polygon points="165.0,120.0 179.0,120.0 183.0,130.0 161.0,130.0" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<line x1="172.0" y1="130.0" x2="172.0" y2="306.0" stroke="#1f2328" stroke-width="1.2" />
+<polygon points="416.0,306.0 484.0,306.0 484.0,318.0 416.0,318.0" fill="#dfe3e8" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<polygon points="433.0,96.0 467.0,96.0 467.0,120.0 433.0,120.0" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="443.0,120.0 457.0,120.0 461.0,130.0 439.0,130.0" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="433.0,140.0 467.0,140.0 467.0,164.0 433.0,164.0" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<polygon points="443.0,164.0 457.0,164.0 461.0,174.0 439.0,174.0" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<line x1="450.0" y1="174.0" x2="450.0" y2="306.0" stroke="#1f2328" stroke-width="1.2" />
+<line x1="498.0" y1="130.0" x2="498.0" y2="174.0" stroke="#d1242f" stroke-width="2" />
+<line x1="498.0" y1="174.0" x2="493.9" y2="167.1" stroke="#d1242f" stroke-width="2" />
+<line x1="498.0" y1="174.0" x2="502.1" y2="167.1" stroke="#d1242f" stroke-width="2" />
+<line x1="472.0" y1="130.0" x2="508.0" y2="130.0" stroke="#57606a" stroke-width="1" />
+<line x1="472.0" y1="174.0" x2="508.0" y2="174.0" stroke="#57606a" stroke-width="1" />
+<polygon points="694.1,306.0 762.1,306.0 762.1,318.0 694.1,318.0" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="711.1,96.0 745.1,96.0 745.1,120.0 711.1,120.0" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="721.1,120.0 735.1,120.0 739.1,130.0 717.1,130.0" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<line x1="728.1" y1="130.0" x2="728.1" y2="306.0" stroke="#57606a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<polygon points="737.9,306.0 805.9,306.0 805.9,318.0 737.9,318.0" fill="#dfe3e8" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<polygon points="703.3,101.1 736.3,92.9 742.1,116.2 709.1,124.4" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<polygon points="718.8,122.0 732.4,118.6 738.7,127.3 717.4,132.7" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" />
+<line x1="728.1" y1="130.0" x2="771.9" y2="306.0" stroke="#1f2328" stroke-width="1.2" />
+<line x1="771.9" y1="100.0" x2="771.9" y2="306.0" stroke="#d1242f" stroke-width="1" stroke-dasharray="2 4"/>
+<line x1="771.9" y1="148.0" x2="736.1" y2="148.0" stroke="#d1242f" stroke-width="2" />
+<line x1="736.1" y1="148.0" x2="742.9" y2="143.9" stroke="#d1242f" stroke-width="2" />
+<line x1="736.1" y1="148.0" x2="742.9" y2="152.1" stroke="#d1242f" stroke-width="2" />
+<line x1="252.0" y1="70.0" x2="282.0" y2="70.0" stroke="#1f2328" stroke-width="2" />
+<text x="290.0" y="75.0" font-size="13" fill="#57606a" text-anchor="start" font-weight="400">true camera and part</text>
+<line x1="456.0" y1="70.0" x2="486.0" y2="70.0" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="494.0" y="75.0" font-size="13" fill="#57606a" text-anchor="start" font-weight="400">where the robot believes they are</text>
+</svg>

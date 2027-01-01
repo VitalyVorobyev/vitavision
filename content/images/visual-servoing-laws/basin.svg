@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<line x1="64.0" y1="300.0" x2="560.0" y2="300.0" stroke="#57606a" stroke-width="1" />
+<text x="56.0" y="304.0" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">0</text>
+<line x1="64.0" y1="237.5" x2="560.0" y2="237.5" stroke="#e4e6e9" stroke-width="1" />
+<text x="56.0" y="241.5" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">25</text>
+<line x1="64.0" y1="175.0" x2="560.0" y2="175.0" stroke="#e4e6e9" stroke-width="1" />
+<text x="56.0" y="179.0" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">50</text>
+<line x1="64.0" y1="112.5" x2="560.0" y2="112.5" stroke="#e4e6e9" stroke-width="1" />
+<text x="56.0" y="116.5" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">75</text>
+<line x1="64.0" y1="50.0" x2="560.0" y2="50.0" stroke="#e4e6e9" stroke-width="1" />
+<text x="56.0" y="54.0" font-size="12" fill="#57606a" text-anchor="end" font-weight="400">100</text>
+<text x="64.0" y="318.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="400">0</text>
+<text x="146.7" y="318.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="400">30</text>
+<text x="229.3" y="318.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="400">60</text>
+<text x="312.0" y="318.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="400">90</text>
+<text x="394.7" y="318.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="400">120</text>
+<text x="477.3" y="318.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="400">150</text>
+<text x="560.0" y="318.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="400">180</text>
+<text x="312.0" y="340.0" font-size="13" fill="#57606a" text-anchor="middle" font-weight="400">start rotation (degrees), bins of 30°</text>
+<text x="30.0" y="30.0" font-size="13" fill="#57606a" text-anchor="start" font-weight="400">success rate (%)</text>
+<polyline points="105.3,152.9 188.0,125.0 270.7,165.4 353.3,150.0 436.0,227.1 518.7,289.1" fill="none" stroke="#d9601a" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="105.3" cy="152.9" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="188.0" cy="125.0" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="270.7" cy="165.4" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="353.3" cy="150.0" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="436.0" cy="227.1" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="518.7" cy="289.1" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<text x="552.7" y="293.1" font-size="13" fill="#d9601a" text-anchor="start" font-weight="600">IBVS, no filter</text>
+<polyline points="105.3,50.0 188.0,50.0 270.7,50.0 353.3,50.0 436.0,164.6 518.7,256.5" fill="none" stroke="#d9601a" stroke-width="2.2" stroke-linejoin="round" />
+<circle cx="105.3" cy="50.0" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="188.0" cy="50.0" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="270.7" cy="50.0" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="353.3" cy="50.0" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="436.0" cy="164.6" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="518.7" cy="256.5" r="4" fill="#d9601a" stroke="#fcfcfb" stroke-width="1.5"/>
+<text x="552.7" y="260.5" font-size="13" fill="#d9601a" text-anchor="start" font-weight="600">IBVS + filter</text>
+<polyline points="105.3,50.0 188.0,50.0 270.7,56.4 353.3,50.0 436.0,133.3 518.7,126.1" fill="none" stroke="#2a78d6" stroke-width="2.2" stroke-linejoin="round" />
+<circle cx="105.3" cy="50.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="188.0" cy="50.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="270.7" cy="56.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="353.3" cy="50.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="436.0" cy="133.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="518.7" cy="126.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="1.5"/>
+<text x="552.7" y="130.1" font-size="13" fill="#2a78d6" text-anchor="start" font-weight="600">PBVS, no filter</text>
+<polyline points="105.3,50.0 188.0,50.0 270.7,50.0 353.3,50.0 436.0,50.0 518.7,50.0" fill="none" stroke="#0a8f6c" stroke-width="2.2" stroke-linejoin="round" />
+<circle cx="105.3" cy="50.0" r="4" fill="#0a8f6c" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="188.0" cy="50.0" r="4" fill="#0a8f6c" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="270.7" cy="50.0" r="4" fill="#0a8f6c" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="353.3" cy="50.0" r="4" fill="#0a8f6c" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="436.0" cy="50.0" r="4" fill="#0a8f6c" stroke="#fcfcfb" stroke-width="1.5"/>
+<circle cx="518.7" cy="50.0" r="4" fill="#0a8f6c" stroke="#fcfcfb" stroke-width="1.5"/>
+<text x="552.7" y="54.0" font-size="13" fill="#0a8f6c" text-anchor="start" font-weight="600">Hybrid 2.5D + filter</text>
+</svg>

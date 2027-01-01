@@ -15,9 +15,8 @@ Zero Trust dashboard → Access controls → Applications → a self-hosted appl
 - **Policy:** action Allow, include → Emails: the allow-list.
 - **Login methods:** Cloudflare account or one-time PIN (a code sent by email).
 
-The Worker's `workers.dev` and preview URLs serve the same files and are not covered by these destinations. Protect them
-with Access as well, or turn them off. Turning `workers.dev` off in the dashboard alone does not last: the next Wrangler
-deploy turns it on again unless `wrangler.jsonc` sets `workers_dev` to `false`.
+The Worker's `workers.dev` and preview URLs would serve the same files without a login, so `wrangler.jsonc` turns both off
+(`workers_dev`, `preview_urls`). Keep them off, or protect them with Access first.
 
 After a push to `main`, CI checks the live site (`scripts/seo/check-site.ts`): `/private` and its files must redirect to
 `*.cloudflareaccess.com`. The check fails until the application exists.

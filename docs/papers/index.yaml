@@ -3651,7 +3651,7 @@
 - id: doersch2023-tapir
   title: "TAPIR: Tracking Any Point with per-frame Initialization and temporal Refinement"
   authors: ["C. Doersch", "Y. Yang", "M. Vecerik", "D. Gokay", "A. Gupta", "Y. Aytar", "J. Carreira", "A. Zisserman"]
-  authorIds: [A5081047759, A5032877928, A5077133757, A5056410851, A5057909195, A5057678172]
+  authorIds: [A5081047759, A5127820416, A5032877928, A5077133757, A5127815358, A5056410851, A5057909195, A5057678172]
   year: 2023
   venue: IEEE/CVF International Conference on Computer Vision (ICCV)
   url: https://arxiv.org/pdf/2306.08637

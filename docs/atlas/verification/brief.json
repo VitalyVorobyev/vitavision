@@ -1,9 +1,9 @@
 {
   "slug": "brief",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "3d34998b71b381380be9e14d8ef39ef31e43274e34a0e327a464b1b5be63ad2f",
+  "pageHash": "6ae14e92fb0b2d78d40e41aaba52ca9ce3d6143d0dbc4034eb53b06259d17ca8",
   "sources": [
     {
       "id": "calonder2010-brief",
@@ -64,11 +64,21 @@
       "id": "rublee2011-orb",
       "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
       "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    },
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.txt",
+      "cacheHash": "1f01061064761b8e6996536e527f8f02a3625458c38908ceaac44185e21b0465"
+    },
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.pdf",
+      "cacheHash": "a6cc91aea95a13c18d7e6d1bf24aa199a2def841879d32d84a0a4198c739e574"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 36,
+    "match": 37,
     "derived": 7,
     "mismatch": 0,
     "not-in-source": 1,
@@ -362,6 +372,14 @@
       "sourceLocator": "§4, p.9",
       "sourceId": "calonder2010-brief",
       "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "relation feeds_into brisk (confidence medium); caution: BRISK keeps brightness-test bits and Hamming matching; its sampling pattern, smoothing and orientation are its own.",
+      "sourceQuote": "tion of their Hamming distance as done in BRIEF [4]: the",
+      "sourceLocator": "§3.2, p. 3; §3.3, p. 4",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -450,5 +468,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "2027-01-01: frontmatter change only, relation feeds_into brisk verified (c045). Other items carried over from 2026-12-22."
 }

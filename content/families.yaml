@@ -2,9 +2,11 @@
 # `domain` is the map region the family is drawn in; a member page may have another `domain` in its frontmatter.
 families:
   - { id: image-operators, label: "Image operators and scale", domain: image-formation, pages: [convolution, image-gradient, structure-tensor, integral-image, non-maximum-suppression, image-pyramid, scale-space] }
-  - { id: local-features, label: "Corners and local features", domain: features, pages: [feature-descriptors, feature-matching, harris-corner-detector, shi-tomasi-corner-detector, fast-corner-detector, sift, surf, brief, orb, superpoint, xfeat, superglue, lightglue, loftr] }
+  - { id: local-features, label: "Corners and local features", domain: features, pages: [local-feature-detection, feature-descriptors, harris-corner-detector, shi-tomasi-corner-detector, fast-corner-detector, sift, mser, surf, brief, orb, brisk, kaze] }
+  - { id: learned-matching, label: "Learned features and matching", domain: features, pages: [feature-matching, superpoint, superglue, loftr, lightglue, roma, xfeat] }
   - { id: edges-and-shapes, label: "Edges, lines and circles", domain: features, pages: [canny-edge-detector, trujillo-partial-area-edge, hough-transform, fitzgibbon-direct-ellipse-fit, loy-fast-radial-symmetry, ni-generalized-fast-radial-symmetry] }
-  - { id: optical-flow-and-tracking, label: "Optical flow and tracking", domain: features, pages: [optical-flow, horn-schunck, lucas-kanade, klt-tracker, black-anandan-robust-flow, raft] }
+  - { id: optical-flow, label: "Optical flow", domain: features, pages: [optical-flow, horn-schunck, lucas-kanade, black-anandan-robust-flow, raft] }
+  - { id: point-tracking, label: "Point tracking", domain: features, pages: [point-tracking, klt-tracker, tapir, cotracker] }
   - { id: chessboard-corners, label: "Chessboard corners", domain: targets, pages: [chessboard-x-corner-detection, hessian-saddle-response, chess-corners, duda-radon-corners, pyramidal-blur-aware-xcorner, yang-sub-pixel-corner-fit, rochade, rufli-blurred-checkerboard-detection, gp-checkerboard-enhancement, mate-checkerboard-detector, ccdn-checkerboard-detector, wu-deep-checkerboard-detector] }
   - { id: target-grids-and-codes, label: "Target grids and codes", domain: targets, pages: [topological-grid-recovery, shu-topological-grid, laureano-topological-chessboard, geiger-chessboard-detector, ocpad, puzzleboard, apriltag, aruco-fiducial-markers] }
   - { id: camera-models, label: "Camera models", domain: calibration, pages: [pinhole-camera-model, camera-distortion-models, kannala-brandt-model, scaramuzza-omni-calibration, mei-rives-omni-calibration, steger-tilt-lens-camera-model] }

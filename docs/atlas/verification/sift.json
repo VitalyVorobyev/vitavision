@@ -1,9 +1,9 @@
 {
   "slug": "sift",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "bbb261b97c42796c05a52716962da368607372fa370197710a421cb0c965577c",
+  "pageHash": "acdd54c54a2e93d3a10bd9843160ce649d5082cb4f936cdd892c482e674e3540",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -36,6 +36,16 @@
       "cacheHash": "d30b7b02071b1ec0f1854189e087b073619b8de22504ac8c6a6431d9f1d4368f"
     },
     {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.txt",
+      "cacheHash": "1ac1bd9844539d878e950ead3c252b05346238e5b1fbaa48d4f81256f58cd007"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.pdf",
+      "cacheHash": "bf76297e13f6064de7c7af4a02cf1183ddeacfc763e177ccc78206ff6f12b2ca"
+    },
+    {
       "id": "rublee2011-orb",
       "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
       "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
@@ -58,9 +68,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 63,
+    "match": 76,
     "derived": 8,
-    "mismatch": 0,
+    "mismatch": 2,
     "not-in-source": 3,
     "unverifiable": 0
   },
@@ -568,6 +578,110 @@
       "sourceLocator": "Bay 2006 §5; Fig. 6 (PDF p. 12)",
       "sourceId": "bay2006-surf",
       "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "relation compared_with kaze (confidence high, caution: VLFeat SIFT; KAZE keeps full resolution)",
+      "sourceQuote": "octave as done in SIFT",
+      "sourceLocator": "§4.1, p. 219; §5, Table 1. Measured peer comparison on the same images; caution correct",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "KAZE's authors evaluate against the VLFeat SIFT with four octaves and three sub-levels for both methods",
+      "sourceQuote": "same number of scales O = 4, and sublevels S = 3 for the SIFT and KAZE cases",
+      "sourceLocator": "§5, p. 222, footnote 2",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "SIFT doubles the input, blurs with Gaussians and halves the resolution at each octave",
+      "sourceQuote": "The image doubling increases the",
+      "sourceLocator": "§3, §3.3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "KAZE applies nonlinear diffusion and keeps every level at the input resolution",
+      "sourceQuote": "with the original image resolution, without performing any downsampling",
+      "sourceLocator": "§4.1, p. 219",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "SIFT: extra keypoints for secondary orientations",
+      "sourceQuote": "there will be multiple keypoints created at",
+      "sourceLocator": "§5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "KAZE: 64-D M-SURF sums, single dominant orientation",
+      "sourceQuote": "Finally, the descriptor vector of length 64 is normalized into",
+      "sourceLocator": "§4.3, p. 221",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "SIFT 2.66 and 2.77 s, KAZE 2.20 and 2.66 s; 1463 and 765 keypoints; Core 2 Duo 2.4 GHz",
+      "sourceQuote": "Core 2 Duo 2.4GHz laptop computer",
+      "sourceLocator": "Table 1, rendered p. 225",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "KAZE's diffusion runs in parallel; SIFT counts and thread counts are not given",
+      "sourceQuote": "the AOS schemes computation for each image dimension",
+      "sourceLocator": "§5.4, pp. 225-226",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Upright descriptors for both on Bikes, Iguazu, Trees and UBC",
+      "sourceQuote": "For the Bikes, Iguazu, Trees and UBC sequences, we show results for the upright",
+      "sourceLocator": "§5.2, p. 223",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Use KAZE for blurred, noisy or JPEG-compressed images, where its authors measure the largest gains",
+      "sourceQuote": "Regarding the Iguazu dataset",
+      "sourceLocator": "Figs. 4, 5",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Use SIFT when several orientations matter: they contribute significantly to matching stability",
+      "sourceQuote": "these contribute significantly to the stability of matching",
+      "sourceLocator": "§5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Use SIFT when the fine-scale keypoints of the doubled image are needed",
+      "sourceQuote": "number of stable keypoints by almost a factor of 4",
+      "sourceLocator": "§3.3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Speed does not favour SIFT in Table 1",
+      "sourceQuote": "tationally more expensive than SURF or STAR, but comparable to SIFT",
+      "sourceLocator": "§5.4, p. 225",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -660,7 +774,7 @@
       "resolution": {
         "status": "fixed",
         "ref": "lowe2004-sift §4",
-        "date": "2026-12-22"
+        "date": "2027-01-01"
       }
     },
     {
@@ -678,7 +792,7 @@
       "resolution": {
         "status": "fixed",
         "ref": "lowe2004-sift §1, §9",
-        "date": "2026-12-22"
+        "date": "2027-01-01"
       }
     },
     {
@@ -696,10 +810,61 @@
       "resolution": {
         "status": "fixed",
         "ref": "lowe2004-sift §9",
-        "date": "2026-12-22"
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c084",
+      "claim": "Repeatability values; before correction Boat 4: 28 and 40 %",
+      "location": "## When to choose SIFT over KAZE, repeatability",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Detector repeatability score for an overlap area error 50%",
+      "sourceLocator": "Fig. 4, p. 223",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "Measured on the plot: 28.7 and 40.6; the other values agree. Corrected to 29 and 41.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c085",
+      "claim": "Highest recall; before correction Graffiti KAZE 0.83-0.86",
+      "location": "## When to choose SIFT over KAZE, matching",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Recall vs 1-precision graphs for nearest neighbor matching strategy",
+      "sourceLocator": "Fig. 5, p. 224",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "Measured 0.823 to 0.854; the other values and the correspondence counts agree. Corrected to 0.82-0.86.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
       }
     }
   ],
-  "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The KAZE paper does not say whether the VLFeat SIFT ran on the doubled input image, which changes its keypoint count and time.",
+      "location": "## When to choose SIFT over KAZE",
+      "sourceQuote": "same number of scales O = 4, and sublevels S = 3 for the SIFT and KAZE cases",
+      "sourceLocator": "§5, p. 222",
+      "sourceId": "alcantarilla2012-kaze",
+      "proposedFix": "State it in the introduction of the section.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 11",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "New section \"When to choose SIFT over KAZE\", its relation and its reference verified in wave 11; the rest of the page is unchanged, items carried over from 2026-12-22 (claude-opus-5-6); 2027-01-01: prerequisite local-feature-detection added (the survey covers this page), frontmatter line only, hash refreshed"
 }

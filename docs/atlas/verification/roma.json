@@ -1,0 +1,718 @@
+{
+  "slug": "roma",
+  "kind": "model",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "169e8cc6b2b410ae733506bb5f17c0c471f988dff78b062af187f47f38a74f2b",
+  "sources": [
+    {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.txt",
+      "cacheHash": "94b31c9c88914e4891e407c350606096b5ff868b3dbc57bcdb210e7207b4b160"
+    },
+    {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.html",
+      "cacheHash": "8ad617ed63e3d33993da73e89c7f18760f899577319655c64bfc2b44c4bcf41c"
+    },
+    {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.pdf",
+      "cacheHash": "9243778869375cf98c1354ce9c6f196eee674fef12df20facb3c42539578832f"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.txt",
+      "cacheHash": "250e0f09e87c58dbe3b92493d3b0bdf2bee050c63278fe88314a81b308f3449e"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.html",
+      "cacheHash": "fc3f952255db8584f379f8dc7bb3d703a231c09d870a85db82382e4212d3452d"
+    },
+    {
+      "id": "sun2021-loftr",
+      "cacheFile": "docs/papers/.cache/sun2021-loftr.pdf",
+      "cacheHash": "d2f18e76fd92f234362f72d01ecf99d37d144f488360aca809bdeefed7fd2cef"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 45,
+    "derived": 4,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 12
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "RoMa takes two images and returns a dense warp from A to B with a certainty for every pixel of A",
+      "sourceQuote": "to estimate a dense warp",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "It addresses feature matching under large changes of scale, illumination, viewpoint and texture",
+      "sourceQuote": "challenging real-world changes in scale, illumination, viewpoint, and texture",
+      "sourceLocator": "Fig. 1",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Coarse features come from frozen DINOv2, fine features from a separate convolutional network",
+      "sourceQuote": "leveraging a frozen DINOv2",
+      "sourceLocator": "§1, p. 2; §3.2",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The coarse match is predicted as probabilities over anchor positions, so one pixel can keep several candidates",
+      "sourceQuote": "which enables it to express multimodality",
+      "sourceLocator": "Abstract",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "LoFTR: detector-free matching on a coarse grid that returns a selected list of matches",
+      "sourceQuote": "and further enforce the mutual nearest neighbor (MNN) criteria",
+      "sourceLocator": "§3.3",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Warp, certainty (matchability score) and joint p(xA,xB)=p(xB|xA)p(xA)",
+      "sourceQuote": "yields the joint distribution",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The two-stage layout of coarse global matching and warp refinement is taken from DKM",
+      "sourceQuote": "as our baseline",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "DINOv2 ViT-L/14, patch tokens, 1024-d, projected to 512-d, stride 14",
+      "sourceQuote": "with patch size 14 and dimension 1024",
+      "sourceLocator": "supp. §B",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "VGG19 at strides 1, 2, 4, 8 with 64, 128, 256, 512 channels projected to 9, 64, 256, 512",
+      "sourceQuote": "by taking the outputs of the layer before each",
+      "sourceLocator": "supp. §B",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Gaussian Process match encoder; 512-d posterior embedding of coordinates in B",
+      "sourceQuote": "the GP predicts a posterior over embedded coordinates in the other image",
+      "sourceLocator": "supp. §B",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "5 refiners at strides 14, 8, 4, 2, 1; each 8 convolutional blocks; offsets to warp and certainty logit",
+      "sourceQuote": "The refiners predict a residual offset for the estimated warp, and a logit offset for the certainty",
+      "sourceLocator": "§3.1; supp. §B",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Exponential cosine kernel, inverse temperature 10 in the paper",
+      "sourceQuote": "with inverse temperature 10",
+      "sourceLocator": "supp. §B",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Decoder: 5 ViT blocks, 8 heads, hidden size 1024, MLP size 4096; 4096 anchors and a certainty per location",
+      "sourceQuote": "5 ViT blocks, with 8 heads, hidden size",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "No position encoding; ConvNet coarse decoders overfitted to the training resolution and over-relied on locality; propagation by feature similarity only was more robust",
+      "sourceQuote": "we found that the model became significantly more robust",
+      "sourceLocator": "§3.3, Decoder Architecture",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Correlation size 0, 0, 5, 7, 15 at strides 1, 2, 4, 8, 14; input also feature maps and an encoding of the previous warp",
+      "sourceQuote": "as well as a linear encoding of the previous warp",
+      "sourceLocator": "supp. §B",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Warp upsampled bilinearly between refiners, gradients detached",
+      "sourceQuote": "upsample the warp bilinearly to match the resolution of the finer stride",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The paper sums the refinement loss over strides 1, 2, 4 and 8",
+      "sourceQuote": "We sum over all fine scales to get the loss",
+      "sourceLocator": "§3.4, p. 6, i in {0,1,2,3}",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "DINOv2 is frozen; main benefit less overfitting to the training set; lower compute and memory are the others",
+      "sourceQuote": "keeping the representations fixed reduces overfitting to the training set",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Probe: one trained linear layer and a kernel nearest-neighbour matcher, 448x448; Robustness = matches with error below 32 px",
+      "sourceQuote": "matches with an error lower than",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Table 1: VGG19 87.6 / 43.2, ResNet-50 60.2 / 57.5, DINOv2 27.1 / 85.6",
+      "sourceQuote": "Evaluation of frozen features on MegaDepth",
+      "sourceLocator": "Table 1 (rendered page 4)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Mixture over K = 64x64 anchors; uniform base distribution; no overlap and no holes",
+      "sourceQuote": "This ensures that there is no overlap between anchors and no holes in the cover",
+      "sourceLocator": "§3.3 Eq. (8), footnote 2",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "ToWarp: probability-weighted mean over the argmax anchor and its left, right, top and bottom neighbours",
+      "sourceQuote": "followed by a local adjustment which can be seen as a local softargmax",
+      "sourceLocator": "§3.3 Eq. (9)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "q = N(0, s^2 I) * p(.;0); multimodal at motion boundaries, locally unimodal in refinement; a distant initial estimate calls for a robust loss",
+      "sourceQuote": "It is therefore motivated to use a robust regression loss for this stage",
+      "sourceLocator": "§3.4 Eq. (10)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Coarse loss: -log pi at the nearest anchor plus lambda times binary cross-entropy on the matchability",
+      "sourceQuote": "that controls the weighting of the marginal compared to that of the conditional",
+      "sourceLocator": "§3.4 Eqs. (11)-(14)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Generalised Charbonnier loss with alpha = 0.5 on the residual, s = 2^i c, c = 0.03; the paper prints s without the square",
+      "sourceQuote": "In practice, we choose",
+      "sourceLocator": "§3.4 Eqs. (15)-(18), rendered page 6",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Total loss L_coarse + L_fine with no tuned weight between them",
+      "sourceQuote": "we do not need to tune any scaling between",
+      "sourceLocator": "§3.4 Eq. (19)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Samples weighted by the reciprocal of a kernel density estimate; 10,000 matches; more samples in less certain regions",
+      "sourceQuote": "by reweighting the samples with the reciprocal of the KDE",
+      "sourceLocator": "supp. §F; §4.3",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The snippet (to_warp, robust_loss, bumps) follows Eq. (9) and the robust loss",
+      "sourceQuote": "the four closest anchors on the left, right, top, and bottom",
+      "sourceLocator": "§3.3 Eq. (9)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Random pairs from MegaDepth and ScanNet without the test scenes; warps from dense depth; learning rates 1e-4 and 5e-6 at batch size 8",
+      "sourceQuote": "excluding the scenes used for testing",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "560x560 for the final model, 448x448 for the ablation",
+      "sourceQuote": "for the final method we trained on a resolution of",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Paper: the ScanNet-1500 model is trained on the ScanNet training set; all other evaluation uses a model trained only on MegaDepth",
+      "sourceQuote": "All other evaluation is done on a model trained only on MegaDepth",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Ablation on validation pairs of MegaDepth scenes 0015 and 0022; 100-PCK, lower is better",
+      "sourceQuote": "The validation set is made from random pairs from",
+      "sourceLocator": "§4.1, p. 6",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The same scenes form the MegaDepth-1500 test set",
+      "sourceQuote": "which consists of 1500 pairs from scene 0015",
+      "sourceLocator": "§4.3, p. 8",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "All 24 values of Table 2 and the order of the setups",
+      "sourceQuote": "We systematically investigate the impact of our contributions",
+      "sourceLocator": "Table 2 (rendered page 6)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "198.8 ms per pair against 186.3 ms for DKM at 560x560, batch 8, RTX6000",
+      "sourceQuote": "We observe a modest 7% increase in runtime from",
+      "sourceLocator": "§4.5, p. 8",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "DKM: one ResNet-50 encoder, ConvNet decoder that regresses the warp, non-robust regression losses",
+      "sourceQuote": "use a non-robust regression loss for the coarse matching as well as for the refinement",
+      "sourceLocator": "§1, p. 2; §3.1; §3.2",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Pose error is the larger of the rotational and translational errors; AUC integrates recall up to the threshold and divides by it",
+      "sourceQuote": "The error per pair is the maximum of the rotational and translational error",
+      "sourceLocator": "supp. §D",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "All WxBS rows use MAGSAC++ in OpenCV; version 1.1; mAA at 10 px: RoMa 80.1, DKM 58.9, LoFTR 55.4",
+      "sourceQuote": "as implemented in OpenCV",
+      "sourceLocator": "§4.3; Table 4 (rendered page 7)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "MegaDepth-1500 AUC: RoMa 62.6 / 76.7 / 86.3, PMatch 61.4 / 75.7 / 85.7, DKM 60.4 / 74.9 / 85.1, LoFTR 52.8 / 69.2 / 81.2, RANSAC threshold 0.5",
+      "sourceQuote": "and use a RANSAC threshold of 0.5",
+      "sourceLocator": "§4.3; Table 5 (rendered page 7)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "ScanNet-1500 AUC: RoMa 31.8 / 53.4 / 70.9, DKM 29.4 / 50.7 / 68.3, LoFTR 22.1 / 40.8 / 57.6",
+      "sourceQuote": "We follow the evaluation in SuperGlue",
+      "sourceLocator": "§4.3; Table 6 (rendered page 7)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "IMC2022 mAA@10 88.0; best earlier method ASpanFormer 83.8; hidden test set of street-view images",
+      "sourceQuote": "with the task to estimate the fundamental matrix between them",
+      "sourceLocator": "§4.3; Table 3 (rendered page 7)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "InLoc 60.6 / 79.3 / 89.9 (DUC1) and 66.4 / 83.2 / 87.8 (DUC2); DKM has the same 87.8",
+      "sourceQuote": "We report the percentage of query images localized within",
+      "sourceLocator": "§4.4; Table 8",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Limitations: supervised correspondences limit usable data, frozen features as the remedy; dense matching is an indirect target",
+      "sourceQuote": "which limits the amount of usable data",
+      "sourceLocator": "§5, p. 8",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Reference list and frontmatter: DINOv2 entry",
+      "sourceQuote": "DINOv2: Learning Robust Visual Features without Supervision",
+      "sourceLocator": "title page",
+      "sourceId": "oquab2023-dinov2",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Prerequisites feature-matching and attention-mechanism; symmetric relation with LoFTR is hosted on the LoFTR page",
+      "sourceQuote": "Dense feature matching methods",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c030",
+      "claim": "d l/dr = (r/2)(r^2+s^2)^(-3/4); linear for small r, peak at sqrt(2) s, tail (1/2) r^(-1/2)",
+      "sourceQuote": "but globally decays with",
+      "sourceLocator": "Fig. 4 caption",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true,
+      "note": "Differentiated by hand; finite differences agree to 2e-10; numerical peak 0.042427 for s = 0.03 against sqrt(2)*0.03 = 0.042426; tail agrees with |x|^(-1/2) of Fig. 4. Correct."
+    },
+    {
+      "id": "c032",
+      "claim": "1e-4 at 560 px is 0.028 px, so 0.03 reads as pixels at the training resolution",
+      "sourceQuote": "In practice, we choose",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true,
+      "note": "1e-4 * 560/2 = 0.028. The page marks it as derived and as a reading. Correct."
+    },
+    {
+      "id": "c038",
+      "claim": "In the bimodal case a mean over all anchors gives x = -0.17",
+      "sourceQuote": "followed by a local adjustment which can be seen as a local softargmax",
+      "sourceLocator": "§3.3",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true,
+      "note": "Snippet run as printed: all printed values agree with its comments; mean over all anchors -0.1719; border and corner inputs stay inside the grid; zero residual gives zero gradient and loss sqrt(s). Correct."
+    },
+    {
+      "id": "c052",
+      "claim": "Coarse grid of 32x32 at 448 and 40x40 at 560",
+      "sourceQuote": "with patch size 14 and dimension 1024",
+      "sourceLocator": "supp. §B",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true,
+      "note": "448/14 = 32, 560/14 = 40. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c013",
+      "claim": "The official code uses a temperature of 0.2, which is an inverse temperature of 5",
+      "location": "match encoder",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "kernel_temperature = 0.2; CosKernel returns exp((c-1)/T). Correct, same at a274747.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 romatch/models/model_zoo/roma_models.py, matcher.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c016",
+      "claim": "The paper does not say which image's DINOv2 features enter the decoder; the official code uses those of A",
+      "location": "decoder",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Paper §3.3 says only \"projected DINOv2 features\"; the code passes f1_s, the features of the first image. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 romatch/models/matcher.py, Decoder.forward",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c020",
+      "claim": "The official code also applies the refinement loss to the stride-14 refiner, with scale 16c",
+      "location": "refiners",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "RobustLosses.forward loops over all scales including 16 and sets cs = c*scale. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 romatch/losses/robust_loss.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c028",
+      "claim": "The paper gives no value for lambda. The official code uses 0.01 on MegaDepth batches and 0 on ScanNet batches.",
+      "location": "Coarse loss",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The page said 0.01 without the ScanNet case; experiments/roma_indoor.py sets ce_weight=0.0 for the ScanNet loss. Corrected.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Parskatt/RoMa@77f8d68 experiments/roma_indoor.py, train_roma_outdoor.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c031",
+      "claim": "The official code has the square and uses c = 1e-4 in coordinates normalised to [-1,1]",
+      "location": "loss paragraph",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "reg_loss = cs^a ((x/cs)^2+1)^(a/2) with a = 0.5, which equals (x^2+cs^2)^(1/4); c = 1e-4. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 romatch/losses/robust_loss.py, experiments/train_roma_outdoor.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c033",
+      "claim": "A certainty cross-entropy of the same scale is added; the official code weights it like the coarse one",
+      "location": "loss paragraph",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Paper Eq. (18) adds the term without a weight; the code applies the same ce_weight to both. The page did not say so; added.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Parskatt/RoMa@77f8d68 romatch/losses/robust_loss.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c036",
+      "claim": "The official code sets certainties above 0.05 to 1, draws four times the target number by certainty and resamples by inverse density; the MegaDepth-1500 script uses 5,000 matches and 0.5 px on images with a long side of 1200",
+      "location": "sampling paragraph",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "sample_thresh = 0.05, expansion_factor = 4, p = 1/(density+1) (with a floor for isolated matches); scale 1200/max(w,h), threshold 0.5 divided by the mean focal length. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 romatch/models/matcher.py, romatch/benchmarks/megadepth_pose_estimation_benchmark.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c039",
+      "claim": "The official code offsets a flat anchor index and clamps only at the ends, so a right-border anchor takes an anchor of the next row",
+      "location": "after the code block",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "cls_to_flow_refine: stack(mode-1, mode, mode+1, mode-res, mode+res).clamp(0, C-1). Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 romatch/utils/utils.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "Repository: the indoor script alternates MegaDepth and ScanNet batches; the first author states in issue 114 that the ScanNet-1500 results come from a model trained on both",
+      "location": "Training",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Script alternates train_k_steps on both loaders. Issue 114, comment by the owner: \"Results on scannet1500 are from model trained on megadepth+scannet (indoor)\". Both statements stand with their origins. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa issue 114; experiments/roma_indoor.py at 77f8d68",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "AdamW, 250,000 steps of batch 32; VGG19 with batch normalisation from ImageNet weights, trained; the indoor script warns that the code is not tested for training",
+      "location": "Training",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "N = 32 * 250000, AdamW, VGG19_BN_Weights.IMAGENET1K_V1, warn(...). Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 experiments/roma_indoor.py, romatch/models/encoders.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c049",
+      "claim": "The outdoor model at a274747 ran at 672x672 and then ran the refiners of strides 8 to 1 again at 1344x1344; the indoor model ran at 560x560 without a second pass",
+      "location": "Complexity",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "model_zoo: 14*8*6 = 672, upsample_preds=True, upsample_res 14*16*6 = 1344; indoor 14*8*5 = 560, upsample_preds=False; commit date 2023-10-12. The second pass uses scales 8, 4, 2, 1 only, the page said \"the refiners\". Corrected.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Parskatt/RoMa@a274747 roma/models/model_zoo/__init__.py, roma/models/matcher.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "At the pinned commit the default is 560 followed by 864, the evaluation script sets 672 and 1344; the code matches in both directions",
+      "location": "Complexity",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "roma_outdoor(coarse_res=560, upsample_res=864, symmetric=True); eval_roma_outdoor.py sets 672 and 1344. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 romatch/models/model_zoo/__init__.py, experiments/eval_roma_outdoor.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "The paper gives no parameter count, FLOPs or memory use, and does not mention the second pass",
+      "location": "Complexity",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": null,
+      "note": "Checked over all 14 pages. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "edstedt2024-roma, arXiv v2, pp. 1-14",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "MIT for all code except DINOv2 (Apache 2.0); no separate licence for the released weights",
+      "location": "# Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "README: \"All our code except DINOv2 is MIT license. DINOv2 has an Apache 2 license\"; LICENSE is MIT. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "Parskatt/RoMa@77f8d68 README.md, LICENSE",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "full verification against the paper (arXiv v2), the repository at 77f8d68 and a274747; snippet run with border, bimodal and zero-residual input; four corrections: lambda on ScanNet batches, weight of the refinement certainty loss, refiners re-run at strides 8 to 1, PMatch as the next best MegaDepth row"
+}

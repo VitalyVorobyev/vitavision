@@ -19,6 +19,10 @@ relations:
     target: lightglue
     confidence: high
     caution: "Different paradigm: LoFTR is detector-free dense; LightGlue is detector-based sparse with adaptive depth. LoFTR wins in textureless regions; LightGlue on speed (~8× faster, Lindenberger Fig. 1)."
+  - type: compared_with
+    target: roma
+    confidence: medium
+    caution: "LoFTR returns matches selected on a coarse grid and refined; RoMa returns a warp and a certainty for every pixel. Run times were not measured together."
 sources:
   primary: sun2021-loftr
   references:
@@ -26,6 +30,7 @@ sources:
     - detone2018-superpoint
     - potje2024-xfeat
     - lindenberger2023-lightglue
+    - edstedt2024-roma
     - he2016-resnet
     - katharopoulos2020-linear-attention
   notes: |
@@ -142,6 +147,23 @@ Official PyTorch release under Apache-2.0; the README links the pretrained weigh
 - Slower per pair than sparse SuperPoint+SuperGlue at modest keypoint counts: 116 ms (LoFTR-DS) or 130 ms (LoFTR-OT) per 640×480 pair on RTX 2080Ti, whereas SuperGlue at 512 keypoints runs at approximately 69 ms on GTX 1080. The newer SuperPoint+[LightGlue](/atlas/lightglue) widens this gap further — Lindenberger et al. Fig. 1 reports accuracy approaching LoFTR at about 8× the speed in typical outdoor conditions.
 - Two separate model weights exist for indoor (ScanNet) and outdoor (MegaDepth) scenes; inference-time domain mismatch between trained weights and scene type degrades performance.
 
+## When to choose LoFTR over RoMa
+
+[RoMa](/atlas/roma) (Edstedt 2024) is a dense matcher. It returns a warp and a certainty for every pixel, and a sparse set is sampled from them for pose estimation. LoFTR selects its matches itself: mutual nearest neighbours on the coarse grid above a confidence threshold, each refined in image $B$.
+
+| | LoFTR (2021) | RoMa (2024) |
+|---|---|---|
+| Output | selected list of matches | warp and certainty for every pixel |
+| Feature encoders | one shared CNN with FPN, for coarse and fine maps | frozen DINOv2 ViT-L/14 for coarse, VGG19 for fine |
+| MegaDepth-1500 pose AUC at 5° / 10° / 20° | 52.8 / 69.2 / 81.2 | 62.6 / 76.7 / 86.3 |
+| ScanNet-1500 pose AUC at 5° / 10° / 20° | 22.1 / 40.8 / 57.6 | 31.8 / 53.4 / 70.9 |
+| IMC2022 mAA@10 | 78.3 | 88.0 |
+| WxBS mAA at 10 px | 55.4 | 80.1 |
+
+The four benchmark rows are all reported in the RoMa paper (Tables 3 to 6). Its two LoFTR pose rows equal the LoFTR-DS results of the LoFTR paper (Tables 2 and 3). The RoMa paper does not say how the LoFTR values on IMC2022 and WxBS were obtained, and gives no test image sizes for these tables. The LoFTR indoor model is trained on ScanNet. For RoMa, the paper names the ScanNet training set, and the first author states in [issue 114](https://github.com/Parskatt/RoMa/issues/114) of the repository that the ScanNet-1500 results come from a model trained on MegaDepth and ScanNet. Neither paper measures the two run times together, so speed is not ranked here.
+
+Choose LoFTR when (1) a thresholded match list is wanted directly from the network, without a sampling step; (2) one CNN encoder is preferred to a frozen foundation model plus a second network. Choose RoMa when (1) pose accuracy on the benchmarks above decides; (2) a position and a certainty are needed at every pixel.
+
 # References
 
 1. J. Sun, Z. Shen, Y. Wang, H. Bao, X. Zhou. *LoFTR: Detector-Free Local Feature Matching with Transformers.* CVPR, 2021. [arXiv 2104.00680](https://arxiv.org/pdf/2104.00680)
@@ -149,3 +171,4 @@ Official PyTorch release under Apache-2.0; the README links the pretrained weigh
 3. D. DeTone, T. Malisiewicz, A. Rabinovich. *SuperPoint: Self-Supervised Interest Point Detection and Description.* CVPR Workshops, 2018. [arXiv 1712.07629](https://arxiv.org/abs/1712.07629)
 4. G. Potje, F. Cadar, A. Araujo, R. Martins, E. R. Nascimento. *XFeat: Accelerated Features for Lightweight Image Matching.* CVPR, 2024. [arXiv 2404.19174](https://arxiv.org/pdf/2404.19174)
 5. P. Lindenberger, P. Sarlin, M. Pollefeys. *LightGlue: Local Feature Matching at Light Speed.* ICCV, 2023. [arXiv 2306.13643](https://arxiv.org/pdf/2306.13643)
+6. J. Edstedt, Q. Sun, G. Bökman, M. Wadenbäck, M. Felsberg. *RoMa: Robust Dense Feature Matching.* CVPR, 2024. [arXiv 2305.15404](https://arxiv.org/pdf/2305.15404)

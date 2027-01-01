@@ -9,7 +9,7 @@ author: "Vitaly Vorobyev"
 difficulty: intermediate
 arch_family: cnn
 params: "~1.3M (estimate; not stated in paper)"
-prerequisites: [image-gradient]
+prerequisites: [local-feature-detection, image-gradient]
 failureModes: []
 relations:
   - type: compared_with

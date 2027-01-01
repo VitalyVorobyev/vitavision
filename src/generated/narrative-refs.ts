@@ -455,6 +455,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "finding-a-chessboard",
       "title": "Finding a Chessboard"
+    },
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
     }
   ],
   "hessian-saddle-response": [
@@ -559,6 +563,114 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "finding-a-chessboard",
       "title": "Finding a Chessboard"
+    }
+  ],
+  "klt-tracker": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    }
+  ],
+  "mser": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    }
+  ],
+  "sift": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
+    },
+    {
+      "slug": "where-did-the-inductive-bias-go",
+      "title": "Where Did the Inductive Bias Go?"
+    }
+  ],
+  "local-feature-detection": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    }
+  ],
+  "kaze": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    }
+  ],
+  "brief": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    },
+    {
+      "slug": "vision-under-a-latency-budget",
+      "title": "Vision Under a Latency Budget"
+    }
+  ],
+  "brisk": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    }
+  ],
+  "superpoint": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
+    }
+  ],
+  "superglue": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
+    }
+  ],
+  "loftr": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    },
+    {
+      "slug": "the-geometry-pipeline-collapses",
+      "title": "The Geometry Pipeline Collapses"
+    }
+  ],
+  "roma": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    }
+  ],
+  "point-tracking": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    }
+  ],
+  "tapir": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
+    }
+  ],
+  "cotracker": [
+    {
+      "slug": "finding-the-same-point-again",
+      "title": "Finding the Same Point Again"
     }
   ],
   "svd-null-space": [
@@ -1329,22 +1441,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "The Geometry Pipeline Collapses"
     }
   ],
-  "sift": [
-    {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
-    },
-    {
-      "slug": "where-did-the-inductive-bias-go",
-      "title": "Where Did the Inductive Bias Go?"
-    }
-  ],
-  "superpoint": [
-    {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
-    }
-  ],
   "xfeat": [
     {
       "slug": "the-geometry-pipeline-collapses",
@@ -1353,18 +1449,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "vision-under-a-latency-budget",
       "title": "Vision Under a Latency Budget"
-    }
-  ],
-  "superglue": [
-    {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
-    }
-  ],
-  "loftr": [
-    {
-      "slug": "the-geometry-pipeline-collapses",
-      "title": "The Geometry Pipeline Collapses"
     }
   ],
   "lightglue": [
@@ -1389,12 +1473,6 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "the-geometry-pipeline-collapses",
       "title": "The Geometry Pipeline Collapses"
-    }
-  ],
-  "brief": [
-    {
-      "slug": "vision-under-a-latency-budget",
-      "title": "Vision Under a Latency Budget"
     }
   ],
   "mobilenetv2": [
@@ -1831,6 +1909,86 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
       {
         "slug": "chessboard-x-corner-detection",
         "title": "Chessboard X-Corner Detection",
+        "step": 7
+      }
+    ]
+  },
+  "finding-the-same-point-again": {
+    "title": "Finding the Same Point Again",
+    "pages": [
+      {
+        "slug": "harris-corner-detector",
+        "title": "Harris Corner Detector",
+        "step": 1
+      },
+      {
+        "slug": "klt-tracker",
+        "title": "Kanade-Lucas-Tomasi Feature Tracker",
+        "step": 1
+      },
+      {
+        "slug": "local-feature-detection",
+        "title": "Local Feature Detection",
+        "step": 2
+      },
+      {
+        "slug": "sift",
+        "title": "SIFT: Scale-Invariant Feature Transform",
+        "step": 2
+      },
+      {
+        "slug": "mser",
+        "title": "MSER: Maximally Stable Extremal Regions",
+        "step": 2
+      },
+      {
+        "slug": "kaze",
+        "title": "KAZE Features",
+        "step": 2
+      },
+      {
+        "slug": "brief",
+        "title": "BRIEF: Binary Robust Independent Elementary Features",
+        "step": 4
+      },
+      {
+        "slug": "brisk",
+        "title": "BRISK",
+        "step": 4
+      },
+      {
+        "slug": "superpoint",
+        "title": "SuperPoint",
+        "step": 5
+      },
+      {
+        "slug": "superglue",
+        "title": "SuperGlue",
+        "step": 5
+      },
+      {
+        "slug": "loftr",
+        "title": "LoFTR",
+        "step": 6
+      },
+      {
+        "slug": "roma",
+        "title": "RoMa",
+        "step": 6
+      },
+      {
+        "slug": "point-tracking",
+        "title": "Point Tracking",
+        "step": 7
+      },
+      {
+        "slug": "tapir",
+        "title": "TAPIR",
+        "step": 7
+      },
+      {
+        "slug": "cotracker",
+        "title": "CoTracker",
         "step": 7
       }
     ]

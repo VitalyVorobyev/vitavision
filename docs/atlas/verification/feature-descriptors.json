@@ -1,9 +1,9 @@
 {
   "slug": "feature-descriptors",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "c41a79da0710a306829518fff4327c15d90e9a1dbb1897360f19a00ad1a13882",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "b0bc3bb775ea68299cdf0e08654483dbb0c8fdcd74358820aa5a509118161c8c",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -44,25 +44,47 @@
       "id": "rublee2011-orb",
       "cacheFile": "docs/papers/.cache/rublee2011-orb.pdf",
       "cacheHash": "1b2018118468edf9f29fea42ad1cf9579ff3cd63a7c4e836bfc18d16cacd95b7"
+    },
+    {
+      "id": "mikolajczyk2005-descriptors",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-descriptors.txt",
+      "cacheHash": "4674563a088b599a553873d675582895c461a0f53d400baacf40288e79fd866e"
+    },
+    {
+      "id": "mikolajczyk2005-descriptors",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-descriptors.pdf",
+      "cacheHash": "55b436f471f9b1acb3f538a657278901457e137423220f2e9af663cf99d770f2"
+    },
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.txt",
+      "cacheHash": "1f01061064761b8e6996536e527f8f02a3625458c38908ceaac44185e21b0465"
+    },
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.pdf",
+      "cacheHash": "a6cc91aea95a13c18d7e6d1bf24aa199a2def841879d32d84a0a4198c739e574"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.txt",
+      "cacheHash": "1ac1bd9844539d878e950ead3c252b05346238e5b1fbaa48d4f81256f58cd007"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.pdf",
+      "cacheHash": "bf76297e13f6064de7c7af4a02cf1183ddeacfc763e177ccc78206ff6f12b2ca"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 51,
-    "derived": 5,
+    "match": 81,
+    "derived": 8,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
-    {
-      "id": "c001",
-      "claim": "Matching is performed by nearest-neighbour search under the descriptor's native distance — Euclidean ($L_2$) for float vectors, Hamming for binary strings.",
-      "sourceQuote": "with minimum Euclidean distance for the invariant descriptor vector as was described in",
-      "sourceLocator": "Lowe 2004, §7.1 Keypoint matching",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true
-    },
     {
       "id": "c002",
       "claim": "the invariance goal is that ||phi(I1) - phi(I2)|| is small when I1 and I2 depict the same physical point under viewpoint change, illumination change, or noise",
@@ -462,6 +484,254 @@
       "sourceLocator": "Rublee 2011, §4.4",
       "sourceId": "rublee2011-orb",
       "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "With an affine-covariant detector the support region is an ellipse, mapped to a circle before description; Mikolajczyk and Schmid use a measurement region three times larger than the detected one.",
+      "sourceQuote": "description, the measurement region is three times larger",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Descriptors are compared under a distance suited to the descriptor: commonly Euclidean for float histograms, Mahalanobis for filter responses and moments, Hamming for binary strings.",
+      "sourceQuote": "computed with the Mahalanobis distance for steerable",
+      "sourceLocator": "§3.2 Distance measure, p. 1619 (Euclidean for the five histogram-based descriptors, same paragraph); Hamming: Calonder 2010 §3, BRISK §3.3",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Matches are selected by nearest neighbour, by the ratio of the two nearest distances, or by a distance threshold alone.",
+      "sourceQuote": "except that the thresholding is applied to the distance ratio",
+      "sourceLocator": "§4.1.1, p. 1622",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "GLOH replaces SIFT's square grid by 17 log-polar cells with 16 orientations (272 bins), reduced to 128 by PCA.",
+      "sourceQuote": "angular direction, which results in 17 location bins. Note",
+      "sourceLocator": "§3.2 GLOH, p. 1619 (1 + 2 x 8 = 17; 17 x 16 = 272)",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Low-dimensional families use filter responses or moments (steerable filters, differential invariants, complex filters, gradient moments).",
+      "sourceQuote": "fourth order, that is, the descriptor has dimension 14. Fig. 2a",
+      "sourceLocator": "§3.2, p. 1619; §5: 'The best low-dimensional descriptors are gradient moments and steerable filters'",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "KAZE uses the 64-value M-SURF descriptor: in its nonlinear scale space, the first derivatives and their absolute values are summed over 4 x 4 subregions around the keypoint.",
+      "sourceQuote": "into 4 × 4 subregions of size 9σi × 9σi with an overlap of 2σi . The derivative responses",
+      "sourceLocator": "§4.3 Building the Descriptor; d_v = (sum Lx, sum Ly, sum |Lx|, sum |Ly|), 4 x 16 = 64",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "BRISK samples a fixed pattern of N = 60 points on circles concentric with the keypoint, scaled to the keypoint's scale.",
+      "sourceQuote": "Figure 3. The BRISK sampling pattern with N = 60 points: the small",
+      "sourceLocator": "§3.2.1, Fig. 3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Each point is smoothed in proportion to the spacing of the points on its circle.",
+      "sourceQuote": "sian smoothing with standard deviation σi proportional to",
+      "sourceLocator": "§3.2.1",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Point pairs that are far apart give an orientation alpha from the average of their local intensity gradients.",
+      "sourceQuote": "The long-distance pairs are used for this computation, based",
+      "sourceLocator": "§3.2.1 Eqs. (1), (3), (4)",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "The pattern is rotated by alpha, and every pair of nearby points gives one brightness comparison, 512 bits in total, matched by Hamming distance.",
+      "sourceQuote": "a bit-string of length 512. The bit-string of BRIEF64 also",
+      "sourceLocator": "§3.2.2 Eq. (5); §3.3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "They measure how many true region correspondences a descriptor recovers and at what share of false matches; the images are related by a homography: the scene is planar or the camera position is fixed.",
+      "sourceQuote": "during acquisition. The images are, therefore, always",
+      "sourceLocator": "§3.3.1, p. 1620 ('related by a homography')",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "For scale- and affine-covariant detectors the measurement region is three times larger than the detected region. Harris points keep a fixed 41 x 41 pixel window.",
+      "sourceQuote": "region is a fixed size neighborhood of 41",
+      "sourceLocator": "§3.1.1 Harris points; §3.1.2 'This factor is used for all scale and affine detectors'",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "The region is mapped to a circular patch of size 41 pixels; a larger region is smoothed first with a Gaussian whose standard deviation is the ratio of the two sizes.",
+      "sourceQuote": "measurement/normalized region size. Spin images, differ-",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Spin images, differential invariants and complex filters are rotation invariant by construction; for the others the patch is rotated to the dominant gradient orientation.",
+      "sourceQuote": "direction of the dominant gradient orientation, which is",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Illumination change is modelled as aI(x) + b and removed by normalising the patch with the mean and standard deviation of its intensities.",
+      "sourceQuote": "patch is normalized with mean and standard deviation of",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Two regions correspond, and a match between them is correct, when eps_S < 0.5. Every other match is false.",
+      "sourceQuote": "than 50 percent of the region union, that is",
+      "sourceLocator": "§3.3.2, p. 1620; correspondences 'determined with the same criterion'",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "recall = # correct matches / # correspondences",
+      "sourceQuote": "the number of correctly matched regions with respect to the",
+      "sourceLocator": "§3.3.2, p. 1620 (equation read on the page image)",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "1 - precision = # false matches / (# correct matches + # false matches)",
+      "sourceQuote": "The number of false matches relative to the total number",
+      "sourceLocator": "§3.3.2, p. 1620 (equation read on the page image; the paper's example 3708, 0.3, 0.6 gives 1112 and 1668)",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "A curve is traced by sweeping the threshold t of one of three matchers: distance threshold, nearest neighbour under that threshold, nearest neighbour under a threshold on the distance ratio.",
+      "sourceQuote": "matches. The value of t is varied to obtain the curves. The",
+      "sourceLocator": "§3.3.2, p. 1620; §4.1.1, p. 1622",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Ten descriptors on Harris- and Hessian-based regions, mostly threshold matching; the authors report GLOH as best in most tests, closely followed by SIFT.",
+      "sourceQuote": "In most of the tests, GLOH obtains the best results, closely",
+      "sourceLocator": "§5, p. 1629; 10 descriptors §3.2; threshold matching §4.1.1",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "SIFT is ahead in the textured viewpoint and blur tests.",
+      "sourceQuote": "structured scene and SIFT obtains the best results for the",
+      "sourceLocator": "§4.1.4, p. 1624, Figs. 7c, 7d; §4.4 'SIFT gives the largest number of matches', Fig. 10b",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "SIFT is ahead on Harris-Laplace regions under scale change for 1-precision above 0.1.",
+      "sourceQuote": "and shape context obtain better results that GLOH if 1-",
+      "sourceLocator": "§4.2, p. 1625, Figs. 8b, 8d",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Each curve comes from one image pair, with correct matches defined by eps_S < 0.5.",
+      "sourceQuote": "than 50 percent of the region union, that is",
+      "sourceLocator": "§3.3.1 'we display the results for image pairs from Fig. 3'; §3.3.2",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Low-dimensional descriptors (steerable filters 14 values, gradient moments 20, complex filters 15, differential invariants 8): gradient moments and steerable filters performed best, below the SIFT-based descriptors.",
+      "sourceQuote": "and y directions. This results in a 20-dimensional descrip-",
+      "sourceLocator": "§3.2 dimensions, p. 1619; §5 and abstract for the ranking",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "On image rotation with fixed-size Harris patches the moments scored low.",
+      "sourceQuote": "obtain a low score for this scene type. The applied",
+      "sourceLocator": "§4.3, p. 1625, Fig. 9a (and Fig. 9b: moments fail)",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Results were slightly but systematically better on Hessian-based than on Harris-based regions, which the authors attribute to higher accuracy of the regions.",
+      "sourceQuote": "slightly but systematically better on Hessian regions than",
+      "sourceLocator": "§5, p. 1629",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "On one structured viewpoint pair with Hessian-Affine regions, GLOH did best with 128 PCA components, slightly worse with 40 and much worse with all 272 dimensions.",
+      "sourceQuote": "40 eigenvectors are used (gloh - 40) and much lower for all",
+      "sourceLocator": "§4.1.3, p. 1624, Fig. 6b",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "The study does not include BRIEF, ORB, BRISK, SURF, HOG or descriptors computed by neural networks, and does not test the difference-of-Gaussian detector.",
+      "sourceQuote": "10 different descriptors: SIFT [25], gradient location and",
+      "sourceLocator": "§3.2 (complete list), §3.1.1 (five detectors, no DoG)",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "ORB and BRISK are both binary and rotation-invariant, and differ in how the tests are chosen and the orientation is found.",
+      "sourceQuote": "descriptor dk is assembled by performing all the short-",
+      "sourceLocator": "BRISK §3.2.1-3.2.2 (distance-selected pairs, long-pair gradients); Rublee 2011 §3.2, §4.3 (learned tests, intensity centroid)",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "brisk — fixed concentric sampling pattern; 512 bits; orientation from long-distance point pairs; paired with its own scale-space FAST detector.",
+      "sourceQuote": "Initially, the FAST 9-16 detector is applied on each oc-",
+      "sourceLocator": "§3.1, p. 3-4; §3.2",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "References 5-7: Mikolajczyk and Schmid, TPAMI 27(10):1615-1630, 2005; Leutenegger, Chli, Siegwart, ICCV 2011; Alcantarilla, Bartoli, Davison, ECCV 2012.",
+      "sourceQuote": "VOL. 27, NO. 10,",
+      "sourceLocator": "title pages of the three caches",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -509,9 +779,36 @@
       "sourceId": "calonder2010-brief",
       "quoteVerified": true,
       "note": "Fixed. 256 bits / 64-bit POPCNT width = 4 words; correct. The source names POPCNT (SSE4.2) as able to drive matching time 'almost to zero' in theory; the 64-bit width is not stated in the source but is the instruction's operand size."
+    },
+    {
+      "id": "c073",
+      "claim": "eps_S = 1 - |R(A) ∩ R(H^T B H)| / |R(A) ∪ R(H^T B H)|, with A, B conic matrices negative inside, H mapping reference points to the second image, areas counted in pixels; the paper writes (A ∩ H^T B H)/(A ∪ H^T B H).",
+      "sourceQuote": "Our approach counts the number of pixels in the union",
+      "sourceLocator": "§3.3.2, p. 1620 (formula read on the page image)",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Correct. x' = Hx gives x'^T B x' = x^T (H^T B H) x. Run with a projective H and B = H^-T A H^-1: error 0.000; with the direction of H reversed 0.61. The page labels direction and conic form as conventions."
+    },
+    {
+      "id": "c078",
+      "claim": "For an offset of 4 px the overlap error is 0.40 at radius 10 and 0.16 at radius 30; the factor of three is therefore part of the criterion.",
+      "sourceQuote": "description, the measurement region is three times larger",
+      "sourceLocator": "§3.1.2; §3.3.2 'computed for the measurement regions'",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Correct. Two equal circles with centres 4 px apart, pixel count: 0.4035 at r = 10, 0.1563 at r = 30."
+    },
+    {
+      "id": "c079",
+      "claim": "As an implementation convention, report the number of correspondences and the matcher with every recall value, and state how correspondences are counted.",
+      "sourceQuote": "For example, there are 3,708 corresponding regions between",
+      "sourceLocator": "§3.3.2, p. 1620; Fig. 4 axis labels",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Correct and labelled as a convention. Fig. 4 uses 3708 for threshold matching and 926 for the two nearest-neighbour strategies on the same pair, so recall is not interpretable without the total."
     }
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Batch 10: first pass, two fix rounds, final check"
+  "runNote": "Revision of wave 11 checked against the PDFs; verdicts of unchanged statements carried over from the previous ledger"
 }

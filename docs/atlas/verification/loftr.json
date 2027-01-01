@@ -1,9 +1,9 @@
 {
   "slug": "loftr",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "d5fd25bb9791f2646242d3b3c4240d5541cb357ad6d3f173ce4406800d7dc69c",
+  "pageHash": "62990a4a1c9d43f7559ca3602cc8402ef878addbe1039fd85f8cc116f1563266",
   "sources": [
     {
       "id": "sun2021-loftr",
@@ -81,6 +81,21 @@
       "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
     },
     {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.txt",
+      "cacheHash": "94b31c9c88914e4891e407c350606096b5ff868b3dbc57bcdb210e7207b4b160"
+    },
+    {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.html",
+      "cacheHash": "8ad617ed63e3d33993da73e89c7f18760f899577319655c64bfc2b44c4bcf41c"
+    },
+    {
+      "id": "edstedt2024-roma",
+      "cacheFile": "docs/papers/.cache/edstedt2024-roma.pdf",
+      "cacheHash": "9243778869375cf98c1354ce9c6f196eee674fef12df20facb3c42539578832f"
+    },
+    {
       "id": "he2016-resnet",
       "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
       "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
@@ -113,11 +128,11 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 45,
-    "derived": 6,
-    "mismatch": 2,
+    "match": 53,
+    "derived": 7,
+    "mismatch": 4,
     "not-in-source": 0,
-    "unverifiable": 2
+    "unverifiable": 3
   },
   "matches": [
     {
@@ -442,7 +457,7 @@
     },
     {
       "id": "c049",
-      "claim": "References 1–5: LoFTR (Sun, Shen, Wang, Bao, Zhou; arXiv 2104.00680), SuperGlue, SuperPoint, XFeat (Potje, Cadar, Araujo, Martins, Nascimento; arXiv 2404.19174), LightGlue (Lindenberger, Sarlin, Pollefeys; arXiv 2306.13643)",
+      "claim": "References 1–6: LoFTR (Sun, Shen, Wang, Bao, Zhou; arXiv 2104.00680), SuperGlue, SuperPoint, XFeat (Potje, Cadar, Araujo, Martins, Nascimento; arXiv 2404.19174), LightGlue (Lindenberger, Sarlin, Pollefeys; arXiv 2306.13643), RoMa (Edstedt, Sun, Bökman, Wadenbäck, Felsberg; arXiv 2305.15404)",
       "sourceQuote": "arXiv:2104.00680v1",
       "sourceLocator": "LoFTR p.1",
       "sourceId": "sun2021-loftr",
@@ -478,6 +493,70 @@
       "sourceQuote": "The scale factor is omitted for simplicity.",
       "sourceLocator": "Fig. 3 caption",
       "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "r001",
+      "claim": "relation compared_with roma (confidence medium); caution: 'LoFTR returns matches selected on a coarse grid and refined; RoMa returns a warp and a certainty for every pixel. Run times were not measured together.'",
+      "sourceQuote": "replaces the keypoint detection with dense matching on a coarse scale",
+      "sourceLocator": "§2.1; Tables 3-6",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "r002",
+      "claim": "LoFTR selects matches by mutual nearest neighbours on the coarse grid above a confidence threshold, each refined in image B",
+      "sourceQuote": "and further enforce the mutual nearest neighbor (MNN) criteria",
+      "sourceLocator": "§3.3; §3.4",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "r003",
+      "claim": "One shared CNN with FPN gives coarse and fine maps",
+      "sourceQuote": "We use a standard convolutional architecture with FPN",
+      "sourceLocator": "§3.1",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "r004",
+      "claim": "RoMa: warp and certainty for every pixel, sparse set sampled for pose estimation; frozen DINOv2 ViT-L/14 coarse, VGG19 fine",
+      "sourceQuote": "use a balanced sampling",
+      "sourceLocator": "§3.1, §3.2; supp. §B, §F",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "r005",
+      "claim": "MegaDepth-1500: LoFTR 52.8 / 69.2 / 81.2, RoMa 62.6 / 76.7 / 86.3; ScanNet-1500: LoFTR 22.1 / 40.8 / 57.6, RoMa 31.8 / 53.4 / 70.9; IMC2022 78.3 / 88.0; WxBS 55.4 / 80.1",
+      "sourceQuote": "and use a RANSAC threshold of 0.5",
+      "sourceLocator": "Tables 3-6 (rendered page 7)",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "r007",
+      "claim": "The LoFTR indoor model is trained on ScanNet",
+      "sourceQuote": "We train the indoor model of LoFTR on the ScanNet",
+      "sourceLocator": "§3.6",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true
+    },
+    {
+      "id": "r008",
+      "claim": "For RoMa the paper names the ScanNet training set",
+      "sourceQuote": "use a model trained on the ScanNet training set when evaluating on ScanNet-1500",
+      "sourceLocator": "§4.2",
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": true
+    },
+    {
+      "id": "r012",
+      "claim": "Choice criteria: LoFTR for a match list without a sampling step and one CNN encoder; RoMa for pose accuracy on the listed benchmarks and a position and certainty at every pixel",
+      "sourceQuote": "most robust relative pose estimators",
+      "sourceLocator": "supp. §F; Tables 3-6",
+      "sourceId": "edstedt2024-roma",
       "quoteVerified": true
     }
   ],
@@ -535,6 +614,15 @@
       "sourceId": "sun2021-loftr",
       "quoteVerified": true,
       "note": "ĵ′ is the expectation of a heatmap over the w×w window of B centred on ĵ (§3.4), so it cannot leave the window; training ignores pairs whose true location falls outside it (§3.5). Correct. Section cite: the window mechanism is §3.4 (§3.5/§3.6 give the loss and w = 5)."
+    },
+    {
+      "id": "r006",
+      "claim": "The two LoFTR pose rows equal the LoFTR-DS results of the LoFTR paper (Tables 2 and 3)",
+      "sourceQuote": "Evaluation on ScanNet",
+      "sourceLocator": "Tables 2 and 3",
+      "sourceId": "sun2021-loftr",
+      "quoteVerified": true,
+      "note": "LoFTR-DS 22.06 / 40.8 / 57.62 and 52.8 / 69.19 / 81.18 round to the values in RoMa Tables 5 and 6. The section did not say who measured the baseline; added."
     }
   ],
   "findings": [
@@ -609,8 +697,62 @@
         "ref": "LICENSE and README at zju3dv/LoFTR@df7ca80",
         "date": "2026-12-22"
       }
+    },
+    {
+      "id": "r009",
+      "claim": "The RoMa paper does not say how the LoFTR values on IMC2022 and WxBS were obtained, gives no test image sizes for these tables, and neither paper measures the run times together",
+      "location": "## When to choose LoFTR over RoMa",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": null,
+      "note": "Absence checked over both papers; RoMa §4.5 times RoMa and DKM only. The two first statements were added. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "edstedt2024-roma pp. 1-14; sun2021-loftr",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "r010",
+      "claim": "The first author states in issue 114 of the repository that the ScanNet-1500 results come from a model trained on MegaDepth and ScanNet",
+      "location": "## When to choose LoFTR over RoMa",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The page attributed this to \"the RoMa repository\" without the place; it is an issue comment by the first author. Corrected with a link.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "Parskatt/RoMa issue 114",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "r011",
+      "claim": "The section quotes RoMa but the page did not list edstedt2024-roma as a source",
+      "location": "frontmatter sources; # References",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "edstedt2024-roma",
+      "quoteVerified": null,
+      "note": "Source and reference 6 added.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/loftr.md",
+        "date": "2027-01-01"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "new section and relation on RoMa verified against both papers; source and reference added, origin of the LoFTR baseline values and of the indoor training statement stated; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

@@ -7,7 +7,7 @@ domain: features
 tasks: [feature-detection, local-feature-matching]
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [scale-space, image-gradient, image-pyramid, feature-descriptors, feature-matching]
+prerequisites: [local-feature-detection, scale-space, image-gradient, image-pyramid, feature-descriptors, feature-matching]
 failureModes: []
 relations:
   - type: compared_with
@@ -22,9 +22,13 @@ relations:
   - type: compared_with
     target: orb
     confidence: high
+  - type: compared_with
+    target: kaze
+    confidence: high
+    caution: "The KAZE paper tests the VLFeat SIFT; KAZE keeps full resolution in every octave."
 sources:
   primary: lowe2004-sift
-  references: [harris1988-corner, bay2006-surf]
+  references: [harris1988-corner, bay2006-surf, alcantarilla2012-kaze]
   notes: |
     Four-stage cascade. Stage 1 (§3): Gaussian pyramid with s=3 intervals/octave
     (k=2^(1/3)), σ=1.6 initial blur, optional 2× upsampling for fine-scale
@@ -209,7 +213,20 @@ SIFT (2004) is the older method; this page hosts the comparison. SURF's authors 
 
 Use SURF when CPU time and descriptor size dominate and rotation plus scale invariance suffice. Use SIFT when multiple orientations per keypoint matter and speed does not: about 15% of SIFT keypoints get more than one orientation, which Lowe reports contribute significantly to matching stability (§5), while SURF assigns a single dominant orientation. Viewpoint tolerance does not separate them: Lowe reports matching above 50% out to a 50° viewpoint change (§6.3), and Bay et al. report Fast-Hessian at least as repeatable as DoG on their 50° Wall sequence.
 
+## When to choose SIFT over KAZE
+
+SIFT (2004) is the older method; this page hosts the comparison. KAZE's authors evaluate against the VLFeat implementation of SIFT, with four octaves and three sub-levels for both methods (Alcantarilla et al. 2012, §5). They do not say whether the SIFT input was doubled. The figures below are theirs, and Lowe's paper does not evaluate KAZE.
+
+- **Scale space.** SIFT doubles the input image, blurs with Gaussians and halves the resolution at each octave. KAZE applies nonlinear diffusion, which smooths less across strong edges, and keeps every level at the input resolution.
+- **Descriptor and orientation.** SIFT: 128-D gradient-orientation histograms, with extra keypoints for secondary orientations. KAZE: 64-D M-SURF sums, with the single dominant orientation.
+- **Speed.** Detection, orientation and description on a Core 2 Duo 2.4 GHz laptop, KAZE with $g_2$ (Table 1): SIFT takes 2.66 s and KAZE 2.20 s on UBC 1 ($800 \times 640$), and 2.77 s against 2.66 s on Trees 6 ($1000 \times 700$). KAZE finds 1463 and 765 keypoints there; the SIFT counts are not given, and neither are thread counts, while KAZE's diffusion runs in parallel.
+- **Repeatability.** Overlap error below 50 %, about the same number of features, values read from Fig. 4, SIFT against KAZE with $g_2$: Bikes 6 (blur) 30 and 93 %, Iguazu 6 (added noise) 21 and 60 %, UBC 6 (JPEG) 53 and 78 %, Boat 4 (zoom and rotation) 29 and 41 %, Graffiti 4 (viewpoint) 27 and 37 %. On Graffiti 5 both are near 10 %.
+- **Matching.** Nearest neighbour, highest recall read from Fig. 5. On Boat 1-4, SIFT reaches 0.68 and KAZE 0.72-0.74. On Graffiti 1-2, SIFT reaches 0.87 and KAZE 0.82-0.86. KAZE with $g_2$ has more correspondences on both: 684 against 372 and 1343 against 646. With upright descriptors for both, SIFT reaches 0.52-0.80 and KAZE 0.86-0.99 on Bikes 1-6, Iguazu 1-6, Trees 1-5 and UBC 1-6.
+
+Use KAZE for blurred, noisy or JPEG-compressed images, where its authors measure the largest gains. Use SIFT when several orientations per keypoint matter, which Lowe reports contribute significantly to matching stability (§5), when the fine-scale keypoints of the doubled input image are needed, or when holding every level at full resolution costs too much. Neither paper compares the memory use of the two. Speed does not favour SIFT in Table 1, and the KAZE paper has no ablation that assigns its gains to the diffusion.
+
 # References
 
 1. D. G. Lowe. *Distinctive Image Features from Scale-Invariant Keypoints.* International Journal of Computer Vision, 60(2), 2004. [PDF](https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf)
 2. C. Harris and M. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988.
+3. P. F. Alcantarilla, A. Bartoli, A. J. Davison. *KAZE Features.* European Conference on Computer Vision (ECCV), 2012. [PDF](https://www.doc.ic.ac.uk/~ajd/Publications/alcantarilla_etal_eccv2012.pdf)

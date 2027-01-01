@@ -1,0 +1,844 @@
+{
+  "slug": "tapir",
+  "kind": "model",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "1067191c00d62a90e767ab09698d9e8385af00a9fd26fb0986cb963ae7651d2f",
+  "sources": [
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.txt",
+      "cacheHash": "707af368ca9a02a5956c5af8edc8e65660c9c9b9c353be75b855d68d9d167baa"
+    },
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.html",
+      "cacheHash": "fffaec7c2365561d9a1dff8b75891b89402d22cde1aecc996696e049ec8e99c0"
+    },
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.pdf",
+      "cacheHash": "cf636fc400e06f39e9987e78e100bb6ac0e6d2e72817b04309ad9b948e882569"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.txt",
+      "cacheHash": "5338dff9731a6b51765c97fd8bc835e8cffb309ef6203481da370a414f45d366"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.html",
+      "cacheHash": "e59a23795663662bfd4fe93d4b721473f26e9842df076f2b760753df48c19223"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.pdf",
+      "cacheHash": "fa9e9e81d0736850f868829f7bf5217719841b56e20ded6d3ce2d0cfaaf4528b"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.txt",
+      "cacheHash": "c3bb4f611fd843d760f46e87850c33e9afd7ee39d979d2ea2d5681801864957d"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.html",
+      "cacheHash": "8aa65c83bbe7d9d6ed5644e9f04316be32c0a5c4d85815a333999fd5b9831dfa"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.pdf",
+      "cacheHash": "408b59f2860fe32fe7c2835d911a87c0624f5ab2e16360b54dd587cd4a6ef965"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 63,
+    "derived": 6,
+    "mismatch": 6,
+    "not-in-source": 0,
+    "unverifiable": 6
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Output per query and frame: position p_t, probability o_t of occlusion, probability u_t that the position is inaccurate",
+      "sourceQuote": "as well as a 1D probability",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "TAPIR matches the query in every frame independently, then refines the track with a network convolutional in time, so no fixed sequence length",
+      "sourceQuote": "but works on sequences of any length",
+      "sourceLocator": "§3.2, Discussion; Abstract",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "CNN without attention; training and evaluation at 256x256; features from TSM-ResNet-18 at stride 8 and 4, normalized across channels",
+      "sourceQuote": "normalize both across channels before further",
+      "sourceLocator": "§C.1; §5",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "TSM-ResNet-18: temporal shift in the first two blocks, dilation instead of later striding",
+      "sourceQuote": "replaces the striding in later blocks with dilated",
+      "sourceLocator": "§C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Cost volume: dot product of F_q with every feature of each frame, H/8 x W/8 per query",
+      "sourceQuote": "all other features in the video",
+      "sourceLocator": "§3.1; §C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Position: 16-channel convolution, ReLU, embedding e, 1-channel convolution, spatial softmax, soft argmax",
+      "sourceQuote": "(16 channels followed by ReLU) to",
+      "sourceLocator": "§C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Occlusion and uncertainty: strided convolution on e, 32 channels, ReLU, global average pool, MLP 256, 2 outputs",
+      "sourceQuote": "(256 units, ReLU, and finally a projection to 2 units) to",
+      "sourceLocator": "§C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Local score maps 7x7 on L levels; 7*7*L values per frame",
+      "sourceQuote": "the size of the local neighborhood",
+      "sourceLocator": "§3.2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Update network: 12 blocks, each a 1x1 convolution unit and a depthwise unit; residuals of position, both logits and F_q",
+      "sourceQuote": "followed by a projection back",
+      "sourceLocator": "§3.2; §C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Quote: TAP-Net performs \"a global search on every frame independently\"",
+      "sourceQuote": "a global search on every frame independently",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Quote: PIPs \"gives a recipe for refinement\"",
+      "sourceQuote": "gives a recipe for refinement",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Quote: \"we adopt TAP-Net's feature network for both initialization and refinement\"",
+      "sourceQuote": "network for both initialization and refinement",
+      "sourceLocator": "§3.2, Discussion",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Quote: the update network \"is inspired by the MLP-Mixer used for refinement in PIPs\"",
+      "sourceQuote": "refinement in PIPs",
+      "sourceLocator": "§3.2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "PIPs processes chunks of 8 frames; TAPIR replaces this by temporal convolutions",
+      "sourceQuote": "which breaks sequences into 8-frame chunks",
+      "sourceLocator": "§3.2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Query feature by bilinear interpolation of F at the query location",
+      "sourceQuote": "bilinear interpolation",
+      "sourceLocator": "§3.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Soft argmax over cells with distance to the maximum strictly below r, renormalized; r typically 5 grid cells",
+      "sourceQuote": "typically equal to 5 grid cells",
+      "sourceLocator": "§6.1.2, Eq. (2)",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "The TAPIR paper sets values too far from the argmax to zero, gives no radius; purpose: no averaging between several matches",
+      "sourceQuote": "averaging",
+      "sourceLocator": "§3.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Visible if (1-u)(1-o) > 0.5",
+      "sourceQuote": "At test time, the algorithm should output that the point",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "The uncertainty output exists because AJ counts a misplaced visible point as false positive and false negative",
+      "sourceQuote": "false positive",
+      "sourceLocator": "§3.1, Position Uncertainty Estimates",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Levels 1..L-1: stride-8 map average-pooled to stride 8*2^(l-1); level 0: 64-channel stride-4 map with its own query feature",
+      "sourceQuote": "64-channel, stride-4 input convolution map of the TSM-",
+      "sourceLocator": "§3.2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "L = 5 in the main model, L = 3 in the released model",
+      "sourceQuote": "public model uses",
+      "sourceLocator": "§5, Implementation Details; §6",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The temporal mean position is subtracted before the update network",
+      "sourceQuote": "subtract the temporal mean",
+      "sourceLocator": "§C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "4 iterations with shared parameters; the query feature comes to differ per frame",
+      "sourceQuote": "we use 4 iterations for all other",
+      "sourceLocator": "§3.2; §5.3",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Larger frames: initialization at 256x256, refinement over a pyramid with factor at most 2, output averaged over the refinement resolutions",
+      "sourceQuote": "across all refinement resolutions",
+      "sourceLocator": "§4",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Training data: Kubric MOVi-E; camera always looks at one point; panning variant moves the look-at point along a random line, 100K videos",
+      "sourceQuote": "We sample 100K videos",
+      "sourceLocator": "§3.3; §C.2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "50,000 steps, AdamW, cosine schedule, peak 1e-3, 1,000 warm-up steps, 64 TPU-v3 cores, four 24-frame videos per core",
+      "sourceQuote": "We use 64 TPU-v3 cores, using 4 24-frame videos per",
+      "sourceLocator": "§5, Implementation Details",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "256 query points per video, refinement on 32 per batch",
+      "sourceQuote": "refinement on only 32 query points per batch",
+      "sourceLocator": "§C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Loss Eq. (1): Huber (1-o_hat) + BCE(o_hat,o) + BCE(u_hat,u)(1-o_hat); u_hat = 1 if the distance exceeds delta; same loss with equal weight on every output",
+      "sourceQuote": "weighting each iteration the same as the initialization",
+      "sourceLocator": "§3.1 Eq. (1), rendered page 4; §3.2",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The paper prints no numerical loss weight and no Huber transition; quote \"the same relative scaling of the Huber and BCE as in TAP-Net\"; uncertainty weighted like occlusion",
+      "sourceQuote": "relative scaling of the Huber and BCE as in TAP-Net, and",
+      "sourceLocator": "§C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "TAP-Net: Huber transition 1/32 in [-1,1] coordinates, 4 px at 256x256; lambda = 100 because the Huber term is much smaller",
+      "sourceQuote": "Huber loss is scaled much smaller than the sigmoid cross entropy, so we set",
+      "sourceLocator": "App. G",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "delta = 6 for the released model, unit not stated",
+      "sourceQuote": "the expected distance threshold has been set to 6",
+      "sourceLocator": "§6",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Strided: a query every 5 frames; query-first: only the first point of the track",
+      "sourceQuote": "only the first point along each trajectory is used as a",
+      "sourceLocator": "§5.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "All strided values of TAPIR (panning) on Kinetics, DAVIS, RGB-Stacking, Kubric and the highest earlier AJ",
+      "sourceQuote": "Comparison of TAPIR to prior results on TAP-Vid",
+      "sourceLocator": "Table 2 (rendered page 7)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "All query-first values of TAPIR (panning) and the TAP-Net AJ 38.5 / 33.0 / 53.5; Kubric not reported",
+      "sourceQuote": "Comparison under query first metrics",
+      "sourceLocator": "Table 3 (rendered page 7)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "The model was selected mainly by observing DAVIS",
+      "sourceQuote": "lected our best model primarily by observing DAVIS",
+      "sourceLocator": "§5",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Trained on plain MOVi-E: strided AJ 59.8 on DAVIS, 66.2 on RGB-Stacking, which has a static camera",
+      "sourceQuote": "optimal (unsurprising as the cameras are static), and there",
+      "sourceLocator": "Table 2; §5.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "High resolution: AJ 61.3 to 65.7, OA 88.8 to 86.7 on DAVIS at up to 1080x1920",
+      "sourceQuote": "TAPIR at high resolution on TAP-Vid",
+      "sourceLocator": "Table 4 (rendered page 7)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "All 24 values of the ablation table",
+      "sourceQuote": "Model ablation by removing one major component at a",
+      "sourceLocator": "Table 6 (rendered page 8)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Iterations on DAVIS: 55.0, 61.3, 61.6, 60.4 for 1, 4, 5, 6",
+      "sourceQuote": "Evaluation performance against the number of iterative",
+      "sourceLocator": "Table 7 (rendered page 9)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "TAP-Net initialization with chunked PIPs-style refinement: 50.0 on DAVIS, 52.9 on Kinetics",
+      "sourceQuote": "PIPs, TAP-Net, and a simple combination vs TAPIR",
+      "sourceLocator": "Table 5 (rendered page 8)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Released model: single-frame ResNet, instance normalization, L = 3, temperature 20, batch 8 per device, weight decay 0.1",
+      "sourceQuote": "with a weight decay of",
+      "sourceLocator": "§6",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Released model: 62.4 / 58.2 (panning) and 62.9 / 60.2 (MOVi-E) on DAVIS / Kinetics; query mode not stated",
+      "sourceQuote": "Open Sourced TAPIR results on TAP-Vid Benchmark",
+      "sourceLocator": "Table 8 (rendered page 9)",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Parameters 29.3M, TAP-Net 2.8M, PIPs 28.7M",
+      "sourceQuote": "Number of Parameters",
+      "sourceLocator": "Table 1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "V100, 50 frames, 256x256: 0.20 / 0.21 / 0.25 s for 10 / 20 / 50 points; TAP-Net 0.09 s, PIPs 34.5 s; mean of 5 runs, JAX with JIT",
+      "sourceQuote": "Computational time for model inference. We con-",
+      "sourceLocator": "Table 9 (rendered page 14); App. A; §5.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Training at stride 4 and uncertainty of the own position are contributions; PIPs is stride 4 at test time only",
+      "sourceQuote": "test time alters the backbone to run at stride 4",
+      "sourceLocator": "§3.2; Table 1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Strided AJ on Kinetics 57.2 against 46.6 for TAP-Net",
+      "sourceQuote": "over the best model on Kinetics (TAP-Net)",
+      "sourceLocator": "Table 2; §5.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Matching without temporal continuity; occluded points can be recovered",
+      "sourceQuote": "without enforcing temporal continuity",
+      "sourceLocator": "§1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Temporal shift needs future frames; no online variant described",
+      "sourceQuote": "cannot be computed without seeing future frames",
+      "sourceLocator": "§B.4",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Difficulties: boundary between background and foreground, large appearance changes",
+      "sourceQuote": "ground, and it may still struggle with large appearance",
+      "sourceLocator": "§8",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Smaller gain on textureless RGB-Stacking",
+      "sourceQuote": "TAPIR does less to help with textureless objects",
+      "sourceLocator": "§5.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Models trained on plain MOVi-E tend to fail with panning, particularly for points that leave the frame",
+      "sourceQuote": "ticularly for points that leave the image frame",
+      "sourceLocator": "§3.3; §6",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "CoTracker: transformer that refines the tracks of a window jointly, no matching stage; windows of 8 frames advancing by 4; tracks attend to each other",
+      "sourceQuote": "TAPIR contains a matching stage inspired by",
+      "sourceLocator": "App. C; §3.3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "CoTracker and TAPIR: DAVIS first 62.2/75.7/89.3 and 56.2/70.0/86.5, strided 65.9/79.4/89.9 and 61.3/73.6/88.8; RGB-Stacking first, every 5th frame, 71.6/83.3/89.6 and 60.3/74.1/85.5",
+      "sourceQuote": "by keeping every 5th frame",
+      "sourceLocator": "Table 1 (rendered page 11)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Kinetics first: CoTracker 48.8/64.5/85.8, TAPIR 49.6/64.2/85.0",
+      "sourceQuote": "The results of CoTracker and TAPIR",
+      "sourceLocator": "Table 10 (rendered page 20)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Dynamic Replica, accuracy on occluded points: 37.6 against 27.2, all target points tracked jointly",
+      "sourceQuote": "by tracking jointly all the target points",
+      "sourceLocator": "Table 3 (rendered page 12); §4.1",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "One benchmark point at a time with 25 + 64 support points, chosen on DAVIS",
+      "sourceQuote": "We use 25",
+      "sourceLocator": "§4.2; Fig. 9",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Without support points CoTracker scores AJ 55.6 on DAVIS, query-first",
+      "sourceQuote": "Support points for TAP-",
+      "sourceLocator": "Table 7 (rendered page 13)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "256x256 videos are resized to 384x512 for CoTracker; strided queries: run on the video and its reverse",
+      "sourceQuote": "we run them twice, on the video and its reverse",
+      "sourceLocator": "§4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Run time: CoTracker slower than TAPIR, A40, 50 frames, 256x256",
+      "sourceQuote": "TAPIR but faster than PIPs++",
+      "sourceLocator": "App. B; Fig. 10 (rendered page 21)",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "CoTracker is designed for continuous videos; its authors say a matching stage can help with combined chunks",
+      "sourceQuote": "designed for continuous videos, and TAPIR contains a matching stage",
+      "sourceLocator": "App. C",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "relation compared_with cotracker (confidence high); caution: 'Offline and per-point against online and joint; CoTracker's TAP-Vid numbers use 89 support points per target.'",
+      "sourceQuote": "TAPIR and OmniMotion have access to all video frames",
+      "sourceLocator": "Table 1 caption; Table 10; §1",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Prerequisites point-tracking, optical-flow and convolutional-neural-network",
+      "sourceQuote": "maps onto modern GPU and TPU hardware",
+      "sourceLocator": "§1: the layers are feature comparisons, spatial and temporal convolutions",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Reference list: TAPIR, TAP-Vid, CoTracker",
+      "sourceQuote": "TAPIR: Tracking Any Point with per-frame Initialization and temporal",
+      "sourceLocator": "title page",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "32 x 32 cost volume cells at 256 x 256",
+      "sourceQuote": "discriminate between a 32",
+      "sourceLocator": "§4",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true,
+      "note": "256/8 = 32. Correct."
+    },
+    {
+      "id": "c021",
+      "claim": "With o = u both must stay below 0.29",
+      "sourceQuote": "At test time, the algorithm should output that the point",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true,
+      "note": "1 - sqrt(1/2) = 0.2929. Correct."
+    },
+    {
+      "id": "c023",
+      "claim": "NumPy snippet: soft_argmax and visible",
+      "sourceQuote": "typically equal to 5 grid cells",
+      "sourceLocator": "§6.1.2, Eq. (2)",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true,
+      "note": "Run as printed. Equal to an independent implementation of the displayed formula on 500 random maps (1e-14), with single-cell, flat, corner and 1e6-scaled logits; cell at exactly 5 excluded. Correct."
+    },
+    {
+      "id": "c027",
+      "claim": "C = 320, K = 245 for L = 5",
+      "sourceQuote": "feature as well as the low-resolution (256-dimensional) fea-",
+      "sourceLocator": "§C.1",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true,
+      "note": "64 + 256 = 320; 7*7*5 = 245. Correct."
+    },
+    {
+      "id": "c048",
+      "claim": "Refinement is the largest single factor on Kinetics, DAVIS and Kubric; DAVIS differences 7.5, 7.3, 2.7, 2.0",
+      "sourceQuote": "Model ablation by removing one major component at a",
+      "sourceLocator": "Table 6",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true,
+      "note": "Kinetics 9.1 against at most 3.2; DAVIS 19.7 against 7.5; Kubric 19.8 against 5.0; RGB-Stacking: stride 4 costs more (3.2 against 2.4). Correct."
+    },
+    {
+      "id": "c071",
+      "claim": "TAPIR values on DAVIS and Kinetics in the CoTracker tables equal those of the TAPIR paper; those on RGB-Stacking and Dynamic Replica were measured by the CoTracker authors",
+      "sourceQuote": "we decrease the frame rate for RGB-S evaluation",
+      "sourceLocator": "Table 1 caption; §4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "Compared with Tables 2 and 3 of the TAPIR paper, panning rows: equal. The subsampled RGB-Stacking and Dynamic Replica do not occur in the TAPIR paper. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c005",
+      "claim": "Origin of the feature stage is TAP-Net, including the stride-4 map",
+      "location": "stage table",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": null,
+      "note": "The stride-4 map is not used by TAP-Net: §3.2 and Table 1 list the stride-4 feature as added in TAPIR (PIPs at test time only). Origin column completed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/tapir.md; doersch2023-tapir Table 1, §3.2",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c024",
+      "claim": "Official code: cell centres at +0.5, position in pixels 8(x+0.5, y+0.5); released model multiplies the heatmap by 20 before the softmax",
+      "location": "after the snippet",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": null,
+      "note": "soft_argmax_heatmap uses x + 0.5; softmax_temperature = 20.0. Correct; the paper (§6) also states the temperature of 20.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "google-deepmind/tapnet@e8236e9 utils/model_utils.py, tapir_model.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c038",
+      "claim": "Code column at e8236e9f: radius 5 cells, Huber 4 px, delta 6 px, gradient of the position stopped in the uncertainty term, temporal kernels of size 3, position input set to zero",
+      "location": "constants table",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": null,
+      "note": "threshold=5, delta=4.0, expected_dist_thresh=6.0, stop_gradient(points), kernel_shape=3, zeros_like(pos_guess_input). Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "google-deepmind/tapnet@e8236e9 utils/model_utils.py, tapir_model.py, supervised_point_prediction.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c039",
+      "claim": "Position weight 0.05 against 1, from commit e8cda070 of 4 September 2023",
+      "location": "constants table",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": null,
+      "note": "position_loss_weight 400 (divided by the image area) became 0.05 in e8cda0708d, 2023-09-04. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "google-deepmind/tapnet@e8cda07 supervised_point_prediction.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "The values of Table 4 and Table 6 are strided AJ",
+      "location": "Results; ablation",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": null,
+      "note": "Neither the captions of Tables 4 to 7 nor §5.2 and §5.3 name the query mode; only the equality with Table 2 points to it. The page now says so.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/tapir.md; doersch2023-tapir Tables 4-7",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "Pinned commit e8236e9f is one day after arXiv v2, Apache-2.0, JAX, official; README at ceedd60b puts the released checkpoints under Apache-2.0 and lists later models",
+      "location": "# Implementations; frontmatter",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": null,
+      "note": "Commit date 2023-08-31, arXiv v2 2023-08-30. LICENSE Apache 2.0, not a fork. README at ceedd60b: \"All pre-trained model checkpoints released in this repository ... are also licensed under Apache 2.0\", naming TAPIR. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "google-deepmind/tapnet README.md, LICENSE at e8236e9 and ceedd60",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c060",
+      "claim": "The official repository has a causal model with its own checkpoint, which the paper does not evaluate",
+      "location": "Limitations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": null,
+      "note": "README at e8236e9 links causal_tapir_checkpoint.npy; the paper has no causal result. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "google-deepmind/tapnet@e8236e9 README.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "The Kinetics row compares the two models on the same videos",
+      "location": "## When to choose TAPIR over CoTracker",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": null,
+      "note": "CoTracker App. C uses 1144 videos, TAP-Vid lists 1,189, TAPIR says over 1000. Sentence added.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/tapir.md; karaev2024-cotracker App. C",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c073",
+      "claim": "Choose TAPIR when the video has cuts",
+      "location": "## When to choose TAPIR over CoTracker",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": null,
+      "note": "The only support is a remark of the CoTracker authors that the matching stage \"can help\". No experiment isolates cuts; on Kinetics TAPIR leads by 0.8 AJ and trails in the two other metrics; TAPIR §5.1 reports that its own temporal continuity helps less on videos with cuts. Removed as a criterion, kept as an attributed remark.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/tapir.md; karaev2024-cotracker App. C, Table 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "Choose TAPIR when the whole clip is available and points are tracked without a support grid",
+      "location": "## When to choose TAPIR over CoTracker",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": null,
+      "note": "The whole clip is a requirement of TAPIR, not an advantage. The sourced part is Table 7: without support points 55.6 against 56.2. Reworded with the numbers.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/tapir.md; karaev2024-cotracker Tables 1, 7",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "Choose CoTracker when frames must be processed window by window as they arrive",
+      "location": "## When to choose TAPIR over CoTracker",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": null,
+      "note": "The causal property holds per window of 8 frames, not per frame. Added.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/tapir.md; karaev2024-cotracker §3.3, Table 1 caption",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c078",
+      "claim": "Licences: TAPIR repository Apache-2.0, CoTracker repository CC BY-NC 4.0 for most of it",
+      "location": "## When to choose TAPIR over CoTracker",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": null,
+      "note": "CoTracker README: \"The majority of CoTracker is licensed under CC-BY-NC\". Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "facebookresearch/co-tracker@f8fab32 README.md, LICENSE.md; google-deepmind/tapnet@e8236e9 LICENSE",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "full verification against arXiv v2, the TAP-Vid and CoTracker papers and the repository at e8236e9, e8cda07 and ceedd60; tables and equations read on rendered pages; snippet run with 500 random maps and edge cases; six corrections: origin of the stride-4 map, query mode of Tables 4 to 7, Kinetics video count, cuts removed as a criterion, support points, causal per window; prerequisite convolutional-neural-network added"
+}

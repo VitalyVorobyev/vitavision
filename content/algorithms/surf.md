@@ -7,7 +7,7 @@ domain: features
 tasks: [feature-detection, local-feature-matching]
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [scale-space, image-gradient, integral-image, image-pyramid]
+prerequisites: [local-feature-detection, scale-space, image-gradient, integral-image, image-pyramid]
 failureModes: []
 relations:
   - type: compared_with
@@ -19,9 +19,13 @@ relations:
   - type: compared_with
     target: orb
     confidence: high
+  - type: compared_with
+    target: brisk
+    confidence: high
+    caution: "Measured with the original SURF library; the order changes with the sequence."
 sources:
   primary: bay2006-surf
-  references: [lowe2004-sift, harris1988-corner, viola2001-detector]
+  references: [lowe2004-sift, harris1988-corner, viola2001-detector, leutenegger2011-brisk]
   notes: |
     Three pillars (Bay et al. 2006). Pillar 1 — Fast-Hessian detector (§3):
     integral image $I_\Sigma(x,y) = \sum_{i \le x, j \le y} I(i, j)$ enables
@@ -163,8 +167,23 @@ SURF (2006) is the older method; this page hosts the comparison.
 
 **Compute and storage.** ORB is roughly an order of magnitude faster than SURF on the same CPU at $640 \times 480$, with 32-byte binary descriptors against SURF's 256-byte float descriptors and Hamming-distance matching that reduces to bitwise XOR + popcount. Use ORB when frame budget, descriptor storage, or matching throughput dominates the decision.
 
+## When to choose SURF over BRISK
+
+SURF (2006) is the older method; this page hosts the comparison. The measured values come from the BRISK paper (Leutenegger et al. 2011). It runs the original SURF library and states neither the SURF variant nor the descriptor length. Repeatability uses an overlap error of 50 % at a similar number of correspondences. Repeatability and recall are approximate values read from the figures. Recall is one point of each curve, at $1 - \text{precision} = 0.4$, with threshold matching.
+
+**Brightness change.** On the Leuven sequence, SURF's repeatability is higher on all five image pairs, by 5 to 10 points. For the whole pipeline on Leuven 1-4, recall is 0.33 for SURF and 0.44 for BRISK. The curves cross: SURF is higher between $1 - \text{precision}$ of about 0.48 and 0.85. Use SURF when the detector must find the same points again under changing brightness; test both when matching quality decides.
+
+**Scale and viewpoint.** On Boat (zoom and rotation), the two repeatabilities are within one point at a scale change of about 1.1. SURF's is higher from 1.4 up, 73 against 61 % at about 2.4, and recall on Boat 1-4 is 0.38 against 0.27. Viewpoint change has no single order. SURF is higher on Wall at 40 to 60° (43 against 33 % at 60°). BRISK is higher on Wall at 20 and 30° and on Graffiti at 40 and 50° (59 against 56 % and 29 against 22 %). Recall of the whole pipeline is 0.53 for SURF and 0.35 for BRISK on Wall 1-4, and near 0 against 0.22 on Graffiti 1-3. Use SURF when scale changes are large.
+
+**Blur.** Recall is 0.64 for SURF and 0.42 for BRISK on Bikes 1-4, and 0.29 against 0.14 on Trees 1-4. The BRISK authors attribute this to the sensitivity of the FAST score to blur, compared with blob-like detectors such as SURF's Hessian determinant. Use SURF for blurred images.
+
+**In-plane rotation.** With image 1 of Wall rotated by 60°, recall is 0.63 for BRISK and 0.53 for SURF. Use BRISK when in-plane rotation is the main change.
+
+**Compute and storage.** On one core of a 2.67 GHz i7 laptop, detection and description of the first Graffiti image (800 × 640) take 667 ms for 1557 SURF keypoints and 39.3 ms for 1051 BRISK keypoints (mean of 100 runs). That is 0.43 against 0.037 ms per keypoint. The total differs by a factor of 17, and detection alone by 6.3. Brute-force matching costs 66.2 ns per comparison for SURF and 20.6 ns for BRISK. The standard SURF descriptor is 64 real numbers, compared by Euclidean distance; BRISK's is 64 bytes, compared by Hamming distance. Use BRISK when computation time or matching throughput decides.
+
 # References
 
 1. H. Bay, T. Tuytelaars, L. Van Gool. *SURF: Speeded Up Robust Features.* Lecture Notes in Computer Science, 2006. [link.springer.com](https://link.springer.com/content/pdf/10.1007/11744023_32.pdf)
 2. D. G. Lowe. *Distinctive Image Features from Scale-Invariant Keypoints.* International Journal of Computer Vision, 2004. [cs.ubc.ca](https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf)
 3. C. Harris, M. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988.
+4. S. Leutenegger, M. Chli, R. Siegwart. *BRISK: Binary Robust Invariant Scalable Keypoints.* IEEE International Conference on Computer Vision (ICCV), 2011. [doi.org](https://doi.org/10.1109/ICCV.2011.6126542)

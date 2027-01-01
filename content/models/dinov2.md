@@ -41,6 +41,10 @@ relations:
   - type: feeds_into
     target: openvla
     confidence: high
+  - type: feeds_into
+    target: roma
+    confidence: high
+    caution: "RoMa takes its coarse features from a frozen DINOv2 ViT-L/14; fine features come from a separate VGG19."
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/dinov2

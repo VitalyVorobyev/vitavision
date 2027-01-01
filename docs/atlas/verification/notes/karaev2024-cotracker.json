@@ -1,0 +1,1131 @@
+{
+  "slug": "karaev2024-cotracker",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "bb6c5c205f6bb86b8148ca937d1c0abbdce325ec8cf5443871a641bbbd337575",
+  "sources": [
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.txt",
+      "cacheHash": "c3bb4f611fd843d760f46e87850c33e9afd7ee39d979d2ea2d5681801864957d"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.html",
+      "cacheHash": "8aa65c83bbe7d9d6ed5644e9f04316be32c0a5c4d85815a333999fd5b9831dfa"
+    },
+    {
+      "id": "karaev2024-cotracker",
+      "cacheFile": "docs/papers/.cache/karaev2024-cotracker.pdf",
+      "cacheHash": "408b59f2860fe32fe7c2835d911a87c0624f5ab2e16360b54dd587cd4a6ef965"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.txt",
+      "cacheHash": "8b61646d300af5d1db498fe47273def2d1841b628cb4b5740d527f4a03f74eb5"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.html",
+      "cacheHash": "596a0b3cc64ce501c55b6ee7a88c2c7a74187daf2152d5889c3a9767f98f361a"
+    },
+    {
+      "id": "wang2025-vggt",
+      "cacheFile": "docs/papers/.cache/wang2025-vggt.pdf",
+      "cacheHash": "5d7ab44d129172f39ef5918feb0014c4d041fd0e92f995d4dbbd7327a6e91d52"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.txt",
+      "cacheHash": "5338dff9731a6b51765c97fd8bc835e8cffb309ef6203481da370a414f45d366"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.html",
+      "cacheHash": "e59a23795663662bfd4fe93d4b721473f26e9842df076f2b760753df48c19223"
+    },
+    {
+      "id": "doersch2022-tap-vid",
+      "cacheFile": "docs/papers/.cache/doersch2022-tap-vid.pdf",
+      "cacheHash": "fa9e9e81d0736850f868829f7bf5217719841b56e20ded6d3ce2d0cfaaf4528b"
+    },
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.txt",
+      "cacheHash": "707af368ca9a02a5956c5af8edc8e65660c9c9b9c353be75b855d68d9d167baa"
+    },
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.html",
+      "cacheHash": "fffaec7c2365561d9a1dff8b75891b89402d22cde1aecc996696e049ec8e99c0"
+    },
+    {
+      "id": "doersch2023-tapir",
+      "cacheFile": "docs/papers/.cache/doersch2023-tapir.pdf",
+      "cacheHash": "cf636fc400e06f39e9987e78e100bb6ac0e6d2e72817b04309ad9b948e882569"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 96,
+    "derived": 15,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "input video and N starting locations and times; output locations and visibility for t >= t_i",
+      "sourceQuote": "input the video V and the starting locations and times",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "each point visible at its start",
+      "sourceQuote": "is visible at the start of the track",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "trained on synthetic data only",
+      "sourceQuote": "Since CoTracker is trained on purely synthetic data,",
+      "sourceLocator": "§4.3, p. 14",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "online, overlapping short windows",
+      "sourceQuote": "CoTracker is designed as an online tracker that operates on relatively short",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "attention alternates along time and tracks",
+      "sourceQuote": "interleaves attention layers operating across the time and",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C1 quote",
+      "sourceQuote": "we introduce the concept of joint point tracking by sharing information between",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C2 quote",
+      "sourceQuote": "points to provide additional context for point tracking",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C3 quote",
+      "sourceQuote": "memory complexity with proxy tokens",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C4 quote",
+      "sourceQuote": "training strategy, which further improves tracking and occlusion accuracy.",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "discontinuous Kinetics videos violate the design",
+      "sourceQuote": "designed for continuous videos, and TAPIR contains a matching stage inspired by",
+      "sourceLocator": "§C, p. 20",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "features of stride 4",
+      "sourceQuote": "We reduce the resolution by k = 4 for efficiency.",
+      "sourceLocator": "§3.1, p. 5",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "S = 4 scales by average pooling",
+      "sourceQuote": "applying average pooling to the base features.",
+      "sourceLocator": "§3.1, p. 5",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "CNN the same as in PIPs",
+      "sourceQuote": "Our CNN is the same as the one used in PIPs [24].",
+      "sourceLocator": "§D, p. 20",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "7x7 stride 2, eight residual blocks, instance norm, 3x3 and 1x1; 128 channels; 384x512",
+      "sourceQuote": "consists of one 7 × 7 convolution with a stride of 2, eight residual blocks with",
+      "sourceLocator": "§D, p. 20",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "track features initialized by broadcasting, updated by the network",
+      "sourceQuote": "They are initialized by broadcasting image features sampled at the starting",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "correlation formula as printed",
+      "sourceQuote": "are the feature scales and",
+      "sourceLocator": "§3.1, p. 6; formula read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "correlation similar to RAFT",
+      "sourceQuote": "similar to RAFT [58]",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "bilinear interpolation, border padding",
+      "sourceQuote": "are sampled at non-integer locations by using bilinear interpolation and border",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "dimension 196 for S = 4, Delta = 3",
+      "sourceQuote": "= 196 for our choice S = 4",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 1 token",
+      "sourceQuote": "component is derived from the estimated position: it is the sinusoidal positional",
+      "sourceLocator": "Eq. 1, p. 6; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "start position and displacement encoded separately",
+      "sourceQuote": "position of points at the first frame and their relative displacement to this frame.",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "output tokens: position and appearance updates",
+      "sourceQuote": "contain updates for location and appearance,",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "M updates, residual rule, visibility stays at its initial value",
+      "sourceQuote": "to progressively improve the track estimates. Let m = 0, 1, . . . , M index the",
+      "sourceLocator": "§3.1, p. 6; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "visibility computed once after the last update with a sigmoid",
+      "sourceQuote": "is not updated iteratively, but only once after the last transformer application",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "iterative visibility updates did not help",
+      "sourceQuote": "did not improve performance, likely due to the fact that predicting visibility",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "initialization by broadcasting location, visibility 1, appearance",
+      "sourceQuote": "are initialized by broadcasting their query point’s initial location",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "cost reduction as printed",
+      "sourceQuote": "where K ≪ N is a hyper-parameter. Proxy tracks are learned fixed tokens that",
+      "sourceLocator": "§3.2, p. 7; orders read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "real tracks cross-attend the proxies, not each other",
+      "sourceQuote": "track attention, however, regular tracks cross-attend the proxies, but not each",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "proxies likened to registers, distinguished from DETR queries",
+      "sourceQuote": "computation of the regular tracks, similarly to registers [17].",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "64 proxies best",
+      "sourceQuote": "but affects performance, with the best results obtained using 64 proxy",
+      "sourceLocator": "§4.2, p. 13",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "six cross-track layers",
+      "sourceQuote": "twelve time-attention layers, resulting in a comparable model size.",
+      "sourceLocator": "§4.2, p. 12; x6 in Fig. 4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "M = 4 in training, 6 in evaluation",
+      "sourceQuote": "We train the model with M = 4 iterative updates and evaluate",
+      "sourceLocator": "§D, p. 21",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Fig. 11 values: 0.685 at 1, 0.756 at 4, 0.737 at 16",
+      "sourceQuote": "for 4–8 iterative updates and begins to degrade slowly thereafter.",
+      "sourceLocator": "Fig. 11, p. 21; read from the plot at 500 dpi",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "J = ceil(2T'/T - 1) windows, overlap T/2",
+      "sourceQuote": "We assume that T is even. The last window is shorter if T /2 does not divide",
+      "sourceLocator": "§3.3, p. 8; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "window j+1 starts from the overlap and the last position; Q reset",
+      "sourceQuote": "is always initialized with the features Q of the track’s staring",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "masks between windows as printed",
+      "sourceQuote": "to 1 for the first overlapping T /2 frames, and 0 for the remaining T /2.",
+      "sourceLocator": "§D, p. 20",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "points not yet visible masked out of cross-track attention",
+      "sourceQuote": "be masked out during the application of cross-track attention.",
+      "sourceLocator": "§D, p. 21",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "tokens allocated for all tracks, unused masked",
+      "sourceQuote": "they are added in, and use masking to ignore tokens that are not yet used.",
+      "sourceLocator": "§4, p. 11",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Eq. 2 with gamma = 0.8",
+      "sourceQuote": "= 0.8 discounts early transformer updates.",
+      "sourceLocator": "Eq. 2, p. 8; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "backward padding of trajectories that start in a window",
+      "sourceQuote": "middle of the window are padded backwards). The second loss is the cross entropy",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "moderate number of windows in the loss, unlimited at test",
+      "sourceQuote": "number of windows are used in the loss during training due to the computational",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "50,000 iterations, 6,000 sequences",
+      "sourceQuote": "6,000 TAP-Vid-Kubric sequences of",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "40 hours, 32 A100 80 GB, batch 1",
+      "sourceQuote": "We use 32 NVIDIA A100 80GB GPUs with a batch",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "batch 32 over 32 GPUs in §D",
+      "sourceQuote": "CoTracker is trained with a batch size of 32, distributed across 32",
+      "sourceLocator": "§D, p. 21",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "768 tracks",
+      "sourceQuote": "GPUs. After applying data augmentations, we randomly sample 768 trajectories",
+      "sourceLocator": "§D, p. 21",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "AdamW, 5e-4, linear 1-cycle",
+      "sourceQuote": "learning rate schedule, using the AdamW [38] optimizer.",
+      "sourceLocator": "§D, p. 21",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "augmentations",
+      "sourceQuote": "introduce color and blur variations. We augment occlusions by either coloring",
+      "sourceLocator": "§D, p. 21",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "second model on PointOdyssey, 128 tracks, 56 frames",
+      "sourceQuote": "of PointOdyssey, using 128 tracks randomly sampled from sequences of length",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "global and local support grids, inference only",
+      "sourceQuote": "“global” strategy, the support points form a regular grid across the whole image.",
+      "sourceLocator": "§3.4, p. 8",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "25 global and 64 local points for all TAP-Vid sets",
+      "sourceQuote": "selected configuration for evaluation on all the TAP-Vid benchmarks.",
+      "sourceLocator": "§A, p. 18",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "selected on DAVIS; 89.3 against 88.7",
+      "sourceQuote": "TAP-Vid benchmarks. We use 25 & 64 be",
+      "sourceLocator": "Fig. 9, p. 19",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Fig. 9 range 0.730 to 0.758, 0.757 at 25+64",
+      "sourceQuote": "0.738 0.743 0.757 0.752 0.757 0.755 0.758",
+      "sourceLocator": "Fig. 9, p. 19; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 7",
+      "sourceQuote": "60.4 75.4 87.3",
+      "sourceLocator": "Table 7, p. 13; all rows read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "SIFT points better than a uniform global grid, local better than both",
+      "sourceQuote": "on a global regular grid, adding a local grid yields significantly better results.",
+      "sourceLocator": "§A, p. 18; Fig. 8",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "benchmark points might be biased for objects; joint tracking could leak outlines",
+      "sourceQuote": "like ours could help it by revealing the outline of objects to the tracker. By",
+      "sourceLocator": "§4.2, p. 13",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "one benchmark point at a time",
+      "sourceQuote": "single benchmark point is tracked each time, is also important for fairness when",
+      "sourceLocator": "§4.2, p. 13",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "TAP-Vid explicitly prohibits more than one point, this paper's statement",
+      "sourceQuote": "which explicitly prohibits tracking more than one ground-truth point at a time.",
+      "sourceLocator": "§4.2, p. 13",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "PointOdyssey and Dynamic Replica tracked jointly",
+      "sourceQuote": "by tracking jointly all the target points.",
+      "sourceLocator": "§4.1, p. 11",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "DAVIS 30 sequences, RGB-Stacking 50 of 200-300 frames",
+      "sourceQuote": "quences of about 100 frames, and TAP-Vid-RGB-Stacking [18] with 50 syn",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Kinetics 1144 videos of about 250 frames",
+      "sourceQuote": "a dataset of 1144 videos",
+      "sourceLocator": "§C, p. 20",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "PointOdyssey 100 sequences",
+      "sourceQuote": "It contains 100 sequences that are several thousand",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Dynamic Replica 500 sequences of 300 frames",
+      "sourceQuote": "It consists of 500 300-frame sequences of",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "first and strided protocols; causal trackers run twice",
+      "sourceQuote": "most trackers (ours, PIPs, PIPs++) are causal, we run them twice, on the video",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "thresholds 1, 2, 4, 8, 16 px after resizing to 256 x 256",
+      "sourceQuote": "(fraction of visible points tracked within 1, 2, 4, 8 and 16",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "AJ wording",
+      "sourceQuote": "geometric and occlusion prediction accuracy). Following [18]",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "survival: error above 50 pixels",
+      "sourceQuote": "until the tracker fails (detected when the tracking error exceeds 50 pixels).",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "native resolutions",
+      "sourceQuote": "for PIPs and CoTracker; 512 × 896 for PIPs++). We thus resize videos from",
+      "sourceLocator": "§4, p. 11",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "every 5th frame on RGB-S",
+      "sourceQuote": "by keeping every 5th frame.",
+      "sourceLocator": "Table 1 caption, p. 11",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 1: TAPIR row",
+      "sourceQuote": "56.2 70.0 86.5 61.3 73.6 88.8 60.3 74.1 85.5",
+      "sourceLocator": "Table 1, p. 11; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 1: CoTracker row",
+      "sourceQuote": "62.2 75.7 89.3 65.9 79.4 89.9 71.6 83.3 89.6",
+      "sourceLocator": "Table 1, p. 11; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 1: other rows",
+      "sourceQuote": "52.8 66.9 87.1 51.7 67.5 85.3 69.5 82.4 90.3",
+      "sourceLocator": "Table 1, p. 11; all rows read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "TAPIR and OmniMotion see all frames",
+      "sourceQuote": "During evaluation, TAPIR and OmniMotion have access to all video frames at once,",
+      "sourceLocator": "Table 1 caption, p. 11",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Table 2",
+      "sourceQuote": "30.2 32.7 24.2 55.2",
+      "sourceLocator": "Table 2, p. 12; all rows read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Table 3",
+      "sourceQuote": "61.6 68.9 37.6",
+      "sourceLocator": "Table 3, p. 12; all rows read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Dynamic Replica with models trained on Kubric",
+      "sourceQuote": "We evaluate models trained on Kubric",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Table 10",
+      "sourceQuote": "49.6 64.2 85.0",
+      "sourceLocator": "Table 10, p. 20; all rows read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "survival against PIPs++ with 128 frames",
+      "sourceQuote": "CoTracker has a better survival rate than PIPs++, which uses a 128-frame sliding",
+      "sourceLocator": "§4.1, p. 11",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Table 4 and its caption",
+      "sourceQuote": "track a single target point with or without addi",
+      "sourceLocator": "Table 4, p. 12; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "+30.6 % and +10.4 %",
+      "sourceQuote": "showing the effectiveness of joint tracking in understanding the scene motion,",
+      "sourceLocator": "§4.2, p. 12; recomputed 30.6 and 10.4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Table 5",
+      "sourceQuote": "44.6 60.5 75.3",
+      "sourceLocator": "Table 5, p. 12",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Table 6",
+      "sourceQuote": "61.6 75.6 88.3 9.4k",
+      "sourceLocator": "Table 6, p. 13; all rows read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "7.4 times more points, 263 x 263 grid, 7 times faster",
+      "sourceQuote": "them; in fact, we can track a whole 263 × 263 grid, which is quasi",
+      "sourceLocator": "§4.2, p. 13; 69.2/9.4 = 7.36, 207.3/27.9 = 7.4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Table 8 and Table 9",
+      "sourceQuote": "56.7 73.1 86.5",
+      "sourceLocator": "Tables 8, 9, p. 19; read on the rendered page",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Table 11",
+      "sourceQuote": "52.5 68.6 85.7",
+      "sourceLocator": "Table 11, p. 20",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "run time on an A40, 50 frames, slower than TAPIR, faster than PIPs++",
+      "sourceQuote": "TAPIR but faster than PIPs++ (while achieving better accuracy than both).",
+      "sourceLocator": "§B, p. 19; Fig. 10 read from the plot at 500 dpi",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "limits: reflections, shadows",
+      "sourceQuote": "and shadows. For example, CoTracker tends to track shadows together with the",
+      "sourceLocator": "§4.3, p. 14",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "appendix F: i to i + 1/2, filter layer, chain rule",
+      "sourceQuote": "special cases of this). Pixel i2 is obtained by combinations of the values of pixels",
+      "sourceLocator": "§F, pp. 22-24; read on the rendered pages",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "optical flow drift when integrated",
+      "sourceQuote": "but this approach accumulates errors in the form of drift [24], which motivates",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "TAP attributed to Particle Video",
+      "sourceQuote": "introduced the problem of Tracking Any",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "TAPIR: TAP-Vid-like matching and PIPs-like refinement",
+      "sourceQuote": "tracking with a two-stage, feed-forward point tracker that uses TAP-Vid-like",
+      "sourceLocator": "§2, p. 4",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Fig. 6: TAPIR fails on occluded points in one example",
+      "sourceQuote": "points but fails to handle occluded points.",
+      "sourceLocator": "Fig. 6 caption, p. 10",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "relation: raft feeds_into cotracker, medium",
+      "sourceQuote": "CoTracker also uses 4D cost volumes and iterated updates but is applied to",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation: compared_with tapir, high, hosted on the TAPIR page",
+      "sourceQuote": "can track points even in the presence of occlusions",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation: cotracker feeds_into vggt",
+      "sourceQuote": "we use the CoTracker2 architecture [57], which takes the",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "wang2025-vggt",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "AJ formula is in TAP-Vid",
+      "sourceQuote": "averages across 5 thresholds: 1,2,4,8, and 16 pixels.",
+      "sourceLocator": "§4.3, p. 8",
+      "sourceId": "doersch2022-tap-vid",
+      "quoteVerified": true
+    },
+    {
+      "id": "r102",
+      "claim": "Benchmark points \"might be biased for objects\" (particularly evident in TAP-Vid-DAVIS)",
+      "sourceQuote": "be biased for objects, which is particularly evident in TAP-Vid-DAVIS",
+      "sourceLocator": "§4.2, p. 13",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "96 x 128 base map",
+      "sourceQuote": "with a resolution of 384×512,",
+      "sourceLocator": "§D, p. 20",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "384/4 = 96, 512/4 = 128"
+    },
+    {
+      "id": "c036",
+      "claim": "5 and 13 windows for 24 and 56 frames",
+      "sourceQuote": "sequences of T ′ = 24 frames using sliding window size",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "ceil(48/8-1) = 5, ceil(112/8-1) = 13; equal to a direct count"
+    },
+    {
+      "id": "c060",
+      "claim": "89 support points per target",
+      "sourceQuote": "We find that a configuration of 25 global and 64 local points is optimal for",
+      "sourceLocator": "§A, p. 18",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "25 + 64 = 89"
+    },
+    {
+      "id": "c098",
+      "claim": "misprint 1: C in R^S against 196",
+      "sourceQuote": "= 196 for our choice S = 4",
+      "sourceLocator": "§3.1, p. 6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "confirmed"
+    },
+    {
+      "id": "c099",
+      "claim": "misprint 2: divisor ks",
+      "sourceQuote": "are the feature scales and",
+      "sourceLocator": "§3.1, pp. 5-6",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "confirmed: with ks the correlation peak is off centre in all trials at scales 3 and 4, with k 2^(s-1) centred in all 200 trials at all scales; released code divides by 2^i on stride-4 coordinates"
+    },
+    {
+      "id": "c100",
+      "claim": "misprint 3: t = T/2 - 1",
+      "sourceQuote": "positions for the unseen frames.",
+      "sourceLocator": "Fig. 4 caption, p. 7",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "confirmed as a frame of window 1; zero-based inside the overlapping half it is the last frame; code repeats the last prediction"
+    },
+    {
+      "id": "c101",
+      "claim": "misprint 4: Table 4 has two descriptions",
+      "sourceQuote": "points separately or jointly on Dynamic Replica.",
+      "sourceLocator": "Table 4 caption, p. 12",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "confirmed: DAVIS rows equal Table 7 rows 1 and 4 in all three metrics"
+    },
+    {
+      "id": "c102",
+      "claim": "misprint 5: transformers attributed to TAPIR",
+      "sourceQuote": "as transformers and can track points even in the presence of occlusions.",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "confirmed against the TAPIR paper: convolutions and dot products only"
+    },
+    {
+      "id": "c103",
+      "claim": "misprint 6: printed orders are per slice",
+      "sourceQuote": "prohibitive. We thus propose a new design, in which we introduce K proxy tracks,",
+      "sourceLocator": "§3.2, p. 7",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "pair count for N = 1000, T = 8: 8,064,000 against 1,000,064 printed"
+    },
+    {
+      "id": "c104",
+      "claim": "misprint 8: masks in later windows",
+      "sourceQuote": "where the model needs to make predictions.",
+      "sourceLocator": "§D, p. 20",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "confirmed inconsistent; code has the opposite values"
+    },
+    {
+      "id": "c105",
+      "claim": "misprint 9: more than 10 times longer",
+      "sourceQuote": "longer than the sequences used in training.",
+      "sourceLocator": "§4.2, p. 12",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "about 100 frames against 24 is a factor 4; against the 8-frame window 12"
+    },
+    {
+      "id": "c106",
+      "claim": "misprint 10: below one percentage point",
+      "sourceQuote": "is less than one percentage point for a wide variety of configurations.",
+      "sourceLocator": "§A, p. 18",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "Fig. 9 spans 2.8 points"
+    },
+    {
+      "id": "c107",
+      "claim": "misprint 12: beta of the sampling layer",
+      "sourceQuote": "the output range to the edges of the input image, so that:",
+      "sourceLocator": "§F, p. 24",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "confirmed: fit gives 3W/4 - 1/2 (W = 17: 12.25), printed -1/2 - W/4 (-4.75)"
+    },
+    {
+      "id": "c108",
+      "claim": "misprint 14: accuracy above self-attention only for 64 proxies",
+      "sourceQuote": "60.9 74.8 88.4 69.2k",
+      "sourceLocator": "Table 6, p. 13",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": true,
+      "note": "61.6 without proxies against 60.2, 62.2, 60.9"
+    },
+    {
+      "id": "c109",
+      "claim": "TAPIR values on DAVIS equal the Panning model of the TAPIR paper",
+      "sourceQuote": "57.2 70.1 87.8 84.7 92.1 95.8 61.3 73.6 88.8",
+      "sourceLocator": "TAPIR Tables 2 and 3, p. 7",
+      "sourceId": "doersch2023-tapir",
+      "quoteVerified": true,
+      "note": "query first 56.2/70.0/86.5 and strided 61.3/73.6/88.8 agree; RGB-S differs (frames subsampled)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c111",
+      "claim": "facebookresearch/co-tracker: not a fork, CC-BY-NC 4.0, head commit, versions, commit of the paper's model, README numbers",
+      "location": "Repository facts",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "GitHub API; README at f8fab323c4f4d3aeaa797670554a957ff2a7e9a7 and 82e02e8029753ad4ef13cf06be7f4fc5facdda4d; arXiv v1 and v2 read for Table 1",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": null,
+      "note": "fact about a repository, not in the cached paper; checked through the GitHub API",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API, 2027-01-01; commits named in the note",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c112",
+      "claim": "weights under cc-by-nc-4.0",
+      "location": "Repository facts",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "Hugging Face model card facebook/cotracker, 2027-01-01",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": null,
+      "note": "fact about a repository, not in the cached paper; checked through the GitHub API",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API, 2027-01-01; commits named in the note",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c113",
+      "claim": "constants of the released code",
+      "location": "Repository facts",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "source files at f8fab323c4f4d3aeaa797670554a957ff2a7e9a7",
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": null,
+      "note": "fact about a repository, not in the cached paper; checked through the GitHub API",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API, 2027-01-01; commits named in the note",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "r101",
+      "claim": "Benchmark points are biased towards objects",
+      "location": "Why it matters for comparison (§4.2)",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "karaev2024-cotracker",
+      "quoteVerified": null,
+      "note": "The paper hedges: \"might be biased for objects\". Corrected to the quoted wording.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/karaev2024-cotracker.md; karaev2024-cotracker §4.2",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "TAP-Net / TAP-Vid was called not registered; it is doersch2022-tap-vid",
+      "location": "note",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2022-tap-vid",
+      "proposedFix": "added to the note",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/karaev2024-cotracker.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "the rule against more than one point is not in the TAP-Vid text",
+      "location": "note",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "doersch2022-tap-vid",
+      "proposedFix": "added to the note",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/karaev2024-cotracker.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "accuracy above self-attention holds for 64 proxies only",
+      "location": "note",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "karaev2024-cotracker",
+      "proposedFix": "added to the note",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/karaev2024-cotracker.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "who measured the TAPIR numbers",
+      "location": "note",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "karaev2024-cotracker",
+      "proposedFix": "added to the note",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/karaev2024-cotracker.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "which repository version is the paper's; code constants; licences",
+      "location": "note",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "karaev2024-cotracker",
+      "proposedFix": "added to the note",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/karaev2024-cotracker.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "one sentence corrected on 2027-01-01 (hedge on the object bias of the benchmark points, 4.2); other items carried over from the ingestion run (claude-opus-5-6)"
+}

@@ -1,0 +1,996 @@
+{
+  "slug": "mikolajczyk2005-affine-regions",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f14815ca92572285ad6e96f1e2ffa65cbfb8f42529617220ce6c511e4fe98a4f",
+  "sources": [
+    {
+      "id": "mikolajczyk2005-affine-regions",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-affine-regions.txt",
+      "cacheHash": "328f83e74a03c78ccfae3d433d1488c8ccccdc6375bab7640357b6c7dcea89de"
+    },
+    {
+      "id": "mikolajczyk2005-affine-regions",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-affine-regions.pdf",
+      "cacheHash": "c4d0a33d9bbb44c6736f1fe7a39c36c65e1f379441f863dab54425b04a8aab69"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 86,
+    "derived": 18,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "IJCV article, doi 10.1007/s11263-005-3848-x; first online January 2006",
+      "sourceQuote": "First online version published in January, 2006",
+      "sourceLocator": "p. 1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "regions should be termed covariant; descriptors invariant",
+      "sourceQuote": "in principle they should be termed covariant regions",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "affinity sufficient for a locally planar surface or rotating camera, perspective ignored",
+      "sourceQuote": "face can be locally approximated by a plane or in case",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "photometric change modelled as linear",
+      "sourceQuote": "These can be modeled by a linear transformation of the",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "8 sequences; images related by homographies",
+      "sourceQuote": "cases the images are related by homographies (plane",
+      "sourceLocator": "§3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "six detectors run from the authors' binaries",
+      "sourceQuote": "supplied by the authors. The detectors are: (i) the",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "default parameters of the authors",
+      "sourceQuote": "the default parameters given by the authors.",
+      "sourceLocator": "§3.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "no detector outperforms the others for all scenes and transformations",
+      "sourceQuote": "the other detectors for all scene types and all types",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C1 snapshot of the state of the art",
+      "sourceQuote": "The paper gives a snapshot of the state of the art in affine covariant region detectors, and compares",
+      "sourceLocator": "abstract",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C2 reference test set and performance software",
+      "sourceQuote": "The objective of this paper is also to establish a reference test set of images and performance software, so that",
+      "sourceLocator": "abstract",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C3 special attention to the scales (region sizes)",
+      "sourceQuote": "special attention paid to the effect of the different scales",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "common ellipse with the same first and second moments; affine covariant",
+      "sourceQuote": "first and second moments as the originally detected",
+      "sourceLocator": "§2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "ellipses can only be matched up to a rotation",
+      "sourceQuote": "ellipses can only be matched up to a rotational",
+      "sourceLocator": "§2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. (1) second moment matrix",
+      "sourceQuote": "Gaussian kernels of scale σ D (differentiation scale).",
+      "sourceLocator": "Eq. (1), page image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "integration scale sigma_I",
+      "sourceQuote": "of scale σ I (integration scale). The eigenvalues of",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. (2) Hessian; local maxima of the determinant; penalises long structures",
+      "sourceQuote": "based on the determinant of the Hessian matrix penal-",
+      "sourceLocator": "Eq. (2), page image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "characteristic scale: extremum of the Laplacian, best in Mikolajczyk and Schmid 2001",
+      "sourceQuote": "Laplacian operator is used for scale selection in both",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "iterative shape estimation in four steps",
+      "sourceQuote": "4. Go to step 2 if the eigenvalues of the second moment",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "x'_L = R x'_R after normalisation with M^(1/2)",
+      "sourceQuote": "root of the second moment matrix M 1/2 . If the neigh-",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "EBR starts from a Harris corner and a nearby Canny edge, multiple scales",
+      "sourceQuote": "extracted with the Canny edge detector (Canny, 1986).",
+      "sourceLocator": "§2.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. (3) for l_i",
+      "sourceQuote": "with si an arbitrary curve parameter (in both direc-",
+      "sourceLocator": "Eq. (3), page image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "parallelogram spanned by p1-p and p2-p",
+      "sourceQuote": "together with the corner p define a parallelogram",
+      "sourceLocator": "§2.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Inv1, Inv2 as printed, with (M)2",
+      "sourceQuote": "this 1D family we select one (or a few) parallelogram",
+      "sourceLocator": "§2.2, p. 9, page image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. (4) moments, centre of gravity, q opposite corner",
+      "sourceQuote": "corner of the parallelogram opposite to the corner point",
+      "sourceLocator": "Eq. (4), page image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "straight edges: both functions reach a minimum",
+      "sourceQuote": "given in Eq. (4) are combined and locations where",
+      "sourceLocator": "§2.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "EBR parallelograms replaced by enclosed ellipses, orientation lost",
+      "sourceQuote": "replaced by the enclosed ellipses, as shown in Fig. 4(b).",
+      "sourceLocator": "§2.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "IBR function f_I(t)",
+      "sourceQuote": "tremum and d a small number which has been added",
+      "sourceLocator": "§2.3, page image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "maxima of f_I linked into a region, replaced by an ellipse",
+      "sourceQuote": "tion. Next, all points corresponding to maxima of f I (t)",
+      "sourceLocator": "§2.3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "MSER: bright and dark extremal regions against the outer boundary",
+      "sourceQuote": "(bright extremal regions) or lower (dark extremal",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "monotonic change leaves E unchanged",
+      "sourceQuote": "tonic change of image intensities leaves E unchanged,",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "not more extremal regions than pixels",
+      "sourceQuote": "extremal regions than there are pixels in the image. So",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "relative area change against relative threshold change at a local minimum",
+      "sourceQuote": "the relative area change as a function of relative change",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "stability only affine invariant; detection affine covariant",
+      "sourceQuote": "The definition of MSER stability based on relative",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "intensity induced MSERs",
+      "sourceQuote": "intensity induced MSERs.",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "salient regions: entropy, W, saliency Y = HW, top P",
+      "sourceQuote": "retained.",
+      "sourceLocator": "§2.5, page image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "structured and textured scene types",
+      "sourceQuote": "contains homogeneous regions with distinctive edge",
+      "sourceLocator": "§3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "viewpoint from fronto-parallel to about 60 degrees",
+      "sourceQuote": "ening at approximately 60 degrees to the camera.",
+      "sourceLocator": "§3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "scale change about a factor of four",
+      "sourceQuote": "The scale changes by about a factor of four. The",
+      "sourceLocator": "§3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "JPEG quality 40 to 2 %",
+      "sourceQuote": "parameter varying from 40 to 2%. Each of the test",
+      "sourceLocator": "§3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "6 images per sequence, about 800x640",
+      "sourceQuote": "medium resolution (approximately 800 × 640 pixels).",
+      "sourceLocator": "§3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "two-step homography, RMS below 1 pixel",
+      "sourceQuote": "for every image pair.",
+      "sourceLocator": "§3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 1 run times and counts, 800x640, Pentium 4 2 GHz",
+      "sourceQuote": "have all been measured on a Pentium 4 2 GHz Linux",
+      "sourceLocator": "§3.1, Table 1 (page image)",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "code not heavily optimised",
+      "sourceQuote": "heavily optimized code and may change depending on",
+      "sourceLocator": "§3.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "MSER about 2600 regions on 9f and 230 on 9h",
+      "sourceQuote": "the textured blur scene (Fig. 9(f)) and only 230 for the",
+      "sourceLocator": "§3.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "size: geometric mean of the half-axes; three detectors give very small regions",
+      "sourceQuote": "average of the half-length of both axes of the ellipses,",
+      "sourceLocator": "§3.1, Fig. 10",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "complexities of the detectors",
+      "sourceQuote": "of the union-find algorithm is O(n log log n), i.e., fast.",
+      "sourceLocator": "§3.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "overlap error formula",
+      "sourceQuote": "Two regions are deemed to correspond if the overlap",
+      "sourceLocator": "§4.1, page image",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "threshold 40 %, radius 30",
+      "sourceQuote": "threshold to 40% and the normalized region size to",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "20 % error corresponds to 10 % in radius; 50 % still matchable",
+      "sourceQuote": "Fig. 12. Note that an overlap error of 20% is very small",
+      "sourceLocator": "§4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "scale factor of the reference region applied to both regions",
+      "sourceQuote": "normalized size (corresponding to a radius 30, in",
+      "sourceLocator": "§4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "normalisation only for comparison",
+      "sourceQuote": "though that this is only for reason of comparison of dif-",
+      "sourceLocator": "§4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "repeatability: correspondences over the smaller number of regions in the common part",
+      "sourceQuote": "region correspondences and the smaller of the number",
+      "sourceLocator": "§4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "matching: 30x30 patch, dominant gradient, SIFT 128",
+      "sourceQuote": "mapped to a circular region of 30 × 30 pixels, and",
+      "sourceLocator": "§5",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "correct match: minimal overlap error, <= 0.4, single match",
+      "sourceQuote": "match is allowed for each region.",
+      "sourceLocator": "§5.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "measurement region factor 3",
+      "sourceQuote": "matching experiments, we selected a scale factor",
+      "sourceLocator": "§5.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "rather indicative than quantitative",
+      "sourceQuote": "tures. The results are rather indicative than quantitative.",
+      "sourceLocator": "§5.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Graffiti: repeatability, matching score and counts, all six detectors",
+      "sourceQuote": "Figure 13. Viewpoint change for the structured scene (Graffiti sequence Fig. 9(a)).",
+      "sourceLocator": "Fig. 13, embedded images enlarged three times",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Wall: repeatability, matching score and counts, all six detectors",
+      "sourceQuote": "Figure 14. Viewpoint change for the textured scene (Wall sequence Fig. 9(b)).",
+      "sourceLocator": "Fig. 14, embedded images enlarged three times",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Boat: repeatability, matching score and counts, all six detectors",
+      "sourceQuote": "Figure 15. Scale change for the structured scene (Boat sequence Fig. 9(c)).",
+      "sourceLocator": "Fig. 15, embedded images enlarged three times",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Bark: repeatability, matching score and counts, all six detectors",
+      "sourceQuote": "Figure 16. Scale change for the textured scene (Bark sequence Fig. 9(d)).",
+      "sourceLocator": "Fig. 16, embedded images enlarged three times",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Bikes: repeatability, matching score and counts, all six detectors",
+      "sourceQuote": "Figure 17. Blur for the structured scene (Bikes sequence Fig. 9(e)).",
+      "sourceLocator": "Fig. 17, embedded images enlarged three times",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Trees: repeatability, matching score and counts, all six detectors",
+      "sourceQuote": "Figure 18. Blur for the textured scene (Trees sequence Fig. 9(f)).",
+      "sourceLocator": "Fig. 18, embedded images enlarged three times",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "UBC: repeatability, matching score and counts, all six detectors",
+      "sourceQuote": "Figure 19. JPEG compression (UBC sequence Fig. 9(g)).",
+      "sourceLocator": "Fig. 19, embedded images enlarged three times",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Leuven: repeatability, matching score and counts, all six detectors",
+      "sourceQuote": "Figure 20. Illumination change (Leuven sequence Fig. 9(h)).",
+      "sourceLocator": "Fig. 20, embedded images enlarged three times",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "viewpoint wording",
+      "sourceQuote": "in Fig. 14. The best results are obtained with the",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "scale wording",
+      "sourceQuote": "followed by MSER and Harris-Affine detectors. This",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "blur wording",
+      "sourceQuote": "blur, except for the MSER detector, which is clearly",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "JPEG wording",
+      "sourceQuote": "and Harris-Affine are clearly best suited. The degrada-",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "light wording",
+      "sourceQuote": "illumination changes, although the MSER obtains the",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "overlap threshold, Fig. 21a values; Harris and Hessian less accurate for this scene",
+      "sourceQuote": "detectors are less accurate than the others–at least for",
+      "sourceLocator": "§4.3, Fig. 21a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "normalised size 15 to 110, MSER 61 to 70",
+      "sourceQuote": "scores vary as a function of the normalized region size,",
+      "sourceLocator": "§4.3, Fig. 21b",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "density: MSER 92 to 68 %, IBR 63 to 50 % from 70 to 350 regions",
+      "sourceQuote": "that the repeatability of MSER (92%) and IBR (63%) is",
+      "sourceLocator": "§4.3, Fig. 21c",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "region size, Fig. 21d",
+      "sourceQuote": "highest repeatability score and it is nearly the same",
+      "sourceLocator": "§4.3, Fig. 21d",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "measurement region factor, Fig. 22c",
+      "sourceQuote": "maximum score for scale factor of 2 and 3 respectively.",
+      "sourceLocator": "§5.1, Fig. 22c",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "up to 100 matches more than 90 % correct; above 200 Hessian- and Harris-Affine better",
+      "sourceQuote": "matches more than 90% are correct. This means",
+      "sourceLocator": "§5.2, Fig. 22a, b",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Harris/Hessian rank drops: several slightly different regions on one structure",
+      "sourceQuote": "find several slightly different regions containing the",
+      "sourceLocator": "§5.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Conclusions of §6",
+      "sourceQuote": "obtained by the MSER detector, followed by Hessian-",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "valid only for planar scenes or camera rotation or zoom",
+      "sourceQuote": "are only valid for planar scenes or in the case of camera",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "descriptor matching alone is not sufficient",
+      "sourceQuote": "matching on descriptors alone is not sufficient (as some",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "viewpoint hardest, then scale",
+      "sourceQuote": "Viewpoint changes are the most difficult type",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "best repeatability 95 %, JPEG",
+      "sourceQuote": "achieved is 95% for JPEG compression (Fig. 19).",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "images, Matlab code and binaries released",
+      "sourceQuote": "http://www.robots.ox.ac.uk/∼vgg/research/affine.",
+      "sourceLocator": "§1, §4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "matas2002-mser: source of the compared detector",
+      "sourceQuote": "regions’, proposed by Matas et al. (2002); an edge-based region detector (Tuytelaars and Van Gool, 1999)",
+      "sourceLocator": "abstract",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "harris, canny, scale-space, homography: components or protocol, no edge",
+      "sourceQuote": "method (Lindeberg, 1998) is applied. The idea is to",
+      "sourceLocator": "§2.1-2.2, §3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "sift: descriptor only; SIFT detector not compared",
+      "sourceQuote": "such as (Lowe, 1999, 2004; Mikolajczyk and Schmid,",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "not stated: detector parameters, versions, one-to-one rule, numeric tables",
+      "sourceQuote": "the default parameters given by the authors.",
+      "sourceLocator": "whole paper searched",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c035",
+      "claim": "dt/t unchanged by contrast scale, not by offset",
+      "sourceQuote": "of threshold is at a local minimum. In other words,",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Correct: d(at)/(at) = dt/t, d(t+b)/(t+b) differs."
+    },
+    {
+      "id": "c050",
+      "claim": "H maps reference coordinates to the other image; mu is an ellipse matrix",
+      "sourceQuote": "x T µx = 1. H is the homography relating the two im-",
+      "sourceLocator": "§4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Correct: x_b = H x gives x^T H^T mu_b H x; run with an affine H, an exactly corresponding pair gives error 0."
+    },
+    {
+      "id": "c054",
+      "claim": "centre offset not scaled",
+      "sourceQuote": "lower overlap errors and the curves increase slightly",
+      "sourceLocator": "§4.3 and Fig. 11",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Correct, and Fig. 21b confirms it: with a scaled offset the error would not depend on the normalised size."
+    },
+    {
+      "id": "c070",
+      "claim": "leaders: MSER on Graffiti, Wall, Leuven; Hessian-Affine on Boat, Bark, Bikes, UBC and Trees 2-5",
+      "sourceQuote": "MSER regions or Hessian-Affine obtain the best re-",
+      "sourceLocator": "§4.2, Figs. 13-20",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed point by point (Harris-Affine leads on Trees at level 6)."
+    },
+    {
+      "id": "c077",
+      "claim": "MSER leads to 40 %, ties at 50 %, below Hessian-Affine at 60 %",
+      "sourceQuote": "Hessian region detectors. They improve their ranking",
+      "sourceLocator": "Fig. 21a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed on the enlarged figure: 64/53, 69/69, 73/82."
+    },
+    {
+      "id": "c093",
+      "claim": "misprint 1: (M)2 means a square",
+      "sourceQuote": "has been added to ensure invariance under an intensity",
+      "sourceLocator": "§2.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed. Numerically both quantities are unchanged by scale and offset with the square only. Analytically: an offset moves p_g along the line through the centre of the parallelogram, which lies on p1p2 and on pq, so the determinant times M^1_00 is unchanged, and M2*M0-(M1)^2 is area^2 times variance."
+    },
+    {
+      "id": "c094",
+      "claim": "misprint 2: signal to noise ratio insignificant",
+      "sourceQuote": "moment matrix is larger than zero and the signal to",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed from the page."
+    },
+    {
+      "id": "c095",
+      "claim": "misprint 3: Hessian-Laplace, Harris-Laplace in §4.3",
+      "sourceQuote": "number of regions and increases for more than 300",
+      "sourceLocator": "§4.3, Fig. 21c",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed: the legend shows the affine versions."
+    },
+    {
+      "id": "c096",
+      "claim": "misprint 4: MSERs need not be simply connected",
+      "sourceQuote": "presented here produce simply connected regions, but",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Correct: a dark ring around a bright spot is a component with a hole."
+    },
+    {
+      "id": "c097",
+      "claim": "misprint 5: two ranking criteria for salient regions",
+      "sourceQuote": "ranked using the magnitude of the derivative of the",
+      "sourceLocator": "§2.5",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed on the page image."
+    },
+    {
+      "id": "c098",
+      "claim": "misprint 6: MSER not second on Bark from 2.5 on",
+      "sourceQuote": "followed by MSER and Harris-Affine detectors. This",
+      "sourceLocator": "§4.2, Fig. 16a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed: 60/53, 59/43, 50/33; equal at 1.8."
+    },
+    {
+      "id": "c099",
+      "claim": "misprint 7: Hessian-Affine leads in more sequences than MSER",
+      "sourceQuote": "obtained by the MSER detector, followed by Hessian-",
+      "sourceLocator": "§6, Figs. 13-20",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed for repeatability. For the matching score MSER leads at every point in Graffiti, Wall and Leuven."
+    },
+    {
+      "id": "c100",
+      "claim": "misprint 8: 49, 53, 47 for the same Hessian-Affine point",
+      "sourceQuote": "third column of the graffiti sequence shown in Fig. 9(a).",
+      "sourceLocator": "§4.3, Figs. 13a, 21a, 21b",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed; the other five agree within a point."
+    },
+    {
+      "id": "c101",
+      "claim": "misprint 9: 1649 regions against at least 2000 implied",
+      "sourceQuote": "Hessian-Affine",
+      "sourceLocator": "Table 1, Figs. 10, 13",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed: 1380/0.685 = 2015 and 750/0.417 = 1800, both above 1649. New evidence: the bars of Fig. 10 add up to about 1990."
+    },
+    {
+      "id": "c102",
+      "claim": "misprint 10: 230 regions against about 390 implied on Leuven",
+      "sourceQuote": "the textured blur scene (Fig. 9(f)) and only 230 for the",
+      "sourceLocator": "§3.1, Fig. 20",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed: 305/0.78 = 391 and 253/0.65 = 389."
+    },
+    {
+      "id": "c103",
+      "claim": "misprint 11: scale factor four, Boat ends at 2.8",
+      "sourceQuote": "The scale changes by about a factor of four. The",
+      "sourceLocator": "§3, Figs. 15, 16",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed."
+    },
+    {
+      "id": "c104",
+      "claim": "misprint 12: salient repeatability falls at the largest size",
+      "sourceQuote": "salient regions is small for small and medium size re-",
+      "sourceLocator": "§4.3, Fig. 21d",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed: 26, 25, 12."
+    },
+    {
+      "id": "c105",
+      "claim": "misprint 13: < against <=",
+      "sourceQuote": "and less than 40%, i.e.,",
+      "sourceLocator": "§5.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Confirmed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c014",
+      "claim": "detectors of Lindeberg and Garding, and Baumberg not included, located in §1-2, pp. 3-4",
+      "location": "The detectors; Stated relations",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "very close to the Harris-Affine and Hessian-Affine",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "The content is right; the statement is in §1 on p. 4, not in §2 or on p. 3.",
+      "proposedFix": "Correct the two locators.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-affine-regions.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "Bark, scale 3: Hessian-Affine 72",
+      "location": "Results by sequence",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Figure 16. Scale change for the textured scene (Bark sequence Fig. 9(d)).",
+      "sourceLocator": "Fig. 16a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "The marker at scale 3 is hidden behind the legend; 72 is an interpolation and was not marked as such.",
+      "proposedFix": "Mark the value as interpolated.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-affine-regions.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c106",
+      "claim": "provenance of §4.3: pp. 20-21, 26",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Rather than normalizing all regions to a fixed region",
+      "sourceLocator": "§4.3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "The subsection on region size continues on p. 22.",
+      "proposedFix": "pp. 20-22, 26",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-affine-regions.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The text on blur overstates MSER: on Bikes it starts second, and on Trees Hessian-Affine falls more",
+      "location": "Suspected misprints",
+      "sourceQuote": "worse than the others.",
+      "sourceLocator": "§4.2 against Figs. 17a, 18a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "proposedFix": "Add as item 14.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-affine-regions.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Above 200 matches only Hessian-Affine passes MSER within the plotted range",
+      "location": "Suspected misprints",
+      "sourceQuote": "matches, Hessian-Affine and Harris-Affine perform",
+      "sourceLocator": "§5.2 against Fig. 22",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "proposedFix": "Add as item 15.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-affine-regions.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Hessian-Affine does not give more regions on Wall, nor the most on Bark at scale 1.2",
+      "location": "Suspected misprints",
+      "sourceQuote": "provide more regions than the other detectors, which",
+      "sourceLocator": "§6 against Figs. 14b, 16b",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "proposedFix": "Add as item 16.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-affine-regions.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "The histogram totals of Fig. 10 contradict all six counts of Table 1",
+      "location": "Suspected misprints 9",
+      "sourceQuote": "Figure 10. Histograms of region size for the different detectors for the reference image of Fig. 9(a).",
+      "sourceLocator": "Fig. 10 against Table 1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "proposedFix": "Extend item 9.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-affine-regions.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "all plots of Figs. 13-22 read from the embedded images enlarged 2-3 times; Fig. 10 from the vector graphics"
+}

@@ -1,0 +1,919 @@
+{
+  "slug": "mikolajczyk2005-descriptors",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f048e056ee1594b78d30a08874602b4282bf5d023744d9ad9ed8f9769d45a676",
+  "sources": [
+    {
+      "id": "mikolajczyk2005-descriptors",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-descriptors.txt",
+      "cacheHash": "4674563a088b599a553873d675582895c461a0f53d400baacf40288e79fd866e"
+    },
+    {
+      "id": "mikolajczyk2005-descriptors",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-descriptors.pdf",
+      "cacheHash": "55b436f471f9b1acb3f538a657278901457e137423220f2e9af663cf99d770f2"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 69,
+    "derived": 13,
+    "mismatch": 8,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Published edition: IEEE TPAMI vol. 27, no. 10, October 2005, pp. 1615-1630; no appendix, no numbered equations",
+      "sourceQuote": "OCTOBER 2005",
+      "sourceLocator": "p. 1615 header",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Evaluation in the context of matching and recognition of the same scene or object; gray-value images only",
+      "sourceQuote": "focus on descriptors computed on gray-value images",
+      "sourceLocator": "§1, p. 1615",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Relation to the CVPR 2003 version: ranking of the top descriptors is the same; recall-precision replaces ROC",
+      "sourceQuote": "descriptors is the same as in the ROC-based evaluation [31]",
+      "sourceLocator": "§1, p. 1615",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C2: GLOH is an extension of SIFT, shown to outperform SIFT and the others (the authors' claim)",
+      "sourceQuote": "SIFT descriptor, is shown to outperform SIFT as well as the",
+      "sourceLocator": "§1, p. 1615",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C3: ranking mostly independent of the detector; SIFT-based descriptors best; moments and steerable filters best among the low-dimensional",
+      "sourceQuote": "we observe that the ranking of the descriptors is mostly independent of the interest region detector and that the SIFT-based",
+      "sourceLocator": "Abstract, p. 1615",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Harris points: fixed 41x41 neighbourhood, rotation invariant",
+      "sourceQuote": "region is a fixed size neighborhood of 41",
+      "sourceLocator": "§3.1.1, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Harris-Laplace detects corner-like structures; scale selected by the LoG",
+      "sourceQuote": "scale changes. The points are detected by the scale-adapted",
+      "sourceLocator": "§3.1.1, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Hessian-Laplace: maxima of the Hessian determinant in space, LoG in scale; blob-like",
+      "sourceQuote": "maxima of the Hessian determinant and in scale at the local",
+      "sourceLocator": "§3.1.1, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Asserted without experiment: DoG also responds to edges and detection is unstable there; Hessian-Laplace localises better",
+      "sourceQuote": "in scale-space, as DoG also responds to edges and detection",
+      "sourceLocator": "§3.1.1, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Affine versions use the same regions as the Laplace versions; only the shape differs",
+      "sourceQuote": "for Harris-Laplace, the region shape is circular",
+      "sourceLocator": "§3.1.1, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "200 to 3,000 regions per image",
+      "sourceQuote": "detected regions varies from 200 to 3,000 per image",
+      "sourceLocator": "§3.1.1, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Measurement region three times larger than the detected region for all scale and affine detectors",
+      "sourceQuote": "description, the measurement region is three times larger",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Normalised size arbitrarily set to 41 pixels",
+      "sourceQuote": "set to 41 pixels. A similar patch size was used in [19]",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Smoothing sigma equals the ratio measurement / normalised region size",
+      "sourceQuote": "the smoothing Gaussian kernel is given by the ratio",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Dominant orientation: magnitude-weighted histogram of gradient angles, largest bin, in a small neighbourhood of the centre",
+      "sourceQuote": "estimate the dominant orientation, we build a histogram of",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Photometric model aI(x)+b removed by mean and standard deviation; derivative ratios as alternative",
+      "sourceQuote": "patch is normalized with mean and standard deviation of",
+      "sourceLocator": "§3.1.2, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "SIFT: Lowe's code, 4x4 locations x 8 orientations, 128-D",
+      "sourceQuote": "resulting descriptor is of dimension 128. Fig. 1 illustrates the",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "GLOH: log-polar grid, 3 radial bins with radii 6, 11, 15, 8 angular, 17 location bins, central bin undivided",
+      "sourceQuote": "radial direction (the radius set to 6, 11, and 15) and 8 in",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "GLOH: 16 orientations, 272 bins",
+      "sourceQuote": "gradient orientations are quantized in 16 bins. This gives a",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "GLOH: PCA, covariance from 47,000 patches, 128 largest eigenvectors",
+      "sourceQuote": "47,000 image patches collected from various images (see",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Shape context: Canny edges, 9 log-polar locations x 4 orientations = 36; points weighted by gradient magnitude",
+      "sourceQuote": "therefore obtain a 36 dimensional descriptor",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "PCA-SIFT: 39x39 gradients, 3,042 reduced to 36",
+      "sourceQuote": "the vector is of dimension 3,042. The dimension is reduced",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Spin image: 10 intensity bins x 5 rings = 50",
+      "sourceQuote": "dimension of the spin descriptor is 50",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Steerable filters: derivatives to 4th order on the rotated patch, dimension 14, sigma 6.7",
+      "sourceQuote": "fourth order, that is, the descriptor has dimension 14. Fig. 2a",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Differential invariants up to third order, dimension 8",
+      "sourceQuote": "invariants are computed up to third order (dimension 8)",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Complex filters: modulus of the response, unit disk sampled at 41x41",
+      "sourceQuote": "Rotation changes the phase but not the magnitude",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Moment invariants: second order, second degree, on x and y derivative images, 20-D without M_00",
+      "sourceQuote": "Moment invariants are computed up to second order and",
+      "sourceLocator": "§3.2, p. 1619; formula read on the page image",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Cross-correlation: smoothed region sampled at 9x9",
+      "sourceQuote": "dimension, we sample at 9",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Mahalanobis for steerable, differential, moment and complex filters; one covariance per descriptor/detector",
+      "sourceQuote": "computed with the Mahalanobis distance for steerable",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "21 sequences, about 15,000 chains with at least three regions",
+      "sourceQuote": "There are approximately 15,000 chains of corresponding",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Euclidean distance for SIFT, GLOH, PCA-SIFT, shape context, spin images",
+      "sourceQuote": "distance is used to compare histogram based descriptors",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Threshold-based matching: several matches per descriptor possible",
+      "sourceQuote": "their descriptors is below a threshold. A descriptor can have",
+      "sourceLocator": "§4.1.1, p. 1622",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "NN matching: one match per descriptor, below a distance threshold",
+      "sourceQuote": "approach, a descriptor has only one match. The third",
+      "sourceLocator": "§4.1.1, p. 1622",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "NNDR: threshold on the ratio of first to second neighbour distance",
+      "sourceQuote": "except that the thresholding is applied to the distance ratio",
+      "sourceLocator": "§4.1.1, p. 1622; formula read on the page image",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Threshold-based matching used for the experiments because it reflects the distribution of the descriptors",
+      "sourceQuote": "they are difficult to apply when descriptors are searched in",
+      "sourceLocator": "§4.1.1, pp. 1622-1623",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Recall = correct matches / correspondences",
+      "sourceQuote": "The number of correct matches and correspondences is",
+      "sourceLocator": "§3.3.2, p. 1620; formula read on the page image",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "1-precision = false / (correct + false)",
+      "sourceQuote": "The number of false matches relative to the total number",
+      "sourceLocator": "§3.3.2, p. 1620; formula read on the page image",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Overlap error eps_S = 1 - (A ∩ H^T B H)/(A ∪ H^T B H), by pixel counting",
+      "sourceQuote": "ratio of the intersection and union of the regions",
+      "sourceLocator": "§3.3.2, p. 1620; formula read on the page image",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Correct if eps_S < 0.5, on the measurement regions",
+      "sourceQuote": "overlap is computed for the measurement regions which",
+      "sourceLocator": "§3.3.2, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Why 50 %: regions centred on the same structure can be matched; accidental overlap gives many correspondences and low recall",
+      "sourceQuote": "correspondences which also explains low recall",
+      "sourceLocator": "§4.1.2, p. 1623",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Six transformations; structured and textured scene for rotation, scale, viewpoint and blur",
+      "sourceQuote": "change, and blur, we use two different scene types. One",
+      "sourceLocator": "§3.3.1, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Rotation 30 to 45 degrees",
+      "sourceQuote": "around its optical axis in the range of 30 and 45 degrees",
+      "sourceLocator": "§3.3.1, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Scale change 2 to 2.5",
+      "sourceQuote": "are in the range of 2-2.5. In the case of the viewpoint change",
+      "sourceLocator": "§3.3.1, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "JPEG quality parameter 5 percent, xv",
+      "sourceQuote": "image quality parameter set to 5 percent. The images are",
+      "sourceLocator": "§3.3.1, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Ground-truth homography in two steps: manual approximate, then robust residual",
+      "sourceQuote": "The ground truth homographies are computed in two steps",
+      "sourceLocator": "§3.3.1, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Viewpoint, §4.1.4: GLOH best on structured (Figs. 7a, 7b), SIFT on textured (7c, 7d)",
+      "sourceQuote": "structured scene and SIFT obtains the best results for the",
+      "sourceLocator": "§4.1.4, p. 1624; Fig. 7",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Harris-Affine slightly worse than Hessian-Affine",
+      "sourceQuote": "7d) give slightly worse results than those computed",
+      "sourceLocator": "§4.1.4, p. 1624",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Scale: GLOH best on Hessian-Laplace; SIFT and shape context better on Harris-Laplace above 0.1",
+      "sourceQuote": "Hessian-Laplace regions. In the case of Harris-Laplace, SIFT",
+      "sourceLocator": "§4.2, p. 1625; Fig. 8",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Scale: 5 and 10 times more correspondences on the structured scene (3346/680, 2960/289)",
+      "sourceQuote": "10 times for Harris-Laplace on the structured scene than on",
+      "sourceLocator": "§4.2, p. 1625; Fig. 8 axis labels",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Rotation, structured, Harris points: curves horizontal, moments low",
+      "sourceQuote": "descriptors have a similar performance. Note that moments",
+      "sourceLocator": "§4.3, p. 1625; Fig. 9a",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Rotation, text: GLOH, SIFT and shape context best; four descriptors fail",
+      "sourceQuote": "and shape context obtain the best results. Moments,",
+      "sourceLocator": "§4.3, p. 1627; Fig. 9b",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Blur: GLOH and PCA-SIFT highest; shape context drops; textured scene: SIFT most matches",
+      "sourceQuote": "GLOH and PCA-SIFT give the highest scores. The",
+      "sourceLocator": "§4.4, p. 1627; Fig. 10",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "JPEG: PCA-SIFT best at low false positive rate, SIFT above 0.2, GLOH between",
+      "sourceQuote": "false positive rate and SIFT for a false positive rate above 0.2",
+      "sourceLocator": "§4.5, p. 1628; Fig. 11",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Illumination: GLOH best, equivalent score on Harris-Affine; normalised patches better than derivative ratios",
+      "sourceQuote": "presence of illumination changes. All the descriptors are",
+      "sourceLocator": "§4.6, p. 1628; Fig. 12",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Matching example: 2,511 and 2,337 regions, 747 correspondences, 400 NN matches, Table 2",
+      "sourceQuote": "Hessian-Affine detects 2,511 and 2,337 regions in the left",
+      "sourceLocator": "§4.7, p. 1628; Table 2 read on the page image",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Ranking similar for the three strategies; precision higher for NN and NNDR",
+      "sourceQuote": "The precision is higher for the nearest neighbor-based",
+      "sourceLocator": "§4.1.1, p. 1622; Fig. 4",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "NNDR: SIFT significantly better than PCA-SIFT, GLOH similar to SIFT",
+      "sourceQuote": "shows the results for NNDR, SIFT is significantly better than",
+      "sourceLocator": "§4.1.1, p. 1622; Fig. 4c",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Nearly 90 % of correspondences with error below 10 % are matched by the best descriptors",
+      "sourceQuote": "but nearly 90 percent of them are correctly matched with the",
+      "sourceLocator": "§4.1.2, p. 1623; Fig. 5a",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Cross-correlation recall drops faster with overlap error",
+      "sourceQuote": "We can observe that the recall for cross correlation drops",
+      "sourceLocator": "§4.1.2, p. 1623",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Best dimensions: 128 for GLOH, 36 for PCA-SIFT, 81 for cross-correlation; GLOH-272 much lower",
+      "sourceQuote": "dimensions in this experiment is 128 for GLOH, 36 for PCA",
+      "sourceLocator": "§4.1.3, p. 1624; Fig. 6b",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table 1: ten pairs of eigenvalue sums",
+      "sourceQuote": "Sum of the first 10 and sum of all eigenvalues for different descriptors",
+      "sourceLocator": "Table 1, p. 1624, read on the page image",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Conclusion: in most of the tests GLOH best, closely followed by SIFT",
+      "sourceQuote": "In most of the tests, GLOH obtains the best results, closely",
+      "sourceLocator": "§5, p. 1629",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Conclusion: best low-dimensional descriptors are gradient moments and steerable filters",
+      "sourceQuote": "moments and steerable filters. They can be considered as",
+      "sourceLocator": "§5, p. 1629",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Conclusion: Hessian regions slightly but systematically better than Harris",
+      "sourceQuote": "slightly but systematically better on Hessian regions than",
+      "sourceLocator": "§5, p. 1629",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Conclusion: cross-correlation unstable, depends on region accuracy",
+      "sourceQuote": "Cross correlation gives unstable results. The perfor",
+      "sourceLocator": "§5, p. 1629",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Stated relation row sift: none proposed (GLOH extends SIFT, no GLOH page)",
+      "sourceQuote": "We also propose an extension of the SIFT descriptor and show that it outperforms the original method",
+      "sourceLocator": "Abstract, p. 1615",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Stated relation rows harris1988-corner, canny1986-edge: none (component, input)",
+      "sourceQuote": "Harris points [15] are invariant to rotation. The support",
+      "sourceLocator": "§3.1.1, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Stated relation row mikolajczyk2005-affine-regions: none (companion study)",
+      "sourceQuote": "state-of the art affine region detectors can be found in [33]",
+      "sourceLocator": "§3.1, p. 1618",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Stated relation row matas2002-mser: none (mentioned, not evaluated)",
+      "sourceQuote": "[28] introduced Maximally Stable Extremal Regions",
+      "sourceLocator": "§3.1, p. 1617",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c070",
+      "claim": "Worked example: N=3708, r=0.3, 1-p=0.6 give 1,112 correct and 1,668 false; false = Nr(1-p)/p",
+      "sourceQuote": "curve with recall of 0.3 and 1-precision of 0.6, the number of",
+      "sourceLocator": "§3.3.2, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Recomputed 1112.4 and 1668.6; the inversion formula also holds on a simulated matching run (379 of 379 matches recovered)."
+    },
+    {
+      "id": "c071",
+      "claim": "Plot readings of the results table (7a, 7c, 8a, 8c, 10a, 12b), of Fig. 5a and of Fig. 6b",
+      "sourceQuote": "In Section 4, we display the results for image pairs from",
+      "sourceLocator": "Figs. 5-12",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Re-read from a 297 dpi rendering (the resolution of the embedded images) by interpolation between markers; all agree within about 0.01-0.02. Approximate values."
+    },
+    {
+      "id": "c072",
+      "claim": "Item 2: the viewpoint angle is given in four ways",
+      "sourceQuote": "changes of approximately 50 degrees. This introduces a",
+      "sourceLocator": "§3.3.1, §4.1, Fig. 7 caption, §4.7",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed: 50-60 (§3.3.1), approximately 50 (§4.1), 40-60 (Fig. 7), more than 50 (§4.7)."
+    },
+    {
+      "id": "c073",
+      "claim": "Item 5: the order of Table 1 does not follow the sentence of §4.1.3",
+      "sourceQuote": "sum, followed by GLOH, SIFT, and the other descriptors",
+      "sourceLocator": "§4.1.3, p. 1624; Table 1",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed: shape context total 7.1149e9 > SIFT 6.4541e9; spin images first ten 4.4791e9 > SIFT 3.4210e9."
+    },
+    {
+      "id": "c074",
+      "claim": "Item 6: false positive rate is used for 1-precision",
+      "sourceQuote": "Table 2 presents recall, false positive rate, and the number",
+      "sourceLocator": "§4.1.2, §4.5, §4.7",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed: the Table 2 column is headed 1-precision."
+    },
+    {
+      "id": "c075",
+      "claim": "Item 7: in Fig. 9b the low quantity for the best descriptors is recall",
+      "sourceQuote": "fail on this example. The precision is low for all the",
+      "sourceLocator": "§4.3, p. 1627; Fig. 9b",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed on the plot: GLOH and SIFT have recall about 0.165 at 1-precision 0.015."
+    },
+    {
+      "id": "c076",
+      "claim": "Item 9: the moments formula divides by xy, the summation variables",
+      "sourceQuote": "second degree. The moments are computed for derivatives",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed on the page image: 1/(xy) stands before the sum; a constant such as the number of pixels must be meant."
+    },
+    {
+      "id": "c077",
+      "claim": "H^T B H is the region B expressed in the reference image for conic matrices and H mapping reference to transformed",
+      "sourceQuote": "Given the homography and the matrices",
+      "sourceLocator": "§3.3.2, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Derived and run: error 0.0000 for the exact region with this convention, 0.69 with the opposite direction of H."
+    },
+    {
+      "id": "c078",
+      "claim": "The difference between 3708 and 926 correspondences is plausibly pairs against reference regions with at least one correspondence",
+      "sourceQuote": "For example, there are 3,708 corresponding regions between",
+      "sourceLocator": "§3.3.2, p. 1620; Fig. 4 axis labels",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Label as derived. A simulation with clustered regions shows the same effect (518 pairs, 240 regions); the paper does not say it."
+    },
+    {
+      "id": "c079",
+      "claim": "Counts: 17x16=272, 9x4=36, 39x39x2=3042, moments 2x10, steerable 14 and 9, invariants 5 and 9 with intensity",
+      "sourceQuote": "fourth order, that is, the descriptor has dimension 14. Fig. 2a",
+      "sourceLocator": "§3.2, §4.1.3",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Recounted in code; all correct."
+    },
+    {
+      "id": "c080",
+      "claim": "Item 1: the rotation statement on correct matches contradicts Fig. 9",
+      "sourceQuote": "correct matches is higher for the affine invariant detector",
+      "sourceLocator": "§4.3, p. 1626; Fig. 9 caption",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed in both panels: 311 against 404 and 1,671 against 2,563 correspondences at a recall that is not higher; at 1-precision 0.5 about 160 against 225 and 280 against 500 correct."
+    },
+    {
+      "id": "c081",
+      "claim": "Item 8: 192/747 = 0.257 is printed as 0.25",
+      "sourceQuote": "matches. GLOH obtains the highest recall of 0:25, a slightly",
+      "sourceLocator": "§4.7, p. 1629; Table 2",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed; the nine other rows round normally, 1-precision included."
+    },
+    {
+      "id": "c082",
+      "claim": "Item 10: the bins of Fig. 5b up to 50 % add to about 700",
+      "sourceQuote": "of correspondences is counted between 0 percent",
+      "sourceLocator": "§4.1.2, p. 1623; Fig. 5b",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed: about 12+168+185+171+174 = 710, read from plot."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c083",
+      "claim": "Complex filters: dimension 15, m+n <= 6, m=n=0 is the mean intensity",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "average intensity of the region. Fig. 2b shows eight of",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "With m >= n there are 16 filters with m+n <= 6 including m=n=0, 15 without it; the row counted m=n=0 among the 15.",
+      "proposedFix": "State that 15 excludes m=n=0.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c084",
+      "claim": "Item 4: the legend m-n <= 6 and m-n <= 2 is probably right",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "15 dimensions for complex filters. We used the test images",
+      "sourceLocator": "§4.1.3, p. 1623; Fig. 6a",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Counts confirm 15 and 9, but the item left open which form gives the invariance: K_mn = r^(m+n) exp(i(m-n)phi) G, so m-n is the phase factor and the modulus is invariant for every m, n.",
+      "proposedFix": "Add the derivation; both conditions only select filters.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c085",
+      "claim": "Item 3: 8 against 9 is presumably the intensity term",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "third order, and complex filters up to second and",
+      "sourceLocator": "§4.1.3, p. 1623",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Confirmed by counting: 6 and 10 jet components minus one rotation give 5 and 9 with the intensity, 4 and 8 without.",
+      "proposedFix": "Replace presumably by the count.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c086",
+      "claim": "Not stated for GLOH: magnitude weighting, normalisation",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "angular direction, which results in 17 location bins. Note",
+      "sourceLocator": "§3.2, p. 1619",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "The paper says that the SIFT descriptor is computed on the log-polar grid, so weighting and normalisation follow SIFT; only their order against PCA is open.",
+      "proposedFix": "Quote the sentence and keep only what is open.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c087",
+      "claim": "Fig. 7a: SIFT and shape context next after GLOH (read from plot)",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Note that the GLOH descriptor performs best on the",
+      "sourceLocator": "§4.1.4, p. 1624; Fig. 7a",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "On the plot PCA-SIFT is second below 1-precision of about 0.37, and above shape context up to about 0.6; SIFT passes GLOH above about 0.8.",
+      "proposedFix": "Give the ranges.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c088",
+      "claim": "Scale, textured: only the Hessian-Laplace ranking given",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "and shape context obtain better results that GLOH if 1",
+      "sourceLocator": "§4.2, p. 1625; Fig. 8d",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "The sentence on Harris-Laplace covers Fig. 8d as well.",
+      "proposedFix": "Add 8d.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c089",
+      "claim": "At large overlap errors GLOH on Hessian-Laplace is slightly above the others",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "The recall increases to 0.3 at 30 percent overlap",
+      "sourceLocator": "§4.1.2, p. 1623; Fig. 5a",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "On the plot true only at the 60 and 70 % points; at 40 and 50 % it is below GLOH on Hessian-Affine.",
+      "proposedFix": "Name the points.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c090",
+      "claim": "The page sentence on nearest-neighbour matching is contradicted as a general statement",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "threshold-based matching reflect the distribution of the",
+      "sourceLocator": "§4.1.1, p. 1623",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true,
+      "note": "Not wrong: NN is two of the three strategies and Euclidean is used for five of the ten descriptors. The sentence is incomplete.",
+      "proposedFix": "completes; too general, not wrong.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "§5 statement on shape context in textured scenes does not match Figs. 7c, 7d, 8c, 8d",
+      "location": "Suspected misprints and inconsistencies",
+      "sourceQuote": "textured scenes or when edges are not reliable, its score is",
+      "sourceLocator": "§5, p. 1629",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "proposedFix": "Add as item 11.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "GLOH is the single best curve in only 6 of the 14 panels of Figs. 7-12b, against 'most of the tests'",
+      "location": "Suspected misprints and inconsistencies",
+      "sourceQuote": "In most of the tests, GLOH obtains the best results, closely",
+      "sourceLocator": "§5, p. 1629; Figs. 7-12",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "proposedFix": "Add as item 12.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The two panels of Fig. 5 agree with each other and give a recall of 0.50 for GLOH at precision 0.5, near the NN curves and not the threshold curve",
+      "location": "Suspected misprints and inconsistencies, item 10",
+      "sourceQuote": "of correspondences is counted between 0 percent",
+      "sourceLocator": "§4.1.2, p. 1623; Fig. 5",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "proposedFix": "Extend item 10.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "How a match with overlap error above 0.5 on the same structure is counted for precision",
+      "location": "Not stated",
+      "sourceQuote": "very few corresponding regions with larger error that are",
+      "sourceLocator": "§3.3.2, p. 1620",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "proposedFix": "Add to Not stated.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "feature-matching calls the ratio test the simplest filter and its output a partial assignment; threshold-based matching is neither",
+      "location": "Statements on existing Atlas pages",
+      "sourceQuote": "except that the thresholding is applied to the distance ratio",
+      "sourceLocator": "§4.1.1, p. 1622",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "proposedFix": "Add a row.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/mikolajczyk2005-descriptors.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass against the PDF; tables, formulas and figures read on page images at 297 dpi. Overlap error, recall, 1-precision and the three matching strategies, the GLOH histogram and the filter counts run on synthetic data. Mismatch items and omissions describe the note before the correction; the edited lines were re-read by the same verifier."
+}

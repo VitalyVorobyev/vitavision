@@ -14,6 +14,10 @@ relations:
     target: orb
     confidence: high
     caution: "rBRIEF steers BRIEF via a 30-bin orientation LUT and replaces the random offset table with 256 learned, low-correlation tests."
+  - type: feeds_into
+    target: brisk
+    confidence: medium
+    caution: "BRISK keeps brightness-test bits and Hamming matching; its sampling pattern, smoothing and orientation are its own."
   - type: compared_with
     target: sift
     confidence: medium

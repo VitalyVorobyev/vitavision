@@ -1,0 +1,850 @@
+{
+  "slug": "matas2002-mser",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "0c0237caec7df763b3d59510212d2ddc56ce32a5d5ee7a72dead00fcfa765812",
+  "sources": [
+    {
+      "id": "matas2002-mser",
+      "cacheFile": "docs/papers/.cache/matas2002-mser.txt",
+      "cacheHash": "f364f0b1f16df665cd3462ad71fd154ea65358f785c2f8a15c8615fe9de5c3df"
+    },
+    {
+      "id": "matas2002-mser",
+      "cacheFile": "docs/papers/.cache/matas2002-mser.pdf",
+      "cacheHash": "e440b2a71df82c148fe368d420e6c15a0f1bb585d7a243b80f6505caaa4fbf1b"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 74,
+    "derived": 16,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "10 pages, printed 384-393, doi 10.5244/C.16.36",
+      "sourceQuote": "BMVC 2002 doi:10.5244/C.16.36",
+      "sourceLocator": "p. 384 margin",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Wide-baseline stereo: correspondences between two images from different viewpoints, different cameras and illumination",
+      "sourceQuote": "points viewed with possibly different cameras and in different illumination conditions is a",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "local deformations need a full affine model; fixed shapes cannot be compared",
+      "sourceQuote": "translation with rotation and a full affine model is required. Correspondence cannot be",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "data-dependent regions called distinguished regions",
+      "sourceQuote": "in general, data-dependent shape, called distinguished regions (DRs) in the paper, may",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "test images from an uncalibrated camera",
+      "sourceQuote": "indoor images taken with an uncalibrated camera are presented in Section 4",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "I: D subset Z^2 -> S, S totally ordered, S={0,...,255}, real-valued possible",
+      "sourceQuote": "can be defined on e.g. real-valued images (S = R)",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "output: position of a local intensity minimum (or maximum) and a threshold",
+      "sourceQuote": "output, each MSER is represented by position of a local intensity minimum (or maximum)",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "no global or optimal threshold; nested regions may be output",
+      "sourceQuote": "thresholded image. However, no global or ’optimal’ threshold is sought, all thresholds",
+      "sourceLocator": "§2, p. 388",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C1 three main novelties",
+      "sourceQuote": "novelties are: the introduction of MSERs, robust matching of local features and the use",
+      "sourceLocator": "§5",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C2 set closed under continuous coordinate transformation and monotonic intensity transformation",
+      "sourceQuote": "dinates and, secondly, it is closed under monotonic transformation of image intensities.",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C3 efficient (near linear complexity) and practically fast algorithm",
+      "sourceQuote": "An efficient (near linear complexity) and practically fast detection algorithm is presented",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C4 robust similarity measure replaces Mahalanobis distance",
+      "sourceQuote": "ity measure for establishing tentative correspondences is proposed to replace the Maha-",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C5 steps raise number of matched regions and precision; final average inlier distance below 0.1 pixel",
+      "sourceQuote": "of the EG estimate; the final average inlier distance-from-epipolar-line is below 0.1 pixel.",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "4-neighbourhood: pAq iff sum |p_i-q_i| <= 1",
+      "sourceQuote": "4-neighbourhoods are used, i.e. p, q ∈ D are adjacent (pAq) iff",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Region: contiguous subset, sequence p,a1..an,q; a_i in Q not required",
+      "sourceQuote": "Region Q is a contiguous subset of D, i.e. for each p, q ∈ Q there is a sequence",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "outer boundary: {q in D\\Q : exists p in Q : qAp}",
+      "sourceQuote": "Q is the set of pixels being adjacent to at least one pixel of Q but not belonging to Q.",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "extremal region: strict inequalities, maximum / minimum intensity region",
+      "sourceQuote": "(maximum intensity region) or I(p) < I(q) (minimum intensity region).",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "q(i)=|Q_{i+D} \\ Q_{i-D}|/|Q_i| has a local minimum at i*",
+      "sourceQuote": "has a local minimum at i∗ (|.| denotes cardinality). ∆ ∈ S",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "no upper bound on q is stated",
+      "sourceQuote": "is a parameter of the method.",
+      "sourceLocator": "Table 1; whole paper searched",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "below threshold black, above or equal white",
+      "sourceQuote": "to those above or equal as ’white’. If we were shown a movie of thresholded images It ,",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "BINSORT sort O(n) for a small range",
+      "sourceQuote": "small, e.g. the typical {0, . . . , 255}, since the sort can be implemented as BINSORT [12].",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "pixels placed in decreasing or increasing order; union-find keeps components and areas",
+      "sourceQuote": "After sorting, pixels are placed in the image (either in decreasing or increasing order) and",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "union-find implementation O(n log log n)",
+      "sourceQuote": "find algorithm [12]. The complexity of our union-find implementation is O(n log log n),",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "footnote: O(n alpha(n)), alpha(n) <= 4",
+      "sourceQuote": "α is the inverse Ackerman function; α(n) ≤ 4 for all practical n.",
+      "sourceLocator": "footnote 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "merge terminates the smaller component and inserts its pixels into the larger",
+      "sourceQuote": "of the smaller component and an insertion of all pixels of the smaller component into the",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "levels at local minima of the rate of change of the area function are thresholds",
+      "sourceQuote": "larger one. Finally, intensity levels that are local minima of the rate of change of the area",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "0.14 s, Athlon XP 1600+, Linux PC, 530x350 image, n = 185500",
+      "sourceQuote": "tion takes only 0.14 seconds on a Linux PC with the Athlon XP 1600+ processor for an",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "near frame rate",
+      "sourceQuote": "tection algorithm (near frame rate) is presented for an affinely-invariant stable",
+      "sourceLocator": "abstract",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "cost of evaluating q not discussed; complexities not proved",
+      "sourceQuote": "i.e. almost linear1 . Importantly, the algorithm is very fast in practice.",
+      "sourceLocator": "§2; whole paper searched",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "structure essentially identical to watershed [17], output different",
+      "sourceQuote": "[17] is essentially identical. However, the structure of the output of the two algorithms",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "watershed looks at merging thresholds, unstable because the area jumps",
+      "sourceQuote": "highly unstable – after merge, the region area jumps. In MSER detection, we seek a range",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "coordinate invariance asserted, without proof",
+      "sourceQuote": "sirable properties: the set is closed under 1. continuous (and thus projective)",
+      "sourceLocator": "abstract",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "stability: support virtually unchanged over a range of thresholds",
+      "sourceQuote": "• Stability, since only extremal regions whose support is virtually unchanged over a",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "\"was demonstrated experimentally\" (§5), no stability measurement",
+      "sourceQuote": "and high utility of MSERs was demonstrated experimentally. Another novelty of the ap-",
+      "sourceLocator": "§5",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "multi-scale since no smoothing",
+      "sourceQuote": "• Multi-scale detection. Since no smoothing is involved, both very fine and very",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "any totally ordered pixel values, even high-dimensional",
+      "sourceQuote": "that MSERs can be defined on any image (even high-dimensional) whose pixel values are",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "MSER+ on the intensity image, MSER- on the inverted image",
+      "sourceQuote": "puted on the intensity image (MSER+) and on the inverted image (MSER-).",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "measurement regions: DR itself and convex hull scaled 1.5, 2, 3",
+      "sourceQuote": "DR itself, 1.5, 2 and 3 times scaled convex hull of the DR. Since matching is accomplished",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Tuytelaars et al. [16] double the elliptical DR",
+      "sourceQuote": "DR. In [16], Tuytelaars at al. double the elliptical DR to increase discriminability, while",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "rotational invariants from complex moments after diagonalising the covariance",
+      "sourceQuote": "moments) were used after applying a transformation that diagonalises the regions covari-",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "affine colour invariants alone failed under large scale change",
+      "sourceQuote": "result. On their own, these affine invariants failed on problems with a large scale change.",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "votes: k nearest per measurement, summed over all measurements",
+      "sourceQuote": "Votes are summed over all measurements. In the current implementation 216 invari-",
+      "sourceLocator": "§3 (page image for the indices)",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "216 per scale, 864 in total",
+      "sourceQuote": "ants at each scale, i.e. a total of 864 measurements are used (i ∈ [1, 864]). The DRs with",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "k = 1 % of the number of regions",
+      "sourceQuote": "tally, we found that k set to 1% of the number of regions gives good results.",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "no probabilistic analysis; corrupted measurements vote randomly",
+      "sourceQuote": "suppose that corrupted measurements spread their votes randomly, not conspiring to cre-",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Mahalanobis: a single corrupted measurement can make matching fail",
+      "sourceQuote": "a single corrupted measurement (this happened in the experiments reported below).",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "correlation over all relative rotations in polar coordinates, different circle sizes",
+      "sourceQuote": "resulting circular regions are correlated (for all relative rotations). This procedure is done",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "RANSAC on centres of gravity of the DRs",
+      "sourceQuote": "Rough epipolar geometry (EG) is estimated by applying RANSAC to the centers of",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "covariance fixes affine up to rotation; rotation from epipolar lines",
+      "sourceQuote": "of covariance matrices defines an affine transformation up to a rotation. The rotation is",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "correlation filter, then RANSAC with very narrow threshold",
+      "sourceQuote": "step, RANSAC is applied again, but this time with a very narrow threshold. The final im-",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "add pairs with EG-consistent convex hull centres",
+      "sourceQuote": "their centres of gravity inconsistent with the fine EG, but the centers of the convex hulls",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "linear eight-point, no bundle adjustment or radial distortion",
+      "sourceQuote": "algorithm (without bundle adjustment or radial distortion correction) is surprisingly high.",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "six pairs and what they test",
+      "sourceQuote": "image that was taken with a flash (this strongly decreases the number of MSER +).",
+      "sourceLocator": "§4",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Table 2 row Bookshelf",
+      "sourceQuote": "Bookshelf       511 × 908 349 × 488 85",
+      "sourceLocator": "Table 2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Table 2 row Valbonne",
+      "sourceQuote": "906 × 1012 761 × 950 49",
+      "sourceLocator": "Table 2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Table 2 row Wash",
+      "sourceQuote": "1026 × 714 542 × 448 171",
+      "sourceLocator": "Table 2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 2 row Kampa",
+      "sourceQuote": "1015 × 914 659 × 652 303",
+      "sourceLocator": "Table 2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Table 2 row Cyl. Box",
+      "sourceQuote": "1043 × 627 788 × 39",
+      "sourceLocator": "Table 2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table 2 row Shout",
+      "sourceQuote": "298 × 348       80 × 93       151",
+      "sourceLocator": "Table 2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Table 3 row Bookshelf",
+      "sourceQuote": "85        25           0.48          151             63         0.09       1",
+      "sourceLocator": "Table 3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Table 3 row Valbonne",
+      "sourceQuote": "49        27           0.17          180             82         0.08       0",
+      "sourceLocator": "Table 3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 3 row Wash",
+      "sourceQuote": "171        42           0.34          220             86         0.08       2",
+      "sourceLocator": "Table 3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 3 row Kampa",
+      "sourceQuote": "303        78           0.34          422            185         0.08       2",
+      "sourceLocator": "Table 3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 3 row Cyl. Box",
+      "sourceQuote": "63        23           0.15          102             67         0.09       3",
+      "sourceLocator": "Table 3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Table 3 row Shout",
+      "sourceQuote": "151        44           0.43          220             86         0.08       1",
+      "sourceLocator": "Table 3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "mismatches found manually",
+      "sourceQuote": "number of mismatches (found manually).",
+      "sourceLocator": "§4",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "3.5x scale change stated only in abstract and conclusions; pair not named",
+      "sourceQuote": "both indoor and outdoor scenes. Significant change of scale (3.5×), illumi-",
+      "sourceLocator": "abstract, §5",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "DR robustness must be tested experimentally",
+      "sourceQuote": "regions (MSER). Robustness of a particular type of DR depends on the image data and",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Harris stable over scales, no invariant measurement region",
+      "sourceQuote": "detector is stable over a range of scales, but defines no scale or affine invariant measure-",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Lowe [6] (ICCV 1999) described as scale and orientation invariant",
+      "sourceQuote": "Transform’ approach which produces a scale and orientation-invariant characterisation of",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "RANSAC most widely adopted since [14], Torr and Zisserman 1996",
+      "sourceQuote": "the most widely adopted method since [14]. The presented algorithm takes novel steps",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Hartley [4] listed but not cited in the text",
+      "sourceQuote": "[4] R. Hartley. In defence of the 8-point algorithm. In ICCV95, pages 1064–1070, 1995.",
+      "sourceLocator": "References; whole text searched",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Tuytelaars and Van Gool [15, 16]: two classes of regions",
+      "sourceQuote": "and Van Gool introduced two new classes of affine-invariant distinguished regions, one",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "not stated: Delta value, area limits, tie rule, polarity of MSER+/-, thresholds, composition of the invariants",
+      "sourceQuote": "is a parameter of the method.",
+      "sourceLocator": "whole paper searched",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "as printed the adjacency includes p = q",
+      "sourceQuote": "4-neighbourhoods are used, i.e. p, q ∈ D are adjacent (pAq) iff",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Correct: the sum is 0 <= 1 for p = q."
+    },
+    {
+      "id": "c019",
+      "claim": "the whole domain D qualifies vacuously",
+      "sourceQuote": "Extremal Region Q ⊂ D is a region such that for all p ∈ Q, q ∈ ∂Q : I(p) > I(q)",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Correct: the boundary of D is empty. In the verifier run D is the component at the top threshold."
+    },
+    {
+      "id": "c021",
+      "claim": "numerator equals |Q_{i+D}|-|Q_{i-D}|; q >= 0",
+      "sourceQuote": "of nested extremal regions, i.e. Qi ⊂ Qi+1 . Extremal region Qi∗ is maximally stable iff",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Correct by nesting."
+    },
+    {
+      "id": "c023",
+      "claim": "i is an intensity threshold and Delta a number of grey levels; inclusion then not strict",
+      "sourceQuote": "The process produces a data structure storing the area of each connected component as",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Correct: Delta is in S, area is stored as a function of intensity, and intensity levels at the minima are selected as thresholds."
+    },
+    {
+      "id": "c025",
+      "claim": "components of {I<t} are exactly the strict minimum regions; largest threshold = min of I on the boundary",
+      "sourceQuote": "We will refer to the pixels below a threshold as ’black’ and",
+      "sourceLocator": "§2, pp. 386-387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Proved and run: on 600 small images (random, smooth, block plateaus, checkerboard; both polarities) every component satisfies max Q < min boundary and lives exactly for max Q < t <= min boundary."
+    },
+    {
+      "id": "c037",
+      "claim": "union of two components (149 and 120 pixels) satisfies the printed definition",
+      "sourceQuote": "p, a1 , a2 , . . . , an , q and pAa1 , ai Aai+1 , an Aq.",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Reproduced with the drafter's script and confirmed by argument: paths may leave Q, so contiguity is empty on a connected domain."
+    },
+    {
+      "id": "c038",
+      "claim": "867 components; 84, 64, 50 minima at Delta 1, 5, 10; 7 of 50 with q > 0.5, largest 1.107",
+      "sourceQuote": "is a parameter of the method.",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Reproduced, and the three counts also obtained with an independent union-find implementation (at Delta 10 the 50 minima are 49 distinct regions)."
+    },
+    {
+      "id": "c039",
+      "claim": "offset leaves the selection unchanged; contrast x2 keeps extremal set but not MSER at fixed Delta (31/43/6, 27/92/14); Delta x2 restores it",
+      "sourceQuote": "• Invariance to affine transformation of image intensities.",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Reproduced. Proof: with I -> aI+b the area at a*t+b+Delta is the old area at t+Delta/a."
+    },
+    {
+      "id": "c041",
+      "claim": "monotonic invariance follows from order (strictly increasing preserve, decreasing swap)",
+      "sourceQuote": "transformation of image coordinates and 2. monotonic transformation of im-",
+      "sourceLocator": "abstract",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Correct for strict maps; checked with a non-linear strictly increasing table (same 536 regions). Non-strict maps: see omission o001."
+    },
+    {
+      "id": "c042",
+      "claim": "selection covariance: area ratio unchanged by affine maps, not by projective maps",
+      "sourceQuote": "• Covariance to adjacency preserving (continuous) transformation T : D → D on",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Correct in the continuous setting; exact pixel replication 2x2 and 3x1 left the selection identical (23 minima)."
+    },
+    {
+      "id": "c076",
+      "claim": "inlier fraction rough EG / TC from 25 % (Wash) to 55 % (Valbonne)",
+      "sourceQuote": "The ratio of ’TC’ and ’rough EG’ determines the speed of the RANSAC algorithm. The",
+      "sourceLocator": "§4",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "42/171 = 0.246, 27/49 = 0.551; others 0.26 to 0.37."
+    },
+    {
+      "id": "c079",
+      "claim": "fine distance measured on the selected inliers, no held-out set",
+      "sourceQuote": "The average distance of inliers from epipolar line is below 0.1 pixel, see Table 3.",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Correct: the averaged pairs are those consistent with the fitted geometry."
+    },
+    {
+      "id": "c087",
+      "claim": "misprint 4: two wordings of the criterion, with and without normalisation",
+      "sourceQuote": "function are selected as thresholds producing maximally stable extremal regions. In the",
+      "sourceLocator": "§2 against Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Confirmed from the page image of Table 1 and §2."
+    },
+    {
+      "id": "c088",
+      "claim": "misprint 6: below 0.09 against 0.09 in two rows",
+      "sourceQuote": "was below 0.09 of the inter-pixel distance. Significant change of scale (3.5×), illumina-",
+      "sourceLocator": "§5 against Table 3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Confirmed (Bookshelf and Cyl. Box 0.09); may be rounding."
+    },
+    {
+      "id": "c089",
+      "claim": "misprint 7: diagonalising the covariance is not enough; it must become a multiple of the identity",
+      "sourceQuote": "First transformations that diagonalise the covariance matrix of the DRs are applied. The",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Confirmed: a rotation diagonalises but leaves an ellipse; the paper speaks of the resulting circular regions, which shows that whitening is meant."
+    },
+    {
+      "id": "c091",
+      "claim": "misprint 9: Wash and Shout share 220, 86, 0.08",
+      "sourceQuote": "Shout         151        44           0.43          220             86         0.08       1",
+      "sourceLocator": "Table 3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "Confirmed on the page image."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c086",
+      "claim": "misprint 2: Table 1 and §2 name the polarities inconsistently",
+      "location": "Suspected misprints 2",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "black. The set of all connected components of all frames of the movie is the set of all",
+      "sourceLocator": "§2, p. 387",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "The note said that §2 calls the black components 'maximal regions'. The text says 'all connected components of all frames'; with the white components the naming agrees with Table 1. The disagreement holds for one reading only.",
+      "proposedFix": "State both readings.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/matas2002-mser.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c090",
+      "claim": "misprint 8: candidate set wider than TC; how it is formed is not described",
+      "location": "Suspected misprints 8",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "The rough epipolar geometry estimated from tentative correspondences is used to guide",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "EG + corr exceeds TC in all six rows (confirmed), but §1 says how: the rough geometry guides a search for further region matches and restricts location to epipolar lines.",
+      "proposedFix": "Quote §1; say that only the details are missing.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/matas2002-mser.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "A monotonic map that merges grey levels keeps only a subset of the extremal regions; on integer grey levels only offsets keep q for a fixed Delta",
+      "location": "Claimed properties table",
+      "sourceQuote": "The set is closed under continuous (and thus perspective) transformation of image coor-",
+      "sourceLocator": "§1",
+      "sourceId": "matas2002-mser",
+      "proposedFix": "Add both derived statements.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/matas2002-mser.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The surviving component of a merge depends on the pixel order inside one grey level; the paper gives no rule",
+      "location": "Not stated",
+      "sourceQuote": "a function of intensity. A merge of two components is viewed as termination of existence",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "proposedFix": "Add to the list of unstated rules.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/matas2002-mser.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Table 1 allows a sequence to continue through a merge, the algorithm of §2 ends the smaller one; the selections differ",
+      "location": "Not stated",
+      "sourceQuote": "is a parameter of the method.",
+      "sourceLocator": "Table 1 against §2",
+      "sourceId": "matas2002-mser",
+      "proposedFix": "State both readings and the effect.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/matas2002-mser.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "page images for Table 1-3 and the voting equations; detector run by brute force and by union-find"
+}

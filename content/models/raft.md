@@ -24,6 +24,10 @@ relations:
     target: raft-stereo
     confidence: high
     caution: "Same recurrent design for rectified stereo: a 3D same-row volume and GRUs at several resolutions."
+  - type: feeds_into
+    target: cotracker
+    confidence: medium
+    caution: "Takes RAFT's correlation lookup and iterated updates; the update network is a transformer and the task is point tracking."
   - type: learned_alternative_of
     target: horn-schunck
     confidence: medium

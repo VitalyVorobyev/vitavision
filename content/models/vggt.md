@@ -1,7 +1,7 @@
 ---
 title: "VGGT (Visual Geometry Grounded Transformer)"
 date: 2026-06-27
-summary: "A large feed-forward transformer that predicts cameras, depth maps, point maps and 3D point tracks for one to hundreds of views in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require."
+summary: "A large feed-forward transformer that predicts cameras, depth maps, point maps and 2D point tracks for one to hundreds of views in a single pass, removing the optimization and global-alignment post-processing that pairwise pointmap methods require."
 tags: ["deep-learning", "two-view-geometry", "pose-estimation"]
 domain: geometry
 author: "Vitaly Vorobyev"

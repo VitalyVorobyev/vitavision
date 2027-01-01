@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "5ad7112d09cf03e0519debc33cdc4def491be8113c3bb8aeaa11c2367bf3b9ca",
+  "pageHash": "5f7fe8e8d6721cb014a1d4828d116115d5c4aeb6db0e55aeef516f56ea83249b",
   "sources": [
     {
       "id": "harris1988-corner",
@@ -647,5 +647,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted: new feeds_into edge checked; other items carried over from 2026-12-22"
+  "runNote": "targeted: new feeds_into edge checked; other items carried over from 2026-12-22; 2027-01-01: prerequisite local-feature-detection added (the survey covers this page), frontmatter line only, hash refreshed"
 }

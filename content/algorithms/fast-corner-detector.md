@@ -7,7 +7,7 @@ domain: features
 tasks: [corner-detection]
 author: "Vitaly Vorobyev"
 difficulty: intermediate
-prerequisites: [image-gradient, non-maximum-suppression]
+prerequisites: [local-feature-detection, image-gradient, non-maximum-suppression]
 failureModes: []
 relations:
   - type: feeds_into
@@ -16,6 +16,10 @@ relations:
   - type: feeds_into
     target: orb
     confidence: high
+  - type: feeds_into
+    target: brisk
+    confidence: high
+    caution: "BRISK uses the FAST 9-16 score as its saliency measure across the layers of an image pyramid."
 sources:
   primary: rosten2006-fast
   notes: |

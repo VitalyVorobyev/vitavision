@@ -18,12 +18,12 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 231 — 98 algorithms · 88 models · 45 concepts (0 drafts) |
-| Narratives | 22 published (+ `example-draft`) |
-| Registered sources | 265 — 263 papers · 2 repos · 0 docs |
-| Research notes | 247; every note has an index entry |
+| Published pages | 239 — 101 algorithms · 91 models · 47 concepts (0 drafts) |
+| Narratives | 23 published (+ `example-draft`) |
+| Registered sources | 274 — 272 papers · 2 repos · 0 docs |
+| Research notes | 256; every note has an index entry |
 | Registered, no note | 18 |
-| Note, but not `sources.primary` of any page ("note-only") | 49 |
+| Note, but not `sources.primary` of any page ("note-only") | 50 |
 | Cited ids missing from the index | 0 |
 | Concept pages without a `sources:` block | 0 |
 
@@ -32,7 +32,7 @@ Pages by `domain`:
 | Domain | Pages |
 |---|---|
 | geometry | 67 |
-| features | 47 |
+| features | 55 |
 | calibration | 23 |
 | representation-learning | 21 |
 | segmentation | 18 |
@@ -50,14 +50,14 @@ Registered, no note (18): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `c
 `shiu1989-calibration`, `sinzinger2007-model-based`, `steger1998-curvilinear`, `tabatabai1984-subpixel-edge`,
 `wilson1996-relative-control`, `zhuang1994-axyb`.
 
-Note-only (49), grouped by what they are:
+Note-only (50), grouped by what they are:
 
 | Group | Ids | Cited as reference by |
 |---|---|---|
 | Page candidates and reference notes | `chen2005-xcorner`, `weng1992-camera`, `darcet2023-registers`, `he2019-moco`, `grill2020-byol` | 2–6 pages each |
 | Visual-servoing support | `hutchinson1996-tutorial`, `chaumette1998-potential-problems`, `chaumette2007-visual-servo-control-2`, `corke2001-partitioned`, `flandin2000-eye-in-hand-eye-to-hand` | the servoing pages |
 | Version / sibling of an existing page (stay references) | `ravi2024-sam2`, `carion2025-sam3` (sam), `zhang2023-mobilesamv2` (mobilesam), `sun2019-hrnetv2`, `wang2020-hrnet-journal` (hrnet), `yu2020-bisenet` (bisenet), `chen2017-deeplabv3`, `chen2018-deeplabv3plus` (deeplab), `cicek2016-3d-unet` (unet), `heikkila2000-circular` (heikkila) | family page; DeepLabV3/V3+ and 3D U-Net are in no `sources` block |
-| Supporting references (no page) | `niblack1992-skeleton`, `schaefer2006-mls`, `igarashi2005-arap`, `rasmussen2006-gpml`, `bahdanau2014-align`, `katharopoulos2020-linear-attention`, `su2021-roformer`, `ba2016-layernorm`, `wu2018-groupnorm` | 1–3 pages each |
+| Supporting references (no page) | `mikolajczyk2005-descriptors`, `niblack1992-skeleton`, `schaefer2006-mls`, `igarashi2005-arap`, `rasmussen2006-gpml`, `bahdanau2014-align`, `katharopoulos2020-linear-attention`, `su2021-roformer`, `ba2016-layernorm`, `wu2018-groupnorm` | 1–3 pages each |
 | Datasets / benchmarks (no page kind for datasets) | `bergmann2019-mvtec-ad`, `bergmann2022-mvtec-loco`, `zou2022-visa`, `bertoldo2024-aupimo` | VAD pages; aupimo uncited |
 | Anomaly-detection 2024–26 batch (#180, uncited) | `baitieva2024-segad`, `li2024-mulsen-ad`, `mokhtar2025-velm`, `zhang2025-superad`, `gao2026-uniadet`, `fucka2026-anomalyvfm`, `sugawara2024-puad`, `zhang2026-logico` | — |
 | Repos (implementation evidence) | `repo-princeton-vl-raft`, `repo-colmap-colmap` | — |
@@ -193,24 +193,28 @@ grasping rows. Linked anchors: `pose-estimation`, `homography`, `pinhole-camera-
 | Harris & Stephens 1988 | page | `harris-corner-detector` |
 | Tomasi & Kanade 1991, detection and tracking of point features | page | `klt-tracker` |
 | Shi & Tomasi 1994 | page | `shi-tomasi-corner-detector` |
-| Matas et al. 2002, MSER (BMVC) | missing | |
+| Matas et al. 2002, MSER (BMVC) | page | `mser` |
 | Lowe 2004, SIFT | page | `sift` |
-| Mikolajczyk & Schmid 2005, performance evaluation of local descriptors (TPAMI) | missing | |
+| Mikolajczyk & Schmid 2005, performance evaluation of local descriptors (TPAMI) | note-only | `mikolajczyk2005-descriptors` (`feature-descriptors`, `feature-matching`) |
+| Mikolajczyk et al. 2005, comparison of affine region detectors (IJCV) | page | `local-feature-detection` |
 | Rosten & Drummond 2006, FAST | page | `fast-corner-detector` |
 | Bay et al. 2006, SURF | page | `surf` |
 | Calonder et al. 2010, BRIEF / Rublee et al. 2011, ORB | page | `brief`, `orb` |
-| Leutenegger, Chli, Siegwart 2011, BRISK (ICCV) | missing | |
-| Alcantarilla, Bartoli, Davison 2012, KAZE (ECCV) | missing | |
+| Leutenegger, Chli, Siegwart 2011, BRISK (ICCV) | page | `brisk` |
+| Alcantarilla, Bartoli, Davison 2012, KAZE (ECCV) | page | `kaze` |
 | DeTone et al. 2018, SuperPoint | page | `superpoint` |
 | Sarlin et al. 2020, SuperGlue / Lindenberger et al. 2023, LightGlue | page | `superglue`, `lightglue` |
 | Sun et al. 2021, LoFTR / Potje et al. 2024, XFeat | page | `loftr`, `xfeat` |
-| Edstedt et al. 2024, RoMa dense matching (CVPR) | missing | |
-| Karaev et al. 2024, CoTracker (ECCV) | missing | |
+| Doersch et al. 2022, TAP-Vid benchmark (NeurIPS) | page | `point-tracking` |
+| Doersch et al. 2023, TAPIR (ICCV) | page | `tapir` |
+| Edstedt et al. 2024, RoMa dense matching (CVPR) | page | `roma` |
+| Karaev et al. 2024, CoTracker (ECCV) | page | `cotracker` |
 
-Concepts: `feature-descriptors`, `feature-matching`, `non-maximum-suppression`, `hessian-saddle-response`.
+Survey concepts: `local-feature-detection`, `point-tracking`; also `feature-descriptors`, `feature-matching`,
+`non-maximum-suppression`, `hessian-saddle-response`.
 
-Coverage: 10 page rows (13 pages) / 0 note-only / 6 missing. Gaps: affine/region detectors (MSER), the descriptor
-benchmark, nonlinear scale space (KAZE), dense learned matching (RoMa), learned point tracking (CoTracker).
+Coverage: 18 page rows (21 pages) / 1 note-only / 0 missing. Not listed yet: AKAZE (BMVC 2013), the affine
+adaptation of Harris and Hessian points, and the point trackers that the pages compare against (PIPs).
 
 ### Optical flow
 
@@ -562,7 +566,7 @@ blending and seams, post-APAP warps.
 | Multi-view geometry & pose | 17 | 1 | 0 | 2 |
 | Hand-eye & robot-camera | 7 | 0 | 3 | 0 |
 | Visual servoing & robot guidance | 4 | 4 | 1 | 5 |
-| Features, matching & tracking | 10 | 0 | 0 | 6 |
+| Features, matching & tracking | 18 | 1 | 0 | 0 |
 | Optical flow | 4 | 0 | 0 | 9 |
 | SLAM / VO | 13 | 0 | 0 | 0 |
 | Stereo, MVS, NeRF, 3DGS | 10 | 0 | 0 | 3 |
@@ -742,7 +746,7 @@ Links gained: the two hand-eye pages, wave-2 servoing pages, `pose-estimation`, 
 8. Multi-view geometry & pose (P3P, BA, remaining solvers) — done for the open-access sources
 9. SLAM / visual odometry — done (2026-12-13)
 10. Stereo, MVS, NeRF and 3D Gaussian splatting — done (2027-01-01)
-11. Features, matching & tracking
+11. Features, matching & tracking — done (2027-01-01)
 12. Optical flow
 13. Image formation & low-level processing (beyond wave 0)
 14. Anomaly detection (includes the 8 uncited 2024–26 notes, WinCLIP, SimpleNet)

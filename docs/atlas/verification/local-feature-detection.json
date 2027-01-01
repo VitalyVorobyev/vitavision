@@ -1,0 +1,1096 @@
+{
+  "slug": "local-feature-detection",
+  "kind": "concept",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "befe7a47e2565b48a5716d82a526ddf2a418bed03b97e54597b524c40a71b6a8",
+  "sources": [
+    {
+      "id": "mikolajczyk2005-affine-regions",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-affine-regions.txt",
+      "cacheHash": "328f83e74a03c78ccfae3d433d1488c8ccccdc6375bab7640357b6c7dcea89de"
+    },
+    {
+      "id": "mikolajczyk2005-affine-regions",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-affine-regions.pdf",
+      "cacheHash": "c4d0a33d9bbb44c6736f1fe7a39c36c65e1f379441f863dab54425b04a8aab69"
+    },
+    {
+      "id": "mikolajczyk2005-descriptors",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-descriptors.txt",
+      "cacheHash": "4674563a088b599a553873d675582895c461a0f53d400baacf40288e79fd866e"
+    },
+    {
+      "id": "mikolajczyk2005-descriptors",
+      "cacheFile": "docs/papers/.cache/mikolajczyk2005-descriptors.pdf",
+      "cacheHash": "55b436f471f9b1acb3f538a657278901457e137423220f2e9af663cf99d770f2"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.txt",
+      "cacheHash": "ef1cdbe8a7203e5ddf0e76c9ef41a632b302b6ca63ef5c0b8ec2fa8baa72b599"
+    },
+    {
+      "id": "harris1988-corner",
+      "cacheFile": "docs/papers/.cache/harris1988-corner.pdf",
+      "cacheHash": "bcb99d041482940429b81fe7fa832670dc94099fb4eb8f9dad481b9b62842b0b"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.txt",
+      "cacheHash": "e8bc40e60ed5fe899ee30ac13e981c81ee28fe0a9a3cba8dee5534769d45562f"
+    },
+    {
+      "id": "shi-tomasi1994-features",
+      "cacheFile": "docs/papers/.cache/shi-tomasi1994-features.pdf",
+      "cacheHash": "644976855e1176f73d0b96a6684e80d8260b80cb8119b841b474a8057e368e6b"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.txt",
+      "cacheHash": "1ea1d4ea513eb986208db2131d120287595e6ab3d78b95b5780278381ee801dc"
+    },
+    {
+      "id": "rosten2006-fast",
+      "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
+      "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.txt",
+      "cacheHash": "dc38da6eb79bd0d467817fc38eb4959ef68c6df6f0a6d942bc233d5e19f6c7ff"
+    },
+    {
+      "id": "bay2006-surf",
+      "cacheFile": "docs/papers/.cache/bay2006-surf.pdf",
+      "cacheHash": "d30b7b02071b1ec0f1854189e087b073619b8de22504ac8c6a6431d9f1d4368f"
+    },
+    {
+      "id": "matas2002-mser",
+      "cacheFile": "docs/papers/.cache/matas2002-mser.txt",
+      "cacheHash": "f364f0b1f16df665cd3462ad71fd154ea65358f785c2f8a15c8615fe9de5c3df"
+    },
+    {
+      "id": "matas2002-mser",
+      "cacheFile": "docs/papers/.cache/matas2002-mser.pdf",
+      "cacheHash": "e440b2a71df82c148fe368d420e6c15a0f1bb585d7a243b80f6505caaa4fbf1b"
+    },
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.txt",
+      "cacheHash": "1f01061064761b8e6996536e527f8f02a3625458c38908ceaac44185e21b0465"
+    },
+    {
+      "id": "leutenegger2011-brisk",
+      "cacheFile": "docs/papers/.cache/leutenegger2011-brisk.pdf",
+      "cacheHash": "a6cc91aea95a13c18d7e6d1bf24aa199a2def841879d32d84a0a4198c739e574"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.txt",
+      "cacheHash": "1ac1bd9844539d878e950ead3c252b05346238e5b1fbaa48d4f81256f58cd007"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.pdf",
+      "cacheHash": "bf76297e13f6064de7c7af4a02cf1183ddeacfc763e177ccc78206ff6f12b2ca"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.txt",
+      "cacheHash": "0733e653f8b37ca11c0a74ae7f0074a38dc3ce88d7498d866250b9fe3668b882"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.html",
+      "cacheHash": "50dbd58d022cbd7f27c8f0fc32f51d84967023bcff22aab045c043dcc52c44b2"
+    },
+    {
+      "id": "detone2018-superpoint",
+      "cacheFile": "docs/papers/.cache/detone2018-superpoint.pdf",
+      "cacheHash": "69ec3dfaab5d6b6a4f6b21379c47d657b8889150811637684a39a487c813be62"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.txt",
+      "cacheHash": "60cd7f8fee2ef2c139cf857d4062bad209bcf3f43f65cef5700c4606421fe544"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.html",
+      "cacheHash": "a6c236a751150554c4a97dd2aa4049c6553c98859c990c32a5f405c266b8ad77"
+    },
+    {
+      "id": "bennett2013-chess",
+      "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
+      "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 103,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Detections in two views should cover the same surface patch; such regions are covariant; normalised patch and descriptor are typically invariant",
+      "sourceQuote": "in principle they should be termed covariant regions",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "BRISK authors: detector and descriptor can each be combined with other methods",
+      "sourceQuote": "detector in combination with any other keypoint",
+      "sourceLocator": "§3",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "SURF paper compares descriptors on the points of its own detector",
+      "sourceQuote": "based on interest points detected with our",
+      "sourceLocator": "§5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Harris: det M - k (tr M)^2",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Harris: scale and affine shape not addressed in the paper; rotationally invariant description of M",
+      "sourceQuote": "description of M. As before, there are three cases to be",
+      "sourceLocator": "pp. 147-151",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Shi-Tomasi: windows; smaller eigenvalue above a threshold",
+      "sourceQuote": "ned threshold.",
+      "sourceLocator": "Eq. 8, §4",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Shi-Tomasi: no scale at selection; the affine model used in tracking checks features and covers a change of size",
+      "sourceQuote": "size of the sign increases by about 15 percent",
+      "sourceLocator": "§5",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "FAST: segment test on a ring of 16 pixels",
+      "sourceQuote": "considering a circle of sixteen pixels around",
+      "sourceLocator": "§2.1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "FAST: the test images include changes of scale and strong perspective change",
+      "sourceQuote": "with strong changes of perspective, changes in scale and",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "FAST: hand-set test, decision tree learned to evaluate it",
+      "sourceQuote": "This creates a decision tree which can correctly classify all corners",
+      "sourceLocator": "§2.2",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "SIFT: extrema of the difference of Gaussians in position and scale, contrast and edge tests, sub-sample fit",
+      "sourceQuote": "fitting a 3D quadratic function to the local sample",
+      "sourceLocator": "§4, §4.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "SIFT: stated as not fully affine invariant",
+      "sourceQuote": "presented in this paper is not fully affine invariant",
+      "sourceLocator": "§2",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "SURF: Hessian determinant from box filters, growing filters",
+      "sourceQuote": "analysed by up-scaling the filter size rather than iteratively reducing the",
+      "sourceLocator": "§3",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "SURF: affine distortion treated as a second-order effect left to the descriptor",
+      "sourceQuote": "are covered to some degree by the overall robustness of the descriptor",
+      "sourceLocator": "§1",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "MSER: regions darker or brighter than their whole boundary",
+      "sourceQuote": "intensity than all the pixels on its outer",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "MSER: no smoothing, fine and large structure from one image",
+      "sourceQuote": "Since no smoothing is involved, both very fine and very",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "MSER regions replaced in the 2005 comparison by ellipses with the same first and second moments",
+      "sourceQuote": "first and second moments as the originally detected",
+      "sourceLocator": "§2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "BRISK: FAST 9-16 score across octaves and intra-octaves",
+      "sourceQuote": "In BRISK, we mostly use the 9-16 mask",
+      "sourceLocator": "§3.1",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "BRISK: rotation and scale only",
+      "sourceQuote": "rotation as well as scale invariant to a significant extent",
+      "sourceLocator": "§2",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "KAZE: maxima of the Hessian determinant in a nonlinear scale space",
+      "sourceQuote": "determinant of the Hessian response through the nonlinear scale space",
+      "sourceLocator": "§4",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "KAZE: scale and rotation invariant descriptor, no affine shape",
+      "sourceQuote": "main orientation of the keypoint and obtain a scale and",
+      "sourceLocator": "§4",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "SuperPoint: learned heat map; 8 x 8 cells, 65 classes with one class for no point",
+      "sourceQuote": "dustbin",
+      "sourceLocator": "§3.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "SuperPoint: training homographies include scale and rotation; extreme in-plane rotation is avoided in joint training",
+      "sourceQuote": "for translation, scale, in-plane rotation, and symmetric perspective distortion",
+      "sourceLocator": "§5.2",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Shi-Tomasi criterion follows from the linear tracking system under a translation model",
+      "sourceQuote": "represents good measurements, and if it can be",
+      "sourceLocator": "§4",
+      "sourceId": "shi-tomasi1994-features",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "FAST: repeatability drops with added noise",
+      "sourceQuote": "is not very robust to the presence of noise",
+      "sourceLocator": "§4",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "FAST: blurred images are a weak case of this class of detectors",
+      "sourceQuote": "tend to perform poorly on images with only large-scale features such as blurred",
+      "sourceLocator": "§1.1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Harris corners are not scale invariant (SURF authors)",
+      "sourceQuote": "Harris corners are not scale-invariant",
+      "sourceLocator": "§2",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "SURF 354 ms, SIFT 1036 ms, detection and description, 2006",
+      "sourceQuote": "255 354 391 1036",
+      "sourceLocator": "Table 2",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Hardware Pentium IV 3 GHz",
+      "sourceQuote": "standard Linux PC (Pentium IV, 3GHz)",
+      "sourceLocator": "§5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "BRISK lower than SURF on the light sequence and on Boat from a factor of about 1.35",
+      "sourceQuote": "Repeatability scores for 50% overlap error of the BRISK and the",
+      "sourceLocator": "Fig. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "MSER led both viewpoint sequences",
+      "sourceQuote": "MSER detector for both scene types",
+      "sourceLocator": "§4.2, Figs. 13-14",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "SURF authors, as Lowe: affine handling pays off only for really large viewpoint changes",
+      "sourceQuote": "unless really large viewpoint changes are to be",
+      "sourceLocator": "§1",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "A general-purpose corner detector is likely to find many corners off the grid",
+      "sourceQuote": "discount the use of corner positions alone",
+      "sourceLocator": "§2",
+      "sourceId": "bennett2013-chess",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "SuperPoint: extreme in-plane rotation is a reported failure case",
+      "sourceQuote": "to extreme in-plane rotation not seen in the training examples",
+      "sourceLocator": "Fig. 8",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "SuperPoint returns integer positions: no sub-pixel step",
+      "sourceQuote": "perform this step",
+      "sourceLocator": "§7.3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Harris and Stephens differentiate the image without prior smoothing",
+      "sourceQuote": "where the first gradients are approximated by",
+      "sourceLocator": "p. 149",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Harris keeps 8-way local maxima of a positive response",
+      "sourceQuote": "A corner region pixel (ie. one with a positive response) is",
+      "sourceLocator": "p. 150-151",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Segment test inequalities with equality allowed",
+      "sourceQuote": "brighter than the intensity of the",
+      "sourceLocator": "§2.1, Eq. 5",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "FAST paper uses another score from sums of absolute differences",
+      "sourceQuote": "The sum of the absolute difference between the pixels in the contiguous arc",
+      "sourceLocator": "§2.3, Eq. 8",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "DoG approximates (k-1) sigma^2 Laplacian of L",
+      "sourceQuote": "incorporates the σ 2 scale normalization",
+      "sourceLocator": "§3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "SIFT extrema against 26 neighbours",
+      "sourceQuote": "to its eight neighbors in the current image and nine neighbors in the scale above and below",
+      "sourceLocator": "§3.1",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Determinant penalises very long structures, unlike the Laplacian",
+      "sourceQuote": "izes very long structures for which the second deriva",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "SURF: Dxx Dyy - (0.9 Dxy)^2; filters normalised by mask size",
+      "sourceQuote": "the filter responses are normalised with respect to the mask size",
+      "sourceLocator": "§3, Eq. 2",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "KAZE paper writes sigma^2 and does not define the filter normalisation",
+      "sourceQuote": "needs to be normalized with respect to scale",
+      "sourceLocator": "§4.2, Eq. 10",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "MSER: q = |Q(i+D) \\ Q(i-D)| / |Q(i)|, local minimum; Delta is a parameter without a value",
+      "sourceQuote": "is a parameter of the method",
+      "sourceLocator": "Table 1",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Inverted image gives the bright regions",
+      "sourceQuote": "and on the inverted image",
+      "sourceLocator": "§3",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "2005 comparison: relative area change as a function of relative change of threshold",
+      "sourceQuote": "the relative area change as a function of relative change",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "SIFT: 3 scales per octave; repeatability highest there",
+      "sourceQuote": "repeatability is obtained when sampling 3 scales per octave",
+      "sourceLocator": "§3.2",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "SIFT: sigma0 = 1.6",
+      "sourceQuote": "we have chosen to use σ = 1.6",
+      "sourceLocator": "§3.3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "SURF: filters 9, 15, 21, 27; smallest stands for sigma = 1.2",
+      "sourceQuote": "box filters in Fig. 1 are approximations for Gaussian second order",
+      "sourceLocator": "§3",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "BRISK: scales 2^i and 1.5 * 2^i with n = 4; parabola over three layers",
+      "sourceQuote": "1D parabola along the scale axis",
+      "sourceLocator": "§3.1",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "KAZE: sigma_i = sigma0 2^(o+s/S), t = sigma^2/2, full resolution",
+      "sourceQuote": "the original image resolution, without performing any downsampling",
+      "sourceLocator": "§4.1, Eqs. 7-8",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "KAZE: 4 octaves of 3 levels in the experiments",
+      "sourceQuote": "We use for all the methods the same number of scales O = 4, and sublevels S = 3",
+      "sourceLocator": "§5",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Harris-Affine and Hessian-Affine select scale with the Laplacian",
+      "sourceQuote": "Laplacian operator is used for scale selection in both",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Affine model holds for locally planar surfaces when perspective effects are ignored",
+      "sourceQuote": "face can be locally approximated by a plane or in case",
+      "sourceLocator": "§1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Iterative shape estimation with the second moment matrix until the eigenvalues are equal",
+      "sourceQuote": "Go to step 2 if the eigenvalues of the second moment",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Normalised regions differ by a rotation",
+      "sourceQuote": "the normalized regions are related by a simple",
+      "sourceLocator": "§2.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Hessian-Affine outranks Harris-Affine in most tests",
+      "sourceQuote": "Hessian-Affine detector almost systematically outper",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Extremal regions unchanged by a monotonic intensity change",
+      "sourceQuote": "since it depends only on the ordering of pixel inten",
+      "sourceLocator": "§2.4",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Lowe: affine features repeat less until about 40 degrees of tilt",
+      "sourceQuote": "than the scale-invariant features unless the affine distortion is greater than about a 40 degree",
+      "sourceLocator": "§2",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "GLOH on scale-invariant regions performs worse than many other descriptors under viewpoint change",
+      "sourceQuote": "perform worse than many other descriptors",
+      "sourceLocator": "§4.1.4",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Measurement region three times the detected one (descriptor study)",
+      "sourceQuote": "description, the measurement region is three times larger",
+      "sourceLocator": "§3.1",
+      "sourceId": "mikolajczyk2005-descriptors",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Measurement scale factor 3 (detector study)",
+      "sourceQuote": "matching experiments, we selected a scale factor",
+      "sourceLocator": "§5.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Overlap error formula",
+      "sourceQuote": "is the homography relating the two im",
+      "sourceLocator": "§4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Threshold 40 %, normalised radius 30 pixels",
+      "sourceQuote": "malized size (corresponding to a radius 30, in",
+      "sourceLocator": "§4.1, §4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Repeatability divides by the smaller number of regions in the common part of the scene",
+      "sourceQuote": "only the regions located in the part of the scene present",
+      "sourceLocator": "§4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Matching score: correct nearest-neighbour matches over the smaller number of regions; SIFT descriptor",
+      "sourceQuote": "A match is the nearest neighbour in the de",
+      "sourceLocator": "§5.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Rosten and Drummond use a 3-D surface model and count features detected nearby",
+      "sourceQuote": "we use a 3D surface",
+      "sourceLocator": "§3",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "SuperPoint repeatability: point distances, 3 pixels, both images",
+      "sourceQuote": "compute repeatability by measuring the distance be",
+      "sourceLocator": "App. A, Eqs. 13-14",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "BRISK: score depends largely on the factor between scale and radius",
+      "sourceQuote": "method is largely dependent on the assignment of the key",
+      "sourceLocator": "§4.1",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Every pixel detected gives repeatability 100 %",
+      "sourceQuote": "if every pixel is detected as a corner, then the repeatability is 100%",
+      "sourceLocator": "§3",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "MSER 92 % with 70 regions, 68 % with 350; others low with few regions",
+      "sourceQuote": "to 68% and 50% respectively for 350 detected regions",
+      "sourceLocator": "§4.3, Fig. 21c",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Authors' programs, default parameters, authors of detectors among the authors",
+      "sourceQuote": "the default parameters given by the authors",
+      "sourceLocator": "§1, §3.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "6 images per sequence, about 800 x 640 pixels",
+      "sourceQuote": "medium resolution (approximately 800 × 640 pixels)",
+      "sourceLocator": "§3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Hessian-Affine highest at every step of Boat and Bark",
+      "sourceQuote": "transformation is a scale change and in-plane",
+      "sourceLocator": "§4.2, Figs. 15-16",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Bikes: Hessian-Affine highest, MSER loses fastest",
+      "sourceQuote": "quence of Fig. 17, where MSER performs significantly",
+      "sourceLocator": "§4.2, Fig. 17",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Trees: Hessian-Affine at levels 2 to 5, Harris-Affine at 6",
+      "sourceQuote": "Blur for the textured scene (Trees sequence Fig. 9(f))",
+      "sourceLocator": "Fig. 18a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "UBC: Hessian-Affine highest at every level",
+      "sourceQuote": "JPEG compression (UBC sequence Fig. 9(g))",
+      "sourceLocator": "Fig. 19a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Leuven: MSER highest; authors call all curves nearly horizontal",
+      "sourceQuote": "illumination changes, although the MSER obtains the",
+      "sourceLocator": "§4.2, Fig. 20a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "No detector best for all scenes and changes",
+      "sourceQuote": "There does not exist one detector which outperforms",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Viewpoint hardest, then scale",
+      "sourceQuote": "Viewpoint changes are the most difficult type",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Order depends on the threshold: MSER leads to 40 %, tie at 50 %, below Hessian-Affine at 60 %",
+      "sourceQuote": "Repeatability score for different overlap error for one",
+      "sourceLocator": "Fig. 21a",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Combine detectors at the cost of time",
+      "sourceQuote": "should be used simultaneously to obtain the best per",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Nothing on depth discontinuities or non-planar scenes",
+      "sourceQuote": "only valid for planar scenes or in the case of camera",
+      "sourceLocator": "§6",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "KAZE accepts an overlap error below 50 %",
+      "sourceQuote": "regions is smaller than 50%",
+      "sourceLocator": "§5.1",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "BRISK accepts an intersection above 50 % of the union",
+      "sourceQuote": "the region of intersection is larger than 50% of the",
+      "sourceLocator": "§4.1",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "BRISK against SURF on Graffiti and Wall",
+      "sourceQuote": "transformations appears to be slightly inferior",
+      "sourceLocator": "§4.1, Fig. 5",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "KAZE gain largest under blur, noise and compression on average; 1 to 4 points on Graffiti from image 3",
+      "sourceQuote": "Detector repeatability score for an overlap area error 50%",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "SURF detector: comparable on Graffiti, Leuven, Boat, better on Wall, by its authors",
+      "sourceQuote": "or even better (Wall) than for the",
+      "sourceLocator": "§5",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "SURF detector lowest of four on Graffiti at 30 and 40 degrees",
+      "sourceQuote": "Wall and Graffiti (Viewpoint Change), Leuven (Lighting Change) and Boat (Zoom and",
+      "sourceLocator": "Fig. 6",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "SuperPoint repeatability table, NMS 4",
+      "sourceQuote": "300 points",
+      "sourceLocator": "§7.2, Table 3",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "FAST-9 1.33 ms, Harris 24.0 ms, DoG 60.1 ms on 768 x 288 fields, 2.6 GHz Opteron, about 500 features",
+      "sourceQuote": "Approximately 500 features per field are detected",
+      "sourceLocator": "Table 1",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "Fast-Hessian 120 ms for 1418 points, DoG 400 ms for 1520 points",
+      "sourceQuote": "Thresholds, number of detected points and calculation time for the detectors in",
+      "sourceLocator": "Table 1",
+      "sourceId": "bay2006-surf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "MSER 0.14 s on an Athlon XP 1600+ for 530 x 350",
+      "sourceQuote": "Athlon XP 1600+ processor for an 530x350 image",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "2005 comparison: MSER 0.66 s, Harris-Affine 1.43 s, Hessian-Affine 2.73 s, Pentium 4 2 GHz",
+      "sourceQuote": "have all been measured on a Pentium 4 2 GHz Linux",
+      "sourceLocator": "§3.1, Table 1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "BRISK 39.3 ms, SURF 667 ms, SIFT 11395 ms with 1051, 1557 and 1851 points, one core at 2.67 GHz",
+      "sourceQuote": "2.67 GHz processor",
+      "sourceLocator": "§4.3, Table 1",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "KAZE 2.20 s, SURF 0.89 s, SIFT 2.66 s, Core 2 Duo 2.4 GHz, 1463 points",
+      "sourceQuote": "All timing results were obtained on a Core 2 Duo 2.4GHz laptop computer",
+      "sourceLocator": "§5.4, Table 1",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "SuperPoint forward pass about 11 ms at 480 x 640 on a Titan X",
+      "sourceQuote": "the model runs in approximately 11.15 ms with inputs sized",
+      "sourceLocator": "§7.1",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "SIFT contrast threshold 0.03 for intensities in [0,1]",
+      "sourceQuote": "we assume image pixel values in the range [0,1]",
+      "sourceLocator": "§4",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "Localisation error 1.158 for SuperPoint, 0.833 for SIFT at 480 x 640, at most 1000 points, 3 pixels",
+      "sourceQuote": "compute a maximum of 1000 points for all systems at",
+      "sourceLocator": "§7.3, Table 4",
+      "sourceId": "detone2018-superpoint",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "BRISK authors attribute lower results on blur to the FAST saliency",
+      "sourceQuote": "saliency as assessed with FAST is inherently more sensi",
+      "sourceLocator": "§4.2",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "MSER less accurate under blur because boundaries become smooth",
+      "sourceQuote": "region boundaries become smooth, and the",
+      "sourceLocator": "§4.2",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true
+    },
+    {
+      "id": "c114",
+      "claim": "Plateaus of integer responses",
+      "sourceQuote": "are very highly quantised measures, and many pixels share",
+      "sourceLocator": "§2.3",
+      "sourceId": "rosten2006-fast",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c032",
+      "claim": "KAZE run time 2.5 and 4.2 times SURF on two images",
+      "sourceQuote": "Total Time",
+      "sourceLocator": "Table 1",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true,
+      "note": "2.20/0.89 = 2.47 (UBC 1); 2.66/0.63 = 4.22 (Trees 6)."
+    },
+    {
+      "id": "c040",
+      "claim": "The Harris paper gives no value of k",
+      "sourceQuote": "R = Det - k Tr 2",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "No numeric k in the paper."
+    },
+    {
+      "id": "c041",
+      "claim": "Segment score: max over arcs and signs of the minimum signed difference equals the largest threshold at which the point passes",
+      "sourceQuote": "defined as the maximum threshold still considering an im",
+      "sourceLocator": "§3.1",
+      "sourceId": "leutenegger2011-brisk",
+      "quoteVerified": true,
+      "note": "Compared with a brute-force threshold scan on 20000 random rings with n = 9: no difference, negative values included."
+    },
+    {
+      "id": "c048",
+      "claim": "Scale normalisation: sigma^2 per second derivative, sigma^4 for the determinant",
+      "sourceQuote": "showed that the normalization of the Laplacian with the factor",
+      "sourceLocator": "§3",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "Two second derivatives multiplied. Check on a Gaussian blob of size s0: sigma^4 det peaks at sigma = s0 with the same height for s0 = 2, 4, 8; sigma^2 det does not keep its height."
+    },
+    {
+      "id": "c066",
+      "claim": "q(t) unchanged by an affine map; a fixed Delta makes the selection depend on contrast, against the affine invariance the MSER paper claims",
+      "sourceQuote": "Invariance to affine transformation of image intensities",
+      "sourceLocator": "§2",
+      "sourceId": "matas2002-mser",
+      "quoteVerified": true,
+      "note": "All areas scale by |det A|, so the ratio is unchanged. I -> aI + b maps a step Delta to Delta/a on the original image."
+    },
+    {
+      "id": "c073",
+      "claim": "Regions are scaled about their own centres; the distance between the centres is not scaled",
+      "sourceQuote": "amount of overlap, defined as the ratio of the intersec",
+      "sourceLocator": "§4, Fig. 11",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "The paper: overlap tends to unity as the scaling grows, possible only with a fixed centre distance. Confirmed in the published program c_eoverlap.cxx (repeatability.tar.gz): the ellipse matrices are multiplied by fac, dx and dy are not."
+    },
+    {
+      "id": "c081",
+      "claim": "Circle table: 1.12 / 5.2 px, 1.29 / 11.9 px, 1.41 / 15.9 px; radii 30 and 36: 31, 33 and 40 %",
+      "sourceQuote": "Note that an overlap error of 20% is very small",
+      "sourceLocator": "§4.1",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "Recomputed by integration: 1.118/5.24, 1.291/11.86, 1.414/15.90; 30.6, 33.1, 40.0 %. Holds with the unscaled centre distance, see the item above."
+    },
+    {
+      "id": "c082",
+      "claim": "Radius 5, offset 2 pixels: 40 % as they are, 8 % after normalisation",
+      "sourceQuote": "With a larger normalized region size, we obtain",
+      "sourceLocator": "§4.3",
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": true,
+      "note": "40.4 % and 8.1 % by integration; a port of the published grid count gives 7.5 %."
+    },
+    {
+      "id": "c109",
+      "claim": "Harris response scales with rho^4, Shi-Tomasi with rho^2",
+      "sourceQuote": "increase of image contrast by a factor of p will increase a",
+      "sourceLocator": "p. 150",
+      "sourceId": "harris1988-corner",
+      "quoteVerified": true,
+      "note": "Eigenvalues scale with rho^2; the Harris response is quadratic in them."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c024",
+      "claim": "The pairing of tasks and methods in the selection table is this page's own",
+      "location": "Choosing a detector",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "mikolajczyk2005-affine-regions",
+      "quoteVerified": null,
+      "note": "Editorial, labelled as such on the page; each condition is checked separately.",
+      "proposedFix": "Keep the label.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled as this page's own on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "The KAZE authors' code multiplies the determinant of per-pixel derivatives by sigma^4 (commit 93f358f)",
+      "location": "Response functions",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": null,
+      "note": "Read in src/lib/KAZE.cpp lines 238-250 (sigma_size_quat) and the normalised Scharr kernels in nldiffusion_functions.cpp at the commit.",
+      "proposedFix": "Keep, attributed to the code.",
+      "resolution": {
+        "status": "accepted",
+        "ref": "attributed to the authors' code; read at pablofdezalc/kaze commit 93f358f",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "first verification. Corrected on the page: scale and affine cells of Shi-Tomasi and FAST, one-sided BRISK and SURF summaries, hardware beside the times in the selection table, Leuven and region-count wording, source for the chessboard row, origin of the sigma^4 factor, and the centre-distance rule, now confirmed in the published evaluation program."
+}

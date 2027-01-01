@@ -1,0 +1,863 @@
+{
+  "slug": "stewenius2006-relative-orientation",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "d3f4978f72dfb82839a734ec53bc5121f325a4e367bb8444d809667998f390bd",
+  "sources": [
+    {
+      "id": "stewenius2006-relative-orientation",
+      "cacheFile": "docs/papers/.cache/stewenius2006-relative-orientation.txt",
+      "cacheHash": "39d6a4e0e122af8a096480415ff552e2f281477b7f49abdbaf699ffe7ca01336",
+      "reason": "source_version_mismatch: cache is the author manuscript of 9 January 2006 (17 pages); the index cites the typeset ISPRS article, 60(4):284-294"
+    },
+    {
+      "id": "stewenius2006-relative-orientation",
+      "cacheFile": "docs/papers/.cache/stewenius2006-relative-orientation.pdf",
+      "cacheHash": "d69f5c4bf14396fa56c8271078e60cec7ac289fc1a88b0d1b2319c0ea76d4fbc",
+      "reason": "source_version_mismatch: cache is the author manuscript of 9 January 2006 (17 pages); the index cites the typeset ISPRS article, 60(4):284-294"
+    },
+    {
+      "id": "kukelova2008-minimal-solvers",
+      "cacheFile": "docs/papers/.cache/kukelova2008-minimal-solvers.txt",
+      "cacheHash": "6b384f31a70cc32ccfa24c424d033e4726fc9ce738802a6e52822fec8e036cde"
+    },
+    {
+      "id": "kukelova2008-minimal-solvers",
+      "cacheFile": "docs/papers/.cache/kukelova2008-minimal-solvers.pdf",
+      "cacheHash": "06daf21ff774af64024793fd479091c983ecda83632134952b7afe114dc8a8c6"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 86,
+    "derived": 7,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "the cached PDF is an author manuscript: first page reads \"Preprint submitted to Elsevier Science\", 9 January 2006",
+      "sourceQuote": "Preprint submitted to Elsevier Science",
+      "sourceLocator": "p. 1",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "minimal number of correspondences is five",
+      "sourceQuote": "required is five.",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "returns up to ten real solutions for five points",
+      "sourceQuote": "the algorithm returns up to ten real solutions.",
+      "sourceLocator": "Abstract",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "also accepts more points",
+      "sourceQuote": "many points. Like the previous version of the five-point algorithm, our method can",
+      "sourceLocator": "Abstract",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "estimate the relative rotation and the translation direction",
+      "sourceQuote": "parameters, which entails estimating the relative rotation and the translation",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "epipolar constraint q'^T F q = 0 (Eq. 1)",
+      "sourceQuote": "q ′⊤ F q = 0,",
+      "sourceLocator": "Eq. 1, p. 5",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "in calibrated coordinates F specialises to E",
+      "sourceQuote": "fundamental matrix specialises to an essential matrix E.",
+      "sourceLocator": "§2, p. 5",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "recovery of R and t is called a standard operation and referred to the Manual of Photogrammetry",
+      "sourceQuote": "from the fundamental matrix is a standard operation, see for example McGlone",
+      "sourceLocator": "§2, p. 5",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "new version of Nistér's five-point solver (C1)",
+      "sourceQuote": "This paper presents a novel version of the five-point relative orientation algorithm",
+      "sourceLocator": "Abstract",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "10x10 action matrix for multiplication by x, read off after Gauss-Jordan elimination",
+      "sourceQuote": "(4) Compute the 10 × 10 action matrix for multiplication by one of the un-",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C2: new version is more numerically stable than the previous one",
+      "sourceQuote": "is more numerically stable. The new version works by deriving a Gröbner basis",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C3: five-point method superior in most cases among the direct methods",
+      "sourceQuote": "superior in most cases among the direct methods.",
+      "sourceLocator": "Abstract",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C4: easier to explain and implement, Matlab version provided",
+      "sourceQuote": "ometry in order to get a systematic and straight-forward and easily explained",
+      "sourceLocator": "§7, p. 15",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "det F = 0 is a necessary condition (Theorem 1, Eq. 2)",
+      "sourceQuote": "Theorem 1 A real non-zero 3 × 3 matrix F is a fundamental matrix only if",
+      "sourceLocator": "Theorem 1, p. 5",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "2EE^T E - trace(EE^T)E = 0, if and only if (Theorem 2, Eq. 3)",
+      "sourceQuote": "2EE ⊤ E − trace(EE ⊤ )E = 0.",
+      "sourceLocator": "Eq. 3, p. 5",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "adapted from Stefanovic 1973, Demazure 1988, Maybank 1993, Philip 1996",
+      "sourceQuote": "adapted from Stefanovic (1973); Demazure (1988); Maybank (1993); Philip",
+      "sourceLocator": "§2, p. 5",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "fewer equations possible but harder and more unstable",
+      "sourceQuote": "but this makes the problem harder and more unstable.",
+      "sourceLocator": "§2, p. 6",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "monomials ordered by degree, highest first, then lexicographically",
+      "sourceQuote": "first order them according to degree, highest degree first, and then within each",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "ideal {sum beta_i p_i} (Eq. 4)",
+      "sourceQuote": "βi pi | βi ∈ C[x1 , . . . , xn ] .",
+      "sourceLocator": "Eq. 4, p. 6",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Gröbner basis: every leading term of the ideal divisible by the leading term of a member",
+      "sourceQuote": "every leading term of I({pi}) is divisible by the leading term of some",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "u(x) = [u_1 ... u_N]^T (Eq. 5)",
+      "sourceQuote": "u(x) = u1 (x) . . . uN (x)",
+      "sourceLocator": "Eq. 5, p. 7",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "f(x)u(x)^T v = u(x)^T A_f v (Eq. 6)",
+      "sourceQuote": "f (x)u(x)⊤ v = u(x)⊤ Af v,",
+      "sourceLocator": "Eq. 6, p. 7",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "f(x)u(x)^T = u(x)^T A_f (Eq. 7)",
+      "sourceQuote": "f (x)u(x)⊤ = u(x)⊤ Af ,",
+      "sourceLocator": "Eq. 7, p. 7",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "u(x) at a solution is a left eigenvector with eigenvalue f(x)",
+      "sourceQuote": "equations, then u(x) is a left eigenvector to the action matrix Af , correspond-",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "orthogonal basis of the four-dimensional null space by SVD",
+      "sourceQuote": "is then computed using singular value decomposition. In the case of more than",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "more than five points: four singular vectors of the four smallest singular values",
+      "sourceQuote": "the four singular vectors corresponding to the four smallest singular values.",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "E = xE1 + yE2 + zE3 + wE4, w = 1 (Eq. 8)",
+      "sourceQuote": "E = xE1 + yE2 + zE3 + wE4 ,",
+      "sourceLocator": "Eq. 8, p. 8",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "one equation from Eq. 2 and nine from Eq. 3: ten of degree three",
+      "sourceQuote": "gives ten polynomial equations of degree three. There are twenty monomials",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "monomial vector of Eq. 9, called GrLex with x > y > z (checked on the page image)",
+      "sourceQuote": "(x > y > z). This gives the following monomials vector:",
+      "sourceLocator": "Eq. 9, p. 8",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "MX = 0, M is 10x20 (Eq. 10); rows linearly independent in general",
+      "sourceQuote": "where M is a 10 × 20 matrix. The rows of the matrix turn out to be linearly",
+      "sourceLocator": "Eq. 10, p. 8",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "[I B]X = 0, I and B 10x10 (Eq. 11)",
+      "sourceQuote": "where I is the 10 × 10 identity matrix and B a 10 × 10 matrix. Knowing",
+      "sourceLocator": "Eq. 11, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Gröbner basis because only ten monomials are not divisible by a leading monomial",
+      "sourceQuote": "be a GrLex Gröbner-basis (since there are only ten monomials that are not",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "solutions from eigenvectors of A_x^T, last element normalised to 1",
+      "sourceQuote": "last element to 1. The above can appear a bit complicated but given the matrix",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Matlab listing, row selection [1 2 3 5 6 8]",
+      "sourceQuote": "At = -B([1 2 3 5 6 8], :);",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Matlab listing, entry At(9,4) and the other unit entries",
+      "sourceQuote": "At(9,4) = 1;",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Matlab listing, read-out line",
+      "sourceQuote": "SOLS =   V(7:9,:)./(ones(3,1)*V(10,:));",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Eq. 12: F = x0 F0 + sum_{i=1}^{8-N} x_i F_i, N linear constraints",
+      "sourceQuote": "F = x0 F0 +         xi Fi ,",
+      "sourceLocator": "Eq. 12, p. 9 (limits on the page image)",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "previous five-point: roots by eigen-decomposition of a companion matrix",
+      "sourceQuote": "of the polynomial are computed by eigen-decomposing a companion matrix.",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "more reliable than the faster Sturm-sequence option",
+      "sourceQuote": "This method is more reliable than the faster option from Nistér (2004) of",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Pizarro six-point: 9x10 matrix, four rows, sixth-degree polynomial",
+      "sourceQuote": "composed into a 9 × 10 matrix from which the 4 rows corresponding to the",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Pizarro six-point: up to six solutions",
+      "sourceQuote": "six point correspondences and yields up to six solutions. For general scenes,",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "linear six-point of Philip 1998: same 9x10 matrix solved linearly",
+      "sourceQuote": "composed into a 9 × 10 matrix and the unknowns are solved for linearly.",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "seven-point: cubic from Eq. 2",
+      "sourceQuote": "• The seven-point solver. The rank constraint (2) gives a third degree poly-",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "seven-point: up to three solutions",
+      "sourceQuote": "for assuming a pinhole camera model. Seven points then lead to up to three",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "error measure of Eq. 13 over ten estimates (form checked on the page image)",
+      "sourceQuote": "where Êi are the ten estimated essential matrices, and E is the true essential",
+      "sourceLocator": "Eq. 13, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "50000 minimal sets per case",
+      "sourceQuote": "matrix. In each case, we sample 50000 minimal sets of points and record the",
+      "sourceLocator": "§6.1, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "double precision",
+      "sourceQuote": "resulting numerical errors. Note that we use double precision computations,",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "scene distance 2, width 2, field of view about 53 degrees",
+      "sourceQuote": "width of the scene, which translates to a field of view of about 53 degrees. The",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "baseline 0.2; scene depth 2 for non-planar scenes",
+      "sourceQuote": "default magnitude of the baseline to the second camera is 0.2. For non-planar",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "second camera oriented towards the centroid",
+      "sourceQuote": "and is oriented toward the centroid of the scene points. As the default condi-",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "median error 1.9466e-14 previous",
+      "sourceQuote": "method. The median numerical error of the previous method is 1.9466e-14, while",
+      "sourceLocator": "Fig. 2, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "median error 1.6351e-14 new",
+      "sourceQuote": "the median error for the new method is 1.6351e-14.",
+      "sourceLocator": "Fig. 2, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "previous method has a tail of a small number of substantial errors, eliminated by the new",
+      "sourceQuote": "errors, whereas the new method eliminates the larger errors, and the largest",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "largest error in that set below 1e-5; mean about 1e-5 for the previous method",
+      "sourceQuote": "previous method of approximately 10−5 , while the mean error of the revised",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "mean error below 1e-10 for the new method",
+      "sourceQuote": "method was less than 10−10 .",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "noise: standard deviation one pixel in a 2000x2000 image",
+      "sourceQuote": "of one pixel in a 2000×2000 pixel image. To compare the methods, we measure",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "each data point is the median of 5000 samples",
+      "sourceQuote": "5000 samples.",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Fig. 6: 10000 samples, sideways motion",
+      "sourceQuote": "Fig. 6. Distribution of translational error over 10000 samples of the methods using",
+      "sourceLocator": "Fig. 6, p. 13",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "minimal sets of 5, 6, 7 or 8 points and sets of 50 points",
+      "sourceQuote": "nonminimal sets of 50 points. Figure 5 shows the results of increasing the",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "five-, six- and eight-point benefit most, seven-point somewhat",
+      "sourceQuote": "point methods benefit the most from additional points, although the seven-",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "seven-, eight- and linear six-point are biased towards forward motion",
+      "sourceQuote": "point linear methods also have a bias towards forward motion Nistér (2004),",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "linear six-point dropped from non-minimal tests",
+      "sourceQuote": "so we preclude it from further non-minimal case tests.",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "failure rate definition",
+      "sourceQuote": "give no solutions where the translational error is less than the specified error.",
+      "sourceLocator": "§6.2, p. 13",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "minimal case: five-point \"clearly the best choice\" for RANSAC hypotheses",
+      "sourceQuote": "method is clearly the best choice. In the overdetermined case, the performances",
+      "sourceLocator": "§6.2, p. 13",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "50 points: five-, six- and eight-point comparable",
+      "sourceQuote": "of the five-point, six-point, and eight-point methods are comparable, while the",
+      "sourceLocator": "§6.2, p. 13",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "noise level: five-point generally least affected; forward bias most visible in the forward non-minimal case",
+      "sourceQuote": "bias that becomes particularly apparent in the forward nonminimal case. As",
+      "sourceLocator": "§6.2, p. 14",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "planar scene: seven- and eight-point fail",
+      "sourceQuote": "while the seven-point and eight-point algorithms fail in the degenerate case",
+      "sourceLocator": "§6.2, p. 14",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "sideways 50-point case: six-point unstable in the near-planar range",
+      "sourceQuote": "method seems to lack stability in the near-planar range, even though it works",
+      "sourceLocator": "§6.2, p. 14",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "baseline: five-point generally least error except forward non-minimal",
+      "sourceQuote": "again, the five-point generally produces the least translational error, except in",
+      "sourceLocator": "§6.2, p. 14",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "other experiments use about 0.1 to 1; photogrammetry aims for 0.5 to 1",
+      "sourceQuote": "photogrammetric applications one tries to reach a ratio of 0.5 to 1.",
+      "sourceLocator": "§6.2, p. 14",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "real example: turntable, RANSAC, local bundle adjustment, no circularity constraint",
+      "sourceQuote": "method. No constraints were placed on the system enforcing the circular structure.",
+      "sourceLocator": "Fig. 11, p. 15",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "w != 0 is assumed; named a weakness",
+      "sourceQuote": "A weakness in this scheme is that it is assumed that w",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "remedy: solutions normalised to 1, number of solutions doubled",
+      "sourceQuote": "it is possible to compute the solutions as normalized to 1 but then the number",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "planar and quadric critical surfaces: usual set of solutions with the true one among them",
+      "sourceQuote": "usual, among which the true solution resides. The analysis of the algorithms",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "additional points affect only the null-space step, described as stable",
+      "sourceQuote": "null space, performed by singular value decomposition, which is known to be",
+      "sourceLocator": "§6.1, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "seven- and eight-point need only a pinhole model",
+      "sourceQuote": "using any assumptions about the intrinsic parameters of the cameras, except",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "bundle adjustment as final stage unless constraints such as real time forbid it",
+      "sourceQuote": "preferably always be used as the final computational stage of a relative ori-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "five-point gives the most consistent results also with many points",
+      "sourceQuote": "most consistent results among the direct methods also at using many points.",
+      "sourceLocator": "§1, p. 5",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "longuet-higgins-eight-point: eight points give a linear solve for a unique solution; no edge",
+      "sourceQuote": "to a linear solve for a unique solution von Sanden (1908); Longuet-Higgins",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "fischler-bolles-ransac: hypothesis generators; data-flow, no edge",
+      "sourceQuote": "have also proven very effective as hypothesis generators in hypothesise-and-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "nister-five-point: a new version of the same algorithm; no edge",
+      "sourceQuote": "In this paper, we present a novel version of this algorithm. The new version is",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Pizarro: only other direct method with the planar property",
+      "sourceQuote": "our knowledge, there is only one other direct method apart from the five-point",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "solution counts: Kruppa at most eleven",
+      "sourceQuote": "eleven solutions (here, the twisted pair ambiguity is not considered a real",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "solution counts: Faugeras and Maybank at most ten",
+      "sourceQuote": "Maybank (1990), showing that it has at most ten solutions. It has also been",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Philip: degree thirteen; Nistér: degree ten",
+      "sourceQuote": "by extracting the roots of a thirteenth-degree polynomial. This was improved",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "kukelova2008 takes this solver as the original five-point solver",
+      "sourceQuote": "5pt relative pose problem [20]",
+      "sourceLocator": "Table 1, p. 13 of kukelova2008",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c011",
+      "claim": "replaces the construction and root finding of a degree-ten univariate polynomial; same null-space family and constraints",
+      "sourceQuote": "tions in (2) and (3) a tenth degree polynomial in x1 is computed. The roots",
+      "sourceLocator": "§5, p. 10",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "The previous method uses the same Eqs. 2 and 3 and goes through a tenth-degree polynomial; the new one reads eigenvectors. Correct."
+    },
+    {
+      "id": "c028",
+      "claim": "row-major vec(E): one row is the row-major vector of q' q^T",
+      "sourceQuote": "q ′⊤ F q = 0,",
+      "sourceLocator": "Eq. 1, p. 5",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "q'^T E q = sum E_ij q'_i q_j, hence row-major vec of q'q^T; used in the verifier's own implementation. Correct and labelled as the note's convention."
+    },
+    {
+      "id": "c039",
+      "claim": "the printed code is correct for graded reverse lexicographic columns, not for Eq. 9",
+      "sourceQuote": "At = -B([1 2 3 5 6 8], :);",
+      "sourceLocator": "Eq. 9, p. 8 and code, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "Own implementation written from the note, 1000 random exact five-point sets per case. Eq. 9 + printed code: no set recovered (median error about 0.6, general, planar and forward). Grevlex + printed code: all recovered (median 1.7e-14 general sideways, 1.8e-13 planar; 99.9 % below 1e-6 forward). Confirmed."
+    },
+    {
+      "id": "c040",
+      "claim": "grevlex basis (x^2, xy, y^2, xz, yz, z^2, x, y, z, 1): x times the first six gives leading monomials of rows 1, 2, 3, 5, 6, 8",
+      "sourceQuote": "C[x1 , . . . , xn ]/I. If we label the basis monomials u1 (x), . . . , uN (x) and gather",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "x^3, x^2y, xy^2, x^2z, xyz, xz^2 stand in columns 1, 2, 3, 5, 6, 8 of the grevlex list; x*z = xz is basis element 4, hence At(9,4). Correct."
+    },
+    {
+      "id": "c041",
+      "claim": "with the order of Eq. 9 the code must use rows [1 2 3 4 5 6] and At(9,3) = 1",
+      "sourceQuote": "At(9,4) = 1;",
+      "sourceLocator": "Eq. 9, p. 8 and code, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "Own implementation: Eq. 9 + this code recovers all 1000 general and all 1000 planar sets (median 1.8e-14, 1.9e-13); with grevlex columns it fails. Correct."
+    },
+    {
+      "id": "c043",
+      "claim": "\"x0 is set to zero\" must be one, since zero would remove F0",
+      "sourceQuote": "be determined up to scale, x0 is set to zero. For N < 8 the remaining uncer-",
+      "sourceLocator": "§5, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "N = 8 leaves only x0 F0, so x0 = 0 gives F = 0. N = 5: with x0 = 0 the ten cubics in (x1, x2, x3) are homogeneous and have rank 10 on random data, so only the zero solution remains. Eq. 8 sets w = 1 by the same argument. Confirmed."
+    },
+    {
+      "id": "c078",
+      "claim": "the paper reports no run times",
+      "sourceQuote": "In the experimental section of this paper we have shown that the novel five-",
+      "sourceLocator": "§6-§7, pp. 10-15",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "Sections 6 and 7 read in full: no time or hardware figure. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c085",
+      "claim": "relation row fundamental-matrix-eight-point: quotes \"find that the five-point method is superior among all the direct meth-\" and says only that the word continues on the next line",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "ods for minimal cases. The seven and eight-point methods operate without",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "The continuation is \"ods for minimal cases\": the quote dropped the qualifier that limits the claim to minimal cases.",
+      "proposedFix": "state the continuation \"ods for minimal cases\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/stewenius2006-relative-orientation.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c095",
+      "claim": "update plan: in noise-free double-precision tests the action-matrix version removes the error tail",
+      "location": "Atlas update plan, nister-five-point",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "error in that set is less than 10−5 . These errors result in a mean error for the",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true,
+      "note": "The paper bounds the largest error for one unidentified set (\"that set\"); in Fig. 4 (forward) the new histogram is centred near 1e-11 and its tail reaches about 1e-5. The plan stated the result for all noise-free tests.",
+      "proposedFix": "report it as the paper's statement and do not extend the 1e-5 bound to all three cases",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/stewenius2006-relative-orientation.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The print inconsistency between Eq. 9 and the Matlab code is stated without repeating that it is a property of the manuscript; the published article was not compared.",
+      "location": "Print inconsistency",
+      "sourceQuote": "Preprint submitted to Elsevier Science",
+      "sourceLocator": "p. 1",
+      "sourceId": "stewenius2006-relative-orientation",
+      "proposedFix": "say that the published article has not been checked",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/stewenius2006-relative-orientation.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The remark on \"x0 is set to zero\" calls it a misprint without saying that only the manuscript was read.",
+      "location": "Other methods",
+      "sourceQuote": "be determined up to scale, x0 is set to zero. For N < 8 the remaining uncer-",
+      "sourceLocator": "§5, p. 9",
+      "sourceId": "stewenius2006-relative-orientation",
+      "proposedFix": "say that the published article has not been checked",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/stewenius2006-relative-orientation.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass. Own solver written from the note, 1000 random general, planar and forward cases each: Eq. 9 with the printed code recovers none, either consistent pair recovers all up to numerical error. Findings fixed in the note; edited lines re-read against the PDF by the same verifier."
+}

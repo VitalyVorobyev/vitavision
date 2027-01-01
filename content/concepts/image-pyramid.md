@@ -22,7 +22,7 @@ An image pyramid is a discrete multi-resolution representation of a single image
 Let $L_0$ be the input image $I$ blurred to the base scale $\sigma_0$. Each successive octave base is $L_{o+1}=\mathrm{down}(G_{\sqrt3\sigma_0}*L_o)$, the Gaussian raising the blur from $\sigma_0$ to $2\sigma_0$; $\mathrm{down}(\cdot)$ takes every second pixel in each row and column. Input: a 2-D image $I$ of size $W \times H$. Output: octave bases $L_0,\dots,L_K$ at resolutions $W/2^o \times H/2^o$.
 :::
 
-The pyramid groups levels into **octaves**: within an octave the resolution is fixed while the effective smoothing scale doubles; between octaves the image is downsampled by two. Each octave is divided into $s$ intra-octave sub-levels, giving a geometric progression of effective scales $\sigma_{o,j} = \sigma_0 \cdot 2^{o + j/s}$. The continuous object the pyramid samples is the [scale space](/atlas/scale-space) — the one-parameter family $L(x,y;\sigma) = G_\sigma * I$; the pyramid is its sampled, downsampled realisation.
+The pyramid groups levels into **octaves**: within an octave the resolution is fixed while the effective smoothing scale doubles; between octaves the image is downsampled by two. Each octave is divided into $s$ intra-octave sub-levels, giving a geometric progression of effective scales $\sigma_{o,j} = \sigma_0 \cdot 2^{o + j/s}$. The continuous object this Gaussian pyramid samples is the [scale space](/atlas/scale-space) — the one-parameter family $L(x,y;\sigma) = G_\sigma * I$; the pyramid is its sampled, downsampled realisation.
 
 # Mathematical Description
 
@@ -65,7 +65,7 @@ The image pyramid is the shared multi-resolution data structure behind most algo
 - [orb](/atlas/orb) — a scale pyramid for multi-scale FAST detection, applying the FAST detector independently at each level for multi-scale detection without a Gaussian scale-space (the authors note scale invariance is not fully addressed), with an inter-level ratio of $\sqrt{2}$ over five levels and area-based decimation, so the ratio need not be 2.
 - [pyramidal-blur-aware-xcorner](/atlas/pyramidal-blur-aware-xcorner) — an image pyramid for chessboard X-corner detection under blur, selecting per corner the level that maximises corner intensity divided by (level + 1), trading response strength against resolution; corners have no unique maximum across scale, so the level is chosen heuristically.
 
-The continuous object the pyramid discretises is the [scale-space](/atlas/scale-space) concept.
+The continuous object the Gaussian pyramid discretises is the [scale-space](/atlas/scale-space) concept.
 
 # References
 

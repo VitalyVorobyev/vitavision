@@ -1,0 +1,922 @@
+{
+  "slug": "lindeberg1994-scale-space",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "1b8c80ad5a7c5620c1992c8e898c61eb0b6d184eb6803451b7c44fd7de4fc5d8",
+  "sources": [
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.txt",
+      "cacheHash": "318b30d3fe74a0821c354fe2537221d47a22ce294daa2252fa873ccd40e6dd68"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.pdf",
+      "cacheHash": "41af9e475ede93837ba7198f21cd9c1dca97e2d7ed2b605111815cf7f7a72add"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 86,
+    "derived": 19,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "The paper is a tutorial review of linear scale-space representation",
+      "sourceQuote": "This chapter gives a tutorial review of a special type of multi-scale",
+      "sourceLocator": "Abstract, p. i",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Most results are cited from earlier work; proofs are only indicated, except a simplified necessity proof from scale invariance (Sec. 4.5.1)",
+      "sourceQuote": "Only few indications of proofs will be given; the reader is referred to the original",
+      "sourceLocator": "Sec. 2, p. 4; the simplified proof is Sec. 4.5.1, p. 19",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Eq. 12: the derivative integrals converge for t > 0 if |f(x)| <= C1 (1 + x^T x)^C2",
+      "sourceQuote": "then the integral is guaranteed to converge for any t > 0",
+      "sourceLocator": "Eq. 12, p. 12 (equation read on the page image)",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "t is the variance of the Gaussian; sigma = sqrt(t) is the standard deviation",
+      "sourceQuote": "is the standard deviation of the",
+      "sourceLocator": "Sec. 4, p. 11",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Section map: pyramids furthered by Burt and Crowley; quad-trees by Klinger",
+      "sourceQuote": "mainly by Burt and by Crowley, to one of the types of multi-",
+      "sourceLocator": "Sec. 3, p. 4",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Section map: 1-D non-creation of extrema is Witkin's observation",
+      "sourceQuote": "signals, and observed that new local extrema cannot be created in this family.",
+      "sourceLocator": "Sec. 4.1, p. 12",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Section map: causality is Koenderink's; related results by Yuille and Poggio, Babaud et al., Hummel",
+      "sourceQuote": "A similar result was given by Yuille and Poggio (1986) concerning the zero-",
+      "sourceLocator": "Sec. 4.2, p. 16",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Section map: scale-space kernels are Lindeberg 1990/1991, using Schoenberg",
+      "sourceQuote": "Lindeberg (1990, 1991) considered the problem of characterizing those kernels who",
+      "sourceLocator": "Sec. 4.3, p. 16",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Section map: scale invariance is Florack et al., with Koenderink and van Doorn and Pauwels et al.",
+      "sourceQuote": "A recent formulation by Florack et al (1992) shows that the uniqueness of the Gaussian",
+      "sourceLocator": "Sec. 4.5, p. 18; Koenderink and van Doorn and Pauwels et al. p. 21",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Section map: discrete scale space uses Schoenberg (1953)",
+      "sourceQuote": "Using classical results (mainly by Schoenberg (1953); see Karlin (1968) for a",
+      "sourceLocator": "Sec. 4.7, p. 23",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Section map: wavelets (Meyer, Mallat), regularization (Tikhonov and Arsenin, Torre and Poggio)",
+      "sourceQuote": "image data. This representation was suggested for image analysis by Mallat (1989,",
+      "sourceLocator": "Sec. 5.1, p. 30; Sec. 5.2, p. 30",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Section map: differential invariants by Koenderink, Florack, Kanatani and others",
+      "sourceQuote": "Florack et al (1992, 1993) and Kanatani (1990) have pursued this approach of",
+      "sourceLocator": "Sec. 6.1, p. 32",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Section map: behaviour across scales: Koenderink, Lifshitz and Pizer, Lindeberg, Bergholm, Johansen",
+      "sourceQuote": "developed by Bergholm (1987), in which edges are detected at a coarse scale and then",
+      "sourceLocator": "Sec. 7.2.2, p. 40; others pp. 38-40",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Section map: non-linear smoothing: Perona and Malik, Alvarez et al., Sapiro and Tannenbaum, Lindeberg and Garding",
+      "sourceQuote": "nates. This property has been used by Sapiro and Tannenbaum (1993) for de ning",
+      "sourceLocator": "Sec. 10, pp. 42-43",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Scale space has the same spatial sampling at all scales and a continuous scale parameter",
+      "sourceQuote": "prises a continuous scale parameter and preserves the same spatial sampling at all",
+      "sourceLocator": "Sec. 4, p. 11",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Several sets of requirements single out the Gaussian and its derivatives",
+      "sourceQuote": "same conclusion.",
+      "sourceLocator": "Abstract, p. i",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eqs. 7-8: L = g * f with g = (2 pi t)^(-N/2) exp(-x^T x / 2t)",
+      "sourceQuote": "Formally, the linear scale-space representation of a continuous signal is constructed",
+      "sourceLocator": "Eqs. 7-8, p. 11 (read on the page image)",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 10: L_{x^n} = d_{x^n} L = g_{x^n} * f, n a multi-index",
+      "sourceQuote": "From this scale-space representation, multi-scale spatial derivatives can be de ned",
+      "sourceLocator": "Eq. 10 and footnote 2, p. 12",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The review reports several axiom sets, not one theorem",
+      "sourceQuote": "can be derived in a variety of di erent ways, non-creation of new level curves in scale-",
+      "sourceLocator": "Sec. 4.9, p. 28",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "1-D non-creation of extrema holds for every derivative because differentiation commutes with convolution",
+      "sourceQuote": "this non-creation property applies also to any nth order spatial derivative computed",
+      "sourceLocator": "Sec. 4.1, p. 12",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Koenderink 1984 gave the first necessity proof",
+      "sourceQuote": "scale-space representation was given by Koenderink (1984), who also gave a formal",
+      "sourceLocator": "Sec. 4.2, p. 15",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Causality with isotropy and homogeneity leads to the diffusion equation (Eq. 14); the Gaussian is its Green's function on an infinite domain",
+      "sourceQuote": "tions and all scale levels must be treated in a similar manner, he showed that the",
+      "sourceLocator": "Sec. 4.2, Eq. 14, p. 16",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Scale-space kernel: the number of extrema of h * f_in does not exceed that of f_in for every f_in in L1",
+      "sourceQuote": "of extrema in the convolved signal fout = h",
+      "sourceLocator": "Sec. 4.3, p. 16",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 16: bilateral Laplace-Stieltjes transform of a 1-D scale-space kernel, with C != 0, gamma >= 0, delta, a_i real, sum a_i^2 convergent",
+      "sourceQuote": "that a continuous kernel h is a scale-space kernel if and only if it has a bilateral",
+      "sourceLocator": "Eq. 16, p. 17 (read on the page image)",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Primitive operations: Gaussian (17), truncated exponentials (18), translation and rescaling",
+      "sourceQuote": "there are four primitive types of linear and shift-invariant smoothing transformations;",
+      "sourceLocator": "Eqs. 17-18, p. 17",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eqs. 19 and 21: semigroup, Borel-measurability, symmetry and normalization give h = (2 pi alpha t)^(-1/2) exp(-x^2/(2 alpha t))",
+      "sourceQuote": "parameter, and if the kernels are required to be symmetric and normalized, then the",
+      "sourceLocator": "Eqs. 19, 21, pp. 17-18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Scale invariance route: linearity, shift invariance, semigroup and scale invariance, any dimension",
+      "sourceQuote": "tially by combining the earlier mentioned linearity, shift invariance and semi-group",
+      "sourceLocator": "Sec. 4.5, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Either rotational symmetry or separability is also needed, and the solution must not tend to infinity",
+      "sourceQuote": "either rotational symmetry or separability in Cartesian coordinates needs to be im-",
+      "sourceLocator": "Sec. 4.5, pp. 18-19",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Eqs. 24 and 30: h^ = H^(omega sqrt t); with alpha = -1/2, g^ = exp(-omega^T omega t / 2)",
+      "sourceQuote": "kernel is uniquely determined as the Fourier transform of the Gaussian kernel",
+      "sourceLocator": "Eqs. 24-30, pp. 19-20",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Semigroups in sigma^p are fixed to p = 2 by rotational symmetry with separability; in 1-D p stays free",
+      "sourceQuote": "For one-dimensional signals though, this parameter will be undetermined.",
+      "sourceLocator": "Remark, p. 20",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Pauwels et al.: only even p give differential equations, only p = 2 a non-negative kernel and causality",
+      "sourceQuote": "is an even integer. Out of these, only the speci c choice p = 2 corresponds to a",
+      "sourceLocator": "Sec. 4.5.1, p. 21",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Non-enhancement with semigroup, spatial symmetry and strong continuity gives the semi-discrete Eq. 51",
+      "sourceQuote": "If this requirement is combined with a semi-group structure, spatial symmetry,",
+      "sourceLocator": "Sec. 4.8, p. 25",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Corrected: for continuous images non-enhancement is stated to be equivalent to causality and is listed among the routes to uniqueness",
+      "sourceQuote": "space, non-creation of new local extrema, non-enhancement of local extrema, and scale",
+      "sourceLocator": "Secs. 4.8-4.9, pp. 24-25, 28",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "No non-trivial kernels in two or more dimensions never increase the number of local extrema",
+      "sourceQuote": "kernels guaranteed to never increase the number of local extrema in a signal.",
+      "sourceLocator": "Sec. 4.4, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Two-hill example after Lifshitz and Pizer",
+      "sourceQuote": "example of this, originating from an observation by Lifshitz and Pizer (1990), is",
+      "sourceLocator": "Sec. 4.4, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Quote: \"The property that new local extrema can be created with\" increasing scale",
+      "sourceQuote": "The property that new local extrema can be created with",
+      "sourceLocator": "Sec. 4.4, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Eq. 36: ansatz psi = (2t)^(-alpha/2) phi(x/sqrt(2t)) g; solutions are identified with the Gaussian derivatives",
+      "sourceQuote": "original problem are the derivatives of the Gaussian kernel.",
+      "sourceLocator": "Eqs. 36-37, p. 21",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "The Gaussian gives equality in the uncertainty relation and is the only rotationally symmetric separable kernel",
+      "sourceQuote": "symmetric kernel that is separable in Cartesian coordinates.",
+      "sourceLocator": "Sec. 4.6, p. 22",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Eq. 44: generating function of discrete scale-space kernels, with its sign conditions",
+      "sourceQuote": "comprehensive summary) it is possible to completely classify those kernels that satisfy",
+      "sourceLocator": "Eq. 44, p. 23 (read on the page image)",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Five primitive operations; finite-support kernels come from generalized binomial smoothing",
+      "sourceQuote": "The interpretation of this result is that there are ve primitive types of linear and",
+      "sourceLocator": "Sec. 4.7, p. 23",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Eqs. 45-46: L = sum T(n;t) f(x-n), T(n;t) = e^(-alpha t) I_n(alpha t), in principle the only 1-D discrete scale space",
+      "sourceQuote": "construct a scale-space for discrete signals.",
+      "sourceLocator": "Eqs. 45-46, p. 23",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "T tends to the discrete delta as t -> 0 and approaches the Gaussian for large t",
+      "sourceQuote": "delta function when t ! 0, while for large t it approaches the continuous Gaussian.",
+      "sourceLocator": "Sec. 4.7, p. 23",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Eq. 51 with locality, positivity, zero-sum and symmetry conditions",
+      "sourceQuote": "the zero sum condition",
+      "sourceLocator": "Eq. 51, p. 25",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Eq. 54: derivative approximations are arbitrary linear filters and keep the cascade property",
+      "sourceQuote": "operator satis es this relation.",
+      "sourceLocator": "Eq. 54, pp. 25, 28",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Eq. 1: f^(k-1)(x) = sum c(n) f^(k)(2x - n)",
+      "sourceQuote": "reduction operator. For simplicity, assume that the smoothing lter is separable, and",
+      "sourceLocator": "Eq. 1, p. 5",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Kernel criteria: positivity, unimodality, symmetry, normalization, equal contribution",
+      "sourceQuote": "Another natural condition is that all pixels should contribute with equal amounts to",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Eq. 2: width 3 gives uniquely (1/4, 1/2, 1/4), whose iterated kernel tends to a triangle",
+      "sourceQuote": "to the combined e ect of iterated smoothing and subsampling, tends to a triangular",
+      "sourceLocator": "Sec. 3.2, pp. 6, 10",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Eq. 3: width 5 kernel (1/4 - a/2, 1/4, a, 1/4, 1/4 - a/2)",
+      "sourceQuote": "5, the previously stated conditions in the spatial domain imply that the kernel has to",
+      "sourceLocator": "Eq. 3, p. 10",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Eqs. 4-6: band-pass pyramid, EXPAND with factor 2, reconstruction",
+      "sourceQuote": "where EXPAND is an interpolation operator that constitutes the reverse of REDUCE.",
+      "sourceLocator": "Eqs. 4-6, p. 10",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Advantages and disadvantages of pyramids; quote on coarse scale quantization; not translationally invariant",
+      "sourceQuote": "they correspond to quite a coarse quantization along the scale direction",
+      "sourceLocator": "Sec. 3.2, p. 11",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Oversampled pyramids give denser scale sampling",
+      "sourceQuote": "followed by a subsampling operation, and hence, a denser sampling along the scale",
+      "sourceLocator": "Sec. 3.2, p. 11",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Scale space is a special case of the continuous wavelet transform; the zero-order kernel fails admissibility",
+      "sourceQuote": "order derivative is not permitted; it does not satisfy the admissibility condition, which",
+      "sourceLocator": "Sec. 5.1, Eqs. 56-59, pp. 29-30",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Regularization with second-derivative stabilizer gives approximating cubic splines; Torre and Poggio on closeness to Gaussians",
+      "sourceQuote": "given a set of measurements fi is given by approximating cubic splines; see de Boor",
+      "sourceLocator": "Sec. 5.2, Eq. 61, p. 31",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Eqs. 62-63: local frame, d_u = sin a d_x - cos a d_y, d_v = cos a d_x + sin a d_y",
+      "sourceQuote": "One choice of preferred directions is to introduce a local orthonormal coordinate",
+      "sourceLocator": "Eqs. 62-63, p. 32",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Eq. 66: curvature of level curves kappa; only two invariants up to order two under monotonic intensity changes",
+      "sourceQuote": "(1990), which goes back to the classical classi cation of polynomial invariants by",
+      "sourceLocator": "Eq. 66, p. 33",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Eqs. 70-71: edges L_vv = 0, L_vvv < 0 and the Cartesian form",
+      "sourceQuote": "A natural way to de ne edges from a continuous grey-level image",
+      "sourceLocator": "Eqs. 70-71, p. 35",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Eqs. 73-74: junctions as extrema of L_v^2 L_uu",
+      "sourceQuote": "An entity commonly used for junction detection is the curvature of level curves in",
+      "sourceLocator": "Eqs. 72-74, p. 35",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Ridges: L_p = 0, L_pp < 0, or zero-crossings of L_uv with L_uu^2 - L_vv^2 > 0",
+      "sourceQuote": "for a point to be regarded as belonging to a bright ridge it must satisfy",
+      "sourceLocator": "Sec. 6.2.1, p. 36",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Zero-set detectors commute with translation, rotation, rescaling (t -> s^2 t) and affine intensity changes",
+      "sourceQuote": "In other words, feature detectors formulated in terms of di erential singularities",
+      "sourceLocator": "Sec. 6.2, table and footnote 7, p. 34",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Eq. 77: iso-intensity paths follow (L_x L_t, L_y L_t, -(L_x^2 + L_y^2)); non-containment",
+      "sourceQuote": "problem of non-containment , which basically means that a point, which at one scale",
+      "sourceLocator": "Eq. 77, p. 38",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Linking: differential equations in scale space, combinatorial matching in a pyramid",
+      "sourceQuote": "the second case it corresponds to a combinatorial matching problem.",
+      "sourceLocator": "Sec. 7.2.2, p. 40",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Bifurcations: annihilation in 1-D; annihilation and creation of saddle-extremum pairs in 2-D",
+      "sourceQuote": "case a pair consisting of a saddle point and an extremum can be both annihilated",
+      "sourceLocator": "Sec. 7.3, p. 40",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Eq. 87: effective scale A + B log t, constant ratio between successive scales",
+      "sourceQuote": "and that the ratio between successive scale values should be constant.",
+      "sourceLocator": "Eq. 87, p. 41",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Eq. 89: discrete signals A + B log p(t); linear at fine scales, asymptotically logarithmic",
+      "sourceQuote": "by (89) reduces to (87), while for a discrete signal",
+      "sourceLocator": "Eq. 89, p. 41",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Reconstruction from Laplacian zero-crossings is possible up to constants, unstable unless regularized",
+      "sourceQuote": "though unstable unless regularized in some sense, see e.g. Yuille and Poggio (1988),",
+      "sourceLocator": "Sec. 9, p. 42",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Eqs. 91-93: Perona-Malik, Alvarez et al., affine-invariant evolution",
+      "sourceQuote": "To reduce these problems, Perona and Malik (1990) proposed the use of anisotropic",
+      "sourceLocator": "Eqs. 90-93, pp. 42-43",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Uncommitted first stage; another filter may perform better for a specific application",
+      "sourceQuote": "that in some sense has a",
+      "sourceLocator": "Sec. 4.9, p. 28",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Causality and scale-invariance arguments do not transfer directly to grids",
+      "sourceQuote": "invariance cannot be transferred directly to discrete signals; there are no direct dis-",
+      "sourceLocator": "Sec. 4.8, p. 24",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Smoothing across object boundaries affects shape and localization of edges and shape from texture",
+      "sourceQuote": "detection. Similarly, surface orientation estimates computed by shape from texture",
+      "sourceLocator": "Sec. 10, p. 42; Sec. 4.9, p. 28",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Suppression of structures smaller than sigma is not exact (footnote 4)",
+      "sourceQuote": "extrema) can be arbitrary close after arbitrary large amounts of smoothing, although the likelihood",
+      "sourceLocator": "Footnote 4, p. 12",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Drift velocity tends to infinity at bifurcations",
+      "sourceQuote": "i.e. the critical points merge along a parabola, and the drift velocity tends to in nity",
+      "sourceLocator": "Sec. 7.3, p. 40",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Fig. 10: discrete and sampled kernels at t = 1.0 and t = 16.0",
+      "sourceQuote": "and in the right column t = 16:0.",
+      "sourceLocator": "Fig. 10 caption, p. 26",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "The text gives no normalization of derivatives across scales and no feature-scale selection; the reference list has 1993 and 1994 works on it; Sec. 8.1 uses \"scale selection\" for default sampling",
+      "sourceQuote": "Nevertheless, it is necessary to have some default strategy for scale selection when",
+      "sourceLocator": "Sec. 8.1, p. 41; whole text searched for normaliz-, scale selection, alias-: no normalized derivative, no aliasing analysis",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "burt1983-laplacian-pyramid: a should make the equivalent smoothing function Gaussian-like; a = 0.4 selected; no typed relation",
+      "sourceQuote": "Burt and Adelson (1983) argued that a should be selected such that the equivalent",
+      "sourceLocator": "Sec. 3.2, p. 10",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "image-pyramid: proposal only, alternative_formulation_of, medium",
+      "sourceQuote": "The main disadvantage with pyramids is that",
+      "sourceLocator": "Sec. 3.2, p. 11",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "canny1986-edge: cited in an example; no typed relation",
+      "sourceQuote": "see e.g. Canny (1986)",
+      "sourceLocator": "Sec. 6.2.1, p. 35",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Pyramid, wavelet and multi-grid theories are more or less related to scale-space theory",
+      "sourceQuote": "which are more or less related to scale-",
+      "sourceLocator": "Abstract, p. i",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "lowe2004-sift cites this paper and credits it with the sigma^2 normalization of the Laplacian",
+      "sourceQuote": "scale-normalized Laplacian of Gaussian, σ 2 ∇2 G, as studied by Lindeberg (1994). Lindeberg",
+      "sourceLocator": "Lowe 2004, Sec. 3, p. 6; reference list entry: Journal of Applied Statistics, 21(2):224-270",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "Derivatives can be approximated by differences of Gaussians at different spatial positions",
+      "sourceQuote": "ing that spatial derivatives of the Gaussian can be approximated by di erences of",
+      "sourceLocator": "Sec. 4.9, p. 29",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Fig. 5 caption says low-pass where the figure title says band-pass",
+      "sourceQuote": "A Laplacian (low-pass) pyramid is obtained from by forming",
+      "sourceLocator": "Fig. 5, p. 8",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Fig. 12: row labels 1, 4, 16, 64, 256 against caption 2, 8, 32, 128",
+      "sourceQuote": "Scale levels from top to bottom: t = 2,",
+      "sourceLocator": "Fig. 12, p. 37",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Minor: Eq. 44 phi_K against phi_h; Fig. 11 caption uses gamma without definition",
+      "sourceQuote": "proximation kernels up to order three (in the separable case corresponding to",
+      "sourceLocator": "Fig. 11 caption, p. 27; Eq. 44, p. 23",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "The PDF identifies itself as Journal of Applied Statistics 21(2):225-270, 1994; the misprints concern this KTH file only",
+      "sourceQuote": "Journal of Applied Statistics, vol. 21, no. 2, pp. 225{270, 1994.",
+      "sourceLocator": "Title page, p. i; PDF metadata: created 2002",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Convolution theorem support: Eqs. 22-23 for linear shift-invariant operators",
+      "sourceQuote": "Recall that any linear and shift-invariant operator can be expressed as a convolution",
+      "sourceLocator": "Eqs. 22-23, p. 19",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "Fig. 8 matches scale levels to the pyramid approximately by standard deviation",
+      "sourceQuote": "Gaussian kernel is approximately equal to the standard deviation of the equivalent convolution",
+      "sourceLocator": "Fig. 8 caption, p. 14",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "Meer et al. motivated kernel design by the sampling theorem",
+      "sourceQuote": "been stated in the frequency domain. Motivated by the sampling theorem, Meer",
+      "sourceLocator": "Sec. 3.2, p. 6",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c018",
+      "claim": "Eq. 9: d_t L = 1/2 Laplacian L",
+      "sourceQuote": "The scale-space family L can equivalently be de ned as the solution to the di usion",
+      "sourceLocator": "Eq. 9, p. 11",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Printed as stated. Check: for g of Eq. 8, d_t g - 1/2 g_xx = 0 symbolically, while d_t g - g_xx is not 0."
+    },
+    {
+      "id": "c036",
+      "claim": "Eqs. 20, 38, 39: cascade L(t2) = T(t2 - t1) * L(t1); g * g_{x^n}; g_{x^m} * g_{x^n}",
+      "sourceQuote": "whose validity follows directly from the commutative property of convolution and",
+      "sourceLocator": "Eqs. 20, 38-39, pp. 18, 21-22",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Printed as stated. Check: Fourier factors multiply, exp(-w^2 t1/2) exp(-w^2 t2/2), and derivatives add factors (iw)^m (iw)^n."
+    },
+    {
+      "id": "c040",
+      "claim": "Eq. 34: d_{x^n} g = (-1)^n (2t)^(-n/2) H_n(x/sqrt(2t)) g",
+      "sourceQuote": "which follows from the well-known relation between the derivatives of the Gaussian",
+      "sourceLocator": "Eqs. 34-35, p. 21",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Checked symbolically for n = 1, 2, 3 with physicists' Hermite polynomials: difference 0."
+    },
+    {
+      "id": "c046",
+      "claim": "Eqs. 47-48: second moment t for alpha = 1; semi-discretized diffusion equation",
+      "sourceQuote": "The scale parameter t can be related to spatial scale from the second moment of the",
+      "sourceLocator": "Eqs. 47-48, p. 24",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Checked numerically with T = e^-t I_n(t): second moment 3.4 at t = 3.4; Eq. 48 residual 4e-12."
+    },
+    {
+      "id": "c047",
+      "claim": "Eqs. 49-50: T is the limit of n explicit Euler steps with kernel (t/2n, 1 - t/n, t/2n)",
+      "sourceQuote": "is the limit case of the equivalent convolution kernel",
+      "sourceLocator": "Eqs. 49-50, p. 24",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Checked at t = 2: maximum difference 1.5e-2, 1.6e-3, 1.6e-4 for n = 10, 100, 1000."
+    },
+    {
+      "id": "c050",
+      "claim": "Eq. 53: 2-D form with the 5-point and cross operators; alpha_2 = 0 separable, alpha_1 = 2 alpha_2 maximum isotropy",
+      "sourceQuote": "common discrete approximations of the Laplace operator; they are de ned by (below",
+      "sourceLocator": "Eq. 53, p. 25",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Separability checked numerically (1e-17). Isotropy: the fourth-order Fourier term is proportional to w^4 when 6 alpha_2 = 2(alpha_1 + alpha_2), that is alpha_1 = 2 alpha_2."
+    },
+    {
+      "id": "c052",
+      "claim": "Eq. 55 as printed, L = - int_t^inf Laplacian L dt', lacks a factor 1/2; similarity with Eq. 6",
+      "sourceQuote": "Observe the similarity with the method (6) for reconstructing the original signal from",
+      "sourceLocator": "Eq. 55, p. 29",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Checked numerically at x = 0.7, t = 1.5: L = 0.27665; printed form gives 0.55330; with 1/2, 0.27665."
+    },
+    {
+      "id": "c066",
+      "claim": "Eqs. 75-76: Laplacian zero-crossings; Laplacian = L_vv + kappa L_v; poor localization at curved edges",
+      "sourceQuote": "the localization becomes quite poor at curved edges.",
+      "sourceLocator": "Eqs. 75-76, pp. 35-36",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "L_uu = kappa L_v from Eq. 72, so L_uu + L_vv = L_vv + kappa L_v."
+    },
+    {
+      "id": "c070",
+      "claim": "Eqs. 79-80: drift velocity; for critical points -1/2 (HL)^-1 Laplacian(grad L)",
+      "sourceQuote": "the explicit expression for the drift velocity can be written",
+      "sourceLocator": "Eqs. 79-80, p. 39",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "With h = grad L and d_t grad L = 1/2 Laplacian(grad L), Eq. 79 gives Eq. 80."
+    },
+    {
+      "id": "c071",
+      "claim": "Eqs. 81-84: normal drift of curve features; straight edge -1/2 L_vvvv / L_vvv",
+      "sourceQuote": "component of the drift can be determined.",
+      "sourceLocator": "Eqs. 81-84, pp. 39-40",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "With all u-derivatives zero, Eqs. 82-83 reduce to -1/2 (L_v L_vvvv)(L_v^2 L_vvv)/((L_v L_vvv)^2 L_v) = -1/2 L_vvvv/L_vvv."
+    },
+    {
+      "id": "c085",
+      "claim": "Numerical checks: semigroup, unit sum, Eqs. 46-50, 53; sampled Gaussian misses the semigroup by 0.0057 for two steps of 0.5; alpha != 1 gives moment alpha t and alpha/2 in Eq. 48",
+      "sourceQuote": "This kernel satis es several properties in the discrete domain that are similar to those",
+      "sourceLocator": "Sec. 4.7, p. 23",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Repeated independently: semigroup error 3e-17, unit sum 1.0, moment 6.8 for alpha = 2, t = 3.4; sampled Gaussian error 0.005738."
+    },
+    {
+      "id": "c093",
+      "claim": "Eq. 21: the condition names delta, the formula contains alpha; alpha > 0 meant",
+      "sourceQuote": "family of smoothing kernels is uniquely determined (Lindeberg, 1990)",
+      "sourceLocator": "Eq. 21, p. 18 (read on the page image)",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Printed condition: (t > 0, delta in R). delta does not occur in h; alpha t is the variance, so alpha > 0. Holds."
+    },
+    {
+      "id": "c094",
+      "claim": "Eqs. 36-37: with g in the ansatz, the Hermite functions do not satisfy the diffusion equation; Hermite polynomials do",
+      "sourceQuote": "als multiplied by Gaussian functions. Since the derivative of a Gaussian kernel is a",
+      "sourceLocator": "Eqs. 36-37, p. 21",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Symbolic check for n = 1, 2, 3: phi = H_n in Eq. 36 satisfies the diffusion equation and not Eq. 37; phi = H_n exp(-xi^2/2) satisfies Eq. 37 and not the diffusion equation through Eq. 36. Holds."
+    },
+    {
+      "id": "c095",
+      "claim": "Eqs. 41-43: with variances the Gaussian product is 1/4; 1/2 belongs to standard deviations",
+      "sourceQuote": "These entities the",
+      "sourceLocator": "Eqs. 41-43, p. 22 (read on the page image)",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Symbolic integration: (t/2)(1/(2t)) = 1/4. Holds."
+    },
+    {
+      "id": "c096",
+      "claim": "Eq. 55: factor 1/2 missing",
+      "sourceQuote": "space representation tends to zero at in nite scale, then it follows from the di usion",
+      "sourceLocator": "Eq. 55, p. 29",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "See the Eq. 55 item above. Holds."
+    },
+    {
+      "id": "c097",
+      "claim": "Sec. 5.2: f missing and a wrong sign of the exponent in the disturbance example",
+      "sourceQuote": "ciated in the introductory example. Under a small high-frequency disturbance in",
+      "sourceLocator": "Sec. 5.2, p. 31 (read on the page image)",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Smoothing multiplies cos(wx) by exp(-w^2 t/2); its derivative is -w exp(-w^2 t/2) sin(wx). The printed exponent is positive, which would amplify. Holds."
+    },
+    {
+      "id": "c098",
+      "claim": "Eq. 64: cos and sin both non-negative roots give L_pq = 0 only for L_xy >= 0 or L_xx = L_yy",
+      "sourceQuote": "coordinates, which are characterized by",
+      "sourceLocator": "Eqs. 64-65, p. 33",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "(1,3,0.7): L_pq = 0; (1,3,-0.7): L_pq = -1.147; (2,2,-0.7): 0. Holds; the exception L_xx = L_yy was added to the note."
+    },
+    {
+      "id": "c099",
+      "claim": "Eq. 67: minus between the two terms of mu should be plus",
+      "sourceQuote": "of the integral paths of the gradient vectors.",
+      "sourceLocator": "Eq. 67, p. 33",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "For r^4 the printed mu is proportional to xy(x^2 - y^2), not 0; with plus it is 0. For a generic cubic at (0.3, -0.8) the curvature of the gradient flow line is -0.19544, the plus form gives -0.19544, the printed form -0.24784. Holds."
+    },
+    {
+      "id": "c101",
+      "claim": "Eq. 85: sum should start at i = 2 and x should be x_1 for Eq. 86",
+      "sourceQuote": "which also satis es the di usion equation; see also Poston and Stewart (1978), Koen-",
+      "sourceLocator": "Eqs. 85-86, p. 40",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "From i = 1 the critical points are (-1 +- sqrt(1 + 9(t0 - t)))/3; from i = 2 they are +-sqrt(t0 - t), which is Eq. 86. Both satisfy the diffusion equation. Holds."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c034",
+      "claim": "Non-enhancement belongs to the discrete setting only and does not lead to the Gaussian",
+      "location": "Uniqueness: several axiom sets, not one, item 6, and the update plan",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "It is clear that this formulation is equivalent to the formulation in terms of level",
+      "sourceLocator": "Sec. 4.8, p. 24",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "The note presented non-enhancement as a requirement for discrete signals only. The paper states that for continuous images it is equivalent to the level-curve (causality) formulation, and Sec. 4.9 lists it among the routes to uniqueness of the Gaussian.",
+      "proposedFix": "Add the equivalence for continuous images.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/lindeberg1994-scale-space.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Independent verification at ingestion; equations read on the PDF page images; all claimed misprints re-derived (sympy, numpy). c034 was corrected in the note; an exception for Eq. 64 and a version caveat were added."
+}

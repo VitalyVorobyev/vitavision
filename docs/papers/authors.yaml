@@ -555,6 +555,9 @@
   name: "Christophe Collewet"
   orcid: "0000-0001-8285-2212"
 
+- id: A5003004649
+  name: "Christopher Engels"
+
 - id: A5080713659
   name: "Christopher K. I. Williams"
   orcid: "0000-0002-6270-4703"
@@ -1050,6 +1053,9 @@
   name: "Hengshuang Zhao"
   orcid: "0000-0001-8277-2706"
 
+- id: A5070970785
+  name: "Henrik Stewénius"
+
 - id: A5016302450
   name: "Henryk Michalewski"
   orcid: "0000-0001-8541-8112"
@@ -1150,6 +1156,10 @@
 - id: A5018339854
   name: "James Lee-Thorp"
   orcid: "0000-0001-6445-7155"
+
+- id: A5108228774
+  name: "James R. Bergen"
+  orcid: "0000-0001-8343-3917"
 
 - id: A5065231880
   name: "Jamie Kiros"
@@ -1693,6 +1703,9 @@
 - id: A5062440435
   name: "Martin A. Fischler"
 
+- id: A5041467320
+  name: "Martin Bujnak"
+
 - id: A5066262214
   name: "Martin Rufli"
 
@@ -1945,6 +1958,9 @@
 - id: A5045981348
   name: "Olaf Ronneberger"
   orcid: "0000-0002-4266-1515"
+
+- id: A5049301856
+  name: "Oleg Naroditsky"
 
 - id: A5081732358
   name: "Olivier J. Hénaff"
@@ -2722,6 +2738,10 @@
 - id: A5022376977
   name: "Tomas Jackson"
 
+- id: A5043222506
+  name: "Tomáš Pajdla"
+  orcid: "0000-0001-6325-0072"
+
 - id: A5067498868
   name: "Tomasz Malisiewicz"
 
@@ -3127,6 +3147,10 @@
 
 - id: A5099137433
   name: "Zilong Huang"
+
+- id: A5071099164
+  name: "Zuzana Kúkelová"
+  orcid: "0000-0002-1916-8829"
 
 - id: A5059259271
   name: "Zvi S. Roth"

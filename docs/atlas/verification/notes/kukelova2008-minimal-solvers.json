@@ -1,0 +1,893 @@
+{
+  "slug": "kukelova2008-minimal-solvers",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a84ff4fe3f51049e1cb99926ee866573394fcc4a7ddc25aaf4e48d40327df635",
+  "sources": [
+    {
+      "id": "kukelova2008-minimal-solvers",
+      "cacheFile": "docs/papers/.cache/kukelova2008-minimal-solvers.txt",
+      "cacheHash": "6b384f31a70cc32ccfa24c424d033e4726fc9ce738802a6e52822fec8e036cde"
+    },
+    {
+      "id": "kukelova2008-minimal-solvers",
+      "cacheFile": "docs/papers/.cache/kukelova2008-minimal-solvers.pdf",
+      "cacheHash": "06daf21ff774af64024793fd479091c983ecda83632134952b7afe114dc8a8c6"
+    },
+    {
+      "id": "stewenius2006-relative-orientation",
+      "cacheFile": "docs/papers/.cache/stewenius2006-relative-orientation.txt",
+      "cacheHash": "39d6a4e0e122af8a096480415ff552e2f281477b7f49abdbaf699ffe7ca01336"
+    },
+    {
+      "id": "stewenius2006-relative-orientation",
+      "cacheFile": "docs/papers/.cache/stewenius2006-relative-orientation.pdf",
+      "cacheHash": "d69f5c4bf14396fa56c8271078e60cec7ac289fc1a88b0d1b2319c0ea76d4fbc"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 85,
+    "derived": 1,
+    "mismatch": 7,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "input: system f_1 = ... = f_m = 0 (Eq. 1) in n variables over C",
+      "sourceQuote": "variables x = (x1 , ..., xn ) over the field of complex numbers.",
+      "sourceLocator": "Eq. 1, p. 3",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "matrix form MX = 0 (Eq. 2)",
+      "sourceQuote": "M X = 0,",
+      "sourceLocator": "Eq. 2, p. 3",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "finite number of solutions required",
+      "sourceQuote": "equations with a finite number of solutions. The output of our solver generator",
+      "sourceLocator": "Abstract",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "output: Matlab or C code, concrete real coefficients",
+      "sourceQuote": "solutions to this system of polynomial equations for concrete coefficients from R.",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "generator input carries coefficients from Z_p",
+      "sourceQuote": "coefficients from Zp and the output is the solver, the MATLAB or C code, which returns",
+      "sourceLocator": "§5, p. 7",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "the generator runs once; only the generated solver runs online",
+      "sourceQuote": "R. In online computations, only this generated solver is called.",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "one path found with one non-degenerate configuration serves all non-degenerate ones",
+      "sourceQuote": "use the same path for all non-degenerate configuration of coefficients. The paths for",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "one Gauss-Jordan elimination of one matrix",
+      "sourceQuote": "at once using single G-J elimination of one coefficient matrix M. This method was used",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "elimination template says which polynomials of the ideal to add",
+      "sourceQuote": "plate” is generated. This elimination template says which polynomials from the ideal",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C1: automatic procedure, usable by non-experts",
+      "sourceQuote": "ating Gröbner basis solvers which could be used even by non-experts to solve",
+      "sourceLocator": "Abstract",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C2: efficient and numerically stable, \"comparable or outperform\" manual solvers (a claim)",
+      "sourceQuote": "structs efficient and numerically stable solvers which are comparable or outperform",
+      "sourceLocator": "§1, p. 3; same claim in the Abstract",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C3: templates smaller or the same size on all tested problems",
+      "sourceQuote": "have obtained smaller or the same size elimination templates than those used in original",
+      "sourceLocator": "§6.3, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C4: generator available at cmp.felk.cvut.cz/minimal",
+      "sourceQuote": "is available at http://cmp.felk.cvut.cz/minimal",
+      "sourceLocator": "Abstract",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "ideal (Eq. 3)",
+      "sourceQuote": "where pi are arbitrary polynomials from C [x1 , ..., xn ].",
+      "sourceLocator": "Eq. 3, p. 4",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "remainder on division by a Gröbner basis is uniquely determined",
+      "sourceQuote": "by G in a given monomial ordering is uniquely determined. Furthermore, f ∈ I if and",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "lexicographic order gives a triangular form but is too expensive for most problems",
+      "sourceQuote": "the lexicographic ordering is very time consuming and for most of the problems can",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "grevlex order is used instead",
+      "sourceQuote": "the graded reverse lexicographical ordering (grevlex), which is often easier to compute,",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "radical ideal with N solutions: dim(A) = N",
+      "sourceQuote": "solutions N , then A is a finite dimensional space with dim(A) = N . Now we can use",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "multiplication by f is a linear map T_f with matrix M_f",
+      "sourceQuote": "ring A. This multiplication defines a linear mapping Tf from A to itself. Since A is",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "solutions from eigenvalues and eigenvectors of the action matrix",
+      "sourceQuote": "system of polynomial equations (1) can be easily obtained from the eigenvalues and",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "a complete Gröbner basis is not needed; credited to [11]",
+      "sourceQuote": "An important observation has been made in [11]. It was observed that the action",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "q_i = f x^alpha(i) + h_i (Eq. 4), h_i = sum c_ji x^alpha(j) (sum read on the page image)",
+      "sourceQuote": "qi = f xα(i) + hi ,",
+      "sourceLocator": "Eq. 4, pp. 5-6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "T_f(x^alpha(i)) = -h_i",
+      "sourceQuote": "f xα(i) = qi − hi = −hi ∈ A.",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "columns -c and d of M_f (Eq. 5; read on the page image)",
+      "sourceQuote": "where columns containing cji correspond to the monomials xα(i) ∈ B for which",
+      "sourceLocator": "Eq. 5, p. 6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "parser: split equations, random Z_p value per known parameter",
+      "sourceQuote": "erator, we instantiate each known parameter occurring in coefficients with a random",
+      "sourceLocator": "§5.1, p. 7",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "parser: unique identifier per coefficient",
+      "sourceQuote": "number from the Zp . We assign a unique identifier to each coefficient used. This is",
+      "sourceLocator": "§5.1, p. 7",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "p >> 7",
+      "sourceQuote": "with p >> 7.",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "step 2 checks the ideal is zero-dimensional and counts solutions before computing G and B",
+      "sourceQuote": "of solution, i.e. the initial polynomial equations generate a zero dimensional ideal, and",
+      "sourceLocator": "§5.2, p. 7",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "G in grevlex, B of the quotient ring",
+      "sourceQuote": "the Gröbner basis G w.r.t. the grevlex [6] monomial ordering and the basis B of the",
+      "sourceLocator": "§5.2, p. 8",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Macaulay 2 or Maple",
+      "sourceQuote": "geometry softwares Macaulay 2 or Maple. Both these softwares are able to compute in",
+      "sourceLocator": "§5.2, p. 8",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "stable B over many random choices is generically the basis of the original system (Traverso)",
+      "sourceQuote": "same monomials, they are generically equivalent to the bases of the original system of",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "action polynomial is one variable x_k",
+      "sourceQuote": "We use an individual variable i.e. f = xk , called “action variable”, to create the action",
+      "sourceLocator": "§5.3, p. 8",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "loop (1): all monomial multiples of degree <= d, sorted in grevlex",
+      "sourceQuote": "1. Generate all monomial multiples xα fi of degree ≤ d (sort them by leading term",
+      "sourceLocator": "§5.3, p. 8",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "loop (2)-(3): MX = 0, Gauss-Jordan elimination",
+      "sourceQuote": "3. Simplify matrix M by the G-J elimination.",
+      "sourceLocator": "§5.3, p. 8",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "loop (4)-(5): stop if all q_i appear, else d = d + 1",
+      "sourceQuote": "4. If all necessary polynomials qi have been generated, stop.",
+      "sourceLocator": "§5.3, p. 8",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "reduction starts with the last, highest-degree row",
+      "sourceQuote": "1. For all rows from M starting with the last row r (i.e. with the highest degree poly-",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "row dropped if all q_i remain",
+      "sourceQuote": "(b) If the eliminated matrix contains all necessary polynomials qi , then M := M\\{r}",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "almost o(n^4) in the number n of polynomials (exponent on the page image)",
+      "sourceQuote": "complexity in the number n of polynomials used.",
+      "sourceLocator": "§5.4, p. 9",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "heuristic: k removed, then 2k; otherwise k/4 (fraction on the page image)",
+      "sourceQuote": "2 k polynomials in the next step. If we failed to remove k polynomials, we try to remove",
+      "sourceLocator": "§5.4, p. 9",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "sparse elimination and reuse of previous eliminations",
+      "sourceQuote": "such ordered polynomials we can exploit results from previous G-J eliminations.",
+      "sourceLocator": "§5.4, p. 9",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "action matrix: record rows and columns to extract; same structure for all instances",
+      "sourceQuote": "need to extract. Note that the structure of the eliminated matrix is always the same for",
+      "sourceLocator": "§5.5, p. 9",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "online solver: coefficient matrix, elimination, action matrix, eigenvectors",
+      "sourceQuote": "4. solution extraction from eigenvectors of the action matrix.",
+      "sourceLocator": "§5.6, p. 9",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "single elimination observed to be numerically more stable, used in [2]",
+      "sourceQuote": "in [2] and it was observed to be numerically more stable.",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 1, 5-point: 10x20 both, one elimination",
+      "sourceQuote": "10 × 20                    10 × 20",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Table 1, 6-point focal: 12x33, 16x33, 18x33",
+      "sourceQuote": "12 × 33, 16 × 33 and 18 × 33",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Table 1, 6-point focal: 34x50 original [2], 31x46 generated",
+      "sourceQuote": "1 elimination [2]               31 × 46",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Table 1, 6-point radial: 320x363, 238x290",
+      "sourceQuote": "320 × 363                 238 × 290",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Table 1, 8-point radial: 8x22, 11x30, 36x50, generated 32x48",
+      "sourceQuote": "8 × 22,11 × 30, 36 × 50             32 × 48",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 1, 9-point radial: 393x390, 179x203",
+      "sourceQuote": "393 × 390                 179 × 203",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "original five-point solver is Stewénius, Engels and Nistér 2006 ([20])",
+      "sourceQuote": "20. H. Stewénius, C. Engels, and D. Nister. Recent developments on direct relative orientation.",
+      "sourceLocator": "ref. [20], p. 14",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "6-point: 15 solutions",
+      "sourceQuote": "solved by Stewénius et. al. [18] using the Gröbner basis techniques and has 15 solutions.",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "F = F0 + xF1 + yF2",
+      "sourceQuote": "parametrize the fundamental matrix with two unknowns, F = F0 + xF1 + yF2 . Using",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "ten equations of third and fifth order in x, y, w = f^-2",
+      "sourceQuote": "straint for the essential matrix result in ten third and fifth order polynomial equations in",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "action variable w: degree eight, 236x165",
+      "sourceQuote": "initial ten polynomial equations up to total degree eight. This results in the 236 × 165",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "action variable w: 41 polynomials in 60 monomials",
+      "sourceQuote": "polynomials in 60 monomials remained.",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "action variables x, y: degree seven, 125x120",
+      "sourceQuote": "initial ten polynomial equations up to total degree seven. This results in the 125 × 120",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "94 rows removed; 31x50, of which 31x46 suffices",
+      "sourceQuote": "31 × 50 matrix (in fact 31 × 46 matrix is sufficient thanks to removing columns that do",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "10000 noise-free runs, focal length (Fig. 2)",
+      "sourceQuote": "Fig. 2. The log10 relative errors of the focal length for 10000 runs of two solvers. Original",
+      "sourceLocator": "Fig. 2, p. 10",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "\"a little bit more accurate\" than the original solver",
+      "sourceQuote": "Figure 2. Our generated solver gives a little bit more accurate results than Stewéniuse’s",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "no source code of [2]; compared with published numbers",
+      "sourceQuote": "in [2], but according to the results presented in this paper our generated solver gives",
+      "sourceLocator": "§6.1, p. 11",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "about 1e-13 to 1e-14, worded as log10 relative errors",
+      "sourceQuote": "very similar results (log10 relative errors around 10−13 − 10−14 ) as this solver which",
+      "sourceLocator": "§6.1, p. 12",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "9-point: 24 solutions, ten equations in ten unknowns, simplified to four in four",
+      "sourceQuote": "This problem has 24 solutions and results in ten polynomial equations in ten unknowns.",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "degree eight gives 497 equations; original reduces to 393x390",
+      "sourceQuote": "This gives 497 equations. Using “fine tuning” authors reduce the number of used equa-",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "318 of 497 removed",
+      "sourceQuote": "nomial equations up to total degree eight. In the reduction step, 318 out of these 497",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "179x212, of which 179x203 suffices",
+      "sourceQuote": "matrix (in fact 179 × 203 matrix is sufficient) all necessary polynomial qi are obtained",
+      "sourceLocator": "§6.2, p. 12",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "1000 noise-free runs (Fig. 3)",
+      "sourceQuote": "1000 runs of three different solvers. Original solver with the basis selection [4] (Red, darker),",
+      "sourceLocator": "Fig. 3, p. 12",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "the original solver with basis selection is the most accurate",
+      "sourceQuote": "The best results gives the original solver [4] with basis selection. A classical Gröbner",
+      "sourceLocator": "§6.2, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "generated solver very similar to the original without basis selection, around 1e-6",
+      "sourceQuote": "generated solver. Although these results are still very good (log10 relative errors around",
+      "sourceLocator": "§6.2, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "could be improved with the same basis-selection technique",
+      "sourceQuote": "10−6 ) they can be further enhanced using the same technique for improving the numer-",
+      "sourceLocator": "§6.2, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "1000 points in a cube, no noise",
+      "sourceQuote": "without noise. These generated scenes consist of 1000 points distributed randomly",
+      "sourceLocator": "§6, p. 10",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "same focal lengths; different radial distortions in the distortion problem",
+      "sourceQuote": "with the same focal lengths. We use different radial distortions in the “radial distortion",
+      "sourceLocator": "§6, p. 10",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "no tests with noise, outliers or real images",
+      "sourceQuote": "basis solvers as those proposed in the original solutions, there is no point in testing the",
+      "sourceLocator": "§6, p. 10",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "generator in Matlab",
+      "sourceQuote": "We have implemented the generator in MATLAB. Computation times demand on the",
+      "sourceLocator": "§6.4, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "generator: nine seconds to two minutes",
+      "sourceQuote": "nine seconds to two minutes. Running times of the resulting automatically generated",
+      "sourceLocator": "§6.4, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "online solvers in milliseconds; no hardware stated",
+      "sourceQuote": "online solvers were in milliseconds.",
+      "sourceLocator": "§6.4, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "regular instances from almost any random choice",
+      "sourceQuote": "with random coefficients from Zp . For many problems, the interesting “regular” solu-",
+      "sourceLocator": "§5.2, p. 7",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "degenerate configurations can need very different paths; not considered",
+      "sourceQuote": "many of them but we need not consider them.",
+      "sourceLocator": "§1, p. 3",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "general problem NP-complete and EXPSPACE-complete; no hope of an efficient robust general solver",
+      "sourceQuote": "efficient and robust solver for completely general systems of polynomial equations since",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "floating point makes zero tests difficult",
+      "sourceQuote": "efficients may lead to numerical instability since it may be difficult to determine when",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "relation row stewenius2006: same 10x20 template",
+      "sourceQuote": "10 × 20                    10 × 20",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "relation row nister-five-point: five-point problem cited with Nistér 2004; no edge",
+      "sourceQuote": "Consider, for instance, the classical 5 point problem for estimating the essential",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "relation row P3P pages: not mentioned; the paper cites its P4P paper",
+      "sourceQuote": "5. M. Bujnak, Z. Kukelova, T. Pajdla, A general solution to the P4P problem for camera with",
+      "sourceLocator": "ref. [5], p. 14",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "relation row Byröd et al.: direct building block, no page",
+      "sourceQuote": "in [2] and it was observed to be numerically more stable.",
+      "sourceLocator": "§4, p. 6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "solvers can be used in RANSAC-based estimation",
+      "sourceQuote": "which have a broad range of applications and can be used in a RANSAC-based estima-",
+      "sourceLocator": "§6, p. 10",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "five-point example: the template is the 10x20 matrix itself",
+      "sourceQuote": "a Gauss-Jordan elimination on the 10 × 20 matrix.",
+      "sourceLocator": "§4, p. 8 of stewenius2006",
+      "sourceId": "stewenius2006-relative-orientation",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c026",
+      "claim": "row vector of basis monomials at a solution is a left eigenvector of M_f with eigenvalue f",
+      "sourceQuote": "where columns containing cji correspond to the monomials xα(i) ∈ B for which",
+      "sourceLocator": "Eq. 5, p. 6",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true,
+      "note": "Column i holds the coordinates of f x^alpha(i), so b(x)^T M_f = f(x) b(x)^T. Correct; agrees with Eq. 7 of stewenius2006. Labelled as the note's reading."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c007",
+      "claim": "Core idea: \"the monomials of the Gröbner basis and of the quotient-ring basis B are the same for all non-degenerate data\"",
+      "location": "Core idea",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "sponding Gröbner basis, and thus the monomials in the basis B of the quotient ring A,",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true,
+      "note": "The paper says the leading monomials of the Gröbner basis, and only \"generally the same\".",
+      "proposedFix": "leading monomials; generally the same",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "step 6, online solver: \"an index matrix of coefficient identifiers tracks every row operation\"",
+      "location": "Generator step 6",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "simply puts coefficients of the input polynomials to correct places using coefficients",
+      "sourceLocator": "§5.6, p. 10",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true,
+      "note": "The index matrix is kept by the generator beside the matrix in Z_p; the online code does no tracking, it puts coefficients in recorded places.",
+      "proposedFix": "assign the index matrix to the generator",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "heading \"Template sizes (Table 1, p. 12)\"",
+      "location": "Reported results",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Table 1. The comparison of the size of the elimination templates used in our generated solvers",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true,
+      "note": "Table 1 stands on PDF page 13.",
+      "proposedFix": "p. 13",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c055",
+      "claim": "\"where the original uses three eliminations, the single generated matrix is not smaller than each of the three\"",
+      "location": "Table 1, observation",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "8 × 22,11 × 30, 36 × 50             32 × 48",
+      "sourceLocator": "Table 1, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true,
+      "note": "Holds for the focal-length problem (31x46 exceeds all three), but for the 8-point problem 32x48 is smaller than the third matrix, 36x50.",
+      "proposedFix": "say which of the three matrices are smaller, per problem",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c081",
+      "claim": "assumption 2: \"the monomials in the input equations, and hence in G and B, do not depend on the concrete coefficients\"",
+      "location": "Assumptions",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "non-degenerate image measurements. Therefore, the leading monomials of the corre-",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true,
+      "note": "The paper states this for the leading monomials of G.",
+      "proposedFix": "leading monomials of G and the monomials in B",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c086",
+      "claim": "\"avoids coefficient growth ... (§4)\"",
+      "location": "Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "computations are carried out in a finite field in order to avoid expensive growth of co-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true,
+      "note": "Coefficient growth is mentioned in §1, not in §4.",
+      "proposedFix": "cite §1 for the growth",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "kneip2011-p3p and persson2018-lambda-twist are \"examples of minimal solvers built by direct elimination\"",
+      "location": "Atlas update plan",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": null,
+      "note": "The registered notes say otherwise for persson2018-lambda-twist: one real root of a cubic, then a 3x3 eigendecomposition of a degenerate member of a pencil of two quadratic forms. kneip2011-p3p reaches a quartic by substitution.",
+      "proposedFix": "describe each by its own method",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c094",
+      "claim": "provenance: experiments pp. 10-12, conclusion pp. 12-13, references pp. 13-14",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "7 Conclusion",
+      "sourceLocator": "§7, p. 13",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "quoteVerified": true,
+      "note": "Experiments run to p. 13 (Table 1, §6.3, §6.4), the conclusion is on pp. 13-14, the references are on p. 14.",
+      "proposedFix": "pp. 10-13; 13-14; 14",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Claim C2 covers all generated solvers, but numerical accuracy is compared for two problems only; for the other three only template sizes are compared.",
+      "location": "Reported results",
+      "sourceQuote": "solvers with our solvers generated automatically. For the remaining three problems we",
+      "sourceLocator": "§6, p. 10",
+      "sourceId": "kukelova2008-minimal-solvers",
+      "proposedFix": "state that accuracy is compared for two of the five problems",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/kukelova2008-minimal-solvers.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass; Table 1, Eq. 5 and the reduction heuristic read on page images. Findings fixed in the note; edited lines re-read against the PDF by the same verifier."
+}

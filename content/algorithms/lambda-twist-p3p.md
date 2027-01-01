@@ -6,7 +6,7 @@ tags: ["pose-estimation", "classical", "real-time"]
 domain: geometry
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [pinhole-camera-model, pose-estimation]
+prerequisites: [pinhole-camera-model, pose-estimation, minimal-solvers]
 failureModes: []
 sources:
   primary: persson2018-lambda-twist

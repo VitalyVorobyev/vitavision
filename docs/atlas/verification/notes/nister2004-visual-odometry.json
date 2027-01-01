@@ -1,0 +1,959 @@
+{
+  "slug": "nister2004-visual-odometry",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "928a68b6c8b8611e870d26db5b1cd06b5cb617fffc8392bf8e81facb0798d976",
+  "sources": [
+    {
+      "id": "nister2004-visual-odometry",
+      "cacheFile": "docs/papers/.cache/nister2004-visual-odometry.txt",
+      "cacheHash": "893a8869c43064d7338ba2181d286ba5a8fac559663e623b6234fce75699530d"
+    },
+    {
+      "id": "nister2004-visual-odometry",
+      "cacheFile": "docs/papers/.cache/nister2004-visual-odometry.pdf",
+      "cacheHash": "1a0298d3208f9329adc523c62d566344670ddcb82413e6ff9041125ab47fa055"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 99,
+    "derived": 3,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "motion of a single moving camera or a stereo head from video",
+      "sourceQuote": "head or a single moving camera based on video input. The",
+      "sourceLocator": "Abstract",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "real-time, low delay, for navigation",
+      "sourceQuote": "system operates in real-time with low delay and the motion",
+      "sourceLocator": "Abstract",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "no prior knowledge of the scene or the motion",
+      "sourceQuote": "alone. No prior knowledge of the scene nor the motion is",
+      "sourceLocator": "Abstract",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "can be combined with GPS, inertial sensors or wheel encoders",
+      "sourceQuote": "junction with information from other sources such as GPS,",
+      "sourceLocator": "Abstract",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "calibrated framework",
+      "sourceQuote": "time and in a calibrated framework and is in this sense more",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "monocular: scale chained between reconstructions",
+      "sourceQuote": "the first time through the loop, estimate the scale fac-",
+      "sourceLocator": "§4.1 step 2, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "stereo: metric scale from the known baseline",
+      "sourceQuote": "can be estimated in a known scale, since we know the size",
+      "sourceLocator": "§4.2, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C1: real-time ego-motion for a single camera or stereo rig",
+      "sourceQuote": "We presented a system for real-time ego-motion estimation",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C2: first time all details of the system are presented",
+      "sourceQuote": "present all the details of our system, including feature track-",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "some components are given in earlier work and not reproduced",
+      "sourceQuote": "in detail in [13] and [15] and we will not reproduce those",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C3: trajectories from images over previously unseen distances",
+      "sourceQuote": "viously unseen distances and periods of time.",
+      "sourceLocator": "Abstract",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C4: evaluation against integrated INS/DGPS",
+      "sourceQuote": "highly accurate integrated INS/DGPS navigation system.",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Harris corners in each frame, 8-bit images",
+      "sourceQuote": "In each frame, we detect Harris corners [7]. This type of",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "filters of the type [-1 0 1], shifted down one bit before the products (filter read on the page image)",
+      "sourceQuote": "shifted down one bit be-",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "8-bit inputs, 16-bit outputs of the products",
+      "sourceQuote": "and output down to 16 bits. The second sweep convolves",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "pseudocode subtracts right from left",
+      "sourceQuote": "Ix=(img[i][j+c-1]-img[i][j+c+1])>>1;",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "binomial filter [1 4 6 4 1], vertical then horizontal (filter read on the page image)",
+      "sourceQuote": "the same binomial filter to produce the 32 bit single lines",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "d = GxxGyy - GxyGxy, t = Gxx + Gyy",
+      "sourceQuote": "d = Gxx Gyy − Gxy Gxy , trace t = Gxx + Gyy and",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "s = d - k t^2",
+      "sourceQuote": "the strength s = d − kt2 of the corner response, where",
+      "sourceLocator": "§2, p. 2 (exponent on the page image)",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "k = 0.06, floating point",
+      "sourceQuote": "k = 0.06, all in floating point.",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "strict maximum in a 5x5 neighbourhood; no subpixel detection",
+      "sourceQuote": "stronger than at all other pixels in a 5 × 5 neighborhood. No",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "no absolute or global threshold",
+      "sourceQuote": "solute or global thresholds on the strength of the corner",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "typically up to 5000 points",
+      "sourceQuote": "feature points distributed in 10 by 10 buckets of the image,",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "100 in each of 10x10 buckets, as printed",
+      "sourceQuote": "i.e. 100 features in each bucket. The survivor features in",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "quickselect by strength",
+      "sourceQuote": "each bucket are found with the quickselect algorithm [19]",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "limit generous; not reached for low-resolution images",
+      "sourceQuote": "for low resolution images the limit can not even be reached,",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "disparity limit typically 10 %",
+      "sourceQuote": "other. We typically use a disparity limit that is 10% of the",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "disparity limit 3 % to 30 %",
+      "sourceQuote": "3% and as high as 30% of the image size. Normalized cor-",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "11x11 window, uniform weighting",
+      "sourceQuote": "relation over an 11 × 11 window is used to evaluate the po-",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "n = 121 byte vector",
+      "sourceQuote": "in memory as an n = 121 byte vector (in fact, we pad to",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "padded to 128",
+      "sourceQuote": "128 bytes for convenience). At the same time, the values",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "A, B, C precomputed per patch (Eqs. 1-3; sums and square root read on the page image)",
+      "sourceQuote": "are precomputed for each patch. For each potential match,",
+      "sourceLocator": "Eqs. 1-3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "one scalar product D per pair (Eq. 4)",
+      "sourceQuote": "all we have to do is compute the scalar product",
+      "sourceLocator": "Eq. 4, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "(nD - A1A2)C1C2 (Eq. 5)",
+      "sourceQuote": "(nD − A1 A2 )C1 C2 .",
+      "sourceLocator": "Eq. 5, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "mutual consistency",
+      "sourceQuote": "are accepted as a valid match. Note that with good book-",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "matching and tracking not distinguished",
+      "sourceQuote": "time. Thus, we do not really distinguish between matching",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "unlike KLT, features detected in all frames, feature-to-feature matches only",
+      "sourceQuote": "In contrast to the KLT tracker [21], we detect features in",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "monocular step 1: three frames, five-point algorithm, preemptive RANSAC, refinement",
+      "sourceQuote": "using the 5-point algorithm [13] and preemptive",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "step 2: first and last observation, directional error, closed form (Oliensis and Genc)",
+      "sourceQuote": "optimal triangulation according to directional error.",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "step 3: pose from 3D points with the 3-point algorithm (Haralick et al.)",
+      "sourceQuote": "3D points using the 3-point algorithm [6] and preemp-",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "step 4: re-triangulate with first and last observations, repeat from step 3",
+      "sourceQuote": "4. Re-triangulate the 3D points using the first and last ob-",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "steps 5-6: repeat from step 1; insert a firewall",
+      "sourceQuote": "6. Insert a firewall and repeat from Step 1.",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "firewall: no triangulation with observations beyond it",
+      "sourceQuote": "beyond the most recent firewall. That is, for purposes of tri-",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "earlier state affects only the coordinate system",
+      "sourceQuote": "choice of coordinate system for subsequent poses, nothing",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "protects against gross errors and slow build-up",
+      "sourceQuote": "of gross errors and slow error buildup that is not fully sup-",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "frame choice simplistic",
+      "sourceQuote": "Our current real-time scheme is simplistic in the way it",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "model selection promising offline, not fast enough in real time",
+      "sourceQuote": "results in offline simulations. However, it has not yet proved",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "stereo step 1: match left and right, triangulate",
+      "sourceQuote": "1. Match feature points between the left and right images",
+      "sourceLocator": "§4.2, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "stereo step 2: 3-point algorithm on the left image",
+      "sourceQuote": "point algorithm (considering the left image) is used",
+      "sourceLocator": "§4.2, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "stereo step 2: scoring and refinement in both frames of the pair",
+      "sourceQuote": "tive refinement are based on reprojection errors in both",
+      "sourceLocator": "§4.2, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "stereo step 4: triangulate new matches",
+      "sourceQuote": "4. Triangulate all new feature matches using the observa-",
+      "sourceLocator": "§4.2, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "stereo step 5: re-triangulate all points as a firewall",
+      "sourceQuote": "5. Re-triangulate all 3D points to set up a firewall. Repeat",
+      "sourceLocator": "§4.2, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "absolute orientation tried and greatly inferior",
+      "sourceQuote": "also tried such a scheme and found it to be greatly inferior.",
+      "sourceLocator": "§4.2, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "three-point pose less affected by depth uncertainty",
+      "sourceQuote": "pose. It is less affected by uncertainty in depth of the 3D",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "one-view pose: constant drift or torsion growing with re-triangulation",
+      "sourceQuote": "ased. This leads to a constant drift or torsion that increases",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "both views: no drift when the rig is motionless",
+      "sourceQuote": "drift when the rig is motionless. Since the balanced repro-",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "generalised 3-point algorithm will make samples from both images possible",
+      "sourceQuote": "version of the 3-point pose algorithm that can use non-",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "stereo works without camera motion",
+      "sourceQuote": "operate correctly even without any camera motion. This is",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "typically 500 minimal samples",
+      "sourceQuote": "RANSAC as presented in [15]. Multiple (typically 500)",
+      "sourceLocator": "§4.3, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "smallest number of correspondences for a unique solution",
+      "sourceQuote": "ture correspondences necessary to obtain a unique solution",
+      "sourceLocator": "§4.3, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "hypotheses compete in preemptive scoring; iterative refinement with support as objective",
+      "sourceQuote": "estimations are finished off with an iterative refinement with",
+      "sourceLocator": "§4.3, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Cauchy distribution, term -ln(1+u)",
+      "sourceQuote": "a term − ln(1 + u) to the log-likelihood. Most robustifica-",
+      "sourceLocator": "§4.3, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "groups of ten, -ln prod (1+u_i) (Eq. 6)",
+      "sourceQuote": "jection errors are taken in groups of ten and the robust log-",
+      "sourceLocator": "Eq. 6, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "larger groups avoided for floating-point range",
+      "sourceQuote": "tion stays within the floating point range.",
+      "sourceLocator": "§4.3, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "three-view scoring: closed-form trifocal Sampson error",
+      "sourceQuote": "we use a trifocal Sampson error, which is significantly faster",
+      "sourceLocator": "§4.3, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "three-view refinement: complete hand-optimised bundle adjustment",
+      "sourceQuote": "ment for three views is however carried out with a complete,",
+      "sourceLocator": "§4.3, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "video rates on a 1GHz Pentium III class machine",
+      "sourceQuote": "video rates on a 1GHz Pentium III class machine.",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "vehicle: limited to around 13Hz by other tasks",
+      "sourceQuote": "was limited to around 13Hz.",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "MMX for the filters; plain C for non-maximum suppression",
+      "sourceQuote": "in C makes plain C code faster than any attempts to use",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "DGPS in RT-2 mode, up to 2 cm relative accuracy",
+      "sourceQuote": "allowed us to collect position data with up to 2cm relative",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "INS/DGPS treated as ground truth",
+      "sourceQuote": "integrated INS/DGPS navigation system, which we treat as",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "synchronised analog cameras",
+      "sourceQuote": "The vehicle was equipped with a pair of synchronized ana-",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "50 degrees, 720x240 fields",
+      "sourceQuote": "50◦ , and image fields of 720 × 240 resolution were used for",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "tilt about 10 degrees, baseline 28 cm",
+      "sourceQuote": "and had a baseline of 28cm (see Fig-",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "aligned by a least-squares fit of the first twenty poses",
+      "sourceQuote": "squares fit of the initial twenty poses. In the absence of",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "no scale fitted",
+      "sourceQuote": "need to estimate a scale factor between the coordinate sys-",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "general 3D trajectory, no ground-plane constraint",
+      "sourceQuote": "was estimated in all our experiments. In particular, we did",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "orientation always from the inertial sensors",
+      "sourceQuote": "hand, always came from the inertial sensors.",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Table 1, Loops",
+      "sourceQuote": "1602       185.88         183.90        1.07",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Table 1, Meadow",
+      "sourceQuote": "2263       266.16         279.77        4.86",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Table 1, Woods",
+      "sourceQuote": "2944       365.96         372.02        1.63",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "the measure is relative error of total path length",
+      "sourceQuote": "pares the estimates of total distance travelled by the vehicle",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "three laps of about 20 m, 184 m, end-point error 4.1 m",
+      "sourceQuote": "trip is only 4.1 meters.",
+      "sourceLocator": "Fig. 5, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Table 2, Loops 0.50, 1.47e-2 (exponent on the page image)",
+      "sourceQuote": "0.50             1.47·10−2",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Table 2, Meadow 0.59, -1.02e-2",
+      "sourceQuote": "0.59            −1.02·10−2",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Table 2, Woods 0.53, 2.39e-4",
+      "sourceQuote": "0.53             2.39·10−4",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "near-zero mean read as absence of bias",
+      "sourceQuote": "zero mean, which suggests that our estimates are not bi-",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "magnitudes depend on speed and cornering",
+      "sourceQuote": "ased. Note that the magnitudes of these errors depend on",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "sub-degree heading in most cases",
+      "sourceQuote": "and INS. In most cases visual odometry exhibits subdegree",
+      "sourceLocator": "§5.3, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Fig. 1: over 600 m with three tight loops",
+      "sourceQuote": "ground vehicle. The vehicle path is is over 600 meters long",
+      "sourceLocator": "Fig. 1, p. 1",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "map from about 500 separate pose estimates",
+      "sourceQuote": "of about 500 separate pose estimates. Obstacles such as",
+      "sourceLocator": "Fig. 8, p. 8",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "small distortion between consecutive frames",
+      "sourceQuote": "between consecutive frames to be fairly small.",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "error accumulates by dead reckoning",
+      "sourceQuote": "mentally by dead reckoning, and therefore accumulate error",
+      "sourceLocator": "§5.3, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "monocular difficulties attributed to small motions",
+      "sourceQuote": "difficulties in monocular ego-motion estimation are caused",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "usable during GPS dropouts and wheel slip",
+      "sourceQuote": "dropouts due to obstacles, wheel slip in uneven terrain or",
+      "sourceLocator": "§5.4, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "relation harris-corner-detector feeds_into this system (confidence medium)",
+      "sourceQuote": "In each frame, we detect Harris corners [7]. This type of",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "fischler-bolles-ransac: none; preemptive RANSAC is that of [15]",
+      "sourceQuote": "For all the camera motion estimation, we use preeemptive",
+      "sourceLocator": "§4.3, p. 5",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "monoslam: [3] is Davison's ICCV 2003 paper; only a grouping",
+      "sourceQuote": "closely related to [3, 2, 10].",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "output called visual odometry",
+      "sourceQuote": "call visual odometry, i.e. motion estimates from visual input",
+      "sourceLocator": "Abstract",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c035",
+      "claim": "Eq. 5 is the normalised correlation",
+      "sourceQuote": "(nD − A1 A2 )C1 C2 .",
+      "sourceLocator": "Eqs. 1-5, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true,
+      "note": "With C = 1/sqrt(nB - A^2) this is (n sum I1I2 - sum I1 sum I2)/sqrt(...)sqrt(...), the zero-mean NCC. Correct."
+    },
+    {
+      "id": "c084",
+      "claim": "recomputed percentages: by DGPS length 1.065, 5.11, 1.66",
+      "sourceQuote": "2263       266.16         279.77        4.86",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true,
+      "note": "1.98/185.88 = 1.0652 %, 13.61/266.16 = 5.1135 %, 6.06/365.96 = 1.6559 %. By visual-odometry length 1.0767, 4.8647, 1.6289 %. Arithmetic correct."
+    },
+    {
+      "id": "c096",
+      "claim": "no quantitative evaluation of the monocular scheme",
+      "sourceQuote": "ing and robust estimation. We concentrated on results with",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true,
+      "note": "Tables 1-2 and Figs. 5-8 all use the stereo vehicle data (§5.1). Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c085",
+      "claim": "\"the printed percentages do not share one denominator\"",
+      "location": "Table 1 check",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "1602       185.88         183.90        1.07",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true,
+      "note": "No single column serves all three, but one rule does: |difference| / max(DGPS, visual odometry) gives 1.0652, 4.8647 and 1.6289 %, which round to the three printed values. Calling the denominators inconsistent goes too far.",
+      "proposedFix": "no single column; division by the larger length reproduces all three; formula not stated",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/nister2004-visual-odometry.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c086",
+      "claim": "plan: quote Table 1 \"with the denominator inconsistency\"",
+      "location": "Atlas update plan",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "2944       365.96         372.02        1.63",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true,
+      "note": "Same point as the Table 1 check.",
+      "proposedFix": "refer to the note on the denominator",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/nister2004-visual-odometry.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c099",
+      "claim": "\"without a firewall the system may never recover\"",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "estimates and the system will never recover. However, the",
+      "sourceLocator": "§4.1, p. 4",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true,
+      "note": "The paper says \"will never recover\".",
+      "proposedFix": "will never recover",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/nister2004-visual-odometry.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c105",
+      "claim": "Nistér 2000, Fitzgibbon and Zisserman, Pollefeys et al., Boujou, Chiuso et al. and Jin et al. are all \"predecessors\" from which the paper differs by real-time, calibrated operation",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "closely related to [3, 2, 10].",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true,
+      "note": "Chiuso et al. [2] and Jin et al. [10] are named, with [3], as the closely related real-time calibrated group; the stated difference applies to [11, 5, 18] and [1].",
+      "proposedFix": "split the row's note into the two groups",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/nister2004-visual-odometry.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c106",
+      "claim": "\"Builds on: ... shi-tomasi1994-features, fischler1981-ransac\"",
+      "location": "Connections",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "In contrast to the KLT tracker [21], we detect features in",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "nister2004-visual-odometry",
+      "quoteVerified": true,
+      "note": "Reference [21] is cited only for contrast; [4] (Fischler and Bolles) appears in the reference list but is not cited in the text.",
+      "proposedFix": "list both as cited, not as built on",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/nister2004-visual-odometry.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The printed feature limit does not add up: 5000 points in 10 by 10 buckets with 100 features each (10 x 10 x 100 = 10000).",
+      "location": "Feature detection",
+      "sourceQuote": "i.e. 100 features in each bucket. The survivor features in",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "nister2004-visual-odometry",
+      "proposedFix": "say that the printed numbers do not agree",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/nister2004-visual-odometry.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Independent pass; Tables 1 and 2 read on page images, every percentage recomputed. Findings fixed in the note; edited lines re-read against the PDF by the same verifier."
+}

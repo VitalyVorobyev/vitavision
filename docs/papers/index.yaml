@@ -668,6 +668,7 @@
     - fischler1981-ransac
     - chum2003-lo-ransac
     - nister2004-five-point
+    - nister2004-visual-odometry
 
 - id: barath2019-magsac
   title: "MAGSAC: marginalizing sample consensus"
@@ -698,6 +699,7 @@
     - fischler1981-ransac
     - lu2000-orthogonal-iteration
     - schweighofer2006-planar-pose
+    - stewenius2006-relative-orientation
 
 - id: scaramuzza2006-omni
   title: "A Toolbox for Easily Calibrating Omnidirectional Cameras"
@@ -2365,6 +2367,39 @@
   pdf: burt1983-laplacian-pyramid.pdf
   cites: []
 
+- id: kukelova2008-minimal-solvers
+  title: "Automatic Generator of Minimal Problem Solvers"
+  authors: ["Z. Kukelova", "M. Bujnak", "T. Pajdla"]
+  authorIds: [A5071099164, A5041467320, A5043222506]
+  year: 2008
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://doi.org/10.1007/978-3-540-88690-7_23
+  doi: "10.1007/978-3-540-88690-7_23"
+  pdf: kukelova2008-minimal-solvers.pdf
+  cites: [nister2004-five-point, stewenius2006-relative-orientation]
+
+- id: stewenius2006-relative-orientation
+  title: "Recent developments on direct relative orientation"
+  authors: ["H. Stewénius", "C. Engels", "D. Nistér"]
+  authorIds: [A5070970785, A5003004649, A5022721299]
+  year: 2006
+  venue: ISPRS Journal of Photogrammetry and Remote Sensing
+  url: https://doi.org/10.1016/j.isprsjprs.2006.03.005
+  doi: "10.1016/j.isprsjprs.2006.03.005"
+  pdf: stewenius2006-relative-orientation.pdf
+  cites: [fischler1981-ransac, longuet-higgins1981-eight-point, triggs2000-bundle-adjustment, nister2004-five-point]
+
+- id: nister2004-visual-odometry
+  title: "Visual odometry"
+  authors: ["D. Nistér", "O. Naroditsky", "J. Bergen"]
+  authorIds: [A5022721299, A5049301856, A5108228774]
+  year: 2004
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://doi.org/10.1109/CVPR.2004.1315094
+  doi: "10.1109/CVPR.2004.1315094"
+  pdf: nister2004-visual-odometry.pdf
+  cites: [fischler1981-ransac, harris1988-corner, shi-tomasi1994-features, nister2004-five-point]
+
 - id: nister2004-five-point
   title: "An efficient solution to the five-point relative pose problem"
   authors: ["D. Nistér"]
@@ -2392,6 +2427,7 @@
   cites:
   - fischler1981-ransac
   - lu2000-orthogonal-iteration
+  - nister2004-visual-odometry
 
 - id: chen2017-deeplabv3
   title: "Rethinking Atrous Convolution for Semantic Image Segmentation"
@@ -3254,7 +3290,7 @@
   url: https://www.doc.ic.ac.uk/~ajd/Publications/davison_etal_pami2007.pdf
   doi: "10.1109/tpami.2007.1049"
   pdf: davison2007-monoslam.pdf
-  cites: [shi-tomasi1994-features]
+  cites: [shi-tomasi1994-features, nister2004-visual-odometry]
 
 - id: klein2007-ptam
   title: "Parallel Tracking and Mapping for Small AR Workspaces"
@@ -3265,7 +3301,7 @@
   url: https://www.robots.ox.ac.uk/~gk/publications/KleinMurray2007ISMAR.pdf
   doi: "10.1109/ismar.2007.4538852"
   pdf: klein2007-ptam.pdf
-  cites: [fischler1981-ransac, shi-tomasi1994-features, rosten2006-fast, davison2007-monoslam]
+  cites: [fischler1981-ransac, shi-tomasi1994-features, rosten2006-fast, davison2007-monoslam, nister2004-visual-odometry, stewenius2006-relative-orientation]
 
 - id: mourikis2007-msckf
   title: "A Multi-State Constraint Kalman Filter for Vision-aided Inertial Navigation"

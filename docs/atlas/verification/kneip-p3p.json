@@ -1,9 +1,9 @@
 {
   "slug": "kneip-p3p",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-13",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "40846b0b6a79c26d3b797cdb6e988a3cd4c15f605c3a37ffc5e26c5110dddaed",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "085d14065d79c5c6b95329186cbffe021e574c509a6e71bfac91d2374abbcf5d",
   "sources": [
     {
       "id": "kneip2011-p3p",
@@ -28,9 +28,9 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 57,
+    "match": 63,
     "derived": 8,
-    "mismatch": 3,
+    "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 1
   },
@@ -490,6 +490,54 @@
       "sourceLocator": "Persson & Nordberg ref. [8]",
       "sourceId": "persson2018-lambda-twist",
       "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Step 5 keeps the real roots, and the real parts of complex roots with a small imaginary part",
+      "sourceQuote": "find the real roots of the polynomial (values for cos θ)",
+      "sourceLocator": "Sec. 2 procedure summary; text after Eq. 11",
+      "sourceId": "kneip2011-p3p",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Kneip's public implementation always outputs four solutions, not all of them valid",
+      "sourceQuote": "The implementations by Ke and by Kneip always output four solutions, not all",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Structural differences from Lambda Twist are presented as untested; one cubic root is argued to be more stable than quartic roots",
+      "sourceQuote": "We believe that the main strength of our algorithm is the relative numerical stability",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "f001",
+      "claim": "On every sample Lambda Twist's error was lower; each of its failures was also a failure for Kneip's solver",
+      "sourceQuote": "we note that for every single sample our error is lower than the errors of both Ke and",
+      "sourceLocator": "Sec. 4.2; Sec. 4.4 ('we are never worse')",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "f002",
+      "claim": "The public implementation also failed through a division by zero in a nondegenerate configuration",
+      "sourceQuote": "cancellation of terms causing a division by zero can occur in a nondegenerate case.",
+      "sourceLocator": "Sec. 4.4; NaN: Sec. 4.2",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
+    },
+    {
+      "id": "f003",
+      "claim": "The difference in unique solutions is largely, but not entirely, due to samples without an accurate solution",
+      "sourceQuote": "This is largely, but not entirely, due to the samples for which the other algorithms do not",
+      "sourceLocator": "Sec. 4.4; ranking: Sec. 4.3",
+      "sourceId": "persson2018-lambda-twist",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -568,60 +616,6 @@
   ],
   "findings": [
     {
-      "id": "c033",
-      "claim": "Step 5: solve the quartic for cos θ in closed form (Ferrari); keep the real parts of the roots",
-      "location": "## Procedure step 5",
-      "verdict": "mismatch",
-      "category": "implementation-detail",
-      "sourceQuote": "find the real roots of the polynomial (values for cos θ)",
-      "sourceLocator": "Sec. 2 procedure summary; text after Eq. 11",
-      "sourceId": "kneip2011-p3p",
-      "quoteVerified": true,
-      "note": "Page keeps the real part of every root. The paper keeps the real roots ('Up to four real solutions for cos θ') and retains the real part only of complex roots with small imaginary parts that arise from noise. Numerical check (scratchpad wave8/kneip_page_check_r2, Rust, page method steps 1-7 implemented from the page text, quartic_coeffs copied verbatim, Ferrari in complex arithmetic + 2 Newton polish steps; 20000 random poses, camera-to-world R, points 1-10 m in front of the camera): noise-free, the quartic has on average 1.87 complex roots per pose, 93% of them with |Im| > 0.1; keeping every real part (with the clamp) yields exactly four candidates for every pose (mean 4.000), against 3.55 when out-of-range values are dropped. These extra candidates are spurious and are removed only by the fourth-point check. Accuracy is unaffected (20000/20000 recovered either way).",
-      "proposedFix": "Old: \"keep the real parts of the roots and, as an implementation safeguard not stated in the paper, clamp each to $[-1, 1]$\" -> New: \"keep the real roots, and the real parts of complex roots whose imaginary part is small (the paper gives no threshold); as an implementation safeguard not stated in the paper, clamp each kept value to $[-1, 1]$\"",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/kneip-p3p.md",
-        "date": "2026-12-13"
-      }
-    },
-    {
-      "id": "c056",
-      "claim": "Kneip's solver always returns four solutions",
-      "location": "## When to choose, para 1",
-      "verdict": "mismatch",
-      "category": "attribution",
-      "sourceQuote": "The implementations by Ke and by Kneip always output four solutions, not all",
-      "sourceLocator": "Sec. 4",
-      "sourceId": "persson2018-lambda-twist",
-      "quoteVerified": true,
-      "note": "Persson & Nordberg attribute this to the public implementations, not the solver: Kneip's paper states 'Up to four real solutions for cos θ' and the page's own Goal says 'Up to four solutions are returned'. As written the sentence contradicts the Goal.",
-      "proposedFix": "Old: \"Kneip's solver always returns four solutions, so the benchmark authors added\" -> New: \"Kneip's public implementation always outputs four solutions, not all of them valid, so the benchmark authors added\"",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/kneip-p3p.md",
-        "date": "2026-12-13"
-      }
-    },
-    {
-      "id": "c065",
-      "claim": "Framing of the two structural points as 'In favour of Kneip's solver'",
-      "location": "## When to choose, para 2",
-      "verdict": "mismatch",
-      "category": "other",
-      "sourceQuote": "We believe that the main strength of our algorithm is the relative numerical stability",
-      "sourceLocator": "Sec. 1",
-      "sourceId": "persson2018-lambda-twist",
-      "quoteVerified": true,
-      "note": "No listed source tests either point as an advantage, and the only comparative source argues the reverse on both: (a) quartic solving 'requires complex arithmetics and root polishing', quartic root accuracy 'decrease[s] severely with increasing root multiplicity' and duplicates are common, whereas one iteratively found cubic root is more stable; (b) 'triangulating methods have a potential advantage in terms of numerical complexity and accuracy' and can apply feasibility before computing the pose, while direct methods must do it in post-processing. Lambda Twist's alignment is the closed form R = Y X^-1 (Alg. 1 l.12-16), not the SVD/quaternion least-squares alignment that Kneip's speed argument (Sec. 3.2, vs Gao+Arun) was made against; in this benchmark Kneip is 3.7× slower. Presenting these as points in Kneip's favour is one-sided.",
-      "proposedFix": "Old: \"In favour of Kneip's solver: a single quartic solved in closed form with no iterative refinement, whereas Lambda Twist uses Newton–Raphson for a cubic root plus Gauss–Newton steps; and it computes the camera pose directly, without an intermediate triangulation and alignment step.\" -> New: \"Structural differences, which the benchmark does not test separately: Kneip's solver solves one quartic in closed form (Ferrari), with no iterative step described in its paper, whereas Lambda Twist finds one real root of a cubic by Newton–Raphson and refines the three depths with a few Gauss–Newton steps; and Kneip's solver computes the pose directly, without first solving for the three depths, whereas Lambda Twist solves for the depths and then obtains the rotation in closed form as $\\mathbf{R} = \\mathbf{Y}\\mathbf{X}^{-1}$, not by an SVD or quaternion alignment. Persson and Nordberg argue that a single iteratively found cubic root is numerically more stable than the roots of a quartic, whose accuracy degrades at the repeated roots that duplicate solutions produce.\"",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/kneip-p3p.md",
-        "date": "2026-12-13"
-      }
-    },
-    {
       "id": "c069",
       "claim": "Reference 2: Persson, Nordberg, ECCV 2018",
       "location": "# References",
@@ -636,53 +630,10 @@
       "resolution": {
         "status": "accepted",
         "ref": "venue as registered in docs/papers/index.yaml; the cached PDF carries it only in the watermark",
-        "date": "2026-12-13"
+        "date": "2027-01-01"
       }
     }
   ],
-  "omissions": [
-    {
-      "id": "o001",
-      "description": "The comparison section omits Persson & Nordberg's accuracy results, which favour Lambda Twist: on every sample its error was lower than Kneip's, and every sample on which Lambda Twist failed was also a failure for Kneip's solver. With only time, failures and unique counts shown, and a paragraph listing points in Kneip's favour, the section under-reports the evidence on one side.",
-      "location": "## When to choose Kneip P3P over Lambda Twist, after the table",
-      "sourceQuote": "we note that for every single sample our error is lower than the errors of both Ke and",
-      "sourceLocator": "Sec. 4.2; Sec. 4.4 ('we are never worse')",
-      "sourceId": "persson2018-lambda-twist",
-      "proposedFix": "Add after the table: \"The same paper reports that on every sample Lambda Twist's error was lower than Kneip's, and that every sample on which Lambda Twist failed was also a failure for Kneip's solver (Sec. 4.2, 4.4).\"",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/kneip-p3p.md",
-        "date": "2026-12-13"
-      }
-    },
-    {
-      "id": "o002",
-      "description": "A failure mode reported for Kneip's solver is missing: Persson & Nordberg found that a rare cancellation of terms can cause a division by zero in a nondegenerate configuration, and that the implementation occasionally returns NaN, whereas the Lambda Twist and Ke failures all lie near known degenerate cases. The Remarks list of failure conditions (collinear points, f1 ∥ f2) reads as complete without it.",
-      "location": "# Remarks, bullet 3 (\"The solver fails when ...\"); optionally also the comparison section",
-      "sourceQuote": "cancellation of terms causing a division by zero can occur in a nondegenerate case.",
-      "sourceLocator": "Sec. 4.4; NaN: Sec. 4.2",
-      "sourceId": "persson2018-lambda-twist",
-      "proposedFix": "Append to Remarks bullet 3: \"In the benchmark of Persson and Nordberg, the public implementation also failed through a rare cancellation of terms that causes a division by zero in a nondegenerate configuration, and occasionally returned NaN (Lambda Twist paper, Sec. 4.2, 4.4).\"",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/kneip-p3p.md",
-        "date": "2026-12-13"
-      }
-    },
-    {
-      "id": "o003",
-      "description": "The context the paper gives for the Unique column and for the post-processing cost is missing. The gap in unique solutions is 'largely, but not entirely' due to samples on which the other solvers find no accurate solution, so it does not mean Kneip misses valid solutions in general (fairness to Kneip). Excluding the 40 ns post-processing does not change the ranking (fairness to Lambda Twist).",
-      "location": "## When to choose Kneip P3P over Lambda Twist, after the table",
-      "sourceQuote": "This is largely, but not entirely, due to the samples for which the other algorithms do not",
-      "sourceLocator": "Sec. 4.4; ranking: Sec. 4.3",
-      "sourceId": "persson2018-lambda-twist",
-      "proposedFix": "Add after the table: \"The paper attributes the difference in unique solutions largely, but not entirely, to samples on which Kneip's solver finds no accurate solution, and states that excluding the post-processing time does not change the ranking (Sec. 4.3, 4.4).\"",
-      "resolution": {
-        "status": "fixed",
-        "ref": "content/algorithms/kneip-p3p.md",
-        "date": "2026-12-13"
-      }
-    }
-  ],
-  "runNote": "wave 8: full re-verification against Kneip et al. and Persson & Nordberg after the comparison section was added; seven dictated fixes then applied, not re-read; method implemented from the page text and checked numerically"
+  "omissions": [],
+  "runNote": "only the prerequisite minimal-solvers was added; items carried over from 2026-12-13 (claude-opus-5-5); the corrected text of the six fixed findings read on the page"
 }

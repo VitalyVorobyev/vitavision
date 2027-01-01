@@ -24,6 +24,10 @@ relations:
     target: orb
     confidence: medium
     caution: "Used only as a corner-strength filter to rank FAST keypoints, not as a detector."
+  - type: feeds_into
+    target: nister-visual-odometry
+    confidence: medium
+    caution: "Front end with its own filters and bucketed saturation, without a global threshold."
 sources:
   primary: harris1988-corner
   references: [shi-tomasi1994-features]

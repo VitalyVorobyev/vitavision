@@ -437,6 +437,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Minimal solver for calibrated two-view relative pose: from five point correspondences, compute up to ten essential matrices as the real roots of a tenth-degree polynomial.",
       "path": "/atlas/nister-five-point"
     },
+    "nister-visual-odometry": {
+      "slug": "nister-visual-odometry",
+      "type": "algorithm",
+      "title": "Nistér Visual Odometry",
+      "summary": "Real-time visual odometry from a calibrated stereo rig or a single camera: Harris corners matched by normalised correlation, motion by preemptive RANSAC over minimal solvers with iterative refinement, and firewalls that bound the reuse of old observations.",
+      "path": "/atlas/nister-visual-odometry"
+    },
     "fundamental-matrix-eight-point": {
       "slug": "fundamental-matrix-eight-point",
       "type": "algorithm",
@@ -485,6 +492,13 @@ export const contentGraph: ContentGraph = {
       "title": "Orthogonal Iteration: Globally Convergent PnP",
       "summary": "Iterative solver for calibrated Perspective-n-Point pose from n ≥ 3 correspondences: minimise an object-space collinearity error by alternating a closed-form translation with an SVD absolute-orientation update that keeps the rotation exactly orthogonal.",
       "path": "/atlas/lu-orthogonal-iteration"
+    },
+    "park-martin-handeye": {
+      "slug": "park-martin-handeye",
+      "type": "algorithm",
+      "title": "Park–Martin Hand-Eye Calibration",
+      "summary": "Recover the camera pose in the robot hand frame from AX=XB in closed form: rotation from an orthogonal fit of rotation logarithms, then translation by linear least squares.",
+      "path": "/atlas/park-martin-handeye"
     },
     "trujillo-partial-area-edge": {
       "slug": "trujillo-partial-area-edge",
@@ -590,6 +604,13 @@ export const contentGraph: ContentGraph = {
       "title": "Steger Camera Model for Tilt Lenses",
       "summary": "Calibrate cameras whose lens is tilted against the sensor, for entocentric and telecentric lenses, by inserting a tilt homography after the lens distortion and fitting all parameters from planar circular-mark images.",
       "path": "/atlas/steger-tilt-lens-camera-model"
+    },
+    "strobl-hirzinger-handeye": {
+      "slug": "strobl-hirzinger-handeye",
+      "type": "algorithm",
+      "title": "Strobl–Hirzinger Hand-Eye Calibration",
+      "summary": "Estimate the hand-eye and robot-world transforms of AX = ZB by a non-linear fit to the measured robot poses, with the weight between rotation and translation errors re-estimated from the residuals.",
+      "path": "/atlas/strobl-hirzinger-handeye"
     },
     "sturm-plane-based-calibration": {
       "slug": "sturm-plane-based-calibration",
@@ -1389,6 +1410,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Range sensing with a camera and a calibrated plane of laser light: each sub-pixel stripe point back-projects to a ray whose intersection with the plane is a 3-D surface point.",
       "path": "/atlas/laser-triangulation"
     },
+    "minimal-solvers": {
+      "slug": "minimal-solvers",
+      "type": "concept",
+      "title": "Minimal Solvers",
+      "summary": "Solving a geometry problem from the smallest number of correspondences that leaves finitely many solutions, by elimination, action matrices or problem-specific structure, mainly to generate RANSAC hypotheses.",
+      "path": "/atlas/minimal-solvers"
+    },
     "monocular-depth-estimation": {
       "slug": "monocular-depth-estimation",
       "type": "concept",
@@ -1754,7 +1782,15 @@ export const contentGraph: ContentGraph = {
         "hand-eye-calibration"
       ],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "strobl-hirzinger-handeye",
+          "confidence": "medium",
+          "caution": "Strobl and Hirzinger's own simulation and one real data set.",
+          "mirrored": true
+        }
+      ]
     },
     "dso": {
       "prerequisites": [
@@ -2081,6 +2117,12 @@ export const contentGraph: ContentGraph = {
           "caution": "Used only as a corner-strength filter to rank FAST keypoints, not as a detector."
         },
         {
+          "type": "feeds_into",
+          "target": "nister-visual-odometry",
+          "confidence": "medium",
+          "caution": "Front end with its own filters and bucketed saturation, without a global threshold."
+        },
+        {
           "type": "compared_with",
           "target": "sift",
           "confidence": "high",
@@ -2173,6 +2215,13 @@ export const contentGraph: ContentGraph = {
           "target": "andreff-sfm-handeye",
           "confidence": "low",
           "caution": "Compared only against the 1995 non-linear simultaneous fit, not the closed-form quaternion method.",
+          "mirrored": true
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "park-martin-handeye",
+          "confidence": "medium",
+          "caution": "Same axis-fitting problem; Park scales each axis by its rotation angle.",
           "mirrored": true
         },
         {
@@ -2285,7 +2334,8 @@ export const contentGraph: ContentGraph = {
     "kneip-p3p": {
       "prerequisites": [
         "pinhole-camera-model",
-        "pose-estimation"
+        "pose-estimation",
+        "minimal-solvers"
       ],
       "failureModes": [],
       "relations": [
@@ -2307,7 +2357,8 @@ export const contentGraph: ContentGraph = {
     "lambda-twist-p3p": {
       "prerequisites": [
         "pinhole-camera-model",
-        "pose-estimation"
+        "pose-estimation",
+        "minimal-solvers"
       ],
       "failureModes": [],
       "relations": [
@@ -2556,10 +2607,17 @@ export const contentGraph: ContentGraph = {
         "epipolar-geometry",
         "pose-estimation",
         "svd-null-space",
-        "ransac"
+        "ransac",
+        "minimal-solvers"
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "feeds_into",
+          "target": "nister-visual-odometry",
+          "confidence": "high",
+          "caution": "Used in the monocular scheme only; that paper cites the CVPR 2003 version of the solver."
+        },
         {
           "type": "compared_with",
           "target": "fundamental-matrix-eight-point",
@@ -2568,6 +2626,21 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "nister-visual-odometry": {
+      "prerequisites": [
+        "visual-slam",
+        "structure-tensor",
+        "non-maximum-suppression",
+        "feature-matching",
+        "epipolar-geometry",
+        "pose-estimation",
+        "ransac",
+        "minimal-solvers",
+        "bundle-adjustment"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "fundamental-matrix-eight-point": {
       "prerequisites": [
@@ -2730,6 +2803,27 @@ export const contentGraph: ContentGraph = {
           "target": "schweighofer-pinz-planar-pose",
           "confidence": "medium",
           "caution": "The planar method runs an iterative solver, in its experiments this one, for the first pose and to refine each candidate; it reuses the object-space error and closed-form translation."
+        }
+      ]
+    },
+    "park-martin-handeye": {
+      "prerequisites": [
+        "hand-eye-calibration",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "alternative_formulation_of",
+          "target": "tsai-lenz-handeye",
+          "confidence": "medium",
+          "caution": "Same rotation-first scheme and translation system. Tsai-Lenz solves in modified Rodrigues vectors; Park fits rotation logarithms by an orthogonal matrix."
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "horaud-dornaika-handeye",
+          "confidence": "medium",
+          "caution": "Same axis-fitting problem; Park scales each axis by its rotation angle."
         }
       ]
     },
@@ -3039,6 +3133,21 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "strobl-hirzinger-handeye": {
+      "prerequisites": [
+        "pose-estimation",
+        "hand-eye-calibration"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "dornaika-robot-world-handeye",
+          "confidence": "medium",
+          "caution": "Strobl and Hirzinger's own simulation and one real data set."
+        }
+      ]
+    },
     "sturm-plane-based-calibration": {
       "prerequisites": [
         "pinhole-camera-model",
@@ -3146,6 +3255,13 @@ export const contentGraph: ContentGraph = {
           "target": "andreff-sfm-handeye",
           "confidence": "medium",
           "caution": "Same two-step AX=XB solve, rotation as a 9-vector null space; the SfM variant also estimates the unknown translation scale.",
+          "mirrored": true
+        },
+        {
+          "type": "alternative_formulation_of",
+          "target": "park-martin-handeye",
+          "confidence": "medium",
+          "caution": "Same rotation-first scheme and translation system. Tsai-Lenz solves in modified Rodrigues vectors; Park fits rotation logarithms by an orthogonal matrix.",
           "mirrored": true
         }
       ]
@@ -5636,6 +5752,16 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "minimal-solvers": {
+      "prerequisites": [
+        "ransac",
+        "epipolar-geometry",
+        "pose-estimation",
+        "svd-null-space"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "monocular-depth-estimation": {
       "prerequisites": [
         "pinhole-camera-model"
@@ -6428,6 +6554,25 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "nister-visual-odometry": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "harris-corner-detector",
+          "confidence": "medium",
+          "caution": "Front end with its own filters and bucketed saturation, without a global threshold."
+        },
+        {
+          "slug": "nister-five-point",
+          "confidence": "high",
+          "caution": "Used in the monocular scheme only; that paper cites the CVPR 2003 version of the solver."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "fundamental-matrix-eight-point": {
       "usedBy": [],
       "affects": [],
@@ -6539,6 +6684,14 @@ export const contentGraph: ContentGraph = {
       ]
     },
     "lu-orthogonal-iteration": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "park-martin-handeye": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -6698,6 +6851,14 @@ export const contentGraph: ContentGraph = {
       ]
     },
     "steger-tilt-lens-camera-model": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "strobl-hirzinger-handeye": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -8123,6 +8284,7 @@ export const contentGraph: ContentGraph = {
         "feed-forward-3d-reconstruction",
         "mei-rives-omni-calibration",
         "msckf",
+        "nister-visual-odometry",
         "object-pose-estimation",
         "orb-slam",
         "orb-slam2",
@@ -8270,8 +8432,10 @@ export const contentGraph: ContentGraph = {
         "longuet-higgins-eight-point",
         "loop-zhang-rectification",
         "mast3r",
+        "minimal-solvers",
         "msckf",
         "nister-five-point",
+        "nister-visual-odometry",
         "orb-slam",
         "pollefeys-polar-rectification",
         "ptam",
@@ -8311,6 +8475,7 @@ export const contentGraph: ContentGraph = {
         "loftr",
         "mast3r",
         "monoslam",
+        "nister-visual-odometry",
         "orb-slam",
         "orb-slam3",
         "ptam",
@@ -8343,6 +8508,8 @@ export const contentGraph: ContentGraph = {
         "daniilidis-dual-quaternion-handeye",
         "dornaika-robot-world-handeye",
         "horaud-dornaika-handeye",
+        "park-martin-handeye",
+        "strobl-hirzinger-handeye",
         "tsai-lenz-handeye"
       ],
       "affects": [],
@@ -8499,6 +8666,19 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "minimal-solvers": {
+      "usedBy": [
+        "kneip-p3p",
+        "lambda-twist-p3p",
+        "nister-five-point",
+        "nister-visual-odometry"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "monocular-depth-estimation": {
       "usedBy": [
         "depth-anything",
@@ -8519,6 +8699,7 @@ export const contentGraph: ContentGraph = {
         "fast-corner-detector",
         "harris-corner-detector",
         "hough-transform",
+        "nister-visual-odometry",
         "retinanet",
         "shape-based-matching",
         "shi-tomasi-corner-detector"
@@ -8662,9 +8843,11 @@ export const contentGraph: ContentGraph = {
         "lu-orthogonal-iteration",
         "mast3r",
         "megapose",
+        "minimal-solvers",
         "monoslam",
         "msckf",
         "nister-five-point",
+        "nister-visual-odometry",
         "nocs",
         "object-pose-estimation",
         "orb-slam",
@@ -8675,6 +8858,7 @@ export const contentGraph: ContentGraph = {
         "pvnet",
         "schweighofer-pinz-planar-pose",
         "stereo-rectification",
+        "strobl-hirzinger-handeye",
         "svo",
         "vggt",
         "vins-mono",
@@ -8714,7 +8898,9 @@ export const contentGraph: ContentGraph = {
         "homography",
         "lin-sva-stitching",
         "lo-ransac",
+        "minimal-solvers",
         "nister-five-point",
+        "nister-visual-odometry",
         "nocs",
         "object-pose-estimation",
         "orb-slam",
@@ -8792,6 +8978,7 @@ export const contentGraph: ContentGraph = {
         "harris-corner-detector",
         "klt-tracker",
         "lucas-kanade",
+        "nister-visual-odometry",
         "optical-flow",
         "shi-tomasi-corner-detector"
       ],
@@ -8814,8 +9001,10 @@ export const contentGraph: ContentGraph = {
         "homography",
         "longuet-higgins-eight-point",
         "lu-orthogonal-iteration",
+        "minimal-solvers",
         "msckf",
-        "nister-five-point"
+        "nister-five-point",
+        "park-martin-handeye"
       ],
       "affects": [],
       "generalises": [],
@@ -8935,6 +9124,7 @@ export const contentGraph: ContentGraph = {
         "lsd-slam",
         "monoslam",
         "msckf",
+        "nister-visual-odometry",
         "orb-slam",
         "orb-slam2",
         "orb-slam3",
@@ -9024,9 +9214,10 @@ export const contentGraph: ContentGraph = {
     "klt-tracker": 4,
     "kannala-brandt-model": 2,
     "kinectfusion": 5,
-    "kneip-p3p": 2,
+    "minimal-solvers": 3,
+    "kneip-p3p": 4,
     "kumar-generalized-rac": 2,
-    "lambda-twist-p3p": 2,
+    "lambda-twist-p3p": 4,
     "lin-sva-stitching": 3,
     "duda-radon-corners": 2,
     "lo-ransac": 1,
@@ -9038,7 +9229,8 @@ export const contentGraph: ContentGraph = {
     "mei-rives-omni-calibration": 2,
     "monoslam": 5,
     "msckf": 5,
-    "nister-five-point": 3,
+    "nister-five-point": 4,
+    "nister-visual-odometry": 5,
     "fundamental-matrix-eight-point": 3,
     "ocpad": 2,
     "orb": 3,
@@ -9046,6 +9238,7 @@ export const contentGraph: ContentGraph = {
     "orb-slam2": 5,
     "orb-slam3": 6,
     "lu-orthogonal-iteration": 2,
+    "park-martin-handeye": 3,
     "trujillo-partial-area-edge": 2,
     "photometric-visual-servoing": 4,
     "point-pair-feature-matching": 4,
@@ -9062,6 +9255,7 @@ export const contentGraph: ContentGraph = {
     "shi-tomasi-corner-detector": 3,
     "sift": 4,
     "steger-tilt-lens-camera-model": 2,
+    "strobl-hirzinger-handeye": 3,
     "sturm-plane-based-calibration": 2,
     "surf": 2,
     "svo": 5,

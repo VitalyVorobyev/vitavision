@@ -1,9 +1,9 @@
 {
   "slug": "fcn-semantic-segmentation",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "25e19bcb9e0978037967bf219e5eebce00560c2efaf86e413bf4d407d7979b26",
+  "pageHash": "81c479aed9bf720baefe4d2748d692bbfbbe84e4b992c13811f86121cabaf44e",
   "sources": [
     {
       "id": "long2015-fcn",
@@ -104,11 +104,36 @@
       "id": "yu2018-bisenet",
       "cacheFile": "docs/papers/.cache/yu2018-bisenet.pdf",
       "cacheHash": "fd90c8558fecf108be8159aa7eae1234a097153d36973f142d98bf318b4d4cb4"
+    },
+    {
+      "id": "dosovitskiy2015-flownet",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2015-flownet.txt",
+      "cacheHash": "16592a8a468c914dfae5a330feed1ce992c41d82bf90570abcb2d42c90131a34"
+    },
+    {
+      "id": "dosovitskiy2015-flownet",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2015-flownet.pdf",
+      "cacheHash": "bcab5300942f832b724a619bee2af87c80a5cea946a864e5e344d82a83b7d8d9"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.txt",
+      "cacheHash": "21c7a70aa6145b983665add7882074f5e2d4b5ee7ef8080d084d4891fa49f0a0"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.html",
+      "cacheHash": "66b48d469233f63a82638456c4042a3c9dca7a402a83cc24f1b8677a22e0966d"
+    },
+    {
+      "id": "xiang2018-posecnn",
+      "cacheFile": "docs/papers/.cache/xiang2018-posecnn.pdf",
+      "cacheHash": "d19a33a45655a713e8028f6be0538fcbf7f7365a80e12dbc68e1f651b639b421"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 47,
+    "match": 49,
     "derived": 8,
     "mismatch": 1,
     "not-in-source": 0,
@@ -490,6 +515,22 @@
       "sourceLocator": "Fast-SCNN §3.3.2 (continues 'an encoder-decoder framework, such as FCN [29] or U-Net'; html: 'only employs a single skip connection')",
       "sourceId": "poudel2019-fast-scnn",
       "quoteVerified": true
+    },
+    {
+      "id": "r061",
+      "claim": "relation feeds_into flownet (confidence medium); caution: one of two named sources of the upconvolutional refinement; whole feature maps, concatenated contracting-path features, coarser flow",
+      "sourceQuote": "ideas from both works. Unlike Long et al., we ‘upconvolve’",
+      "sourceLocator": "§3, p. 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "r060",
+      "claim": "relation feeds_into posecnn (confidence medium); caution: labelling branch inspired by FCN, centre regression reuses the design",
+      "sourceQuote": "design of the semantic labeling branch is inspired by the fully",
+      "sourceLocator": "PoseCNN §III-B",
+      "sourceId": "xiang2018-posecnn",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -659,5 +700,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "Frontmatter change on 2027-01-01: relation feeds_into flownet checked against the FlowNet paper, and the relation to posecnn, missing so far, against the PoseCNN paper. Other items carried over from 2026-12-22 (claude-opus-5-6)."
 }

@@ -1,0 +1,879 @@
+{
+  "slug": "classic-nl-flow",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ba14fb5448bc7ddcc29212f66d05dec3a83e405e5726e3034a9034ca73b91bdd",
+  "sources": [
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.txt",
+      "cacheHash": "92f15c7e11161a954ea6e9d1a0532a218e9e07702e18a2b0a1eba9ede938cab7"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.pdf",
+      "cacheHash": "59ed6739077782d7dc3897a355d6356eb44c49ae31e94f50714c18e70285d34b"
+    },
+    {
+      "id": "black1996-robust",
+      "cacheFile": "docs/papers/.cache/black1996-robust.txt",
+      "cacheHash": "f58bd59044105f104c90692a9e6ba379044a3e96111afae9d346d2ca24bf7366"
+    },
+    {
+      "id": "black1996-robust",
+      "cacheFile": "docs/papers/.cache/black1996-robust.pdf",
+      "cacheHash": "aa807725358fd1cdf4457fa5ebe0ae46e761b2b5090a55f6422d679a6513bb5a"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.txt",
+      "cacheHash": "38509a9d6a3bda1dab3ec8774294c85341c1395f378ed0f9b21b2958ac79a705"
+    },
+    {
+      "id": "horn1981-horn-schunck",
+      "cacheFile": "docs/papers/.cache/horn1981-horn-schunck.pdf",
+      "cacheHash": "57247c3fc5d7c2c64910edda7f3e43be86d9ff4d147a43c1b205e77299024cd5"
+    },
+    {
+      "id": "butler2012-sintel",
+      "cacheFile": "docs/papers/.cache/butler2012-sintel.txt",
+      "cacheHash": "ccbb4694cf3934ed56ee38c172d7e327aa325c3ab6c4689fe126a4ec96099044"
+    },
+    {
+      "id": "butler2012-sintel",
+      "cacheFile": "docs/papers/.cache/butler2012-sintel.pdf",
+      "cacheHash": "e3e788899d0bf499cf83e933ec2d8f83ab3303d4a001fcdbc198c295e389bdf7"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 77,
+    "derived": 12,
+    "mismatch": 4,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "summary and goal: robust pairwise energy, warping, GNC, median filter after each warping step",
+      "sourceQuote": "found that using median filtering to",
+      "sourceLocator": "§7, p. 8",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the filter of Classic+NL is weighted by spatial distance, colour and occlusion",
+      "sourceQuote": "cording to their spatial distance, their color-value distance,",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "weighted term is meant to keep thin structures and motion boundaries",
+      "sourceQuote": "sequence, while the proposed weighted non-local term preserves",
+      "sourceLocator": "Fig. 3, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "u horizontal (added to i), v vertical (added to j); forward flow on the grid of I1",
+      "sourceQuote": "where u and v are the horizontal and vertical components of",
+      "sourceLocator": "§3, Eq. 1, p. 2",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "the second frame is warped toward the first",
+      "sourceQuote": "at a coarse level is used to warp the second image toward",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "N_ij: neighbours, possibly over a large area; u^, v^ auxiliary flow field; lambda2, lambda3 weights",
+      "sourceQuote": "of neighbors of pixel (i, j) in a possibly large area and",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "I(i,j): colour vector in Lab space",
+      "sourceQuote": "is the color vector in the Lab space,",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "classical energy: data term, and smoothness over u_ij-u_{i+1,j}, u_ij-u_{i,j+1} and the same for v",
+      "sourceQuote": "in its spatially discrete form as",
+      "sourceLocator": "§3, Eq. 1, p. 2",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "generalized Charbonnier (x^2+eps^2)^a; a=0.5 is Charbonnier; below 0.5 non-convex",
+      "sourceQuote": "nier penalty when a = 0.5, and non-convex when a < 0.5",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "epsilon = 0.001",
+      "sourceQuote": "0.001 for",
+      "sourceLocator": "§3.2, p. 3; Fig. 1",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "a = 0.45 in Classic++, with spline-based bicubic warping",
+      "sourceQuote": "means modifying the baseline to use the slightly non-",
+      "sourceLocator": "§4.1, p. 5; Table 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Classic+NL is presented as the improved model of Classic++",
+      "sourceQuote": "niques and its improved model.",
+      "sourceLocator": "Table 8, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "a 5x5 median filter after each warping step raises the energy E",
+      "sourceQuote": "with median filtering have substantially higher energy than",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "removing the filter: EPE 0.298 to 0.352 px, Middlebury training",
+      "sourceQuote": "w/o MF 0.352 1 0.0078",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "E_A: E plus quadratic coupling lambda2 and non-local L1 term lambda3; approximately minimised by warping with median filtering",
+      "sourceQuote": "optimization of Eq. (1), with interleaved median filtering,",
+      "sourceLocator": "§5, Eq. 2, p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "N_ij is a 5x5 window here",
+      "sourceQuote": "gular region to match the size of the median filter in Classic-",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "the explicit alternation lowers E_A further",
+      "sourceQuote": "Classic-C-A 0.784 0.889 1.139 0.666 2.064 2.976 1.922 2.049",
+      "sourceLocator": "Table 6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "alternation EPE 0.305 against 0.298 px, p = 0.8125",
+      "sourceQuote": "Classic-C-A 0.305 0 0.8125",
+      "sourceLocator": "Table 5, p. 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "coupled median update: neighbours and u + k lambda3/lambda2, k = -n/2..n/2, n even",
+      "sourceQuote": "denotes the (even) number of neighbors of",
+      "sourceLocator": "§5, Eq. 4, p. 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "large lambda3/lambda2: approximately the plain median of neighbours and centre",
+      "sourceQuote": "Eq. (4) approximates the median at the first iteration",
+      "sourceLocator": "§5, Eq. 5, p. 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "a window on a corner or thin structure is dominated by the surround and over-smoothed",
+      "sourceQuote": "centered on a corner or thin structure is dominated by the",
+      "sourceLocator": "§6, p. 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "weight formula: exp of spatial and colour distance, times o(i',j')/o(i,j)",
+      "sourceQuote": "it. We draw ideas from [29, 36, 38] to define the weights ac-",
+      "sourceLocator": "§6, Eq. 9, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "sigma1 = sigma2 = 7",
+      "sourceQuote": "Examples of such weights are shown",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "weighted median of the current flow over the neighbours and the pixel itself",
+      "sourceQuote": "weighted median problem",
+      "sourceLocator": "§6, Eq. 10, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "equal weights give the median",
+      "sourceQuote": "Note if all the weights are equal, the",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "the step approximately minimises the non-local term with w in place of lambda3, and has no coupling term",
+      "sourceQuote": "as the following",
+      "sourceLocator": "§6, Eqs. 8-10, pp. 6-7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Wilcoxon signed-rank test against Classic-C, p < 0.05",
+      "sourceQuote": "using a Wilcoxon signed rank test between each modified",
+      "sourceLocator": "§4, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "training set of eight sequences, EPE",
+      "sourceQuote": "Venus Dimetrodon Hydrangea RubberWhale Grove2 Grove3 Urban2 Urban3",
+      "sourceLocator": "Table 4, p. 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "table row: baseline 0.298",
+      "sourceQuote": "Classic-C 0.298",
+      "sourceLocator": "Table 2, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "table row: HS 0.384, worse, significant",
+      "sourceQuote": "HS 0.384 1 0.0078",
+      "sourceLocator": "Table 2, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "table row: Classic-L 0.319, worse, significant",
+      "sourceQuote": "Classic-L 0.319 1 0.0078",
+      "sourceLocator": "Table 2, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "table row: no median filter 0.352, worse, significant",
+      "sourceQuote": "w/o MF 0.352 1 0.0078",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "table row: spline bicubic 0.290, better, significant",
+      "sourceQuote": "Bicubic-II 0.290 1 0.0391",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "table row: a = 0.45, lambda = 3: 0.292, better, significant",
+      "sourceQuote": "0.292 1 0.0156",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "table row: Classic++ 0.285, better, significant",
+      "sourceQuote": "Classic++ 0.285 1 0.0078",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "table row: no GNC 0.354, p = 0.1094",
+      "sourceQuote": "w/o GNC 0.354 0 0.1094",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "table row: 3 warping steps 0.304, not significant",
+      "sourceQuote": "3 warping steps 0.304 0 0.9688",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "table row: pyramid factor 0.5: 0.298, not significant",
+      "sourceQuote": "0.298 0 1.0000",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "table row: bilinear 0.302, not significant",
+      "sourceQuote": "Bilinear 0.302 0 0.1016",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "table row: no temporal averaging 0.306, not significant",
+      "sourceQuote": "w/o TAVG 0.306 0 0.1562",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "table row: central filter 0.300, not significant",
+      "sourceQuote": "Central derivative filter 0.300 0 0.7266",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "table row: 7-point filter 0.302, not significant",
+      "sourceQuote": "7-point derivative filter [13] 0.302 0 0.3125",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "table row: a = 0.25, lambda = 0.7: 0.298, not significant",
+      "sourceQuote": "0.298 0 1.0000",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "table row: median 3x3: 0.305, not significant",
+      "sourceQuote": "0.305 0 0.1016",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "table row: median 7x7: 0.305, not significant",
+      "sourceQuote": "0.305 0 0.5625",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "table row: 2 filterings 0.300, not significant",
+      "sourceQuote": "0.300 0 1.0000",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "table row: 5 filterings 0.305, not significant",
+      "sourceQuote": "0.305 0 0.6875",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "table row: brightness constancy 0.288, not significant",
+      "sourceQuote": "Classic-C-brightness 0.288 0 0.9453",
+      "sourceLocator": "Table 2, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "table row: gradient constancy 0.305, not significant",
+      "sourceQuote": "Gradient 0.305 0 0.4609",
+      "sourceLocator": "Table 2, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "lambda was optimised again for the rows that change the pre-processing or the penalty",
+      "sourceQuote": "Pre-Processing. For each method, we optimize the regu-",
+      "sourceLocator": "§4, p. 4; penalty: p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "no pre-processing: Classic-C from 0.408 to 0.726 px on the test set, no test reported",
+      "sourceQuote": "lower accuracy on the test set: Classic-C-brightness =",
+      "sourceLocator": "§4, p. 4; Table 1",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "step 1: ROF structure-texture, texture and structure 20:1",
+      "sourceQuote": "ture components (in the proportion 20:1).",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "step 2: top level about 20 to 30 px wide or high",
+      "sourceQuote": "has a width or height of around 20 to 30 pixels.",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "step 2: factor 0.8 in the final stages; Gaussian 1/sqrt(2d)",
+      "sourceQuote": "here we use the settings in [31], which uses a factor of 0.8",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "step 3: 10 warping steps per level",
+      "sourceQuote": "pyramid level, we perform 10 warping steps to compute the",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "step 3: GNC from fully quadratic to fully robust in varying proportions",
+      "sourceQuote": "in varying proportions, from fully quadratic to fully robust.",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "step 4: spline-based bicubic interpolation with a 5-point filter",
+      "sourceQuote": "Secrets: Use spline-based bicubic interpolation with a 5-",
+      "sourceLocator": "§4, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "step 5: derivatives of I1 averaged with the warped derivatives of I2",
+      "sourceQuote": "the first image, average with the warped derivatives of the",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "step 6: derivatives set to zero for pixels that leave the image",
+      "sourceQuote": "pixels moving out of the image boundaries, we set both their",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "step 7: linearised data term, flow increment added to the flow",
+      "sourceQuote": "At each warping step, we linearize the data term, which",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "step 8: Sobel detector on the current flow, 5x5 dilation",
+      "sourceQuote": "using a Sobel edge detector and dilate these edges with a",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "step 9: weighted median on a 15x15 window in the boundary regions",
+      "sourceQuote": "gions we use the weighting in Eq. (9) in a 15",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "step 10: plain 5x5 median elsewhere",
+      "sourceQuote": "hood. In the non-boundary regions, we use equal weights in",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Classic+NL-Full: every pixel; 0.222 against 0.221 px, p = 0.8203",
+      "sourceQuote": "Classic+NL-Full 0.222 0 0.8203",
+      "sourceLocator": "Table 7, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "the occlusion formula is taken from earlier work",
+      "sourceQuote": "where the occlusion variable",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "test set: Classic++ 0.406 px",
+      "sourceQuote": "Classic++ 13.4 0.406",
+      "sourceLocator": "Table 8, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "test set: Classic+NL 0.319 px",
+      "sourceQuote": "Classic+NL 6.2 0.319",
+      "sourceLocator": "Table 8, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "test set: Classic+NL-Full 0.316 px",
+      "sourceQuote": "Classic+NL-Full 6.6 0.316",
+      "sourceLocator": "Table 8, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "ranked first in end-point and angular error at publication, March 2010",
+      "sourceQuote": "sulting approach is ranked 1st in both angular and end-point",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Sintel, all pixels: 9.18 px Final; 60.31 px at 40 px per frame or more",
+      "sourceQuote": "Final 9.18 4.87 44.60 11.64 8.88 8.09 1.11 4.50 60.31",
+      "sourceLocator": "Table 1, p. 622",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Sintel, all pixels: 7.99 px Clean",
+      "sourceQuote": "Clean 7.99 3.83 42.23 10.40 7.76 6.84 0.57 2.70 57.41",
+      "sourceLocator": "Table 1, p. 622",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "the region restriction is for speed",
+      "sourceQuote": "(Classic+NL-Full). Note if all the weights are equal, the",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "the energy descends from Horn-Schunck and Black-Anandan",
+      "sourceQuote": "method is directly descended from HS and BA, yet updated",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "quadratic objective 0.501 px against 0.872 px earlier, test set",
+      "sourceQuote": "HS [31] 35.1 0.872",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Lorentzian 0.530 px against 0.746 px earlier, test set",
+      "sourceQuote": "BA (Classic-L) [31] 30.9 0.746",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "the quadratic result is not that of the 1981 iteration",
+      "sourceQuote": "They noted that the correct way to optimize their objective is by solv-",
+      "sourceLocator": "§2, footnote 1, p. 2",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "lambda selected on the Middlebury training set",
+      "sourceQuote": "(EPE) on the Middlebury training set. For the Charbonnier",
+      "sourceLocator": "§3.2, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c009",
+      "claim": "each pair is counted once; a full 4-neighbourhood sum counts it twice, so lambda does not transfer",
+      "sourceQuote": "random field (MRF) based on a 4-neighborhood.",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Eq. 1 has only the right and lower differences. Correct."
+    },
+    {
+      "id": "c016",
+      "claim": "removing the filter lowers E on all eight sequences",
+      "sourceQuote": "w/o MF 0.517 0.701 0.668 0.449 1.418 1.830 1.066 1.395",
+      "sourceLocator": "Table 4, p. 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Compared with the Classic-C row in all eight columns. Correct."
+    },
+    {
+      "id": "c019",
+      "claim": "E_A, evaluated with u^ = u and v^ = v, is lower with the filter on all eight sequences",
+      "sourceQuote": "Classic-C w/o MF 0.886 0.945 1.299 0.725 2.315 3.513 2.234 2.712",
+      "sourceLocator": "Table 6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "All eight columns are above the Classic-C row. Correct."
+    },
+    {
+      "id": "c023",
+      "claim": "the update is the exact minimiser for one pixel with fixed neighbours",
+      "sourceQuote": "imizing Eq. (3) is related to a different median computation",
+      "sourceLocator": "§5, Eqs. 3-4, p. 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "20000 random cases against the exact minimum over kinks and stationary points: excess below 2e-14."
+    },
+    {
+      "id": "c029",
+      "claim": "cumulative-weight rule gives the minimiser; 1/o(i,j) does not change it",
+      "sourceQuote": "weighted median problem",
+      "sourceLocator": "§6, Eq. 10, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "5000 random windows, brute force: no excess energy."
+    },
+    {
+      "id": "c056",
+      "claim": "mean error without GNC (0.354) is above the one without the median filter (0.352)",
+      "sourceQuote": "w/o GNC 0.354 0 0.1094",
+      "sourceLocator": "Table 3, p. 4",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "0.354 > 0.352. Correct."
+    },
+    {
+      "id": "c064",
+      "claim": "step 4: kernel (1/12)[-1 8 0 -8 1] applied by convolution",
+      "sourceQuote": "tives of the second image using the 5-point derivative filter",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Convolution with the kernel gives +8 for x^2 at x = 4; correlation would change the sign. Correct."
+    },
+    {
+      "id": "c072",
+      "claim": "steps 1 to 7 belong to the baseline; that Classic+NL keeps them follows from its presentation as an improved Classic++",
+      "sourceQuote": "niques and its improved model.",
+      "sourceLocator": "Table 8, p. 7; §4.1",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Labelled as an inference on the page. Correct."
+    },
+    {
+      "id": "c073",
+      "claim": "not stated: solver, inner iterations, GNC stages and weights, nesting of GNC and pyramid, lambda of Classic+NL, place of the weighted median",
+      "sourceQuote": "in the final stages of the optimization. We adaptively de-",
+      "sourceLocator": "§§3.1, 5, 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Whole paper searched. lambda = 5 and lambda3 = 1 are given only for Classic-C-A."
+    },
+    {
+      "id": "c075",
+      "claim": "snippet: weights, omission of 1/o(p), cumulative half-weight rule",
+      "sourceQuote": "weighted median problem",
+      "sourceLocator": "§6, Eqs. 9-10, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Compiled with warnings denied. 5000 random windows equal the brute-force minimum; empty, single, all-occluded and equal-weight windows behave as stated."
+    },
+    {
+      "id": "c082",
+      "claim": "a 5x5 median erases a 2-px structure; the colour weight keeps it only if its colour differs",
+      "sourceQuote": "in the minority, an unweighted median would oversmooth.",
+      "sourceLocator": "§6, p. 7",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "At most 10 of 25 pixels. Snippet on a 2-px bar in a 15x15 window: bar value kept with another colour, lost with the same colour."
+    },
+    {
+      "id": "c088",
+      "claim": "occlusion enters only through the weight; large displacements rely on coarse-to-fine warping",
+      "sourceQuote": "multi-resolution technique (e.g. [10, 13]) to estimate flow",
+      "sourceLocator": "§3.1, p. 3; Eqs. 1, 9",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Eq. 1 has no occlusion variable; o occurs only in Eq. 9."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c090",
+      "claim": "Before correction: 'each [GNC stage] processing the levels from coarse to fine'",
+      "location": "Procedure",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The paper does not state the nesting. Left open in the step and named in the note.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c091",
+      "claim": "Before correction: 'For the rows that change the pre-processing, lambda was optimised again' left out the penalty rows",
+      "location": "Effect of the design choices",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Pre-Processing. For each method, we optimize the regu-",
+      "sourceLocator": "§4, pp. 4-5; Table 2",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Extended to the penalty rows.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c092",
+      "claim": "Before correction: 'Each row changes one property of Classic-C', also for Classic++",
+      "location": "Effect of the design choices",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "means modifying the baseline to use the slightly non-",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Classic++ changes two. Excepted.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "Before correction: step 4 'bicubic interpolation', while Classic++ has the spline-based scheme",
+      "location": "Procedure",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Secrets: Use spline-based bicubic interpolation with a 5-",
+      "sourceLocator": "§§4, 4.1",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Spline-based added.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c094",
+      "claim": "Before correction: 'more than 40 px per frame'",
+      "location": "Remarks",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "10 to 40 ppf; s40:",
+      "sourceLocator": "Table 1 caption, p. 622",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "The bin is 40 px per frame or more.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Full verification against the PDF, equations and tables read as page images. Method implemented from the page text and run on a synthetic pair; printed snippet compiled and run. Mismatch and not-in-source items describe the page before the correction; the edited lines were checked again. MATLAB run times were removed, hardware and image size are not stated."
+}

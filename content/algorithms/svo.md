@@ -12,6 +12,7 @@ sources:
   primary: forster2014-svo
   references:
     - klein2007-ptam
+    - baker2004-lucas-kanade-20
 ---
 
 # Goal
@@ -38,7 +39,7 @@ over the visible domain $\bar{\mathcal R} = \{\mathbf{u} \mid \mathbf{u}\in\math
 $$
 \mathbf{T}_{k,k-1} = \arg\min_{\mathbf{T}} \tfrac12 \sum_{i\in\bar{\mathcal R}} \big\|\delta\mathbf{I}(\mathbf{T}_{k,k-1},\mathbf{u}_i)\big\|^2 .
 $$
-It is solved with the inverse compositional formulation of [Lucas-Kanade](/atlas/lucas-kanade) (Baker and Matthews [27] in the paper). With $\mathbf{p}_i = \pi^{-1}(\mathbf{u}_i, d_{\mathbf{u}_i})$ and the current estimate $\hat{\mathbf{T}}_{k,k-1}$,
+It is solved with the [inverse compositional formulation](/atlas/inverse-compositional-alignment) of [Lucas-Kanade](/atlas/lucas-kanade) (Baker and Matthews [27] in the paper). With $\mathbf{p}_i = \pi^{-1}(\mathbf{u}_i, d_{\mathbf{u}_i})$ and the current estimate $\hat{\mathbf{T}}_{k,k-1}$,
 $$
 \delta\mathbf{I}(\xi,\mathbf{u}_i) = \mathbf{I}_k\big(\pi(\hat{\mathbf{T}}_{k,k-1}\,\mathbf{p}_i)\big) - \mathbf{I}_{k-1}\big(\pi(\mathbf{T}(\xi)\,\mathbf{p}_i)\big),
 \qquad
@@ -50,9 +51,9 @@ $$
 \qquad
 \mathbf{J}_i = \nabla\delta\mathbf{I}(0,\mathbf{u}_i)\in\mathbb{R}^{16\times6},
 $$
-with the chain rule
+with the chain rule, in which the minus sign comes from the reference patch being subtracted in the residual,
 $$
-\frac{\partial\delta\mathbf{I}}{\partial\xi} = \frac{\partial \mathbf{I}_{k-1}(\mathbf{a})}{\partial\mathbf{a}}\bigg|_{\mathbf{a}=\mathbf{u}_i}
+\frac{\partial\delta\mathbf{I}}{\partial\xi} = -\frac{\partial \mathbf{I}_{k-1}(\mathbf{a})}{\partial\mathbf{a}}\bigg|_{\mathbf{a}=\mathbf{u}_i}
 \frac{\partial \pi(\mathbf{b})}{\partial\mathbf{b}}\bigg|_{\mathbf{b}=\mathbf{p}_i}
 \frac{\partial \mathbf{T}(\xi)}{\partial\xi}\bigg|_{\xi=0}\mathbf{p}_i .
 $$
@@ -146,5 +147,5 @@ def track_frame(frame, prev_frame, map_points, T_hat):
 
 1. C. Forster, M. Pizzoli, D. Scaramuzza. *SVO: Fast Semi-Direct Monocular Visual Odometry.* IEEE International Conference on Robotics and Automation (ICRA), 2014. [rpg.ifi.uzh.ch](https://rpg.ifi.uzh.ch/docs/ICRA14_Forster.pdf)
 2. G. Klein, D. W. Murray. *Parallel Tracking and Mapping for Small AR Workspaces.* ISMAR, 2007.
-3. S. Baker, I. Matthews. *Lucas-Kanade 20 Years On: A Unifying Framework.* International Journal of Computer Vision (printed as 2002 in the paper's reference list).
+3. S. Baker, I. Matthews. *Lucas-Kanade 20 Years On: A Unifying Framework.* International Journal of Computer Vision, 2004 (printed as 2002 in the SVO paper's reference list). [doi:10.1023/b:visi.0000011205.11775.fd](https://doi.org/10.1023/b:visi.0000011205.11775.fd)
 4. G. Vogiatzis, C. Hernandez. *Video-based, Real-Time Multi-View Stereo.* Image and Vision Computing 29(7), 2011.

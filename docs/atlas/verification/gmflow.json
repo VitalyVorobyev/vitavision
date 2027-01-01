@@ -1,0 +1,700 @@
+{
+  "slug": "gmflow",
+  "kind": "model",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "547d5a35838180ce804e04ad249dbc77af118fad4eef0489136ea90afb23853a",
+  "sources": [
+    {
+      "id": "xu2022-gmflow",
+      "cacheFile": "docs/papers/.cache/xu2022-gmflow.txt",
+      "cacheHash": "380b10ca1f11b5f212f64b658cef373730681a95aa4bab1fd9f0b30ae547722f"
+    },
+    {
+      "id": "xu2022-gmflow",
+      "cacheFile": "docs/papers/.cache/xu2022-gmflow.pdf",
+      "cacheHash": "7f306f1621387e96f3b5b66b50dc74b617b413c05721661e64eedbb0d42e12d8"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.txt",
+      "cacheHash": "ed6f0f2a658a8745f3409f6a8f3267e841a83e5fb8095f7200163f22840427ae"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.html",
+      "cacheHash": "e73a5945f553e9147ce592bba5346a546f3775026fd425170cf9dca6bcdc050e"
+    },
+    {
+      "id": "teed2020-raft",
+      "cacheFile": "docs/papers/.cache/teed2020-raft.pdf",
+      "cacheHash": "32526df4111c7521f1b523964594c65e0ccb6885bcb3f5680fb43fe197c4edeb"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.txt",
+      "cacheHash": "a0ca5fd014e05bbe8ba9e93b7ffe2dea5abd3de32907b51e5fd18e20eaf3059e"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.html",
+      "cacheHash": "de1dd4d1fe28c41acaa799340f0add0706c70b78461bb734bc5f9bc1de9260e6"
+    },
+    {
+      "id": "liu2021-swin",
+      "cacheFile": "docs/papers/.cache/liu2021-swin.pdf",
+      "cacheHash": "dfdc7631fe2a35bb5892080b9c0eeadc4432d55cf1856f84bc88802efa877a7c"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 49,
+    "derived": 11,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 3
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Dense flow as global matching of learned features",
+      "sourceQuote": "We completely revamp the dominant flow regression",
+      "sourceLocator": "§1, contributions",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input: two consecutive frames",
+      "sourceQuote": "Given two consecutive video frames I1 and I2 , we first",
+      "sourceLocator": "§3.1",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Regression from a cost volume ties the search range to its size",
+      "sourceQuote": "volutions. This requirement restricts the search space to a",
+      "sourceLocator": "§1",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Run time of iterative refinement grows linearly",
+      "sourceQuote": "a large number of sequential refinements introduce linearly",
+      "sourceLocator": "§2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "RAFT looks up correlations around the current estimate",
+      "sourceQuote": "We use the local neighborhood N (x0 )r to index from the correlation",
+      "sourceLocator": "§3.2",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Features F1, F2 in R^{HxWxD} from a shared convolutional network at 1/8",
+      "sourceQuote": "with a weight-sharing convolutional network, where H, W",
+      "sourceLocator": "§3.1; Fig. 2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "RAFT encoder with 128 instead of 256 output channels",
+      "sourceQuote": "sion is 128, while RAFT’s is 256. We stack 6 Transformer",
+      "sourceLocator": "§4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Fixed 2-D sine and cosine encoding as in DETR",
+      "sourceQuote": "and cosine positional encodings (following DETR [6]) to",
+      "sourceLocator": "§3.2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "6 blocks of self-attention, cross-attention, FFN",
+      "sourceQuote": "stacked self-, cross-attentions and feed-forward network",
+      "sourceLocator": "§3.2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Refinement at 1/4: warp, 8x8 windows (K = 8), 9x9 matching",
+      "sourceQuote": "we split to 8×8 local windows (each with 1/32 of the origi-",
+      "sourceLocator": "§3.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Learned convex upsampling of RAFT",
+      "sourceQuote": "the original image resolution, we use RAFT’s convex up-",
+      "sourceLocator": "§4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Single head, FFN expansion 4",
+      "sourceQuote": "expands the dimension by 4×. We only use a single head in",
+      "sourceLocator": "App. D",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 5, both directions, first argument query, second key and value",
+      "sourceQuote": "first input of T is query and the second is key and value.",
+      "sourceLocator": "Eq. 5 (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Swin windows with a fixed number of windows",
+      "sourceQuote": "window size, we split the feature to fixed number of local",
+      "sourceLocator": "§3.2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Windows H/K x W/K, shift (H/2K, W/2K), K = 2 at 1/8; cross-attention in the same windows",
+      "sourceQuote": "pendently. For every two consecutive local windows, we",
+      "sourceLocator": "§3.2 (fractions from the rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "C = F1 F2^T / sqrt D",
+      "sourceQuote": "avoid large values after the dot-product operation [43].",
+      "sourceLocator": "Eq. 1 (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Softmax over all frame-2 positions per frame-1 position",
+      "sourceQuote": "for each location in F1 with respect to all locations in F2 .",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Matched coordinate is the mean of the grid",
+      "sourceQuote": "weighted average of the 2D coordinates of pixel grid G ∈",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "V = G^ - G, printed with the enhanced features",
+      "sourceQuote": "is the optical flow prediction from the softmax layer, which",
+      "sourceLocator": "Eqs. 4, 7 (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "No learned weights in the matching layer",
+      "sourceQuote": "our softmax-based method is parameter-free (4.20M vs. 7.79M).",
+      "sourceLocator": "Table A caption",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Sub-pixel values",
+      "sourceQuote": "end training but also provide sub-pixel accuracy.",
+      "sourceLocator": "§3.1",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "V~ = softmax(F1 F1^T / sqrt D) V^",
+      "sourceQuote": "matched ones by measuring the feature self-similarity. This",
+      "sourceLocator": "Eq. 6 (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "The projections add 0.03M parameters",
+      "sourceQuote": "while only introducing additional 0.03M parameters. Replacing",
+      "sourceLocator": "Table A caption",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Propagation global at 1/8, 3x3 local at 1/4, weights shared",
+      "sourceQuote": "perform global attention at 1/8 resolution and local 3 × 3",
+      "sourceLocator": "App. D",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "1/8 flow upsampled to 1/4, second feature warped, residual learned",
+      "sourceQuote": "first upsample the previous 1/8 flow prediction to 1/4 res-",
+      "sourceLocator": "§3.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Same Transformer and propagation weights in the refinement",
+      "sourceQuote": "Note that here we share the Transformer and self-",
+      "sourceLocator": "§3.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Shared convolution with strides 1 and 2, as in TridentNet",
+      "sourceQuote": "but use a weight-sharing convolution with strides 1 and 2,",
+      "sourceLocator": "§3.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Loss of Eq. 8 over all predictions, gamma = 0.9",
+      "sourceQuote": "intermediate and final ones, and γ (set to 0.9) is the weight",
+      "sourceLocator": "Eq. 8 (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "RAFT uses gamma = 0.8",
+      "sourceQuote": "where we set γ = 0.8 in our experiments.",
+      "sourceLocator": "§3.4",
+      "sourceId": "teed2020-raft",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "AdamW",
+      "sourceQuote": "sampling [41] method. We use AdamW [27] as the opti-",
+      "sourceLocator": "§4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Chairs 100,000 iterations, batch 16, 4e-4",
+      "sourceQuote": "iterations, with a batch size of 16 and a learning rate of 4e-4.",
+      "sourceLocator": "§4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Things batch 8, 2e-4; ablations 200,000",
+      "sourceQuote": "for ablation experiments, with a batch size of 8 and a learn-",
+      "sourceLocator": "§4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Best model 800,000 on Things",
+      "sourceQuote": "800K iterations. For the final fine-tuning process on Sintel",
+      "sourceLocator": "§4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Augmentation mostly as RAFT, no occlusion augmentation",
+      "sourceQuote": "clusion augmentation, since no obvious improvement is ob-",
+      "sourceLocator": "App. D",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Sintel submission 200,000 iterations on KITTI, HD1K, Things, Sintel",
+      "sourceQuote": "200K iterations with a batch size of 8 and a learning rate of",
+      "sourceLocator": "§4.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "KITTI submission 100,000 from the Sintel model",
+      "sourceQuote": "train GMFlow for 100K iterations with a batch size of 8",
+      "sourceLocator": "§4.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Sintel train 1.08 / 2.48 px with one refinement after Chairs and Things; 4.7M parameters; 151 (66) ms",
+      "sourceQuote": "2.80 0.53 1.01 7.31 1.08 0.30 1.25 6.26 2.48 0.51 2.81 15.67 4.7 151 (66)",
+      "sourceLocator": "Table 3 (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "57 and 26 ms without refinement at 436x1024 on V100 and A100",
+      "sourceQuote": "GPU at Sintel resolution (436 × 1024). Our framework gains more speedup than RAFT",
+      "sourceLocator": "Table 3 and caption",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Matching can be split with an identical result, saving memory",
+      "sourceQuote": "save the memory consumption while having little influence",
+      "sourceLocator": "App. B",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Joint enhancement with cross-attention",
+      "sourceQuote": "their mutual dependencies, a natural choice is Transformer",
+      "sourceLocator": "§3.2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "9x9 local matching raises EPE from 6.67 to 19.88 px on Things val, clean",
+      "sourceQuote": "local 9 × 9 19.88",
+      "sourceLocator": "Table 2c",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Propagation: unmatched 15.54 to 10.39, matched 1.06 to 1.10 px on Sintel clean, no refinement",
+      "sourceQuote": "GMFlow (w/ prop.) Transformer softmax 0 1.89 1.10 10.39 3.13 1.98 15.52 4.23",
+      "sourceLocator": "Tables 2d, A",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Forward-backward occlusion check, one example shown",
+      "sourceQuote": "occlusion detection with forward-backward consistency check.",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "KITTI 2015 test F1-all 9.32 % all, 3.80 % non-occluded",
+      "sourceQuote": "Table 6. Comparisons on KITTI test set. The metric is F1-all.",
+      "sourceLocator": "Table 6 (rendered page)",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "KITTI 2015 train after Chairs and Things: 7.77 px, 23.40 %",
+      "sourceQuote": "GMFlow 7.77 23.40 0.74 2.19 20.34",
+      "sourceLocator": "Table 4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Sintel test 1.74 / 2.90 px, two frames",
+      "sourceQuote": "GMFlow 1.74 0.65 10.56 2.90 1.32 15.80",
+      "sourceLocator": "Table 5",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Reference 1: GMFlow, arXiv 2111.13680",
+      "sourceQuote": "arXiv:2111.13680v4 [cs.CV] 17 Jul 2022",
+      "sourceLocator": "p. 1",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Reference 3: Swin Transformer",
+      "sourceQuote": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+      "sourceLocator": "p. 1",
+      "sourceId": "liu2021-swin",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Prerequisites optical-flow, attention-mechanism, transformer",
+      "sourceQuote": "[43], which is particularly suitable for modeling the mutual",
+      "sourceLocator": "§3.2",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c020",
+      "claim": "Forward flow in feature cells: p goes to p + V(p)",
+      "sourceQuote": "the difference between the corresponding pixel coordinates",
+      "sourceLocator": "Eq. 4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "snippet recovers a known shift (+3, +2) with this sign"
+    },
+    {
+      "id": "c023",
+      "claim": "Backward flow softmax(C^T) G - G; the softmax is applied again after the transpose",
+      "sourceQuote": "by transposing the global correlation matrix without requiring to",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "equals the run with exchanged frames to 2e-14; rows of M^T summed to 0.12-1.91"
+    },
+    {
+      "id": "c027",
+      "claim": "NumPy sketch of matching, backward flow and propagation",
+      "sourceQuote": "weighted average of the 2D coordinates of pixel grid G ∈",
+      "sourceLocator": "Eqs. 1-7",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "run as printed: equals independent loops to 2e-14; finite for feature scale 1e4, D = 1 and a 1x1 map; constant features give the grid centre"
+    },
+    {
+      "id": "c028",
+      "claim": "p + V^(p) stays inside frame 2; p + V~(p) can lie outside",
+      "sourceQuote": "weighted average of the 2D coordinates of pixel grid G ∈",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "convex combination of grid coordinates; constant flow of 5 cells under propagation leaves the grid"
+    },
+    {
+      "id": "c029",
+      "claim": "Two separated peaks give a position between them",
+      "sourceQuote": "weighted average of the 2D coordinates of pixel grid G ∈",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "two equal matches at x = 6 and 20 give x = 13.0"
+    },
+    {
+      "id": "c030",
+      "claim": "No test for unmatched pixels in the propagation weights",
+      "sourceQuote": "matched ones by measuring the feature self-similarity. This",
+      "sourceLocator": "Eq. 6",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "weights depend on frame-1 features only"
+    },
+    {
+      "id": "c033",
+      "claim": "9x9 window bounds the matched residual to 4 cells, 16 px per component",
+      "sourceQuote": "nal image resolution) in the Transformer and perform a 9×9",
+      "sourceLocator": "§3.4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "(9-1)/2 = 4; 4 x 4 = 16"
+    },
+    {
+      "id": "c046",
+      "claim": "448x1024 gives 7168 positions and about 206 MB in 32-bit floats",
+      "sourceQuote": "is 448 × 1024, and the features are downsampled by 8×.",
+      "sourceLocator": "Table B caption",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "56 x 128 = 7168; 7168^2 x 4 = 205.5e6 bytes"
+    },
+    {
+      "id": "c047",
+      "claim": "The paper reports no FLOPs or memory use",
+      "sourceQuote": "We analyze the computational complexities of core com-",
+      "sourceLocator": "App. B",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "absence claim: text search finds no FLOP count and no memory figure"
+    },
+    {
+      "id": "c051",
+      "claim": "Table 2c is without propagation and refinement",
+      "sourceQuote": "GMFlow (w/o prop.) Transformer softmax 0 2.28 1.06 15.54 3.44 1.95 19.50 4.20",
+      "sourceLocator": "Table A; Table 2a",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "the 6.67 / 2.28 / 3.44 model of Table 2a is the row without propagation in Table A"
+    },
+    {
+      "id": "c057",
+      "claim": "The full correlation must fit in memory or be split",
+      "sourceQuote": "save the memory consumption while having little influence",
+      "sourceLocator": "App. B",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "follows from HW x HW entries and the sequential variant"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c061",
+      "claim": "Repository haofeixu/gmflow, Apache-2.0, commit b5123431164d; separate checkpoints with and without refinement; README names unimatch; no licence for the weights",
+      "location": "frontmatter; # Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "haofeixu/gmflow@b512343",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": null,
+      "note": "checked: GitHub API (not a fork, head of main), README, scripts/evaluate.sh",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "haofeixu/gmflow@b512343: README, LICENSE, scripts/evaluate.sh",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c062",
+      "claim": "Official code: channels (x, y), bilinear 1/8 to 1/4 times 2, zeros outside in the warp, out-of-image cells masked, flow detached, position encoding per window, FFN 256-1024-128, two 128x128 projections with bias",
+      "location": "# Architecture",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "haofeixu/gmflow@b512343",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": null,
+      "note": "checked in the code; the page attributes all of it to the official code",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "haofeixu/gmflow@b512343: gmflow/{geometry,gmflow,matching,transformer,utils}.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "Official code: invalid pixels and flow of 400 px or more left out of the loss, weight decay 1e-4, clipping 1.0, one-cycle schedule; the 1/4 stage runs per direction",
+      "location": "# Architecture, Training",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": "haofeixu/gmflow@b512343",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": null,
+      "note": "checked in the code",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "haofeixu/gmflow@b512343: loss.py, main.py, gmflow/gmflow.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "First version: occluded if |f + b_w| > 0.01(|f| + |b_w|) + 0.5 with the warped backward flow on both sides",
+      "location": "# Assessment, Strengths",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": null,
+      "sourceLocator": "haofeixu/gmflow@b512343: gmflow/geometry.py",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": null,
+      "note": "the code takes the magnitude of the unwarped backward flow on the right-hand side",
+      "proposedFix": "|b| on the right-hand side",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/gmflow.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "First version: occlusion is the main weakness the authors name",
+      "location": "# Assessment, Limitations",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Our framework still has room for future improvement in",
+      "sourceLocator": "§4.5",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "the authors name occluded regions and generalisation, without an order of weight",
+      "proposedFix": "a weakness",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/gmflow.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "First version: the authors point to larger and more varied training sets",
+      "location": "# Assessment, Limitations",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Fortunately, there are many large-scale datasets available",
+      "sourceLocator": "§4.5",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "\"more varied\" is not in the paper",
+      "proposedFix": "name the datasets",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/gmflow.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "First version: weak transfer to KITTI stated without the compared value",
+      "location": "# Assessment, Limitations",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "RAFT 5.32 17.46 0.67 1.58 13.68",
+      "sourceLocator": "Table 4",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "no reference for \"weak\"",
+      "proposedFix": "add RAFT: 5.32 px, 17.46 %",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/gmflow.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "First version: higher Sintel test error than warm-started RAFT, without its values",
+      "location": "# Assessment, Limitations",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "RAFT† [41] 1.61 0.62 9.65 2.86 1.41 14.68",
+      "sourceLocator": "Table 5",
+      "sourceId": "xu2022-gmflow",
+      "quoteVerified": true,
+      "note": "no number for the comparison",
+      "proposedFix": "add 1.61 and 2.86 px",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/gmflow.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Full verification against the PDF (equations and tables read as rendered pages). Findings describe the page as first written; the page is corrected. Snippet run as printed; code facts checked at the pinned commit."
+}

@@ -1,0 +1,753 @@
+{
+  "slug": "butler2012-sintel",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "ebbaebc512efc73e60370364fad65574835ac3aa4cfc928f87d658b160c7c0b9",
+  "sources": [
+    {
+      "id": "butler2012-sintel",
+      "cacheFile": "docs/papers/.cache/butler2012-sintel.txt",
+      "cacheHash": "ccbb4694cf3934ed56ee38c172d7e327aa325c3ab6c4689fe126a4ec96099044"
+    },
+    {
+      "id": "butler2012-sintel",
+      "cacheFile": "docs/papers/.cache/butler2012-sintel.pdf",
+      "cacheHash": "e3e788899d0bf499cf83e933ec2d8f83ab3303d4a001fcdbc198c295e389bdf7"
+    },
+    {
+      "id": "dosovitskiy2015-flownet",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2015-flownet.txt",
+      "cacheHash": "16592a8a468c914dfae5a330feed1ce992c41d82bf90570abcb2d42c90131a34"
+    },
+    {
+      "id": "dosovitskiy2015-flownet",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2015-flownet.pdf",
+      "cacheHash": "bcab5300942f832b724a619bee2af87c80a5cea946a864e5e344d82a83b7d8d9"
+    },
+    {
+      "id": "sun2018-pwc-net",
+      "cacheFile": "docs/papers/.cache/sun2018-pwc-net.txt",
+      "cacheHash": "4e17bad84e63c39d150ac2c33768fcb338428389d7757d40dd4180d8d010faee"
+    },
+    {
+      "id": "sun2018-pwc-net",
+      "cacheFile": "docs/papers/.cache/sun2018-pwc-net.pdf",
+      "cacheHash": "1a973af53382a093483df5e46d3caba4699dbb48e3980ba4a72c8ac84f2456b0"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 69,
+    "derived": 9,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Derived from the open film Sintel, made in Blender",
+      "sourceQuote": "Sintel [2]. It contains richly varied motion, illumination, scene structure, mate-",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "No sensor measures scene motion; manual labelling impractical and inaccurate",
+      "sourceQuote": "direct measurements of scene motion, and manual labeling is both impractical",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Motion vectors from Blender's modified motion-blur pipeline",
+      "sourceQuote": "Blender’s internal motion blur pipeline to give us accurate motion vectors at",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C1 new data set",
+      "sourceQuote": "a new data set based on an open source animated film; 2) an analysis of the",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C2 representative of natural movies",
+      "sourceQuote": "statistical properties of the data suggesting it is suﬃciently representative of",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C3, C4 measures and comparison",
+      "sourceQuote": "natural movies to be useful; 3) new evaluation measures; 4) an initial comparison",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C5 evaluation website",
+      "sourceQuote": "current ranking and analysis of methods [8].",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Clips selected where flow is well defined",
+      "sourceQuote": "meaningful ﬂow ﬁelds. Consequently, we selected “clips” where the optical ﬂow is",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Hair replaced by opaque strands",
+      "sourceQuote": "replaced such hair with opaque strands. The resulting frames are still visually",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Transparency excluded",
+      "sourceQuote": "Transparency. Like all previous optical ﬂow evaluations, we exclude trans-",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Released with the training set: forward flow, occlusion boundary masks, unmatched masks, invalid maps",
+      "sourceQuote": "image visualizations), occlusion boundary masks, unmatched pixel masks, and",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Albedo pass",
+      "sourceQuote": "Albedo. The simplest pass has roughly piecewise constant colors with no il-",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Albedo keeps brightness constancy except at occlusions",
+      "sourceQuote": "it adheres to brightness constancy everywhere except at occlusion regions.",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Clean pass",
+      "sourceQuote": "Clean. This pass adds complexity by introducing illumination of various kinds.",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Final pass: atmosphere, depth-of-field blur, motion blur, colour correction",
+      "sourceQuote": "leased ﬁlm. Beyond the Clean pass it adds atmospheric eﬀects, depth of ﬁeld",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "35 clips, six shorter; 50 frames, 49 flow fields",
+      "sourceQuote": "action sequences, each sequence is 50 frames long, giving 49 ﬂow ﬁelds per clip.",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "23 training and 12 test clips",
+      "sourceQuote": "These clips were split into a training set of 23 clips and a test set of 12 clips.",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "1064 training and 564 test frames",
+      "sourceQuote": "statistics to the training set. In total, the data set contains 1064 training and",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "1628 frames of ground truth flow, 100 times Middlebury",
+      "sourceQuote": "provides 1628 frames of ground truth ﬂow (100 times Middlebury) in separate",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "1024x436",
+      "sourceQuote": "can render Sintel frames at any spatial resolution, we render at 1024 × 436 to",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "8-bit PNG, 24 fps",
+      "sourceQuote": "564 test frames. The images are saved as 8-bit PNG ﬁles and the frame rate is",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "1,041 training image pairs in FlowNet",
+      "sourceQuote": "Sintel is the largest dataset available (1,041 training image",
+      "sourceLocator": "§4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Perturbation: offsets in [-0.1, 0.1] m every 10 frames, camera and stationary objects",
+      "sourceQuote": "∈ [−0.1, +0.1] meter equivalents were added along all dimensions to the location",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "1.48 px unperturbed, Classic+NL-Fast, Final",
+      "sourceQuote": "error computed on the unperturbed sequences is 1.48 pixels. On the perturbed",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "1.63 px perturbed",
+      "sourceQuote": "sequences it is 1.63 pixels. A cheating attempt (where one were to submit the",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "2.78 px for a cheating attempt",
+      "sourceQuote": "error of 2.78 pixels. We believe that publishing the results on the perturbed",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Physics violations; caution",
+      "sourceQuote": "using this dataset to train and evaluate algorithms that are strongly reliant on",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Ranking by EPE over all test sequences, per challenge",
+      "sourceQuote": "these according to average endpoint error (EPE) across all test sequences. The",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Unmatched: seen in one image of a pair but not in the other",
+      "sourceQuote": "ed” pixels seen in one image in a pair but not in the other (Fig. 3). With large",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "§6: pixel appears only in the first of two frames",
+      "sourceQuote": "unmatched regions where a pixel appears only in the ﬁrst of two adjacent frames;",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "d10 <= 10, d10-60, d60 >= 60; s10, s10-40, s40",
+      "sourceQuote": "occlusion boundary; d10-60: 10-60 pixels; d60: ≥ 60 pixels; s10: speed ≤ 10 ppf; s10-40:",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "140 px is only the end of the axis of Fig. 6",
+      "sourceQuote": "truncate the x-axis at 140 pixels, where the number of pixels per bin becomes",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Depth boundaries: depth gradient over depth",
+      "sourceQuote": "elements. We compute depth boundaries by thresholding the depth gradient di-",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Union, then intersection with flow gradient >= 2 ppf",
+      "sourceQuote": "ﬂow ﬁeld (threshold=2ppf). See Fig. 3 for an example.",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Unmatched pixels not used for the boundaries",
+      "sourceQuote": "large inter-frame motion and are not used in computing the motion boundaries",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Unmatched pixels excluded near boundaries",
+      "sourceQuote": "aries we exclude unmatched pixels. To get a full picture of the diﬃculty caused",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Nearly 8.5% of the pixels are unmatched",
+      "sourceQuote": "motions, these are common and we ﬁnd that nearly 8.5% of the pixels in Sintel",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Submission: 564 frames, subsampling by a factor of 10",
+      "sourceQuote": "sparse, consistent subsampling to reduce the amount of data by a factor of 10.",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "73 methods listed on Middlebury",
+      "sourceQuote": "evaluation and ranking of methods [1]. At the time of writing 73 optical ﬂow",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Middlebury sequences mostly 8 frames",
+      "sourceQuote": "Sequence Length. Most of the Middlebury sequences are 8 frames long, with",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Middlebury motion up to 12 ppf real, 35 synthetic",
+      "sourceQuote": "frame (ppf) in the real imagery and 35 ppf in the synthetic) most are quite small.",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Sintel maximum well over 100 ppf",
+      "sourceQuote": "maximum ﬂow velocity is well over 100 ppf. This exposes limitations of current",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "548x388 to 640x480, Yosemite 316x252",
+      "sourceQuote": "Image Resolution. Middlebury images range from 548 × 388 to 640 × 480",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "45% to 100% more pixels",
+      "sourceQuote": "pixel data. Consequently each Sintel frame has 45% − 100% more pixels than",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "More than two orders of magnitude more flow data",
+      "sourceQuote": "more than two orders of magnitude more ﬂow data than the Middlebury dataset.",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Does not claim to represent all natural movies",
+      "sourceQuote": "is representative of all “natural” movies. Rather, we argue that it is suﬃciently",
+      "sourceLocator": "§5",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "1473 Lookalike frames, six clusters",
+      "sourceQuote": "data set. In total, the Lookalike data consists of 1473 frames, uniformly scaled",
+      "sourceLocator": "§5",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "KL divergence 0.058 and 0.176",
+      "sourceQuote": "smaller than from Middlebury to the Lookalikes (0.176). Overall, both diﬀer-",
+      "sourceLocator": "§5",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Power spectrum slopes -2.27, -2.36, -2.17",
+      "sourceQuote": "direction of −2.27 for Sintel, −2.36 for the Lookalikes, and −2.17 for Middlebury.",
+      "sourceLocator": "§5",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Kurtosis 58.61, 49.94, 23.93",
+      "sourceQuote": "closer than Middlebury (23.93) to the Lookalike sequences (49.94).",
+      "sourceLocator": "§5",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Flow statistics use estimated flow (Classic+NL-Fast)",
+      "sourceQuote": "Classic+NL-Fast method. We argue that, if the statistics of the computed ﬂow",
+      "sourceLocator": "§5",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Middlebury rank 13/65, 32, 50, 67, 33",
+      "sourceQuote": "publicly available methods: Classic+NL [17] (Middlebury rank = 13/65), rep-",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Middlebury EPE 0.32, 0.4, 0.41, 0.5",
+      "sourceQuote": "dlebury: Classic+NL=0.32, H-L1=0.4, Classic++=0.41, and LDOF=0.5. Their",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table 1 LDOF Final",
+      "sourceQuote": "Final                 9.15 5.11 42.45 11.13 8.64 8.59 1.49 4.84 57.33",
+      "sourceLocator": "Table 1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table 1 Classic+NL Final",
+      "sourceQuote": "Final                 9.18 4.87 44.60 11.64 8.88 8.09 1.11 4.50 60.31",
+      "sourceLocator": "Table 1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table 1 HS Final",
+      "sourceQuote": "Final                 9.64 5.49 43.83 12.27 9.58 8.13 1.88 5.34 58.29",
+      "sourceLocator": "Table 1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table 1 H-L1 Final",
+      "sourceQuote": "Final                11.95 7.41 49.52 13.89 11.90 10.85 1.16 7.97 74.80",
+      "sourceLocator": "Table 1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Below 0.5 px on Middlebury, about 10 px here, 20-fold",
+      "sourceQuote": "pixels on MPI-Sintel; a 20-fold increase. In unmatched regions we observe EPEs",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Albedo generally worse than Clean",
+      "sourceQuote": "pass, results for this pass are generally worse than on the Clean pass. The images",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "H-L1 is the exception for Final against Clean",
+      "sourceQuote": "generally much more challenging than the Clean pass. The one exception is H-L1,",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "All fail fairly catastrophically above 40 ppf",
+      "sourceQuote": "methods also all fail fairly catastrophically for speeds above 40 ppf. It may be",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "LDOF best on Final",
+      "sourceQuote": "Overall LDOF performs the best on the challenging Final pass, Fig. 7 shows some",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Fig. 7 EPE values",
+      "sourceQuote": "ﬁelds. Left to right: EPE: 1.57, 2.30, 6.00, 38.41.",
+      "sourceLocator": "Fig. 7",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Possible extensions: resolution, rolling shutter, stereo, depth",
+      "sourceQuote": "levels of motion blur, with additional degradations such as rolling shutter eﬀects,",
+      "sourceLocator": "§7",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "sun2010-secrets, horn1981: evaluated baselines, no relation",
+      "sourceQuote": "reimplemented in [17]; and Anisotropic Huber-L1 Flow (H-L1) [19] (rank=33), a",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Rank 67 against a total of 65",
+      "sourceQuote": "placement optical ﬂow; Horn and Schunck (HS) [18] (rank=67), a classic method",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "49 clips in the caption of Fig. 4",
+      "sourceQuote": "Representative frames for 5 out of the 49 clips are shown.",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "§6 introduces five methods, §1 says six",
+      "sourceQuote": "with six publicly available algorithms. Because the test data is much richer than",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "§1 camera and object motion, §4 stationary objects",
+      "sourceQuote": "the evaluation sequences with slightly modiﬁed camera and object motion. This",
+      "sourceLocator": "§1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c022",
+      "claim": "1064-23 = 1041 and 564-12 = 552 pairs, 1593 in total",
+      "sourceQuote": "1064 training and",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "one flow field per consecutive pair (49 per 50 frames); arithmetic correct"
+    },
+    {
+      "id": "c034",
+      "claim": "Later tables have d60-140 and matched-only distance columns",
+      "sourceQuote": "Final matched unmatched d0−10 d10−60 d60−140 s0−10 s10−40 s40+",
+      "sourceLocator": "Table 2",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "six rows fitted: in every row the matched EPE lies inside the range of the d columns and the overall EPE lies above it or outside a common mix (best mix misses by 1.67 px against 0.08 px for matched)"
+    },
+    {
+      "id": "c054",
+      "claim": "Estimated speeds end near 100-135 ppf, ground truth reaches 300",
+      "sourceQuote": "the ground truth optical ﬂow for Sintel.",
+      "sourceLocator": "Fig. 5 caption",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "read from the rendered plot: Lookalikes about 125, Sintel about 135, dashed curve to the end of the axis at 300"
+    },
+    {
+      "id": "c063",
+      "claim": "LDOF and H-L1 are exceptions to that",
+      "sourceQuote": "Albedo                7.43 3.18 42.27  9.53 6.64 7.15 1.02 2.57 50.83",
+      "sourceLocator": "Table 1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "7.43<7.59 and 12.63<12.67, the other four methods the other way: correct"
+    },
+    {
+      "id": "c067",
+      "claim": "HS beats the robust methods on the largest motions: cases by pass",
+      "sourceQuote": "One surprise is that HS performed respectably well, even beating the",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "s40 column compared per pass: the note's list of cases is correct"
+    },
+    {
+      "id": "c071",
+      "claim": "548 is probably 584",
+      "sourceQuote": "Image Resolution. Middlebury images range from 548 × 388 to 640 × 480",
+      "sourceLocator": "§3",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "1024x436 over 548x388 = 2.10, over 584x388 = 1.97, over 640x480 = 1.45: 584 fits the stated 45-100%"
+    },
+    {
+      "id": "c072",
+      "claim": "Table 1 implies 10.8 to 10.9% unmatched",
+      "sourceQuote": "EPE match unmatch d10 d10-60 d60 s10 s10-40 s40",
+      "sourceLocator": "Table 1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "recomputed: 0.1078 to 0.1087 in 18 rows"
+    },
+    {
+      "id": "c073",
+      "claim": "The d and s columns are taken over all pixels",
+      "sourceQuote": "EPE match unmatch d10 d10-60 d60 s10 s10-40 s40",
+      "sourceLocator": "Table 1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "minimax fit of fixed shares to the overall EPE: 0.011 px (d), 0.005 px (s); to the matched EPE: 3.8 px and 0.56 px"
+    },
+    {
+      "id": "c078",
+      "claim": "Not stated: EPE formula, file format, meaning of invalid maps, depth threshold, clip names, run times",
+      "sourceQuote": "Further details about the image generation are given in",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "whole paper searched; it has no appendix and defers details to [4]"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c079",
+      "claim": "First version: clip lengths and release size show that 1064 and 564 count images",
+      "location": "Count caveat",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "action sequences, each sequence is 50 frames long, giving 49 ﬂow ﬁelds per clip.",
+      "sourceLocator": "§4",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "six clips have unknown length, so the paper's counts fit both readings (29 x 50 + 178 or 29 x 49 + 207); FlowNet's 1,041 decides",
+      "proposedFix": "say that the paper does not decide",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c080",
+      "claim": "First version: the d columns \"may include unmatched pixels\"; the s columns are not discussed",
+      "location": "Misprints 4",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "EPE match unmatch d10 d10-60 d60 s10 s10-40 s40",
+      "sourceLocator": "Table 1",
+      "sourceId": "butler2012-sintel",
+      "quoteVerified": true,
+      "note": "the fit shows that both groups include them",
+      "proposedFix": "state the result of the fit",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "d60 has no upper limit here, while later tables use d60-140 and matched pixels",
+      "location": "Measures",
+      "sourceQuote": "truncate the x-axis at 140 pixels, where the number of pixels per bin becomes",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "proposedFix": "added below the table of measures",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The exclusion of unmatched pixels near boundaries fits Fig. 6 but not Table 1",
+      "location": "Motion boundaries",
+      "sourceQuote": "small to provide meaningful results. In computing error near motion bound-",
+      "sourceLocator": "§6",
+      "sourceId": "butler2012-sintel",
+      "proposedFix": "added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Verified at ingestion against the PDF (equations, tables and figures read as rendered pages; table rows also compared by script). Mismatch findings and omissions describe the note as first written; the note is corrected. Column contents of Table 1 decided by a fit of fixed pixel shares."
+}

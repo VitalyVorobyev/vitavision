@@ -1,0 +1,911 @@
+{
+  "slug": "flownet",
+  "kind": "model",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9bd524c34630f1755727c5fabfc0c7d5b2a8d8f9f1599cbf9464a68a604339ab",
+  "sources": [
+    {
+      "id": "dosovitskiy2015-flownet",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2015-flownet.txt",
+      "cacheHash": "16592a8a468c914dfae5a330feed1ce992c41d82bf90570abcb2d42c90131a34",
+      "reason": "source_version_mismatch: the cache is arXiv v2; the index entry gives the ICCV 2015 venue and DOI"
+    },
+    {
+      "id": "dosovitskiy2015-flownet",
+      "cacheFile": "docs/papers/.cache/dosovitskiy2015-flownet.pdf",
+      "cacheHash": "bcab5300942f832b724a619bee2af87c80a5cea946a864e5e344d82a83b7d8d9",
+      "reason": "source_version_mismatch: the cache is arXiv v2; the index entry gives the ICCV 2015 venue and DOI"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.txt",
+      "cacheHash": "7652680b25a564c02929e53e135f221048e13a2f2a19d147863b62ac1d44f739"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.html",
+      "cacheHash": "52366eaf4615ec1ab098106cc1b37ee82b53d3120ea765752323b00c88d44589"
+    },
+    {
+      "id": "long2015-fcn",
+      "cacheFile": "docs/papers/.cache/long2015-fcn.pdf",
+      "cacheHash": "c6396bd8405157633a81da8d38bfd15fe8cf804d03fa37d7f0a022451149c372"
+    },
+    {
+      "id": "sun2018-pwc-net",
+      "cacheFile": "docs/papers/.cache/sun2018-pwc-net.txt",
+      "cacheHash": "4e17bad84e63c39d150ac2c33768fcb338428389d7757d40dd4180d8d010faee"
+    },
+    {
+      "id": "sun2018-pwc-net",
+      "cacheFile": "docs/papers/.cache/sun2018-pwc-net.pdf",
+      "cacheHash": "1a973af53382a093483df5e46d3caba4699dbb48e3980ba4a72c8ac84f2456b0"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 66,
+    "derived": 10,
+    "mismatch": 5,
+    "not-in-source": 1,
+    "unverifiable": 6
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Dense flow regressed by a CNN trained end to end on pairs with ground truth",
+      "sourceQuote": "of image pairs and ground truth flows, we train a network",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Compared methods use handcrafted matching, aggregation or interpolation",
+      "sourceQuote": "any handcrafted methods for aggregation, matching and in-",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Authors state no earlier work estimated flow with CNNs",
+      "sourceQuote": "While there has been no work on estimating optical flow",
+      "sourceLocator": "§3, p. 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "FlowNetS reads both images stacked as one input",
+      "sourceQuote": "A simple choice is to stack both input images together",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "FlowNetC processes the images separately and compares features in a correlation layer",
+      "sourceQuote": "tical processing streams for the two images and to combine",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "No fully connected layers, arbitrary input size",
+      "sourceQuote": "to take images of arbitrary size as input. Convolutional fil-",
+      "sourceLocator": "§5.1, p. 5",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Bilinear upsampling of the flow or variational refinement",
+      "sourceQuote": "computationally less expensive bilinear upsampling to full",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Nine convolutional layers, six with stride 2, ReLU after each",
+      "sourceQuote": "different networks consistent: they have nine convolutional",
+      "sourceLocator": "§5.1, p. 5",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Layer table: filters 7x7, 5x5, 5x5, then 3x3",
+      "sourceQuote": "3 × 3 starting from the fourth layer. The number of feature",
+      "sourceLocator": "§5.1, p. 5; Fig. 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Layer table: output sizes 192x256 to 6x8, channels 64 to 1024",
+      "sourceQuote": "Figure 2. The two network architectures: FlowNetSimple (top) and FlowNetCorr (bottom).",
+      "sourceLocator": "Fig. 2, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "FlowNetC: two identical streams to conv3; 441 + 32 = 473 channels enter conv3_1; 32-channel 1x1 convolution of the first image conv3",
+      "sourceQuote": "Figure 2. The two network architectures: FlowNetSimple (top) and FlowNetCorr (bottom).",
+      "sourceLocator": "Fig. 2, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 1, sum over o in [-k,k]^2 of <f1(x1+o), f2(x2+o)>",
+      "sourceQuote": "patches. The ’correlation’ of two patches centered at x1 in",
+      "sourceLocator": "Eq. 1, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "K = 2k+1; no trainable weights",
+      "sourceQuote": "with other data. For this reason, it has no trainable weights.",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Cost c K^2 multiplications per pair",
+      "sourceQuote": "Computing c(x1 , x2 ) involves c · K 2 multiplications.",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "All pairs too expensive",
+      "sourceQuote": "ward and backward passes intractable. Thus, for computa-",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Maximum displacement d; strides s1, s2",
+      "sourceQuote": "strides s1 and s2 , to quantize x1 globally and to quantize x2",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "k=0, d=20, s1=1, s2=2",
+      "sourceQuote": "FlowNetC we chose the parameters k = 0, d = 20, s1 = 1,",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Paper output size w x h x D^2 with D = 2d+1, without a stride",
+      "sourceQuote": "of size D := 2d + 1, by limiting the range of x2 . We use",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Upconvolution = unpooling + convolution",
+      "sourceQuote": "ing of unpooling (extending the feature maps, as opposed to",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Four steps, each doubling the resolution",
+      "sourceQuote": "step increases the resolution twice. We repeat this 4 times,",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Table: deconv5..2 with 512, 256, 128, 64 channels, conv5_1, conv4_1, conv3_1, conv2 and flow5..3; predictions flow5, flow4, flow3, final",
+      "sourceQuote": "Figure 3. Refinement of the coarse feature maps to the high reso-",
+      "sourceLocator": "Fig. 3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Text gives no filter sizes for this part",
+      "sourceQuote": "The main ingredient are ‘upconvolutional’ layers, consist-",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "+v: Brox and Malik without the matching term",
+      "sourceQuote": "we use the variational approach from [6] without the match-",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "20 coarse-to-fine iterations from 1/4, then 5 at full resolution",
+      "sourceQuote": "and then use the coarse to fine scheme with 20 iterations to",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "alpha = exp(-lambda b^kappa), b boundary strength; lambda, kappa not given",
+      "sourceQuote": "ness coefficient by α = exp(−λb(x, y)κ ), where b(x, y)",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Loss is the EPE averaged over all pixels",
+      "sourceQuote": "tion. It is the Euclidean distance between the predicted flow",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Adam, beta 0.9 and 0.999, batch 8",
+      "sourceQuote": "in [22]: β1 = 0.9 and β2 = 0.999. Since, in a sense, every",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "1e-4, halved every 100k after 300k",
+      "sourceQuote": "and then divide it by 2 every 100k iterations after the first",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "FlowNetC warm-up 1e-6 to 1e-4 over 10k",
+      "sourceQuote": "to reach λ = 1e−4 after 10k iterations and then follow the",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "8, 194 and 1,041 pairs in Middlebury, KITTI, Sintel",
+      "sourceQuote": "Sintel              1,041           1,041                   100%",
+      "sourceLocator": "Table 1, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "964 Flickr images 1024x768; 809 chair types, 62 views",
+      "sourceQuote": "ground objects we use 809 chair models from the dataset of",
+      "sourceLocator": "Suppl. §2, p. 11; §4.2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "16 to 24 chairs; cut into four 512x384 pairs",
+      "sourceQuote": "image into 4 quarters, resulting in 4 image pairs of size",
+      "sourceLocator": "Suppl. §2, pp. 11-12",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Affine motion; chair motion relative to the background",
+      "sourceQuote": "chairs’ transformations are relative to the background trans-",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Flow and occlusion maps rendered",
+      "sourceQuote": "we render the second image, the optical flow and occlusion",
+      "sourceLocator": "§4.2, p. 5",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "22,872 pairs, 22,232 training, 640 test",
+      "sourceQuote": "we split the Flying Chairs dataset into 22, 232 training and",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Motion parameters match roughly the displacements of Sintel",
+      "sourceQuote": "lation vector. We aim to roughly match the displacement",
+      "sourceLocator": "Suppl. §2, p. 11",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Augmentation: 20% translation, 17 deg, scale 0.9 to 2.0, noise, brightness, contrast, colour, gamma; smaller relative transformation",
+      "sourceQuote": "[−17◦ , 17◦ ]; scaling from [0.9, 2.0]. The Gaussian noise",
+      "sourceLocator": "§4.3, p. 5",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Without augmentation EPE on Sintel rises by roughly 2 px",
+      "sourceQuote": "results in an EPE increase of roughly 2 pixels when testing",
+      "sourceLocator": "§5.3, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Fine-tuning on Clean and Final together, 1e-6, several thousand iterations",
+      "sourceQuote": "λ = 1e−6 for several thousand iterations. For best perfor-",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "908/133 split, then the whole set",
+      "sourceQuote": "training and 133 validation pairs.",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Test scale: 1.25 for FlowNetC, none for FlowNetS",
+      "sourceQuote": "each network for all tasks. For FlowNetS we do not upscale,",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Row EpicFlow: every cell, pass, split and time",
+      "sourceQuote": "EpicFlow [30]       2.40     4.12    3.70     6.29      3.47    3.8    0.31     3.24      0.39    3.55       2.94     16      -",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Row FlowNetS: every cell, pass, split and time",
+      "sourceQuote": "FlowNetS            4.50     7.42    5.45     8.43      8.26      -    1.09    13.28        -       -        2.71      -    0.08",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Row FlowNetS+v: every cell, pass, split and time",
+      "sourceQuote": "FlowNetS+v          3.66     6.45    4.76     7.67      6.50      -    0.33     3.87        -       -        2.86      -    1.05",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Row FlowNetC: every cell, pass, split and time",
+      "sourceQuote": "FlowNetC            4.31     7.28    5.87     8.81      9.35      -    1.15    15.64        -       -        2.19      -    0.15",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Row FlowNetC+v: every cell, pass, split and time",
+      "sourceQuote": "FlowNetC+v          3.57     6.27    5.25     8.01      7.45      -    0.34     3.92        -       -        2.61      -    1.12",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Row FlowNetS+ft: every cell, pass, split and time",
+      "sourceQuote": "FlowNetS+ft        (3.66) 6.96      (4.44) 7.76         7.52    9.1    0.98    15.20        -       -        3.04      -    0.08",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Row FlowNetS+ft+v: every cell, pass, split and time",
+      "sourceQuote": "FlowNetS+ft+v      (2.97) 6.16      (4.07) 7.22         6.07    7.6    0.32     3.84      0.47    4.58       3.03      -    1.05",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Row FlowNetC+ft: every cell, pass, split and time",
+      "sourceQuote": "FlowNetC+ft        (3.78) 6.85      (5.28) 8.51         8.79      -    0.93    12.33        -       -        2.27      -    0.15",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Row FlowNetC+ft+v: every cell, pass, split and time",
+      "sourceQuote": "FlowNetC+ft+v      (3.20) 6.08      (4.83) 7.88         7.31      -    0.33     3.81      0.50    4.52       2.67      -    1.12",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Trained on Sintel alone: roughly 1 px higher EPE on Sintel",
+      "sourceQuote": "Sintel has EPE roughly 1 pixel higher than the net trained",
+      "sourceLocator": "§5.3, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "38.67M and 39.17M parameters",
+      "sourceQuote": "#parameters (M) 38.67      39.17   162.49    1.2    8.75      4.08",
+      "sourceLocator": "PWC-Net Table 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Times on an NVIDIA GTX Titan, EpicFlow on a CPU",
+      "sourceQuote": "ing and testing of the networks we use an NVIDIA GTX Ti-",
+      "sourceLocator": "§5.2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "The paper names no code repository",
+      "sourceQuote": "For training CNNs we use a modified version of the",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Introduces the correlation layer",
+      "sourceQuote": "duce a ‘correlation layer’ that performs multiplicative patch",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "PWC-Net takes the correlation as matching cost",
+      "sourceQuote": "We define the matching cost as the correlation [15, 55] be-",
+      "sourceLocator": "PWC-Net §3, p. 4",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Chairs test: 2.19 and 2.71 against 2.94",
+      "sourceQuote": "can see that FlowNetC outperforms FlowNetS and that the",
+      "sourceLocator": "§5.2, p. 7; Table 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "LDOF is a variational method with a matching term",
+      "sourceQuote": "and combinatorial matching has been integrated into the",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "FlowNetS+ft against EPPM: 7.76/8.38, 9.1/9.2, 0.08/0.2 s",
+      "sourceQuote": "EPPM [3]              -      6.49      -      8.38        -     9.2      -        -       0.33    3.36         -       -     0.2",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Middlebury train 1.09, 1.15, 0.33, 0.34, 0.31; small motions change most with +v",
+      "sourceQuote": "motions (first row) the predicted flow is changed dramatically. For",
+      "sourceLocator": "Fig. 4, p. 4; Table 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Noisy output in large smooth regions",
+      "sourceQuote": "especially in large smooth background regions. This we can",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "s40+: 43.3 and 48 px after fine-tuning on Sintel Final; range is one explanation",
+      "sourceQuote": "displacements of at least 40 pixels) of 43.3px, and for",
+      "sourceLocator": "§5.3, p. 8",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "FlowNetC better on Clean, worse on Final; no motion blur or fog in Chairs",
+      "sourceQuote": "ing Chairs do not include motion blur or fog, as in Sintel",
+      "sourceLocator": "§5.3, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Best test scale depends on the data set",
+      "sourceQuote": "may improve the performance. Although the optimal scale",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "relation feeds_into pwc-net (confidence high); caution on correlation, multi-scale loss, pyramid and warping",
+      "sourceQuote": "scale training loss proposed in FlowNet [15]:",
+      "sourceLocator": "PWC-Net §3, p. 5",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "prerequisites optical-flow, convolutional-neural-network",
+      "sourceQuote": "Convolutional neural networks have become the method",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c007",
+      "claim": "Contracting part reduces by 64; output at 1/4 of the input",
+      "sourceQuote": "4 times smaller than the input.",
+      "sourceLocator": "§3, p. 4; §5.1",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "six stride-2 layers: 2^6 = 64; Fig. 2 goes from 384x512 to 6x8"
+    },
+    {
+      "id": "c009",
+      "claim": "Flow direction not stated; generator and correlation imply first to second image",
+      "sourceQuote": "To generate the second image in a pair and the flow field,",
+      "sourceLocator": "Suppl. §2, p. 11",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "no sentence fixes direction; run-network.sh of the group at 43c6e40: the estimated flow maps the first input to the second input"
+    },
+    {
+      "id": "c020",
+      "claim": "(2 floor(d/s2)+1)^2 = 441 channels, offsets -20 to 20 in steps of 2, 256-vectors",
+      "sourceQuote": "show the weights shaped as a 21 × 21 pixels patch, where each pixel corresponds to a displacement vector.",
+      "sourceLocator": "Suppl. Fig. 5; Fig. 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "2*10+1 = 21, 21^2 = 441 as drawn in Fig. 2"
+    },
+    {
+      "id": "c022",
+      "claim": "Range 160 px in steps of 16 px; 128 px and 12.8 px at test scale 1.25",
+      "sourceQuote": "for FlowNetC we chose a factor of 1.25.",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "20 x 8 = 160, 2 x 8 = 16, divided by 1.25"
+    },
+    {
+      "id": "c023",
+      "claim": "NumPy sketch of Eq. 1 with k = 0",
+      "sourceQuote": "obtain a correlation value, i.e. the scalar product of the two",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "run as printed: equal to an independent brute-force evaluation for 7 size/d/s1/s2 cases, among them odd d, d = 0, s1 = 2 and 3, a 1x1 map and maps smaller than d; 48x64x256 gives 48x64x441"
+    },
+    {
+      "id": "c024",
+      "claim": "Test: even shifts at their own channel, shift 22 without a peak, odd shifts between channels (random: no peak; smoothed: a neighbour)",
+      "sourceQuote": "FlowNetC we chose the parameters k = 0, d = 20, s1 = 1,",
+      "sourceLocator": "§5.1, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "repeated with own data: (0,0), (6,-10), (20,20), (-20,14) exact at 100% of in-map positions; 22 at 0%; odd shifts 0-2% near for random, 100% on a neighbour for smoothed features"
+    },
+    {
+      "id": "c028",
+      "claim": "Sizes for 384x512: 12x16, 24x32, 48x64, 96x128",
+      "sourceQuote": "4 times smaller than the input.",
+      "sourceLocator": "§3, p. 4; Fig. 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "input divided by 32, 16, 8, 4; the sizes drawn in Fig. 3 belong to another input"
+    },
+    {
+      "id": "c049",
+      "claim": "KITTI is KITTI 2012",
+      "sourceQuote": "KITTI                 194             194                  v50%",
+      "sourceLocator": "Table 1, p. 4",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "194 training pairs is the 2012 set"
+    },
+    {
+      "id": "c062",
+      "claim": "Counts fit the released ten-layer layout (38.68M, 39.18M), not the nine-layer network",
+      "sourceQuote": "#parameters (M) 38.67      39.17   162.49    1.2    8.75      4.08",
+      "sourceLocator": "PWC-Net Table 7",
+      "sourceId": "sun2018-pwc-net",
+      "quoteVerified": true,
+      "note": "counted from both train.prototxt files of release 1.2: 38,676,514 and 39,175,298; conv6_1 alone has 9,438,208"
+    },
+    {
+      "id": "c080",
+      "claim": "EpicFlow lower in every Sintel and KITTI cell; EPPM 6.49 lower than every network without +v on Clean test",
+      "sourceQuote": "EPPM [3]              -      6.49      -      8.38        -     9.2      -        -       0.33    3.36         -       -     0.2",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "all cells compared; lowest network without +v is 6.85"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c043",
+      "claim": "Motion parameters drawn from distributions peaked at zero",
+      "location": "Training",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "around zero than Gaussians.",
+      "sourceLocator": "Suppl. §2, p. 11",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "source: more peaked around zero than Gaussians; the zoom mean is 1",
+      "proposedFix": "State the comparison with Gaussians.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flownet.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "The table gives no image size; the introduction speaks of full Sintel resolution",
+      "location": "Complexity",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Chairs dataset. Additionally we show runtimes of different",
+      "sourceLocator": "§5.2, p. 6",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "incomplete: §5.2 says the run times are on Sintel",
+      "proposedFix": "Say that they were measured on Sintel.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flownet.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "The release archive contains FlowNetC but no FlowNetS model",
+      "location": "# Implementations",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "whole archive listed: models/FlowNetS with train.prototxt, solver.prototxt and flownets.caffemodel, also FlowNetS_smalldisp; only the link text of the software page names FlowNetC alone",
+      "proposedFix": "Both variants have training files and weights.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flownet.md; lmb.informatik.uni-freiburg.de dispflownet-release-1.2.tar.gz",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "Archive: 1.1 GB, January 2017, modified Caffe, BSD 2-clause, no licence statement for the models",
+      "location": "# Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "1,129,268,147 bytes, 3 Jan 2017; LICENSE is the Caffe text; DISPNET-README.md has citations only",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "lmb.informatik.uni-freiburg.de dispflownet-release-1.2.tar.gz",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "implementations[0]: dispnet-flownet-docker at 43c6e40, official, caffe, GPL-3.0",
+      "location": "frontmatter; # Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "repository of the authors' group (lmb-freiburg), head of master, LICENSE is GPL v3; README: the files in this repository are under GPL v3. Holds Dockerfile, Makefile, run-network.sh, sample images. The Dockerfile downloads dispflownet-release-docker.tar.gz, whose LICENSE equals that of release 1.2 (BSD 2-clause). The page now says what the licence covers. Role official kept: the only repository of the group that runs this model",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "lmb-freiburg/dispnet-flownet-docker@43c6e40",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "implementations[1]: ClementPinard/FlowNetPytorch at d5f3292, community, pytorch, MIT",
+      "location": "frontmatter; # Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "added in this check, as the wrapper holds no network code; not a fork, LICENSE is MIT, models FlowNetS and FlowNetC with conv6_1",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "ClementPinard/FlowNetPytorch@d5f3292",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "flownet2 is FlowNet 2.0, research use only",
+      "location": "# Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "README: all code is provided for research purposes only",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "lmb-freiburg/flownet2 README",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "Release conventions: conv6_1, flow at 1/64, slope 0.1, 4x4 upconvolutions and flow upsampling, 3x3 predictions, five weights, L2 per location, factor 20, correlation divided by channels, padding 20, schedule, stop at 600k",
+      "location": "# Implementations, list",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "each value read in FlowNetC train.prototxt and solver.prototxt, correlation_layer.cu (total_sum / sumelems, padding) and l1loss_layer; slope and readme remark on other loss schedules added in this check",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "lmb.informatik.uni-freiburg.de dispflownet-release-1.2.tar.gz: models/FlowNetC, src/caffe/layers",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "Run script resizes to multiples of 64 and rescales the flow; same needed for the factor 1.25; not in the paper",
+      "location": "# Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "run.py: divisor 64, SCALE_WIDTH and SCALE_HEIGHT on the two components; the page sentence now names the release as origin",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "lmb.informatik.uni-freiburg.de dispflownet-release-1.2.tar.gz: models/FlowNetC/run.py",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "Takes the upconvolution idea from FCN",
+      "location": "# Assessment",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "ideas from both works. Unlike Long et al., we ‘upconvolve’",
+      "sourceLocator": "§3, p. 2",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "the paper names two works, Long et al. and Dosovitskiy et al. (chair generation); whole feature maps are the difference from FCN only",
+      "proposedFix": "Name both.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flownet.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c078",
+      "claim": "Raw networks against LDOF: exception only on Sintel Clean train",
+      "location": "# Assessment",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "LDOF [6]            4.29     7.56    6.42     9.12     13.73 12.4      0.45     4.97      0.56    4.55       3.47     65     2.5",
+      "sourceLocator": "Table 2, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "the named columns are right; Middlebury train (0.45 against 1.09 and 1.15) is a second exception",
+      "proposedFix": "Add Middlebury train.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flownet.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c084",
+      "claim": "Accuracy depends on how close the data are to the training set",
+      "location": "# Assessment",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": "same, the FlowNetC slightly more overfits to the training",
+      "sourceLocator": "§5.3, p. 7",
+      "sourceId": "dosovitskiy2015-flownet",
+      "quoteVerified": true,
+      "note": "general statement not made; the authors say that FlowNetC overfits slightly more",
+      "proposedFix": "Give the reading of the authors.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flownet.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Fig. 2 draws a square root on the correlation output that the text does not explain; the page left it out",
+      "location": "Blocks",
+      "sourceQuote": "Figure 2. The two network architectures: FlowNetSimple (top) and FlowNetCorr (bottom).",
+      "sourceLocator": "Fig. 2, p. 3",
+      "sourceId": "dosovitskiy2015-flownet",
+      "proposedFix": "Mention it.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/models/flownet.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Full verification against the PDF (equation, tables and figures read as rendered pages). Findings describe the page as first written; the page is corrected. Snippet run as printed and compared with a brute-force evaluation of Eq. 1. Release 1.2 of the group archive and both repositories were opened; they are not cached sources."
+}

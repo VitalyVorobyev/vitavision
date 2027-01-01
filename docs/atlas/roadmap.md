@@ -45,7 +45,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M12 People, papers, narrative links | Filters by family and years, citations between authors, shared stops, readable narrative maps | done |
 | M13 Blog drafts | Six full drafts under `/private` | done, the owner reviews and publishes |
 | M14 Two narratives | Subpixel accuracy; locate, measure, guide | done |
-| M15 Coverage waves | Cached classics, then waves 10 and 11 | done |
+| M15 Coverage waves | Cached classics, then waves 10 to 12 | done |
 
 ### M6: front door and safe deploys
 
@@ -82,8 +82,8 @@ markers inside chessboard cells, not by the page's contour method.
   schedule: `docs/blog/plan.md`. The owner reviews and publishes.
 - **M15:** the cached classics are in: pages `park-martin-handeye`, `strobl-hirzinger-handeye`, `nister-visual-odometry`
   and the concept `minimal-solvers`; notes for Lindeberg 1994, Burt–Adelson 1983 and Stewénius 2006. Wave 10
-  (stereo, MVS, NeRF, 3D Gaussian splatting) followed, then wave 11 (features, matching, tracking) on the owner's go.
-  Wave 12 waits for the owner.
+  (stereo, MVS, NeRF, 3D Gaussian splatting) followed, then waves 11 (features, matching, tracking) and 12
+  (optical flow) on the owner's go. Wave 13 (image formation and low-level processing) waits for the owner.
 
 ## Open items
 
@@ -124,6 +124,8 @@ Resumed by the owner on 2027-01-01, one wave at a time on their go. Each wave sh
 - **9:** `monoslam`, `ptam`, `msckf`, `kinectfusion`, `lsd-slam`, `svo`, `orb-slam`, `orb-slam2`, `orb-slam3`, `dso`, `vins-mono`, `droid-slam`.
 - **10:** `semi-global-matching`, `gc-net`, `raft-stereo`, `pixelwise-view-selection-mvs`, `mvsnet`, `nerf`, `instant-ngp`, `gaussian-splatting`; surveys `dense-stereo-matching`, `radiance-fields`.
 - **11:** `mser`, `brisk`, `kaze`, `roma`, `tapir`, `cotracker`; surveys `local-feature-detection`, `point-tracking`.
+- **12:** `farneback-optical-flow`, `inverse-compositional-alignment`, `brox-warping-flow`, `tv-l1-optical-flow`,
+  `classic-nl-flow`, `flownet`, `pwc-net`, `gmflow`; survey `optical-flow`; narrative `local-versus-global-motion` extended.
 
 ## Rejected relations
 
@@ -144,6 +146,10 @@ Checked against the papers and not authored. Do not propose them again without a
   `shi-tomasi-corner-detector` → `monoslam` or `vins-mono`.
 - `vgg` → `roma` (fine encoder only, no gain claimed); `orb` ↔ `brisk` (neither paper names the other); `mser` ↔ `sift`,
   `harris-corner-detector`, `surf`, `brisk`; `kaze` ↔ `brisk`; `tapir` or `cotracker` ↔ `klt-tracker`.
+- `lucas-kanade` → `svo` (SVO cites Baker and Matthews; the edge now starts at `inverse-compositional-alignment`);
+  `lucas-kanade` or `black-anandan-robust-flow` ↔ `farneback-optical-flow` (table rows only); `black-anandan-robust-flow` →
+  `brox-warping-flow`; `brox-warping-flow` or `tv-l1-optical-flow` → `classic-nl-flow`; `brox-warping-flow` → `flownet` (the
+  refinement step is Brox and Malik 2011); `unet-segmentation` → `flownet`; `pwc-net` → `raft` as lineage.
 - Lab links with no support in the library repositories (owner, 2026-12-21): `calib-targets` →
   `geiger-chessboard-detector`; `ringgrid` → `loy-fast-radial-symmetry`.
 
@@ -161,6 +167,8 @@ Maintained with `bun run narratives:debt` after narrative changes. Paper-only no
 
 - 2027-01-01: author record "C. Schmid" (A5110279104) merged into Cordelia Schmid (A5109890544): same Inria Grenoble
   affiliation and co-authors on its 12 works.
+- 2027-01-01: second author record "Michael J. Black" (A5105696049) merged into A5065396778: same institute and research
+  area. Philipp Fischer of FlowNet is the Philipp Fischer of U-Net (A5041583196): OpenAlex gives both works to one record.
 - 2027-01-01 (owner): drafts stay in the public repository, so Access hides them on the site only. All blog ideas are
   pages under `/private`; six of them get full drafts. The dark theme is a softer neutral grey for all apps.
 - 2026-12-26 (owner): M6, M7, M8 are the next run, without blog drafts. Calibration gets its own page,

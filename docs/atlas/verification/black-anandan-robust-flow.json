@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "aa1a8d468e4bf3c92d930cfd7202c1712f41e46b1b8858294c13ee486fa2ac8f",
+  "pageHash": "1f9084025f0096b1a6d7b1891d9115d2502d2c066ce797be10e9ce772f57fd65",
   "sources": [
     {
       "id": "black1996-robust",
@@ -34,11 +34,21 @@
       "id": "lucas1981-lucas-kanade",
       "cacheFile": "docs/papers/.cache/lucas1981-lucas-kanade.pdf",
       "cacheHash": "70ca6efd798d95ed4387683ea577c3a0aaab692332ffad4ccc87a487d3987fb7"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.txt",
+      "cacheHash": "92f15c7e11161a954ea6e9d1a0532a218e9e07702e18a2b0a1eba9ede938cab7"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.pdf",
+      "cacheHash": "59ed6739077782d7dc3897a355d6356eb44c49ae31e94f50714c18e70285d34b"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 48,
+    "match": 49,
     "derived": 6,
     "mismatch": 0,
     "not-in-source": 0,
@@ -428,6 +438,15 @@
       "sourceLocator": "§5.1, Fig. 11, p. 88",
       "sourceId": "black1996-robust",
       "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "relation extended_by classic-nl-flow (confidence medium); caution: same form of robust energy, mildly non-convex penalty, optimisation practice of 2010, weighted median step derived from a non-local term",
+      "sourceQuote": "method is directly descended from HS and BA, yet updated",
+      "sourceLocator": "§4.1, p. 5; also §2, p. 2; Table 8",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true,
+      "note": "Classic+NL is the improved model of Classic++, which descends from HS and BA. Medium: the objective with the non-local term 'falls outside our definition of classical methods' (§1), and no replacement is claimed. 1996 to 2010."
     }
   ],
   "derived": [
@@ -488,5 +507,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "batch 4, after two fix rounds"
+  "runNote": "batch 4, after two fix rounds; 2027-01-01: frontmatter change only, relation extended_by classic-nl-flow verified (c058, claude-opus-5-6), body unchanged, pageHash refreshed"
 }

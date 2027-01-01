@@ -1,0 +1,652 @@
+{
+  "slug": "baker2004-lucas-kanade-20",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9f65191444f0c9bf7b40d3eaeebd75baecf8504d2df763decf0dc71ff09a86a1",
+  "sources": [
+    {
+      "id": "baker2004-lucas-kanade-20",
+      "cacheFile": "docs/papers/.cache/baker2004-lucas-kanade-20.txt",
+      "cacheHash": "cf765bd77f5aeabfff87f76eb189bbdf9b85391f2b1a7c3f8d0af2ca8dd0af39"
+    },
+    {
+      "id": "baker2004-lucas-kanade-20",
+      "cacheFile": "docs/papers/.cache/baker2004-lucas-kanade-20.pdf",
+      "cacheHash": "0cea661c0a5a81dbaaa4ece2c6bc45d1cc90a7609f5b2de07aaddaed654c3ef5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 52,
+    "derived": 8,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Preprint headed \"To Appear in the International Journal of Computer Vision\", Part 1",
+      "sourceQuote": "To Appear in the International Journal of Computer Vision",
+      "sourceLocator": "title page",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "C1: a unifying framework describing the algorithms in a consistent manner",
+      "sourceQuote": "We propose a unifying framework for image alignment, describing the various algorithms and",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "C2: first-order equivalence, efficiency, warp sets, empirical comparison",
+      "sourceQuote": "of warps that each alternative can be applied to, and finally empirically compare the algorithms.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C4 and deferred topics: norm, linear appearance variation, priors, local minima",
+      "sourceQuote": "to add priors on the parameters, and various techniques to avoid local minima.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "IC is the authors' earlier proposal [2]; restricted version for homographies in [9]; [11] hard to tell",
+      "sourceQuote": "Also, something equivalent to the inverse compositional algorithm may have been used in [11]. It",
+      "sourceLocator": "§3.2.1, p. 12",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "W maps a template pixel to a sub-pixel location in the frame of I; for translations p is the optical flow (Eq. 1)",
+      "sourceQuote": "is then the optical flow. If we are tracking a larger",
+      "sourceLocator": "§2, Eqs. 1-3, p. 2 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Eq. 3 is non-linear in p even for linear W",
+      "sourceQuote": "because the pixel values",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Partial derivatives with respect to a column vector are row vectors; affine Jacobian Eq. 8",
+      "sourceQuote": "We follow the notational convention that the partial derivatives with respect to a column vector are",
+      "sourceLocator": "§2.2, Eq. 8, p. 3",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Forwards additive: Eqs. 4-6, 9-11, Delta p = H^-1 sum SD^T [T - I(W)], p <- p + Delta p",
+      "sourceQuote": "computed in the coordinate frame of",
+      "sourceLocator": "Eqs. 4-11, Figure 1, pp. 3-4 (rendered images)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "All nine steps repeat every iteration; Jacobian can be constant for translations and affine warps",
+      "sourceQuote": "in every iteration because the estimates of the parameters",
+      "sourceLocator": "§2.2, p. 5",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Forwards additive: any warp differentiable in p; differentiability in x not strictly required",
+      "sourceQuote": "also (piecewise) differentiable with respect to , but even this condition is not strictly required.",
+      "sourceLocator": "§2.3, p. 6",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Table 1 step costs and total O(n^2 N + n^3)",
+      "sourceQuote": "most expensive step by far is Step 6, the computation of the Hessian",
+      "sourceLocator": "Table 1, p. 6 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Forwards compositional goal and update, Eqs. 12-14, used most notably by [16]",
+      "sourceQuote": "The compositional algorithm, used most notably by [16], approximately minimizes:",
+      "sourceLocator": "§3.1.1, Eqs. 12-14, p. 7",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Affine composition parameters, Eq. 16",
+      "sourceQuote": "a simple bilinear combination of the parameters of",
+      "sourceLocator": "Eq. 16, p. 7 (image); re-derived with sympy",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Three differences from forwards additive; W(x;0)=x assumed without loss of generality",
+      "sourceQuote": "The compositional algorithm is therefore almost exactly the same as the additive algorithm",
+      "sourceLocator": "§3.1.2, Eqs. 17-19, p. 8",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Forwards compositional needs identity and closure (semi-group)",
+      "sourceQuote": "must contain the identity warp and (2) the set of warps must be closed under composition. The set",
+      "sourceLocator": "§3.1.3, p. 9",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Table 2: precomputation O(nN), per iteration O(n^2 N + n^3)",
+      "sourceQuote": "Table 2: The computation cost of the compositional algorithm. The one time pre-computation",
+      "sourceLocator": "Table 2, p. 10 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Equivalence FA/FC: warp updates agree when the columns span the same tangent space; always for invertible warps; group needed",
+      "sourceQuote": "above, we stated that the set of warps must form a semi-group for the compositional algorithm to",
+      "sourceLocator": "§3.1.5, Eqs. 20-30, pp. 9-11",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Inverse compositional goal Eq. 31 and update W(x;p) o W(x;Dp)^-1, Eq. 32",
+      "sourceQuote": "is inverted before it is composed with the current estimate.",
+      "sourceLocator": "§3.2.1, Eqs. 31-32, p. 12 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Affine inverse Eq. 33; degenerate warps excluded; remaining set closed",
+      "sourceQuote": "and not invertible. All pixels",
+      "sourceLocator": "§3.2.1, Eq. 33, p. 13 (image); re-derived with sympy",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "IC solution Eqs. 34-36; H constant and precomputed; error image I(W) - T",
+      "sourceQuote": "it is constant across iterations and can be pre-computed. Steps 3",
+      "sourceLocator": "§3.2.2, Eqs. 34-36, p. 13 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Hessian inversion can move to step 6 and be pre-multiplied",
+      "sourceQuote": "Note that inversion of the Hessian could be moved from Step 8 to Step 6. Moreover, the inverse",
+      "sourceLocator": "§3.2.2, p. 14",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "IC applies only to groups; homographies and 3D rotations are groups; piecewise affine warps are not",
+      "sourceQuote": "to sets of warps that form a group. Fortunately, most warps used in computer vision, including ho-",
+      "sourceLocator": "§3.2.3, p. 14",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Table 3: precomputation O(n^2 N), per iteration O(nN + n^3)",
+      "sourceQuote": "Table 3: The computation cost of the inverse compositional algorithm. The one=",
+      "sourceLocator": "Table 3, p. 15 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "n < 10, N about 100x100: steepest descent images fit in the cache",
+      "sourceQuote": "Moreover, the steepest-descent images are processed sequentially",
+      "sourceLocator": "§3.2.4, p. 15 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Proof of equivalence of IC and FC by change of variables; assumes T - I(W) = O(Delta p)",
+      "sourceQuote": "In making this simplification we have assumed that",
+      "sourceLocator": "§3.2.5, Eqs. 37-40, pp. 15-16",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Inverse additive derivation Eqs. 41-58, factorisation Eq. 46, update p - Sigma^-1 Dp*",
+      "sourceQuote": "To derive an efficient inverse additive algorithm, Hager and Belhumeur assumed that the warp",
+      "sourceLocator": "§3.3.1-3.3.2, pp. 16-19 (images)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Hager-Belhumeur warps: translations, similarities, affine, few non-linear; not homographies",
+      "sourceQuote": "homographies and other more interesting sets of warps.",
+      "sourceLocator": "§3.3.3, §3.3.5, pp. 20-21",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Table 4 and near-equal cost when k = n",
+      "sourceQuote": "cost per iteration are almost exactly the same as the inverse compositional algorithm when",
+      "sourceLocator": "Table 4, p. 21 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Set-up: 100x100 template, canonical points, RMS point error, start from identity",
+      "sourceQuote": "the RMS error over the 3 points of the distance between their current and correct locations. (We",
+      "sourceLocator": "§3.4.1, p. 22",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Rate: 5000 inputs, 5 to 15 iterations",
+      "sourceQuote": "require between 5 and 15 iterations to converge depending on the magnitude of the initial error.",
+      "sourceLocator": "§3.4.2, p. 23",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Frequency: below 1.0 pixel after 15 iterations; nearly always below about 4.0 pixels",
+      "sourceQuote": "is less than about 4.0 pixels, all four algorithms converge almost always. Above that amount of",
+      "sourceLocator": "§3.4.3, p. 23",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "No multi-scale pyramid in the experiments",
+      "sourceQuote": "None of the algorithms used a multi-scale pyramid to increase their robustness. This extension",
+      "sourceLocator": "§3.4.3, p. 23",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Image dependence; far worse on \"Car\"; about 46%, 66%, 11% at sigma 10",
+      "sourceQuote": "image is far worse than for the other three images, both in terms of average rate of",
+      "sourceLocator": "§3.4.4, Figure 9, pp. 25-27; curves measured: 45.6-46.2, 65.5-67.4, 10.3-11.0",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Noise sigma 8 grey levels; 38/27, 31/40, 30/27 percent at sigma 10",
+      "sourceQuote": "to both images, the forwards algorithms perform marginally better than the inverse algorithms",
+      "sourceLocator": "§3.4.5, Figure 10, pp. 27-28; curves measured: 37.6/26.9, 30.5/39.8, 30.5/26.8",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Averaged template is less noisy, then inverse is more robust",
+      "sourceQuote": "In such cases, the inverse algorithms will be more robust to noise.",
+      "sourceLocator": "§3.4.5, p. 27",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Table 5 timings (127, 81.7, 9.43, 9.21 ms; steps)",
+      "sourceQuote": "Table 5: Timing results for our Matlab implementation of the four algorithms in milliseconds. These results",
+      "sourceLocator": "Table 5, p. 29 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table 6 warp sets; \"no reason to use the inverse additive algorithm\"",
+      "sourceQuote": "Since on warps like affine warps the algorithms are almost exactly the same, there is no reason",
+      "sourceLocator": "§3.5, p. 30",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Gauss-Newton Eqs. 62-66",
+      "sourceQuote": "One simple way to see that Equations (64) and (65) are the closed-form solution to Equation (63)",
+      "sourceLocator": "§4.1, p. 31 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Newton Eqs. 67-81; gradient 77, Hessian 78; recomputed each iteration",
+      "sourceQuote": "The Hessian therefore has to be re-computed in each iteration. The Newton inverse",
+      "sourceLocator": "§4.2, pp. 32-34 (images); 77, 78 agree with finite differences for a homography (relative error below 1e-6)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Steepest descent Eqs. 84-88; GN Hessian used for c",
+      "sourceQuote": "this paper, we use the first solution because it compares more naturally with the other algorithms.",
+      "sourceLocator": "§4.3, pp. 35-37",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Diagonal Hessian Eqs. 89-91",
+      "sourceQuote": "Hessian can then be used directly in the Newton algorithm. See Figure 13 for a summary. This",
+      "sourceLocator": "§4.4, p. 38 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Levenberg-Marquardt Eqs. 92-93, delta 0.01, factor 10",
+      "sourceQuote": "Levenberg-Marquardt starts with a small initial",
+      "sourceLocator": "§4.5, p. 40 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 12 complexities and ratings",
+      "sourceQuote": "Only Gauss-Newton and Levenberg-Marquardt converge well empirically.",
+      "sourceLocator": "Table 12, p. 47 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "LM no better than GN; full Newton Hessian should not be used",
+      "sourceQuote": "algorithm. Overall, we conclude that the full Newton Hessian should not be used.",
+      "sourceLocator": "§4.6.1, p. 42",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Step-size estimation improves the diagonal forms dramatically",
+      "sourceQuote": "improves dramatically when this step is added. See Figure 17 for a comparison of the performance",
+      "sourceLocator": "§4.6.3, p. 44",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Parameterisation by canonical points: far better, still a little worse than GN",
+      "sourceQuote": "sian algorithms perform far better, although still a little worse than Gauss-Newton. See Figure 18.",
+      "sourceLocator": "§4.6.4, p. 45",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 11 totals",
+      "sourceQuote": "Table 11: Timing results for our Matlab implementation of the six algorithms in milliseconds. These results",
+      "sourceLocator": "Table 11, p. 46 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Other approximations [16], [9]; regression [8], difference decomposition [11, 15, 6]",
+      "sourceQuote": "up by splitting the template into patches and assuming that the term summed in Equation (11) is",
+      "sourceLocator": "§4.8, pp. 47-48",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Recommendations on noise and efficiency",
+      "sourceQuote": "descent forwards algorithms are another option, but given their poor convergence properties it is",
+      "sourceLocator": "§5, p. 48",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Code URL",
+      "sourceQuote": "We have also included all of the test images",
+      "sourceLocator": "§6, p. 49",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Homography warp, Jacobian, composition, second derivatives (Eqs. 94-96, 99-100)",
+      "sourceQuote": "There are other ways to parameterize homographies, however this way is perhaps the most com-",
+      "sourceLocator": "Appendix A, pp. 50-52 (images); all re-derived with sympy",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c053",
+      "claim": "Inverse warp, corrected Eq. 97 (prefactor 1/alpha)",
+      "sourceQuote": "Finally, the parameters of",
+      "sourceLocator": "Eqs. 97-98, p. 51 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "Correct. Matrix inverse normalised to last entry 1 is adj/alpha. As printed, rows are wrong unless det = 1; numeric and sympy check."
+    },
+    {
+      "id": "c054",
+      "claim": "Misprints 1-2: Eq. (1) for Eq. (3) in §2.1; parenthesis in Eq. 22",
+      "sourceQuote": "is a non-linear optimization task even if",
+      "sourceLocator": "p. 3; Eq. 22, p. 10 (images)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered pages."
+    },
+    {
+      "id": "c055",
+      "claim": "Misprint 3: Eqs. 28-30 print p + Delta p in the inner warp",
+      "sourceQuote": "always holds since",
+      "sourceLocator": "Eqs. 28-30, p. 11 (image)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "Confirmed: at zero increment printed Eq. 29 reads W(p) = W(p) o W(p), false for p != 0; with W(x;Dp) the derivative equals dW/dx dW/dp(x;0) (sympy)."
+    },
+    {
+      "id": "c056",
+      "claim": "Misprints 4-5: Eq. 49 rows 4 and 6 print 1+p3; Eq. 61 row 5 prints Dp1 Dp5",
+      "sourceQuote": "Since diagonal matrices commute with any other matrix, and since the",
+      "sourceLocator": "Eq. 49, p. 18; Eq. 61, p. 22 (images)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "Confirmed with sympy: Eqs. 47-48 and 59 need 1+p1; Eq. 33 needs Dp4 Dp5; the difference is second order."
+    },
+    {
+      "id": "c057",
+      "claim": "Misprints 6-9: Figure 5 step 9, Table 3 caption, Table 6 swap, Eq. 75 left side",
+      "sourceQuote": "is the matrix of second derivatives of the template",
+      "sourceLocator": "p. 20; Table 3, p. 15; Table 6, p. 30; Eq. 75, p. 33 (images)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "Confirmed. Tables 3 and 4 and the step structure give nN+n^3 for inverse compositional and nN+kN+k^3 for inverse additive."
+    },
+    {
+      "id": "c058",
+      "claim": "Misprint 10: Figure 12 step 7 has the wrong sign for dG/dp",
+      "sourceQuote": "The GN Steepest Descent Inverse Compositional Algorithm",
+      "sourceLocator": "Figure 12, p. 37; Eqs. 77, 85, 88 (images)",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "Confirmed by derivation and by a run: the literal step raises the error, the corrected one lowers it."
+    },
+    {
+      "id": "c059",
+      "claim": "Misprint 13: Eq. (1) for Eq. (2) in §4.6.4 and Figure 18",
+      "sourceQuote": "terization in Equation (1) is not the only way. Another way to parameterize affine warps is by the",
+      "sourceLocator": "§4.6.4, p. 44",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "Confirmed."
+    },
+    {
+      "id": "c060",
+      "claim": "Hessian must be invertible; paper writes H^-1 without a condition",
+      "sourceQuote": "is a least squares problem and has a closed from solution",
+      "sourceLocator": "§2.2, p. 4",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "No condition on H in the whole paper (text search)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c061",
+      "claim": "§4.4 \"at most O(nN)\" listed as inconsistent with Table 9 O(nN+n^2)",
+      "location": "§4.4, p. 38",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "If only the elements on the leading diagonal are ever computed, the computational cost of all steps,",
+      "sourceLocator": "§4.4, p. 38",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "Not an inconsistency: n^2 <= nN when n <= N.",
+      "proposedFix": "Say that the two agree for n <= N.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/baker2004-lucas-kanade-20.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c062",
+      "claim": "Newton converges on about 15% at sigma 10 without noise (read from plot)",
+      "location": "Figure 15(a), p. 42",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "In Figure 15(a) we plot the average",
+      "sourceLocator": "Figure 15(a), p. 42",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "The vector curve ends at 15.5%.",
+      "proposedFix": "About 16%, measured on the vector curve; mark all plot values as measured.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/baker2004-lucas-kanade-20.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "Diagonal O(nN) precomputation supported only for the Newton diagonal",
+      "location": "§4.4, p. 38; Table 11, p. 46",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "both the pre-computation cost and in each iteration, becomes at most",
+      "sourceLocator": "§4.4, p. 38; Table 11, p. 46",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "§4.4 states it for any diagonal; the GN diagonal is constant and precomputed (Table 11, step 6, 4.48 ms).",
+      "proposedFix": "Cite §4.4 and Table 11, separate GN from Newton.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/baker2004-lucas-kanade-20.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c064",
+      "claim": "lucas-kanade row applies only if a page is written; page \"optional\"; svo \"no relation edge\"",
+      "location": "§3, p. 6",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "In this section we outline 3 alternative approaches that are all provably equivalent to",
+      "sourceLocator": "§3, p. 6",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "quoteVerified": true,
+      "note": "The paper supports alternative_formulation_of directly; the SVO paper supports feeds_into.",
+      "proposedFix": "State the evidence; mark the page as planned.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/baker2004-lucas-kanade-20.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "When efficiency is needed the paper prefers inverse compositional even with a noisy template; the note gave only the rule \"more noise in the template: forwards\".",
+      "location": "Authors' recommendations",
+      "sourceQuote": "probably better to use the inverse compositional algorithm even if the template is noisy.",
+      "sourceLocator": "§5, p. 48",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "proposedFix": "Add the sentence.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/baker2004-lucas-kanade-20.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Authors' reason for the small forwards advantage with equal noise on both images.",
+      "location": "Intensity noise",
+      "sourceQuote": "because the inverse algorithms are only first-order approximations to the forwards algorithms.",
+      "sourceLocator": "§3.4.5, p. 27",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "proposedFix": "Add it.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/baker2004-lucas-kanade-20.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Figure 14 step 7 and Eq. 93 use opposite error signs; combining them literally reverses the step.",
+      "location": "Suspected misprints, item 11",
+      "sourceQuote": "The Gauss-Newton Levenberg-Marquardt inverse compositional algorithm. Besides using the",
+      "sourceLocator": "Figure 14, p. 41; Eq. 93, p. 40",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "proposedFix": "Give the sign for the sum of step 7.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/baker2004-lucas-kanade-20.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "The homography parameterisation needs alpha != 0 and a non-zero normaliser in Eq. 96; the paper states neither.",
+      "location": "Homography (Appendix A)",
+      "sourceQuote": "There are other ways to parameterize homographies, however this way is perhaps the most com-",
+      "sourceLocator": "Eqs. 94-98, pp. 50-51",
+      "sourceId": "baker2004-lucas-kanade-20",
+      "proposedFix": "Add as derived.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/baker2004-lucas-kanade-20.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Cached PDF is the authors' preprint (54 pages), not the journal version. Equations, tables and figures read as rendered images; plot values measured on the vector curves; Eqs. 16, 33, 46-49, 59, 61, 95-100 re-derived with sympy; forwards additive, forwards compositional and inverse compositional alignment run on a synthetic image. Findings corrected in the note in the same run."
+}

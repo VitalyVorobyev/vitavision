@@ -74,7 +74,15 @@ export const atlasFamilies: AtlasFamily[] = [
       "horn-schunck",
       "lucas-kanade",
       "black-anandan-robust-flow",
-      "raft"
+      "farneback-optical-flow",
+      "brox-warping-flow",
+      "inverse-compositional-alignment",
+      "tv-l1-optical-flow",
+      "classic-nl-flow",
+      "flownet",
+      "pwc-net",
+      "raft",
+      "gmflow"
     ]
   },
   {
@@ -522,7 +530,15 @@ export const familyOfPage: Record<string, string> = {
   "horn-schunck": "optical-flow",
   "lucas-kanade": "optical-flow",
   "black-anandan-robust-flow": "optical-flow",
+  "farneback-optical-flow": "optical-flow",
+  "brox-warping-flow": "optical-flow",
+  "inverse-compositional-alignment": "optical-flow",
+  "tv-l1-optical-flow": "optical-flow",
+  "classic-nl-flow": "optical-flow",
+  "flownet": "optical-flow",
+  "pwc-net": "optical-flow",
   "raft": "optical-flow",
+  "gmflow": "optical-flow",
   "point-tracking": "point-tracking",
   "klt-tracker": "point-tracking",
   "tapir": "point-tracking",

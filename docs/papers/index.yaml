@@ -313,6 +313,7 @@
   - rublee2011-orb
   - simonyan2014-vgg
   - murartal2015-orb-slam
+  - mikolajczyk2005-descriptors
 
 - id: zhang2000-flexible
   title: "A Flexible New Technique for Camera Calibration"
@@ -643,6 +644,7 @@
   cites:
     - loy2003-frst
     - ballard1981-generalized-hough
+    - matas2002-mser
 
 - id: fischler1981-ransac
   title: "Random sample consensus: a paradigm for model fitting with applications to image analysis and automated cartography"
@@ -685,6 +687,7 @@
     - raguram2013-usac
     - hartley1997-eight-point
     - chum2003-lo-ransac
+    - matas2002-mser
 
 - id: lepetit2009-epnp
   title: "EPnP: An Accurate O(n) Solution to the PnP Problem"
@@ -721,7 +724,7 @@
   url: https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf
   doi: "10.1023/B:VISI.0000029664.99615.94"
   pdf: lowe2004-sift.pdf
-  cites: [harris1988-corner, ballard1981-generalized-hough, lindeberg1994-scale-space]
+  cites: [harris1988-corner, ballard1981-generalized-hough, lindeberg1994-scale-space, matas2002-mser]
 
 - id: canny1986-edge
   title: "A Computational Approach to Edge Detection"
@@ -743,7 +746,7 @@
   url: https://link.springer.com/content/pdf/10.1007/11744023_32.pdf
   doi: "10.1007/11744023_32"
   pdf: bay2006-surf.pdf
-  cites: [harris1988-corner, lowe2004-sift, viola2001-detector]
+  cites: [harris1988-corner, lowe2004-sift, viola2001-detector, matas2002-mser, mikolajczyk2005-affine-regions, mikolajczyk2005-descriptors]
 
 - id: calonder2010-brief
   title: "BRIEF: Binary Robust Independent Elementary Features"
@@ -754,7 +757,7 @@
   url: https://link.springer.com/content/pdf/10.1007/978-3-642-15561-1_56.pdf
   doi: "10.1007/978-3-642-15561-1_56"
   pdf: calonder2010-brief.pdf
-  cites: [rosten2006-fast, bay2006-surf, lowe2004-sift]
+  cites: [rosten2006-fast, bay2006-surf, lowe2004-sift, mikolajczyk2005-descriptors]
 
 - id: rublee2011-orb
   title: "ORB: An efficient alternative to SIFT or SURF"
@@ -789,7 +792,7 @@
   arxiv: "2104.00680"
   doi: "10.1109/cvpr46437.2021.00881"
   pdf: sun2021-loftr.pdf
-  cites: [detone2018-superpoint, sarlin2020-superglue, lowe2004-sift, rublee2011-orb, he2016-resnet, schonberger2016-colmap, lin2017-fpn, vaswani2017-attention, carion2020-detr, dosovitskiy2020-vit, katharopoulos2020-linear-attention]
+  cites: [detone2018-superpoint, sarlin2020-superglue, lowe2004-sift, rublee2011-orb, he2016-resnet, schonberger2016-colmap, lin2017-fpn, vaswani2017-attention, carion2020-detr, dosovitskiy2020-vit, katharopoulos2020-linear-attention, mikolajczyk2005-descriptors]
 
 - id: lindenberger2023-lightglue
   title: "LightGlue: Local Feature Matching at Light Speed"
@@ -982,6 +985,7 @@
   pdf: dalal2005-hog.pdf
   cites:
   - lowe2004-sift
+  - mikolajczyk2005-descriptors
 
 - id: felzenszwalb2010-detection
   title: "Object Detection with Discriminatively Trained Part-Based Models"
@@ -1654,7 +1658,7 @@
   arxiv: "1907.01341"
   doi: "10.48550/arxiv.1907.01341"
   pdf: ranftl2019-midas.pdf
-  cites: [he2016-resnet]
+  cites: [he2016-resnet, butler2012-sintel, sun2018-pwc-net]
 
 - id: yang2024-depth-anything
   title: "Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data"
@@ -1666,7 +1670,7 @@
   arxiv: "2401.10891"
   doi: "10.48550/arxiv.2401.10891"
   pdf: yang2024-depth-anything.pdf
-  cites: [ranftl2019-midas, dosovitskiy2020-vit, grill2020-byol, liu2021-swin, radford2021-clip, ranftl2021-dpt, xie2021-segformer, cheng2022-mask2former, kirillov2023-sam, oquab2023-dinov2, liu2024-grounding-dino]
+  cites: [ranftl2019-midas, dosovitskiy2020-vit, grill2020-byol, liu2021-swin, radford2021-clip, ranftl2021-dpt, xie2021-segformer, cheng2022-mask2former, kirillov2023-sam, oquab2023-dinov2, liu2024-grounding-dino, butler2012-sintel]
 
 - id: yang2024-depth-anything-v2
   title: "Depth Anything V2"
@@ -1678,7 +1682,7 @@
   arxiv: "2406.09414"
   doi: "10.48550/arxiv.2406.09414"
   pdf: yang2024-depth-anything-v2.pdf
-  cites: [hinton2015-distillation, ranftl2019-midas, dosovitskiy2020-vit, liu2021-swin, ranftl2021-dpt, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, kirillov2023-sam, liu2023-llava, oquab2023-dinov2, yang2024-depth-anything, mildenhall2020-nerf, kerbl2023-3dgs]
+  cites: [hinton2015-distillation, ranftl2019-midas, dosovitskiy2020-vit, liu2021-swin, ranftl2021-dpt, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, kirillov2023-sam, liu2023-llava, oquab2023-dinov2, yang2024-depth-anything, mildenhall2020-nerf, kerbl2023-3dgs, butler2012-sintel]
 
 - id: wang2023-dust3r
   title: "DUSt3R: Geometric 3D Vision Made Easy"
@@ -1702,7 +1706,7 @@
   arxiv: "2406.09756"
   doi: "10.48550/arxiv.2406.09756"
   pdf: leroy2024-mast3r.pdf
-  cites: [fischler1981-ransac, lowe2004-sift, rublee2011-orb, murartal2015-orb-slam, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, teed2020-raft, campos2021-orb-slam3, ranftl2021-dpt, sun2021-loftr, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r, schonberger2016-mvs, yao2018-mvsnet]
+  cites: [fischler1981-ransac, lowe2004-sift, rublee2011-orb, murartal2015-orb-slam, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, teed2020-raft, campos2021-orb-slam3, ranftl2021-dpt, sun2021-loftr, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r, schonberger2016-mvs, yao2018-mvsnet, edstedt2024-roma]
 
 - id: wang2025-vggt
   title: "VGGT: Visual Geometry Grounded Transformer"
@@ -1714,7 +1718,7 @@
   arxiv: "2503.11651"
   doi: "10.48550/arxiv.2503.11651"
   pdf: wang2025-vggt.pdf
-  cites: [fischler1981-ransac, lepetit2009-epnp, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, touvron2020-deit, caron2021-dino, radford2021-clip, ranftl2021-dpt, sun2021-loftr, teed2021-droid-slam, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r, leroy2024-mast3r, yang2024-depth-anything, yang2024-depth-anything-v2, schonberger2016-mvs, yao2018-mvsnet]
+  cites: [fischler1981-ransac, lepetit2009-epnp, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, touvron2020-deit, caron2021-dino, radford2021-clip, ranftl2021-dpt, sun2021-loftr, teed2021-droid-slam, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r, leroy2024-mast3r, yang2024-depth-anything, yang2024-depth-anything-v2, schonberger2016-mvs, yao2018-mvsnet, doersch2022-tap-vid, doersch2023-tapir, edstedt2024-roma, karaev2024-cotracker]
 
 - id: hartley1999-projective-rectification
   title: "Theory and Practice of Projective Rectification"
@@ -2117,7 +2121,7 @@
   arxiv: "2003.12039"
   doi: "10.48550/arxiv.2003.12039"
   pdf: teed2020-raft.pdf
-  cites: [horn1981-horn-schunck, hirschmuller2008-sgm]
+  cites: [horn1981-horn-schunck, hirschmuller2008-sgm, zach2007-tvl1, butler2012-sintel, dosovitskiy2015-flownet, sun2018-pwc-net]
 
 - id: schonberger2016-colmap
   title: "Structure-from-Motion Revisited"
@@ -2150,7 +2154,7 @@
   url: https://cmp.felk.cvut.cz/~matas/papers/chum-dagm03.pdf
   doi: "10.1007/978-3-540-45243-0_31"
   pdf: chum2003-lo-ransac.pdf
-  cites: [fischler1981-ransac]
+  cites: [fischler1981-ransac, matas2002-mser]
 
 - id: repo-princeton-vl-raft
   kind: repo
@@ -2213,6 +2217,7 @@
   - bahdanau2014-align
   - chen2017-deeplabv3
   - vaswani2017-attention
+  - butler2012-sintel
 
 - id: kirillov2020-pointrend
   title: "PointRend: Image Segmentation As Rendering"
@@ -2446,7 +2451,7 @@
   arxiv: "2109.07547"
   doi: "10.1109/3DV53792.2021.00032"
   pdf: lipson2021-raft-stereo.pdf
-  cites: [hirschmuller2008-sgm, ioffe2015-batchnorm, kendall2017-gcnet, yao2018-mvsnet, teed2020-raft]
+  cites: [hirschmuller2008-sgm, ioffe2015-batchnorm, kendall2017-gcnet, yao2018-mvsnet, teed2020-raft, butler2012-sintel, dosovitskiy2015-flownet]
 
 - id: muller2022-instant-ngp
   title: "Instant Neural Graphics Primitives with a Multiresolution Hash Encoding"
@@ -3094,7 +3099,7 @@
   arxiv: "1809.10790"
   doi: "10.48550/arxiv.1809.10790"
   pdf: tremblay2018-dope.pdf
-  cites: [lepetit2009-epnp, hinterstoisser2012-linemod, simonyan2014-vgg, xiang2018-posecnn]
+  cites: [lepetit2009-epnp, hinterstoisser2012-linemod, simonyan2014-vgg, xiang2018-posecnn, butler2012-sintel, dosovitskiy2015-flownet]
 
 - id: peng2019-pvnet
   title: "PVNet: Pixel-Wise Voting Network for 6DoF Pose Estimation"
@@ -3130,7 +3135,7 @@
   arxiv: "1901.02970"
   doi: "10.1109/cvpr.2019.00275"
   pdf: wang2019-nocs.pdf
-  cites: [fischler1981-ransac, besl1992-icp, ren2015-faster, he2016-resnet, he2017-maskrcnn, lin2017-fpn, xiang2018-posecnn]
+  cites: [fischler1981-ransac, besl1992-icp, ren2015-faster, he2016-resnet, he2017-maskrcnn, lin2017-fpn, xiang2018-posecnn, dosovitskiy2015-flownet]
 
 - id: labbe2020-cosypose
   title: "CosyPose: Consistent Multi-view Multi-object 6D Pose Estimation"
@@ -3142,7 +3147,7 @@
   arxiv: "2008.08465"
   doi: "10.1007/978-3-030-58520-4_34"
   pdf: labbe2020-cosypose.pdf
-  cites: [triggs2000-bundle-adjustment, dalal2005-hog, bay2006-surf, drost2010-ppf, hinterstoisser2012-linemod, ren2015-faster, schonberger2016-colmap, lin2017-retinanet, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, peng2019-pvnet, wang2019-densefusion, wang2019-nocs, schonberger2016-mvs]
+  cites: [triggs2000-bundle-adjustment, dalal2005-hog, bay2006-surf, drost2010-ppf, hinterstoisser2012-linemod, ren2015-faster, schonberger2016-colmap, lin2017-retinanet, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, peng2019-pvnet, wang2019-densefusion, wang2019-nocs, schonberger2016-mvs, dosovitskiy2015-flownet]
 
 - id: labbe2022-megapose
   title: "MegaPose: 6D Pose Estimation of Novel Objects via Render & Compare"
@@ -3395,7 +3400,7 @@
   url: https://www.doc.ic.ac.uk/~ajd/Publications/davison_etal_pami2007.pdf
   doi: "10.1109/tpami.2007.1049"
   pdf: davison2007-monoslam.pdf
-  cites: [shi-tomasi1994-features, nister2004-visual-odometry]
+  cites: [shi-tomasi1994-features, nister2004-visual-odometry, baker2004-lucas-kanade-20]
 
 - id: klein2007-ptam
   title: "Parallel Tracking and Mapping for Small AR Workspaces"
@@ -3450,7 +3455,7 @@
   url: https://rpg.ifi.uzh.ch/docs/ICRA14_Forster.pdf
   doi: "10.1109/icra.2014.6906584"
   pdf: forster2014-svo.pdf
-  cites: [klein2007-ptam]
+  cites: [klein2007-ptam, baker2004-lucas-kanade-20]
 
 - id: murartal2015-orb-slam
   title: "ORB-SLAM: A Versatile and Accurate Monocular SLAM System"
@@ -3522,7 +3527,7 @@
   arxiv: "2108.10869"
   doi: "10.48550/arxiv.2108.10869"
   pdf: teed2021-droid-slam.pdf
-  cites: [davison2007-monoslam, mourikis2007-msckf, engel2014-lsd-slam, murartal2015-orb-slam, schonberger2016-colmap, murartal2017-orb-slam2, detone2018-superpoint, engel2018-dso, sarlin2020-superglue, teed2020-raft, campos2021-orb-slam3]
+  cites: [davison2007-monoslam, mourikis2007-msckf, engel2014-lsd-slam, murartal2015-orb-slam, schonberger2016-colmap, murartal2017-orb-slam2, detone2018-superpoint, engel2018-dso, sarlin2020-superglue, teed2020-raft, campos2021-orb-slam3, butler2012-sintel]
 
 - id: curless1995-spacetime
   title: "Better optical triangulation through spacetime analysis"
@@ -3601,7 +3606,7 @@
   url: https://www.robots.ox.ac.uk/~vgg/research/affine/det_eval_files/mikolajczyk_pami2004.pdf
   doi: "10.1109/tpami.2005.188"
   pdf: mikolajczyk2005-descriptors.pdf
-  cites: [harris1988-corner, canny1986-edge, lowe2004-sift]
+  cites: [harris1988-corner, canny1986-edge, lowe2004-sift, matas2002-mser, mikolajczyk2005-affine-regions]
 
 - id: mikolajczyk2005-affine-regions
   title: "A Comparison of Affine Region Detectors"
@@ -3623,7 +3628,7 @@
   url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/d66fc09b-57a1-40ec-b38c-28239a91c785/content
   doi: "10.1109/iccv.2011.6126542"
   pdf: leutenegger2011-brisk.pdf
-  cites: [calonder2010-brief, rosten2006-fast, bay2006-surf, harris1988-corner, lowe2004-sift, davison2007-monoslam]
+  cites: [calonder2010-brief, rosten2006-fast, bay2006-surf, harris1988-corner, lowe2004-sift, davison2007-monoslam, mikolajczyk2005-affine-regions, mikolajczyk2005-descriptors]
 
 - id: alcantarilla2012-kaze
   title: "KAZE Features"
@@ -3634,7 +3639,7 @@
   url: https://www.doc.ic.ac.uk/~ajd/Publications/alcantarilla_etal_eccv2012.pdf
   doi: "10.1007/978-3-642-33783-3_16"
   pdf: alcantarilla2012-kaze.pdf
-  cites: [lowe2004-sift]
+  cites: [lowe2004-sift, mikolajczyk2005-affine-regions, mikolajczyk2005-descriptors, bay2006-surf]
 
 - id: edstedt2024-roma
   title: "RoMa: Robust Dense Feature Matching"
@@ -3646,7 +3651,7 @@
   arxiv: "2305.15404"
   doi: "10.1109/cvpr52733.2024.01871"
   pdf: edstedt2024-roma.pdf
-  cites: [bay2006-surf, lindeberg1994-scale-space, black1996-robust, lowe2004-sift, he2016-resnet, schonberger2016-colmap, detone2018-superpoint, sarlin2020-superglue, caron2021-dino, sun2021-loftr, he2021-mae, oquab2023-dinov2, lindenberger2023-lightglue]
+  cites: [bay2006-surf, lindeberg1994-scale-space, black1996-robust, lowe2004-sift, he2016-resnet, schonberger2016-colmap, detone2018-superpoint, sarlin2020-superglue, caron2021-dino, sun2021-loftr, he2021-mae, oquab2023-dinov2, lindenberger2023-lightglue, rasmussen2006-gpml]
 
 - id: doersch2023-tapir
   title: "TAPIR: Tracking Any Point with per-frame Initialization and temporal Refinement"
@@ -3658,7 +3663,7 @@
   arxiv: "2306.08637"
   doi: "10.1109/iccv51070.2023.00923"
   pdf: doersch2023-tapir.pdf
-  cites: [horn1981-horn-schunck, bay2006-surf, newcombe2011-kinectfusion, lucas1981-lucas-kanade, lowe2004-sift, zhang2000-flexible, schonberger2016-colmap, detone2018-superpoint, teed2020-raft, doersch2022-tap-vid]
+  cites: [horn1981-horn-schunck, bay2006-surf, newcombe2011-kinectfusion, lucas1981-lucas-kanade, lowe2004-sift, zhang2000-flexible, schonberger2016-colmap, detone2018-superpoint, teed2020-raft, doersch2022-tap-vid, brox2004-warping, butler2012-sintel, dosovitskiy2015-flownet, sun2018-pwc-net, xu2022-gmflow]
 
 - id: karaev2024-cotracker
   title: "CoTracker: It Is Better to Track Together"
@@ -3670,7 +3675,7 @@
   arxiv: "2307.07635"
   doi: "10.1007/978-3-031-73033-7_2"
   pdf: karaev2024-cotracker.pdf
-  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, lowe2004-sift, vaswani2017-attention, carion2020-detr, teed2020-raft, darcet2023-registers, doersch2022-tap-vid, doersch2023-tapir]
+  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, lowe2004-sift, vaswani2017-attention, carion2020-detr, teed2020-raft, darcet2023-registers, doersch2022-tap-vid, doersch2023-tapir, butler2012-sintel, dosovitskiy2015-flownet, sun2018-pwc-net, teed2021-droid-slam]
 
 - id: doersch2022-tap-vid
   title: "TAP-Vid: A Benchmark for Tracking Any Point in a Video"
@@ -3681,4 +3686,117 @@
   url: https://arxiv.org/pdf/2211.03726
   arxiv: "2211.03726"
   pdf: doersch2022-tap-vid.pdf
-  cites: []
+  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, zhang2000-flexible, scharstein2002-taxonomy, lowe2004-sift, bay2006-surf, butler2012-sintel, dosovitskiy2015-flownet, schonberger2016-colmap, detone2018-superpoint, sun2018-pwc-net, teed2020-raft]
+
+- id: farneback2003-polynomial-expansion
+  title: "Two-Frame Motion Estimation Based on Polynomial Expansion"
+  authors: ["G. Farnebäck"]
+  authorIds: [A5069175188]
+  year: 2003
+  venue: Scandinavian Conference on Image Analysis (SCIA)
+  url: http://www.ida.liu.se/ext/WITAS-ev/Computer_Vision_Technologies/Papers/scia03_farneback.pdf
+  doi: "10.1007/3-540-45103-x_50"
+  pdf: farneback2003-polynomial-expansion.pdf
+  cites: [black1996-robust]
+
+- id: baker2004-lucas-kanade-20
+  title: "Lucas-Kanade 20 Years On: A Unifying Framework"
+  authors: ["S. Baker", "I. Matthews"]
+  authorIds: [A5061943510, A5069055807]
+  year: 2004
+  venue: International Journal of Computer Vision
+  url: https://www.ri.cmu.edu/pub_files/pub3/baker_simon_2004_1/baker_simon_2004_1.pdf
+  doi: "10.1023/b:visi.0000011205.11775.fd"
+  pdf: baker2004-lucas-kanade-20.pdf
+  cites: [lucas1981-lucas-kanade]
+
+- id: brox2004-warping
+  title: "High Accuracy Optical Flow Estimation Based on a Theory for Warping"
+  authors: ["T. Brox", "A. Bruhn", "N. Papenberg", "J. Weickert"]
+  authorIds: [A5070290355, A5018641843, A5068323578, A5007086183]
+  year: 2004
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://lmb.informatik.uni-freiburg.de/Publications/2004/Bro04a/brox_eccv04_of.pdf
+  doi: "10.1007/978-3-540-24673-2_3"
+  pdf: brox2004-warping.pdf
+  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, black1996-robust]
+
+- id: zach2007-tvl1
+  title: "A Duality Based Approach for Realtime TV-L1 Optical Flow"
+  authors: ["C. Zach", "T. Pock", "H. Bischof"]
+  authorIds: [A5020965719, A5032205387, A5011359067]
+  year: 2007
+  venue: DAGM Symposium on Pattern Recognition
+  url: https://www.cvlibs.net/projects/autonomous_vision_survey/literature/Zach2007DAGM.pdf
+  doi: "10.1007/978-3-540-74936-3_22"
+  pdf: zach2007-tvl1.pdf
+  cites: [horn1981-horn-schunck, brox2004-warping]
+
+- id: sun2010-secrets
+  title: "Secrets of Optical Flow Estimation and Their Principles"
+  authors: ["D. Sun", "S. Roth", "M. J. Black"]
+  authorIds: [A5101440839, A5056098625, A5065396778]
+  year: 2010
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://cs.brown.edu/~dqsun/pubs/cvpr_2010_flow.pdf
+  doi: "10.1109/cvpr.2010.5539939"
+  pdf: sun2010-secrets.pdf
+  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, black1996-robust, brox2004-warping, zach2007-tvl1]
+
+- id: butler2012-sintel
+  title: "A Naturalistic Open Source Movie for Optical Flow Evaluation"
+  authors: ["D. J. Butler", "J. Wulff", "G. B. Stanley", "M. J. Black"]
+  authorIds: [A5103240509, A5112896722, A5045444914, A5065396778]
+  year: 2012
+  venue: European Conference on Computer Vision (ECCV)
+  url: http://files.is.tue.mpg.de/black/papers/ButlerECCV2012.pdf
+  doi: "10.1007/978-3-642-33783-3_44"
+  pdf: butler2012-sintel.pdf
+  cites: [horn1981-horn-schunck, sun2010-secrets, baker2011-middlebury-flow]
+
+- id: dosovitskiy2015-flownet
+  title: "FlowNet: Learning Optical Flow with Convolutional Networks"
+  authors: ["A. Dosovitskiy", "P. Fischer", "E. Ilg", "P. Häusser", "C. Hazırbaş", "V. Golkov", "P. van der Smagt", "D. Cremers", "T. Brox"]
+  authorIds: [A5090113830, A5041583196, A5027074906, A5078269460, A5084499027, A5070342342, A5022626150, A5087710605, A5070290355]
+  year: 2015
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  url: https://arxiv.org/pdf/1504.06852
+  arxiv: "1504.06852"
+  doi: "10.1109/iccv.2015.316"
+  pdf: dosovitskiy2015-flownet.pdf
+  cites: [horn1981-horn-schunck, brox2004-warping, butler2012-sintel, krizhevsky2012-alexnet, long2015-fcn, baker2011-middlebury-flow]
+
+- id: sun2018-pwc-net
+  title: "PWC-Net: CNNs for Optical Flow Using Pyramid, Warping, and Cost Volume"
+  authors: ["D. Sun", "X. Yang", "M.-Y. Liu", "J. Kautz"]
+  authorIds: [A5101440839, A5100755421, A5100335524, A5056503617]
+  year: 2018
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://arxiv.org/pdf/1709.02371
+  arxiv: "1709.02371"
+  doi: "10.1109/cvpr.2018.00931"
+  pdf: sun2018-pwc-net.pdf
+  cites: [horn1981-horn-schunck, black1996-robust, scharstein2002-taxonomy, brox2004-warping, butler2012-sintel, krizhevsky2012-alexnet, dosovitskiy2015-flownet, ronneberger2015-unet, chen2018-deeplab, baker2011-middlebury-flow]
+
+- id: xu2022-gmflow
+  title: "GMFlow: Learning Optical Flow via Global Matching"
+  authors: ["H. Xu", "J. Zhang", "J. Cai", "H. Rezatofighi", "D. Tao"]
+  authorIds: [A5087872323, A5052709846, A5100635804, A5034608678, A5074103823]
+  year: 2022
+  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://arxiv.org/pdf/2111.13680
+  arxiv: "2111.13680"
+  doi: "10.1109/cvpr52688.2022.00795"
+  pdf: xu2022-gmflow.pdf
+  cites: [brox2004-warping, butler2012-sintel, dosovitskiy2015-flownet, he2016-resnet, kendall2017-gcnet, lin2017-fpn, vaswani2017-attention, sun2018-pwc-net, carion2020-detr, dosovitskiy2020-vit, sarlin2020-superglue, teed2020-raft, liu2021-swin, sun2021-loftr]
+
+- id: baker2011-middlebury-flow
+  title: "A Database and Evaluation Methodology for Optical Flow"
+  authors: ["S. Baker", "D. Scharstein", "J. P. Lewis", "S. Roth", "M. J. Black", "R. Szeliski"]
+  authorIds: [A5061943510, A5037814642, A5057936203, A5056098625, A5105696049, A5077002817]
+  year: 2011
+  venue: International Journal of Computer Vision
+  url: https://vision.middlebury.edu/flow/floweval-ijcv2011.pdf
+  doi: "10.1007/s11263-010-0390-2"
+  pdf: baker2011-middlebury-flow.pdf
+  cites: [lucas1981-lucas-kanade, horn1981-horn-schunck, black1996-robust, scharstein2002-taxonomy, baker2004-lucas-kanade-20, brox2004-warping, sun2010-secrets]

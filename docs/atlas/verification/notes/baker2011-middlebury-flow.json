@@ -1,0 +1,1017 @@
+{
+  "slug": "baker2011-middlebury-flow",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "63e64d522db17a9e03b75d82954ff21b4bf4a5c298292ea1d10a0c955b00a4ff",
+  "sources": [
+    {
+      "id": "baker2011-middlebury-flow",
+      "cacheFile": "docs/papers/.cache/baker2011-middlebury-flow.txt",
+      "cacheHash": "1869b7e6cf15ebf7a55c68cab875fb7138596f8d4704eef5187a33dc564f87a9"
+    },
+    {
+      "id": "baker2011-middlebury-flow",
+      "cacheFile": "docs/papers/.cache/baker2011-middlebury-flow.pdf",
+      "cacheHash": "62f965f4572e207905b9b844dee04906ce8dbd0f054757f4fa3294ca844c2e8e"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 100,
+    "derived": 7,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Journal version, IJCV 92, pages 1-31, published online 30 November 2010",
+      "sourceQuote": "Published online: 30 November 2010",
+      "sourceLocator": "p. 1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Preliminary version: Baker et al., ICCV 2007",
+      "sourceQuote": "A preliminary version of this paper appeared in the IEEE International",
+      "sourceLocator": "p. 1 footnote",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "One 2D motion vector per pixel; transparency excluded; global parametric motion excluded",
+      "sourceQuote": "We exclude transparency which requires mul-",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "A dense field is required; sparse output is problematic to score",
+      "sourceQuote": "Note that we require flow algorithms to estimate a dense",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Motion field = 2D projection of 3D surface motion; optical flow = apparent motion of brightness patterns",
+      "sourceQuote": "Horn’s (1986) taxonomy, the motion field is the 2D projec-",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Ground truth of most data is the true motion field; for interpolation the definition is apparent motion",
+      "sourceQuote": "datasets is the true motion field, and hence this is how we",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "I(x,y,t)=I(x+u,y+v,t+1) (Eq. 2)",
+      "sourceQuote": "I (x, y, t) = I (x + u, y + v, t + 1).",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Optical flow constraint u Ix + v Iy + It = 0 (Eq. 4)",
+      "sourceQuote": "which simplifies to the Optical Flow Constraint equation:",
+      "sourceLocator": "Eq. 4, p. 3, read on the page image",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "u0 is the flow from I0 to I1; photo-consistency |I0(x)-I1(x+u0(x))|",
+      "sourceQuote": "|I0 (x) − I1 (x + u0 (x))|.",
+      "sourceLocator": "§3.3.2 step 1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "No technique satisfies all goals at once, so four types of data",
+      "sourceQuote": "that can simultaneously satisfy all of these goals.",
+      "sourceLocator": "§3, p. 10",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Test ground truth withheld except for Yosemite",
+      "sourceQuote": "evaluation set is not publicly available (with the exception",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C1: four types of data",
+      "sourceQuote": "end, we contribute four types of data to test different as-",
+      "sourceLocator": "Abstract",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C2: endpoint, interpolation and gradient-normalised errors beside AE",
+      "sourceQuote": "ron et al. 1994) and flow endpoint error (pixel distance)",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C3: robustness and percentile statistics",
+      "sourceQuote": "percentile-based accuracy measures (Seitz et al. 2006).",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "C4: statistics near motion discontinuities and in textureless regions",
+      "sourceQuote": "we compute the statistics near motion discontinuities and",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "C5: online evaluation and analysis of uploaded results",
+      "sourceQuote": "already been achieved. In this paper we analyze the results",
+      "sourceLocator": "Abstract",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "AE, Eq. 22: angle between (u,v,1.0) and (uGT,vGT,1.0)",
+      "sourceQuote": "gle in 3D space between (u, v, 1.0) and (uGT , vGT , 1.0). The",
+      "sourceLocator": "Eq. 22, p. 16",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "AE popularity from Barron et al.; the measure dates to Fleet and Jepson 1990",
+      "sourceQuote": "to prior work by Fleet and Jepson (1990). The goal of the",
+      "sourceLocator": "§4.1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "AE is a relative measure avoiding division by zero; large-flow errors penalised less",
+      "sourceQuote": "avoids the “divide by zero” problem for zero flows. Errors",
+      "sourceLocator": "§4.1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "1.0 is an arbitrary scaling constant from pixels to degrees",
+      "sourceQuote": "an arbitrary scaling constant (1.0) to convert the units from",
+      "sourceLocator": "§4.1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "EE, Eq. 23, absolute error, used by Otte and Nagel 1994",
+      "sourceQuote": "ror, the error in flow endpoint (EE) used in Otte and Nagel",
+      "sourceLocator": "Eq. 23, p. 16",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "EE is probably more appropriate for most applications; both reported",
+      "sourceQuote": "is probably more appropriate for most applications (see",
+      "sourceLocator": "§4.1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "IE, Eq. 24: RMS difference; colour images use the L2 norm of RGB differences",
+      "sourceQuote": "(IE) to be the root-mean-square (RMS) difference between",
+      "sourceLocator": "Eq. 24, p. 16",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "NE, Eq. 25, gradient-normalised RMS error inspired by Szeliski 1999",
+      "sourceQuote": "formance, a gradient-normalized RMS error inspired by",
+      "sourceLocator": "Eq. 25, p. 16",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "epsilon = 1.0 (graylevels per pixel squared); gradient of each band computed separately",
+      "sourceQuote": "In our experiments the arbitrary scaling constant is set to be",
+      "sourceLocator": "§4.1, p. 16",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "RX = percentage of pixels with error above X",
+      "sourceQuote": "percentage of pixels that have an error measure above X. For",
+      "sourceLocator": "§4.2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "EE thresholds 0.5, 1.0, 2.0; AE 2.5, 5, 10; IE 2.5, 5, 10; NE 0.5, 1, 2",
+      "sourceQuote": "grees); for the endpoint error (EE) we compute R0.5, R1.0,",
+      "sourceLocator": "§4.2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Percentiles 50, 75, 95 for AE and EE; 90, 95, 99 for IE and NE",
+      "sourceQuote": "we compute A50, A75, and A95. For the interpolation errors",
+      "sourceLocator": "§4.2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "All mask: Yosemite sky excluded; cross-check failures excluded; all pixels of the new synthetic sequences",
+      "sourceQuote": "els. For Yosemite, the sky is excluded. For the hidden fluores-",
+      "sourceLocator": "§4.3",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Disc: gradient of the flow thresholded, dilated 9x9; frame differencing without ground truth",
+      "sourceQuote": "then dilating the resulting mask with a 9×9 box. If the",
+      "sourceLocator": "§4.3",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Untext: image gradient thresholded, dilated 3x3; All exclusions apply to both",
+      "sourceQuote": "image, thresholding the magnitude, and dilating with a 3×3",
+      "sourceLocator": "§4.3",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Pixels occluded or outside the second image are kept in some cases",
+      "sourceQuote": "because we believe algorithms should be able to extrapolate",
+      "sourceLocator": "§4.3",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eight frames where possible, ground truth between the middle pair",
+      "sourceQuote": "Wherever possible, we collected eight frames with the",
+      "sourceLocator": "§3, p. 10",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "12 training sequences with ground truth, 12 test sequences withheld; only the test sequences described",
+      "sourceQuote": "is divided into 12 training sequences with ground truth,",
+      "sourceLocator": "§3, p. 10",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Flow is evaluated on Army, Mequon, Schefflera, Wooden, Grove, Urban, Yosemite, Teddy",
+      "sourceQuote": "have ground-truth flow: Army, Mequon, Schefflera, Wooden,",
+      "sourceLocator": "§5.1, p. 17",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Interpolation on Mequon, Schefflera, Urban, Teddy and four high-speed sequences",
+      "sourceQuote": "above datasets (Mequon, Schefflera, Urban, and Teddy) and",
+      "sourceLocator": "§5.1, p. 17",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Canon EOS 20D, 3504x2336, at most 2 px between captured frames",
+      "sourceQuote": "EOS 20D camera to take images of size 3504×2336, and",
+      "sourceLocator": "§3.1, p. 10",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Every 40th image, factor six, 584x388",
+      "sourceQuote": "ble light by a factor of six, yielding images of size 584×388.",
+      "sourceLocator": "§3.1, p. 10",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Up to 12 px between test frames",
+      "sourceQuote": "quite large (up to 12 pixels between frames in our evaluation",
+      "sourceLocator": "§3.1, p. 10",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Droplets about 1-2 px; paint absorbs UV, emits visible light",
+      "sourceQuote": "pattern, where individual droplets are about the size of 1–",
+      "sourceLocator": "§3.1, p. 10",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "SSD window 15x15, radius below 1.5 px after downsampling",
+      "sourceQuote": "with a window size of 15×15, corresponding to a window",
+      "sourceLocator": "§3.1, p. 11",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Forward-backward tracking, perfect correspondence, failures unknown",
+      "sourceQuote": "sequence and require perfect correspondence. The chances",
+      "sourceLocator": "§3.1, p. 11",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Lucas-Kanade subpixel step, about 1/10 px, 1/60 px downsampled",
+      "sourceQuote": "(i.e., 1/60 pixels in the downsampled images). In order to",
+      "sourceLocator": "§3.1, p. 11",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Modes of the 36 vectors; average of the dominant cluster",
+      "sourceQuote": "modes among the 36 different motion vectors in each 6 × 6",
+      "sourceLocator": "§3.1, p. 11",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Accuracy on the order of 1/60 px; significant errors limited to a small fraction of pixels",
+      "sourceQuote": "truth is reasonably accurate (on the order of 1/60th of a",
+      "sourceLocator": "§3.1, p. 12",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Army about 4 px; the other three about 10 px",
+      "sourceQuote": "is approximately 4 pixels. The maximum motion in the other",
+      "sourceLocator": "§3.1, p. 12",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Laboratory scenes, no motion blur because of stop motion",
+      "sourceQuote": "no motion blur due to the stop motion method of capture.",
+      "sourceLocator": "§3.1, p. 12",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "3Delight, 640x480, linear gamma, no motion blur",
+      "sourceQuote": "tion of 640 × 480 pixels using linear gamma. The images are",
+      "sourceLocator": "§3.2, p. 13",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "5 % reflective component on some urban surfaces",
+      "sourceQuote": "scenes have a small (5%) reflective component, meaning",
+      "sourceLocator": "§3.2, p. 13",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Flow at 3x resolution, two k-means clusters, vector closest to the mean of the dominant cluster",
+      "sourceQuote": "The flow fields are initially generated at 3× resolution, re-",
+      "sourceLocator": "§3.2, p. 13",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Synthetic ground truth guaranteed to be perfect",
+      "sourceQuote": "data where the ground truth is guaranteed to be perfect.",
+      "sourceLocator": "§3.1, p. 12",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Grove up to 20 px, Urban up to 35 px",
+      "sourceQuote": "and an even larger motion range (up to 35 pixels). Yosemite is included",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Yosemite included for comparison with earlier algorithms",
+      "sourceQuote": "allow some comparison with algorithms published prior to",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Hidden-texture sequences significantly more difficult than Yosemite, with reasons",
+      "sourceQuote": "icantly more difficult than the Yosemite sequence due to the",
+      "sourceLocator": "§3.1, p. 12",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Barron et al. synthetic sequences too simple for modern comparisons",
+      "sourceQuote": "simple to make meaningful comparisons between modern",
+      "sourceLocator": "§2.6, p. 9",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Yosemite results poorly or negatively correlated with all others (r -0.068 to 0.135), because of few discontinuities",
+      "sourceQuote": "main reason is that the Yosemite flow contains few discon-",
+      "sourceLocator": "§5.2.4; Fig. 9(e)",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Multi-frame methods were common on Yosemite",
+      "sourceQuote": "on previous evaluation sets (particularly Yosemite) multi-",
+      "sourceLocator": "§5.5, p. 27",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Yosemite is grayscale",
+      "sourceQuote": "cause segmenting the grayscale Yosemite sequence is diffi-",
+      "sourceLocator": "§5.2.4, p. 22",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Interpolation data: 60 fps, input at 30 Hz",
+      "sourceQuote": "the data, acquiring 60 frames per second. We provide every",
+      "sourceLocator": "§3.3.1, p. 13",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Shutters: Backyard 6 ms, Basketball 16 ms, Dumptruck 2 ms, Evergreen 6 ms",
+      "sourceQuote": "(16 ms) and so has more motion blur. The third sequence,",
+      "sourceLocator": "§3.3.1, p. 13",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Disparity range shifted to [-dmax/2, dmax/2]; motion horizontal",
+      "sourceQuote": "introducing a spatial shift, to convert this disparity range to",
+      "sourceLocator": "§3.4, p. 15",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Teddy ground truth accurate to 0.25 px; robustness statistics recommended",
+      "sourceQuote": "the ground truth is only accurate to 0.25 pixels. (The origi-",
+      "sourceLocator": "§3.4, p. 15",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Forward warp, Eq. 19",
+      "sourceQuote": "ut (round(x + tu0 (x))) = u0 (x).",
+      "sourceLocator": "Eq. 19",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Splatting radius 0.5 px; t = 0.5",
+      "sourceQuote": "tors with a splatting radius of ±0.5 pixels (Levoy 1988)",
+      "sourceLocator": "§3.3.2, p. 14",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "O_i = 1: pixel of I_i not visible in the other image; Eq. 20 threshold 0.5",
+      "sourceQuote": "Oi (x) = 1 means pixel x in image Ii is not visible in the",
+      "sourceLocator": "§3.3.2 step 3, Eq. 20",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Blend (Eq. 21), dilated masks, bilinear interpolation",
+      "sourceQuote": "It (x) = (1 − t)I0 (x0 ) + tI1 (x1 ).",
+      "sourceLocator": "Eq. 21",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "December 2009, 24 published methods",
+      "sourceQuote": "2009), the evaluation contains results for 24 published meth-",
+      "sourceLocator": "§5.1, p. 17",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Four methods by the authors; 20 submitted: 2 before 2007, 11 in 2008, 7 in 2009",
+      "sourceQuote": "thors. Of these new algorithms, two were published before",
+      "sourceLocator": "§5.1, p. 17",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "All 24 use two frames; 10 use colour",
+      "sourceQuote": "as input; and 10 of them use color information.",
+      "sourceLocator": "§5.1, p. 19",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "32 pages; 24 columns; sorted by average rank; no overall ranking intended",
+      "sourceQuote": "We want to emphasize that we do not aim to provide",
+      "sourceLocator": "§5.1, p. 18",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Average ranks 15.0, 17.4, 18.6, 23.7; best 4.4 (Adaptive)",
+      "sourceQuote": "are sorted by their average rank, which is computed over all 24 columns",
+      "sourceLocator": "Fig. 7",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Run times 328, 844, 49 and 11.9 s on Urban, not normalised",
+      "sourceQuote": "Dynamic MRF (Glocker et al. 2008)                     366                      Pyramid LK (Lucas and Kanade 1981)                      11.9",
+      "sourceLocator": "Table 1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Table 2, best row",
+      "sourceQuote": "Best                               0.09        0.18             0.24              0.18           0.74            0.39    0.08            0.50",
+      "sourceLocator": "Table 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 2, 2D-CLG row",
+      "sourceQuote": "2D-CLG (Bruhn et al. 2005)         0.28        0.67             1.12              1.07           1.23            1.54    0.10            1.38",
+      "sourceLocator": "Table 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Below 0.2 px on four sequences; the others have large motions and strong discontinuities; Grove hardest",
+      "sourceQuote": "0.2 pixels on four of the datasets (Yosemite, Army, Mequon,",
+      "sourceLocator": "§5.1, p. 19",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "AE and EE average ranks correlate with r = 0.989",
+      "sourceQuote": "related (r = 0.989), with only a few ordering reversals.",
+      "sourceLocator": "§5.2.1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Complementary OF on Urban: AE 4.64 deg rank 6, EE 1.78 px rank 20",
+      "sourceQuote": "at the time of writing. The average EE is 1.78 pixels which",
+      "sourceLocator": "§5.2.1, Fig. 10",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "EE should become the preferred measure of flow accuracy",
+      "sourceQuote": "should become the preferred measure of flow accuracy.",
+      "sourceLocator": "§5.2.1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "DPOF good at avoiding gross outliers, weak at high accuracy",
+      "sourceQuote": "This trend indicates that DPOF is good at avoiding gross",
+      "sourceLocator": "§5.2.2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Mask correlations .937 to .985; Disc hardest; textureless no problem",
+      "sourceQuote": "no problem for today’s methods, essentially all of which op-",
+      "sourceLocator": "§5.2.3, Fig. 9(d)",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Less correlated across sequences; hidden texture the most correlated subset",
+      "sourceQuote": "most correlated subset of results appear to be the four hidden",
+      "sourceLocator": "§5.2.4",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "IE and NE rankings r = 0.981; NE weights textureless regions more",
+      "sourceQuote": "are highly correlated (r = 0.981), with only a few ordering",
+      "sourceLocator": "§5.3.1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "R2.5 is the exception among IE statistics",
+      "sourceQuote": "The most obvious exception is R2.5, which measures the",
+      "sourceLocator": "§5.3.2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "r = 0.763 between EE and IE, 0.803 between EE and NE, four common sequences",
+      "sourceQuote": "Avg4 EE measures are more correlated (r = 0.803) than the",
+      "sourceLocator": "§5.4, Fig. 12",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Teddy: DPOF EE 0.50, IE 5.58 (6th); CBF EE 0.76 (9th), IE 5.21 (first)",
+      "sourceQuote": "0.5 pixels, whereas CBF is ranked 9th with an Avg. EE of 0.76 pix-",
+      "sourceLocator": "Fig. 13",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Gradient descent at the bottom except after discrete optimisation; variational methods throughout",
+      "sourceQuote": "optimization) all appear at the bottom of the table. On the",
+      "sourceLocator": "§5.5, p. 27",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Continuous refinement appears to be required for good average EE",
+      "sourceQuote": "with a continuous optimization is required to obtain good",
+      "sourceLocator": "§5.5, p. 27",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "R1.0 medians: All 9.9 / 6.5, Disc 27.6 / 10.0",
+      "sourceQuote": "R1.0 error rates in All regions is 9.9 for flow, but only 6.5",
+      "sourceLocator": "§5.6",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "R0.5 medians: All 16.6 / 13.8, Disc 38.0 / 22.5",
+      "sourceQuote": "is now 16.6 for flow, and 13.8 for stereo (a reduction by",
+      "sourceLocator": "§5.6",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "June 2010: Sun et al. 2010 leading",
+      "sourceQuote": "to press (June 2010) is now the leading algorithm, our un-",
+      "sourceLocator": "§6, p. 28",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Large discontinuities and fast complex motion harder than nonrigid motion, illumination change, noise",
+      "sourceQuote": "plex, fine structures appear to be more of a problem for cur-",
+      "sourceLocator": "§6, p. 28",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Synthetic data probably the best way to collect such data",
+      "sourceQuote": "synthetic data is probably the best approach (although gen-",
+      "sourceLocator": "§6, p. 28",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "Global energy E = E_Data + lambda E_Prior (Eq. 1)",
+      "sourceQuote": "EGlobal = EData + λEPrior .",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Gradient constancy, Eq. 7, assumes locally translational flow",
+      "sourceQuote": "∇I (x, y, t) = ∇I (x + u, y + v, t + 1).",
+      "sourceLocator": "Eq. 7",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Illumination model g I(x,y,t) = I(x+u,y+v,t+1) + b (Eq. 8)",
+      "sourceQuote": "g(x, y)I (x, y, t) = I (x + u, y + v, t + 1) + b(x, y).",
+      "sourceLocator": "Eq. 8",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Step -w (1/T) dE/df, 0 < w < 2, about 1.95 in general use",
+      "sourceQuote": "around w ≈ 1.95 is generally used. Also note that many non-",
+      "sourceLocator": "§2.3.1, Eq. 13",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Warping keeps the update under one pixel; coarse-to-fine over-smooths and misses small fast objects",
+      "sourceQuote": "flow update at any given level small (i.e., under one pixel).",
+      "sourceLocator": "§2.3.4",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Horn-Schunck, Lucas-Kanade, Black-Anandan: baselines by the authors, no relation",
+      "sourceQuote": "ods were contributed by us (our implementations of Horn",
+      "sourceLocator": "§5.1, p. 17",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Brox et al. 2004 listed in Figs. 7, 9 and Table 3, no relation",
+      "sourceQuote": "Brox et al. (Brox et al. 2004)                        18                       Group Flow (Ren 2008)                                   600",
+      "sourceLocator": "Table 1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "TV-L1 entries are Wedel et al. 2008, not Zach et al. 2007",
+      "sourceQuote": "TV-L1-improved (Wedel et al. 2008)                    2.9                      Black & Anandan (Black and Anandan 1996)                328",
+      "sourceLocator": "Table 1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c075",
+      "claim": "Table 2 refers to the All mask",
+      "sourceQuote": "our preliminary study, Baker et al. 2007) and the best result uploaded to the evaluation website at the time of writing (Fig. 7)",
+      "sourceLocator": "Table 2, Fig. 7",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "all 16 values equal the \"all\" columns of Fig. 7"
+    },
+    {
+      "id": "c087",
+      "claim": "Table 3 marks 18 methods",
+      "sourceQuote": "We omit the unpublished algorithms and a small number of",
+      "sourceLocator": "Table 3",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "18 rows counted on the page image"
+    },
+    {
+      "id": "c103",
+      "claim": "Misprint: the Avg columns of Fig. 12 are not the averages over all statistics",
+      "sourceQuote": "over all eight flow error datasets, and corresponds exactly to",
+      "sourceLocator": "§5.4, Figs. 9, 11, 12",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "Confirmed: EE and IE Avg equal Figs. 9(c), 11(c) Avg in 24 of 24 rows, and the (a) columns in 2 and 1. r recomputed 0.765 and 0.805"
+    },
+    {
+      "id": "c104",
+      "claim": "Misprint: the two indices in the occlusion rule are exchanged",
+      "sourceQuote": "set It (x) = I0 (x0 ) if O1 (x1 ) = 1 and vice versa. In order",
+      "sourceLocator": "§3.3.2 step 4",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "Confirmed in a 1D test (block moves 8 px over a static background, t = 0.5): RMS 1.65 as printed, 0 with the indices exchanged"
+    },
+    {
+      "id": "c105",
+      "claim": "12 px against about 10 px for the hidden-texture sequences",
+      "sourceQuote": "data) even though the motion between each pair of captured",
+      "sourceLocator": "§3.1, pp. 10-12, Fig. 2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "Confirmed: both figures are printed"
+    },
+    {
+      "id": "c106",
+      "claim": "§5.5 cites Sect. 2.4.1 for reparameterisation, which is Sect. 2.4.2",
+      "sourceQuote": "sion based algorithms (Sect. 2.4.1) from reparameterization",
+      "sourceLocator": "§5.5, p. 26",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "Confirmed"
+    },
+    {
+      "id": "c107",
+      "claim": "Fig. 12 caption: \"Avg4 IE and Avg NE\" should read Avg4 NE",
+      "sourceQuote": "columns (Avg4 IE and Avg NE) are computed over the four sequences",
+      "sourceLocator": "Fig. 12 caption",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "added by this verification"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c108",
+      "claim": "AE for a 1 px error along the motion: 18.4 deg at 1 px, 0.52 deg at 10 px",
+      "location": "Error measures, derived table",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "in large flows are penalized less in AE than errors in small",
+      "sourceLocator": "Eq. 22",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "The table held only for an overestimate. An underestimate gives 45 deg at 1 px and 0.63 deg at 10 px",
+      "proposedFix": "Name the direction and give the other values",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c109",
+      "claim": "A threshold below the ground-truth accuracy is not resolved; relevant to Teddy at 0.25 px and R0.5",
+      "location": "Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "the ground truth is only accurate to 0.25 pixels. (The origi-",
+      "sourceLocator": "§3.4, §4.2",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "0.5 px is twice 0.25 px, so the example does not fit the rule",
+      "proposedFix": "Name R0.5 as above the accuracy; the caution is for averages and A50 below 0.25 px",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c110",
+      "claim": "§5.2.4 and §3.1 contradict each other on Wooden",
+      "location": "Suspected misprints 3",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "rigid sequences (Grove, Urban, Yosemite, and Teddy), but",
+      "sourceLocator": "§5.2.4, §3.1",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "Rejected: §5.2.4 speaks of the scene against a rigidity prior, §3.1 of the objects",
+      "proposedFix": "State it as a change of meaning",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c111",
+      "claim": "Rank correlations from -0.068 to 0.135",
+      "location": "Yosemite; update plan",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "product-moment coefficient r. We separately color-code the correla-",
+      "sourceLocator": "Fig. 9 caption",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "The paper computes Pearson r on average ranks, not a rank correlation coefficient",
+      "proposedFix": "Say Pearson r of the average ranks",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c112",
+      "claim": "§5 covers pp. 17-27",
+      "location": "Provenance",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "label sets or simplified surface models that cannot be eas-",
+      "sourceLocator": "§5.6, p. 28",
+      "sourceId": "baker2011-middlebury-flow",
+      "quoteVerified": true,
+      "note": "§5.6 ends on p. 28",
+      "proposedFix": "pp. 17-28",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Yosemite is a grayscale sequence; the note said the imagery is colour",
+      "location": "Yosemite",
+      "sourceQuote": "cause segmenting the grayscale Yosemite sequence is diffi-",
+      "sourceLocator": "§5.2.4, p. 22",
+      "sourceId": "baker2011-middlebury-flow",
+      "proposedFix": "Add it",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The correlations 0.763 and 0.803 compare average errors only, because the Avg4 columns too use one statistic",
+      "location": "Suspected misprints 1",
+      "sourceQuote": "tween the results for Avg4 EE and Avg4 IE is only 0.763.",
+      "sourceLocator": "§5.4, Figs. 9(e), 11(e), 12",
+      "sourceId": "baker2011-middlebury-flow",
+      "proposedFix": "Add it",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 12, note corrected at ingestion",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Equations 22-25 and Figs. 2, 3, 7, 9, 11, 12 and Table 3 read as page images. AE evaluated numerically; Fig. 12 columns compared with Figs. 9 and 11 for all 24 methods; the occlusion rule tested in 1D. Findings describe the note before correction; all corrected in place."
+}

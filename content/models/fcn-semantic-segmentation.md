@@ -36,6 +36,10 @@ relations:
     target: fast-scnn
     confidence: medium
     caution: "Fast-SCNN frames itself as a special case of an FCN encoder-decoder with a single skip connection (§3.3.2); its classifier emits dense per-pixel logits upsampled to full resolution as in FCN."
+  - type: feeds_into
+    target: flownet
+    confidence: medium
+    caution: "FCN is one of two named sources of FlowNet's upconvolutional refinement; FlowNet upconvolves whole feature maps and concatenates contracting-path features and coarser flow."
 sources:
   primary: long2015-fcn
   references:

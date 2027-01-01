@@ -17,6 +17,10 @@ sources:
     - vaswani2017-attention
     - touvron2020-deit
 relations:
+  - type: feeds_into
+    target: gmflow
+    confidence: medium
+    caution: "Shifted-window attention, with a fixed number of windows instead of a fixed window size, also for cross-attention."
   - type: compared_with
     target: resnet
     confidence: high

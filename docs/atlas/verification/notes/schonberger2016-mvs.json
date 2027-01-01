@@ -1,0 +1,937 @@
+{
+  "slug": "schonberger2016-mvs",
+  "kind": "note",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "90b874c7573782ed85f0ff3a8391c17ec041802f70fd9116bd4be18a4fab2a62",
+  "sources": [
+    {
+      "id": "schonberger2016-mvs",
+      "cacheFile": "docs/papers/.cache/schonberger2016-mvs.txt",
+      "cacheHash": "6c9814e174bbe0983172f93d4968dbae42db9e6a95121b1ce3b05627aa503b62"
+    },
+    {
+      "id": "schonberger2016-mvs",
+      "cacheFile": "docs/papers/.cache/schonberger2016-mvs.pdf",
+      "cacheHash": "c08164a02adba577604e2e2fcac3d5f36ae272bee29418a079cf1efad71677a5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 81,
+    "derived": 15,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "inputs, heterogeneous unstructured images, mis-registered views",
+      "sourceQuote": "scene variability, unstructured viewing geometry, and mis-registered views",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "source images X^src = {X^m | m = 1...M}",
+      "sourceQuote": "The binary indicator variable",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "takes the optimisation framework of Zheng et al. 2014",
+      "sourceQuote": "This work leverages the optimization framework by Zheng et al. [59]",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C1 pixelwise normal estimation in an improved PatchMatch sampling scheme",
+      "sourceQuote": "normal estimation embedded into an improved PatchMatch sampling scheme",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C2 three geometric priors",
+      "sourceQuote": "Pixelwise view selection using triangulation angle, incident angle, and image resolution-based geometric priors",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C3 temporal smoothness",
+      "sourceQuote": "Integration of a \"temporal\" view selection smoothness term",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C4 bilateral photometric consistency",
+      "sourceQuote": "Adaptive window support through bilateral photometric consistency for improved occlusion boundary behavior",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C5 geometric consistency term",
+      "sourceQuote": "multi-view geometric consistency term for simultaneous depth/normal estima",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C6 filtering and fusion",
+      "sourceQuote": "Reliable depth/normal filtering and fusion.",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "state-of-the-art claim on Middlebury and Strecha is the authors'",
+      "sourceQuote": "marks (Middlebury [41], Strecha [48])",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "base method processes each row or column independently",
+      "sourceQuote": "Since their method processes each row/column independently",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 1 photometric likelihood, A integral, N cancels",
+      "sourceQuote": "N is a constant canceling out in the infer",
+      "sourceLocator": "Eq. 1, pp. 3-4",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "U uniform on [-1,1] with density 0.5",
+      "sourceQuote": "follow the uniform distribution U in the range [−1, 1] with probability density 0.5",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "NCC under fronto-parallel homography in Zheng et al.",
+      "sourceQuote": "parallel homography warping",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "spatial transition matrix gamma",
+      "sourceQuote": "encourages spatially smooth occlusion indicators",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 2 joint probability with uniform prior",
+      "sourceQuote": "with a uniform prior P (θ)",
+      "sourceLocator": "Eq. 2, p. 4",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "GEM variant, forward-backward in E step, PatchMatch sampling in M step",
+      "sourceQuote": "the forward-backward algorithm is used in the E step of GEM",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 3 and P_l(m); Eq. 4 Monte Carlo subset",
+      "sourceQuote": "by sampling a subset of images S ⊂ {1 . . . M } from the distribution Pl (m)",
+      "sourceLocator": "Eqs. 3-4, p. 4",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "printed homography K^m (R^m - d^-1 t^m n^T) K^-1",
+      "sourceQuote": "define the relative transformation from the reference to the source camera frame",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "d_l = n_l^T p_l is called the orthogonal distance",
+      "sourceQuote": "is the orthogonal distance from the reference image to the plane",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 5",
+      "sourceQuote": "Consequently, the optimal depth and normal are chosen as",
+      "sourceLocator": "Eq. 5, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "random normals as in Galliani et al.",
+      "sourceQuote": "we follow the approach by Galliani et al. [15]",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "propagated depth is the intersection of the current ray with the previous pixel's plane",
+      "sourceQuote": "with the local surface of the previous pixel",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "no bisection refinement, extra hypotheses at each propagation step",
+      "sourceQuote": "we generate a small set of additional plane hypotheses at each propagation step",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 6: seven hypotheses",
+      "sourceQuote": "denote randomly generated samples",
+      "sourceLocator": "Eq. 6, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "perturbations (1 ± eps) theta, R_eps n with p^T n < 0",
+      "sourceQuote": "perturbs the normal direction by a small angle subject to",
+      "sourceLocator": "§4.1, p. 6",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "triangulation angle definition and c^m = -(R^m)^T t^m",
+      "sourceQuote": "as a measure of the stability of the reconstructed point",
+      "sourceLocator": "§4.2, pp. 6-7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "P(alpha), equal to 1 above the threshold",
+      "sourceQuote": "Otherwise, no additional view selection preference is imposed",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "photometric sampling favours small-baseline views",
+      "sourceQuote": "Pure photometric view selection favors to sample these uninformative views",
+      "sourceLocator": "§4.2, p. 6",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "beta = b_l / b_l^m, reference patch square",
+      "sourceQuote": "ways square",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "P(beta) = min(beta, 1/beta); resampling alternative at higher cost",
+      "sourceQuote": "at increased computational cost, undersampling could alternatively be handled by adaptive resampling",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "printed incident angle with (p - c)^T n and the required interval",
+      "sourceQuote": "To satisfy this geometric visibility constraint",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "P(kappa) Gaussian; soft because the variables are unknown at the start",
+      "sourceQuote": "are unknown and hence the geometric constraints are likely not yet correct",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Eq. 7",
+      "sourceQuote": "We integrate the priors into the inference as additional terms in the Monte-Carlo view sampling distribution",
+      "sourceLocator": "Eq. 7, p. 7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "no normalisation needed; independence is a simplification",
+      "sourceQuote": "This formulation assumes statistical independence of the individual priors as a simplifying approximation",
+      "sourceLocator": "§4.2, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "oscillation of Z and striping",
+      "sourceQuote": "suffers from oscillation, leading to strip",
+      "sourceLocator": "§4.3, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "temporal transition, lambda_t = t/(2T) + 0.5",
+      "sourceQuote": "enforces greater temporal smoothness during the optimization",
+      "sourceLocator": "§4.3, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Eq. 8 product of the two transitions",
+      "sourceQuote": "The two state-transitions are jointly modeled as",
+      "sourceLocator": "Eq. 8, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Eq. 9 bilaterally weighted NCC and weights",
+      "sourceQuote": "by using a bilaterally weighted adaption of NCC",
+      "sourceLocator": "Eq. 9, pp. 8-9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "plain NCC blurs depth discontinuities; inspired by Bleyer, Yoon and Kweon",
+      "sourceQuote": "Inspired by [5,54], we diminish these artifacts",
+      "sourceLocator": "§4.4, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "forward-backward error psi",
+      "sourceQuote": "as the forward-backward reprojection error",
+      "sourceLocator": "§4.5, p. 9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "source occlusion indicators not used, so truncated",
+      "sourceQuote": "we cannot consider the occlusion indicators in the source image for the backward projection",
+      "sourceLocator": "§4.5, p. 9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "eta = 0.5, psi_max = 3 px",
+      "sourceQuote": "using η = 0.5 as a constant regularizer and ψmax = 3px",
+      "sourceLocator": "§4.5, p. 9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Eq. 10",
+      "sourceQuote": "Then, the optimal depth and normal is chosen as",
+      "sourceLocator": "Eq. 10, p. 9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "joint likelihood with three factors",
+      "sourceQuote": "and is composed of several individual terms",
+      "sourceLocator": "§4.6, pp. 9-10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "factorisation and Kronecker delta family",
+      "sourceQuote": "to the family of Kronecker delta functions",
+      "sourceLocator": "§4.6, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Eqs. 11-13 as printed",
+      "sourceQuote": "being the recursive forward and backward messages",
+      "sourceLocator": "Eqs. 11-13, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "two stages because of memory",
+      "sourceQuote": "inference is not feasible for all images simultaneously due to memory constraints",
+      "sourceLocator": "§4.6, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "I1 = 3 and I2 = 2 sweeps",
+      "sourceQuote": "I1 = 3 sweeps, while the second stage requires another I2 = 2 sweeps",
+      "sourceLocator": "§4.6, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "a sweep is four propagations",
+      "sourceQuote": "Four propagations in all directions denote a sweep",
+      "sourceLocator": "§4.6, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Eqs. 14-15 support sets",
+      "sourceQuote": "determine the photometric and geometric support of a reference image pixel",
+      "sourceLocator": "Eqs. 14-15, p. 11",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "s = 3, q_Z = 0.5, q_alpha = 1, q_beta = 0.5, q_kappa = P(90 deg)",
+      "sourceQuote": "all our experiments, we set s = 3, q̄Z = 0.5, q̄α = 1, q̄β = 0.5",
+      "sourceLocator": "§4.7, p. 11",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "fusion graph, clusters from the node with maximum support",
+      "sourceQuote": "pixels in this graph by initializing a new cluster using the node with maxi",
+      "sourceLocator": "§4.7, p. 11",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "three constraints for a node to join",
+      "sourceQuote": "the normals of the two must be consistent such that",
+      "sourceLocator": "§4.7, p. 11",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "psi-bar controls the resolution; nodes collected once",
+      "sourceQuote": "we can control the resolution of the fused point cloud",
+      "sourceLocator": "§4.7, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "at least three elements; median location, mean normal",
+      "sourceQuote": "if it has at least three elements",
+      "sourceLocator": "§4.7, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "optional Poisson meshing",
+      "sourceQuote": "Poisson reconstruction [30]) as an optional step",
+      "sourceLocator": "§4.7, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "gamma = 0.999, one change per 1000 pixels",
+      "sourceQuote": "We set γ = 0.999, leading to an average of one occlusion indicator state change per 1000 pixels",
+      "sourceLocator": "§5, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "sigma_rho = 0.6, alpha-bar = 1 deg, sigma_kappa = 45 deg printed sigma_k",
+      "sourceQuote": "Empirically, we choose σρ = 0.6, ᾱ = 1◦ , and σk = 45◦",
+      "sourceLocator": "§5, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "CUDA on Titan X",
+      "sourceQuote": "we use a CUDA implementation of our algorithm on a Nvidia Titan X",
+      "sourceLocator": "§5, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "South Building, 128 images, 7 MP, 127 sources, 50 s per sweep",
+      "sourceQuote": "with an average runtime of 50s per sweep",
+      "sourceLocator": "§5, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "same number of sweeps, about 25 % more run time",
+      "sourceQuote": "25% more runtime due to more hypotheses as compared to Zheng et al. [59]",
+      "sourceLocator": "§5, p. 13",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "qualitative evidence of Figs. 3-5",
+      "sourceQuote": "temporal smoothness term effectively mitigates the oscillation of the pure spa",
+      "sourceLocator": "§5, p. 13",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Middlebury 640x480, about 40 s per view, about 300 images",
+      "sourceQuote": "Temple models captured at 640x480 under varying settings (Full, Ring, Sparse)",
+      "sourceLocator": "§5, p. 13",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "ranks: 1st Dino Full (tied) and Dino Sparse, 4th Temple Full, 8th Temple Ring",
+      "sourceQuote": "rank 1st for Dino Full (tied) and Dino Sparse, while achieving competitive scores for the Temple (4th for Full, 8th for Ring)",
+      "sourceLocator": "§5, p. 13",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "performs best for higher resolutions",
+      "sourceQuote": "as normal estimation needs large patch sizes",
+      "sourceLocator": "§5, p. 13",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table 1, Fountain 2 cm row",
+      "sourceQuote": "0.769 0.754 0.731 0.712 0.732 0.824 0.693 0.799 0.824 0.825 0.826 0.817 0.804 0.827",
+      "sourceLocator": "Table 1, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Table 1, Fountain 10 cm row",
+      "sourceQuote": "0.929 0.930 0.838 0.832 0.822 0.973 0.838 0.937 0.972 0.973 0.973 0.965 0.949 0.975",
+      "sourceLocator": "Table 1, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Table 1, Herzjesu 2 cm row",
+      "sourceQuote": "0.650 0.649 0.646 0.220 0.658 0.739 0.283 0.673 0.686 0.688 0.690 0.688 0.679 0.691",
+      "sourceLocator": "Table 1, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Table 1, Herzjesu 10 cm row",
+      "sourceQuote": "0.844 0.848 0.836 0.501 0.852 0.923 0.455 0.901 0.928 0.927 0.929 0.921 0.907 0.931",
+      "sourceLocator": "Table 1, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "raw depth maps evaluated; [24, 26, 51] on projections of a fused surface",
+      "sourceQuote": "even though the results of [24, 26, 51] are evaluated based on the projection of a 3D surface obtained through depth map fusion",
+      "sourceLocator": "§5, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "3 of 4 categories",
+      "sourceQuote": "we outperform the other methods in 3 of 4 categories",
+      "sourceLocator": "§5, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "41K images, 70 s per view, 2 threads per GPU, 4.2 days, 4 Titan X",
+      "sourceQuote": "We process the 41K images at a rate of 70s per view using 2 threads per GPU and finish after 4.2 days",
+      "sourceLocator": "§5, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "about 200 images at the memory limit, selection by shared sparse points, 0.01-9 MP",
+      "sourceQuote": "limit is reached for ≈ 200 images, while image sizes vary from 0.01MP to 9MP",
+      "sourceLocator": "§5, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "textureless surfaces stay ambiguous",
+      "sourceQuote": "metric ambiguities are usually unique to individual views (except textureless sur",
+      "sourceLocator": "§4.5, p. 9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "sky outliers left to filtering",
+      "sourceQuote": "bust method to filter any remaining outliers, e.g., in textureless sky regions",
+      "sourceLocator": "§4.7, p. 11",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "fronto-parallel homographies give artifacts on oblique structures",
+      "sourceQuote": "parallel homographies leading to artifacts for oblique structures",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "release as part of [39] at github.com/colmap/colmap",
+      "sourceQuote": "source implementation as part of [39] at https://github.com/colmap/colmap",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "relation: Zheng et al. extended by this paper",
+      "sourceQuote": "improving upon the robustness and accuracy of the recently proposed depth estimation framework by Zheng et al. [59]",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "relation: none to colmap (code base and sparse input only)",
+      "sourceQuote": "source implementation as part of [39]",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "relation: Bleyer et al., Zhang et al., Furukawa et al. positioning",
+      "sourceQuote": "all perform heuristic pre-selection of views",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c061",
+      "claim": "q_kappa = e^-2 = 0.135; beta ratio in [1/2, 2]; alpha >= alpha-bar",
+      "sourceQuote": "Empirically, we choose σρ = 0.6, ᾱ = 1◦ , and σk = 45◦",
+      "sourceLocator": "§5, p. 12; §4.7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "computed: exp(-90^2/(2*45^2)) = 0.1353"
+    },
+    {
+      "id": "c075",
+      "claim": "largest single losses from normals and geometric consistency; the other three alone change at most 0.005",
+      "sourceQuote": "0.650 0.649 0.646 0.220 0.658 0.739 0.283 0.673 0.686 0.688 0.690 0.688 0.679 0.691",
+      "sourceLocator": "Table 1, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "checked: \\N loses 0.018-0.038, \\G 0.012-0.026, \\P, \\S, \\B at most 0.005"
+    },
+    {
+      "id": "c077",
+      "claim": "70 s is per thread: 41000*70/8 s = 4.15 days",
+      "sourceQuote": "We process the 41K images at a rate of 70s per view using 2 threads per GPU",
+      "sourceLocator": "§5, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "computed 4.152 days"
+    },
+    {
+      "id": "c082",
+      "claim": "eta * psi_max is at most 1.5 against [0, 2]",
+      "sourceQuote": "using η = 0.5 as a constant regularizer and ψmax = 3px",
+      "sourceLocator": "§4.5, p. 9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "0.5*3 = 1.5; 1 - rho in [0, 2]"
+    },
+    {
+      "id": "c083",
+      "claim": "misprint 1: homography sign",
+      "sourceQuote": "is the orthogonal distance from the reference image to the plane",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "confirmed with 300 random pairs for three pose conventions, two normal directions and two normal frames: the printed form is never exact; with x = R x + t, n in the reference frame and a plus sign the error is 1e-13 px; also exact with a minus sign and d = -n^T p"
+    },
+    {
+      "id": "c084",
+      "claim": "misprint 2: weighted covariance is zero as printed",
+      "sourceQuote": "is the weighted covariance",
+      "sourceLocator": "§4.4, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "confirmed: printed form gives 1e-33 on random patches, so Eq. 9 is 0/0; the corrected form gives rho = 1 for equal patches and is invariant to gain and offset"
+    },
+    {
+      "id": "c085",
+      "claim": "misprint 3: incident angle vector reversed",
+      "sourceQuote": "struction, the camera location can only lie in the positive half-space defined by",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "confirmed: for five front-facing sources the printed angle is 127-162 degrees, for a camera behind the surface 17 degrees"
+    },
+    {
+      "id": "c086",
+      "claim": "misprint 4: n_l^m in the incident prior",
+      "sourceQuote": "estimated plane restricts the possible space of source camera locations",
+      "sourceLocator": "§4.2, p. 7",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "plausible reading; the notation in §4.5 is the source estimate"
+    },
+    {
+      "id": "c087",
+      "claim": "misprint 5: second forward-message symbol at L+1",
+      "sourceQuote": "using an uninformative prior",
+      "sourceLocator": "§4.6, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "read on the page image"
+    },
+    {
+      "id": "c088",
+      "claim": "misprint 6: temporal factor in Eq. 13",
+      "sourceQuote": "being the recursive forward and backward messages",
+      "sourceLocator": "Eqs. 11-13, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "found in this verification; compared with enumeration of a 10-pixel chain: error 0.20 at lambda 0.7, 0.43 at 0.9; corrected factor exact to 3e-16"
+    },
+    {
+      "id": "c089",
+      "claim": "misprint 7: order of temporal influence",
+      "sourceQuote": "have maximal and minimal influence on the",
+      "sourceLocator": "§4.3, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "confirmed: influence 0.192, 0.48, 0.8, 1 for t = 1..4, T = 5"
+    },
+    {
+      "id": "c090",
+      "claim": "misprint 8: Eq. 8 is not normalised",
+      "sourceQuote": "The two state-transitions are jointly modeled as",
+      "sourceLocator": "Eq. 8, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "confirmed: sums over Z are 0.74 or 0.26 for gamma 0.9, lambda 0.8"
+    },
+    {
+      "id": "c091",
+      "claim": "misprint 9: caption attributes 2014 and 2015 results to a 2012 paper",
+      "sourceQuote": "with reported values from [24]",
+      "sourceLocator": "Table 1, p. 14; refs. 15, 24, 59",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c092",
+      "claim": "misprint 10: Eq. 4 for Eq. 5; [38] for the Middlebury multi-view benchmark",
+      "sourceQuote": "The Middlebury benchmark [38] consists of the Dino and",
+      "sourceLocator": "§5, p. 13; §1; §4.1",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c093",
+      "claim": "window size, sigma_g, sigma_x, |S|, eps, T, fusion thresholds not stated",
+      "sourceQuote": "is relatively scaled by the Gaussian dispersion",
+      "sourceLocator": "§4.4, p. 9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "whole text, captions, footnote and the supplement searched: absent"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c051",
+      "claim": "order of operations inside a sweep and in both stages",
+      "location": "Integration",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": "supplement, §1, p. 1",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": null,
+      "note": "the supplement is not a registered source; read at https://demuc.de/papers/schoenberger2016mvs_supp.pdf, both pseudo-code tables match the note",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "supplement read at https://demuc.de/papers/schoenberger2016mvs_supp.pdf; not a registered source, labelled 'supplement' in the note",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c098",
+      "claim": "the supplement is not in the cache and was not read; it may contain some of the unstated items",
+      "location": "Cache edition note; Not stated",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "supplementary material for an overview of the steps of our algorithm",
+      "sourceLocator": "§4.6, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "the supplement is on the first author's page; read: it gives the order of operations and none of the constants",
+      "proposedFix": "state what the supplement contains",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/schonberger2016-mvs.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c099",
+      "claim": "printed homography gives reprojection errors of hundreds of pixels",
+      "location": "Suspected misprints 1",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "is the orthogonal distance from the reference image to the plane",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "independent test: median 124 px, maximum about 500 px",
+      "proposedFix": "give the median",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/schonberger2016-mvs.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c100",
+      "claim": "supplement compares against Furukawa et al. 2010, Furukawa and Ponce, and Goesele et al.",
+      "location": "Applicability",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "material provides more results and comparisons against [12, 13, 19]",
+      "sourceLocator": "§5, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "the paper announces the three comparisons; the supplement on the author's page holds only Goesele et al.",
+      "proposedFix": "say which comparison the supplement contains",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/schonberger2016-mvs.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c101",
+      "claim": "scharstein2002-taxonomy is cited for benchmarking only (§2)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "from the minimal stereo setup with two views [25,28,36,38]",
+      "sourceLocator": "§2, p. 2; §5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "also cited as two-view stereo in §2 and for the Middlebury benchmark in §5",
+      "proposedFix": "list both uses",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/schonberger2016-mvs.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Eq. 13 holds the temporal factor of pixel l, which Eq. 12 already holds; the note reproduced it without a remark",
+      "location": "Suspected misprints",
+      "sourceQuote": "being the recursive forward and backward messages",
+      "sourceLocator": "Eqs. 11-13, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "proposedFix": "add to the misprint list with the exact factor",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/schonberger2016-mvs.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The hypotheses of Eq. 6 are said to be chosen by Eq. 4, which has no normal; [38] is cited for the multi-view benchmark",
+      "location": "Suspected misprints",
+      "sourceQuote": "current best estimate for pixel l according to Eq. (4) from the set of hypotheses",
+      "sourceLocator": "§4.1, p. 5; §5, p. 13",
+      "sourceId": "schonberger2016-mvs",
+      "proposedFix": "add to the minor misprints",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/schonberger2016-mvs.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Equations, tables and figures read on rendered pages; core steps run on synthetic data; mismatches corrected in the note in the same run."
+}

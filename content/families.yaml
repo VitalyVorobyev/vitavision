@@ -16,8 +16,10 @@ families:
   - { id: camera-pose, label: "Camera pose", domain: geometry, pages: [pose-estimation, lu-orthogonal-iteration, schweighofer-pinz-planar-pose, epnp, kneip-p3p, lambda-twist-p3p] }
   - { id: object-pose, label: "Object pose", domain: geometry, pages: [object-pose-estimation, icp-registration, fpfh-sac-ia, point-pair-feature-matching, posecnn, pvnet, densefusion, dope, nocs, cosypose, megapose, foundationpose] }
   - { id: slam-and-sfm, label: "SLAM and structure from motion", domain: geometry, pages: [visual-slam, bundle-adjustment, colmap, monoslam, ptam, nister-visual-odometry, msckf, kinectfusion, lsd-slam, svo, orb-slam, orb-slam2, orb-slam3, dso, vins-mono, droid-slam] }
+  - { id: radiance-fields, label: "Radiance fields", domain: geometry, pages: [radiance-fields, nerf, instant-ngp, gaussian-splatting] }
   - { id: feed-forward-3d, label: "Feed-forward 3D", domain: geometry, pages: [feed-forward-3d-reconstruction, dust3r, mast3r, vggt, depth-anything-3] }
   - { id: depth, label: "Depth", domain: depth, pages: [monocular-depth-estimation, laser-triangulation, midas, dpt, depth-anything, depth-anything-v2] }
+  - { id: dense-stereo, label: "Stereo and multi-view stereo", domain: depth, pages: [dense-stereo-matching, semi-global-matching, gc-net, raft-stereo, pixelwise-view-selection-mvs, mvsnet] }
   - { id: image-stitching, label: "Image stitching", domain: stitching, pages: [spatially-varying-image-stitching, gao-dual-homography-stitching, lin-sva-stitching, apap-image-stitching] }
   - { id: visual-servoing-laws, label: "Visual servoing", domain: robot-guidance, pages: [visual-servoing, image-based-visual-servoing, hybrid-2-5d-visual-servoing, photometric-visual-servoing] }
   - { id: robot-policies, label: "Robot policies", domain: robot-guidance, pages: [vision-language-action-models, rt-1, palm-e, rt-2, diffusion-policy, octo, openvla, pi0] }

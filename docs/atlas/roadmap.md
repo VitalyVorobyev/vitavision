@@ -45,7 +45,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M12 People, papers, narrative links | Filters by family and years, citations between authors, shared stops, readable narrative maps | done |
 | M13 Blog drafts | Six full drafts under `/private` | done, the owner reviews and publishes |
 | M14 Two narratives | Subpixel accuracy; locate, measure, guide | done |
-| M15 Coverage waves | Cached classics (done), then wave 10 | in progress |
+| M15 Coverage waves | Cached classics, then wave 10 | done |
 
 ### M6: front door and safe deploys
 
@@ -81,8 +81,8 @@ markers inside chessboard cells, not by the page's contour method.
 - **M13:** ChESS refiners, ring centres, calipers, covariance weighting, shape matching, visual servoing laws. Outlines and
   schedule: `docs/blog/plan.md`. The owner reviews and publishes.
 - **M15:** the cached classics are in: pages `park-martin-handeye`, `strobl-hirzinger-handeye`, `nister-visual-odometry`
-  and the concept `minimal-solvers`; notes for Lindeberg 1994, Burt–Adelson 1983 and Stewénius 2006. Next: wave 10
-  (stereo, MVS, NeRF, 3D Gaussian splatting). Stop and report before wave 11.
+  and the concept `minimal-solvers`; notes for Lindeberg 1994, Burt–Adelson 1983 and Stewénius 2006. Wave 10
+  (stereo, MVS, NeRF, 3D Gaussian splatting) followed. Wave 11 waits for the owner.
 
 ## Open items
 
@@ -91,9 +91,6 @@ markers inside chessboard cells, not by the page's contour method.
   percentile 1.49 px (0.86 before), median 0.52 (0.48); ringgrid 0.15 and 0.40. The reported σ (median 0.2 px) is too
   small. Radii improved; clean synthetic discs are within 0.04 px.
 - PuzzlePole has no real photo (arXiv:2511.19448 publishes none that decodes) and, not being planar, no camera view.
-- Narrative maps with 15 or more nodes are too small to read when they open fitted (`slam-from-filters-to-learned-bundle-adjustment`,
-  `calibration-changed-the-target`). Repacking the coordinates into about five columns fixed it for
-  `camera-pose-propose-then-choose`.
 - Calibration, detection: ring grid takes about half a minute for a 12 MP photo and loses markers above
   16 MP. Chessboard corners scatter more than OpenCV's `cornerSubPix` on one real set (RMS 0.151 px
   against 0.112): the saddle-point refiner helps on two other sets but moved the image centre by half
@@ -124,6 +121,7 @@ Resumed by the owner on 2027-01-01 for M15 only. Each wave ships its survey conc
 - **7:** `blip`, `blip-2`, `flamingo`, `owl-vit`, `siglip`, `siglip-2`, `llava`, `grounding-dino`, `rt-1`, `palm-e`, `rt-2`, `diffusion-policy`, `octo`, `openvla`, `pi0`.
 - **8, open-access sources:** `kneip-p3p`, `lambda-twist-p3p`, `lu-orthogonal-iteration`, `hartley-sturm-triangulation`.
 - **9:** `monoslam`, `ptam`, `msckf`, `kinectfusion`, `lsd-slam`, `svo`, `orb-slam`, `orb-slam2`, `orb-slam3`, `dso`, `vins-mono`, `droid-slam`.
+- **10:** `semi-global-matching`, `gc-net`, `raft-stereo`, `pixelwise-view-selection-mvs`, `mvsnet`, `nerf`, `instant-ngp`, `gaussian-splatting`; surveys `dense-stereo-matching`, `radiance-fields`.
 
 ## Rejected relations
 

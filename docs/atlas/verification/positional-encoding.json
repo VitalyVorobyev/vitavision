@@ -1,9 +1,9 @@
 {
   "slug": "positional-encoding",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "b49c64f15db9f8f56a83b49f9182be56921b4a028257268f90f7dafb49c34a4f",
+  "pageHash": "542debbcc3df4926eb5edd8e696fb75b9b75764d9c072ce5eacc95043637f47f",
   "sources": [
     {
       "id": "vaswani2017-attention",
@@ -64,6 +64,26 @@
       "id": "lindenberger2023-lightglue",
       "cacheFile": "docs/papers/.cache/lindenberger2023-lightglue.pdf",
       "cacheHash": "2d77fcdfdc38cc4704bee343092502f819e9c7119ca4fd907ef10f2efa47891f"
+    },
+    {
+      "id": "mildenhall2020-nerf",
+      "cacheFile": "docs/papers/.cache/mildenhall2020-nerf.txt",
+      "cacheHash": "9a9d7a6a683e24876c6da3b8a8036654432f2ad790fdf27560a931343e93d301"
+    },
+    {
+      "id": "mildenhall2020-nerf",
+      "cacheFile": "docs/papers/.cache/mildenhall2020-nerf.pdf",
+      "cacheHash": "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727"
+    },
+    {
+      "id": "muller2022-instant-ngp",
+      "cacheFile": "docs/papers/.cache/muller2022-instant-ngp.txt",
+      "cacheHash": "f67615a343c7e8820e4c1bd2085a3c4797f29a3ee702634e447dbc7cace9267b"
+    },
+    {
+      "id": "muller2022-instant-ngp",
+      "cacheFile": "docs/papers/.cache/muller2022-instant-ngp.pdf",
+      "cacheHash": "8e1950c40dbee009b37349c77a8858fbfb6a8e9dbf135b5ce2c986b7dac76790"
     },
     {
       "id": "carion2020-detr",
@@ -168,10 +188,10 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 64,
-    "derived": 10,
-    "mismatch": 0,
-    "not-in-source": 0,
+    "match": 74,
+    "derived": 12,
+    "mismatch": 2,
+    "not-in-source": 1,
     "unverifiable": 1
   },
   "matches": [
@@ -686,6 +706,86 @@
       "sourceLocator": "§3.1 Mix-FFN",
       "sourceId": "xie2021-segformer",
       "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Deep networks are biased towards low-frequency functions, citing Rahaman et al.",
+      "sourceQuote": "et al. [35], which shows that deep networks are biased towards learning lower fre-",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "gamma(p)",
+      "sourceQuote": "This function γ(·) is applied separately to each of the three coordinate values",
+      "sourceLocator": "§5.1, Eq. 4 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "L = 10 for position, L = 4 for direction",
+      "sourceQuote": "In our experiments, we set L = 10 for γ(x) and L = 4 for γ(d).",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "31.01 dB for the full method, 8 synthetic scenes",
+      "sourceQuote": "9) Complete Model xyzθφ 100 10 (64, 128) 31.01 0.947 0.081",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "28.77 dB without the encoding",
+      "sourceQuote": "2) No Pos. Encoding xyzθφ 100 - (64, 128) 28.77 0.924 0.108",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Instant NGP: trainable features in hash tables on grids of several resolutions",
+      "sourceQuote": "is 1:1. At finer levels, we use a hash function ℎ : Z𝑑 → Z𝑇 to index",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Corner features interpolated on each level, concatenated, decoded by a small network; position only",
+      "sourceQuote": "Lastly, the feature vectors at each corner are 𝑑-linearly interpo-",
+      "sourceLocator": "§3, §5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Token encoding supplies order; gamma maps continuous input so that the network can fit higher frequencies",
+      "sourceQuote": "different goal of providing the discrete positions of tokens in a sequence as input",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "nerf: fixed sines and cosines of position and direction for both networks",
+      "sourceQuote": "ously optimize two networks: one “coarse” and one “fine”. We first sample a set",
+      "sourceLocator": "§5.1, §5.2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "instant-ngp replaces the fixed encoding of position by a trainable one",
+      "sourceQuote": "report PSNR for a nearly identical version of our implementation, in which the hash encoding has been replaced by the frequency encoding and the MLP",
+      "sourceLocator": "Table 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -778,6 +878,24 @@
       "sourceId": "vaswani2017-attention",
       "quoteVerified": true,
       "note": "'Must match ... well-conditioned' removed. Remaining O(1) claim is trivially true: |sin|,|cos| <= 1."
+    },
+    {
+      "id": "c084",
+      "claim": "60 and 24 values",
+      "sourceQuote": "In our experiments, we set L = 10 for γ(x) and L = 4 for γ(d).",
+      "sourceLocator": "§5.1, Fig. 7",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "3 x 2 x 10 = 60 and 3 x 2 x 4 = 24, as in Fig. 7. Correct."
+    },
+    {
+      "id": "c090",
+      "claim": "Frequencies double from pi; not base 10000; not added to a content embedding",
+      "sourceQuote": "This function γ(·) is applied separately to each of the three coordinate values",
+      "sourceLocator": "§5.1, Eq. 4, Fig. 7",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Eq. 4 has the factors 2^k pi; in Fig. 7 gamma(x) is the input of the first layer. Correct."
     }
   ],
   "findings": [
@@ -798,8 +916,62 @@
         "ref": "content/concepts/attention-mechanism.md L106",
         "date": "2026-12-22"
       }
+    },
+    {
+      "id": "c080",
+      "claim": "Before correction: raw coordinates \"therefore\" represent fine variation poorly",
+      "location": "## Encodings of continuous coordinates",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "variation in color and geometry. This is consistent with recent work by Rahaman",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "The paper reports this as its own finding and calls it consistent with the bias; it does not derive it from the bias.",
+      "proposedFix": "state the finding, then the consistency",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c081",
+      "claim": "Before correction: gamma called \"Fourier features\"",
+      "location": "## Encodings of continuous coordinates",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "NeRF calls gamma a positional encoding. Instant NGP (App. D) uses \"Fourier features\" for the variant of Tancik et al., apart from the axis-aligned frequency encoding.",
+      "proposedFix": "\"sines and cosines\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c091",
+      "claim": "Before correction: the period 2 given as the reason why NeRF scales positions to [-1, 1]",
+      "location": "## Encodings of continuous coordinates",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "in x (which are normalized to lie in [−1, 1]) and to the three components of the",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "The paper states the range without a reason. Derived: gamma(p + 2) = gamma(p), checked numerically to 6e-13.",
+      "proposedFix": "state the range and the period separately",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "New section on continuous coordinates, two list entries and two references checked against Mildenhall et al. and Müller et al.; all other text unchanged, its items carried over from 2026-12-22."
 }

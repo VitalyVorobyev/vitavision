@@ -22,6 +22,7 @@ export const narrativeLoaders: Record<string, () => Promise<GeneratedNarrativeMo
   "from-seeing-to-acting": () => import("./content/narratives/from-seeing-to-acting.ts"),
   "local-versus-global-motion": () => import("./content/narratives/local-versus-global-motion.ts"),
   "locate-measure-guide": () => import("./content/narratives/locate-measure-guide.ts"),
+  "from-matching-to-rendering": () => import("./content/narratives/from-matching-to-rendering.ts"),
   "measuring-with-a-camera": () => import("./content/narratives/measuring-with-a-camera.ts"),
   "object-pose-from-registration-to-novel-objects": () => import("./content/narratives/object-pose-from-registration-to-novel-objects.ts"),
   "one-homography-is-not-enough": () => import("./content/narratives/one-homography-is-not-enough.ts"),

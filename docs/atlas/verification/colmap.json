@@ -1,9 +1,9 @@
 {
   "slug": "colmap",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "f466502e6e2b11d15d1c27e4116e20da1df90b32c1499be408c5d64036e78886",
+  "pageHash": "f2a8fdd98b32efb3158a379586cea5598128ac69ebd0e200a4d2f304b58c995a",
   "sources": [
     {
       "id": "schonberger2016-colmap",
@@ -14,11 +14,21 @@
       "id": "schonberger2016-colmap",
       "cacheFile": "docs/papers/.cache/schonberger2016-colmap.pdf",
       "cacheHash": "30f2b03e75bb53acbb9e8beb8f08fceda53dffd8715537ee5ac107b825257c66"
+    },
+    {
+      "id": "schonberger2016-mvs",
+      "cacheFile": "docs/papers/.cache/schonberger2016-mvs.txt",
+      "cacheHash": "6c9814e174bbe0983172f93d4968dbae42db9e6a95121b1ce3b05627aa503b62"
+    },
+    {
+      "id": "schonberger2016-mvs",
+      "cacheFile": "docs/papers/.cache/schonberger2016-mvs.pdf",
+      "cacheHash": "c08164a02adba577604e2e2fcac3d5f36ae272bee29418a079cf1efad71677a5"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 38,
+    "match": 39,
     "derived": 6,
     "mismatch": 0,
     "not-in-source": 0,
@@ -328,6 +338,14 @@
       "sourceLocator": "§4.5",
       "sourceId": "schonberger2016-colmap",
       "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "The dense stage of the COLMAP code base (depth and normal maps from posed images, fusion) is a separate method: pixelwise view selection for multi-view stereo",
+      "sourceQuote": "The entire algorithm is released to the public as an open-",
+      "sourceLocator": "§1, \"as part of [39]\" with the COLMAP URL; [39] is Structure-from-Motion Revisited",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -402,10 +420,10 @@
       "resolution": {
         "status": "accepted",
         "ref": "src/colmap/controllers/incremental_pipeline.{h,cc} at colmap/colmap@be5e291",
-        "date": "2026-12-22"
+        "date": "2027-01-01"
       }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "one remark on the dense stage added in wave 10 and verified; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

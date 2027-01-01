@@ -1,0 +1,1278 @@
+{
+  "slug": "radiance-fields",
+  "kind": "concept",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "46b5116d2dec1b1fcc9ba311321417c31501a4e694483d5cf765c07855a1c088",
+  "sources": [
+    {
+      "id": "mildenhall2020-nerf",
+      "cacheFile": "docs/papers/.cache/mildenhall2020-nerf.txt",
+      "cacheHash": "9a9d7a6a683e24876c6da3b8a8036654432f2ad790fdf27560a931343e93d301"
+    },
+    {
+      "id": "mildenhall2020-nerf",
+      "cacheFile": "docs/papers/.cache/mildenhall2020-nerf.pdf",
+      "cacheHash": "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727"
+    },
+    {
+      "id": "muller2022-instant-ngp",
+      "cacheFile": "docs/papers/.cache/muller2022-instant-ngp.txt",
+      "cacheHash": "f67615a343c7e8820e4c1bd2085a3c4797f29a3ee702634e447dbc7cace9267b"
+    },
+    {
+      "id": "muller2022-instant-ngp",
+      "cacheFile": "docs/papers/.cache/muller2022-instant-ngp.pdf",
+      "cacheHash": "8e1950c40dbee009b37349c77a8858fbfb6a8e9dbf135b5ce2c986b7dac76790"
+    },
+    {
+      "id": "kerbl2023-3dgs",
+      "cacheFile": "docs/papers/.cache/kerbl2023-3dgs.txt",
+      "cacheHash": "288ded5ab599e0275adad99da497cc91a183717f7273e9ad97a6508eb5b06954"
+    },
+    {
+      "id": "kerbl2023-3dgs",
+      "cacheFile": "docs/papers/.cache/kerbl2023-3dgs.pdf",
+      "cacheHash": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11"
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.txt",
+      "cacheHash": "c85099fb5781d937396524e3587ff3aeb279d6fc311140aee0773de87fe4e25c"
+    },
+    {
+      "id": "schonberger2016-colmap",
+      "cacheFile": "docs/papers/.cache/schonberger2016-colmap.pdf",
+      "cacheHash": "30f2b03e75bb53acbb9e8beb8f08fceda53dffd8715537ee5ac107b825257c66"
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.txt",
+      "cacheHash": "9f25673eb3a1ba5a0a1f8ae592a08449293c350e376ff5bf36882aaad675b065"
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.html",
+      "cacheHash": "7720848a45fa89b9d7a921465b8ae97b3e6ed3c0767aa10bcdc22fcd579fb4dd"
+    },
+    {
+      "id": "wen2024-foundationpose",
+      "cacheFile": "docs/papers/.cache/wen2024-foundationpose.pdf",
+      "cacheHash": "2f02b05d5c6ac8ca0b0828bce7d6ffeabfa1fea5f61934a5716acdb348fecebc"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.txt",
+      "cacheHash": "ac6e9fd4c783e24f4563c9e3bef9c3c894ccf94fcb06c9e1c3c309030f4ab9de"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.html",
+      "cacheHash": "2be1e0c4c9f80f2ddcfac4ec33c0ecd4cf224dbf793b693d11ca9843078fc65e"
+    },
+    {
+      "id": "lin2025-depth-anything-3",
+      "cacheFile": "docs/papers/.cache/lin2025-depth-anything-3.pdf",
+      "cacheHash": "afa74735e20b667b91183f604224abbcd61d4f927c23a3c635015d0c9d83d083"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 83,
+    "derived": 20,
+    "mismatch": 9,
+    "not-in-source": 9,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Density depends on position only, colour on position and a unit direction; F: (x,d) -> (c,sigma)",
+      "sourceQuote": "the network to predict the volume density σ as a function of only the location",
+      "sourceLocator": "§3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "One optimisation per scene, static scene, known cameras",
+      "sourceQuote": "We optimize a separate neural continuous volume representation network for",
+      "sourceLocator": "§5.3; §1 \"static scene\"",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Instant NGP: learned features in hash tables read by small networks; known camera poses",
+      "sourceQuote": "marcher driven by 2D RGB images from known camera poses.",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "3DGS holds explicit Gaussians and has no network",
+      "sourceQuote": "rendering speed and better quality without neural components.",
+      "sourceLocator": "§2.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Its authors also call it a representation of radiance fields (added: the page defines a field by a density, which 3DGS lacks)",
+      "sourceQuote": "unstructured representation of radiance fields.",
+      "sourceLocator": "§1, contributions",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "NeRF: two fully connected networks, coarse and fine",
+      "sourceQuote": "ously optimize two networks: one “coarse” and one “fine”. We first sample a set",
+      "sourceLocator": "§5.2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Instant NGP: hash tables and two small networks",
+      "sourceQuote": "model consists of two concatenated MLPs: a density MLP followed",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "3DGS: projection and depth-ordered blending in a tile rasteriser; one radix sort",
+      "sourceQuote": "based on these keys using a single fast GPU Radix sort [Merrill",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "3DGS input: calibrated cameras, SfM points; random points on synthetic scenes",
+      "sourceQuote": "random initialization: we start training from 100K uniformly random",
+      "sourceLocator": "§3, §7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "NeRF training: about 100k-300k iterations, 1-2 days per scene, one V100",
+      "sourceQuote": "300k iterations to converge on a single NVIDIA V100 GPU (about 1–2 days).",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Instant NGP: 31.41 dB after 15 s",
+      "sourceQuote": "Ours: Hash (15 s) 34.76 32.26 32.95 35.56 28.25 25.23 28.56 33.68 31.407",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Instant NGP: 33.18 dB after 5 min",
+      "sourceQuote": "Ours: Hash (5 min) 36.22 33.51 35.00 37.40 29.78 26.02 31.10 36.39 33.176",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "3DGS: 27 to 42 min; 134 to 154 fps; 411 to 734 MB, means per real data set at 30 000 iterations",
+      "sourceQuote": "Ours-30K 0.815 27.21 0.214 41m33s 134 734MB 0.841 23.14 0.183 26m54s 154 411MB 0.903 29.41 0.243 36m2s 137 676MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "All on an A6000",
+      "sourceQuote": "in our evaluation. All results are reported running on an A6000 GPU,",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "NeRF: about 30 s per frame on a V100",
+      "sourceQuote": "image. On an NVIDIA V100, this takes approximately 30 seconds per frame.",
+      "sourceLocator": "App. A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "640 000 to 762 000 rays per frame",
+      "sourceQuote": "dataset requires 640k rays per image, and our real scenes require 762k rays per",
+      "sourceLocator": "App. A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Instant NGP: 60 fps at HD resolution, scene not named",
+      "sourceQuote": "trained in seconds and rendered at 60 FPS, without the need of",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Instant NGP: 2.8 to 17.1 fps in the 3DGS paper, two configurations; 13 MB",
+      "sourceQuote": "INGP-Base 0.671 25.30 0.371 5m37s 11.7 13MB 0.723 21.72 0.330 5m26s 17.1 13MB 0.797 23.62 0.423 6m31s 3.26 13MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Instant NGP: 48 MB, second configuration",
+      "sourceQuote": "INGP-Big 0.699 25.59 0.331 7m30s 9.43 48MB 0.745 21.92 0.305 6m59s 14.4 48MB 0.817 24.96 0.390 8m 2.79 48MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "NeRF: 5 MB",
+      "sourceQuote": "method requires only 5 MB for the network weights (a relative compression of",
+      "sourceLocator": "§6.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The 3DGS paper links its project page, not the repository",
+      "sourceQuote": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Instant NGP names its repository",
+      "sourceQuote": "primitives at https://github.com/nvlabs/instant-ngp.",
+      "sourceLocator": "§4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "NeRF limit: efficiency of optimisation and rendering",
+      "sourceQuote": "progress to be made in investigating techniques to efficiently optimize and ren-",
+      "sourceLocator": "§7",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "NeRF limit: quality and failure modes hard to analyse from weights",
+      "sourceQuote": "the expected quality of rendered views and failure modes, but it is unclear how",
+      "sourceLocator": "§7",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Instant NGP limit: grainy structure, most visible on SDFs, from collisions",
+      "sourceQuote": "encoding is a small amount of “grainy” microstructure, most visible",
+      "sourceLocator": "§6",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Instant NGP limit: lower PSNR than mip-NeRF and NSVF with complex view-dependent reflections, attributed to the small MLP",
+      "sourceQuote": "reflections, such as Materials; we attribute this to the much smaller",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "3DGS limit: memory above NeRF-based methods",
+      "sourceQuote": "based approaches, our memory consumption is significantly higher",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "3DGS limit: artifacts in poorly observed regions",
+      "sourceQuote": "is not well observed we have artifacts; in such regions, other meth-",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Density as differential probability",
+      "sourceQuote": "The volume density σ(x) can be interpreted as the differential probability of a",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "C(r), the expected colour",
+      "sourceQuote": "ray terminating at an infinitesimal particle at location x. The expected color",
+      "sourceLocator": "§4, Eq. 1 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "T(t), probability of reaching t without hitting a particle",
+      "sourceQuote": "tn to t, i.e., the probability that the ray travels from tn to t without hitting",
+      "sourceLocator": "§4, Eq. 1 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "N equal bins, one uniform sample in each",
+      "sourceQuote": "sampling approach where we partition [tn , tf ] into N evenly-spaced bins and",
+      "sourceLocator": "§4, Eq. 2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Quadrature with delta_i = t_{i+1} - t_i",
+      "sourceQuote": "where δi = ti+1 − ti is the distance between adjacent samples. This function",
+      "sourceLocator": "§4, Eq. 3 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "a_i = 1 - exp(-sigma_i delta_i); alpha compositing",
+      "sourceQuote": "reduces to traditional alpha compositing with alpha values αi = 1 − exp(−σi δi ).",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Same sum over the Gaussians of a pixel, in depth order",
+      "sourceQuote": "From Eq. 2 and Eq. 3, we can clearly see that the image formation",
+      "sourceLocator": "§2.3, Eqs. 2-3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "a_i(u) = learned opacity times the projected 2D Gaussian",
+      "sourceQuote": "2D Gaussian with covariance Σ [Yifan et al. 2019] multiplied with a",
+      "sourceLocator": "§2.3 after Eq. 3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "256 queries per ray",
+      "sourceQuote": "fine network, for a total of 256 network queries per ray. Our realistic synthetic",
+      "sourceLocator": "App. A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "150 to 200 million queries per image",
+      "sourceQuote": "image, resulting in between 150 and 200 million network queries per rendered",
+      "sourceLocator": "App. A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "16 levels",
+      "sourceQuote": "Number of levels",
+      "sourceLocator": "Table 1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "At most T entries; coarse levels 1:1, fine levels hashed",
+      "sourceQuote": "is 1:1. At finer levels, we use a hash function ℎ : Z𝑑 → Z𝑇 to index",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Linear interpolation per dimension",
+      "sourceQuote": "Lastly, the feature vectors at each corner are 𝑑-linearly interpo-",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Gradients of colliding points are averaged; no explicit handling",
+      "sourceQuote": "When training samples collide in this way, their gradients average.",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Performance drop beyond T = 2^19 on an RTX 3090",
+      "sourceQuote": "roughly constant as long as the hash table size stays below 𝑇 ≤ 219 .",
+      "sourceLocator": "§4, Fig. 4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Rasteriser 30 to 500 MB more",
+      "sourceQuote": "large-scale scenes) and an additional 30–500 MB for the rasterizer,",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Training on large scenes can exceed 20 GB",
+      "sourceQuote": "GPU memory consumption can exceed 20 GB in our unoptimized",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Bias towards lower frequencies, citing Rahaman et al.; encoding follows from it",
+      "sourceQuote": "et al. [35], which shows that deep networks are biased towards learning lower fre-",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "gamma(p), per coordinate of x and component of d",
+      "sourceQuote": "This function γ(·) is applied separately to each of the three coordinate values",
+      "sourceLocator": "§5.1, Eq. 4 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "L = 10 and L = 4",
+      "sourceQuote": "In our experiments, we set L = 10 for γ(x) and L = 4 for γ(d).",
+      "sourceLocator": "§5.1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "31.01 dB with the encoding",
+      "sourceQuote": "9) Complete Model xyzθφ 100 10 (64, 128) 31.01 0.947 0.081",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "28.77 dB without it",
+      "sourceQuote": "2) No Pos. Encoding xyzθφ 100 - (64, 128) 28.77 0.924 0.108",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "L = 15 gave no gain",
+      "sourceQuote": "creasing the number of frequencies from 10 to 15 does not improve performance.",
+      "sourceLocator": "§6.4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Belief about 2^L and about 1024",
+      "sourceQuote": "frequency present in the sampled input images (roughly 1024 in our data).",
+      "sourceLocator": "§6.4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Both encodings in nearly the same code: 32.635 and 33.176 against 26.669 and 30.056 dB",
+      "sourceQuote": "Ours: Frequency (1 min) 26.62 24.72 28.51 32.61 26.36 21.33 24.32 28.88 26.669",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "64 coarse samples, 128 more, fine network at all 192",
+      "sourceQuote": "In our experiments, we use a batch size of 4096 rays, each sampled at Nc = 64",
+      "sourceLocator": "§5.2, §5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Normalised weights as a piecewise-constant density; visible content",
+      "sourceQuote": "samples to regions we expect to contain visible content. This addresses a similar",
+      "sourceLocator": "§5.2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "30.06 dB with one network and 256 samples",
+      "sourceQuote": "4) No Hierarchical xyzθφ 100 10 (256, - ) 30.06 0.938 0.109",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Step sqrt(3)/1024 in the unit cube, growing with distance elsewhere",
+      "sourceQuote": "𝑡/256,",
+      "sourceLocator": "App. E.1 (page image)",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Stop at transmittance 1e-4",
+      "sourceQuote": "zero as soon as the transmittance of the ray drops below a threshold;",
+      "sourceLocator": "App. E.1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Affine approximation of the projection",
+      "sourceQuote": "where 𝐽 is the Jacobian of the affine approximation of the projective",
+      "sourceLocator": "§4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "27.66 dB without view dependence",
+      "sourceQuote": "3) No View Dependence xyz 100 10 (64, 128) 27.66 0.925 0.117",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Materials: 29.78 dB after 5 min against 30.71 dB published for mip-NeRF",
+      "sourceQuote": "mip-NeRF (∼hours) 36.51 33.29 35.14 37.48 30.71 25.48 30.41 35.70 33.090",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "25.35 dB without SH against 26.05 dB, three scenes, downsampled inputs",
+      "sourceQuote": "No-SH 22.36 25.22 22.88 24.39 26.59 25.08 23.48 25.35",
+      "sourceLocator": "Table 3 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Ground truth poses on synthetic data",
+      "sourceQuote": "(we use ground truth camera poses, intrinsics, and bounds for synthetic data,",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "COLMAP on real data",
+      "sourceQuote": "and use the COLMAP structure-from-motion package [39] to estimate these",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "No multi-view stereo geometry needed",
+      "sourceQuote": "resentation, avoiding the need for MVS geometry and achieving",
+      "sourceLocator": "§2.3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "27.78 dB with 25 images instead of 100",
+      "sourceQuote": "5) Far Fewer Images xyzθφ 25 10 (64, 128) 27.78 0.925 0.107",
+      "sourceLocator": "Table 2 (page image)",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "PSNR and SSIM better when higher, LPIPS when lower",
+      "sourceQuote": "LPIPS [50] (lower is better). The DeepVoxels [41] dataset consists of 4 diffuse ob-",
+      "sourceLocator": "Table 1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "LPIPS cited to Zhang et al., deep features as a perceptual metric",
+      "sourceQuote": "effectiveness of deep features as a perceptual metric. In: CVPR (2018)",
+      "sourceLocator": "reference 50",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Mip-NeRF360: 27.69 / 0.792 / 0.237, copied from its paper; 3DGS better in SSIM and LPIPS, worse in PSNR",
+      "sourceQuote": "M-NeRF360 0.792† 27.69† 0.237† 48h 0.06 8.6MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "3DGS mean 33.32 dB on the 8 synthetic scenes",
+      "sourceQuote": "Ours-30K 35.36 35.83 30.80 30.00 35.78 26.15 34.87 37.72 33.32",
+      "sourceLocator": "Table 2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "White background stated by 3DGS; not by NeRF and Instant NGP",
+      "sourceQuote": "Table 2 using a white background for compatibility. Examples can",
+      "sourceLocator": "§7.2; both other texts searched",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Image resolutions and LPIPS backbone not stated by 3DGS",
+      "sourceQuote": "rately. Note that image resolutions also vary over datasets. In the",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "Tables for these scenes copy earlier values",
+      "sourceQuote": "initialized points. Competing metrics extracted from respective papers.",
+      "sourceLocator": "Table 2; Instant NGP Table 2 caption",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Ablation inputs downsampled by the authors; other values than the main table",
+      "sourceQuote": "manually downsampled high-resolution versions of each scene’s input images to the established",
+      "sourceLocator": "Table 3; Tables 5 and 8",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "Instant NGP small model, 35 000 iterations, same data and GPU",
+      "sourceQuote": "basic configuration of InstantNGP (Base) that run for 35K iterations",
+      "sourceLocator": "§7.2",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c111",
+      "claim": "Cube of side 2 for synthetic scenes",
+      "sourceQuote": "side length 2 centered at the origin, and only query the representation within",
+      "sourceLocator": "App. A",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "NDC: uniform steps are uniform in inverse depth",
+      "sourceQuote": "sample t0 linearly from 0 to 1 in order to get a linear sampling in disparity from",
+      "sourceLocator": "App. C",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true
+    },
+    {
+      "id": "c115",
+      "claim": "No per-pixel sort; approximate in some configurations",
+      "sourceQuote": "sorting. As a consequence, our 𝛼-blending can be approximate in",
+      "sourceLocator": "§6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c116",
+      "claim": "Sudden change of order as one cause of popping",
+      "sourceQuote": "Gaussians suddenly switching depth/blending order. This could be",
+      "sourceLocator": "§7.4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c117",
+      "claim": "FoundationPose: object field on a hash encoding",
+      "sourceQuote": "hash encoding [45] to x before forwarding to the network.",
+      "sourceLocator": "§3.2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c118",
+      "claim": "Volume rendering restricted to a region near the surface",
+      "sourceQuote": "metric rendering over truncated near-surface regions [71]:",
+      "sourceLocator": "§3.2",
+      "sourceId": "wen2024-foundationpose",
+      "quoteVerified": true
+    },
+    {
+      "id": "c119",
+      "claim": "Depth Anything 3 evaluated as a backbone for feed-forward 3DGS",
+      "sourceQuote": "intended to benchmark DA3 as a strong feed-forward 3DGS",
+      "sourceLocator": "§5.2",
+      "sourceId": "lin2025-depth-anything-3",
+      "quoteVerified": true
+    },
+    {
+      "id": "c120",
+      "claim": "COLMAP is a structure-from-motion pipeline",
+      "sourceQuote": "open-source implementation named COLMAP available at",
+      "sourceLocator": "§1",
+      "sourceId": "schonberger2016-colmap",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "Instant NGP input: bounded volume",
+      "sourceQuote": "In contrast, we linearly map input coordinates into the unit cube",
+      "sourceLocator": "App. E.1",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Inputs are mapped linearly into the unit cube and a scene bounding box is used. Correct."
+    },
+    {
+      "id": "c014",
+      "claim": "These runs: one RTX 3090",
+      "sourceQuote": "shape intersections on our RTX 3090 GPU.",
+      "sourceLocator": "App. C.2; §4, Figs. 4, 5, 12",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Table 2 itself names no GPU; every hardware statement of the paper on its own runs names an RTX 3090. Accepted as the authors' GPU."
+    },
+    {
+      "id": "c042",
+      "claim": "Exact from t_1 to t_{N+1} for piecewise constant density and colour",
+      "sourceQuote": "where δi = ti+1 − ti is the distance between adjacent samples. This function",
+      "sourceLocator": "§4, Eq. 3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Each interval integrates to T_i (1 - exp(-sigma_i delta_i)) c_i. 50 random cases against a fine midpoint sum: 8e-9. Correct."
+    },
+    {
+      "id": "c044",
+      "claim": "T_i as a product; the loop; weights add up to 1 - exp(-sum sigma delta)",
+      "sourceQuote": "reduces to traditional alpha compositing with alpha values αi = 1 − exp(−σi δi ).",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "The sum telescopes to 1 - T_{N+1}. Loop run from the text: 3e-16. Correct."
+    },
+    {
+      "id": "c047",
+      "claim": "Origin of a_i differs: no density integral, no interval length; at the splat centre a_i = alpha_i from every direction",
+      "sourceQuote": "learned per-point opacity.",
+      "sourceLocator": "§2.3",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "The exponential is 1 at u = m_i. Correct. The sum is the same, alpha is stored and not computed from a density and a length."
+    },
+    {
+      "id": "c051",
+      "claim": "Layers of width 256, one of width 128 for the colour; 593,924 parameters per network with biases",
+      "sourceQuote": "channels per layer), and outputs σ and a 256-dimensional feature vector. This",
+      "sourceLocator": "§3, Fig. 7",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Counted from Fig. 7: 593,924. The page said only \"layers of width 256\"; the 128 layer was added."
+    },
+    {
+      "id": "c055",
+      "claim": "Parameters bounded by 32 T; 16 x 2 = 32 values",
+      "sourceQuote": "bounded by 𝑇 · 𝐿 · 𝐹 which in our case is always 𝑇 · 16 · 2 (Table 1).",
+      "sourceLocator": "§3",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "16 x 2 = 32. Correct."
+    },
+    {
+      "id": "c058",
+      "claim": "16 SH coefficients per channel, 59 numbers per Gaussian",
+      "sourceQuote": "until all 4 bands of SH are represented.",
+      "sourceLocator": "§7.1, §4",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "4 bands are 1 + 3 + 5 + 7 = 16; 3 + 3 + 4 + 1 + 48 = 59. Correct."
+    },
+    {
+      "id": "c059",
+      "claim": "1 to 5 million Gaussians for the real scenes",
+      "sourceQuote": "million Gaussians for all scenes tested",
+      "sourceLocator": "§1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "§7.2 gives 200-500K for the synthetic scenes, so the range holds for the real ones. Correct."
+    },
+    {
+      "id": "c079",
+      "claim": "Cost: marching by samples per ray, splatting by splats and covered pixels",
+      "sourceQuote": "need to query many samples for a given ray-marching step. The un-",
+      "sourceLocator": "§2.2, §6",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Splats are instantiated per tile and blended per pixel. Correct."
+    },
+    {
+      "id": "c081",
+      "claim": "16 SH functions, degrees 0 to 3",
+      "sourceQuote": "the view direction projected onto the first 16 coefficients of the",
+      "sourceLocator": "§5.4",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "Sixteen functions are degrees 0 to 3: 1 + 3 + 5 + 7. The paper writes \"up to degree 4\". Correct."
+    },
+    {
+      "id": "c086",
+      "claim": "Source of the real poses not stated; NeRF has no pose-noise test; 3DGS describes no camera refinement; no paper measures the loss",
+      "sourceQuote": "marcher driven by 2D RGB images from known camera poses.",
+      "sourceLocator": "§5.4; full texts searched for pose, COLMAP, calibrat, noise",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "No such statement or test in the three texts, appendices included. Correct."
+    },
+    {
+      "id": "c088",
+      "claim": "Translation: f dt / Z; 1 mrad at f = 800 px is 0.8 px; errors that differ between views make rays disagree",
+      "sourceQuote": "parameters for real data).",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "x = f X / Z is linear in X at fixed Z. An error common to all cameras is a change of frame and does no harm, so \"when the errors differ between views\" was added. Correct."
+    },
+    {
+      "id": "c089",
+      "claim": "A density gives no surface without a further rule; no illumination variable; light and material not separated",
+      "sourceQuote": "the network to predict the volume density σ as a function of only the location",
+      "sourceLocator": "§3, Eq. 1",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Follows from the arguments and outputs of F. Correct."
+    },
+    {
+      "id": "c092",
+      "claim": "Scale invariance: positions, centres and intervals times k, densities over k; means and axes of Gaussians times k",
+      "sourceQuote": "where δi = ti+1 − ti is the distance between adjacent samples. This function",
+      "sourceLocator": "§4, Eq. 3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "sigma delta is unchanged, hence every a_i and T_i. Continuous field: 9e-16; pinhole projection of a Gaussian with means and axes scaled: 2e-12 in the covariance. Labelled \"follows from the equations\". Correct."
+    },
+    {
+      "id": "c096",
+      "claim": "PSNR: peak signal-to-noise ratio; rises as the mean squared error falls",
+      "sourceQuote": "Peak signal to noise ratio",
+      "sourceLocator": "Table 2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "10 log10(peak^2 / MSE) decreases in MSE. Correct."
+    },
+    {
+      "id": "c106",
+      "claim": "float32: 1 - exp(-x) is 0 at 1e-8 and off by about 1 % at 1e-6; expm1",
+      "sourceQuote": "reduces to traditional alpha compositing with alpha values αi = 1 − exp(−σi δi ).",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Run in float32: 0 and +1.3 %; expm1 correct to 1e-7. Correct."
+    },
+    {
+      "id": "c107",
+      "claim": "delta_N not set by the paper; an infinite one gives the last sample the remaining transmittance if its density is positive",
+      "sourceQuote": "where δi = ti+1 − ti is the distance between adjacent samples. This function",
+      "sourceLocator": "§4; full text searched",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "w_N = T_N (1 - 0) = T_N for sigma_N > 0, and 0 for sigma_N = 0. The condition was added. Correct."
+    },
+    {
+      "id": "c112",
+      "claim": "Lowest frequency of gamma has period 2",
+      "sourceQuote": "This function γ(·) is applied separately to each of the three coordinate values",
+      "sourceLocator": "§5.1, Eq. 4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "sin(pi p) has period 2 and all higher terms share it. Correct."
+    },
+    {
+      "id": "c114",
+      "claim": "Backward pass: T_i = T_{i+1}/(1 - a_i), a_i clamped at 0.99",
+      "sourceQuote": "and also clamp 𝛼 with 0.99 from above.",
+      "sourceLocator": "§6, App. C",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "Follows from T_{i+1} = T_i (1 - a_i); at 0.99 the divisor is at least 0.01. Correct."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c017",
+      "claim": "Before correction: fps and model size of 3DGS given without the iteration count",
+      "location": "## Decision table",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Ours-7K 0.770 25.60 0.279 6m25s 160 523MB 0.767 21.20 0.280 6m55s 197 270MB 0.875 27.78 0.317 4m35s 172 386MB",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "The ranges hold for the 30 000 iteration models only; after 7000 iterations they are 160 to 197 fps and 270 to 523 MB.",
+      "proposedFix": "add \"after 30 000 iterations\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c024",
+      "claim": "NeRF code: MIT, bmild/nerf at 14c5556",
+      "location": "## Decision table",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "LICENSE read through the GitHub API at 14c55567: MIT, Copyright (c) 2020 bmild. Correct; the page says that the paper does not name the repository.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c025",
+      "claim": "Instant NGP code: research or evaluation only, NVIDIA and its affiliates excepted",
+      "location": "## Decision table",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "LICENSE.txt at abe236ee, section 3.3. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c026",
+      "claim": "3DGS code: research or evaluation only",
+      "location": "## Decision table",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "LICENSE.md at 54c035f, section 3 and section 5. Correct. A field-of-use limit is incompatible with an open-source licence. Correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c027",
+      "claim": "Before correction: commercial use of 3DGS needs \"the prior consent of Inria\"",
+      "location": "## Decision table",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "LICENSE.md: \"without prior and explicit consent of licensors\"; the licensors are Inria and MPII, Inria is the contact.",
+      "proposedFix": "consent of the licensors",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c030",
+      "claim": "Before correction: row \"Pick it when\" with advice per method",
+      "location": "## Decision table",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Editorial judgement without a source.",
+      "proposedFix": "row replaced by \"Limits named by its authors\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c048",
+      "claim": "Before correction: optical depth of a Gaussian density \"through the mean\", without its conditions",
+      "location": "## Splats",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "The volume density σ(x) can be interpreted as the differential probability of a",
+      "sourceLocator": "§4",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "sigma_0 sqrt(2 pi / (d^T Sigma^-1 d)) holds for a unit d and the whole line; and it does not depend on d for an isotropic Gaussian. Formula checked numerically to 1e-10 in three directions.",
+      "proposedFix": "state unit direction, whole line and the isotropic exception",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "Official NeRF code: no pi, raw input appended",
+      "location": "## Spectral bias and encodings",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "run_nerf_helpers.py at 14c5556: p_fn(x * freq), freq_bands = 2**linspace(0, L-1), include_input True. Correct and labelled.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "Before correction: 3DGS \"encodes no input\"",
+      "location": "## Spectral bias and encodings",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "and then introduce one band of the SH after every 1000 iterations",
+      "sourceLocator": "§7.1",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "The direction enters through a spherical harmonic basis; only the position is not encoded.",
+      "proposedFix": "\"encodes no position\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c075",
+      "claim": "Before correction: \"An occupancy grid of 128^3 cells\"",
+      "location": "## Sampling rays and rasterising splats",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "scenes (single grid) and 𝐾 ∈ [1, 5] for larger real-world scenes (up to",
+      "sourceLocator": "App. E.2",
+      "sourceId": "muller2022-instant-ngp",
+      "quoteVerified": true,
+      "note": "One grid for synthetic scenes only; up to five for larger scenes.",
+      "proposedFix": "name both cases",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c087",
+      "claim": "Before correction: under a small rotation \"points towards the edge\" move by more than f dtheta",
+      "location": "## Camera poses",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "parameters for real data).",
+      "sourceLocator": "§5.3",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "Displacement is f dtheta sqrt((1+X^2)^2 + X^2 Y^2), with X the offset across the axis. It equals f dtheta at every point with X = 0, also at the edge. Finite rotation of 1 mrad at f = 800: 0.800 px at (0, 0) and (0, 0.5), 1.000 px at (0.5, 0).",
+      "proposedFix": "\"no other image point by less\", to first order, at the principal point",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c090",
+      "claim": "Before correction: the authors \"name mesh reconstruction as future work\"",
+      "location": "## What the methods do not give",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "form mesh reconstructions of the captured scene. Aside from prac-",
+      "sourceLocator": "§8",
+      "sourceId": "kerbl2023-3dgs",
+      "quoteVerified": true,
+      "note": "The paper says that it would be interesting to see if the Gaussians can be used for this; it does not announce the work.",
+      "proposedFix": "\"leave open whether\"",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c097",
+      "claim": "Before correction: SSIM compares \"local structure\", LPIPS is a \"distance between network features\"",
+      "location": "## Measures",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "General knowledge; none of the cited papers defines the measures, and no source of the registry does.",
+      "proposedFix": "keep to the direction, the name and the citation",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c100",
+      "claim": "Before correction: NeRF \"states no averaging rule\"",
+      "location": "## Measures",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Table 2: An ablation study of our model. Metrics are averaged over the 8 scenes",
+      "sourceLocator": "Table 2",
+      "sourceId": "mildenhall2020-nerf",
+      "quoteVerified": true,
+      "note": "The mean over the scenes is stated. Not stated is how the views of a scene are averaged.",
+      "proposedFix": "name the views",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c108",
+      "claim": "Official NeRF code: 1e10; interval times the norm of d; small constant on the weights",
+      "location": "# Numerical Concerns",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "run_nerf.py lines 118 and 123, run_nerf_helpers.py line 186 at 14c5556. Correct and labelled.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c109",
+      "claim": "Before correction: \"The official NeRF code composites synthetic images on white\"",
+      "location": "# Numerical Concerns",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "white_bkgd is off by default; paper_configs/blender_config.txt turns it on.",
+      "proposedFix": "add the configuration",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c110",
+      "claim": "Official 3DGS code uses black by default",
+      "location": "# Numerical Concerns",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "arguments/__init__.py at 54c035f: _white_background = False; train.py line 57. Correct and labelled.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; repository fact, labelled on the page",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c121",
+      "claim": "Prerequisites pinhole-camera-model and pose-estimation",
+      "location": "frontmatter",
+      "verdict": "not-in-source",
+      "category": "relation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Both pages exist and neither leads back to this page: no cycle. nerf, instant-ngp and gaussian-splatting list this survey as a prerequisite.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "wave 10; page relation checked on disk",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The decision table gave only the 60 fps of the Instant NGP authors and not the 2.79 to 17.1 fps that the 3DGS paper measured for it, next to the 3DGS speed from that paper.",
+      "location": "## Decision table",
+      "sourceQuote": "INGP-Big 0.699 25.59 0.331 7m30s 9.43 48MB",
+      "sourceLocator": "Table 1",
+      "sourceId": "kerbl2023-3dgs",
+      "proposedFix": "give both",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 10",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "All tables and equations read on page images; derivations recomputed numerically; licences and code defaults read through the GitHub API at the pinned commits."
+}

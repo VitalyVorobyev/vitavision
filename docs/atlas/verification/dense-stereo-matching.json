@@ -1,0 +1,1063 @@
+{
+  "slug": "dense-stereo-matching",
+  "kind": "concept",
+  "verifiedAt": "2027-01-01",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "d4397db77c4c65f8dadc1de02c53037f31d1b7a556336df2aa71fc621f5e94e4",
+  "sources": [
+    {
+      "id": "scharstein2002-taxonomy",
+      "cacheFile": "docs/papers/.cache/scharstein2002-taxonomy.txt",
+      "cacheHash": "5d89533133f2dbdcbcc9b3130d6b2640534c0ac97a44a359257d4902b0a9e1b9",
+      "reason": "source_version_mismatch: cache is the authors' version (35 pages); index cites IJCV 47(1-3):7-42, not compared"
+    },
+    {
+      "id": "scharstein2002-taxonomy",
+      "cacheFile": "docs/papers/.cache/scharstein2002-taxonomy.pdf",
+      "cacheHash": "4633262e64f0091a013b055ee04f60c52d25ef773d94f3d12d79e45f01e9cfd0",
+      "reason": "source_version_mismatch: cache is the authors' version (35 pages); index cites IJCV 47(1-3):7-42, not compared"
+    },
+    {
+      "id": "hirschmuller2008-sgm",
+      "cacheFile": "docs/papers/.cache/hirschmuller2008-sgm.txt",
+      "cacheHash": "13f05d035470a4f9b12118c0a4d4fcedb0b8ee4873ac370fe3315d9f2cdc8e2c",
+      "reason": "source_version_mismatch: cache is the author's accepted version; index cites TPAMI 30(2):328-341, not compared"
+    },
+    {
+      "id": "hirschmuller2008-sgm",
+      "cacheFile": "docs/papers/.cache/hirschmuller2008-sgm.pdf",
+      "cacheHash": "903aace432d5e08028d380fbb9d06c677745808c9e561d2241b55a5f329419b6",
+      "reason": "source_version_mismatch: cache is the author's accepted version; index cites TPAMI 30(2):328-341, not compared"
+    },
+    {
+      "id": "kendall2017-gcnet",
+      "cacheFile": "docs/papers/.cache/kendall2017-gcnet.txt",
+      "cacheHash": "cc12ffe4331653372ca6a1bbaec0a8bc01c42163aa04c53526009004318769a4"
+    },
+    {
+      "id": "kendall2017-gcnet",
+      "cacheFile": "docs/papers/.cache/kendall2017-gcnet.pdf",
+      "cacheHash": "bc8c0a3784ecffb6fb272ecff3c99aa90ee033e326251bad278ca1f171dc1978"
+    },
+    {
+      "id": "lipson2021-raft-stereo",
+      "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.txt",
+      "cacheHash": "345aab9565c2df883864a5a58afc9b3d8b38861a0675e7f7df96db6656778fd5"
+    },
+    {
+      "id": "lipson2021-raft-stereo",
+      "cacheFile": "docs/papers/.cache/lipson2021-raft-stereo.pdf",
+      "cacheHash": "5867f5510ebe460a241e4a44c60f79bdf9988859c626c9b49f484435361a5732"
+    },
+    {
+      "id": "schonberger2016-mvs",
+      "cacheFile": "docs/papers/.cache/schonberger2016-mvs.txt",
+      "cacheHash": "6c9814e174bbe0983172f93d4968dbae42db9e6a95121b1ce3b05627aa503b62"
+    },
+    {
+      "id": "schonberger2016-mvs",
+      "cacheFile": "docs/papers/.cache/schonberger2016-mvs.pdf",
+      "cacheHash": "c08164a02adba577604e2e2fcac3d5f36ae272bee29418a079cf1efad71677a5"
+    },
+    {
+      "id": "yao2018-mvsnet",
+      "cacheFile": "docs/papers/.cache/yao2018-mvsnet.txt",
+      "cacheHash": "166e41f13271f20e8dff72d6bb9933f7aea95fa0622f2ba43a6519b19f40b7b7"
+    },
+    {
+      "id": "yao2018-mvsnet",
+      "cacheFile": "docs/papers/.cache/yao2018-mvsnet.pdf",
+      "cacheHash": "c90e70dac3b622796c4a57de7548cc00395b10c0235d631e47dea4fd0d61021c"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 99,
+    "derived": 13,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Rectified input pair",
+      "sourceQuote": "this paper that we are given a pair of rectified images as",
+      "sourceLocator": "§2.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "x_R = x_L - d, sign convention",
+      "sourceQuote": "image on the right of the base image,",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Lambertian surfaces",
+      "sourceQuote": "mon assumption is that of Lambertian surfaces, i.e., surfaces",
+      "sourceLocator": "§2.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Piecewise smooth scene",
+      "sourceQuote": "smoothness assumptions (often implicit) without which the",
+      "sourceLocator": "§2.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "One disparity per reference pixel",
+      "sourceQuote": "which could be one of the input images, or a",
+      "sourceLocator": "§2.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "SGM row: input",
+      "sourceQuote": "Input images are assumed to have a known epipolar geometry,",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "SGM row: cost",
+      "sourceQuote": "is calculated as the absolute minimum difference of intensities at",
+      "sourceLocator": "§II-A",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "SGM row: 8 or 16 paths",
+      "sourceQuote": "number of paths must be at least 8 and should be 16 for providing",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "GC-Net row: concatenated learned features",
+      "sourceQuote": "parity + 1)×feature size. We achieve this by concatenating",
+      "sourceLocator": "§3.2, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "GC-Net row: 3D encoder-decoder, soft argmin",
+      "sourceQuote": "network with four levels of sub-sampling. As the unaries",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "GC-Net row: output at input resolution",
+      "sourceQuote": "Input image                                                H×W×C",
+      "sourceLocator": "Table 1, p. 3",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "RAFT-Stereo row: dot products along a row",
+      "sourceQuote": "fijh · gikh , C ∈ RH×W ×W",
+      "sourceLocator": "§3.2, Eq. 1, p. 3 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "RAFT-Stereo row: several resolutions, no 3D convolutions",
+      "sourceQuote": "volutions and a lightweight cost volume constructed using a",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "RAFT-Stereo row: from zero, learned upsampling",
+      "sourceQuote": "tion weights are predicted by the highest resolution GRU.",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Pixelwise view selection row: bilateral NCC",
+      "sourceQuote": "by using a bilaterally weighted adaption of NCC",
+      "sourceLocator": "Eq. 9, pp. 8-9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Pixelwise view selection row: reprojection term in the second stage",
+      "sourceQuote": "inference is not feasible for all images simultaneously due to memory constraints",
+      "sourceLocator": "§4.6, p. 10",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Pixelwise view selection row: fused point cloud with normals",
+      "sourceQuote": "if it has at least three elements",
+      "sourceLocator": "§4.7, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "MVSNet row: variance, 3D encoder-decoder",
+      "sourceQuote": "work here is similar to a 3D version UNet [31], which uses the encoder-decoder structure",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "MVSNet row: quarter resolution",
+      "sourceQuote": "feature maps, which is downsized by four in each dimension compared to input images",
+      "sourceLocator": "§3.3, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "MVSNet row: residual refinement",
+      "sourceQuote": "32-channel 2D convolutional layers followed by one 1-channel convolutional layer to learn the depth residual",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Four building blocks, subsets, order depends on the algorithm",
+      "sourceQuote": "perform (subsets of) the following four steps [97, 96]:",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Disparity space image",
+      "sourceQuote": "In general, a DSI is any image or function defined over a con-",
+      "sourceLocator": "§2.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Local methods: implicit smoothness",
+      "sourceQuote": "intensity values within a finite window, usually make implicit",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Global methods: explicit smoothness",
+      "sourceQuote": "problem. Such algorithms typically do not perform an ag-",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Pixel costs: SD, AD, truncated, Birchfield-Tomasi",
+      "sourceQuote": "squared intensity differences (SD) [51, 1, 77, 107] and abso-",
+      "sourceLocator": "§3.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Rank, census, gradient insensitive to gain or bias",
+      "sourceQuote": "Some costs are insensitive to differences in camera gain",
+      "sourceLocator": "§3.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C_MI",
+      "sourceQuote": "This leads to the definition of the MI matching cost.",
+      "sourceLocator": "§II-A, Eqs. 8-9",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Coarse-to-fine initial disparity recommended",
+      "sourceQuote": "a small, constant fraction of the total processing time, it is always",
+      "sourceLocator": "§III-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Bilaterally weighted NCC and weights (Eq. 9)",
+      "sourceQuote": "is the weighted covariance",
+      "sourceLocator": "§4.4, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Weights reduce blur at discontinuities",
+      "sourceQuote": "Inspired by [5,54], we diminish these artifacts",
+      "sourceLocator": "§4.4, p. 8",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "GC-Net keeps the feature dimension",
+      "sourceQuote": "the network has the opportunity to learn an absolute rep-",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "C_ijk = sum_h f_ijh g_ikh",
+      "sourceQuote": "fijh · gikh , C ∈ RH×W ×W",
+      "sourceLocator": "§3.2, Eq. 1, p. 3 (rendered)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Variance over N views (Eq. 2)",
+      "sourceQuote": "is the average volume among all feature volumes, and all operations above are element-wise",
+      "sourceLocator": "Eq. 2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Aggregation C = w * C_0 and winner-take-all",
+      "sourceQuote": "Aggregation with a fixed support region can be performed",
+      "sourceLocator": "§3.2, Eq. 2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "E(d) with data and smoothness term (Eqs. 3-5)",
+      "sourceQuote": "is some monotonically increasing function of dis-",
+      "sourceLocator": "§3.3, Eq. 5",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Smoothness weight falling with the gradient",
+      "sourceQuote": "and appears to account for some of the good performance of",
+      "sourceLocator": "§3.3, Eq. 6",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "NP-hard for common smoothness functions; scanlines in polynomial time",
+      "sourceQuote": "shown to be NP-hard for common classes of smoothness",
+      "sourceLocator": "§3.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Streaks of scanline methods",
+      "sourceQuote": "lot of detail, but the larger quantitative errors are clearly a",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Path recursion and sum of semi-global matching",
+      "sourceQuote": "This modification does not change the actual path through",
+      "sourceLocator": "§II-B, Eq. 13",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Closer to scanline optimisation",
+      "sourceQuote": "is more similar to Scanline Optimization [1] than traditional",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Test bed conditions for the parabola",
+      "sourceQuote": "of the parabola is within a half-step of the winning disparity",
+      "sourceLocator": "§4.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Soft argmin, upper index D_max (Eq. 1)",
+      "sourceQuote": "We normalize the probability volume across the disparity",
+      "sourceLocator": "§3.4, Eq. 1, p. 4 (equation read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Network expected to give unimodal curves and set the scale",
+      "sourceQuote": "peakiness (sometimes called temperature) of the normalized",
+      "sourceLocator": "§3.4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "MVSNet expectation over depth",
+      "sourceQuote": "is the probability estimation for all pixels at depth d",
+      "sourceLocator": "Eq. 3, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Four nearest hypotheses",
+      "sourceQuote": "take the probability sum over the four nearest depth hypotheses to measure the estimation quality",
+      "sourceLocator": "§3.3, p. 7",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Pixels below 0.8 discarded",
+      "sourceQuote": "we regard pixels with probability lower than 0.8 as out",
+      "sourceLocator": "§4.2, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Start at d_0 = 0",
+      "sourceQuote": "an initial starting point d0 = 0. During each iteration, we",
+      "sourceLocator": "§3.3, p. 4",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "1D window at four levels",
+      "sourceQuote": "linear interpolating at the current disparity estimate and at integer",
+      "sourceLocator": "Fig. 2, p. 4; §3.2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Extends RAFT",
+      "sourceQuote": "for rectified stereo based on the optical flow network",
+      "sourceLocator": "Abstract; §1; §5 ('extends RAFT')",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Fronto-parallel sweep of MVSNet",
+      "sourceQuote": "denotes the projective equality",
+      "sourceLocator": "§3.2, p. 5",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Per-pixel depth and normal",
+      "sourceQuote": "Consequently, the optimal depth and normal are chosen as",
+      "sourceLocator": "Eq. 5, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "MVSNet scores views by triangulation angle; all views count equally",
+      "sourceQuote": "all views should contribute equally to the matching cost and gives no preference to the reference image [11]",
+      "sourceLocator": "§3.2, p. 6",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Priors on triangulation angle, incident angle, resolution",
+      "sourceQuote": "Pixelwise view selection using triangulation angle, incident angle, and image resolution-based geometric priors",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Builds on Zheng et al.",
+      "sourceQuote": "This work leverages the optimization framework by Zheng et al. [59]",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Filter 1 px and 0.01",
+      "sourceQuote": "we say the depth estimation d1 of p1 is two-view consistent",
+      "sourceLocator": "§4.2, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "At least three consistent views",
+      "sourceQuote": "all depths should be at least three view consis",
+      "sourceLocator": "§4.2, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Clusters of at least three elements",
+      "sourceQuote": "if it has at least three elements",
+      "sourceLocator": "§4.7, p. 12",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Bad pixel share, delta_d = 1",
+      "sourceQuote": "Percentage of bad matching pixels,",
+      "sourceLocator": "§5.1, Eq. 9",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Border of 10 px, 18 px on Tsukuba",
+      "sourceQuote": "We exclude a border of 18 pixels in the Tsukuba",
+      "sourceLocator": "§5.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Textureless region: width 3, threshold 4.0",
+      "sourceQuote": "izontal intensity gradient averaged over a square win-",
+      "sourceLocator": "§5.1, Table 2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Occluded region",
+      "sourceQuote": "parity lands at a location with a larger (nearer) disparity;",
+      "sourceLocator": "§5.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Discontinuity region: 2.0, width 9",
+      "sourceQuote": "ing disparities differ by more than eval",
+      "sourceLocator": "§5.1, Table 2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Occluded pixels left out of the region statistics",
+      "sourceQuote": "ity statistics, we exclude pixels that are in occluded regions,",
+      "sourceLocator": "§5.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "KITTI 2012 and 2015 measures",
+      "sourceQuote": "percentage of pixels which have greater than three pixels or 5% disparity error from all 200 test images.",
+      "sourceLocator": "Table 3b caption, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Middlebury, ETH3D bad t and average error",
+      "sourceQuote": "7.04          2.44         0.44      0.18",
+      "sourceLocator": "Table 3, p. 6",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "DTU overall score",
+      "sourceQuote": "take the average of mean accuracy and mean completeness as the reconstruction quality",
+      "sourceLocator": "§5.1, p. 11",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Tanks and Temples f-score",
+      "sourceQuote": "3.00 43.48 55.99 28.55 25.07 50.79 53.96 50.86 47.90 34.69",
+      "sourceLocator": "Table 2, p. 12",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Strecha 2 cm and 10 cm",
+      "sourceQuote": "0.769 0.754 0.731 0.712 0.732 0.824 0.693 0.799 0.824 0.825 0.826 0.817 0.804 0.827",
+      "sourceLocator": "Table 1, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "SGM 3.26 % on Tsukuba above 1 px",
+      "sourceQuote": "Currently 16 more entries ...",
+      "sourceLocator": "Table I",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "GC-Net 2.30 % on KITTI 2012 test, all pixels, above 3 px",
+      "sourceQuote": "2.71     3.46         1.77     2.30         1.12     1.46          0.6 px   0.7 px          0.9",
+      "sourceLocator": "Table 3a, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "GC-Net 2.87, 2.61, 6.16 % on KITTI 2015 test",
+      "sourceQuote": "2.21     6.16     2.87         2.02    5.58    2.61             0.9",
+      "sourceLocator": "Table 3b, p. 8",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "RAFT-Stereo 5.74 % above 3 px, KITTI 2015 validation, Scene Flow only",
+      "sourceQuote": "5.74     18.33 12.59      9.36    3.28",
+      "sourceLocator": "Table 1, p. 5 (also read on the rendered page)",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "80 updates",
+      "sourceQuote": "ablation experiments and after 80 updates in table 1.",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Mean of six runs, 3 px bound alone",
+      "sourceQuote": "uation thresholds: 3px for KITTI, 2px for Middlebury, 1px for",
+      "sourceLocator": "Table 1 caption, p. 5",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "RAFT-Stereo 1.96 % D1 on the KITTI 2015 test set",
+      "sourceQuote": "1.96     2.89     1.75",
+      "sourceLocator": "Table 2, p. 5",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Raw depth maps against projections of a fused surface",
+      "sourceQuote": "even though the results of [24, 26, 51] are evaluated based on the projection of a 3D surface obtained through depth map fusion",
+      "sourceLocator": "§5, p. 14",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "AD and SD differ little",
+      "sourceQuote": "tooth, and Venus images. Overall, there is little difference",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Truncation 5 to 50",
+      "sourceQuote": "wrong matches. Good truncation values range from 5 to 50,",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "No truncation best with shiftable windows",
+      "sourceQuote": "ever, the non-truncated versions perform consistently the",
+      "sourceLocator": "§6.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Shiftable windows best of five",
+      "sourceQuote": "other four methods (square windows, binomial filter, regu-",
+      "sourceLocator": "§6.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Graph cuts best for lambda 5 to 1000",
+      "sourceQuote": "performs best, while the other three (DP, SO, and SA) per-",
+      "sourceLocator": "§6.3, Fig. 13",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "2D global methods generally best, 20 algorithms",
+      "sourceQuote": "global optimization methods based on 2-D MRFs generally",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "No sub-pixel step, constant parameters",
+      "sourceQuote": "with constant parameters over all four images. We do not",
+      "sourceLocator": "§7",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "Tsukuba: 1.94, 4.12, 5.08, 5.23 %",
+      "sourceQuote": "Comparative performance of stereo algorithms, using the three performance measures",
+      "sourceLocator": "Table 5",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "RMS 0.296, 0.088, 0.051",
+      "sourceQuote": "RMS disparity errors for cropped image sequence (planar region of newspaper)",
+      "sourceLocator": "Fig. 15",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Occlusion row",
+      "sourceQuote": "encourages spatially smooth occlusion indicators",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Textureless row",
+      "sourceQuote": "metric ambiguities are usually unique to individual views (except textureless sur",
+      "sourceLocator": "§4.5, p. 9",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "Textureless and repetitive rows, GC-Net",
+      "sourceQuote": "often have difficulty with textureless areas, reflective sur-",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Reflective row, MVSNet",
+      "sourceQuote": "gions of the scene make dense matching intractable and thus lead to incomplete reconstructions",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Reflections as a source of small wrong patches in SGM",
+      "sourceQuote": "one pixel, considering a 4-connected image grid. The disparities",
+      "sourceLocator": "§II-E.1",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Foreground fattening",
+      "sourceQuote": "This is the explanation for the well-known",
+      "sourceLocator": "§6.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "MVSNet over-smooths boundaries",
+      "sourceQuote": "oversmoothing due to the large receptive field involved in the regularization",
+      "sourceLocator": "§3.3, p. 8",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "Slanted surfaces: 3D supports",
+      "sourceQuote": "surfaces), or three-dimensional in x-y-d space (supporting",
+      "sourceLocator": "§3.2",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Slanted surfaces: small P1",
+      "sourceQuote": "Using a lower penalty for small changes permits an adaptation",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "Lighting row",
+      "sourceQuote": "seen that BT fails completely while HMI is nearly unaffected",
+      "sourceLocator": "§III-B, Fig. 12c",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "Truncation just above the noise; cost range sets lambda",
+      "sourceQuote": "matching score [16, 97], we truncate the matching score to",
+      "sourceLocator": "§4.1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "Adaptive P2",
+      "sourceQuote": "for neighboring pixels p and q in the base image Ib",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "MVSNet samples depth uniformly",
+      "sourceQuote": "uniformly sampled from 425mm to 935mm with a 2mm resolution (D = 256)",
+      "sourceLocator": "§4.1, p. 9",
+      "sourceId": "yao2018-mvsnet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c114",
+      "claim": "Dense stage released as part of COLMAP",
+      "sourceQuote": "source implementation as part of [39] at https://github.com/colmap/colmap",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "Z = fB/d; correction for c_L != c_R",
+      "sourceQuote": "is a sign chosen so that disparities are always",
+      "sourceLocator": "§2.2, Eq. 1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "x_L - x_R = fB/Z + c_L - c_R for two rectified pinhole cameras"
+    },
+    {
+      "id": "c004",
+      "claim": "Depth error first order and exact, table for 2, 5, 10, 20 m",
+      "sourceQuote": "is a sign chosen so that disparities are always",
+      "sourceLocator": "§2.2, Eq. 1",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "recomputed: 8.33/8.30/8.37, 52.1/51.5/52.6, 208.3/204.1/212.8, 833/800/870 mm"
+    },
+    {
+      "id": "c027",
+      "claim": "Placement table of the five methods, marked as this page's",
+      "sourceQuote": "disparity computation / optimization; and",
+      "sourceLocator": "§3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "each cell follows from the method papers; SGM sums carry P1 and P2"
+    },
+    {
+      "id": "c045",
+      "claim": "Parabola vertex with step Delta",
+      "sourceQuote": "values.) A parabola is fit to these three values (the three end-",
+      "sourceLocator": "§4.4",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "vertex formula"
+    },
+    {
+      "id": "c048",
+      "claim": "Soft argmin is an average within [0, D_max]",
+      "sourceQuote": "disparity estimate. First, we convert the predicted",
+      "sourceLocator": "§3.4, p. 4; Fig. 1 label read on the rendered page",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "convex combination"
+    },
+    {
+      "id": "c049",
+      "claim": "Table for two minima: 80.0; 61.5, 49.5, 40.5",
+      "sourceQuote": "most likely. Rather, it will estimate a weighted average",
+      "sourceLocator": "§3.4, p. 4",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "recomputed"
+    },
+    {
+      "id": "c056",
+      "claim": "Match of left column j at j - d",
+      "sourceQuote": "mate a disparity field d giving the horizontal displacement",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "from x_L - x_R = d"
+    },
+    {
+      "id": "c058",
+      "claim": "Homography K_m (R + t n^T/delta) K^-1 for n^T X = delta",
+      "sourceQuote": "is the orthogonal distance from the reference image to the plane",
+      "sourceLocator": "§4.1, p. 5",
+      "sourceId": "schonberger2016-mvs",
+      "quoteVerified": true,
+      "note": "X_m = R X + t (n^T X)/delta; the same form as on both multi-view pages; minus for n^T X + delta = 0"
+    },
+    {
+      "id": "c107",
+      "claim": "P2 <= 2048 for 16 paths, unsigned 16 bit, C_max 2047",
+      "sourceQuote": "in subsequent calculations do not exceed the 16 bit limit. All",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "floor(65535/16) - 2047"
+    },
+    {
+      "id": "c109",
+      "claim": "SGM volumes 1.6 GB",
+      "sourceQuote": "initialized by 0 values. The calculation starts for each direction r",
+      "sourceLocator": "§II-B",
+      "sourceId": "hirschmuller2008-sgm",
+      "quoteVerified": true,
+      "note": "4 bytes x 4e8"
+    },
+    {
+      "id": "c110",
+      "claim": "GC-Net volume 0.8 GB",
+      "sourceQuote": "W=960, D=192 and on the KITTI dataset we use F=32,",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "quoteVerified": true,
+      "note": "96x128x256x64x4 = 0.805 GB"
+    },
+    {
+      "id": "c111",
+      "claim": "RAFT-Stereo pyramid 70 MB",
+      "sourceQuote": "4 level pyramid",
+      "sourceLocator": "§3.2, p. 3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "96x312x312x1.875x4 = 70.1 MB"
+    },
+    {
+      "id": "c112",
+      "claim": "RAFT-Stereo code reads zeros outside the row",
+      "sourceQuote": "linear interpolating at the current disparity estimate and at integer",
+      "sourceLocator": "Fig. 2, p. 4; §3.2",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "core/utils/utils.py at 6e93ed2: F.grid_sample with the default zero padding"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c028",
+      "claim": "RAFT-Stereo pools along disparity",
+      "location": "Building blocks",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "ing with a kernel size of 2 and a stride of 2 producing a new",
+      "sourceLocator": "§3.2, p. 3",
+      "sourceId": "lipson2021-raft-stereo",
+      "quoteVerified": true,
+      "note": "the last dimension of C_ijk is the column of the right image; the volume has no disparity axis",
+      "proposedFix": "right-image row, here and in Recurrent lookups",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/dense-stereo-matching.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "c091",
+      "claim": "The best lambda is about 500 on Map and 20 to 200 on Tsukuba",
+      "location": "2002 experiments",
+      "verdict": "mismatch",
+      "category": "constant",
+      "sourceQuote": "only contain two planar regions, require high values (around",
+      "sourceLocator": "§6.3",
+      "sourceId": "scharstein2002-taxonomy",
+      "quoteVerified": true,
+      "note": "the text says so, but in Fig. 13 the lowest graph-cut error on Map is at 50 to 100; 500 fits simulated annealing only",
+      "proposedFix": "keep the text values, add the plotted graph-cut range",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/dense-stereo-matching.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The memory figure of the GC-Net volume needs the number of disparities",
+      "location": "Numerical concerns",
+      "sourceQuote": "W=960, D=192 and on the KITTI dataset we use F=32,",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "kendall2017-gcnet",
+      "proposedFix": "add 192 disparities",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/dense-stereo-matching.md",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "D_max is used without a definition",
+      "location": "Soft argmin",
+      "sourceQuote": "We normalize the probability volume across the disparity",
+      "sourceLocator": "§3.4, Eq. 1, p. 4 (equation read on the rendered page)",
+      "sourceId": "kendall2017-gcnet",
+      "proposedFix": "define it as the largest disparity",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/concepts/dense-stereo-matching.md",
+        "date": "2027-01-01"
+      }
+    }
+  ],
+  "runNote": "Every table row read against its paper; depth-error, soft-argmin and memory figures recomputed; homography compared with both multi-view pages; RAFT-Stereo code read at 6e93ed2"
+}

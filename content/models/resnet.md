@@ -48,6 +48,10 @@ relations:
     target: pvnet
     confidence: medium
     caution: "PVNet's encoder is a pretrained ResNet-18 kept at stride 8 with dilated convolutions, named in its implementation details (PVNet §4)."
+  - type: feeds_into
+    target: gc-net
+    confidence: medium
+    caution: "Eight residual blocks form most of the 2D feature tower; the cost volume and 3D network are GC-Net's own."
 sources:
   primary: he2016-resnet
   references:

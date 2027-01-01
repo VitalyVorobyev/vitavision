@@ -3,6 +3,7 @@ export interface GeneratedHtmlModule { html: string; }
 
 export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>> = {
   "hybrid-2-5d-visual-servoing": () => import("./content/algorithms/hybrid-2-5d-visual-servoing.ts"),
+  "gaussian-splatting": () => import("./content/algorithms/gaussian-splatting.ts"),
   "apriltag": () => import("./content/algorithms/apriltag.ts"),
   "aruco-fiducial-markers": () => import("./content/algorithms/aruco-fiducial-markers.ts"),
   "apap-image-stitching": () => import("./content/algorithms/apap-image-stitching.ts"),
@@ -72,6 +73,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "park-martin-handeye": () => import("./content/algorithms/park-martin-handeye.ts"),
   "trujillo-partial-area-edge": () => import("./content/algorithms/trujillo-partial-area-edge.ts"),
   "photometric-visual-servoing": () => import("./content/algorithms/photometric-visual-servoing.ts"),
+  "pixelwise-view-selection-mvs": () => import("./content/algorithms/pixelwise-view-selection-mvs.ts"),
   "point-pair-feature-matching": () => import("./content/algorithms/point-pair-feature-matching.ts"),
   "pollefeys-polar-rectification": () => import("./content/algorithms/pollefeys-polar-rectification.ts"),
   "ptam": () => import("./content/algorithms/ptam.ts"),
@@ -81,6 +83,7 @@ export const algorithmHtmlLoaders: Record<string, () => Promise<GeneratedHtmlMod
   "rufli-blurred-checkerboard-detection": () => import("./content/algorithms/rufli-blurred-checkerboard-detection.ts"),
   "scaramuzza-omni-calibration": () => import("./content/algorithms/scaramuzza-omni-calibration.ts"),
   "schweighofer-pinz-planar-pose": () => import("./content/algorithms/schweighofer-pinz-planar-pose.ts"),
+  "semi-global-matching": () => import("./content/algorithms/semi-global-matching.ts"),
   "shape-based-matching": () => import("./content/algorithms/shape-based-matching.ts"),
   "shi-tomasi-corner-detector": () => import("./content/algorithms/shi-tomasi-corner-detector.ts"),
   "sift": () => import("./content/algorithms/sift.ts"),

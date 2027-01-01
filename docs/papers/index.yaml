@@ -777,7 +777,7 @@
   arxiv: "1911.11763"
   doi: "10.1109/cvpr42600.2020.00499"
   pdf: sarlin2020-superglue.pdf
-  cites: [detone2018-superpoint, lowe2004-sift, rublee2011-orb, fischler1981-ransac, schonberger2016-colmap, vaswani2017-attention]
+  cites: [detone2018-superpoint, lowe2004-sift, rublee2011-orb, fischler1981-ransac, schonberger2016-colmap, vaswani2017-attention, schonberger2016-mvs]
 
 - id: sun2021-loftr
   title: "LoFTR: Detector-Free Local Feature Matching with Transformers"
@@ -801,7 +801,7 @@
   arxiv: "2306.13643"
   doi: "10.48550/arxiv.2306.13643"
   pdf: lindenberger2023-lightglue.pdf
-  cites: [sarlin2020-superglue, detone2018-superpoint, sun2021-loftr, lowe2004-sift, fischler1981-ransac, harris1988-corner, chum2003-lo-ransac, bay2006-surf, rosten2006-fast, rublee2011-orb, murartal2015-orb-slam, schonberger2016-colmap, vaswani2017-attention, barath2019-magsac, dosovitskiy2020-vit, katharopoulos2020-linear-attention, caron2021-dino, su2021-roformer, dao2022-flashattention]
+  cites: [sarlin2020-superglue, detone2018-superpoint, sun2021-loftr, lowe2004-sift, fischler1981-ransac, harris1988-corner, chum2003-lo-ransac, bay2006-surf, rosten2006-fast, rublee2011-orb, murartal2015-orb-slam, schonberger2016-colmap, vaswani2017-attention, barath2019-magsac, dosovitskiy2020-vit, katharopoulos2020-linear-attention, caron2021-dino, su2021-roformer, dao2022-flashattention, schonberger2016-mvs]
 
 - id: felzenszwalb2004-graph-segm
   title: "Efficient Graph-Based Image Segmentation"
@@ -1630,7 +1630,7 @@
   arxiv: "2511.10647"
   doi: "10.48550/arxiv.2511.10647"
   pdf: lin2025-depth-anything-3.pdf
-  cites: [murartal2015-orb-slam, schonberger2016-colmap, detone2018-superpoint, ranftl2021-dpt, oquab2023-dinov2, wang2023-dust3r, leroy2024-mast3r, yang2024-depth-anything-v2, wang2025-vggt]
+  cites: [murartal2015-orb-slam, schonberger2016-colmap, detone2018-superpoint, ranftl2021-dpt, oquab2023-dinov2, wang2023-dust3r, leroy2024-mast3r, yang2024-depth-anything-v2, wang2025-vggt, schonberger2016-mvs, yao2018-mvsnet, mildenhall2020-nerf, kerbl2023-3dgs]
 
 - id: oquab2023-dinov2
   title: "DINOv2: Learning Robust Visual Features without Supervision"
@@ -1678,7 +1678,7 @@
   arxiv: "2406.09414"
   doi: "10.48550/arxiv.2406.09414"
   pdf: yang2024-depth-anything-v2.pdf
-  cites: [hinton2015-distillation, ranftl2019-midas, dosovitskiy2020-vit, liu2021-swin, ranftl2021-dpt, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, kirillov2023-sam, liu2023-llava, oquab2023-dinov2, yang2024-depth-anything]
+  cites: [hinton2015-distillation, ranftl2019-midas, dosovitskiy2020-vit, liu2021-swin, ranftl2021-dpt, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, kirillov2023-sam, liu2023-llava, oquab2023-dinov2, yang2024-depth-anything, mildenhall2020-nerf, kerbl2023-3dgs]
 
 - id: wang2023-dust3r
   title: "DUSt3R: Geometric 3D Vision Made Easy"
@@ -1690,7 +1690,7 @@
   arxiv: "2312.14132"
   doi: "10.48550/arxiv.2312.14132"
   pdf: wang2023-dust3r.pdf
-  cites: [fischler1981-ransac, harris1988-corner, lowe2004-sift, bay2006-surf, rosten2006-fast, lepetit2009-epnp, murartal2015-orb-slam, schonberger2016-colmap, detone2018-superpoint, ranftl2019-midas, dosovitskiy2020-vit, sarlin2020-superglue, campos2021-orb-slam3, he2021-mae, ranftl2021-dpt, sun2021-loftr, teed2021-droid-slam, lindenberger2023-lightglue, oquab2023-dinov2]
+  cites: [fischler1981-ransac, harris1988-corner, lowe2004-sift, bay2006-surf, rosten2006-fast, lepetit2009-epnp, murartal2015-orb-slam, schonberger2016-colmap, detone2018-superpoint, ranftl2019-midas, dosovitskiy2020-vit, sarlin2020-superglue, campos2021-orb-slam3, he2021-mae, ranftl2021-dpt, sun2021-loftr, teed2021-droid-slam, lindenberger2023-lightglue, oquab2023-dinov2, schonberger2016-mvs, yao2018-mvsnet, mildenhall2020-nerf]
 
 - id: leroy2024-mast3r
   title: "Grounding Image Matching in 3D with MASt3R"
@@ -1702,7 +1702,7 @@
   arxiv: "2406.09756"
   doi: "10.48550/arxiv.2406.09756"
   pdf: leroy2024-mast3r.pdf
-  cites: [fischler1981-ransac, lowe2004-sift, rublee2011-orb, murartal2015-orb-slam, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, teed2020-raft, campos2021-orb-slam3, ranftl2021-dpt, sun2021-loftr, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r]
+  cites: [fischler1981-ransac, lowe2004-sift, rublee2011-orb, murartal2015-orb-slam, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, teed2020-raft, campos2021-orb-slam3, ranftl2021-dpt, sun2021-loftr, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r, schonberger2016-mvs, yao2018-mvsnet]
 
 - id: wang2025-vggt
   title: "VGGT: Visual Geometry Grounded Transformer"
@@ -1714,7 +1714,7 @@
   arxiv: "2503.11651"
   doi: "10.48550/arxiv.2503.11651"
   pdf: wang2025-vggt.pdf
-  cites: [fischler1981-ransac, lepetit2009-epnp, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, touvron2020-deit, caron2021-dino, radford2021-clip, ranftl2021-dpt, sun2021-loftr, teed2021-droid-slam, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r, leroy2024-mast3r, yang2024-depth-anything, yang2024-depth-anything-v2]
+  cites: [fischler1981-ransac, lepetit2009-epnp, schonberger2016-colmap, vaswani2017-attention, detone2018-superpoint, dosovitskiy2020-vit, sarlin2020-superglue, touvron2020-deit, caron2021-dino, radford2021-clip, ranftl2021-dpt, sun2021-loftr, teed2021-droid-slam, xie2021-segformer, cheng2022-mask2former, darcet2023-registers, lindenberger2023-lightglue, oquab2023-dinov2, wang2023-dust3r, leroy2024-mast3r, yang2024-depth-anything, yang2024-depth-anything-v2, schonberger2016-mvs, yao2018-mvsnet]
 
 - id: hartley1999-projective-rectification
   title: "Theory and Practice of Projective Rectification"
@@ -2117,7 +2117,7 @@
   arxiv: "2003.12039"
   doi: "10.48550/arxiv.2003.12039"
   pdf: teed2020-raft.pdf
-  cites: [horn1981-horn-schunck]
+  cites: [horn1981-horn-schunck, hirschmuller2008-sgm]
 
 - id: schonberger2016-colmap
   title: "Structure-from-Motion Revisited"
@@ -2366,6 +2366,111 @@
   doi: "10.1109/tcom.1983.1095851"
   pdf: burt1983-laplacian-pyramid.pdf
   cites: []
+
+- id: scharstein2002-taxonomy
+  title: "A Taxonomy and Evaluation of Dense Two-Frame Stereo Correspondence Algorithms"
+  authors: ["D. Scharstein", "R. Szeliski"]
+  authorIds: [A5037814642, A5069325434]
+  year: 2002
+  venue: International Journal of Computer Vision
+  url: https://doi.org/10.1023/A:1014573219977
+  doi: "10.1023/A:1014573219977"
+  pdf: scharstein2002-taxonomy.pdf
+  cites: [lucas1981-lucas-kanade, burt1983-laplacian-pyramid, canny1986-edge, loop1999-rectifying-homographies, zhang2000-flexible]
+
+- id: hirschmuller2008-sgm
+  title: "Stereo Processing by Semiglobal Matching and Mutual Information"
+  authors: ["H. Hirschmüller"]
+  authorIds: [A5070742471]
+  year: 2008
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://doi.org/10.1109/TPAMI.2007.1166
+  doi: "10.1109/TPAMI.2007.1166"
+  pdf: hirschmuller2008-sgm.pdf
+  cites: [scharstein2002-taxonomy]
+
+- id: schonberger2016-mvs
+  title: "Pixelwise View Selection for Unstructured Multi-View Stereo"
+  authors: ["J. L. Schönberger", "E. Zheng", "J.-M. Frahm", "M. Pollefeys"]
+  authorIds: [A5071944294, A5022637972, A5018151384, A5021908609]
+  year: 2016
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://doi.org/10.1007/978-3-319-46487-9_31
+  doi: "10.1007/978-3-319-46487-9_31"
+  pdf: schonberger2016-mvs.pdf
+  cites: [scharstein2002-taxonomy, schonberger2016-colmap]
+
+- id: kendall2017-gcnet
+  title: "End-to-End Learning of Geometry and Context for Deep Stereo Regression"
+  authors: ["A. Kendall", "H. Martirosyan", "S. Dasgupta", "P. Henry", "R. Kennedy", "A. Bachrach", "A. Bry"]
+  authorIds: [A5153374119, A5052145074, A5007931976, A5067373505, A5165973598, A5082573410, A5047906613]
+  year: 2017
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  url: https://arxiv.org/pdf/1703.04309
+  arxiv: "1703.04309"
+  doi: "10.1109/ICCV.2017.17"
+  pdf: kendall2017-gcnet.pdf
+  cites: [scharstein2002-taxonomy, hirschmuller2008-sgm, calonder2010-brief, krizhevsky2012-alexnet, bahdanau2014-align, long2015-fcn, he2016-resnet]
+
+- id: yao2018-mvsnet
+  title: "MVSNet: Depth Inference for Unstructured Multi-view Stereo"
+  authors: ["Y. Yao", "Z. Luo", "S. Li", "T. Fang", "L. Quan"]
+  authorIds: [A5027930243, A5016938698, A5070710188, A5101929695, A5006199483]
+  year: 2018
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://arxiv.org/pdf/1804.02505
+  arxiv: "1804.02505"
+  doi: "10.1007/978-3-030-01237-3_47"
+  pdf: yao2018-mvsnet.pdf
+  cites: [hirschmuller2008-sgm, newcombe2011-kinectfusion, ronneberger2015-unet, schonberger2016-mvs, kendall2017-gcnet, chen2018-deeplab]
+
+- id: mildenhall2020-nerf
+  title: "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis"
+  authors: ["B. Mildenhall", "P. P. Srinivasan", "M. Tancik", "J. T. Barron", "R. Ramamoorthi", "R. Ng"]
+  authorIds: [A5083849742, A5061519579, A5058341556, A5024117395, A5034754633, A5102564359]
+  year: 2020
+  venue: European Conference on Computer Vision (ECCV)
+  url: https://arxiv.org/pdf/2003.08934
+  arxiv: "2003.08934"
+  doi: "10.1007/978-3-030-58452-8_24"
+  pdf: mildenhall2020-nerf.pdf
+  cites: [schonberger2016-colmap, vaswani2017-attention]
+
+- id: lipson2021-raft-stereo
+  title: "RAFT-Stereo: Multilevel Recurrent Field Transforms for Stereo Matching"
+  authors: ["L. Lipson", "Z. Teed", "J. Deng"]
+  authorIds: [A5000407379, A5018873548, A5101542158]
+  year: 2021
+  venue: International Conference on 3D Vision (3DV)
+  url: https://arxiv.org/pdf/2109.07547
+  arxiv: "2109.07547"
+  doi: "10.1109/3DV53792.2021.00032"
+  pdf: lipson2021-raft-stereo.pdf
+  cites: [hirschmuller2008-sgm, ioffe2015-batchnorm, kendall2017-gcnet, yao2018-mvsnet, teed2020-raft]
+
+- id: muller2022-instant-ngp
+  title: "Instant Neural Graphics Primitives with a Multiresolution Hash Encoding"
+  authors: ["T. Müller", "A. Evans", "C. Schied", "A. Keller"]
+  authorIds: [A5100661927, A5103045118, A5080429609, A5004577729]
+  year: 2022
+  venue: ACM Transactions on Graphics
+  url: https://arxiv.org/pdf/2201.05989
+  arxiv: "2201.05989"
+  doi: "10.1145/3528223.3530127"
+  pdf: muller2022-instant-ngp.pdf
+  cites: [vaswani2017-attention, mildenhall2020-nerf]
+
+- id: kerbl2023-3dgs
+  title: "3D Gaussian Splatting for Real-Time Radiance Field Rendering"
+  authors: ["B. Kerbl", "G. Kopanas", "T. Leimkühler", "G. Drettakis"]
+  authorIds: [A5031044431, A5000223673, A5113193684, A5036108100]
+  year: 2023
+  venue: ACM Transactions on Graphics
+  url: https://arxiv.org/pdf/2308.04079
+  arxiv: "2308.04079"
+  doi: "10.1145/3592433"
+  pdf: kerbl2023-3dgs.pdf
+  cites: [schonberger2016-colmap, mildenhall2020-nerf, muller2022-instant-ngp]
 
 - id: kukelova2008-minimal-solvers
   title: "Automatic Generator of Minimal Problem Solvers"
@@ -2965,7 +3070,7 @@
   arxiv: "1808.08319"
   doi: "10.48550/arxiv.1808.08319"
   pdf: hodan2018-bop.pdf
-  cites: [drost2010-ppf, newcombe2011-kinectfusion, hinterstoisser2012-linemod, krizhevsky2012-alexnet]
+  cites: [drost2010-ppf, newcombe2011-kinectfusion, hinterstoisser2012-linemod, krizhevsky2012-alexnet, scharstein2002-taxonomy]
 
 - id: xiang2018-posecnn
   title: "PoseCNN: A Convolutional Neural Network for 6D Object Pose Estimation in Cluttered Scenes"
@@ -3037,7 +3142,7 @@
   arxiv: "2008.08465"
   doi: "10.1007/978-3-030-58520-4_34"
   pdf: labbe2020-cosypose.pdf
-  cites: [triggs2000-bundle-adjustment, dalal2005-hog, bay2006-surf, drost2010-ppf, hinterstoisser2012-linemod, ren2015-faster, schonberger2016-colmap, lin2017-retinanet, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, peng2019-pvnet, wang2019-densefusion, wang2019-nocs]
+  cites: [triggs2000-bundle-adjustment, dalal2005-hog, bay2006-surf, drost2010-ppf, hinterstoisser2012-linemod, ren2015-faster, schonberger2016-colmap, lin2017-retinanet, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, peng2019-pvnet, wang2019-densefusion, wang2019-nocs, schonberger2016-mvs]
 
 - id: labbe2022-megapose
   title: "MegaPose: 6D Pose Estimation of Novel Objects via Render & Compare"
@@ -3061,7 +3166,7 @@
   arxiv: "2312.08344"
   doi: "10.1109/cvpr52733.2024.01692"
   pdf: wen2024-foundationpose.pdf
-  cites: [he2016-resnet, schonberger2016-colmap, he2017-maskrcnn, vaswani2017-attention, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, wang2019-nocs, dosovitskiy2020-vit, labbe2020-cosypose, sun2021-loftr, teed2021-droid-slam, labbe2022-megapose]
+  cites: [he2016-resnet, schonberger2016-colmap, he2017-maskrcnn, vaswani2017-attention, hodan2018-bop, tremblay2018-dope, xiang2018-posecnn, wang2019-nocs, dosovitskiy2020-vit, labbe2020-cosypose, sun2021-loftr, teed2021-droid-slam, labbe2022-megapose, mildenhall2020-nerf, muller2022-instant-ngp]
 
 - id: li2022-blip
   title: "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation"

@@ -3,7 +3,7 @@
   "kind": "algorithm",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "9eb49a52dd58e413eca2311c637fc8641f393421e28ba4d590184456c9bc95d0",
+  "pageHash": "67506d3831db442168ab62855230119a463813e292e01673c35885f03eaf7b1a",
   "sources": [
     {
       "id": "gao2011-dual-homography",
@@ -344,5 +344,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "Batch 9: first pass, two fix rounds, final check 2027-01-02: prerequisite image-stitching (survey of the method) added to the frontmatter; the text is unchanged."
 }

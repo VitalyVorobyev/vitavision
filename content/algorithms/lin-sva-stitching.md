@@ -7,7 +7,7 @@ domain: stitching
 tasks: [image-stitching]
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [homography, ransac, spatially-varying-image-stitching]
+prerequisites: [homography, ransac, image-stitching, spatially-varying-image-stitching]
 failureModes: []
 relations:
   - type: compared_with
@@ -82,7 +82,7 @@ Total objective: $E(A) = \mathcal{L}(A) + \lambda\Psi(A)$ (Eq. 6 of paper).
    $$
    v(z) = \sum_{i=1}^{M} w_i\,g(z - b^0_i,\,\gamma), \qquad W = G^+\,\Delta A. \quad \text{(Eq. 9)}
    $$
-4. **Compose** $v(z)$ with the global affine to produce the warped pixel position; render via Poisson blending with optimal seam finding.
+4. **Compose** $v(z)$ with the global affine to produce the warped pixel position; render via [Poisson blending](/atlas/poisson-image-editing) with optimal seam finding.
 :::
 
 ```mermaid

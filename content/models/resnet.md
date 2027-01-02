@@ -56,6 +56,10 @@ relations:
     target: dncnn
     confidence: medium
     caution: "DnCNN uses one residual connection over the whole network, not residual blocks."
+  - type: feeds_into
+    target: udis-plus-plus
+    confidence: medium
+    caution: "Backbone only: a pretrained ResNet-50 gives the features for both correlation steps."
 sources:
   primary: he2016-resnet
   references:

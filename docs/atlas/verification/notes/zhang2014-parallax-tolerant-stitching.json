@@ -1,0 +1,634 @@
+{
+  "slug": "zhang2014-parallax-tolerant-stitching",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "b1a05b2e9363895699f2ff6ac35dd67561a51e8a5cdbc5e9cfa95cf108c245a6",
+  "sources": [
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.txt",
+      "cacheHash": "fe347744fa0b5388c849f763ecdf92f09e52b974f5fc969eb8a2b5d454230ae0"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.pdf",
+      "cacheHash": "12c405959e65943054b6739a95478bb6aa007a268da3267e53617902101fe3a6"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 66,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Large parallax includes a changed horizontal order of objects; folding needed",
+      "sourceQuote": "needs to be folded over in order to align with the other. This",
+      "sourceLocator": "§1, p. 4321",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Local stitching: one region where a seam can join the images",
+      "sourceQuote": "be stitched together. We call this local stitching and de-",
+      "sourceLocator": "§1, p. 4321",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "C1 main contribution",
+      "sourceQuote": "The main contribution of this paper is an efficient and",
+      "sourceLocator": "§1, p. 4322",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C2 hybrid alignment model",
+      "sourceQuote": "lessly blended together. We adopt a hybrid alignment model",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C3 randomised search, quality predicted from a seam",
+      "sourceQuote": "plausible stitching by finding a plausible seam and using the",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C3 no stitching result created",
+      "sourceQuote": "without creating the stitching results and is more efficient.",
+      "sourceLocator": "§2, p. 4322",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C4 seam finding from roughly aligned images",
+      "sourceQuote": "method that estimates a plausible seam from only roughly",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Global transformation too rigid for parallax",
+      "sourceQuote": "shape. But they are too rigid to handle parallax. For image",
+      "sourceLocator": "§3.1, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Homography by default",
+      "sourceQuote": "a 2D transformation (a homography by default). Here we",
+      "sourceLocator": "§3.1, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Slightly large fitness threshold",
+      "sourceQuote": "use a slightly large fitness threshold in order to group as",
+      "sourceLocator": "§3.1, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Step 1 SIFT and edge maps",
+      "sourceQuote": "1. Detect and match SIFT features between input im-",
+      "sourceLocator": "§3.3, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Step 2 seed and nearest neighbours",
+      "sourceQuote": "2. Randomly select a seed feature point and group its spa-",
+      "sourceLocator": "§3.3, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Penalty raised by one on selection",
+      "sourceQuote": "point is selected, we increase its penalty value by one.",
+      "sourceLocator": "§3.3, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Valid seed: not a seed before, penalty below average",
+      "sourceQuote": "fore and its penalty score is below the average penalty",
+      "sourceLocator": "§3.3, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Step 3 stopping rule",
+      "sourceQuote": "erage penalty value is low, go to Step 2; otherwise se-",
+      "sourceLocator": "§3.3, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Step 4 mesh warp guided by the selected points",
+      "sourceQuote": "and use content-preserving warping guided by the set",
+      "sourceLocator": "§3.3, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 3 best-fitting similarity of the corners",
+      "sourceQuote": "find the best-fitting similarity transformation",
+      "sourceLocator": "Eq. 3, p. 4324 (read in the page image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Screening: normalised by the image size, threshold 0.01",
+      "sourceQuote": "by the image size is larger than a threshold (with default",
+      "sourceLocator": "§3.2.1, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Why warped images are not compared directly",
+      "sourceQuote": "aligned. This approach, however, cannot reliably predict",
+      "sourceLocator": "§3.2, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Down-sampling tolerates small misalignment",
+      "sourceQuote": "We first down-sample the input images to both improve",
+      "sourceLocator": "§3.2, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Canny edge maps, low-pass filtered",
+      "sourceQuote": "edge detection method [5]. The edge maps are low-pass fil-",
+      "sourceLocator": "§3.2, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Each overlap pixel is a graph node",
+      "sourceQuote": "to find a plausible seam. Briefly, we consider each pixel in",
+      "sourceLocator": "§3.2, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 1 edge cost",
+      "sourceQuote": "e(s, t) = fc (s)|Ed (s)| + fc (t)|Ed (t)|",
+      "sourceLocator": "Eq. 1, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 2 confidence function",
+      "sourceQuote": "where Pi is the position of a SIFT feature point and Ps is the",
+      "sourceLocator": "Eq. 2, p. 4324 (read in the page image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "delta = 0.01",
+      "sourceQuote": "δ is a small constant with a default value 0.01.",
+      "sourceLocator": "§3.2, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Misalignment near SIFT features is de-emphasised",
+      "sourceQuote": "a SIFT feature point, the alignment there can very likely",
+      "sourceLocator": "§3.2, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Seam cost is the score",
+      "sourceQuote": "associated with this seam to score the alignment quality.",
+      "sourceLocator": "§3.2, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "m x n uniform grid mesh",
+      "sourceQuote": "We divide the input image I into an m × n uniform grid",
+      "sourceLocator": "§3.3.1, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Inverse bilinear interpolation",
+      "sourceQuote": "cients are computed using the inverse bilinear interpolation",
+      "sourceLocator": "§3.3.1, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Eq. 4 local alignment term",
+      "sourceQuote": "where n is the size of the selected feature set from the align-",
+      "sourceLocator": "Eq. 4, p. 4325 (read in the page image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 5 global alignment term, intent",
+      "sourceQuote": "method encourages the regions without feature points to be",
+      "sourceLocator": "Eq. 5, p. 4325 (read in the page image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "tau_i as printed",
+      "sourceQuote": "is a binary value. We set it 1 if there is a feature point in",
+      "sourceLocator": "§3.3.1, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eqs. 6-7 similarity term from Igarashi et al.",
+      "sourceQuote": "We use the quadratic energy term from [11] to encode the",
+      "sourceLocator": "Eqs. 6-7, p. 4325 (read in the page image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "E_s summed over all vertices, w_s saliency as in [14]",
+      "sourceQuote": "energy term Es . Here ws measures the saliency value of",
+      "sourceLocator": "§3.3.1, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 8 with alpha = 0.01, beta = 0.001",
+      "sourceQuote": "ues 0.01 and 0.001, respectively. The above minimization",
+      "sourceLocator": "Eq. 8, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Quadratic problem, sparse linear solver, texture mapping",
+      "sourceQuote": "problem is quadratic and is solved using a standard sparse",
+      "sourceLocator": "§3.3.1, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Composition: seam cutting [12], multi-band blending [4]",
+      "sourceQuote": "gether [12], and finally employ a multi-band blending algo-",
+      "sourceLocator": "§3, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "APAP code of its authors; same seam cut and blending",
+      "sourceQuote": "same seam-cutting and multi-band blending algorithm used",
+      "sourceLocator": "§4, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "SEAM is the authors' own implementation",
+      "sourceQuote": "(APAP) [27], and our implementation of seam-driven stitch-",
+      "sourceLocator": "§4, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Fig. 3: Photoshop produced no result",
+      "sourceQuote": "amount of parallax. Photoshop failed to produce any re-",
+      "sourceLocator": "§4, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Fig. 3: SEAM duplicated the traffic light",
+      "sourceQuote": "duplicated the traffic light too as shown in Figure 3(c). The",
+      "sourceLocator": "§4, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Fig. 3: APAP distorts a pillar",
+      "sourceQuote": "over the whole overlapping region, it distorts the salient im-",
+      "sourceLocator": "§4, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Fig. 4: Photoshop and SEAM duplicated a structure",
+      "sourceQuote": "toshop and SEAM duplicated the red structure, as shown in",
+      "sourceLocator": "§4, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Fig. 4: APAP bends a straight line",
+      "sourceQuote": "Figure 4(c) and (d). APAP bends the straight line as shown",
+      "sourceLocator": "§4, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Works on all examples of the APAP paper",
+      "sourceQuote": "large parallax as well as all the examples reported in the",
+      "sourceLocator": "§4.1, p. 4327",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Over 75 % of examples above 36 px",
+      "sourceQuote": "erage corner position distance larger than 36 pixels (given",
+      "sourceLocator": "§4.1, pp. 4326-4327",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Median around 60 px, 1000 px wide images",
+      "sourceQuote": "around 60 pixels. This confirms that our method uses dif-",
+      "sourceLocator": "§4.1, p. 4327",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Fig. 5: similarity reduces perspective distortion",
+      "sourceQuote": "Sometimes we can replace the commonly used homography with a similarity transformation to reduce distortion.",
+      "sourceLocator": "Fig. 5, p. 4328",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Fig. 5(a) noticeable perspective distortion",
+      "sourceQuote": "initial alignment, which suffers from noticeable perspective",
+      "sourceLocator": "§4.1, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "20 to 40 seconds, i7, 8 GB, 1000 px",
+      "sourceQuote": "warping, typically takes from 20 to 40 seconds on a desk-",
+      "sourceLocator": "§4.1, p. 4327",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Failure: very large parallax and salient structure",
+      "sourceQuote": "input images have very large parallax and are full of salient",
+      "sourceLocator": "§4.1, p. 4327",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Failure: sometimes cannot work",
+      "sourceQuote": "is full of salient structures, our method sometimes cannot",
+      "sourceLocator": "§4.1, p. 4327",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation apap-image-stitching compared_with (proposed, medium)",
+      "sourceQuote": "homography-based methods. However, they still cannot",
+      "sourceLocator": "§2, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "AutoStitch: none; global 2D transformation",
+      "sourceQuote": "sult. AutoStitch could not align two images well using a",
+      "sourceLocator": "§4, p. 4326",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "gao-dual-homography-stitching: none",
+      "sourceQuote": "quires the scene content can be modeled by two planes [8].",
+      "sourceLocator": "§2, p. 4322",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "lin-sva-stitching: none",
+      "sourceQuote": "varying affine stitching method to handle parallax [13].",
+      "sourceLocator": "§2, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation kwatra2003-graphcut-textures feeds_into (proposed, high)",
+      "sourceQuote": "result. We extend the graph-cut seam finding method [12]",
+      "sourceLocator": "§3.2, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "burt1983-multiresolution-spline: prerequisite, used unchanged",
+      "sourceQuote": "rithm to create the final stitching result [4]. Our contribution",
+      "sourceLocator": "§3, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "sift: prerequisite, used unchanged",
+      "sourceQuote": "points and match them between two images [15]. We then",
+      "sourceLocator": "§3, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "canny-edge-detector: none, used unchanged",
+      "sourceQuote": "edge detection method [5]. The edge maps are low-pass fil-",
+      "sourceLocator": "§3.2, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "spatially-varying-image-stitching: prerequisite",
+      "sourceQuote": "warping method, but only uses it to align input images over",
+      "sourceLocator": "§2, p. 4323",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Igarashi 2005: source of Eqs. 6-7",
+      "sourceQuote": "We use the quadratic energy term from [11] to encode the",
+      "sourceLocator": "§3.3.1, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Liu et al. 2009 [14]: video stabilisation",
+      "sourceQuote": "used in applications, such as video stabilization [14] and",
+      "sourceLocator": "§3.3.1, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Gao et al. 2013 [9]: inspired the work; slow",
+      "sourceQuote": "inspired our work; however, it is slow as it needs to cre-",
+      "sourceLocator": "§2, p. 4322",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Multi-perspective panoramas inspired the work",
+      "sourceQuote": "multi-perspective panorama techniques inspired our work.",
+      "sourceLocator": "§2, p. 4322",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Two-image scope",
+      "sourceQuote": "to the reference image as shown in Figure 2 (b) and (c).",
+      "sourceLocator": "§3.3.1, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c067",
+      "claim": "First seed: the printed rule admits none",
+      "sourceQuote": "In each iteration, to be selected as a valid seed, a fea-",
+      "sourceLocator": "§3.3, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Correct: a simulation of the strict rule makes 0 iterations; with a free first seed 39-44 iterations for 60 points and groups of 12, until no valid seed is left."
+    },
+    {
+      "id": "c068",
+      "claim": "Width normalisation allows a distance sum of 10 px at 1000 px",
+      "sourceQuote": "by the image size is larger than a threshold (with default",
+      "sourceLocator": "§3.2.1, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Correct; normalised by the area (1000 x 750) the sum could reach 7500 px."
+    },
+    {
+      "id": "c069",
+      "claim": "f_c tends to 100 far from features",
+      "sourceQuote": "δ is a small constant with a default value 0.01.",
+      "sourceLocator": "§3.2, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Correct: 1/0.01; 0.99 at an isolated feature for a Gaussian of peak 1."
+    },
+    {
+      "id": "c070",
+      "claim": "36/60 px show a difference, not a gain; no experiment on the seam score alone",
+      "sourceQuote": "ferent homographies than the best-fitting ones.",
+      "sourceLocator": "§4.1, p. 4327",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Correct: whole paper searched, no ablation and no quality measure."
+    },
+    {
+      "id": "c071",
+      "claim": "Misprint 1: tau_i interchanged",
+      "sourceQuote": "provides flexibility for local alignment.",
+      "sourceLocator": "Eq. 5, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Confirmed: two of three sentences need tau = 0 near features; on a 11 x 9 mesh the printed values move feature-free vertices by 8 px (median), the interchanged ones by less than 0.1 px."
+    },
+    {
+      "id": "c072",
+      "claim": "Item 2: cell of P-hat is harmless",
+      "sourceQuote": "combination coefficient, and V̂j,k is a vertex of the mesh",
+      "sourceLocator": "Eq. 4, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Contradiction rejected: 60 of 60 pre-warped points lie in the warped cell of P_j; note corrected."
+    },
+    {
+      "id": "c073",
+      "claim": "Items 3-4: n used twice; Eq. 7 written for one vertex",
+      "sourceQuote": "Es (V̂i ) over all the vertices and obtain the full smoothness",
+      "sourceLocator": "Eqs. 4 and 7, p. 4325",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Correct."
+    },
+    {
+      "id": "c074",
+      "claim": "Item 6: screening strict or loose by the meaning of image size",
+      "sourceQuote": "If the sum of the distances normalized",
+      "sourceLocator": "§3.2.1, p. 4324",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Correct."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Corrected before this entry: tau_i decided by text and by a synthetic mesh; cell-index item downgraded; what the seam-score claim rests on; relations to sift, canny, multi-band blending and AutoStitch set to none; wording of Fig. 5(a)."
+}

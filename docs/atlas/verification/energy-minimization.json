@@ -1,9 +1,9 @@
 {
   "slug": "energy-minimization",
   "kind": "concept",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "e461b616ac82431b453b0cd5ddd94e39b0109de4b0254a0bc6512e0e843b7e89",
+  "pageHash": "a369dd6e1b76319c3753395969c24c19dfcb0fee8a42b428e33b4fbbfa56f95b",
   "sources": [
     {
       "id": "boykov2001-graph-cut-segmentation",
@@ -34,14 +34,24 @@
       "id": "felzenszwalb2004-graph-segm",
       "cacheFile": "docs/papers/.cache/felzenszwalb2004-graph-segm.pdf",
       "cacheHash": "11f5b2c239e416b99a81473174680956bc5998d40f77d830388e5b5ff886fc19"
+    },
+    {
+      "id": "boykov2001-fast-energy-minimization",
+      "cacheFile": "docs/papers/.cache/boykov2001-fast-energy-minimization.txt",
+      "cacheHash": "aef245589520c6d677b6164dc87031ba5d8fb9c44ae8b148cfaae0467e9ad8cf"
+    },
+    {
+      "id": "boykov2001-fast-energy-minimization",
+      "cacheFile": "docs/papers/.cache/boykov2001-fast-energy-minimization.pdf",
+      "cacheHash": "c01dca05645f73da845a815eff6c5a1ccafccfbc2a9d8e9eb639938628264e79"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 36,
-    "derived": 3,
+    "match": 41,
+    "derived": 4,
     "mismatch": 0,
-    "not-in-source": 4,
+    "not-in-source": 3,
     "unverifiable": 0
   },
   "matches": [
@@ -332,6 +342,46 @@
       "sourceLocator": "References [9]",
       "sourceId": "boykov2001-graph-cut-segmentation",
       "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "The cited sources state only special cases: Boykov and Jolly require non-negative boundary penalties",
+      "sourceQuote": "our technique does require that the penalties B",
+      "sourceLocator": "Footnote 2, p. 108",
+      "sourceId": "boykov2001-graph-cut-segmentation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "For |L| > 2, minimising the Potts energy on an arbitrary pixel set and neighbourhood is NP-hard (Boykov, Veksler and Zabih)",
+      "sourceQuote": "multiway cut problems that are known to be NP-hard. This",
+      "sourceLocator": "Sec. 7, p. 1231; Appendix, p. 1238",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Not every metric smoothness term is covered: exact cuts exist for convex terms on ordered labels, such as |f_p - f_q|",
+      "sourceQuote": "convex [25] and, hence, their energies are not discontinuity",
+      "sourceLocator": "Sec. 2, p. 1224; Sec. 8.6, p. 1236",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Expansion and swap moves find approximate minima of multi-label energies",
+      "sourceQuote": "our focus is on efficient approximation algorithms. We present two algorithms based on graph cuts that efficiently find a local minimum",
+      "sourceLocator": "Abstract",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Expansion and swap moves: each move is one minimum cut on a binary problem; the cycle repeats until no move lowers the energy, giving a local minimum with respect to these moves",
+      "sourceQuote": "our focus is on efficient approximation algorithms. We present two algorithms based on graph cuts that efficiently find a local minimum",
+      "sourceLocator": "Abstract; Sec. 3, Fig. 3",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -361,12 +411,21 @@
       "sourceId": "boykov2001-graph-cut-segmentation",
       "quoteVerified": true,
       "note": "Check: R_p = −ln Pr(I_p|O) is in nats; B{p,q} is given only up to proportionality (∝), so any rescaling of B is absorbed by λ, which therefore has no intrinsic scale. Correct."
+    },
+    {
+      "id": "c048",
+      "claim": "Boykov, Veksler and Zabih require the triangle inequality V(f_p,f_q) <= V(f_p,a) + V(a,f_q) for an expansion move, which is the submodularity condition for the binary choice keep / take a",
+      "sourceQuote": "satisfies the triangle inequality (4). Our technique is based",
+      "sourceLocator": "Sec. 5, p. 1227",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "Binary pair cost: keep-keep V(f_p,f_q), a-a V(a,a) = 0, mixed V(f_p,a) and V(a,f_q). The submodular inequality is then V(f_p,f_q) + 0 <= V(f_p,a) + V(a,f_q), that is Eq. 4. Brute force: 1,499 of 1,499 expansion moves exact with a metric, 10 failures with random semi-metrics."
     }
   ],
   "findings": [
     {
       "id": "c033",
-      "claim": "As a standard result (not stated in the cited sources), the exact graph-cut guarantee for binary energies requires submodularity — V(l,l) + V(l',l') <= V(l,l') + V(l',l)",
+      "claim": "As a standard result, the exact graph-cut guarantee for binary energies requires submodularity — V(l,l) + V(l',l') <= V(l,l') + V(l',l). The cited sources do not state this general condition",
       "location": "Numerical Concerns (submodularity)",
       "verdict": "not-in-source",
       "category": "equation",
@@ -379,7 +438,7 @@
       "resolution": {
         "status": "accepted",
         "ref": "Kolmogorov & Zabih, regularity theorem",
-        "date": "2026-12-22"
+        "date": "2027-01-02"
       }
     },
     {
@@ -397,25 +456,7 @@
       "resolution": {
         "status": "accepted",
         "ref": "Kolmogorov & Zabih, Theorem 4.2",
-        "date": "2026-12-22"
-      }
-    },
-    {
-      "id": "c035",
-      "claim": "As a standard result (not stated in the cited sources), for |L| > 2 with Potts or general metric smoothness terms the energy minimisation is NP-hard, so the exact binary construction does not extend directly",
-      "location": "Numerical Concerns (multi-label NP-hardness)",
-      "verdict": "not-in-source",
-      "category": "other",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Resolved: Boykov, Veksler, Zabih, Fast Approximate Energy Minimization via Graph Cuts (cs.cornell.edu/~rdz/Papers/BVZ-pami01-final.pdf; not registered): \"if we could efficiently compute the global minimum of EP we could also solve a certain class of multiway cut problems that are known to be NP-hard. This in turn, implies that minimizing EP is NP-hard\"; appendix title \"Minimizing the Potts energy is NP-hard\".",
-      "proposedFix": null,
-      "resolution": {
-        "status": "accepted",
-        "ref": "Boykov, Veksler & Zabih 2001, Appendix",
-        "date": "2026-12-22"
+        "date": "2027-01-02"
       }
     },
     {
@@ -433,10 +474,10 @@
       "resolution": {
         "status": "accepted",
         "ref": "labelled editorial; boykov2001-graph-cut-segmentation, definition of K; derivation",
-        "date": "2026-12-22"
+        "date": "2027-01-02"
       }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "2027-01-02: new source boykov2001-fast-energy-minimization. Old finding c035 (NP-hardness not in the cited sources) is settled by it and the statement narrowed to the Potts energy; the submodularity paragraph now names the special cases in the sources. Items c001-c046 carried over from 2026-12-22. Bullet on alpha-expansion-graph-cuts added in \"Where it appears\" from the verified page (c052)."
 }

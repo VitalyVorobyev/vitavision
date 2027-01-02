@@ -34,6 +34,10 @@ relations:
     target: black-anandan-robust-flow
     confidence: high
     caution: "Robust M-estimator version of the parametric variant; same machinery as Black-Anandan's piecewise-smooth flow."
+  - type: feeds_into
+    target: shum-szeliski-panoramic-mosaics
+    confidence: medium
+    caution: "Patch sums only; the hierarchical framework is credited to Bergen et al."
 ---
 
 # Goal

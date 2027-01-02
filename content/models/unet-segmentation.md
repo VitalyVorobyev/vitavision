@@ -16,6 +16,10 @@ relations:
     target: mvsnet
     confidence: medium
     caution: "MVSNet describes its 3D regularisation network only as similar to a 3D version of U-Net."
+  - type: feeds_into
+    target: udis-plus-plus
+    confidence: medium
+    caution: "Composition network only; skip connections carry feature differences of a shared encoder."
 sources:
   primary: ronneberger2015-unet
   references:

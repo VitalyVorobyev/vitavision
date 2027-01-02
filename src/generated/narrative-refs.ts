@@ -17,6 +17,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "one-homography-is-not-enough",
       "title": "One Homography Is Not Enough"
+    },
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
     }
   ],
   "camera-distortion-models": [
@@ -589,6 +593,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "where-did-the-inductive-bias-go",
       "title": "Where Did the Inductive Bias Go?"
+    },
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
     }
   ],
   "local-feature-detection": [
@@ -1313,6 +1321,38 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "One Homography Is Not Enough"
     }
   ],
+  "half-projective-warps": [
+    {
+      "slug": "one-homography-is-not-enough",
+      "title": "One Homography Is Not Enough"
+    }
+  ],
+  "aanap-image-stitching": [
+    {
+      "slug": "one-homography-is-not-enough",
+      "title": "One Homography Is Not Enough"
+    }
+  ],
+  "parallax-tolerant-stitching": [
+    {
+      "slug": "one-homography-is-not-enough",
+      "title": "One Homography Is Not Enough"
+    },
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
+    }
+  ],
+  "udis-plus-plus": [
+    {
+      "slug": "one-homography-is-not-enough",
+      "title": "One Homography Is Not Enough"
+    },
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
+    }
+  ],
   "energy-minimization": [
     {
       "slug": "segmentation-from-energy-to-prompt",
@@ -1637,6 +1677,42 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "where-did-the-inductive-bias-go",
       "title": "Where Did the Inductive Bias Go?"
+    }
+  ],
+  "multiband-blending": [
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
+    }
+  ],
+  "shum-szeliski-panoramic-mosaics": [
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
+    }
+  ],
+  "alpha-expansion-graph-cuts": [
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
+    }
+  ],
+  "graphcut-textures": [
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
+    }
+  ],
+  "poisson-image-editing": [
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
+    }
+  ],
+  "brown-lowe-panorama-stitching": [
+    {
+      "slug": "where-two-photographs-meet",
+      "title": "Where Two Photographs Meet"
     }
   ]
 };
@@ -2720,6 +2796,26 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "apap-image-stitching",
         "title": "As-Projective-As-Possible Image Stitching",
         "step": 4
+      },
+      {
+        "slug": "half-projective-warps",
+        "title": "Shape-Preserving Half-Projective Warps",
+        "step": 5
+      },
+      {
+        "slug": "aanap-image-stitching",
+        "title": "Adaptive As-Natural-As-Possible Stitching",
+        "step": 5
+      },
+      {
+        "slug": "parallax-tolerant-stitching",
+        "title": "Parallax-Tolerant Image Stitching",
+        "step": 6
+      },
+      {
+        "slug": "udis-plus-plus",
+        "title": "UDIS++",
+        "step": 6
       }
     ]
   },
@@ -3245,6 +3341,61 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "vggt",
         "title": "VGGT (Visual Geometry Grounded Transformer)",
         "step": 6
+      }
+    ]
+  },
+  "where-two-photographs-meet": {
+    "title": "Where Two Photographs Meet",
+    "pages": [
+      {
+        "slug": "homography",
+        "title": "Homography",
+        "step": 1
+      },
+      {
+        "slug": "multiband-blending",
+        "title": "Multiband Blending",
+        "step": 2
+      },
+      {
+        "slug": "shum-szeliski-panoramic-mosaics",
+        "title": "Shum–Szeliski Panoramic Mosaics",
+        "step": 3
+      },
+      {
+        "slug": "sift",
+        "title": "SIFT: Scale-Invariant Feature Transform",
+        "step": 4
+      },
+      {
+        "slug": "brown-lowe-panorama-stitching",
+        "title": "Brown–Lowe Panorama Stitching",
+        "step": 4
+      },
+      {
+        "slug": "alpha-expansion-graph-cuts",
+        "title": "Graph Cuts: Alpha-Expansion and Swap Moves",
+        "step": 5
+      },
+      {
+        "slug": "graphcut-textures",
+        "title": "Graphcut Textures",
+        "step": 5
+      },
+      {
+        "slug": "poisson-image-editing",
+        "title": "Poisson Image Editing",
+        "step": 6
+      },
+      {
+        "slug": "parallax-tolerant-stitching",
+        "title": "Parallax-Tolerant Image Stitching",
+        "step": 7
+      },
+      {
+        "slug": "udis-plus-plus",
+        "title": "UDIS++",
+        "step": 7
       }
     ]
   }

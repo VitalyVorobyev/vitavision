@@ -3,7 +3,7 @@
 Working document: what the Atlas covers per field, what is missing, and the order in which to ingest.
 Feeds the coverage waves in `docs/atlas/roadmap.md`.
 
-**Inventory date: 2027-01-01.** Produced from the repo, not from memory:
+**Inventory date: 2027-01-02.** Produced from the repo, not from memory:
 
 - Pages: frontmatter of every `content/{algorithms,models,concepts}/*.md` parsed with gray-matter
   (kind, `draft`, `quality`, `domain`, `tags`, `sources.primary`, `sources.references`).
@@ -18,10 +18,10 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 257 — 114 algorithms · 95 models · 48 concepts (0 drafts) |
-| Narratives | 24 published (+ `example-draft`) |
-| Registered sources | 298 — 296 papers · 2 repos · 0 docs |
-| Research notes | 280; every note has an index entry |
+| Published pages | 268 — 123 algorithms · 96 models · 49 concepts (0 drafts) |
+| Narratives | 25 published (+ `example-draft`) |
+| Registered sources | 309 — 307 papers · 2 repos · 0 docs |
+| Research notes | 291; every note has an index entry |
 | Registered, no note | 18 |
 | Note, but not `sources.primary` of any page ("note-only") | 56 |
 | Cited ids missing from the index | 0 |
@@ -35,14 +35,14 @@ Pages by `domain`:
 | features | 65 |
 | calibration | 23 |
 | representation-learning | 21 |
-| segmentation | 18 |
+| segmentation | 19 |
 | depth | 13 |
+| stitching | 13 |
 | image-formation | 13 |
 | detection | 12 |
 | targets | 8 |
 | robot-guidance | 8 |
 | anomaly-detection | 6 |
-| stitching | 3 |
 
 Registered, no note (18): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `chou1991-finding`,
 `cordella2004-vf2`, `dao2022-flashattention`, `devernay1995-subpixel-nms`, `halir1998-ellipse`,
@@ -267,7 +267,7 @@ neural-field SLAM, loop-closure place recognition (DBoW2), stereo/event-camera V
 | Work | Status | Ref |
 |---|---|---|
 | Rectification: Loop & Zhang 1999, Hartley 1999, Pollefeys 1999, Fusiello 2000 | page | `loop-zhang-rectification`, `hartley-projective-rectification`, `pollefeys-polar-rectification`, `fusiello-compact-rectification` |
-| Boykov, Veksler, Zabih 2001, graph-cut energy minimisation (TPAMI) | missing | (concept `energy-minimization` cites boykov2001 interactive) |
+| Boykov, Veksler, Zabih 2001, graph-cut energy minimisation (TPAMI) | page | `alpha-expansion-graph-cuts` |
 | Scharstein & Szeliski 2002, dense two-frame stereo taxonomy (IJCV) | page | `dense-stereo-matching` |
 | Snavely, Seitz, Szeliski 2006, Photo Tourism (SIGGRAPH) | missing | |
 | Hirschmüller 2008, semi-global matching (TPAMI) | page | `semi-global-matching` |
@@ -281,7 +281,7 @@ neural-field SLAM, loop-closure place recognition (DBoW2), stereo/event-camera V
 | Kerbl et al. 2023, 3D Gaussian splatting (SIGGRAPH) | page | `gaussian-splatting` |
 
 Survey concepts: `dense-stereo-matching`, `radiance-fields`; also `stereo-rectification`, `epipolar-geometry`.
-Coverage: 10 page rows (13 pages) / 0 note-only / 3 missing. Gaps: graph-cut stereo, patch-based MVS, and the
+Coverage: 11 page rows (14 pages) / 0 note-only / 2 missing. Gaps: patch-based MVS and the
 radiance-field works that the pages compare against (mip-NeRF 360).
 
 ### Feed-forward 3D reconstruction
@@ -548,22 +548,24 @@ seven VLA pages are filed under the `robot-guidance` domain.
 
 | Work | Status | Ref |
 |---|---|---|
-| Burt & Adelson 1983, multiresolution spline for mosaics (ACM ToG) | missing | |
-| Shum & Szeliski 2000, panoramic mosaics with global and local alignment (IJCV) | missing | |
-| Pérez, Gangnet, Blake 2003, Poisson image editing (SIGGRAPH) | missing | |
-| Kwatra et al. 2003, graphcut textures (seams) (SIGGRAPH) | missing | |
-| Szeliski 2006, image alignment and stitching tutorial | missing | |
-| Brown & Lowe 2007, automatic panoramic stitching (IJCV) | missing | |
+| Burt & Adelson 1983, multiresolution spline for mosaics (ACM ToG) | page | `multiband-blending` |
+| Shum & Szeliski 1997, panoramic image mosaics (MSR-TR-97-23; journal version IJCV 2000, not read) | page | `shum-szeliski-panoramic-mosaics` |
+| Pérez, Gangnet, Blake 2003, Poisson image editing (SIGGRAPH) | page | `poisson-image-editing` |
+| Kwatra et al. 2003, graphcut textures (seams) (SIGGRAPH) | page | `graphcut-textures` |
+| Szeliski 2006, image alignment and stitching tutorial (MSR-TR-2004-92) | page | survey `image-stitching` |
+| Brown & Lowe 2007, automatic panoramic stitching (IJCV) | page | `brown-lowe-panorama-stitching` |
 | Gao, Kim, Brown 2011, dual-homography warping | page | `gao-dual-homography-stitching` (historical) |
 | Lin et al. 2011, smoothly varying affine | page | `lin-sva-stitching` |
 | Zaragoza et al. 2013, APAP | page | `apap-image-stitching` |
-| Chang, Sato, Chuang 2014, shape-preserving half-projective warps (CVPR) | missing | |
-| Zhang & Liu 2014, parallax-tolerant stitching (CVPR) | missing | |
-| Lin et al. 2015, adaptive as-natural-as-possible stitching (CVPR) | missing | |
+| Chang, Sato, Chuang 2014, shape-preserving half-projective warps (CVPR) | page | `half-projective-warps` |
+| Zhang & Liu 2014, parallax-tolerant stitching (CVPR) | page | `parallax-tolerant-stitching` |
+| Lin et al. 2015, adaptive as-natural-as-possible stitching (CVPR) | page | `aanap-image-stitching` |
+| Nie et al. 2023, UDIS++, unsupervised deep stitching (ICCV) | page | `udis-plus-plus` |
 
-Concepts: `spatially-varying-image-stitching`, `homography`; supporting notes `schaefer2006-mls`,
-`igarashi2005-arap`. Coverage: 3 page / 0 note-only / 9 missing. Gaps: the global pipeline (Brown–Lowe),
-blending and seams, post-APAP warps.
+Concepts: `image-stitching` (survey), `spatially-varying-image-stitching`, `homography`; supporting notes
+`schaefer2006-mls`, `igarashi2005-arap`. Coverage: 13 page / 0 note-only / 0 missing. Named by the sources and not
+registered: Agarwala et al. 2004 (photomontage), Levin et al. 2004 (gradient-domain stitching), Gao et al. 2013
+(seam-driven stitching), Nie et al. 2021 (UDIS). Gap: registration by phase correlation.
 
 ### Summary
 
@@ -576,7 +578,7 @@ blending and seams, post-APAP warps.
 | Features, matching & tracking | 18 | 1 | 0 | 0 |
 | Optical flow | 12 | 2 | 0 | 0 |
 | SLAM / VO | 13 | 0 | 0 | 0 |
-| Stereo, MVS, NeRF, 3DGS | 10 | 0 | 0 | 3 |
+| Stereo, MVS, NeRF, 3DGS | 11 | 0 | 0 | 2 |
 | Feed-forward 3D | 4 | 0 | 0 | 5 |
 | Object pose (6-DoF) | 12 | 0 | 1 | 0 |
 | Detection | 9 | 0 | 0 | 7 |
@@ -588,7 +590,7 @@ blending and seams, post-APAP warps.
 | Representation learning | 8 | 2 | 0 | 6 |
 | Generative (diffusion) | 0 | 0 | 0 | 12 |
 | VLM / VLA | 16 | 0 | 0 | 0 |
-| Stitching | 3 | 0 | 0 | 9 |
+| Stitching | 13 | 0 | 0 | 0 |
 
 Counts are table rows (a row may bundle several pages). Empty fields: generative.
 
@@ -754,12 +756,12 @@ Links gained: the two hand-eye pages, wave-2 servoing pages, `pose-estimation`, 
 10. Stereo, MVS, NeRF and 3D Gaussian splatting — done (2027-01-01)
 11. Features, matching & tracking — done (2027-01-01)
 12. Optical flow — done (2027-01-01)
-13. Image formation & low-level processing (beyond wave 0)
+13. Image formation & low-level processing (beyond wave 0) — done (2027-01-02)
 14. Anomaly detection (includes the 8 uncited 2024–26 notes, WinCLIP, SimpleNet)
 15. Detection
 16. Depth
 17. Segmentation (+ `multi-scale-feature-fusion` survey concept)
 18. Representation learning & foundation models (MoCo, BYOL, ConvNeXt, SigLIP 2)
 19. Feed-forward 3D reconstruction
-20. Stitching
+20. Stitching — done (2027-01-02)
 21. Generative models (diffusion)

@@ -334,14 +334,31 @@ export const atlasFamilies: AtlasFamily[] = [
     ]
   },
   {
+    "id": "panoramas-and-blending",
+    "label": "Panoramas, seams and blending",
+    "domain": "stitching",
+    "pages": [
+      "image-stitching",
+      "multiband-blending",
+      "shum-szeliski-panoramic-mosaics",
+      "graphcut-textures",
+      "poisson-image-editing",
+      "brown-lowe-panorama-stitching"
+    ]
+  },
+  {
     "id": "image-stitching",
-    "label": "Image stitching",
+    "label": "Stitching warps",
     "domain": "stitching",
     "pages": [
       "spatially-varying-image-stitching",
       "gao-dual-homography-stitching",
       "lin-sva-stitching",
-      "apap-image-stitching"
+      "apap-image-stitching",
+      "half-projective-warps",
+      "parallax-tolerant-stitching",
+      "aanap-image-stitching",
+      "udis-plus-plus"
     ]
   },
   {
@@ -403,6 +420,7 @@ export const atlasFamilies: AtlasFamily[] = [
     "domain": "segmentation",
     "pages": [
       "energy-minimization",
+      "alpha-expansion-graph-cuts",
       "graph-cut-segmentation",
       "grabcut-iterative-segmentation",
       "felzenszwalb-graph-segmentation"
@@ -685,10 +703,20 @@ export const familyOfPage: Record<string, string> = {
   "raft-stereo": "dense-stereo",
   "pixelwise-view-selection-mvs": "dense-stereo",
   "mvsnet": "dense-stereo",
+  "image-stitching": "panoramas-and-blending",
+  "multiband-blending": "panoramas-and-blending",
+  "shum-szeliski-panoramic-mosaics": "panoramas-and-blending",
+  "graphcut-textures": "panoramas-and-blending",
+  "poisson-image-editing": "panoramas-and-blending",
+  "brown-lowe-panorama-stitching": "panoramas-and-blending",
   "spatially-varying-image-stitching": "image-stitching",
   "gao-dual-homography-stitching": "image-stitching",
   "lin-sva-stitching": "image-stitching",
   "apap-image-stitching": "image-stitching",
+  "half-projective-warps": "image-stitching",
+  "parallax-tolerant-stitching": "image-stitching",
+  "aanap-image-stitching": "image-stitching",
+  "udis-plus-plus": "image-stitching",
   "visual-servoing": "visual-servoing-laws",
   "image-based-visual-servoing": "visual-servoing-laws",
   "hybrid-2-5d-visual-servoing": "visual-servoing-laws",
@@ -715,6 +743,7 @@ export const familyOfPage: Record<string, string> = {
   "owl-vit": "object-detectors",
   "grounding-dino": "object-detectors",
   "energy-minimization": "graph-segmentation",
+  "alpha-expansion-graph-cuts": "graph-segmentation",
   "graph-cut-segmentation": "graph-segmentation",
   "grabcut-iterative-segmentation": "graph-segmentation",
   "felzenszwalb-graph-segmentation": "graph-segmentation",

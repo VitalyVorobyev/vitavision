@@ -1,0 +1,347 @@
+{
+  "slug": "aanap-image-stitching",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "4044196acb9c0e1b4ec168898e9ee6284b172abbe6ca413d21cc1055e0f65579",
+  "sources": [
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.txt",
+      "cacheHash": "9b705c5e5c60d5dd9a0b1e0596334f26a3890646dc9045dd3abe559a7719ac21"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.pdf",
+      "cacheHash": "1982d36ee44c6e9bdbac14d854e7e9c9e30667779535091efac115bb635ddde6"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.txt",
+      "cacheHash": "e1859169a544a3404beae8aaa3a9f5d8c31ba216206804e41fe2712bc2a8a4ab"
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.pdf",
+      "cacheHash": "ccc64c7099060dc4198c6f5776f3a77af993b64eae807c354b1f1a0c51acc7ea"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 14,
+    "derived": 12,
+    "mismatch": 2,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "target I, reference I', h maps target to reference",
+      "sourceQuote": "Let the target and the reference images be denoted by I",
+      "sourceLocator": "§3.1",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "local homographies in the overlap, linearised outside, similarity to limit perspective distortion",
+      "sourceQuote": "in the non-overlapping regions by linearizing the homog-",
+      "sourceLocator": "Abstract",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "moving DLT with W_j A h, weight repeated for both rows",
+      "sourceQuote": "Wj = diag([ω1,j ω1,j . . . ωN,j ωN,j ]). In [12], the",
+      "sourceLocator": "§3.1, Eq. 7",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "no weight floor in the overlap",
+      "sourceQuote": "In our proposed method, we use the moving DLT without",
+      "sourceLocator": "§3.1",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Gaussian weight exp(-|m_k - p_j|^2/sigma^2)",
+      "sourceQuote": "max(exp(−kpi − pj k2 /σ 2 ), γ). The parameter γ ∈ [0 1]",
+      "sourceLocator": "§3.1",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Student t weight",
+      "sourceQuote": "exp(−kq − pi k2 /σ 2 ), or the Student’s t-weighting where",
+      "sourceLocator": "§3.2 (image)",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "similarity per group of inliers, smallest rotation angle chosen",
+      "sourceQuote": "transformations are examined and the one with the smallest",
+      "sourceLocator": "§3.3",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "reference transform H^t H_i^-1",
+      "sourceQuote": "target image to the reference image. The local transforma-",
+      "sourceLocator": "Eq. 13 (image)",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "SIFT; RANSAC eps_g, then eps_l < eps_g with removal of inliers until fewer than eta",
+      "sourceQuote": "εg . Then, we use RANSAC with a threshold εl to find a ho-",
+      "sourceLocator": "§3.3, §4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "more than two images shown, procedure not described",
+      "sourceQuote": "performance of our proposed method with multiple images.",
+      "sourceLocator": "§4, Figs. 6-7",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "rule motivated by the plane most parallel to the image plane; heuristic, needs one group",
+      "sourceQuote": "is most parallel (smallest intersection angle) to image pro-",
+      "sourceLocator": "§3.3",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "sigma 12.5, nu 5, eps_g 0.1, eps_l 0.001, eta 50, no units",
+      "sourceQuote": "ing DLT, we set σ as 12.5, for Student’s t, we set ν as 5,",
+      "sourceLocator": "§4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "20 to 30 s, 800 x 600, 2.7 GHz, 16 GB",
+      "sourceQuote": "20 to 30 seconds with a 2.7GHz CPU and 16GB RAM to",
+      "sourceLocator": "§4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "no accuracy figure, pictures only; large motion with parallax is future work",
+      "sourceQuote": "compensating for parallax when large motion exists, which",
+      "sourceLocator": "§4-5",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "DLT rows for the row-stacked vector",
+      "sourceQuote": "on both sides of (3), we obtain",
+      "sourceLocator": "Eqs. 4-5 (image)",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "From the cross product; rows vanish to 3e-13 on exact matches."
+    },
+    {
+      "id": "c007",
+      "claim": "weighted mean of first-order expansions at the anchors, divided by the sum of weights",
+      "sourceQuote": "a weighted average of the transformations.",
+      "sourceLocator": "Eqs. 8-9 (image)",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "The text says weighted average; the division follows."
+    },
+    {
+      "id": "c009",
+      "claim": "Jacobian of a homography",
+      "sourceQuote": "where Jh (p) is the Jacobian of the homography h at the",
+      "sourceLocator": "Eq. 8",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Equals central differences to 6e-11."
+    },
+    {
+      "id": "c011",
+      "claim": "ramp along o_r to o_t from kappa_m to kappa_M, squared length, clamped",
+      "sourceQuote": "the points with smallest and largest value of hor p(i), − or ot i",
+      "sourceLocator": "Eqs. 11-12 (image)",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Range 0 to 1 is required by the paper; reached only with the squared length."
+    },
+    {
+      "id": "c012",
+      "claim": "mu_h is 1 on the reference side and mu_s is 1 at the far end of the target",
+      "sourceQuote": "raphy and slowly changing it to the global similarity. The",
+      "sourceLocator": "Abstract, §3.3, Fig. 1(d)-(e) (image)",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Follows from the aim and the figure; on a synthetic pan mu_s is 0 at the far side of the reference and 1 at the far corner of the target."
+    },
+    {
+      "id": "c013",
+      "claim": "positions in the panorama taken before the blend",
+      "sourceQuote": "respectively. Here, p(i) is the location of the ith location in",
+      "sourceLocator": "§3.4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Marked on the page as the choice made here."
+    },
+    {
+      "id": "c014",
+      "claim": "target transform mu_h H_i/w_i + mu_s S; maps p_i to the blend of the mapped points",
+      "sourceQuote": "of entire target image to the global similarity transformation",
+      "sourceLocator": "Eq. 10 (image)",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Scale stated on the page as not given by the paper; blend of points exact to 4e-13."
+    },
+    {
+      "id": "c017",
+      "claim": "code: linearisation, extrapolation, weight, blend",
+      "sourceQuote": "a weighted average of the transformations.",
+      "sourceLocator": "Eqs. 8-12",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Extracted and compiled as printed; equals an independent implementation on 200 random cases to 7e-13; weight clamps; empty anchors panic by the assertion."
+    },
+    {
+      "id": "c018",
+      "claim": "scale h9 = 1 makes the warp jump at the border and depend on the origin",
+      "sourceQuote": "of entire target image to the global similarity transformation",
+      "sourceLocator": "Eq. 10",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Pan of 25 degrees: jump 3.1 px against 0; with w_i the map is the same for three origins, with h9 = 1 it moves by up to 11 px."
+    },
+    {
+      "id": "c019",
+      "claim": "both images warped; reference map is the identity before kappa_m",
+      "sourceQuote": "changes by appropriately propagating the changes from the",
+      "sourceLocator": "Eq. 13",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "mu_s = 0 gives H_i H_i^-1."
+    },
+    {
+      "id": "c021",
+      "claim": "mean over anchors need not equal the local homography at the border; jump small for close anchors; kink at kappa_m; value but not Jacobian of S at kappa_M",
+      "sourceQuote": "anchor points in the boundary for linearization and compute",
+      "sourceLocator": "Eq. 9",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Jump 0.08, 0.6, 3.3, 6.8 px for anchors 3, 10, 50, 100 px apart; Jacobian at the far corner differs from S."
+    },
+    {
+      "id": "c022",
+      "claim": "without floor the weights underflow and the solve degenerates; guards are not part of the method",
+      "sourceQuote": "is the offset used to prevent numerical issues. Note that the",
+      "sourceLocator": "§3.1",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "sigma = 12.5: all weights 0 at 400 px, error above 900 px."
+    }
+  ],
+  "findings": [
+    {
+      "id": "x1",
+      "claim": "kappa_m and kappa_M are the nearest and farthest projections of the warped target",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "the points with smallest and largest value of hor p(i), − or ot i",
+      "sourceLocator": "§3.4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Smallest signed value, not nearest to o_r: on a pan of 20 degrees kappa_m lies 120 px behind o_r. Corrected.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x2",
+      "claim": "p is a location in the panorama, without saying before or after the blend",
+      "location": "page",
+      "verdict": "not-in-source",
+      "category": "definition",
+      "sourceQuote": "respectively. Here, p(i) is the location of the ith location in",
+      "sourceLocator": "§3.4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Circular if taken after the blend. The choice made here is now stated.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x3",
+      "claim": "the reference transform keeps matched points together",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "previously aligned. Therefore, we need to compensate the",
+      "sourceLocator": "Eq. 13",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "True for p_i and h_i(p_i), not for a match that the local homography misses; also the place of evaluation was missing. Reworded.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x4",
+      "claim": "which H_i is used for reference pixels that no target pixel covers",
+      "location": "page",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": "target image to the reference image. The local transforma-",
+      "sourceLocator": "§3.4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Not stated in the paper; now said on the page.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Independent verification of the wave 14 page; method implemented from the page text on synthetic pans; corrections applied to the page."
+}

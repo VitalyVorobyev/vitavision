@@ -1,0 +1,417 @@
+{
+  "slug": "graphcut-textures",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a498ae85707f7ec565b071416ce1d7b6460d5dbfb657d69de096b137c43b321a",
+  "sources": [
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.txt",
+      "cacheHash": "69baaa27e0ea3a9747644ce302c6c1f6e7fa3f63b91375160e2461318350d6aa"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.pdf",
+      "cacheHash": "27abcbad39f66be896a864ec8080e2e402c39a020ffa38644642afa46f79acb1"
+    },
+    {
+      "id": "boykov2001-fast-energy-minimization",
+      "cacheFile": "docs/papers/.cache/boykov2001-fast-energy-minimization.txt",
+      "cacheHash": "aef245589520c6d677b6164dc87031ba5d8fb9c44ae8b148cfaae0467e9ad8cf"
+    },
+    {
+      "id": "boykov2001-fast-energy-minimization",
+      "cacheFile": "docs/papers/.cache/boykov2001-fast-energy-minimization.pdf",
+      "cacheHash": "c01dca05645f73da845a815eff6c5a1ccafccfbc2a9d8e9eb639938628264e79"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.txt",
+      "cacheHash": "fe347744fa0b5388c849f763ecdf92f09e52b974f5fc969eb8a2b5d454230ae0"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.pdf",
+      "cacheHash": "12c405959e65943054b6739a95478bb6aa007a268da3267e53617902101fe3a6"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 33,
+    "derived": 11,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Synthesises a larger image or video from a sample by placing patches and cutting along minimum-cost seams",
+      "sourceQuote": "texture synthesis. In our approach, patch regions from a sample",
+      "sourceLocator": "Abstract",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Eq. 1: M = ||A(s)-B(s)|| + ||A(t)-B(t)||, appropriate norm",
+      "sourceQuote": "denotes an appropriate norm. We consider a more so-",
+      "sourceLocator": "Sec. 3, Eq. 1, p. 3",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The seam runs between pixels",
+      "sourceQuote": "path will run between pairs of pixels. The simplest quality measure,",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "One node per overlap pixel, arcs of weight M, two terminals, infinite constraint arcs; pixels connected to B are copied from B",
+      "sourceQuote": "additional nodes are added, representing the old and new patches (A",
+      "sourceLocator": "Sec. 3, p. 3; Fig. 2",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "All earlier patches share terminal A; a seam node replaces the direct arc on an old seam",
+      "sourceQuote": "seam node into the graph between the pair of pixel nodes. We con-",
+      "sourceLocator": "Sec. 3.1, p. 3; Fig. 3",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Three arcs: x-B cost M(s,t,A_s,A_t), old seam remains; s-x cost M(s,t,A_s,B), only t takes B; x-t cost M(s,t,B,A_t), only s takes B; none cut: no cost",
+      "sourceQuote": "and the new patch node B is cut, this means that the old seam re-",
+      "sourceLocator": "Sec. 3.1, p. 3",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Equality holds when at most one of the three arcs is cut; a metric M ensures this",
+      "sourceQuote": "holds if and only if at most one of the three arcs meeting at the",
+      "sourceLocator": "Sec. 3.1, p. 3",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Equivalent to the expansion graph; adding a patch is an alpha-expansion step; the 1999 conference version is cited",
+      "sourceQuote": "is equivalent to the one in [Boykov et al. 1999] and the addition",
+      "sourceLocator": "Sec. 3.1, p. 3; References, p. 8",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Surrounded regions: border pixels tied to A, one interior pixel to B, this arc not required",
+      "sourceQuote": "a constraint arc to patch B isn",
+      "sourceLocator": "Sec. 3.2, p. 4",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Unused offsets; one of three strategies per texture",
+      "sourceQuote": "In all these algorithms, we restrict the patch selection to previ-",
+      "sourceLocator": "Sec. 4, p. 4",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Random placement: whole input at a random translation; random textures",
+      "sourceQuote": "thesis method and gives good results for random textures.",
+      "sourceLocator": "Sec. 4, p. 4",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Entire patch matching: structured and semi-structured textures",
+      "sourceQuote": "gives the best results for structured and semi-structured textures",
+      "sourceLocator": "Sec. 4, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Sub-patch matching: stochastic textures and video with textural motion",
+      "sourceQuote": "selection techniques. It is also the best method for stochastic tex-",
+      "sourceLocator": "Sec. 4, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 2: mean squared difference over the overlap",
+      "sourceQuote": "output, we normalize the sum-of-squared-differences (SSD) cost",
+      "sourceLocator": "Sec. 4, Eq. 2, p. 4",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 3: P(t) proportional to exp(-C/(k sigma^2)); sigma of the input pixels; small k accepts only very good matches",
+      "sourceQuote": "value of k leads to picking of only those patch locations that have",
+      "sourceLocator": "Sec. 4, Eq. 3, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Eq. 4: sum over the output region of |I(p-t) - O(p)|^2, full cover only; probability function similar to Eq. 3",
+      "sourceQuote": "probability function similar to",
+      "sourceLocator": "Sec. 4, Eq. 4, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Region with the largest seam error must be covered completely; before the output is covered, the region has filled and empty pixels",
+      "sourceQuote": "a particular region of the image, and pick the region with the largest",
+      "sourceLocator": "Sec. 4, p. 4",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Eq. 5: division by the four gradient norms along d; seams more visible in smooth regions",
+      "sourceQuote": "going through low frequency regions more than those going through",
+      "sourceLocator": "Sec. 5, Eq. 5, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 6: expansion of Eq. 4; first two sums by summed-area tables, third by FFT",
+      "sourceQuote": "is a convolution of the input with the output and can be computed in",
+      "sourceLocator": "Sec. 5, Eq. 6, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Summed-area tables (linked page)",
+      "sourceQuote": "time using summed-area tables",
+      "sourceLocator": "Sec. 5, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Rotated, mirrored or scaled copies prepared in advance",
+      "sourceQuote": "the transformed versions of the input before we start synthesis. To",
+      "sourceLocator": "Sec. 6.A, p. 6",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Video: space-time blocks, the seam is a surface",
+      "sourceQuote": "that the seam is a surface in case of video.",
+      "sourceLocator": "Fig. 7, p. 7; Sec. 7, p. 6",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Interactive merging with user placement and constrained pixels, Eq. 5, no prior segmentation",
+      "sourceQuote": "user first specifies the locations of the source images in the output",
+      "sourceLocator": "Sec. 6.B, p. 6",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Feathering or multiresolution splining where no good seam exists",
+      "sourceQuote": "We also use multi-resolution splining",
+      "sourceLocator": "Sec. 5, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Image results 5 seconds to 5 minutes, hardware not stated",
+      "sourceQuote": "image synthesis results presented here took between 5 seconds and",
+      "sourceLocator": "Sec. 6, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "150 x 100 x 30 video: offset search from about 10 minutes to 5 seconds",
+      "sourceQuote": "naive search) to 5 seconds (using FFT-based search).",
+      "sourceLocator": "Sec. 5, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "k varied between 0.001 and 1.0",
+      "sourceQuote": "k between 0.001 and 1.0. Note that we also constrain the selected",
+      "sourceLocator": "Sec. 4, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Worst case O(n^2); timings appear to grow as n log n",
+      "sourceQuote": "Finding the best cut for a graph can have a worst-case",
+      "sourceLocator": "Sec. 3.2, p. 4",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Dynamic programming: memoryless, cannot take old seams into account, limited to two dimensions",
+      "sourceQuote": "programming is a memoryless optimization procedure in the sense",
+      "sourceLocator": "Sec. 3.1, p. 3; Sec. 1, p. 2",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "The cut gives the best seam for one offset and does not choose the offset",
+      "sourceQuote": "yielding the highest possible MRF likelihood among all possible",
+      "sourceLocator": "Sec. 1, p. 1",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Artefacts remain without a good seam; splining over many small patches reduces contrast",
+      "sourceQuote": "obvious, but it also tends to reduce the contrast of the image or",
+      "sourceLocator": "Sec. 5, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Failures: vanishing waves in a looped beach sequence; smoke with temporal offsets alone",
+      "sourceQuote": "concertingly, parts of the wave vanish from bottom to top, defying",
+      "sourceLocator": "Sec. 7.A-7.B, p. 7",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "relation feeds_into parallax-tolerant-stitching (confidence high)",
+      "sourceQuote": "result. We extend the graph-cut seam finding method [12]",
+      "sourceLocator": "Sec. 3.2, p. 4324; reference [12]",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c002",
+      "claim": "Texture synthesis, not a panorama method: no registration, warp or exposure correction",
+      "sourceQuote": "form a single output image. As explained in the section on patch",
+      "sourceLocator": "Sec. 6.B, p. 6",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "The whole paper was read: source images are placed by the user; no registration or colour compensation occurs."
+    },
+    {
+      "id": "c009",
+      "claim": "A squared colour difference is not a metric",
+      "sourceQuote": "(satisfies the triangle inequality)",
+      "sourceLocator": "Sec. 3.1, p. 3",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "(a-c)^2 > (a-b)^2 + (b-c)^2 for b between a and c. In the run the squared cost broke the equality in 211 of 300 cases."
+    },
+    {
+      "id": "c012",
+      "claim": "Without the interior arc the cut can keep every old pixel; with it the total seam cost can rise",
+      "sourceQuote": "at least one pixel to be copied from patch B. In fact, this kind of",
+      "sourceLocator": "Sec. 3.2, p. 4",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "Keeping all pixels is a feasible cut without the arc. Run: no rise in 300 cases without it (L2), a rise in 152 of 300 with it."
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 4 is a sum and Eq. 2 a mean, so the same k does not give the same selectivity",
+      "sourceQuote": "probability function similar to",
+      "sourceLocator": "Sec. 4, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "A sum with k equals the mean with k / |S_O|."
+    },
+    {
+      "id": "c023",
+      "claim": "The denominator is zero where both patches are flat; no rule in the paper",
+      "sourceQuote": "scale the match cost in",
+      "sourceLocator": "Sec. 5, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "Added by this check: four zero gradients give a division by zero; Sec. 5 gives no floor."
+    },
+    {
+      "id": "c024",
+      "claim": "M' can violate the triangle inequality at a seam node, the cut need not be the best seam, a placement can raise the cost; not discussed in the paper",
+      "sourceQuote": "(satisfies the triangle inequality)",
+      "sourceLocator": "Sec. 3.1, p. 3; Sec. 5, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "Random patches, Eq. 5: cut value differs from the seam cost in 112 of 300 cases, 7 cuts not the best seam, 1 rise without the interior arc."
+    },
+    {
+      "id": "c025",
+      "claim": "Example: 20/4 = 5 against 2 * 69/142 = 0.97; with the outer pixels tied to A the cut severs both pixel arcs",
+      "sourceQuote": "scale the match cost in",
+      "sourceLocator": "Sec. 5, Eq. 5, p. 5",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "By hand: M(A_s,A_t) = 10+10, gradients 1,1,1,1; M(A_s,B) = 30+39, M(B,A_t) = 40+29, gradients 1,1,70,70. Minimum cut 0.972 keeps both pixels; the best seam takes t from B and costs 1.38. The boundary condition was missing on the page and was added."
+    },
+    {
+      "id": "c026",
+      "claim": "Without old seams the cut with M' is exact; a common denominator keeps the triangle inequality",
+      "sourceQuote": "algorithm then finds the best seam between the images.",
+      "sourceLocator": "Sec. 6.B, p. 6",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "Two patches give one label choice per pixel and non-negative pair costs. Scaling all three costs by one factor keeps the inequality."
+    },
+    {
+      "id": "c029",
+      "claim": "Procedure steps 1 to 5; no stopping rule for the refinement",
+      "sourceQuote": "ized, we find new patch locations appropriately so as to refine the",
+      "sourceLocator": "Fig. 5, p. 4; Secs. 3-4",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "Steps follow Secs. 3 and 4; the whole paper was read for a stopping rule, none is given."
+    },
+    {
+      "id": "c034",
+      "claim": "Snippet: Eq. 1 capacities on a 4-connected grid and minimum cut between pinned pixels",
+      "sourceQuote": "additional nodes are added, representing the old and new patches (A",
+      "sourceLocator": "Sec. 3, p. 3",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "Printed snippet compiled as it stands (edition 2021). 3,000 of 3,000 random cases up to 4x3 with random pins equal exhaustive search in cost and labels; no pins, pins of one kind, equal patches and empty input work; 64x32 random overlap in 14 ms. Conventions are labelled as such."
+    },
+    {
+      "id": "c038",
+      "claim": "No quantitative quality measure; visual comparison",
+      "sourceQuote": "some of our results with that of Image Quilting",
+      "sourceLocator": "Sec. 6, p. 5; Sec. 7",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "Secs. 6 to 8 read in full."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "First check of the page, 2027-01-02. Added: the cited version of Boykov et al. (1999), the zero denominator of Eq. 5, the boundary condition of the example."
+}

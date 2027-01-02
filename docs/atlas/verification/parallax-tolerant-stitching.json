@@ -1,0 +1,340 @@
+{
+  "slug": "parallax-tolerant-stitching",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9c279c0273169fb163a9bdf92f1389f7e8fc80c008141942e4d779fe985a2ab3",
+  "sources": [
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.txt",
+      "cacheHash": "fe347744fa0b5388c849f763ecdf92f09e52b974f5fc969eb8a2b5d454230ae0"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.pdf",
+      "cacheHash": "12c405959e65943054b6739a95478bb6aa007a268da3267e53617902101fe3a6"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.txt",
+      "cacheHash": "69baaa27e0ea3a9747644ce302c6c1f6e7fa3f63b91375160e2461318350d6aa"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.pdf",
+      "cacheHash": "27abcbad39f66be896a864ec8080e2e402c39a020ffa38644642afa46f79acb1"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.txt",
+      "cacheHash": "aaa1cdd3af4d01757eca53763694464de8a4dd6de0ea0a9d003b394ce6009550"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.pdf",
+      "cacheHash": "4cd72ab6f5ef17505411a6b28d197d4eb2bf285d2a3f86aadeb626ad8094d974"
+    },
+    {
+      "id": "igarashi2005-arap",
+      "cacheFile": "docs/papers/.cache/igarashi2005-arap.txt",
+      "cacheHash": "5928e2c0286738b949c4daecfe91cb24e1ae89c8e87636ba27977c7374a3da52"
+    },
+    {
+      "id": "igarashi2005-arap",
+      "cacheFile": "docs/papers/.cache/igarashi2005-arap.pdf",
+      "cacheHash": "a5f98b1d4a8f933e60b92f69d79ed43cd177fc0d0da213838ec14cb742ea37b8"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 23,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Alignment in one local region of the overlap is enough; the images are joined along a seam there.",
+      "sourceQuote": "way that there exists a local region where they can be seam",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Large parallax includes a different left-to-right order of objects.",
+      "sourceQuote": "izontal spatial order of the car, the tree, and the chimney",
+      "sourceLocator": "§1, Fig. 1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Homographies are ranked by the predicted quality of the seam.",
+      "sourceQuote": "using the seam cost to score the alignment.",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Every pixel of the overlap is a node, neighbouring nodes are connected.",
+      "sourceQuote": "the overlapping region as a graph node. We define the edge",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Edge maps from Canny on down-sampled images, low-pass filtered.",
+      "sourceQuote": "edge detection method [5]. The edge maps are low-pass fil",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "f_c(s) = 1 / (sum g(|P_s - P_i|) + delta), delta = 0.01.",
+      "sourceQuote": "is a small constant with a default value 0.01.",
+      "sourceLocator": "§3.2, Eq. 2 (p. 4324 image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "f_c discounts misalignment near features because the mesh warp can probably remove it.",
+      "sourceQuote": "be improved by content-preserving warping and thus the",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "e(s,t) = f_c(s)|E_d(s)| + f_c(t)|E_d(t)|.",
+      "sourceQuote": "cost between two neighboring nodes s and t as follows,",
+      "sourceLocator": "§3.2, Eq. 1 (p. 4324 image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The score is the cost of the minimum cut.",
+      "sourceQuote": "finding problem can be formulated and solved as a graph",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Best similarity fit to the warped corners, distances summed and normalised by image size, threshold 0.01.",
+      "sourceQuote": "corner points transformed by H and",
+      "sourceLocator": "§3.2.1, Eq. 3 (p. 4324 image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Seed and nearest neighbours one by one until one homography no longer fits.",
+      "sourceQuote": "tially nearest neighbors one by one until the selected",
+      "sourceLocator": "§3.3, step 2",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Penalty counts selections; a seed must be new and below the average penalty.",
+      "sourceQuote": "fore and its penalty score is below the average penalty",
+      "sourceLocator": "§3.3, step 2",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Stop at the quality threshold, else when the average penalty is no longer low, with the best homography.",
+      "sourceQuote": "erage penalty value is low, go to Step 2; otherwise se",
+      "sourceLocator": "§3.3, step 3",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Alignment term with fixed inverse bilinear coefficients in the pre-warped cell.",
+      "sourceQuote": "cients are computed using the inverse bilinear interpolation",
+      "sourceLocator": "§3.3.1, Eq. 4",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Global term keeps feature-free regions at the pre-warp.",
+      "sourceQuote": "method encourages the regions without feature points to be",
+      "sourceLocator": "§3.3.1, Eq. 5",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Similarity term of each triangle with R = [0 1; -1 0]; (u, v) from the pre-warped triangle; w_s is the saliency.",
+      "sourceQuote": "similarity transformation constraint. Specifically, consider",
+      "sourceLocator": "§3.3.1, Eqs. 6-7 (p. 4325 image)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "E = E_p + 0.01 E_g + 0.001 E_s, quadratic, sparse linear solver.",
+      "sourceQuote": "ues 0.01 and 0.001, respectively. The above minimization",
+      "sourceLocator": "§3.3.1, Eq. 8",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Seam cut after graph-cut textures, then multi-band blending.",
+      "sourceQuote": "gether [12], and finally employ a multi-band blending algo",
+      "sourceLocator": "§3",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Thresholds, iteration limit, grid size, Gaussian width and edge thresholds are not given.",
+      "sourceQuote": "feature set cannot be fitted by a homography with a",
+      "sourceLocator": "§3.3",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Over 75 % of the website examples have an average corner distance above 36 px at width 1000 px; median near 60 px.",
+      "sourceQuote": "of the examples shared in our project website has the av",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Alignment takes 20 to 40 s for two images 1000 px wide on an Intel i7 with 8 GB.",
+      "sourceQuote": "warping, typically takes from 20 to 40 seconds on a desk",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The authors report failures with very large parallax and images full of salient structures; the examples are on their website.",
+      "sourceQuote": "failure cases as shown in the project website. One was that",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "In one example the homography leaves perspective distortion and a similarity reduces it.",
+      "sourceQuote": "initial alignment, which suffers from noticeable perspective",
+      "sourceLocator": "§4.1, Fig. 5",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c011",
+      "claim": "The paper does not define the image size.",
+      "sourceQuote": "by the image size is larger than a threshold (with default",
+      "sourceLocator": "§3.2.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "No definition in the paper."
+    },
+    {
+      "id": "c015",
+      "claim": "With all penalties zero no feature is below the average; the first seed is a convention.",
+      "sourceQuote": "fore and its penalty score is below the average penalty",
+      "sourceLocator": "§3.3",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "0 < 0 is false for every feature."
+    },
+    {
+      "id": "c018",
+      "claim": "tau_i = 0 near a selected feature and 1 otherwise; the paper lists the values the other way round.",
+      "sourceQuote": "is a binary value. We set it 1 if there is a feature point in",
+      "sourceLocator": "§3.3.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "The stated purpose is to hold regions without features. On a synthetic mesh the page rule moves the feature-free vertices by 1e-4 px (median), the other assignment by 12 px."
+    },
+    {
+      "id": "c021",
+      "claim": "The triangles are not specified; four per cell is a convention.",
+      "sourceQuote": "over all the vertices and obtain the full smoothness",
+      "sourceLocator": "§3.3.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "The paper states no triangulation. The mesh solve with four triangles per cell runs and leaves a feature residual of 0.03 px."
+    },
+    {
+      "id": "c023",
+      "claim": "seam_graph implements Eqs. 1-2.",
+      "sourceQuote": "cost between two neighboring nodes s and t as follows,",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Compiled as printed; 3 x 2 grid checked by hand, empty and 1 x 1 overlaps return no edges."
+    },
+    {
+      "id": "c027",
+      "claim": "The comparison with Photoshop, AutoStitch, seam-driven stitching and APAP is visual; no quality measure or ablation.",
+      "sourceQuote": "Photoshop, AutoStitch, as-projective-as-possible stitching",
+      "sourceLocator": "§4",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "No quality number in §4."
+    },
+    {
+      "id": "c031",
+      "claim": "Two images with one reference; no exposure compensation and no joint alignment of many images.",
+      "sourceQuote": "to the reference image as shown in Figure 2 (b) and (c).",
+      "sourceLocator": "§3.3.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true,
+      "note": "Neither topic occurs in the paper."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c024",
+      "claim": "The 4-neighbourhood of the graph was used without a label.",
+      "location": "# Implementation",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": null,
+      "note": "The paper says \"neighboring nodes\" only. The page now lists it as an implementation convention.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "First verification, wave 14. Screening, seam score and mesh warp implemented from the page and the printed Rust compiled and run; corrections applied in the same run"
+}

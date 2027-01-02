@@ -1,0 +1,429 @@
+{
+  "slug": "half-projective-warps",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "0b4eb6b2589b4d7bb71fe80d2ee27e14b28487e364e7b12410fef56cd4c65153",
+  "sources": [
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.txt",
+      "cacheHash": "e1859169a544a3404beae8aaa3a9f5d8c31ba216206804e41fe2712bc2a8a4ab"
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.pdf",
+      "cacheHash": "ccc64c7099060dc4198c6f5776f3a77af993b64eae807c354b1f1a0c51acc7ea"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.txt",
+      "cacheHash": "9b705c5e5c60d5dd9a0b1e0596334f26a3890646dc9045dd3abe559a7719ac21"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.pdf",
+      "cacheHash": "1982d36ee44c6e9bdbac14d854e7e9c9e30667779535091efac115bb635ddde6"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.txt",
+      "cacheHash": "2fff4920ba3914df4ec144711c4d1f2f4e35a8e0ebf524d35f7c79ac517cc773"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.pdf",
+      "cacheHash": "f0bfdd16a64c6a940ee65da9808cfacb99cf932a6f405ba3c7298a27fc470863"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 23,
+    "derived": 12,
+    "mismatch": 2,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "H12 maps I2 to I1; w warps I2 and w o H12^-1 warps I1",
+      "sourceQuote": "by a homography H12 that maps a point (x2 , y2 ) in I2 to",
+      "sourceLocator": "§4.1, Fig. 4",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "homography on one half-plane, similarity far in the other, C1 between",
+      "sourceQuote": "tion w that is C 1 continuous, projective in one half-space",
+      "sourceLocator": "§3.3",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "rotation and theta = atan2(-h8,-h7), c, h1..h6",
+      "sourceQuote": "we rotate the original coordinate system (x, y) to form the",
+      "sourceLocator": "Eqs. 3-8 (image)",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "H(u,v) with common denominator 1 - cu",
+      "sourceQuote": "dinate u involved in the denominators of Equation 9 and 10.",
+      "sourceLocator": "Eqs. 9-10 (image)",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "linear in v on lines u = const; ratios preserved there",
+      "sourceQuote": "In other words, for a line parallel to the v-axis, H preserves",
+      "sourceLocator": "Eqs. 13-14",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "three-region warp",
+      "sourceQuote": "above method by further dividing RL into two regions RT =",
+      "sourceLocator": "Eq. 17 (image)",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "S with alpha, beta, t; T = f(u) v + g(u), f and g quadratic",
+      "sourceQuote": "quadratic function of u. By solving the resultant 4-by-4 lin-",
+      "sourceLocator": "Eqs. 18-19, §3.3",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C1 conditions on f_x; the corresponding ones on f_y, g_x, g_y give alpha, t_x, t_y",
+      "sourceQuote": "ear system, we obtain fx (u) and β. Similarly, fy (u) and α",
+      "sourceLocator": "Eqs. 23-26 (image)",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "energy E_i, one similarity per image; E1 + E2 over a regular sample",
+      "sourceQuote": "sampling the parameter space (u1 , u2 ), evaluating the en-",
+      "sourceLocator": "Eq. 27 (image), §4.1",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "composited by linear blending",
+      "sourceQuote": "the warping function to align images. The aligned images",
+      "sourceLocator": "§5",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "post warp w o H^-1 changes only u > u1; w o H12^-1 o w_APAP on I2, w o H12^-1 on I1",
+      "sourceQuote": "our post warp only manipulates RL where there is large area",
+      "sourceLocator": "Eq. 28, Fig. 6(c) (image)",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "APAP follows a homography globally",
+      "sourceQuote": "warp is a locally-varying warp, it follows a projective trans-",
+      "sourceLocator": "§4.2",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "lines bend only in the transition band",
+      "sourceQuote": "do not introduce line distortion, our warp only suffers from",
+      "sourceLocator": "§5",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "selection ignores image content and can fail to reduce line distortion in line-rich scenes",
+      "sourceQuote": "line structures, the selected parameters can be ineffective in",
+      "sourceLocator": "§6",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "parallax errors remain; a local method supplies alignment",
+      "sourceQuote": "be combined with approaches with better alignment accu-",
+      "sourceLocator": "§4.2",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "comparisons with a homography, AutoStitch and APAP by pictures; no figure reported",
+      "sourceQuote": "We compared our warp with the projective warp and Au-",
+      "sourceLocator": "§5, Figs. 7-9",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "around 5 s and less than 2 s, MATLAB, 800 x 600, 3.4 GHz, 4 GB",
+      "sourceQuote": "the parameters u1 and u2 , and less than 2 seconds for both",
+      "sourceLocator": "§5",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "sequences: w from H_1n; I_n by w, I_i by w o H_in^-1",
+      "sourceQuote": "raphy H1n between the first and the last image. H1n is used",
+      "sourceLocator": "§4.1, Fig. 5 (image)",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "relation compared_with aanap-image-stitching (confidence medium)",
+      "sourceQuote": "computed with APAP (SPHP+APAP). In our experiments,",
+      "sourceLocator": "§4, Figs. 4-5",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "AANAP: similarity from the group with the smallest rotation; SPHP: fixed by the global homography",
+      "sourceQuote": "Note that SPHP uses the global homography transformation",
+      "sourceLocator": "§3.3",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "first pair: buildings on one side not parallel to the temples in both variants, attributed to the global homography",
+      "sourceQuote": "However in both SPHP and SPHP+APAP, the buildings on",
+      "sourceLocator": "§4, Fig. 4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "second pair: both variants do not look natural without manual correction of the angle",
+      "sourceQuote": "rotation angle, the results from SPHP and SPHP+APAP do",
+      "sourceLocator": "§4, Fig. 5",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "with several planes the similarity of the global homography may not approximate the camera motion",
+      "sourceQuote": "to uniquely determine the global similarity, which may not",
+      "sourceLocator": "§2, §3.3",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "the warp does not improve alignment: points that H12 brings together coincide, others stay apart",
+      "sourceQuote": "perspectives but not alignment accuracy. However, it can",
+      "sourceLocator": "§4.1-4.2",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Both images pass through the same map after I1; exact on synthetic pans."
+    },
+    {
+      "id": "c006",
+      "claim": "det J = s_A/(1-cu)^3 with the formula of s_A; size grows with u for u < 1/c",
+      "sourceQuote": "and v. From Equation 12, the scaling factor of the local",
+      "sourceLocator": "Eqs. 11-12",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Agrees with a numerical Jacobian to 2e-10 relative."
+    },
+    {
+      "id": "c011",
+      "claim": "closed-form coefficients",
+      "sourceQuote": "quadratic function of u. By solving the resultant 4-by-4 lin-",
+      "sourceLocator": "§3.3",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Equal to the solved 4x4 systems to 1e-12 on 300 random homographies; value and Jacobian continuous at u1 and u2."
+    },
+    {
+      "id": "c013",
+      "claim": "sampling range not stated; energy tends to zero as both parameters go to minus infinity; extent of I2 is one choice",
+      "sourceQuote": "sampling the parameter space (u1 , u2 ), evaluating the en-",
+      "sourceLocator": "§4.1",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Synthetic pans of 20 to 35 degrees: energy falls to 0 for u1 = -1e5; inside the extent of I2 the minimum is interior."
+    },
+    {
+      "id": "c017",
+      "claim": "code: coefficients and three-region map of I2, guards",
+      "sourceQuote": "above method by further dividing RL into two regions RT =",
+      "sourceLocator": "Eqs. 3-26",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Extracted and compiled as printed; equals an independent implementation at 4000 points to 7e-13; identity, u1 >= u2, u1 >= 1/c, mirror and NaN return None."
+    },
+    {
+      "id": "c018",
+      "claim": "no fold for u1 < 1/c and s_A > 0; u2 may exceed 1/c; denominator of H12^-1 positive over I1",
+      "sourceQuote": "tion w that is C 1 continuous, projective in one half-space",
+      "sourceLocator": "§3.3",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "det J > 0 on 300 warps; finite beyond 1/c."
+    },
+    {
+      "id": "c019",
+      "claim": "h5 x' - h2 y' depends on u only and increases; linear or quadratic inverse",
+      "sourceQuote": "graphs of Tx (u, v) and Ty (u, v) to be ruled surfaces as well.",
+      "sourceLocator": "§3.3",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Checked on the same warps."
+    },
+    {
+      "id": "c020",
+      "claim": "moving the origin shifts u1, u2 and leaves the warp unchanged if 1 - cu = 0 does not cross I2",
+      "sourceQuote": "put image and the uv coordinate system computed from the",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Three origins: difference 5e-13 px."
+    },
+    {
+      "id": "c021",
+      "claim": "rotation of S is atan2(-h2,h5) - theta; only scale and translation depend on u1, u2; limits u2 to u1 and u1 beyond the image",
+      "sourceQuote": "ever, it introduces a sudden line bending at u = u1 . More",
+      "sourceLocator": "Eq. 16, §3.2-3.3",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Angle agrees to 2e-10 rad."
+    },
+    {
+      "id": "c024",
+      "claim": "nearly affine H: theta ill-determined, S depends on it unless H is a similarity",
+      "sourceQuote": "Our analysis of Ĥ relies on a change of coordinates. The",
+      "sourceLocator": "Eqs. 4, 8",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "c = 1e-9 in three directions: same S for a similarity, three different S for an affine map."
+    },
+    {
+      "id": "c034",
+      "claim": "alignment kept by both warps after the change of shape",
+      "sourceQuote": "changes by appropriately propagating the changes from the",
+      "sourceLocator": "§3.4, Eq. 13",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Both checked on synthetic pans to 5e-13 px."
+    },
+    {
+      "id": "c035",
+      "claim": "half-projective criteria follow from the construction; plane rule is a heuristic and may find no group",
+      "sourceQuote": "and we remove the inliers. This is repeated until the num-",
+      "sourceLocator": "§3.3; Chang §3",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Labelled as such on the page."
+    }
+  ],
+  "findings": [
+    {
+      "id": "x1",
+      "claim": "table: outside the overlap the warp is a transition, then a similarity",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "sampling the parameter space (u1 , u2 ), evaluating the en-",
+      "sourceLocator": "§4.1",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "The band is placed by u1 and u2, not by an overlap mask; on synthetic pans it lies inside the overlap. Row reworded.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x2",
+      "claim": "table row \"change to the aligned part\": none against whole target blended",
+      "location": "page",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": "changes by appropriately propagating the changes from the",
+      "sourceLocator": "§3.4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Read as a loss of alignment for AANAP, which compensates the reference. Split into shape and alignment.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x3",
+      "claim": "criteria of the comparison given without origin; comparison not attributed to the authors of AANAP; \"the rotation that looks natural\" stated as fact",
+      "location": "page",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": "to uniquely determine the global similarity, which may not",
+      "sourceLocator": "§3.3, §4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Each criterion is now attributed or labelled as following from the construction; the caution names who compared.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x4",
+      "claim": "the Jacobian determinant grows with u",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "as the coordinate u becomes larger, the local area through",
+      "sourceLocator": "Eq. 12",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Holds in size and for u < 1/c only. Condition added.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Independent verification of the wave 14 page; method implemented from the page text on synthetic pans; corrections applied to the page."
+}

@@ -34,4 +34,5 @@ export const narrativeLoaders: Record<string, () => Promise<GeneratedNarrativeMo
   "the-geometry-pipeline-collapses": () => import("./content/narratives/the-geometry-pipeline-collapses.ts"),
   "vision-under-a-latency-budget": () => import("./content/narratives/vision-under-a-latency-budget.ts"),
   "where-did-the-inductive-bias-go": () => import("./content/narratives/where-did-the-inductive-bias-go.ts"),
+  "where-two-photographs-meet": () => import("./content/narratives/where-two-photographs-meet.ts"),
 };

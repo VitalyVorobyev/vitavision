@@ -1,9 +1,9 @@
 {
   "slug": "apap-image-stitching",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "4d07d6ecafd17f8ef85460ebcc3dddf136bf3ed167134294fc66904e3b170920",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "1154c622f877b5a8f359f62883f0a996f8e1a556bb9fb2b5eb59f0e18fb2e3b2",
   "sources": [
     {
       "id": "zaragoza2013-apap",
@@ -19,13 +19,13 @@
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.txt",
       "cacheHash": "aecce1194c3b2f6e868b0618d947b82efb5b2c56fb1230cfcbe61e3c9a36212c",
-      "reason": "source_version_mismatch: Cache is the conference version 'In Defence of the 8-point Algorithm' (GE CRD, ICCV-final PDF); index cites IEEE TPAMI 1997 'In Defense of the Eight-Point Algorithm'. The normalisation procedure (centroid to origin, isotropic scale to mean distance √2) was judged against the cache."
+      "reason": "source_version_mismatch: Cache is the conference version 'In Defence of the 8-point Algorithm'; index cites IEEE TPAMI 1997. The normalisation procedure was judged against the cache."
     },
     {
       "id": "hartley1997-eight-point",
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
       "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
-      "reason": "source_version_mismatch: Cache is the conference version 'In Defence of the 8-point Algorithm' (GE CRD, ICCV-final PDF); index cites IEEE TPAMI 1997 'In Defense of the Eight-Point Algorithm'. The normalisation procedure (centroid to origin, isotropic scale to mean distance √2) was judged against the cache."
+      "reason": "source_version_mismatch: Cache is the conference version 'In Defence of the 8-point Algorithm'; index cites IEEE TPAMI 1997. The normalisation procedure was judged against the cache."
     },
     {
       "id": "schaefer2006-mls",
@@ -56,13 +56,43 @@
       "id": "lin2011-svastitching",
       "cacheFile": "docs/papers/.cache/lin2011-svastitching.pdf",
       "cacheHash": "e9851f8507baa3fcb7d8bd7536674ac74ed265d84784244628bdab48e38da0fa"
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.txt",
+      "cacheHash": "e1859169a544a3404beae8aaa3a9f5d8c31ba216206804e41fe2712bc2a8a4ab"
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.pdf",
+      "cacheHash": "ccc64c7099060dc4198c6f5776f3a77af993b64eae807c354b1f1a0c51acc7ea"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.txt",
+      "cacheHash": "9b705c5e5c60d5dd9a0b1e0596334f26a3890646dc9045dd3abe559a7719ac21"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.pdf",
+      "cacheHash": "1982d36ee44c6e9bdbac14d854e7e9c9e30667779535091efac115bb635ddde6"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.txt",
+      "cacheHash": "fe347744fa0b5388c849f763ecdf92f09e52b974f5fc969eb8a2b5d454230ae0"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.pdf",
+      "cacheHash": "12c405959e65943054b6739a95478bb6aa007a268da3267e53617902101fe3a6"
     }
   ],
-  "status": "verified",
+  "status": "verified-with-findings",
   "counts": {
-    "match": 35,
-    "derived": 7,
-    "mismatch": 0,
+    "match": 51,
+    "derived": 9,
+    "mismatch": 3,
     "not-in-source": 0,
     "unverifiable": 0
   },
@@ -346,6 +376,134 @@
       "sourceLocator": "§1 Introduction",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
+    },
+    {
+      "id": "w14-1",
+      "claim": "relation compared_with half-projective-warps (confidence medium); caution: complementary, changes the shape of the mosaic, not the alignment, can follow APAP, pictures only.",
+      "sourceQuote": "APAP warp with the proposed warp.",
+      "sourceLocator": "§4.2, Fig. 9",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-3",
+      "claim": "relation compared_with parallax-tolerant-stitching (confidence medium); caution: compared only by the authors of the seam-based method, by pictures, same seam cut and blending.",
+      "sourceQuote": "same seam-cutting and multi-band blending algorithm used",
+      "sourceLocator": "§4",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-4",
+      "claim": "relation extended_by aanap-image-stitching (confidence high); caution: keeps moving DLT in the overlap; changes extrapolation and adds a global similarity.",
+      "sourceQuote": "In our proposed method, we use the moving DLT without",
+      "sourceLocator": "§3.1",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-5",
+      "claim": "Outside the overlap the warp follows the global homography and keeps its stretching.",
+      "sourceQuote": "attempts to resemble a projective warp globally, it suffers",
+      "sourceLocator": "§1",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-6",
+      "claim": "Chang et al. show by pictures that a half-projective warp after APAP reduces the stretching.",
+      "sourceQuote": "in Figure 6(c). Thus, our warp can maintain the accurate",
+      "sourceLocator": "§5, Fig. 9",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-7",
+      "claim": "AANAP runs moving DLT without a floor in the overlap.",
+      "sourceQuote": "offset in overlapping area to estimate the local homography,",
+      "sourceLocator": "§3.1",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-8",
+      "claim": "AANAP extends the warp with first-order expansions of the local homographies at the border of the overlap.",
+      "sourceQuote": "anchor points in the boundary for linearization and compute",
+      "sourceLocator": "§3.2, Eqs. 8-9",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-12",
+      "claim": "I is warped by w o H^-1 o w_APAP and I-prime by w o H^-1.",
+      "sourceQuote": "combines APAP and ours is defined as",
+      "sourceLocator": "§4.2, Eq. 28; Figs. 4 and 6(c) (p. 6 image)",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-13",
+      "claim": "Chang et al. show three examples by pictures only.",
+      "sourceQuote": "Figure 9. Comparisons of the APAP warp and the combination of",
+      "sourceLocator": "Fig. 9 (p. 8 image)",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-14",
+      "claim": "Parallax-tolerant stitching does not align the whole overlap; a homography is chosen by seam cost and refined by a mesh warp.",
+      "sourceQuote": "need to align them in such a way that there exists a lo",
+      "sourceLocator": "§1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-15",
+      "claim": "APAP tries to align the whole overlap.",
+      "sourceQuote": "over the whole overlapping region, it distorts the salient im",
+      "sourceLocator": "§4",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-16",
+      "claim": "Comparison by pictures, with the code of the APAP authors plus the same seam cut and blending.",
+      "sourceQuote": "(APAP) [27], and our implementation of seam-driven stitch",
+      "sourceLocator": "§4",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-17",
+      "claim": "APAP bends a straight line in one scene and distorts a pillar in another, where its result is otherwise called reasonable.",
+      "sourceQuote": "APAP method creates a reasonable stitching result as shown",
+      "sourceLocator": "§4, Figs. 3-4",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-18",
+      "claim": "The method is said to work on all examples of the APAP paper.",
+      "sourceQuote": "large parallax as well as all the examples reported in the",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-19",
+      "claim": "APAP is designed for moderate departures from one homography.",
+      "sourceQuote": "Note that our aim is not to perform image stitching for",
+      "sourceLocator": "§1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-20",
+      "claim": "The authors of the seam-based method report failures with very large parallax and images full of salient structures.",
+      "sourceQuote": "is full of salient structures, our method sometimes cannot",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -411,9 +569,82 @@
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true,
       "note": "Strictly, a piecewise-constant H gives small jumps in warped position at cell boundaries; the page's hedge ('to within cell-boundary precision') makes it an approximate-continuity statement, consistent with the source's 'practically the same estimates'."
+    },
+    {
+      "id": "w14-9",
+      "claim": "The half-projective warp aligns no better than its homography.",
+      "sourceQuote": "perspectives but not alignment accuracy. However, it can",
+      "sourceLocator": "§4.2",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Both images pass through w and w H^-1, so matched points coincide exactly if the homography maps them onto each other. In a test with a distorted field the misalignment stays at the level of the homography (1.9 px against 2.3 px before the change of scale); after APAP it is 0.03 px."
+    },
+    {
+      "id": "w14-11",
+      "claim": "Choice lists: APAP alone for ghosting in the overlap, the half-projective warp alone for stretching of an aligned pair.",
+      "sourceQuote": "ples can not be aligned well by single projective trans",
+      "sourceLocator": "§5",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "Editorial advice that follows from what each warp changes; stated as advice."
     }
   ],
-  "findings": [],
+  "findings": [
+    {
+      "id": "w14-2",
+      "claim": "Before correction the caution said \"this warp changes the shape outside the overlap\"; the relation is mirrored, so \"this warp\" named APAP on one page and the other warp on the other.",
+      "location": "frontmatter",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "The proposed warp pays more attention on preserving",
+      "sourceLocator": "§4.2",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "The caution now names the half-projective warp.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "w14-10",
+      "claim": "Before correction: \"changes the shape outside it\". The line is placed by an energy over both images, not at the border of the overlap.",
+      "location": "## When to choose APAP over half-projective warps",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "sampling the parameter space (u1 , u2 ), evaluating the en",
+      "sourceLocator": "§4.1",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true,
+      "note": "The page now says it is meant to change the shape outside the overlap.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "w14-21",
+      "claim": "moving_dlt read row 9 of V^T without a guard; with N = 4 the thin SVD has 8 rows and the code panicked inside the library.",
+      "location": "# Implementation",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "simply the least signiﬁcant right singular vector of W∗ A.",
+      "sourceLocator": "§2.2, Eq. 9",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "An assertion n >= 5 states the condition. An exact homography is recovered to 1e-12 (N = 120 and N = 5).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    }
+  ],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "Wave 14: whole page re-read against its sources; three new relations, two new Remarks and two comparison sections verified and corrected; snippet compiled and run; unchanged items carried over from 2026-12-12 (claude-opus-5-5) 2027-01-02: prerequisite image-stitching (survey of the method) added to the frontmatter; the text is unchanged."
 }

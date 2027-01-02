@@ -12,6 +12,7 @@ sources:
   references:
     - rother2004-grabcut
     - felzenszwalb2004-graph-segm
+    - boykov2001-fast-energy-minimization
 ---
 
 # Definition
@@ -64,9 +65,9 @@ where $\mathrm{Int}(C)$ is the largest edge in a component's minimum spanning tr
 
 # Numerical Concerns
 
-**Submodularity as the tractability condition.** As a standard result (not stated in the cited sources), the exact graph-cut guarantee for binary energies requires submodularity — $V_{pq}(\ell,\ell) + V_{pq}(\ell',\ell') \le V_{pq}(\ell,\ell') + V_{pq}(\ell',\ell)$. The Potts smoothness term with non-negative weights is automatically submodular; non-submodular terms cannot in general be solved exactly by min-cut.
+**Submodularity as the tractability condition.** As a standard result, the exact graph-cut guarantee for binary energies requires submodularity — $V_{pq}(\ell,\ell) + V_{pq}(\ell',\ell') \le V_{pq}(\ell,\ell') + V_{pq}(\ell',\ell)$. The cited sources do not state this general condition, only special cases. Boykov and Jolly require non-negative boundary penalties. Boykov, Veksler and Zabih require the triangle inequality $V_{pq}(f_p,f_q) \le V_{pq}(f_p,\alpha) + V_{pq}(\alpha,f_q)$ for an expansion move, which is this condition for the binary choice between keeping a label and taking $\alpha$. The Potts smoothness term with non-negative weights is automatically submodular; non-submodular terms cannot in general be solved exactly by min-cut.
 
-**Multi-label NP-hardness.** As a standard result (not stated in the cited sources), for $|\mathcal{L}| > 2$ with Potts or general metric smoothness terms the energy minimisation is NP-hard, so the exact binary construction above does not extend directly.
+**Multi-label NP-hardness.** For $|\mathcal{L}| > 2$, minimising the Potts energy on an arbitrary pixel set and neighbourhood is NP-hard (Boykov, Veksler and Zabih), so the exact binary construction above does not extend directly. The statement does not cover every metric smoothness term: exact cuts exist for convex terms on ordered labels, such as $|f_p - f_q|$. [Expansion and swap moves](/atlas/alpha-expansion-graph-cuts) find approximate minima of multi-label energies.
 
 **The seed constant and edge precision.** The constant $K$ must strictly exceed the largest pixel n-link sum. As an implementation caveat (not part of the source method), if floating-point edge weights are rounded to integers for a faster integer max-flow solver, compute $K$ after rounding so that it still exceeds the largest n-link sum.
 
@@ -78,10 +79,11 @@ where $\mathrm{Int}(C)$ is the largest edge in a component's minimum spanning tr
 
 # Where it appears
 
-Energy minimization in the MRF sense organises the three registered segmentation pages, each instantiating the framework differently in label set, appearance model, and minimisation strategy.
+Energy minimization in the MRF sense organises the pages below, each instantiating the framework differently in label set, appearance model, and minimisation strategy.
 
 - [graph-cut-segmentation](/atlas/graph-cut-segmentation) — the direct implementation of binary MRF energy minimisation via s-t graph cut. The user supplies seed pixels; the algorithm returns the globally optimal labelling under $E(\mathbf{A}) = \lambda R(\mathbf{A}) + B(\mathbf{A})$ subject to hard seed constraints. Any labelling error is a consequence of the cost-function design, not of the minimiser.
 - [grabcut-iterative-segmentation](/atlas/grabcut-iterative-segmentation) — extends the binary energy with RGB Gaussian-mixture appearance models and replaces one-shot min-cut with iterative coordinate descent over opacity, component assignment, and model parameters. The user supplies only a bounding rectangle; the alternation decreases energy monotonically to a local minimum.
+- [alpha-expansion-graph-cuts](/atlas/alpha-expansion-graph-cuts) — extends graph cuts to more than two labels. Each expansion or swap move is a binary problem solved by one minimum cut, and the moves repeat until none lowers the energy, which gives a local minimum with respect to these moves.
 - [felzenszwalb-graph-segmentation](/atlas/felzenszwalb-graph-segmentation) — operates on a pixel-neighbourhood graph with dissimilarity weights and no terminals, and is not posed as an energy minimiser. Its boundary predicate is a local greedy criterion; the method is unsupervised, produces a variable-count multi-region partition, and belongs to this framework only by shared graph vocabulary, not by optimisation principle.
 
 # References
@@ -90,3 +92,4 @@ Energy minimization in the MRF sense organises the three registered segmentation
 2. C. Rother, V. Kolmogorov, A. Blake. *GrabCut: Interactive Foreground Extraction using Iterated Graph Cuts.* ACM SIGGRAPH, 2004.
 3. P. F. Felzenszwalb, D. P. Huttenlocher. *Efficient Graph-Based Image Segmentation.* International Journal of Computer Vision, 59(2):167–181, 2004.
 4. D. M. Greig, B. T. Porteous, A. H. Seheult. *Exact Maximum A Posteriori Estimation for Binary Images.* Journal of the Royal Statistical Society B, 51(2):271–279, 1989.
+5. Y. Boykov, O. Veksler, R. Zabih. *Fast Approximate Energy Minimization via Graph Cuts.* IEEE Transactions on Pattern Analysis and Machine Intelligence, 23(11):1222–1239, 2001.

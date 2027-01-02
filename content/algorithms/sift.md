@@ -26,6 +26,9 @@ relations:
     target: kaze
     confidence: high
     caution: "The KAZE paper tests the VLFeat SIFT; KAZE keeps full resolution in every octave."
+  - type: feeds_into
+    target: brown-lowe-panorama-stitching
+    confidence: high
 sources:
   primary: lowe2004-sift
   references: [harris1988-corner, bay2006-surf, alcantarilla2012-kaze]

@@ -3,7 +3,7 @@
   "kind": "concept",
   "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "615ac4a31241f001d76f8623352b7670bb324f823dd354e00ae12ab01a910c08",
+  "pageHash": "d2c9220f0a6e3911b47c09c2ff321c8a88a98d170637cc7fe43798da528daf8d",
   "sources": [
     {
       "id": "burt1983-laplacian-pyramid",
@@ -51,6 +51,16 @@
       "cacheHash": "d30b7b02071b1ec0f1854189e087b073619b8de22504ac8c6a6431d9f1d4368f"
     },
     {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.txt",
+      "cacheHash": "aaa1cdd3af4d01757eca53763694464de8a4dd6de0ea0a9d003b394ce6009550"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.pdf",
+      "cacheHash": "4cd72ab6f5ef17505411a6b28d197d4eb2bf285d2a3f86aadeb626ad8094d974"
+    },
+    {
       "id": "rublee2011-orb",
       "cacheFile": "docs/papers/.cache/rublee2011-orb.txt",
       "cacheHash": "bb6941516d6de3ee75dec21b3e9223cd27ed2b8ddc7716e132f253e3a57291e9"
@@ -63,8 +73,8 @@
   ],
   "status": "verified",
   "counts": {
-    "match": 56,
-    "derived": 19,
+    "match": 59,
+    "derived": 20,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 0
@@ -517,6 +527,30 @@
       "sourceLocator": "title page, p. 532",
       "sourceId": "burt1983-laplacian-pyramid",
       "quoteVerified": true
+    },
+    {
+      "id": "w14-1",
+      "claim": "The mosaic paper states a border rule: reflection and inversion about the edge sample, two samples per side",
+      "sourceQuote": "two rows of nodes on each side. Values are assigned to these nodes by reflection",
+      "sourceLocator": "Sec. 2.4, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-3",
+      "claim": "multiband-blending joins two images per level, weighted by a Gaussian pyramid of a mask; one transition width per octave",
+      "sourceQuote": "Step 2. Form a combined pyramid LS from LA and LB using nodes of GR as",
+      "sourceLocator": "Sec. 3.2, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "w14-4",
+      "claim": "Reference 5: Burt and Adelson, ACM TOG 2(4):217-236, 1983",
+      "sourceQuote": "ACM Transactions on Graphics, Vol. 2. No. 4, October 1983, Pages 217-236.",
+      "sourceLocator": "title page",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -690,9 +724,18 @@
       "sourceId": "burt1983-laplacian-pyramid",
       "quoteVerified": true,
       "note": "The word does not occur; the paper says only that band limit and sample interval are both halved."
+    },
+    {
+      "id": "w14-2",
+      "claim": "The rule keeps a linear ramp exact: L_l = 0 for l < N up to the border",
+      "sourceQuote": "a way that the first derivative is constant at the edge node (the second derivative",
+      "sourceLocator": "Sec. 2.4, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Own run, 65x65 ramp, N = 6, a = 0.4: max |L_l| = 7e-15."
     }
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Wave 13 revision read in full. Unchanged statements carried over from the ledger of 2027-01-01; all new or reworded statements checked against the cached PDFs, equations and figures on page images."
+  "runNote": "Wave 14: mosaic border rule, reference 5 and the multiband-blending link checked against the cached PDF. All other statements are unchanged and carried over from the ledger of wave 13."
 }

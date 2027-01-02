@@ -1,9 +1,9 @@
 {
   "slug": "sift",
   "kind": "algorithm",
-  "verifiedAt": "2027-01-01",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "acdd54c54a2e93d3a10bd9843160ce649d5082cb4f936cdd892c482e674e3540",
+  "pageHash": "ae32553d1899f91c2ce7ddf4347c6fb6dafd696d281fa82ca382f4ff07c72d87",
   "sources": [
     {
       "id": "lowe2004-sift",
@@ -64,11 +64,21 @@
       "id": "rosten2006-fast",
       "cacheFile": "docs/papers/.cache/rosten2006-fast.pdf",
       "cacheHash": "40886d4bd0993a48d46ee2e72312b9b79e8e1507ba6120cbe7fcb8d6d00a871c"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.txt",
+      "cacheHash": "2fff4920ba3914df4ec144711c4d1f2f4e35a8e0ebf524d35f7c79ac517cc773"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.pdf",
+      "cacheHash": "f0bfdd16a64c6a940ee65da9808cfacb99cf932a6f405ba3c7298a27fc470863"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 76,
+    "match": 77,
     "derived": 8,
     "mismatch": 2,
     "not-in-source": 3,
@@ -682,6 +692,14 @@
       "sourceLocator": "§5.4, p. 225",
       "sourceId": "alcantarilla2012-kaze",
       "quoteVerified": true
+    },
+    {
+      "id": "w14-1",
+      "claim": "relation feeds_into brown-lowe-panorama-stitching (confidence high)",
+      "sourceQuote": "to extract and match SIFT [Low04] features between all of",
+      "sourceLocator": "§2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -866,5 +884,5 @@
       }
     }
   ],
-  "runNote": "New section \"When to choose SIFT over KAZE\", its relation and its reference verified in wave 11; the rest of the page is unchanged, items carried over from 2026-12-22 (claude-opus-5-6); 2027-01-01: prerequisite local-feature-detection added (the survey covers this page), frontmatter line only, hash refreshed"
+  "runNote": "frontmatter change only (edge to brown-lowe-panorama-stitching) on 2027-01-02: the new relation was checked; other items carried over from 2027-01-01 (claude-opus-5-6)"
 }

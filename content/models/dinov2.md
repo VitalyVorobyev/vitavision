@@ -45,6 +45,10 @@ relations:
     target: roma
     confidence: high
     caution: "RoMa takes its coarse features from a frozen DINOv2 ViT-L/14; fine features come from a separate VGG19."
+  - type: feeds_into
+    target: dinomaly
+    confidence: high
+    caution: "The encoder is the register variant of DINOv2, kept frozen; its middle layers are both the input and the target of the decoder."
 implementations:
   - role: official
     repo: https://github.com/facebookresearch/dinov2

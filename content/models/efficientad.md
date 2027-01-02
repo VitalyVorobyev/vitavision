@@ -120,7 +120,7 @@ Under the paper's clean evaluation protocol (early stopping disabled), MVTec AD 
 
 # Implementations
 
-The paper links no implementation of its own, unlike most of its baselines (AST, DSR, FastFlow, PatchCore, SimpleNet), whose repositories are linked from Appendix B.
+The paper links no implementation of its own. Appendix B links the code used for most of its baselines: the authors' repositories for AST, DSR, PatchCore and SimpleNet, and anomalib for FastFlow.
 
 # Assessment
 

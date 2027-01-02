@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "b7af8d41205ba918281e4bcd4494c26a34b9a95dbdaba981309939b3099c1aea",
+  "pageHash": "10486e15abf1004424220acf6fb56a2fae325237741defc2cb26bd74b5a53801",
   "sources": [
     {
       "id": "ronneberger2015-unet",
@@ -49,11 +49,21 @@
       "id": "nie2023-udis-plus-plus",
       "cacheFile": "docs/papers/.cache/nie2023-udis-plus-plus.pdf",
       "cacheHash": "382b075005c1fc4d7ab145bcabd46dbb000cf82ccf4c0fd0056a4144473a7950"
+    },
+    {
+      "id": "zavrtanik2021-draem",
+      "cacheFile": "docs/papers/.cache/zavrtanik2021-draem.txt",
+      "cacheHash": "a3ff7ec1f771737a810455f4b33855690f9c3c097d6598e9d4584e7dde918b02"
+    },
+    {
+      "id": "zavrtanik2021-draem",
+      "cacheFile": "docs/papers/.cache/zavrtanik2021-draem.pdf",
+      "cacheHash": "6836e5fdf46f3aa8f2f4dc2d016170b14d627c751eb9d38d72fda71d7526cbc2"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 49,
+    "match": 50,
     "derived": 6,
     "mismatch": 0,
     "not-in-source": 0,
@@ -451,6 +461,14 @@
       "sourceLocator": "UDIS++ §3.2.2",
       "sourceId": "nie2023-udis-plus-plus",
       "quoteVerified": true
+    },
+    {
+      "id": "w15-1",
+      "claim": "relation feeds_into draem (confidence medium); caution: Only the second of two networks, the one that outputs the mask; the paper calls it U-Net-like",
+      "sourceQuote": "uses U-Net [21]-like",
+      "sourceLocator": "DRAEM §3.2",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -584,5 +602,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "frontmatter change only (edge to udis-plus-plus) on 2027-01-02: the new relation was checked; other items carried over from 2027-01-01 (claude-opus-5-6)"
+  "runNote": "frontmatter changes only on 2027-01-02 (edges to udis-plus-plus and draem): the new relations were checked against the target papers; other items carried over from 2027-01-01 (claude-opus-5-6)"
 }

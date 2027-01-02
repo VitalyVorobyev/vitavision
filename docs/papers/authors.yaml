@@ -72,6 +72,10 @@
 - id: A5051250767
   name: "Alec Radford"
 
+- id: A5071586864
+  name: "Aleksandr Setkov"
+  orcid: "0000-0002-1714-7389"
+
 - id: A5091863515
   name: "Aleksandr Y. Aravkin"
   orcid: "0000-0002-1875-1801"
@@ -222,6 +226,10 @@
 - id: A5005577303
   name: "Andy Zeng"
   orcid: "0000-0002-4319-2159"
+
+- id: A5054523625
+  name: "Angélique Loesch"
+  orcid: "0000-0001-5427-3010"
 
 - id: A5031829458
   name: "Angelos Katharopoulos"
@@ -650,6 +658,9 @@
   name: "Christopher Zach"
   orcid: "0000-0003-2840-6187"
 
+- id: A5102972645
+  name: "Chun-Liang Li"
+
 - id: A5065235694
   name: "Chung-Ching Lin"
   orcid: "0000-0003-3296-9062"
@@ -993,6 +1004,9 @@
 - id: A5100403556
   name: "Fan Zhang"
 
+- id: A5033847087
+  name: "Fang Chen"
+
 - id: A5092005408
   name: "Federico Lebrón"
 
@@ -1186,6 +1200,9 @@
 - id: A5101867078
   name: "Han Hu"
 
+- id: A5166049778
+  name: "Hang Chen"
+
 - id: A5100341885
   name: "Hang Su"
   orcid: "0000-0001-8294-6315"
@@ -1197,6 +1214,10 @@
 - id: A5026298167
   name: "Hanqi Zhuang"
   orcid: "0000-0002-6739-111X"
+
+- id: A5000355861
+  name: "Hanqiu Deng"
+  orcid: "0009-0000-9730-9159"
 
 - id: A5102969395
   name: "Hany Farid"
@@ -1267,6 +1288,10 @@
 - id: A5064208112
   name: "Homer Walke"
 
+- id: A5018740222
+  name: "Hongen Liao"
+  orcid: "0000-0003-3847-9347"
+
 - id: A5011359067
   name: "Horst Bischof"
   orcid: "0000-0002-9096-6671"
@@ -1275,9 +1300,16 @@
   name: "Hu Xu"
   orcid: "0000-0003-3436-2600"
 
+- id: A5102747823
+  name: "Huaiyuan Zhang"
+
 - id: A5032644449
   name: "Hugo Touvron"
   orcid: "0000-0003-1678-392X"
+
+- id: A5100778076
+  name: "Huiqi Li"
+  orcid: "0000-0002-8720-3374"
 
 - id: A5059021869
   name: "Hujun Bao"
@@ -1433,6 +1465,10 @@
   name: "Jia Deng"
   orcid: "0000-0001-9594-4554"
 
+- id: A5101660405
+  name: "Jia Guo"
+  orcid: "0000-0002-4449-6867"
+
 - id: A5101825497
   name: "Jialin Wu"
   orcid: "0000-0003-4684-5212"
@@ -1481,6 +1517,9 @@
   name: "Jiashi Feng"
   orcid: "0000-0001-6843-0064"
 
+- id: A5101811199
+  name: "Jiawei Yu"
+
 - id: A5004558416
   name: "Jie Lei"
   orcid: "0000-0002-3429-4436"
@@ -1513,9 +1552,17 @@
   name: "Jingwei Huang"
   orcid: "0000-0003-0356-6002"
 
+- id: A5002289527
+  name: "Jinsung Yoon"
+  orcid: "0000-0002-5481-5171"
+
 - id: A5042838206
   name: "Jinwoo Choi"
   orcid: "0000-0003-2363-501X"
+
+- id: A5134927000
+  name: "Jinye Gan"
+  orcid: "0009-0000-9237-2167"
 
 - id: A5007656938
   name: "Jiří Matas"
@@ -1699,6 +1746,9 @@
   name: "Juyang Weng"
   orcid: "0000-0003-1383-3872"
 
+- id: A5127822708
+  name: "Kai Yang"
+
 - id: A5100323983
   name: "Kai Zhang"
   orcid: "0000-0002-6319-3722"
@@ -1782,6 +1832,10 @@
 
 - id: A5041104358
   name: "Kevin Sayed"
+
+- id: A5072573916
+  name: "Kihyuk Sohn"
+  orcid: "0000-0003-4303-8319"
 
 - id: A5060719444
   name: "Kilian Batzner"
@@ -1872,6 +1926,12 @@
   name: "Lawrence R. Chen"
   orcid: "0000-0002-3760-4719"
 
+- id: A5127819401
+  name: "Lei Cui"
+
+- id: A5100667506
+  name: "Lei Qi"
+
 - id: A5115604378
   name: "Lei Zhang"
   orcid: "0000-0003-1326-7874"
@@ -1906,9 +1966,18 @@
 - id: A5033313836
   name: "Liliane Momeni"
 
+- id: A5166049782
+  name: "Linao Han"
+
+- id: A5166049781
+  name: "Linghao Sun"
+
 - id: A5101529103
   name: "Lisa Lee"
   orcid: "0000-0001-5058-9464"
+
+- id: A5110033355
+  name: "Liwei Wu"
 
 - id: A5026314250
   name: "Liyiming Ke"
@@ -2030,6 +2099,10 @@
 - id: A5085167941
   name: "Martin Urban"
   orcid: "0000-0003-3121-221X"
+
+- id: A5001632955
+  name: "Matej Kristan"
+  orcid: "0000-0002-4252-4342"
 
 - id: A5061634216
   name: "Mathieu Aubry"
@@ -2290,6 +2363,10 @@
 
 - id: A5090428190
   name: "Nils Schönherr"
+
+- id: A5017999137
+  name: "Niv Cohen"
+  orcid: "0000-0003-0202-675X"
 
 - id: A5103122635
   name: "Noah Brown"
@@ -2709,6 +2786,10 @@
 - id: A5089972944
   name: "Roman Ring"
 
+- id: A5066227075
+  name: "Romaric Audigier"
+  orcid: "0000-0002-4757-2052"
+
 - id: A5072304825
   name: "Ronghang Hu"
   orcid: "0000-0002-5060-9485"
@@ -2722,6 +2803,9 @@
 
 - id: A5021094235
   name: "Rudra P. K. Poudel"
+
+- id: A5078304976
+  name: "Rui Zhao"
 
 - id: A5112901893
   name: "Ruoming Pang"
@@ -2861,6 +2945,9 @@
 - id: A5049491241
   name: "Shengfeng Pan"
 
+- id: A5073559020
+  name: "Shenghua Gao"
+
 - id: A5068195118
   name: "Shibo He"
   orcid: "0000-0002-1505-6766"
@@ -2879,6 +2966,10 @@
 - id: A5006168104
   name: "Shoubhik Debnath"
 
+- id: A5005294764
+  name: "Shuai Lu"
+  orcid: "0000-0002-3532-7498"
+
 - id: A5039387461
   name: "Shuaicheng Liu"
   orcid: "0000-0002-8815-5335"
@@ -2886,6 +2977,9 @@
 - id: A5013238521
   name: "Shuangrui Ding"
   orcid: "0000-0001-7033-774X"
+
+- id: A5166049780
+  name: "Shunyi Wu"
 
 - id: A5004644695
   name: "Shuran Song"
@@ -3114,6 +3208,10 @@
   name: "Thomas De Kerf"
   orcid: "0000-0002-9368-3060"
 
+- id: A5073736042
+  name: "Thomas Defard"
+  orcid: "0000-0003-1225-7092"
+
 - id: A5025691113
   name: "Thomas Kipf"
   orcid: "0000-0003-4486-409X"
@@ -3207,6 +3305,10 @@
 - id: A5043222506
   name: "Tomáš Pajdla"
   orcid: "0000-0001-6325-0072"
+
+- id: A5101265241
+  name: "Tomas Pfister"
+  orcid: "0009-0004-4088-8718"
 
 - id: A5067498868
   name: "Tomasz Malisiewicz"
@@ -3330,6 +3432,9 @@
   name: "Wangmeng Zuo"
   orcid: "0000-0002-3330-783X"
 
+- id: A5100318161
+  name: "Wei Li"
+
 - id: A5100641142
   name: "Wei Liu"
   orcid: "0000-0002-7409-0948"
@@ -3337,6 +3442,9 @@
 - id: A5057246165
   name: "Wei Yang"
   orcid: "0000-0003-0332-2649"
+
+- id: A5100743164
+  name: "Weihang Zhang"
 
 - id: A5100415460
   name: "Weijun Wang"
@@ -3348,6 +3456,9 @@
 - id: A5101827340
   name: "Wenhai Wang"
   orcid: "0000-0002-2418-3134"
+
+- id: A5068682196
+  name: "Wenqiao Li"
 
 - id: A5100665053
   name: "Wenyu Liu"
@@ -3370,6 +3481,12 @@
 - id: A5100329991
   name: "Xi Chen"
   orcid: "0000-0002-8566-2358"
+
+- id: A5103001450
+  name: "Xiang Li"
+
+- id: A5100389037
+  name: "Xiang Wang"
 
 - id: A5100362465
   name: "Xiangyu Zhang"
@@ -3408,13 +3525,24 @@
   name: "Ximiao Zhang"
   orcid: "0000-0002-6450-0915"
 
+- id: A5127819015
+  name: "Xin Lu"
+  orcid: "0000-0002-6587-1152"
+
 - id: A5037191476
   name: "Xinggang Wang"
   orcid: "0000-0001-6732-7823"
 
+- id: A5100328581
+  name: "Xingyu Li"
+
 - id: A5101507596
   name: "Xinlei Chen"
   orcid: "0000-0001-5233-8335"
+
+- id: A5052481491
+  name: "Xinyi Le"
+  orcid: "0000-0003-0318-9497"
 
 - id: A5085431435
   name: "Xiuzhuang Zhou"
@@ -3445,6 +3573,7 @@
 - id: A5100749028
   name: "Yang Zou"
   orcid: "0000-0001-6150-6126"
+  mergedInto: A5102871171
 
 - id: A5029760000
   name: "Yanghao Li"
@@ -3476,6 +3605,13 @@
 - id: A5053743638
   name: "Ye Xia"
   orcid: "0000-0002-2313-0102"
+
+- id: A5010057680
+  name: "Ye Zheng"
+
+- id: A5047455929
+  name: "Yedid Hoshen"
+  orcid: "0000-0002-0967-4541"
 
 - id: A5016802096
   name: "Yesheng Zhang"
@@ -3528,6 +3664,9 @@
 - id: A5102674055
   name: "You Liang Tan"
 
+- id: A5166049779
+  name: "Yu Cheng"
+
 - id: A5101645258
   name: "Yu Lu"
   orcid: "0000-0003-2378-4971"
@@ -3543,6 +3682,10 @@
 - id: A5101426810
   name: "Yu Xiang"
   orcid: "0000-0001-9431-5131"
+
+- id: A5033085089
+  name: "Yu Zheng"
+  orcid: "0000-0002-1803-8678"
 
 - id: A5027383183
   name: "Yu Zhou"
@@ -3571,6 +3714,9 @@
   name: "Yuheng Kuang"
   orcid: "0009-0005-3185-3836"
 
+- id: A5127787024
+  name: "Yujun Shen"
+
 - id: A5030826237
   name: "Yuke Zhu"
   orcid: "0000-0002-9198-2227"
@@ -3598,6 +3744,10 @@
 - id: A5036319063
   name: "Yury Zemlyanskiy"
 
+- id: A5034378184
+  name: "Yushuang Wu"
+  orcid: "0009-0002-9725-0606"
+
 - id: A5056410851
   name: "Yusuf Aytar"
 
@@ -3620,12 +3770,19 @@
   name: "Zehong Shen"
   orcid: "0000-0002-7232-793X"
 
+- id: A5128999150
+  name: "Zeyu Shi"
+  orcid: "0009-0000-4756-600X"
+
 - id: A5089902230
   name: "Zhaohan Daniel Guo"
 
 - id: A5100423046
   name: "Zhen Zhao"
   orcid: "0000-0003-0044-5512"
+
+- id: A5031429003
+  name: "Zheng Tian"
 
 - id: A5100459168
   name: "Zheng Zhang"
@@ -3652,6 +3809,10 @@
 
 - id: A5102204147
   name: "Zhiyan Zhao"
+
+- id: A5113315332
+  name: "Zhiyuan You"
+  orcid: "0009-0006-8546-3478"
 
 - id: A5034560865
   name: "Zhuoran Shen"

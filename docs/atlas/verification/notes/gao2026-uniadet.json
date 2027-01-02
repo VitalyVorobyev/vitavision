@@ -1,0 +1,659 @@
+{
+  "slug": "gao2026-uniadet",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "25a7ba89a4df11ffa51792a068b515a0fe75d76c4a9d0cdfe315648e9ed8f99a",
+  "sources": [
+    {
+      "id": "gao2026-uniadet",
+      "cacheFile": "docs/papers/.cache/gao2026-uniadet.txt",
+      "cacheHash": "abc1f5c2d90e3c7b584dbbec844b487c1826f2b389082b5bbb468867ecbbc0da"
+    },
+    {
+      "id": "gao2026-uniadet",
+      "cacheFile": "docs/papers/.cache/gao2026-uniadet.html",
+      "cacheHash": "0d8010a28b3666e21985f8918c4d63b05852f66da4c5c06cf07abeec66e67394"
+    },
+    {
+      "id": "gao2026-uniadet",
+      "cacheFile": "docs/papers/.cache/gao2026-uniadet.pdf",
+      "cacheHash": "e8e75985fab369df36d5ebfe8d93d5c3439844a56ddc1e8f24be4ff3632479f6"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 58,
+    "derived": 6,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "No dataset-specific fine-tuning, zero- and few-shot",
+      "sourceQuote": "following zero- and few-shot paradigms without any dataset-specific fine-tuning",
+      "sourceLocator": "Abstract",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Base data set with masks and image labels",
+      "sourceQuote": "anomaly mask and image-level label, respectively",
+      "sourceLocator": "§3",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "k in {1, 2, 4} normal images",
+      "sourceQuote": "is available for each target class",
+      "sourceLocator": "§3",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Trained on VisA test data, evaluated elsewhere; MVTec test data for VisA",
+      "sourceQuote": "from VisA and evaluate zero-/few-shot performance on other datasets",
+      "sourceLocator": "§4.1",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Medical benchmarks zero-shot only",
+      "sourceQuote": "only evaluate zero-shot on brain tumor detection",
+      "sourceLocator": "§4.1",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Pixel AUPR stressed because of the imbalance",
+      "sourceQuote": "emphasize that pixel AUPR is more suitable for anomaly segmentation",
+      "sourceLocator": "§4.1",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The text encoder yields a two-class weight matrix",
+      "sourceQuote": "The text encoder then generates a two-class weight matrix",
+      "sourceLocator": "§3.1, Eq. 2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Eqs. 3-4: softmax of cosine similarities over tau",
+      "sourceQuote": "denotes cosine similarity and",
+      "sourceLocator": "§3.1, Eqs. 3-4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 5: W is learned directly",
+      "sourceQuote": "directly by learning it, thereby removing the text encoder and all associated textual components entirely",
+      "sourceLocator": "§3.1, Eq. 5",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 7: separate weights for classification and segmentation",
+      "sourceQuote": "decouple the single shared weight",
+      "sourceLocator": "§3.2, Eq. 7",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 8: a pair of weights per layer",
+      "sourceQuote": "the decoupled formulation (Eq. 7 ) at the",
+      "sourceLocator": "§3.3, Eq. 8",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Blocks {12, 15, 18, 21, 24}",
+      "sourceQuote": "blocks {12, 15, 18, 21, 24}. When learning the decoupling",
+      "sourceLocator": "Supp. §7",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Cross-entropy for the classification weights, Focal and Dice for segmentation",
+      "sourceQuote": "using Focal and Dice losses for local patch anomaly segmentation",
+      "sourceLocator": "§3.5",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Class-aware augmentation: grid mosaic and grid cropping",
+      "sourceQuote": "including Grid Mosaic and Grid Cropping",
+      "sourceLocator": "Supp. §6",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 9: one minus cosine similarity to the nearest neighbour",
+      "sourceQuote": "is computed by cosine distance between the query feature and its nearest neighbor in",
+      "sourceLocator": "§3.4, Eq. 9 (read on the rendered page)",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 10: simple average over scales",
+      "sourceQuote": "multi-scale few-shot predictions using a simple average to obtain the final few-shot anomaly map",
+      "sourceLocator": "§3.4, Eq. 10",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 11: fusion with the zero-shot map",
+      "sourceQuote": "is a balance factor that controls the trade-off between zero-shot and few-shot predictions",
+      "sourceLocator": "§3.4, Eq. 11 (read on the rendered page)",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 12: image score from the zero-shot score and the map maximum",
+      "sourceQuote": "fusing the zero-shot score and the maximum value of the few-shot anomaly map",
+      "sourceLocator": "§3.4, Eq. 12 (read on the rendered page)",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Both fusion weights 0.5",
+      "sourceQuote": "to 0.5 as default",
+      "sourceLocator": "§3.5",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Zero-shot image score fused with the maximum of the zero-shot map (as corrected)",
+      "sourceQuote": "we also fuse the zero-shot score",
+      "sourceLocator": "§3.5",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "\"almost no additional inference time\" (as corrected)",
+      "sourceQuote": "almost no additional inference time when extending from zero-shot to one-shot",
+      "sourceLocator": "§4.2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C1 quote",
+      "sourceQuote": "prompts and encoders are unnecessary for zero-shot AD",
+      "sourceLocator": "§1",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C2 quote",
+      "sourceQuote": "effectively mitigating the learning conflict between different feature manifolds and substantially improving AD performance",
+      "sourceLocator": "§1",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C3 quote",
+      "sourceQuote": "is the first to outperform full-shot state-of-the-art",
+      "sourceLocator": "§1",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "0.002M learnable parameters",
+      "sourceQuote": "only 0.002M learnable parameters",
+      "sourceLocator": "Abstract",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "about 0.001M",
+      "sourceQuote": "0.001M learnable parameters",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "10,000x and 300x",
+      "sourceQuote": "ber of learnable parameters of our UniADet is reduced by",
+      "sourceLocator": "§4.2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Table 4, CLIP zero-shot 342.9 + 1.5e-3, 15.7 ms",
+      "sourceQuote": "342.9 + 1.5e-3 15.7",
+      "sourceLocator": "Table 4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Table 4, CLIP one-shot 22.4 ms",
+      "sourceQuote": "342.9 + 1.5e-3 22.4",
+      "sourceLocator": "Table 4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Table 4, DINOv3 303.2 + 2.0e-3, 41.9 and 48.4 ms",
+      "sourceQuote": "303.2 + 2.0e-3 41.9",
+      "sourceLocator": "Table 4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "98.7 against 99.6 on MVTec, 90.3 against 89.3 on Real-IAD",
+      "sourceQuote": "(98.7% vs. 99.6% in I-AUROC on MVTec)",
+      "sourceLocator": "§4.3",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Table 6, UniADet 4-shot",
+      "sourceQuote": "98.7 / 65.4 96.9 / 45.2 90.3 / 48.5",
+      "sourceLocator": "Table 6",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Table 6, Dinomaly",
+      "sourceQuote": "99.6 / 69.3 98.7 / 53.2 89.3 / 42.8",
+      "sourceLocator": "Table 6",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Some defects are only defined relative to a reference",
+      "sourceQuote": "to specific normal reference images",
+      "sourceLocator": "§3.4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "15 epochs, learning rate 0.001",
+      "sourceQuote": "learning rate of 0.001, and report the experimental results based on the 15th model",
+      "sourceLocator": "Supp. §7",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "KSDD values 96.3/83.4, 91.6/59.5, 91.0/64.5",
+      "sourceQuote": "96.3 , 83.4 91.6 , 59.5 91.0 , 64.5",
+      "sourceLocator": "Table 2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Real-IAD I-AUROC 78.6 and 82.5",
+      "sourceQuote": "78.6 , 76.7 82.5 , 80.3 81.2 , 79.3",
+      "sourceLocator": "Table 2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Real-IAD P-AUPR 33.6 to 43.1",
+      "sourceQuote": "96.6 , 33.6 97.7 , 43.1 97.5 , 41.6",
+      "sourceLocator": "Table 2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Medical image level 96.7/96.7 against 93.3/94.5",
+      "sourceQuote": "96.7 , 96.7 93.1 , 94.5 93.3 , 94.5",
+      "sourceLocator": "Table 3",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table 2 image-level means",
+      "sourceQuote": "89.6 , 90.2 91.6 , 90.4 91.3, 87.1 91.7 , 88.3",
+      "sourceLocator": "Table 2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Table 8: last block 89.9 / 35.4",
+      "sourceQuote": "{24} 0 89.9 / 35.4",
+      "sourceLocator": "Table 8",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Table 8: five blocks 92.4 / 42.8",
+      "sourceQuote": "{12, 15, 18, 21, 24} 0 92.4 / 42.8 88.0 / 28.0",
+      "sourceLocator": "Table 8",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "518x518 and 512x512",
+      "sourceQuote": "resize images to 518",
+      "sourceLocator": "Supp. §7",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Class-agnostic augmentation hurts",
+      "sourceQuote": "class-agnostic augmentation strategy",
+      "sourceLocator": "§4.4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "One H20 GPU, batch size 1",
+      "sourceQuote": "performed on one H20 GPU with batch size 1",
+      "sourceLocator": "§4.2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Shallower blocks matter for segmentation",
+      "sourceQuote": "preserved in shallower blocks (e.g., 12 and 15)",
+      "sourceLocator": "§4.4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "UniADet with CLIP against AdaptCLIP 91.6 and 89.6",
+      "sourceQuote": "outperforms SOTA AdaptCLIP [13] (91.6% vs. 89.6%",
+      "sourceLocator": "§4.2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "DINOv2 and DINOv3 as language-free backbones",
+      "sourceQuote": "to highly capable vision foundation models, such as DINOv2 and DINOv3",
+      "sourceLocator": "§4.2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Inspired by PatchCore's bank and WinCLIP's reference association",
+      "sourceQuote": "Inspired by the memory bank in PatchCore",
+      "sourceLocator": "§3.4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "WinCLIP+ stores normal tokens in a bank",
+      "sourceQuote": "pioneered the application of CLIP to few-shot AD by storing normal tokens in a memory bank",
+      "sourceLocator": "§2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Additional modifications degrade CLIP",
+      "sourceQuote": "unnecessary model complexity and potentially degrade the robust, inherent representational capabilities of the original CLIP model",
+      "sourceLocator": "§2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "MetaUAS cannot do zero-shot",
+      "sourceQuote": "it cannot be extended to zero-shot scenarios",
+      "sourceLocator": "§1",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "UniVAD combines several models",
+      "sourceQuote": "This method combines multiple pre-trained models with different functions",
+      "sourceLocator": "§2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table 7 rows",
+      "sourceQuote": "85.4 / 36.4 77.9 / 26.1",
+      "sourceLocator": "Table 7",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 7, one-shot 95.9 / 54.6",
+      "sourceQuote": "95.9 / 54.6 91.3 / 32.5",
+      "sourceLocator": "Table 7",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "One-shot 95.6 I-AUROC, 98.5 P-AUROC",
+      "sourceQuote": "98.5% P-AUROC in Tab",
+      "sourceLocator": "§4.3",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Supp. §7 uses DINOv2R ViT-L/14",
+      "sourceQuote": "DINOv2R ViT-L/14",
+      "sourceLocator": "Fig. 5; Supp. §7",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Captions of Tables 2 and 10 say DINOv2-R ViT-L/16",
+      "sourceQuote": "DINOv2-R ViT-L/16 and DINOv3 ViT-L/16, respectively",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c059",
+      "claim": "Eq. 8 with two tasks, five blocks, two vectors of dimension 768 or 1024 has 15,360 or 20,480 parameters",
+      "sourceQuote": "blocks {12, 15, 18, 21, 24}. When learning the decoupling",
+      "sourceLocator": "Eq. 8; Supp. §7",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "2 x 5 x 2 x 768 = 15,360; 2 x 5 x 2 x 1024 = 20,480. The printed 1.5e-3 M equals one pair of vectors (1,536). The authors' README states the same correction."
+    },
+    {
+      "id": "c060",
+      "claim": "Corrected reduction factors about 1,800x and 40x",
+      "sourceQuote": "342.9 + 1.5e-3 15.7",
+      "sourceLocator": "Table 4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "27 M / 0.0154 M = 1,758; 0.6 M / 0.0154 M = 39."
+    },
+    {
+      "id": "c061",
+      "claim": "Table 6 cells are I-AUROC / P-AUPR",
+      "sourceQuote": "97.6 / 63.1 95.2 / 42.1 88.7 / 48.4",
+      "sourceLocator": "Table 6 against Table 5",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "97.6, 95.2, 88.7 and 63.1, 42.1, 48.4 are the DINOv2-R I-AUROC and P-AUPR of Table 5."
+    },
+    {
+      "id": "c062",
+      "claim": "The 7% margin is against Bayes-PFL; AdaCLIP is 2.9 points below",
+      "sourceQuote": "from 40.2% to 47.4%). This empirically demonstrates that",
+      "sourceLocator": "§4.2; Table 2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "Table 2 P-AUPR means: AdaCLIP 44.5, AdaptCLIP 43.5, Bayes-PFL 40.2, UniADet with DINOv3 47.4."
+    },
+    {
+      "id": "c063",
+      "claim": "Logical anomalies are not evaluated",
+      "sourceQuote": "benchmarks with zero-shot and few-shot: MVTec",
+      "sourceLocator": "§4.1",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "The six industrial sets do not include MVTec LOCO; the word 'logical' does not occur in the text."
+    },
+    {
+      "id": "c064",
+      "claim": "The bank holds every patch, no coreset",
+      "sourceQuote": "Inspired by the memory bank in PatchCore",
+      "sourceLocator": "§3.4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "The bank size is K·HW/P² by d; 'coreset' and 'subsampling' do not occur in the paper."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c065",
+      "claim": "mean CLIP-based image AUROC on KSDD and Real-IAD is lower for the DINO-based variants on KSDD",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "78.6 , 76.7 82.5 , 80.3 81.2 , 79.3",
+      "sourceLocator": "Table 2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "Garbled, and wrong for Real-IAD, where the DINO variants are higher.",
+      "proposedFix": "Separate the two data sets.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/gao2026-uniadet.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "one-shot adds ... little inference time",
+      "location": "Core idea",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "342.9 + 1.5e-3 22.4",
+      "sourceLocator": "Table 4",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "15.7 to 22.4 ms is 43% more, 41.9 to 48.4 ms is 16% more. The paper's own words do not fit its table.",
+      "proposedFix": "Quote the paper and give the table.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/gao2026-uniadet.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "AnomalyCLIP: no registered id or page",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "learns class-agnostic prompt embeddings",
+      "sourceLocator": "§2",
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": true,
+      "note": "zhou2023-anomalyclip is registered and has the page anomalyclip.",
+      "proposedFix": "Name them.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/gao2026-uniadet.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "tau = 0.07, mean over the layers, ViT-L/14 for DINOv2-R in the released code; README correction of the parameter count; licence",
+      "location": "Core idea, Numerical sensitivity, Provenance",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "gao2026-uniadet",
+      "quoteVerified": null,
+      "note": "Read in gaobb/UniADet at 45272f0: models/msdcs.py, test.py, scripts/train.sh, README.md. Attributed in the note.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "repository fact, attributed to the repository and commit in the note",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The printed parameter counts are ten times too low for Eq. 8; the note recorded only that they are inconsistent.",
+      "location": null,
+      "sourceQuote": "only 0.002M learnable parameters",
+      "sourceLocator": "Abstract; Table 4",
+      "sourceId": "gao2026-uniadet",
+      "proposedFix": "Added to Calibration notes, Numerical sensitivity and Provenance.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/gao2026-uniadet.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The zero-shot image score is fused with the maximum of the zero-shot map.",
+      "location": null,
+      "sourceQuote": "we also fuse the zero-shot score",
+      "sourceLocator": "§3.5",
+      "sourceId": "gao2026-uniadet",
+      "proposedFix": "Added to Core idea.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/gao2026-uniadet.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Main text and supplement read, Eqs. 1-12 and Tables 1-8 read as rendered pages; the per-category values of Tables 12-34 were not checked (the note does not quote them). Parameter count, table means and score ranges recomputed. Findings describe the note before correction. Repository read at 45272f0, whose README corrects the parameter count."
+}

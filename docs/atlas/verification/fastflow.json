@@ -1,0 +1,694 @@
+{
+  "slug": "fastflow",
+  "kind": "model",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "7798d37ef328ffdab3301ac1a15580ac149220fb06d742f774eae76b6ce00bf1",
+  "sources": [
+    {
+      "id": "yu2021-fastflow",
+      "cacheFile": "docs/papers/.cache/yu2021-fastflow.txt",
+      "cacheHash": "53a4644f5f9b1067bf315e6ced876107ce338c33b0314247bcb68cf911d0a50b"
+    },
+    {
+      "id": "yu2021-fastflow",
+      "cacheFile": "docs/papers/.cache/yu2021-fastflow.pdf",
+      "cacheHash": "98be38907043af63c9adb936025fb0858d20e74fe455b10fd3d33607c4b43e3e"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.txt",
+      "cacheHash": "33cb8dac2663959f68f8eb17255ba9a7cf3e3898513429b5f921011c13e8cd1d"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.pdf",
+      "cacheHash": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 50,
+    "derived": 8,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "model of normal appearance only; training on normal images",
+      "sourceQuote": "images, while the test set is a mixture of normal images",
+      "sourceLocator": "§4.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "frozen ImageNet-pretrained network, only the flow is trained",
+      "sourceQuote": "with the ImageNet pre-trained weights and their parameters",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "flow maps features to a standard normal; low likelihood is anomalous",
+      "sourceQuote": "hence have lower likelihoods than normal images and the",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "convolutional flow keeps the spatial dimensions, one pass, no sliding window or stored features",
+      "sourceQuote": "end inference of the whole image and directly outputs the",
+      "sourceLocator": "§1; §4.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "one flow per category",
+      "sourceQuote": "unsupervised setting, we train our model for each category",
+      "sourceLocator": "§4.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "CaiT-M48-distilled: input 448, block 40, side 28",
+      "sourceQuote": "CaiT-M48-distilled",
+      "sourceLocator": "Table 6 (rendered page 7)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "DeiT-base-distilled: input 384, block 7, side 24",
+      "sourceQuote": "DeiT-base-distilled",
+      "sourceLocator": "Table 6 (rendered page 7)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "ResNet18 and Wide-ResNet50-2: input 256, blocks 1-3, sides 64, 32, 16",
+      "sourceQuote": "[64, 32, 16]",
+      "sourceLocator": "Table 6",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "20 flow steps for CaiT and DeiT, 8 for the ResNets",
+      "sourceQuote": "20-step flows in CaiT and DeiT and 8-step flows for",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "transformer: one block; ResNet: three scales, one flow each",
+      "sourceQuote": "put these features into three corresponding FastFlow model",
+      "sourceLocator": "§3.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "the three results are averaged",
+      "sourceQuote": "tion and localization results, and finally take the average",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "change of variables, log form, z ~ N(0, I)",
+      "sourceQuote": "We can estimate the log likelihoods for image features",
+      "sourceLocator": "Eqs. 1-2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "one step: ActNorm, channel permutation, split into halves, two affine couplings",
+      "sourceQuote": "one flow step for our FastFlow",
+      "sourceLocator": "Fig. 2(b)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "couplings y_b exp(s1(y_a)) + b1(y_a), then y_a exp(s2(y_b')) + b2(y_b')",
+      "sourceQuote": "one flow step for our FastFlow",
+      "sourceLocator": "Fig. 2(b)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 3: one coupling, no exponential",
+      "sourceQuote": "and each step is formulated as follow",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "subnet: convolution, ReLU, convolution",
+      "sourceQuote": "or 1 × 1 convolution layer for 3 × 3 or 1 × 1 flow, respectively",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "3x3 and 1x1 alternate for DeiT, CaiT, Wide-ResNet50-2; 3x3 only for ResNet18",
+      "sourceQuote": "1 × 1 with DeiT, CaiT and Wide-ResNet50-2, and only use",
+      "sourceLocator": "§4.4",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "hidden width ratio 0.16 for CaiT, 1.0 for Wide-ResNet50-2",
+      "sourceQuote": "FastFlow, we found that using 0.16× number of channels in",
+      "sourceLocator": "§6.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "probabilities summed over channels, bilinear upsampling",
+      "sourceQuote": "we sum the two-dimensional probabilities of each channel",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Adam, learning rate 1e-3, weight decay 1e-5",
+      "sourceQuote": "Adam optimizer with the learning rate of 1e-3 and weight",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "500 epochs, batch size 32",
+      "sourceQuote": "decay of 1e-5. We use a 500 epoch training schedule, and",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "flips and rotation with probabilities 0.5, 0.3, 0.7; some categories do not tolerate them",
+      "sourceQuote": "flip, vertical flip and rotation, with probabilities of 0.5, 0.3",
+      "sourceLocator": "§6.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "only metric AUROC, no threshold; epoch choice not stated",
+      "sourceQuote": "methods is measured by the area under the receiver",
+      "sourceLocator": "§4.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "CaiT-M48 99.4 / 98.5; 3.08 FPS, 9 ms, 14.8 M",
+      "sourceQuote": "+ FastFlow",
+      "sourceLocator": "Table 1 (rendered page 5)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Wide-ResNet50-2 99.3 / 98.1; 21.8 FPS, 34 ms, 41.3 M",
+      "sourceQuote": "+ FastFlow",
+      "sourceLocator": "Table 1 (rendered page 5)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Xeon E5-2680 v4 and GTX 1080 Ti; batch size not stated",
+      "sourceQuote": "CPU E5-2680 V4@2.4GHZ and NVIDIA GeForce GTX",
+      "sourceLocator": "§4.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "alternating kernels 99.3 / 98.1 with 41.3 M, 3x3 only 98.2 / 97.6 with 74.4 M",
+      "sourceQuote": "convolution layers and 3-3 is only using 3 × 3 convolution",
+      "sourceLocator": "Table 5 (rendered page 6)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "features of convolutional networks and vision transformers",
+      "sourceQuote": "extractor and our FastFlow model. We can use an arbitrary network as the feature extractor such as CNN or vision transformer",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Wide-ResNet50-2: PatchCore 99.1 / 98.1 and 5.88 FPS, CFLOW 98.3 / 98.6 and 14.9 FPS",
+      "sourceQuote": "+ Patch Core",
+      "sourceLocator": "Table 1 (rendered page 5)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "missed small anomalies; false detections on hair and dirt",
+      "sourceQuote": "few small and unobvious anomalies. In Figure 6, our method",
+      "sourceLocator": "§7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "lowest image AUROC: toothbrush 94.4, screw 97.8",
+      "sourceQuote": "(94.4 ,98.9)",
+      "sourceLocator": "Table 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "EfficientAD protocol: 96.9 MVTec AD, 93.9 VisA, 79.2 MVTec LOCO",
+      "sourceQuote": "FastFlow 96.9 79.2 93.9 90.0",
+      "sourceLocator": "Table 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "anomalib version, Wide-ResNet50-2, 200 steps, no early stopping on test images",
+      "sourceQuote": "constant training duration (200 steps) that works well on average for all evaluated datasets",
+      "sourceLocator": "App. B.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "PatchCore: nearest neighbour in a stored coreset, no gradient training",
+      "sourceQuote": "maximally representative memory bank of nominal patch-",
+      "sourceLocator": "Abstract; §3.2-3.3",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "PatchCore setting: official code, WideResNet-101, 1 % coreset, 224x224, no centre crop",
+      "sourceQuote": "Specifically, this means setting the coreset subsampling ratio to 1 %, the image size to 224 × 224 pixels",
+      "sourceLocator": "App. B.5",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "PatchCore 98.7 / 94.3 / 80.3 image AUROC",
+      "sourceQuote": "PatchCore 98.7 80.3 94.3 91.1",
+      "sourceLocator": "Table 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "AU-PRO 92.5 / 86.8, AU-sPRO 80.3 (FastFlow)",
+      "sourceQuote": "FastFlow 92.5 86.8 84.2 76.5 80.3 86.5",
+      "sourceLocator": "Table 12",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "AU-PRO 92.7 / 79.7, AU-sPRO 70.4 (PatchCore)",
+      "sourceQuote": "PatchCore 92.7 79.7 64.3 76.6 70.4 80.9",
+      "sourceLocator": "Table 12",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "AU-PRO up to 30 % FPR; AU-sPRO on MVTec LOCO; means over categories",
+      "sourceQuote": "MVTec LOCO, we use the AU-sPRO metric [8], a general-",
+      "sourceLocator": "§4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "latency 17 and 32 ms, throughput 120 and 76 images/s",
+      "sourceQuote": "FastFlow 90.0 86.5 17 120",
+      "sourceLocator": "Table 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "batch size 1 for latency, 16 for throughput, RTX A6000",
+      "sourceQuote": "we report the average runtime of 1000 forward passes with a batch size of 1. We compute the throughput",
+      "sourceLocator": "App. E; §4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "lead on MVTec LOCO from structural anomalies: 84.2 against 64.3; logical 76.5 and 76.6",
+      "sourceQuote": "PatchCore 92.7 79.7 64.3 76.6 70.4 80.9",
+      "sourceLocator": "Table 12",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "large amount of noise in the FastFlow maps",
+      "sourceQuote": "anomaly maps contain a large amount of noise, i.e. false positive detections",
+      "sourceLocator": "App. F",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "ensemble 99.3 and 97.7, 148 ms",
+      "sourceQuote": "PatchCoreEns 99.3 79.4 97.7 92.1",
+      "sourceLocator": "Tables 1-2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "FastFlow at or above PatchCore in both values for CaiT, DeiT, Wide-ResNet50-2",
+      "sourceQuote": "+ Patch Core",
+      "sourceLocator": "Table 1 (rendered page 5)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "3 M values in the 1 % coreset of a scenario with 450 training images",
+      "sourceQuote": "83 + 3",
+      "sourceLocator": "Table 16; App. E",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "PatchCore-25%: 91.0 from 5 images, 95.5 from 16",
+      "sourceQuote": "84.1 ± 0.7 87.2 ± 1.0 91.0 ± 0.9 93.8 ± 0.5 95.5 ± 0.6",
+      "sourceLocator": "Table S5",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "official PatchCore results reproduced, then crop disabled",
+      "sourceQuote": "We are able to reproduce the official results but disable the",
+      "sourceLocator": "§4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation compared_with patchcore (confidence medium)",
+      "sourceQuote": "SPADE and Patch Core perform KNN clustering be",
+      "sourceLocator": "§4.2; Tables 1-2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "early stopping tunes the training duration on test images",
+      "sourceQuote": "scenario-specific tuning of the training duration on test im-",
+      "sourceLocator": "§4; App. B.3",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c013",
+      "claim": "composition f_K after ... after f_1",
+      "sourceQuote": "K transformation blocks. Each transformation block fi con",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "the arrow chain X -> H1 -> ... -> Z gives f_K o ... o f_1; the paper prints the reverse order next to it"
+    },
+    {
+      "id": "c016",
+      "claim": "log-determinant HW sum log|a_c| + sum s1 + sum s2",
+      "sourceQuote": "We can estimate the log likelihoods for image features",
+      "sourceLocator": "Eq. 2; Fig. 2(b)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "equal to slogdet of the autograd Jacobian to 1e-14 for 2-7 channels, maps from 1x1 to 3x4, kernels 1 and 3"
+    },
+    {
+      "id": "c021",
+      "claim": "snippet: flow_step and flow_step_inverse",
+      "sourceQuote": "one flow step for our FastFlow",
+      "sourceLocator": "Fig. 2(b)",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "run as printed: equal to an independent version from the page equations, inverse error below 3e-15, log-determinant as above; odd channels, 1x1 maps, batches, inputs of 1e6 pass; one channel raises RuntimeError, outside the stated C >= 2; input not modified; gradients finite"
+    },
+    {
+      "id": "c023",
+      "claim": "1/2 sum z^2 is -log p_Z without constant; typical log p_Z about -1090 at 768 channels, exponential 0 in double precision",
+      "sourceQuote": "likelihood can be used as the anomaly score",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "-384 log(2 pi) - 384 = -1089.7; exp is 0.0 in float64. The page marks the map as a convention outside the paper"
+    },
+    {
+      "id": "c024",
+      "claim": "training loss 1/2 |z|^2 - log|det|, constant CHW/2 log 2pi dropped",
+      "sourceQuote": "model and adjust the loss function accordingly",
+      "sourceLocator": "§3.3; Eq. 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "negative of Eq. 2 with the Gaussian density; the paper states no loss, as the page says"
+    },
+    {
+      "id": "c047",
+      "claim": "PatchCore ahead in detection on all three; about half the time per image for FastFlow",
+      "sourceQuote": "PatchCore 32.0 31.5",
+      "sourceLocator": "Tables 2, 17",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "16.5 / 32.0 = 0.52"
+    },
+    {
+      "id": "c049",
+      "claim": "order on MVTec AD depends on the localisation metric",
+      "sourceQuote": "FastFlow 71.6 63.4 64.5 49.1 56.8 63.9",
+      "sourceLocator": "Tables 12-14",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "92.5 / 92.7 (AU-PRO 30 %), 71.6 / 68.6 (AU-PRO 5 %), 72.1 / 74.1 (AUROC 5 %)"
+    },
+    {
+      "id": "c052",
+      "claim": "96.9 is 2.4 points below 99.3",
+      "sourceQuote": "FastFlow 96.9 79.2 93.9 90.0",
+      "sourceLocator": "Table 2; Yu et al., Table 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "99.3 - 96.9 = 2.4"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c059",
+      "claim": "anomalib at 9d1753d and gathierry/FastFlow at 2cf1f2f: Apache-2.0, unofficial; one coupling per step, clamp 2, LayerNorm, Adam 1e-3 / 1e-5, map and maximum; README 96.3 / 97.9, 97.2 and 98.3",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "GitHub API and files at the commits: torch_model.py, lightning_model.py, anomaly_map.py, all_in_one_block.py, both READMEs; all as the page says, and the anomalib header names gathierry as the original code",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API and the files at the pinned commits, 2027-01-02",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c060",
+      "claim": "before correction: FastFlow is \"level\" with PatchCore in localisation on MVTec AD",
+      "location": "When to choose FastFlow over PatchCore",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "FastFlow 71.6 63.4 64.5 49.1 56.8 63.9",
+      "sourceLocator": "Tables 12-14",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "-0.2, +3.0 and -2.0 points by metric",
+      "proposedFix": "say that the order depends on the metric",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c061",
+      "claim": "before correction: the flow size, independent of the number of images, given as an advantage over PatchCore without the sizes",
+      "location": "When to choose FastFlow over PatchCore",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "83 + 3",
+      "sourceLocator": "Table 16",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "3 M stored values at 1 % coreset against 41.3 M flow parameters",
+      "proposedFix": "give both sizes",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c062",
+      "claim": "before correction: PatchCore \"competitive down to 1-5 images\"",
+      "location": "When to choose FastFlow over PatchCore",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "and detection performance with only 5/1 nominal shots",
+      "sourceLocator": "§4.5",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "the passage says that 5 / 1 shots match the full-data results of SPADE, not that they come near PatchCore with all images",
+      "proposedFix": "quote the values of Table S5",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c063",
+      "claim": "before correction: authors \"reproduced its published MVTec AD results\"",
+      "location": "When to choose FastFlow over PatchCore",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "We are able to reproduce the official results but disable the",
+      "sourceLocator": "§4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "no data set named there; the table of the page is without the crop",
+      "proposedFix": "say published results, before the crop was disabled",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The authors of the comparison find much noise (false positive detections) in the FastFlow maps; the page named only its localisation lead.",
+      "location": "When to choose FastFlow over PatchCore",
+      "sourceQuote": "anomaly maps contain a large amount of noise, i.e. false positive detections",
+      "sourceLocator": "App. F",
+      "sourceId": "batzner2023-efficientad",
+      "proposedFix": "add it",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The localisation lead on MVTec LOCO comes from structural anomalies only.",
+      "location": "When to choose FastFlow over PatchCore",
+      "sourceQuote": "PatchCore 92.7 79.7 64.3 76.6 70.4 80.9",
+      "sourceLocator": "Table 12",
+      "sourceId": "batzner2023-efficientad",
+      "proposedFix": "add the split",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "PatchCore was run in its lowest-latency configuration, and FastFlow for 200 steps instead of 500 epochs.",
+      "location": "When to choose FastFlow over PatchCore",
+      "sourceQuote": "single model variant of PatchCore, we use the configuration of PatchCore for which the authors report the lowest latency",
+      "sourceLocator": "App. B.3, B.5",
+      "sourceId": "batzner2023-efficientad",
+      "proposedFix": "state both",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "The coreset percentage behind the PatchCore rate in the FastFlow paper is not given.",
+      "location": "Strengths",
+      "sourceQuote": "+ Patch Core",
+      "sourceLocator": "Table 1",
+      "sourceId": "yu2021-fastflow",
+      "proposedFix": "say so",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Papers read as text and as rendered pages (Fig. 2, Tables 1-8; Batzner Tables 1, 2, 12-14); snippet run as printed against an independent implementation and the autograd Jacobian. Mismatch and omission entries describe the page before correction."
+}

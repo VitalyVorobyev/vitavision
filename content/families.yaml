@@ -32,7 +32,8 @@ families:
   - { id: graph-segmentation, label: "Graph-based segmentation", domain: segmentation, pages: [energy-minimization, alpha-expansion-graph-cuts, graph-cut-segmentation, grabcut-iterative-segmentation, felzenszwalb-graph-segmentation] }
   - { id: semantic-segmentation, label: "Semantic segmentation", domain: segmentation, pages: [fcn-semantic-segmentation, unet-segmentation, deeplab-semantic-segmentation, bisenet, fast-scnn, segformer] }
   - { id: mask-segmentation, label: "Masks and prompts", domain: segmentation, pages: [mask-rcnn, pointrend, maskformer, mask2former, ritm-interactive-segmentation, focalclick, sam, mobilesam] }
-  - { id: anomaly-detectors, label: "Anomaly detection", domain: anomaly-detection, pages: [visual-anomaly-detection, uninformed-students, patchcore, efficientad, asymmetric-student-teacher, anomalyclip] }
+  - { id: anomaly-detectors, label: "Anomalies in feature space", domain: anomaly-detection, pages: [visual-anomaly-detection, spade, padim, cutpaste, patchcore, fastflow, simplenet, winclip, anomalyclip] }
+  - { id: anomaly-reconstruction, label: "Reconstruction and distillation", domain: anomaly-detection, pages: [uninformed-students, draem, reverse-distillation, uniad, asymmetric-student-teacher, efficientad, dinomaly] }
   - { id: convolutional-backbones, label: "Convolutional backbones", domain: representation-learning, pages: [convolutional-neural-network, normalization, alexnet, vgg, googlenet, resnet, mobilenetv2, mobilenetv3, mnasnet, hrnet] }
   - { id: vision-transformers, label: "Vision transformers", domain: representation-learning, pages: [attention-mechanism, positional-encoding, transformer, vit, deit, swin] }
   - { id: self-supervision, label: "Self-supervision & distillation", domain: representation-learning, pages: [self-supervised-learning, knowledge-distillation, dino, dinov2, dinov3, mae] }

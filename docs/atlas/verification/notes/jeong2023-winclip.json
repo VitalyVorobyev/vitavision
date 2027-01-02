@@ -1,0 +1,632 @@
+{
+  "slug": "jeong2023-winclip",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "4b5b4c7fa9b997437d6644adf9155a34c450266935c848d1bf9f20bd1d915c8c",
+  "sources": [
+    {
+      "id": "jeong2023-winclip",
+      "cacheFile": "docs/papers/.cache/jeong2023-winclip.txt",
+      "cacheHash": "6f0c6c9a2bdbb84030eb39583ccb0a9d4920d27a45bc62833035a51018e5dbca"
+    },
+    {
+      "id": "jeong2023-winclip",
+      "cacheFile": "docs/papers/.cache/jeong2023-winclip.html",
+      "cacheHash": "cca0ed16c7d0348faca097eea04916a1a4e4b4adee0ff348c9846b06bf920af6"
+    },
+    {
+      "id": "jeong2023-winclip",
+      "cacheFile": "docs/papers/.cache/jeong2023-winclip.pdf",
+      "cacheHash": "7c8b42bc0a3c5c22fef0550686b8a63be2cd1bb9a9b9c77b3f9184260f4b9d34"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 53,
+    "derived": 11,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Zero-shot and few-normal-shot AC and AS; K = 1 to 4",
+      "sourceQuote": "(K = 1 to 4) and the unexplored zero-shot setups for both",
+      "sourceLocator": "§3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "No tuning for individual cases; no segmentation annotation",
+      "sourceQuote": "models do not require any tuning for individual cases, and",
+      "sourceLocator": "§1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "A list of task-specific text tags is assumed",
+      "sourceQuote": "texts tags, e.g., for objects and relevant defects.",
+      "sourceLocator": "§3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Object names of each data set replace [o]",
+      "sourceQuote": "our experiments, we use the object name words available for both MVTec-AD and VisA per dataset to replace [o].",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C1 compositional prompt ensemble improves zero-shot AC",
+      "sourceQuote": "We introduce a compositional prompt ensemble, which",
+      "sourceLocator": "§1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C2 first to explore language-guided zero-shot AC/AS (authors' claim)",
+      "sourceQuote": "the first to explore language-guided zero-shot anomaly",
+      "sourceLocator": "§1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C3 reference association on multi-scale feature maps",
+      "sourceQuote": "We propose a simple reference association method,",
+      "sourceLocator": "§1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "LAION-400M CLIP with ViT-B/16+ unless otherwise noted, OpenCLIP",
+      "sourceQuote": "CLIP with ViT-B/16+ [16] unless otherwise noted. We apply",
+      "sourceLocator": "§5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "ViT-B/16+: image embeddings 768 to 896, text 512 to 640",
+      "sourceQuote": "of ViT-B/16 [42] with (a) an increased dimension in both image (768 → 896) and text (512 → 640) embeddings, as well",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Standardisation constants, bicubic resize, shorter edge 240",
+      "sourceQuote": "resolution to be 240 for the shorter edge from the re-sizing, to be compatible with ViT-B/16+ in our experiments. This re-sizing",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Square tiles of side L_s, stride at most 0.8 L_s, overlap at least 0.2 L_s, predictions averaged",
+      "sourceQuote": "stride for the sliding is set to 0.8",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 1: softmax over cosine similarities divided by tau",
+      "sourceQuote": "where τ > 0 is the temperature hyperparameter.",
+      "sourceLocator": "§3, Eq. 1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Sign: + is anomaly",
+      "sourceQuote": "cation X → {−, +} where “+” indicates the presence of",
+      "sourceLocator": "§3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Two-class prompts normal [o] / anomalous [o]; one-class score rejected",
+      "sourceQuote": "tion, we also test a one-class design by only using the normal",
+      "sourceLocator": "§4.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "ascore_0 maps R^d to [0,1]",
+      "sourceQuote": "zero-shot scoring model with CPE as ascore0 : Rd → [0, 1]",
+      "sourceLocator": "§4.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Text embeddings averaged per label",
+      "sourceQuote": "pute the average of text embeddings per label to represent the",
+      "sourceLocator": "§4.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "7 normal and 4 anomalous states, 22 templates as listed",
+      "sourceQuote": "Figure 6. Lists of multi-level prompts considered in this paper to construct compositional prompt ensemble.",
+      "sourceLocator": "Fig. 6, p. 12",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Specific state words; 78.1 to 78.9 on VisA, PCB2 51.2 to 56.5",
+      "sourceQuote": "+ specific states 56.5 82.7 70.4 78.9",
+      "sourceLocator": "Table 7",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Multi-crop raises 90.8 to 91.8 and is the headline run",
+      "sourceQuote": "(d) + Multi-crop",
+      "sourceLocator": "Table 3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 2: window feature f(x masked by w_ij), k x k kernel",
+      "sourceQuote": "active area of x after applying each wij , defined by:",
+      "sourceLocator": "§4.2, Eq. 2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Masked patches dropped as in the masked autoencoder",
+      "sourceQuote": "all the masked patches before forwarding them, in a similar",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Window features are class tokens",
+      "sourceQuote": "class tokens which are directly aligned to texts in CLIP",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Stride 1 on the patch grid, 16 pixels",
+      "sourceQuote": "equivalent to stride 16 in pixel-level in case of ViT-B/16+.",
+      "sourceLocator": "§5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Small scale 2x2 patches (32x32), mid 3x3 (48x48)",
+      "sourceQuote": "32×32 in pixels), (b) mid-scale (3×3 in ViT; 48×48), and (c)",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Image scale is the class token of the whole image",
+      "sourceQuote": "image-scale feature (ViT class token capturing image context",
+      "sourceLocator": "§4.2 and Fig. 4",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Patch tokens are not aligned with language (authors' finding and conjecture)",
+      "sourceQuote": "aligned with the language space, leading to a poor dense",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eq. 3: harmonic mean of the scores of the windows that cover a pixel",
+      "sourceQuote": "aggregate multiple scores from all overlapping windows to",
+      "sourceLocator": "§4.2, Eq. 3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Harmonic averaging weights scores towards normality (zero)",
+      "sourceQuote": "improve segmentation by harmonic averaging (3), weighting",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Scales also aggregated by harmonic averaging, no formula",
+      "sourceQuote": "due to self-attention). We also adopt harmonic averaging for",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 4: M_ij = min over r of (1 - <F_ij, r>)/2",
+      "sourceQuote": "store and retrieve the memory features R of D based on the",
+      "sourceLocator": "§4.3, Eq. 4",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Three memories: small window, mid window, penultimate patch tokens",
+      "sourceQuote": "three different features: (a) WinCLIP features at small-scale",
+      "sourceLocator": "§4.3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Eq. 5: mean of the three maps; fused with the language map, operator not written",
+      "sourceQuote": "As a result, WinCLIP+ gets three reference memories:",
+      "sourceLocator": "§4.3, Eq. 5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Eq. 6: ascore_W = (ascore_0 + max M^W)/2",
+      "sourceQuote": "To perform anomaly classification, we combine the maxi-",
+      "sourceLocator": "§4.3, Eq. 6",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Metrics: AUROC, AUPR, F1-max; pAUROC, PRO, F1-max; PRO limit not stated",
+      "sourceQuote": "AUROC (pAUROC) and (b) Per-Region Overlap (PRO) [4]",
+      "sourceLocator": "§5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "SPADE and PaDiM re-implemented, PatchCore official code",
+      "sourceQuote": "for the baseline results, we use our re-implementation of SPADE [7] and PaDiM [8], and adopt the official implementation of",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Mean and deviation over 5 random seeds",
+      "sourceQuote": "marks. We report the mean and standard deviation over 5 random seeds for each measurement.",
+      "sourceLocator": "Table 1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Table 1 rows quoted in the note",
+      "sourceQuote": "WinCLIP (ours) 91.8±0.0 96.5±0.0 92.9±0.0 78.1±0.0 81.2±0.0 79.0±0.0",
+      "sourceLocator": "Table 1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 4 rows quoted in the note",
+      "sourceQuote": "WinCLIP (ours) 85.1±0.0 64.6±0.0 31.7±0.0 79.6±0.0 56.8±0.0 14.8±0.0",
+      "sourceLocator": "Table 4",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 2, many-shot methods",
+      "sourceQuote": "RegAD [14] 4 + agg. 88.2 95.8",
+      "sourceLocator": "Table 2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 3 ablation",
+      "sourceQuote": "(a) One-class 34.2 68.9 83.5",
+      "sourceLocator": "Table 3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Table 5 few-shot AC ablation",
+      "sourceQuote": "Table 5. k-shot AC ablations: MVTec-AD.",
+      "sourceLocator": "Table 5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Table 6 few-shot AS ablation",
+      "sourceQuote": "Table 6. k-shot AS ablations: MVTec-AD.",
+      "sourceLocator": "Table 6",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 8 (main): variants and time per image",
+      "sourceQuote": "Image tiling 77.9 57.5 25.5 1442.1±62.2",
+      "sourceLocator": "Table 8, p. 8",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Time measured on Amazon EC2 G4dn instances",
+      "sourceQuote": "image inference time, measured at Amazon EC2 G4dn instances.",
+      "sourceLocator": "Table 8, p. 8",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Table 9 backbones",
+      "sourceQuote": "ViT-B/16+ 2402 90.8 85.1",
+      "sourceLocator": "Table 9",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Table 8 (Supp.): PatchCore on CLIP features",
+      "sourceQuote": "patch-token features, namely as referred as FP (Section 4.3 of the main text). The results confirm the effectiveness of (a)",
+      "sourceLocator": "Supp. B",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Reference anomalies: metal nut flipped upside-down",
+      "sourceQuote": "down”, which can only be identified relatively from a normal",
+      "sourceLocator": "§4.3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Logical, tiny, harmless-deviation and boundary failures",
+      "sourceQuote": "second major factor refers to tiny defect illustrated in Figure 11(b), such as the ones in carpet, wood, capsule, macaroni1. We",
+      "sourceLocator": "Supp. C, Fig. 11",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Low-shot segmentation is still not solved, F1-max below 60%",
+      "sourceQuote": "across thresholds. Thus we acknowledge that the low-shot anomaly segmentation is still not solved since our best model only",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "relation clip feeds_into winclip (confidence high)",
+      "sourceQuote": "models, we build on top of it. Previously, CLIP-based meth-",
+      "sourceLocator": "§1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "relation patchcore compared_with winclip (confidence medium)",
+      "sourceQuote": "upon the state-of-the-art PatchCore [31] by 9.7% on 1-shot",
+      "sourceLocator": "§5.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "CutPaste quoted as a full-shot number, no relation",
+      "sourceQuote": "4-shot WinCLIP+ is competitive with CutPaste [20], a recent",
+      "sourceLocator": "§5.3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Misprint 5: two tables numbered 8",
+      "sourceQuote": "Table 8. Comparison of few-shot performances on MVTec-AD.",
+      "sourceLocator": "p. 13",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "Input 224 to 240, 196 to 225 tokens; patch grid 15 x 15",
+      "sourceQuote": "196 → 225 tokens); (ii) We note that CLIP models require the square-shaped",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "sqrt(225) = 15 = 240/16"
+    },
+    {
+      "id": "c011",
+      "claim": "Joint dimension not stated; 896 and 640 cannot both be it",
+      "sourceQuote": "image (768 → 896) and text (512 → 640) embeddings, as well",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "Eq. 1 needs equal dimensions; the public OpenCLIP configuration has vision width 896 and joint dimension 640 (repository fact, not in the note)"
+    },
+    {
+      "id": "c020",
+      "claim": "154 normal and 88 anomalous prompts per object",
+      "sourceQuote": "(b) template level. A complete prompt can be composed by replacing the token [c] in a template-level prompt with one of",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "7 x 22 = 154, 4 x 22 = 88"
+    },
+    {
+      "id": "c028",
+      "claim": "196 and 169 windows on a 15 x 15 grid without padding",
+      "sourceQuote": "196 → 225 tokens); (ii) We note that CLIP models require the square-shaped",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "(15-2+1)^2 = 196, (15-3+1)^2 = 169; reproduced by code"
+    },
+    {
+      "id": "c030",
+      "claim": "The image-scale score keeps the pixel order within an image and acts only between images",
+      "sourceQuote": "image-scale feature (ViT class token capturing image context",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "harmonic mean with a constant is monotone in the other scores; run on a 15 x 15 map"
+    },
+    {
+      "id": "c055",
+      "claim": "Eq. 3 divides by the scores; zero is not guarded",
+      "sourceQuote": "more on scores towards normality prediction (zero value).",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "confirmed on the formula"
+    },
+    {
+      "id": "c059",
+      "claim": "Misprint 1: 5.3% on VisA against 3.9 from Table 1",
+      "sourceQuote": "MVTec-AD and by 5.3% on 1-shot VisA. On MVTec-AD,",
+      "sourceLocator": "§5.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "83.8 - 79.9 = 3.9; PCB2 gain 56.5 - 51.2 = 5.3"
+    },
+    {
+      "id": "c060",
+      "claim": "Misprint 2: PatchCore K = 4 column of Table 10 is a copy of K = 2",
+      "sourceQuote": "Table 10. Comparison of anomaly classification (AC) performance in terms of class-wise AUROC on MVTec-AD.",
+      "sourceLocator": "Table 10",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "15 of 15 entries equal, deviations included; class mean 86.31, printed 88.8. No other column is repeated in Tables 10-21"
+    },
+    {
+      "id": "c061",
+      "claim": "Misprint 3: group headers of Table 8 (Supp.) swapped",
+      "sourceQuote": "MVTec-AD (few-shot)",
+      "sourceLocator": "Table 8, p. 13",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "values compared with Tables 1 and 4"
+    },
+    {
+      "id": "c063",
+      "claim": "Misprint 6: means of Tables 11 and 17 exceed the class means by 0.1 to 0.4",
+      "sourceQuote": "Table 17. Comparison of anomaly classification (AC) performance in terms of class-wise AUPR on VisA.",
+      "sourceLocator": "Table 17",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "recomputed for all twelve tables; only Tables 10, 11 and 17 deviate"
+    },
+    {
+      "id": "c064",
+      "claim": "Misprint 7: last layer better than hidden layers does not hold for segmentation at 2 and 4 shots",
+      "sourceQuote": "following observations. First, in case of the ViT-B/16+ backbone, PatchCore performs better with the last layer, which is in",
+      "sourceLocator": "Supp. B",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "93.5 against 93.1, 94.7 against 94.0"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c065",
+      "claim": "Item 8: unclear whether class token or patch tokens feed the zero-shot image-scale map",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "image-scale feature (ViT class token capturing image context",
+      "sourceLocator": "§4.2, Fig. 4",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "Fig. 4 and §4.2 name the class token; patch embeddings go only to PatchAssociation",
+      "proposedFix": "class token stated, §5.4 sentence explained",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "Failure case: misplaced part in cable",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Figure 11. Note that the normal images are shown just for better illustration and are not used in model prediction. The first",
+      "sourceLocator": "Supp. C",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "the paper says \"misplaced axis in cable\"",
+      "proposedFix": "misplaced axis",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "Item 4: AUPR and F1-max of Table 8 (Supp.) differ from Table 1",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "WinCLIP+ (ours) 94.0±1.7",
+      "sourceLocator": "Table 8, p. 13",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "the 2-shot AUPR is 97.0±0.7 in both",
+      "proposedFix": "most AUPR values",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The claim of a lead in all metrics has an exception in Table 1: VisA, 4-shot, F1-max 84.2 (WinCLIP+) against 84.3 (PatchCore).",
+      "location": "# Suspected misprints and inconsistencies",
+      "sourceQuote": "WinCLIP+ outperforms prior works by a wide margin across",
+      "sourceLocator": "§5.1",
+      "sourceId": "jeong2023-winclip",
+      "proposedFix": "item 10 added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "All pages read; equations, tables and Figs. 3, 4, 6, 11 read as rendered pages; every decimal of the note compared with the paper text and all twelve per-class tables recomputed by script; Eqs. 3-4 and the cross-scale step run on synthetic scores. The mismatch findings describe the note before correction."
+}

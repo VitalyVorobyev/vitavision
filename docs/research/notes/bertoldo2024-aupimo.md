@@ -1,6 +1,6 @@
 ---
 paper_id: bertoldo2024-aupimo
-title: "AUPIMO: Redefining Visual Anomaly Detection Benchmarks with High Speed and Low Tolerance"
+title: "AUPIMO: Redefining Anomaly Localization Benchmarks with High Speed and Low Tolerance"
 authors: ["J. P. C. Bertoldo", "D. Ameln", "A. Vaidya", "S. Akçay"]
 year: 2024
 url: https://arxiv.org/pdf/2401.01984
@@ -68,14 +68,14 @@ Precursors, as the paper defines them: $\mathrm{ROC}:t\mapsto(F_s(t),T_s(t))$ an
 
 | target (paper-id or slug) | paper's claim (quote + §) | proposed type | confidence | notes |
 |---|---|---|---|---|
-| MVTec AD IJCV 2021 extension (Bergmann et al., ref [5]) - not registered; and `bergmann2019-mvtec-ad` | "AUROC [10] and AUPRO [5] ... have been used to evaluate anomaly localization, but ... the extreme class imbalance at pixel level inflates the scores" (§1); "Bergmann et al. [4] proposed a ROC-inspired curve called Per-Region Overlap (PRO) ... Notably, AUPRO excludes thresholds yielding FPR values above 30%" (§2) | none (metric vs. dataset paper; no vocabulary type fits) | - | Evidence for the survey page's attribution note: AUPIMO credits PRO to the 2019 CVPR paper [4] and the AUPRO/30% cap to the 2021 IJCV extension [5] (§2, §3.1). That IJCV paper is not registered; ingesting it would let the survey cite the definition directly. |
+| `bergmann2021-mvtec-ad-journal` (IJCV 2021 extension of MVTec AD, ref [5]); and `bergmann2019-mvtec-ad` | "AUROC [10] and AUPRO [5] ... have been used to evaluate anomaly localization, but ... the extreme class imbalance at pixel level inflates the scores" (§1); "Bergmann et al. [4] proposed a ROC-inspired curve called Per-Region Overlap (PRO) ... Notably, AUPRO excludes thresholds yielding FPR values above 30%" (§2) | none (metric vs. dataset paper; no vocabulary type fits) | - | Evidence for the survey page's attribution note: AUPIMO credits PRO to the 2019 CVPR paper [4] and the AUPRO/30% cap to the 2021 IJCV extension [5] (§2, §3.1). That IJCV paper is not registered; ingesting it would let the survey cite the definition directly. |
 | Rafiei et al. 2023 (arXiv:2310.16435) - not registered | "Rafiei et al. [19] ... concluded that the area under the Precision-Recall (PR) curve is a more suitable metric for AD as it is conditioned on the positive class" (§2) | none (no page, no registered paper) | - | Peer metric critique; candidate for a future metrics concept page if >=3 sources exist. |
 | DeSTSeg / IAP (Zhang et al. 2023) - not registered | "Zhang et al. [27] proposed the Instance Average Precision (IAP) ... This alternative recall metric is further used as a validation requirement" (§2) | none | - | Same. |
 | `patchcore`, `efficientad` (benchmarked models) | "despite PatchCore's high performance in many problems, it performs poorly on VisA / Macaroni 2 ... Meanwhile, EfficientAD has a reasonable performance on this dataset" (§5) | none (benchmark data, not a relation between methods) | - | Useful as a Remarks fact (problem-specific model choice), not as an edge. |
 
 # Connections
 
-- Builds on: [bergmann2019-mvtec-ad (PRO), zou2022-visa, batzner2023-efficientad, roth2022-patchcore] as benchmark datasets/models; the metric lineage cites unregistered Bergmann 2021 (IJCV), Rafiei 2023, Zhang 2023 (DeSTSeg).
+- Builds on: [bergmann2019-mvtec-ad (PRO), zou2022-visa, batzner2023-efficientad, roth2022-patchcore] as benchmark datasets/models; the metric lineage cites bergmann2021-mvtec-ad-journal and, not registered, Rafiei 2023, Zhang 2023 (DeSTSeg).
 - Enables: per-image analysis of anomaly localisation; integrated into the anomalib library (footnote 1, §1).
 - Refutes / supersedes: argues AUROC and AUPRO are no longer discriminative on MVTec AD / VisA and that these datasets are "not near-solved" (Abstract); it does not claim to supersede AUPRO for all uses ("high AUPRO ... does not always reflect qualitative performance", Abstract).
 

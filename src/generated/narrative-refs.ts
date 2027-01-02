@@ -345,6 +345,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "From Seeing to Acting"
     },
     {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    },
+    {
       "slug": "where-did-the-inductive-bias-go",
       "title": "Where Did the Inductive Bias Go?"
     }
@@ -809,6 +813,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "from-seeing-to-acting",
       "title": "From Seeing to Acting"
+    },
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
     }
   ],
   "siglip-2": [
@@ -835,18 +843,30 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "foundation-models-for-vision",
       "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
     }
   ],
   "uninformed-students": [
     {
       "slug": "foundation-models-for-vision",
       "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
     }
   ],
   "patchcore": [
     {
       "slug": "foundation-models-for-vision",
       "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
     }
   ],
   "efficientad": [
@@ -855,14 +875,52 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Foundation Models for Vision"
     },
     {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    },
+    {
       "slug": "vision-under-a-latency-budget",
       "title": "Vision Under a Latency Budget"
+    }
+  ],
+  "winclip": [
+    {
+      "slug": "foundation-models-for-vision",
+      "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
     }
   ],
   "anomalyclip": [
     {
       "slug": "foundation-models-for-vision",
       "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "simplenet": [
+    {
+      "slug": "foundation-models-for-vision",
+      "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "dinomaly": [
+    {
+      "slug": "foundation-models-for-vision",
+      "title": "Foundation Models for Vision"
+    },
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
     }
   ],
   "stereo-rectification": [
@@ -965,6 +1023,54 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "from-seeing-to-acting",
       "title": "From Seeing to Acting"
+    }
+  ],
+  "spade": [
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "padim": [
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "fastflow": [
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "reverse-distillation": [
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "asymmetric-student-teacher": [
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "cutpaste": [
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "draem": [
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
+    }
+  ],
+  "uniad": [
+    {
+      "slug": "learning-only-what-is-normal",
+      "title": "Learning Only What Is Normal"
     }
   ],
   "optical-flow": [
@@ -2313,13 +2419,28 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "step": 6
       },
       {
+        "slug": "patchcore",
+        "title": "PatchCore",
+        "step": 6
+      },
+      {
+        "slug": "dinomaly",
+        "title": "Dinomaly",
+        "step": 6
+      },
+      {
+        "slug": "winclip",
+        "title": "WinCLIP",
+        "step": 6
+      },
+      {
         "slug": "visual-anomaly-detection",
         "title": "Visual Anomaly Detection",
         "step": 7
       },
       {
-        "slug": "patchcore",
-        "title": "PatchCore",
+        "slug": "simplenet",
+        "title": "SimpleNet",
         "step": 7
       },
       {
@@ -2441,6 +2562,101 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "pi0",
         "title": "π0",
         "step": 6
+      }
+    ]
+  },
+  "learning-only-what-is-normal": {
+    "title": "Learning Only What Is Normal",
+    "pages": [
+      {
+        "slug": "visual-anomaly-detection",
+        "title": "Visual Anomaly Detection",
+        "step": 1
+      },
+      {
+        "slug": "spade",
+        "title": "SPADE",
+        "step": 2
+      },
+      {
+        "slug": "patchcore",
+        "title": "PatchCore",
+        "step": 2
+      },
+      {
+        "slug": "padim",
+        "title": "PaDiM",
+        "step": 3
+      },
+      {
+        "slug": "fastflow",
+        "title": "FastFlow",
+        "step": 3
+      },
+      {
+        "slug": "uninformed-students",
+        "title": "Uninformed Students",
+        "step": 4
+      },
+      {
+        "slug": "reverse-distillation",
+        "title": "Reverse Distillation",
+        "step": 4
+      },
+      {
+        "slug": "asymmetric-student-teacher",
+        "title": "Asymmetric Student-Teacher (AST)",
+        "step": 4
+      },
+      {
+        "slug": "efficientad",
+        "title": "EfficientAD",
+        "step": 4
+      },
+      {
+        "slug": "cutpaste",
+        "title": "CutPaste",
+        "step": 5
+      },
+      {
+        "slug": "draem",
+        "title": "DRAEM",
+        "step": 5
+      },
+      {
+        "slug": "simplenet",
+        "title": "SimpleNet",
+        "step": 5
+      },
+      {
+        "slug": "uniad",
+        "title": "UniAD",
+        "step": 6
+      },
+      {
+        "slug": "dinov2",
+        "title": "DINOv2",
+        "step": 6
+      },
+      {
+        "slug": "dinomaly",
+        "title": "Dinomaly",
+        "step": 6
+      },
+      {
+        "slug": "clip",
+        "title": "CLIP",
+        "step": 7
+      },
+      {
+        "slug": "winclip",
+        "title": "WinCLIP",
+        "step": 7
+      },
+      {
+        "slug": "anomalyclip",
+        "title": "AnomalyCLIP",
+        "step": 7
       }
     ]
   },

@@ -1,0 +1,472 @@
+{
+  "slug": "spade",
+  "kind": "model",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "b7e6aadd1162f23bdee4dbcd90888414585dc566e654e8e1d62407ffe76ab0b8",
+  "sources": [
+    {
+      "id": "cohen2020-spade",
+      "cacheFile": "docs/papers/.cache/cohen2020-spade.txt",
+      "cacheHash": "71e41d0c789fbeb0d8ecbd6cc7156cb00fbd9522439b107a399769607191b89f"
+    },
+    {
+      "id": "cohen2020-spade",
+      "cacheFile": "docs/papers/.cache/cohen2020-spade.pdf",
+      "cacheHash": "6b230598e1410cd3bc2050115dae93bb91f79b729a9e1233db31d3559019d390"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.txt",
+      "cacheHash": "5d612ba00f51b6bdd69e6047dfa93532b00abc079d1c05377f84b04a7a53abe7"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.pdf",
+      "cacheHash": "f00a3650715b1478784d93be1ad365e9dbb8bcb7381433404bbaa6b227650bed"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.txt",
+      "cacheHash": "33cb8dac2663959f68f8eb17255ba9a7cf3e3898513429b5f921011c13e8cd1d"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.pdf",
+      "cacheHash": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 36,
+    "derived": 5,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "SPADE = Semantic Pyramid Anomaly Detection; uses only normal images",
+      "sourceQuote": "only normal data (but no anomalies) are observed",
+      "sourceLocator": "§1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "keeps the DN2 detector as first stage",
+      "sourceQuote": "first stage of our method is identical with DN2",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "no network is trained or fine-tuned",
+      "sourceQuote": "feature training and can work on very small datasets",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "frozen ImageNet Wide-ResNet-50-2",
+      "sourceQuote": "pre-trained on ImageNet. MVTec images were resized to 256",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "MVTec AD 256 resize and 224 crop; STC 256",
+      "sourceQuote": "STC images were resized to 256",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "f_i = F(x_i), pooled last convolutional layer",
+      "sourceQuote": "features we used the feature vector obtained after global-pooling the last con",
+      "sourceLocator": "§3.1 Eq. 1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "descriptor of 2048 values",
+      "sourceQuote": "on global-pooled features which are 2048 dimensional vectors",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "levels 56x56, 28x28, 14x14, concatenated with equal weights",
+      "sourceQuote": "14), all with equal weights",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "earlier levels keep resolution, later levels add context",
+      "sourceQuote": "Later layers encode lower resolution features which encode more con",
+      "sourceLocator": "§3.4",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "image score d(y), mean squared distance to the K nearest images",
+      "sourceQuote": "nearest normal images",
+      "sourceLocator": "§3.2 Eq. 2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "gallery G over all positions of the K retrieved images",
+      "sourceQuote": "of features at all pixel locations of the K nearest neighbors",
+      "sourceLocator": "§3.3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "pixel score d(y,p), mean over kappa nearest gallery features",
+      "sourceQuote": "is given by the average distance between the features F (y, p) and its",
+      "sourceLocator": "§3.3 Eq. 3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "K = 50 on MVTec AD, K = 1 on STC, kappa = 1",
+      "sourceQuote": "nearest neighbours for the STC experiments",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Gaussian filter, sigma = 4",
+      "sourceQuote": "the results with a Gaussian filter",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "the search is not restricted to the same position; images need not be aligned explicitly",
+      "sourceQuote": "ages, rather than having to explicitly align the images",
+      "sourceLocator": "§3.4",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "fitting extracts and stores the features of every training image; only the test image is processed at test time",
+      "sourceQuote": "At inference, only the features of the target image are",
+      "sourceLocator": "§3.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "thresholds tau and theta have no value or rule",
+      "sourceQuote": "For a given threshold",
+      "sourceLocator": "§3.3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "stage 2 is described for images labelled anomalous",
+      "sourceQuote": "After being labelled as anomalous at the image-level stage",
+      "sourceLocator": "§3.3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "metrics at 256x256 while the crop is 224",
+      "sourceQuote": "256 image resolution, and we used cv2.INTER",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "image AUROC 85.5",
+      "sourceQuote": "Average 67.2 76.2 75.4 83.9 85.5",
+      "sourceLocator": "Table 1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "pixel AUROC 96.0",
+      "sourceQuote": "Average 87 82 74 78 75 77 89 96.0",
+      "sourceLocator": "Table 2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "PRO 91.7, integrated to false-positive rate 0.3",
+      "sourceQuote": "the integral across FPR rates from 0 to 0.3",
+      "sourceLocator": "§4.1; Table 3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "PRO 89.4, 89.6, 87.7 with one level; 91.7 with three",
+      "sourceQuote": "89.38 89.6 87.74 91.7",
+      "sourceLocator": "Table 6",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "ten nearest against ten random: 91.4 / 89.2, Grid 86.3 / 73.2; metric not named",
+      "sourceQuote": "We use here 10 nearest",
+      "sourceLocator": "Table 7",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "STC image AUROC 71.9, ITAE 72.5",
+      "sourceQuote": "67.9 68.0 69.7 71.2 60.9 72.5 71.9",
+      "sourceLocator": "Table 4",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "STC pixel AUROC 89.9",
+      "sourceQuote": "74 76 85 89.9",
+      "sourceLocator": "Table 5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "STC: about 5000 training images, test set subsampled by 5",
+      "sourceQuote": "of STC dataset, we subsampled its training data to roughly 5000 images",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "cost linear in the search set; restricted to the retrieved images",
+      "sourceQuote": "sub-image kNN search to only the K nearest neighbors of the anomalous image",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "7.10 s per image, i7-4710HQ, serial",
+      "sourceQuote": "7.10 0.21 0.23 0.95",
+      "sourceLocator": "Table VII",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "1.4 GB on MVTec AD, 37.0 GB on STC",
+      "sourceQuote": "37.0 - 0.21 5.2",
+      "sourceLocator": "Table VIII",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "0.66 s per image in Roth et al.",
+      "sourceQuote": "0.66",
+      "sourceLocator": "Table 5",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "gallery from K images instead of alignment to one image",
+      "sourceQuote": "flaws i) assume that there are multiple normal parts the object may possibly",
+      "sourceLocator": "§3.3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "pixel search is slow; PatchMatch named, not implemented",
+      "sourceQuote": "PatchMatch [2] method which used locality for significant speedup of the kNN",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "with random rotation and crop: 87.2 and 69.0",
+      "sourceQuote": "(62.1, 27.8) (87.2, 69.0) (92.2, 73.1)",
+      "sourceLocator": "Table VI",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "relation feeds_into padim (confidence medium)",
+      "sourceQuote": "patch embedding vectors are extracted from the first three",
+      "sourceLocator": "§IV-B; §III-A \"similar to one from SPADE [5]\"",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "relation extended_by patchcore (confidence medium)",
+      "sourceQuote": "related to SPADE and PaDiM. SPADE makes use of a",
+      "sourceLocator": "§2; §3.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "snippet: image score, retrieval, gallery, pixel score",
+      "sourceQuote": "nearest normal images",
+      "sourceLocator": "Eqs. 2-3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "run as printed against a loop version written from the equations: K in 1, 5, 50, kappa in 1, 3, 10000, 12 images; equal. Permuted positions score 0. K = 0, kappa = 0 and an empty training set raise ValueError"
+    },
+    {
+      "id": "c021",
+      "claim": "the reference set is the training set of one class; not stated for STC",
+      "sourceQuote": "chosen according to stage 1, or randomly selected",
+      "sourceLocator": "Table 7; §4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "ten random images reach PRO 89.2, which images of other classes would not allow; for STC no statement found"
+    },
+    {
+      "id": "c026",
+      "claim": "one level beats the combination in 8 of 15 classes",
+      "sourceQuote": "80.9 88.0 89.1 86.7",
+      "sourceLocator": "Table 6",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "Grid, Leather, Wood, Hazelnut, Pill, Screw, Toothbrush, Transistor"
+    },
+    {
+      "id": "c031",
+      "claim": "50 x 56 x 56 = 156,800 gallery vectors",
+      "sourceQuote": "we used features from the",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "50*3136 = 156800"
+    },
+    {
+      "id": "c038",
+      "claim": "the gallery carries no position, so a misplaced normal part can score low",
+      "sourceQuote": "of features at all pixel locations of the K nearest neighbors",
+      "sourceLocator": "§3.3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "follows from Eq. 3; shown by the run with permuted positions"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c042",
+      "claim": "SPADE-pytorch at 077c67b: Apache-2.0; top_k 5, distances not squared, one score map per level",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "GitHub API and src/main.py at the commit: default=5, torch.sqrt and pairwise_distance, score maps averaged over layers",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API and the files at the pinned commits, 2027-01-02",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "before correction: \"Fitting stores the pooled descriptor of every normal training image.\"",
+      "location": "Training",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "are computed and stored. At inference, only the features of the target image are",
+      "sourceLocator": "§3.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "the paper stores the features of all training images",
+      "proposedFix": "Fitting extracts and stores the features of every normal training image",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "before correction: \"the method needs no image alignment\"",
+      "location": "Architecture",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "ages, rather than having to explicitly align the images",
+      "sourceLocator": "§3.4",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "only explicit alignment is avoided; PRO drops on non-aligned data (Defard Table VI)",
+      "proposedFix": "so the images need not be aligned explicitly",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The non-aligned result was given without the aligned values, so the size of the drop was not visible.",
+      "location": "Limitations",
+      "sourceQuote": "Average 87 82 74 78 75 77 89 96.0",
+      "sourceLocator": "Tables 2-3",
+      "sourceId": "cohen2020-spade",
+      "proposedFix": "add 96.0 % and 91.7 %",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Papers read as text and as rendered pages; snippets run as printed against an independent implementation. Mismatch, not-in-source and omission entries describe the page before correction."
+}

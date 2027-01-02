@@ -1,0 +1,677 @@
+{
+  "slug": "zhang2026-logico",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "7c8c693d9ceab35374b31834207f597c3d30993ce235bc60b02768251f0db88f",
+  "sources": [
+    {
+      "id": "zhang2026-logico",
+      "cacheFile": "docs/papers/.cache/zhang2026-logico.txt",
+      "cacheHash": "a7513ad1f698c26fd640e6360ea43cbed1439d37c0648c802d4f6e452adb4e96"
+    },
+    {
+      "id": "zhang2026-logico",
+      "cacheFile": "docs/papers/.cache/zhang2026-logico.html",
+      "cacheHash": "b4f50431e021ff90e1b5184a71bf847eaf57b9455a81331d678e255d59539e30"
+    },
+    {
+      "id": "zhang2026-logico",
+      "cacheFile": "docs/papers/.cache/zhang2026-logico.pdf",
+      "cacheHash": "276af3ec6b4b395818e4674511907278508326da4a208270820267c63cd914f5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 62,
+    "derived": 4,
+    "mismatch": 4,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Structural anomalies: unseen local visual patterns",
+      "sourceQuote": "characterized by unseen local visual patterns, such as scratches, breakage, and stains",
+      "sourceLocator": "§1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Logical anomalies: invalid configurations",
+      "sourceQuote": "represent invalid configurations that deviate from production flows or assembly requirements",
+      "sourceLocator": "§1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Input 512x512 for segmentation and detection",
+      "sourceQuote": "resolution of 512×512 for both semantic segmentation and anomaly detection",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "MVTec-LOCO 3,644 images, five categories",
+      "sourceQuote": "comprising 3,644 images across five categories",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "MVTec-AD 5,354 images, 15 products",
+      "sourceQuote": "5,354 images across 15 industrial products",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "VisA 10,821 images, 12 products",
+      "sourceQuote": "10,821 images across 12 products",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Real-IAD 151,050 images, 30 products, single view",
+      "sourceQuote": "151,050 multi-view images across 30 different products",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Logical and structural metrics computed separately and averaged",
+      "sourceQuote": "metrics for logical and structural anomalies are computed separately, and their average is reported as the overall metric",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Eq. 1: component map by the highest cosine similarity to the text prompts",
+      "sourceQuote": "assigning each patch to the component category with the highest similarity",
+      "sourceLocator": "§3.1, Eq. 1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Small connected components removed, no refined segmentation",
+      "sourceQuote": "filtering out very small connected components",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 2: prototypes by component-level average pooling",
+      "sourceQuote": "via component-level average pooling",
+      "sourceLocator": "§3.1, Eq. 2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 3: lookup of the prototype at each location",
+      "sourceQuote": "by assigning the corresponding component prototype to each spatial location",
+      "sourceLocator": "§3.1, Eq. 3",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Deletion: replace by neighbouring background",
+      "sourceQuote": "Replacing the component with its neighboring background to remove it",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Replacement",
+      "sourceQuote": "Replacing one component with another",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Addition by CutPaste raises the count",
+      "sourceQuote": "duplicate a component at a different location, thereby increasing the component count",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Erasure: erosion, or deletion of part of the regions",
+      "sourceQuote": "When a component consists of a single connected region, Erasure performs an erosion operation to alter its shape",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 4: cosine distance loss between X_L and X; S_L is the patch-wise cosine distance",
+      "sourceQuote": "is defined as the patch-wise cosine distance between the reconstructed features and the original pre-trained features",
+      "sourceLocator": "§3.1, Eq. 4",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The target is X, not the discretised map; continuous target, no trivial solution",
+      "sourceQuote": "provides a continuous learning target that facilitates model convergence and prevents degeneration into trivial solutions",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Structural loss and map defined as for the CRN",
+      "sourceQuote": "Similar to the CRN, the loss function is defined as",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 5: cross-attention with queries from the SRN and keys, values from the CRN",
+      "sourceQuote": "as the key-value pair, explicitly mapping",
+      "sourceLocator": "§3.2, Eq. 5",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "No residual connection, to avoid leakage",
+      "sourceQuote": "to prevent the leakage of anomalous information",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "CRN autoencoder, SRN U-Net; self-attention in each CRN block",
+      "sourceQuote": "we insert a self-attention layer into each CRN block",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "SMD: lightweight fully convolutional U-Net, binary focal loss, Eq. 6",
+      "sourceQuote": "lightweight fully convolutional U-Net model as our SMD",
+      "sourceLocator": "§3.3, Eq. 6 (read on the rendered page)",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 7: sum of the three losses",
+      "sourceQuote": "We jointly train the different branches within LogiCo",
+      "sourceLocator": "§3.4, Eq. 7 (read on the rendered page)",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 8: element-wise maximum of the normalised maps",
+      "sourceQuote": "by taking the element-wise maximum across these maps",
+      "sourceLocator": "§3.4, Eq. 8 (read on the rendered page)",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "The image score is the maximum of the map",
+      "sourceQuote": "its maximum is used as the image-level anomaly score",
+      "sourceLocator": "§3.4",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "C1 quote",
+      "sourceQuote": "constraints in a fine-grained discriminative space, effectively addressing the limitations of existing methods regarding detection scope and granularity",
+      "sourceLocator": "§1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "C2 quote",
+      "sourceQuote": "without compromising spatial structures",
+      "sourceLocator": "§1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "C3: SOTA on four benchmarks",
+      "sourceQuote": "achieves SOTA logical and structural anomaly detection performance on four benchmarks",
+      "sourceLocator": "§1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "C4 quote",
+      "sourceQuote": "method bridging logical and structural anomaly detection",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "C5: 17.4 FPS at 512x512",
+      "sourceQuote": "achieves a high inference speed of 17.4 FPS at a resolution of",
+      "sourceLocator": "§4.2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Table 1, LogiCo row, all 14 values",
+      "sourceQuote": "96.3 72.9 99.6 98.7 70.2 95.0 98.5 99.3 60.1 93.7 93.8 99.4 53.3 95.3",
+      "sourceLocator": "Table 1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Table 1, Dinomaly row",
+      "sourceQuote": "83.4 64.8 99.6 98.8 71.2 95.5 98.9 99.3 57.7 94.8 93.7 99.4 48.1 95.7",
+      "sourceLocator": "Table 1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Table 3: LogiCo 1.0 h, 17.4 images/s; SALAD 37.6, Dinomaly 30.2",
+      "sourceQuote": "1.0 17.4 96.53 / 96.03 / 63.63 / 82.16",
+      "sourceLocator": "Table 3",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Prompts: category name and a simple background description for most categories",
+      "sourceQuote": "we only use the image category name and a simple background description as prompts",
+      "sourceLocator": "Supp. B",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Customisation by the discrete pixel space",
+      "sourceQuote": "facilitating straightforward customization tailored to the logical constraints of specific products",
+      "sourceLocator": "§4.3",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "SMD may compromise localisation",
+      "sourceQuote": "may compromise anomaly localization performance",
+      "sourceLocator": "§4.3",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Texture classes: one component, no synthesis, no SMD",
+      "sourceQuote": "a single component and disable the anomaly synthesis and SMD",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "20% of the training images held out on three data sets",
+      "sourceQuote": "we hold out 20% of the training images to compute the means and standard deviations of the anomaly maps for normalization",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Statistics from the validation set (as corrected)",
+      "sourceQuote": "we compute the means and standard deviations of these anomaly maps on the validation set",
+      "sourceLocator": "§3.4",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Limitations of Supp. C (as corrected)",
+      "sourceQuote": "lacks fine-grained intra-component information, it may lead to degraded anomaly localization performance",
+      "sourceLocator": "Supp. C",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Juice Bottle 98.93 / 82.67 with unreliable juice types",
+      "sourceQuote": "it yields an I-AUC of 98.93% and an sPRO of 82.67%",
+      "sourceLocator": "§4.2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 5: addition alone 93.41, deletion alone 85.70",
+      "sourceQuote": "93.41 95.01 61.45 81.99",
+      "sourceLocator": "Table 5",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 7: early layers 93.33 / 67.15",
+      "sourceQuote": "93.33 67.15 99.19 98.00 65.18 94.14",
+      "sourceLocator": "Table 7",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 7: final layer 96.28 / 72.90",
+      "sourceQuote": "96.28 72.90 99.59 98.68 70.19 95.00",
+      "sourceLocator": "Table 7",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Table 7: even-numbered layers 70.34 P-AP, 95.26 PRO (as corrected)",
+      "sourceQuote": "95.28 70.68 99.56 98.52 70.34 95.26",
+      "sourceLocator": "Table 7",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "DINOv3 ViT-B/16, final layer",
+      "sourceQuote": "as our visual backbone and extract feature maps from the final (12th) layer",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 6: DINOv2-R at 448",
+      "sourceQuote": "95.67 71.85 99.55 98.58 68.09 94.27",
+      "sourceLocator": "Table 6",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Table 6: ViT-S",
+      "sourceQuote": "95.50 70.20 99.49 98.43 68.81 94.37",
+      "sourceLocator": "Table 6",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Final layer credited to Gram Anchoring",
+      "sourceQuote": "ascribed to the Gram Anchoring technique",
+      "sourceLocator": "§4.3",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "One RTX 5090, batch size 1",
+      "sourceQuote": "conducted on a single Nvidia RTX",
+      "sourceLocator": "§4.2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "PatchCore at 256x256, subsampling 0.1",
+      "sourceQuote": "ratio is set to 0.1",
+      "sourceLocator": "Supp. A",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "EfficientAD inherits the idea of GCAD",
+      "sourceQuote": "inherits the core idea of GCAD and identifies logical anomalies by comparing the reconstruction error between two reconstruction networks with different model capacities",
+      "sourceLocator": "§2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "PUAD quote",
+      "sourceQuote": "observed that EfficientAD remains ineffective at detecting certain types of logical anomalies, such as missing components or",
+      "sourceLocator": "§2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Global branch is additional",
+      "sourceQuote": "employ an additional global detection branch",
+      "sourceLocator": "§1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Embedding methods lack global perception",
+      "sourceQuote": "lack global perception capabilities, and thus often fail in detecting logical anomalies",
+      "sourceLocator": "§2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "DINOv3 for features and segmentation",
+      "sourceQuote": "for feature extraction and open-vocabulary semantic segmentation",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "CSAD, SALAD, PSAD struggle with subtle structural anomalies",
+      "sourceQuote": "methods struggle with subtle structural anomalies",
+      "sourceLocator": "§2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Dinomaly and INP-Former do not generalise to LOCO",
+      "sourceQuote": "they struggle to generalize to the logical anomalies present in the MVTec-LOCO dataset",
+      "sourceLocator": "§4.2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table 2 rows marked with a dagger come from the original papers",
+      "sourceQuote": "indicates that the results are taken from the original paper",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Baselines reproduced with official code unless marked",
+      "sourceQuote": "Unless otherwise specified, all reported results are reproduced results",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table S2: count anomalies 90.08 without SMD",
+      "sourceQuote": "w/o SMD 90.08",
+      "sourceLocator": "Table S2",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c063",
+      "claim": "LogiCo is not best in every column: MVTec-AD P-AUC, P-AP, PRO; VisA I-AUC, PRO; Real-IAD PRO",
+      "sourceQuote": "83.4 64.8 99.6 98.8 71.2 95.5 98.9 99.3 57.7 94.8 93.7 99.4 48.1 95.7",
+      "sourceLocator": "Table 1, read on the rendered page",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true,
+      "note": "Column-wise comparison with the LogiCo row; bold marks in the table agree."
+    },
+    {
+      "id": "c064",
+      "claim": "LogiCo average I-AUC: logical 96.53 and structural 96.03 give 96.28",
+      "sourceQuote": "1.0 17.4 96.53 / 96.03 / 63.63 / 82.16",
+      "sourceLocator": "Table 3; Table S3",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true,
+      "note": "(96.53+96.03)/2 = 96.28, (63.63+82.16)/2 = 72.90; Table S3 categories average 96.53."
+    },
+    {
+      "id": "c065",
+      "claim": "sPRO rises with resolution and backbone size, I-AUC peaks at ViT-B",
+      "sourceQuote": "95.80 73.88 99.70 98.73 70.98 95.29",
+      "sourceLocator": "Table 6",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true,
+      "note": "ViT-S, B, L at 512: sPRO 70.20, 72.90, 73.88; I-AUC 95.50, 96.28, 95.80."
+    },
+    {
+      "id": "c066",
+      "claim": "SMD raises logical detection (89.43 to 95.81) and lowers logical localisation (67.71 to 63.04)",
+      "sourceQuote": "95.81 94.82 63.04 81.05",
+      "sourceLocator": "Table 4, rows 6 and 8, read on the rendered page; final row equals Table 3",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true,
+      "note": "Rows CRN+SRN and CRN+SRN+SMD, both without cross-attention."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c067",
+      "claim": "on MVTec-AD the P-AP / PRO columns are marginally below Dinomaly (only caveat given)",
+      "location": "Claimed contributions",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "83.4 64.8 99.6 98.8 71.2 95.5 98.9 99.3 57.7 94.8 93.7 99.4 48.1 95.7",
+      "sourceLocator": "Table 1",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true,
+      "note": "LogiCo is also below on MVTec-AD P-AUC, VisA I-AUC and PRO and Real-IAD PRO.",
+      "proposedFix": "List all columns.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2026-logico.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "PSAD given as the example of better logical localisation",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "97.7 91.3 94.5",
+      "sourceLocator": "Table 2, read on the rendered page",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true,
+      "note": "PSAD has no sPRO in Table 2; 97.7 is detection. SAM-LAD has the highest logical sPRO, 85.6.",
+      "proposedFix": "Name SAM-LAD for localisation and PSAD for detection.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2026-logico.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "Single final layer beats multi-layer averages",
+      "location": "Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "95.28 70.68 99.56 98.52 70.34 95.26",
+      "sourceLocator": "Table 7",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true,
+      "note": "Not on MVTec-AD P-AP (70.34 against 70.19) and PRO (95.38 and 95.26 against 95.00).",
+      "proposedFix": "Restrict the statement.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2026-logico.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "backbone and resolution ... without a monotone trend",
+      "location": "Numerical sensitivity",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "95.80 73.88 99.70 98.73 70.98 95.29",
+      "sourceLocator": "Table 6",
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": true,
+      "note": "sPRO is monotone in both; only I-AUC peaks at ViT-B. The row assignment is now read from the page.",
+      "proposedFix": "Reword, add the missing rows.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2026-logico.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "Released code: LOCO validation split for the statistics, mean of the top 0.5% as image score, component maps from a separate DINOv3 ViT-L/16 text model; best checkpoint chosen on the test set",
+      "location": "Assumptions 5, Numerical sensitivity, Provenance",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "zhang2026-logico",
+      "quoteVerified": null,
+      "note": "Read in cnulab/LogiCo at 731cea8: train_logico.py, configs/train/mvtec_loco.yaml (max_ratio 0.005, evaluation_frep 5), create_segmentation_maps.py. Attributed in the note.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "repository fact, attributed to the repository and commit in the note",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The paper has a Limitations section (Supp. C) that the note did not report.",
+      "location": null,
+      "sourceQuote": "lacks fine-grained intra-component information, it may lead to degraded anomaly localization performance",
+      "sourceLocator": "Supp. C",
+      "sourceId": "zhang2026-logico",
+      "proposedFix": "Added to Failure regime.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2026-logico.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Main text and supplement read, Eqs. 1-8 and Tables 1-7 read as rendered pages; the per-category values of Tables S6 and S7 were not checked (the note does not quote them). Discretisation and map fusion run on synthetic features. Findings describe the note before correction. Repository read at 731cea8."
+}

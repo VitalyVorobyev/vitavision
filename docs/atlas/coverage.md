@@ -18,12 +18,12 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 268 — 123 algorithms · 96 models · 49 concepts (0 drafts) |
-| Narratives | 25 published (+ `example-draft`) |
-| Registered sources | 309 — 307 papers · 2 repos · 0 docs |
-| Research notes | 291; every note has an index entry |
-| Registered, no note | 18 |
-| Note, but not `sources.primary` of any page ("note-only") | 56 |
+| Published pages | 278 — 123 algorithms · 106 models · 49 concepts (0 drafts) |
+| Narratives | 26 published (+ `example-draft`) |
+| Registered sources | 318 — 316 papers · 2 repos · 0 docs |
+| Research notes | 302; every note has an index entry |
+| Registered, no note | 16 |
+| Note, but not `sources.primary` of any page ("note-only") | 57 |
 | Cited ids missing from the index | 0 |
 | Concept pages without a `sources:` block | 0 |
 
@@ -31,26 +31,26 @@ Pages by `domain`:
 
 | Domain | Pages |
 |---|---|
-| geometry | 67 |
+| geometry | 66 |
 | features | 65 |
 | calibration | 23 |
 | representation-learning | 21 |
 | segmentation | 19 |
+| anomaly-detection | 16 |
+| stitching | 14 |
 | depth | 13 |
-| stitching | 13 |
 | image-formation | 13 |
 | detection | 12 |
 | targets | 8 |
 | robot-guidance | 8 |
-| anomaly-detection | 6 |
 
-Registered, no note (18): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `chou1991-finding`,
+Registered, no note (16): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `chou1991-finding`,
 `cordella2004-vf2`, `dao2022-flashattention`, `devernay1995-subpixel-nms`, `halir1998-ellipse`,
-`hinterstoisser2012-linemod`, `jeong2023-winclip`, `kasa1976-circle-fit`, `liu2023-simplenet`, `lucchese2003-saddle`,
+`hinterstoisser2012-linemod`, `kasa1976-circle-fit`, `lucchese2003-saddle`,
 `shiu1989-calibration`, `sinzinger2007-model-based`, `steger1998-curvilinear`, `tabatabai1984-subpixel-edge`,
 `wilson1996-relative-control`, `zhuang1994-axyb`.
 
-Note-only (56), grouped by what they are:
+Note-only (57), grouped by what they are:
 
 | Group | Ids | Cited as reference by |
 |---|---|---|
@@ -58,8 +58,8 @@ Note-only (56), grouped by what they are:
 | Visual-servoing support | `hutchinson1996-tutorial`, `chaumette1998-potential-problems`, `chaumette2007-visual-servo-control-2`, `corke2001-partitioned`, `flandin2000-eye-in-hand-eye-to-hand` | the servoing pages |
 | Version / sibling of an existing page (stay references) | `ravi2024-sam2`, `carion2025-sam3` (sam), `zhang2023-mobilesamv2` (mobilesam), `sun2019-hrnetv2`, `wang2020-hrnet-journal` (hrnet), `yu2020-bisenet` (bisenet), `chen2017-deeplabv3`, `chen2018-deeplabv3plus` (deeplab), `cicek2016-3d-unet` (unet), `heikkila2000-circular` (heikkila) | family page; DeepLabV3/V3+ and 3D U-Net are in no `sources` block |
 | Supporting references (no page) | `bigun1987-linear-symmetry`, `buades2011-nlm-ipol`, `farid2004-differentiation`, `koenderink1984-structure-of-images`, `witkin1983-scale-space`, `baker2011-middlebury-flow`, `butler2012-sintel`, `mikolajczyk2005-descriptors`, `niblack1992-skeleton`, `schaefer2006-mls`, `igarashi2005-arap`, `rasmussen2006-gpml`, `bahdanau2014-align`, `katharopoulos2020-linear-attention`, `su2021-roformer`, `ba2016-layernorm`, `wu2018-groupnorm` | 1–3 pages each |
-| Datasets / benchmarks (no page kind for datasets) | `bergmann2019-mvtec-ad`, `bergmann2022-mvtec-loco`, `zou2022-visa`, `bertoldo2024-aupimo` | VAD pages; aupimo uncited |
-| Anomaly-detection 2024–26 batch (#180, uncited) | `baitieva2024-segad`, `li2024-mulsen-ad`, `mokhtar2025-velm`, `zhang2025-superad`, `gao2026-uniadet`, `fucka2026-anomalyvfm`, `sugawara2024-puad`, `zhang2026-logico` | — |
+| Datasets / benchmarks (no page kind for datasets) | `bergmann2019-mvtec-ad`, `bergmann2021-mvtec-ad-journal`, `bergmann2022-mvtec-loco`, `zou2022-visa`, `bertoldo2024-aupimo` | VAD pages and the survey |
+| Anomaly-detection 2024–26 batch (#180) | `baitieva2024-segad`, `li2024-mulsen-ad`, `mokhtar2025-velm`, `zhang2025-superad`, `gao2026-uniadet`, `fucka2026-anomalyvfm`, `sugawara2024-puad`, `zhang2026-logico` | `visual-anomaly-detection` |
 | Repos (implementation evidence) | `repo-princeton-vl-raft`, `repo-colmap-colmap` | — |
 
 ## Target map by field
@@ -399,24 +399,28 @@ depth (Marigold).
 | Work | Status | Ref |
 |---|---|---|
 | Bergmann et al. 2019, MVTec AD | note-only | `bergmann2019-mvtec-ad` |
+| Bergmann et al. 2021, MVTec AD, journal version (IJCV) | note-only | `bergmann2021-mvtec-ad-journal` |
 | Bergmann et al. 2020, Uninformed Students | page | `uninformed-students` |
-| Cohen & Hoshen 2020, SPADE | missing | |
-| Defard et al. 2021, PaDiM | missing | |
-| Zavrtanik, Kristan, Skočaj 2021, DRAEM (ICCV) | missing | |
-| Li et al. 2021, CutPaste (CVPR) | missing | |
+| Cohen & Hoshen 2020, SPADE | page | `spade` |
+| Defard et al. 2021, PaDiM | page | `padim` |
+| Zavrtanik, Kristan, Skočaj 2021, DRAEM (ICCV) | page | `draem` |
+| Li et al. 2021, CutPaste (CVPR) | page | `cutpaste` |
+| Yu et al. 2021, FastFlow (arXiv) | page | `fastflow` |
 | Roth et al. 2022, PatchCore | page | `patchcore` |
-| Deng & Li 2022, reverse distillation (CVPR) | missing | |
+| Deng & Li 2022, reverse distillation (CVPR) | page | `reverse-distillation` |
+| You et al. 2022, UniAD (NeurIPS) | page | `uniad` |
 | Bergmann et al. 2022, MVTec LOCO | note-only | `bergmann2022-mvtec-loco` |
 | Zou et al. 2022, VisA | note-only | `zou2022-visa` |
-| Jeong et al. 2023, WinCLIP | registered | `jeong2023-winclip` |
-| Liu et al. 2023, SimpleNet | registered | `liu2023-simplenet` |
+| Jeong et al. 2023, WinCLIP | page | `winclip` |
+| Liu et al. 2023, SimpleNet | page | `simplenet` |
 | Rudolph et al. 2023, AST | page | `asymmetric-student-teacher` |
 | Batzner et al. 2023, EfficientAD | page | `efficientad` |
 | Zhou et al. 2023, AnomalyCLIP | page | `anomalyclip` |
+| Guo et al. 2025, Dinomaly (CVPR) | page | `dinomaly` |
 
-Plus 8 uncited 2024–26 notes (see Inventory). Concept: `visual-anomaly-detection`. Coverage: 5 page /
-3 note-only / 2 registered / 5 missing. Gaps: PaDiM, DRAEM, reverse distillation; zero-shot CLIP-based
-line (WinCLIP) and SimpleNet are narrative debt.
+Plus 8 notes of 2024–26 (see Inventory), cited by the survey `visual-anomaly-detection`. Coverage: 15 page /
+4 note-only / 0 missing. Named by the sources and not registered: DifferNet and CFLOW-AD (flows), MKD, DSR,
+ReContrast and ViTAD (reconstruction), AnomalyDINO (few images, the line SuperAD belongs to), MVTec AD 2.
 
 ### Metrology (subpixel edges, calipers, shape/template matching, circle/ellipse fitting)
 
@@ -584,7 +588,7 @@ registered: Agarwala et al. 2004 (photomontage), Levin et al. 2004 (gradient-dom
 | Detection | 9 | 0 | 0 | 7 |
 | Segmentation | 7 | 2 | 0 | 6 |
 | Depth | 3 | 0 | 0 | 9 |
-| Anomaly detection | 5 | 3 | 2 | 5 |
+| Anomaly detection | 15 | 4 | 0 | 0 |
 | Metrology | 6 | 0 | 7 | 1 |
 | Image formation & low-level | 12 | 4 | 0 | 4 |
 | Representation learning | 8 | 2 | 0 | 6 |
@@ -711,7 +715,7 @@ Plus: re-fetch the four editions listed under Cached-version mismatches.
 Stay references (no page): sam2/sam3, mobilesamv2, hrnetv2/hrnet-journal, bisenet v2, niblack1992,
 schaefer2006, igarashi2005, rasmussen2006, bahdanau2014, katharopoulos2020, su2021, ba2016, wu2018,
 datasets (mvtec-ad, mvtec-loco, visa, aupimo), repos. `he2019-moco`, `grill2020-byol` go to the
-representation-learning wave; the 8 uncited VAD 2024–26 notes to the anomaly wave.
+representation-learning wave; the 8 VAD 2024–26 notes are references of the anomaly survey.
 
 ### Wave 2 — visual servoing & robot guidance (first pass done)
 
@@ -757,7 +761,7 @@ Links gained: the two hand-eye pages, wave-2 servoing pages, `pose-estimation`, 
 11. Features, matching & tracking — done (2027-01-01)
 12. Optical flow — done (2027-01-01)
 13. Image formation & low-level processing (beyond wave 0) — done (2027-01-02)
-14. Anomaly detection (includes the 8 uncited 2024–26 notes, WinCLIP, SimpleNet)
+14. Anomaly detection (the 2024–26 notes through the survey) — done (2027-01-02)
 15. Detection
 16. Depth
 17. Segmentation (+ `multi-scale-feature-fusion` survey concept)

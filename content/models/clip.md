@@ -46,6 +46,10 @@ relations:
     target: anomalyclip
     confidence: high
     caution: "AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection."
+  - type: feeds_into
+    target: winclip
+    confidence: high
+    caution: "WinCLIP keeps CLIP frozen, scores windows of the image against averaged normal and anomalous prompts, and trains nothing."
 implementations:
   - role: official
     repo: https://github.com/openai/CLIP

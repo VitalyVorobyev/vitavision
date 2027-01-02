@@ -17,6 +17,10 @@ relations:
     target: efficientad
     confidence: high
     caution: "Peer choice, not supersession — EfficientAD leads on accuracy and latency, but PatchCore requires no per-scenario training."
+  - type: feeds_into
+    target: simplenet
+    confidence: high
+    caution: "Takes PatchCore's patch features only; the memory bank, coreset and nearest-neighbour search give way to a trained adaptor and discriminator."
 sources:
   primary: roth2022-patchcore
   references:
@@ -138,6 +142,7 @@ Official PyTorch repository from the paper's Amazon Science authors; a community
 **Novelty.**
 
 - PatchCore requires no training on the target domain: a single forward pass over nominal images populates the memory bank, and coreset selection is a deterministic, non-gradient step — in contrast to density-estimation methods that fit a per-position statistical model to pretrained features (PaDiM) or to student-teacher ensembles that require gradient-based training (Uninformed Students).
+- Like its antecedent [SPADE](/atlas/spade), PatchCore searches a memory bank of pretrained features. SPADE first selects the normal images nearest in a globally pooled feature and then searches only their pixel features; PatchCore drops this preselection and searches one subsampled bank of patch features from all normal images.
 - Locally aware, mid-level patch features avoid both extremes the paper argues against: the deepest backbone layer is biased toward ImageNet-classification semantics and loses localized detail, while a too-shallow layer lacks semantic abstraction.
 - Greedy minimax-facility-location coreset subsampling, made tractable by a Johnson–Lindenstrauss random projection, replaces naive random subsampling of the memory bank — random subsampling loses significant information and can miss entire clusters of a multi-modal feature distribution.
 - The nearest-neighbour anomaly score is reweighted by how isolated the matched memory-bank feature is among its own neighbours, a match to a nominal feature that is itself rare increases the anomaly score.
@@ -156,6 +161,8 @@ Official PyTorch repository from the paper's Amazon Science authors; a community
 - Random subsampling of the memory bank loses significant information and can miss whole clusters of a multi-modal feature distribution; greedy coreset selection is required, adding an extra offline step relative to a naive memory bank.
 - The Johnson–Lindenstrauss target dimensionality $d^*$ and the reweighting neighbourhood size $b$ are defined but never assigned numeric defaults in the paper, leaving both hyperparameters unspecified for reproduction.
 - Per-image inference time is 0.17–0.6 s on the authors' GPU (Table 5); on an RTX A6000, EfficientAD measures PatchCore at 32 ms vs 2.2–4.5 ms for EfficientAD (Batzner et al., Table 1).
+- The memory bank grows with the number of normal images at a fixed coreset percentage, while the model size of PaDiM, one Gaussian per patch position, does not. See [When to choose PaDiM over PatchCore](/atlas/padim#when-to-choose-padim-over-patchcore).
+- FastFlow, which trains a normalizing flow on the same kind of frozen features, is faster and localises better on VisA and MVTec LOCO in the EfficientAD authors' test, while PatchCore detects better at image level (Batzner et al.). See [When to choose FastFlow over PatchCore](/atlas/fastflow#when-to-choose-fastflow-over-patchcore).
 
 ## When to choose PatchCore over EfficientAD
 

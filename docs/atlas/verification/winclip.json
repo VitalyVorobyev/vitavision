@@ -1,0 +1,584 @@
+{
+  "slug": "winclip",
+  "kind": "model",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f2bb1d55a8a42465b43fcb2d80a853eddf9a9855d77f6f76d637f31a2e7eaca6",
+  "sources": [
+    {
+      "id": "jeong2023-winclip",
+      "cacheFile": "docs/papers/.cache/jeong2023-winclip.txt",
+      "cacheHash": "6f0c6c9a2bdbb84030eb39583ccb0a9d4920d27a45bc62833035a51018e5dbca"
+    },
+    {
+      "id": "jeong2023-winclip",
+      "cacheFile": "docs/papers/.cache/jeong2023-winclip.html",
+      "cacheHash": "cca0ed16c7d0348faca097eea04916a1a4e4b4adee0ff348c9846b06bf920af6"
+    },
+    {
+      "id": "jeong2023-winclip",
+      "cacheFile": "docs/papers/.cache/jeong2023-winclip.pdf",
+      "cacheHash": "7c8b42bc0a3c5c22fef0550686b8a63be2cd1bb9a9b9c77b3f9184260f4b9d34"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.txt",
+      "cacheHash": "39dd980739af5cb652edef0b4f00113ca089a9e07ebde0266d49ae430d9c4ef7"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.html",
+      "cacheHash": "eb72e74d9b2b554d4c32e202b872e01945e720f3f0f1e6bd8dd945ed159ee035"
+    },
+    {
+      "id": "radford2021-clip",
+      "cacheFile": "docs/papers/.cache/radford2021-clip.pdf",
+      "cacheHash": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    },
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.txt",
+      "cacheHash": "62c66f9e529ba045c68629e0507264936d8842ac61ed27c73e66906ec2fa3eb6"
+    },
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.html",
+      "cacheHash": "996fd05998cbe4f1847e02477cefa04c200a93fb1f3afaf5889736f69841e8bd"
+    },
+    {
+      "id": "zhou2023-anomalyclip",
+      "cacheFile": "docs/papers/.cache/zhou2023-anomalyclip.pdf",
+      "cacheHash": "866380d391bd39c304153aa19ac8520aba412d5615c74a9d542170f7c4c8a7b4"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 41,
+    "derived": 7,
+    "mismatch": 5,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Zero-shot and few-normal-shot (K = 1 to 4) anomaly classification and segmentation",
+      "sourceQuote": "few-normal-shot anomaly classification and segmentation",
+      "sourceLocator": "Abstract, §1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Zero-shot models need no tuning; nothing is trained",
+      "sourceQuote": "models do not require any tuning for individual cases",
+      "sourceLocator": "§1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Plain normal/anomalous prompts classify poorly",
+      "sourceQuote": "prompts are not effective",
+      "sourceLocator": "§1, Table 3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Patch tokens are not aligned with language and give poor maps",
+      "sourceQuote": "aligned with the language space, leading to a poor dense",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Object label is the name, or the word \"object\" when none is available",
+      "sourceQuote": "when available, or simply",
+      "sourceLocator": "§4.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "LAION-400M CLIP with ViT-B/16+ through OpenCLIP",
+      "sourceQuote": "CLIP with ViT-B/16+",
+      "sourceLocator": "§5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Shorter edge 240 pixels",
+      "sourceQuote": "resolution to be 240 for the shorter edge",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "225 tokens, 15x15 patches of 16 pixels",
+      "sourceQuote": "196 → 225 tokens",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Non-square images: overlapping square tiles, stride at most 0.8 of the shorter edge, predictions averaged",
+      "sourceQuote": "average the predictions from the tiles",
+      "sourceLocator": "Supp. A (ii)",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Eq. 1, softmax over cosine similarity with temperature tau",
+      "sourceQuote": "is the temperature hyperparameter",
+      "sourceLocator": "Eq. 1, rendered page 3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Prototype: average of the text embeddings of all state and template combinations",
+      "sourceQuote": "getting all the combinations of states and templates, we com",
+      "sourceLocator": "§4.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "7 normal states, 4 anomalous states, 22 templates, as listed",
+      "sourceQuote": "Lists of multi-level prompts considered in this paper",
+      "sourceLocator": "Fig. 6",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 2, window feature; masked patches dropped; class token",
+      "sourceQuote": "class tokens which are directly aligned to texts in CLIP",
+      "sourceLocator": "§4.2, Eq. 2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Windows 2x2 and 3x3 patches, 32 and 48 pixels",
+      "sourceQuote": "32×32 in pixels",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Stride of one patch",
+      "sourceQuote": "WinCLIP with stride 1 on ViT patch embeddings",
+      "sourceLocator": "§5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 3, harmonic mean over the covering windows, weight towards normal scores",
+      "sourceQuote": "more on scores towards normality prediction",
+      "sourceLocator": "§4.2, Eq. 3, rendered page 5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Three scales joined by harmonic averaging; image scale is the class token; no formula printed",
+      "sourceQuote": "ViT class token capturing image context",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eq. 4, reference association, range [0,1]",
+      "sourceQuote": "store and retrieve the memory features",
+      "sourceLocator": "§4.3, Eq. 4, rendered page 5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 5, mean of three maps from three memories",
+      "sourceQuote": "samples, we construct separate reference memories from",
+      "sourceLocator": "§4.3, Eq. 5",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 6, image score of WinCLIP+; zero-shot score uses ascore_0 only",
+      "sourceQuote": "the WinCLIP zero-shot classification",
+      "sourceLocator": "§4.3, Eq. 6",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "K = 8 in two ablations",
+      "sourceQuote": "k-shot AS ablations",
+      "sourceLocator": "Tables 5-6",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "MVTec AD zero-shot 91.8 image, 85.1 pixel AUROC; VisA 78.1 and 79.6",
+      "sourceQuote": "WinCLIP achieves 91.8%/85.1% (78.1%/79.6%) AU",
+      "sourceLocator": "Abstract, Tables 1, 4",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "PRO 64.6 and 56.8, pixel F1-max 31.7 and 14.8",
+      "sourceQuote": "85.1±0.0    64.6±0.0    31.7±0.0     79.6±0.0       56.8±0.0   14.8±0.0",
+      "sourceLocator": "Table 4, rendered page 8",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "389.4±18.5 ms on EC2 G4dn",
+      "sourceQuote": "85.1       64.6     31.7       389.4±18.5",
+      "sourceLocator": "Table 8",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Ablation: two-class 74.0, both ensembles 90.8, multi-crop 91.8",
+      "sourceQuote": "+ Multi-crop",
+      "sourceLocator": "Table 3, rendered page 7",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Patch tokens 22.4 pixel AUROC; without harmonic averaging 81.5",
+      "sourceQuote": "w/o Harmonic avg.",
+      "sourceLocator": "Table 8, rendered page 8",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "WinCLIP+ one image 93.1±2.0, 95.2±0.5, 83.8±4.0, 96.4±0.4; four images 95.2±1.3, 96.2±0.3, 87.3±1.8, 97.2±0.2",
+      "sourceQuote": "93.1±2.0",
+      "sourceLocator": "Tables 1, 4, rendered pages 7-8",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "PatchCore 83.4±3.0 and 88.8±2.6, official code, same resizing",
+      "sourceQuote": "adopt the official implementation of",
+      "sourceLocator": "Table 1, Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "PatchCore 99.6 image AUROC with the full training set",
+      "sourceQuote": "many-shot ACS methods in AUROC",
+      "sourceLocator": "Table 2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Failure cases: missing or misplaced parts, tiny defects, harmless deviations; curated",
+      "sourceQuote": "Curated illustrations of failure cases from zero-shot WinCLIP",
+      "sourceLocator": "Supp. C, Fig. 11",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Pixel F1-max below 60 % on both data sets",
+      "sourceQuote": "for both MVTec-AD and VisA",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "relation compared_with anomalyclip (confidence high)",
+      "sourceQuote": "number of hand-crafted text prompts and involves multiple forward passes of image patches for",
+      "sourceLocator": "§5, Table 1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "prerequisites clip and vit; incoming relation clip feeds_into winclip (confidence high)",
+      "sourceQuote": "Since CLIP is one of the few open-source vision-language",
+      "sourceLocator": "§1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "AnomalyCLIP learns two object-agnostic prompts on auxiliary data",
+      "sourceQuote": "AnomalyCLIP utilizes only two object-agnostic learnable text prompts",
+      "sourceLocator": "§5",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "AnomalyCLIP gives the map from one forward pass",
+      "sourceQuote": "it can obtain segmentation results with just a single forward pass",
+      "sourceLocator": "§5",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Comparison table, all 28 pairs",
+      "sourceQuote": "(91.8, 96.5)†   (86.1, 93.5)†   (88.8, 94.8)    (91.5, 96.2)",
+      "sourceLocator": "Table 1, rendered page 7",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "MVTec AD and VisA values of WinCLIP copied from its paper",
+      "sourceQuote": "denotes results taken from original papers",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Other WinCLIP rows run with the parameters of the WinCLIP paper",
+      "sourceQuote": "scaling strategy to obtain anomaly segmentation. All parameters are kept the same as in",
+      "sourceLocator": "App. A.2",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "AnomalyCLIP prompts tuned on the test data of VisA or MVTec AD",
+      "sourceQuote": "on the test data of VisA",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "AnomalyCLIP: ViT-L/14 at 518 pixels",
+      "sourceQuote": "resized to a size of 518 with batch size 8",
+      "sourceLocator": "App. A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "The AnomalyCLIP paper describes no mode with reference images",
+      "sourceQuote": "without any training sample in a target",
+      "sourceLocator": "Abstract; whole paper",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c013",
+      "claim": "154 normal and 88 anomalous prompts",
+      "sourceQuote": "Lists of multi-level prompts considered in this paper",
+      "sourceLocator": "Fig. 6",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "7 x 22 and 4 x 22."
+    },
+    {
+      "id": "c017",
+      "claim": "196 and 169 windows, 365 together",
+      "sourceQuote": "196 → 225 tokens",
+      "sourceLocator": "Supp. A",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "(15-2+1)^2 = 196, (15-3+1)^2 = 169."
+    },
+    {
+      "id": "c019",
+      "claim": "Scores 0.1, 0.9, 0.9, 0.9 give 0.30, arithmetic 0.70",
+      "sourceQuote": "more on scores towards normality prediction",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "Run: 0.300 and 0.700."
+    },
+    {
+      "id": "c020",
+      "claim": "window_map and its printed values",
+      "sourceQuote": "more on scores towards normality prediction",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "Run as printed: 0.9, 0.0947, 0.0655. Equal to an independent implementation of Eq. 3 within 2.3e-16 for k = 1, 2, 3, 5, 15 on a 15x15 grid; zero scores and wrong shapes handled as documented."
+    },
+    {
+      "id": "c022",
+      "claim": "The image scale does not change the order of pixels inside one image",
+      "sourceQuote": "ViT class token capturing image context",
+      "sourceLocator": "§4.2",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "3/(1/a + 1/b + c) is increasing in 1/(1/a + 1/b) for fixed c; checked on random maps."
+    },
+    {
+      "id": "c046",
+      "claim": "AnomalyCLIP higher on every pixel value and every image value outside MVTec AD; 0.3 points behind there",
+      "sourceQuote": "(91.8, 96.5)†   (86.1, 93.5)†   (88.8, 94.8)    (91.5, 96.2)",
+      "sourceLocator": "Table 1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "All pairs compared; 91.8-91.5 and 96.5-96.2."
+    },
+    {
+      "id": "c048",
+      "claim": "Larger encoder and input, no latency reported: the papers do not settle which is faster",
+      "sourceQuote": "resized to a size of 518 with batch size 8",
+      "sourceLocator": "App. A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "Count of multiply-accumulates with standard widths: about 336 G for the full pass and 365 window passes of ViT-B/16+ at 240, about 506 G for one plain ViT-L/14 pass at 518. One pass is therefore not a cost advantage by itself."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c049",
+      "claim": "Repository facts: licences and commits of four re-implementations; anomalib 147 and 84 prompts, no multi-crop, resize to 240x240, mean of raw text embeddings, tau 0.07; zqhang tau 0.07 and README 93.7 / 93.6; mala-lab tau 0.01",
+      "location": "Implementations; conventions",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not statements of the paper and marked as code facts. Read in the files at the pinned commits; no repository is a fork.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API and the files at the pinned commits, 2027-01-02",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c050",
+      "claim": "before correction: WinCLIP \"needs the object name\" (section and caution)",
+      "location": "When to choose; frontmatter",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "when available, or simply",
+      "sourceLocator": "§4.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "The paper allows the generic word \"object\"; only the experiments always use names.",
+      "proposedFix": "corrected on the page",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "before correction: \"The second difference is cost\", and AnomalyCLIP recommended when \"many passes per image are too costly\"",
+      "location": "When to choose",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "resized to a size of 518 with batch size 8",
+      "sourceLocator": "App. A.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "Neither paper compares cost, and the single pass runs a larger encoder on a larger input. The page now states the number of passes and leaves the speed open.",
+      "proposedFix": "corrected on the page",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "before correction: only WinCLIP named as not stating the PRO limit",
+      "location": "When to choose",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "anomaly segmentation are also used to provide more in-depth analysis of the performance",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhou2023-anomalyclip",
+      "quoteVerified": true,
+      "note": "The AnomalyCLIP paper does not state it either.",
+      "proposedFix": "corrected on the page",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "before correction: \"the paper does not say how the state words and templates were chosen\"",
+      "location": "Training",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "The state words include common states shared by",
+      "sourceLocator": "§4.1",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "It gives the criterion, not whether benchmark results guided the choice.",
+      "proposedFix": "corrected on the page",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c054",
+      "claim": "before correction: \"There is no official code\"",
+      "location": "Implementations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "github.com/mlfoundations/open_clip",
+      "sourceLocator": "§5, footnote 3",
+      "sourceId": "jeong2023-winclip",
+      "quoteVerified": true,
+      "note": "An absolute statement that no source supports; the paper links OpenCLIP and PatchCore only.",
+      "proposedFix": "corrected on the page",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Papers read as text and as rendered pages; snippet run as printed against an independent implementation. Mismatch entries describe the page before correction."
+}

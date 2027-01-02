@@ -5520,7 +5520,7 @@ export const modelPages: ModelIndexEntry[] = [
           "roth2022-patchcore",
           "lin2017-retinanet"
         ],
-        "notes": "Eq. 1 (CLIP two-class softmax with temperature), Eq. 2 (glocal loss),\nEq. 3 (layer-wise text-token refinement), the inference map formula\n(Sec. 3.3) and the hyper-parameters (Sec. 4.1, Appendix A.1) are taken\nfrom the research note. Headline numbers are Table 1 (industrial) and\nTable 7 (comparison with PatchCore / RD4AD, Appendix D).\n\nProtocol caveat carried onto the page: the method is tuned on the TEST\nsplit of MVTec AD to evaluate the other datasets (and on VisA to\nevaluate MVTec AD), so \"zero-shot\" means no target-domain data, not no\nanomalous labels in training. The CLIP temperature value is not stated\nin the paper. The paper text says depth 9 in Appendix D while Fig. 7b\ndrops after 9; the page follows the figure.\n\nNo relations authored here. The clip -> anomalyclip feeds_into edge is\nforward from clip and must be authored on the clip page; WinCLIP has no\npage yet.\n"
+        "notes": "Eq. 1 (CLIP two-class softmax with temperature), Eq. 2 (glocal loss),\nEq. 3 (layer-wise text-token refinement), the inference map formula\n(Sec. 3.3) and the hyper-parameters (Sec. 4.1, Appendix A.1) are taken\nfrom the research note. Headline numbers are Table 1 (industrial) and\nTable 7 (comparison with PatchCore / RD4AD, Appendix D).\n\nProtocol caveat carried onto the page: the method is tuned on the TEST\nsplit of MVTec AD to evaluate the other datasets (and on VisA to\nevaluate MVTec AD), so \"zero-shot\" means no target-domain data, not no\nanomalous labels in training. The CLIP temperature value is not stated\nin the paper. The paper text says depth 9 in Appendix D while Fig. 7b\ndrops after 9; the page follows the figure.\n\nNo relations authored here. The clip -> anomalyclip feeds_into edge is\nforward from clip and is authored on the clip page; the winclip page\nhosts the comparison.\n"
       },
       "implementations": [
         {
@@ -5943,6 +5943,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "anomalyclip",
           "confidence": "high",
           "caution": "AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection."
+        },
+        {
+          "type": "feeds_into",
+          "target": "winclip",
+          "confidence": "high",
+          "caution": "WinCLIP keeps CLIP frozen, scores windows of the image against averaged normal and anomalous prompts, and trains nothing."
         }
       ],
       "tags": [
@@ -6092,6 +6098,45 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2027-01-01",
       "year": 2024
+    }
+  },
+  {
+    "slug": "cutpaste",
+    "frontmatter": {
+      "title": "CutPaste",
+      "summary": "Anomaly detection from normal images only: a CNN learns to tell an image from the same image with a patch cut out and pasted elsewhere, and a Gaussian fitted to its features of normal images scores test images.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "self-supervised-learning",
+        "convolutional-neural-network"
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "noPublicImpl": true,
+      "arch_family": "cnn",
+      "params": "Not reported. ResNet-18 with an MLP head trained from scratch, or an ImageNet-pretrained EfficientNet-B4 that is fine-tuned.",
+      "sources": {
+        "primary": "li2021-cutpaste",
+        "references": [
+          "he2016-resnet",
+          "bergmann2019-mvtec-ad",
+          "bergmann2020-uninformed-students",
+          "liu2023-simplenet"
+        ],
+        "notes": "Li, Sohn, Yoon and Pfister (arXiv:2104.04015v1). Eq. 1 pretext loss,\nEq. 2 Gaussian log-density, Eq. 3 patch loss. Augmentation ranges from\nAppendix A.2, training settings from A.1 and A.4, dense map from A.5,\nfailure cases from B.1. Image AUC from Table 1, pixel AUC from Table 2,\nEfficientNet-B4 from Table 3, ablations from Tables 4-5.\n\nnoPublicImpl is deliberate. The paper names no code repository. Read, not\nrun: LilitYolyan/CutPaste (MIT, 0f342cc1) fits sklearn's KernelDensity with\nthe default bandwidth, not Eq. 2, to 128-value head outputs of normal,\nCutPaste and scar images together, and in localisation training crops after\nthe paste, not before it as in Eq. 3. Its README reports a mean image AUC\nof 75.3 (3-way). Runinho/pytorch-cutpaste (10d8bf71) fits a shrinkage\nGaussian to pooled features of normal images, but has no LICENSE file and\nno localisation model; its README reports 91.0 (3-way).\n"
+      },
+      "date": "2027-01-02",
+      "year": 2021
     }
   },
   {
@@ -6593,6 +6638,62 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "dinomaly",
+    "frontmatter": {
+      "title": "Dinomaly",
+      "summary": "Multi-class anomaly detection by feature reconstruction: a dropout bottleneck and a linear-attention decoder learn to rebuild frozen DINOv2 features of normal images, and the cosine distance between the two is the anomaly map.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "vit",
+        "attention-mechanism",
+        "knowledge-distillation"
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "encoder-decoder",
+      "params": "148.0M (ViT-Base model, frozen encoder included)",
+      "flops": "104.7G MACs",
+      "sources": {
+        "primary": "guo2025-dinomaly",
+        "references": [
+          "oquab2023-dinov2",
+          "darcet2023-registers",
+          "deng2022-reverse-distillation",
+          "you2022-uniad"
+        ],
+        "notes": "Eqs. 1-6 and Section 3 of Guo et al. (arXiv:2405.14325v5); training from\nSection 4.1 and Appendix B; results from Tables 1-4, A4, A11 and A12;\nlimitations from Appendices C and G.\n\nLayer indices 2-9 for ViT-Base and ViT-Small, feature averaging, the\nlinear-attention denominator, map smoothing, batch size, gradient\nclipping and the AUPRO limit are facts of the official code at commit\n1f252be, and are marked as such on the page.\n\nLeft out on purpose: the class-separated MVTec AD pixel AUROC of Table 2\nand the ViT-Large parameter and MAC counts of Table 4, which are not\nconsistent with the rest of the paper.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/guojiajeremy/Dinomaly",
+          "commit": "1f252be03a918789b19848f0ca37166e7c28dada",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        },
+        {
+          "role": "community",
+          "repo": "https://github.com/open-edge-platform/anomalib",
+          "commit": "9d1753d9a040190fd83d941fe401f8d1f0d888d4",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2025
+    }
+  },
+  {
     "slug": "dinov2",
     "frontmatter": {
       "title": "DINOv2",
@@ -6653,6 +6754,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "roma",
           "confidence": "high",
           "caution": "RoMa takes its coarse features from a frozen DINOv2 ViT-L/14; fine features come from a separate VGG19."
+        },
+        {
+          "type": "feeds_into",
+          "target": "dinomaly",
+          "confidence": "high",
+          "caution": "The encoder is the register variant of DINOv2, kept frozen; its middle layers are both the input and the target of the decoder."
         }
       ],
       "tags": [
@@ -6897,6 +7004,62 @@ export const modelPages: ModelIndexEntry[] = [
         }
       ],
       "date": "2026-09-23",
+      "year": 2021
+    }
+  },
+  {
+    "slug": "draem",
+    "frontmatter": {
+      "title": "DRAEM",
+      "summary": "Surface anomaly detection trained end to end on normal images with synthetic defects: one network restores the image, and a second segments the defect from the image and its restoration.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 10,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "simplenet",
+          "confidence": "medium",
+          "caution": "Compared by SimpleNet only; anomalies made in image space vs feature space; SimpleNet uses ImageNet features."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "encoder-decoder",
+      "params": "Not reported. Two CNNs trained together: a reconstruction encoder-decoder and a U-Net-like segmenter, with no pretrained weights described.",
+      "sources": {
+        "primary": "zavrtanik2021-draem",
+        "references": [
+          "liu2023-simplenet",
+          "batzner2023-efficientad",
+          "ronneberger2015-unet",
+          "lin2017-retinanet",
+          "defard2021-padim",
+          "bergmann2019-mvtec-ad"
+        ],
+        "notes": "Zavrtanik, Kristan and Skocaj (arXiv:2108.07610v2). Eqs. 1-3 losses,\nEq. 4 synthetic anomaly, Eq. 5 image score. Image AUROC from Table 1,\npixel AUROC and AP from Table 2, ablation from Table 3, DAGM from\nTable 4, schedule and texture set from Section 4.1.\n\nValues marked as repository values come from the first author's code at\nthe pinned commit, not from the paper.\n\nThis page hosts the comparison with SimpleNet; the older paper hosts.\nSimpleNet figures come from its Table 1, Figure 2 and Section 4, the\n98.2 figure from Batzner et al., the epoch selection from the SimpleNet\ncode at commit 351a2b8d4e8cfc944dbccbf9bc6ceda930c6f26b.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/VitjanZ/DRAEM",
+          "commit": "2dbf67397ab5c10a1494e5ae70ab59a25d7c35ef",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-02",
       "year": 2021
     }
   },
@@ -7203,6 +7366,67 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-05-13",
       "year": 2015
+    }
+  },
+  {
+    "slug": "fastflow",
+    "frontmatter": {
+      "title": "FastFlow",
+      "summary": "Anomaly detection and localisation by a convolutional normalizing flow that maps frozen ImageNet features to a standard normal distribution; one flow per category is trained on normal images, and low likelihood marks an anomaly.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 11,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "patchcore",
+          "confidence": "medium",
+          "caution": "Same task and frozen backbones; FastFlow trains a flow per category, PatchCore stores features. Origin of the PatchCore figures in the FastFlow tables is not stated."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "probabilistic",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "cnn",
+      "params": "Flow only, added to a frozen backbone: 41.3M with Wide-ResNet50-2, 14.8M with CaiT-M48 (Table 1).",
+      "sources": {
+        "primary": "yu2021-fastflow",
+        "references": [
+          "roth2022-patchcore",
+          "batzner2023-efficientad",
+          "bergmann2019-mvtec-ad"
+        ],
+        "notes": "Yu et al. (arXiv:2111.07677v2): Eqs. 1-3, Fig. 2, §§3.2-3.3, 4.7, 6,\n7; Tables 1, 2, 5, 6. The training loss on the page is derived from\nEq. 2; the paper states none. The flow step follows Fig. 2(b), which\nhas two exponential couplings; Eq. 3 has one without exponential.\n\nThis page hosts the `## When to choose FastFlow over PatchCore`\ncomparison. Its table is from Batzner et al., Tables 1, 2 and 12;\nthe text below it also uses Tables 13, 14 and 16 and Appendix F.\n"
+      },
+      "implementations": [
+        {
+          "role": "community",
+          "repo": "https://github.com/open-edge-platform/anomalib",
+          "commit": "9d1753d9a040190fd83d941fe401f8d1f0d888d4",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        },
+        {
+          "role": "community",
+          "repo": "https://github.com/gathierry/FastFlow",
+          "commit": "2cf1f2f4c562a7f13cfb1959e3afe5df2f2d2565",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2021
     }
   },
   {
@@ -9091,6 +9315,67 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "padim",
+    "frontmatter": {
+      "title": "PaDiM",
+      "summary": "Anomaly detection and localisation without network training: one multivariate Gaussian of multi-level ImageNet features is fitted at every patch position, and a test patch is scored by its Mahalanobis distance to the Gaussian of its position.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 9,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "patchcore",
+          "confidence": "medium",
+          "caution": "PatchCore leads on MVTec AD in its authors' tests. PaDiM's model size does not grow with the training set, but one Gaussian per position relies on aligned images of one size."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "probabilistic",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "cnn",
+      "params": "No trained network weights. One mean and covariance per patch position on a frozen ImageNet-pretrained CNN.",
+      "sources": {
+        "primary": "defard2021-padim",
+        "references": [
+          "cohen2020-spade",
+          "roth2022-patchcore",
+          "bergmann2019-mvtec-ad"
+        ],
+        "notes": "Eqs. 1-2 and Sections III-V of Defard et al. (arXiv:2011.08785v1).\nLayer study from Table I, dimension reduction from Table II,\nlocalisation from Tables III-IV, detection from Table V, non-aligned\ndata from Table VI, time and memory from Tables VII-VIII.\n\nThe grid of 56x56 positions is derived, not printed in the paper.\n\nThis page hosts the `## When to choose PaDiM over PatchCore`\ncomparison; the older paper hosts. Its table is Table 5 of Roth et al.\n"
+      },
+      "implementations": [
+        {
+          "role": "community",
+          "repo": "https://github.com/open-edge-platform/anomalib",
+          "commit": "9d1753d9a040190fd83d941fe401f8d1f0d888d4",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        },
+        {
+          "role": "community",
+          "repo": "https://github.com/xiahaifeng1995/PaDiM-Anomaly-Detection-Localization-master",
+          "commit": "616004b9b7fa6a507d196dd3eeeba9e0a93f160f",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2021
+    }
+  },
+  {
     "slug": "palm-e",
     "frontmatter": {
       "title": "PaLM-E",
@@ -9151,6 +9436,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "efficientad",
           "confidence": "high",
           "caution": "Peer choice, not supersession — EfficientAD leads on accuracy and latency, but PatchCore requires no per-scenario training."
+        },
+        {
+          "type": "feeds_into",
+          "target": "simplenet",
+          "confidence": "high",
+          "caution": "Takes PatchCore's patch features only; the memory bank, coreset and nearest-neighbour search give way to a trained adaptor and discriminator."
         }
       ],
       "tags": [
@@ -9741,6 +10032,61 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "reverse-distillation",
+    "frontmatter": {
+      "title": "Reverse Distillation",
+      "summary": "One-class anomaly detection in which a decoder, trained on normal images and fed only a compact code of a frozen encoder's features, restores those features; the cosine distance between the two is the anomaly map.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 10,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network",
+        "knowledge-distillation"
+      ],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "dinomaly",
+          "confidence": "medium",
+          "caution": "Reverse distillation was designed for one model per class; its multi-class values come from later work."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "encoder-decoder",
+      "params": "Not stated in the paper. Layers of the official code: 24.9 M frozen teacher, 58.9 M bottleneck, 24.9 M decoder.",
+      "sources": {
+        "primary": "deng2022-reverse-distillation",
+        "references": [
+          "he2016-resnet",
+          "bergmann2019-mvtec-ad",
+          "bergmann2020-uninformed-students",
+          "guo2025-dinomaly"
+        ],
+        "notes": "Eqs. 1-3 and Sections 3-4 of Deng and Li (arXiv:2201.10703v2).\nDetection from Table 1, localisation from Table 2, time and memory\nfrom Table 3, ablations from Tables 5-7. Map sizes are derived from\nthe standard WideResNet-50 layout.\n\nThis page hosts the `## When to choose reverse distillation over\nDinomaly` comparison; the older paper hosts. Its figures are from\nTables 1, 2, 4, A9 and A11 of Guo et al.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/hq-deng/RD4AD",
+          "commit": "6554076872c65f8784f6ece8cfb39ce77e1aee12",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2022
+    }
+  },
+  {
     "slug": "rf-detr",
     "frontmatter": {
       "title": "RF-DETR",
@@ -10275,6 +10621,112 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "simplenet",
+    "frontmatter": {
+      "title": "SimpleNet",
+      "summary": "Anomaly detection and localisation with a frozen ImageNet CNN, a linear feature adaptor and a small discriminator trained to tell adapted features of normal images from the same features with Gaussian noise added.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 7,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction",
+        "local-descriptors"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "cnn",
+      "params": "2.36 M adaptor weights (derived from a 1536 x 1536 linear layer) and a two-layer discriminator of unstated width, on a frozen WideResNet-50.",
+      "sources": {
+        "primary": "liu2023-simplenet",
+        "references": [
+          "roth2022-patchcore",
+          "bergmann2019-mvtec-ad",
+          "batzner2023-efficientad"
+        ],
+        "notes": "Eqs. 1-11 and Sections 3-4 of Liu et al. (arXiv:2303.15140v2).\nDetection and localisation from Table 1, levels from Table 2,\nadaptor and loss from Table 3, running time from Section 4.6.\nIndependent measurements from Tables 1, 2 and 12 of Batzner et al.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/DonaldRR/SimpleNet",
+          "commit": "351a2b8d4e8cfc944dbccbf9bc6ceda930c6f26b",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2023
+    }
+  },
+  {
+    "slug": "spade",
+    "frontmatter": {
+      "title": "SPADE",
+      "summary": "Anomaly detection and localisation without training: a test image is scored by its distance to the nearest normal images in pooled ImageNet features, and each pixel by its distance to multi-level features of those retrieved images.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "padim",
+          "confidence": "medium",
+          "caution": "PaDiM takes over SPADE's multi-level patch embedding, layers and preprocessing; it replaces the nearest-neighbour search by one Gaussian per position."
+        },
+        {
+          "type": "extended_by",
+          "target": "patchcore",
+          "confidence": "medium",
+          "caution": "Same kNN memory-bank idea; PatchCore drops the image retrieval, pools neighbourhoods and subsamples the bank. Its authors say 'most related', not 'extends'."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "local-descriptors",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "cnn",
+      "params": "No trained parameters. Frozen ImageNet-pretrained Wide-ResNet-50-2; stored features grow with the number of normal images.",
+      "sources": {
+        "primary": "cohen2020-spade",
+        "references": [
+          "defard2021-padim",
+          "roth2022-patchcore",
+          "bergmann2019-mvtec-ad"
+        ],
+        "notes": "Eqs. 1-3 and Sections 3.1-3.5 of Cohen and Hoshen (arXiv:2005.02357v3).\nImage AUROC from Table 1, pixel AUROC from Table 2, PRO from Table 3,\nShanghaiTech Campus from Tables 4-5, feature levels from Table 6,\nrandom against nearest retrieval from Table 7.\n\nTime and memory are not reported by the primary paper. They come from\nDefard et al. (Tables VII and VIII) and Roth et al. (Table 5).\n\nOne reference set per class is not stated in words in the paper; it is\nread from the Table 7 experiment.\n"
+      },
+      "implementations": [
+        {
+          "role": "community",
+          "repo": "https://github.com/byungjae89/SPADE-pytorch",
+          "commit": "077c67be21d68a38b4442db7311c87e708728286",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2020
+    }
+  },
+  {
     "slug": "superglue",
     "frontmatter": {
       "title": "SuperGlue",
@@ -10555,6 +11007,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "udis-plus-plus",
           "confidence": "medium",
           "caution": "Composition network only; skip connections carry feature differences of a shared encoder."
+        },
+        {
+          "type": "feeds_into",
+          "target": "draem",
+          "confidence": "medium",
+          "caution": "Only the second of two networks, the one that outputs the mask; the paper calls it U-Net-like."
         }
       ],
       "tags": [
@@ -10653,6 +11111,61 @@ export const modelPages: ModelIndexEntry[] = [
     }
   },
   {
+    "slug": "uniad",
+    "frontmatter": {
+      "title": "UniAD",
+      "summary": "One anomaly detection model for many object categories: a transformer trained on normal images reconstructs frozen CNN features, with query embeddings, neighbour-masked attention and input noise against copying the input.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 11,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network",
+        "transformer",
+        "attention-mechanism"
+      ],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "dinomaly",
+          "confidence": "medium",
+          "caution": "Same multi-class setting; Dinomaly uses a larger pretrained encoder and input, so the gap is not due to the decoder alone."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "hybrid",
+      "params": "7.48M learned, on a frozen EfficientNet-b4 (Table A7).",
+      "flops": "6.46 GFLOPs at 224×224 (Table A7).",
+      "sources": {
+        "primary": "you2022-uniad",
+        "references": [
+          "guo2025-dinomaly",
+          "bergmann2019-mvtec-ad"
+        ],
+        "notes": "You et al. (arXiv:2206.03687v3): Eqs. 1-5, §§3.1-3.3, 4; Tables 1-3,\n5, A1, A2, A5, A7. Facts marked as the official code are read at commit\na5b9d9d. The VisA value is from Guo et al., Table 1; the per-class\nappendix means there are Tables A16-A17.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/zhiyuanyou/UniAD",
+          "commit": "a5b9d9d20c2aae680fa00fe5088616b611e05f3c",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2022
+    }
+  },
+  {
     "slug": "uninformed-students",
     "frontmatter": {
       "title": "Uninformed Students",
@@ -10676,6 +11189,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "asymmetric-student-teacher",
           "confidence": "medium",
           "caution": "AST keeps the student-teacher discrepancy score but replaces the distilled teacher with a normalizing flow and drops the student ensemble."
+        },
+        {
+          "type": "feeds_into",
+          "target": "reverse-distillation",
+          "confidence": "medium",
+          "caution": "Keeps the teacher-student discrepancy as the anomaly signal; the student becomes a decoder fed by a bottleneck code, without an ensemble."
         }
       ],
       "tags": [
@@ -10959,6 +11478,82 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-05-27",
       "year": 2020
+    }
+  },
+  {
+    "slug": "winclip",
+    "frontmatter": {
+      "title": "WinCLIP",
+      "summary": "Zero-shot and few-normal-shot anomaly detection on a frozen CLIP: text prompts for normal and anomalous states score the whole image and sliding windows, and one to four normal images add a nearest-neighbour map. Nothing is trained.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 12,
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "clip",
+        "vit"
+      ],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "anomalyclip",
+          "confidence": "high",
+          "caution": "AnomalyCLIP learns two object-agnostic prompts on labelled auxiliary data; WinCLIP trains nothing but uses the object name in its prompts and many window passes."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "multi-scale",
+        "dense-prediction"
+      ],
+      "domain": "anomaly-detection",
+      "tasks": [
+        "anomaly-detection",
+        "anomaly-segmentation"
+      ],
+      "arch_family": "vit",
+      "params": "No trained parameters. Frozen CLIP ViT-B/16+ pretrained on LAION-400M.",
+      "sources": {
+        "primary": "jeong2023-winclip",
+        "references": [
+          "radford2021-clip",
+          "roth2022-patchcore",
+          "zhou2023-anomalyclip"
+        ],
+        "notes": "Eqs. 1-6 and Section 4 of Jeong et al. (arXiv:2303.14814v1); prompt lists\nfrom Fig. 6 (Supp. A). Classification from Table 1, segmentation from\nTable 4, prompt ablation from Table 3, few-shot score ablation from\nTable 5, timing and map ablation from Table 8 (main), failure cases from\nSupp. C.\n\nDerived, not printed: the prompt counts (154 and 88), the window counts\n(196 and 169), and the remark that the image-scale term does not change\nthe order of pixels inside one image.\n\nThe paper gives no formula for the cross-scale average or for the fusion\nof the two maps. Both are labelled as conventions on the page.\n\nThis page hosts the `## When to choose WinCLIP over AnomalyCLIP`\ncomparison; the older paper hosts. Its table is Table 1 of Zhou et al.\n"
+      },
+      "implementations": [
+        {
+          "role": "community",
+          "repo": "https://github.com/open-edge-platform/anomalib",
+          "commit": "9d1753d9a040190fd83d941fe401f8d1f0d888d4",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        },
+        {
+          "role": "community",
+          "repo": "https://github.com/caoyunkang/WinClip",
+          "commit": "a2ee822d77d01fb7beaed54314e61fe34d5027a4",
+          "framework": "pytorch",
+          "license": "MIT"
+        },
+        {
+          "role": "community",
+          "repo": "https://github.com/zqhang/Accurate-WinCLIP-pytorch",
+          "commit": "eef4f8cce6a80eddfa07415b503c22c6c3427351",
+          "framework": "pytorch",
+          "license": "MIT"
+        },
+        {
+          "role": "community",
+          "repo": "https://github.com/mala-lab/WinCLIP",
+          "commit": "39ae3673965332035d0403f2866978cb333c54cb",
+          "framework": "pytorch",
+          "license": "GPL-3.0"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2023
     }
   },
   {
@@ -12604,10 +13199,10 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "visual-anomaly-detection",
     "frontmatter": {
       "title": "Visual Anomaly Detection",
-      "summary": "One-class detection and localisation of defects from defect-free training images only, organised by the structural-versus-logical anomaly distinction and surveying the student-teacher, memory-bank, and feature-space-autoencoder method families.",
+      "summary": "Finding and localising defects in images from a model of normal appearance: the settings and who may see what, the ways to represent normality, logical anomalies, the metrics, and how to choose a method.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 18,
+      "readingTimeMinutes": 28,
       "prerequisites": [
         "convolutional-neural-network"
       ],
@@ -12620,15 +13215,38 @@ export const conceptPages: ConceptIndexEntry[] = [
       "sources": {
         "references": [
           "bergmann2019-mvtec-ad",
+          "bergmann2021-mvtec-ad-journal",
           "bergmann2022-mvtec-loco",
           "zou2022-visa",
-          "bergmann2020-uninformed-students",
+          "bertoldo2024-aupimo",
+          "cohen2020-spade",
+          "defard2021-padim",
           "roth2022-patchcore",
-          "batzner2023-efficientad"
+          "yu2021-fastflow",
+          "bergmann2020-uninformed-students",
+          "rudolph2023-ast",
+          "batzner2023-efficientad",
+          "deng2022-reverse-distillation",
+          "you2022-uniad",
+          "guo2025-dinomaly",
+          "li2021-cutpaste",
+          "zavrtanik2021-draem",
+          "liu2023-simplenet",
+          "jeong2023-winclip",
+          "zhou2023-anomalyclip",
+          "sugawara2024-puad",
+          "zhang2026-logico",
+          "baitieva2024-segad",
+          "zhang2025-superad",
+          "gao2026-uniadet",
+          "fucka2026-anomalyvfm",
+          "mokhtar2025-velm",
+          "li2024-mulsen-ad"
         ],
-        "notes": "Survey concept page per docs/README.md §4: three surveyed methods\n(uninformed-students, patchcore, efficientad), decision table near the\ntop, >=800 words. AST and GCAD appear as context only — neither has a\npage.\n\nMetric attribution is deliberate. AU-PRO is defined in none of the\ncited papers: MVTec AD 2019 never uses the term, EfficientAD uses \"AU-PRO\" and attributes it to the 2021 IJCV paper [7], MVTec LOCO always\nspells out \"area under the sPRO curve\" and credits plain PRO to prior\nwork, and VisA argues for AU-PR over AU-ROC without using AU-PRO. The\nAU-PRO definition lives in the 2021 IJCV MVTec AD extension, which is\nnot ingested — the page must not attribute it to a source it cites.\n\nLatency figures are not cross-comparable: EfficientAD reports end-to-end\ninference on an RTX A6000, PatchCore seconds-per-image on Nvidia Tesla\nGPUs (supplement). The decision table\ncarries the measurement basis per row rather than ranking a single\nlatency axis.\n"
+        "notes": "Survey of visual anomaly detection. Method facts follow the cited papers\nand the model pages. Metric definitions follow Bergmann et al. (IJCV 2021\nand 2022) and Bertoldo et al. The small synthetic examples (one large\nagainst nine small defects, a false patch on normal images) are computed\nfor this page.\n\nNo column of the decision table ranks accuracies across papers. Latencies\nare quoted only within one measurement.\n"
       },
-      "date": "2026-08-06"
+      "date": "2026-08-06",
+      "updated": "2027-01-02"
     }
   },
   {
@@ -13412,13 +14030,13 @@ export const narrativePages: NarrativeIndexEntry[] = [
   {
     "slug": "foundation-models-for-vision",
     "title": "Foundation Models for Vision",
-    "summary": "How attention became a substrate, images became tokens, labels became optional, and one frozen backbone came to power everything from segmentation prompts to industrial anomaly detection.",
-    "tagline": "Follow the bottleneck: from Attention Is All You Need to a single frozen encoder that transfers everywhere.",
+    "summary": "How attention became a substrate, images became tokens, labels became optional, and frozen pretrained backbones came to serve tasks from dense prediction to industrial anomaly detection.",
+    "tagline": "Follow the bottleneck: from Attention Is All You Need to frozen encoders that transfer across tasks.",
     "date": "2026-08-23",
     "stats": {
-      "nodes": 21,
+      "nodes": 22,
       "steps": 7,
-      "debt": 3
+      "debt": 1
     },
     "areas": [
       {
@@ -13447,89 +14065,93 @@ export const narrativePages: NarrativeIndexEntry[] = [
       "anomaly-detection"
     ],
     "preview": {
-      "kd": [
-        0,
+      "transformer": [
+        0.1,
+        0
+      ],
+      "sam": [
+        0.575,
         0
       ],
       "attention": [
-        0.125,
-        0
-      ],
-      "transformer": [
-        0.2,
-        0
+        0.1,
+        0.14285714285714285
       ],
       "vit": [
-        0.375,
-        0.25
-      ],
-      "deit": [
-        0.45,
-        0.25
-      ],
-      "ssl": [
-        0.4125,
-        0.5
-      ],
-      "uninformed-students": [
-        0.425,
-        1
-      ],
-      "dino": [
-        0.5,
-        0.5
-      ],
-      "clip": [
-        0.525,
-        0.75
+        0.225,
+        0.14285714285714285
       ],
       "mae": [
-        0.55,
-        0.5
-      ],
-      "patchcore": [
-        0.625,
-        1
-      ],
-      "vad": [
-        0.7,
-        1
-      ],
-      "dinov2": [
-        0.75,
-        0.5
-      ],
-      "winclip": [
-        0.7625,
-        1
-      ],
-      "sam": [
-        0.775,
-        0.75
-      ],
-      "efficientad": [
-        0.7875,
-        1
-      ],
-      "simplenet": [
-        0.8,
-        1
-      ],
-      "registers": [
-        0.8125,
-        0.25
-      ],
-      "anomalyclip": [
-        0.825,
-        1
+        0.35,
+        0.14285714285714285
       ],
       "dinov3": [
         1,
-        0.5
+        0.14285714285714285
+      ],
+      "deit": [
+        0.125,
+        0.2857142857142857
+      ],
+      "dino": [
+        0.3,
+        0.2857142857142857
+      ],
+      "dinov2": [
+        0.4,
+        0.2857142857142857
+      ],
+      "registers": [
+        0.425,
+        0.2857142857142857
+      ],
+      "efficientad": [
+        0.425,
+        0.2857142857142857
+      ],
+      "kd": [
+        0,
+        0.5714285714285714
+      ],
+      "ssl": [
+        0.125,
+        0.5714285714285714
       ],
       "siglip2": [
-        1,
-        0.75
+        0.6,
+        0.5714285714285714
+      ],
+      "clip": [
+        0.275,
+        0.7142857142857143
+      ],
+      "vad": [
+        0.525,
+        0.7142857142857143
+      ],
+      "dinomaly": [
+        0.625,
+        0.7142857142857143
+      ],
+      "uninformed-students": [
+        0.2,
+        0.8571428571428571
+      ],
+      "winclip": [
+        0.425,
+        0.8571428571428571
+      ],
+      "patchcore": [
+        0.5,
+        0.8571428571428571
+      ],
+      "anomalyclip": [
+        0.45,
+        1
+      ],
+      "simplenet": [
+        0.55,
+        1
       ]
     }
   },
@@ -13684,6 +14306,133 @@ export const narrativePages: NarrativeIndexEntry[] = [
       ],
       "q1": [
         1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "learning-only-what-is-normal",
+    "title": "Learning Only What Is Normal",
+    "summary": "An inspection system is shown good parts and must report what it has never seen. Each method is one way of writing down what normal is, and each way has its own kind of defect that fits the description.",
+    "tagline": "How to describe a good part so that a defect does not fit.",
+    "date": "2027-01-02",
+    "stats": {
+      "nodes": 20,
+      "steps": 8,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "task",
+        "label": "The task"
+      },
+      {
+        "id": "stored",
+        "label": "Stored features"
+      },
+      {
+        "id": "density",
+        "label": "Distributions"
+      },
+      {
+        "id": "imitation",
+        "label": "Imitation"
+      },
+      {
+        "id": "invented",
+        "label": "Invented defects"
+      },
+      {
+        "id": "all-products",
+        "label": "One model for all"
+      },
+      {
+        "id": "words",
+        "label": "Words"
+      }
+    ],
+    "domains": [
+      "anomaly-detection"
+    ],
+    "preview": {
+      "ast": [
+        0.4642857142857143,
+        0
+      ],
+      "uniad": [
+        0.5357142857142857,
+        0
+      ],
+      "dinomaly": [
+        1,
+        0
+      ],
+      "reverse-distillation": [
+        0.35714285714285715,
+        0.14285714285714285
+      ],
+      "dinov2": [
+        0.39285714285714285,
+        0.14285714285714285
+      ],
+      "uninformed-students": [
+        0,
+        0.2857142857142857
+      ],
+      "efficientad": [
+        0.6428571428571429,
+        0.2857142857142857
+      ],
+      "q-normal": [
+        0,
+        0.5714285714285714
+      ],
+      "spade": [
+        0,
+        0.5714285714285714
+      ],
+      "padim": [
+        0.25,
+        0.5714285714285714
+      ],
+      "fastflow": [
+        0.32142857142857145,
+        0.5714285714285714
+      ],
+      "vad": [
+        0,
+        0.7142857142857143
+      ],
+      "cutpaste": [
+        0.2857142857142857,
+        0.7142857142857143
+      ],
+      "patchcore": [
+        0.32142857142857145,
+        0.7142857142857143
+      ],
+      "simplenet": [
+        0.39285714285714285,
+        0.7142857142857143
+      ],
+      "q-test": [
+        0.8928571428571429,
+        0.7142857142857143
+      ],
+      "draem": [
+        0.2857142857142857,
+        0.8571428571428571
+      ],
+      "anomalyclip": [
+        0.6785714285714286,
+        0.8571428571428571
+      ],
+      "clip": [
+        0,
+        1
+      ],
+      "winclip": [
+        0.75,
         1
       ]
     }

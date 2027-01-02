@@ -1,0 +1,732 @@
+{
+  "slug": "guo2025-dinomaly",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "0cb486329d0312c14fb88a148647e1176e363a0d07d2df52ce07eef00e953be4",
+  "sources": [
+    {
+      "id": "guo2025-dinomaly",
+      "cacheFile": "docs/papers/.cache/guo2025-dinomaly.txt",
+      "cacheHash": "5e067c6ed288493bb5f85b4fd7de7745c6d558413a4425f8b2a338ca35fedb2a"
+    },
+    {
+      "id": "guo2025-dinomaly",
+      "cacheFile": "docs/papers/.cache/guo2025-dinomaly.pdf",
+      "cacheHash": "07d1e3459ad6942e91cec0627b4b51527c280082643b0bdc7c467dc8aab31ba9"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 65,
+    "derived": 10,
+    "mismatch": 3,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Accepted by CVPR 2025; cached version v5",
+      "sourceQuote": "Accepted by CVPR 2025.",
+      "sourceLocator": "p. 1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Code at github.com/guojiajeremy/Dinomaly",
+      "sourceQuote": "guojiajeremy/Dinomaly",
+      "sourceLocator": "Abstract",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "BTAD training set contains anomalous samples",
+      "sourceQuote": "training set of BTAD is noisy because it contains anomalous",
+      "sourceLocator": "App. D",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Sensory, not semantic anomaly detection",
+      "sourceQuote": "It is not suitable for semantic AD. Previous works",
+      "sourceLocator": "App. G",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C1 minimalist framework of pure Transformer blocks",
+      "sourceQuote": "pure Transformer blocks [51], specifically Self-Attentions",
+      "sourceLocator": "§1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C2 scaling law of self-supervised ViTs as encoders",
+      "sourceQuote": "empirically investigate the scaling law of self-supervised",
+      "sourceLocator": "§1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C3 built-in Dropout of an MLP",
+      "sourceQuote": "we propose to activate the built-in Dropout in an MLP to",
+      "sourceLocator": "§1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C4 side effect of Linear Attention",
+      "sourceQuote": "terpart of Softmax Attention) that impedes focus on local",
+      "sourceLocator": "§1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C5 grouping layers and discarding well-reconstructed regions",
+      "sourceQuote": "reconstruction constraints by grouping multiple layers as a",
+      "sourceLocator": "§1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C6 99.6/98.7/89.3 base, 99.8/98.9/90.1 large",
+      "sourceQuote": "the fullest level of 99.8%, 98.9%, and 90.1%, respectively;",
+      "sourceLocator": "§1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "ViT-Base/14 pretrained by DINOv2-Register is the encoder",
+      "sourceQuote": "pretrained by DINOv2-Register [7] as the encoder of Dino-",
+      "sourceLocator": "§3.1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "4 register tokens",
+      "sourceQuote": "of DINOv2 that employs 4 extra register tokens.",
+      "sourceLocator": "App. C",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Encoder frozen",
+      "sourceQuote": "the frozen backbone Transformer is of great significance",
+      "sourceLocator": "App. C",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Middle 8 of 12 layers; ViT-Small the same",
+      "sourceQuote": "cussed, the middle 8 layers of 12-layer ViT-Base are used",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "ViT-Large layers 4, 6, ..., 18 from 0",
+      "sourceQuote": "24 layers; therefore, we use the [4,6,8,...18] layers (index",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Input 448 resize, 392 centre crop, 28 x 28 map",
+      "sourceQuote": "then center-cropped to 3922 , so the feature map (282 ) is",
+      "sourceLocator": "§4.1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Bottleneck is an MLP fed by 8 layers; dropout at three places",
+      "sourceQuote": "MLP (a.k.a. feed-forward network, FFN) that collects the",
+      "sourceLocator": "§3.1, Fig. 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Dropout 0.2, 0.4 on Real-IAD",
+      "sourceQuote": "fault and increases to 0.4 on the diverse Real-IAD. Loose",
+      "sourceLocator": "§4.1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Dropout 0.4 on Uni-Medical",
+      "sourceQuote": "rate for Uni-Medical is increased to 0.4. The performance",
+      "sourceLocator": "App. D",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Dropout read as pseudo feature anomaly, denoising auto-encoder",
+      "sourceQuote": "in Dinomaly can be explained as pseudo feature anomaly",
+      "sourceLocator": "§3.2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Decoder always 8 layers",
+      "sourceQuote": "start from 0). The decoder always contains 8 layer.",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eqs. 1-2 attention, scaling and heads omitted",
+      "sourceQuote": "nominator is omitted for narrative simplicity. The multi-head mechanism",
+      "sourceLocator": "§3.3, footnote 1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 3 linear attention, phi usually elu + 1, no denominator printed",
+      "sourceQuote": "ally ϕ(x) = elu(x) + 1), we can change the computation",
+      "sourceLocator": "§3.3, Eq. 3",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Linear attention cannot concentrate",
+      "sourceQuote": "eration, Linear Attention cannot concentrate on important",
+      "sourceLocator": "§3.3",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Two groups, low and high semantic",
+      "sourceQuote": "group the features into the low-semantic-level group and",
+      "sourceLocator": "§3.4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Eq. 4 flattened cosine distance",
+      "sourceQuote": "where Dcos denotes cosine distance, F(·) denotes flatten",
+      "sourceLocator": "§3.4, Eq. 4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eq. 5 gradient shrunk to one tenth below the k% threshold",
+      "sourceQuote": "and sg(·)0.1 denotes shrink the gradient to one-tenth of",
+      "sourceLocator": "§3.4, Eq. 5",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Full stop-gradient sometimes unstable",
+      "sourceQuote": "2 Complete stop-gradient causes optimization instability occasionally.",
+      "sourceLocator": "footnote 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "k% points with smaller distance within a batch",
+      "sourceQuote": "lects k% feature points with smaller cosine distance within",
+      "sourceLocator": "§3.4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Hard-mining global cosine loss borrowed from ReContrast [14]",
+      "sourceQuote": "ply borrow the hard-mining global cosine loss [14] that de-",
+      "sourceLocator": "§3.4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "k from 0 to 90% over 1,000 iterations, 500 class-separated",
+      "sourceQuote": "1,000 iterations as warm-up (500 iters for class-separated",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Total loss is the average over the pairs",
+      "sourceQuote": "a batch for gradient shrinking. Total loss is the average",
+      "sourceLocator": "§3.4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Anomaly map: point-wise cosine distance, averaged, upsampled; no smoothing mentioned",
+      "sourceQuote": "maps (averaging if more than one pair or group)",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Image score: mean of the top 1% of pixels",
+      "sourceQuote": "The mean of the top 1% pixels in an anomaly map is used",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Localisation evaluated at 256 x 256",
+      "sourceQuote": "calization performance in a unified size of 256 × 256 for",
+      "sourceLocator": "App. C",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Centre crop can lose defects at the edge",
+      "sourceQuote": "background, which can also cause unreachable anomalies at",
+      "sourceLocator": "App. C",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "StableAdamW with AMSGrad, more stable than AdamW",
+      "sourceQuote": "mizer [56] with AMSGrad [41] (more stable than AdamW",
+      "sourceLocator": "§4.1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Learning rate schedule",
+      "sourceQuote": "from 0 to 2e-3 in the first 100 iterations and cosine an-",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "beta, weight decay, eps 1e-10",
+      "sourceQuote": "(weight decay)=1e-4 and eps=1e-10. The network is",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "10,000 and 50,000 iterations; 5,000 per class",
+      "sourceQuote": "network is trained for 5,000 iterations on each class un-",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Dinomaly-up schedule",
+      "sourceQuote": "20,000, 20,000, and 100,000 iterations (original: 10,000/10,000/50,000).",
+      "sourceLocator": "Table 1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Seed 1, RTX 3090",
+      "sourceQuote": "with random seed=1 with cuda deterministic for invariable",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Data sets: image counts",
+      "sourceQuote": "(63,256 normal, 51,329 anomalous).",
+      "sourceLocator": "§4.1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "AUPRO limit, batch size, augmentation not stated",
+      "sourceQuote": "Area Under the Per-Region-Overlap (AUPRO). The results",
+      "sourceLocator": "§4.1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Most compared results from ADer",
+      "sourceQuote": "drawn from a benchmark paper ADer [66]. We express",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Per-class values of compared methods from MambaAD",
+      "sourceQuote": "formance of compared methods is drawn from MambaAD",
+      "sourceLocator": "App. E",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Table 1, Dinomaly rows",
+      "sourceQuote": "Dinomaly (Ours) 99.6 99.8 99.0 98.4 69.3 69.2 94.8",
+      "sourceLocator": "Table 1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 2, class-separated rows",
+      "sourceQuote": "Dinomaly 99.7 99.9 95.0 98.9 98.9 95.1 92.0 99.1 95.1",
+      "sourceLocator": "Table 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table 3 and Table A4, ablation of the four elements",
+      "sourceQuote": "NB: Noisy Bottleneck. LA: Linear Attention. LC: Loose Constraint (2",
+      "sourceLocator": "Tables 3, A4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table A5 dropout rates",
+      "sourceQuote": "0 (noiseless) 99.19 99.55 98.51 97.55 63.11 64.39 93.33",
+      "sourceLocator": "Table A5",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Table A6 constraints",
+      "sourceQuote": "group-to-group (1 group) 99.64 99.80 99.36 98.18 64.79 65.40 93.96",
+      "sourceLocator": "Table A6",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table A7 spatial mixers",
+      "sourceQuote": "ConvBlock 7 × 7 99.42 99.65 98.86 98.01 67.57 67.94 94.45",
+      "sourceLocator": "Table A7",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table A8 noise types",
+      "sourceQuote": "Feature Jitter scale=20 99.59 99.79 99.04 98.23 67.93 68.21 94.40",
+      "sourceLocator": "Table A8",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table A9 NB and LL on RD4AD",
+      "sourceQuote": "98.5 99.4 97.8 97.2 59.6 61.2 93.0",
+      "sourceLocator": "Table A9",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table A12 five seeds",
+      "sourceQuote": "99.60±0.03 99.77±0.02 99.07±0.06 98.33±0.01 68.88±0.25 68.91±0.24 94.65±0.09",
+      "sourceLocator": "Table A12",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table A2 input sizes",
+      "sourceQuote": "R3922 104.7G 99.48 99.74 99.04 98.47 67.02 67.86 95.34",
+      "sourceLocator": "Table A2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table A1 foundations; MAE the exception",
+      "sourceQuote": "CL+MIM R4482 -C3922 99.60 99.78 99.04 98.35 69.29 69.17 94.79",
+      "sourceLocator": "Table A1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Table A13 further data sets",
+      "sourceQuote": "Dinomaly (Ours) 95.4 98.4 95.6 97.8 70.1 68.0 76.5",
+      "sourceLocator": "Table A13",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Table 4 speed with batch size 16",
+      "sourceQuote": "batch size=16. Results on VisA and Real-IAD are shown in Table A3.",
+      "sourceLocator": "Table 4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Limitations: compute, semantic AD, few-shot and noisy settings",
+      "sourceQuote": "Vision Transformers are known for their high computation",
+      "sourceLocator": "App. G",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "relation dinov2 feeds_into dinomaly (confidence high)",
+      "sourceQuote": "pretrained by DINOv2-Register [7] as the encoder of Dino-",
+      "sourceLocator": "§3.1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "relation deng2022-reverse-distillation compared_with dinomaly (confidence medium)",
+      "sourceQuote": "is Dinomaly with noiseless MLP bottleneck, Softmax At-",
+      "sourceLocator": "§4.4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "relation you2022-uniad compared_with dinomaly (confidence medium)",
+      "sourceQuote": "Multi-Class UAD. UniAD [60] first introduced multi-class",
+      "sourceLocator": "§2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "relation patchcore compared_with dinomaly (confidence low)",
+      "sourceQuote": "PatchCore [45] 99.1 98.1 93.5 94.7 98.5 91.8 89.4 n/a 91.5",
+      "sourceLocator": "Table 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Misprint 2: phone battery twice in Table A19",
+      "sourceQuote": "phone battery 77.3/22.6/31.7/94.5 85.5/11.2/21.6/88.5 43.4/ 0.1/ 0.9/11.8",
+      "sourceLocator": "Table A19",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "Layers 2-9 counted from 0",
+      "sourceQuote": "cussed, the middle 8 layers of 12-layer ViT-Base are used",
+      "sourceLocator": "App. B, Fig. 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "two blocks before the groups and two discarded in Fig. 2; the official code has target_layers = [2..9]"
+    },
+    {
+      "id": "c025",
+      "claim": "Without the denominator the output grows with N",
+      "sourceQuote": "where the computation complexity is reduced to O(N d2 )",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "run: rms 1197 at N = 196, 2685 at N = 784; normalised .07 and .04"
+    },
+    {
+      "id": "c027",
+      "claim": "Fig. 3b: about 0.014 and 0.003 at distance 0",
+      "sourceQuote": "Figure 3. Softmax Attention vs. Linear Attention. (a) Visualization of attention maps. (b) Attention distribution.",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "read from the plot"
+    },
+    {
+      "id": "c029",
+      "claim": "Shallow encoder group matched with the last four decoder blocks",
+      "sourceQuote": "Figure 4. Schemes of reconstruction constraint. (a) Layer-to-layer (sparse). (b) Layer-to-cat-layer. (c) Layer-to-layer (dense). (d) Loose",
+      "sourceLocator": "§3.4, Figs. 2 and 4e",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "arrows in Figs. 2 and 4(e); the official code reverses the decoder list"
+    },
+    {
+      "id": "c036",
+      "claim": "After warm-up 10% of the positions keep the full gradient",
+      "sourceQuote": "in Equation 5 linearly rises from 0% to 90% in the first",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "run: 90.2% of 256 positions scaled"
+    },
+    {
+      "id": "c066",
+      "claim": "Class-separated minus multi-class image AUROC: 0.1, 0.2, 2.7",
+      "sourceQuote": "Dinomaly (MUAD) 99.6 98.4 94.8 98.7 98.7 94.5 89.3 98.8 93.9",
+      "sourceLocator": "Table 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "99.7-99.6, 98.9-98.7, 92.0-89.3"
+    },
+    {
+      "id": "c071",
+      "claim": "Misprint 1: Real-IAD margins are taken to MambaAD",
+      "sourceQuote": "3.0/2.2/3.2 and 0.3/4.9/5.4/3.4, indicating our scalability",
+      "sourceLocator": "§4.2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "ReContrast is the best previous: 89.3-86.4 = 2.9, 80.2-77.4 = 2.8, 93.9-91.8 = 2.1"
+    },
+    {
+      "id": "c073",
+      "claim": "Misprint 3: RD4AD macaroni1 image AP 1.5",
+      "sourceQuote": "macaroni1 75.9/ 1.5/76.8",
+      "sourceLocator": "Table A16",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "class mean 87.40, printed 92.4; 61.5 closes the gap"
+    },
+    {
+      "id": "c074",
+      "claim": "Misprint 4: means of RD4AD and UniAD (A15), DeSTSeg (A17) differ from the class rows; Dinomaly agrees",
+      "sourceQuote": "Mean 96.1/48.6/53.8/91.1 96.8/43.4/49.5/90.7",
+      "sourceLocator": "Table A15",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "all six tables recomputed: UniAD pixel AUROC 92.43, AP 39.89, F1 45.87; RD4AD AP 46.59, F1 52.58; DeSTSeg F1 40.90; every Dinomaly mean agrees"
+    },
+    {
+      "id": "c075",
+      "claim": "Misprint 8: RD4AD on VisA 90.1/70.9 against 98.1/91.8",
+      "sourceQuote": "RD4AD [10] 98.5 97.8 93.9 96.0 90.1 70.9 87.1 n/a 93.8",
+      "sourceLocator": "Table 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": ""
+    }
+  ],
+  "findings": [
+    {
+      "id": "c076",
+      "claim": "Table 4: ViT-Large has 275.3M parameters and 413.5G MACs; not stated whether the counts include the frozen encoder",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "ViT-Large 275.3M 413.5G 24.2 99.77 99.92 99.45 98.54 70.53 70.04 95.09",
+      "sourceLocator": "Table 4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "the two values are swapped in the paper: counting gives 412.9M (encoder 303.8 + decoder 100.8 + bottleneck 8.4) and 275.1G; the same count gives 37.2M/26.2G and 147.6M/104.6G for the other rows",
+      "proposedFix": "marked (sic), count added, misprint 10 added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c077",
+      "claim": "Misprint 7: the class-separated pixel AUROC 99.9 cannot be checked",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Dinomaly 99.7 99.9 95.0 98.9 98.9 95.1 92.0 99.1 95.1",
+      "sourceLocator": "Table 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "preprint versions 1 and 2 print pixel AP in this table: 68.9 class-separated, 69.3 multi-class. For an anomalous-pixel share of 1% or more, an AUROC of 99.9 forces an AP above 74%",
+      "proposedFix": "evidence added, number not to be quoted",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c078",
+      "claim": "Misprint 5 lists only the Dinomaly row of Table 5",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "94.6/96.5/96.1 96.1/48.6/53.8/91.1",
+      "sourceLocator": "Table 5",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "RD4AD image F1-max 96.1 here, 95.2 in Table 1",
+      "proposedFix": "added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c079",
+      "claim": "Section \"Repository facts\": layer grouping, averaging, normalised linear attention, batch size 16, gradient clipping, Gaussian smoothing of the map, AUPRO limit 0.3, warm-up of 1,000 iterations in the class-separated scripts",
+      "location": "# Repository facts",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": null,
+      "note": "read in the official code at 1f252be03a918789b19848f0ca37166e7c28dada, labelled in the note as not stated by the paper",
+      "proposedFix": "keep, labelled",
+      "resolution": {
+        "status": "accepted",
+        "ref": "labelled in the note as repository facts at 1f252be, not as statements of the paper",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "UniAD on VisA has two sets of values: Table 1 (88.8 image AUROC, 98.3 pixel AUROC, 85.5 AUPRO) and the means of Tables A16/A17 (85.5, 95.9, 75.6).",
+      "location": "# Suspected misprints and inconsistencies",
+      "sourceQuote": "Mean 98.1/38.0/42.6/91.8 95.9/21.0/27.0/75.6",
+      "sourceLocator": "Table A17",
+      "sourceId": "guo2025-dinomaly",
+      "proposedFix": "item 11 added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "All pages read; Figs. 2-5 and Tables 2-5, A3, A4 read as rendered pages; every decimal of the note compared with the paper text and Tables A14-A19 recomputed by script; the loose loss run against the official code at 1f252be; parameters and MACs counted for three encoder sizes. The mismatch findings describe the note before correction."
+}

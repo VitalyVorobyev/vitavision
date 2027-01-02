@@ -1,0 +1,726 @@
+{
+  "slug": "cohen2020-spade",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "94e230c776544d5255a22323291557b2b9b7e14f4fd79e57867e44787c144f4b",
+  "sources": [
+    {
+      "id": "cohen2020-spade",
+      "cacheFile": "docs/papers/.cache/cohen2020-spade.txt",
+      "cacheHash": "71e41d0c789fbeb0d8ecbd6cc7156cb00fbd9522439b107a399769607191b89f"
+    },
+    {
+      "id": "cohen2020-spade",
+      "cacheFile": "docs/papers/.cache/cohen2020-spade.pdf",
+      "cacheHash": "6b230598e1410cd3bc2050115dae93bb91f79b729a9e1233db31d3559019d390"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.txt",
+      "cacheHash": "983dfbaa0492dbe38a60b467de5c3cbf39321eea4c4fec2a4dde445272c31b3a"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.html",
+      "cacheHash": "c25c723a931586ee46f42b284d13aea89b12825860b8a68b7a41fb3e11482e8b"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.pdf",
+      "cacheHash": "710631a562d345b2eb52fd50e4b09dc063ceab38cba8f5e2b87aeb52c7d477f9"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.txt",
+      "cacheHash": "5d612ba00f51b6bdd69e6047dfa93532b00abc079d1c05377f84b04a7a53abe7"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.pdf",
+      "cacheHash": "f00a3650715b1478784d93be1ad365e9dbb8bcb7381433404bbaa6b227650bed"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 60,
+    "derived": 9,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "normal-only training setting; the fully supervised one is set aside",
+      "sourceQuote": "is ambiguous, we shall refer to this setting as the normal-only training setting",
+      "sourceLocator": "§1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "no network is trained; pretrained features are not modified",
+      "sourceQuote": "and do not attempt to modify them",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Abstract: virtually no training time",
+      "sourceQuote": "no training time",
+      "sourceLocator": "Abstract",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "no anomalous images are used in MVTec training",
+      "sourceQuote": "anomalous images are used in training",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "selection of K, kappa, sigma and layers is not explained; no validation split is described",
+      "sourceQuote": "We used K = 50 nearest neighbours for",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "per-class protocol",
+      "sourceQuote": "set is composed of normal images as well as images containing different types",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "name: Semantic Pyramid Anomaly Detection",
+      "sourceQuote": "Our method, Semantic Pyramid Anomaly Detec-",
+      "sourceLocator": "Abstract",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "gallery over all pixel locations of the K retrieved images, no position restriction",
+      "sourceQuote": "We construct a gallery",
+      "sourceLocator": "§3.3; display read on the page image",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "no explicit image alignment",
+      "sourceQuote": "ages, rather than having to explicitly align the images, which is more technically",
+      "sourceLocator": "§3.4",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 1 f_i = F(x_i)",
+      "sourceQuote": "volutional layer. Let us denote the global feature extractor",
+      "sourceLocator": "§3.1, Eq. 1 (page image)",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "stage 1 descriptor is 2048-dimensional",
+      "sourceQuote": "tion on global-pooled features which are 2048 dimensional vectors",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "training features stored at initialisation, only the target extracted at inference",
+      "sourceQuote": "are computed and stored. At inference, only the features of the target image are",
+      "sourceLocator": "§3.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "stage 1 is DN2",
+      "sourceQuote": "note that the first stage of our method is identical with DN2 [3]",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 2: mean of squared distances to the K nearest images",
+      "sourceQuote": "metric between the image-level feature representations",
+      "sourceLocator": "§3.2, Eq. 2 (page image)",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "image is anomalous if the kNN distance exceeds tau",
+      "sourceQuote": "tion is determined by verifying if the kNN distance is larger than a threshold",
+      "sourceLocator": "§3.2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 3: mean of squared distances to the kappa nearest gallery features",
+      "sourceQuote": "is given by the average distance between the features",
+      "sourceLocator": "§3.3, Eq. 3 (page image)",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "stage 2 runs on images labelled anomalous; no pixels for false alarms",
+      "sourceQuote": "After being labelled as anomalous at the image-level stage, the objective is to",
+      "sourceLocator": "§3.3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "three reasons against aligning to one normal image",
+      "sourceQuote": "to the loss function being used",
+      "sourceLocator": "§3.3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "blocks 1, 2, 3 at 56, 28, 14",
+      "sourceQuote": "ResNet at the end of the first block (56",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "equal weights",
+      "sourceQuote": "all with equal weights",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C1 contribution",
+      "sourceQuote": "alignment between an anomalous image and a constant number of the",
+      "sourceLocator": "Abstract",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "C2 fast, robust and state of the art",
+      "sourceQuote": "it is fast, robust and achieves state of the art performance",
+      "sourceLocator": "§1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "C3 more accurate, faster, more stable, without a measurement",
+      "sourceQuote": "we present a novel sub-image alignment approach which is more accurate, faster,",
+      "sourceLocator": "§2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "C4 much simpler, easy to deploy",
+      "sourceQuote": "much simpler. The ease of deployment enjoyed by our method should make it a",
+      "sourceLocator": "§6",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "STC: training subsampled to roughly 5000 images",
+      "sourceQuote": "of STC dataset, we subsampled its training data to roughly 5000 images",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "STC test set subsampled by 5",
+      "sourceQuote": "comparable with [31], we subsampled the STC test set by a factor of 5. All metrics",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "metrics at 256x256, cv2.INTERAREA",
+      "sourceQuote": "image resolution, and we used cv2.INTERAREA",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "K = 50 for MVTec, 1 for STC",
+      "sourceQuote": "(due to the runtime considerations). In all experiments we used",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Gaussian filter, sigma 4, on the pixel-wise score",
+      "sourceQuote": "After achieving the pixel-wise anomaly score for each image, we used smoothed",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "MVTec: 5 texture and 10 object classes",
+      "sourceQuote": "of textures such as wood or leather. The other 10 classes contain objects (mostly",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "STC has 12 scenes in this paper",
+      "sourceQuote": "cameras observing a busy campus. The dataset contains 12 scenes, each scene",
+      "sourceLocator": "§4.2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "PRO: mean coverage of the regions, FPR 0 to 0.3, normalised",
+      "sourceQuote": "the integral across FPR rates from 0 to 0.3. The PRO score is the normalized",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Table 2 baselines are quoted",
+      "sourceQuote": "state-of-the-art results reported by Bergmann et al. [5] as well as newer results",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Table 3 baselines are those of Bergmann et al. [6]",
+      "sourceQuote": "pre-trained features based approach of Bregmann et al. [6] and the baselines",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Table 1: 67.2, 76.2, 75.4, 83.9, 85.5",
+      "sourceQuote": "Image-level anomaly detection accuracy on MVTec (Average ROCAUC %)",
+      "sourceLocator": "Table 1 (page image)",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table 2, SPADE column, all 15 classes and 96.0",
+      "sourceQuote": "Sub-Image anomaly detection accuracy on MVTec (ROCAUC %)",
+      "sourceLocator": "Table 2; compared by script",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Table 3, SPADE column, all 15 classes and 91.7",
+      "sourceQuote": "Sub-Image anomaly detection accuracy on MVTec (PRO %)",
+      "sourceLocator": "Table 3; compared by script",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Table 3 averages of the baselines",
+      "sourceQuote": "Average 85.7 64 47.9 79 63.9 69.4 51.5 91.7",
+      "sourceLocator": "Table 3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "the ensemble is claimed to be beaten but not printed",
+      "sourceQuote": "will probably improve our method too), we outperform the ensemble approach",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "the Student column is the p = 65 network of Bergmann et al.",
+      "sourceQuote": "p = 65",
+      "sourceLocator": "Table 1 of the cited paper",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 4, STC image level, ITAE 72.5 and SPADE 71.9",
+      "sourceQuote": "has comparable performance to the top performing method [19]",
+      "sourceLocator": "§4.2, Table 4 (page image)",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Table 5, STC pixel level: 74, 76, 85, 89.9",
+      "sourceQuote": "Pixel-level anomaly detection accuracy on STC (Average ROCAUC %)",
+      "sourceLocator": "Table 5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Table 6 averages 89.38, 89.6, 87.74, 91.7",
+      "sourceQuote": "Average 89.38 89.6 87.74 91.7",
+      "sourceLocator": "Table 6",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Table 7: 73.2, 86.3, 89.2, 91.4; metric not named",
+      "sourceQuote": "neighbours, chosen according to stage 1, or randomly selected",
+      "sourceLocator": "Table 7",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "figures 1 to 3: contents",
+      "sourceQuote": "Anomaly detection on images from the Cable and Grid categories",
+      "sourceLocator": "Figs. 1-3 (page images)",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "pixel kNN is significantly slower than image kNN; no timing",
+      "sourceQuote": "is significantly slower than image-level kNN",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "PatchMatch as a possible speed-up",
+      "sourceQuote": "PatchMatch [2] method which used locality for significant speedup of the kNN",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "PaDiM measures 7.10 s, 1.4 GB, 37.0 GB for its SPADE",
+      "sourceQuote": "Inference time (sec.) 7.10",
+      "sourceLocator": "Table VII; Table VIII",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "PaDiM: SPADE at 87.2, 69.0 on Rd-MVTec AD",
+      "sourceQuote": "(87.2, 69.0)",
+      "sourceLocator": "Table VI",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "misprint 1: DN2 cited as [4] in §3.2, [3] in §4.1",
+      "sourceQuote": "using DN2 [4]. For a given test image",
+      "sourceLocator": "§3.2; reference list",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "misprint 2: Bergman et al. [4] in §3.1",
+      "sourceQuote": "et al. [4] illustrates that self-supervised features underperform ImageNet-trained",
+      "sourceLocator": "§3.1 against §2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "misprint 3: last M blocks against blocks 1 to 3",
+      "sourceQuote": "Specifically, we concatenate features from the output of the last M blocks, the",
+      "sourceLocator": "§3.4 against §3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "misprint 4: K nearest correspondences for pixels",
+      "sourceQuote": "K nearest correspondences. By scanning over the range of thresholds, we can",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "misprint 5: N_k and N_K",
+      "sourceQuote": "from the training set, Nk (fy )",
+      "sourceLocator": "§3.2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "misprint 10: ImageNet is very different from ImageNet dataset",
+      "sourceQuote": "ImageNet (which is very different from ImageNet dataset) are very effective even",
+      "sourceLocator": "§4.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "misprint 11: two stages in §6",
+      "sourceQuote": "two stages, which are designed to achieve high accuracy and reasonable compu-",
+      "sourceLocator": "§6",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "item 12: PaDiM gives 13 scenes for STC",
+      "sourceQuote": "divided in 13 scenes",
+      "sourceLocator": "§IV-A",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "feeds_into padim (confidence medium)",
+      "sourceQuote": "similar to one from SPADE [5]",
+      "sourceLocator": "§III-A",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "extended_by patchcore (confidence medium)",
+      "sourceQuote": "related to SPADE and PaDiM. SPADE makes use of a",
+      "sourceLocator": "§2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "fpn: none",
+      "sourceQuote": "quite similar to that in Feature Pyramid Networks [22]",
+      "sourceLocator": "§5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "the gallery is per class: reading of Table 7",
+      "sourceQuote": "nearest neighbor normal images",
+      "sourceLocator": "§4.1; Table 7",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "10 random images of the pooled 3629 contain none of the test class with probability 0.51 on average (0.32 to 0.85); a drop of 2.3 PRO points excludes that. Synthetic run: wrong-class gallery drops pixel AUROC from 0.848 to 0.714"
+    },
+    {
+      "id": "c022",
+      "claim": "channel counts 256, 512, 1024 and 1792 are not in the paper",
+      "sourceQuote": "In all experiments, we use a Wide-ResNet50",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "standard architecture; labelled as such in the note"
+    },
+    {
+      "id": "c040",
+      "claim": "group means 92.9, 97.6 and 88.4, 93.4",
+      "sourceQuote": "Average 87 82 74 78 75 77 89 96.0",
+      "sourceLocator": "Tables 2, 3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "92.94, 97.57, 88.38, 93.40; all classes 96.03 and 91.73"
+    },
+    {
+      "id": "c041",
+      "claim": "TI covers five classes, VM six",
+      "sourceQuote": "Average 87 82 74 78 75 77 89 96.0",
+      "sourceLocator": "Table 2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "means 75.2 and 77.2; the toothbrush value 68 is in the VM column on the page image"
+    },
+    {
+      "id": "c048",
+      "claim": "in 8 of 15 classes one level beats the combination",
+      "sourceQuote": "Transistor 91.3 72.1 62.5 87.4",
+      "sourceLocator": "Table 6",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "Grid, Leather, Wood, Hazelnut, Pill, Screw, Toothbrush, Transistor"
+    },
+    {
+      "id": "c055",
+      "claim": "156,800 vectors of 1792 values are 1.1 GB",
+      "sourceQuote": "We used K = 50 nearest neighbours for",
+      "sourceLocator": "§3.5",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "50 x 3136 x 1792 x 4 bytes = 1.12 GB"
+    },
+    {
+      "id": "c056",
+      "claim": "with kappa = 1 the score is the squared distance to one feature",
+      "sourceQuote": "In all experiments we used",
+      "sourceLocator": "§3.5, Eq. 3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "run: order of pixels is the same with and without the square"
+    },
+    {
+      "id": "c062",
+      "claim": "misprint 6: squared norms under a Euclidean metric",
+      "sourceQuote": "metric between the image-level feature representations",
+      "sourceLocator": "§3.2, Eqs. 2, 3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "confirmed; with K = 50 a synthetic run swaps 0.09 % of the pairs, with K = 1 none"
+    },
+    {
+      "id": "c063",
+      "claim": "misprint 8: 69.46 and 51.59 printed as 69.4 and 51.5",
+      "sourceQuote": "Average 85.7 64 47.9 79 63.9 69.4 51.5 91.7",
+      "sourceLocator": "Table 3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "recomputed"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c070",
+      "claim": "claim 9: §1 and §6 claim to exceed the strongest methods at image and pixel level on both data sets",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "methods on two realistic sub-image anomaly detection datasets, while being",
+      "sourceLocator": "§6",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "§6 speaks of two sub-image data sets only; the image-level claim is in §1, which says state-of-the-art",
+      "proposedFix": "reworded",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "uninformed-students compared_with, medium",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "ageNet deep features (still requiring an expensive training stage)",
+      "sourceLocator": "§2",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "speed and stability are not measured; only PRO against the p = 65 network",
+      "proposedFix": "low",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "resnet feeds_into spade, low",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "ResNet feature extractor pre-trained on the ImageNet dataset",
+      "sourceLocator": "§3.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "use of a frozen backbone, no citation of ResNet; not a building block that the paper presents",
+      "proposedFix": "none",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c073",
+      "claim": "lowest classes: Tile, Wood, Grid PRO 86.7",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Transistor 70.1 68.0 49.6 72.8 62.6 72.5 62.8 87.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "Transistor ties with Wood at 87.4",
+      "proposedFix": "Transistor added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c099",
+      "claim": "before correction: whether pixel features are stored or re-extracted is not stated",
+      "location": "Remarks",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "are computed and stored. At inference, only the features of the target image are",
+      "sourceLocator": "§3.1",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true,
+      "note": "the paper says that only the target image is processed at inference",
+      "proposedFix": "quote §3.1",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected in the note before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "All pages read; equations, tables and figures read as rendered pages; tables compared and recomputed by script; both scores run on a synthetic feature pyramid. The mismatch findings describe the note before correction. Neither paper names a code repository. Re-verified after one correction (c099) from the page verification; other items carried over."
+}

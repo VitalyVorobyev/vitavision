@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-22",
   "verifier": "claude-opus-5-6",
-  "pageHash": "a9618516d35cae9765d6d0f8e6cdd67b61b0c9ce4ce731fb3255900c3bb1cd0c",
+  "pageHash": "fecaefb31c91ba72b0d2f356fba21c761fb2520b523f3d4a9e5c0c44abea56fc",
   "sources": [
     {
       "id": "batzner2023-efficientad",
@@ -78,7 +78,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 49,
+    "match": 50,
     "derived": 1,
     "mismatch": 0,
     "not-in-source": 0,
@@ -476,6 +476,14 @@
       "sourceLocator": "EfficientAD references [10], [54], [8]",
       "sourceId": "batzner2023-efficientad",
       "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Appendix B links anomalib as the code used for FastFlow",
+      "sourceQuote": "https://github.com/openvinotoolkit/anomalib/tree/e66a17c86489486f6bbd5099366383e8660923fd",
+      "sourceLocator": "App. B, footnote 5",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -564,5 +572,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6) Wave 15: FastFlow link corrected to anomalib (third party)."
 }

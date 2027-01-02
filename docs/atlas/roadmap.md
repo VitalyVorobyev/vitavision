@@ -22,9 +22,9 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
   labs (`/labs/<slug>/run`), target generator, camera calibration.
 - **2026-12-27:** `/editor` was retired into the labs. Its old links go to the run page of the algorithm's lab; the
   manual annotation tools and the import of drawn shapes were removed.
-- **Atlas:** 268 pages (123 algorithms, 96 models, 49 concepts; 13 canonical, 3 historical), 25 narratives, 309 sources
-  (307 papers, 2 repos), 291 research notes (182 v2, 109 v1).
-- **Verification:** all 268 pages `verified`, no open finding; 149 note ledgers.
+- **Atlas:** 278 pages (123 algorithms, 106 models, 49 concepts; 13 canonical, 3 historical), 26 narratives, 318 sources
+  (316 papers, 2 repos), 302 research notes (193 v2, 109 v1).
+- **Verification:** all 278 pages `verified`, no open finding; 168 note ledgers.
 - **Reachability:** every page is reached from a narrative or a concept (`bun run atlas:reachability`).
 
 ## Milestones
@@ -45,7 +45,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M12 People, papers, narrative links | Filters by family and years, citations between authors, shared stops, readable narrative maps | done |
 | M13 Blog drafts | Six full drafts under `/private` | done, the owner reviews and publishes |
 | M14 Two narratives | Subpixel accuracy; locate, measure, guide | done |
-| M15 Coverage waves | Cached classics, then waves 10 to 14 | done |
+| M15 Coverage waves | Cached classics, then waves 10 to 15 | done |
 
 ### M6: front door and safe deploys
 
@@ -83,7 +83,8 @@ markers inside chessboard cells, not by the page's contour method.
 - **M15:** the cached classics are in: pages `park-martin-handeye`, `strobl-hirzinger-handeye`, `nister-visual-odometry`
   and the concept `minimal-solvers`; notes for Lindeberg 1994, Burt–Adelson 1983 and Stewénius 2006. Wave 10
   (stereo, MVS, NeRF, 3D Gaussian splatting) followed, then waves 11 (features, matching, tracking), 12
-  (optical flow), 13 (smoothing, denoising, edges) and 14 (stitching) on the owner's go. Wave 15 waits for the owner.
+  (optical flow), 13 (smoothing, denoising, edges), 14 (stitching) and 15 (anomaly detection) on the owner's go. Wave 16 waits
+  for the owner.
 
 ## Open items
 
@@ -134,6 +135,9 @@ Resumed by the owner on 2027-01-01, one wave at a time on their go. Each wave sh
   `poisson-image-editing`, `brown-lowe-panorama-stitching`, `half-projective-warps`, `parallax-tolerant-stitching`,
   `aanap-image-stitching`, `udis-plus-plus`; survey `image-stitching`; `spatially-varying-image-stitching` revised;
   narrative `where-two-photographs-meet`, and `one-homography-is-not-enough` extended to 2023.
+- **15:** `spade`, `padim`, `cutpaste`, `draem`, `fastflow`, `reverse-distillation`, `uniad`, `winclip`, `simplenet`,
+  `dinomaly`; survey `visual-anomaly-detection` rewritten, with the eight notes of 2024–26 checked and cited; narrative
+  `learning-only-what-is-normal`, and the anomaly chapters of `foundation-models-for-vision` corrected.
 
 ## Rejected relations
 
@@ -174,6 +178,11 @@ Checked against the papers and not authored. Do not propose them again without a
   `aanap-image-stitching`.
 - Lab links with no support in the library repositories (owner, 2026-12-21): `calib-targets` →
   `geiger-chessboard-detector`; `ringgrid` → `loy-fast-radial-symmetry`.
+- Wave 15: `fastflow` → `asymmetric-student-teacher` (the AST paper never cites FastFlow); `cutpaste` ↔ `draem` (neither
+  names the other), `cutpaste` ↔ `uninformed-students`, `simplenet` (table rows only); `reverse-distillation` →
+  `dinomaly` (the paper claims similarity, not derivation; `compared_with` is used); `patchcore` → `winclip` (not stated),
+  `patchcore` ↔ `dinomaly` (one table row); `resnet` → `cutpaste`, `simplenet` (exchangeable backbone). Possible, needs a
+  section on the host page: `patchcore` ↔ `winclip` (1 to 4 images), `efficientad` ↔ `simplenet`, `padim` ↔ `draem`.
 
 ## Page-debt from narratives
 
@@ -182,11 +191,12 @@ Maintained with `bun run narratives:debt` after narrative changes. Paper-only no
 | paper | node | narrative | note | wave |
 |---|---|---|---|---|
 | `darcet2023-registers` (ViT registers) | registers | foundation-models-for-vision | yes | concept needs ≥3 sources |
-| `jeong2023-winclip` (WinCLIP) | winclip | foundation-models-for-vision | no | anomaly |
-| `liu2023-simplenet` (SimpleNet) | simplenet | foundation-models-for-vision | no | anomaly |
 
 ## Decisions log
 
+- 2027-01-02: the author row A5100749028 "Yang Zou" points to A5102871171 in this register: WinCLIP and VisA share three
+  co-authors. OpenAlex mixes several people under the first id.
+- 2027-01-02: `cutpaste` has `noPublicImpl`: the one licensed repository found does not implement the paper's score.
 - 2027-01-02: author record "Rick Szeliski" (A5069325434) merged into Richard Szeliski (A5077002817): the same person,
   Google affiliation and topics. Matthew Brown of Brown and Lowe is A5110256719 (University of British Columbia,
   co-author of Lowe); OpenAlex gives no author id on the 2007 record.

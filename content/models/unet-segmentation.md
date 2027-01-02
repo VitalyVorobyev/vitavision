@@ -20,6 +20,10 @@ relations:
     target: udis-plus-plus
     confidence: medium
     caution: "Composition network only; skip connections carry feature differences of a shared encoder."
+  - type: feeds_into
+    target: draem
+    confidence: medium
+    caution: "Only the second of two networks, the one that outputs the mask; the paper calls it U-Net-like."
 sources:
   primary: ronneberger2015-unet
   references:

@@ -1,0 +1,805 @@
+{
+  "slug": "li2021-cutpaste",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "83aaae673b43d59a03321412e41f847680cbc95fb4788ba2a197012b2f62fa4f",
+  "sources": [
+    {
+      "id": "li2021-cutpaste",
+      "cacheFile": "docs/papers/.cache/li2021-cutpaste.txt",
+      "cacheHash": "e212233ba2742ce1fdd6331381477aea5c32e08bf90e2481592c9873f61c2a8d"
+    },
+    {
+      "id": "li2021-cutpaste",
+      "cacheFile": "docs/papers/.cache/li2021-cutpaste.pdf",
+      "cacheHash": "cf7339aafc5dc510e1c05dd77c48678dd7a00c7e212e922f266a588c71145d99"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 75,
+    "derived": 19,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "One-class protocol, also called semi-supervised",
+      "sourceQuote": "We follow one-class classification protocol, also known",
+      "sourceLocator": "§4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "10 object and 5 texture categories",
+      "sourceQuote": "tection dataset [5] that contains 10 object and 5 texture cat-",
+      "sourceLocator": "§4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "60 to 391 training images per category",
+      "sourceQuote": "the number of training images varies from 60 to 391, posing",
+      "sourceLocator": "§4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "One classifier per category on its normal images",
+      "sourceQuote": "a one-class classifier for each category on its respective nor-",
+      "sourceLocator": "§4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Same hyperparameters and augmentations for all categories",
+      "sourceQuote": "the selection of hyperparameters or data augmentations, is applied to different categories",
+      "sourceLocator": "A.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Early stopping is particularly difficult",
+      "sourceQuote": "semi-supervised anomaly detection as early stopping is particularly difficult",
+      "sourceLocator": "A.3",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C1 quote: novel proxy task",
+      "sourceQuote": "tion is at designing a novel proxy task for self-supervised",
+      "sourceLocator": "§1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C2: 95.2 AUC, at least 3.1 above [25, 61]",
+      "sourceQuote": "outperforms existing works [25, 61] by at least 3.1 AUC.",
+      "sourceLocator": "§1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C3: 96.6 by transfer learning",
+      "sourceQuote": "Moreover, we report state-of-the-art 96.6 image-level AUC",
+      "sourceLocator": "§1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C4: 96.0 pixel AUC by the patch model against 95.7",
+      "sourceQuote": "model extension can achieve 96.0 pixel-level localization",
+      "sourceLocator": "§1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Step 1: cut a small rectangle of variable size and aspect ratio",
+      "sourceQuote": "1. Cut a small rectangular area of variable sizes and as-",
+      "sourceLocator": "§2.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Step 2: optional rotation or jitter",
+      "sourceQuote": "2. Optionally, we rotate or jitter pixel values in the patch.",
+      "sourceLocator": "§2.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Step 3: paste back at a random location",
+      "sourceQuote": "3. Paste a patch back to an image at a random location.",
+      "sourceLocator": "§2.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Patch comes from the same image",
+      "sourceQuote": "a long-thin rectangle by a patch from the same image, im-",
+      "sourceLocator": "§3.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Implementation follows RandomErasing",
+      "sourceQuote": "Our implementation of the CutPaste augmentation closely follows that of RandomErasing",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Area ratio sampled from (0.02, 0.15)",
+      "sourceQuote": "size of the patch by sampling the area ratio between the patch and the full image from (0.02, 0.15)",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Aspect ratio from (0.3, 1) U (1, 3.3)",
+      "sourceQuote": "the aspect ratio by sampling from (0.3, 1) ∪ (1, 3.3)",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Entire patch lies inside the image",
+      "sourceQuote": "domly selected in a way that the entire patch appears in the full image",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Colour jitter: four transforms, random order, maximum 0.1",
+      "sourceQuote": "transformations in sequence with random order, with the maximum intensity of 0.1",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Scar width [2, 16], length [10, 25] pixels",
+      "sourceQuote": "the width between [2, 16] and the length between [10, 25] in terms of number of pixels",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Scar rotation (-45, 45) degrees",
+      "sourceQuote": "between (−45, 45) degrees. Before pasting, we apply color jitter",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 1: cross-entropy on x (label 0) and CP(x) (label 1)",
+      "sourceQuote": "CE(g(x), 0) + CE(g(CP(x)), 1)",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Translation or colour jitter applied before g or CP",
+      "sourceQuote": "tice, data augmentations, such as translation or color jitter,",
+      "sourceLocator": "§2.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "3-way task: normal, CutPaste, CutPaste-Scar",
+      "sourceQuote": "among normal, CutPaste and CutPaste-Scar by treating Cut-",
+      "sourceLocator": "§2.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "CutPaste is not a perfect simulation of real defects",
+      "sourceQuote": "It suggests (1) CutPaste is still not a perfect simulation of",
+      "sourceLocator": "§2.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "t-SNE: almost no overlap with real defects",
+      "sourceQuote": "model. Clearly, the CutPaste examples are almost not over-",
+      "sourceLocator": "§2.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Easily distinguishable from real defects",
+      "sourceQuote": "ure 2(e)) are easily distinguishable from real defects and",
+      "sourceLocator": "§1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "ResNet-18 with MLP head on average pooling, last linear layer",
+      "sourceQuote": "ResNet-18 [22] plus an MLP projection head on top of aver-",
+      "sourceLocator": "§4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Gaussian on the top pooled features",
+      "sourceQuote": "for anomaly detector based on the top pooled features.",
+      "sourceLocator": "§4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "65k steps, momentum SGD",
+      "sourceQuote": "Model parameters are updated for 65k steps using momentum SGD with the",
+      "sourceLocator": "A.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Rate 0.03, momentum 0.9, batch 64 or 96",
+      "sourceQuote": "learning rate of 0.03, momentum of 0.9, and the batch size of 64 (or 96 for 3-way)",
+      "sourceLocator": "A.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Weight decay 0.00003, one cosine cycle",
+      "sourceQuote": "L2 weight regularization with a coefficient of 0.00003 are used",
+      "sourceLocator": "A.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "EfficientNet-B4, batch 24 as single-GPU limit",
+      "sourceQuote": "We use EfficientNet B4 with batch size 24, which is the limit we",
+      "sourceLocator": "A.4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Head 10 epochs at 0.03, all layers 64 epochs at 0.0001",
+      "sourceQuote": "the pretrained backbone. We then fine-tune all layers for 64 epochs with learning rate of 0.0001",
+      "sourceLocator": "A.4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Batch normalisation frozen",
+      "sourceQuote": "layers are kept frozen as suggested by the Keras guide",
+      "sourceLocator": "A.4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Eq. 2: Gaussian log-density",
+      "sourceQuote": "where µ and Σ are learned from normal training data",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "KDE not used: needs many examples, expensive",
+      "sourceQuote": "mation [58] and could be computationally expensive. With",
+      "sourceLocator": "§2.3",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Mixture gives no significant gain",
+      "sourceQuote": "do not observe significant performance gain empirically",
+      "sourceLocator": "footnote 1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The paper names only scikit-learn for the Gaussian",
+      "sourceQuote": "and scikit-learn [41] for GDE implementation",
+      "sourceLocator": "A.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "GradCAM on the image-level detector: pixel AUC 88.3",
+      "sourceQuote": "pixel-wise localization AUC, achieving 88.3.",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Eq. 3: crop, then the same task",
+      "sourceQuote": "Ex∈X CE(g(c(x)), 0) + CE(g(CP(c(x))), 1)",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "§4.2: models of 64 x 64 patches from 256 x 256 images",
+      "sourceQuote": "els of 64×64 patches from 256×256 image. At test time,",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "A.5: 32 x 32 patches, stride 4",
+      "sourceQuote": "models are trained, we densely extract representations of 32×32 patches with the stride of 4",
+      "sourceLocator": "A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Upsampling kernel 32 x 32 with Gaussian weights, stride 4",
+      "sourceQuote": "using a single convolution kernel of size 32×32 whose weights are determined by a Gaussian distribution",
+      "sourceLocator": "A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Per-location Gaussians for eight aligned categories",
+      "sourceQuote": "(bottle, cable, capsule, metal nut, pill, toothbrush, transistor, zipper), we find it useful to",
+      "sourceLocator": "A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "One Gaussian for hazelnut, screw and textures",
+      "sourceQuote": "some object categories, such as hazelnut or screw whose objects are randomly rotated, and texture categories, we use a single",
+      "sourceLocator": "A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Score strategy depends on the category",
+      "sourceQuote": "Depending on the category, we find different strategies for computing score improves the performance",
+      "sourceLocator": "A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Image score from the patch model by spatial max-pooling",
+      "sourceQuote": "from local patches to produce anomaly score map, which is then max-pooled for detection or upsampled for localization",
+      "sourceLocator": "Fig. 1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "DOCC uses pretrained VGG16",
+      "sourceQuote": "DOCC [45] (87.9 AUC) with pretrained VGG16 and Unin-",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Uninformed Students uses pretrained ResNet18, 92.5",
+      "sourceQuote": "formed Student [6] (92.5 AUC) with pretrained ResNet18.",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "5 seeds, mean and standard error",
+      "sourceQuote": "We run experiments 5 times with different random seeds",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table 1: 15 categories, 10 columns",
+      "sourceQuote": "wood         91.6      95.5       96.5    95.8±1.1   92.0±0.8   98.9±0.2   94.9±0.5    98.7±0.3     98.6±0.5      99.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Table 1 overall averages",
+      "sourceQuote": "87.9      92.5       92.1    73.1±1.6   71.3±1.6   85.0±1.0   90.9±0.7   93.5±0.8     95.2±0.6       96.1",
+      "sourceLocator": "Table 1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Ensemble of 5 models: 96.1",
+      "sourceQuote": "Last, we further improve the AUC to 96.1 by ensembling",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Table 2: 15 categories, 3 columns",
+      "sourceQuote": "92              95.7              96.0±0.1",
+      "sourceLocator": "Table 2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "DistAug 90.4 localisation AUC",
+      "sourceQuote": "trastive learning [52], which only results in 90.4 localiza-",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table 3 averages 94.5, 96.6, 96.8, 97.1",
+      "sourceQuote": "94.5        96.6±0.1      96.8        97.1±0.0",
+      "sourceLocator": "Table 3",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Pill 81.9 to 91.3; screw 86.3 to 86; level-7 92.0 to 86.6",
+      "sourceQuote": "86.3        86±0.1        92.0        86.6±0.2",
+      "sourceLocator": "Table 3",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Table 4 values",
+      "sourceQuote": "71.3±1.7        73.9±1.3    76.1±1.4         77.8±1.5      90.9±0.7",
+      "sourceLocator": "Table 4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Table 5 values",
+      "sourceQuote": "texture    91.7±0.7      95.7±0.8          97.3±0.3      97.0±0.5",
+      "sourceLocator": "Table 5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Table 6 values",
+      "sourceQuote": "96.1    98.4     98.2     97.9     99.3      99.2       99.0    98.3",
+      "sourceLocator": "Table 6",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "CIFAR-10: CutPaste 69.4, Cutout 60.2",
+      "sourceQuote": "AUC, and CutPaste achieves 69.4 AUC, which significantly",
+      "sourceLocator": "§5.4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Rotation prediction 91.3, cited to [52]",
+      "sourceQuote": "behind that of rotation prediction (91.3 AUC) on CIFAR-10",
+      "sourceLocator": "§5.4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Table 7 values",
+      "sourceQuote": "95.3±0.5       95.2±0.6     95.2±0.5     94.6±0.6          95.4±0.5     95.0±0.5      95.2±0.6      95.5±0.4     94.8±0.5",
+      "sourceLocator": "Table 7",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Table 8 values",
+      "sourceQuote": "94.9±0.6   95.2±0.6      95.5±0.4      95.5±0.4          95.3±0.5   95.2±0.6      94.8±0.6     95.2±0.5",
+      "sourceLocator": "Table 8",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Without jitter a pasted patch in a repetitive texture is too hard to tell apart",
+      "sourceQuote": "reasons is that the CutPaste augmentation, when applied without jitter augmentation, makes it too difficult to distinguish from",
+      "sourceLocator": "A.3",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Assumption 2: hope that it generalises to unseen defects",
+      "sourceQuote": "that it can generalize to unseen real defects at test time.",
+      "sourceLocator": "§2.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Failure: cable, missing components",
+      "sourceQuote": "Cable (Figure 8): Missing components (row 2 column 6–8)",
+      "sourceLocator": "B.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Failure: metal nut flipped",
+      "sourceQuote": "Metal Nut (Figure 11): Flipped components (row 1 column 1–2)",
+      "sourceLocator": "B.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Failure: screw speckle noise",
+      "sourceQuote": "Screw (Figure 13): Speckle noise in the background (row 3 column 1, 6)",
+      "sourceLocator": "B.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Failure: transistor dislocated or missing",
+      "sourceQuote": "Transistor (Figure 15): Dislocated or missing components (row 2)",
+      "sourceLocator": "B.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Failure: dyed tiles",
+      "sourceQuote": "Tile (Figure 20): dyed tiles (row 2 column 7–8, row 3 column 1–2)",
+      "sourceLocator": "B.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "relation compared_with uninformed-students (confidence medium)",
+      "sourceQuote": "existing works leveraging pretrained networks, including",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "relation resnet: none (interchangeable backbone)",
+      "sourceQuote": "resentations by augmentation prediction from scratch with",
+      "sourceLocator": "§4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "relation cohen2020-spade: none, cited only",
+      "sourceQuote": "on ImageNet [38, 45, 6, 14, 43, 44], and self-supervised",
+      "sourceLocator": "§3",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c009",
+      "claim": "The 3.1 is against Patch SVDD 92.1; over Uninformed Students 92.5 it is 2.7",
+      "sourceQuote": "from scratch, such as P-SVDD [61] (92.1 AUC). The pro-",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "95.2-92.1=3.1; 95.2-92.5=2.7."
+    },
+    {
+      "id": "c021",
+      "claim": "At 256 x 256: area 1,310 to 9,830 px^2, sides about 20 to 181 px",
+      "sourceQuote": "size of the patch by sampling the area ratio between the patch and the full image from (0.02, 0.15)",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "sqrt(1310.7*0.3)=19.8; sqrt(9830.4/0.3)=181.0; 4000 generated samples lie in the range."
+    },
+    {
+      "id": "c024",
+      "claim": "The ranges allow a scar at least as wide as long",
+      "sourceQuote": "the width between [2, 16] and the length between [10, 25] in terms of number of pixels",
+      "sourceLocator": "A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "12% of uniform integer samples have width >= length."
+    },
+    {
+      "id": "c036",
+      "claim": "An epoch is 256 updates; 256 epochs = 65,536 steps",
+      "sourceQuote": "we define 256 parameter update steps as one epoch",
+      "sourceLocator": "footnote 5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "256*256 = 65,536, stated as 65k."
+    },
+    {
+      "id": "c043",
+      "claim": "With at most 391 samples and 512 dimensions the covariance is rank-deficient; a regulariser or pseudo-inverse is needed",
+      "sourceQuote": "the number of training images varies from 60 to 391, posing",
+      "sourceLocator": "§4; A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "Simulated: rank 59/208/390 for 60/209/391 samples; the plain inverse gives negative squared distances."
+    },
+    {
+      "id": "c049",
+      "claim": "57 x 57 x 512 tensor",
+      "sourceQuote": "models are trained, we densely extract representations of 32×32 patches with the stride of 4",
+      "sourceLocator": "A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "(256-32)/4+1 = 57; printed on p. 13."
+    },
+    {
+      "id": "c051",
+      "claim": "Each patch size is consistent with a kernel of its own size; 49 positions with a 32 kernel give 224",
+      "sourceQuote": "using a single convolution kernel of size 32×32 whose weights are determined by a Gaussian distribution",
+      "sourceLocator": "A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "(57-1)*4+32 = 256; (49-1)*4+64 = 256; (49-1)*4+32 = 224. Confirmed with a transposed convolution."
+    },
+    {
+      "id": "c052",
+      "claim": "The paper does not settle 64 or 32; literally, 64 is the training size and 32 the extraction size",
+      "sourceQuote": "els of 64×64 patches from 256×256 image. At test time,",
+      "sourceLocator": "§4.2; A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "Whole paper and arXiv source searched; no further statement."
+    },
+    {
+      "id": "c053",
+      "claim": "Backbone of the patch model not named; 512 fits ResNet-18",
+      "sourceQuote": "512 dimensional embedding vector at each location to obtain 57×57 anomaly score map",
+      "sourceLocator": "A.5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c058",
+      "claim": "Of the authors' models only Table 3 uses pretrained weights",
+      "sourceQuote": "representations of EfficientNet (B4) [55] pretrained on Im-",
+      "sourceLocator": "Table 3",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "§4 and A.1 give ResNet-18 from scratch for the other tables."
+    },
+    {
+      "id": "c078",
+      "claim": "Per-location Gaussians have fewer samples than dimensions; the shared one has 3,249 per image",
+      "sourceQuote": "512 dimensional embedding vector at each location to obtain 57×57 anomaly score map",
+      "sourceLocator": "A.5; §4",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "57^2 = 3249."
+    },
+    {
+      "id": "c086",
+      "claim": "relation zavrtanik2021-draem: none",
+      "sourceQuote": "Conclusion",
+      "sourceLocator": "whole paper",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "Neither paper's text or reference list names the other (searched)."
+    },
+    {
+      "id": "c088",
+      "claim": "Inconsistency 2: GradCAM said to be in the second row of Fig. 4",
+      "sourceQuote": "tor. We show qualitative results in the second row of Fig-",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "Rendered Fig. 4: third row."
+    },
+    {
+      "id": "c089",
+      "claim": "Inconsistency 3: caption (c-h), panels (c) to (f)",
+      "sourceQuote": "Visualization of (a, green) normal, (b, red) anomaly, and (c–h, blue) augmented normal samples",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "Rendered: last panel (f)."
+    },
+    {
+      "id": "c090",
+      "claim": "Inconsistency 4: [54] in §2, [52] in §1",
+      "sourceQuote": "gions. Following [54], we adopt a two-stage framework for",
+      "sourceLocator": "§2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c091",
+      "claim": "Inconsistency 5: transistor row 2 both as strength and as failure",
+      "sourceQuote": "ponents (e.g., examples in the second row of Figure 15) as global context",
+      "sourceLocator": "A.5; B.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c092",
+      "claim": "Inconsistency 6: union 97.3 above 3-way 97.0 on textures",
+      "sourceQuote": "texture    91.7±0.7      95.7±0.8          97.3±0.3      97.0±0.5",
+      "sourceLocator": "Table 5",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "Within the standard errors."
+    },
+    {
+      "id": "c093",
+      "claim": "Inconsistency 8: rotation angles in §1, scar only in A.2",
+      "sourceQuote": "tios, and rotation angles are pasted to generate diverse aug-",
+      "sourceLocator": "§1; A.2",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c094",
+      "claim": "Inconsistency 9: Uninformed Students cited as [5] in §4.1",
+      "sourceQuote": "student [5], and patch SVDD [61]. We note that some of",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2021-cutpaste",
+      "quoteVerified": true,
+      "note": "[5] is MVTec AD in the reference list."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Corrected during this run: patch size 64 vs 32, Gaussian rank, pretrained weights, basis of the 3.1 margin, wording of assumption 2, relation to resnet dropped. Generators, Gaussian and a small 3-way run implemented."
+}

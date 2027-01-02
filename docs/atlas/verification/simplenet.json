@@ -1,0 +1,417 @@
+{
+  "slug": "simplenet",
+  "kind": "model",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "41c4c6294313b17f7d3dddc89b172f6c2d511cfcec08b26e09c1bd497147e745",
+  "sources": [
+    {
+      "id": "liu2023-simplenet",
+      "cacheFile": "docs/papers/.cache/liu2023-simplenet.txt",
+      "cacheHash": "613158cfcad2d4019a38b26321822fdcd93db35d72266747bd19072ab5039ba5"
+    },
+    {
+      "id": "liu2023-simplenet",
+      "cacheFile": "docs/papers/.cache/liu2023-simplenet.html",
+      "cacheHash": "66c26a4bc5ef25a966436cbe9027e75093b4ae60521b6edfe0c13f25c8ee8d1d"
+    },
+    {
+      "id": "liu2023-simplenet",
+      "cacheFile": "docs/papers/.cache/liu2023-simplenet.pdf",
+      "cacheHash": "a4760fffcc2bce2348159f31ff970368ceffe3dbdee33a2659e87f4ed8694027"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.txt",
+      "cacheHash": "59226f5911b58c3877324adcb5ce8d132c35afde1fa6d47bd031a9c605e80d8d"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.html",
+      "cacheHash": "7cb0c1bdab6d24f1f7eea1533146b07a875782a2fea366024a08de714b830586"
+    },
+    {
+      "id": "roth2022-patchcore",
+      "cacheFile": "docs/papers/.cache/roth2022-patchcore.pdf",
+      "cacheHash": "371ef2388859aa2a102442c37f55cc6f4a87350ae83036b3174ea0726c3ccddd"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.txt",
+      "cacheHash": "33cb8dac2663959f68f8eb17255ba9a7cf3e3898513429b5f921011c13e8cd1d"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.pdf",
+      "cacheHash": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 32,
+    "derived": 5,
+    "mismatch": 1,
+    "not-in-source": 0,
+    "unverifiable": 1
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Patch features as in PatchCore",
+      "sourceQuote": "Feature Extractor acquires local feature as in [22]. We",
+      "sourceLocator": "§3.1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Negatives from Gaussian noise in feature space",
+      "sourceQuote": "noise on normal samples in the feature space, claiming that",
+      "sourceLocator": "§3.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "WideResNet-50, 1536 channels",
+      "sourceQuote": "backbone, and the feature dimension from the feature ex-",
+      "sourceLocator": "§4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Resize 256, centre crop 224, no augmentation",
+      "sourceQuote": "256 × 256 and 224 × 224, respectively. No data augmenta-",
+      "sourceLocator": "§4.1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Levels 2 and 3, resized to the larger map, concatenated",
+      "sourceQuote": "The 2nd and 3rd intermediate layers of the backbone e.g.",
+      "sourceLocator": "Eqs. 2-3, §4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Neighbourhood size 3",
+      "sourceQuote": "borhood size p = 3. We design a group of experiments",
+      "sourceLocator": "§4.7",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Adaptor: one linear layer without bias, equal input and output size",
+      "sourceQuote": "a fully connected layer without bias. The dimensions of",
+      "sourceLocator": "§4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Discriminator: linear, batch normalisation, leaky ReLU 0.2, linear",
+      "sourceQuote": "composes of a linear layer, a batch normalization layer, a",
+      "sourceLocator": "§4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Output is a normality score, positive for normal",
+      "sourceQuote": "The Discriminator Dψ works as a normality scorer, esti-",
+      "sourceLocator": "§3.4",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Adaptor and noise equations",
+      "sourceQuote": "sian noise on the normal features",
+      "sourceLocator": "Eqs. 5-6",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "sigma 0.015",
+      "sourceQuote": "σ is set to 0.015 by default. The subsequent discriminator",
+      "sourceLocator": "§4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Truncated L1 loss",
+      "sourceQuote": "A simple truncated l1 loss is derived as",
+      "sourceLocator": "Eq. 7",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Thresholds 0.5 and -0.5",
+      "sourceQuote": "They are set to 0.5 and -0.5 by default. The training ob-",
+      "sourceLocator": "§3.5",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Objective: mean over positions, sum over images",
+      "sourceQuote": "They are set to 0.5 and -0.5 by default. The training ob-",
+      "sourceLocator": "Eq. 8",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Score is the negated output; image score the maximum on the grid",
+      "sourceQuote": "of the anomaly map is taken as the anomaly detection score",
+      "sourceLocator": "Eqs. 9, 11",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Map upsampled and smoothed, sigma 4",
+      "sourceQuote": "tion of the input sample and Gaussian filtered with σ = 4",
+      "sourceLocator": "§3.6",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Adam, 0.0001 and 0.0002, weight decay 0.00001",
+      "sourceQuote": "inator to 0.0001 and 0.0002 respectively, and weight decay",
+      "sourceLocator": "§4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "160 epochs, batch 4",
+      "sourceQuote": "to 0.00001. Training epochs is set to 160 for each dataset",
+      "sourceLocator": "§4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Batzner et al. reproduce the official results",
+      "sourceQuote": "SimpleNet, we are able to reproduce the official results but",
+      "sourceLocator": "§4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Maximum of repeated evaluations on all test images",
+      "sourceQuote": "peatedly evaluated on all test images and the maximum of",
+      "sourceLocator": "§4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "They evaluate the final trained model",
+      "sourceQuote": "SimpleNet, we therefore evaluate the final trained model,",
+      "sourceLocator": "§4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "They used an earlier commit",
+      "sourceQuote": "https://github.com/DonaldRR/SimpleNet/tree/35bf32292995842a4277a7c93431430129efccb5",
+      "sourceLocator": "Appendix B.6",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Final model: 98.2, VisA 87.9, LOCO 77.6",
+      "sourceQuote": "Table 2. Mean anomaly detection AU-ROC percentages per",
+      "sourceLocator": "Table 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "89.6% AU-PRO up to 30%",
+      "sourceQuote": "Table 12. Mean anomaly localization performance per method and dataset collection, measured with the AU-PRO up to a FPR of 30 %.",
+      "sourceLocator": "Table 12",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "99.6% image AUROC, 98.1% pixel AUROC",
+      "sourceQuote": "formance of 98.1% P-AUROC on MVTec AD as well as",
+      "sourceLocator": "Table 1, §4.5",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "77 FPS on a 3080 Ti",
+      "sourceQuote": "high frame rate of 77 FPS on a 3080ti GPU. Additionally,",
+      "sourceLocator": "Abstract",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "12 ms, 194 images per second at batch 16, RTX A6000",
+      "sourceQuote": "Table 1. Anomaly detection and anomaly localization performance",
+      "sourceLocator": "Table 1",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Ablations 99.6 / 99.2 / 98.3 / 99.4",
+      "sourceQuote": "Table 3. Comparison of different feature adaptors.",
+      "sourceLocator": "Table 3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Levels 2+3 99.6, level 3 alone 99.2",
+      "sourceQuote": "Table 2. Performance on MVTec AD under different combinations",
+      "sourceLocator": "Table 2",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Screw changes most with the noise scale",
+      "sourceQuote": "Figure 5. I-AUROC% and P-AUROC% for each class of MVTec AD dataset with varied σ.",
+      "sourceLocator": "Fig. 5",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Segmentation threshold by F1 score per category",
+      "sourceQuote": "F1-score for all anomaly scores of each sub-class.",
+      "sourceLocator": "§4.7",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Reverse feeds_into from patchcore, high",
+      "sourceQuote": "Feature Extractor acquires local feature as in [22]. We",
+      "sourceLocator": "§3.1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "28x28 grid, not printed",
+      "sourceQuote": "256 × 256 and 224 × 224, respectively. No data augmenta-",
+      "sourceLocator": "§4.1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true,
+      "note": "Level 2 has stride 8."
+    },
+    {
+      "id": "c016",
+      "claim": "NumPy snippet computes noise, one discriminator batch and the loss; its assertions hold",
+      "sourceQuote": "A simple truncated l1 loss is derived as",
+      "sourceLocator": "Eqs. 6-8",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true,
+      "note": "Traced by hand line by line, not executed in this verification."
+    },
+    {
+      "id": "c019",
+      "claim": "Algorithm 1 writes two discriminator calls; each half is then standardised on its own",
+      "sourceQuote": "Algorithm 1 SimpleNet training pseudo-code, Pytorch-like",
+      "sourceLocator": "Algorithm 1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true,
+      "note": "loss_func(D(q), D(q_)) on the rendered page; batch statistics per call follow."
+    },
+    {
+      "id": "c020",
+      "claim": "The neighbourhood formula is no window of even size",
+      "sourceQuote": "neighborhood with patchsize p is defined as",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true,
+      "note": "Offsets -floor(p/2)..floor(p/2) give 2 floor(p/2)+1 positions."
+    },
+    {
+      "id": "c030",
+      "claim": "2.36 M adaptor weights",
+      "sourceQuote": "a fully connected layer without bias. The dimensions of",
+      "sourceLocator": "§4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true,
+      "note": "1536 x 1536 = 2,359,296."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c038",
+      "claim": "Commit, MIT licence, selection on test images every 4 epochs, and the four differences between code and paper",
+      "location": "Training, Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "GitHub API and raw files at the commit, read 2027-01-02; the cache holds no code. main.py, simplenet.py, common.py, metrics.py and run.sh agree with the page after correction.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API and the files at the pinned commit, 2027-01-02",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c039",
+      "claim": "Batzner et al. describe the same for commit 351a2b8 and switch it off",
+      "location": "Training",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "https://github.com/DonaldRR/SimpleNet/tree/35bf32292995842a4277a7c93431430129efccb5",
+      "sourceLocator": "Appendix B.6",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "They used commit 35bf322, state the maximum over test evaluations, and report that they reproduce the official results.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Snippet traced by hand by the verifier, then executed as printed by the main session (numpy only), with edge cases; the repository code was not run. Repository facts read at the pinned commit."
+}

@@ -1,0 +1,653 @@
+{
+  "slug": "li2024-mulsen-ad",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f0cd2079a7e061e7a99d89c84deaffa41cd94e4c0eafefe2b8b30f37044162be",
+  "sources": [
+    {
+      "id": "li2024-mulsen-ad",
+      "cacheFile": "docs/papers/.cache/li2024-mulsen-ad.txt",
+      "cacheHash": "842bfc289050be0ed8e4688692ecf3b70373d047b87719b9dcad87d6d18c17f8"
+    },
+    {
+      "id": "li2024-mulsen-ad",
+      "cacheFile": "docs/papers/.cache/li2024-mulsen-ad.html",
+      "cacheHash": "a0856e56ea9ac6f63408bf3ca6092746a619bac1b422133e7c4239c927856ea6"
+    },
+    {
+      "id": "li2024-mulsen-ad",
+      "cacheFile": "docs/papers/.cache/li2024-mulsen-ad.pdf",
+      "cacheHash": "2b3fef77d0f6f1d3b81ef3283b4bdd29c30800d7a4896944bb1969a469d9a8d1"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 62,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "RGB, laser scanner and lock-in infrared thermography",
+      "sourceQuote": "MulSen-AD unifies data from RGB cameras, laser",
+      "sourceLocator": "Abstract",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Three stages, one sensor after another",
+      "sourceQuote": "dataset consists of three stages",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "15 industrial products",
+      "sourceQuote": "The dataset spans 15 industrial products with",
+      "sourceLocator": "Abstract",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "14 manually introduced anomaly types",
+      "sourceQuote": "we manually introduced 14 types of anomalies, including",
+      "sourceLocator": "§3.2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "1391 normal training, 150 normal and 494 abnormal test, 2035 in total",
+      "sourceQuote": "1391 150 494 2035 72",
+      "sourceLocator": "Table 3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "33 abnormal samples per category on average",
+      "sourceQuote": "On average, 33 abnormal samples are included in the test set",
+      "sourceLocator": "§3.5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "4.8 defect types per category",
+      "sourceQuote": "category, with an average of 4.8 defect types per category",
+      "sourceLocator": "§3.5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "RGB camera: maximum 1920x1200",
+      "sourceQuote": "with a maximum resolution of 1920×1200, was mounted",
+      "sourceLocator": "§3.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "RGB images taken at 1280x960",
+      "sourceQuote": "1280×960, captured top-view images",
+      "sourceLocator": "§3.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "IR: TWILIS-180 with FLIR A600, 640x480",
+      "sourceQuote": "lock-in infrared system with FLIR A600 infrared camera",
+      "sourceLocator": "§3.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "IR accuracy +-2 deg C",
+      "sourceQuote": "±2◦ C",
+      "sourceLocator": "Table 2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Thermal stimulation 30-180 s",
+      "sourceQuote": "to 180 seconds, depending on their material and thickness",
+      "sourceLocator": "§3.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Scanner: 0.03 mm precision, 0.05 mm resolution, 20k-100k points",
+      "sourceQuote": "0.03 mm precision and 0.05 mm resolution, it captures 20k-",
+      "sourceLocator": "§3.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Scanning area 275x250 mm",
+      "sourceQuote": "275 × 250 mm",
+      "sourceLocator": "Table 2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Ultrasonic sensors excluded",
+      "sourceQuote": "eliminate various types of noise—ultrasonic sensors were",
+      "sourceLocator": "§3.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "LabelMe masks for RGB and IR, Geomagic Design X for points",
+      "sourceQuote": "Design X to manually select the anomalous regions, saving",
+      "sourceLocator": "§3.4",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "A modality is annotated only if the anomaly is visible in it",
+      "sourceQuote": "ity will only receive annotations if the anomaly is visible in",
+      "sourceLocator": "§3.4",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Object anomalous if at least one modality label is positive",
+      "sourceQuote": "where an object is considered anomalous if at least one of the",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "\"Zero-shot setting\" wording",
+      "sourceQuote": "infrared, and point cloud) in a zero-shot setting, where no",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Decision-level fusion",
+      "sourceQuote": "a decision-level fusion gating method for unsupervised",
+      "sourceLocator": "§1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "ViT-B/8 pretrained with DINO, 224x224, 784 patches",
+      "sourceQuote": "ViT-B/8 model, which is pretrained on ImageNet with DINO",
+      "sourceLocator": "Supplementary §9",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "784 patch features per image",
+      "sourceQuote": "and outputs 784 patch features per image",
+      "sourceLocator": "Supplementary §9",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "PointMAE on ShapeNet, layers 3, 7, 11",
+      "sourceQuote": "ShapeNet dataset. Outputs from layers 3, 7, 11 are used to",
+      "sourceLocator": "Supplementary §9",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Memory banks follow PatchCore",
+      "sourceQuote": "approach in PatchCore [26]. During inference, each sensor’s",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 1: gate over three scores",
+      "sourceQuote": "object-level anomaly score, S, is calculated as:",
+      "sourceLocator": "§4.2, Eq. 1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eqs. 2-3: distance of the max-min pair",
+      "sourceQuote": "where ϕ is the scoring function from PatchCore [26]:",
+      "sourceLocator": "§4.2, Eqs. 2-3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Gate inspired by the learnable OCSVM of M3DM",
+      "sourceQuote": "Gating Unit Ga , inspired by the learnable One-Class Support",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "AdamW, lr 0.001, 200 epochs, Tesla V100",
+      "sourceQuote": "AdamW optimizer with a learning rate set to 0.001, running",
+      "sourceLocator": "Supplementary §9",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "9.4% RGB only",
+      "sourceQuote": "the 9.4% of anomalies detected solely by the RGB sensor,",
+      "sourceLocator": "§3.5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "9.2% IR only, 4.3% point cloud only",
+      "sourceQuote": "9.2% by infrared, and 4.3% by point cloud. The overlapping",
+      "sourceLocator": "§3.5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "43.7% in all three",
+      "sourceQuote": "43.7% of anomalies being identified by all three modalities",
+      "sourceLocator": "§3.5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "RGB positions adjusted from the infrared images",
+      "sourceQuote": "RGB camera. The RGB camera, with a resolution of",
+      "sourceLocator": "§3.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Dual scan, coarse manual alignment, then ICP",
+      "sourceQuote": "clouds from each scan were manually coarsely aligned, fol-",
+      "sourceLocator": "§3.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Framework contribution",
+      "sourceQuote": "framework, a novel multi-sensor approach for industrial",
+      "sourceLocator": "§1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "\"first real-world dataset specifically designed\"",
+      "sourceQuote": "real-world dataset specifically designed for evaluating",
+      "sourceLocator": "§1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Benchmark and toolkit",
+      "sourceQuote": "benchmark on the MulSen-AD dataset and provide an",
+      "sourceLocator": "§1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "96.1% AUROC object-level",
+      "sourceQuote": "outperforms single-sensor setups, achieving 96.1% AU-",
+      "sourceLocator": "§1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Thermal contrast from different heat absorption",
+      "sourceQuote": "of anomalies is different from the objects, the temperature",
+      "sourceLocator": "§3.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "RGB 91.1%",
+      "sourceQuote": "settings. RGB data achieves an AUROC of 91.1%,",
+      "sourceLocator": "§5.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "IR 90.9%",
+      "sourceQuote": "infrared imaging, with an AU-",
+      "sourceLocator": "§5.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Point cloud 66.8%",
+      "sourceQuote": "with a 66.8% AUROC, struggling in categories like ‘Cube’",
+      "sourceLocator": "§5.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Cube 42.3%, Solar panel 40.0%",
+      "sourceQuote": "(42.3%) and ‘Solar panel’ (40.0%)",
+      "sourceLocator": "§5.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "With 3D labels an object is abnormal only if the point cloud is labelled",
+      "sourceQuote": "as abnormal only if the point cloud specifically is labeled",
+      "sourceLocator": "Supplementary §10",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "RGB + IR 94.8%",
+      "sourceQuote": "of 94.8%, significantly boosting performance in categories",
+      "sourceLocator": "§5.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Text: 91.9% for both pairs with point cloud",
+      "sourceQuote": "prove to 91.9% AUROC. However, dual-sensor fusion still",
+      "sourceLocator": "§5.3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Screen: 0.991 (IR) against 0.938",
+      "sourceQuote": "0.759 0.991 0.756 0.781 0.991 0.981 0.938",
+      "sourceLocator": "Table 5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Nut: 0.976 (RGB) against 0.959",
+      "sourceQuote": "0.976 0.590 0.541 0.955 0.590 0.769 0.959",
+      "sourceLocator": "Table 5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Flat pad: 0.950 (IR) against 0.863",
+      "sourceQuote": "0.710 0.950 0.830 0.780 0.950 0.937 0.863",
+      "sourceLocator": "Table 5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Plastic Cylinder: 1.000 (IR) against 0.993",
+      "sourceQuote": "0.871 1.000 0.600 0.871 1.000 1.000 0.993",
+      "sourceLocator": "Table 5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Localisation means of all three modalities",
+      "sourceQuote": "0.982 0.970 0.632 0.371 0.377 0.111 0.337 0.318 0.062",
+      "sourceLocator": "Table 6",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Decision-level fusion may miss cross-modal interactions",
+      "sourceQuote": "may miss important cross-modal interactions",
+      "sourceLocator": "§6",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "No X-ray",
+      "sourceQuote": "modalities like X-ray , which could enhance detection of",
+      "sourceLocator": "§6",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Real-time performance is open",
+      "sourceQuote": "and real-time performance remains a challenge, especially",
+      "sourceLocator": "§6",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Abnormal ratios 0.372, 0.451, 4.98",
+      "sourceQuote": "0.372 0.451 4.98",
+      "sourceLocator": "Table 3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Best RGB baseline InvAD 0.892",
+      "sourceQuote": "0.940 0.994 0.939 0.980 0.965 0.334 0.987 0.966 0.947 0.978 0.865 0.810 0.917 0.910 0.843 0.892",
+      "sourceLocator": "Table 4",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Best infrared baseline PatchCore 0.843",
+      "sourceQuote": "0.914 0.995 0.987 0.917 0.644 0.375 0.985 0.760 0.893 1.000 0.976 0.718 0.820 0.867 0.791 0.843",
+      "sourceLocator": "Table 4",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "patchcore: none (baseline without a page)",
+      "sourceQuote": "Inspired by PatchCore [26] and M3DM [34], we propose",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "dino: none (feature extractor)",
+      "sourceQuote": "feature extractors—DINO [39] for RGB and infrared im-",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Reference [39] is DINO-DETR, a wrong citation",
+      "sourceQuote": "with improved denoising anchor boxes for end-to-end object",
+      "sourceLocator": "References",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Data sets: none",
+      "sourceQuote": "word, existing object AD datasets just rely on one single",
+      "sourceLocator": "§2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Few-shot and zero-shot left for future work",
+      "sourceQuote": "leaves room for future exploration of few-shot, zero-shot,",
+      "sourceLocator": "§6",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Mean 0.961",
+      "sourceQuote": "categories, achieving an average AUROC of 0.961",
+      "sourceLocator": "§5.2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "Rows of the class column add up to 73, not 72",
+      "sourceQuote": "#Anomaly Abnormal Ratio[%]",
+      "sourceLocator": "Table 3",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "6+5+5+5+4+4+5+4+5+4+5+5+6+5+5 = 73, read on the rendered page; the other columns add up as printed."
+    },
+    {
+      "id": "c021",
+      "claim": "The setting is one-class",
+      "sourceQuote": "same categories but with potential anomalies, without prior",
+      "sourceLocator": "§4.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "Training uses anomaly-free objects of the same categories that are tested."
+    },
+    {
+      "id": "c029",
+      "claim": "PatchCore's reweighting is not in the equations",
+      "sourceQuote": "where M refers to the memory bank for each modality",
+      "sourceLocator": "§4.2",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "Eq. 2 is the plain distance. The reweighting factor is on the Atlas page patchcore."
+    },
+    {
+      "id": "c036",
+      "claim": "Fig. 4 counts add up to 488; visibility 74%, 80%, 67%",
+      "sourceQuote": "Overlap regions represent anomalies that",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "46+45+21+70+31+62+213 = 488; RGB 360, IR 390, point cloud 327."
+    },
+    {
+      "id": "c049",
+      "claim": "PatchCore (FPFH) 0.784 in Table 4, 0.860 in Table 8",
+      "sourceQuote": "0.898 0.228 0.759 0.763 0.742 0.900 0.830 0.714 0.850 0.771 0.917 0.884 0.917 0.818 0.764 0.784",
+      "sourceLocator": "Tables 4 and 8",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "Mean column of Table 8: 0.860 for FPFH. PointMAE 0.683 to 0.840."
+    },
+    {
+      "id": "c052",
+      "claim": "Table 5: PC+IR is 0.912",
+      "sourceQuote": "0.911 0.909 0.668 0.919 0.912 0.948 0.961",
+      "sourceLocator": "Table 5",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "Column mean recomputed from the 15 rows: 0.912."
+    },
+    {
+      "id": "c061",
+      "claim": "28x28 = 784 patches, 8x8 pixels each",
+      "sourceQuote": "This model processes images resized to 224 × 224 pixels",
+      "sourceLocator": "Supplementary §9",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "224/8 = 28."
+    },
+    {
+      "id": "c062",
+      "claim": "Gate hyper-parameters and spread over seeds not reported",
+      "sourceQuote": "gating unit adopts the M3DM [34] configuration. All experi-",
+      "sourceLocator": "§5.1",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "Whole paper and supplement searched."
+    },
+    {
+      "id": "c066",
+      "claim": "M3DM (PointMAE) and PatchCore (PointMAE) rows identical",
+      "sourceQuote": "0.835 0.435 0.615 0.808 0.629 0.494 0.667 0.590 0.797 0.675 0.744 0.697 0.803 0.695 0.756 0.683",
+      "sourceLocator": "Table 4",
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": true,
+      "note": "Both rows read on the rendered page."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c032",
+      "claim": "Released code fits the gate with SGDOneClassSVM on training scores",
+      "location": "Core idea",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": null,
+      "note": "Read in feature_extractors/features.py and runner.py of MapleBoat/MulSen-AD, head ccdcfbea3ce4.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API 2027-01-02, MapleBoat/MulSen-AD@ccdcfbea3ce4",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c073",
+      "claim": "Repository redirects to MapleBoat/MulSen-AD, MIT, head ccdcfbea3ce4",
+      "location": "Provenance 15",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "li2024-mulsen-ad",
+      "quoteVerified": null,
+      "note": "Read through the GitHub API.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API 2027-01-02, MapleBoat/MulSen-AD@ccdcfbea3ce4",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Corrected before this ledger: sensors are not synchronised; PC+IR is 91.2 in Table 5, not 91.9; what AdamW trains is not stated; PatchCore reweighting absent; counts 488 vs 494 and 73 vs 72; single sensors are scored on anomalies they cannot see; categories where fusion loses; unsupported remark on PatchCore removed."
+}

@@ -1,0 +1,709 @@
+{
+  "slug": "yu2021-fastflow",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "28a77a408aa9cb722655d76c9e91f24a560fbb3b29bc8a41923ba6557c5c28a2",
+  "sources": [
+    {
+      "id": "yu2021-fastflow",
+      "cacheFile": "docs/papers/.cache/yu2021-fastflow.txt",
+      "cacheHash": "53a4644f5f9b1067bf315e6ced876107ce338c33b0314247bcb68cf911d0a50b"
+    },
+    {
+      "id": "yu2021-fastflow",
+      "cacheFile": "docs/papers/.cache/yu2021-fastflow.pdf",
+      "cacheHash": "98be38907043af63c9adb936025fb0858d20e74fe455b10fd3d33607c4b43e3e"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 58,
+    "derived": 11,
+    "mismatch": 2,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Edition: arXiv v2, 16 Nov 2021",
+      "sourceQuote": "arXiv:2111.07677v2 [cs.CV] 16 Nov 2021",
+      "sourceLocator": "p. 1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Training sees normal images only",
+      "sourceQuote": "During the training stage, only normal images were",
+      "sourceLocator": "§3.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "One model per category",
+      "sourceQuote": "with its respective normal images and evaluate it in test im-",
+      "sourceLocator": "§4.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Flow for detection and localisation with fully convolutional networks (C1)",
+      "sourceQuote": "tional networks and two-dimensional loss function to",
+      "sourceLocator": "§1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C2: lightweight structure, alternate stacking of large and small kernels",
+      "sourceQuote": "with the alternate stacking of large and small convolution",
+      "sourceLocator": "§1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C3: plug-in model with various feature extractors",
+      "sourceQuote": "in model with various different feature extractors.",
+      "sourceLocator": "§1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Table 6: CaiT-M48-distilled, 448, block 40, side 28",
+      "sourceQuote": "The input picture size and feature size are set accord-",
+      "sourceLocator": "Table 6",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Table 6: DeiT 384, 7, 24; ResNets 256, [1,2,3], [64,32,16]",
+      "sourceQuote": "[64, 32, 16]",
+      "sourceLocator": "Table 6",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "20 flow steps for CaiT and DeiT, 8 for the ResNets",
+      "sourceQuote": "we use 20-step flows in CaiT and DeiT and 8-step flows for",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Backbones frozen, ImageNet weights",
+      "sourceQuote": "with the ImageNet pre-trained weights and their parameters",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "ViT: one layer only, reason global relation",
+      "sourceQuote": "ViT has stronger ability to capture the relationship between",
+      "sourceLocator": "§3.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "ResNets: last layer of the first three blocks, three flows",
+      "sourceQuote": "use the features of the last layer in the first three blocks, and",
+      "sourceLocator": "§3.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "ResNets: results averaged",
+      "sourceQuote": "value as the final result.",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eqs. 1 and 2: change of variables with the Jacobian dz/dx",
+      "sourceQuote": "We can estimate the log likelihoods for image features",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "f_2d is a chain of K blocks, each of multiple steps",
+      "sourceQuote": "K transformation blocks. Each transformation block fi con-",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 3: y_b' = s(y_a) * y_b + b(y_a), y_a' = y_a",
+      "sourceQuote": "and each step is formulated as follow:",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Split and concat along the channel dimension",
+      "sourceQuote": "concatenation operations along the channel dimension. The",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Fig. 2(b): ActNorm, channel permute, split in C/2, two couplings with exp, concat",
+      "sourceQuote": "flow step",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "3x3 and 1x1 convolutions appear alternately",
+      "sourceQuote": "convolution and 1×1 convolution appear alternately, which",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Both convolutions of a step have the kernel of the step",
+      "sourceQuote": "or 1 × 1 convolution layer for 3 × 3 or 1 × 1 flow, respectively.",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "3-1 for DeiT, CaiT, WRN50-2; 3-3 for ResNet18",
+      "sourceQuote": "1 × 1 with DeiT, CaiT and Wide-ResNet50-2, and only use",
+      "sourceLocator": "§4.4",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Channel ratio: hidden to input and output channels",
+      "sourceQuote": "the hidden layer to the number of channels in the input and",
+      "sourceLocator": "Table 7 caption",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Ratio 0.16 for CaiT, 1 for WRN50-2",
+      "sourceQuote": "FastFlow, we found that using 0.16× number of channels in",
+      "sourceLocator": "§6.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "DifferNet and CFLOW use ratio 2",
+      "sourceQuote": "ber of channels of hidden layers in all subnet is set to 2×",
+      "sourceLocator": "§6.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Map: sum over channels, bilinear upsampling",
+      "sourceQuote": "to get the final probability map and upsample it to the input",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Likelihood is used as the score; anomalies have lower likelihood",
+      "sourceQuote": "likelihood can be used as the anomaly score. Specifically,",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Adam, 1e-3, 1e-5, 500 epochs, batch 32",
+      "sourceQuote": "decay of 1e-5. We use a 500 epoch training schedule, and",
+      "sourceLocator": "§4.7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Augmentation probabilities 0.5, 0.3, 0.7",
+      "sourceQuote": "flip, vertical flip and rotation, with probabilities of 0.5, 0.3",
+      "sourceLocator": "§6.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Transistor cannot be flipped or rotated",
+      "sourceQuote": "the transistor can not be flipped upside down and rotated.",
+      "sourceLocator": "§6.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Table 8: 99.3/98.4, 99.4/98.5, 98.9/98.2, 99.3/98.1",
+      "sourceQuote": "The effect of data augmentation on the anomaly",
+      "sourceLocator": "Table 8",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Metric: AUROC at image or pixel level",
+      "sourceQuote": "operating characteristic curve (AUROC) at image or pixel",
+      "sourceLocator": "§4.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "MVTec AD 5,354 images, 10 objects, 5 textures",
+      "sourceQuote": "images, among which 10 are objects and the remaining 5",
+      "sourceLocator": "§4.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "BTAD 3 categories, 2540 images",
+      "sourceQuote": "has 3 categories industrial products with 2540",
+      "sourceLocator": "§4.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Hardware: Xeon E5-2680 V4, GTX 1080 Ti",
+      "sourceQuote": "CPU E5-2680 V4@2.4GHZ and NVIDIA GeForce GTX",
+      "sourceLocator": "§4.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table 1, all 13 rows",
+      "sourceQuote": "Complexity comparison in terms of inference speed (FPS), additional inference time (millisecond) and number of",
+      "sourceLocator": "Table 1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Claim: up to 10x faster",
+      "sourceQuote": "to 10× faster than other methods. Compared with CFlow",
+      "sourceLocator": "§4.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Claims: 1.5x speedup, 2x parameter reduction",
+      "sourceQuote": "which also uses flow model, our method achieves 1.5×",
+      "sourceLocator": "§4.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Table 2, FastFlow column and mean rows",
+      "sourceQuote": "(99.4,98.5)",
+      "sourceLocator": "Table 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 3, BTAD",
+      "sourceQuote": "Anomaly localization results on BTAD datasts.",
+      "sourceLocator": "Table 3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Comparison columns reported in VT-ADL",
+      "sourceQuote": "methods reported in VT-ADL",
+      "sourceLocator": "§4.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Table 4, CIFAR-10",
+      "sourceQuote": "Anomaly detection results on CIFAR-10 datast.",
+      "sourceLocator": "Table 4",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 5, all rows",
+      "sourceQuote": "Results of ablation experiments with various back-",
+      "sourceLocator": "Table 5",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Table 7, all rows",
+      "sourceQuote": "Ablation study results about the hidden layer chan-",
+      "sourceLocator": "Table 7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Perturbed test set: 0.85, 15, 0.15, 4x; 99.2 and 98.1",
+      "sourceQuote": "dataset and we obtain 99.2 image-level AUC and 98.1",
+      "sourceLocator": "§8",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Fig. 4: noise on a region of the probability map, new anomaly after the inverse",
+      "sourceQuote": "appeared in the corresponding pollution position.",
+      "sourceLocator": "§4.5",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Missed: small, unobtrusive anomalies; all shown in Fig. 5",
+      "sourceQuote": "Bad cases of the missing detection type. All missed detection results of our method in shown in this figure.",
+      "sourceLocator": "§7, Fig. 5",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "False detections on hair and dirt",
+      "sourceQuote": "as areas with hair and dirt in the background. In Figure 7,",
+      "sourceLocator": "§7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Label ambiguity: scratch neck, fabric interior, hazelnut print",
+      "sourceQuote": "interior” for zipper.",
+      "sourceLocator": "§7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "DifferNet flattens the features, no exact localisation",
+      "sourceQuote": "they flattened the outputs of feature extractor. CFLOW-",
+      "sourceLocator": "§2.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "SPADE and PatchCore perform KNN; compared in Tables 1 and 2",
+      "sourceQuote": "1080Ti. SPADE and Patch Core perform KNN clustering be-",
+      "sourceLocator": "§4.2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "patchcore compared_with, medium",
+      "sourceQuote": "1080Ti. SPADE and Patch Core perform KNN clustering be-",
+      "sourceLocator": "§4.2, Tables 1, 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "spade and padim compared_with, low; cutpaste, resnet, vit, deit none",
+      "sourceQuote": "Mah.AD (Rippel, Mertens, and Merhof 2021), PaDiM (De-",
+      "sourceLocator": "§4.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "item 3: N(o, I) is printed",
+      "sourceQuote": "where z ∼ N (o, I)",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "item 4, §4.1: one category normal, the rest abnormal",
+      "sourceQuote": "previous works, we choose one of the categories as normal,",
+      "sourceLocator": "§4.1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "item 4, §4.3: one category anomaly, the others normal",
+      "sourceQuote": "tion, one category is regarded as anomaly and other cat-",
+      "sourceLocator": "§4.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "item 5: SPADE* is cited as Reiss et al. 2021 (PANDA)",
+      "sourceQuote": "ing SPADE* (Reiss et al. 2021), PatchSVDD (Yi and Yoon",
+      "sourceLocator": "§4.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "item 8: 7% on BTAD is a difference of means",
+      "sourceQuote": "pixel-wise AUC and suppresses other methods as high as",
+      "sourceLocator": "§4.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "item 9: DeiT grouped with the small backbones",
+      "sourceQuote": "backbone network with small model capacities such as DeiT",
+      "sourceLocator": "§4.4",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "Gaussian log density with -D/2 log 2 pi and the training loss 1/2 |z|^2 - log|det|",
+      "sourceQuote": "tional networks and two-dimensional loss function to",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "the paper gives no formula; standard normal density; loss minimised on synthetic features, held-out error map separates planted patches"
+    },
+    {
+      "id": "c020",
+      "claim": "log-det: sum log|s| for Eq. 3, sum s with exp; ActNorm adds its own term",
+      "sourceQuote": "and each step is formulated as follow:",
+      "sourceLocator": "Eq. 3, Fig. 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "checked against autograd Jacobians for C=4, 5, 6 on 3x3 maps: agreement to 1e-12; inverse error below 1e-12. ActNorm term is HW sum log|a|"
+    },
+    {
+      "id": "c027",
+      "claim": "41.34 M, 74.37 M and 4.66 M with one coupling per step",
+      "sourceQuote": "74.4",
+      "sourceLocator": "Table 5",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "recomputed by script: same values"
+    },
+    {
+      "id": "c039",
+      "claim": "FPS is the total rate",
+      "sourceQuote": "of additional parameters compared with backbone network.",
+      "sourceLocator": "Table 1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "1/FPS minus the additional time gives one backbone time per group: 311 to 320 ms for CaiT, 11 to 12 ms for WRN50-2"
+    },
+    {
+      "id": "c042",
+      "claim": "FPS ratios 1.12, 1.78, 1.52, 1.46; parameters half on WRN50-2, slightly fewer on ResNet18, more on CaiT and DeiT",
+      "sourceQuote": "81.6",
+      "sourceLocator": "Table 1",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "recomputed"
+    },
+    {
+      "id": "c044",
+      "claim": "99.4 / 98.5 equals the CaiT row of Table 1",
+      "sourceQuote": "(99.4,98.5)",
+      "sourceLocator": "Tables 1, 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "only CaiT has that pair"
+    },
+    {
+      "id": "c059",
+      "claim": "item 2: f1 o f2 o ... is the reverse of the arrow chain",
+      "sourceQuote": "where the 2D flow model is f2d = f1 ◦ f2 ◦ f3 ◦ · · · ◦ fK with",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "confirmed under the usual notation; two random steps give different results in the two orders"
+    },
+    {
+      "id": "c064",
+      "claim": "item 6: SPADE* pixel mean 96.0, printed 96.5",
+      "sourceQuote": "(96.2,96.5)",
+      "sourceLocator": "Table 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "confirmed: 96.03"
+    },
+    {
+      "id": "c065",
+      "claim": "item 7: DifferNet image mean 95.2, printed 94.9",
+      "sourceQuote": "(94.9,-)",
+      "sourceLocator": "Table 2",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "confirmed: 95.22. All other printed means agree"
+    },
+    {
+      "id": "c068",
+      "claim": "A likelihood over hundreds of channels must be handled in log space",
+      "sourceQuote": "to get the final probability map and upsample it to the input",
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "typical log p at 768 channels is -1090, below the smallest float64 (-744)"
+    },
+    {
+      "id": "c069",
+      "claim": "Not stated list, code repository included",
+      "sourceQuote": "dataset, which proves the robustness of our method. We also",
+      "sourceLocator": "whole paper",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "v1 and v2 searched: no repository, no loss formula, no sigma, no clamp, no seed"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c070",
+      "claim": "Fig. 6: on zipper and bottle the map largely misses the ground truth",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "Bad cases of false detection type. We give the typical results of our method in this figure.",
+      "sourceLocator": "Fig. 6",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "at 300 dpi a red contour covers most of the labelled region on zipper and bottle; only cable is largely missed",
+      "proposedFix": "corrected",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yu2021-fastflow.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "The parameter check is given for the ResNets only and reads as a confirmation",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "26.6",
+      "sourceLocator": "Tables 5, 7",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": true,
+      "note": "the same reading gives 7.07 M for CaiT and DeiT against 14.8 M",
+      "proposedFix": "transformer rows added; no single reading fits all rows",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yu2021-fastflow.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "Item 10 left the NICE / Real-NVP attribution open",
+      "location": "note",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "§3.3",
+      "sourceId": "yu2021-fastflow",
+      "quoteVerified": null,
+      "note": "NICE names the affine law as an option and uses additive coupling; the exp(s) form is Real-NVP",
+      "proposedFix": "settled in the note",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yu2021-fastflow.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The speed claims hold against SPADE or on CaiT only",
+      "location": "note",
+      "sourceQuote": "achieves up to 4× reduction compared to Cflow and 10×",
+      "sourceLocator": "§4.2",
+      "sourceId": "yu2021-fastflow",
+      "proposedFix": "ratios added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yu2021-fastflow.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Fig. 4 draws the probability map bright at the anomaly, so a sign change is implied",
+      "location": "note",
+      "sourceQuote": "The bidirectional invertible process for FastFlow.",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "yu2021-fastflow",
+      "proposedFix": "added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yu2021-fastflow.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "§4.4 announces inference speed, Table 5 has none",
+      "location": "note",
+      "sourceQuote": "3 × 3 kernel under the AUC and inference speed for the sub-",
+      "sourceLocator": "§4.4",
+      "sourceId": "yu2021-fastflow",
+      "proposedFix": "item 11 added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yu2021-fastflow.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Table 2: the image AUROC values of DifferNet, Cut Paste and CFlow stand in another category order than the row labels",
+      "location": "note",
+      "sourceQuote": "We report the detailed results for all categories.",
+      "sourceLocator": "Table 2",
+      "sourceId": "yu2021-fastflow",
+      "proposedFix": "item 12 added; reordered values agree with Table 2 of rudolph2023-ast (27 of 28) and with the class table of li2021-cutpaste",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/yu2021-fastflow.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "All pages read; equations, tables and figures read as rendered pages; table means recomputed by script. Findings describe the note before correction. Coupling step run with autograd Jacobians, flow trained on synthetic features. The NICE and Real-NVP papers were read for item 10 only and are not cached. Table 2 compared with the caches of rudolph2023-ast and li2021-cutpaste. v1 and v2 name no code repository."
+}

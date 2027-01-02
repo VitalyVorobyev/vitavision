@@ -1,0 +1,740 @@
+{
+  "slug": "baitieva2024-segad",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "64d891d6640a6c172b39193d04db5d10ada9191579daa006e02859779ff85fb0",
+  "sources": [
+    {
+      "id": "baitieva2024-segad",
+      "cacheFile": "docs/papers/.cache/baitieva2024-segad.txt",
+      "cacheHash": "5ca445d4d1c6a7aedd8cceacd3cbbada8cc4bd24062328b27109c0a3fb006442"
+    },
+    {
+      "id": "baitieva2024-segad",
+      "cacheFile": "docs/papers/.cache/baitieva2024-segad.html",
+      "cacheHash": "adf8e0e4bbddd4b0725acc720b83450da6ab854d6acc37212761398ab7b3acd3"
+    },
+    {
+      "id": "baitieva2024-segad",
+      "cacheFile": "docs/papers/.cache/baitieva2024-segad.pdf",
+      "cacheHash": "55f6a09961ffcf92e244c17b611307bfb50e73bc3873c97a848160429ba87d75"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 74,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Supervised = trained on good and bad images; one-class = trained on good images only",
+      "sourceQuote": "Models that use bad and good images for training are usu-",
+      "sourceLocator": "§2.2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "SegAD sits on existing pixel-level detectors",
+      "sourceQuote": "SegAD can use any anomaly detector(s) fk as long as it pro-",
+      "sourceLocator": "§4.2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Images resized to W = H = 256",
+      "sourceQuote": "Images are resized to W = H = 256 pixels to make the",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "L mutually exclusive binary segments",
+      "sourceQuote": "L mutually exclusive segments",
+      "sourceLocator": "§4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Output score \"describes a probability of anomaly appearance\"",
+      "sourceQuote": "it is expected to output a score that describes a prob-",
+      "sourceLocator": "§4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Image-level labels only are needed",
+      "sourceQuote": "requiring only a flag for each",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "VAD: 1000 bad + 2000 good training, 1000 bad + 1000 good test",
+      "sourceQuote": "contains 1000 bad and 2000 good parts in",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "165 test images have defect types unseen in training",
+      "sourceQuote": "165 contain specific defect types not present in the",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "5000 images, 2000 defective, more than 20 subclasses",
+      "sourceQuote": "instances of challenging real defects across more than 20",
+      "sourceLocator": "Abstract",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "512x512 PNG, image-level annotation only",
+      "sourceQuote": "are 512 × 512 pixels in PNG format",
+      "sourceLocator": "§3",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "One class: piezo with two wires, two pins, two solder dots",
+      "sourceQuote": "Good parts consist of two wires connected to two pins",
+      "sourceLocator": "§3",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Structural and logical defects",
+      "sourceQuote": "Logical defects result from components being misplaced",
+      "sourceLocator": "§3",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Four statistics per segment and detector: 99.5% quantile, skew, kurtosis, mean",
+      "sourceQuote": "of L numbers where each stands for a 99.5% quantile",
+      "sourceLocator": "§4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Feature length K*L*4+1",
+      "sourceQuote": "of the feature vector f equals to K ∗ L ∗ 4 + 1",
+      "sourceLocator": "§4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Final classifier is a Boosted Random Forest (ref [21], Mishina et al.)",
+      "sourceQuote": "classifier [21] that delivers the final result",
+      "sourceLocator": "§4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "XGBoost library used",
+      "sourceQuote": "parameters for all datasets using XGBoost library [7]",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Low scores in important areas emphasised, higher scores in noisy regions disregarded",
+      "sourceQuote": "relatively low scores in important areas while disregarding",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Exact position matters less than the segment",
+      "sourceQuote": "position and appearance of the anomaly diminishes in im-",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Two subsets: one for base models, one for the BRF; good images split",
+      "sourceQuote": "The first subset is used to train base mod-",
+      "sourceLocator": "§4.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "g trained on 80% of the full training set, 1600 good and 800 bad for VAD",
+      "sourceQuote": "separately on 80% of the full training set (1600 good and",
+      "sourceLocator": "§4.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Good images split 1000 / 1000 for VAD",
+      "sourceQuote": "split in half: 1000 for training the base model(s) and 1000",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "One-class benchmark uses Gaussian blur or a random thin grey rectangle",
+      "sourceQuote": "blur or a randomly placed, randomly sized thin rectangle of",
+      "sourceLocator": "§5.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Static map with L = 7 segments and their names",
+      "sourceQuote": "segments: background, outer half-circle, piezo border, solder dots",
+      "sourceLocator": "Fig. 5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "VisA maps from SAM: binary object/background mask for most classes, static components for pcb1-4",
+      "sourceQuote": "object and background, and for pcb1-4, static components",
+      "sourceLocator": "§5.4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Contribution quote: dataset with complex objects",
+      "sourceQuote": "We propose a supervised anomaly detection dataset with",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "High-shot 1000, low-shot 100 bad training images",
+      "sourceQuote": "benchmark with a low number of bad images for train-",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Contribution quote: performs noticeably better ... detect unknown defects",
+      "sourceQuote": "the ability to detect unknown defects",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Abstract: +2.1% AUROC on VAD and +0.4% on VisA",
+      "sourceQuote": "formance on both VAD (+2.1% AUROC) and the VisA dataset",
+      "sourceLocator": "Abstract",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Refs [33, 37] need pixel-level labels",
+      "sourceQuote": "pixel-level labels for defective parts, as seen in [33, 37]",
+      "sourceLocator": "§1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Code and models stated to be public",
+      "sourceQuote": "The code and the models are publicly",
+      "sourceLocator": "Abstract",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Segmentation map required; static maps for aligned objects",
+      "sourceQuote": "Limitations: SegAD (ours) requires to have segmenta-",
+      "sourceLocator": "§5.5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Synthetic defects fail for EfficientAD because its maps differ from those of real defects",
+      "sourceQuote": "too different from anomaly maps for real defects, creating",
+      "sourceLocator": "§5.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "VisA: 90% / 10% split for RD4AD",
+      "sourceQuote": "the training set was divided into 90% of images to train",
+      "sourceLocator": "§5.4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "EfficientAD's 10% validation images reused for SegAD",
+      "sourceQuote": "uses a validation set (10% of good images from the train",
+      "sourceLocator": "§5.4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "DRA at 448x448 gives 92.8",
+      "sourceQuote": "than 256 × 256, 92.8 Cl. AUROC, which is still lower than",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "No augmentation",
+      "sourceQuote": "No augmentations were used for training, and existing aug-",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Improvement on VisA lower than on VAD",
+      "sourceQuote": "VisA, improvement is lower than for VAD, as can be seen",
+      "sourceLocator": "§5.5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Train/test shift of the maps may be impossible to mitigate",
+      "sourceQuote": "might be impossible to mitigate, because our task is to de-",
+      "sourceLocator": "§5.5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "EfficientAD + Ours one-class: 85.6, FPR@95TPR 100",
+      "sourceQuote": "EfficientAD + Ours 85.6±1.6 100±0",
+      "sourceLocator": "Table 2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "MVTec AD: EfficientAD + Ours worse, \"reasons that require further investigation\"",
+      "sourceQuote": "EfficientAD + Ours shows worse results compared to EfficientAD",
+      "sourceLocator": "Appendix E",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "VisA capsules falls; dark background spots",
+      "sourceQuote": "Our method falls short with one class, capsules.",
+      "sourceLocator": "Appendix D",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Supervised classifier gives unseen defects low scores",
+      "sourceQuote": "but unseen defects distribution is shifted to the left because",
+      "sourceLocator": "§5.2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Low-shot WRN 78.7",
+      "sourceQuote": "WRN 78.7±1.8 77.9±4.4",
+      "sourceLocator": "Table 4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "g not used in the low-shot benchmark",
+      "sourceQuote": "SegAD for this benchmark, because it showed low results",
+      "sourceLocator": "§5.3",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "EfficientAD one-class 89.1, FPR@95TPR 44.5",
+      "sourceQuote": "EfficientAD 89.1±0.8 44.5±2.2",
+      "sourceLocator": "Table 2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "BRF: 10 estimators, 200 parallel trees, learning rate 0.3",
+      "sourceQuote": "10 estimators and 200 parallel trees with a learning rate of 0.3",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "max depth 5",
+      "sourceQuote": "depth is set to 5 to avoid overfitting",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "colsample_bytree, bynode, subsample 0.6",
+      "sourceQuote": "to 0.6, the same as the subsample ratio per node",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "L1 value 1; RF lr 1.0, 1 estimator, 2000 trees; BT 2000 estimators, 1 tree",
+      "sourceQuote": "For RF, the learning rate is 1.0, the number of estimators is 1, and the number of trees",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "VAD results over 5 seeds",
+      "sourceQuote": "For VAD, results averaged for 5 seeds and training runs",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "VisA: 10 bad images moved to training, 10 seeds",
+      "sourceQuote": "the test set to the train set, reporting results over 10 differ-",
+      "sourceLocator": "§5.4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "PatchCore layers 2 and 3, coreset 0.01, 9 neighbours",
+      "sourceQuote": "ratio is 0.01, and the number of neighbors is 9",
+      "sourceLocator": "Appendix B",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "RD4AD 200 epochs, layers 1-3",
+      "sourceQuote": "The feature extractor uses layers 1, 2, and 3.",
+      "sourceLocator": "Appendix B",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "FastFlow 200 epochs, lr 1e-3",
+      "sourceQuote": "Trained for 200 epochs (similar as in EfficientAD paper [2])",
+      "sourceLocator": "Appendix B",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "EfficientAD 70,000 iterations, 10% for normalisation, medium size",
+      "sourceQuote": "10% of the training dataset was used for normalization",
+      "sourceLocator": "Appendix B",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "WideResNet-50-2 features unless stated otherwise",
+      "sourceQuote": "pretrained feature extractor WideResNet-50-2 by TorchVision [25] unless stated otherwise",
+      "sourceLocator": "Appendix B",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Base detectors are unofficial implementations",
+      "sourceQuote": "Unofficial implementation by Nelson",
+      "sourceLocator": "Appendix B",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Metrics: Cl. AUROC and FPR@95TPR",
+      "sourceQuote": "at 95% True Positive Rate (TPR) denoted as FPR@95TPR",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "BRF beats BT and RF by 1.7 and 0.3",
+      "sourceQuote": "methods by 1.7 and 0.3 Cl. AUROC, respectively",
+      "sourceLocator": "§5.5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Negligible added time",
+      "sourceQuote": "same is true for the inference; SegAD adds a negligible",
+      "sourceLocator": "§4.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "All AD + Ours 90.4 (one-class)",
+      "sourceQuote": "All AD + Ours 90.4±0.5 52.4±4.5",
+      "sourceLocator": "Table 2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "WRN 95.0 (high-shot)",
+      "sourceQuote": "WRN 95.0±0.6 32.8±4.3",
+      "sourceLocator": "Table 3",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "AllAD+WRN+Ours 96.5",
+      "sourceQuote": "AllAD+WRN+Ours 96.5±0.3 16.4±1.9",
+      "sourceLocator": "Table 3",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "EfficientAD+WRN+Ours 96, FPR@95TPR 19.4",
+      "sourceQuote": "and FPR@95TPR 19.4 with a much higher inference speed",
+      "sourceLocator": "§5.2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Low-shot All AD + Ours 92.7",
+      "sourceQuote": "All AD + Ours 92.7±0.5 36.8±3.1",
+      "sourceLocator": "Table 4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "VisA EfficientAD 97.9, All AD + Ours 98.4",
+      "sourceQuote": "All AD + Ours 98.4 7.8",
+      "sourceLocator": "Table 5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "\"All AD\" in Table 2 has no EfficientAD",
+      "sourceQuote": "in bold. All AD means PatchCore, FastFlow, and RD4AD.",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "\"All AD\" in Table 5 is RD4AD and EfficientAD",
+      "sourceQuote": "All AD means RD4AD and EfficientAD",
+      "sourceLocator": "Table 5 caption",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "patchcore: none (used as base detector)",
+      "sourceQuote": "PatchCore [27] relies on",
+      "sourceLocator": "§2.2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "efficientad: none (used as base detector)",
+      "sourceQuote": "many innovations, including using an autoencoder to detect",
+      "sourceLocator": "§2.2",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "RD4AD and FastFlow: none (base detectors)",
+      "sourceQuote": "Implementation and evaluation details. SegAD uses",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "DevNet, DRA: supervised peers",
+      "sourceQuote": "models alone, as well as supervised anomaly detectors",
+      "sourceLocator": "§5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "sam: none (tool use)",
+      "sourceQuote": "this dataset were created with the Segment Anything Model",
+      "sourceLocator": "§5.4",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Existing data sets often contain simulated defects",
+      "sourceQuote": "Existing datasets often contain simulated defects [3, 4,",
+      "sourceLocator": "§2.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "binary:logitraw returns a raw logit, not a value in [0, 1]",
+      "sourceQuote": "binary:logitraw objective",
+      "sourceLocator": "Appendix A.1",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "XGBoost's logitraw is the score before the logistic transformation; run on synthetic data it returned values from -3.35 to 3.32."
+    },
+    {
+      "id": "c038",
+      "claim": "92.8 is above every single-detector SegAD row of Table 3 (at most 91.7)",
+      "sourceQuote": "PatchCore + Ours 91.7±0.3 48.0±2.9",
+      "sourceLocator": "Table 3",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "Rows 86.9, 90.2, 91.7, 91.4, read on the rendered page."
+    },
+    {
+      "id": "c040",
+      "claim": "VisA gain of EfficientAD + Ours is 0.4 points",
+      "sourceQuote": "EfficientAD + Ours 98.3 8.1",
+      "sourceLocator": "Table 5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "98.3 - 97.9 = 0.4."
+    },
+    {
+      "id": "c045",
+      "claim": "MVTec AD means 98.1 to 96.7 with 20 bad training images",
+      "sourceQuote": "20 random bad images from the test set are selected for training SegAD",
+      "sourceLocator": "Appendix E, Table 9",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "Mean column of Table 9 on the rendered page; class averages recomputed: 98.06 and 96.65."
+    },
+    {
+      "id": "c047",
+      "claim": "capsules 92.3 to 89.7 with EfficientAD",
+      "sourceQuote": "This might be explained by some of the bad images having dark spots in",
+      "sourceLocator": "Appendix D, Table 8",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "Capsules column of Table 8."
+    },
+    {
+      "id": "c049",
+      "claim": "Evidence is a histogram for PatchCore + WRN + Ours; no separate score on unseen defects",
+      "sourceQuote": "supervised classifier Wide ResNet, (c) SegAD (PatchCore + WRN +",
+      "sourceLocator": "Fig. 6",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "Whole paper and appendix searched: no table separates the 165 images."
+    },
+    {
+      "id": "c066",
+      "claim": "Ablation means 87.3, 88.6, 89.4, 88.4, 89.8, 90.1 in the right rows",
+      "sourceQuote": "AUROC in the row “One Seg.”",
+      "sourceLocator": "Table 6, §5.5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "Table 6 read on the rendered page; 88.6 - 87.3 = 1.3 as in the text."
+    },
+    {
+      "id": "c068",
+      "claim": "Baseline 87.3 is the mean of three detectors without FastFlow; the four-detector mean is 85.25, so the gain is 4.8 and not 2.8",
+      "sourceQuote": "We use the average result of the Patch-",
+      "sourceLocator": "§5.5, Tables 2, 3, 6",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "(84.5+88.3+89.1)/3 = 87.3; with 79.1 the mean is 85.25; SegAD rows (86.9+90.2+91.7+91.4)/4 = 90.05."
+    },
+    {
+      "id": "c078",
+      "claim": "Without g no SegAD row of Table 3 reaches WRN alone",
+      "sourceQuote": "EfficientAD + Ours 91.4±0.2 36.8±1",
+      "sourceLocator": "Table 3",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "At most 91.7 against 95.0."
+    },
+    {
+      "id": "c085",
+      "claim": "The Abstract's +2.1 equals the \"Max.\" row of the ablation, not the headline gain (+1.5)",
+      "sourceQuote": "provement in 2.1 Cl. AUROC, which can be seen in the row",
+      "sourceLocator": "§5.5",
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": true,
+      "note": "89.4 - 87.3 = 2.1; 96.5 - 95.0 = 1.5; per-detector high-shot gains are 7.8, 5.7, 3.4, 2.3."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c032",
+      "claim": "Repository abc-125/segad holds the data set page, split script and dataset licence but no SegAD code in any commit",
+      "location": "C5",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "baitieva2024-segad",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper; read through the GitHub API (head 57f1913eaca6, trees of the early commits).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API 2027-01-02, abc-125/segad@57f1913eaca6",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Corrected before this ledger: output is a raw logit; ablation baseline 87.3 omits FastFlow (four-detector mean 85.25); Abstract +2.1 traced to an ablation row; All AD differs per table; EfficientAD failures on MVTec AD and VisA capsules added; unseen-defect claim rests on a histogram only; repository has no method code; RD4AD and FastFlow now registered."
+}

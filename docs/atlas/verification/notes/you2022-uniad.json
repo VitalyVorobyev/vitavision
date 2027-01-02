@@ -1,0 +1,644 @@
+{
+  "slug": "you2022-uniad",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "4b4ce70a437fa83135d34667829953c1f89694099b1ea8bde0b92589fbfd689e",
+  "sources": [
+    {
+      "id": "you2022-uniad",
+      "cacheFile": "docs/papers/.cache/you2022-uniad.txt",
+      "cacheHash": "37014ea949a1ce9b3faea4004a99f8a63f5d2b341e57960b2667507cf86df186"
+    },
+    {
+      "id": "you2022-uniad",
+      "cacheFile": "docs/papers/.cache/you2022-uniad.pdf",
+      "cacheHash": "ecb5b3ade08e75f65d37759203a03062da30023e7d91f15061e763c7256733d3"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 59,
+    "derived": 6,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Edition: arXiv v3, 25 Oct 2022, NeurIPS 2022",
+      "sourceQuote": "arXiv:2206.03687v3 [cs.CV] 25 Oct 2022",
+      "sourceLocator": "p. 1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "One model for all categories, no fine-tuning, class label unavailable",
+      "sourceQuote": "information (i.e., class label) is inaccessible at both the training and the inference stages, considerably",
+      "sourceLocator": "§1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The unified case is introduced by this paper (C4)",
+      "sourceQuote": "this paper, we introduce the unified case, where only one model is used to handle all categories.",
+      "sourceLocator": "§4.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Reconstruction models trained from scratch in both cases",
+      "sourceQuote": "the unified case, the reconstruction models are trained from the scratch.",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Periodic evaluation is impractical; metric every 10 epochs",
+      "sourceQuote": "impractical since anomalies are not available during training.",
+      "sourceLocator": "§3.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "CIFAR-10: five classes normal, five anomalous",
+      "sourceQuote": "In contrast, we study the many-versus-many setting, which treats 5 classes as normal and the other 5",
+      "sourceLocator": "§A",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Identical shortcut: normal and anomalous both well recovered",
+      "sourceQuote": "may fall into an “identical shortcut”, where both normal and anomalous samples",
+      "sourceLocator": "Abstract",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Direct copy of the input disregarding its content",
+      "sourceQuote": "direct copy of the input disregarding its content.",
+      "sourceLocator": "§1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C1: role of the query embedding",
+      "sourceQuote": "of query embedding (i.e., within attention layer) in preventing the network from",
+      "sourceLocator": "Abstract",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C2: neighbour masked attention against the information leak",
+      "sourceQuote": "attention module to further avoid the information leak from the input feature to",
+      "sourceLocator": "Abstract",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C3: jittering inspired by Bengio et al.",
+      "sourceQuote": "inspired by Bengio et al. [3]",
+      "sourceLocator": "§1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C5: 88.1 to 96.5 and 89.5 to 96.8",
+      "sourceQuote": "competitor on the tasks of both anomaly detection (from 88.1% to 96.5%) and",
+      "sourceLocator": "Abstract",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Fig. 2a: curves rise, then drop; UniAD stays near 0.97",
+      "sourceQuote": "This is caused by the model learning an “identical shortcut”, which tends to directly copy the input as",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 1: y = x+ w + b, w in R^{CxC}",
+      "sourceQuote": "respectively, this layer can be represented as,",
+      "sourceLocator": "§3.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "The loss may drive w to I and b to 0",
+      "sourceQuote": "Ultimately, this model could also reconstruct x− well, failing in anomaly detection.",
+      "sourceLocator": "§3.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "1x1 kernel equals the fully connected layer",
+      "sourceQuote": "and can complete whatever 1×1 kernel can. Thus, this layer also has the chance to learn a shortcut.",
+      "sourceLocator": "§3.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eq. 2: softmax(q x+^T / sqrt C) x+",
+      "sourceQuote": "so q must be highly related to x+",
+      "sourceLocator": "§3.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Fig. 4: separate case keeps improving, unified case is worse at a lower error",
+      "sourceQuote": "reconstruction error but much worse performance,",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "EfficientNet-b4, ImageNet, fixed; stages 1 to 4",
+      "sourceQuote": "We adopt a fixed EfficientNet-b4 [41] pre-trained on ImageNet [14] as the",
+      "sourceLocator": "§3.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "224, 14x14, 272 channels",
+      "sourceQuote": "EfficientNet-b4 [41] are resized and concatenated together to form a 272-channel feature map. The",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "CIFAR-10: stages 1 to 5, 720 channels",
+      "sourceQuote": "features are resized and concatenated together to form a 720-channel feature map. The reduced",
+      "sourceLocator": "§B.4",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Linear projection to C and back",
+      "sourceQuote": "by a linear projection to reduce Corg to a smaller channel, C. Then these tokens are processed by",
+      "sourceLocator": "§3.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Learnable position embeddings in the attention modules",
+      "sourceQuote": "The learnable position embeddings [15, 16] are added in attention modules to inform",
+      "sourceLocator": "§3.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "4 encoder and 4 decoder layers",
+      "sourceQuote": "the encoder and decoder are both 4. The neighbor size, jittering scale, and jittering probability are set",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "FFN 256 to 1024 to 256, ReLU",
+      "sourceQuote": "Table A1: Architecture of feed-forward network.",
+      "sourceLocator": "Table A1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Decoder layer: query fused with encoder embeddings, then with the previous output",
+      "sourceQuote": "with the encoder embeddings, then integrated with the outputs of the previous layer (self-integration",
+      "sourceLocator": "§3.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Fig. 3: each addition is followed by layer norm, the jitter addition too",
+      "sourceQuote": "Add Followed by Layer Norm",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "NMA: neighbourhood in the 2D space",
+      "sourceQuote": "Note that the neighbor region is defined in the 2D space, as shown in Fig. 5.",
+      "sourceLocator": "§3.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "7x7, 20, 1",
+      "sourceQuote": "as 7×7, 20, and 1, respectively. The evaluation is run with 5 random seeds. In both the separate case",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Fig. 5: 3x3 on a 4x4 grid",
+      "sourceQuote": "attention, where a feature point relates to",
+      "sourceLocator": "Fig. 5",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 3: sigma^2 = (alpha |f|_2 / C)^2, mean 0",
+      "sourceQuote": "where α is the jittering scale to control the noisy degree. Also, the sampled disturbance is added to",
+      "sourceLocator": "§3.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eq. 4: 1/(HW) |f_org - f_rec|^2",
+      "sourceQuote": "Our model is trained with the MSE loss as,",
+      "sourceLocator": "§3.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Eq. 5: L2 norm over channels, then bilinear upsampling",
+      "sourceQuote": "Then s is up-sampled to the image size with bi-linear interpolation to obtain the localization results.",
+      "sourceLocator": "§3.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Image score: maximum of the averagely pooled s",
+      "sourceQuote": "taking the maximum value of the averagely pooled s.",
+      "sourceLocator": "§3.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "AdamW, weight decay 1e-4, 1000 epochs, 8 GPUs, batch 64",
+      "sourceQuote": "Our model is trained for 1000 epochs on 8 GPUs (NVIDIA Tesla V100 16GB) with batch size 64.",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Learning rate 1e-4, x0.1 after 800 epochs",
+      "sourceQuote": "The learning rate is 1 × 10−4 initially, and dropped by 0.1 after 800 epochs.",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "CIFAR-10: batch 128",
+      "sourceQuote": "with batch size 128 by AdamW optimizer",
+      "sourceLocator": "§B.4",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Metric AUROC",
+      "sourceQuote": "is used as the evaluation metric for anomaly detection.",
+      "sourceLocator": "§4.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Separate case from the papers, US from DRAEM",
+      "sourceQuote": "reported in their papers except the metric of US borrowed from [53].",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Unified baselines run with public implementations",
+      "sourceQuote": "PSVDD, PaDiM, CutPaste, MKD, and DRAEM are run with the publicly available implementations.",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 1 means",
+      "sourceQuote": "96.5 ± 0.08 / 96.6",
+      "sourceLocator": "Table 1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Table 2 means",
+      "sourceQuote": "96.8 ± 0.02 / 96.6",
+      "sourceLocator": "Table 2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "UniAD per class: capsule 86.9 / 85.3, screw 87.5 / 91.9",
+      "sourceQuote": "87.5 ± 0.57 / 91.9",
+      "sourceLocator": "Table 1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table 3, CIFAR-10",
+      "sourceQuote": "87.2 ± 0.03",
+      "sourceLocator": "Table 3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "FCDD+OE uses 10000 CIFAR-100 images",
+      "sourceQuote": "ability to detect anomalies. When utilizing 10000 images sampled from CIFAR-100 [24] as auxiliary",
+      "sourceLocator": "§4.4",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Table 4, transformer-based methods",
+      "sourceQuote": "65.3 / 95.0",
+      "sourceLocator": "Table 4",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Table A2, nine rows",
+      "sourceQuote": "Ablation studies regarding layer-wise query embedding, neighbor masked attention",
+      "sourceLocator": "Table A2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "With layer-wise queries FJ alone is slightly worse",
+      "sourceQuote": "adding FJ makes the performance slightly worse.",
+      "sourceLocator": "§C.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Tables 5b to 5f",
+      "sourceQuote": "Ablation studies with AUROC metric on MVTec-AD [4]. Default settings are in blue.",
+      "sourceLocator": "Table 5",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Table A3 and Fig. A1, wirings (a) to (f)",
+      "sourceQuote": "95.0 / 96.5",
+      "sourceLocator": "Fig. A1, Table A3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table A4: 96.5/96.8, 96.4/96.9, 96.6/96.8",
+      "sourceQuote": "Ablation study on the loss function.",
+      "sourceLocator": "Table A4",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Table A5: trained backbone 65.9 / 65.5",
+      "sourceQuote": "drops dramatically on both anomaly detection (-30.6%)",
+      "sourceLocator": "§C.4",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table A6, eight backbones",
+      "sourceQuote": "92.4 / 95.8",
+      "sourceLocator": "Table A6",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table A7: 6.46 G FLOPs, 7.48 M parameters",
+      "sourceQuote": "Complexity comparison between our UniAD and other baselines.",
+      "sourceLocator": "Table A7",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Open points: class labels, surveillance",
+      "sourceQuote": "the unified model with category labels should be further studied.",
+      "sourceLocator": "§5",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "draem compared_with, medium",
+      "sourceQuote": "However, DRAEM [53] ceases to be",
+      "sourceLocator": "§2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "padim compared_with, low",
+      "sourceQuote": "Nevertheless, these methods need to memorize and model all normal",
+      "sourceLocator": "§2, §4.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "item 1: Eq. A3 prints the cosine as the loss",
+      "sourceQuote": "Cosine distance loss is used to minimize the cosine distance between the original features and the",
+      "sourceLocator": "§C.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Code at github.com/zhiyuanyou/UniAD",
+      "sourceQuote": "anomaly localization (from 89.5% to 96.8%). Code is available at https://",
+      "sourceLocator": "Abstract",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c018",
+      "claim": "The analysis is heuristic; the transformer still has the shortcut",
+      "sourceQuote": "However, transformer still suffers from the shortcut problem, which inspires our three improvements.",
+      "sourceLocator": "§3.1",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "wording of the paper: rough analysis"
+    },
+    {
+      "id": "c031",
+      "claim": "7x7 hides 49 of 196 keys for an interior query, 16 at a corner",
+      "sourceQuote": "the size for resizing feature maps is set as 14 × 14",
+      "sourceLocator": "§4.2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "enumerated: 49 for 64 queries, 28 at a mid edge, 16 at the corners, mean 37.7"
+    },
+    {
+      "id": "c034",
+      "claim": "sigma = alpha / sqrt(C) rms(f): 1.25 rms at C = 256",
+      "sourceQuote": "Specifically, for a feature token, ftok ∈ RC , we sample the disturbance D from a Gaussian",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "sampled: 1.250 at 256, 1.213 at 272"
+    },
+    {
+      "id": "c042",
+      "claim": "AUROC per category does not test one common threshold",
+      "sourceQuote": "evaluated under the unified / separate case. In the unified case, the learned model is applied to detect",
+      "sourceLocator": "Tables 1, 2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "rows are per category, the mean row is their average (96.51, 96.80)"
+    },
+    {
+      "id": "c063",
+      "claim": "item 2: Fig. 2a against Table 5a",
+      "sourceQuote": "vanilla transformer [43]) promotes the performance dramatically by 18.1% and 13.4% in anomaly",
+      "sourceLocator": "Fig. 2, Table 5a",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "confirmed: the plot has 0.915 / 0.94 at the peak and 0.85 / 0.91 at the end, the table 87.6 / 92.8"
+    },
+    {
+      "id": "c064",
+      "claim": "item 4: FCDD separate mean 91.6 from the integers, printed 92",
+      "sourceQuote": "63.3 / 92",
+      "sourceLocator": "Table 2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "confirmed: 91.6; 28.7 = 92 - 63.3"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c066",
+      "claim": "The jittered token is taken as projected (C = 256) for the derived sigma",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "The feature map, forg , is first tokenized to H × W feature tokens, followed",
+      "sourceLocator": "§3.3, Fig. 3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "the text calls the tokens before the projection feature tokens and Fig. 3 adds the noise to those; the official code uses 272 channels, sigma 1.21 rms",
+      "proposedFix": "both widths given",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/you2022-uniad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "cutpaste and uninformed-students compared_with, low",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Sec. 4.2, switching from the separate case to the unified case, the performance of all competitors",
+      "sourceLocator": "§4.2, §4.3",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "baseline rows with one sentence on the drop each; no positioning of the methods",
+      "proposedFix": "rows set to none",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/you2022-uniad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "Fig. 2a: only the end value of the transformer is set against Table 5a",
+      "location": "note",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "During the training of MLP, CNN, and transformer, the reconstruction error keeps going smaller on",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "you2022-uniad",
+      "quoteVerified": true,
+      "note": "the peak does not match either",
+      "proposedFix": "peak added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/you2022-uniad.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The mask does not make the network blind to the own token: residual connections and two-step paths remain",
+      "location": "note",
+      "sourceQuote": "2-layer FFN is applied to handle these fused tokens, and the residual connection is utilized to facilitate",
+      "sourceLocator": "§3.2",
+      "sourceId": "you2022-uniad",
+      "proposedFix": "derived statement added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/you2022-uniad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "State of the official code and where it settles open points of the paper",
+      "location": "note",
+      "sourceQuote": "anomaly localization (from 89.5% to 96.8%). Code is available at https://",
+      "sourceLocator": "Abstract",
+      "sourceId": "you2022-uniad",
+      "proposedFix": "section Official code added",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/you2022-uniad.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "All pages read; equations, tables and figures read as rendered pages; table means recomputed by script. Findings describe the note before correction. Jitter, mask, linear shortcut and Eq. A3 run on small examples. The section Official code was read from the repository at commit a5b9d9d through the GitHub API; the paper cache cannot support it."
+}

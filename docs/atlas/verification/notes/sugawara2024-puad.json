@@ -1,0 +1,571 @@
+{
+  "slug": "sugawara2024-puad",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "fb057533088bbb13492eb5f15f049bbbf5485d4e3d01314ef146c6644c7dce8f",
+  "sources": [
+    {
+      "id": "sugawara2024-puad",
+      "cacheFile": "docs/papers/.cache/sugawara2024-puad.txt",
+      "cacheHash": "5ea1256e6bab93503521a698ede89436c55823a22c59b1b8687794d27ca12b49"
+    },
+    {
+      "id": "sugawara2024-puad",
+      "cacheFile": "docs/papers/.cache/sugawara2024-puad.html",
+      "cacheHash": "e5431059238029ff8943b5561d72300117d996ead727fa64636bfa638e48b068"
+    },
+    {
+      "id": "sugawara2024-puad",
+      "cacheFile": "docs/papers/.cache/sugawara2024-puad.pdf",
+      "cacheHash": "3dae9888ca78ae357035f97756425b889874a61d4f068631c169e57b9e8f4473"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 44,
+    "derived": 5,
+    "mismatch": 4,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Normal-only training; MVTec LOCO has structural and logical anomalies, train and validation sets hold normal images only",
+      "sourceQuote": "normal images, and a test set, which contains both normal and anomalous images",
+      "sourceLocator": "§2.1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "The metric is image-level AUROC (§4)",
+      "sourceQuote": "The accuracy of anomaly detection was measured using the area under the Receiver Operating Characteristic",
+      "sourceLocator": "§4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "EfficientAD \"completely fails to output the anomalous location on the anomaly map\" for some logical anomalies",
+      "sourceQuote": "EfficientAD completely fails to output the anomalous location on the anomaly map even though it is capable of detecting most of the anomaly types",
+      "sourceLocator": "§1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Picturable anomalies can be represented by anomaly maps, unpicturable ones cannot",
+      "sourceQuote": "picturable anomalies that can be represented by anomaly maps and unpicturable anomalies that cannot be represented by anomaly maps",
+      "sourceLocator": "§1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "All structural anomalies of MVTec LOCO are picturable; logical anomalies include both",
+      "sourceQuote": "all structural anomalies belong to picturable anomalies",
+      "sourceLocator": "§1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The ground truth marks all candidate regions for an unpicturable anomaly",
+      "sourceQuote": "ground truth identifies all possible areas as candidates for the",
+      "sourceLocator": "Fig. 2 caption",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "A missing screw: the whole bag is the ground truth",
+      "sourceQuote": "The absence of a single screw is an anomaly, yet the entire bag is treated as the ground truth",
+      "sourceLocator": "§1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Wrong count of oranges in the breakfast box",
+      "sourceQuote": "the anomalous image contains three oranges",
+      "sourceLocator": "§3.1, Case 2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "The student output has twice the channels and is split into a former and a latter half",
+      "sourceQuote": "we split it into a former half and a latter half to obtain a total of four outputs of the same shape",
+      "sourceLocator": "§3.2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "The picturable score is the maximum of the merged map",
+      "sourceQuote": "picturable anomaly score by taking the maximum value of the anomaly map",
+      "sourceLocator": "§3.2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 1: global average pooling of a network output to y'",
+      "sourceQuote": "we create feature vectors by applying global average pooling to the network output of EfficientAD",
+      "sourceLocator": "§3.3, Eq. 1 (read on the rendered page)",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Mean and covariance are computed on the training set",
+      "sourceQuote": "of feature vectors with images in the train set",
+      "sourceLocator": "§3.3",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 2 is the Mahalanobis distance with square root, Hotelling's T-squared method",
+      "sourceQuote": "is the Mahalanobis distance under a Gaussian distribution",
+      "sourceLocator": "§3.3, Eq. 2 (read on the rendered page)",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The autoencoder output and the student's latter half are not used because they lose the information",
+      "sourceQuote": "the student's latter half output, which is trained to imitate the autoencoder's output, is not considered suitable for this purpose",
+      "sourceLocator": "§3.3",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Teacher output or student former half is used instead",
+      "sourceQuote": "either the teacher's output or the student's former half output",
+      "sourceLocator": "§3.3",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Both scores are normalised separately with statistics of the validation subset",
+      "sourceQuote": "separately based on their mean and variance collected from the inference result of the validation subset",
+      "sourceLocator": "§3.4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "The final score is the sum of the normalised scores",
+      "sourceQuote": "The final anomaly score is calculated as the sum of normalized picturable anomaly score and normalized unpicturable anomaly score",
+      "sourceLocator": "§3.4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "C1 quote",
+      "sourceQuote": "proposed to classify anomalies into picturable anomalies, which are easy to detect by existing methods, and unpicturable anomalies, which are difficult to detect",
+      "sourceLocator": "§1, first bullet",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "C2 quote",
+      "sourceQuote": "reconstruction-based method for picturable anomalies",
+      "sourceLocator": "§1, second bullet",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C3 quote",
+      "sourceQuote": "We succeeded in improving the state-of-the-art for the MVTec LOCO dataset with rapid inference time",
+      "sourceLocator": "§1, third bullet",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "4.1 points above the authors' own EfficientAD",
+      "sourceQuote": "a performance 4.1 points higher than the baseline method, our implementation of EfficientAD",
+      "sourceLocator": "§1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Slower by about 0.12 ms, or roughly 5%",
+      "sourceQuote": "slower than EfficientAD since it uses a simple and fast feature-based method instead of using the additional network",
+      "sourceLocator": "§4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C4 (as corrected): applies to other reconstruction methods and allows another feature-based method",
+      "sourceQuote": "applicable to reconstruction-based methods other than EfficientAD but also enables the replacement of the feature-based method with a more accurate one",
+      "sourceLocator": "§1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "EfficientAD runs with the original hyperparameters",
+      "sourceQuote": "All hyperparameters are set to the values in the original paper to implement EfficientAD",
+      "sourceLocator": "§4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Breakfast box and screw bag improve most; they contain more unpicturable anomalies",
+      "sourceQuote": "These two categories, particularly the screw bag category, include more unpicturable anomalies than other categories",
+      "sourceLocator": "§4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Table 3 EfficientAD row 84.64 / 97.89 / 96.84 / 69.36 / 96.33 / 89.01 / 2.88",
+      "sourceQuote": "84.64 97.89 96.84 69.36 96.33 89.01 2.88",
+      "sourceLocator": "Table 3",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Table 3 PUAD row as printed",
+      "sourceQuote": "87.07 99.68 98.02 81.07 96.76 93.12 3.00",
+      "sourceLocator": "Table 3",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Table 1, S with student former half 93.12 / 92.01 / 94.12",
+      "sourceQuote": "93.12 92.01 94.12",
+      "sourceLocator": "Table 1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Table 1, M with student former half 92.23 / 90.30 / 95.35",
+      "sourceQuote": "92.23 90.30 95.35",
+      "sourceLocator": "Table 1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Table 1, S with teacher 92.24 / 91.09 / 94.65",
+      "sourceQuote": "92.24 91.09 94.65",
+      "sourceLocator": "Table 1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Table 1, M with teacher 91.78 / 89.44 / 95.49",
+      "sourceQuote": "91.78 89.44 95.49",
+      "sourceLocator": "Table 1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Teacher output: better structural, worse logical",
+      "sourceQuote": "output in EfficientAD is better at detecting structural anomalies but worse at detecting logical anomalies",
+      "sourceLocator": "§4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Larger network: higher structural, lower logical",
+      "sourceQuote": "leads to higher structural anomaly detection accuracy and lower logical anomaly detection accuracy",
+      "sourceLocator": "§4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The student's training toward zero norm is presumed counterproductive",
+      "sourceQuote": "is presumed to be counterproductive when calculating the Mahalanobis distance for anomaly detection",
+      "sourceLocator": "§4",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Table 2 values come from the original papers except the authors' own runs",
+      "sourceQuote": "The values are from the original paper except PUAD and EfficientAD (Our Implementation)",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Relation quote: extends EfficientAD",
+      "sourceQuote": "Our proposed method extends EfficientAD by introducing a feature-based method for detecting unpicturable anomalies",
+      "sourceLocator": "§5",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "EfficientAD inherits the idea of GCAD (quote as corrected)",
+      "sourceQuote": "that combining two separate convolutional neural network (CNN) network modules for local anomalies and logical anomalies",
+      "sourceLocator": "§2.2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Uninformed students: restricted receptive field",
+      "sourceQuote": "limiting their ability to detect global inconsistencies",
+      "sourceLocator": "§2.2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "PatchCore: kNN search is time-consuming",
+      "sourceQuote": "searching for nearest neighbors using kNN during inference is very time-consuming",
+      "sourceLocator": "§2.2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "GaussianAD chosen because fast and simple",
+      "sourceQuote": "because it is a very fast and simple feature-based method",
+      "sourceLocator": "§3.3",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "SINBAD suggests that GaussianAD applies to logical anomalies",
+      "sourceQuote": "GaussianAD is also applicable to logical anomaly detection",
+      "sourceLocator": "§2.2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "ComAD does not address wrong placements and separators (as corrected)",
+      "sourceQuote": "the wrong placements and separators coming off",
+      "sourceLocator": "§1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "EfficientAD averages the squared difference over the channels",
+      "sourceQuote": "tween the two outputs, averaged across channels",
+      "sourceLocator": "§3.3 of EfficientAD",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "EfficientAD's networks output 384 channels",
+      "sourceQuote": "the autoencoder also output 384 channels",
+      "sourceLocator": "Appendix of EfficientAD",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c045",
+      "claim": "Gain 93.12 - 89.01 = 4.11; 3.00 - 2.88 = 0.12 ms (4.2%)",
+      "sourceQuote": "87.07 99.68 98.02 81.07 96.76 93.12 3.00",
+      "sourceLocator": "Table 3",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true,
+      "note": "Recomputed: 4.11 and 0.12 / 2.88 = 4.17%, consistent with 'less than a 5 % change'."
+    },
+    {
+      "id": "c046",
+      "claim": "The five printed PUAD values average 92.52, not 93.12; 84.07 for screw bag would give 93.12",
+      "sourceQuote": "87.07 99.68 98.02 81.07 96.76 93.12 3.00",
+      "sourceLocator": "Table 3",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true,
+      "note": "(87.07+99.68+98.02+81.07+96.76)/5 = 92.52. The EfficientAD row averages 89.01 as printed, and Table 1 gives 93.12 with logical 92.01 and structural 94.12, so the mean is right and the screw bag entry is the likely misprint. The repository table (later models) gives 84.36 and a mean of 93.18."
+    },
+    {
+      "id": "c047",
+      "claim": "'AUROC (all)' is not the mean of the two columns (M: 92.23 against 92.83)",
+      "sourceQuote": "92.23 90.30 95.35",
+      "sourceLocator": "Table 1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true,
+      "note": "(90.30+95.35)/2 = 92.825; for S (92.01+94.12)/2 = 93.065 against 93.12."
+    },
+    {
+      "id": "c048",
+      "claim": "The published EfficientAD value weights both types equally",
+      "sourceQuote": "gives logical and structural anomalies an equal weight in the",
+      "sourceLocator": "§4 of EfficientAD",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "(86.8+94.7)/2 = 90.75, printed 90.7."
+    },
+    {
+      "id": "c049",
+      "claim": "Gain over the published numbers: 3.1 points for S and 2.4 for M",
+      "sourceQuote": "Mean anomaly detection AUROC percentages of",
+      "sourceLocator": "Table 2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true,
+      "note": "93.1 - 90.0 = 3.1; 93.1 - 90.7 = 2.4. PUAD uses size S."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c050",
+      "claim": "local map = difference of channel-averaged teacher and student-former-half",
+      "location": "Core idea",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "is the squared difference be-",
+      "sourceLocator": "§3.3 of EfficientAD",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "The note took PUAD §3.2 literally. PUAD says the calculation follows the original paper, and EfficientAD averages the squared difference. Run: averaging first hides a defect that the squared difference shows. PUAD's released code also squares first.",
+      "proposedFix": "Say that the squared difference is averaged.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sugawara2024-puad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c051",
+      "claim": "\"can be replaced with a more accurate one\"",
+      "location": "Claimed contributions C4",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "enables the replacement of the feature-based method with a more accurate one",
+      "sourceLocator": "§1",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true,
+      "note": "Given as a quote, but these words are not in the paper.",
+      "proposedFix": "Use the paper's words.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sugawara2024-puad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "ComAD quote \"not able to address ...\"; GCAD quote without \"convolutional neural network\"",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "posing the issue of not being able to address anomalies that the method does not take into consideration",
+      "sourceLocator": "§1, §2.2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true,
+      "note": "Two quotes were altered.",
+      "proposedFix": "Quote verbatim.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sugawara2024-puad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "the gain over the published numbers is about 2.4 points",
+      "location": "UPDATE: efficientad",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "uses our implementation EfficinetAD (S) for picturable anomaly detection",
+      "sourceLocator": "§4; Table 2",
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": true,
+      "note": "2.4 points is against M; PUAD uses S, for which the gain is 3.1 points.",
+      "proposedFix": "Give both.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sugawara2024-puad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c054",
+      "claim": "The released code uses a Ledoit-Wolf covariance and a pseudo-inverse; MVTec LOCO has 335 to 372 training images per category; the code scores all anomalies together",
+      "location": "Numerical sensitivity",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sugawara2024-puad",
+      "quoteVerified": null,
+      "note": "Read in LeapMind/PUAD at 8cc76ca (puad/puad.py); image counts from the data set paper (bergmann2022-mvtec-loco, Table of image counts). Attributed in the note. Run: with 335 or 372 samples of dimension 384 the sample covariance has rank N-1.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "repository fact, attributed to the repository and commit in the note",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Eq. 2 needs an invertible covariance; the note said channel count and shrinkage are not stated but not that the equation fails on the data set used.",
+      "location": null,
+      "sourceQuote": "of feature vectors with images in the train set",
+      "sourceLocator": "§3.3",
+      "sourceId": "sugawara2024-puad",
+      "proposedFix": "Added to Numerical sensitivity, attributed to EfficientAD's channel count and the released code.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sugawara2024-puad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The mean and the category values of Table 3 disagree.",
+      "location": null,
+      "sourceQuote": "87.07 99.68 98.02 81.07 96.76 93.12 3.00",
+      "sourceLocator": "Table 3",
+      "sourceId": "sugawara2024-puad",
+      "proposedFix": "Added to Failure regime, update plan and Provenance.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/sugawara2024-puad.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Full text read, tables and Eqs. 1-2 read as rendered pages. Pooled Mahalanobis score run on synthetic features (335, 372 and 2000 samples in 384 dimensions; count test against a patch nearest-neighbour score). Findings describe the note before correction. Table 3 mean recomputed: 92.52, not 93.12. Repository read at 8cc76ca."
+}

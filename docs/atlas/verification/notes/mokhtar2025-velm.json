@@ -1,0 +1,623 @@
+{
+  "slug": "mokhtar2025-velm",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "c2d264eb0c7ecc7d9ceeedb3ded5d37166d423010270fa13b18acd6822b77124",
+  "sources": [
+    {
+      "id": "mokhtar2025-velm",
+      "cacheFile": "docs/papers/.cache/mokhtar2025-velm.txt",
+      "cacheHash": "8150dfb2d1e272076eda98264589597725c4d37cd65d559e9e8e67f09e7c0538"
+    },
+    {
+      "id": "mokhtar2025-velm",
+      "cacheFile": "docs/papers/.cache/mokhtar2025-velm.html",
+      "cacheHash": "f98ce9dd200361b200e61b8f4d528f9d74686f63f6b66885e7920be3d0f12c74"
+    },
+    {
+      "id": "mokhtar2025-velm",
+      "cacheFile": "docs/papers/.cache/mokhtar2025-velm.pdf",
+      "cacheHash": "7de47cfd12f05c38e09e0e0ca76361e51fce3d28bcfa5be5cdb37c9190291636"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 56,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 4,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Anomaly classification \"largely unexplored\"",
+      "sourceQuote": "largely unexplored despite its critical importance in real-",
+      "sourceLocator": "Abstract",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Inputs: random normal reference, query, annotated image, text prompt",
+      "sourceQuote": "domly selecting a reference normal image from the train-",
+      "sourceLocator": "§4.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "448x448 input, temperature 0",
+      "sourceQuote": "to a resolution of 448×448 pixels, and the language model’s",
+      "sourceLocator": "§4.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Normal images filtered before the LLM",
+      "sourceQuote": "filtering out",
+      "sourceLocator": "§3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "MVTec-AC: 36 corrected samples",
+      "sourceQuote": "Correcting 36 misclassified samples across object cate-",
+      "sourceLocator": "§3.3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Merged pairs: poke/crack, cut/hole, thread side/top, broken teeth/rough",
+      "sourceQuote": "poke and crack (capsule), cut and hole (carpet),",
+      "sourceLocator": "§3.3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "toothbrush removed",
+      "sourceQuote": "Removing the toothbrush category, which contains only",
+      "sourceLocator": "§3.3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Four combined classes excluded",
+      "sourceQuote": "Excluding four ’combined’ anomaly classes in the",
+      "sourceLocator": "§3.3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "VisA-AC: classes below 10 samples removed",
+      "sourceQuote": "Remove anomaly classes with fewer than 10 samples.",
+      "sourceLocator": "§3.3.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "VisA-AC: four similar classes merged",
+      "sourceQuote": "Merge four highly similar anomaly classes.",
+      "sourceLocator": "§3.3.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "VisA-AC: three samples corrected",
+      "sourceQuote": "Correct three misclassified samples after manual review.",
+      "sourceLocator": "§3.3.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "VELM = Vision Expert + Language Model",
+      "sourceQuote": "Expert + Language Model)), specifically designed for",
+      "sourceLocator": "§3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "DDAD is the main vision expert",
+      "sourceQuote": "For our experiments, we use DDAD [20] as the Vision",
+      "sourceLocator": "§3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Filtering reduces false positives of LLMs",
+      "sourceQuote": "This filtering significantly reduces false",
+      "sourceLocator": "§3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Visual prompting inspired by [11] (Denner et al.)",
+      "sourceQuote": "Visual Prompting: Inspired by [11], we improve the",
+      "sourceLocator": "§3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Red contour on the detected anomaly",
+      "sourceQuote": "anomalies with red-line contours",
+      "sourceLocator": "§3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Dynamic, user-defined classes",
+      "sourceQuote": "tions, our framework allows dynamic, user-defined classifi-",
+      "sourceLocator": "§3.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "35 ms for DDAD against 96 ms per token for GPT-4",
+      "sourceQuote": "faster than LLMs (e.g., GPT-4 requires 96 ms per to-",
+      "sourceLocator": "§3.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Three-part text prompt",
+      "sourceQuote": "typical object features (e.g., shape, color, form) to estab-",
+      "sourceLocator": "§3.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eq. 1: macro accuracy averages TP/(TP+FP+FN) over classes and objects",
+      "sourceQuote": "and F Nc denote the number of true positives, false posi-",
+      "sourceLocator": "§4.1, Eq. 1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Macro F1 averaged the same way",
+      "sourceQuote": "averaging over all its anomaly classes. Finally,",
+      "sourceLocator": "§4.1, Eq. 2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Cohen's kappa",
+      "sourceQuote": "where po is the observed agreement between the model pre-",
+      "sourceLocator": "§4.1, Eq. 3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "\"novel LLM-based pipeline for anomaly classification\"",
+      "sourceQuote": "VELM, a novel LLM-based pipeline for anomaly classifi-",
+      "sourceLocator": "Abstract",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "\"first pipeline specifically designed\"",
+      "sourceQuote": "first pipeline specifically designed for anomaly",
+      "sourceLocator": "§1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Conclusion: first framework with MLLMs",
+      "sourceQuote": "We introduced the first anomaly classification framework",
+      "sourceLocator": "§5",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Two earlier anomaly classification methods in Table 1",
+      "sourceQuote": "with two existing state-of-the-art anomaly classification",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Echo employs multiple language model components",
+      "sourceQuote": "multiple language model components",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Benchmarks with accurate labels",
+      "sourceQuote": "VisA datasets, which include accurate anomaly class la-",
+      "sourceLocator": "Abstract",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Abstract: 80.4% on MVTec-AD, 5% above baselines, 84% on MVTec-AC",
+      "sourceQuote": "state-of-the-art anomaly classification accuracy of 80.4%",
+      "sourceLocator": "Abstract",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Body: 81.4%",
+      "sourceQuote": "anomaly classification accuracy of 81.4%, surpassing Echo",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "89.8% mean in the three-way split",
+      "sourceQuote": "that VELM achieves a mean accuracy of 89.8% in classify-",
+      "sourceLocator": "§4.3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Dropping anomaly descriptions hurts most",
+      "sourceQuote": "description of the anomalies performs significantly worse",
+      "sourceLocator": "Table 5 caption",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Closed class set is the key limitation",
+      "sourceQuote": "A key limitation is its reliance on a closed set of user-",
+      "sourceLocator": "§5.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "MVTec-AC means 87.8, 84.0, 78.1, 75.7 with F1 and kappa",
+      "sourceQuote": "Mean 87.8 84.2 84.6 84.0 80.3 79.7 78.1 75.3 72.1 75.7 70.1 68.8",
+      "sourceLocator": "Table 2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "VisA-AC means 87.6, 69.6, 68.5, 63.5",
+      "sourceQuote": "Mean 87.6 77.7 82.3 69.6 58.4 55.6 68.5 51.9 45.7 63.5 47.1 46.6",
+      "sourceLocator": "Table 3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Noisy masks impact accuracy",
+      "sourceQuote": "masks significantly impact classification accuracy",
+      "sourceLocator": "§4.2.3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "GPT-4o and GPT-4o-mini",
+      "sourceQuote": "with multimodal large language models GPT-4o and GPT-4o-mini",
+      "sourceLocator": "Table 2 caption",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "grid: 66.7 (DDAD), 67.9 (oracle)",
+      "sourceQuote": "grid 67.9 58.7 60.9 66.7 57.7 66.7",
+      "sourceLocator": "Table 2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "grid 65.7 in Table 5",
+      "sourceQuote": "grid 65.7 71.8 66.7 70.5 65.4 65.4",
+      "sourceLocator": "Table 5",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "cashew 50.4 with DDAD",
+      "sourceQuote": "cashew 73.1 56.8 65.6 50.4 29.8 33.4",
+      "sourceLocator": "Table 3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "pipe_fryum 59.4 with DDAD",
+      "sourceQuote": "99.3 99.2 99.1 59.4 60.0 45.0",
+      "sourceLocator": "Table 3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "pcb3 63.4 with DDAD",
+      "sourceQuote": "pcb3 85.1 73.6 77.6 63.4 55.3 49.0",
+      "sourceLocator": "Table 3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Ablation means 84.0, 81.6, 82.6, 83.5, 82.6, 78.6",
+      "sourceQuote": "Mean 84.0 81.6 82.6 83.5 82.6 78.6",
+      "sourceLocator": "Table 5",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Open-set anomalies not handled",
+      "sourceQuote": "defined classes. Extending the framework to handle open-",
+      "sourceLocator": "§5.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "30% of classes negligible",
+      "sourceQuote": "domly designate 30% of the anomaly class per object cat-",
+      "sourceLocator": "§4.3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Five seeds",
+      "sourceQuote": "process is repeated five times with different random seeds to",
+      "sourceLocator": "§4.3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 1: Echo 72.9",
+      "sourceQuote": "Echo 72.9",
+      "sourceLocator": "Table 1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Table 1: MCAD 76.4",
+      "sourceQuote": "MCAD 76.4",
+      "sourceLocator": "Table 1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table 1: VELM 81.4 / 78.0 / 76.8",
+      "sourceQuote": "VELM (ours) 81.4 78.0 76.8",
+      "sourceLocator": "Table 1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "bottle 86.7 full, 62.7 without anomaly descriptions",
+      "sourceQuote": "bottle 86.7 79.5 84.3 84.3 79.5 62.7",
+      "sourceLocator": "Table 5",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "MCAD: peer, no target",
+      "sourceQuote": "tably MCAD [19] employs relational knowledge distillation",
+      "sourceLocator": "§2.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Echo: peer, no target",
+      "sourceQuote": "visual anomaly detector, or do not provide an automated",
+      "sourceLocator": "§2.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "patchcore: none (swappable detector)",
+      "sourceQuote": "DDAD [20] and PatchCore [23]",
+      "sourceLocator": "§4.2.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "anomalyclip, winclip: none (detection, not classification)",
+      "sourceQuote": "detecting the presence of anomalies rather than characteriz-",
+      "sourceLocator": "§2.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "clip: none (background citation)",
+      "sourceQuote": "and vision-language models [5, 22] has impacted anomaly",
+      "sourceLocator": "§2.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Labels of MVTec AD contain inconsistencies",
+      "sourceQuote": "the need for dataset refinement",
+      "sourceLocator": "Fig. 5",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c021",
+      "claim": "Eq. 1 is a Jaccard index and cannot exceed F1, yet accuracy exceeds macro F1 in 94 of 104 cells",
+      "sourceQuote": "macaroni1 81.1 44.2 72.3 66.3 34.2 50.8",
+      "sourceLocator": "Tables 2-3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true,
+      "note": "J = F/(2-F) <= F for each class, so also for the averages. Counted over 56 + 48 cells: 48 + 46."
+    },
+    {
+      "id": "c036",
+      "claim": "Removing the reference image costs 2.4 points",
+      "sourceQuote": "elements reduces performance to 81.6% and 82.6%",
+      "sourceLocator": "§4.4",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true,
+      "note": "84.0 - 81.6 = 2.4."
+    },
+    {
+      "id": "c041",
+      "claim": "PatchCore about 6 points below DDAD on MVTec-AC",
+      "sourceQuote": "PatchCore with GPT-4o further lowers accuracy to 78.1%",
+      "sourceLocator": "§4.2.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true,
+      "note": "84.0 - 78.1 = 5.9."
+    },
+    {
+      "id": "c051",
+      "claim": "Number of repeats for Tables 1-3 not stated",
+      "sourceQuote": "Each evaluation involves ran-",
+      "sourceLocator": "§4.2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true,
+      "note": "Whole paper searched; only §4.3 names seeds. There is no appendix."
+    },
+    {
+      "id": "c053",
+      "claim": "Five kappa cells repeat the accuracy",
+      "sourceQuote": "bottle 85.5 85.2 80.4 86.7 86.5 86.7",
+      "sourceLocator": "Table 2",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true,
+      "note": "Also cable 86.3, carpet 82.9, grid 66.7, metal nut 90.4. The mean of the printed column is 81.4, not 79.7."
+    },
+    {
+      "id": "c059",
+      "claim": "§4.2.1 says 9.5% and 5%; Table 1 gives 8.5 and 5.0",
+      "sourceQuote": "and MCAD by 9.5% and 5%, respectively (Table 1)",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true,
+      "note": "81.4 - 72.9 = 8.5; 81.4 - 76.4 = 5.0."
+    },
+    {
+      "id": "c061",
+      "claim": "18-19 points lost on VisA-AC without an oracle",
+      "sourceQuote": "drops to 69.6%. PatchCore performs comparably, achiev-",
+      "sourceLocator": "§4.2.3",
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": true,
+      "note": "87.6 - 69.6 = 18.0; 87.6 - 68.5 = 19.1."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c022",
+      "claim": "eval.py computes ordinary accuracy; stored predictions reproduce 84.0, 69.6 and 81.4 and contain 455 of 1597 and 962 of 1891 defect-free images; anomalies alone give 77.8, 53.4 and 74.8",
+      "location": "Core idea",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper. Recomputed with an own script from configs/predictions at head baad0b93d0ee; the literal Eq. 1 would give 70.6, 46.1 and 67.8.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API 2027-01-02, Sassanmtr/VELM@baad0b93d0ee",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "Released code uses the first defect-free test image as reference",
+      "location": "Numerical sensitivity",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": null,
+      "note": "Read in run_llm.py at head baad0b93d0ee: test/good/00{i}.png for i below num_ref.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API 2027-01-02, Sassanmtr/VELM@baad0b93d0ee",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c054",
+      "claim": "Bottle kappa is 82.2 in the repository; the mean 79.7 agrees",
+      "location": "Numerical sensitivity",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": null,
+      "note": "configs/evaluations/mvtec_ac_results.json: bottle 0.822, overall 0.7970.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API 2027-01-02, Sassanmtr/VELM@baad0b93d0ee",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c060",
+      "claim": "Stored MVTec-AD result is 0.8140",
+      "location": "Numerical sensitivity",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "mokhtar2025-velm",
+      "quoteVerified": null,
+      "note": "configs/evaluations/mvtec_ad_results.json, overall accuracy 0.81401.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API 2027-01-02, Sassanmtr/VELM@baad0b93d0ee",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Corrected before this ledger: reported accuracy is not Eq. 1 and includes defect-free images (repository predictions recomputed); five kappa cells of Table 2 are copies; lowest VisA-AC classes; 80.4 and 9.5% in the paper are wrong; loss on VisA-AC 18-19 points; first-pipeline wording removed from the update plan; AnomalyCLIP page exists."
+}

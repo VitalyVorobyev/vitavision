@@ -1,0 +1,641 @@
+{
+  "slug": "draem",
+  "kind": "model",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "8492a59ee0a187c04b3ff73a2b68bf913305747030ffc25e49891a46acf78929",
+  "sources": [
+    {
+      "id": "zavrtanik2021-draem",
+      "cacheFile": "docs/papers/.cache/zavrtanik2021-draem.txt",
+      "cacheHash": "a3ff7ec1f771737a810455f4b33855690f9c3c097d6598e9d4584e7dde918b02"
+    },
+    {
+      "id": "zavrtanik2021-draem",
+      "cacheFile": "docs/papers/.cache/zavrtanik2021-draem.pdf",
+      "cacheHash": "6836e5fdf46f3aa8f2f4dc2d016170b14d627c751eb9d38d72fda71d7526cbc2"
+    },
+    {
+      "id": "liu2023-simplenet",
+      "cacheFile": "docs/papers/.cache/liu2023-simplenet.txt",
+      "cacheHash": "613158cfcad2d4019a38b26321822fdcd93db35d72266747bd19072ab5039ba5"
+    },
+    {
+      "id": "liu2023-simplenet",
+      "cacheFile": "docs/papers/.cache/liu2023-simplenet.html",
+      "cacheHash": "66c26a4bc5ef25a966436cbe9027e75093b4ae60521b6edfe0c13f25c8ee8d1d"
+    },
+    {
+      "id": "liu2023-simplenet",
+      "cacheFile": "docs/papers/.cache/liu2023-simplenet.pdf",
+      "cacheHash": "a4760fffcc2bce2348159f31ff970368ceffe3dbdee33a2659e87f4ed8694027"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.txt",
+      "cacheHash": "9eb7d9ea7a6d5242131c8660343f407a803951d477ade7f7b742d80eb70ef97d"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.html",
+      "cacheHash": "0f9221caa3d6ae69d427c567469ffb0a7a0b61ed90e25e54e5d837e2ab26cf88"
+    },
+    {
+      "id": "batzner2023-efficientad",
+      "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
+      "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.txt",
+      "cacheHash": "f0d38fda682da51d162fe8f591503674c28a7462de4d5979f0624575ad9d5290"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.pdf",
+      "cacheHash": "a3172b2124f38e260dc2c7ed968d87c31bc94dbc19a42a7ab3dcbd7534319c44"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.txt",
+      "cacheHash": "9c5def2c76cd1ef0304620aacc7d0dd439f1ed3112856a6249fb51e4d7079363"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.html",
+      "cacheHash": "65c9b2bcdfb34ad8f9c27967dae6f2287ee139a31e869cf9844e3be59b904131"
+    },
+    {
+      "id": "lin2017-retinanet",
+      "cacheFile": "docs/papers/.cache/lin2017-retinanet.pdf",
+      "cacheHash": "957060a5139b26ff4a41af8af84ad6be57495f11e349b805f48a1ecbdfc8cc6f"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.txt",
+      "cacheHash": "5d612ba00f51b6bdd69e6047dfa93532b00abc079d1c05377f84b04a7a53abe7"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.pdf",
+      "cacheHash": "f00a3650715b1478784d93be1ad365e9dbb8bcb7381433404bbaa6b227650bed"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.txt",
+      "cacheHash": "33cb8dac2663959f68f8eb17255ba9a7cf3e3898513429b5f921011c13e8cd1d"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.pdf",
+      "cacheHash": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 38,
+    "derived": 6,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 6
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "relation compared_with simplenet (confidence medium); caution: Compared by SimpleNet only; anomalies made in image space vs feature space; SimpleNet uses ImageNet features.",
+      "sourceQuote": "Instead of synthesizing anomalies",
+      "sourceLocator": "§2",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Reconstruction network restores normal appearance; segmentation network reads image and restoration.",
+      "sourceQuote": "the channel-wise concatenation",
+      "sourceLocator": "§3.2",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The comparison is learned instead of a fixed function such as SSIM.",
+      "sourceQuote": "learns the appropriate distance measure automatically",
+      "sourceLocator": "§3.2",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Reconstructive sub-network is an encoder-decoder, drawn without skip connections.",
+      "sourceQuote": "encoder-decoder architecture that converts",
+      "sourceLocator": "§3.1, Fig. 3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Discriminative sub-network is U-Net-like.",
+      "sourceQuote": "uses U-Net [21]-like",
+      "sourceLocator": "§3.2",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Texture set DTD, unrelated to the input images.",
+      "sourceQuote": "Textures Dataset [9] is used as the anomaly source",
+      "sourceLocator": "§4.1",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Mask from Perlin noise and a random threshold.",
+      "sourceQuote": "binarized by a thresho",
+      "sourceLocator": "§3.3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "3 of 7 augmentation functions.",
+      "sourceQuote": "posterize, sharpness, solarize, equalize, brightness",
+      "sourceLocator": "§3.3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Blending equation; beta uniform on [0.1, 1.0] is the opacity of the texture.",
+      "sourceQuote": "β ∈ [0.1, 1.0]",
+      "sourceLocator": "Eq. 4",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The network is trained to return I from I_a.",
+      "sourceQuote": "to reconstruct the original image I from an artificially corrupted version Ia",
+      "sourceLocator": "§3.1",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The segmentation loss also trains the reconstructive network.",
+      "sourceQuote": "additional training signal is acquired",
+      "sourceLocator": "§3.1",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Training loss: SSIM term with weight lambda, L2 term, focal loss.",
+      "sourceQuote": "where λ is a loss balancing hyper-parameter",
+      "sourceLocator": "Eqs. 1-3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Focal loss on the predicted map.",
+      "sourceQuote": "Focal Loss [14]",
+      "sourceLocator": "§3.2",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Image score: maximum of the map after a mean filter; s_f not given.",
+      "sourceQuote": "is a mean filter of size",
+      "sourceLocator": "Eq. 5",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "700 epochs.",
+      "sourceQuote": "is trained for 700 epochs",
+      "sourceLocator": "§4.1",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Learning rate times 0.1 after epochs 400 and 600.",
+      "sourceQuote": "is multiplied by 0.1 after 400 and 600",
+      "sourceLocator": "§4.1",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Rotation of normal images within 45 degrees.",
+      "sourceQuote": "Image rotation in the range of (−45, 45)",
+      "sourceLocator": "§4.1",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "98.0 image AUROC, 97.3 pixel AUROC, 68.4 AP.",
+      "sourceQuote": "98.0 97.3 / 68.4",
+      "sourceLocator": "Tables 1-3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Rectangular masks 96.9 / 96.8 / 65.1.",
+      "sourceQuote": "96.9 96.8 / 65.1",
+      "sourceLocator": "Table 3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Without opacity and augmentation 97.4 / 94.5 / 64.3.",
+      "sourceQuote": "97.4 94.5 / 64.3",
+      "sourceLocator": "Table 3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "PaDiM 97.4 pixel AUROC, 55.0 AP.",
+      "sourceQuote": "97.4 / 55.0",
+      "sourceLocator": "Table 2",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Discriminative network alone 93.9 / 92.7 / 62.5.",
+      "sourceQuote": "93.9 92.7 / 62.5",
+      "sourceLocator": "Table 3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "DAGM 99.0 AUROC, accuracy 98.5.",
+      "sourceQuote": "99.0 96.5 99.4 98.5",
+      "sourceLocator": "Table 4",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Localisation is not measured on DAGM.",
+      "sourceQuote": "localization accuracy is not measured",
+      "sourceLocator": "§4.3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Map at input size.",
+      "sourceQuote": "network outputs an anomaly score map Mo of the same size",
+      "sourceLocator": "§3.2",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Missing object parts are hard to detect.",
+      "sourceQuote": "The absence of a part of the object is especially",
+      "sourceLocator": "§4.1",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Plain colour regions instead of textures: 96.2 / 92.6 / 56.5.",
+      "sourceQuote": "96.2 92.6 / 56.5",
+      "sourceLocator": "Table 3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "SimpleNet: frozen ImageNet WideResNet-50.",
+      "sourceQuote": "our implementation uses WideResnet50",
+      "sourceLocator": "SimpleNet §4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "SimpleNet: linear adaptor and two-layer discriminator, Gaussian noise on adapted features.",
+      "sourceQuote": "2-layer multi-layer perceptron",
+      "sourceLocator": "SimpleNet §3.2-3.4",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "SimpleNet: 160 epochs.",
+      "sourceQuote": "Training epochs is set to 160",
+      "sourceLocator": "SimpleNet §4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "SimpleNet Table 1, all classes: 98.0/97.3 and 99.6/98.1.",
+      "sourceQuote": "98.0/97.3 96.1/96.0",
+      "sourceLocator": "SimpleNet Table 1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "SimpleNet Table 1, textures 99.1/97.9, objects 97.4/97.0 for DRAEM.",
+      "sourceQuote": "97.4/97.0 95.5/95.8",
+      "sourceLocator": "SimpleNet Table 1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "SimpleNet textures 99.8/97.5, objects 99.5/98.4.",
+      "sourceQuote": "99.5/98.4",
+      "sourceLocator": "SimpleNet Table 1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "224 x 224 centre crop of a 256 x 256 image.",
+      "sourceQuote": "are resized and center cropped to",
+      "sourceLocator": "SimpleNet §4.1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Batzner et al.: the code tunes the training length on test images.",
+      "sourceQuote": "find that SimpleNet tunes",
+      "sourceLocator": "§4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "98.2 image AUROC on MVTec AD for the final model.",
+      "sourceQuote": "SimpleNet 98.2 77.6 87.9 87.9",
+      "sourceLocator": "Table 2",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "77 frames per second for SimpleNet.",
+      "sourceQuote": "77 FPS on a 3080ti",
+      "sourceLocator": "Abstract",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "GTX 3080 Ti, measured by the SimpleNet authors for all methods.",
+      "sourceQuote": "the methods are measured on the same hardware",
+      "sourceLocator": "SimpleNet §4.6",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "6 channels for RGB.",
+      "sourceQuote": "the channel-wise concatenation",
+      "sourceLocator": "§3.2",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true,
+      "note": "3 + 3."
+    },
+    {
+      "id": "c011",
+      "claim": "Snippet synthesize: Eq. 4 with value noise.",
+      "sourceQuote": "β ∈ [0.1, 1.0]",
+      "sourceLocator": "Eq. 4",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true,
+      "note": "Run as printed on 256x256x3, 64x64x1, 37x91x3 and 16x16x3: equals (1-beta) I + beta A inside the mask with beta in [0.1, 1], I outside; 51 to 53% of samples clean."
+    },
+    {
+      "id": "c012",
+      "claim": "Value-noise masks cover about 14% of the image against about 6% for Perlin noise at threshold 0.5.",
+      "sourceQuote": "binarized by a thresho",
+      "sourceLocator": "§3.3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true,
+      "note": "1,500 draws each at 256x256 with 2^k cells: 14.5% and 5.5%, empty masks included."
+    },
+    {
+      "id": "c040",
+      "claim": "SimpleNet code reports the round with the best test image AUROC.",
+      "sourceQuote": "find that SimpleNet tunes",
+      "sourceLocator": "Batzner et al. §4",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true,
+      "note": "Read in simplenet.py at 351a2b8d: best_record follows the image AUROC on the test data. Same logic at 35bf3229, the commit Batzner et al. cite."
+    },
+    {
+      "id": "c044",
+      "claim": "DRAEM is higher on image AUROC in 4 of 15 classes and on pixel AUROC in 6; its column equals the DRAEM paper.",
+      "sourceQuote": "98.0/97.3 96.1/96.0",
+      "sourceLocator": "SimpleNet Table 1",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true,
+      "note": "Image: grid, capsule, toothbrush, zipper. Pixel: bottle, grid, hazelnut, metal nut, tile, wood. All 30 values compared with DRAEM Tables 1 and 2."
+    },
+    {
+      "id": "c050",
+      "claim": "About 67 frames per second for DRAEM, read from Figure 2.",
+      "sourceQuote": "Figure 2. Inference speed (FPS) versus I-AUROC on MVTec AD",
+      "sourceLocator": "SimpleNet Fig. 2",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true,
+      "note": "Rendered at 250 dpi: ticks 0 and 80 at x = 162 and 795, marker at 694, that is 67.2. The same scale gives 77.5 for SimpleNet."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c021",
+      "claim": "Code: 256 x 256, [0, 1]; Adam; batch 8, rate 1e-4 and 700 epochs in the example; times 0.2 at 80% and 90%.",
+      "location": "Training",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repository fact, no cached source. Resolved: train_DRAEM.py, data_loader.py, README. Read in the files of VitjanZ/DRAEM at 2dbf6739.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "VitjanZ/DRAEM@2dbf6739, files read through the GitHub API",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c022",
+      "claim": "Code: weights 1, MSE, SSIM window 11, focal gamma 2; s_f = 21.",
+      "location": "Training",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repository fact, no cached source. Resolved: train_DRAEM.py, loss.py, test_DRAEM.py. Read in the files of VitjanZ/DRAEM at 2dbf6739.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "VitjanZ/DRAEM@2dbf6739, files read through the GitHub API",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c023",
+      "claim": "Code: threshold 0.5; cells 2^k, k 0 to 5; opacity about 0.2 to 1.0; 3 of 10 augmentations; half clean; rotation within 90 degrees with probability 0.3.",
+      "location": "Training",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repository fact, no cached source. Resolved: data_loader.py: texture weight is 1 - beta with beta in [0, 0.8). Read in the files of VitjanZ/DRAEM at 2dbf6739.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "VitjanZ/DRAEM@2dbf6739, files read through the GitHub API",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c024",
+      "claim": "Code trains one model per class and keeps the last epoch.",
+      "location": "# Architecture",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repository fact, no cached source. Resolved: train_DRAEM.py reads train/good only, computes no metric, overwrites one checkpoint. Read in the files of VitjanZ/DRAEM at 2dbf6739.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "VitjanZ/DRAEM@2dbf6739, files read through the GitHub API",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c025",
+      "claim": "README: 98.1, 97.5, 68.9 for the released checkpoints, named with 800 epochs; MIT, first author account, not a fork.",
+      "location": "Headline results",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repository fact, no cached source. Resolved: README.md, LICENSE, GitHub API; checkpoint name DRAEM_seg_large_ae_large_0.0001_800_bs8. Read in the files of VitjanZ/DRAEM at 2dbf6739.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "VitjanZ/DRAEM@2dbf6739, files read through the GitHub API",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c026",
+      "claim": "The test code resizes ground-truth masks with interpolation and truncates to integers.",
+      "location": "**Limitations.**",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Repository fact, no cached source. Resolved: test_DRAEM.py: astype(uint8) after division by 255; only pixels equal to 1 stay anomalous. Read in the files of VitjanZ/DRAEM at 2dbf6739.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "VitjanZ/DRAEM@2dbf6739, files read through the GitHub API",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "f001",
+      "claim": "Epoch chosen on test images, per the paper: none described (DRAEM), not stated (SimpleNet)",
+      "location": "## When to choose DRAEM over SimpleNet",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Training epochs is set to 160",
+      "sourceLocator": "SimpleNet §4.3",
+      "sourceId": "liu2023-simplenet",
+      "quoteVerified": true,
+      "note": "Both papers give a fixed number of epochs and say nothing about how it was chosen; two wordings suggest a difference.",
+      "proposedFix": "Use \"not stated\" for both.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 15 page correction",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "f002",
+      "claim": "The sketch uses the defaults of the official code (threshold 0.5) with value noise",
+      "location": "# Architecture",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "binarized by a thresho",
+      "sourceLocator": "§3.3",
+      "sourceId": "zavrtanik2021-draem",
+      "quoteVerified": true,
+      "note": "At the same threshold value noise covers about 14% of the image, Perlin noise about 6%.",
+      "proposedFix": "Say so.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 15 page correction",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The texture set is not strictly required: plain colours were tested.",
+      "location": "**Limitations.**",
+      "sourceQuote": "96.2 92.6 / 56.5",
+      "sourceLocator": "Table 3",
+      "sourceId": "zavrtanik2021-draem",
+      "proposedFix": "Add the result.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 15 page correction",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "README figures belong to checkpoints named with 800 epochs, while paper and example say 700.",
+      "location": "Headline results",
+      "sourceQuote": "is trained for 700 epochs",
+      "sourceLocator": "§4.1",
+      "sourceId": "zavrtanik2021-draem",
+      "proposedFix": "Add the remark.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 15 page correction",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Papers read as text and rendered pages; snippet run as printed; repositories read at the commit, not run. Mismatch and omission entries describe the page before correction; unverifiable entries are repository facts checked at the commit."
+}

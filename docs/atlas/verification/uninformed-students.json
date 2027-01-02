@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-22",
   "verifier": "claude-opus-5-6",
-  "pageHash": "09c8f4dbbe6441ce7520a47f4b77b6436d9f35f4ec03061c6c63dd3b4ef791b6",
+  "pageHash": "eb8fc19d7f234d33de287aa57a029276f7509aba414ebd1f3c0a2cf545570f53",
   "sources": [
     {
       "id": "bergmann2020-uninformed-students",
@@ -575,5 +575,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6) Wave 15 (2027-01-02): one relation added; evidence in the verified note of the target."
 }

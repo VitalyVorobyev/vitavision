@@ -1778,7 +1778,7 @@
   arxiv: "2303.14535"
   doi: "10.48550/arxiv.2303.14535"
   pdf: batzner2023-efficientad.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, rudolph2023-ast, zou2022-visa, ronneberger2015-unet, he2016-resnet, redmon2016-yolo, sandler2018-mobilenetv2, liu2021-swin, liu2023-simplenet]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, rudolph2023-ast, zou2022-visa, ronneberger2015-unet, he2016-resnet, redmon2016-yolo, sandler2018-mobilenetv2, liu2021-swin, liu2023-simplenet, cohen2020-spade, bergmann2021-mvtec-ad-journal, defard2021-padim, li2021-cutpaste, yu2021-fastflow]
 
 - id: bergmann2019-mvtec-ad
   title: "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection"
@@ -1812,7 +1812,7 @@
   url: https://mediatum.ub.tum.de/download/1782820/1782820.pdf
   doi: "10.1007/s11263-022-01578-9"
   pdf: bergmann2022-mvtec-loco.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, steger2001-similarity, krizhevsky2012-alexnet, ronneberger2015-unet, he2016-resnet]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, steger2001-similarity, krizhevsky2012-alexnet, ronneberger2015-unet, he2016-resnet, cohen2020-spade, bergmann2021-mvtec-ad-journal]
 
 - id: roth2022-patchcore
   title: "Towards Total Recall in Industrial Anomaly Detection"
@@ -1824,7 +1824,7 @@
   arxiv: "2106.08265"
   doi: "10.1109/CVPR52688.2022.01392"
   pdf: roth2022-patchcore.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, hinton2015-distillation, he2016-resnet]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, hinton2015-distillation, he2016-resnet, cohen2020-spade, defard2021-padim]
 
 - id: rudolph2023-ast
   title: "Asymmetric Student-Teacher Networks for Industrial Anomaly Detection"
@@ -1836,7 +1836,7 @@
   arxiv: "2210.07829"
   doi: "10.1109/WACV56688.2023.00262"
   pdf: rudolph2023-ast.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, roth2022-patchcore, rusu2009-fpfh, hinton2015-distillation, ioffe2015-batchnorm, vaswani2017-attention, bergmann2022-mvtec-loco]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, roth2022-patchcore, rusu2009-fpfh, hinton2015-distillation, ioffe2015-batchnorm, vaswani2017-attention, bergmann2022-mvtec-loco, defard2021-padim, li2021-cutpaste, zavrtanik2021-draem]
 
 - id: zou2022-visa
   title: "SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation"
@@ -1848,7 +1848,114 @@
   arxiv: "2207.14315"
   doi: "10.1007/978-3-031-20056-4_23"
   pdf: zou2022-visa.pdf
-  cites: [bergmann2019-mvtec-ad, ronneberger2015-unet, he2016-resnet, lin2017-retinanet, he2019-moco, bergmann2020-uninformed-students, chen2020-simclr, grill2020-byol, roth2022-patchcore]
+  cites: [bergmann2019-mvtec-ad, ronneberger2015-unet, he2016-resnet, lin2017-retinanet, he2019-moco, bergmann2020-uninformed-students, chen2020-simclr, grill2020-byol, roth2022-patchcore, cohen2020-spade, bergmann2021-mvtec-ad-journal, defard2021-padim, li2021-cutpaste, deng2022-reverse-distillation]
+
+- id: cohen2020-spade
+  title: "Sub-Image Anomaly Detection with Deep Pyramid Correspondences"
+  authors: ["N. Cohen", "Y. Hoshen"]
+  authorIds: [A5017999137, A5047455929]
+  year: 2020
+  venue: arXiv 2020
+  url: https://arxiv.org/pdf/2005.02357
+  arxiv: "2005.02357"
+  doi: "10.48550/arxiv.2005.02357"
+  pdf: cohen2020-spade.pdf
+  cites: [lin2017-fpn, bergmann2019-mvtec-ad, bergmann2020-uninformed-students]
+
+- id: defard2021-padim
+  title: "PaDiM: a Patch Distribution Modeling Framework for Anomaly Detection and Localization"
+  authors: ["T. Defard", "A. Setkov", "A. Loesch", "R. Audigier"]
+  authorIds: [A5073736042, A5071586864, A5054523625, A5066227075]
+  year: 2021
+  venue: ICPR Workshops 2021 (arXiv 2020)
+  url: https://arxiv.org/pdf/2011.08785
+  arxiv: "2011.08785"
+  doi: "10.1007/978-3-030-68799-1_35"
+  pdf: defard2021-padim.pdf
+  cites: [he2016-resnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, cohen2020-spade]
+
+- id: bergmann2021-mvtec-ad-journal
+  title: "The MVTec Anomaly Detection Dataset: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection"
+  authors: ["P. Bergmann", "K. Batzner", "M. Fauser", "D. Sattlegger", "C. Steger"]
+  authorIds: [A5007868194, A5060719444, A5064821404, A5059384741, A5061476709]
+  year: 2021
+  venue: International Journal of Computer Vision
+  url: https://mediatum.ub.tum.de/download/1625454/1625454.pdf
+  doi: "10.1007/s11263-020-01400-4"
+  pdf: bergmann2021-mvtec-ad-journal.pdf
+  cites: [steger2001-similarity, krizhevsky2012-alexnet, he2016-resnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students]
+
+- id: li2021-cutpaste
+  title: "CutPaste: Self-Supervised Learning for Anomaly Detection and Localization"
+  authors: ["C.-L. Li", "K. Sohn", "J. Yoon", "T. Pfister"]
+  authorIds: [A5102972645, A5072573916, A5002289527, A5101265241]
+  year: 2021
+  venue: CVPR 2021
+  url: https://arxiv.org/pdf/2104.04015
+  arxiv: "2104.04015"
+  doi: "10.1109/CVPR46437.2021.00954"
+  pdf: li2021-cutpaste.pdf
+  cites: [he2016-resnet, bergmann2019-mvtec-ad, he2019-moco, bergmann2020-uninformed-students, chen2020-simclr, cohen2020-spade]
+
+- id: zavrtanik2021-draem
+  title: "DRÆM – A discriminatively trained reconstruction embedding for surface anomaly detection"
+  authors: ["V. Zavrtanik", "M. Kristan", "D. Skočaj"]
+  authorIds: [A5078364765, A5001632955, A5024699185]
+  year: 2021
+  venue: ICCV 2021
+  url: https://arxiv.org/pdf/2108.07610
+  arxiv: "2108.07610"
+  doi: "10.1109/ICCV48922.2021.00822"
+  pdf: zavrtanik2021-draem.pdf
+  cites: [ronneberger2015-unet, chen2017-deeplabv3, lin2017-retinanet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, defard2021-padim]
+
+- id: yu2021-fastflow
+  title: "FastFlow: Unsupervised Anomaly Detection and Localization via 2D Normalizing Flows"
+  authors: ["J. Yu", "Y. Zheng", "X. Wang", "W. Li", "Y. Wu", "R. Zhao", "L. Wu"]
+  authorIds: [A5101811199, A5010057680, A5100389037, A5100318161, A5034378184, A5078304976, A5110033355]
+  year: 2021
+  venue: arXiv 2021
+  url: https://arxiv.org/pdf/2111.07677
+  arxiv: "2111.07677"
+  doi: "10.48550/arxiv.2111.07677"
+  pdf: yu2021-fastflow.pdf
+  cites: [he2016-resnet, bergmann2019-mvtec-ad, cohen2020-spade, dosovitskiy2020-vit, touvron2020-deit, defard2021-padim, li2021-cutpaste, roth2022-patchcore]
+
+- id: deng2022-reverse-distillation
+  title: "Anomaly Detection via Reverse Distillation from One-Class Embedding"
+  authors: ["H. Deng", "X. Li"]
+  authorIds: [A5000355861, A5100328581]
+  year: 2022
+  venue: CVPR 2022
+  url: https://arxiv.org/pdf/2201.10703
+  arxiv: "2201.10703"
+  doi: "10.1109/CVPR52688.2022.00951"
+  pdf: deng2022-reverse-distillation.pdf
+  cites: [krizhevsky2012-alexnet, hinton2015-distillation, he2016-resnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, cohen2020-spade, defard2021-padim, li2021-cutpaste]
+
+- id: you2022-uniad
+  title: "A Unified Model for Multi-class Anomaly Detection"
+  authors: ["Z. You", "L. Cui", "Y. Shen", "K. Yang", "X. Lu", "Y. Zheng", "X. Le"]
+  authorIds: [A5113315332, A5127819401, A5127787024, A5127822708, A5127819015, A5033085089, A5052481491]
+  year: 2022
+  venue: NeurIPS 2022
+  url: https://arxiv.org/pdf/2206.03687
+  arxiv: "2206.03687"
+  doi: "10.52202/068431-0330"
+  pdf: you2022-uniad.pdf
+  cites: [he2016-resnet, vaswani2017-attention, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, carion2020-detr, dosovitskiy2020-vit, defard2021-padim, li2021-cutpaste, deng2022-reverse-distillation]
+
+- id: guo2025-dinomaly
+  title: "Dinomaly: The Less Is More Philosophy in Multi-Class Unsupervised Anomaly Detection"
+  authors: ["J. Guo", "S. Lu", "W. Zhang", "F. Chen", "H. Li", "H. Liao"]
+  authorIds: [A5101660405, A5005294764, A5100743164, A5033847087, A5100778076, A5018740222]
+  year: 2025
+  venue: CVPR 2025 (arXiv 2024)
+  url: https://arxiv.org/pdf/2405.14325
+  arxiv: "2405.14325"
+  doi: "10.1109/CVPR52734.2025.01900"
+  pdf: guo2025-dinomaly.pdf
+  cites: [hinton2015-distillation, vaswani2017-attention, bergmann2019-mvtec-ad, dosovitskiy2020-vit, katharopoulos2020-linear-attention, touvron2020-deit, caron2021-dino, defard2021-padim, he2021-mae, li2021-cutpaste, liu2021-swin, zavrtanik2021-draem, deng2022-reverse-distillation, roth2022-patchcore, you2022-uniad, zou2022-visa, darcet2023-registers, jeong2023-winclip, liu2023-simplenet, oquab2023-dinov2]
 
 - id: vaswani2017-attention
   title: "Attention Is All You Need"
@@ -2082,14 +2189,14 @@
 - id: jeong2023-winclip
   title: "WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation"
   authors: ["J. Jeong", "Y. Zou", "T. Kim", "D. Zhang", "A. Ravichandran", "O. Dabeer"]
-  authorIds: [A5045815823, A5100749028, A5100329542, A5111643862, A5010126054, A5107854671]
+  authorIds: [A5045815823, A5102871171, A5100329542, A5111643862, A5010126054, A5107854671]
   year: 2023
   venue: CVPR 2023
   url: https://arxiv.org/pdf/2303.14814
   arxiv: "2303.14814"
   doi: "10.48550/arxiv.2303.14814"
   pdf: jeong2023-winclip.pdf
-  cites: [radford2021-clip, roth2022-patchcore, krizhevsky2012-alexnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, chen2020-simclr, touvron2020-deit, he2021-mae, alayrac2022-flamingo, bergmann2022-mvtec-loco, zou2022-visa]
+  cites: [radford2021-clip, roth2022-patchcore, krizhevsky2012-alexnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, chen2020-simclr, touvron2020-deit, he2021-mae, alayrac2022-flamingo, bergmann2022-mvtec-loco, zou2022-visa, cohen2020-spade, defard2021-padim, li2021-cutpaste, yu2021-fastflow, zavrtanik2021-draem]
 
 - id: zhou2023-anomalyclip
   title: "AnomalyCLIP: Object-agnostic Prompt Learning for Zero-shot Anomaly Detection"
@@ -2101,7 +2208,7 @@
   arxiv: "2310.18961"
   doi: "10.48550/arxiv.2310.18961"
   pdf: zhou2023-anomalyclip.pdf
-  cites: [radford2021-clip, jeong2023-winclip, lin2017-retinanet, vaswani2017-attention, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, dosovitskiy2020-vit, roth2022-patchcore, zou2022-visa, kirillov2023-sam]
+  cites: [radford2021-clip, jeong2023-winclip, lin2017-retinanet, vaswani2017-attention, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, dosovitskiy2020-vit, roth2022-patchcore, zou2022-visa, kirillov2023-sam, deng2022-reverse-distillation, you2022-uniad]
 
 - id: liu2023-simplenet
   title: "SimpleNet: A Simple Network for Image Anomaly Detection and Localization"
@@ -2113,7 +2220,7 @@
   arxiv: "2303.15140"
   doi: "10.48550/arxiv.2303.15140"
   pdf: liu2023-simplenet.pdf
-  cites: [roth2022-patchcore, he2016-resnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students]
+  cites: [roth2022-patchcore, he2016-resnet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, defard2021-padim, li2021-cutpaste, zavrtanik2021-draem, deng2022-reverse-distillation]
 
 - id: teed2020-raft
   title: "RAFT: Recurrent All-Pairs Field Transforms for Optical Flow"
@@ -2247,7 +2354,7 @@
   - chen2018-deeplabv3plus
 
 - id: bertoldo2024-aupimo
-  title: "AUPIMO: Redefining Visual Anomaly Detection Benchmarks with High Speed and Low Tolerance"
+  title: "AUPIMO: Redefining Anomaly Localization Benchmarks with High Speed and Low Tolerance"
   authors: ["J. P. C. Bertoldo", "D. Ameln", "A. Vaidya", "S. Akçay"]
   authorIds: [A5026041233, A5025671893, A5038518813]
   year: 2024
@@ -2256,7 +2363,7 @@
   arxiv: "2401.01984"
   doi: "10.48550/arxiv.2401.01984"
   pdf: bertoldo2024-aupimo.pdf
-  cites: [bergmann2019-mvtec-ad, roth2022-patchcore, batzner2023-efficientad, jeong2023-winclip, liu2023-simplenet]
+  cites: [bergmann2019-mvtec-ad, roth2022-patchcore, batzner2023-efficientad, jeong2023-winclip, liu2023-simplenet, bergmann2021-mvtec-ad-journal, defard2021-padim, yu2021-fastflow]
 
 - id: baitieva2024-segad
   title: "Supervised Anomaly Detection for Complex Industrial Images"
@@ -2268,19 +2375,19 @@
   arxiv: "2405.04953"
   doi: "10.48550/arxiv.2405.04953"
   pdf: baitieva2024-segad.pdf
-  cites: [lin2017-retinanet, bergmann2019-mvtec-ad, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, batzner2023-efficientad]
+  cites: [lin2017-retinanet, bergmann2019-mvtec-ad, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, yu2021-fastflow, zavrtanik2021-draem, deng2022-reverse-distillation, kirillov2023-sam]
 
 - id: li2024-mulsen-ad
   title: "Multi-Sensor Object Anomaly Detection: Unifying Appearance, Geometry, and Internal Properties"
   authors: ["W. Li", "B. Zheng", "X. Xu", "J. Gan", "F. Lu", "X. Li", "N. Ni", "Z. Tian", "X. Huang", "S. Gao", "Y. Wu"]
-  authorIds: [A5089665295, A5018803784, A5053905081, A5111513090]
+  authorIds: [A5068682196, A5089665295, A5018803784, A5134927000, A5103001450, A5031429003, A5053905081, A5073559020, A5111513090]
   year: 2024
-  venue: arXiv
+  venue: CVPR 2025 (arXiv 2024)
   url: https://arxiv.org/pdf/2412.14592
   arxiv: "2412.14592"
-  doi: "10.48550/arxiv.2412.14592"
+  doi: "10.1109/CVPR52734.2025.00933"
   pdf: li2024-mulsen-ad.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, liu2023-simplenet]
+  cites: [bergmann2019-mvtec-ad, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, liu2023-simplenet, zavrtanik2021-draem]
 
 - id: mokhtar2025-velm
   title: "Detect, Classify, Act: Categorizing Industrial Anomalies with Multi-Modal Large Language Models"
@@ -2292,18 +2399,19 @@
   arxiv: "2505.02626"
   doi: "10.48550/arxiv.2505.02626"
   pdf: mokhtar2025-velm.pdf
-  cites: [he2016-resnet, bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, jeong2023-winclip, zhou2023-anomalyclip]
+  cites: [he2016-resnet, bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, jeong2023-winclip, zhou2023-anomalyclip, cohen2020-spade, defard2021-padim, deng2022-reverse-distillation]
 
 - id: zhang2025-superad
   title: "SuperAD: A Training-free Anomaly Classification and Segmentation Method for CVPR 2025 VAND 3.0 Workshop Challenge Track 1: Adapt & Detect"
   authors: ["H. Zhang", "H. Chen", "Y. Cheng", "S. Wu", "L. Sun", "L. Han", "Z. Shi", "L. Qi"]
+  authorIds: [A5102747823, A5166049778, A5166049779, A5166049780, A5166049781, A5166049782, A5128999150, A5100667506]
   year: 2025
   venue: arXiv
   url: https://arxiv.org/pdf/2505.19750
   arxiv: "2505.19750"
   doi: "10.48550/arxiv.2505.19750"
   pdf: zhang2025-superad.pdf
-  cites: [dosovitskiy2020-vit, roth2022-patchcore, batzner2023-efficientad, liu2023-simplenet, oquab2023-dinov2]
+  cites: [dosovitskiy2020-vit, roth2022-patchcore, batzner2023-efficientad, liu2023-simplenet, oquab2023-dinov2, defard2021-padim, deng2022-reverse-distillation]
 
 - id: gao2026-uniadet
   title: "One Language-Free Foundation Model Is Enough for Universal Vision Anomaly Detection"
@@ -2315,7 +2423,7 @@
   arxiv: "2601.05552"
   doi: "10.48550/arxiv.2601.05552"
   pdf: gao2026-uniadet.pdf
-  cites: [bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, darcet2023-registers, jeong2023-winclip, liu2023-simplenet, zhou2023-anomalyclip, simeoni2025-dinov3]
+  cites: [bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, darcet2023-registers, jeong2023-winclip, liu2023-simplenet, zhou2023-anomalyclip, simeoni2025-dinov3, defard2021-padim, li2021-cutpaste, zavrtanik2021-draem, deng2022-reverse-distillation, you2022-uniad, guo2025-dinomaly]
 
 - id: fucka2026-anomalyvfm
   title: "AnomalyVFM -- Transforming Vision Foundation Models into Zero-Shot Anomaly Detectors"
@@ -2327,7 +2435,7 @@
   arxiv: "2601.20524"
   doi: "10.48550/arxiv.2601.20524"
   pdf: fucka2026-anomalyvfm.pdf
-  cites: [lin2017-retinanet, wu2018-groupnorm, bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, jeong2023-winclip, kirillov2023-sam, liu2023-simplenet, oquab2023-dinov2, wang2023-dust3r, zhou2023-anomalyclip, liu2024-grounding-dino, simeoni2025-dinov3]
+  cites: [lin2017-retinanet, wu2018-groupnorm, bergmann2019-mvtec-ad, radford2021-clip, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, jeong2023-winclip, kirillov2023-sam, liu2023-simplenet, oquab2023-dinov2, wang2023-dust3r, zhou2023-anomalyclip, liu2024-grounding-dino, simeoni2025-dinov3, vaswani2017-attention, defard2021-padim, zavrtanik2021-draem, deng2022-reverse-distillation]
 
 - id: sugawara2024-puad
   title: "PUAD: Frustratingly Simple Method for Robust Anomaly Detection"
@@ -2339,7 +2447,7 @@
   arxiv: "2402.15143"
   doi: "10.1109/icip51287.2024.10647438"
   pdf: sugawara2024-puad.pdf
-  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, batzner2023-efficientad]
+  cites: [bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, batzner2023-efficientad, cohen2020-spade, defard2021-padim, zavrtanik2021-draem]
 
 - id: zhang2026-logico
   title: "LogiCo: A Unified Framework for Logical and Structural Anomaly Detection"
@@ -2350,7 +2458,7 @@
   url: https://arxiv.org/pdf/2606.28688
   arxiv: "2606.28688"
   pdf: zhang2026-logico.pdf
-  cites: [lin2017-retinanet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, kirillov2023-sam, sugawara2024-puad, simeoni2025-dinov3]
+  cites: [lin2017-retinanet, bergmann2019-mvtec-ad, bergmann2020-uninformed-students, bergmann2022-mvtec-loco, roth2022-patchcore, zou2022-visa, batzner2023-efficientad, kirillov2023-sam, sugawara2024-puad, simeoni2025-dinov3, bergmann2021-mvtec-ad-journal, defard2021-padim, li2021-cutpaste, yu2021-fastflow, zavrtanik2021-draem, deng2022-reverse-distillation, you2022-uniad, darcet2023-registers, guo2025-dinomaly]
 
 - id: lindeberg1994-scale-space
   title: "Scale-space theory: a basic tool for analyzing structures at different scales"

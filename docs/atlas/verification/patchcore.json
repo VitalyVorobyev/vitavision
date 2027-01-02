@@ -1,9 +1,9 @@
 {
   "slug": "patchcore",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "c7b4fe123dbdda178c0aff86c81681ff9744ac5fcaf5bef86097e8361fb803a2",
+  "pageHash": "aeff3a77b4dceb739cffaa58fe05663d95deb93dc6cb390b01489a3be25def24",
   "sources": [
     {
       "id": "roth2022-patchcore",
@@ -59,12 +59,32 @@
       "id": "batzner2023-efficientad",
       "cacheFile": "docs/papers/.cache/batzner2023-efficientad.pdf",
       "cacheHash": "d7658c53a9ccdbcd3a5bc56f1943b42c912f74c4a792c6498985a52b9135b5b6"
+    },
+    {
+      "id": "cohen2020-spade",
+      "cacheFile": "docs/papers/.cache/cohen2020-spade.txt",
+      "cacheHash": "71e41d0c789fbeb0d8ecbd6cc7156cb00fbd9522439b107a399769607191b89f"
+    },
+    {
+      "id": "cohen2020-spade",
+      "cacheFile": "docs/papers/.cache/cohen2020-spade.pdf",
+      "cacheHash": "6b230598e1410cd3bc2050115dae93bb91f79b729a9e1233db31d3559019d390"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.txt",
+      "cacheHash": "5d612ba00f51b6bdd69e6047dfa93532b00abc079d1c05377f84b04a7a53abe7"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.pdf",
+      "cacheHash": "f00a3650715b1478784d93be1ad365e9dbb8bcb7381433404bbaa6b227650bed"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 52,
-    "derived": 7,
+    "match": 56,
+    "derived": 8,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 2
@@ -485,6 +505,38 @@
       "sourceLocator": "Supp. C.4; EfficientAD §4",
       "sourceId": "roth2022-patchcore",
       "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Like its antecedent SPADE, PatchCore searches a memory bank of pretrained features; it drops SPADE's image preselection and searches one subsampled bank",
+      "sourceQuote": "related to SPADE and PaDiM. SPADE makes use of a",
+      "sourceLocator": "§2; §3.2",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "SPADE selects the nearest normal images by a globally pooled feature and then searches only their pixel features",
+      "sourceQuote": "of features at all pixel locations of the K nearest neighbors",
+      "sourceLocator": "§3.2-3.3",
+      "sourceId": "cohen2020-spade",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "the model size of PaDiM, one Gaussian per patch position, does not grow with the number of normal images",
+      "sourceQuote": "dataset training size and depends only on the image resolution",
+      "sourceLocator": "§V-D",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "FastFlow is faster and localises better on VisA and MVTec LOCO in Batzner et al.; PatchCore detects better at image level",
+      "sourceQuote": "FastFlow             96.9     79.2      93.9    90.0         75.5      82.9",
+      "sourceLocator": "Tables 1, 2, 12-14; numbers checked in the fastflow ledger",
+      "sourceId": "batzner2023-efficientad",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -550,6 +602,15 @@
       "sourceId": "roth2022-patchcore",
       "quoteVerified": true,
       "note": "PatchCore arXiv 2106.08265 (2021, CVPR 2022) precedes EfficientAD arXiv 2303.14535 (2023). Correct per the older-paper-hosts rule."
+    },
+    {
+      "id": "c064",
+      "claim": "the memory bank grows with the number of normal images at a fixed coreset percentage",
+      "sourceQuote": "M becomes exceedingly",
+      "sourceLocator": "§3.2 Eq. 4",
+      "sourceId": "roth2022-patchcore",
+      "quoteVerified": true,
+      "note": "a fixed share of a union over images grows in proportion"
     }
   ],
   "findings": [
@@ -591,5 +652,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "two bullets added (SPADE, PaDiM) and checked against Roth et al., Cohen and Hoshen, Defard et al. on 2027-01-02; other items carried over from 2026-12-22 (claude-opus-5-6) Wave 15 (2027-01-02): relation to simplenet added; evidence in the verified note liu2023-simplenet. Wave 15: bullet on FastFlow added (wording of the fastflow verifier)."
 }

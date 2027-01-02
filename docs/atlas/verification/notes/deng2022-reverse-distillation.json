@@ -1,0 +1,785 @@
+{
+  "slug": "deng2022-reverse-distillation",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "94685838828caebfa05d57538e1a87d055fbb132ab6288ef186150cb5c058f01",
+  "sources": [
+    {
+      "id": "deng2022-reverse-distillation",
+      "cacheFile": "docs/papers/.cache/deng2022-reverse-distillation.txt",
+      "cacheHash": "e88dc85d59d6d645cfebb74a90ff681b550a84ef49acf6c6333860bc97e31c9c"
+    },
+    {
+      "id": "deng2022-reverse-distillation",
+      "cacheFile": "docs/papers/.cache/deng2022-reverse-distillation.pdf",
+      "cacheHash": "fae710735be6abc8615d5ffc1105951d1b93e1a17eb3f6f9db981f867fb42952"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.txt",
+      "cacheHash": "5d612ba00f51b6bdd69e6047dfa93532b00abc079d1c05377f84b04a7a53abe7"
+    },
+    {
+      "id": "defard2021-padim",
+      "cacheFile": "docs/papers/.cache/defard2021-padim.pdf",
+      "cacheHash": "f00a3650715b1478784d93be1ad365e9dbb8bcb7381433404bbaa6b227650bed"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 54,
+    "derived": 9,
+    "mismatch": 4,
+    "not-in-source": 7,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Edition: arXiv v2, 23 Mar 2022",
+      "sourceQuote": "arXiv:2201.10703v2 [cs.CV] 23 Mar 2022",
+      "sourceLocator": "p. 1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Training set anomaly-free, query set mixed, same distribution of normal samples",
+      "sourceQuote": "be a query set containing both normal and abnormal sam-",
+      "sourceLocator": "§3",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "One category at a time",
+      "sourceQuote": "tection and localization are performed on one category at a",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Student takes the one-class embedding, not the image",
+      "sourceQuote": "student network takes teacher model",
+      "sourceLocator": "Abstract",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Restores multi-scale representations, deepest first",
+      "sourceQuote": "where high-level representation is first distilled, followed by",
+      "sourceLocator": "§1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Non-distinguishing filters attributed to [33]",
+      "sourceQuote": "dent decoder as an up-sampling filter.",
+      "sourceLocator": "§1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Bottleneck hinders propagation of perturbations",
+      "sourceQuote": "helps to prohibit the propagation of such unusual perturba-",
+      "sourceLocator": "§1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C1-C3 contributions",
+      "sourceQuote": "We propose a one-class bottleneck embedding mod-",
+      "sourceLocator": "§1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "New SOTA claim",
+      "sourceQuote": "We perform extensive experiments and show that our",
+      "sourceLocator": "§1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "First encoder-decoder T-S model",
+      "sourceQuote": "distillation is the first to adopt an encoder and a decoder to",
+      "sourceLocator": "§2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Teacher frozen, trivial solutions",
+      "sourceQuote": "are frozen during knowledge distillation. We show in the",
+      "sourceLocator": "§3.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "WideResNet50 in the main experiments",
+      "sourceQuote": "In this experiment, we adopt WideResNet50 as Back-",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "ResNet18 and ResNet50 in the ablation",
+      "sourceQuote": "with ResNet18 and ResNet50 in ablation study. To train our",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "MFF: one or more 3x3 stride-2 convolutions, BN, ReLU",
+      "sourceQuote": "sample the shallow features through one or more 3 × 3 con-",
+      "sourceLocator": "§3.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "MFF: 1x1 stride-1 convolution, BN, ReLU",
+      "sourceQuote": "tional layer with stride of 1 and a batch normalization with",
+      "sourceLocator": "§3.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "f1 two convolutions, f2 one, f3 none",
+      "sourceQuote": "Figure 4. Our one-class bottleneck embedding module consists of",
+      "sourceLocator": "Fig. 4",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "OCE is the 4th residual block of ResNet",
+      "sourceQuote": "study, we adopt the 4th residule block of ResNet [14] as the",
+      "sourceLocator": "§3.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "MFF and ResBlock trained jointly with D",
+      "sourceQuote": "timized jointly with the student model D during knowledge",
+      "sourceLocator": "§3.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Skip paths leak anomaly information",
+      "sourceQuote": "leak anomaly information to the student during inference.",
+      "sourceLocator": "§3.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Decoder symmetrical but reversed",
+      "sourceQuote": "chitecture of student decoder D is symmetrical but reversed",
+      "sourceLocator": "§3.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "ResNet downsampling: kernel 1, stride 2; decoder deconvolution kernel 2, stride 2",
+      "sourceQuote": "D adopts deconvolutional layers [47] with a kernel size of 2",
+      "sourceLocator": "§3.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Decoder details deferred to the supplement",
+      "sourceQuote": "are given in Supplementary Material.",
+      "sourceLocator": "§3.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 1",
+      "sourceQuote": "cosine similarity loss along the channel axis and obtain a",
+      "sourceLocator": "Eq. 1, p. 4",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 2: mean over positions, sum over levels, unit weight",
+      "sourceQuote": "where K indicates the number of feature layers used in the",
+      "sourceLocator": "Eq. 2, p. 5",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Reason for cosine similarity",
+      "sourceQuote": "as it is more precisely to capture the relation in both high-",
+      "sourceLocator": "§3.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 3: sum of bilinearly upsampled maps",
+      "sourceQuote": "Ψ denotes the bilinear up-sampling operation used in this",
+      "sourceLocator": "Eq. 3, p. 5",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Gaussian smoothing, sigma 4",
+      "sourceQuote": "with σ = 4 is used to smooth the anomaly score map (as",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Image score is the maximum",
+      "sourceQuote": "anomalous region. Hence, we define the maximum value",
+      "sourceLocator": "§3.3",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Adam, beta (0.5, 0.999), learning rate 0.005",
+      "sourceQuote": "with β = (0.5, 0.999). The learning rate is set to 0.005. We",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "200 epochs, batch 16",
+      "sourceQuote": "train 200 epochs with a batch size of 16. A Gaussian filter",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Resized to 256x256 or 128x128",
+      "sourceQuote": "sized to a specific resolution (e.g.",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "3,629 training and 1,725 test images, 15 categories",
+      "sourceQuote": "3,629 anomaly-free images. The test set has both anoma-",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Image AUROC; pixel AUROC and PRO",
+      "sourceQuote": "per-region-overlap (PRO) [4]. Different from AUROC,",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Table 1 averages 99.5 / 98.0 / 98.5 and per-category values",
+      "sourceQuote": "99.5% and 98.0% of AUROC, respectively. The statistics",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Table 2 averages 97.8 / 93.9 and per-category values",
+      "sourceQuote": "with 97.8% and 93.9%. To investigate the robustness of our",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Table 3: 1.40/0.95/0.31 s, 1400/3800/352 MB, Intel i7",
+      "sourceQuote": "inference time (second on Intel i7), memory usage (MB), and per-",
+      "sourceLocator": "Table 3",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table 5 ablation values",
+      "sourceQuote": "Table 5. Ablation study on pre-trained bottleneck, OCE, and MFF.",
+      "sourceLocator": "Table 5",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Table 6 backbone values",
+      "sourceQuote": "Table 6. Quantitative comparison with different backbones.",
+      "sourceLocator": "Table 6",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Table 7 score-map values",
+      "sourceQuote": "Table 7. Ablation study on multi-scale feature distillation.",
+      "sourceLocator": "Table 7",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Novelty detection: trained on one class, score is the sum",
+      "sourceQuote": "samples. Note that the novelty score is defined as the sum",
+      "sourceLocator": "§4.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table 4 values",
+      "sourceQuote": "Table 4. AUROC(%) results for One-Class Novelty Detection.",
+      "sourceLocator": "Table 4",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Data set sizes of MNIST, FashionMNIST, CIFAR10",
+      "sourceQuote": "jects. It includes 50K training images and 10K test",
+      "sourceLocator": "§4.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Transistor limitation and its explanation",
+      "sourceQuote": "mance on the transistor dataset is relatively weak, despite",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "relation feeds_into from uninformed-students (medium)",
+      "sourceQuote": "the T-S model is expected to generate discrepant features",
+      "sourceLocator": "§2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "relation feeds_into from resnet (medium)",
+      "sourceQuote": "study, we adopt the 4th residule block of ResNet [14] as the",
+      "sourceLocator": "§3.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation compared_with cohen2020-spade (medium)",
+      "sourceQuote": "model, memorizing its anomaly-free features helps to iden-",
+      "sourceLocator": "§2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "relation compared_with defard2021-padim (medium)",
+      "sourceQuote": "that using the Mahalanobis distance to measure the simi-",
+      "sourceLocator": "§2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "prerequisite knowledge-distillation",
+      "sourceQuote": "knowledge is transferred within a teacher-student (T-S) pair.",
+      "sourceLocator": "§1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Misprint: reserve distillation",
+      "sourceQuote": "System overview: Fig. 3 depicts the proposed reserve",
+      "sourceLocator": "§3",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Misprint: OCEB",
+      "sourceQuote": "class distillation, we designed a trainable OCEB module to",
+      "sourceLocator": "§3.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Misprint: MFM and RPO",
+      "sourceQuote": "and the MFM block fuses rich features into embedding, al-",
+      "sourceLocator": "§4.3",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Misprint: Table 6 called qualitative",
+      "sourceQuote": "Tab. 6 displays qualitative comparisons of different back-",
+      "sourceLocator": "§4.3",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Misprint: 3 data sets against four in Table 4",
+      "sourceQuote": "duct one-class novelty detection experiment on 3 sematic",
+      "sourceLocator": "§4.2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Misprint: non-overlap distribution",
+      "sourceQuote": "of the anomaly scores are shown in Fig. 5. The non-overlap",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c014",
+      "claim": "Map sizes 256x64x64, 512x32x32, 1024x16x16 at 256; halves at 128; phi 2048x8x8",
+      "sourceQuote": "In this experiment, we adopt WideResNet50 as Back-",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Correct. torchvision wide_resnet50_2 layout built with random weights and run at 256, 128 and 224; own bottleneck and decoder give back the same sizes."
+    },
+    {
+      "id": "c030",
+      "claim": "Range of M and S_AL: [0,2] and [0,2L] in general, [0,1] and [0,3] for non-negative maps",
+      "sourceQuote": "cosine similarity loss along the channel axis and obtain a",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Correct after correction: teacher stage outputs of the built network have minimum 0 (ReLU)."
+    },
+    {
+      "id": "c038",
+      "claim": "SPADE and PaDiM columns of Table 2 equal Table III of the PaDiM paper",
+      "sourceQuote": "(99.1, 96.2)",
+      "sourceLocator": "Table III",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true,
+      "note": "Correct: 15 categories and the averages agree for both columns."
+    },
+    {
+      "id": "c047",
+      "claim": "94.5 / 97.3 / 97.6 are transistor pixel AUROC",
+      "sourceQuote": "AUROC, while using only the third layer improve the per-",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Correct: 97.6 is the transistor entry of Ours (128) in Table 2."
+    },
+    {
+      "id": "c048",
+      "claim": "Eq. 1 ignores feature magnitude",
+      "sourceQuote": "cosine similarity loss along the channel axis and obtain a",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Correct: f against 5f gives 0 up to 1e-7."
+    },
+    {
+      "id": "c049",
+      "claim": "No stabilising constant in Eq. 1",
+      "sourceQuote": "cosine similarity loss along the channel axis and obtain a",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Correct; a zero vector needs a convention (the usual clamp gives M = 1)."
+    },
+    {
+      "id": "c059",
+      "claim": "Misprint: exceeds SOTA by 2.5%",
+      "sourceQuote": "outcome shows that our method exceeds SOTA by 2.5%.",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Confirmed: 98.5 - 96.1 = 2.4; from the entries 98.46 - 96.16 = 2.30."
+    },
+    {
+      "id": "c060",
+      "claim": "Misprint: SPADE pixel AUROC 96.5 against 96.0",
+      "sourceQuote": "(96.5, 91.7)",
+      "sourceLocator": "Table III",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true,
+      "note": "Confirmed: the entries average to 96.03; 96.5 already stands in the PaDiM paper."
+    },
+    {
+      "id": "c061",
+      "claim": "PaDiM image AUROC 95.5 against 95.3 in the PaDiM paper",
+      "sourceQuote": "PaDiM-WR50-",
+      "sourceLocator": "Table V",
+      "sourceId": "defard2021-padim",
+      "quoteVerified": true,
+      "note": "Entries average to 95.42; Table V gives 98.8 / 93.6 / 95.3."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c064",
+      "claim": "Before correction: each M lies in [0,2], S_AL in [0,6]",
+      "location": "Anomaly map",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "cosine similarity loss along the channel axis and obtain a",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "True as an outer bound, misleading for this network: non-negative maps give [0,1] and [0,3].",
+      "proposedFix": "State both.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/deng2022-reverse-distillation.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c065",
+      "claim": "Before correction: 2.5% may come from unrounded values",
+      "location": "Misprint 6",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "outcome shows that our method exceeds SOTA by 2.5%.",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Recomputed: 2.30.",
+      "proposedFix": "Say that rounding does not explain it.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/deng2022-reverse-distillation.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c066",
+      "claim": "Before correction: compared_with uninformed-students (medium)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "sembles several models trained on normal data at different",
+      "sourceLocator": "§2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Table rows of unstated origin do not carry a practitioner comparison; the paper states a shared principle.",
+      "proposedFix": "feeds_into, medium.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/deng2022-reverse-distillation.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c067",
+      "claim": "Before correction: compared_with li2021-cutpaste (low)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "it fails to detect and localize large defects and global struc-",
+      "sourceLocator": "§2",
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": true,
+      "note": "Table rows and three example images.",
+      "proposedFix": "No edge.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/deng2022-reverse-distillation.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c068",
+      "claim": "Repository facts: state, licence, commit",
+      "location": "Repository facts",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper and labelled so in the note. Read, not run: GitHub API: not a fork, not archived, MIT LICENSE, head of main.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "hq-deng/RD4AD@6554076872c65f8784f6ece8cfb39ce77e1aee12",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c069",
+      "claim": "Repository facts: input, teacher variant, seed",
+      "location": "Repository facts",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper and labelled so in the note. Read, not run: dataset.py, main.py, resnet.py.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "hq-deng/RD4AD@6554076872c65f8784f6ece8cfb39ce77e1aee12",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c070",
+      "claim": "Repository facts: 1x1 convolution defined but not called; OCE three random blocks; decoder 3-4-6 blocks",
+      "location": "Repository facts",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper and labelled so in the note. Read, not run: resnet.py BN_layer.forward, de_resnet.py.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "hq-deng/RD4AD@6554076872c65f8784f6ece8cfb39ce77e1aee12",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c071",
+      "claim": "Repository facts: parameter counts, derived",
+      "location": "Repository facts",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper and labelled so in the note. Read, not run: Own layers with the sizes read in the code: 24,862,528 / 58,885,120 / 24,917,504.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "hq-deng/RD4AD@6554076872c65f8784f6ece8cfb39ce77e1aee12",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "Repository facts: loss flattens each map before the cosine",
+      "location": "Repository facts",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper and labelled so in the note. Read, not run: main.py loss_fucntion. Checked numerically against Eq. 2: 0 against 0.09 for equal directions with varying norms.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "hq-deng/RD4AD@6554076872c65f8784f6ece8cfb39ce77e1aee12",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c073",
+      "claim": "Repository facts: test images evaluated every 10 epochs, last evaluation returned",
+      "location": "Repository facts",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper and labelled so in the note. Read, not run: main.py train.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "hq-deng/RD4AD@6554076872c65f8784f6ece8cfb39ce77e1aee12",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "Repository facts: score and PRO computation, per anomalous image, limit 0.3",
+      "location": "Repository facts",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "deng2022-reverse-distillation",
+      "quoteVerified": null,
+      "note": "Not a statement of the paper and labelled so in the note. Read, not run: test.py evaluation, compute_pro.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "hq-deng/RD4AD@6554076872c65f8784f6ece8cfb39ce77e1aee12",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Behaviour of the official repository where the paper is silent or differs (loss, 1x1 convolution, test evaluation, PRO)",
+      "location": "docs/research/notes/deng2022-reverse-distillation.md",
+      "sourceQuote": "are given in Supplementary Material.",
+      "sourceLocator": "§3.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "proposedFix": "Add a section apart from the paper.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/deng2022-reverse-distillation.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Why the supplement could not be read, and that arXiv v1, v2 and their sources do not contain it",
+      "location": "docs/research/notes/deng2022-reverse-distillation.md",
+      "sourceQuote": "and negative, in the supplementary material.",
+      "sourceLocator": "§4.1",
+      "sourceId": "deng2022-reverse-distillation",
+      "proposedFix": "State it in the header.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/deng2022-reverse-distillation.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Equations, tables and figures read on rendered pages; map sizes derived by running the layout with random weights; method run on synthetic data; official repository read, not run, at 65540768. Supplement not available to automated requests."
+}

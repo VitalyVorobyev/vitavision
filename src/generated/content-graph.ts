@@ -962,6 +962,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Online point tracker that refines the tracks of many query points together over sliding video windows, with a transformer that attends across time and across tracks, and returns a position and a visibility for each later frame.",
       "path": "/atlas/cotracker"
     },
+    "cutpaste": {
+      "slug": "cutpaste",
+      "type": "model",
+      "title": "CutPaste",
+      "summary": "Anomaly detection from normal images only: a CNN learns to tell an image from the same image with a patch cut out and pasted elsewhere, and a Gaussian fitted to its features of normal images scores test images.",
+      "path": "/atlas/cutpaste"
+    },
     "deeplab-semantic-segmentation": {
       "slug": "deeplab-semantic-segmentation",
       "type": "model",
@@ -1025,6 +1032,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Self-distillation with no labels: an EMA teacher, multi-crop training, and centering+sharpening yield ViT features whose frozen k-NN accuracy nearly matches a linear probe and whose attention maps segment objects without supervision.",
       "path": "/atlas/dino"
     },
+    "dinomaly": {
+      "slug": "dinomaly",
+      "type": "model",
+      "title": "Dinomaly",
+      "summary": "Multi-class anomaly detection by feature reconstruction: a dropout bottleneck and a linear-attention decoder learn to rebuild frozen DINOv2 features of normal images, and the cosine distance between the two is the anomaly map.",
+      "path": "/atlas/dinomaly"
+    },
     "dinov2": {
       "slug": "dinov2",
       "type": "model",
@@ -1060,6 +1074,13 @@ export const contentGraph: ContentGraph = {
       "summary": "ViT encoder whose tokens from four layers are reassembled into image-like feature maps at multiple resolutions and fused by a convolutional decoder into full-resolution dense predictions; trained for monocular depth with the MiDaS protocol and for semantic segmentation.",
       "path": "/atlas/dpt"
     },
+    "draem": {
+      "slug": "draem",
+      "type": "model",
+      "title": "DRAEM",
+      "summary": "Surface anomaly detection trained end to end on normal images with synthetic defects: one network restores the image, and a second segments the defect from the image and its restoration.",
+      "path": "/atlas/draem"
+    },
     "droid-slam": {
       "slug": "droid-slam",
       "type": "model",
@@ -1094,6 +1115,13 @@ export const contentGraph: ContentGraph = {
       "title": "Faster R-CNN",
       "summary": "Two-stage CNN object detector that replaces external Selective Search / EdgeBoxes proposals with a learned Region Proposal Network sharing conv features with the Fast R-CNN head — yielding near-real-time multi-class detection on GPU (5 fps with VGG-16) and ImageNet-pretrained backbones swapped freely from ZF through ResNet-101.",
       "path": "/atlas/faster-rcnn"
+    },
+    "fastflow": {
+      "slug": "fastflow",
+      "type": "model",
+      "title": "FastFlow",
+      "summary": "Anomaly detection and localisation by a convolutional normalizing flow that maps frozen ImageNet features to a standard normal distribution; one flow per category is trained on normal images, and low likelihood marks an anomaly.",
+      "path": "/atlas/fastflow"
     },
     "fcn-semantic-segmentation": {
       "slug": "fcn-semantic-segmentation",
@@ -1326,6 +1354,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Open-vocabulary detector built from an image-text pre-trained ViT: pooling removed, one box and one class embedding per output token, text-query embeddings as classifier weights, no decoder and no image-text fusion; fine-tuned end-to-end with a bipartite matching loss. 34.6 AP / 31.2 AP_rare on LVIS (ViT-L/14, CLIP initialisation), and image-conditioned one-shot detection with no model change.",
       "path": "/atlas/owl-vit"
     },
+    "padim": {
+      "slug": "padim",
+      "type": "model",
+      "title": "PaDiM",
+      "summary": "Anomaly detection and localisation without network training: one multivariate Gaussian of multi-level ImageNet features is fitted at every patch position, and a test patch is scored by its Mahalanobis distance to the Gaussian of its position.",
+      "path": "/atlas/padim"
+    },
     "palm-e": {
       "slug": "palm-e",
       "type": "model",
@@ -1396,6 +1431,13 @@ export const contentGraph: ContentGraph = {
       "summary": "One-stage anchor-based CNN object detector on a ResNet-FPN backbone, trained on all ~100k anchors per image with the focal loss, which down-weights easy background anchors and lifts one-stage COCO accuracy to two-stage levels (39.1 AP test-dev).",
       "path": "/atlas/retinanet"
     },
+    "reverse-distillation": {
+      "slug": "reverse-distillation",
+      "type": "model",
+      "title": "Reverse Distillation",
+      "summary": "One-class anomaly detection in which a decoder, trained on normal images and fed only a compact code of a frozen encoder's features, restores those features; the cosine distance between the two is the anomaly map.",
+      "path": "/atlas/reverse-distillation"
+    },
     "rf-detr": {
       "slug": "rf-detr",
       "type": "model",
@@ -1459,6 +1501,20 @@ export const contentGraph: ContentGraph = {
       "summary": "Multilingual image-text dual encoder that keeps SigLIP's architecture and sigmoid loss and adds a captioning decoder loss, self-distillation, masked prediction, active data curation for small sizes and a native-aspect-ratio NaFlex variant, released at four sizes (86M to 1B); 82.5% zero-shot ImageNet-1k at L/16 256 versus 80.5% for SigLIP.",
       "path": "/atlas/siglip-2"
     },
+    "simplenet": {
+      "slug": "simplenet",
+      "type": "model",
+      "title": "SimpleNet",
+      "summary": "Anomaly detection and localisation with a frozen ImageNet CNN, a linear feature adaptor and a small discriminator trained to tell adapted features of normal images from the same features with Gaussian noise added.",
+      "path": "/atlas/simplenet"
+    },
+    "spade": {
+      "slug": "spade",
+      "type": "model",
+      "title": "SPADE",
+      "summary": "Anomaly detection and localisation without training: a test image is scored by its distance to the nearest normal images in pooled ImageNet features, and each pixel by its distance to multi-level features of those retrieved images.",
+      "path": "/atlas/spade"
+    },
     "superglue": {
       "slug": "superglue",
       "type": "model",
@@ -1501,6 +1557,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Two-image stitching with two networks trained without stitched ground truth: one predicts a homography and a thin-plate-spline warp, the other a soft seam mask that composes the warped images.",
       "path": "/atlas/udis-plus-plus"
     },
+    "uniad": {
+      "slug": "uniad",
+      "type": "model",
+      "title": "UniAD",
+      "summary": "One anomaly detection model for many object categories: a transformer trained on normal images reconstructs frozen CNN features, with query embeddings, neighbour-masked attention and input noise against copying the input.",
+      "path": "/atlas/uniad"
+    },
     "uninformed-students": {
       "slug": "uninformed-students",
       "type": "model",
@@ -1528,6 +1591,13 @@ export const contentGraph: ContentGraph = {
       "title": "ViT",
       "summary": "Vision Transformer — a pure-transformer image classification backbone that treats an image as a sequence of fixed-size patches: split RGB image into $N = HW/P^2$ patches of $P{\\times}P$ pixels (P=16 for ViT-B/L, P=14 for ViT-H), linearly project to $D$-dim tokens, prepend a learnable [CLS] token, add learned positional embeddings, and feed through a standard transformer encoder; classification head reads the [CLS] token's final-layer output. ViT-B/16 86M params, ViT-L/16 307M, ViT-H/14 632M. With large-scale pretraining (JFT-300M) ViT matches or exceeds ResNet-based BiT-L on ImageNet at lower compute.",
       "path": "/atlas/vit"
+    },
+    "winclip": {
+      "slug": "winclip",
+      "type": "model",
+      "title": "WinCLIP",
+      "summary": "Zero-shot and few-normal-shot anomaly detection on a frozen CLIP: text prompts for normal and anomalous states score the whole image and sliding windows, and one to four normal images add a nearest-neighbour map. Nothing is trained.",
+      "path": "/atlas/winclip"
     },
     "wu-deep-checkerboard-detector": {
       "slug": "wu-deep-checkerboard-detector",
@@ -1883,7 +1953,7 @@ export const contentGraph: ContentGraph = {
       "slug": "visual-anomaly-detection",
       "type": "concept",
       "title": "Visual Anomaly Detection",
-      "summary": "One-class detection and localisation of defects from defect-free training images only, organised by the structural-versus-logical anomaly distinction and surveying the student-teacher, memory-bank, and feature-space-autoencoder method families.",
+      "summary": "Finding and localising defects in images from a model of normal appearance: the settings and who may see what, the ways to represent normality, logical anomalies, the metrics, and how to choose a method.",
       "path": "/atlas/visual-anomaly-detection"
     },
     "visual-servoing": {
@@ -4296,7 +4366,15 @@ export const contentGraph: ContentGraph = {
         "attention-mechanism"
       ],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "winclip",
+          "confidence": "high",
+          "caution": "AnomalyCLIP learns two object-agnostic prompts on labelled auxiliary data; WinCLIP trains nothing but uses the object name in its prompts and many window passes.",
+          "mirrored": true
+        }
+      ]
     },
     "asymmetric-student-teacher": {
       "prerequisites": [
@@ -4508,6 +4586,12 @@ export const contentGraph: ContentGraph = {
           "caution": "AnomalyCLIP keeps CLIP frozen and learns object-agnostic text prompts on top of it for zero-shot anomaly detection."
         },
         {
+          "type": "feeds_into",
+          "target": "winclip",
+          "confidence": "high",
+          "caution": "WinCLIP keeps CLIP frozen, scores windows of the image against averaged normal and anomalous prompts, and trains nothing."
+        },
+        {
           "type": "alternative_formulation_of",
           "target": "siglip",
           "confidence": "high",
@@ -4571,6 +4655,15 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "cutpaste": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "self-supervised-learning",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "deeplab-semantic-segmentation": {
       "prerequisites": [],
@@ -4780,6 +4873,31 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "dinomaly": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "vit",
+        "attention-mechanism",
+        "knowledge-distillation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "reverse-distillation",
+          "confidence": "medium",
+          "caution": "Reverse distillation was designed for one model per class; its multi-class values come from later work.",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "uniad",
+          "confidence": "medium",
+          "caution": "Same multi-class setting; Dinomaly uses a larger pretrained encoder and input, so the gap is not due to the decoder alone.",
+          "mirrored": true
+        }
+      ]
+    },
     "dinov2": {
       "prerequisites": [
         "vit",
@@ -4834,6 +4952,12 @@ export const contentGraph: ContentGraph = {
           "target": "roma",
           "confidence": "high",
           "caution": "RoMa takes its coarse features from a frozen DINOv2 ViT-L/14; fine features come from a separate VGG19."
+        },
+        {
+          "type": "feeds_into",
+          "target": "dinomaly",
+          "confidence": "high",
+          "caution": "The encoder is the register variant of DINOv2, kept frozen; its middle layers are both the input and the target of the decoder."
         },
         {
           "type": "compared_with",
@@ -4919,6 +5043,21 @@ export const contentGraph: ContentGraph = {
           "target": "vggt",
           "confidence": "high",
           "caution": "VGGT uses a DPT upsampler for its dense heads; the aggregator backbone is its own."
+        }
+      ]
+    },
+    "draem": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "simplenet",
+          "confidence": "medium",
+          "caution": "Compared by SimpleNet only; anomalies made in image space vs feature space; SimpleNet uses ImageNet features."
         }
       ]
     },
@@ -5050,6 +5189,21 @@ export const contentGraph: ContentGraph = {
           "confidence": "high",
           "caution": "YOLO trades ~10 mAP for ~6× the speed of VGG-16 Faster R-CNN (2.5× vs the ZF variant); same era, different design point.",
           "mirrored": true
+        }
+      ]
+    },
+    "fastflow": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "patchcore",
+          "confidence": "medium",
+          "caution": "Same task and frozen backbones; FastFlow trains a flow per category, PatchCore stores features. Origin of the PatchCore figures in the FastFlow tables is not stated."
         }
       ]
     },
@@ -5839,6 +5993,21 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "padim": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "patchcore",
+          "confidence": "medium",
+          "caution": "PatchCore leads on MVTec AD in its authors' tests. PaDiM's model size does not grow with the training set, but one Gaussian per position relies on aligned images of one size."
+        }
+      ]
+    },
     "palm-e": {
       "prerequisites": [
         "vision-language-action-models",
@@ -5870,10 +6039,30 @@ export const contentGraph: ContentGraph = {
           "caution": "Peer choice, not supersession — EfficientAD leads on accuracy and latency, but PatchCore requires no per-scenario training."
         },
         {
+          "type": "feeds_into",
+          "target": "simplenet",
+          "confidence": "high",
+          "caution": "Takes PatchCore's patch features only; the memory bank, coreset and nearest-neighbour search give way to a trained adaptor and discriminator."
+        },
+        {
           "type": "compared_with",
           "target": "asymmetric-student-teacher",
           "confidence": "high",
           "caution": "Peer choice. PatchCore leads on MVTec AD objects and pixel-level AUROC; AST leads on MVTec 3D-AD image-level detection.",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "fastflow",
+          "confidence": "medium",
+          "caution": "Same task and frozen backbones; FastFlow trains a flow per category, PatchCore stores features. Origin of the PatchCore figures in the FastFlow tables is not stated.",
+          "mirrored": true
+        },
+        {
+          "type": "compared_with",
+          "target": "padim",
+          "confidence": "medium",
+          "caution": "PatchCore leads on MVTec AD in its authors' tests. PaDiM's model size does not grow with the training set, but one Gaussian per position relies on aligned images of one size.",
           "mirrored": true
         }
       ]
@@ -6147,6 +6336,22 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "reverse-distillation": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network",
+        "knowledge-distillation"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "dinomaly",
+          "confidence": "medium",
+          "caution": "Reverse distillation was designed for one model per class; its multi-class values come from later work."
+        }
+      ]
+    },
     "rf-detr": {
       "prerequisites": [
         "convolutional-neural-network",
@@ -6378,6 +6583,43 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "simplenet": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "draem",
+          "confidence": "medium",
+          "caution": "Compared by SimpleNet only; anomalies made in image space vs feature space; SimpleNet uses ImageNet features.",
+          "mirrored": true
+        }
+      ]
+    },
+    "spade": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "padim",
+          "confidence": "medium",
+          "caution": "PaDiM takes over SPADE's multi-level patch embedding, layers and preprocessing; it replaces the nearest-neighbour search by one Gaussian per position."
+        },
+        {
+          "type": "extended_by",
+          "target": "patchcore",
+          "confidence": "medium",
+          "caution": "Same kNN memory-bank idea; PatchCore drops the image retrieval, pools neighbourhoods and subsamples the bank. Its authors say 'most related', not 'extends'."
+        }
+      ]
+    },
     "superglue": {
       "prerequisites": [
         "feature-matching",
@@ -6509,6 +6751,12 @@ export const contentGraph: ContentGraph = {
           "caution": "Composition network only; skip connections carry feature differences of a shared encoder."
         },
         {
+          "type": "feeds_into",
+          "target": "draem",
+          "confidence": "medium",
+          "caution": "Only the second of two networks, the one that outputs the mask; the paper calls it U-Net-like."
+        },
+        {
           "type": "compared_with",
           "target": "deeplab-semantic-segmentation",
           "confidence": "medium",
@@ -6533,6 +6781,23 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "uniad": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "convolutional-neural-network",
+        "transformer",
+        "attention-mechanism"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "dinomaly",
+          "confidence": "medium",
+          "caution": "Same multi-class setting; Dinomaly uses a larger pretrained encoder and input, so the gap is not due to the decoder alone."
+        }
+      ]
+    },
     "uninformed-students": {
       "prerequisites": [
         "visual-anomaly-detection",
@@ -6551,6 +6816,12 @@ export const contentGraph: ContentGraph = {
           "target": "asymmetric-student-teacher",
           "confidence": "medium",
           "caution": "AST keeps the student-teacher discrepancy score but replaces the distilled teacher with a normalizing flow and drops the student ensemble."
+        },
+        {
+          "type": "feeds_into",
+          "target": "reverse-distillation",
+          "confidence": "medium",
+          "caution": "Keeps the teacher-student discrepancy as the anomaly signal; the student becomes a decoder fed by a bottleneck code, without an ensemble."
         }
       ]
     },
@@ -6687,6 +6958,22 @@ export const contentGraph: ContentGraph = {
           "target": "palm-e",
           "confidence": "medium",
           "caution": "One of several interchangeable encoders (state MLP, OSRT); PaLM-E uses the later ViT-4B and ViT-22B, not the original ViT sizes."
+        }
+      ]
+    },
+    "winclip": {
+      "prerequisites": [
+        "visual-anomaly-detection",
+        "clip",
+        "vit"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "anomalyclip",
+          "confidence": "high",
+          "caution": "AnomalyCLIP learns two object-agnostic prompts on labelled auxiliary data; WinCLIP trains nothing but uses the object name in its prompts and many window passes."
         }
       ]
     },
@@ -8672,7 +8959,8 @@ export const contentGraph: ContentGraph = {
         "llava",
         "owl-vit",
         "siglip",
-        "siglip-2"
+        "siglip-2",
+        "winclip"
       ],
       "affects": [],
       "generalises": [],
@@ -8709,6 +8997,14 @@ export const contentGraph: ContentGraph = {
           "caution": "Takes RAFT's correlation lookup and iterated updates; the update network is a transformer and the task is point tracking."
         }
       ],
+      "hasLearnedAlternative": []
+    },
+    "cutpaste": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
       "hasLearnedAlternative": []
     },
     "deeplab-semantic-segmentation": {
@@ -8862,6 +9158,20 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "dinomaly": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "dinov2",
+          "confidence": "high",
+          "caution": "The encoder is the register variant of DINOv2, kept frozen; its middle layers are both the input and the target of the decoder."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "dinov2": {
       "usedBy": [
         "dinov3",
@@ -8948,6 +9258,20 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "draem": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "unet-segmentation",
+          "confidence": "medium",
+          "caution": "Only the second of two networks, the one that outputs the mask; the paper calls it U-Net-like."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "droid-slam": {
       "usedBy": [],
       "affects": [],
@@ -9009,6 +9333,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "faster-rcnn": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "fastflow": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -9518,6 +9850,20 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "padim": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "spade",
+          "confidence": "medium",
+          "caution": "PaDiM takes over SPADE's multi-level patch embedding, layers and preprocessing; it replaces the nearest-neighbour search by one Gaussian per position."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "palm-e": {
       "usedBy": [],
       "affects": [],
@@ -9536,7 +9882,13 @@ export const contentGraph: ContentGraph = {
       "usedBy": [],
       "affects": [],
       "generalises": [],
-      "extending": [],
+      "extending": [
+        {
+          "slug": "spade",
+          "confidence": "medium",
+          "caution": "Same kNN memory-bank idea; PatchCore drops the image retrieval, pools neighbourhoods and subsamples the bank. Its authors say 'most related', not 'extends'."
+        }
+      ],
       "fedBy": [],
       "hasLearnedAlternative": []
     },
@@ -9654,6 +10006,20 @@ export const contentGraph: ContentGraph = {
           "slug": "fpn",
           "confidence": "high",
           "caution": "RetinaNet attaches its classification and box subnets to an FPN (levels P3-P7) on a ResNet backbone."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "reverse-distillation": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "uninformed-students",
+          "confidence": "medium",
+          "caution": "Keeps the teacher-student discrepancy as the anomaly signal; the student becomes a decoder fed by a bottleneck code, without an ensemble."
         }
       ],
       "hasLearnedAlternative": []
@@ -9816,6 +10182,28 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "simplenet": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "patchcore",
+          "confidence": "high",
+          "caution": "Takes PatchCore's patch features only; the memory bank, coreset and nearest-neighbour search give way to a trained adaptor and discriminator."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "spade": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "superglue": {
       "usedBy": [],
       "affects": [],
@@ -9887,6 +10275,14 @@ export const contentGraph: ContentGraph = {
       ],
       "hasLearnedAlternative": []
     },
+    "uniad": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "uninformed-students": {
       "usedBy": [],
       "affects": [],
@@ -9945,6 +10341,7 @@ export const contentGraph: ContentGraph = {
         "depth-anything",
         "depth-anything-v2",
         "dino",
+        "dinomaly",
         "dinov2",
         "llava",
         "octo",
@@ -9956,12 +10353,27 @@ export const contentGraph: ContentGraph = {
         "siglip",
         "siglip-2",
         "swin",
-        "vggt"
+        "vggt",
+        "winclip"
       ],
       "affects": [],
       "generalises": [],
       "extending": [],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "winclip": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "clip",
+          "confidence": "high",
+          "caution": "WinCLIP keeps CLIP frozen, scores windows of the image against averaged normal and anomalous prompts, and trains nothing."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "wu-deep-checkerboard-detector": {
@@ -10007,6 +10419,7 @@ export const contentGraph: ContentGraph = {
         "detr",
         "diffusion-policy",
         "dino",
+        "dinomaly",
         "dinov2",
         "dpt",
         "feature-matching",
@@ -10035,6 +10448,7 @@ export const contentGraph: ContentGraph = {
         "superglue",
         "swin",
         "transformer",
+        "uniad",
         "vggt",
         "vision-language-action-models",
         "vision-language-models",
@@ -10138,12 +10552,15 @@ export const contentGraph: ContentGraph = {
         "alexnet",
         "asymmetric-student-teacher",
         "bisenet",
+        "cutpaste",
         "detr",
         "diffusion-policy",
         "dncnn",
+        "draem",
         "droid-slam",
         "efficientad",
         "fast-scnn",
+        "fastflow",
         "flownet",
         "fpn",
         "gc-net",
@@ -10157,17 +10574,22 @@ export const contentGraph: ContentGraph = {
         "mobilenetv2",
         "mobilenetv3",
         "mvsnet",
+        "padim",
         "patchcore",
         "pointrend",
         "pwc-net",
         "raft",
         "resnet",
         "retinanet",
+        "reverse-distillation",
         "rf-detr",
         "sam",
         "segformer",
+        "simplenet",
+        "spade",
         "tapir",
         "udis-plus-plus",
+        "uniad",
         "uninformed-students",
         "vgg",
         "visual-anomaly-detection",
@@ -10522,8 +10944,10 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "deit",
         "dino",
+        "dinomaly",
         "dinov2",
         "dinov3",
+        "reverse-distillation",
         "siglip-2",
         "vision-language-models"
       ],
@@ -10881,6 +11305,7 @@ export const contentGraph: ContentGraph = {
     "self-supervised-learning": {
       "usedBy": [
         "clip",
+        "cutpaste",
         "dino",
         "dinov2",
         "flamingo",
@@ -11003,6 +11428,7 @@ export const contentGraph: ContentGraph = {
         "siglip",
         "siglip-2",
         "swin",
+        "uniad",
         "vision-language-action-models",
         "vision-language-models"
       ],
@@ -11051,9 +11477,19 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "anomalyclip",
         "asymmetric-student-teacher",
+        "cutpaste",
+        "dinomaly",
+        "draem",
         "efficientad",
+        "fastflow",
+        "padim",
         "patchcore",
-        "uninformed-students"
+        "reverse-distillation",
+        "simplenet",
+        "spade",
+        "uniad",
+        "uninformed-students",
+        "winclip"
       ],
       "affects": [],
       "generalises": [],
@@ -11277,6 +11713,7 @@ export const contentGraph: ContentGraph = {
     "ccs-camera-calibration": 3,
     "cosypose": 4,
     "cotracker": 5,
+    "cutpaste": 3,
     "deeplab-semantic-segmentation": 0,
     "deit": 3,
     "densefusion": 4,
@@ -11289,16 +11726,19 @@ export const contentGraph: ContentGraph = {
     "vision-language-action-models": 4,
     "diffusion-policy": 5,
     "dino": 3,
+    "dinomaly": 3,
     "dinov2": 3,
     "dinov3": 4,
     "dncnn": 3,
     "dope": 4,
     "dpt": 3,
+    "draem": 3,
     "droid-slam": 5,
     "dust3r": 4,
     "efficientad": 3,
     "fast-scnn": 2,
     "faster-rcnn": 0,
+    "fastflow": 3,
     "fcn-semantic-segmentation": 0,
     "fpn": 2,
     "flamingo": 5,
@@ -11334,6 +11774,7 @@ export const contentGraph: ContentGraph = {
     "siglip": 5,
     "openvla": 6,
     "owl-vit": 5,
+    "padim": 3,
     "palm-e": 5,
     "patchcore": 3,
     "pointrend": 2,
@@ -11344,6 +11785,7 @@ export const contentGraph: ContentGraph = {
     "raft-stereo": 5,
     "resnet": 2,
     "retinanet": 2,
+    "reverse-distillation": 3,
     "rf-detr": 2,
     "ritm-interactive-segmentation": 0,
     "roma": 4,
@@ -11351,15 +11793,19 @@ export const contentGraph: ContentGraph = {
     "rt-2": 5,
     "segformer": 2,
     "siglip-2": 6,
+    "simplenet": 3,
+    "spade": 3,
     "superglue": 4,
     "superpoint": 3,
     "swin": 3,
     "tapir": 5,
     "unet-segmentation": 0,
     "udis-plus-plus": 3,
+    "uniad": 3,
     "uninformed-students": 3,
     "vgg": 2,
     "vggt": 4,
+    "winclip": 5,
     "wu-deep-checkerboard-detector": 3,
     "xfeat": 2,
     "yolo-v1": 0,

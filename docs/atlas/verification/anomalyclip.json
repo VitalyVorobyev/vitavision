@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-12",
   "verifier": "claude-opus-5-5",
-  "pageHash": "c6abd0954447ab558f8e10b12e1f70bc05e44355abc760c901060b0bf4bfae3c",
+  "pageHash": "dfaefd640d50e8238b7523360a37a70509b8f2c006edc27632363fb1bd64a35f",
   "sources": [
     {
       "id": "zhou2023-anomalyclip",
@@ -624,5 +624,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "wave 1 new page, final"
+  "runNote": "wave 1 new page, final Wave 15 (2027-01-02): source note updated, the winclip page exists."
 }

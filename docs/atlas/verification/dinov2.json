@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2027-01-01",
   "verifier": "claude-opus-5-6",
-  "pageHash": "a1a60a12a3419678e5eb1861708cd3c5842b4a43c2dd4daa85c16b65c28122d2",
+  "pageHash": "7a3509f14416ef3e464f579e5fa5bf4a166eea52f9a59cf070f51cfabc5da2f5",
   "sources": [
     {
       "id": "oquab2023-dinov2",
@@ -778,5 +778,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "frontmatter change only: new feeds_into edge to roma checked against the RoMa paper; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "frontmatter change only: new feeds_into edge to roma checked against the RoMa paper; other items carried over from 2026-12-22 (claude-opus-5-6) Wave 15 (2027-01-02): one relation added; evidence in the verified note of the target."
 }

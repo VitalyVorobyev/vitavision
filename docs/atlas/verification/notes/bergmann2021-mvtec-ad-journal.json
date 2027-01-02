@@ -1,0 +1,1151 @@
+{
+  "slug": "bergmann2021-mvtec-ad-journal",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "55a45689929fab1ddbcf68edf8810c99fb14ebb37e2049bc9bd5d7ea3491fa30",
+  "sources": [
+    {
+      "id": "bergmann2021-mvtec-ad-journal",
+      "cacheFile": "docs/papers/.cache/bergmann2021-mvtec-ad-journal.txt",
+      "cacheHash": "4ebd2c48cfbdb9afd1a83ee5ee91dfa9560ac5fe1816b7850b186517298bad4b"
+    },
+    {
+      "id": "bergmann2021-mvtec-ad-journal",
+      "cacheFile": "docs/papers/.cache/bergmann2021-mvtec-ad-journal.pdf",
+      "cacheHash": "17deb5a33cbae556c08b4384db1e0245517ab619d548116e61a28c98b6577258"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.txt",
+      "cacheHash": "33cb8dac2663959f68f8eb17255ba9a7cf3e3898513429b5f921011c13e8cd1d"
+    },
+    {
+      "id": "bergmann2019-mvtec-ad",
+      "cacheFile": "docs/papers/.cache/bergmann2019-mvtec-ad.pdf",
+      "cacheHash": "5fd70366e9c0b1b3574b236ee7d83bfd5e7cd8f55394ad6e9e33dfb0959a85ea"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.txt",
+      "cacheHash": "983dfbaa0492dbe38a60b467de5c3cbf39321eea4c4fec2a4dde445272c31b3a"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.html",
+      "cacheHash": "c25c723a931586ee46f42b284d13aea89b12825860b8a68b7a41fb3e11482e8b"
+    },
+    {
+      "id": "bergmann2020-uninformed-students",
+      "cacheFile": "docs/papers/.cache/bergmann2020-uninformed-students.pdf",
+      "cacheHash": "710631a562d345b2eb52fd50e4b09dc063ceab38cba8f5e2b87aeb52c7d477f9"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 109,
+    "derived": 14,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "IJCV 129:1038-1059 (2021), received 15 April 2020, accepted 2 November 2020, online 6 January 2021",
+      "sourceQuote": "Received: 15 April 2020 / Accepted: 2 November 2020 / Published online: 6 January 2021",
+      "sourceLocator": "p. 1038",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the article is CC BY 4.0 (p. 1054)",
+      "sourceQuote": "Attribution 4.0 International License, which permits use, sharing, adap-",
+      "sourceLocator": "p. 1054",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "novelty detection: image-level classification where inlier and outlier distributions differ significantly",
+      "sourceQuote": "inlier and outlier distributions differ significantly. Anomaly",
+      "sourceLocator": "§1, p. 1038",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "anomaly detection: finding and ideally segmenting anomalies in images very close to the training data",
+      "sourceQuote": "finding and ideally segmenting anomalies in images that are",
+      "sourceLocator": "§1, pp. 1038-1039",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "training on defect-free images only",
+      "sourceQuote": "testing. The training set contains only images without defects.",
+      "sourceLocator": "§3, p. 1043",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "one-class setting",
+      "sourceQuote": "In contrast to their dataset, we focus on the one-class set-",
+      "sourceLocator": "§2.1.2, p. 1041",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "10% of the defect-free training images are split off at random for validation",
+      "sourceQuote": "randomly split 10% of the anomaly-free training images into",
+      "sourceLocator": "§6.1, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "the same split for all methods",
+      "sourceQuote": "a validation set. The same validation set was used for all",
+      "sourceLocator": "§6.1, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "prediction is anomalous iff A_i(p) > t",
+      "sourceQuote": "sion. A pixel is predicted to be anomalous if and only if",
+      "sourceLocator": "§4, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "threshold estimation on anomaly-free data preferred even if some anomalous samples were available",
+      "sourceQuote": "able to estimate a threshold solely on anomaly-free data. This",
+      "sourceLocator": "§5, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "thresholds of Fig. 7 are set from the test set at FPR 0.01",
+      "sourceQuote": "the right column. Thresholds were selected such that a false positive rate of 0.01 is achieved on the test set of an evaluated category",
+      "sourceLocator": "Fig. 7 caption, p. 1051",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "5354 images, 73 defect types, 1888 regions",
+      "sourceQuote": "In total, 73 different defect types are present, on average five",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "methods using descriptors of pretrained networks are ahead",
+      "sourceQuote": "methods that leverage descriptors of pretrained networks outperform all other approaches and deep-learning-based generative",
+      "sourceLocator": "Abstract, p. 1038",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C1 dataset quote",
+      "sourceQuote": "task of unsupervised anomaly detection in natural image",
+      "sourceLocator": "§1, p. 1039",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "C2 generative methods \"show considerable room for improvement\"",
+      "sourceQuote": "methods that are trained from scratch show considerable",
+      "sourceLocator": "§1, p. 1040",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "C3 metrics, threshold estimation, runtime and memory",
+      "sourceQuote": "tion metrics and threshold estimation techniques for",
+      "sourceLocator": "§1, p. 1040",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "extension of the CVPR paper: multiple measures, thresholds, updated implementations, one additional method, time and memory",
+      "sourceQuote": "The present work is an extension of Bergmann et al.",
+      "sourceLocator": "§1, p. 1039",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "the additional method is Student-Teacher (Bergmann et al. 2020)",
+      "sourceQuote": "this paper and include an additional recent deep learning-",
+      "sourceLocator": "§1, p. 1039",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "CVPR reports accuracy on defect-free and defective images",
+      "sourceQuote": "we compute the accuracy of correctly classified images for",
+      "sourceLocator": "CVPR §4.3, p. 9597",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "CVPR region measure is the \"relative per-region overlap\" at the estimated threshold, without a formula",
+      "sourceQuote": "mentation performance, we evaluate the relative per-region",
+      "sourceLocator": "CVPR §4.3, p. 9597",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "CVPR threshold: raise t until the largest region on validation images is just below the user-defined area",
+      "sourceQuote": "is just below the user-defined area and the threshold that",
+      "sourceLocator": "CVPR §4.3, p. 9597",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "CVPR AnoGAN latent 64, 300 latent-search iterations",
+      "sourceQuote": "testing, 300 iterations of latent space search are performed",
+      "sourceLocator": "CVPR §4.1.1, p. 9596",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "CVPR autoencoder latent 100, texture stride 30",
+      "sourceQuote": "space dimension is chosen to be 100. Larger latent space",
+      "sourceLocator": "CVPR §4.1.2, p. 9596",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "CVPR Feature Dictionary: ten centres, 16x16 patches, stride 4, 256 and 512",
+      "sourceQuote": "identify ten cluster centers to be a good value, which agrees",
+      "sourceLocator": "CVPR §4.1.3, p. 9596",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "CVPR texture inspection: ten training images",
+      "sourceQuote": "400 × 400 pixels and a four-layer image pyramid is con-",
+      "sourceLocator": "CVPR §4.1.4, p. 9597",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "CVPR variation model: 30 images, subset of objects, gray-scale",
+      "sourceQuote": "(Table 2). We use 30 randomly selected training images of",
+      "sourceLocator": "CVPR §4.1.5, p. 9597",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "3629 training and 1725 test images, 15 categories",
+      "sourceQuote": "egories with 3629 images for training and 1725 images for",
+      "sourceLocator": "§3, p. 1043",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "median relative defect sizes read from Fig. 3; range 2e-5 (hazelnut) to 0.5 (metal nut, transistor)",
+      "sourceQuote": "the dataset on a logarithmic scale visualized as a box-and-whisker plot",
+      "sourceLocator": "Fig. 3, p. 1043",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "73 defect types, on average five per category",
+      "sourceQuote": "In total, 73 different defect types are present, on average five",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "only 2.7% of test pixels are anomalous",
+      "sourceQuote": "number of anomaly-free ones. Only 2.7% of all pixels in the",
+      "sourceLocator": "§4.3, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "regular textures carpet and grid; random leather, tile, wood",
+      "sourceQuote": "or random (leather, tile, wood) textures, while the remaining",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "aligned: toothbrush, capsule, pill; random rotation: metal nut, screw, hazelnut",
+      "sourceQuote": "a roughly aligned pose (e.g., toothbrush, capsule, and pill)",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "2048x2048 sensor, telecentric lenses 1:5 and 1:1",
+      "sourceQuote": "2.2.4.2) with magnification factors of 1:5 and 1:1, respec-",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "image sizes between 700x700 and 1024x1024",
+      "sourceQuote": "700 × 700 and 1024 × 1024 pixels. Each dataset image",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "each image shows a unique physical sample",
+      "sourceQuote": "shows a unique physical sample. We did not augment images",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "border and ambiguous pixels preferably labelled anomalous",
+      "sourceQuote": "regions were preferably labelled as anomalous. For locally",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "missing parts: the expected location is labelled",
+      "sourceQuote": "as missing parts. In these cases, we annotated the expected",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "TP, FP, TN, FN summed over all pixels of all n test images",
+      "sourceQuote": "total number of pixels on the test dataset T is computed as:",
+      "sourceLocator": "§4.1, Eqs. 1-4, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "TPR, FPR and PRC",
+      "sourceQuote": "positive rate (TPR), false positive rate (FPR), and precision",
+      "sourceLocator": "§4.1, Eqs. 5-7, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "IoU = |P n G|/|P u G| = TP/(TP+FP+FN)",
+      "sourceQuote": "intersection over union (IoU), computed on two sets of pixels.",
+      "sourceLocator": "§4.1, Eq. 8, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "pixel metrics biased to large regions; one large defect makes up for many missed small ones",
+      "sourceQuote": "entirely independent introduces a bias towards large anoma-",
+      "sourceLocator": "§4.1, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "PRO = (1/N) sum_i sum_k |P_i n C_ik| / |C_ik|, N total number of ground-truth components",
+      "sourceQuote": "where N is the number of total ground truth components in",
+      "sourceLocator": "§4.2, Eq. 9, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "PRO averages the TPR over each ground-truth region instead of over all pixels",
+      "sourceQuote": "TPR. The crucial difference is that the PRO metric averages",
+      "sourceLocator": "§4.2, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "precision and IoU are not easily carried over; \"make use of the FPR\"",
+      "sourceQuote": "make use of the FPR, and false positives cannot be readily",
+      "sourceLocator": "§4.2, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "PRO \"has previously been used\" (Napoletano et al. 2018; Bergmann et al. 2020)",
+      "sourceQuote": "per-region overlap (PRO) that has previously been used to",
+      "sourceLocator": "§4.2, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "PRO curve: FPR against PRO; IoU curve: FPR against IoU",
+      "sourceQuote": "PRO curve, which plots the FPR versus the PRO, as well as",
+      "sourceLocator": "§4.3, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "PR curve: recall against precision",
+      "sourceQuote": "curve (PR), which plots the true positive rate (recall) versus",
+      "sourceLocator": "§4.3, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "reason: large FPR gives segmentations that are no longer meaningful",
+      "sourceQuote": "yield a large FPR result in segmentation results that are no",
+      "sourceLocator": "§4.3, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "reason: many good parts rejected",
+      "sourceQuote": "large amount of defect-free parts being wrongly rejected. An",
+      "sourceLocator": "§4.3, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Fig. 4: at 30% already degenerate",
+      "sourceQuote": "is segmented as anomalous. For FPRs as low as 30% the",
+      "sourceLocator": "§4.3, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "area normalised so that the largest attainable value is 1",
+      "sourceQuote": "performance measure is equal to 1, we normalize the result-",
+      "sourceLocator": "§4.3, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "the PR curve is always integrated completely",
+      "sourceQuote": "its computation, we always evaluate its entire area.",
+      "sourceLocator": "§4.3, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "default limit 0.3",
+      "sourceQuote": "up to an FPR of 0.3 if not mentioned otherwise.",
+      "sourceLocator": "§6.2, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "the 30% limit and the normalisation are already in Bergmann et al. 2020",
+      "sourceQuote": "up to an average false positive rate per-pixel of 30% is given. It measures the average overlap of each ground-truth region with the",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "bergmann2020-uninformed-students",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "further limits 0.01, 0.05, 1.0",
+      "sourceQuote": "to three different integration limits: 0.01, 0.05, and 1.0. For",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "limit must be chosen for the application; small limits where low FPR is crucial",
+      "sourceQuote": "prefer sufficiently small integration thresholds over larger",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "IoU is bounded by the maximum precision",
+      "sourceQuote": "is bounded by the maximum attained precision value and",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "at large FPR IoU tends to the fraction of anomalous pixels",
+      "sourceQuote": "converges towards the ratio of the number of ground truth",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "zipper: defect sizes vary less, ROC and PRO curves similar",
+      "sourceQuote": "much as for other dataset categories (Fig. 3), and hence the",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "maximum of all validation scores; conservative, single outlier",
+      "sourceQuote": "already a single outlier pixel with a large anomaly score",
+      "sourceLocator": "§5, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "p-quantile of the validation pixels",
+      "sourceQuote": "a percentage p of validation pixels is classified as anomaly-",
+      "sourceLocator": "§5, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "k-sigma: t = mu + k sigma; FPR on validation may differ if not Gaussian",
+      "sourceQuote": "differ significantly.",
+      "sourceLocator": "§5, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "max-area: components on validation images up to a maximum area are permitted",
+      "sourceQuote": "that do not exceed a predefined maximum permissible area.",
+      "sourceLocator": "§5, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "p = 0.99; k for the 0.99 quantile under normality",
+      "sourceQuote": "scores, also a quantile of 0.99 is reached. We additionally",
+      "sourceLocator": "§6.3, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "max-area 0.1% of the image area",
+      "sourceQuote": "0.1% of the area of the entire input image.",
+      "sourceLocator": "§6.3, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "maximum gives the lowest test FPR but sometimes no true positives",
+      "sourceQuote": "However, in some cases, it entirely fails to produce any true",
+      "sourceLocator": "§6.3, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "p-quantile and k-sigma markers differ: Gaussian assumption often fails",
+      "sourceQuote": "cates that the assumption of normally distributed anomaly",
+      "sourceLocator": "§6.3, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "max-area only slightly less conservative than maximum",
+      "sourceQuote": "evaluated methods, the Max-Area threshold is only slightly",
+      "sourceLocator": "§6.3, p. 1053",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "choosing a threshold from anomaly-free images alone is highly challenging",
+      "sourceQuote": "images is a highly challenging problem in practice. The same",
+      "sourceLocator": "§6.3, p. 1053",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "36 operating points read from Fig. 8",
+      "sourceQuote": "Fig. 8 Performance of different threshold estimates in terms of FPR and PRO on three different dataset categories. For each category, the three top",
+      "sourceLocator": "Fig. 8, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "f-AnoGAN: latent 128, 64x64",
+      "sourceQuote": "dimension is fixed to 128 and generated images are of size 64",
+      "sourceLocator": "§6.1, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "f-AnoGAN: 50 000 patches from images zoomed to 256x256",
+      "sourceQuote": "zoomed to size 256 × 256 pixels. 50 000 training patches of",
+      "sourceLocator": "§6.1, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "f-AnoGAN encoder: 50 000 iterations RMSProp, lr 5e-5",
+      "sourceQuote": "inference is trained for 50 000 iterations using the RMSProp",
+      "sourceLocator": "§6.1, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "autoencoders: SSIM window 11x11, latent 128",
+      "sourceQuote": "size of 11 × 11 pixels to work well in our experiments. The",
+      "sourceLocator": "§6.1, p. 1047",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "autoencoders: 10 000 augmented samples",
+      "sourceQuote": "For each dataset category, 10 000 training samples are",
+      "sourceLocator": "§6.1, p. 1048",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "autoencoders: textures at stride 64, maps averaged",
+      "sourceQuote": "patches at a stride of 64 pixels and average the resulting",
+      "sourceLocator": "§6.1, p. 1048",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "Feature Dictionary: 50 centres, nearest descriptor stored",
+      "sourceQuote": "means is run with 50 cluster centers and the nearest descriptor",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Feature Dictionary: 100 000 patches 128x128, original resolution, stride 8",
+      "sourceQuote": "100 000 patches of size 128 × 128 for both the textures and",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "Student-Teacher: receptive fields 17, 33, 65 at 256x256",
+      "sourceQuote": "maps at receptive field sizes of 17, 33, and 65 for an input",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Student-Teacher: 3 students per teacher, feature matching and correlation losses only",
+      "sourceQuote": "an ensemble of 3 student networks is trained to regress the",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "texture inspection: 400x400, four levels, 7x7, at most 50 images",
+      "sourceQuote": "pyramid level is set to 7 × 7 pixels. We use a maximum of 50",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "variation model: all available training images in original size",
+      "sourceQuote": "(Steger et al. 2018, Chapter 3.4.1.4), we use all available",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "alignment for six categories: shape-based matching, NCC, thresholding",
+      "sourceQuote": "specific alignment procedure for our experiments on the fol-",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "pixels without overlap get score 0",
+      "sourceQuote": "the anomaly score for such pixels to the minimum attainable",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "all 49 values and ranks of Table 3",
+      "sourceQuote": "Table 3 Comparison of threshold independent performance metrics",
+      "sourceLocator": "Table 3, p. 1048",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "AU-PRO per category",
+      "sourceQuote": "Table 6 Normalized area under the PRO curve up to an average false positive rate per-pixel of 30% for each dataset category",
+      "sourceLocator": "Table 6, p. 1055",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "AU-PR per category",
+      "sourceQuote": "Table 2 Area under the precision–recall curve for each dataset category",
+      "sourceLocator": "Table 2, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "AU-ROC and AU-IoU per category",
+      "sourceQuote": "Table 7 Normalized area under the IoU curve up to an average false positive rate per-pixel of 30% for each dataset category",
+      "sourceLocator": "Tables 5 and 7, pp. 1054-1055",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "ranks change with the limit: Feature Dictionary second at 1.00, fourth at 0.01",
+      "sourceQuote": "ranks second, while it ranks only fourth place if the area",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "area drops \"within factors of 2 (Student-Teacher) and 11 (SSIM-Autoencoder)\"",
+      "sourceQuote": "for all methods within factors of 2 (Student–Teacher) and 11",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "no exact numbers, qualitative differences only",
+      "sourceQuote": "provide exact numbers for inference time and memory con-",
+      "sourceLocator": "§6.4, p. 1053",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "parameters: 24.57 M, 11.46 M, 26.07 M, 1.20 M, 1.20 M",
+      "sourceQuote": "Table 4 Approximate number of model parameters of each evaluated",
+      "sourceLocator": "Table 4, p. 1053",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c104",
+      "claim": "Feature Dictionary several seconds per image",
+      "sourceQuote": "Dictionary, which requires several seconds to process a sin-",
+      "sourceLocator": "§6.4, p. 1053",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c105",
+      "claim": "autoencoders on objects a few ms",
+      "sourceQuote": "inference times in the range of a few milliseconds. How-",
+      "sourceLocator": "§6.4, p. 1053",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c106",
+      "claim": "parameter count is a lower bound on memory",
+      "sourceQuote": "parameters as a lower bound. The number of parameters for",
+      "sourceLocator": "§6.4, p. 1053",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c107",
+      "claim": "f-AnoGAN: false positives at edges and reflections",
+      "sourceQuote": "objects’ edges and around regions where strong reflections",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c108",
+      "claim": "Student-Teacher: missing transistor leg not detected",
+      "sourceQuote": "fore fails to detect the missing leg of the transistor.",
+      "sourceLocator": "§6.2, p. 1051",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c109",
+      "claim": "SSIM autoencoder misses colour defects",
+      "sourceQuote": "operates on grayscale images, it often fails to detect color",
+      "sourceLocator": "§6.2, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c110",
+      "claim": "variation model fails where alignment is impossible (carpet)",
+      "sourceQuote": "method fails entirely. Due to the high variance of the gray",
+      "sourceLocator": "§6.2, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c112",
+      "claim": "uninformed-students: \"This method exhibited the best overall performance in our benchmark\"; no edge",
+      "sourceQuote": "Student–Teacher Anomaly Detection This method exhib-",
+      "sourceLocator": "§6.2, p. 1051",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c113",
+      "claim": "shape-based-matching used to align bottle and metal nut; no edge",
+      "sourceQuote": "lowing six dataset categories. Bottle and metal nut are aligned",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c114",
+      "claim": "resnet: ResNet-18 features of one baseline; no edge",
+      "sourceQuote": "average pooling layer of a ResNet-18 pretrained on Ima-",
+      "sourceLocator": "§6.1, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c115",
+      "claim": "grid called an object category",
+      "sourceQuote": "inspection, three object categories (grid, screw, and zipper)",
+      "sourceLocator": "§3, p. 1044",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c116",
+      "claim": "\"first three rows\" are not the rows limited to 30%",
+      "sourceQuote": "ing up to a false positive rate of 30%, (first three rows) the",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c117",
+      "claim": "\"f-AnoGAN performs worst for all evaluated metrics\" against rank 6 at limit 0.01",
+      "sourceQuote": "f-AnoGAN performs worst for all evaluated metrics. When",
+      "sourceLocator": "§6.2, p. 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c118",
+      "claim": "Appendix A swaps IoU and PR in the list of Tables 5-7",
+      "sourceQuote": "category. Tables 5, 6 and 7 report the area under the ROC,",
+      "sourceLocator": "Appendix A, p. 1054",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c119",
+      "claim": "Eq. 8 text unites pixel positions over images",
+      "sourceQuote": "Analogously to the",
+      "sourceLocator": "§4.1, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c120",
+      "claim": "§5 announces three threshold techniques, four are defined",
+      "sourceQuote": "In this work, we consider three threshold estimation tech-",
+      "sourceLocator": "§5, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    },
+    {
+      "id": "c121",
+      "claim": "\"a significantly higher FPR\" has exceptions in Fig. 8",
+      "sourceQuote": "threshold results in a significantly higher FPR. Furthermore,",
+      "sourceLocator": "§6.3, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c027",
+      "claim": "data set counts of Table 1 are the same in both versions",
+      "sourceQuote": "Table 1 Statistical overview of the MVTec AD dataset",
+      "sourceLocator": "Table 1, p. 1042; CVPR Table 1",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "all 15 rows and totals compared: equal"
+    },
+    {
+      "id": "c028",
+      "claim": "journal AU-ROC (limit 0.3) is not comparable with the CVPR ROC AUC",
+      "sourceQuote": "up to an FPR of 0.3 if not mentioned otherwise.",
+      "sourceLocator": "§6.2, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "correct: a random score gives 0.15 on one scale and 0.5 on the other"
+    },
+    {
+      "id": "c030",
+      "claim": "Table 1 rows; sums 3629/467/1258/73/1888",
+      "sourceQuote": "For each category, the number of training and test images is given together with additional information about the defects present in the respective",
+      "sourceLocator": "Table 1, p. 1042",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "every row compared with the page image; sums recomputed"
+    },
+    {
+      "id": "c031",
+      "claim": "Table 8 counts add up to the defective test images and to the number of defect groups",
+      "sourceQuote": "Table 8 Overview over the number of images for each defect type for",
+      "sourceLocator": "Table 8, p. 1057",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "recomputed for all 15 categories"
+    },
+    {
+      "id": "c050",
+      "claim": "PRO is a mean per-region recall; false positives do not enter; components pooled with equal weight; defect-free images only add to FPR",
+      "sourceQuote": "the evaluated dataset. The PRO metric is closely related to the",
+      "sourceLocator": "§4.2, Eq. 9, p. 1045",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "follows from Eqs. 2, 3, 6, 9; checked in the implementation"
+    },
+    {
+      "id": "c062",
+      "claim": "random score: normalised AU-ROC and AU-PRO up to L are L/2, 0.15 at L = 0.3; chance AU-PR equals the anomalous share",
+      "sourceQuote": "up to an FPR of 0.3 if not mentioned otherwise.",
+      "sourceLocator": "§6.2, p. 1049",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "simulated, 12 runs: ROC 0.151, PRO 0.151 (sd 0.005); 0.025 at L=0.05; AP 0.0250 at prevalence 0.0249"
+    },
+    {
+      "id": "c065",
+      "claim": "AU-IoU up to 0.3 is about 0.23 for a perfect ranking at 2.7% anomalous pixels",
+      "sourceQuote": "number of anomaly-free ones. Only 2.7% of all pixels in the",
+      "sourceLocator": "§4.3, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "a/((1-a)L) ln((a+L(1-a))/a) = 0.228; simulation agrees with the formula"
+    },
+    {
+      "id": "c067",
+      "claim": "the normalisation is division by the limit L",
+      "sourceQuote": "performance measure is equal to 1, we normalize the result-",
+      "sourceLocator": "§4.3, p. 1046; Fig. 6; Tables 5-7",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "all seven ROC and PRO curves of Fig. 6 digitised: mean height over [0, 0.3] equals the zipper entries within 0.003"
+    },
+    {
+      "id": "c074",
+      "claim": "k about 2.33; 0.1% is 1049 px at 1024^2 and 490 px at 700^2",
+      "sourceQuote": "scores, also a quantile of 0.99 is reached. We additionally",
+      "sourceLocator": "§6.3, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "2.326; 1048.6; 490"
+    },
+    {
+      "id": "c080",
+      "claim": "nominal 1% gave test FPR from about 1% to about 19%; maximum gave about 10% on wood with the Feature Dictionary",
+      "sourceQuote": "most conservative threshold estimator among the evaluated",
+      "sourceLocator": "§6.3 and Fig. 8, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "readings 0.011 to 0.195, and 0.10"
+    },
+    {
+      "id": "c101",
+      "claim": "2.25 and 11.2 from the 1.00 and 0.01 rows; 2.14 and 8.23 from the 0.3 row",
+      "sourceQuote": "for all methods within factors of 2 (Student–Teacher) and 11",
+      "sourceLocator": "§6.2, p. 1050; Table 3",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "0.974/0.432, 0.840/0.075, 0.924/0.432, 0.617/0.075"
+    },
+    {
+      "id": "c111",
+      "claim": "f-AnoGAN on zipper stays near 0 PRO up to FPR about 0.11",
+      "sourceQuote": "Fig. 6 Comparison of performance curves for the dataset category zipper",
+      "sourceLocator": "Figs. 5 and 6, pp. 1048, 1050",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "re-read on the plot"
+    },
+    {
+      "id": "c122",
+      "claim": "Table 7 values fit division by 0.3, not by the largest attainable IoU area",
+      "sourceQuote": "to a false positive rate of 30% and normalized with respect to",
+      "sourceLocator": "Appendix A, p. 1054",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "IoU curves of Fig. 6 digitised: mean height over [0, 0.3] is 0.169 for Student-Teacher (Table 7: 0.168), 0.163 for texture inspection (0.162), 0.063 for l2 (0.062)"
+    },
+    {
+      "id": "c123",
+      "claim": "no connectivity, number of thresholds, integration rule, map smoothing, evaluation resolution, seeds, image score, data set licence",
+      "sourceQuote": "We have evaluated several state-of-the-art methods as",
+      "sourceLocator": "whole paper",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "all 22 pages read or searched, appendix included: none of these is given"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c124",
+      "claim": "[before correction] CC BY 4.0 (p. 1038, p. 1054)",
+      "location": "Cache edition note",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "Attribution 4.0 International License, which permits use, sharing, adap-",
+      "sourceLocator": "p. 1054",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "quoteVerified": true,
+      "note": "p. 1038 prints only the copyright line; the licence is on p. 1054",
+      "proposedFix": "p. 1054 only",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/bergmann2021-mvtec-ad-journal.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c125",
+      "claim": "[before correction] CVPR threshold: one rule",
+      "location": "Journal vs CVPR table",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "automatically provides a threshold that can be used to con-",
+      "sourceLocator": "CVPR §4.1.4, p. 9597",
+      "sourceId": "bergmann2019-mvtec-ad",
+      "quoteVerified": true,
+      "note": "the GMM texture model has its own threshold; the rule serves the other methods",
+      "proposedFix": "name the exception",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/bergmann2021-mvtec-ad-journal.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The 30% limit and the normalisation to 1 already appear in Bergmann et al. 2020; the note could be read as crediting them to this paper.",
+      "location": "False positive rate limit",
+      "sourceQuote": "up to an average false positive rate per-pixel of 30% is given. It measures the average overlap of each ground-truth region with the",
+      "sourceLocator": "Table 1 caption",
+      "sourceId": "bergmann2020-uninformed-students",
+      "proposedFix": "Add it.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/bergmann2021-mvtec-ad-journal.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "§5 says three threshold techniques and defines four.",
+      "location": "Misprints",
+      "sourceQuote": "In this work, we consider three threshold estimation tech-",
+      "sourceLocator": "§5, p. 1046",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "proposedFix": "Add it.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/bergmann2021-mvtec-ad-journal.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The maximum threshold gave about 10% test FPR on wood with the Feature Dictionary, and some 1% thresholds stayed near 1%.",
+      "location": "Threshold estimation",
+      "sourceQuote": "threshold results in a significantly higher FPR. Furthermore,",
+      "sourceLocator": "§6.3 and Fig. 8, p. 1052",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "proposedFix": "Add it.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/bergmann2021-mvtec-ad-journal.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "\"Maximum attainable value\" does not hold for the IoU area; size of that area not given in the note.",
+      "location": "False positive rate limit; Misprints",
+      "sourceQuote": "to a false positive rate of 30% and normalized with respect to",
+      "sourceLocator": "Appendix A, p. 1054",
+      "sourceId": "bergmann2021-mvtec-ad-journal",
+      "proposedFix": "Add it.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/bergmann2021-mvtec-ad-journal.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Text of §1-§7 and Appendix A read in full, reference list searched only; Eqs. 1-9, Tables 1, 3, 5-7 and Figs. 3, 5, 6, 8 read as page images; 448 table cells (Tables 2, 5-7) compared by script, means recomputed. Pixel ROC, PR, PRO, IoU, sPRO and AUPIMO implemented on synthetic maps: random score 0.15 at limit 0.3; one large defect found and nine small ones missed gives ROC 0.97 against PRO 0.23. Fig. 6 digitised to confirm division by the limit. All misprints listed in the note confirmed, three added. Findings c124, c125 and the omissions describe the note before correction; all corrected in place."
+}

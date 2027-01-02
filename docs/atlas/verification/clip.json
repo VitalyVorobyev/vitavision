@@ -3,7 +3,7 @@
   "kind": "model",
   "verifiedAt": "2026-12-22",
   "verifier": "claude-opus-5-6",
-  "pageHash": "c90b5eaa69514988507c195943ceb5122b446e5aeabd522fdbf0e83c2741669f",
+  "pageHash": "5e3242b034075b81752ddb7fa6ce5f4532110e557f0bbedb79e0022dee22b61e",
   "sources": [
     {
       "id": "radford2021-clip",
@@ -872,5 +872,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6) Wave 15 (2027-01-02): one relation added; evidence in the verified note of the target."
 }

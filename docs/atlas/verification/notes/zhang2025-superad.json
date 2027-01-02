@@ -1,0 +1,559 @@
+{
+  "slug": "zhang2025-superad",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9e081acf11893320ce35b4d4fb14a1e61126c577d64cc1c9e3eff626bb027e3d",
+  "sources": [
+    {
+      "id": "zhang2025-superad",
+      "cacheFile": "docs/papers/.cache/zhang2025-superad.txt",
+      "cacheHash": "d5408d310fc8f42f7b40730a9080c2c3d19671e011bfc90787ac169162f16540"
+    },
+    {
+      "id": "zhang2025-superad",
+      "cacheFile": "docs/papers/.cache/zhang2025-superad.html",
+      "cacheHash": "572fffd25c52b6a52adca1002797d2ff0e8e3d1028ac6109f9065f6eea1f0a1f"
+    },
+    {
+      "id": "zhang2025-superad",
+      "cacheFile": "docs/papers/.cache/zhang2025-superad.pdf",
+      "cacheHash": "44dfcc07bd89ef83d341717d7a5ed9da3d09b626ce7ba61b6df3feefae43cd30"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 46,
+    "derived": 4,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Report for VAND 3.0 Workshop Challenge Track 1",
+      "sourceQuote": "Workshop Challenge Track 1: Adapt & Detect",
+      "sourceLocator": "Title, Abstract",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "MVTec AD 2: at least four lighting conditions per scene",
+      "sourceQuote": "includes at least four lighting conditions",
+      "sourceLocator": "§1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "The threshold is tuned on TEST_public to maximise F1",
+      "sourceQuote": "to determine the optimal boundary for anomaly segmentation",
+      "sourceLocator": "§2.2.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Second private test set has mixed lighting (as corrected)",
+      "sourceQuote": "mixed lighting test set",
+      "sourceLocator": "§1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Memory bank of 16 normal reference images per category",
+      "sourceQuote": "bank consisting of 16 normal reference images",
+      "sourceLocator": "§2.1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "CLS tokens of all training images, then greedy coreset selection into 16 clusters",
+      "sourceQuote": "coreset selection method as used in Patchcore is applied to",
+      "sourceLocator": "§2.1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Layers 6, 12, 18 and 24",
+      "sourceQuote": "(i.e., layer 6, 12, 18, and 24)",
+      "sourceLocator": "§2.1.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Nearest neighbour per level, then average and upsampling",
+      "sourceQuote": "Finally, these anomaly maps are averaged and upsampled to the original resolution to generate the final anomaly segmentation map",
+      "sourceLocator": "§2.1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "DINOv2 ViT-L/14, 24 layers, about 300 M parameters",
+      "sourceQuote": "24 transformer layers and approximately 300 million parameters",
+      "sourceLocator": "§2.1.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Shorter side 672 px, Sheet Metal 448 px",
+      "sourceQuote": "shorter side is resized to 672 pixels while preserving the",
+      "sourceLocator": "§2.1.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Runs on one 24 GB GPU, e.g. RTX 3090",
+      "sourceQuote": "allows our method to run entirely on a single 24GB GPU",
+      "sourceLocator": "§2.1.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Foreground extraction only for Vial and Wallplugs",
+      "sourceQuote": "For the Vial and Wallplugs categories, we further enhance segmentation performance by extracting foreground features",
+      "sourceLocator": "§2.1.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 1: first principal component as the direction of largest variance",
+      "sourceQuote": "denotes the normalized feature matrix, and",
+      "sourceLocator": "§2.2.1, Eq. 1 (read on the rendered page)",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Eq. 2: projection values above tau give the initial mask",
+      "sourceQuote": "we binarize the projection values based on a predefined threshold",
+      "sourceLocator": "§2.2.1, Eq. 2 (read on the rendered page)",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 3: invert when the masked region has the lower median variance",
+      "sourceQuote": "If the variance of the foreground region is lower than that of the background region, it suggests a potential misclassification, and we invert the mask accordingly",
+      "sourceLocator": "§2.2.1, Eq. 3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eq. 4: dilation, then closing",
+      "sourceQuote": "By combining dilation and erosion, we eliminate holes and smooth the boundaries",
+      "sourceLocator": "§2.2.1, Eq. 4 (read on the rendered page)",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "One component, tau = 1.0, 3x3 kernel",
+      "sourceQuote": "we set the number of PCA components to 1, the threshold",
+      "sourceLocator": "§2.2.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Fabric and Walnuts: closed regions are filled; reason as corrected",
+      "sourceQuote": "cases where the central pattern is entirely normal while anomalies exist only at the edges",
+      "sourceLocator": "§2.1.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "F1 as harmonic mean of precision and recall, Eq. 5",
+      "sourceQuote": "combines precision and recall by computing their harmonic mean",
+      "sourceLocator": "§2.2.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "C1: fully training-free, competitive on both test sets",
+      "sourceQuote": "Our method achieves competitive results on both test sets of the MVTec AD 2 dataset",
+      "sourceLocator": "Abstract",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "C2: coreset selection rather than random sampling reduces false positives",
+      "sourceQuote": "selecting reference images using a greedy coreset selection strategy rather than random sampling",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "C3 quote",
+      "sourceQuote": "we innovatively propose an adaptive background mask generation technique",
+      "sourceLocator": "§2.2.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Table 2 means 3.7/3.4 ... 21.8/9.0 ... 47.8/43.2",
+      "sourceQuote": "Mean 3.7 / 3.4 18.1 / 16.7 19.2 / 16.7 15.4 / 8.0 21.8 / 9.0 17.7 / 8.7 10.9 / 9.5 47.8 / 43.2",
+      "sourceLocator": "Table 2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Fruit Jelly on TEST_priv: MSFlow 47.6, SuperAD 41.3",
+      "sourceQuote": "47.6 / 38.1 25.1 / 23.0 17.9 / 17.2 41.3 / 40.9",
+      "sourceLocator": "Table 2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Normal regions have near neighbours, anomalies do not",
+      "sourceQuote": "normal regions in the test image tend to find similar regions among the reference images, while anomalous regions lack such matches",
+      "sourceLocator": "§2.1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "PCA on shallow layers with threshold 1 separates foreground and background",
+      "sourceQuote": "shallow layers of DINOv2, with a threshold set to 1, effectively separates foreground and background regions",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "False positives on air bubbles in Fruit Jelly",
+      "sourceQuote": "which often do not match the bubble patterns in the fixed memory bank of normal features",
+      "sourceLocator": "§4.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Missed dark and blurred objects under reflections and scattering (as corrected)",
+      "sourceQuote": "can diminish the perceived abnormality of dark objects",
+      "sourceLocator": "§4.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "False positives on specular highlights in Vial and Can",
+      "sourceQuote": "False positives on specular highlights",
+      "sourceLocator": "§4.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Missing-type anomalies in Sheet Metal and Vial resemble the background",
+      "sourceQuote": "difficult to detect due to their high visual similarity with the background",
+      "sourceLocator": "§4.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "TEST_public F1 Can 0.18, Wallplugs 19.19",
+      "sourceQuote": "77.90 19.19",
+      "sourceLocator": "Table 1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "TEST_priv Can 17.3 and Wallplugs 13.7",
+      "sourceQuote": "Can 0.3 / 0.1 0.1 / 0.1 0.1 / 0.1 0.8 / 0.1 5.0 / 0.1 0.6 / 0.1 0.4 / 0.1 17.3 / 1.9",
+      "sourceLocator": "Table 2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Wallplugs: false detections in the background",
+      "sourceQuote": "its highly complex and diverse patterns",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "AU-ROC can be dominated by larger defects",
+      "sourceQuote": "can be dominated by larger defects, thus failing to accurately reflect",
+      "sourceLocator": "§2.2.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Baselines are those listed in the data set paper",
+      "sourceQuote": "other approaches listed in the MVTec AD 2 dataset paper",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "EfficientAD 58.7% and PatchCore 53.8% AU-PRO0.05, below 30% on Can and Rice",
+      "sourceQuote": "only 58.7% and 53.8%, respectively",
+      "sourceLocator": "§1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "MSFlow falls by 51.1% on the mixed set",
+      "sourceQuote": "performance degradation of 51.1% in AU-PRO",
+      "sourceLocator": "§1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "\"consistently outperforms previous methods\"",
+      "sourceQuote": "our method, SuperAD, consistently outperforms previous methods",
+      "sourceLocator": "§3.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Relies heavily on DINOv2",
+      "sourceQuote": "Our approach relies heavily on the powerful feature extraction capabilities of DINOv2",
+      "sourceLocator": "§4.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "PatchCore introduces greedy coreset selection",
+      "sourceQuote": "introduces a greedy coreset selection mechanism",
+      "sourceLocator": "§2.1.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "DMAD: normal bank and expandable anomaly bank",
+      "sourceQuote": "constructing a normal memory bank and an expandable anomaly memory bank",
+      "sourceLocator": "§2.1.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "PaDiM: multivariate Gaussian per location",
+      "sourceQuote": "using a multivariate Gaussian distribution",
+      "sourceLocator": "§2.1.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Text F1 47.18% and 42.51%",
+      "sourceQuote": "dataset and 42.51% on the",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "AucPro0.05 60.51% and 58.37%",
+      "sourceQuote": "the score is 58.37%",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "ClassF1 70.2% and 74.4%",
+      "sourceQuote": "model achieved ClassF1 scores of 70.2% and 74.4% on the",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Table 1 means 76.71 and 39.42",
+      "sourceQuote": "76.71 39.42",
+      "sourceLocator": "Table 1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c047",
+      "claim": "The Table 2 entries average 47.75 and 43.2, which fits Table 2 and not the §3.1 text",
+      "sourceQuote": "Mean 3.7 / 3.4 18.1 / 16.7 19.2 / 16.7 15.4 / 8.0 21.8 / 9.0 17.7 / 8.7 10.9 / 9.5 47.8 / 43.2",
+      "sourceLocator": "Table 2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true,
+      "note": "Recomputed: 382.0/8 = 47.75; 345.6/8 = 43.20. Contradiction with 47.18 / 42.51 confirmed; cause not stated."
+    },
+    {
+      "id": "c048",
+      "claim": "TEST_public, where the threshold is tuned, scores lower than TEST_priv",
+      "sourceQuote": "76.71 39.42",
+      "sourceLocator": "Table 1 against Table 2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true,
+      "note": "39.42 against 47.8 in the mean; Can 0.18 against 17.3; Fabric 28.22 against 77.4."
+    },
+    {
+      "id": "c049",
+      "claim": "The sign of the principal component is arbitrary; Eq. 3 corrects the side, not the threshold",
+      "sourceQuote": "we binarize the projection values based on a predefined threshold",
+      "sourceLocator": "§2.2.1, Eqs. 1-3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true,
+      "note": "v and -v both solve Eq. 1. Synthetic object/background features: overlap with the object 0.98 for one sign and 0.40 after inversion for the other."
+    },
+    {
+      "id": "c050",
+      "claim": "The method needs the labelled TEST_public for its threshold, so it is not label-free",
+      "sourceQuote": "to determine the optimal boundary for anomaly segmentation",
+      "sourceLocator": "§2.2.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true,
+      "note": "Follows: F1 needs labels."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c051",
+      "claim": "TEST_priv and TEST_priv,mix (server-scored, mixed lighting)",
+      "location": "Setting",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "mixed lighting test set",
+      "sourceLocator": "§1.2",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true,
+      "note": "Only the second set has mixed lighting.",
+      "proposedFix": "Say so.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2025-superad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c052",
+      "claim": "interiors are filled because anomalies occur only at the edges",
+      "location": "Core idea; Assumptions 5",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "cases where the central pattern is entirely normal while anomalies exist only at the edges",
+      "sourceLocator": "§2.1.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true,
+      "note": "The paper speaks of cases in which the centre of an anomalous region looks normal, so the detection marks only its rim. The note turned this into a property of the two categories.",
+      "proposedFix": "Give the case and the example.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2025-superad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c053",
+      "claim": "misses of light-coloured reflections and blurred objects",
+      "location": "Failure regime",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "can diminish the perceived abnormality of dark objects",
+      "sourceLocator": "§4.3",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true,
+      "note": "The reflections are the cause; the missed items are dark or blurred objects.",
+      "proposedFix": "Reword.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2025-superad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c054",
+      "claim": "DMAD, APRIL-GAN, PaDiM: no registered id",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "using a multivariate Gaussian distribution",
+      "sourceLocator": "§2.1.1",
+      "sourceId": "zhang2025-superad",
+      "quoteVerified": true,
+      "note": "PaDiM is registered as defard2021-padim.",
+      "proposedFix": "Name the id.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2025-superad.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "\"Consistently outperforms\" fails for Fruit Jelly on TEST_priv, and MSFlow is not the best baseline on the mixed set (RD and RD+ 16.7).",
+      "location": null,
+      "sourceQuote": "47.6 / 38.1 25.1 / 23.0 17.9 / 17.2 41.3 / 40.9",
+      "sourceLocator": "Table 2",
+      "sourceId": "zhang2025-superad",
+      "proposedFix": "Added to C4.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2025-superad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The report gives neither the similarity measure nor the rule for the image-level decision behind ClassF1.",
+      "location": null,
+      "sourceQuote": "model achieved ClassF1 scores of 70.2% and 74.4% on the",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2025-superad",
+      "proposedFix": "Added to the uncertain list.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2025-superad.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Scores on TEST_public are far below those on TEST_priv without comment.",
+      "location": null,
+      "sourceQuote": "76.71 39.42",
+      "sourceLocator": "Tables 1 and 2",
+      "sourceId": "zhang2025-superad",
+      "proposedFix": "Added to the uncertain list.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/zhang2025-superad.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "All pages read, equations and both tables read as rendered pages; nearest-neighbour score, PCA mask sign and table means recomputed. Findings describe the note before correction. The report names no code repository."
+}

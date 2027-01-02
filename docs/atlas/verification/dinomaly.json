@@ -1,0 +1,464 @@
+{
+  "slug": "dinomaly",
+  "kind": "model",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "5b16d5bc71c7df3e9e77579d9a108dacd9cea2693c9ab03700f67b13bcb1694f",
+  "sources": [
+    {
+      "id": "guo2025-dinomaly",
+      "cacheFile": "docs/papers/.cache/guo2025-dinomaly.txt",
+      "cacheHash": "5e067c6ed288493bb5f85b4fd7de7745c6d558413a4425f8b2a338ca35fedb2a"
+    },
+    {
+      "id": "guo2025-dinomaly",
+      "cacheFile": "docs/papers/.cache/guo2025-dinomaly.pdf",
+      "cacheHash": "07d1e3459ad6942e91cec0627b4b51527c280082643b0bdc7c467dc8aab31ba9"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.txt",
+      "cacheHash": "39492f106201fc1faebe7b4253e1cc733824deb04a00bd630ca88079d7d9db0e"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.html",
+      "cacheHash": "7942eafba1efe8c7ba263eb633da731450a38b8f9de77216392d361c66fa8ce6"
+    },
+    {
+      "id": "oquab2023-dinov2",
+      "cacheFile": "docs/papers/.cache/oquab2023-dinov2.pdf",
+      "cacheHash": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+    },
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.txt",
+      "cacheHash": "2f32041ec693bcfc207a3f7293875f5cfa7069bb87755ee76c68bb1459703e5f"
+    },
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.html",
+      "cacheHash": "5fd89c0c4b8298985e98cb4c5af88a6c5c113778addea9de99b1b0c12b502348"
+    },
+    {
+      "id": "darcet2023-registers",
+      "cacheFile": "docs/papers/.cache/darcet2023-registers.pdf",
+      "cacheHash": "e7b94bffc68d851322d799a8be387fc8b36d53f9e6cc757bac511305acd60776"
+    },
+    {
+      "id": "deng2022-reverse-distillation",
+      "cacheFile": "docs/papers/.cache/deng2022-reverse-distillation.txt",
+      "cacheHash": "e88dc85d59d6d645cfebb74a90ff681b550a84ef49acf6c6333860bc97e31c9c"
+    },
+    {
+      "id": "deng2022-reverse-distillation",
+      "cacheFile": "docs/papers/.cache/deng2022-reverse-distillation.pdf",
+      "cacheHash": "fae710735be6abc8615d5ffc1105951d1b93e1a17eb3f6f9db981f867fb42952"
+    },
+    {
+      "id": "you2022-uniad",
+      "cacheFile": "docs/papers/.cache/you2022-uniad.txt",
+      "cacheHash": "37014ea949a1ce9b3faea4004a99f8a63f5d2b341e57960b2667507cf86df186"
+    },
+    {
+      "id": "you2022-uniad",
+      "cacheFile": "docs/papers/.cache/you2022-uniad.pdf",
+      "cacheHash": "ecb5b3ade08e75f65d37759203a03062da30023e7d91f15061e763c7256733d3"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 35,
+    "derived": 5,
+    "mismatch": 2,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "One model for all classes, trained on normal images only",
+      "sourceQuote": "anomaly detection (MUAD)",
+      "sourceLocator": "§1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Frozen ViT encoder, bottleneck, 8-layer decoder that reconstructs encoder features",
+      "sourceQuote": "The bottleneck is a simple",
+      "sourceLocator": "§3.1, Fig. 2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Over-generalisation as the problem to restrain",
+      "sourceQuote": "problem. Generalization ability is a merit of neural net",
+      "sourceLocator": "§3.2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Four elements NB, LA, LC, LL",
+      "sourceQuote": "NB: Noisy Bottleneck. LA: Linear Attention. LC: Loose Constraint (2",
+      "sourceLocator": "Table 3 caption",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "ViT-Base/14, DINOv2 with registers",
+      "sourceQuote": "pretrained by DINOv2-Register [7] as the encoder of Dino",
+      "sourceLocator": "§2, App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "4 register tokens",
+      "sourceQuote": "of DINOv2 that employs 4 extra register tokens",
+      "sourceLocator": "App. C",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Resize 448, centre crop 392, 28x28 tokens",
+      "sourceQuote": "R4482 -C3922",
+      "sourceLocator": "§4.1, App. B, Table A1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Middle 8 layers for ViT-Base and ViT-Small; 4, 6, ..., 18 for ViT-Large",
+      "sourceQuote": "the middle 8 layers of 12-layer ViT-Base are used",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Dropout 0.2, and 0.4 on Real-IAD and Uni-Medical",
+      "sourceQuote": "rate for Uni-Medical is increased to 0.4",
+      "sourceLocator": "App. B, D",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "MLP with dropout before, between and after; eight layers added at the input",
+      "sourceQuote": "The framework of Dinomaly, built by simple and pure Transformer building blocks",
+      "sourceLocator": "Fig. 2, rendered page 3",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Decoder of 8 blocks for every encoder size",
+      "sourceQuote": "The decoder always contains 8 layer",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Two groups of encoder layers, compared as sums",
+      "sourceQuote": "Loose Constraint (2",
+      "sourceLocator": "§3.4, Figs. 2, 4e",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 3, linear attention; phi usually elu + 1; O(Nd^2) against O(N^2 d)",
+      "sourceQuote": "ally ϕ(x) = elu(x) + 1), we can change the computation",
+      "sourceLocator": "§3.3, Eq. 3, rendered page 5",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Linear attention cannot focus, so a position is not simply copied",
+      "sourceQuote": "reducing the chance of passing identical information of un",
+      "sourceLocator": "§3.3",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Eqs. 4-6, loose loss; gradient of the easiest k % scaled to one tenth; mean over the groups",
+      "sourceQuote": "denotes shrink the gradient to one-tenth of",
+      "sourceLocator": "§3.4, Eqs. 4-6, rendered page 5",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Anomaly map: upsampled cosine distance, mean over the groups; evaluated at 256x256; image score mean of the top 1 %",
+      "sourceQuote": "The mean of the top 1% pixels in an anomaly map is used",
+      "sourceLocator": "App. B, App. C",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "10,000, 50,000 and 5,000 iterations",
+      "sourceQuote": "50,000 iterations for Real-IAD under MUAD setting",
+      "sourceLocator": "§4.1, App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "StableAdamW with AMSGrad, 2e-3 after 100 iterations, cosine to 2e-4, weight decay 1e-4",
+      "sourceQuote": "from 0 to 2e-3 in the first 100 iterations and cosine an",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "k from 0 to 90 % in 1,000 iterations, 500 class-separated",
+      "sourceQuote": "in Equation 5 linearly rises from 0% to 90% in the first",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "F1-max at the optimal threshold; no validation split described; one seed",
+      "sourceQuote": "with random seed=1 with cuda deterministic for invariable",
+      "sourceLocator": "§4.1, App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Multi-class table, 15 values",
+      "sourceQuote": "99.6        99.8        99.0       98.4       69.3      69.2       94.8",
+      "sourceLocator": "Table 1, rendered page 6",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "148.0M, 104.7G MACs, 58.1, 153.6 and 24.2 images per second, RTX 3090, batch 16",
+      "sourceQuote": "148.0M",
+      "sourceLocator": "Table 4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Loss taken from ReContrast",
+      "sourceQuote": "ply borrow the hard-mining global cosine loss [14]",
+      "sourceLocator": "§3.4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Dropout in place of designed pseudo-anomalies or jitter",
+      "sourceQuote": "Dropout is more robust to the noisy scale hyperparameter",
+      "sourceLocator": "§1, App. C",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "MVTec AD ablation 98.41, 62.96, 92.95 to 99.60, 69.29, 94.79",
+      "sourceQuote": "98.41          99.09              97.41           97.18          62.96         63.82           92.95",
+      "sourceLocator": "Table 3, rendered page 7",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "VisA ablation 95.81, 47.88, 93.43 to 98.73, 53.23, 94.50",
+      "sourceQuote": "95.81",
+      "sourceLocator": "Table A4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Compared values of MambaAD, ReContrast and RD4AD",
+      "sourceQuote": "94.6        96.5        95.2       96.1       48.6      53.8       91.1",
+      "sourceLocator": "Table 1, rendered page 6",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Most compared values from the ADer benchmark",
+      "sourceQuote": "drawn from a benchmark paper ADer [66]",
+      "sourceLocator": "App. B",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Five seeds: 99.60±0.03, 68.88±0.25, 94.65±0.09",
+      "sourceQuote": "99.60±0.03",
+      "sourceLocator": "Table A12",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "One model per class: 99.7, 98.9, 92.0 and AUPRO 95.0, 95.1, 95.1",
+      "sourceQuote": "Performance under conventional class-separated UAD setting",
+      "sourceLocator": "Table 2, rendered page 7",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Semantic anomalies, zero-shot, few-shot and noisy training out of scope",
+      "sourceQuote": "It is not suitable for semantic AD",
+      "sourceLocator": "App. A, G",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Centre crop can make border anomalies unreachable",
+      "sourceQuote": "background, which can also cause unreachable anomalies at",
+      "sourceLocator": "App. C",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Compute cost of Vision Transformers named as a limitation",
+      "sourceQuote": "Vision Transformers are known for their high computation",
+      "sourceLocator": "App. G",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "ViT-Small at 280x280: 37.4M, 14.5G MACs, AUPRO 93.4 and 90.9",
+      "sourceQuote": "14.5G",
+      "sourceLocator": "Table A11",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "incoming relation dinov2 feeds_into dinomaly (confidence high); prerequisites vit, attention-mechanism, knowledge-distillation",
+      "sourceQuote": "pretrained by DINOv2-Register [7] as the encoder of Dino",
+      "sourceLocator": "§2, App. B, Table A1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "Without a denominator the output grows with the number of tokens",
+      "sourceQuote": "ally ϕ(x) = elu(x) + 1), we can change the computation",
+      "sourceLocator": "Eq. 3",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "Run with random Q, K, V: rms 1279 at N = 196 and 2375 at N = 784; normalised 0.08 and 0.03."
+    },
+    {
+      "id": "c017",
+      "claim": "The rule changes the gradient, not the loss value",
+      "sourceQuote": "denotes shrink the gradient to one-tenth of",
+      "sourceLocator": "Eq. 5",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "Run: equal loss for k = 0, 0.3, 0.5, 0.9."
+    },
+    {
+      "id": "c018",
+      "claim": "loose_loss and its printed values",
+      "sourceQuote": "denotes shrink the gradient to one-tenth of",
+      "sourceLocator": "Eqs. 4-6",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "Run as printed: True [0.1 0.1 1.]. Loss and gradient equal to the official loss function for k = 0 and 0.5; for k = 0.3 and 0.9 the integer rounding of the number of easy positions differs by one of 300, the loss value stays equal. Gradient confirmed by finite differences at k = 0 (1.3e-10). Zero decoder features stay finite."
+    },
+    {
+      "id": "c026",
+      "claim": "148.0M includes the frozen encoder",
+      "sourceQuote": "148.0M",
+      "sourceLocator": "Table 4",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "Own count: encoder 86.6M, bottleneck 4.7M, 8 decoder blocks 56.7M, together 148.0M."
+    },
+    {
+      "id": "c035",
+      "claim": "Pixel AUROC 98 to 99 beside pixel AP 43 to 69",
+      "sourceQuote": "99.6        99.8        99.0       98.4       69.3      69.2       94.8",
+      "sourceLocator": "Table 1",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "98.4, 98.7, 98.8 and 69.3, 53.2, 42.8."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c041",
+      "claim": "Official code facts: blocks 2-9, mean instead of sum, hidden width 4d, MLP ratio 4, tokens removed before loss and map, group order, linear-attention denominator, one threshold per group, 5x5 Gaussian sigma 4, AUPRO to 0.3, cropped masks, batch 16, ImageNet normalisation, clipping 0.1, 1,000-iteration rise in the class-separated scripts; anomalib defaults; licences; README weights",
+      "location": "Architecture; Inference; Training; Implementations",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Not statements of the paper, and the page marks each as code. Read in uad.py, vision_transformer.py, utils.py, dataset.py, the training scripts and README at commit 1f252be and in anomalib at 9d1753d; all correct.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API and the files at the pinned commits, 2027-01-02",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c042",
+      "claim": "before correction: \"It uses no synthetic anomalies\"",
+      "location": "Motivation",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "in Dinomaly can be explained as pseudo feature anomaly",
+      "sourceLocator": "§3.2",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "The paper uses no synthetic defects, but reads the dropout as a pseudo-anomaly in feature space.",
+      "proposedFix": "corrected on the page",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c043",
+      "claim": "before correction: \"Needs a Vision Transformer of 148M parameters\"",
+      "location": "Limitations",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "match different application scenarios",
+      "sourceLocator": "App. C, Table A11",
+      "sourceId": "guo2025-dinomaly",
+      "quoteVerified": true,
+      "note": "Only the default model; smaller encoders and inputs are reported.",
+      "proposedFix": "corrected on the page",
+      "resolution": {
+        "status": "fixed",
+        "ref": "corrected on the page before commit (wave 15)",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Papers read as text and as rendered pages; snippet run as printed against an independent implementation. Mismatch entries describe the page before correction. Back link to the reverse-distillation comparison added (wording of that page's verifier)."
+}

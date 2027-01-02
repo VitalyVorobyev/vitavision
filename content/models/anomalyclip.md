@@ -34,8 +34,8 @@ sources:
     drops after 9; the page follows the figure.
 
     No relations authored here. The clip -> anomalyclip feeds_into edge is
-    forward from clip and must be authored on the clip page; WinCLIP has no
-    page yet.
+    forward from clip and is authored on the clip page; the winclip page
+    hosts the comparison.
 implementations:
   - role: official
     repo: https://github.com/zqhang/AnomalyCLIP

@@ -1,0 +1,715 @@
+{
+  "slug": "fucka2026-anomalyvfm",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "1408d0dd8a7b87e10ebd4d8c346f4719b6ce4f9a244aaef0e22dd788c332bdc6",
+  "sources": [
+    {
+      "id": "fucka2026-anomalyvfm",
+      "cacheFile": "docs/papers/.cache/fucka2026-anomalyvfm.txt",
+      "cacheHash": "7109e6d71683fd1f26b739f632c0b27e615e7f2555b8ad992bf041634343a022"
+    },
+    {
+      "id": "fucka2026-anomalyvfm",
+      "cacheFile": "docs/papers/.cache/fucka2026-anomalyvfm.html",
+      "cacheHash": "1ccc0b190e0a8c6a0135ec958666e40980580267523560029dcbd7c023cbcafb"
+    },
+    {
+      "id": "fucka2026-anomalyvfm",
+      "cacheFile": "docs/papers/.cache/fucka2026-anomalyvfm.pdf",
+      "cacheHash": "67b53128ee85ec36e1a1c07e109a5b623bd304cc31ef12c604fd6ac2b30fd339"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 72,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Zero-shot detection without in-domain training images",
+      "sourceQuote": "abnormal regions in the image without access to any in-",
+      "sourceLocator": "Abstract",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "768x768 input for RADIO",
+      "sourceQuote": "the input images are resized to 768 × 768 for training",
+      "sourceLocator": "§5.2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Nine industrial data sets",
+      "sourceQuote": "MVTec AD [4], VisA [90], BTAD [49], MPDD [28], Real-",
+      "sourceLocator": "§5.1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Nine medical data sets",
+      "sourceQuote": "ClinicDB [5], ColonDB [64], Kvasir [29], Endo [23] and",
+      "sourceLocator": "§5.1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Metrics follow AdaCLIP",
+      "sourceQuote": "TN3K [21] were used. The evaluation metrics follow Ada-",
+      "sourceLocator": "§5.1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Competitors trained on VisA or MVTec AD test sets",
+      "sourceQuote": "set and are trained on the MVTec AD test set when evalu-",
+      "sourceLocator": "§5.1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "AnomalyVFM trained only on generated data",
+      "sourceQuote": "solely on automatically generated data",
+      "sourceLocator": "§5.1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Two reasons for the VFM gap",
+      "sourceQuote": "in existing auxiliary anomaly detection datasets and (ii)",
+      "sourceLocator": "Abstract",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "FLUX as generator",
+      "sourceQuote": "FLUX model [37] is used in all experiments unless stated",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Prompt template",
+      "sourceQuote": "A close-up photo of [Object] for",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "100 objects, 50 backgrounds from an LLM",
+      "sourceQuote": "ground class from a list of 100 objects and",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "IS-Net foreground mask",
+      "sourceQuote": "pretrained salient object segmentation network IS-Net [53]",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Uniform width and height",
+      "sourceQuote": "and height are uniformly sampled according to the desired",
+      "sourceLocator": "§3, Eq. 2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "RePaint-style inpainting, no inpainting model",
+      "sourceQuote": "No inpainting-specific models are used; instead, the",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "DINOv2 features, cosine distance",
+      "sourceQuote": "pared using cosine distance, obtaining a distance map Md",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "D is the maximum of M_d; M binarised at T",
+      "sourceQuote": "The mask is binarised according to a threshold T to ob-",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Accepted if D exceeds T",
+      "sourceQuote": "the distance D exceeds a set threshold T",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "LoRA on query, value and output projection",
+      "sourceQuote": "the query, value, and output projection layers, as shown",
+      "sourceLocator": "§4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "LoRA rank 64",
+      "sourceQuote": "equal to 64. The extracted features f from the final block",
+      "sourceLocator": "§4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Decoder: two blocks of conv, GroupNorm, ReLU, bilinear upsampling",
+      "sourceQuote": "a GroupNorm layer [75], a ReLU activation function, and a",
+      "sourceLocator": "§4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Last conv gives mask and confidence",
+      "sourceQuote": "is used to output both the output anomaly segmentation map",
+      "sourceLocator": "§4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "[CLS] to linear layer for the image score",
+      "sourceQuote": "backbone are input into a simple linear layer, which pre-",
+      "sourceLocator": "§4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 3: L1 + beta focal",
+      "sourceQuote": "Lbase is a combination of Focal loss and L1 loss, follow-",
+      "sourceLocator": "§4, Eq. 3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "beta = 5",
+      "sourceQuote": "where β is equal to 5. Additionally, to better handle the",
+      "sourceLocator": "§4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Eq. 4 with C = 1 + exp(c), alpha = 0.1",
+      "sourceQuote": "where C is defined as C = 1 + exp(c)",
+      "sourceLocator": "§4, Eq. 4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "500 iterations, batch 32, AdamW",
+      "sourceQuote": "generated data. AnomalyVFM is trained for 500 iterations",
+      "sourceLocator": "§5.2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "RADIOv2.5 ViT-L, patch 16",
+      "sourceQuote": "The RADIOv2.5 [56] ViT-L with a",
+      "sourceLocator": "§5.2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Few-shot: 50 more iterations",
+      "sourceQuote": "50 iterations using a few normal samples. We have chosen",
+      "sourceLocator": "§5.5",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Main contribution",
+      "sourceQuote": "As our main contribution, we introduce AnomalyVFM,",
+      "sourceLocator": "§1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Secondary contribution",
+      "sourceQuote": "As our secondary contribution, we propose a scal-",
+      "sourceLocator": "§1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "94.1% average image-level AUROC, 3.3 points above previous",
+      "sourceQuote": "average image-level AUROC of 94.1%",
+      "sourceLocator": "Abstract",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "0.9 p.p. pixel-level AUROC",
+      "sourceQuote": "points (p. p.) in image-level AUROC and 0.9 p. p. in pixel-",
+      "sourceLocator": "§1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Medical transfer without fine-tuning",
+      "sourceQuote": "even though it was not",
+      "sourceLocator": "§1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "+6.1 image, +10.7 pixel on average",
+      "sourceQuote": "is improved by 6.1 p. p. and the pixel-level AUROC is im-",
+      "sourceLocator": "§5.3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "2- and 4-shot VisA: INP-Former 94.6 / 96.4, AnomalyVFM 94.2 / 94.5",
+      "sourceQuote": "AnomalyVFM 97.2 97.9 98.2 93.8 94.2 94.5",
+      "sourceLocator": "Table 4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "No foreground selection: -1.4 and -5.8",
+      "sourceQuote": "No Foreground Selection -1.4 -0.8 -5.8 -12.3",
+      "sourceLocator": "Table 5",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Rejection about 30%",
+      "sourceQuote": "a threshold. At the default setting, the rejection rate is ap-",
+      "sourceLocator": "Supplementary §E",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "No filtering: -3.8 and -14.6",
+      "sourceQuote": "No Filtering -3.8 -2.7 -14.6 -18.7",
+      "sourceLocator": "Table 5",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Generators failed on medical images",
+      "sourceQuote": "failed to output realistic",
+      "sourceLocator": "Supplementary §A",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Rectangles 50-350 px on 1024x1024",
+      "sourceQuote": "generating images of dimension 1024 × 1024. The filtering",
+      "sourceLocator": "§5.2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "2.52% against 4.39% anomalous area",
+      "sourceQuote": "(on average, they account for 2.52% of the image). In con-",
+      "sourceLocator": "Supplementary §D",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Object tags of the test sets excluded by hand",
+      "sourceQuote": "and excluded any tags that were included in the evaluation",
+      "sourceLocator": "Supplementary §B",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Published list still has \"smooth ceramic tile\"",
+      "sourceQuote": "smooth ceramic tile",
+      "sourceLocator": "Supplementary Table 5",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Published list still has \"stone tile\" and \"smooth wood plank\"",
+      "sourceQuote": "smooth wood plank",
+      "sourceLocator": "Supplementary Table 5",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "About one day on an A100 for generation, two hours for training",
+      "sourceQuote": "day on an A100 GPU, whereas model training requires only",
+      "sourceLocator": "Supplementary §A",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Trails AdaCLIP in pixel-level F1-max",
+      "sourceQuote": "ROC. In terms of pixel-level F1-Max, it trails behind Ada-",
+      "sourceLocator": "§5.4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Some images without anomalies pass the filter",
+      "sourceQuote": "without anomalies still pass through. Some examples of this",
+      "sourceLocator": "Supplementary §B",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Synthetic data does not change VLM methods much",
+      "sourceQuote": "not significantly alter the results. This indicates that VLM",
+      "sourceLocator": "Supplementary §C",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Rank 32: -0.3 / -0.3",
+      "sourceQuote": "LoRA Rank 64 → 32 -0.3 0.0 -0.3 +0.4",
+      "sourceLocator": "Supplementary Table 3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Rank 128: 0.0 / -0.3",
+      "sourceQuote": "LoRA Rank 64 → 128 0.0 +0.1 -0.3 -0.2",
+      "sourceLocator": "Supplementary Table 3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "T = 0.3",
+      "sourceQuote": "threshold, T , is set to 0.3 in all experiments. A synthetic",
+      "sourceLocator": "§5.2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Image-level robust to T, pixel-level less",
+      "sourceQuote": "pixel-level AUROC is more reliant on a correct choice of",
+      "sourceLocator": "Supplementary §E",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "100, 500, 1000 and 10000 images",
+      "sourceQuote": "we have tried several different quantities: 100, 500, 1,000,",
+      "sourceLocator": "Supplementary §E",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "20 tags similar to training on MVTec AD",
+      "sourceQuote": "with 20 [Object] tags is similar to the performance when",
+      "sourceLocator": "Supplementary §E",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "ViT-B -1.8 / -1.2",
+      "sourceQuote": "ViT-L → ViT-B -1.8 -1.9 -1.2 -2.5",
+      "sourceLocator": "Supplementary Table 3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "ViT-H -0.6 / -0.8 in the table",
+      "sourceQuote": "ViT-L → ViT-H -0.6 -0.4 -0.8 -2.3",
+      "sourceLocator": "Supplementary Table 3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "345.8 M parameters, 35.4 M trainable",
+      "sourceQuote": "A100 GPU and has 345.8 million parameters. Out of these",
+      "sourceLocator": "§6",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "20.5 ms against 82.4 and 208.5 ms on an A100",
+      "sourceQuote": "208.5 82.4 20.5",
+      "sourceLocator": "Table 6",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "EfficientAD timing protocol",
+      "sourceQuote": "EfficientAD [2] was used to calculate them. AnomalyVFM",
+      "sourceLocator": "§6",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "dinov2, dinov3: none (interchangeable backbone)",
+      "sourceQuote": "it can be applied to any pretrained VFM with a transformer",
+      "sourceLocator": "§1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "clip: none (method family, not the model)",
+      "sourceQuote": "State-of-the-art zero-shot approaches [9, 54, 85] use vi-",
+      "sourceLocator": "§1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "anomalyclip, winclip: peers, no edge without a page",
+      "sourceQuote": "outperforms the next best method",
+      "sourceLocator": "§5.4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "[8] is SAA with GroundingDINO and SAM",
+      "sourceQuote": "SAA [8] uses the GroundingDINO [44]",
+      "sourceLocator": "§2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "[9, 50] tuned VFMs directly with suboptimal results",
+      "sourceQuote": "VFMs directly on an auxiliary dataset, but achieved subop-",
+      "sourceLocator": "§2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "[9] appended only an MLP",
+      "sourceQuote": "detection have only appended a simple MLP on top of",
+      "sourceLocator": "§4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "patchcore: none (benchmark row)",
+      "sourceQuote": "PatchCore [60]CVPR’22",
+      "sourceLocator": "Table 4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "DRAEM started the synthesis line",
+      "sourceQuote": "the past few years. The field was started by DRÆM [79],",
+      "sourceLocator": "§2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "AdaLN -0.7 / -2.9",
+      "sourceQuote": "LoRA [24] → AdaLN [41] -0.7 -1.0 -2.9 -1.9",
+      "sourceLocator": "Table 5",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "VPT -1.0 / -0.5",
+      "sourceQuote": "LoRA [24] → VPT [30] -1.0 +1.2 -0.5 +4.0",
+      "sourceLocator": "Table 5",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "No confidence loss -0.6 / -2.0",
+      "sourceQuote": "No Confidence Loss -0.6 -0.1 -2.0 -6.3",
+      "sourceLocator": "Table 5",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "204 anomalies, 4,596 combinations",
+      "sourceQuote": "No. of object background combinations",
+      "sourceLocator": "Supplementary Table 2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "MVTec AD has 73 anomaly types",
+      "sourceQuote": "(e.g. MVTec AD [4] contains 73 different anomaly types)",
+      "sourceLocator": "Supplementary §D",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Image-level scores on three medical sets, pixel-level on the other six",
+      "sourceQuote": "Table 3. Comparisons of zero-shot anomaly detection methods on medical datasets.",
+      "sourceLocator": "Table 3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "HeadCT, BrainMRI, BR35H; ISIC, ClinicDB, ColonDB, Kvasir, Endo, TN3K, read on the rendered page."
+    },
+    {
+      "id": "c019",
+      "claim": "Accepted exactly when the mask is not empty",
+      "sourceQuote": "The maximum value of Md is obtained as the distance score",
+      "sourceLocator": "§3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "max M_d > T iff some pixel exceeds T; checked on 2000 random maps."
+    },
+    {
+      "id": "c028",
+      "claim": "The weight never falls below 1; minimum at C = alpha/L_base or C to 1",
+      "sourceQuote": "dence map predicted by the decoder, and α is equal to 0.1",
+      "sourceLocator": "§4",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "d/dC (L C - alpha log C) = 0 gives C = alpha/L; C > 1. Confirmed numerically for L = 0.01, 0.05, 0.099, 0.1, 0.2, 1."
+    },
+    {
+      "id": "c039",
+      "claim": "RADIO: adapters on real data 88.9 image F1-max, full method 87.6",
+      "sourceQuote": "SD stands for Synthetic dataset,",
+      "sourceLocator": "Table 1",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "Row order baseline, SD, FA, both on the rendered page; (93.0, 88.9) is FA only."
+    },
+    {
+      "id": "c050",
+      "claim": "Medical image-level averages: 94.0; FAPrompt 95.0, Bayes-PFL 94.9, AdaCLIP 94.6",
+      "sourceQuote": "AdaCLIP is also trained with auxiliary medical",
+      "sourceLocator": "Table 3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "Average row on the rendered page; recomputed from three rows: 94.03, 95.03, 94.93."
+    },
+    {
+      "id": "c052",
+      "claim": "Pixel F1-max averages 44.3; 51.0, 46.6, 46.0, 45.1",
+      "sourceQuote": "The best performance is colored in red",
+      "sourceLocator": "Table 2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "Average row on the rendered page; column means recomputed from the nine rows agree."
+    },
+    {
+      "id": "c059",
+      "claim": "Fig. 3 axis spans 0.15 to 0.45",
+      "sourceQuote": "Model performance and rejection rate in relation to filtering threshold T",
+      "sourceLocator": "Supplementary Fig. 3",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "Tick labels 0.15 to 0.45 in all three panels."
+    },
+    {
+      "id": "c064",
+      "claim": "The text gives -1.2 pixel-level for ViT-H",
+      "sourceQuote": "model leads to a decrease of 1.8 p. p. in image-level AU-",
+      "sourceLocator": "Supplementary §E",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "The next sentences give 0.6 and 1.2 for the larger model; Table 3 prints -0.8."
+    },
+    {
+      "id": "c080",
+      "claim": "WinCLIP and AdaCLIP pixel cells identical on six of nine data sets; SAA shares DAGM and DTD",
+      "sourceQuote": "Table 2. Comparisons of zero-shot anomaly detection methods on industrial inspection datasets.",
+      "sourceLocator": "Table 2",
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": true,
+      "note": "MVTec AD (88.7, 43.4), VisA (95.5, 37.7), BTAD (92.1, 51.7), KSDD (97.7, 54.5), DAGM (91.5, 57.5), DTD (97.9, 71.6), read on the rendered page."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c079",
+      "claim": "Repository MaticFuc/AnomalyVFM: head 4da96b493a0b, no licence file, details differ from the paper",
+      "location": "Atlas update plan",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "fucka2026-anomalyvfm",
+      "quoteVerified": null,
+      "note": "Read through the GitHub API; the project page link is in the PDF annotations.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API 2027-01-02, MaticFuc/AnomalyVFM@4da96b493a0b",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Corrected before this ledger: FAPrompt leads the medical image-level average; threshold axis to 0.45; rank 128 is 0.0; citations [8], [9], [50]; one threshold T; repository found, no licence; copied pixel-level baseline cells in Table 2; confidence weight never below 1; object tags close to MVTec AD textures; AnomalyCLIP page exists."
+}

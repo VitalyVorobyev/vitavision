@@ -21,6 +21,7 @@ export const narrativeLoaders: Record<string, () => Promise<GeneratedNarrativeMo
   "foundation-models-for-vision": () => import("./content/narratives/foundation-models-for-vision.ts"),
   "four-answers-to-rectification": () => import("./content/narratives/four-answers-to-rectification.ts"),
   "from-seeing-to-acting": () => import("./content/narratives/from-seeing-to-acting.ts"),
+  "learning-only-what-is-normal": () => import("./content/narratives/learning-only-what-is-normal.ts"),
   "local-versus-global-motion": () => import("./content/narratives/local-versus-global-motion.ts"),
   "locate-measure-guide": () => import("./content/narratives/locate-measure-guide.ts"),
   "from-matching-to-rendering": () => import("./content/narratives/from-matching-to-rendering.ts"),

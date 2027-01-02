@@ -21,6 +21,10 @@ relations:
     target: asymmetric-student-teacher
     confidence: medium
     caution: "AST keeps the student-teacher discrepancy score but replaces the distilled teacher with a normalizing flow and drops the student ensemble."
+  - type: feeds_into
+    target: reverse-distillation
+    confidence: medium
+    caution: "Keeps the teacher-student discrepancy as the anomaly signal; the student becomes a decoder fed by a bottleneck code, without an ensemble."
 sources:
   primary: bergmann2020-uninformed-students
   references:

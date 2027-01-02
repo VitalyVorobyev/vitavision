@@ -38,6 +38,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Novel-view synthesis of a static scene from calibrated photos: anisotropic 3D Gaussians are fitted by gradient descent, with cloning, splitting and pruning, and a tile rasteriser blends their projections in depth order.",
       "path": "/atlas/gaussian-splatting"
     },
+    "aanap-image-stitching": {
+      "slug": "aanap-image-stitching",
+      "type": "algorithm",
+      "title": "Adaptive As-Natural-As-Possible Stitching",
+      "summary": "Stitch two images with local homographies in the overlap, linearised homographies outside it and a blend towards a global similarity that limits perspective distortion.",
+      "path": "/atlas/aanap-image-stitching"
+    },
     "apriltag": {
       "slug": "apriltag",
       "type": "algorithm",
@@ -93,6 +100,13 @@ export const contentGraph: ContentGraph = {
       "title": "BRISK",
       "summary": "Keypoints as maxima of the FAST score across an image pyramid, refined in position and scale, each described by 512 brightness comparisons on a rotated and scaled ring pattern and matched by Hamming distance.",
       "path": "/atlas/brisk"
+    },
+    "brown-lowe-panorama-stitching": {
+      "slug": "brown-lowe-panorama-stitching",
+      "type": "algorithm",
+      "title": "Brown–Lowe Panorama Stitching",
+      "summary": "Automatic stitching of unordered photographs from one viewpoint: image pairs are verified from their inlier counts, each image gets one rotation and one focal length, and every panorama is straightened, gain compensated and multi-band blended.",
+      "path": "/atlas/brown-lowe-panorama-stitching"
     },
     "brox-warping-flow": {
       "slug": "brox-warping-flow",
@@ -283,12 +297,26 @@ export const contentGraph: ContentGraph = {
       "summary": "Extract a foreground from a colour image using a single bounding rectangle as the only required input by alternating Gaussian mixture component assignment, GMM parameter re-estimation, and global s-t min-cut on a contrast-weighted MRF — the iteration decreases a Gibbs energy $E(\\alpha, k, \\theta, z) = U + V$ monotonically — then refine the contour with a regularised 1-D $\\alpha$-profile in a $\\pm 6$-pixel border ribbon.",
       "path": "/atlas/grabcut-iterative-segmentation"
     },
+    "alpha-expansion-graph-cuts": {
+      "slug": "alpha-expansion-graph-cuts",
+      "type": "algorithm",
+      "title": "Graph Cuts: Alpha-Expansion and Swap Moves",
+      "summary": "Minimises a multi-label energy of data costs and pairwise smoothness costs by large moves, each found exactly with one minimum cut; for a metric smoothness term the expansion result is within a known factor of the optimum.",
+      "path": "/atlas/alpha-expansion-graph-cuts"
+    },
     "graph-cut-segmentation": {
       "slug": "graph-cut-segmentation",
       "type": "algorithm",
       "title": "Graph-Cut Interactive Segmentation",
       "summary": "Compute the global minimum of a binary region-and-boundary MRF energy as a single s-t min-cut on a pixel graph; user-marked seeds enter as hard constraints, the output is a binary labelling $A : P \\to \\{\\text{obj}, \\text{bkg}\\}$ with topology-free segments.",
       "path": "/atlas/graph-cut-segmentation"
+    },
+    "graphcut-textures": {
+      "slug": "graphcut-textures",
+      "type": "algorithm",
+      "title": "Graphcut Textures",
+      "summary": "Synthesises images and video from a sample by placing patches over the output and cutting each one along a minimum-cost seam, found as a minimum cut that also accounts for earlier seams.",
+      "path": "/atlas/graphcut-textures"
     },
     "guided-filter": {
       "slug": "guided-filter",
@@ -521,6 +549,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Region detector: connected regions darker or brighter than their whole boundary whose area changes least over a range of grey-level thresholds, each given by a seed pixel and a threshold.",
       "path": "/atlas/mser"
     },
+    "multiband-blending": {
+      "slug": "multiband-blending",
+      "type": "algorithm",
+      "title": "Multiband Blending",
+      "summary": "Join registered images band by band on Laplacian pyramids, weighted by a Gaussian pyramid of a mask, so that every octave gets its own transition width.",
+      "path": "/atlas/multiband-blending"
+    },
     "nister-five-point": {
       "slug": "nister-five-point",
       "type": "algorithm",
@@ -591,6 +626,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Iterative solver for calibrated Perspective-n-Point pose from n ≥ 3 correspondences: minimise an object-space collinearity error by alternating a closed-form translation with an SVD absolute-orientation update that keeps the rotation exactly orthogonal.",
       "path": "/atlas/lu-orthogonal-iteration"
     },
+    "parallax-tolerant-stitching": {
+      "slug": "parallax-tolerant-stitching",
+      "type": "algorithm",
+      "title": "Parallax-Tolerant Image Stitching",
+      "summary": "Stitching of two images with large parallax: a homography is chosen by the cost of the seam it admits in one local region, refined by a content-preserving mesh warp, and the images are joined along a seam.",
+      "path": "/atlas/parallax-tolerant-stitching"
+    },
     "park-martin-handeye": {
       "slug": "park-martin-handeye",
       "type": "algorithm",
@@ -632,6 +674,13 @@ export const contentGraph: ContentGraph = {
       "title": "Point Pair Feature Matching",
       "summary": "Recover the rigid pose of a known free-form 3D model in a point cloud without a pose prior: store a four-component feature of every model point pair in a hash table, then let scene point pairs vote for a model reference point and a rotation angle about its normal.",
       "path": "/atlas/point-pair-feature-matching"
+    },
+    "poisson-image-editing": {
+      "slug": "poisson-image-editing",
+      "type": "algorithm",
+      "title": "Poisson Image Editing",
+      "summary": "Fill an image region so that its gradients follow a guidance field and its values match the destination on the boundary, by solving a sparse linear system per channel.",
+      "path": "/atlas/poisson-image-editing"
     },
     "pollefeys-polar-rectification": {
       "slug": "pollefeys-polar-rectification",
@@ -710,12 +759,26 @@ export const contentGraph: ContentGraph = {
       "summary": "Locates a 2-D model under translation and rotation by averaging the cosine between model and image gradient directions, searched coarse-to-fine with an early-termination bound.",
       "path": "/atlas/shape-based-matching"
     },
+    "half-projective-warps": {
+      "slug": "half-projective-warps",
+      "type": "algorithm",
+      "title": "Shape-Preserving Half-Projective Warps",
+      "summary": "A stitching warp that equals the homography on one side of a line and a similarity far on the other, with a continuously differentiable transition, to limit projective stretching outside the overlap.",
+      "path": "/atlas/half-projective-warps"
+    },
     "shi-tomasi-corner-detector": {
       "slug": "shi-tomasi-corner-detector",
       "type": "algorithm",
       "title": "Shi-Tomasi Corner Detector",
       "summary": "Scores each pixel by the smaller eigenvalue of the gradient structure tensor M; returns integer pixel locations where that eigenvalue exceeds a threshold, derived from a feature-tracking quality criterion.",
       "path": "/atlas/shi-tomasi-corner-detector"
+    },
+    "shum-szeliski-panoramic-mosaics": {
+      "slug": "shum-szeliski-panoramic-mosaics",
+      "type": "algorithm",
+      "title": "Shum–Szeliski Panoramic Mosaics",
+      "summary": "Full-view mosaics from a rotating hand-held camera: images with one rotation and one focal length each are registered by their pixels, a block adjustment removes the accumulated error, and a local warp reduces the remaining ghosting.",
+      "path": "/atlas/shum-szeliski-panoramic-mosaics"
     },
     "sift": {
       "slug": "sift",
@@ -1431,6 +1494,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Symmetric encoder-decoder fully-convolutional network for dense pixel-wise biomedical image segmentation — contracting path with channel-doubling 3×3 convs and max-pool downsampling, expansive path with up-convs and skip concatenation of cropped encoder features, trained from scratch on tens of images via heavy elastic-deformation augmentation and a distance-weighted cross-entropy loss that learns inter-instance separation borders.",
       "path": "/atlas/unet-segmentation"
     },
+    "udis-plus-plus": {
+      "slug": "udis-plus-plus",
+      "type": "model",
+      "title": "UDIS++",
+      "summary": "Two-image stitching with two networks trained without stitched ground truth: one predicts a homography and a thin-plate-spline warp, the other a soft seam mask that composes the warped images.",
+      "path": "/atlas/udis-plus-plus"
+    },
     "uninformed-students": {
       "slug": "uninformed-students",
       "type": "model",
@@ -1620,6 +1690,13 @@ export const contentGraph: ContentGraph = {
       "summary": "A sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor, with its invertible band-pass form, the Laplacian pyramid.",
       "path": "/atlas/image-pyramid"
     },
+    "image-stitching": {
+      "slug": "image-stitching",
+      "type": "concept",
+      "title": "Image Stitching",
+      "summary": "Composing overlapping photographs into one image: when one motion model is valid, how pairs and sets are aligned, what to do about parallax, moving objects and exposure, which method covers each stage, and when a mosaic may be measured in.",
+      "path": "/atlas/image-stitching"
+    },
     "integral-image": {
       "slug": "integral-image",
       "type": "concept",
@@ -1750,7 +1827,7 @@ export const contentGraph: ContentGraph = {
       "slug": "spatially-varying-image-stitching",
       "type": "concept",
       "title": "Spatially Varying Image Stitching",
-      "summary": "A 2011–2013 lineage of stitching methods that replace the single global homography with a spatially varying warp field — fitted as either two homographies + spatial blend (Gao 2011), a smooth affine deviation field (Lin 2011), or a per-cell weighted-DLT projective grid (Zaragoza 2013, APAP) — to absorb parallax and non-rotational camera motion that no single homography can represent.",
+      "summary": "Stitching warps that change across the image in place of one global homography: two blended homographies (Gao 2011), a smooth affine field (Lin 2011), a grid of weighted-DLT homographies (APAP 2013), and later methods that reshape the area outside the overlap, align for a seam or predict a spline.",
       "path": "/atlas/spatially-varying-image-stitching"
     },
     "stereo-rectification": {
@@ -1866,6 +1943,24 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "aanap-image-stitching": {
+      "prerequisites": [
+        "homography",
+        "ransac",
+        "image-stitching",
+        "spatially-varying-image-stitching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "half-projective-warps",
+          "confidence": "medium",
+          "caution": "Compared by pictures only, by the authors of AANAP, on two image pairs.",
+          "mirrored": true
+        }
+      ]
+    },
     "apriltag": {
       "prerequisites": [
         "homography",
@@ -1890,10 +1985,29 @@ export const contentGraph: ContentGraph = {
         "homography",
         "dlt-normalisation",
         "ransac",
+        "image-stitching",
         "spatially-varying-image-stitching"
       ],
       "failureModes": [],
       "relations": [
+        {
+          "type": "compared_with",
+          "target": "half-projective-warps",
+          "confidence": "medium",
+          "caution": "Complementary: the half-projective warp changes the shape of the mosaic, not the alignment, and can follow APAP; compared by pictures only."
+        },
+        {
+          "type": "compared_with",
+          "target": "parallax-tolerant-stitching",
+          "confidence": "medium",
+          "caution": "Compared only by the authors of the seam-based method, by pictures, with the same seam cut and blending; no measured quantity."
+        },
+        {
+          "type": "extended_by",
+          "target": "aanap-image-stitching",
+          "confidence": "high",
+          "caution": "Keeps moving DLT in the overlap; changes extrapolation and adds a global similarity."
+        },
         {
           "type": "compared_with",
           "target": "lin-sva-stitching",
@@ -2013,6 +2127,17 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "brown-lowe-panorama-stitching": {
+      "prerequisites": [
+        "homography",
+        "feature-matching",
+        "ransac",
+        "bundle-adjustment",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "brox-warping-flow": {
       "prerequisites": [
@@ -2375,6 +2500,7 @@ export const contentGraph: ContentGraph = {
         "homography",
         "ransac",
         "svd-null-space",
+        "image-stitching",
         "spatially-varying-image-stitching"
       ],
       "failureModes": [],
@@ -2458,6 +2584,19 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "alpha-expansion-graph-cuts": {
+      "prerequisites": [
+        "energy-minimization"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "graphcut-textures",
+          "confidence": "high"
+        }
+      ]
+    },
     "graph-cut-segmentation": {
       "prerequisites": [
         "energy-minimization"
@@ -2467,6 +2606,19 @@ export const contentGraph: ContentGraph = {
         {
           "type": "extended_by",
           "target": "grabcut-iterative-segmentation",
+          "confidence": "high"
+        }
+      ]
+    },
+    "graphcut-textures": {
+      "prerequisites": [
+        "energy-minimization"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "parallax-tolerant-stitching",
           "confidence": "high"
         }
       ]
@@ -2850,6 +3002,7 @@ export const contentGraph: ContentGraph = {
       "prerequisites": [
         "homography",
         "ransac",
+        "image-stitching",
         "spatially-varying-image-stitching"
       ],
       "failureModes": [],
@@ -2995,6 +3148,12 @@ export const contentGraph: ContentGraph = {
           "caution": "Robust M-estimator version of the parametric variant; same machinery as Black-Anandan's piecewise-smooth flow."
         },
         {
+          "type": "feeds_into",
+          "target": "shum-szeliski-panoramic-mosaics",
+          "confidence": "medium",
+          "caution": "Patch sums only; the hierarchical framework is credited to Bergen et al."
+        },
+        {
           "type": "parallel_foundation_with",
           "target": "horn-schunck",
           "confidence": "medium",
@@ -3100,6 +3259,27 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": []
+    },
+    "multiband-blending": {
+      "prerequisites": [
+        "image-pyramid",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "poisson-image-editing",
+          "confidence": "high",
+          "caution": "Argued from the construction; no experiment in either paper compares them."
+        },
+        {
+          "type": "feeds_into",
+          "target": "brown-lowe-panorama-stitching",
+          "confidence": "high",
+          "caution": "Full-resolution Gaussian bands on the sphere, no pyramid."
+        }
+      ]
     },
     "nister-five-point": {
       "prerequisites": [
@@ -3332,6 +3512,24 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "parallax-tolerant-stitching": {
+      "prerequisites": [
+        "homography",
+        "sift",
+        "spatially-varying-image-stitching",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "apap-image-stitching",
+          "confidence": "medium",
+          "caution": "Compared only by the authors of the seam-based method, by pictures, with the same seam cut and blending; no measured quantity.",
+          "mirrored": true
+        }
+      ]
+    },
     "park-martin-handeye": {
       "prerequisites": [
         "hand-eye-calibration",
@@ -3408,6 +3606,22 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": []
+    },
+    "poisson-image-editing": {
+      "prerequisites": [
+        "image-gradient",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "multiband-blending",
+          "confidence": "high",
+          "caution": "Argued from the construction; no experiment in either paper compares them.",
+          "mirrored": true
+        }
+      ]
     },
     "pollefeys-polar-rectification": {
       "prerequisites": [
@@ -3639,6 +3853,29 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "half-projective-warps": {
+      "prerequisites": [
+        "homography",
+        "image-stitching",
+        "spatially-varying-image-stitching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "aanap-image-stitching",
+          "confidence": "medium",
+          "caution": "Compared by pictures only, by the authors of AANAP, on two image pairs."
+        },
+        {
+          "type": "compared_with",
+          "target": "apap-image-stitching",
+          "confidence": "medium",
+          "caution": "Complementary: the half-projective warp changes the shape of the mosaic, not the alignment, and can follow APAP; compared by pictures only.",
+          "mirrored": true
+        }
+      ]
+    },
     "shi-tomasi-corner-detector": {
       "prerequisites": [
         "local-feature-detection",
@@ -3661,6 +3898,16 @@ export const contentGraph: ContentGraph = {
           "mirrored": true
         }
       ]
+    },
+    "shum-szeliski-panoramic-mosaics": {
+      "prerequisites": [
+        "homography",
+        "bundle-adjustment",
+        "image-pyramid",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "relations": []
     },
     "sift": {
       "prerequisites": [
@@ -3698,6 +3945,11 @@ export const contentGraph: ContentGraph = {
           "target": "kaze",
           "confidence": "high",
           "caution": "The KAZE paper tests the VLFeat SIFT; KAZE keeps full resolution in every octave."
+        },
+        {
+          "type": "feeds_into",
+          "target": "brown-lowe-panorama-stitching",
+          "confidence": "high"
         },
         {
           "type": "compared_with",
@@ -5845,6 +6097,12 @@ export const contentGraph: ContentGraph = {
           "caution": "DnCNN uses one residual connection over the whole network, not residual blocks."
         },
         {
+          "type": "feeds_into",
+          "target": "udis-plus-plus",
+          "confidence": "medium",
+          "caution": "Backbone only: a pretrained ResNet-50 gives the features for both correlation steps."
+        },
+        {
           "type": "compared_with",
           "target": "hrnet",
           "confidence": "medium",
@@ -6245,11 +6503,33 @@ export const contentGraph: ContentGraph = {
           "caution": "MVSNet describes its 3D regularisation network only as similar to a 3D version of U-Net."
         },
         {
+          "type": "feeds_into",
+          "target": "udis-plus-plus",
+          "confidence": "medium",
+          "caution": "Composition network only; skip connections carry feature differences of a shared encoder."
+        },
+        {
           "type": "compared_with",
           "target": "deeplab-semantic-segmentation",
           "confidence": "medium",
           "caution": "Same task, different mechanism — atrous backbone + multi-scale head + dense CRF vs symmetric encoder-decoder with skip concatenation.",
           "mirrored": true
+        }
+      ]
+    },
+    "udis-plus-plus": {
+      "prerequisites": [
+        "image-stitching",
+        "homography",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "apap-image-stitching",
+          "confidence": "medium",
+          "caution": "Replaces the warp; the accuracy comparison covers the warp alone, on UDIS-D, the authors' own data set, with average fusion."
         }
       ]
     },
@@ -6653,6 +6933,14 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "image-stitching": {
+      "prerequisites": [
+        "homography",
+        "ransac"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "integral-image": {
       "prerequisites": [],
       "failureModes": [],
@@ -6784,6 +7072,7 @@ export const contentGraph: ContentGraph = {
     },
     "spatially-varying-image-stitching": {
       "prerequisites": [
+        "image-stitching",
         "homography",
         "ransac"
       ],
@@ -6892,6 +7181,20 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "aanap-image-stitching": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [
+        {
+          "slug": "apap-image-stitching",
+          "confidence": "high",
+          "caution": "Keeps moving DLT in the overlap; changes extrapolation and adds a global similarity."
+        }
+      ],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "apriltag": {
       "usedBy": [],
       "affects": [],
@@ -6926,7 +7229,13 @@ export const contentGraph: ContentGraph = {
       ],
       "extending": [],
       "fedBy": [],
-      "hasLearnedAlternative": []
+      "hasLearnedAlternative": [
+        {
+          "slug": "udis-plus-plus",
+          "confidence": "medium",
+          "caution": "Replaces the warp; the accuracy comparison covers the warp alone, on UDIS-D, the authors' own data set, with average fusion."
+        }
+      ]
     },
     "bilateral-filter": {
       "usedBy": [],
@@ -6992,6 +7301,24 @@ export const contentGraph: ContentGraph = {
           "slug": "fast-corner-detector",
           "confidence": "high",
           "caution": "BRISK uses the FAST 9-16 score as its saliency measure across the layers of an image pyramid."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "brown-lowe-panorama-stitching": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "multiband-blending",
+          "confidence": "high",
+          "caution": "Full-resolution Gaussian bands on the sphere, no pyramid."
+        },
+        {
+          "slug": "sift",
+          "confidence": "high"
         }
       ],
       "hasLearnedAlternative": []
@@ -7302,6 +7629,14 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "alpha-expansion-graph-cuts": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "graph-cut-segmentation": {
       "usedBy": [],
       "affects": [],
@@ -7320,6 +7655,19 @@ export const contentGraph: ContentGraph = {
           "caution": "The SAM papers do not compare with graph cuts; the shared task is segmentation from foreground/background marks."
         }
       ]
+    },
+    "graphcut-textures": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "alpha-expansion-graph-cuts",
+          "confidence": "high"
+        }
+      ],
+      "hasLearnedAlternative": []
     },
     "guided-filter": {
       "usedBy": [],
@@ -7645,6 +7993,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "multiband-blending": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "nister-five-point": {
       "usedBy": [],
       "affects": [],
@@ -7798,6 +8154,19 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "parallax-tolerant-stitching": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "graphcut-textures",
+          "confidence": "high"
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "park-martin-handeye": {
       "usedBy": [],
       "affects": [],
@@ -7845,6 +8214,14 @@ export const contentGraph: ContentGraph = {
       ]
     },
     "point-pair-feature-matching": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "poisson-image-editing": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -7957,6 +8334,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "half-projective-warps": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "shi-tomasi-corner-detector": {
       "usedBy": [],
       "affects": [],
@@ -7982,8 +8367,24 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
-    "sift": {
+    "shum-szeliski-panoramic-mosaics": {
       "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "lucas-kanade",
+          "confidence": "medium",
+          "caution": "Patch sums only; the hierarchical framework is credited to Bergen et al."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
+    "sift": {
+      "usedBy": [
+        "parallax-tolerant-stitching"
+      ],
       "affects": [],
       "generalises": [],
       "extending": [],
@@ -9467,6 +9868,25 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "udis-plus-plus": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "resnet",
+          "confidence": "medium",
+          "caution": "Backbone only: a pretrained ResNet-50 gives the features for both correlation steps."
+        },
+        {
+          "slug": "unet-segmentation",
+          "confidence": "medium",
+          "caution": "Composition network only; skip connections carry feature differences of a shared encoder."
+        }
+      ],
+      "hasLearnedAlternative": []
+    },
     "uninformed-students": {
       "usedBy": [],
       "affects": [],
@@ -9628,6 +10048,7 @@ export const contentGraph: ContentGraph = {
     },
     "bundle-adjustment": {
       "usedBy": [
+        "brown-lowe-panorama-stitching",
         "colmap",
         "cosypose",
         "droid-slam",
@@ -9643,6 +10064,7 @@ export const contentGraph: ContentGraph = {
         "orb-slam3",
         "ptam",
         "scaramuzza-omni-calibration",
+        "shum-szeliski-panoramic-mosaics",
         "svo",
         "tsai-versatile-calibration",
         "vggt",
@@ -9745,6 +10167,7 @@ export const contentGraph: ContentGraph = {
         "sam",
         "segformer",
         "tapir",
+        "udis-plus-plus",
         "uninformed-students",
         "vgg",
         "visual-anomaly-detection",
@@ -9785,8 +10208,10 @@ export const contentGraph: ContentGraph = {
     },
     "energy-minimization": {
       "usedBy": [
+        "alpha-expansion-graph-cuts",
         "grabcut-iterative-segmentation",
         "graph-cut-segmentation",
+        "graphcut-textures",
         "semi-global-matching"
       ],
       "affects": [],
@@ -9851,6 +10276,7 @@ export const contentGraph: ContentGraph = {
     },
     "feature-matching": {
       "usedBy": [
+        "brown-lowe-panorama-stitching",
         "colmap",
         "lightglue",
         "loftr",
@@ -9914,15 +10340,19 @@ export const contentGraph: ContentGraph = {
     },
     "homography": {
       "usedBy": [
+        "aanap-image-stitching",
         "apap-image-stitching",
         "apriltag",
         "aruco-fiducial-markers",
+        "brown-lowe-panorama-stitching",
         "epipolar-geometry",
         "fundamental-matrix-eight-point",
         "gao-dual-homography-stitching",
         "geometric-bev",
+        "half-projective-warps",
         "hartley-projective-rectification",
         "hybrid-2-5d-visual-servoing",
+        "image-stitching",
         "inverse-compositional-alignment",
         "kannala-brandt-model",
         "laser-triangulation",
@@ -9930,12 +10360,15 @@ export const contentGraph: ContentGraph = {
         "loop-zhang-rectification",
         "mvsnet",
         "orb-slam",
+        "parallax-tolerant-stitching",
         "pixelwise-view-selection-mvs",
+        "shum-szeliski-panoramic-mosaics",
         "spatially-varying-image-stitching",
         "steger-tilt-lens-camera-model",
         "stereo-rectification",
         "sturm-plane-based-calibration",
         "svo",
+        "udis-plus-plus",
         "zhang-planar-calibration"
       ],
       "affects": [],
@@ -9996,6 +10429,7 @@ export const contentGraph: ContentGraph = {
         "perona-malik-diffusion",
         "photometric-visual-servoing",
         "point-tracking",
+        "poisson-image-editing",
         "puzzleboard",
         "pyramidal-blur-aware-xcorner",
         "rochade",
@@ -10027,17 +10461,40 @@ export const contentGraph: ContentGraph = {
         "farneback-optical-flow",
         "fpn",
         "lsd-slam",
+        "multiband-blending",
         "orb",
         "ptam",
         "pwc-net",
         "pyramidal-blur-aware-xcorner",
         "retinanet",
         "shape-based-matching",
+        "shum-szeliski-panoramic-mosaics",
         "sift",
         "surf",
         "svo",
         "tv-l1-optical-flow",
         "visual-slam"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "image-stitching": {
+      "usedBy": [
+        "aanap-image-stitching",
+        "apap-image-stitching",
+        "brown-lowe-panorama-stitching",
+        "gao-dual-homography-stitching",
+        "half-projective-warps",
+        "lin-sva-stitching",
+        "multiband-blending",
+        "parallax-tolerant-stitching",
+        "poisson-image-editing",
+        "shum-szeliski-panoramic-mosaics",
+        "spatially-varying-image-stitching",
+        "udis-plus-plus"
       ],
       "affects": [],
       "generalises": [],
@@ -10364,8 +10821,10 @@ export const contentGraph: ContentGraph = {
     },
     "ransac": {
       "usedBy": [
+        "aanap-image-stitching",
         "apap-image-stitching",
         "barath-magsac",
+        "brown-lowe-panorama-stitching",
         "ccs-camera-calibration",
         "colmap",
         "cosypose",
@@ -10377,6 +10836,7 @@ export const contentGraph: ContentGraph = {
         "fundamental-matrix-eight-point",
         "gao-dual-homography-stitching",
         "homography",
+        "image-stitching",
         "lin-sva-stitching",
         "lo-ransac",
         "minimal-solvers",
@@ -10435,9 +10895,12 @@ export const contentGraph: ContentGraph = {
     },
     "spatially-varying-image-stitching": {
       "usedBy": [
+        "aanap-image-stitching",
         "apap-image-stitching",
         "gao-dual-homography-stitching",
-        "lin-sva-stitching"
+        "half-projective-warps",
+        "lin-sva-stitching",
+        "parallax-tolerant-stitching"
       ],
       "affects": [],
       "generalises": [],
@@ -10643,13 +11106,15 @@ export const contentGraph: ContentGraph = {
     "hybrid-2-5d-visual-servoing": 3,
     "radiance-fields": 2,
     "gaussian-splatting": 3,
+    "image-stitching": 2,
+    "spatially-varying-image-stitching": 3,
+    "aanap-image-stitching": 4,
     "convolution": 0,
     "image-gradient": 1,
     "apriltag": 2,
     "aruco-fiducial-markers": 2,
     "dlt-normalisation": 1,
-    "spatially-varying-image-stitching": 2,
-    "apap-image-stitching": 3,
+    "apap-image-stitching": 4,
     "scale-space": 1,
     "image-denoising": 2,
     "bilateral-filter": 3,
@@ -10664,6 +11129,10 @@ export const contentGraph: ContentGraph = {
     "local-feature-detection": 2,
     "image-pyramid": 0,
     "brisk": 3,
+    "attention-mechanism": 0,
+    "feature-matching": 3,
+    "bundle-adjustment": 1,
+    "brown-lowe-panorama-stitching": 4,
     "brox-warping-flow": 4,
     "canny-edge-detector": 2,
     "chess-corners": 2,
@@ -10671,10 +11140,7 @@ export const contentGraph: ContentGraph = {
     "topological-grid-recovery": 0,
     "laureano-topological-chessboard": 3,
     "classic-nl-flow": 4,
-    "attention-mechanism": 0,
-    "feature-matching": 3,
     "epipolar-geometry": 2,
-    "bundle-adjustment": 1,
     "colmap": 4,
     "hand-eye-calibration": 2,
     "daniilidis-dual-quaternion-handeye": 3,
@@ -10695,7 +11161,7 @@ export const contentGraph: ContentGraph = {
     "fpfh-sac-ia": 4,
     "stereo-rectification": 3,
     "fusiello-compact-rectification": 4,
-    "gao-dual-homography-stitching": 3,
+    "gao-dual-homography-stitching": 4,
     "geiger-chessboard-detector": 2,
     "ni-generalized-fast-radial-symmetry": 2,
     "convolutional-neural-network": 1,
@@ -10703,7 +11169,9 @@ export const contentGraph: ContentGraph = {
     "gp-checkerboard-enhancement": 2,
     "energy-minimization": 0,
     "grabcut-iterative-segmentation": 1,
+    "alpha-expansion-graph-cuts": 1,
     "graph-cut-segmentation": 1,
+    "graphcut-textures": 1,
     "guided-filter": 3,
     "andreff-sfm-handeye": 3,
     "harris-corner-detector": 3,
@@ -10727,7 +11195,7 @@ export const contentGraph: ContentGraph = {
     "kneip-p3p": 4,
     "kumar-generalized-rac": 2,
     "lambda-twist-p3p": 4,
-    "lin-sva-stitching": 3,
+    "lin-sva-stitching": 4,
     "duda-radon-corners": 2,
     "lo-ransac": 1,
     "longuet-higgins-eight-point": 3,
@@ -10740,6 +11208,7 @@ export const contentGraph: ContentGraph = {
     "monoslam": 5,
     "msckf": 5,
     "mser": 3,
+    "multiband-blending": 3,
     "nister-five-point": 4,
     "nister-visual-odometry": 5,
     "non-local-means": 3,
@@ -10750,6 +11219,8 @@ export const contentGraph: ContentGraph = {
     "orb-slam2": 5,
     "orb-slam3": 6,
     "lu-orthogonal-iteration": 2,
+    "sift": 4,
+    "parallax-tolerant-stitching": 5,
     "park-martin-handeye": 3,
     "trujillo-partial-area-edge": 2,
     "perona-malik-diffusion": 3,
@@ -10757,6 +11228,7 @@ export const contentGraph: ContentGraph = {
     "dense-stereo-matching": 4,
     "pixelwise-view-selection-mvs": 5,
     "point-pair-feature-matching": 4,
+    "poisson-image-editing": 3,
     "pollefeys-polar-rectification": 4,
     "ptam": 5,
     "puzzleboard": 3,
@@ -10769,8 +11241,9 @@ export const contentGraph: ContentGraph = {
     "schweighofer-pinz-planar-pose": 2,
     "semi-global-matching": 5,
     "shape-based-matching": 2,
+    "half-projective-warps": 4,
     "shi-tomasi-corner-detector": 3,
-    "sift": 4,
+    "shum-szeliski-panoramic-mosaics": 3,
     "steger-tilt-lens-camera-model": 2,
     "strobl-hirzinger-handeye": 3,
     "sturm-plane-based-calibration": 2,
@@ -10883,6 +11356,7 @@ export const contentGraph: ContentGraph = {
     "swin": 3,
     "tapir": 5,
     "unet-segmentation": 0,
+    "udis-plus-plus": 3,
     "uninformed-students": 3,
     "vgg": 2,
     "vggt": 4,

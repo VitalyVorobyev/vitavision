@@ -1,9 +1,9 @@
 {
   "slug": "lin-sva-stitching",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "3ef6a27b3b6c0d22b44606505ab9b135b436a8fabc9f1e7e84a2ca97c6e19afd",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "b063f05620c4e8b07e8470e3821245b716f35c06af51473b3e79488de633a78b",
   "sources": [
     {
       "id": "lin2011-svastitching",
@@ -48,7 +48,7 @@
   ],
   "status": "verified",
   "counts": {
-    "match": 51,
+    "match": 52,
     "derived": 4,
     "mismatch": 0,
     "not-in-source": 0,
@@ -462,6 +462,14 @@
       "sourceLocator": "APAP §4 (Table 1, run time); Lin §2 ('two sets of unmatched SIFT feature points')",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
+    },
+    {
+      "id": "w14-1",
+      "claim": "The words \"Poisson blending\" link to poisson-image-editing",
+      "sourceQuote": "Poisson blending with optimal cut is employed [7] and fol",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -504,5 +512,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "Wave 14: one link added (Poisson blending), checked. All other statements are unchanged and carried over from the ledger of 2026-12-12. 2027-01-02: prerequisite image-stitching (survey of the method) added to the frontmatter; the text is unchanged."
 }

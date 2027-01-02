@@ -1,9 +1,9 @@
 {
   "slug": "lucas-kanade",
   "kind": "algorithm",
-  "verifiedAt": "2027-01-01",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "6dad0ebc41d51f4370352ffb1f141ff78284828ec4f3667d2a6433f37f790c00",
+  "pageHash": "2c57d4d3bf065b1389eb9b1ebbb5cdd36458b18efad1a80d11f64f5ca6dcbc14",
   "sources": [
     {
       "id": "lucas1981-lucas-kanade",
@@ -69,11 +69,21 @@
       "id": "baker2004-lucas-kanade-20",
       "cacheFile": "docs/papers/.cache/baker2004-lucas-kanade-20.pdf",
       "cacheHash": "0cea661c0a5a81dbaaa4ece2c6bc45d1cc90a7609f5b2de07aaddaed654c3ef5"
+    },
+    {
+      "id": "shum1997-panoramic-mosaics",
+      "cacheFile": "docs/papers/.cache/shum1997-panoramic-mosaics.txt",
+      "cacheHash": "f81b937d8bb55ee704e5f8703c7f534a256e2cc80874c5550ea87c972ddb7196"
+    },
+    {
+      "id": "shum1997-panoramic-mosaics",
+      "cacheFile": "docs/papers/.cache/shum1997-panoramic-mosaics.pdf",
+      "cacheHash": "361d193631ba40d6440a7a2f0b6e9e836dddb0f069323b42f91bbcf512b49b3f"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 41,
+    "match": 42,
     "derived": 5,
     "mismatch": 0,
     "not-in-source": 0,
@@ -407,6 +417,14 @@
       "sourceLocator": "Baker-Matthews §3.2.3, p. 14",
       "sourceId": "baker2004-lucas-kanade-20",
       "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "relation feeds_into shum-szeliski-panoramic-mosaics (confidence medium); caution: \"Patch sums only; the hierarchical framework is credited to Bergen et al.\"",
+      "sourceQuote": "are the terms that appear in patch-based optical flow algorithms [LK81, BAHH92]",
+      "sourceLocator": "§4.1, after Eq. 34, p.15; framework of Bergen et al.: §3, p.7",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -458,5 +476,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "relation added or retargeted in wave 1; changed entries re-verified; 2026-12-13 hash refreshed without re-verification: feeds_into svo and vins-mono (medium) added to the frontmatter as the SVO and VINS-Mono page verifiers advised; body unchanged; 2027-01-01: relation feeds_into svo removed, because SVO cites only Baker and Matthews for the alignment and inverse-compositional-alignment carries the edge; Remarks link added (c049, c050); vins-mono relation verified (c048); other items carried over"
+  "runNote": "relation added or retargeted in wave 1; changed entries re-verified; 2026-12-13 hash refreshed without re-verification: feeds_into svo and vins-mono (medium) added to the frontmatter as the SVO and VINS-Mono page verifiers advised; body unchanged; 2027-01-01: relation feeds_into svo removed, because SVO cites only Baker and Matthews for the alignment and inverse-compositional-alignment carries the edge; Remarks link added (c049, c050); vins-mono relation verified (c048); other items carried over; 2027-01-02: relation feeds_into shum-szeliski-panoramic-mosaics added and verified; body unchanged, other items carried over"
 }

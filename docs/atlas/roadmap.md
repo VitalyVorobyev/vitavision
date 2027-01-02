@@ -2,7 +2,7 @@
 
 Living status of the whole site. It overrides the repo's "work is driven from plan files" default (user decision,
 2026-08-23). Page-quality rows are in `backlog.md`, field coverage and ingestion order in `coverage.md` (both in
-`docs/atlas/`). Last refreshed 2027-01-01.
+`docs/atlas/`). Last refreshed 2027-01-02.
 
 ## Session protocol
 
@@ -16,15 +16,15 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 5. **PRs:** Claude opens and merges them, no codex review; one at a time, substantial (every `main` commit deploys).
 6. At the end, update the milestones table and record lasting decisions.
 
-## Current state (2026-12-27)
+## Current state (2027-01-02)
 
 - **Site** (static, Cloudflare): home, blog (3 posts), Atlas, labs (13), demos (2), 12 WASM algorithms on the run pages of six
   labs (`/labs/<slug>/run`), target generator, camera calibration.
 - **2026-12-27:** `/editor` was retired into the labs. Its old links go to the run page of the algorithm's lab; the
   manual annotation tools and the import of drawn shapes were removed.
-- **Atlas:** 217 pages (92 algorithms, 83 models, 42 concepts; 13 canonical, 3 historical), 19 narratives, 253 sources
-  (251 papers, 2 repos), 231 research notes (122 v2, 109 v1).
-- **Verification:** all 217 pages `verified`, no open finding; 89 note ledgers.
+- **Atlas:** 268 pages (123 algorithms, 96 models, 49 concepts; 13 canonical, 3 historical), 25 narratives, 309 sources
+  (307 papers, 2 repos), 291 research notes (182 v2, 109 v1).
+- **Verification:** all 268 pages `verified`, no open finding; 149 note ledgers.
 - **Reachability:** every page is reached from a narrative or a concept (`bun run atlas:reachability`).
 
 ## Milestones
@@ -45,7 +45,7 @@ Living status of the whole site. It overrides the repo's "work is driven from pl
 | M12 People, papers, narrative links | Filters by family and years, citations between authors, shared stops, readable narrative maps | done |
 | M13 Blog drafts | Six full drafts under `/private` | done, the owner reviews and publishes |
 | M14 Two narratives | Subpixel accuracy; locate, measure, guide | done |
-| M15 Coverage waves | Cached classics, then waves 10 to 12 | done |
+| M15 Coverage waves | Cached classics, then waves 10 to 14 | done |
 
 ### M6: front door and safe deploys
 
@@ -83,7 +83,7 @@ markers inside chessboard cells, not by the page's contour method.
 - **M15:** the cached classics are in: pages `park-martin-handeye`, `strobl-hirzinger-handeye`, `nister-visual-odometry`
   and the concept `minimal-solvers`; notes for Lindeberg 1994, Burt–Adelson 1983 and Stewénius 2006. Wave 10
   (stereo, MVS, NeRF, 3D Gaussian splatting) followed, then waves 11 (features, matching, tracking), 12
-  (optical flow) and 13 (smoothing, denoising, edges) on the owner's go. Wave 14 waits for the owner.
+  (optical flow), 13 (smoothing, denoising, edges) and 14 (stitching) on the owner's go. Wave 15 waits for the owner.
 
 ## Open items
 
@@ -130,6 +130,10 @@ Resumed by the owner on 2027-01-01, one wave at a time on their go. Each wave sh
   `rof-total-variation-denoising`, `bilateral-filter`, `non-local-means`, `bm3d`, `guided-filter`, `dncnn`; survey
   `image-denoising`; `scale-space`, `image-pyramid`, `structure-tensor` and `image-gradient` revised from their original
   papers; narrative `smoothing-without-losing-the-edge`.
+- **14:** `multiband-blending`, `shum-szeliski-panoramic-mosaics`, `alpha-expansion-graph-cuts`, `graphcut-textures`,
+  `poisson-image-editing`, `brown-lowe-panorama-stitching`, `half-projective-warps`, `parallax-tolerant-stitching`,
+  `aanap-image-stitching`, `udis-plus-plus`; survey `image-stitching`; `spatially-varying-image-stitching` revised;
+  narrative `where-two-photographs-meet`, and `one-homography-is-not-enough` extended to 2023.
 
 ## Rejected relations
 
@@ -160,6 +164,14 @@ Checked against the papers and not authored. Do not propose them again without a
   `non-local-means` (one table without noise levels) and → `classic-nl-flow` (preprocessing);
   `forstner-interest-operator` ↔ `duda-radon-corners` (that paper tests OpenCV's iterative refinement), ↔
   `geiger-chessboard-detector` (same equation, no citation); `marr-hildreth-edge-detector` → `sift`.
+- `alpha-expansion-graph-cuts` ↔ `graph-cut-segmentation`, `semi-global-matching`; → `gao-dual-homography-stitching` (solver
+  only, through Agarwala 2004); `brown-lowe-panorama-stitching` ↔ `half-projective-warps`, `parallax-tolerant-stitching`
+  (a different motion model, pictures only); `shum-szeliski-panoramic-mosaics` → `brown-lowe-panorama-stitching` (it cites
+  the journal paper, not the report); `sift`, `canny-edge-detector`, `multiband-blending` → `parallax-tolerant-stitching`
+  (used unchanged); `udis-plus-plus` ↔ `parallax-tolerant-stitching`, `half-projective-warps`, `aanap-image-stitching`.
+  Kept at medium although compared by pictures only, because both solve the same problem and a reader has to choose:
+  `apap-image-stitching` ↔ `half-projective-warps`, `parallax-tolerant-stitching`; `half-projective-warps` ↔
+  `aanap-image-stitching`.
 - Lab links with no support in the library repositories (owner, 2026-12-21): `calib-targets` →
   `geiger-chessboard-detector`; `ringgrid` → `loy-fast-radial-symmetry`.
 
@@ -175,6 +187,9 @@ Maintained with `bun run narratives:debt` after narrative changes. Paper-only no
 
 ## Decisions log
 
+- 2027-01-02: author record "Rick Szeliski" (A5069325434) merged into Richard Szeliski (A5077002817): the same person,
+  Google affiliation and topics. Matthew Brown of Brown and Lowe is A5110256719 (University of British Columbia,
+  co-author of Lowe); OpenAlex gives no author id on the 2007 record.
 - 2027-01-01: author record "C. Schmid" (A5110279104) merged into Cordelia Schmid (A5109890544): same Inria Grenoble
   affiliation and co-authors on its 12 works.
 - 2027-01-02: author record "Jian Zhong Sun" (A5037419606) on the guided filter is Jian Sun of Microsoft Research

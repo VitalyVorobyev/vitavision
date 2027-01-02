@@ -1,0 +1,449 @@
+{
+  "slug": "multiband-blending",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "d65ccc0c122c9d2aa98734472f4a002aa34ea6853d83bd6539c02d6eaeadb2a4",
+  "sources": [
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.txt",
+      "cacheHash": "aaa1cdd3af4d01757eca53763694464de8a4dd6de0ea0a9d003b394ce6009550"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.pdf",
+      "cacheHash": "4cd72ab6f5ef17505411a6b28d197d4eb2bf285d2a3f86aadeb626ad8094d974"
+    },
+    {
+      "id": "burt1983-laplacian-pyramid",
+      "cacheFile": "docs/papers/.cache/burt1983-laplacian-pyramid.txt",
+      "cacheHash": "225c3fea3e84400f165efc76499f256058624e94566d7be6c785fd07be3532d2"
+    },
+    {
+      "id": "burt1983-laplacian-pyramid",
+      "cacheFile": "docs/papers/.cache/burt1983-laplacian-pyramid.pdf",
+      "cacheHash": "304d0bf108d6781b7c98dc95367d5441daf28aa7f4fd60c78d77a98580786cb1"
+    },
+    {
+      "id": "perez2003-poisson-image-editing",
+      "cacheFile": "docs/papers/.cache/perez2003-poisson-image-editing.txt",
+      "cacheHash": "88c5fe9d3027fe6d2e714f58da82049abb626defa9dbf8a67f6300f70df88f57"
+    },
+    {
+      "id": "perez2003-poisson-image-editing",
+      "cacheFile": "docs/papers/.cache/perez2003-poisson-image-editing.pdf",
+      "cacheHash": "2f62b451728930171c191f4c4fdca4b3397364c62b7f8e6cd6b11d04abbd2d87"
+    },
+    {
+      "id": "szeliski2006-stitching-tutorial",
+      "cacheFile": "docs/papers/.cache/szeliski2006-stitching-tutorial.txt",
+      "cacheHash": "6c88bdd47b179977cc317b43babafb074344e23c8dde8c411c55d62e525b80fc"
+    },
+    {
+      "id": "szeliski2006-stitching-tutorial",
+      "cacheFile": "docs/papers/.cache/szeliski2006-stitching-tutorial.pdf",
+      "cacheHash": "9bc86d1617d6bae191429784ca287ca8893109fd84d9bdcbbeadda42953e1950"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.txt",
+      "cacheHash": "2fff4920ba3914df4ec144711c4d1f2f4e35a8e0ebf524d35f7c79ac517cc773"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.pdf",
+      "cacheHash": "f0bfdd16a64c6a940ee65da9808cfacb99cf932a6f405ba3c7298a27fc470863"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 30,
+    "derived": 15,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Bands joined with a transition width proportional to their wavelengths, then summed",
+      "sourceQuote": "average within a transition zone which is proportional in size to the wave lengths represented in the",
+      "sourceLocator": "Abstract",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Weighted average F(i) = H A + (1-H) B across the seam at i-hat",
+      "sourceQuote": "weighting function which decreases monotonically from left to right",
+      "sourceLocator": "Sec. 1, p. 219",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Small T leaves a blurred step; large T superimposes both images as in a double exposure",
+      "sourceQuote": "albeit a somewhat blurred step. If, on the other hand, T is large compared to",
+      "sourceLocator": "Sec. 1, p. 219",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "lambda_max <~ T <~ 2 lambda_min as a rough requirement",
+      "sourceQuote": "exposure effect, T should not be much larger than two wave lengths of the highest",
+      "sourceLocator": "Sec. 1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "The limits can probably be exceeded somewhat",
+      "sourceQuote": "these limits can be exceeded somewhat without noticeable degradation, the",
+      "sourceLocator": "Sec. 1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Kernel separable, w(0)=a, w(1)=1/4, w(2)=1/4-a/2, one free parameter",
+      "sourceQuote": "a free variable, while b = 1/4 and c = 1/4 — a/2.",
+      "sourceLocator": "Sec. 2, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "REDUCE: 5x5 weighted average of level l-1 at (2i+m, 2j+n), 1 <= l <= N",
+      "sourceQuote": "in the next row, G 1, is computed as a weighted average of a 5 x 5 subarray of G0",
+      "sourceLocator": "Sec. 2, p. 222; Fig. 4; companion paper Eq. 1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "EXPAND with w(m,n) and arguments (i-m)/2, (j-n)/2, factor 4, integer arguments only, in the form of the coding paper",
+      "sourceQuote": "terms for which (i",
+      "sourceLocator": "companion paper, Eq. 2",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "L_l = g_l - EXPAND(g_{l+1}), L_N = g_N",
+      "sourceQuote": "Because there is no higher level array to subtract from GN, we define LN = GN.",
+      "sourceLocator": "Sec. 2.2, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "L^S = g^R L^A + (1-g^R) L^B at every node",
+      "sourceQuote": "LS l(i, j) = GR l(i, j)LA l(i, j) + (1 - GR l(i, j))LB l(i, j).",
+      "sourceLocator": "Sec. 3.2, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Collapse from the top, S = g^S_0",
+      "sourceQuote": "The top pyramid level, L N , is first expanded and",
+      "sourceLocator": "Sec. 2.3, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Straight-seam rule without a mask pyramid: left from A, right from B, average on the centre column",
+      "sourceQuote": "right half of LB to the right half of LS. Nodes along the center line of",
+      "sourceLocator": "Sec. 3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Border rule g(-1)=2g(0)-g(1), g(-2)=2g(0)-g(2), by reflection and inversion",
+      "sourceQuote": "and inversion across the edge node. Thus, if Gl(0, j) is a node on the left edge of",
+      "sourceLocator": "Sec. 2.4, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Abutting images are extrapolated across the common boundary by the same rule per level",
+      "sourceQuote": "when the pyramid algorithm is used, only two samples need to be extrapolated",
+      "sourceLocator": "Sec. 3.3, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Sides of the form M 2^N + 1",
+      "sourceQuote": "More generally, a pyramid of N + 1 levels may be constructed from any image which measures",
+      "sourceLocator": "Sec. 2, footnote 1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "The paper states T as 3 sample intervals of level l for weights on every node of one half",
+      "sourceQuote": "with a transition zone width T equal to 3 times the level l sample interval. This",
+      "sourceLocator": "Sec. 2.1, p. 224",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Steps repeated per colour channel",
+      "sourceQuote": "The splining process has been repeated separately for the red,",
+      "sourceLocator": "Sec. 3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "7 arithmetic operations per image pixel for the full set of low-pass images",
+      "sourceQuote": "operations (adds and multiplies) per image pixel to produce a full set of low-pass",
+      "sourceLocator": "Sec. 4, p. 233",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Star images 257x257 with slight shifts in position and mean gray level",
+      "sourceQuote": "pixels) are identical except for a slight shift in vertical position and a slight shift",
+      "sourceLocator": "Sec. 1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "T = 8 leaves a blurred visible edge, T = 64 doubled stars, the multiband result neither",
+      "sourceQuote": "blurred step edge of Figure 3d or the doubling of Figure 3e.",
+      "sourceLocator": "Sec. 1, p. 220; Sec. 3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The authors report no visible seam in their examples",
+      "sourceQuote": "mosaic examples. In all cases, it has eliminated visible seams between component",
+      "sourceLocator": "Sec. 4, p. 233",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Perez et al.: multiresolution blending also achieves seamless cloning, the basic instance of their system",
+      "sourceQuote": "achieve seamless cloning as the basic instance of our system does",
+      "sourceLocator": "Sec. 1, p. 314",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "The tutorial presents gradient-domain blending as an alternative to multi-band blending",
+      "sourceQuote": "Gradient domain blending. An alternative approach to multi-band image blending is to perform",
+      "sourceLocator": "Sec. 6.3, p. 64",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "The tutorial shows one composite of each kind, without a measure",
+      "sourceQuote": "with Poisson blending, (h) and with pyramid blending.",
+      "sourceLocator": "Fig. 21, p. 59",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "The tutorial reports visual comparisons by Levin et al. in which a gradient-domain method improved on pyramid blending",
+      "sourceQuote": "similar results, while significantly improving on pyramid blending and feathering algorithms.",
+      "sourceLocator": "Sec. 6.3, p. 66",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Multi-source extension without a fixed destination by Agarwala et al.",
+      "sourceQuote": "Agarwala et al. (2004) extended this idea to a multi-source formulation, where it no longer",
+      "sourceLocator": "Sec. 6.3, p. 65",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Source Laplacian inserted approximately by multiband blending and exactly by Poisson editing",
+      "sourceQuote": "in the destination region (on the first level of the Laplacian pyra",
+      "sourceLocator": "Sec. 1, p. 314",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Upper levels mix distant source and destination pixels, \"which might be undesirable\"",
+      "sourceQuote": "image. This long range mixing, which might be undesirable, does",
+      "sourceLocator": "Sec. 1, p. 314",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "relation compared_with poisson-image-editing (confidence high); caution: argued from the construction",
+      "sourceQuote": "achieve seamless cloning as the basic instance of our system does",
+      "sourceLocator": "Sec. 1, p. 314",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "relation feeds_into brown-lowe-panorama-stitching (confidence high); caution: full-resolution Gaussian bands on the sphere, no pyramid",
+      "sourceQuote": "band blending algorithm of Burt and Adelson [BA83]. The",
+      "sourceLocator": "Sec. 7",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "One T meets both bounds only if lambda_max <= 2 lambda_min, about one octave",
+      "sourceQuote": "general conclusion—that the band width of images to be splined should be",
+      "sourceLocator": "Sec. 1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "lambda_max <= T <= 2 lambda_min gives the ratio 2, one octave; the paper draws the same conclusion."
+    },
+    {
+      "id": "c014",
+      "claim": "The centre column of level l is 2^(N-l-1); level N is 2x2 and has no centre column",
+      "sourceQuote": "measuring 2N + 1 pixels on a side, and that they overlap completely. The spline",
+      "sourceLocator": "Sec. 3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Level l has 2^(N-l)+1 columns, so its centre is 2^(N-l-1); at l = N there are 2 columns and the comparison with 1/2 gives A, B."
+    },
+    {
+      "id": "c016",
+      "claim": "REDUCE reads both samples, EXPAND only the nearer one; constant and ramp give L_l = 0 up to the border, mirroring without inversion only for the constant",
+      "sourceQuote": "a way that the first derivative is constant at the edge node (the second derivative",
+      "sourceLocator": "Sec. 2.4, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "EXPAND at i = 0 needs (0-2)/2 = -1 only. Own run: max |L_l| of a ramp on 65x65 is 7e-15."
+    },
+    {
+      "id": "c019",
+      "claim": "Straight-seam weight strictly in (0,1) on 2^(l+2)-3 pixels for 0 <= a < 1/2, 1 <= l <= n-2",
+      "sourceQuote": "weighting function W l is 2l+2 – 4, covering 2l+2 – 3 image samples, or just less",
+      "sourceLocator": "Sec. 2.1, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "The zone is the support of the centre node. Own run for n = 5..8, a = 0, 0.2, 0.4, 0.49, every l up to n-2: exact. At a = 1/2 it is smaller, which the page excludes."
+    },
+    {
+      "id": "c021",
+      "claim": "That construction gives 3*2^l - 2 pixels from the last weight 1 to the first weight 0",
+      "sourceQuote": "of these functions will be a function which decreases monotonically from 1 to 0,",
+      "sourceLocator": "Sec. 2.1, p. 224",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Last 1 at 1-2^l, first 0 at 2^(l+1)-1. Own run l = 1..5: 4, 10, 22, 46, 94."
+    },
+    {
+      "id": "c022",
+      "claim": "A mask pyramid widens the zone; a binary mask is not softened at level 0",
+      "sourceQuote": "R , and it \"softens\" the edges of the mask through an effective low-pass filter.",
+      "sourceLocator": "Sec. 3.2, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "G_0 of the mask is the mask. Own run, binary mask, a = 0.4: 7, 21, 45, 93 against 5, 13, 29, 61 pixels."
+    },
+    {
+      "id": "c023",
+      "claim": "For constant images S = B + (A-B) EXPAND^N(g^R_N)",
+      "sourceQuote": "LS l(i, j) = GR l(i, j)LA l(i, j) + (1 - GR l(i, j))LB l(i, j).",
+      "sourceLocator": "Sec. 3.2, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "L_l = 0 below N for a constant; EXPAND is linear and maps 1 to 1."
+    },
+    {
+      "id": "c024",
+      "claim": "Straight seam, 0 <= a <= 1/2: largest step D/2^(N+1) for N < n; for N = n a ramp of D/2^n per pixel",
+      "sourceQuote": "Nodes along the center line of",
+      "sourceLocator": "Sec. 3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "One EXPAND turns node differences d into a*d_i + (1/2-a)*d_(i-1), so the largest is halved and the two equal differences at the centre attain it. Own run n = 6, 8 and a = 0, 0.2, 0.4, 0.5: exact to 1e-12."
+    },
+    {
+      "id": "c025",
+      "claim": "For N = n the top weights are the four corner pixels of R; S = B everywhere if they are 0; for smaller N only part of the difference survives where weights are below 1",
+      "sourceQuote": "and inversion across the edge node. Thus, if Gl(0, j) is a node on the left edge of",
+      "sourceLocator": "Sec. 2.4, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "REDUCE returns an edge sample unchanged because a + 2b + 2c = 1. Own run: disc of radius 24 in 65x65, N = 6, max |S-B| = 0."
+    },
+    {
+      "id": "c027",
+      "claim": "Snippet: REDUCE, EXPAND, border rule, mask blend, collapse",
+      "sourceQuote": "two rows of nodes on each side. Values are assigned to these nodes by reflection",
+      "sourceLocator": "Sec. 2.4, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Compiled without warnings and run as printed. Agrees with an own implementation to 5e-13 for five masks (corner, edge column, bottom rows, disc cut by the border, one corner pixel) and N = 0, 2, 4, 6. A = B, R = 1 and R = 0 return the input to 5e-16 on seven sizes. Sizes that do not fit panic."
+    },
+    {
+      "id": "c028",
+      "claim": "The paper does not say which a its examples use or how to clip",
+      "sourceQuote": "For example, if a = 0.5, the functions are all triangular in shape, while if a = 0.4,",
+      "sourceLocator": "Sec. 2.1, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Two values are named as examples of the shape, none for a figure; clipping is not mentioned."
+    },
+    {
+      "id": "c033",
+      "claim": "a = 3/8 gives (1,4,6,4,1)/16; a = 0.4 Gaussian-like; mask weights in [0,1] for 0 <= a <= 0.5, can leave it above",
+      "sourceQuote": "the functions resemble the Gaussian probability density function. Convolution",
+      "sourceLocator": "Sec. 2.1, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "c = 1/4 - 3/16 = 1/16. Own run on random binary masks: [0, 1] at a = 0 and 0.5, [-0.08, 1.09] at a = 0.55."
+    },
+    {
+      "id": "c034",
+      "claim": "Direct extension to masks that sum to 1, not in the paper",
+      "sourceQuote": "We define a multiresolution spline technique for combining two or more images into a larger image",
+      "sourceLocator": "Abstract",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "REDUCE is linear and maps 1 to 1. The paper gives formulas for two images and for abutting blocks only."
+    },
+    {
+      "id": "c042",
+      "claim": "A pixel of S depends on pixels of A and B at most 2^(N+2)-4 rows or columns away",
+      "sourceQuote": "weighting function W l is 2l+2 – 4, covering 2l+2 – 3 image samples, or just less",
+      "sourceLocator": "Sec. 2.1, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Half-width 2^(N+1)-2 once for REDUCE and once for EXPAND. Own run with single changed pixels and random masks: the reach is exactly 4, 12, 28 for N = 1, 2, 3."
+    },
+    {
+      "id": "c043",
+      "claim": "In Poisson cloning no destination pixel beyond the boundary ring enters; each ring value acts on all of the region it encloses; colours shift",
+      "sourceQuote": "polant of the mismatch ( f ∗ − g) between the source and the desti",
+      "sourceLocator": "Sec. 2, Eqs. 5, 7",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "Eq. 7 with v from g reads f* only on the ring; the harmonic correction depends on every ring value."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "First check of the page, 2027-01-02. Corrected: the width table and the brightness numbers (kernel parameter or measure not on the page; some depend on a) replaced by closed forms with their conditions; 'the paper names no value of a'; the comparison left out the tutorial's side-by-side figure, its report on Levin et al. and the multi-source extension; the 65x65 test replaced by the reach 2^(N+2)-4."
+}

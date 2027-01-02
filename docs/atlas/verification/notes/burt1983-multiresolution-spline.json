@@ -1,0 +1,927 @@
+{
+  "slug": "burt1983-multiresolution-spline",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "14210d1710c7320c925469f869c3058d7901119a78f9bc68a278a5bd2c6ce06d",
+  "sources": [
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.txt",
+      "cacheHash": "aaa1cdd3af4d01757eca53763694464de8a4dd6de0ea0a9d003b394ce6009550"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.pdf",
+      "cacheHash": "4cd72ab6f5ef17505411a6b28d197d4eb2bf285d2a3f86aadeb626ad8094d974"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 74,
+    "derived": 17,
+    "mismatch": 5,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "ACM TOG 2(4), October 1983, pp. 217-236",
+      "sourceQuote": "ACM Transactions on Graphics, Vol. 2. No. 4, October 1983, Pages 217-236.",
+      "sourceLocator": "p. 217",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Received June 1983, revised and accepted January 1984",
+      "sourceQuote": "Received June 1983; revised January 1984; accepted January 1984",
+      "sourceLocator": "p. 236",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "shorter version in Proc. SPIE vol. 432",
+      "sourceQuote": "this work was published in the Proceedings of SPIE, vol. 432",
+      "sourceLocator": "p. 217",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "goal: smooth seam, keep as much original information as possible",
+      "sourceQuote": "smooth, yet will preserve as much of the original image information as possible",
+      "sourceLocator": "§1, p. 218",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "images assumed to overlap; weighted average in the transition zone",
+      "sourceQuote": "assumed that the images to be joined overlap so that it is possible to compute",
+      "sourceLocator": "§1, p. 219",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "transition zone proportional to the wavelengths of the band",
+      "sourceQuote": "average within a transition zone which is proportional in size to the wave lengths represented in the",
+      "sourceLocator": "Abstract",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "weighting functions need never be specified explicitly",
+      "sourceQuote": "they need never be specified explicitly",
+      "sourceLocator": "§4, p. 233",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C1: technique for combining two or more images",
+      "sourceQuote": "We define a multiresolution spline technique for combining two or more images into a larger image",
+      "sourceLocator": "Abstract",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C2: coarse features blended over a large distance without degrading finer details",
+      "sourceQuote": "otherwise degrading finer image details in the neighborhood of",
+      "sourceLocator": "Abstract",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C3: seven arithmetic operations per image pixel, citing [2]",
+      "sourceQuote": "requiring only seven arithmetic",
+      "sourceLocator": "§4, p. 233",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C5: eliminated visible seams in all cases shown",
+      "sourceQuote": "In all cases, it has eliminated visible seams between component",
+      "sourceLocator": "§4, p. 233",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "F(i) = H_l(i-i^)F_l(i) + H_r(i-i^)F_r(i)",
+      "sourceQuote": "Then, the splined image F is given by",
+      "sourceLocator": "§1, p. 219 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "H_r = 1 - H_l, H_l monotonically decreasing from left to right",
+      "sourceQuote": "weighting function which decreases monotonically from left to right and let",
+      "sourceLocator": "§1, p. 219",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "T: width over which H_l changes from 1 to 0",
+      "sourceQuote": "transition zone over which Hl changes from 1 to 0",
+      "sourceLocator": "§1, p. 219",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "small T: blurred step",
+      "sourceQuote": "albeit a somewhat blurred step",
+      "sourceLocator": "§1, p. 219",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "large T: double exposure",
+      "sourceQuote": "as in a photographic double exposure",
+      "sourceLocator": "§1, p. 219",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "T at least comparable to the largest prominent features",
+      "sourceQuote": "width should be at least comparable in size to the largest prominent features in",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "T not much larger than the smallest prominent features",
+      "sourceQuote": "not be much larger than the smallest prominent image features",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "frequency rule is called a rough requirement; T comparable to longest prominent wavelength",
+      "sourceQuote": "requirement, we may stipulate that T should be comparable in size to the wave-",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "T not much larger than two wavelengths of the highest prominent frequency",
+      "sourceQuote": "exposure effect, T should not be much larger than two wave lengths of the highest",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "bandwidth roughly one octave",
+      "sourceQuote": "roughly one octave",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "bands cover the range uniformly and may overlap",
+      "sourceQuote": "of frequencies in the original be covered uniformly, although the bands themselves",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "low-pass images reduced in octave steps, subtracted pairwise; plain sum",
+      "sourceQuote": "can be obtained simply by summing the band-pass component images",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "star images 257 x 257, slight vertical shift and mean gray shift",
+      "sourceQuote": "pixels) are identical except for a slight shift in vertical position and a slight shift",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "T = 0: sharp edge",
+      "sourceQuote": "the image transition (T = 0), the boundary will appear as a sharp edge",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "T = 8: blurred but visible",
+      "sourceQuote": "a relatively narrow transition zone (T = 8), the edge appears blurred but remains",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "T = 64: no edge, doubled stars",
+      "sourceQuote": "stars have a \"double exposed\" look within",
+      "sourceLocator": "§1, p. 220",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Fig. 3 attribution of the two artifacts",
+      "sourceQuote": "artifacts is due to a gray level mismatch at low spatial frequencies, while the second is due to a",
+      "sourceLocator": "Fig. 3",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "G_l = REDUCE[G_l-1], sample distance doubles, arrays half as large",
+      "sourceQuote": "arrays are half as large in each dimension as their predecessors",
+      "sourceLocator": "§2, p. 222",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "REDUCE as printed: limits m,n = 1..5, argument 2i+m, 2j+n",
+      "sourceQuote": "by which we mean:",
+      "sourceLocator": "§2, p. 222 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "2^N+1 square image gives N+1 levels",
+      "sourceQuote": "the pyramid will have N + 1 levels",
+      "sourceLocator": "§2, p. 222",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "M_R 2^N+1 rows by M_C 2^N+1 columns",
+      "sourceQuote": "MR2N + 1 rows by MC2N + 1 columns, where MR and MC are integers",
+      "sourceLocator": "footnote 1, p. 222",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "four kernel constraints: separable, symmetric, normalised, equal contribution",
+      "sourceQuote": "four constraints: First, for computational convenience, the generating kernel is",
+      "sourceLocator": "§2, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "a+2b+2c = 1; a+2c = 2b; b = 1/4; c = 1/4 - a/2; a free",
+      "sourceQuote": "a free variable, while b = 1/4 and c = 1/4",
+      "sourceLocator": "§2, p. 223 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "W_l: equivalent weighting function",
+      "sourceQuote": "which, if convolved directly with the original image, would have",
+      "sourceLocator": "§2.1, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "scale doubles, shape does not change [Burt 1981]",
+      "sourceQuote": "doubles from level to level of the pyramid while their shape does not change [1]",
+      "sourceLocator": "§2.1, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "a = 0.5 triangular, a = 0.4 Gaussian-like",
+      "sourceQuote": "if a = 0.5, the functions are all triangular in shape, while if a = 0.4",
+      "sourceLocator": "§2.1, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "width of W_l 2^(l+2)-4, covering 2^(l+2)-3 samples",
+      "sourceQuote": "image samples, or just less",
+      "sourceLocator": "§2.1, p. 223 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "at most 16 level-l samples per pixel, 4 per dimension",
+      "sourceQuote": "image pixel contributes to the value of at most 16 level-l samples (4 in one",
+      "sourceLocator": "§2.1, p. 223",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "summation property as printed: sum over m,n = -2..2 equals 1",
+      "sourceQuote": "If the contributions of any image pixel are summed, the result will",
+      "sourceLocator": "§2.1, p. 223 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "T equal to 3 times the level-l sample interval",
+      "sourceQuote": "with a transition zone width T equal to 3 times the level l sample interval",
+      "sourceLocator": "§2.1, p. 224",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "H and W never computed explicitly",
+      "sourceQuote": "functions H and W will never be explicitly computed",
+      "sourceLocator": "§2.1, p. 224",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "EXPAND as printed: gain 4, no kernel, index n,n, argument (2i+m)/2",
+      "sourceQuote": "Here, only terms for which (2i + m)/2 and (2j + n)/2 are integers contribute",
+      "sourceLocator": "§2.2, p. 224 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "G_l,1 has the size of G_l-1, G_l,l that of the original",
+      "sourceQuote": "the original image",
+      "sourceLocator": "§2.2, p. 224 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "L_l = G_l - EXPAND[G_l+1], L_N = G_N",
+      "sourceQuote": "Because there is no higher level array to subtract from GN, we define LN = GN",
+      "sourceLocator": "§2.2, p. 225 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "footnote 2: true equivalent functions slightly different because of EXPAND",
+      "sourceQuote": "In fact, the equivalent weighting functions for the Laplacian pyramid are slightly different from",
+      "sourceLocator": "footnote 2, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "exact recovery, G_0 = sum of L_l,l",
+      "sourceQuote": "the original image G0 exactly",
+      "sourceLocator": "§2.3, p. 225 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "border: G(-1)=2G(0)-G(1), G(-2)=2G(0)-G(2); two rows per side",
+      "sourceQuote": "and inversion across the edge node",
+      "sourceLocator": "§2.4, p. 225 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "constant first derivative at the edge node",
+      "sourceQuote": "a way that the first derivative is constant at the edge node (the second derivative",
+      "sourceLocator": "§2.4, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "§3.1 inputs: square, 2^N+1, complete overlap",
+      "sourceQuote": "pixels on a side, and that they overlap completely",
+      "sourceLocator": "§3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "LS: A left, B right, mean on the centre line (as printed)",
+      "sourceQuote": "LS are set equal to the average of corresponding LA and LB nodes",
+      "sourceLocator": "§3.1, p. 226 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "collapse of LS gives S",
+      "sourceQuote": "Step 3. The splined image S is obtained by expanding and summing the levels",
+      "sourceLocator": "§3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "dual role of W_l",
+      "sourceQuote": "play a dual role",
+      "sourceLocator": "§3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "identical images give the same image; no distortion",
+      "sourceQuote": "age again. In this sense, the splining procedure by itself does not introduce",
+      "sourceLocator": "§3.1, p. 227",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "W_l extends twice the sample distance on each side",
+      "sourceQuote": "extends twice the sample distance",
+      "sourceLocator": "§3.1, p. 227",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "apple-orange: 3/4 to 1/4 on the neighbouring nodes",
+      "sourceQuote": "nodes on either side of the center nodes have been averaged with a 3/4 to 1/4",
+      "sourceLocator": "§3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "splining repeated per colour component",
+      "sourceQuote": "The splining process has been repeated separately for the red",
+      "sourceLocator": "§3.1, p. 226",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "R binary: 1 inside the region of A, 0 outside",
+      "sourceQuote": "region of A to be splined with B are 1 and all those outside the region are 0",
+      "sourceLocator": "§3.2, p. 227",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "LS_l = GR_l LA_l + (1-GR_l) LB_l",
+      "sourceQuote": "Form a combined pyramid LS from LA and LB using nodes of GR as",
+      "sourceLocator": "§3.2, p. 230 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "two purposes of GR",
+      "sourceQuote": "determining which nodes at each pyramid level lie within the mask area of image",
+      "sourceLocator": "§3.2, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "50 percent weight on the mask edge",
+      "sourceQuote": "will receive a 50 percent weight, just as in the procedure outlined in the previous",
+      "sourceLocator": "§3.2, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "two sample positions on either side also averaged",
+      "sourceQuote": "Here nodes to a distance of two sample positions on either side of the",
+      "sourceLocator": "§3.2, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "images must overlap for any weighted average",
+      "sourceQuote": "Images must overlap if they are to be joined using any weighted average technique.",
+      "sourceLocator": "§3.3, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "only two samples extrapolated beyond the edge of each level; no further steps",
+      "sourceQuote": "No further steps need to be taken in the spline",
+      "sourceLocator": "§3.3, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "block example: 0.5 bit per pixel, 16 x 16 array of 16 x 16 blocks",
+      "sourceQuote": "sents the image at a rate of only 0.5 bits per pixel",
+      "sourceLocator": "§3.3, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "blocks extended to 17 x 17, one pixel overlap",
+      "sourceQuote": "pixel blocks fit into the Laplacian pyramid structure",
+      "sourceLocator": "§3.3, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "block formulas as printed, including j^ = j - 2^(4-l), index 16, 0<l<3",
+      "sourceQuote": "are not equal to a multiple of",
+      "sourceLocator": "§3.3, p. 231 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "level 0 boundary node is not averaged",
+      "sourceQuote": "This average is not computed for boundary nodes in the bottom level because",
+      "sourceLocator": "§3.3, p. 232",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "block boundaries almost completely removed",
+      "sourceQuote": "Note that the block boundaries have been almost completely",
+      "sourceLocator": "§3.3, p. 232",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "linear ramp [6, 7]; Peleg smoothest correction, iterative",
+      "sourceQuote": "practical for large images, since the correction functions must be computed using",
+      "sourceLocator": "§1, p. 219",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "no fully satisfactory splining technique before",
+      "sourceQuote": "It is probably safe to say that no fully satisfactory splining technique has yet",
+      "sourceLocator": "§1, p. 218",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "built on the pyramid [1, 3]; prerequisite, no edge",
+      "sourceQuote": "repeatedly convolving a small weighting function with an image [1, 3]",
+      "sourceLocator": "§2, p. 222",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Marr-Hildreth cited for the name of Laplacian operators only; no edge",
+      "sourceQuote": "commonly used in the image processing [5], so we refer to the sequence",
+      "sourceLocator": "§2.2, p. 225",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "misprint 10: caption says components of the orange for 10a-10c; text says half apple",
+      "sourceQuote": "high, medium and low frequency components of the half apple",
+      "sourceLocator": "§4, p. 233 and Fig. 10 (rendered)",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c075",
+      "claim": "intended REDUCE and EXPAND reconstruct exactly",
+      "sourceQuote": "the original image G0 exactly",
+      "sourceLocator": "§2.3",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "65x65, N=6 and 33x97, N=5; a = 0.3, 0.375, 0.4, 0.5, 0.6: error below 1e-14, by recursion and by the sum."
+    },
+    {
+      "id": "c076",
+      "claim": "misprint 1: REDUCE limits must be -2..2",
+      "sourceQuote": "symmetric, ŵ (0) = a",
+      "sourceLocator": "§2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "With 1..5 and the five weights in order a ramp is shifted by 3 samples per level; Fig. 4 is centred."
+    },
+    {
+      "id": "c077",
+      "claim": "misprint 3: EXPAND needs w and the argument (i+m)/2",
+      "sourceQuote": "By EXPAND, we mean",
+      "sourceLocator": "§2.2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Printed form reads coarse samples i-1, i, i+1 for fine index i and has no weights; corrected form has unit gain."
+    },
+    {
+      "id": "c078",
+      "claim": "misprint 6: sum of W_l over the nodes is 2^-l per dimension",
+      "sourceQuote": "This result follows from the equal contribution property of the generating kernel.",
+      "sourceLocator": "§2.1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Computed for l = 1..4, a = 0.4, 0.5, 0.6: 0.5, 0.25, 0.125, 0.0625. The H of Fig. 5 is reached with the EXPAND gain."
+    },
+    {
+      "id": "c079",
+      "claim": "misprint 8: centre of level l is 2^(N-l-1)",
+      "sourceQuote": "The center line for level l of a Laplacian pyramid is at i",
+      "sourceLocator": "§3.1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Level l has 2^(N-l)+1 nodes. The text layer holds the digit 1; 2^(N-l) would be the last node, so neither reading is right."
+    },
+    {
+      "id": "c080",
+      "claim": "misprints 2, 4, 5, 7, 9",
+      "sourceQuote": "Ll = Gl - EXPAND[Gl+1]",
+      "sourceLocator": "§2.2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Level ranges must include N for REDUCE and 0 for L; G_l+1 in 2.4; block index and node index follow from 2^(4-l)+1 nodes per block."
+    },
+    {
+      "id": "c081",
+      "claim": "width 2^(l+2)-4 holds for a = 0.4, 0.6; 2^(l+1)-2 for a = 0.5",
+      "sourceQuote": "image samples, or just less",
+      "sourceLocator": "§2.1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Computed: 4, 12, 28, 60 and 2, 6, 14, 30."
+    },
+    {
+      "id": "c082",
+      "claim": "transition widths of §3.1: 1; 5, 13, 29, 61, 125, 253 pixels; 3, 7, 15, 29, 57, 115 between 0.1 and 0.9",
+      "sourceQuote": "Nodes along the center line",
+      "sourceLocator": "§3.1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Reproduced on 257 pixels, a = 0.4, all monotone."
+    },
+    {
+      "id": "c083",
+      "claim": "§2.1 construction: last 1 to first 0 is 3*2^l-2 pixels",
+      "sourceQuote": "with a transition zone width T equal to 3 times the level l sample interval",
+      "sourceLocator": "§2.1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Reproduced for l = 1..6: 4, 10, 22, 46, 94, 190."
+    },
+    {
+      "id": "c084",
+      "claim": "binary mask: no softening at level 0; level 1 edge node 1/2 + a/2",
+      "sourceQuote": "will receive a 50 percent weight, just as in the procedure outlined in the previous",
+      "sourceLocator": "§3.2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Computed 0.7, 0.5925, 0.545 at levels 1 to 3."
+    },
+    {
+      "id": "c085",
+      "claim": "edge rows reduce only along the edge; L_l zero at the corners; G_N = four corner pixels",
+      "sourceQuote": "and inversion across the edge node",
+      "sourceLocator": "§2.4",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Confirmed for all tested a."
+    },
+    {
+      "id": "c086",
+      "claim": "partition of unity of the mask pyramids",
+      "sourceQuote": "Build a Gaussian pyramid GR for the region image R",
+      "sourceLocator": "§3.2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Three random label masks: sums equal 1 to 5e-16 at every node of every level."
+    },
+    {
+      "id": "c087",
+      "claim": "constant offset: ramp over the whole width; 13, 61, 63 pixels for N = 2, 4, 6; disc centre 1.0, 0.39, 0.0",
+      "sourceQuote": "when the pyramid algorithm is used, only two samples need to be extrapolated",
+      "sourceLocator": "§3.3",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Reproduced. With equal texture the N=6 result is texture plus an exact linear ramp."
+    },
+    {
+      "id": "c088",
+      "claim": "identical images returned unchanged",
+      "sourceQuote": "then the mosaic obtained through the pyramid-based splining will be the same im-",
+      "sourceLocator": "§3.1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Error 1e-16 for both rules."
+    },
+    {
+      "id": "c089",
+      "claim": "one-octave statement from the two limits on T",
+      "sourceQuote": "roughly one octave",
+      "sourceLocator": "§1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "lambda_max <= T <= 2 lambda_min."
+    },
+    {
+      "id": "c090",
+      "claim": "7 operations per pixel",
+      "sourceQuote": "requiring only seven arithmetic",
+      "sourceLocator": "§4",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "(4+3)(1/2+1/4)(4/3) = 7."
+    },
+    {
+      "id": "c091",
+      "claim": "same kernel, gain and sizes as the companion paper; notation G, W against g, h",
+      "sourceQuote": "repeatedly convolving a small weighting function with an image [1, 3]",
+      "sourceLocator": "§2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Compared with the verified companion note and its text: kernel, gain 4, M 2^N+1 agree; the companion text has no border rule."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c092",
+      "claim": "Before correction: quote \"overly sensitive to the position of the mask edge relative to the pyramid sample points\"",
+      "location": "§3.2, p. 230",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "relative to the pyramid sample points. Nodes which fall exactly on the mask edge",
+      "sourceLocator": "§3.2, p. 230",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "The paper says \"the position of the mask\".",
+      "proposedFix": "Quote verbatim.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c093",
+      "claim": "Before correction: number of pyramid levels is not stated for any figure",
+      "location": "Fig. 10",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "along with the 5 other band-pass components in its pyramid representation",
+      "sourceLocator": "Fig. 10",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Three shown plus five others: eight components for the apple and orange.",
+      "proposedFix": "State the exception.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c094",
+      "claim": "Before correction: the mask-pyramid transition is wider than that of §3.1, without a measure",
+      "location": "§3.2",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Here nodes to a distance of two sample positions on either side of the",
+      "sourceLocator": "§3.2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "True for weights strictly between 0 and 1; between 0.1 and 0.9 it is 3, 7, 15, 31, 63 against 3, 7, 15, 29, 57.",
+      "proposedFix": "Give both measures.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c095",
+      "claim": "Before correction: EXPAND is the same as Eq. 2 of the companion paper",
+      "location": "§2.2",
+      "verdict": "mismatch",
+      "category": "equation",
+      "sourceQuote": "By EXPAND, we mean",
+      "sourceLocator": "§2.2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "The companion prints (i-m)/2; equal only because w is symmetric.",
+      "proposedFix": "Say so.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c096",
+      "claim": "Before correction: the only positioning evidence against Poisson editing is in perez2003 §1",
+      "location": "Abstract",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "We define a multiresolution spline technique for combining two or more images into a larger image",
+      "sourceLocator": "Abstract",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Szeliski 2006 §6.3 also calls gradient domain blending an alternative to multi-band image blending.",
+      "proposedFix": "Cite both.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The printed block boundary formulas cover only boundaries between block rows",
+      "location": "docs/research/notes/burt1983-multiresolution-spline.md",
+      "sourceQuote": "If i or j is on a block boundary above level zero",
+      "sourceLocator": "§3.3, p. 231",
+      "sourceId": "burt1983-multiresolution-spline",
+      "proposedFix": "Say that the column case is not written out.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Behaviour of the border rule on constant and ramp images, against mirroring",
+      "location": "docs/research/notes/burt1983-multiresolution-spline.md",
+      "sourceQuote": "This treatment of boundaries has the effect of extrapolating the images in such",
+      "sourceLocator": "§2.4",
+      "sourceId": "burt1983-multiresolution-spline",
+      "proposedFix": "Add the computed result.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "EXPAND reads only one of the two extrapolated rows",
+      "location": "docs/research/notes/burt1983-multiresolution-spline.md",
+      "sourceQuote": "Therefore, before the REDUCE (or EXPAND) is performed",
+      "sourceLocator": "§2.4",
+      "sourceId": "burt1983-multiresolution-spline",
+      "proposedFix": "Add as derived.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "The mask pyramid leaves [0,1] for a > 0.5",
+      "location": "docs/research/notes/burt1983-multiresolution-spline.md",
+      "sourceQuote": "Function shape does depend on the value of parameter a in the generating kernel.",
+      "sourceLocator": "§2.1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "proposedFix": "Add as derived; computed range -0.13 to 1.11 at a = 0.6.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/burt1983-multiresolution-spline.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Equations and figures read on rendered pages; method implemented on synthetic data; note corrected in place and re-checked."
+}

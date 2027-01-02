@@ -1,0 +1,413 @@
+{
+  "slug": "alpha-expansion-graph-cuts",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "061f0cfdbe6b127835fbbba8393a40ba866a0a875fa95a656a509467318be605",
+  "sources": [
+    {
+      "id": "boykov2001-fast-energy-minimization",
+      "cacheFile": "docs/papers/.cache/boykov2001-fast-energy-minimization.txt",
+      "cacheHash": "aef245589520c6d677b6164dc87031ba5d8fb9c44ae8b148cfaae0467e9ad8cf"
+    },
+    {
+      "id": "boykov2001-fast-energy-minimization",
+      "cacheFile": "docs/papers/.cache/boykov2001-fast-energy-minimization.pdf",
+      "cacheHash": "c01dca05645f73da845a815eff6c5a1ccafccfbc2a9d8e9eb639938628264e79"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.txt",
+      "cacheHash": "69baaa27e0ea3a9747644ce302c6c1f6e7fa3f63b91375160e2461318350d6aa"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.pdf",
+      "cacheHash": "27abcbad39f66be896a864ec8080e2e402c39a020ffa38644642afa46f79acb1"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 36,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Input: pixel set, neighbourhood, finite labels, data and smoothness costs; output one label per pixel: disparity, intensity or motion",
+      "sourceQuote": "For motion or stereo, the labels are disparities, while for",
+      "sourceLocator": "Sec. 1, p. 1222",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Moves change many pixels at once; expansion and swap; result is a local minimum over these moves",
+      "sourceQuote": "with respect to two types of large moves, namely expansion moves and swap moves. These moves can simultaneously change the",
+      "sourceLocator": "Abstract",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Eq. 1: E(f) = sum over pairs V_pq(f_p,f_q) + sum over pixels D_p(f_p), D_p >= 0, each pair counted once, weight inside V",
+      "sourceQuote": "allow Dp to be nonnegative but otherwise arbitrary. In our",
+      "sourceLocator": "Sec. 1, Eq. 1, p. 1222",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Semi-metric: Eqs. 2 and 3; metric: also Eq. 4",
+      "sourceQuote": "We develop algorithms that approximately minimize the",
+      "sourceLocator": "Sec. 1, Eqs. 2-4, p. 1223",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Potts and truncated absolute distance are metrics, truncated quadratic a semi-metric",
+      "sourceQuote": "include the truncated quadratic",
+      "sourceLocator": "Sec. 1, p. 1223",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Two labels: exact minimum by one cut",
+      "sourceQuote": "labels, (1) is a special case of the Ising model. Greig et al. [20]",
+      "sourceLocator": "Sec. 2, p. 1224",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "More than two labels: minimising the Potts energy on an arbitrary pixel set and neighbourhood is NP-hard",
+      "sourceQuote": "multiway cut problems that are known to be NP-hard. This",
+      "sourceLocator": "Sec. 7, p. 1231; Appendix, p. 1238",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Convex costs on ordered labels, such as |a-b|, have exact graph-cut methods",
+      "sourceQuote": "convex [25] and, hence, their energies are not discontinuity",
+      "sourceLocator": "Sec. 2, p. 1224; Sec. 8.6, p. 1236",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Alpha-beta swap definition",
+      "sourceQuote": "that were labeled",
+      "sourceLocator": "Sec. 3.1, p. 1225",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Alpha-expansion definition: any set of pixels changes its label to alpha",
+      "sourceQuote": "move allows any set of image pixels to change",
+      "sourceLocator": "Sec. 3.1, p. 1225",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "A single-pixel change is a special case of both moves",
+      "sourceQuote": "of a standard move is given in Fig. 2b. Note that a move which",
+      "sourceLocator": "Sec. 3.1, p. 1225",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Swap graph vertices, t-links, n-links and the three edge weights",
+      "sourceQuote": "(terminal links). Each pair of pixels",
+      "sourceLocator": "Sec. 4, weight table, p. 1227",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "A cut severs exactly one t-link per pixel; the pixel takes the label of the terminal it is separated from",
+      "sourceQuote": "In other words, if the pixel p is in P",
+      "sourceLocator": "Sec. 4, Eq. 6, p. 1227; Sec. 5, Eq. 8, p. 1228",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Swap cut cost = E(f^C) - K_0, K_0 the terms that do not touch P_ab",
+      "sourceQuote": "is the same constant for all cuts C",
+      "sourceLocator": "Sec. 4, Theorem 4.4, p. 1227",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "The swap construction needs a semi-metric",
+      "sourceQuote": "Note that this proof assumes that V is a semimetric, i.e., that",
+      "sourceLocator": "Sec. 4, Lemma 4.3, p. 1227",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Expansion graph: terminals, pixels, auxiliary nodes and the seven edge weights",
+      "sourceQuote": "The weights assigned to the edges are",
+      "sourceLocator": "Sec. 5, weight table, p. 1228",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Minimum cut value = E(f^C), no additive constant; needs a metric: cutting one of the three edges is never dearer than cutting the other two",
+      "sourceQuote": "that cutting any one of them is cheaper than cutting the",
+      "sourceLocator": "Sec. 5, Property 5.2, Theorem 5.4, pp. 1228-1229",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Procedure steps 1 to 4, fixed or random order, accept only a strictly lower energy, stop after a pass without improvement",
+      "sourceQuote": "in a certain order that can be fixed or random. A cycle is",
+      "sourceLocator": "Fig. 3, p. 1226; Sec. 3.2, p. 1225",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Iteration, cycle; finite number of cycles",
+      "sourceQuote": "These algorithms are guaranteed to terminate in a finite",
+      "sourceLocator": "Sec. 3.2, p. 1225",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "The initial labelling changes the result little; a constant labelling is usually good enough",
+      "sourceQuote": "In most cases, starting from a constant labeling (where all",
+      "sourceLocator": "Sec. 3, p. 1225",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Expansion local minimum: E(f^) <= 2c E(f*)",
+      "sourceQuote": "moves are allowed and f",
+      "sourceLocator": "Sec. 6.1, Theorem 6.1, p. 1229",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "c: largest over pairs of max V / min V on different labels",
+      "sourceQuote": "be the ratio of the largest nonzero value of V to the smallest",
+      "sourceLocator": "Sec. 6.1, p. 1229",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Potts: c = 1, factor 2",
+      "sourceQuote": "gives a solution that is within a factor of two of the global",
+      "sourceLocator": "Sec. 7, p. 1231",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Swap has no such bound; example with three pixels, energies K and 4",
+      "sourceQuote": "minimum with respect to swap moves. Its energy is K, while the optimal",
+      "sourceLocator": "Fig. 8, p. 1230",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Semi-metric: expansion on a Potts energy with weight r between min and max V is within 2c of the original optimum",
+      "sourceQuote": "In fact, we can use the expansion algorithm to get an",
+      "sourceLocator": "Sec. 6.2, Theorem 6.2, p. 1230",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Tsukuba 384 x 288, 15 disparities",
+      "sourceQuote": "Fig. 10. Real imagery with ground truth. (a) Left image: 384x288, 15 labels.",
+      "sourceLocator": "Fig. 10, p. 1234; Sec. 8.3, p. 1233",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Potts K = 20, static cues: 2K for intensity difference <= 5, else K",
+      "sourceQuote": "Here, K is the Potts model parameter. Note that instead of",
+      "sourceLocator": "Sec. 8.2, Eq. 20; Sec. 8.3, p. 1233",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Data cost: sampling-insensitive difference, truncated at 20, then squared",
+      "sourceQuote": "20 for all experiments and its purpose and",
+      "sourceLocator": "Sec. 8.1, p. 1232",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "333 MHz Pentium III",
+      "sourceQuote": "presented below were obtained on a 333MHz Pentium III.",
+      "sourceLocator": "Sec. 8, p. 1232",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Table: expansion 7.2 / 2.1 / 25 s; swap 7.0 / 2.0 / 35 s; annealing 20.3 / 5.0 / 1200 s; normalized correlation 24.7 / 10.0 / 2 s",
+      "sourceQuote": "Fig. 12. Comparison of accuracy and running times.",
+      "sourceLocator": "Fig. 12, p. 1235",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Energies at convergence 253,700, 251,990 and 442,000",
+      "sourceQuote": "Fig. 13. Energies at convergence for our algorithms and simulated",
+      "sourceLocator": "Fig. 13, p. 1235",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Expansion converged 1.4 times faster than swap on average",
+      "sourceQuote": "rithm converges 1.4 times faster than the swap algorithm.",
+      "sourceLocator": "Sec. 8.3, p. 1234",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Restoration experiment: the absolute difference oversmooths across discontinuities even at its exact minimum",
+      "sourceQuote": "preserving. For the absolute difference model, we can find the",
+      "sourceLocator": "Sec. 8.6, p. 1236; Fig. 19",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Contextual weights help in textureless regions; without static cues a corner of about 800 pixels gets the wrong disparity",
+      "sourceQuote": "the image. Without the static cues, a corner of size",
+      "sourceLocator": "Sec. 8.3, p. 1234",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "No occlusion model; two pixels of one image may match the same pixel of the other",
+      "sourceQuote": "allows inconsistent disparities. For example, two pixels in the first image",
+      "sourceLocator": "Footnote 8, p. 1232",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "relation feeds_into graphcut-textures (confidence high)",
+      "sourceQuote": "is equivalent to the one in [Boykov et al. 1999] and the addition",
+      "sourceLocator": "Sec. 3.1, p. 3",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "On three or more consecutive integer labels, the truncated quadratic satisfies the triangle inequality only for K <= 2",
+      "sourceQuote": "include the truncated quadratic",
+      "sourceLocator": "Sec. 1, p. 1223",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "Labels 0,1,2: min(K,4) <= 2 min(K,1) holds iff K <= 2. Checked numerically for K = 0.5 to 9 on 3 and 6 labels. The page first said 'on integer labels'; the inequality always holds for two labels and for spread labels such as {0,3,6}, so the condition was added."
+    },
+    {
+      "id": "c025",
+      "claim": "The proof argument relies on D_p >= 0 and not on the triangle inequality",
+      "sourceQuote": "To get the bound on the total energy, we need to sum",
+      "sourceLocator": "Sec. 6.1, Eqs. 10-17, pp. 1229-1230",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "Eq. 15 uses only the ratio c; the last step needs E(f*) - E_B(f*) >= 0, that is D_p >= 0. No step uses Eq. 4."
+    },
+    {
+      "id": "c028",
+      "claim": "Without the triangle inequality the cut can sever two edges at an auxiliary node, its value falls below the energy, and the move can raise the energy",
+      "sourceQuote": "that cutting any one of them is cheaper than cutting the",
+      "sourceLocator": "Sec. 5, Property 5.2, p. 1229",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "Random semi-metrics: 10 of 1,499 expansion moves were not the best move and 2 raised the energy."
+    },
+    {
+      "id": "c029",
+      "claim": "Example: cut value 12, result (3,0), energy 16 above 14, severed edges V(0,1) = 1 and V(3,1) = 4 against V(3,0) = 9",
+      "sourceQuote": "include the truncated quadratic",
+      "sourceLocator": "Sec. 1, p. 1223; weights of Sec. 5, p. 1228",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "By hand: D_1(3) + D_2(0) + 1 + 4 = 2 + 5 + 5 = 12; E(3,0) = 2 + 5 + 9 = 16; E(3,1) = 2 + 8 + 4 = 14; the cuts of (3,1), (0,1), (0,0) cost 14, 21, 17. The printed Rust code gives the same."
+    },
+    {
+      "id": "c030",
+      "claim": "Snippet: expansion table, source alpha, INF, tie rule, acceptance by the caller",
+      "sourceQuote": "The weights assigned to the edges are",
+      "sourceLocator": "Sec. 5, weight table, p. 1228",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "Printed snippet compiled as it stands (edition 2021). 4,482 of 4,482 random moves on grids up to 3x3 equal brute force; empty input, one pixel and an all-alpha labelling work. The conventions are labelled as such on the page."
+    },
+    {
+      "id": "c036",
+      "claim": "The paper does not say which pixels are counted",
+      "sourceQuote": "Fig. 12 summarizes the errors made by the algorithms. In",
+      "sourceLocator": "Sec. 8.3, pp. 1233-1235",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "Sec. 8.3 and the captions of Figs. 10 to 15 were read in full: no mask, border or occlusion rule is given."
+    },
+    {
+      "id": "c037",
+      "claim": "After the first cycle, at 8 s, expansion had 7.9 % and 2.7 %",
+      "sourceQuote": "first cycle.",
+      "sourceLocator": "Fig. 12, p. 1235; Sec. 3.2, p. 1225",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "Fig. 12 prints 'after iteration'. It is one pass over the 15 labels: convergence takes 25 s and a few cycles, and Fig. 15 lists 8 s for '1 iteration' with 15 labels."
+    },
+    {
+      "id": "c040",
+      "claim": "A cycle takes |L| cuts for expansion and |L|(|L|-1)/2 for swap; a swap cut involves only its two labels",
+      "sourceQuote": "cycle in the swap algorithm takes",
+      "sourceLocator": "Sec. 3.2, p. 1225; Fig. 3, p. 1226",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "The paper writes |L|^2 iterations; Fig. 3 loops over unordered pairs, which are |L|(|L|-1)/2."
+    },
+    {
+      "id": "c041",
+      "claim": "The factor weakens as the ratio of largest to smallest penalty grows",
+      "sourceQuote": "be the ratio of the largest nonzero value of V to the smallest",
+      "sourceLocator": "Sec. 6.1, p. 1229",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "2c is increasing in c."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "First check of the page, 2027-01-02. One statement corrected: the K <= 2 condition of the truncated quadratic needs three or more consecutive labels."
+}

@@ -471,7 +471,7 @@
   url: https://www.cv-foundation.org/openaccess/content_cvpr_2013/papers/Zaragoza_As-Projective-As-Possible_Image_Stitching_2013_CVPR_paper.pdf
   doi: "10.1109/cvpr.2013.303"
   pdf: zaragoza2013-apap.pdf
-  cites: [hartley1997-eight-point, schaefer2006-mls, gao2011-dual-homography, lin2011-svastitching, igarashi2005-arap]
+  cites: [hartley1997-eight-point, schaefer2006-mls, gao2011-dual-homography, lin2011-svastitching, igarashi2005-arap, perez2003-poisson-image-editing, szeliski2006-stitching-tutorial]
 
 - id: hartley1997-eight-point
   title: "In Defense of the Eight-Point Algorithm"
@@ -504,7 +504,7 @@
   url: http://www.cse.yorku.ca/~mbrown/pdf/cvpr_dualhomography2011.pdf
   doi: "10.1109/cvpr.2011.5995433"
   pdf: gao2011-dual-homography.pdf
-  cites: [fischler1981-ransac, lowe2004-sift]
+  cites: [fischler1981-ransac, lowe2004-sift, burt1983-multiresolution-spline, boykov2001-fast-energy-minimization, szeliski2006-stitching-tutorial, brown2007-panoramic-stitching]
 
 - id: lin2011-svastitching
   title: "Smoothly Varying Affine Stitching"
@@ -515,7 +515,7 @@
   url: https://www.ece.nus.edu.sg/stfpage/eleclf/Lin_CVPR11.pdf
   doi: "10.1109/cvpr.2011.5995314"
   pdf: lin2011-svastitching.pdf
-  cites: [fischler1981-ransac, lowe2004-sift, igarashi2005-arap]
+  cites: [fischler1981-ransac, lowe2004-sift, igarashi2005-arap, szeliski2006-stitching-tutorial, brown2007-panoramic-stitching]
 
 - id: igarashi2005-arap
   title: "As-Rigid-As-Possible Shape Manipulation"
@@ -869,6 +869,7 @@
   pdf: rother2004-grabcut.pdf
   cites:
   - boykov2001-graph-cut-segmentation
+  - kwatra2003-graphcut-textures
 
 - id: long2015-fcn
   title: "Fully Convolutional Networks for Semantic Segmentation"
@@ -2387,7 +2388,7 @@
   url: https://doi.org/10.1023/A:1014573219977
   doi: "10.1023/A:1014573219977"
   pdf: scharstein2002-taxonomy.pdf
-  cites: [lucas1981-lucas-kanade, burt1983-laplacian-pyramid, canny1986-edge, loop1999-rectifying-homographies, zhang2000-flexible]
+  cites: [lucas1981-lucas-kanade, burt1983-laplacian-pyramid, canny1986-edge, loop1999-rectifying-homographies, zhang2000-flexible, boykov2001-fast-energy-minimization]
 
 - id: hirschmuller2008-sgm
   title: "Stereo Processing by Semiglobal Matching and Mutual Information"
@@ -2398,7 +2399,7 @@
   url: https://doi.org/10.1109/TPAMI.2007.1166
   doi: "10.1109/TPAMI.2007.1166"
   pdf: hirschmuller2008-sgm.pdf
-  cites: [scharstein2002-taxonomy]
+  cites: [scharstein2002-taxonomy, boykov2001-fast-energy-minimization]
 
 - id: schonberger2016-mvs
   title: "Pixelwise View Selection for Unstructured Multi-View Stereo"
@@ -3805,7 +3806,7 @@
   url: https://vision.middlebury.edu/flow/floweval-ijcv2011.pdf
   doi: "10.1007/s11263-010-0390-2"
   pdf: baker2011-middlebury-flow.pdf
-  cites: [lucas1981-lucas-kanade, horn1981-horn-schunck, black1996-robust, scharstein2002-taxonomy, baker2004-lucas-kanade-20, brox2004-warping, sun2010-secrets]
+  cites: [lucas1981-lucas-kanade, horn1981-horn-schunck, black1996-robust, scharstein2002-taxonomy, baker2004-lucas-kanade-20, brox2004-warping, sun2010-secrets, boykov2001-fast-energy-minimization]
 
 - id: marr1980-edge-detection
   title: "Theory of Edge Detection"
@@ -3932,7 +3933,7 @@
   url: https://people.csail.mit.edu/kaiming/publications/pami12guidedfilter.pdf
   doi: "10.1109/tpami.2012.213"
   pdf: he2013-guided-filter.pdf
-  cites: [crow1984-summed-area, perona1990-anisotropic-diffusion, rudin1992-total-variation, tomasi1998-bilateral-filter, dabov2007-bm3d]
+  cites: [crow1984-summed-area, perona1990-anisotropic-diffusion, rudin1992-total-variation, tomasi1998-bilateral-filter, dabov2007-bm3d, perez2003-poisson-image-editing]
 
 - id: zhang2017-dncnn
   title: "Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising"
@@ -3956,3 +3957,122 @@
   doi: "10.5201/ipol.2011.bcm_nlm"
   pdf: buades2011-nlm-ipol.pdf
   cites: [buades2005-non-local-means]
+
+- id: burt1983-multiresolution-spline
+  title: "A Multiresolution Spline With Application to Image Mosaics"
+  authors: ["P. J. Burt", "E. H. Adelson"]
+  authorIds: [A5103477370, A5021989698]
+  year: 1983
+  venue: ACM Transactions on Graphics
+  url: https://persci.mit.edu/pub_pdfs/spline83.pdf
+  doi: "10.1145/245.247"
+  pdf: burt1983-multiresolution-spline.pdf
+  cites: [marr1980-edge-detection, burt1983-laplacian-pyramid]
+
+- id: shum1997-panoramic-mosaics
+  title: "Panoramic Image Mosaics"
+  authors: ["H.-Y. Shum", "R. Szeliski"]
+  authorIds: [A5061000201, A5077002817]
+  year: 1997
+  venue: Microsoft Research MSR-TR-97-23
+  url: https://pages.cs.wisc.edu/~dyer/cs766/readings/shum97.pdf
+  pdf: shum1997-panoramic-mosaics.pdf
+  cites: [lucas1981-lucas-kanade, burt1983-multiresolution-spline, tsai1987-versatile]
+
+- id: boykov2001-fast-energy-minimization
+  title: "Fast Approximate Energy Minimization via Graph Cuts"
+  authors: ["Y. Boykov", "O. Veksler", "R. Zabih"]
+  authorIds: [A5028352869, A5020352214, A5042850991]
+  year: 2001
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://www.cs.cornell.edu/~rdz/Papers/BVZ-pami01-final.pdf
+  doi: "10.1109/34.969114"
+  pdf: boykov2001-fast-energy-minimization.pdf
+  cites: [horn1981-horn-schunck]
+
+- id: perez2003-poisson-image-editing
+  title: "Poisson Image Editing"
+  authors: ["P. Pérez", "M. Gangnet", "A. Blake"]
+  authorIds: [A5113908330, A5015650141, A5101657518]
+  year: 2003
+  venue: ACM Transactions on Graphics (SIGGRAPH)
+  url: https://www.cs.jhu.edu/~misha/Fall07/Papers/Perez03.pdf
+  doi: "10.1145/882262.882269"
+  pdf: perez2003-poisson-image-editing.pdf
+  cites: [burt1983-multiresolution-spline]
+
+- id: kwatra2003-graphcut-textures
+  title: "Graphcut Textures: Image and Video Synthesis Using Graph Cuts"
+  authors: ["V. Kwatra", "A. Schödl", "I. Essa", "G. Turk", "A. Bobick"]
+  authorIds: [A5108780576, A5065959179, A5070348998, A5067456877, A5014205993]
+  year: 2003
+  venue: ACM Transactions on Graphics (SIGGRAPH)
+  url: https://faculty.cc.gatech.edu/~turk/my_papers/graph_cuts.pdf
+  doi: "10.1145/882262.882264"
+  pdf: kwatra2003-graphcut-textures.pdf
+  cites: [burt1983-multiresolution-spline, crow1984-summed-area, boykov2001-fast-energy-minimization]
+
+- id: szeliski2006-stitching-tutorial
+  title: "Image Alignment and Stitching: A Tutorial"
+  authors: ["R. Szeliski"]
+  authorIds: [A5077002817]
+  year: 2006
+  venue: Microsoft Research MSR-TR-2004-92
+  url: https://people.cs.umass.edu/~elm/Teaching/Docs/Image%20Align%20Szel.pdf
+  pdf: szeliski2006-stitching-tutorial.pdf
+  cites: [fischler1981-ransac, horn1981-horn-schunck, harris1988-corner, shi-tomasi1994-features, black1996-robust, loop1999-rectifying-homographies, triggs2000-bundle-adjustment, boykov2001-fast-energy-minimization, matas2002-mser, scharstein2002-taxonomy, kwatra2003-graphcut-textures, perez2003-poisson-image-editing, lowe2004-sift, rother2004-grabcut, mikolajczyk2005-affine-regions, mikolajczyk2005-descriptors, bay2006-surf, rosten2006-fast]
+
+- id: brown2007-panoramic-stitching
+  title: "Automatic Panoramic Image Stitching using Invariant Features"
+  authors: ["M. Brown", "D. G. Lowe"]
+  authorIds: [A5110256719, A5055202003]
+  year: 2007
+  venue: International Journal of Computer Vision
+  url: https://web.archive.org/web/20121105170322id_/http://www.cs.bath.ac.uk/brown/papers/ijcv2007.pdf
+  doi: "10.1007/s11263-006-0002-3"
+  pdf: brown2007-panoramic-stitching.pdf
+  cites: [fischler1981-ransac, burt1983-multiresolution-spline, shi-tomasi1994-features, triggs2000-bundle-adjustment, lowe2004-sift, szeliski2006-stitching-tutorial]
+
+- id: chang2014-half-projective-warps
+  title: "Shape-Preserving Half-Projective Warps for Image Stitching"
+  authors: ["C.-H. Chang", "Y. Sato", "Y.-Y. Chuang"]
+  authorIds: [A5050808453, A5045996641, A5006990118]
+  year: 2014
+  venue: IEEE CVPR
+  url: https://www.cv-foundation.org/openaccess/content_cvpr_2014/papers/Chang_Shape-Preserving_Half-Projective_Warps_2014_CVPR_paper.pdf
+  doi: "10.1109/cvpr.2014.422"
+  pdf: chang2014-half-projective-warps.pdf
+  cites: [szeliski2006-stitching-tutorial, brown2007-panoramic-stitching, gao2011-dual-homography, lin2011-svastitching, zaragoza2013-apap]
+
+- id: zhang2014-parallax-tolerant-stitching
+  title: "Parallax-tolerant Image Stitching"
+  authors: ["F. Zhang", "F. Liu"]
+  authorIds: [A5100403556, A5100369357]
+  year: 2014
+  venue: IEEE CVPR
+  url: https://www.cv-foundation.org/openaccess/content_cvpr_2014/papers/Zhang_Parallax-tolerant_Image_Stitching_2014_CVPR_paper.pdf
+  doi: "10.1109/cvpr.2014.423"
+  pdf: zhang2014-parallax-tolerant-stitching.pdf
+  cites: [burt1983-multiresolution-spline, canny1986-edge, kwatra2003-graphcut-textures, perez2003-poisson-image-editing, lowe2004-sift, igarashi2005-arap, szeliski2006-stitching-tutorial, brown2007-panoramic-stitching, gao2011-dual-homography, lin2011-svastitching, zaragoza2013-apap]
+
+- id: lin2015-aanap
+  title: "Adaptive As-Natural-As-Possible Image Stitching"
+  authors: ["C.-C. Lin", "S. U. Pankanti", "K. Natesan Ramamurthy", "A. Y. Aravkin"]
+  authorIds: [A5065235694, A5112452536, A5081874896, A5091863515]
+  year: 2015
+  venue: IEEE CVPR
+  url: https://www.cv-foundation.org/openaccess/content_cvpr_2015/papers/Lin_Adaptive_As-Natural-As-Possible_Image_2015_CVPR_paper.pdf
+  doi: "10.1109/cvpr.2015.7298719"
+  pdf: lin2015-aanap.pdf
+  cites: [fischler1981-ransac, lowe2004-sift, szeliski2006-stitching-tutorial, brown2007-panoramic-stitching, gao2011-dual-homography, lin2011-svastitching, zaragoza2013-apap, chang2014-half-projective-warps, zhang2014-parallax-tolerant-stitching]
+
+- id: nie2023-udis-plus-plus
+  title: "Parallax-Tolerant Unsupervised Deep Image Stitching"
+  authors: ["L. Nie", "C. Lin", "K. Liao", "S. Liu", "Y. Zhao"]
+  authorIds: [A5047964558, A5050402282, A5069893831, A5039387461, A5100362745]
+  year: 2023
+  venue: IEEE/CVF ICCV
+  url: https://arxiv.org/pdf/2302.08207
+  arxiv: "2302.08207"
+  pdf: nie2023-udis-plus-plus.pdf
+  cites: [fischler1981-ransac, kwatra2003-graphcut-textures, lowe2004-sift, brown2007-panoramic-stitching, gao2011-dual-homography, lin2011-svastitching, zaragoza2013-apap, chang2014-half-projective-warps, zhang2014-parallax-tolerant-stitching, lin2015-aanap, ronneberger2015-unet, he2016-resnet]

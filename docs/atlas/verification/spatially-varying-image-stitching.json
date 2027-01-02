@@ -1,9 +1,9 @@
 {
   "slug": "spatially-varying-image-stitching",
   "kind": "concept",
-  "verifiedAt": "2026-12-12",
-  "verifier": "claude-opus-5-5",
-  "pageHash": "43c433e2598b4fe77d86f23b749bf4a63baf1ea2c9b33ac0b40567ac7ccfbbb5",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "5f709634b9e905cd4a567bf1f8f5cddbb16a491c569164dd88818737657bf507",
   "sources": [
     {
       "id": "gao2011-dual-homography",
@@ -46,12 +46,52 @@
       "cacheFile": "docs/papers/.cache/hartley1997-eight-point.pdf",
       "cacheHash": "2677b8165066f691b542170dd6c0c85e00b1ea735a729749f101b1739dc64a3d",
       "reason": "source_version_mismatch: The cache is the ICCV conference version ('In Defence of the 8-point Algorithm', GE CRD; the index url points to ICCV-final). The index cites the TPAMI 1997 journal paper. Claims were judged against the conference text."
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.txt",
+      "cacheHash": "e1859169a544a3404beae8aaa3a9f5d8c31ba216206804e41fe2712bc2a8a4ab"
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.pdf",
+      "cacheHash": "ccc64c7099060dc4198c6f5776f3a77af993b64eae807c354b1f1a0c51acc7ea"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.txt",
+      "cacheHash": "fe347744fa0b5388c849f763ecdf92f09e52b974f5fc969eb8a2b5d454230ae0"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.pdf",
+      "cacheHash": "12c405959e65943054b6739a95478bb6aa007a268da3267e53617902101fe3a6"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.txt",
+      "cacheHash": "9b705c5e5c60d5dd9a0b1e0596334f26a3890646dc9045dd3abe559a7719ac21"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.pdf",
+      "cacheHash": "1982d36ee44c6e9bdbac14d854e7e9c9e30667779535091efac115bb635ddde6"
+    },
+    {
+      "id": "nie2023-udis-plus-plus",
+      "cacheFile": "docs/papers/.cache/nie2023-udis-plus-plus.txt",
+      "cacheHash": "8d726fb81d755bc8fa6446593c191501fad42516446ffe2c197ce9484580eff1"
+    },
+    {
+      "id": "nie2023-udis-plus-plus",
+      "cacheFile": "docs/papers/.cache/nie2023-udis-plus-plus.pdf",
+      "cacheHash": "382b075005c1fc4d7ab145bcabd46dbb000cf82ccf4c0fd0056a4144473a7950"
     }
   ],
   "status": "verified",
   "counts": {
-    "match": 68,
-    "derived": 9,
+    "match": 80,
+    "derived": 12,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 0
@@ -91,7 +131,7 @@
     },
     {
       "id": "c005",
-      "claim": "APAP (Zaragoza, Chin, Brown, Suter, CVPR 2013); all three published between 2011 and 2013",
+      "claim": "APAP (Zaragoza, Chin, Brown, Suter, CVPR 2013); the first three methods are of 2011 to 2013",
       "sourceQuote": "2013 IEEE Conference on Computer Vision and Pattern Recognition",
       "sourceLocator": "Title page header",
       "sourceId": "zaragoza2013-apap",
@@ -203,7 +243,7 @@
     },
     {
       "id": "c022",
-      "claim": "Decision table: SVA extrapolates as global affine, incorrect for translating cameras",
+      "claim": "Decision table: SVA extrapolates as global affine, which cannot follow a perspective warp",
       "sourceQuote": "torted results in the extrapolation region, where there are no",
       "sourceLocator": "Sec. 1.1, SVA paragraph",
       "sourceId": "zaragoza2013-apap",
@@ -211,7 +251,7 @@
     },
     {
       "id": "c023",
-      "claim": "Decision table: APAP extrapolation reduces to the global homography via the γ-floor weight",
+      "claim": "Decision table: APAP extrapolation reduces to the global homography via the γ-floor weight, and keeps its stretching",
       "sourceQuote": "reduces the warp complexity; in fact as γ → 1 the warp",
       "sourceLocator": "Sec. 2.2, after Eq. (11)",
       "sourceId": "zaragoza2013-apap",
@@ -235,9 +275,9 @@
     },
     {
       "id": "c026",
-      "claim": "Decision table runtime: APAP < 1 minute (APAP §4)",
-      "sourceQuote": "keypoint matches (A is of size 4200 × 9) takes less than a",
-      "sourceLocator": "Sec. 3 (100×100 cells, 1500×2000 images); Sec. 4 says 'tens of seconds'",
+      "claim": "Decision table runtime: APAP typically tens of seconds (APAP §4)",
+      "sourceQuote": "typically take tens of seconds.",
+      "sourceLocator": "Sec. 4, Run time information",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
     },
@@ -299,10 +339,10 @@
     },
     {
       "id": "c034",
-      "claim": "Decision table: APAP reported failure mode = none reported; data-free regions revert to the global H by design",
-      "sourceQuote": "Observe that the warp is globally projective for extrapolation,",
-      "sourceLocator": "Fig. 3(c) caption; Fig. 1(c) caption",
-      "sourceId": "zaragoza2013-apap",
+      "claim": "Decision table: APAP failure mode = projective shape and area distortion outside the overlap, reported by Chang 2014 and Lin 2015",
+      "sourceQuote": "distortions in regions far from the boundary. The authors",
+      "sourceLocator": "Sec. 2, on APAP; chang2014 Sec. 1",
+      "sourceId": "lin2015-aanap",
       "quoteVerified": true
     },
     {
@@ -371,7 +411,7 @@
     },
     {
       "id": "c045",
-      "claim": "Affine maps preserve collinearity and distance ratios",
+      "claim": "Affine maps preserve collinearity and the ratios of distances along a line",
       "sourceQuote": "collinearity and the ratios of distances along a line.",
       "sourceLocator": "Sec. 1",
       "sourceId": "lin2011-svastitching",
@@ -379,7 +419,7 @@
     },
     {
       "id": "c046",
-      "claim": "Affine maps cannot represent the perspective distortion of a translating camera; APAP §1.1 diagrams that an affine-regularised warp extrapolates as an affine map outside the overlap",
+      "claim": "Affine maps lack the degrees of freedom of a perspective warp; APAP argues in §1.1 and draws a 1D analogy in Fig. 1(b) that an affine-regularised warp extrapolates as an affine map",
       "sourceQuote": "grees of freedom to achieve a fully perspective warp [17],",
       "sourceLocator": "Sec. 1.1, SVA paragraph; Fig. 1(b)",
       "sourceId": "zaragoza2013-apap",
@@ -387,7 +427,7 @@
     },
     {
       "id": "c047",
-      "claim": "Lin 2011 reports mean error 1.92 px on smooth synthetic scenes versus 4.57 px on scenes with abrupt depth discontinuities",
+      "claim": "Lin 2011 mean error 1.92 px on a synthetic V-shaped scene (mean flow 26.9 px) and 4.57 px on one with significant depth discontinuities (mean flow 70.87 px)",
       "sourceQuote": "computed warping has an avergae error of 1.92, 4.57 pix",
       "sourceLocator": "Sec. 4, Fig. 5",
       "sourceId": "lin2011-svastitching",
@@ -483,7 +523,7 @@
     },
     {
       "id": "c060",
-      "claim": "SVA is dominated by APAP on every reported test pair (APAP Table 1, SVA RMSE 12.3 px vs APAP 1.4 px on temple)",
+      "claim": "SVA is dominated by APAP on every reported test pair (APAP Table 1, test RMSE 12.2 px vs 2.0 px on temple)",
       "sourceQuote": "APAP consistently outperformed the others.",
       "sourceLocator": "Sec. 4.2, Table 1",
       "sourceId": "zaragoza2013-apap",
@@ -491,9 +531,9 @@
     },
     {
       "id": "c062",
-      "claim": "APAP handles parallax that breaks Gao DHW (insufficient plane count) and SVA (insufficient model expressiveness)",
-      "sourceQuote": "the method for an arbitrary scene, e.g., how to estimate the",
-      "sourceLocator": "Sec. 1.1, DHW and SVA paragraphs",
+      "claim": "APAP has the lowest RMSE of the five compared methods on all five pairs (APAP Table 1); needs neither two planes nor an affine model",
+      "sourceQuote": "APAP consistently outperformed the others.",
+      "sourceLocator": "Sec. 4.2, Table 1",
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true
     },
@@ -555,7 +595,7 @@
     },
     {
       "id": "c072",
-      "claim": "Hand-held panoramas do not satisfy the rotational-camera assumption; all three methods are motivated by this",
+      "claim": "Hand-held capture often does not satisfy the rotational-camera assumption; all three methods are motivated by this",
       "sourceQuote": "tated about its optical center, such ideal scene capture is",
       "sourceLocator": "Abstract (Lin abstract and APAP Sec. 1 say the same)",
       "sourceId": "gao2011-dual-homography",
@@ -599,6 +639,102 @@
       "sourceQuote": "The smoothing weight λ and outlier handling term",
       "sourceLocator": "Sec. 3",
       "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "APAP failure mode on large parallax: a bent line and a distorted pillar, in pictures",
+      "sourceQuote": "APAP bends the straight line as shown",
+      "sourceLocator": "§4, Figs. 3(d) and 4(e)",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Half-projective warp: homography on one side of a line, similarity far on the other, C1 transition; two parameters place the band",
+      "sourceQuote": "tion in RL is continuously differentiable (C 1 ) and gradually",
+      "sourceLocator": "§3.2, Eqs. 17-26",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "The half-projective warp does not improve alignment and can follow APAP; comparisons are pictures",
+      "sourceQuote": "warp is a locally-varying warp, it follows a projective trans-",
+      "sourceLocator": "§4.2, Eq. 28",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "APAP alone has the shape and area distortion of a projective warp, as the authors state",
+      "sourceQuote": "from the same problem as the projective warp: shape/area",
+      "sourceLocator": "§1",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "AANAP keeps moving DLT in the overlap without a weight floor and linearises the local homographies at the border",
+      "sourceQuote": "In our proposed method, we use the moving DLT without",
+      "sourceLocator": "§3.1-3.2",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "AANAP blends towards a global similarity fitted to the matches of one plane; both images are warped; no accuracy figure",
+      "sourceQuote": "points generate the optimal global similarity transformation",
+      "sourceLocator": "§3.3-3.4, Eqs. 10-13; §4",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Zhang and Liu pick a homography by the cost of the seam it admits in one local region, refine it with a content-preserving warp, join along a seam",
+      "sourceQuote": "associated with this seam to score the alignment quality.",
+      "sourceLocator": "§3.1-3.4",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "The method can fail with very large parallax and salient structure everywhere",
+      "sourceQuote": "input images have very large parallax and are full of salient",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "UDIS++ predicts a homography and a thin-plate spline, and a second network a soft composition mask",
+      "sourceQuote": "ing the homography and thin-plate spline into unified",
+      "sourceLocator": "§1, §3.1-3.2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "UDIS-D, 1106 pairs, average fusion: UDIS++ 25.43 dB and 0.838",
+      "sourceQuote": "Our warp            30.19    25.84      21.57         25.43   0.933    0.875       0.739        0.838",
+      "sourceLocator": "Table 1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Same table: ELA 24.01 dB and 0.808",
+      "sourceQuote": "ELA[28]            29.36    25.10      19.19         24.01   0.917    0.855       0.691        0.808",
+      "sourceLocator": "Table 1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Same table: APAP 23.79 dB and 0.794",
+      "sourceQuote": "APAP[50]            27.96    24.39      20.21         23.79   0.901    0.837       0.682        0.794",
+      "sourceLocator": "Table 1",
+      "sourceId": "nie2023-udis-plus-plus",
       "quoteVerified": true
     }
   ],
@@ -668,7 +804,7 @@
     },
     {
       "id": "c070",
-      "claim": "Extrapolation regulariser: APAP γ-floor; SVA smoothness penalty; Gao's ω has no tunable strength (Eq. 3) and tends to 0.5 only far from both inlier sets; for APAP and SVA the regulariser has tunable strength",
+      "claim": "Extrapolation regulariser: APAP γ-floor; SVA smoothness penalty; Gao's ω has no tunable strength (Eq. 3) and tends to 0.5 only far from both inlier sets; for APAP and SVA the regulariser has tunable strength; AANAP drops the floor and linearises at the overlap border",
       "sourceQuote": "ωij = dg /(dg + dd ),",
       "sourceLocator": "Sec. 3.1, Eq. (3)",
       "sourceId": "gao2011-dual-homography",
@@ -683,9 +819,36 @@
       "sourceId": "zaragoza2013-apap",
       "quoteVerified": true,
       "note": "APAP calls DHW 'a special case of a piece-wise projective warp', and APAP's grid warp is piece-wise projective, so 'subsumes' follows. The SVA half restates APAP's projective-vs-affine regularisation contrast. It does not claim generalisation, so it is consistent with the compared_with relation between lin-sva-stitching and apap-image-stitching."
+    },
+    {
+      "id": "c080",
+      "claim": "Gao DHW test RMSE is above that of one global homography on all five pairs of APAP Table 1, by 0.2 to 4.4 px",
+      "sourceQuote": "-TE     13.95     14.12     7.30     6.77     4.66",
+      "sourceLocator": "Table 1, TE rows",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Differences 0.17, 3.94, 0.82, 4.37, 1.47 px, from the rendered table."
+    },
+    {
+      "id": "c094",
+      "claim": "The paper states no region for PSNR and SSIM; not comparable with the pixel errors of 2013",
+      "sourceQuote": "D dataset [41] that has 1,106 samples for the evaluation.",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "Full text read for a region or mask of the metric: none stated."
+    },
+    {
+      "id": "c095",
+      "claim": "AANAP blends matrices by position, so the scale of each homography matrix changes the result",
+      "sourceQuote": "and µs are weighting coefficients.",
+      "sourceLocator": "§3.4, Eq. 10",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "mu_h H + mu_s S is not invariant to H -> cH when S is fixed."
     }
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Batch 9: first pass, two fix rounds, final check"
+  "runNote": "Whole page verified again after the wave 14 revision (77 earlier items re-read, 15 new). Corrected in this pass: APAP run time (tens of seconds, Sec. 4), the reason for the wrong SVA extrapolation, the description of the two synthetic scenes of Lin 2011, the claim on APAP under parallax, the statement on the residual of the half-projective warp, AANAP in the regulariser item; added the test errors of DHW against one global homography. Temple test values 12.21 and 2.04 px read on the rendered Table 1. Domain set to stitching, as on the pages it surveys."
 }

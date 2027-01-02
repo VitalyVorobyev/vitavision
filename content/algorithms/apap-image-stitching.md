@@ -7,8 +7,21 @@ domain: stitching
 tasks: [image-stitching]
 author: "Vitaly Vorobyev"
 difficulty: advanced
-prerequisites: [homography, dlt-normalisation, ransac, spatially-varying-image-stitching]
+prerequisites: [homography, dlt-normalisation, ransac, image-stitching, spatially-varying-image-stitching]
 failureModes: []
+relations:
+  - type: compared_with
+    target: half-projective-warps
+    confidence: medium
+    caution: "Complementary: the half-projective warp changes the shape of the mosaic, not the alignment, and can follow APAP; compared by pictures only."
+  - type: compared_with
+    target: parallax-tolerant-stitching
+    confidence: medium
+    caution: "Compared only by the authors of the seam-based method, by pictures, with the same seam cut and blending; no measured quantity."
+  - type: extended_by
+    target: aanap-image-stitching
+    confidence: high
+    caution: "Keeps moving DLT in the overlap; changes extrapolation and adds a global similarity."
 sources:
   primary: zaragoza2013-apap
   references:
@@ -16,6 +29,9 @@ sources:
     - schaefer2006-mls
     - gao2011-dual-homography
     - lin2011-svastitching
+    - chang2014-half-projective-warps
+    - lin2015-aanap
+    - zhang2014-parallax-tolerant-stitching
   notes: |
     §2.1 reviews DLT homography (Eq. 1-4): the design matrix A ∈ R^{2N×9}
     is built from cross-product linearisation 0 = x̃' × H x̃; ĥ is the
@@ -113,6 +129,7 @@ fn moving_dlt(
     gamma: f64,
 ) -> Matrix3<f64> {
     let n = src_pts.len();
+    assert!(n >= 5, "V^T has 9 rows only if 2N >= 9");
     let s2 = sigma * sigma;
     // Eq. 11: per-match Gaussian weights with floor γ.
     let w: Vec<f64> = src_pts.iter().map(|p| {
@@ -152,6 +169,40 @@ Each branch of the function corresponds to one equation: the weight loop is Eq. 
 - Cell partitioning is a computational shortcut, not a regularisation. Within a cell every pixel uses the same $H_*$; the field is piecewise-constant in $H$ but still continuous in the warped pixel position to within cell-boundary precision, since neighbouring cells solve nearly identical weighted SVDs.
 - Supersedes the two-plane dual-homography warp (Gao et al., historical): APAP's continuous grid of per-cell homographies subsumes the two-plane parametrisation as a special case.
 - Compared with the smoothly varying affine warp ([Lin SVA](/atlas/lin-sva-stitching)): SVA regularises toward a global affinity, which lacks the degrees of freedom of a perspective warp and distorts extrapolation regions; APAP regularises toward a global homography (§1.1, Fig. 1b).
+- Outside the overlap the warp follows the global homography and keeps its projective stretching of shapes and areas. Chang et al. show by pictures that a [half-projective warp](/atlas/half-projective-warps) applied after APAP reduces it.
+- Linearised extrapolation is an alternative to the weight floor: [AANAP](/atlas/aanap-image-stitching) runs moving DLT without a floor in the overlap and extends the warp with first-order expansions of the local homographies at its border.
+
+## When to choose APAP over half-projective warps
+
+APAP changes the alignment inside the overlap. The [half-projective warp](/atlas/half-projective-warps) is meant to change the shape outside it, and aligns no better than the homography it starts from. Chang et al. note that APAP resembles a projective warp globally, so it has the same shape and area distortion.
+
+Choose APAP alone when:
+
+- one homography leaves ghosting in the overlap and little of the mosaic lies outside it.
+
+Choose the half-projective warp alone when:
+
+- one homography already aligns the overlap and the rest of the warped image is stretched.
+
+The two can also be combined. With $\hat H$ the global homography from $I$ to $I'$, $w$ the half-projective warp built from it and $w_{\text{APAP}}$ the APAP map, $I$ is warped by $w \circ \hat H^{-1} \circ w_{\text{APAP}}$ and $I'$ by $w \circ \hat H^{-1}$. Chang et al. show on three examples, by pictures only, that the combination keeps the alignment of APAP and adjusts the overall shape.
+
+## When to choose APAP over parallax-tolerant stitching
+
+[Parallax-tolerant stitching](/atlas/parallax-tolerant-stitching) does not try to align the whole overlap. It picks a homography that admits a cheap seam in one local region, refines it with a content-preserving mesh warp and hides the rest behind the seam. APAP tries to align the whole overlap with a field of homographies.
+
+The authors of the seam-based method compare the two by pictures only, and report no measured quantity. They ran the code of the APAP authors and added the same seam cut and multi-band blending. On their large-parallax examples, APAP bends a straight line in one scene and distorts a pillar in another, where they otherwise call its result reasonable. The seam-based result shows neither artefact. They also state that their method works on all examples of the APAP paper.
+
+Choose APAP when:
+
+- the two images have to agree over the whole overlap, not only along a seam;
+- the departure from a single homography is moderate, which is the case APAP is designed for.
+
+Choose parallax-tolerant stitching when:
+
+- parallax is large and only a local region of the overlap can be aligned;
+- a visually plausible composite matters more than alignment away from the seam.
+
+The seam-based method has its own limit: its authors report that it sometimes fails when parallax is very large and the images are full of salient structures.
 
 # References
 
@@ -160,3 +211,6 @@ Each branch of the function corresponds to one equation: the weight loop is Eq. 
 3. S. Schaefer, T. McPhail, J. Warren. *Image Deformation Using Moving Least Squares.* ACM SIGGRAPH, 2006. DOI: [10.1145/1141911.1141920](https://doi.org/10.1145/1141911.1141920)
 4. J. Gao, S. J. Kim, M. S. Brown. *Constructing Image Panoramas Using Dual-Homography Warping.* IEEE CVPR, 2011. DOI: [10.1109/CVPR.2011.5995433](https://doi.org/10.1109/CVPR.2011.5995433)
 5. W.-Y. Lin, S. Liu, Y. Matsushita, T.-T. Ng, L.-F. Cheong. *Smoothly Varying Affine Stitching.* IEEE CVPR, 2011. DOI: [10.1109/CVPR.2011.5995314](https://doi.org/10.1109/CVPR.2011.5995314)
+6. C.-H. Chang, Y. Sato, Y.-Y. Chuang. *Shape-Preserving Half-Projective Warps for Image Stitching.* IEEE CVPR, 2014. DOI: [10.1109/CVPR.2014.422](https://doi.org/10.1109/CVPR.2014.422)
+7. C.-C. Lin, S. U. Pankanti, K. Natesan Ramamurthy, A. Y. Aravkin. *Adaptive As-Natural-As-Possible Image Stitching.* IEEE CVPR, 2015. DOI: [10.1109/CVPR.2015.7298719](https://doi.org/10.1109/CVPR.2015.7298719)
+8. F. Zhang, F. Liu. *Parallax-tolerant Image Stitching.* IEEE CVPR, 2014. DOI: [10.1109/CVPR.2014.423](https://doi.org/10.1109/CVPR.2014.423)

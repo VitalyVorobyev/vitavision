@@ -1,0 +1,1010 @@
+{
+  "slug": "shum1997-panoramic-mosaics",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "45e31c3891f12fd136ef504e2dec86c37ab325c65acf190666736e43390f1177",
+  "sources": [
+    {
+      "id": "shum1997-panoramic-mosaics",
+      "cacheFile": "docs/papers/.cache/shum1997-panoramic-mosaics.txt",
+      "cacheHash": "f81b937d8bb55ee704e5f8703c7f534a256e2cc80874c5550ea87c972ddb7196"
+    },
+    {
+      "id": "shum1997-panoramic-mosaics",
+      "cacheFile": "docs/papers/.cache/shum1997-panoramic-mosaics.pdf",
+      "cacheHash": "361d193631ba40d6440a7a2f0b6e9e836dddb0f069323b42f91bbcf512b49b3f"
+    },
+    {
+      "id": "szeliski2006-stitching-tutorial",
+      "cacheFile": "docs/papers/.cache/szeliski2006-stitching-tutorial.txt",
+      "cacheHash": "6c88bdd47b179977cc317b43babafb074344e23c8dde8c411c55d62e525b80fc"
+    },
+    {
+      "id": "szeliski2006-stitching-tutorial",
+      "cacheFile": "docs/papers/.cache/szeliski2006-stitching-tutorial.pdf",
+      "cacheHash": "9bc86d1617d6bae191429784ca287ca8893109fd84d9bdcbbeadda42953e1950"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 78,
+    "derived": 20,
+    "mismatch": 4,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Full-view mosaics from a hand-held camera, without pure panning and a level tripod",
+      "sourceQuote": "The goal of our work is to remove the need for pure panning motion with no motion parallax.",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Three colour channels used in the error; intensity possible",
+      "sourceQuote": "Currently three channels of color errors are used in our system, but we can use the intensity error as",
+      "sourceLocator": "footnote 7, p. 9",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Neighbouring images overlap by about 50%",
+      "sourceQuote": "In general, two neighbor images have about 50% overlap.",
+      "sourceLocator": "§8, p. 28",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Translation, radial distortion, misplaced centre and moving objects handled by local warp",
+      "sourceQuote": "Such deviations might include camera translation (especially for hand-held cameras), radial distor-",
+      "sourceLocator": "§7, p. 26",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Output: images with transformations, optionally a polyhedron or environment map",
+      "sourceQuote": "The final mosaic can be stored as a collection of images with associated transformations, or optionally converted",
+      "sourceLocator": "§1, p. 4",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Pipeline order of Fig. 1",
+      "sourceQuote": "First, if the camera intrinsic parameters are unknown, the user creates a small mosaic using a planar projective motion model",
+      "sourceLocator": "§1, p. 3, Fig. 1",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Rotation and focal length per image, registration in the input image coordinates",
+      "sourceQuote": "and performing registration in the input image’s coordinate system",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Rotational mosaic representation",
+      "sourceQuote": "associates a rotation matrix (and optionally a focal length) with each input image",
+      "sourceLocator": "Abstract",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Patch-based alignment algorithm",
+      "sourceQuote": "A patch-based alignment algorithm is developed to quickly align two images given motion models.",
+      "sourceLocator": "Abstract",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Focal length estimation and refinement",
+      "sourceQuote": "Techniques for estimating and refining camera focal lengths are also",
+      "sourceLocator": "Abstract",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Block adjustment over the whole sequence",
+      "sourceQuote": "which results in an optimally registered image mosaic",
+      "sourceLocator": "Abstract",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Deghosting from pairwise local registrations",
+      "sourceQuote": "which warps each image based on the results of pairwise local image registrations",
+      "sourceLocator": "Abstract",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Inverse texture mapping",
+      "sourceQuote": "We also present an inverse texture mapping algorithm for efficiently extracting environ-",
+      "sourceLocator": "Abstract",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Origin at image centre; error of centre tolerated",
+      "sourceQuote": "mislocating the image center does not seem to affect mosaic registration algorithms very much",
+      "sourceLocator": "§3.2, p. 11",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "x ~ T V R p, so p ~ R^-1 V^-1 x",
+      "sourceQuote": "is given by p ∼ R−1 V−1 x",
+      "sourceLocator": "§3.2, Eq. 23, p. 11",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Cylindrical (theta, v) and spherical (theta, phi) coordinates",
+      "sourceQuote": "where θ is the panning angle and v is the scanline [Sze96]",
+      "sourceLocator": "Eqs. 1-4, p. 4",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Translational registration, normal equations with minus sign, t_y estimated too",
+      "sourceQuote": "small vertical translations are needed to compensate for vertical jitter and optical twist",
+      "sourceLocator": "Eqs. 5-7, p. 5",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Feathering with w(x)=x on the distance to the nearest transparent or border pixel",
+      "sourceQuote": "where w is a monotonic function (we currently use w(x) = x)",
+      "sourceLocator": "Eq. 8, pp. 5-6",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Only pure panning",
+      "sourceQuote": "it can only handle the simple case of pure panning motion",
+      "sourceLocator": "§2, p. 6",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Focal length from registration is not very accurate",
+      "sourceQuote": "two or more images is not very accurate, as we will discuss in section 5",
+      "sourceLocator": "§2, p. 6",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Alignment with the mosaic of all previous images; optionally only the previous image",
+      "sourceQuote": "we can optionally register with only the previous image in the sequence.",
+      "sourceLocator": "§3 and footnote 2, p. 7",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Framework of Bergen et al. with four parts",
+      "sourceQuote": "We use the hierarchical motion estimation framework proposed by Bergen et al.",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Bilinear resampling",
+      "sourceQuote": "we use bilinear pixel resampling",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Update (I+D)M as printed and the resampled coordinates x'', y''",
+      "sourceQuote": "Resampling image I1 with the new transformation x0 ∼ (I+D)Mx is the same as warping",
+      "sourceLocator": "Eqs. 13-16, p. 8",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Linearised error, e_i, g_i and normal equations Ad=-b",
+      "sourceQuote": "is the intensity or color error",
+      "sourceLocator": "Eqs. 17-22, pp. 8-9",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "A is singular unless one of d0, d4, d8 is eliminated; d8=0",
+      "sourceQuote": "the matrix A is singular unless we eliminate one of the three parameters",
+      "sourceLocator": "§3.1, p. 9",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Update with T(I+D)T^-1 M to improve conditioning",
+      "sourceQuote": "improve conditioning of the linear system and to speed up the convergence, we update in practice",
+      "sourceLocator": "footnote 4, p. 8",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "8 parameters: slow convergence, local minima",
+      "sourceQuote": "sometimes gets stuck in local minima. For this reason, we prefer to use the 3-parameter",
+      "sourceLocator": "§3.1, pp. 9-11",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Rotation update and Rodriguez formula",
+      "sourceQuote": "where the incremental rotation matrix R̂(Ω) is given by Rodriguez’s formula",
+      "sourceLocator": "Eqs. 25-26, p. 12",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Rotational component of rigid flow of [BAHH92]",
+      "sourceQuote": "This is the same as the rotational component of instantaneous rigid flow [BAHH92].",
+      "sourceLocator": "footnote 9, p. 12",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Per-image zoom and one global focal length",
+      "sourceQuote": "If we wish to update a single global focal length estimate, f ← (1 + e)f",
+      "sourceLocator": "§3.3, pp. 12-13",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Global focal length not adjustable in the sequential stage",
+      "sourceQuote": "since this algorithm presupposes that only the newest image is being adjusted",
+      "sourceLocator": "§3.3, p. 14",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "General parameter p via (dM/dp) M^-1",
+      "sourceQuote": "we can read off the entries in ∂d/∂p from the entries in (∂M/∂p)M−1",
+      "sourceLocator": "Eq. 32, p. 14",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "10 additional multiply/add operations; 8x8 patches",
+      "sourceQuote": "with the small patches (8 × 8) which we currently use",
+      "sourceLocator": "§4.1, p. 15",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "3 or 4 pyramid levels",
+      "sourceQuote": "cally always use 3 or 4 pyramid levels in our mosaic construction algorithm",
+      "sourceLocator": "§4.2, p. 15",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Independent integer search per patch, usually at the coarsest level",
+      "sourceQuote": "usually only apply the local search algorithm at the coarsest level of the pyramid",
+      "sourceLocator": "§4.2, p. 16",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Phase correlation only mentioned",
+      "sourceQuote": "phase correlation could be used to estimate a translation for the whole image",
+      "sourceLocator": "footnote 11, p. 15",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Quadratic fit to the centre and 4 nearest neighbours",
+      "sourceQuote": "fit a bivariate quadratic surface to the central E value and its 4 nearest neighbors",
+      "sourceLocator": "§4.2, p. 16",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Recomputed patch terms at the shifted image; preferred because non-negative definite",
+      "sourceQuote": "We prefer this second approach, since it results in Aj estimates which are non-negative definite",
+      "sourceLocator": "Eqs. 37-39, pp. 16-17",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Geometric mean for one focal length, median over estimates",
+      "sourceQuote": "multiple estimates of f are available, the median value is used as the final estimate.",
+      "sourceLocator": "§5, p. 18",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Gap closing: quotient, quaternion divided by the number of images",
+      "sourceQuote": "dividing the quaternion by the number of images in the sequence (for lack of a better guess)",
+      "sourceLocator": "§5.1, p. 18",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "f' = (360 - theta_g) f / 360",
+      "sourceQuote": "We can then update the focal length using the equation",
+      "sourceLocator": "§5.1, p. 18",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Gap 32 degrees with f=510; corrected f=468; 9% error",
+      "sourceQuote": "because the wrong estimate of focal length (510) was used",
+      "sourceLocator": "§5.1, pp. 18-19",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Gap closing needs uniform steps along a great circle",
+      "sourceQuote": "It also requires that the sequence of images follow a great circle on",
+      "sourceLocator": "§8.1, p. 30",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Similar to simultaneous bundle block adjustment; three differences",
+      "sourceQuote": "Our method is similar to the “simultaneous bundle block adjustment” [Wol74] technique",
+      "sourceLocator": "§6, pp. 19-20",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Some frames used twice and tied",
+      "sourceQuote": "it is easier to use certain frames in the sequence more than once",
+      "sourceLocator": "footnote 13, p. 20",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Patches 16x16; overlap more than a quarter of the image",
+      "sourceQuote": "for example, more than a quarter of the image size",
+      "sourceLocator": "§6.1, p. 20",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Threshold on the minimum eigenvalue of the patch Hessian, value not given",
+      "sourceQuote": "Currently we set the threshold for the minimum eigenvalue of each 2 × 2 patch Hessian",
+      "sourceLocator": "§6.1, p. 20",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Raw intensity error rejected",
+      "sourceQuote": "Raw intensity error, however, would not make a useful measure for",
+      "sourceLocator": "§6.1, p. 20",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "N_jk: overlapping images that contain patch j completely; I_0 = image k, I_1 = image l",
+      "sourceQuote": "To compute the patch alignment, we use image k as I0 and image l as I1",
+      "sourceLocator": "§6.2, pp. 20-21",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Screen-coordinate objective; complicated gradients",
+      "sourceQuote": "The disadvantage, however, is that the gradients with respect to the motion parameters are complicated",
+      "sourceLocator": "Eq. 45, p. 21",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Pose and structure objective on unit rays; slow alternation",
+      "sourceQuote": "advantage of this method is its slow convergence due to the highly coupled nature of the",
+      "sourceLocator": "Eqs. 46-48, pp. 22-23",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Pose-only objective over pairs",
+      "sourceQuote": "we estimate the pose by minimizing the difference in ray directions between all pairs (k and l) of overlapping images",
+      "sourceLocator": "Eq. 49, p. 23",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Ray as the mean over n_jk + 1 images",
+      "sourceQuote": "we can compute the estimated directions pj using the known correspondence from all overlapping frames",
+      "sourceLocator": "Eq. 50, p. 23",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Possible constraints: first frame, known focals, common focal, repeated frame",
+      "sourceQuote": "First frame pose is unchanged.",
+      "sourceLocator": "§6.3, p. 25",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Converges in several iterations",
+      "sourceQuote": "The above minimization process converges quickly (several iterations) in practice.",
+      "sourceLocator": "§6.3, p. 25",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Sequential alignment is a special case",
+      "sourceQuote": "regarded as a special case of the global alignment (56)",
+      "sourceLocator": "footnote 15, p. 24",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Flow to one base or to the mosaic rejected; flow between all pairs adopted",
+      "sourceQuote": "is to compute the flow between all pairs of images, and to then infer the desired local warps",
+      "sourceLocator": "§7, p. 26",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Target point and mean displacement with factor n/(n+1)",
+      "sourceQuote": "This factor prevents local motion estimates from “overshooting” in their",
+      "sourceLocator": "Eqs. 63-64, p. 27",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Inverse mapping with a tent of twice the patch size and weight floor 0.1",
+      "sourceQuote": "we simply place a tent (bilinear) function over each flow sample (the size is currently twice the patch size)",
+      "sourceLocator": "§7, p. 27",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "Patch 16, accuracy 0.04 pixel, 3 levels",
+      "sourceQuote": "we set patch size 16, alignment accuracy 0.04 pixel, and 3 levels of",
+      "sourceLocator": "§8, p. 28",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "A few seconds for two 384x300 images on a Pentium 200 MHz, 30 pixels initial error",
+      "sourceQuote": "it takes a few seconds (on a Pentium 200MHz PC) to align two images",
+      "sourceLocator": "§8, p. 28",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Several minutes, 20 images, patch 16, range 4",
+      "sourceQuote": "It takes several minutes to do the block adjustment for a sequence of 20 images with patch size 16 and search range 4.",
+      "sourceLocator": "§8, p. 28",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "24 images, f 256 to 251.8",
+      "sourceQuote": "computes a new estimated focal length of 251.8",
+      "sourceLocator": "§8.1, p. 28",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "10 images, camera tilted up",
+      "sourceQuote": "which is constructed from a sequence of 10 images taken with a cam-",
+      "sourceLocator": "§8.1, p. 30",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Patches 32, 16, 8; range half the patch size",
+      "sourceQuote": "The search range has been set to be half of the patch size for reliable patch motion estimation.",
+      "sourceLocator": "§8.2, p. 31",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Pulnix camera, Fujinon F2.8; patch 32, range 16",
+      "sourceQuote": "images taken with a Pulnix camera and a Fujinon F2.8 wide angle lens",
+      "sourceLocator": "§8.2, p. 32",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "14 images; gap; \"virtually perfect\" in the caption",
+      "sourceQuote": "with deghosting, the mosaic is virtually perfect",
+      "sourceLocator": "§8.3, Fig. 11, pp. 32-33",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "22+22+10 images; more than two thirds of the sphere",
+      "sourceQuote": "with 22 images for the middle sequence, 22 images for the upper sequence, and 10 images for the top sequence",
+      "sourceLocator": "§8.3, pp. 32-35",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "75 and 36 images",
+      "sourceQuote": "Cubical texture-mapped model of hallway and sitting area (from 36 images).",
+      "sourceLocator": "Figs. 14, 16, pp. 39-40",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Spherical map ray and projection",
+      "sourceQuote": "determine its mapping into each image k using x ∼ Tk Vk Rk p",
+      "sourceLocator": "§9, p. 36",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "M_T = U P^-1; full 8-parameter map",
+      "sourceQuote": "This is a full, 8-parameter perspective transformation. It is not the same as the 6-parameter",
+      "sourceLocator": "§9, pp. 37-38",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "Lagrange system",
+      "sourceQuote": "Unfortunately, this requires additional matrix inversion operations.",
+      "sourceLocator": "Eqs. 66-74, pp. 47-48",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "The report's claim on order",
+      "sourceQuote": "The order of adding multiple constraints does not matter.",
+      "sourceLocator": "p. 49",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "QR method with two factorisations",
+      "sourceQuote": "Note that this method requires two factorizations.",
+      "sourceLocator": "pp. 49-50",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "Patch terms are those of patch-based optical flow",
+      "sourceQuote": "are the terms that appear in patch-based optical flow algorithms [LK81, BAHH92]",
+      "sourceLocator": "§4.1, p. 15",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c102",
+      "claim": "Significant translation needs another model; not metric",
+      "sourceQuote": "However, the resulting mosaic is no longer metric.",
+      "sourceLocator": "footnote 19, p. 41",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c103",
+      "claim": "No accuracy measure, outlier rejection, exposure compensation or seam selection is described",
+      "sourceQuote": "We have tested our methods on a number of real image sequences.",
+      "sourceLocator": "§8, p. 28",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "M ~ V_k R_k R_l^-1 V_l^-1 sends pixels of image l to pixels of image k",
+      "sourceQuote": "the mapping (perspective projec- tion) between two images k and l is therefore given by",
+      "sourceLocator": "Eq. 24, p. 11",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "From Eq. 23: p ~ R_l^-1 V_l^-1 x_l, then x_k ~ V_k R_k p. Checked on synthetic points."
+    },
+    {
+      "id": "c028",
+      "claim": "Jacobian of the 8-parameter motion",
+      "sourceQuote": "is the Jacobian of the resampled point coordinate",
+      "sourceLocator": "Eq. 19, p. 9",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Agrees with finite differences."
+    },
+    {
+      "id": "c033",
+      "claim": "D_Omega = V X(Omega) V^-1 and J_Omega",
+      "sourceQuote": "is the deformation matrix which plays the same role as D in (13)",
+      "sourceLocator": "Eqs. 27-28, p. 12",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Expanded and compared with finite differences (1e-8)."
+    },
+    {
+      "id": "c038",
+      "claim": "Patch sums with the Jacobian constant per patch",
+      "sourceQuote": "(say by evaluating it at the patch center)",
+      "sourceLocator": "Eqs. 33-34, p. 15",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "On synthetic data the relative error of A is 9e-5, 6e-4, 1.7e-3 for patches of 8, 16, 32."
+    },
+    {
+      "id": "c043",
+      "claim": "Quadratic patch error surface and its minimum -A^-1 b",
+      "sourceQuote": "is the minimum energy (optimal) flow estimate",
+      "sourceLocator": "Eqs. 35-36, p. 16",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Completed the square."
+    },
+    {
+      "id": "c046",
+      "claim": "Eq. 37 lacks a minus sign",
+      "sourceQuote": "we can compute the new gradient-based sub-pixel estimate",
+      "sourceLocator": "Eq. 37, p. 16",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Synthetic shift (3.3,-1.6): with the minus sign (3.296,-1.600), as printed (2.704,-2.400)."
+    },
+    {
+      "id": "c047",
+      "claim": "Structure of M for two focal lengths and the constraints on rows and columns",
+      "sourceQuote": "we observe that the first two rows (or columns) of R must have the same norm and be orthogonal",
+      "sourceLocator": "Eqs. 40-44, p. 17",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "All four focal formulas exact on 5000 random rotations and focal pairs."
+    },
+    {
+      "id": "c049",
+      "claim": "f_1 formulas; second forms 0/0 for a pure pan",
+      "sourceQuote": "Similar result can be obtained for f1 as well.",
+      "sourceLocator": "§5, p. 18",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Exact on synthetic rotations."
+    },
+    {
+      "id": "c050",
+      "claim": "Printed condition m0m3 != m1m4 should be m0m3+m1m4 != 0",
+      "sourceQuote": "From this, we can compute the estimates",
+      "sourceLocator": "p. 18, read from the page image",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Counterexamples in both directions: axis (1,1,0) and R_y R_z."
+    },
+    {
+      "id": "c053",
+      "claim": "Dividing the quaternion means dividing the angle; theta_g positive for a gap; first-order correction",
+      "sourceQuote": "convert the quaternion describing the misregistration into a gap angle",
+      "sourceLocator": "§5.1, p. 18",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Synthetic sweep, true f=468, start 510: gap +28.3 deg, then f=469.9, 468.1, 468.0; start 430 gives -30.0 deg."
+    },
+    {
+      "id": "c055",
+      "claim": "(360-32)*510/360 = 464.7",
+      "sourceQuote": "Figure 5a has been computed using a focal length which has 9% error",
+      "sourceLocator": "§5.1, pp. 18-19",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Recomputed; 468 corresponds to 29.6 degrees."
+    },
+    {
+      "id": "c067",
+      "claim": "Left update of R_k^-1 and derivatives of the unit ray",
+      "sourceQuote": "we iteratively update the ray directions",
+      "sourceLocator": "Eqs. 51-54, pp. 23-24",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Finite differences agree to 1e-10 with the corrected x-hat and f_k."
+    },
+    {
+      "id": "c068",
+      "claim": "Block normal equations",
+      "sourceQuote": "Because A is symmetric, the normal equations can be stably solved using a symmetric",
+      "sourceLocator": "Eqs. 56-60, p. 24",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Implemented: 12 images, f from 510 and 2 degrees drift per step back to 468.000 in about 6 iterations."
+    },
+    {
+      "id": "c075",
+      "claim": "Second equality of (63) exact only when third components agree",
+      "sourceQuote": "The projection of this direction onto the kth image is",
+      "sourceLocator": "Eq. 63, pp. 26-27",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Example at 30 degrees: (151.02, 38.67) against (150.86, 38.88)."
+    },
+    {
+      "id": "c086",
+      "claim": "2 atan(384/268) = 110.2 degrees",
+      "sourceQuote": "equivalent to vertical field of view 110 degrees",
+      "sourceLocator": "§8.3, p. 35",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Recomputed."
+    },
+    {
+      "id": "c091",
+      "claim": "Elimination formula for H-tilde and d-tilde",
+      "sourceQuote": "eliminating redundant variables using given hard constraints",
+      "sourceLocator": "Eqs. 75-78, pp. 48-49",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Equals the Lagrange solution to rounding for one constraint."
+    },
+    {
+      "id": "c094",
+      "claim": "The claim is false when a later constraint contains an eliminated variable",
+      "sourceQuote": "we simply adjust the original system multiple times, one constraint at a",
+      "sourceLocator": "p. 49",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Reproduced: constraint violated by 3.4 in one order, exact in the other."
+    },
+    {
+      "id": "c096",
+      "claim": "Printed order does not match the Jacobian at x; M(I+D) does",
+      "sourceQuote": "The trick is then to find a deformation of",
+      "sourceLocator": "Eqs. 9, 13, 17-19, 25, 27, pp. 7-12",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Synthetic images: M(I+D) converges in 2 to 4 iterations at all tested angles; the printed order has factor 2 sin(phi/2)."
+    },
+    {
+      "id": "c097",
+      "claim": "Centre plus 4 neighbours do not determine a_xy",
+      "sourceQuote": "Since there are 5 free parameters in Aj and bj (Aj is symmetric)",
+      "sourceLocator": "§4.2, p. 16",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Design matrix has rank 5 for 6 unknowns, zero column for a_xy."
+    },
+    {
+      "id": "c098",
+      "claim": "Sign in Fig. 3, transposed Jacobian, stacking of H_jk, indices in Eqs. 54 and 55, sign in §6.4, caption of Fig. 9, Eqs. 72, 73, 76",
+      "sourceQuote": "(e) flow field of the left image; (d) the left image.",
+      "sourceLocator": "Figs. 3, 9; pp. 9, 10, 24, 25, 30, 47-49",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Each read on the page image and checked by algebra."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c017",
+      "claim": "Originally: \"the motion maps reference (I_0, mosaic) coordinates into I_1\"",
+      "location": "Conventions",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "is to perform the motion estimation between the current new input image and a warped (resampled) version of the mosaic",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "The warped image is the mosaic, so I_0 is the new image. Eqs. 24-25 update the image that plays I_1, so the report is not consistent.",
+      "proposedFix": "State the inconsistency and what it means for the update.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c072",
+      "claim": "Originally: \"J_l = dd_kl/dd_l is linear\"",
+      "location": "§6.4, Eq. 62",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "Because of linear relationship between Dkl and Dk , Dl , we can find out the Jacobians",
+      "sourceLocator": "§6.4, p. 25",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "The relation between the increments is linear; J_l is its constant matrix.",
+      "proposedFix": "Say that J_l is read off the linear relation.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c092",
+      "claim": "Originally: the variant with 2h_kk repeated without a remark on its scale",
+      "location": "Appendix A.2",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "For example, if we scale Equation (77) by",
+      "sourceLocator": "p. 49, read from the page image",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "Scaling (77) by h_kk does not give the 2h_kk form; sqrt(h_kk) does (3.6e-15).",
+      "proposedFix": "State the scale sqrt(h_kk) and list it as a misprint.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c100",
+      "claim": "Originally: quote located in §3.1",
+      "location": "Stated relations, homography",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "3D rotations, and how this can be generalized to other motion models and parameters",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true,
+      "note": "The quoted phrase is in the introduction of §3.",
+      "proposedFix": "Change the locator.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c101",
+      "claim": "Journal version in IJCV 2000 and correction in IJCV 48(2), 2002",
+      "location": "Edition note",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": null,
+      "note": "A 1997 report cannot state this. The reference list of szeliski2006-stitching-tutorial gives IJCV 36(2), 101-130 with an erratum in 48(2), 151-152.",
+      "proposedFix": "Name that source.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The two consistent pairings of update order and Jacobian, the focal length each needs, and the convergence limit of the printed order.",
+      "location": "Misprint 1",
+      "sourceQuote": "Keeping only terms linear in Ω, we get",
+      "sourceLocator": "Eqs. 25-28, p. 12",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "proposedFix": "Add, marked as derived.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Degenerate rotations of each focal length form.",
+      "location": "Focal length estimation",
+      "sourceQuote": "we observe that the first two rows (or columns) of R must have the same norm and be orthogonal",
+      "sourceLocator": "§5, pp. 17-18",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "proposedFix": "Add, marked as derived.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "General rule for several constraints, and the failure of the common focal list when delta f_0 is eliminated each time.",
+      "location": "Appendix A",
+      "sourceQuote": "The order of adding multiple constraints does not matter.",
+      "sourceLocator": "p. 49",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "proposedFix": "Add, marked as derived.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "Eq. 49 tends to zero for growing focal lengths; no weight is used.",
+      "location": "Numerical sensitivity",
+      "sourceQuote": "we estimate the pose by minimizing the difference in ray directions between all pairs (k and l) of overlapping images",
+      "sourceLocator": "Eq. 49, p. 23",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "proposedFix": "Add, marked as derived.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "Further misprints: zoom Jacobian called diagonal matrix, constraint range to N, direction of the (u,v,1) mapping.",
+      "location": "Suspected misprints",
+      "sourceQuote": "All focal lengths are the same but unknown.",
+      "sourceLocator": "pp. 13, 25, 37",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "proposedFix": "Add to the list.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/shum1997-panoramic-mosaics.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Cached PDF is technical report MSR-TR-97-23 (53 pages), not the journal version. Equations, tables and figures read as rendered images. Registration, update order, focal length, gap closing, block adjustment, deghosting and the appendix were run on synthetic data. Findings corrected in the note in the same run."
+}

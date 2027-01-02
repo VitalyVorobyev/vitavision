@@ -96,8 +96,8 @@ test("connections: pages, from a page's own link", async ({ page }) => {
     await page.getByRole("combobox", { name: /^To:/ }).fill("zhang planar");
     await page.getByRole("option", { name: /Zhang's Planar Camera Calibration/ }).click();
     await expect(page).toHaveURL(/&from=sift&to=zhang-planar-calibration$/);
-    await expect(path(page, 1).getByRole("listitem")).toHaveCount(5);
-    await expect(path(page, 1).getByText("is compared with")).toBeVisible();
+    await expect(path(page, 1).getByRole("listitem")).toHaveCount(4);
+    await expect(path(page, 1).getByText("feeds into")).toBeVisible();
     await page.reload();
     await expect(path(page, 1)).toBeVisible();
 });

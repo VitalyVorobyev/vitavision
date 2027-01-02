@@ -1,0 +1,302 @@
+{
+  "slug": "poisson-image-editing",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "2723df9689143cfa33279378d957803f67c002505852bc539d5bff83e6787a22",
+  "sources": [
+    {
+      "id": "perez2003-poisson-image-editing",
+      "cacheFile": "docs/papers/.cache/perez2003-poisson-image-editing.txt",
+      "cacheHash": "88c5fe9d3027fe6d2e714f58da82049abb626defa9dbf8a67f6300f70df88f57"
+    },
+    {
+      "id": "perez2003-poisson-image-editing",
+      "cacheFile": "docs/papers/.cache/perez2003-poisson-image-editing.pdf",
+      "cacheHash": "2f62b451728930171c191f4c4fdca4b3397364c62b7f8e6cd6b11d04abbd2d87"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.txt",
+      "cacheHash": "aaa1cdd3af4d01757eca53763694464de8a4dd6de0ea0a9d003b394ce6009550"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.pdf",
+      "cacheHash": "4cd72ab6f5ef17505411a6b28d197d4eb2bf285d2a3f86aadeb626ad8094d974"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 21,
+    "derived": 10,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Each colour channel is solved separately",
+      "sourceQuote": "three color channels of the chosen color space",
+      "sourceLocator": "Sec. 2, p. 314",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "min of |grad f - v|^2 with f = f* on the boundary",
+      "sourceQuote": "A guidance field is a vector field v used in an extended version",
+      "sourceLocator": "Sec. 2, Eq. 3",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Poisson equation with Dirichlet conditions",
+      "sourceQuote": "whose solution is the unique solution of the following Poisson equa",
+      "sourceLocator": "Sec. 2, Eq. 4",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "The membrane interpolant is rejected as blurred",
+      "sourceQuote": "editing applications, this simple method produces an unsatisfactory,",
+      "sourceLocator": "Sec. 2, p. 314",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Correction f = g + f~, harmonic, with boundary values f* - g",
+      "sourceQuote": "Poisson interpolation does is to define the correction function",
+      "sourceLocator": "Sec. 2, Eq. 5",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "N_p are the 4-connected neighbours in S; the boundary is the ring outside Omega",
+      "sourceQuote": "the set of its 4-connected neighbors which are in S, and let",
+      "sourceLocator": "Sec. 2, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Discrete energy over pairs touching Omega",
+      "sourceQuote": "discretization of (3) yields the following discrete, quadratic opti",
+      "sourceLocator": "Sec. 2, Eq. 6",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Linear system |N_p| f_p - sum f_q = sum f*_q + sum v_pq",
+      "sourceQuote": "neous linear equations:",
+      "sourceLocator": "Sec. 2, Eq. 7",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "A pixel on the image border has |N_p| < 4",
+      "sourceQuote": "have a truncated neighborhood such that",
+      "sourceLocator": "Sec. 2, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Cloning: v = grad g, v_pq = g_p - g_q",
+      "sourceQuote": "is a gradient field taken directly from a source image. Denoting",
+      "sourceLocator": "Sec. 3, Eqs. 9, 11",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Mixed gradients: the stronger of the two differences per pair; the point-wise form picks a whole vector",
+      "sourceQuote": "effect. At each point of Ω, we retain the stronger of the variations",
+      "sourceLocator": "Sec. 3, Eqs. 12, 13",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Illumination: v = alpha^beta |grad f*|^-beta grad f*, log domain, alpha = 0.2 x mean gradient norm over Omega, beta = 0.2",
+      "sourceQuote": "with α = 0.2 times the average gradient norm of f ∗ over Ω, and",
+      "sourceLocator": "Sec. 4, Eq. 16",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Decolorised background: f* luminance, g original; some residual colour around the object",
+      "sourceQuote": "the case as there is some residual contamination of the destination",
+      "sourceLocator": "Sec. 4, p. 318",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Recolouring by multiplying R, G, B by 1.5, 0.5, 0.5",
+      "sourceQuote": "by multiplying the RGB channels of the original image by 1.5, 0.5,",
+      "sourceLocator": "Fig. 11",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Tiling: opposite sides get the mean of g; east and west likewise",
+      "sourceQuote": "values of g, such that opposite sides of the rectangular domain cor",
+      "sourceLocator": "Sec. 4, p. 318",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Solvers: Gauss-Seidel with SOR, V-cycle multigrid; other numerical settings not given",
+      "sourceQuote": "with successive overrelaxation or V-cycle multigrid. Both methods",
+      "sourceLocator": "Sec. 2, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "0.4 s per system, Pentium 4, disk of 60,000 pixels",
+      "sourceQuote": "regions, e.g., 0.4 s. per system on a Pentium 4 for a disk-shaped re",
+      "sourceLocator": "Sec. 2, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Features that continue across the boundary need precise positioning",
+      "sourceQuote": "the positioning of the source and destination regions",
+      "sourceLocator": "Sec. 3, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "A touching destination object bleeds in; mixed gradients inhibit it",
+      "sourceQuote": "region Ω bleeds into it. Bleeding is inhibited by using mixed gradi",
+      "sourceLocator": "Fig. 8",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "A linear mix of gradients washes out texture",
+      "sourceQuote": "washing out the textures, see Fig. 6.",
+      "sourceLocator": "Sec. 3, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Comparison with multiband blending is hosted on the older page",
+      "sourceQuote": "The second technique is the multiresolution image blending pro",
+      "sourceLocator": "Sec. 1, p. 314",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "v_pq is the field at the midpoint projected on the step from q to p",
+      "sourceQuote": "which is to be plugged into (7).",
+      "sourceLocator": "Sec. 2, Eqs. 6, 7, 11",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "With v = grad g the projection on p - q gives g_p - g_q, which Eqs. 6, 7 and 11 need."
+    },
+    {
+      "id": "c010",
+      "claim": "The correction form holds exactly for the discrete system, truncated neighbourhoods included; f - g lies between the extreme mismatches",
+      "sourceQuote": "have a truncated neighborhood such that",
+      "sourceLocator": "Sec. 2, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "Substitution of f = g + f~ cancels v. Own run: maximum principle holds on eight regions, among them corner, edge, two components and a hole."
+    },
+    {
+      "id": "c011",
+      "claim": "Positive-definite exactly when every component of Omega has a boundary neighbour; the paper states no condition; on a full grid only Omega = S fails",
+      "sourceQuote": "positive-definite system. Because of the arbitrary shape of bound",
+      "sourceLocator": "Sec. 2, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "The quadratic form is zero only for a function constant on each component and zero next to the ring. The grid is connected, so a component without outside neighbour is the whole grid."
+    },
+    {
+      "id": "c015",
+      "claim": "Texture flattening: f*_p - f*_q where an edge lies between, else 0",
+      "sourceQuote": "A good choice for M is an edge detector, in which case the dis",
+      "sourceLocator": "Sec. 4, Eqs. 14, 15",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "Eq. 14 applies the mask to grad f*, so the kept difference is that of f*."
+    },
+    {
+      "id": "c017",
+      "claim": "Gradients above alpha are reduced, those below enlarged",
+      "sourceQuote": "with α = 0.2 times the average gradient norm of f ∗ over Ω, and",
+      "sourceLocator": "Sec. 4, Eq. 16",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "|v| = alpha^0.2 |grad|^0.8, equal to |grad| at alpha."
+    },
+    {
+      "id": "c021",
+      "claim": "The corner pixels of the frame do not enter the system",
+      "sourceQuote": "the set of its 4-connected neighbors which are in S, and let",
+      "sourceLocator": "Sec. 2, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "A frame corner has no 4-neighbour in the interior. Own run: corner values of 1e6 change nothing."
+    },
+    {
+      "id": "c022",
+      "claim": "Snippet: assembly and SOR for one channel, image border included",
+      "sourceQuote": "this paper have been computed using either Gauss-Seidel iteration",
+      "sourceLocator": "Sec. 2, Eq. 7",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "Compiled without warnings and run as printed. Agrees with a dense elimination to 5e-11 for eight regions, plain and mixed guidance: disc, image corner, image edge, all but one pixel, two components, one corner pixel, empty, hole. Omega = S panics; too few sweeps return false; pixels outside Omega are unchanged."
+    },
+    {
+      "id": "c025",
+      "claim": "One unknown per pixel, at most five non-zero coefficients per equation; one system per channel",
+      "sourceQuote": "Poisson equations of the form (4) are solved independently in the",
+      "sourceLocator": "Sec. 2, p. 314",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "Diagonal plus at most four neighbours."
+    },
+    {
+      "id": "c026",
+      "claim": "The mismatch is spread over Omega and shifts colours; values can leave the input range",
+      "sourceQuote": "Up to global changes induced by the interpolation process, the",
+      "sourceLocator": "Sec. 3, p. 315",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "f = g + harmonic correction; nothing bounds the sum by the input range."
+    },
+    {
+      "id": "c030",
+      "claim": "All results are pictures, no error measure or user study",
+      "sourceQuote": "facilities are presented in Section 3.",
+      "sourceLocator": "Figs. 2-12",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true,
+      "note": "Read through: no table, error measure or study in the six pages."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "First check of the page, 2027-01-02. One statement corrected: decolorising a background leaves some residual colour around the object."
+}

@@ -1,0 +1,770 @@
+{
+  "slug": "udis-plus-plus",
+  "kind": "model",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a80539587f8a10976683da133ad0a318e180a98b2b3a671edfa4c489c7fbbf30",
+  "sources": [
+    {
+      "id": "nie2023-udis-plus-plus",
+      "cacheFile": "docs/papers/.cache/nie2023-udis-plus-plus.txt",
+      "cacheHash": "8d726fb81d755bc8fa6446593c191501fad42516446ffe2c197ce9484580eff1"
+    },
+    {
+      "id": "nie2023-udis-plus-plus",
+      "cacheFile": "docs/papers/.cache/nie2023-udis-plus-plus.pdf",
+      "cacheHash": "382b075005c1fc4d7ab145bcabd46dbb000cf82ccf4c0fd0056a4144473a7950"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.txt",
+      "cacheHash": "f0d38fda682da51d162fe8f591503674c28a7462de4d5979f0624575ad9d5290"
+    },
+    {
+      "id": "ronneberger2015-unet",
+      "cacheFile": "docs/papers/.cache/ronneberger2015-unet.pdf",
+      "cacheHash": "a3172b2124f38e260dc2c7ed968d87c31bc94dbc19a42a7ab3dcbd7534319c44"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.txt",
+      "cacheHash": "69baaa27e0ea3a9747644ce302c6c1f6e7fa3f63b91375160e2461318350d6aa"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.pdf",
+      "cacheHash": "27abcbad39f66be896a864ec8080e2e402c39a020ffa38644642afa46f79acb1"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 47,
+    "derived": 9,
+    "mismatch": 5,
+    "not-in-source": 2,
+    "unverifiable": 6
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "input: a reference image I_r and a target image I_t that overlap; output warped images, then masks",
+      "sourceQuote": "image (Ir ) and a target image (It ) with overlapping regions",
+      "sourceLocator": "§3",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "S = M_cr x I_wr + M_ct x I_wt",
+      "sourceQuote": "S = Mcr × Iwr + Mct × Iwt",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "the method does not rely on matched keypoints, unlike feature-based warps",
+      "sourceQuote": "on matched keypoints. Instead, we initially define control",
+      "sourceLocator": "Supp. B.4",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "pretrained ResNet-50 backbone, shared weights; maps at 1/16 and 1/8",
+      "sourceQuote": "with pretrained parameters as our backbone to extract se-",
+      "sourceLocator": "§3.1.2, Fig. 2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "features of I_t at 1/8 warped by H; second correlation and regression give residual motions",
+      "sourceQuote": "Next, we warp the feature maps with higher resolution",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "contextual correlation gives a 2-channel feature flow",
+      "sourceQuote": "channel feature flows using the contextual correlation layer",
+      "sourceLocator": "§3.1.2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "composition: U-Net-like network",
+      "sourceQuote": "the UNet-like network [45] as our composition network.",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "shared encoder; feature differences replace the skip connections; one sigmoid output",
+      "sourceQuote": "shared weights. For skip connections, we replace them by",
+      "sourceLocator": "§3.2.2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "no layer counts given; the paper refers to the code",
+      "sourceQuote": "vided specific details such as layers, channels, etc., as we",
+      "sourceLocator": "Supp. A",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "homography, 8 degrees of freedom",
+      "sourceQuote": "from one image to another with 8 degrees of freedom: each",
+      "sourceLocator": "§3.1.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "four vertex motions, non-singularity cited as the reason; DLT",
+      "sourceQuote": "guarantee the non-singularity [39] in a regression network,",
+      "sourceLocator": "§3.1.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "thin-plate spline T(p) = C + Mp + sum w_i O(|p-p_i|)",
+      "sourceQuote": "= C + M p +",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "O(r) = r^2 log r^2",
+      "sourceQuote": "= r2 logr2",
+      "sourceLocator": "§3.1.1 after Eq. 2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "13x13 control points evenly distributed on the target image",
+      "sourceQuote": "control points being evenly distributed on the target",
+      "sourceLocator": "§3.1.1; §4.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "spline not smoothed (lambda = 0), control motions reproduced exactly",
+      "sourceQuote": "= 0 to strongly constrain the motion of",
+      "sourceLocator": "Supp. B.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "mesh of homographies: cell lookup in an irregular, possibly non-convex mesh, hard to parallelise",
+      "sourceQuote": "has an irregular shape, in which even the non-convex grid",
+      "sourceLocator": "Supp. B.3",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Table 5: 25.43 dB (H + TPS), 25.31 dB (TPS + TPS), 24.46 dB (H + H), UDIS-D",
+      "sourceQuote": "Homography + Homography         24.46     0.802",
+      "sourceLocator": "Table 5",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "images sampled backward",
+      "sourceQuote": "efficiently achieved in a parallel manner for TPS, making",
+      "sourceLocator": "Supp. B.3",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "dynamic programming not differentiable; integer labels truncate gradients",
+      "sourceQuote": "optimization assigns absolute integers to the labels, which",
+      "sourceLocator": "§3.2.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "alpha = 10000, beta = 1000; L = alpha boundary + beta smoothness",
+      "sourceQuote": "to 10,000 and 1,000. As for the warp adaption,",
+      "sourceLocator": "Eq. 9; §4.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "boundary loss |(S-I_wr) M_br|_1 + |(S-I_wt) M_bt|_1",
+      "sourceQuote": "=∥ (S − Iwr ) · Mbr ∥1 + ∥ (S − Iwt ) · Mbt ∥1 .",
+      "sourceLocator": "Eqs. 10, 17",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "M_br = M_r E(M_t) is the target outline inside the reference, M_bt the converse; they meet in two pixels that fix the seam ends",
+      "sourceQuote": "More importantly, Mbr and Mbt share two common inter-",
+      "sourceLocator": "Supp. C.1, Eq. 18, Fig. 9 (read as images)",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "l_D, l_S with D = (I_wr - I_wt)^2, each neighbour pair once",
+      "sourceQuote": "demonstrate our effectiveness. Then we define the smooth-",
+      "sourceLocator": "Eqs. 11-12 (read as images)",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "photometric difference not used at inference",
+      "sourceQuote": "longer relies on photometric differences.",
+      "sourceLocator": "§3.2.3",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "transition wider than a binary seam, hence no quantitative metric for the composition",
+      "sourceQuote": "evaluate our composition quantitatively with traditional in-",
+      "sourceLocator": "§4.2.2; Supp. C.2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "training on UDIS-D; 100 and 50 epochs, Adam, 1e-4 with exponential decay",
+      "sourceQuote": "100 and 50 epochs using Adam [21] with an exponentially",
+      "sourceLocator": "§4.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "PyTorch, one RTX 3090 Ti",
+      "sourceQuote": "PyTorch using a single GPU with NVIDIA RTX 3090 Ti.",
+      "sourceLocator": "§4.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "UDIS-D comes from the earlier UDIS paper by the same five authors",
+      "sourceQuote": "Lang Nie, Chunyu Lin, Kang Liao, Shuaicheng Liu, and Yao",
+      "sourceLocator": "Reference [41]",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "warp loss: omega = 10; weight 3 on the two homography terms, 1 on the spline term",
+      "sourceQuote": "are set to 10 and 3, and we adopt",
+      "sourceLocator": "Eqs. 5-6 (read as images); §4.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "l_intra (Eq. 7) and l_inter (Eq. 8), S = 1 outside the overlap",
+      "sourceQuote": "an inter-grid constraint",
+      "sourceLocator": "Eqs. 7-8 (read as images)",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "adaptation loss: only the spline alignment term; T = 50, tau = 1e-4",
+      "sourceQuote": "assigned as 10−4 and 50.",
+      "sourceLocator": "Eq. 13; §4.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "about 0.1 s per iteration, no size or hardware in that statement",
+      "sourceQuote": "It takes about 0.1s to finish an iteration.",
+      "sourceLocator": "§3.3",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "no adaptation on UDIS-D",
+      "sourceQuote": "we do not conduct warp adaption iterations.",
+      "sourceLocator": "Fig. 23 caption",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "average fusion for all methods in Table 1",
+      "sourceQuote": "fusion as the post-processing operation. Because this sim-",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "1106 test pairs",
+      "sourceQuote": "that has 1,106 samples for the evaluation.",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "groups divided by performance",
+      "sourceQuote": "The results are divided into three parts according to the per-",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table 1 averages, eight rows; 30.19 dB easy, 21.57 dB hard",
+      "sourceQuote": "Our warp            30.19    25.84      21.57         25.43   0.933    0.875       0.739        0.838",
+      "sourceLocator": "Table 1 (read as image)",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "SIFT with RANSAC is the authors implementation; other baselines official code, default parameters",
+      "sourceQuote": "for other methods with default parameters such as mesh res-",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "identity replaces the result where a traditional method crashes",
+      "sourceQuote": "might crash in some challenging samples due to the lack of",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "warp times 0.731 / 0.117 s GPU and 12.073 / 3.486 s CPU; 5.0 s on the third pair; APAP 4.4, 2.0; ELA 4.7, 2.2",
+      "sourceQuote": "Our warp1           12.073              5.025            3.486",
+      "sourceLocator": "Table 2 (read as image)",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "composition times 0.532 / 0.071 s GPU and 22.778 / 3.286 s CPU",
+      "sourceQuote": "Our composition1             22.778             6.666             3.286",
+      "sourceLocator": "Table 3 (read as image)",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "the authors state the first deep stitching method with thin-plate splines",
+      "sourceQuote": "In contrast, the proposed method is the first deep",
+      "sourceLocator": "Supp. B.4",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "user study: 20 participants, 10.94 vs 4.25, 7.23 vs 2.15 percent, mostly no preference",
+      "sourceQuote": "averaged on 20 participants.",
+      "sourceLocator": "Fig. 13 (read as image); Supp. E.3",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "two images; repeated pairwise stitching proposed; one four-image result",
+      "sourceQuote": "pairwise stitching. Here, we show a case of stitching 4 im-",
+      "sourceLocator": "Supp. E.6",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "without both shape terms 25.54 dB against 25.43 dB",
+      "sourceQuote": "25.54    0.841",
+      "sourceLocator": "Table 4",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "relation learned_alternative_of apap-image-stitching (confidence medium); caution: Replaces the warp; the accuracy comparison covers the warp alone, on UDIS-D, the authors' own data set, with average fusion",
+      "sourceQuote": "fusion as the post-processing operation. Because this sim-",
+      "sourceLocator": "§4.2.1, Table 1; Supp. B.3",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "reference 4: As-Projective-As-Possible Image Stitching with Moving DLT",
+      "sourceQuote": "As-Projective-As-Possible Image Stitching with Moving DLT",
+      "sourceLocator": "title",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c014",
+      "claim": "side conditions; linear system of size 172 with C^T, M^T and rows w_i^T",
+      "sourceQuote": "(12 + 1) × (12 + 1) control points",
+      "sourceLocator": "Eqs. 3-4; §4.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "169 + 3 = 172. Transposed form follows from the dimensions; solved numerically: interpolation error 3e-12 px, side conditions 1e-15, literal Eq. 2 equal to 1e-15."
+    },
+    {
+      "id": "c027",
+      "claim": "code sketch: spline, composite, l_D + l_S as means; mask restricted to the overlap",
+      "sourceQuote": "S = Mcr × Iwr + Mct × Iwt",
+      "sourceLocator": "Eqs. 1-4, 11-12",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "Extracted from the page and run: agrees with a brute-force loop over neighbour pairs (0.100618), masks sum to 1 on the union, o = 1 returns the reference, constant mask gives 0, coincident and collinear points raise a singular-matrix error."
+    },
+    {
+      "id": "c028",
+      "claim": "one common coordinate factor leaves the spline unchanged, different factors for x and y change it",
+      "sourceQuote": "= r2 logr2",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "Uniform rescaling changes the map by 4e-12 px, separate x and y factors by 0.34 px on a 640x480 mesh."
+    },
+    {
+      "id": "c029",
+      "claim": "exchanged spline is exact at the control points but not the inverse of T between them",
+      "sourceQuote": "= C + M p +",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "Run: 1e-12 px at the points; median 0.11, max 0.88 px elsewhere."
+    },
+    {
+      "id": "c030",
+      "claim": "coincident control points or all points on one line make the system singular",
+      "sourceQuote": "control points being evenly distributed on the target",
+      "sourceLocator": "Eq. 4",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "Two equal rows; rank 15 of 16 for 13 points on a line."
+    },
+    {
+      "id": "c036",
+      "claim": "neither shape term tests for a fold; l_inter reacts only outside the overlap where an edge turns against the next",
+      "sourceQuote": "an inter-grid constraint",
+      "sourceLocator": "Eqs. 7-8",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "Run with S = 1: mirrored mesh 0 and 0; mesh folded in half l_inter 0.091, l_intra 0; inside the overlap S = 0."
+    },
+    {
+      "id": "c042",
+      "claim": "PSNR over the frame = PSNR over the overlap - 10 log10 f for one pair with a 0-1 mask of area fraction f; 3.0 dB at 0.5, 6.0 dB at 0.25",
+      "sourceQuote": "that has 1,106 samples for the evaluation.",
+      "sourceLocator": "§4.2.1; definition of PSNR",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "Equal squared-error sum over N instead of fN pixels. Numerically 3.0103 and 6.0206 dB. The masking is a fact of the repository script (r6); the paper does not state the region."
+    },
+    {
+      "id": "c043",
+      "claim": "windows that are zero in both images have SSIM 1 and raise the frame mean when the others score below 1",
+      "sourceQuote": "comparisons with the same metrics as UDIS [41] on UDIS-",
+      "sourceLocator": "§4.2.1; definition of SSIM",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "Run with scikit-image: overlap mean 0.785, frame mean 0.897 at f = 0.5; 0.778 and 0.950 at f = 0.25."
+    },
+    {
+      "id": "c054",
+      "claim": "one smooth spline cannot represent a jump of the displacement at a depth edge",
+      "sourceQuote": "= C + M p +",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "T is continuous, being a finite sum of continuous functions."
+    }
+  ],
+  "findings": [
+    {
+      "id": "r1",
+      "claim": "official repository, commit, Apache-2.0; PyTorch; weights linked without a licence statement",
+      "location": "page",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Commit exists (2024-10-29), not a fork, not archived; LICENSE is Apache 2.0; the readme files state none for the weights.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "nie-lang/UDIS2@b415895 LICENSE, Warp/readme.md, Composition/readme.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r2",
+      "claim": "78.0M parameters in the warp network, 8.6M in the composition network",
+      "location": "page",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Recounted: 8,543,296 + 22,128,776 + 47,324,626 = 77,996,698 and 8,630,497.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "nie-lang/UDIS2@b415895 Warp/Codes/network.py, Composition/Codes/network.py",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r3",
+      "claim": "direction of H, initial control points, sampling spline with exchanged sets, separate x and y scale, double precision",
+      "location": "page",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "As in the code.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "nie-lang/UDIS2@b415895 Warp/Codes/network.py, Warp/Codes/utils/torch_tps_transform.py",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r4",
+      "claim": "intensities in [-1,1], means over frame and channels, per-channel balance constant, 7-pixel band, mask used in the overlap only",
+      "location": "page",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "As in the code.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "nie-lang/UDIS2@b415895 Warp/Codes/loss.py, Composition/Codes/loss.py, Composition/Codes/network.py",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r5",
+      "claim": "adaptation updates all parameters; stops after three successive loss changes of at most 1e-4",
+      "location": "page",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "As in the code.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "nie-lang/UDIS2@b415895 Warp/Codes/test_other.py",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r6",
+      "claim": "evaluation: both images multiplied by the warped mask, whole reference frame; scores sorted separately and cut into three parts",
+      "location": "page",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "As in the code (cuts at 331 and 663).",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "nie-lang/UDIS2@b415895 Warp/Codes/test.py",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x1",
+      "claim": "it estimates no feature matches / without feature matches",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "on matched keypoints. Instead, we initially define control",
+      "sourceLocator": "Supp. B.4",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "A contextual correlation layer matches dense features softly; the paper claims independence from matched keypoints. Reworded in two places.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x2",
+      "claim": "in the official code the network input is 512x512",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Only the warp network has this size; the composition network runs on the full canvas. Corrected.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x3",
+      "claim": "neither term penalises a fold directly",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "an inter-grid constraint",
+      "sourceLocator": "Eq. 8",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "l_inter does react to a reversed edge outside the overlap. Corrected.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x4",
+      "claim": "PSNR offsets of 3.0 and 6.0 dB and the SSIM rise stated for the reported values",
+      "location": "page",
+      "verdict": "not-in-source",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Hold for one pair with a 0-1 mask of area fraction f under the repository script; the paper states neither region nor overlap. Conditions added, offset of the averages stated as unknown.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x5",
+      "claim": "caution: Two images only; the comparison is on UDIS-D, the authors' own data set, with average fusion",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "fusion as the post-processing operation. Because this sim-",
+      "sourceLocator": "§4.2.1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true,
+      "note": "The paper also compares run time and pictures on other data, and both methods chain pairs for more images. The caution now says that the accuracy comparison covers the warp alone.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x6",
+      "claim": "collinear control points make the system singular; listed as an implementation convention",
+      "location": "page",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "Singular only when all points are on one line, or two coincide; list heading reworded.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x7",
+      "claim": "table row: SIFT and RANSAC, one homography",
+      "location": "page",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "The paper names only SIFT+RANSAC. Words removed.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": []
+}

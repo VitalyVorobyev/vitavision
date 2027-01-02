@@ -1,0 +1,876 @@
+{
+  "slug": "szeliski2006-stitching-tutorial",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "5c2ee305bb2c44b874209255b7e2c93677ed852563b22bbb76bbc6bdc5531ec5",
+  "sources": [
+    {
+      "id": "szeliski2006-stitching-tutorial",
+      "cacheFile": "docs/papers/.cache/szeliski2006-stitching-tutorial.txt",
+      "cacheHash": "6c88bdd47b179977cc317b43babafb074344e23c8dde8c411c55d62e525b80fc"
+    },
+    {
+      "id": "szeliski2006-stitching-tutorial",
+      "cacheFile": "docs/papers/.cache/szeliski2006-stitching-tutorial.pdf",
+      "cacheHash": "9bc86d1617d6bae191429784ca287ca8893109fd84d9bdcbbeadda42953e1950"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 71,
+    "derived": 20,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Shorter version in Paragios et al., Springer 2005, pp. 273-292",
+      "sourceQuote": "Handbook of Mathematical Models in Computer Vision, pages 273–292, Springer, 2005",
+      "sourceLocator": "title page",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "S = max(W,H); halve S at each decimation",
+      "sourceQuote": "we need to halve the S value after each decimation step",
+      "sourceLocator": "§2, pp. 2-3",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Translation 2, rigid 3, similarity 4, affine 6, projective 8 degrees of freedom and what each preserves",
+      "sourceQuote": "Table 1: Hierarchy of 2D coordinate transformations.",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "K = diag(f,f,1) gives high-quality results",
+      "sourceQuote": "provides high-quality results when stitching images from regular cameras",
+      "sourceLocator": "p. 6",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "6 parameters per image for a calibrated camera and one plane",
+      "sourceQuote": "we could reduce the number of degrees of freedom per image",
+      "sourceLocator": "footnote 4, p. 8",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Rotation and focal length more stable, method of choice for large-scale stitching",
+      "sourceQuote": "intrinsically more stable than estimating a full 8-d.o.f. homography",
+      "sourceLocator": "p. 9",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Euler angles a bad idea",
+      "sourceQuote": "which are a bad idea as you cannot always move smoothly from one rotation to another",
+      "sourceLocator": "p. 9",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Author prefers unit quaternions",
+      "sourceQuote": "I generally prefer unit quaternions",
+      "sourceLocator": "p. 10",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Translation only with a level camera or known tilt",
+      "sourceQuote": "Unfortunately, this only works if the images are all taken with a level camera or with a known tilt angle.",
+      "sourceLocator": "p. 11",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Introductory class project",
+      "sourceQuote": "This makes it attractive as an initial class project in an introductory",
+      "sourceLocator": "p. 12",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Radial distortion with kappa_1, kappa_2",
+      "sourceQuote": "simplest radial distortion models use low-order polynomials",
+      "sourceLocator": "Eq. 43, p. 14",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Tangential terms usually not necessary",
+      "sourceQuote": "these are usually not necessary for consumer-level stitching",
+      "sourceLocator": "p. 14",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "SSD, robust, SAD and Geman-McClure",
+      "sourceQuote": "A least-squares solution to this problem is to find the minimum of the sum of squared differences",
+      "sourceLocator": "pp. 16-17",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Scale 1.4 times the median absolute difference",
+      "sourceQuote": "multiplying by 1.4 to obtain a robust estimate of the standard deviation",
+      "sourceLocator": "p. 17",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Bias and gain model",
+      "sourceQuote": "where β is the bias and α is the gain",
+      "sourceLocator": "Eqs. 51-52, p. 18",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Correlation can be won by a bright patch",
+      "sourceQuote": "bright patch exists in I1 (x), the maximum product may actually lie in that area",
+      "sourceLocator": "p. 18",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Hierarchical search usually as good as full search",
+      "sourceQuote": "it usually works almost as well and is much faster",
+      "sourceLocator": "p. 19",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Fourier alignment for large search ranges",
+      "sourceQuote": "When the search range corresponds to a significant fraction of the larger image",
+      "sourceLocator": "p. 20",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Windowed SSD not seen written down before",
+      "sourceQuote": "I have not seen this formulation written down before",
+      "sourceLocator": "p. 21",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Stop at 1/10 of a pixel",
+      "sourceQuote": "stop when it drops below a certain threshold (say 1/10th of a pixel)",
+      "sourceLocator": "p. 24",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Add 5% of the larger eigenvalue",
+      "sourceQuote": "(say 5%) of the larger eigenvalue to the smaller one",
+      "sourceLocator": "p. 25",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Only 5 to 10% of the pixels",
+      "sourceQuote": "even if only 5%-10% of the pixels are used",
+      "sourceLocator": "p. 28",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Patch approximation works quite well",
+      "sourceQuote": "In practice, this works quite well.",
+      "sourceLocator": "p. 30",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Inverse compositional is the preferred approach of those surveyed",
+      "sourceQuote": "preferred approach of those surveyed in (Baker and Matthews 2004)",
+      "sourceLocator": "p. 31",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Harris alpha 0.06; Triggs 0.05",
+      "sourceQuote": "Triggs (2004) suggest using the quantity",
+      "sourceLocator": "Eqs. 115-116, p. 34",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Repeatability within 1.5 pixels",
+      "sourceQuote": "keypoints detected in one image are found within",
+      "sourceLocator": "p. 35",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "SIFT generally best in the cited comparison",
+      "sourceQuote": "Scale Invariant Feature Transform (SIFT) generally performed the best",
+      "sourceLocator": "p. 38",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Normalised patches reasonable for stitching",
+      "sourceQuote": "simple normalized intensity patches perform reasonably well and are simple to implement",
+      "sourceLocator": "p. 38",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "RANSAC tolerance around 1 to 3 pixels",
+      "sourceQuote": "but often is around 1-3 pixels",
+      "sourceLocator": "p. 39",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Linear start, reweighting, Gauss-Newton with downhill checks",
+      "sourceQuote": "when combined with proper checking for downhill steps (as in the Levenberg-Marquardt algorithm), will converge to a minimum",
+      "sourceLocator": "pp. 41-42",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Gap closing with f = 510, 32 degrees, 468",
+      "sourceQuote": "(assuming relatively constant inter-frame rotations)",
+      "sourceLocator": "p. 45",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Gap closing only for one-dimensional panoramas",
+      "sourceQuote": "panorama where the camera is continuously turning in the same direction",
+      "sourceLocator": "p. 45",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Author was in the direct matching camp",
+      "sourceQuote": "I used to be firmly in the direct matching camp",
+      "sourceLocator": "p. 46",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Feature schemes are remarkably robust",
+      "sourceQuote": "Today, feature detection and matching schemes are remarkably robust",
+      "sourceLocator": "p. 46",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "More than two or three pyramid levels is hard",
+      "sourceQuote": "in practice it is hard to use more than two or three levels of a pyramid",
+      "sourceLocator": "p. 46",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Direct methods fail too often for photo panoramas",
+      "sourceQuote": "for matching partially overlapping images in photo-based panoramas, they fail too often to be useful",
+      "sourceLocator": "p. 47",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Features recognise panoramas in unordered sets",
+      "sourceQuote": "to automatically discover the adjacency (overlap) relationships among an unordered set",
+      "sourceLocator": "p. 2",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Simultaneous least squares a better alternative",
+      "sourceQuote": "a better alternative is to simultaneously align all the images together using a least squares framework",
+      "sourceLocator": "p. 48",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Image-plane pairwise energy; errors in variables",
+      "sourceQuote": "problem, which in principle requires more sophisticated techniques than least squares to solve",
+      "sourceLocator": "Eq. 144, p. 49",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Full bundle adjustment has more variables",
+      "sourceQuote": "so both each iteration and the overall convergence may be slower",
+      "sourceLocator": "Eq. 145, p. 49",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Ray-space form: no advantage, bias to longer focal lengths",
+      "sourceQuote": "there is a bias towards estimating longer focal lengths",
+      "sourceLocator": "Eq. 146, p. 49",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Pairwise ray energy, used by Shum and Szeliski 2000 and Brown et al. 2005",
+      "sourceQuote": "it is the method used both by Shum and Szeliski (2000) and in our current work (Brown et al. 2005)",
+      "sourceLocator": "Eq. 147, p. 50",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Up vector as the smallest eigenvector",
+      "sourceQuote": "is the smallest eigenvector of the scatter or moment matrix spanned by the individual camera rotation x-vectors",
+      "sourceLocator": "pp. 50-51",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Each cause treated differently",
+      "sourceQuote": "Each of these problems can be treated with a different approach.",
+      "sourceLocator": "p. 51",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Multi-Perspective Plane Sweep for overlap-only parallax",
+      "sourceQuote": "it may be necessary to correct for parallax only in the overlap areas",
+      "sourceLocator": "p. 52",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Local alignment for a few pixels",
+      "sourceQuote": "when the motion is reasonably small (on the order of a few pixels)",
+      "sourceLocator": "p. 52",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Reference image makes Kang et al. less applicable to mosaics",
+      "sourceQuote": "less applicable to general image mosaicing",
+      "sourceLocator": "p. 53",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Brown and Lowe 2003: pairs of matches, similarity, connected components",
+      "sourceQuote": "similarity motion model that is then used to count the number of inliers",
+      "sourceLocator": "p. 53",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Flat surface severely distorted beyond about 90 degrees",
+      "sourceQuote": "torted once the field of view exceeds",
+      "sourceLocator": "p. 56",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Cylinder or sphere the usual choice for larger panoramas",
+      "sourceQuote": "The usual choice for compositing larger panoramas is to use a cylindrical",
+      "sourceLocator": "p. 56",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "View of the geometrically most central image",
+      "sourceQuote": "Often, a reasonable choice is the one that is geometrically most central.",
+      "sourceLocator": "p. 57",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Plain averaging does not work well",
+      "sourceQuote": "Simple averaging usually does not work very well",
+      "sourceLocator": "Eq. 153, p. 58",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Median for rapidly moving objects",
+      "sourceQuote": "taking a median filter (which is a kind of pixel selection operator) can often be used to remove them",
+      "sourceLocator": "p. 58",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Feathering by the distance to the nearest invalid pixel",
+      "sourceQuote": "each valid pixel is tagged with its Euclidean distance to the nearest invalid pixel",
+      "sourceLocator": "Eq. 154, p. 60",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "p-norm tradeoff",
+      "sourceQuote": "reasonable tradeoff between visible exposure differences and blur",
+      "sourceLocator": "p. 60",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Voronoi seams ignore image structure",
+      "sourceQuote": "totally ignore the local image structure underlying the seam",
+      "sourceLocator": "p. 60",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Dynamic program for pairs, does not readily generalise",
+      "sourceQuote": "When multiple images are being composited, the dynamic program idea does not readily",
+      "sourceLocator": "p. 61",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "RODs and weighted vertex cover",
+      "sourceQuote": "where the vertex weights are computed by summing the feather weights",
+      "sourceLocator": "p. 61",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Label energy and colour seam cost",
+      "sourceQuote": "For general energy functions, finding the minimum can be NP-hard (Boykov et al. 2001).",
+      "sourceLocator": "pp. 61-62",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "Kwatra and Agarwala cycle through alpha-expansions",
+      "sourceQuote": "use graph cuts, which involves cycling through a set of simpler",
+      "sourceLocator": "p. 63",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Graph cuts against vertex cover",
+      "sourceQuote": "often produce similar looking results, although the former is significantly slower since it optimizes over all pixels",
+      "sourceLocator": "p. 63",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Soille: watershed seams",
+      "sourceQuote": "which places seams along strong consistent edges in overlapping images using a",
+      "sourceLocator": "p. 62",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "Poisson copy equals an added membrane",
+      "sourceQuote": "this is equivalent to computing an additive membrane interpolant of the mismatch between the source and destination images along the boundary",
+      "sourceLocator": "pp. 64-65",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Multi-source gradient objective; average gradient at seams",
+      "sourceQuote": "At seam locations, the right hand side is replaced by the average of the gradients in the two source images.",
+      "sourceLocator": "p. 65",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "Double edges from large gradients near seams",
+      "sourceQuote": "care must be taken when copying large gradient values near seams",
+      "sourceLocator": "p. 65",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Levin et al.: better than pyramid blending and feathering in their comparison",
+      "sourceQuote": "significantly improving on pyramid blending and feathering algorithms",
+      "sourceLocator": "p. 66",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "Block transfer functions, typically 3 repetitions",
+      "sourceQuote": "the process is be repeated (typically 3 times)",
+      "sourceLocator": "p. 66",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c087",
+      "claim": "HDR a more principled approach",
+      "sourceQuote": "A more principled approach to exposure compensation is to estimate a single high dynamic range (HDR) radiance map",
+      "sourceLocator": "pp. 66-67",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c088",
+      "claim": "Parallax not adequately solved",
+      "sourceQuote": "The problem of parallax has also not been adequately solved.",
+      "sourceLocator": "p. 69",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c092",
+      "claim": "Gradient domain blending is an alternative to multi-band blending",
+      "sourceQuote": "An alternative approach to multi-band image blending is to perform the operations in the gradient domain.",
+      "sourceLocator": "p. 64",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "No experiment with numbers of its own",
+      "sourceQuote": "Final composites computed by a variety of algorithms",
+      "sourceLocator": "Fig. 21, p. 59",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Projection and field of view 2 atan(1/f)",
+      "sourceQuote": "The relationship between the (unit-less) focal length f and the field of view",
+      "sourceLocator": "Eqs. 9-10, pp. 5-6",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Follows from the half-width 1 of the coordinates."
+    },
+    {
+      "id": "c006",
+      "claim": "17.5 against 18 mm half-width",
+      "sourceQuote": "number by 17.5 (the half-width of a 35mm photo negative frame)",
+      "sourceLocator": "p. 6",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "36 mm / 2 = 18 mm."
+    },
+    {
+      "id": "c009",
+      "claim": "Rotational homography K1 R10 K0^-1 maps image 0 to image 1",
+      "sourceQuote": "corresponding to the cases where the focal length f is known, fixed, or variable",
+      "sourceLocator": "Eqs. 19-21, p. 9",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Checked on synthetic points."
+    },
+    {
+      "id": "c013",
+      "claim": "Cylindrical and spherical maps and inverses",
+      "sourceQuote": "Cylindrical image stitching algorithms are most commonly used when the camera is known to be level",
+      "sourceLocator": "pp. 11-12",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Forward and inverse compose to the identity numerically."
+    },
+    {
+      "id": "c018",
+      "claim": "Barrel and pincushion are interchanged in the text",
+      "sourceQuote": "displaced away (barrel distortion) or towards (pincushion distortion) the image center",
+      "sourceLocator": "p. 14",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Points moving towards the centre (kappa_1 < 0) make a line bow outward, which is barrel distortion; Fig. 9 shows the usual meaning."
+    },
+    {
+      "id": "c026",
+      "claim": "Windowed SSD by FFT",
+      "sourceQuote": "the computation of the weighted SSD function introduced in (48)",
+      "sourceLocator": "p. 21",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Equals direct summation to 2.8e-14 once the first transform is conjugated."
+    },
+    {
+      "id": "c027",
+      "claim": "Sign in the shift theorem",
+      "sourceQuote": "same magnitude as the original signal but linearly varying phase",
+      "sourceLocator": "Eq. 59, p. 20",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Numerical FFT: a shift by +u multiplies by e^{+2 pi j u f}."
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 75 should have I_0 on the right",
+      "sourceQuote": "Once rotation and scale are estimated",
+      "sourceLocator": "Eqs. 73-75, pp. 22-23",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Substitution of (73)."
+    },
+    {
+      "id": "c029",
+      "claim": "Gauss-Newton system A du = b with b = -sum e J^T",
+      "sourceQuote": "is to do gradient descent on the SSD energy function (44)",
+      "sourceLocator": "pp. 23-24",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Minus sign follows from (77)."
+    },
+    {
+      "id": "c033",
+      "claim": "Homography Jacobian",
+      "sourceQuote": "For a complex parametric motion such as a homography",
+      "sourceLocator": "Eq. 98, p. 29",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Finite differences."
+    },
+    {
+      "id": "c036",
+      "claim": "Two senses of \"prepended\", each consistent with its Jacobian",
+      "sourceQuote": "is prepended to the current homography",
+      "sourceLocator": "Eqs. 105-107, p. 30; Eq. 132, p. 43",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Run on synthetic images: template-side Jacobian with H dH, target-side Jacobian with D H."
+    },
+    {
+      "id": "c038",
+      "claim": "Eq. 114 needs 4 a01 a10",
+      "sourceQuote": "looks for points where the eigenvalues",
+      "sourceLocator": "Eq. 114, p. 34, read from the page image",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "For [[1,1],[1,1]] the printed form gives 0.5 instead of 0."
+    },
+    {
+      "id": "c043",
+      "claim": "S = 35, 97, 293 for P = 0.99",
+      "sourceQuote": "the number of trials grows quickly with the number of sample points used",
+      "sourceLocator": "pp. 39-40",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Formula gives 34.5, 96.4, 292.4."
+    },
+    {
+      "id": "c045",
+      "claim": "Target-side rotational update, depends on f_1 only",
+      "sourceQuote": "formulations in terms of homographies are also possible",
+      "sourceLocator": "pp. 42-43",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Finite differences; converges on synthetic matches."
+    },
+    {
+      "id": "c046",
+      "claim": "Fourth entry of Eq. 134 is h10",
+      "sourceQuote": "Notice how there is now a nice one-to-one correspondence between the entries in the D matrix",
+      "sourceLocator": "Eq. 134, p. 43, read from the page image",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "h10 = omega_z in K R K^-1."
+    },
+    {
+      "id": "c047",
+      "claim": "Focal length formulas with their conditions",
+      "sourceQuote": "Note that the equations given in (Szeliski and Shum 1997) are erroneous; the correct equations can be found in (Shum and Szeliski 2000).",
+      "sourceLocator": "pp. 43-44",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Exact on 5000 random rotations; condition of (140) is the correct one."
+    },
+    {
+      "id": "c060",
+      "claim": "Residual times sqrt(fj fk)",
+      "sourceQuote": "“virtual camera” of intermediate focal length, and which seems to work well in practice",
+      "sourceLocator": "p. 50, radical read from the page image",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Synthetic open chain, 1 px noise, f=468: weighted 463 to 468, unweighted 500 or diverging."
+    },
+    {
+      "id": "c062",
+      "claim": "Operands of the cross product should be swapped",
+      "sourceQuote": "We can therefore compute the full rotation matrix Rg in three steps",
+      "sourceLocator": "p. 51",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "As printed r_g2 is opposite to the mean camera z for both eigenvector signs; swapped it agrees."
+    },
+    {
+      "id": "c089",
+      "claim": "Figure 21 has panels (a) to (h); text cites 21i and 21h",
+      "sourceQuote": "The result of applying this pyramid blending is shown in Figure 21i.",
+      "sourceLocator": "pp. 59, 64, 65",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Caption and both citations read on the page images."
+    },
+    {
+      "id": "c090",
+      "claim": "Missing summation sign in Eqs. 121 and 141",
+      "sourceQuote": "to minimize the sum of squared residuals given by (118)",
+      "sourceLocator": "Eqs. 121, 141, pp. 40, 48",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Compared with the left-hand forms."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c002",
+      "claim": "Originally: \"The index entry cites the Foundations and Trends publication\"",
+      "location": "Edition note",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": "docs/papers/index.yaml",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": null,
+      "note": "The index entry registers the technical report (venue: Microsoft Research MSR-TR-2004-92), as the title page of the cached file says.",
+      "proposedFix": "Say that the index registers the report and the other edition was not read.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/szeliski2006-stitching-tutorial.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c091",
+      "claim": "Originally: the tutorial cites Shum and Szeliski 2000, \"not the 1997 report\"",
+      "location": "Stated relations, shum1997",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "Shum, H.-Y. and Szeliski, R. (1997). Panoramic Image Mosaicing. Technical Report",
+      "sourceLocator": "references; §5.1, pp. 48-49",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "True for (147) only. The 1997 report is cited for (144) and for homography formulations.",
+      "proposedFix": "Limit the statement to (147) and add the two citations.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/szeliski2006-stitching-tutorial.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The product I_0 I_1* in Eqs. 60, 62, 66 and 68 gives the correlation at -u with a standard FFT.",
+      "location": "Misprint 7",
+      "sourceQuote": "after conjugating",
+      "sourceLocator": "p. 20",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "proposedFix": "Add to misprint 7.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/szeliski2006-stitching-tutorial.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The unweighted ray energy has its infimum at infinite focal length; the weight removes this.",
+      "location": "§5.1",
+      "sourceQuote": "since the angles between rays become smaller as f increases",
+      "sourceLocator": "pp. 49-50",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "proposedFix": "Add, marked as derived.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/szeliski2006-stitching-tutorial.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "The sign of the up eigenvector and the rank-1 case are open.",
+      "location": "Misprint 4",
+      "sourceQuote": "is the smallest eigenvector of the scatter or moment matrix",
+      "sourceLocator": "p. 51",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "proposedFix": "Add a rule, marked as derived.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/szeliski2006-stitching-tutorial.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "\"additive constraint\" should read constant.",
+      "location": "Misprints",
+      "sourceQuote": "Since this system of equations is only defined up to an additive constraint",
+      "sourceLocator": "p. 65",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "proposedFix": "Add to the list.",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/szeliski2006-stitching-tutorial.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Cached PDF is technical report MSR-TR-2004-92 (10 December 2006), not the Foundations and Trends edition. Equations and tables used by the note read as rendered images or checked by algebra. Claimed misprints, focal length formulas, global objectives and Fourier forms were run on synthetic data. Findings corrected in the note in the same run."
+}

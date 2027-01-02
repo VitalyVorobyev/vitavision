@@ -23,12 +23,13 @@ families:
   - { id: feed-forward-3d, label: "Feed-forward 3D", domain: geometry, pages: [feed-forward-3d-reconstruction, dust3r, mast3r, vggt, depth-anything-3] }
   - { id: depth, label: "Depth", domain: depth, pages: [monocular-depth-estimation, laser-triangulation, midas, dpt, depth-anything, depth-anything-v2] }
   - { id: dense-stereo, label: "Stereo and multi-view stereo", domain: depth, pages: [dense-stereo-matching, semi-global-matching, gc-net, raft-stereo, pixelwise-view-selection-mvs, mvsnet] }
-  - { id: image-stitching, label: "Image stitching", domain: stitching, pages: [spatially-varying-image-stitching, gao-dual-homography-stitching, lin-sva-stitching, apap-image-stitching] }
+  - { id: panoramas-and-blending, label: "Panoramas, seams and blending", domain: stitching, pages: [image-stitching, multiband-blending, shum-szeliski-panoramic-mosaics, graphcut-textures, poisson-image-editing, brown-lowe-panorama-stitching] }
+  - { id: image-stitching, label: "Stitching warps", domain: stitching, pages: [spatially-varying-image-stitching, gao-dual-homography-stitching, lin-sva-stitching, apap-image-stitching, half-projective-warps, parallax-tolerant-stitching, aanap-image-stitching, udis-plus-plus] }
   - { id: visual-servoing-laws, label: "Visual servoing", domain: robot-guidance, pages: [visual-servoing, image-based-visual-servoing, hybrid-2-5d-visual-servoing, photometric-visual-servoing] }
   - { id: robot-policies, label: "Robot policies", domain: robot-guidance, pages: [vision-language-action-models, rt-1, palm-e, rt-2, diffusion-policy, octo, openvla, pi0] }
   - { id: templates-and-parts, label: "Templates and parts", domain: detection, pages: [fast-normalized-cross-correlation, shape-based-matching, viola-jones-detector, hog-descriptor, felzenszwalb-deformable-parts] }
   - { id: object-detectors, label: "Object detectors", domain: detection, pages: [faster-rcnn, yolo-v1, fpn, retinanet, detr, rf-detr, owl-vit, grounding-dino] }
-  - { id: graph-segmentation, label: "Graph-based segmentation", domain: segmentation, pages: [energy-minimization, graph-cut-segmentation, grabcut-iterative-segmentation, felzenszwalb-graph-segmentation] }
+  - { id: graph-segmentation, label: "Graph-based segmentation", domain: segmentation, pages: [energy-minimization, alpha-expansion-graph-cuts, graph-cut-segmentation, grabcut-iterative-segmentation, felzenszwalb-graph-segmentation] }
   - { id: semantic-segmentation, label: "Semantic segmentation", domain: segmentation, pages: [fcn-semantic-segmentation, unet-segmentation, deeplab-semantic-segmentation, bisenet, fast-scnn, segformer] }
   - { id: mask-segmentation, label: "Masks and prompts", domain: segmentation, pages: [mask-rcnn, pointrend, maskformer, mask2former, ritm-interactive-segmentation, focalclick, sam, mobilesam] }
   - { id: anomaly-detectors, label: "Anomaly detection", domain: anomaly-detection, pages: [visual-anomaly-detection, uninformed-students, patchcore, efficientad, asymmetric-student-teacher, anomalyclip] }

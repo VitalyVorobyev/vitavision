@@ -1,0 +1,512 @@
+{
+  "slug": "brown-lowe-panorama-stitching",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "4d7ae22fd0e3186692dbdd8af33e0bff2ffc0a1c6c694cd4b4411a64915c6851",
+  "sources": [
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.txt",
+      "cacheHash": "2fff4920ba3914df4ec144711c4d1f2f4e35a8e0ebf524d35f7c79ac517cc773"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.pdf",
+      "cacheHash": "f0bfdd16a64c6a940ee65da9808cfacb99cf932a6f405ba3c7298a27fc470863"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
+      "cacheHash": "3deffd466c5bb52ce8544fc405c1533b95e3a0dcca4f7d7b8a43dc3ff79f64ad"
+    },
+    {
+      "id": "lowe2004-sift",
+      "cacheFile": "docs/papers/.cache/lowe2004-sift.pdf",
+      "cacheHash": "1353e3b23429c20b5245094f3d2132dc48a867c0c90263e12b2aabcf316b5184"
+    },
+    {
+      "id": "fischler1981-ransac",
+      "cacheFile": "docs/papers/.cache/fischler1981-ransac.txt",
+      "cacheHash": "754d77ad348fe306911ac4d765911f043d4c32fa1db1c47af9ad0bde0eee58c5"
+    },
+    {
+      "id": "fischler1981-ransac",
+      "cacheFile": "docs/papers/.cache/fischler1981-ransac.pdf",
+      "cacheHash": "4e9b54d87b08fe5a998339b543f532b08b60ac1ee91dbc408a9694c384a85969"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.txt",
+      "cacheHash": "aaa1cdd3af4d01757eca53763694464de8a4dd6de0ea0a9d003b394ce6009550"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.pdf",
+      "cacheHash": "4cd72ab6f5ef17505411a6b28d197d4eb2bf285d2a3f86aadeb626ad8094d974"
+    },
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.txt",
+      "cacheHash": "9de1b8c35fc60d0105aecab94bcc1968c7f6fa77197bbcec71076a3214217017"
+    },
+    {
+      "id": "triggs2000-bundle-adjustment",
+      "cacheFile": "docs/papers/.cache/triggs2000-bundle-adjustment.pdf",
+      "cacheHash": "57d7c3f0784e4c166d076905cb74251ca536f1876ce35618b6c42e2c7e323856"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 31,
+    "derived": 15,
+    "mismatch": 2,
+    "not-in-source": 1,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Panoramas from an unordered image set; the set may hold several panoramas and images that belong to none.",
+      "sourceQuote": "can recognise multiple panoramas in an unordered image",
+      "sourceLocator": "Abstract",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "No order, initial camera values or user input are needed.",
+      "sourceQuote": "in that we require no such initialisation to be provided.",
+      "sourceLocator": "§1",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Images taken from one viewpoint with rotation and zoom.",
+      "sourceQuote": "Assuming that the camera rotates about its optical cen",
+      "sourceLocator": "§2; Fig. 8 for zoom",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "All cameras of a group are refined jointly; the output is one composite per group.",
+      "sourceQuote": "for all of the camera parameters jointly.",
+      "sourceLocator": "§4; Algorithm box p. 11",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "H_ij = K_i R_i R_j^T K_j^-1 maps image j to image i; K_i = diag(f_i, f_i, 1); R_i = exp([theta_i]x).",
+      "sourceQuote": "This gives pairwise homographies",
+      "sourceLocator": "§2, Eqs. 1-3 (p. 2 image)",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Each feature is matched to its 4 nearest neighbours with a k-d tree, because several images may see one point.",
+      "sourceQuote": "nearest neighbours in feature space (we use k = 4). This",
+      "sourceLocator": "§2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Each image is tested against the 6 images with the most matches.",
+      "sourceQuote": "image matches (we use m = 6). First, we use RANSAC to",
+      "sourceLocator": "§3",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "RANSAC with 500 trials of 4 correspondences and the DLT.",
+      "sourceQuote": "(DLT) method [HZ04]. We repeat this with n = 500 tri",
+      "sourceLocator": "§3.1",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "n_f is the number of features in the area of overlap, n_i the number of inliers; independent Bernoulli events.",
+      "sourceQuote": "in the area of overlap nf and the number of inliers ni",
+      "sourceLocator": "§3.2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "p_1 = 0.6 and p_0 = 0.1.",
+      "sourceQuote": "We choose values p1 = 0.6 and p0 = 0.1. We can now",
+      "sourceLocator": "§3.2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Posterior of a correct match by Bayes rule.",
+      "sourceQuote": "We accept an image match if p(m = 1|f (1:nf ) ) > pmin",
+      "sourceLocator": "§3.2, Eqs. 7-12 (p. 3 image)",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "p(m=1) = 1e-6 and p_min = 0.999 give n_i > 8.0 + 0.3 n_f.",
+      "sourceQuote": "for a correct image match, where",
+      "sourceLocator": "§3.2, Eq. 13",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Connected components are the panoramas; an image that matches no other is rejected.",
+      "sourceQuote": "panoramas in a set of images, and reject noise images which",
+      "sourceLocator": "§3.2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Images are added one at a time, best match first; a new image takes the rotation and focal length of its best match; then Levenberg-Marquardt.",
+      "sourceQuote": "tialised with the same rotation and focal length as",
+      "sourceLocator": "§4",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "r = u - p with p projected from image j into image i.",
+      "sourceQuote": "where pkij is the projection from image j to image i of the",
+      "sourceLocator": "§4, Eqs. 14-15 (p. 6 image)",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Robust cost over images, matching images and feature matches with the Huber function.",
+      "sourceQuote": "between images i and j. We use a Huber robust error func",
+      "sourceLocator": "§4, Eqs. 16-17 (p. 6 image)",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "sigma is infinite during initialisation and 2 pixels for the final solution.",
+      "sourceQuote": "during initialisation and",
+      "sourceLocator": "§4",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "C_p is diagonal with sigma_theta = pi/16 and sigma_f = mean focal length / 10.",
+      "sourceQuote": "mean of the focal lengths estimated so far). This helps in",
+      "sourceLocator": "§4, Eq. 19 (p. 6 image)",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Camera X axes lie close to one plane because people rarely twist the camera.",
+      "sourceQuote": "twist the camera relative to the horizon, so the camera X",
+      "sourceLocator": "§5",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Gain error with overlap counts, means and prior.",
+      "sourceQuote": "where Nij = |R(i, j)| equals the number of pixels in im",
+      "sourceLocator": "§6, Eqs. 28-29",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Without the prior, zero gains are optimal.",
+      "sourceQuote": "between the images. Also, since g = 0 is an optimal solu",
+      "sourceLocator": "§6",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "sigma_N = 10 for intensities 0 to 255 and sigma_g = 0.1.",
+      "sourceQuote": "are the standard deviations of the normalised intensity er",
+      "sourceLocator": "§6",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Images are resampled to spherical coordinates; any number of images and bands.",
+      "sourceQuote": "overlapping images with any number of bands.",
+      "sourceLocator": "§1, §7",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "W = w(x) w(y) with w linear from 1 at the centre to 0 at the edge; mask 1 where the weight is the maximum.",
+      "sourceQuote": "at the centre of the image to 0 at the edge. The weight func",
+      "sourceLocator": "§7, Eq. 31",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Order of the steps; straightening and gains lie between registration and blending.",
+      "sourceQuote": "tions 5 - 7 describe the rendering pipeline including au",
+      "sourceLocator": "§1; Algorithm box p. 11",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The authors name parallax errors, large object motion and vignetting as sources of artefacts.",
+      "sourceQuote": "in the scene cause visible artifacts when blending be",
+      "sourceLocator": "§9 (future work)",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Spherical coordinates are singular at the poles.",
+      "sourceQuote": "ties at the poles.",
+      "sourceLocator": "§7",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Explicit J^T J costs O(MN^2); an iteration is O(N^3) with direct assembly.",
+      "sourceQuote": "linear system. The number of parameters N is 4 times the",
+      "sourceLocator": "§4.1",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "57 images of 2272 x 1704 matched and registered in 60 s on a 1.6 GHz Pentium M; rendering 8908 x 2552 took a further 15 minutes.",
+      "sourceQuote": "seconds, and a further 15 minutes were taken to render the",
+      "sourceLocator": "§8",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "44 images, kappa in [-0.5, 0.5], image height 1; the rendering still shows misregistration.",
+      "sourceQuote": "artifacts in rendering as shown in figures (b)-(c), and correcting for this in the bundle adjustment and rendering stages",
+      "sourceLocator": "Fig. 9 caption",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c900",
+      "claim": "Direct methods as a class require a close initialisation",
+      "sourceQuote": "require a close initialisation",
+      "sourceLocator": "§1",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "Square pixels, positions measured from the principal point, four parameters per image.",
+      "sourceQuote": "The 4 parameter camera model is defined by",
+      "sourceLocator": "§2, Eq. 2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "K has equal focal entries and no offset or skew."
+    },
+    {
+      "id": "c014",
+      "claim": "Exact rule n_i > 7.96 + 0.312 n_f.",
+      "sourceQuote": "gives the condition",
+      "sourceLocator": "§3.2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Recomputed: 7.9619 and 0.31157."
+    },
+    {
+      "id": "c015",
+      "claim": "Table of smallest accepted n_i: 12/24/39/159/309 against 12/24/40/164/320.",
+      "sourceQuote": "gives the condition",
+      "sourceLocator": "§3.2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Recomputed with binomial probabilities (n_f up to 100) and with the printed Rust code: all ten entries agree."
+    },
+    {
+      "id": "c016",
+      "claim": "At 159 of 500 the posterior is about 0.004.",
+      "sourceQuote": "gives the condition",
+      "sourceLocator": "§3.2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "0.00427."
+    },
+    {
+      "id": "c022",
+      "claim": "Damped step with minus sign, weight W (marked as a convention) and local increments R_i exp([delta]x).",
+      "sourceQuote": "This is a non-linear least squares problem which we",
+      "sourceLocator": "§4, Eq. 18",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "J = dr/dPhi with r = u - p needs the minus sign. Gradient of the Huber cost equals 2 J^T W r to 5e-10 (finite differences); LM from identity rotations recovers 4 cameras (rotation within 0.05 deg, focal within 0.15 % with 0.3 px noise and outliers)."
+    },
+    {
+      "id": "c024",
+      "claim": "Derivatives of the projection by delta_i, delta_j, f_i and f_j.",
+      "sourceQuote": "The derivatives are computed analytically via the chain",
+      "sourceLocator": "§4, Eqs. 20-23",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Cost gradient assembled from these formulas agrees with finite differences for all 16 parameters."
+    },
+    {
+      "id": "c025",
+      "claim": "Blocks of J^T W J and J^T W r with both residual directions; the paper writes some signs, transposes and sums differently.",
+      "sourceQuote": "means that in practice each element of",
+      "sourceLocator": "§4.1, Eqs. 24-25",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Blocks equal the explicit product to 1e-15."
+    },
+    {
+      "id": "c026",
+      "claim": "A common rotation leaves all residuals unchanged: null space of dimension 3.",
+      "sourceQuote": "the relative rotations between the cameras, but there re",
+      "sourceLocator": "§5",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Three eigenvalues at 1e-16, the fourth 5e-3 (scaled matrix)."
+    },
+    {
+      "id": "c028",
+      "claim": "The up vector is the eigenvector of the smallest eigenvalue of sum X X^T; X_i is the first row of R_i; R_i <- R_i G^T leaves H_ij unchanged.",
+      "sourceQuote": "4). By finding the null vector of the covariance matrix of the",
+      "sourceLocator": "§5, Eq. 26",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Level cameras under a common rotation: direction recovered, X axes horizontal after G, H unchanged to 2e-16."
+    },
+    {
+      "id": "c032",
+      "claim": "Linear equation for each gain with N_ij + N_ji in the data part and N_ij in the prior.",
+      "sourceQuote": "closed form by setting the derivative to 0 (see figure 5).",
+      "sourceLocator": "§6",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Solution equals a numerical minimiser of the energy to 3e-8 for random asymmetric counts."
+    },
+    {
+      "id": "c035",
+      "claim": "Cumulative form: level k is a blur by k sigma, obtained from level k-1 by sqrt(2k-1) sigma.",
+      "sourceQuote": "the same range of wavelengths.",
+      "sourceLocator": "§7, Eqs. 32-37 (p. 11 image)",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Variances add: 1 + 3 + ... + (2k-1) = k^2. Checked numerically to 6e-14."
+    },
+    {
+      "id": "c036",
+      "claim": "Last band is the low-pass remainder; the output is the sum of the blended bands (stated as a completion).",
+      "sourceQuote": "For each band, overlapping images are linearly com",
+      "sourceLocator": "§7, Eq. 38; Fig. 6(d)",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Identical inputs are reproduced to 3e-14."
+    },
+    {
+      "id": "c038",
+      "claim": "accept_printed, posterior and accept_exact.",
+      "sourceQuote": "gives the condition",
+      "sourceLocator": "§3.2",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Compiled as printed; n_f = 0, 11, 1e5 and counts of 1e6 behave."
+    },
+    {
+      "id": "c043",
+      "claim": "In a vertical or narrow sweep the two smallest eigenvalues are close and the up vector is poorly determined.",
+      "sourceQuote": "vectors (horizontal axis) typically lie in a plane (see figure",
+      "sourceLocator": "§5",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "With parallel X_i the sum has rank 1. The reason is now stated on the page."
+    },
+    {
+      "id": "c044",
+      "claim": "For overlap means 100 and 150 the corrected means differ by a factor of about 1.06.",
+      "sourceQuote": "are the standard deviations of the normalised intensity er",
+      "sourceLocator": "§6",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Gains 1.1333 and 0.8 give 1.0588."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c039",
+      "claim": "gains(): before correction a pair with N_ij > 0 and N_ji = 0 read an undefined mean and broke the symmetry of the matrix.",
+      "location": "# Implementation",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "where Nij = |R(i, j)| equals the number of pixels in im",
+      "sourceLocator": "§6",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "Test gave NaN gains. The loop now needs both counts to be positive. Isolated image, n = 0, n = 1 and zero means also run.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c045",
+      "claim": "Before correction: \"The gains apply per channel or to luminance.\"",
+      "location": "# Remarks",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": null,
+      "note": "The paper does not treat colour. The page now says so.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "Before correction: \"around 500 correct matches per image remained\" under radial distortion.",
+      "location": "# Remarks",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "counted the number of consistent matches after RANSAC",
+      "sourceLocator": "Fig. 9 caption",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true,
+      "note": "The count is of RANSAC-consistent matches, with no ground truth. The page now says \"consistent after RANSAC\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 14",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "First verification, wave 14. Method implemented from the page (match rule, bundle adjustment, straightening, gains, blending) and the printed Rust compiled and run; corrections applied in the same run Remark on direct registration added from the verified page shum-szeliski-panoramic-mosaics (c900)."
+}

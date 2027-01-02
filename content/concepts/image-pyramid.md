@@ -14,6 +14,7 @@ sources:
     - lowe2004-sift
     - abeles2021-pyramidal
     - bay2006-surf
+    - burt1983-multiresolution-spline
 ---
 
 # Definition
@@ -161,7 +162,7 @@ SURF inverts the construction: instead of downsampling the image, it keeps the i
 
 **Image sizes.** Burt and Adelson assume $C = M_C 2^N + 1$ and $R = M_R 2^N + 1$ for integers $M_C$, $M_R$, so that level $l$ has $M_C 2^{N-l} + 1$ columns. A convention for any size gives level $l+1$ the size $\lceil C_l / 2 \rceil \times \lceil R_l / 2 \rceil$, which agrees with the paper on its sizes. EXPAND then needs the size of the finer level as an argument, since $\lceil C/2 \rceil$ does not determine $C$.
 
-**Borders.** The paper does not say which values REDUCE and EXPAND read outside an array. One convention mirrors an outside index about the first or last sample of the finer array, repeatedly if needed: $2i+m$ in REDUCE, and $i-m$ in EXPAND before halving. The mirroring keeps the parity of an index, so $(i-m)/2$ stays an integer. EXPAND then keeps unit gain at the borders, and a constant image gives $L_l = 0$ for all $l < N$. Reconstruction stays exact under any border rule that coder and decoder share.
+**Borders.** The paper does not say which values REDUCE and EXPAND read outside an array. One convention mirrors an outside index about the first or last sample of the finer array, repeatedly if needed: $2i+m$ in REDUCE, and $i-m$ in EXPAND before halving. The mirroring keeps the parity of an index, so $(i-m)/2$ stays an integer. EXPAND then keeps unit gain at the borders, and a constant image gives $L_l = 0$ for all $l < N$. Reconstruction stays exact under any border rule that coder and decoder share. The same authors' paper on image mosaics states a rule of its own: reflection and inversion about the edge sample, two samples per side, $g_l(-1,j) = 2g_l(0,j) - g_l(1,j)$ and $g_l(-2,j) = 2g_l(0,j) - g_l(2,j)$, and likewise at the other edges. It also keeps a linear ramp exact: $L_l = 0$ for all $l < N$ up to the border.
 
 **Precision.** In floating point, $g_0$ is recovered up to rounding error. With integer storage, rounding EXPAND identically in coder and decoder and decoding level by level is bit-exact. The sum of separately expanded levels is then not exact, because rounding is not linear. $L_l$ is signed. For 8-bit input, 16-bit signed integers suffice; with $a = 0.6$, values can exceed $\pm 255$.
 
@@ -183,6 +184,7 @@ The image pyramid is the shared multi-resolution data structure behind most algo
 - [surf](/atlas/surf): the fixed-image, growing-filter alternative, with Hessian-determinant responses from integral-image box filters at sizes $9 \times 9$ to $27 \times 27$, every level filtered on the input-resolution image, and the sampling interval doubling per octave.
 - [orb](/atlas/orb): a scale pyramid for multi-scale FAST detection, applying the FAST detector independently at each level without a Gaussian scale-space (the authors note scale invariance is not fully addressed), with an inter-level ratio of $\sqrt{2}$ over five levels and area-based decimation, so the ratio need not be 2.
 - [pyramidal-blur-aware-xcorner](/atlas/pyramidal-blur-aware-xcorner): an image pyramid for chessboard X-corner detection under blur, selecting per corner the level that maximises corner intensity divided by (level + 1), trading response strength against resolution; corners have no unique maximum across scale, so the level is chosen heuristically.
+- [multiband-blending](/atlas/multiband-blending): joins two images level by level on their Laplacian pyramids, weighted by a Gaussian pyramid of a mask, so that each octave gets its own transition width.
 
 # References
 
@@ -190,3 +192,4 @@ The image pyramid is the shared multi-resolution data structure behind most algo
 2. D. G. Lowe. *Distinctive Image Features from Scale-Invariant Keypoints.* International Journal of Computer Vision, 60(2):91–110, 2004.
 3. H. Bay, T. Tuytelaars, L. Van Gool. *SURF: Speeded Up Robust Features.* ECCV, 2006.
 4. P. Abeles. *Pyramidal Blur Aware X-Corner Chessboard Detector.* arXiv 2110.13793, 2021.
+5. P. J. Burt, E. H. Adelson. *A Multiresolution Spline With Application to Image Mosaics.* ACM Transactions on Graphics, 2(4):217–236, 1983. [doi](https://doi.org/10.1145/245.247)

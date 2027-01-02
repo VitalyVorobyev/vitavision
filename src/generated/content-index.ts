@@ -154,6 +154,42 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "aanap-image-stitching",
+    "frontmatter": {
+      "title": "Adaptive As-Natural-As-Possible Stitching",
+      "summary": "Stitch two images with local homographies in the overlap, linearised homographies outside it and a blend towards a global similarity that limits perspective distortion.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 7,
+      "prerequisites": [
+        "homography",
+        "ransac",
+        "image-stitching",
+        "spatially-varying-image-stitching"
+      ],
+      "failureModes": [],
+      "tags": [
+        "two-view-geometry",
+        "linear-algebra",
+        "robust-estimation"
+      ],
+      "domain": "stitching",
+      "tasks": [
+        "image-stitching"
+      ],
+      "sources": {
+        "primary": "lin2015-aanap",
+        "references": [
+          "zaragoza2013-apap",
+          "chang2014-half-projective-warps"
+        ],
+        "notes": "Lin, Pankanti, Natesan Ramamurthy, Aravkin, CVPR 2015. Local homography\nand moving DLT without floor (Eqs. 1-7), linearised extrapolation with\nStudent's t weights, normalised over the anchors (Eqs. 8-9), similarity\nfrom plane groups (Sec. 3.3), blend of target and reference (Eqs. 10-13)\nwith the ramp assigned to the similarity and each homography divided by\nits denominator at its location, parameters and timing (Sec. 4).\n"
+      },
+      "date": "2027-01-02",
+      "year": 2015
+    }
+  },
+  {
     "slug": "apriltag",
     "frontmatter": {
       "title": "AprilTag",
@@ -221,14 +257,35 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "summary": "Replace a global homography with a spatially varying field of homographies, each fit by a per-cell weighted DLT (Moving DLT) on the same point correspondences, so the warp stays globally projective but adapts locally where the projective model is inadequate.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 11,
       "prerequisites": [
         "homography",
         "dlt-normalisation",
         "ransac",
+        "image-stitching",
         "spatially-varying-image-stitching"
       ],
       "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "half-projective-warps",
+          "confidence": "medium",
+          "caution": "Complementary: the half-projective warp changes the shape of the mosaic, not the alignment, and can follow APAP; compared by pictures only."
+        },
+        {
+          "type": "compared_with",
+          "target": "parallax-tolerant-stitching",
+          "confidence": "medium",
+          "caution": "Compared only by the authors of the seam-based method, by pictures, with the same seam cut and blending; no measured quantity."
+        },
+        {
+          "type": "extended_by",
+          "target": "aanap-image-stitching",
+          "confidence": "high",
+          "caution": "Keeps moving DLT in the overlap; changes extrapolation and adds a global similarity."
+        }
+      ],
       "tags": [
         "two-view-geometry",
         "linear-algebra"
@@ -243,7 +300,10 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "hartley1997-eight-point",
           "schaefer2006-mls",
           "gao2011-dual-homography",
-          "lin2011-svastitching"
+          "lin2011-svastitching",
+          "chang2014-half-projective-warps",
+          "lin2015-aanap",
+          "zhang2014-parallax-tolerant-stitching"
         ],
         "notes": "§2.1 reviews DLT homography (Eq. 1-4): the design matrix A ∈ R^{2N×9}\nis built from cross-product linearisation 0 = x̃' × H x̃; ĥ is the\nsmallest right singular vector of A. §2.2 introduces Moving DLT\n(Eq. 6-11): per-query weights w_*^i = max(exp(-‖x_* - x_i‖² / σ²), γ)\nform a diagonal W_* (Eq. 10, each weight repeated twice for the two\nrows of a_i), and h_* is the smallest right singular vector of\nW_* A (Eq. 9). γ is a weight floor that bounds the warp away from\ndegeneracy in data-poor regions and forces graceful reduction to\nthe global homography as γ → 1. §3 partitions the source image into\nC₁ × C₂ cells (e.g. 100×100 for a 1500×2000 pair, Fig. 3), one MDLT per\ncell. Implementation convention (not the paper's): Hartley\npre-conditioning is applied once before the per-cell SVDs, with the\nweights computed from unconditioned pixel coordinates. §4 parameter\nsettings: σ ∈ [8, 12], γ ∈ [0.0025, 0.025], grid 50–100 cells per axis.\n"
       },
@@ -477,6 +537,46 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2027-01-01",
       "year": 2011
+    }
+  },
+  {
+    "slug": "brown-lowe-panorama-stitching",
+    "frontmatter": {
+      "title": "Brown–Lowe Panorama Stitching",
+      "summary": "Automatic stitching of unordered photographs from one viewpoint: image pairs are verified from their inlier counts, each image gets one rotation and one focal length, and every panorama is straightened, gain compensated and multi-band blended.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 14,
+      "prerequisites": [
+        "homography",
+        "feature-matching",
+        "ransac",
+        "bundle-adjustment",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optimization",
+        "probabilistic",
+        "two-view-geometry"
+      ],
+      "domain": "stitching",
+      "tasks": [
+        "image-stitching"
+      ],
+      "sources": {
+        "primary": "brown2007-panoramic-stitching",
+        "references": [
+          "lowe2004-sift",
+          "fischler1981-ransac",
+          "burt1983-multiresolution-spline",
+          "triggs2000-bundle-adjustment"
+        ],
+        "notes": "Brown and Lowe, IJCV 2007 (authors' manuscript). Camera model (Eqs. 1-3),\nprobabilistic match verification (Eqs. 7-13), Huber bundle adjustment\n(Eqs. 14-19, 21-25), straightening (Eq. 26), gain compensation\n(Eqs. 27-29), multi-band blending (Eqs. 31-38).\n"
+      },
+      "date": "2027-01-02",
+      "year": 2007
     }
   },
   {
@@ -1271,6 +1371,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
         "homography",
         "ransac",
         "svd-null-space",
+        "image-stitching",
         "spatially-varying-image-stitching"
       ],
       "failureModes": [],
@@ -1489,6 +1590,39 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "alpha-expansion-graph-cuts",
+    "frontmatter": {
+      "title": "Graph Cuts: Alpha-Expansion and Swap Moves",
+      "summary": "Minimises a multi-label energy of data costs and pairwise smoothness costs by large moves, each found exactly with one minimum cut; for a metric smoothness term the expansion result is within a known factor of the optimum.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 12,
+      "prerequisites": [
+        "energy-minimization"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "graphcut-textures",
+          "confidence": "high"
+        }
+      ],
+      "tags": [
+        "classical",
+        "graph-based",
+        "optimization"
+      ],
+      "domain": "segmentation",
+      "sources": {
+        "primary": "boykov2001-fast-energy-minimization",
+        "notes": "Boykov, Veksler, Zabih, IEEE TPAMI 23(11), 2001. Energy Eq. 1; metric and\nsemi-metric conditions Eqs. 2-4; swap graph Sec. 4; expansion graph Sec. 5;\nbounds Sec. 6; NP-hardness Sec. 7 and Appendix; Tsukuba results Sec. 8.3,\nFigs. 12 and 13. Source and sink roles, the finite stand-in for infinity\nand the tie rule of the code are implementation conventions. The small\nexample without the triangle inequality is computed for this page.\n"
+      },
+      "date": "2027-01-02",
+      "year": 2001
+    }
+  },
+  {
     "slug": "graph-cut-segmentation",
     "frontmatter": {
       "title": "Graph-Cut Interactive Segmentation",
@@ -1522,6 +1656,43 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-10",
       "year": 2001
+    }
+  },
+  {
+    "slug": "graphcut-textures",
+    "frontmatter": {
+      "title": "Graphcut Textures",
+      "summary": "Synthesises images and video from a sample by placing patches over the output and cutting each one along a minimum-cost seam, found as a minimum cut that also accounts for earlier seams.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 11,
+      "prerequisites": [
+        "energy-minimization"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "parallax-tolerant-stitching",
+          "confidence": "high"
+        }
+      ],
+      "tags": [
+        "classical",
+        "graph-based",
+        "optimization"
+      ],
+      "domain": "stitching",
+      "sources": {
+        "primary": "kwatra2003-graphcut-textures",
+        "references": [
+          "boykov2001-fast-energy-minimization",
+          "zhang2014-parallax-tolerant-stitching"
+        ],
+        "notes": "Kwatra, Schoedl, Essa, Turk, Bobick, SIGGRAPH 2003. Seam cost Eq. 1 and\nseam nodes Sec. 3 and 3.1; surrounded regions Sec. 3.2; placement Eqs. 2-4\nSec. 4; gradient weighting Eq. 5 and FFT search Eq. 6 Sec. 5; merging of\ndifferent images Sec. 6.B. The counterexample for Eq. 5, the use of the\nmean in sub-patch matching and the choices of the code are not statements\nof the paper.\n"
+      },
+      "date": "2027-01-02",
+      "year": 2003
     }
   },
   {
@@ -2314,6 +2485,7 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       "prerequisites": [
         "homography",
         "ransac",
+        "image-stitching",
         "spatially-varying-image-stitching"
       ],
       "failureModes": [],
@@ -2586,6 +2758,12 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "target": "black-anandan-robust-flow",
           "confidence": "high",
           "caution": "Robust M-estimator version of the parametric variant; same machinery as Black-Anandan's piecewise-smooth flow."
+        },
+        {
+          "type": "feeds_into",
+          "target": "shum-szeliski-panoramic-mosaics",
+          "confidence": "medium",
+          "caution": "Patch sums only; the hierarchical framework is credited to Bergen et al."
         }
       ],
       "tags": [
@@ -2811,6 +2989,54 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2027-01-01",
       "year": 2002
+    }
+  },
+  {
+    "slug": "multiband-blending",
+    "frontmatter": {
+      "title": "Multiband Blending",
+      "summary": "Join registered images band by band on Laplacian pyramids, weighted by a Gaussian pyramid of a mask, so that every octave gets its own transition width.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 13,
+      "prerequisites": [
+        "image-pyramid",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "poisson-image-editing",
+          "confidence": "high",
+          "caution": "Argued from the construction; no experiment in either paper compares them."
+        },
+        {
+          "type": "feeds_into",
+          "target": "brown-lowe-panorama-stitching",
+          "confidence": "high",
+          "caution": "Full-resolution Gaussian bands on the sphere, no pyramid."
+        }
+      ],
+      "tags": [
+        "classical",
+        "multi-scale"
+      ],
+      "domain": "stitching",
+      "tasks": [
+        "image-stitching"
+      ],
+      "sources": {
+        "primary": "burt1983-multiresolution-spline",
+        "references": [
+          "burt1983-laplacian-pyramid",
+          "perez2003-poisson-image-editing",
+          "szeliski2006-stitching-tutorial"
+        ],
+        "notes": "Burt and Adelson, ACM TOG 1983 (the \"multiresolution spline\").\nWidth rule (Sec. 1, Fig. 3), REDUCE and kernel (Sec. 2), Laplacian\npyramid (Sec. 2.2), reflect-and-invert border (Sec. 2.4), straight\nseam (Sec. 3.1), mask pyramid (Sec. 3.2), abutting images (Sec. 3.3),\noperation count (Sec. 4). EXPAND is written as in the coding paper.\nThe zone width per level, the step D / 2^(N+1) and the reach\n2^(N+2) - 4 are derived from the construction.\n"
+      },
+      "date": "2027-01-02",
+      "year": 1983
     }
   },
   {
@@ -3249,6 +3475,45 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "parallax-tolerant-stitching",
+    "frontmatter": {
+      "title": "Parallax-Tolerant Image Stitching",
+      "summary": "Stitching of two images with large parallax: a homography is chosen by the cost of the seam it admits in one local region, refined by a content-preserving mesh warp, and the images are joined along a seam.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "homography",
+        "sift",
+        "spatially-varying-image-stitching",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optimization",
+        "graph-based",
+        "two-view-geometry"
+      ],
+      "domain": "stitching",
+      "tasks": [
+        "image-stitching"
+      ],
+      "sources": {
+        "primary": "zhang2014-parallax-tolerant-stitching",
+        "references": [
+          "kwatra2003-graphcut-textures",
+          "burt1983-multiresolution-spline",
+          "igarashi2005-arap",
+          "zaragoza2013-apap"
+        ],
+        "notes": "Zhang and Liu, CVPR 2014 (open access version). Seam score (Eqs. 1-2),\nhomography screening (Eq. 3), seed-and-grow search (Sec. 3.3),\ncontent-preserving warp (Eqs. 4-8), experiments and corner distances\n(Sec. 4).\n"
+      },
+      "date": "2027-01-02",
+      "year": 2014
+    }
+  },
+  {
     "slug": "park-martin-handeye",
     "frontmatter": {
       "title": "Park–Martin Hand-Eye Calibration",
@@ -3454,6 +3719,39 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-12-13",
       "year": 2010
+    }
+  },
+  {
+    "slug": "poisson-image-editing",
+    "frontmatter": {
+      "title": "Poisson Image Editing",
+      "summary": "Fill an image region so that its gradients follow a guidance field and its values match the destination on the boundary, by solving a sparse linear system per channel.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "image-gradient",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "variational",
+        "linear-algebra"
+      ],
+      "domain": "stitching",
+      "tasks": [
+        "image-stitching"
+      ],
+      "sources": {
+        "primary": "perez2003-poisson-image-editing",
+        "references": [
+          "burt1983-multiresolution-spline"
+        ],
+        "notes": "Pérez, Gangnet, Blake, SIGGRAPH 2003, pp. 313-318. Variational problem\nand Poisson equation (Eqs. 3-4), correction form (Eq. 5), discrete\nenergy and system (Eqs. 6-8), seamless cloning (Eqs. 9-11), mixed\ngradients (Eqs. 12-13), flattening (Eqs. 14-15), illumination (Eq. 16),\ncolour edits and tiling (Sec. 4). v_pq follows Eqs. 11, 13 and 15, as\ng_p - g_q. The solvability condition follows from the system.\n"
+      },
+      "date": "2027-01-02",
+      "year": 2003
     }
   },
   {
@@ -3881,6 +4179,49 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "half-projective-warps",
+    "frontmatter": {
+      "title": "Shape-Preserving Half-Projective Warps",
+      "summary": "A stitching warp that equals the homography on one side of a line and a similarity far on the other, with a continuously differentiable transition, to limit projective stretching outside the overlap.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 13,
+      "prerequisites": [
+        "homography",
+        "image-stitching",
+        "spatially-varying-image-stitching"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "aanap-image-stitching",
+          "confidence": "medium",
+          "caution": "Compared by pictures only, by the authors of AANAP, on two image pairs."
+        }
+      ],
+      "tags": [
+        "two-view-geometry",
+        "classical"
+      ],
+      "domain": "stitching",
+      "tasks": [
+        "image-stitching"
+      ],
+      "sources": {
+        "primary": "chang2014-half-projective-warps",
+        "references": [
+          "zaragoza2013-apap",
+          "lin2015-aanap",
+          "brown2007-panoramic-stitching"
+        ],
+        "notes": "Chang, Sato, Chuang, CVPR 2014. Rotated coordinates (Eqs. 3-10), area\nfactor (Eq. 12), three-region warp (Eqs. 17-19), C1 conditions\n(Eqs. 23-26), similarity energy (Eq. 27), post warp after APAP\n(Eq. 28), timing (Sec. 5). The closed-form coefficients solve\nEqs. 23-26; the paper states only the conditions.\n"
+      },
+      "date": "2027-01-02",
+      "year": 2014
+    }
+  },
+  {
     "slug": "shi-tomasi-corner-detector",
     "frontmatter": {
       "title": "Shi-Tomasi Corner Detector",
@@ -3911,6 +4252,43 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-04-15",
       "year": 1994
+    }
+  },
+  {
+    "slug": "shum-szeliski-panoramic-mosaics",
+    "frontmatter": {
+      "title": "Shum–Szeliski Panoramic Mosaics",
+      "summary": "Full-view mosaics from a rotating hand-held camera: images with one rotation and one focal length each are registered by their pixels, a block adjustment removes the accumulated error, and a local warp reduces the remaining ghosting.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 15,
+      "prerequisites": [
+        "homography",
+        "bundle-adjustment",
+        "image-pyramid",
+        "image-stitching"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "optimization",
+        "two-view-geometry"
+      ],
+      "domain": "stitching",
+      "tasks": [
+        "image-stitching"
+      ],
+      "sources": {
+        "primary": "shum1997-panoramic-mosaics",
+        "references": [
+          "szeliski2006-stitching-tutorial",
+          "lucas1981-lucas-kanade",
+          "brown2007-panoramic-stitching"
+        ],
+        "notes": "Technical report MSR-TR-97-23. Rotational registration (Eqs. 9, 17-28),\npatch sums and local search (Eqs. 33-39), focal length from a homography\n(Eqs. 40-44), gap closing (section 5.1), block adjustment (Eqs. 49-60),\ndeghosting (Eq. 64, section 7), experiments (section 8). The weight on\nthe ray residual is from section 5.1 of Szeliski's tutorial.\n"
+      },
+      "date": "2027-01-02",
+      "year": 1997
     }
   },
   {
@@ -3956,6 +4334,11 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
           "target": "kaze",
           "confidence": "high",
           "caution": "The KAZE paper tests the VLFeat SIFT; KAZE keeps full resolution in every octave."
+        },
+        {
+          "type": "feeds_into",
+          "target": "brown-lowe-panorama-stitching",
+          "confidence": "high"
         }
       ],
       "tags": [
@@ -9242,6 +9625,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "dncnn",
           "confidence": "medium",
           "caution": "DnCNN uses one residual connection over the whole network, not residual blocks."
+        },
+        {
+          "type": "feeds_into",
+          "target": "udis-plus-plus",
+          "confidence": "medium",
+          "caution": "Backbone only: a pretrained ResNet-50 gives the features for both correlation steps."
         }
       ],
       "tags": [
@@ -10160,6 +10549,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "mvsnet",
           "confidence": "medium",
           "caution": "MVSNet describes its 3D regularisation network only as similar to a 3D version of U-Net."
+        },
+        {
+          "type": "feeds_into",
+          "target": "udis-plus-plus",
+          "confidence": "medium",
+          "caution": "Composition network only; skip connections carry feature differences of a shared encoder."
         }
       ],
       "tags": [
@@ -10199,6 +10594,62 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-05-11",
       "year": 2015
+    }
+  },
+  {
+    "slug": "udis-plus-plus",
+    "frontmatter": {
+      "title": "UDIS++",
+      "summary": "Two-image stitching with two networks trained without stitched ground truth: one predicts a homography and a thin-plate-spline warp, the other a soft seam mask that composes the warped images.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "advanced",
+      "readingTimeMinutes": 15,
+      "prerequisites": [
+        "image-stitching",
+        "homography",
+        "convolutional-neural-network"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "apap-image-stitching",
+          "confidence": "medium",
+          "caution": "Replaces the warp; the accuracy comparison covers the warp alone, on UDIS-D, the authors' own data set, with average fusion."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "two-view-geometry"
+      ],
+      "domain": "stitching",
+      "tasks": [
+        "image-stitching"
+      ],
+      "arch_family": "cnn",
+      "params": "78.0M warp, 8.6M composition (counted from the official code)",
+      "sources": {
+        "primary": "nie2023-udis-plus-plus",
+        "references": [
+          "he2016-resnet",
+          "ronneberger2015-unet",
+          "zaragoza2013-apap",
+          "kwatra2003-graphcut-textures"
+        ],
+        "notes": "arXiv 2302.08207v2 with supplement. §3.1 homography and thin-plate\nspline (Eqs. 2-4), warp losses (Eqs. 5-8). §3.2 composition network\nand losses (Eqs. 9-12), Supp. C boundary masks (Eq. 18). §3.3\nadaptation (Eq. 13). §4.1 settings, Table 1 warp accuracy, Tables 2-3\nrun time, Fig. 13 user study, Tables 4-5 ablations, Supp. B.3 spline\nversus homography mesh. Statements on the official code refer to the\npinned commit. Parameter counts are counted from layer sizes.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/nie-lang/UDIS2",
+          "commit": "b4158950ab1411268c67a48169ba732a19d399d0",
+          "framework": "pytorch",
+          "license": "Apache-2.0"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2023
     }
   },
   {
@@ -10980,7 +11431,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "The framework that poses image labelling and segmentation as minimising an objective combining a per-pixel data term and a pairwise smoothness term over a graph of pixels.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 8,
+      "readingTimeMinutes": 9,
       "prerequisites": [],
       "tags": [
         "graph-based"
@@ -10990,7 +11441,8 @@ export const conceptPages: ConceptIndexEntry[] = [
         "primary": "boykov2001-graph-cut-segmentation",
         "references": [
           "rother2004-grabcut",
-          "felzenszwalb2004-graph-segm"
+          "felzenszwalb2004-graph-segm",
+          "boykov2001-fast-energy-minimization"
         ]
       },
       "date": "2026-05-16",
@@ -11284,7 +11736,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "A sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor, with its invertible band-pass form, the Laplacian pyramid.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 14,
+      "readingTimeMinutes": 15,
       "prerequisites": [],
       "tags": [
         "multi-scale"
@@ -11295,12 +11747,54 @@ export const conceptPages: ConceptIndexEntry[] = [
         "references": [
           "lowe2004-sift",
           "abeles2021-pyramidal",
-          "bay2006-surf"
+          "bay2006-surf",
+          "burt1983-multiresolution-spline"
         ]
       },
       "date": "2026-05-16",
       "updated": "2027-01-02",
       "year": 1983
+    }
+  },
+  {
+    "slug": "image-stitching",
+    "frontmatter": {
+      "title": "Image Stitching",
+      "summary": "Composing overlapping photographs into one image: when one motion model is valid, how pairs and sets are aligned, what to do about parallax, moving objects and exposure, which method covers each stage, and when a mosaic may be measured in.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 23,
+      "prerequisites": [
+        "homography",
+        "ransac"
+      ],
+      "failureModes": [],
+      "tags": [
+        "two-view-geometry",
+        "survey"
+      ],
+      "domain": "stitching",
+      "sources": {
+        "primary": "szeliski2006-stitching-tutorial",
+        "references": [
+          "shum1997-panoramic-mosaics",
+          "brown2007-panoramic-stitching",
+          "burt1983-multiresolution-spline",
+          "perez2003-poisson-image-editing",
+          "kwatra2003-graphcut-textures",
+          "boykov2001-fast-energy-minimization",
+          "gao2011-dual-homography",
+          "lin2011-svastitching",
+          "zaragoza2013-apap",
+          "chang2014-half-projective-warps",
+          "zhang2014-parallax-tolerant-stitching",
+          "lin2015-aanap",
+          "nie2023-udis-plus-plus"
+        ],
+        "notes": "Survey of image stitching. The order of stages, the motion models, the\nglobal objectives, the surfaces and the seam energy follow Szeliski's\ntutorial, technical report MSR-TR-2004-92, version of December 2006.\nMethod facts come from the cited papers. The camera and scene table,\nthe stretch of a flat view, the remarks on measurement, the parallax\nformula and the remark on the expansion bound are derived for this page.\n"
+      },
+      "date": "2027-01-02",
+      "year": 2006
     }
   },
   {
@@ -11865,11 +12359,12 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "spatially-varying-image-stitching",
     "frontmatter": {
       "title": "Spatially Varying Image Stitching",
-      "summary": "A 2011–2013 lineage of stitching methods that replace the single global homography with a spatially varying warp field — fitted as either two homographies + spatial blend (Gao 2011), a smooth affine deviation field (Lin 2011), or a per-cell weighted-DLT projective grid (Zaragoza 2013, APAP) — to absorb parallax and non-rotational camera motion that no single homography can represent.",
+      "summary": "Stitching warps that change across the image in place of one global homography: two blended homographies (Gao 2011), a smooth affine field (Lin 2011), a grid of weighted-DLT homographies (APAP 2013), and later methods that reshape the area outside the overlap, align for a seam or predict a spline.",
       "author": "Vitaly Vorobyev",
       "difficulty": "advanced",
-      "readingTimeMinutes": 10,
+      "readingTimeMinutes": 14,
       "prerequisites": [
+        "image-stitching",
         "homography",
         "ransac"
       ],
@@ -11877,13 +12372,17 @@ export const conceptPages: ConceptIndexEntry[] = [
         "two-view-geometry",
         "survey"
       ],
-      "domain": "geometry",
+      "domain": "stitching",
       "sources": {
         "references": [
           "gao2011-dual-homography",
           "lin2011-svastitching",
           "zaragoza2013-apap",
-          "hartley1997-eight-point"
+          "hartley1997-eight-point",
+          "chang2014-half-projective-warps",
+          "zhang2014-parallax-tolerant-stitching",
+          "lin2015-aanap",
+          "nie2023-udis-plus-plus"
         ]
       },
       "date": "2026-05-02"
@@ -13632,12 +14131,12 @@ export const narrativePages: NarrativeIndexEntry[] = [
   {
     "slug": "one-homography-is-not-enough",
     "title": "One Homography Is Not Enough",
-    "summary": "Parallax breaks the single-homography stitching model, and the fixes loosen it in sequence: two homographies for two planes, a smoothly varying affine warp, and a field of local homographies that is projective where there is data and global where there is none.",
-    "tagline": "Every extra parameter buys alignment and costs extrapolation.",
+    "summary": "Parallax breaks the single-homography stitching model. The fixes loosen it: two homographies, a smooth affine field, a grid of homographies, a new shape outside the overlap, and warps that leave part of the work to a seam.",
+    "tagline": "Aligning the overlap does not settle the rest of the image.",
     "date": "2026-09-15",
     "stats": {
-      "nodes": 6,
-      "steps": 4,
+      "nodes": 10,
+      "steps": 6,
       "debt": 0
     },
     "areas": [
@@ -13652,32 +14151,55 @@ export const narrativePages: NarrativeIndexEntry[] = [
       {
         "id": "a-field-of-warps",
         "label": "A field of warps"
+      },
+      {
+        "id": "outside-the-overlap",
+        "label": "Shape outside the overlap"
+      },
+      {
+        "id": "not-aligning-everything",
+        "label": "Not aligning everything"
       }
     ],
     "domains": [
-      "stitching",
-      "geometry"
+      "stitching"
     ],
     "preview": {
       "homography": [
         0,
         0
       ],
-      "spatially-varying-image-stitching": [
-        0.18918918918918917,
-        0
+      "parallax-tolerant-stitching": [
+        0.5806451612903226,
+        0.2
       ],
-      "gao-dual-homography-stitching": [
-        0.37837837837837834,
-        0.5
+      "spatially-varying-image-stitching": [
+        0.03225806451612903,
+        0.4
+      ],
+      "udis-plus-plus": [
+        0.6774193548387096,
+        0.4
       ],
       "lin-sva-stitching": [
-        0.5945945945945946,
-        0.5
+        0.16129032258064516,
+        0.6
       ],
       "apap-image-stitching": [
-        0.8108108108108107,
-        1
+        0.22580645161290322,
+        0.6
+      ],
+      "gao-dual-homography-stitching": [
+        0.0967741935483871,
+        0.8
+      ],
+      "half-projective-warps": [
+        0.3225806451612903,
+        0.8
+      ],
+      "aanap-image-stitching": [
+        0.6451612903225806,
+        0.8
       ],
       "q-warp-vs-correspondence": [
         1,
@@ -14366,6 +14888,85 @@ export const narrativePages: NarrativeIndexEntry[] = [
       ],
       "q-who-chooses-bias": [
         1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "where-two-photographs-meet",
+    "title": "Where Two Photographs Meet",
+    "summary": "When the camera has moved through a scene with depth, no blend, adjustment or seam removes the error between two photographs. Each method decides where it goes, and a mosaic that looks right is not thereby one that can be measured in.",
+    "tagline": "Where a stitcher puts the error it cannot remove.",
+    "date": "2027-01-02",
+    "stats": {
+      "nodes": 11,
+      "steps": 8,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "transition",
+        "label": "Transitions and gradients"
+      },
+      {
+        "id": "alignment",
+        "label": "Model and matches"
+      },
+      {
+        "id": "whole-set",
+        "label": "The whole set"
+      },
+      {
+        "id": "seam",
+        "label": "Seams"
+      }
+    ],
+    "domains": [
+      "stitching"
+    ],
+    "preview": {
+      "udis-plus-plus": [
+        0.925,
+        0
+      ],
+      "homography": [
+        0,
+        0.2
+      ],
+      "shum-szeliski-panoramic-mosaics": [
+        0.175,
+        0.2
+      ],
+      "alpha-expansion-graph-cuts": [
+        0.225,
+        0.2
+      ],
+      "brown-lowe-panorama-stitching": [
+        0.625,
+        0.2
+      ],
+      "graphcut-textures": [
+        0.3,
+        0.4
+      ],
+      "sift": [
+        0.575,
+        0.4
+      ],
+      "parallax-tolerant-stitching": [
+        0.875,
+        0.4
+      ],
+      "q-hidden-error": [
+        1,
+        0.4
+      ],
+      "multiband-blending": [
+        0.1,
+        1
+      ],
+      "poisson-image-editing": [
+        0.325,
         1
       ]
     }

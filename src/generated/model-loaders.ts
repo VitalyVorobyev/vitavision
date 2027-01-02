@@ -89,6 +89,7 @@ export const modelHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>
   "swin": () => import("./content/models/swin.ts"),
   "tapir": () => import("./content/models/tapir.ts"),
   "unet-segmentation": () => import("./content/models/unet-segmentation.ts"),
+  "udis-plus-plus": () => import("./content/models/udis-plus-plus.ts"),
   "uninformed-students": () => import("./content/models/uninformed-students.ts"),
   "vgg": () => import("./content/models/vgg.ts"),
   "vggt": () => import("./content/models/vggt.ts"),

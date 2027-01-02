@@ -1,0 +1,752 @@
+{
+  "slug": "image-stitching",
+  "kind": "concept",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "e173767ef77fac081a0babf261cf51aa6d68f838973467923ec2ef2a62da6f5f",
+  "sources": [
+    {
+      "id": "szeliski2006-stitching-tutorial",
+      "cacheFile": "docs/papers/.cache/szeliski2006-stitching-tutorial.txt",
+      "cacheHash": "6c88bdd47b179977cc317b43babafb074344e23c8dde8c411c55d62e525b80fc"
+    },
+    {
+      "id": "szeliski2006-stitching-tutorial",
+      "cacheFile": "docs/papers/.cache/szeliski2006-stitching-tutorial.pdf",
+      "cacheHash": "9bc86d1617d6bae191429784ca287ca8893109fd84d9bdcbbeadda42953e1950"
+    },
+    {
+      "id": "shum1997-panoramic-mosaics",
+      "cacheFile": "docs/papers/.cache/shum1997-panoramic-mosaics.txt",
+      "cacheHash": "f81b937d8bb55ee704e5f8703c7f534a256e2cc80874c5550ea87c972ddb7196"
+    },
+    {
+      "id": "shum1997-panoramic-mosaics",
+      "cacheFile": "docs/papers/.cache/shum1997-panoramic-mosaics.pdf",
+      "cacheHash": "361d193631ba40d6440a7a2f0b6e9e836dddb0f069323b42f91bbcf512b49b3f"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.txt",
+      "cacheHash": "2fff4920ba3914df4ec144711c4d1f2f4e35a8e0ebf524d35f7c79ac517cc773"
+    },
+    {
+      "id": "brown2007-panoramic-stitching",
+      "cacheFile": "docs/papers/.cache/brown2007-panoramic-stitching.pdf",
+      "cacheHash": "f0bfdd16a64c6a940ee65da9808cfacb99cf932a6f405ba3c7298a27fc470863"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.txt",
+      "cacheHash": "aaa1cdd3af4d01757eca53763694464de8a4dd6de0ea0a9d003b394ce6009550"
+    },
+    {
+      "id": "burt1983-multiresolution-spline",
+      "cacheFile": "docs/papers/.cache/burt1983-multiresolution-spline.pdf",
+      "cacheHash": "4cd72ab6f5ef17505411a6b28d197d4eb2bf285d2a3f86aadeb626ad8094d974"
+    },
+    {
+      "id": "perez2003-poisson-image-editing",
+      "cacheFile": "docs/papers/.cache/perez2003-poisson-image-editing.txt",
+      "cacheHash": "88c5fe9d3027fe6d2e714f58da82049abb626defa9dbf8a67f6300f70df88f57"
+    },
+    {
+      "id": "perez2003-poisson-image-editing",
+      "cacheFile": "docs/papers/.cache/perez2003-poisson-image-editing.pdf",
+      "cacheHash": "2f62b451728930171c191f4c4fdca4b3397364c62b7f8e6cd6b11d04abbd2d87"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.txt",
+      "cacheHash": "69baaa27e0ea3a9747644ce302c6c1f6e7fa3f63b91375160e2461318350d6aa"
+    },
+    {
+      "id": "kwatra2003-graphcut-textures",
+      "cacheFile": "docs/papers/.cache/kwatra2003-graphcut-textures.pdf",
+      "cacheHash": "27abcbad39f66be896a864ec8080e2e402c39a020ffa38644642afa46f79acb1"
+    },
+    {
+      "id": "boykov2001-fast-energy-minimization",
+      "cacheFile": "docs/papers/.cache/boykov2001-fast-energy-minimization.txt",
+      "cacheHash": "aef245589520c6d677b6164dc87031ba5d8fb9c44ae8b148cfaae0467e9ad8cf"
+    },
+    {
+      "id": "boykov2001-fast-energy-minimization",
+      "cacheFile": "docs/papers/.cache/boykov2001-fast-energy-minimization.pdf",
+      "cacheHash": "c01dca05645f73da845a815eff6c5a1ccafccfbc2a9d8e9eb639938628264e79"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.txt",
+      "cacheHash": "1bbed06cf2417aec1d6ebca04ce555bab0702b16efa7055d2c5f4fb51212f847"
+    },
+    {
+      "id": "gao2011-dual-homography",
+      "cacheFile": "docs/papers/.cache/gao2011-dual-homography.pdf",
+      "cacheHash": "429f472daff6f0369bf277374edfaad6f402c16316907916f4a4bf852c111a94"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.txt",
+      "cacheHash": "c068c243820c1085c80dfc06cd2f2e0d6bce3033205d7f9d5ab9e8d91b85f346"
+    },
+    {
+      "id": "lin2011-svastitching",
+      "cacheFile": "docs/papers/.cache/lin2011-svastitching.pdf",
+      "cacheHash": "e9851f8507baa3fcb7d8bd7536674ac74ed265d84784244628bdab48e38da0fa"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.txt",
+      "cacheHash": "fb35b289c7a5a19e87f38353ace619dc7dd3cdb3a483aa0dc238afdae7698036"
+    },
+    {
+      "id": "zaragoza2013-apap",
+      "cacheFile": "docs/papers/.cache/zaragoza2013-apap.pdf",
+      "cacheHash": "92b8877c1473e71a84e8bf92d150fb312e5f6445b75a2ea069b8ac5cf27b5de0"
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.txt",
+      "cacheHash": "e1859169a544a3404beae8aaa3a9f5d8c31ba216206804e41fe2712bc2a8a4ab"
+    },
+    {
+      "id": "chang2014-half-projective-warps",
+      "cacheFile": "docs/papers/.cache/chang2014-half-projective-warps.pdf",
+      "cacheHash": "ccc64c7099060dc4198c6f5776f3a77af993b64eae807c354b1f1a0c51acc7ea"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.txt",
+      "cacheHash": "fe347744fa0b5388c849f763ecdf92f09e52b974f5fc969eb8a2b5d454230ae0"
+    },
+    {
+      "id": "zhang2014-parallax-tolerant-stitching",
+      "cacheFile": "docs/papers/.cache/zhang2014-parallax-tolerant-stitching.pdf",
+      "cacheHash": "12c405959e65943054b6739a95478bb6aa007a268da3267e53617902101fe3a6"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.txt",
+      "cacheHash": "9b705c5e5c60d5dd9a0b1e0596334f26a3890646dc9045dd3abe559a7719ac21"
+    },
+    {
+      "id": "lin2015-aanap",
+      "cacheFile": "docs/papers/.cache/lin2015-aanap.pdf",
+      "cacheHash": "1982d36ee44c6e9bdbac14d854e7e9c9e30667779535091efac115bb635ddde6"
+    },
+    {
+      "id": "nie2023-udis-plus-plus",
+      "cacheFile": "docs/papers/.cache/nie2023-udis-plus-plus.txt",
+      "cacheHash": "8d726fb81d755bc8fa6446593c191501fad42516446ffe2c197ce9484580eff1"
+    },
+    {
+      "id": "nie2023-udis-plus-plus",
+      "cacheFile": "docs/papers/.cache/nie2023-udis-plus-plus.pdf",
+      "cacheHash": "382b075005c1fc4d7ab145bcabd46dbb000cf82ccf4c0fd0056a4144473a7950"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 60,
+    "derived": 12,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Weighted composite C = sum w_k I_k(W_k) / sum w_k",
+      "sourceQuote": "are the warped (re-sampled) images and wk (x) is 1 at valid pixels and 0 elsewhere.",
+      "sourceLocator": "§6.2, Eq. 153, p. 58",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "A hard seam is the case of one weight 1 and the others 0",
+      "sourceQuote": "only the pixel with the maximum weight gets selected,",
+      "sourceLocator": "§6.2, Eq. 155",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Turning about the centre of projection, or a plane: one homography, exact for pinhole images; far scene: approximately",
+      "sourceQuote": "when the scene is planar or when the views differ purely",
+      "sourceLocator": "Abstract",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Lens distortion is calibrated beforehand or estimated from the overlaps",
+      "sourceQuote": "approaches adjust them until mis-registration is reduced in image overlap areas (Stein 1997, Sawh-",
+      "sourceLocator": "§5.2, p. 51",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Decision row: Shum-Szeliski for a rotating camera and an ordered sequence; close initial alignment, focal length known or estimated, small parallax; no outlier rejection, no exposure model",
+      "sourceQuote": "Next, a complete initial panoramic mosaic is assembled sequentially (adding one image at a",
+      "sourceLocator": "§1; camera translation assumed small: footnote, p. 42",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Shum-Szeliski assumes small camera translation",
+      "sourceQuote": "We assume in our work that the camera translation is relatively small.",
+      "sourceLocator": "footnote",
+      "sourceId": "shum1997-panoramic-mosaics",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Decision row: Brown-Lowe for unordered photos from one viewpoint, zoom allowed; moving viewpoint, large moving objects and lens distortion left open",
+      "sourceQuote": "Camera Motion Panoramas often suffer from parallax er-",
+      "sourceLocator": "§9",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Decision row: plane and moving camera: homography per pair, then joint alignment",
+      "sourceQuote": "fj , although formulations in terms of homographies are also possible (Shum and Szeliski 1997,",
+      "sourceLocator": "§5.1, p. 48",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Decision row: offsets of a few pixels: deghosting of Shum-Szeliski, a 2D correction",
+      "sourceQuote": "when the motion is reasonably small (on the order of a few pixels), general 2-D motion estimation",
+      "sourceLocator": "§5.2, p. 52",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Decision row: APAP for a moderate departure from one homography; moving objects left open",
+      "sourceQuote": "algorithms, which are still useful if there are serious mis",
+      "sourceLocator": "§1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Decision row: half-projective warp or AANAP when the overlap is aligned and the rest stretched; no accuracy figure in either paper",
+      "sourceQuote": "(c) Extrapolation of non-overlapping areas using homography linearization",
+      "sourceLocator": "Fig. 1; chang2014 §4-5: pictures only",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Decision row: parallax-tolerant stitching needs some local region that can be aligned; can fail with very large parallax and salient structure everywhere",
+      "sourceQuote": "failure cases as shown in the project website. One was that",
+      "sourceLocator": "§4.1; local region: abstract",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Decision row: UDIS++ for two images with parallax and low texture or low light, without matched keypoints; adaptation for other data",
+      "sourceQuote": "ages with low texture (Fig.9b), low light or low resolution.",
+      "sourceLocator": "§1; adaptation §3.3",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Decision row: moving objects: take each object from one image",
+      "sourceQuote": "a sensible solution is to simply select pixels from only one image at a time as the source for the",
+      "sourceLocator": "§5.2, p. 52",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Decision row: moderate exposure difference: gain compensation then multiband blending; vignetting can remain",
+      "sourceQuote": "effects, such as vignetting (intensity decreases towards the",
+      "sourceLocator": "§7",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Decision row: large exposure difference: block-wise transfer functions or HDR radiance map; large panning with exposure changes and scene motion is challenging",
+      "sourceQuote": "and dealing with scene motion is a challenging task that has recently been tackled by first finding",
+      "sourceLocator": "§6.3, pp. 66-67",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Decision row: Poisson image editing inserts into a fixed destination; colours of the insert shift",
+      "sourceQuote": "Therefore, inside Ω, the additive correction f˜ is a membrane inter-",
+      "sourceLocator": "§2, Eq. 5",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "2D models: translation 2, rigid 3, similarity 4, affine 6, projective 8 parameters, with preserved properties",
+      "sourceQuote": "affine                       A                       6    parallelism + · · ·   # #",
+      "sourceLocator": "Table 1, p. 5",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "H_ij = K_i R_i R_j^T K_j^-1 maps image j to image i, K = diag(f, f, 1)",
+      "sourceQuote": "where K j = diag(fj , fj , 1) is the simplified form of the calibration matrix. The motion mapping",
+      "sourceLocator": "§5.1, Eqs. 142-143; brown2007 Eqs. 1-3",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "3, 4 or 5 parameters per pair for known, common unknown or two unknown focal lengths",
+      "sourceQuote": "3-, 4-, or 5-parameter 3D rotation motion models corresponding to the cases where the focal length",
+      "sourceLocator": "§2.2, p. 9",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "The tutorial calls the rotational form intrinsically more stable and the method of choice for large-scale stitching",
+      "sourceQuote": "full 8-d.o.f. homography, which makes this the method of choice for large-scale image stitching",
+      "sourceLocator": "§2.2, p. 9",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Cylindrical warp followed by translation works only with a level camera or a known tilt angle",
+      "sourceQuote": "Chen 1995). Unfortunately, this only works if the images are all taken with a level camera or with",
+      "sourceLocator": "§2.3, p. 11",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Direct alignment minimises the sum of squared differences of I_1(W(x;p)) and I_0(x)",
+      "sourceQuote": "where u = (u, v) is the displacement and ei = I1 (xi + u) − I0 (xi ) is called the residual error",
+      "sourceLocator": "§3.1, Eq. 44; parametric form Eq. 94",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Exposure enters as gain and bias or through normalised cross-correlation",
+      "sourceQuote": "the same exposure. A simple model of linear (affine) intensity variation between the two images is",
+      "sourceLocator": "§3.1, Eqs. 51-54",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Inlier tolerance often 1 to 3 pixels",
+      "sourceQuote": "The / value is application dependent, but often is around 1-3",
+      "sourceLocator": "§4.2, p. 39",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Direct alignment usually works for sequential frames but fails too often to be useful for partly overlapping photographs; limited range of convergence",
+      "sourceQuote": "However, for matching partially overlapping images in photo-based panoramas, they fail too often",
+      "sourceLocator": "§4.4, pp. 46-47",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Patch-based refinement after feature alignment; outliers from parallax and moving objects still have to be handled",
+      "sourceQuote": "we still have to deal with “outliers”, i.e., regions that don’t fit the selected motion model due",
+      "sourceLocator": "§4.4, p. 47",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Acceptance rule n_i > 8.0 + 0.3 n_f, n_f features in the overlap area",
+      "sourceQuote": "for a correct image match, where α = 8.0 and β = 0.3.",
+      "sourceLocator": "§3.2, Eq. 13",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Connected components of the accepted pairs are the panoramas",
+      "sourceQuote": "a feature-based method and then find connected components in the overlap graph to “recognize”",
+      "sourceLocator": "§5.3, p. 53",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Repeated structure such as windows gives false matches; no general solution",
+      "sourceQuote": "One way to mitigate this problem is to perform a direct pixel-based comparison between the regis-",
+      "sourceLocator": "§5.3, p. 53 (\"no magic bullet\")",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Gap closing registers the first image again and spreads the gap; only for a panorama turning in one direction",
+      "sourceQuote": "panorama where the camera is continuously turning in the same direction.",
+      "sourceLocator": "§4.3, p. 46",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "The tutorial calls a joint least-squares fit a better alternative to gap closing",
+      "sourceQuote": "alternative is to simultaneously align all the images together using a least squares framework to",
+      "sourceLocator": "§5.1, p. 48",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Image-plane error over ordered pairs with a robust cost; Brown and Lowe use Huber",
+      "sourceQuote": "between images i and j. We use a Huber robust error func-",
+      "sourceLocator": "§4, Eqs. 14-17; tutorial Eq. 144",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Ray error: squared difference of unit rays; used by Shum and Szeliski",
+      "sourceQuote": "formula over-weights features that occur more frequently, it is the method used both by Shum and",
+      "sourceLocator": "§5.1, Eq. 147, p. 50",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "A common rotation leaves both errors unchanged; one rotation is fixed or damping used",
+      "sourceQuote": "While there exists an overall pose ambiguity in the solution, i.e., all the Rj can be post-multiplied by an arbitrary",
+      "sourceLocator": "footnote 20, p. 49",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Up direction = eigenvector of the smallest eigenvalue of sum X_i X_i^T, X_i the first row of R_i; assumes a level horizontal edge",
+      "sourceQuote": "image. In other words, the horizontal edge of your camera (its x-axis) usually stays parallel to the",
+      "sourceLocator": "§5.1, Eq. 150, pp. 50-51; brown2007 Eq. 26",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Spatially varying warps: two blended homographies, smooth affine field, grid of homographies, spline",
+      "sourceQuote": "case of a piece-wise projective warp, which is more ﬂexible",
+      "sourceLocator": "§1.1; spline: nie2023 §3.1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "A flat view starts to look severely distorted beyond about 90 degrees; cylinder or sphere usual for larger panoramas",
+      "sourceQuote": "torted once the field of view exceeds 90◦ or so.) The usual choice for compositing larger panoramas",
+      "sourceLocator": "§6.1, p. 56",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Cylinder x' = s atan(x/f), y' = s y / sqrt(x^2+f^2); sphere y' = s atan(y / sqrt(x^2+f^2))",
+      "sourceQuote": "to s = f to minimize the distortion (scaling) near the center of the image.5 The inverse of this",
+      "sourceLocator": "§2.3, Eqs. 31-32, 36-37",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Averaging \"usually does not work very well\"",
+      "sourceQuote": "Simple averaging usually does not work very well, since exposure differences, mis-registrations,",
+      "sourceLocator": "§6.2, p. 58",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Seam energy: data term plus S over 4-neighbour pairs; colour seam cost S",
+      "sourceQuote": "color-based seam penalty used in (Kwatra et al. 2003, Agarwala et al. 2004) can be written as",
+      "sourceLocator": "§6.2, Eqs. 157-159, p. 62",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Dynamic programming gives the seam of a pair and does not extend readily to many images",
+      "sourceQuote": "When multiple images are being composited, the dynamic program idea does not readily gen-",
+      "sourceLocator": "§6.2, p. 61",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Agarwala et al. cycle alpha-expansions, each a graph cut",
+      "sourceQuote": "et al. (2004) use graph cuts, which involves cycling through a set of simpler α-expansion re-",
+      "sourceLocator": "§6.2, p. 63",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Graphcut Textures uses the same pairwise cost and keeps earlier seams in the graph; registers nothing",
+      "sourceQuote": "cost goes to zero. This is true only if we ensure that M is a metric",
+      "sourceLocator": "§3.1",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Parallax-tolerant stitching chooses the homography by seam cost",
+      "sourceQuote": "associated with this seam to score the alignment quality.",
+      "sourceLocator": "§3.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "One gain per image from overlap means, prior keeps gains near 1",
+      "sourceQuote": "age i that overlap in image j. The parameters σN and σg",
+      "sourceLocator": "§6, Eqs. 27-29",
+      "sourceId": "brown2007-panoramic-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Feathering weight is the distance to the nearest invalid pixel",
+      "sourceQuote": "where each valid pixel is tagged with its Euclidean distance to the nearest invalid pixel. The",
+      "sourceLocator": "§6.2, Eq. 154, p. 60",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Multi-band: transition width proportional to the wavelengths of the band; per-level blend with the mask pyramid",
+      "sourceQuote": "average within a transition zone which is proportional in size to the wave lengths represented in the",
+      "sourceLocator": "Abstract; §3.2",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Poisson editing: min of the integral of |grad f - v|^2 with f = f* on the boundary",
+      "sourceQuote": "A guidance field is a vector field v used in an extended version",
+      "sourceLocator": "§2, Eq. 3",
+      "sourceId": "perez2003-poisson-image-editing",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Multi-source gradient variant of Agarwala et al.: no destination, defined up to a constant; double edges possible",
+      "sourceQuote": "associated sparse least squares problem. Since this system of equations is only defined up to an",
+      "sourceLocator": "§6.3, Eqs. 160-162, p. 65",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Table: no accuracy or quality measure in Shum-Szeliski, Brown-Lowe, Burt-Adelson, Perez, Kwatra, Gao, Chang, Lin 2015",
+      "sourceQuote": "We compared our warp with the projective warp and Au-",
+      "sourceLocator": "§5; the other papers read in full text for error, RMS, study",
+      "sourceId": "chang2014-half-projective-warps",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Table: Lin et al. 2011 mean error 1.92 and 4.57 pixels, two synthetic scenes of 500 x 500 pixels",
+      "sourceQuote": "Mean flow: 70.87 pixels Mean error: 4.57 pixels",
+      "sourceLocator": "§4, Fig. 5",
+      "sourceId": "lin2011-svastitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table: APAP RMSE in pixels, five pairs, random training and test split, 20 repetitions",
+      "sourceQuote": "Table 1. Average RMSE (in pixels) over 20 repetitions for 5 meth-",
+      "sourceLocator": "§4.2, Table 1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Table: UDIS++ PSNR and SSIM with average fusion, 1106 test pairs of UDIS-D; user study",
+      "sourceQuote": "method with ours in 1,106 images. The results are shown in",
+      "sourceLocator": "Supp. E.1; §4.2, Table 1",
+      "sourceId": "nie2023-udis-plus-plus",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Table: Zhang and Liu report only corner distances between the chosen and the best-fitting homography",
+      "sourceQuote": "erage corner position distance larger than 36 pixels (given",
+      "sourceLocator": "§4.1",
+      "sourceId": "zhang2014-parallax-tolerant-stitching",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "The tutorial scales the longer image side to [-1, 1]",
+      "sourceQuote": "(rectangular) image or video frame, we let the pixel coordinates range from [−1, 1] along the",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "The tutorial multiplies each residual by sqrt(f_i f_j)",
+      "sourceQuote": "the 3D rays into a “virtual camera” of intermediate focal length, and which seems to work well in",
+      "sourceLocator": "§5.1, p. 50 (radical read on the PDF page)",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Sum of squared differences can favour small overlaps for a large search range; dividing by the overlap area counteracts it",
+      "sourceQuote": "smaller overlap solutions. To counteract this bias, the windowed SSD score can be divided by the",
+      "sourceLocator": "§3.1, Eqs. 48-50, p. 17",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Normal matrix ill-conditioned where gradients point one way or vanish",
+      "sourceQuote": "This manifests itself in (81) as a rank-deficient matrix A, i.e., one whose smaller eigenvalue is",
+      "sourceLocator": "§3.4",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Downsampling needs prefiltering",
+      "sourceQuote": "panorama has a lower resolution than the input images, pre-filtering the input images is neces-",
+      "sourceLocator": "§6.1, p. 57",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "Moving camera, several depths: no single 2D transform; offset depends on depth",
+      "sourceQuote": "3D parallax (failure to rotate the camera around its optical center), small scene motions such as",
+      "sourceLocator": "§5.2, p. 51",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Two-view pinhole geometry: the image offset contains b/Z, checked with the numeric example of the page."
+    },
+    {
+      "id": "c019",
+      "claim": "The rows are a reading of stated scopes, not a ranking; the sources contain no benchmark that covers all of them",
+      "sourceQuote": "Table 1. Average RMSE (in pixels) over 20 repetitions for 5 meth-",
+      "sourceLocator": "§4.2; nie2023 Table 1",
+      "sourceId": "zaragoza2013-apap",
+      "quoteVerified": true,
+      "note": "Checked over the fourteen sources: only APAP Table 1 and UDIS++ Table 1 measure several warps, and neither covers the later warps, seams and blends together."
+    },
+    {
+      "id": "c041",
+      "claim": "Stretch 1/cos^2 along the radius and 1/cos across it: 1.33 and 1.15 at 60 degrees, 2 and 1.41 at 90, 4 and 2 at 120",
+      "sourceQuote": "stretching pixels near the border of the image.",
+      "sourceLocator": "§6.1, p. 56",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "r = f tan(theta): dr/dtheta = f/cos^2, and r dphi / (f sin(theta) dphi) = 1/cos. Recomputed. Measure added: per unit of viewing angle, relative to the centre."
+    },
+    {
+      "id": "c047",
+      "claim": "S satisfies the triangle inequality, a squared difference does not",
+      "sourceQuote": "(satisfies the triangle inequality) [Boykov et al. 1999], which is tru",
+      "sourceLocator": "§3.1",
+      "sourceId": "kwatra2003-graphcut-textures",
+      "quoteVerified": true,
+      "note": "Sum of two norms of differences. Counterexample for squares: 0, 1, 2 gives 4 > 1 + 1."
+    },
+    {
+      "id": "c048",
+      "claim": "With two images one cut is exact; with three or more the bound 2c gives no guarantee where two images agree at a pixel pair and a third differs",
+      "sourceQuote": "algorithm produces a solution within a known factor of",
+      "sourceLocator": "§1; bound §6, Eq. for 2c",
+      "sourceId": "boykov2001-fast-energy-minimization",
+      "quoteVerified": true,
+      "note": "c is the largest per-pair ratio max V / min V over different labels; min V = 0 and max V > 0 makes it unbounded. With two labels the pairwise term is submodular and one cut is exact. Before this pass the page gave neither c nor the two-image exception."
+    },
+    {
+      "id": "c061",
+      "claim": "Sphere: azimuth x'/s and elevation y'/s; cylinder: y'/s is the tangent of the elevation; composite supports angles between rays, not lengths",
+      "sourceQuote": "strip. In this case, the sphere is parameterized by two angles (θ, φ), with 3D spherical coordinates",
+      "sourceLocator": "§2.3, Eqs. 30-37",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Follows from the surface coordinates. Needs a correct principal point too, which was added."
+    },
+    {
+      "id": "c062",
+      "claim": "Composite of a plane is related to the plane by a homography; four or more known points, no three on a line, rectify it",
+      "sourceQuote": "(e.g., a whiteboard) from a calibrated camera, we could reduce the number of degrees of freedom per image from 8 to",
+      "sourceLocator": "§2.2, footnote 4",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Composition of homographies. The condition on collinear points was missing and was added."
+    },
+    {
+      "id": "c063",
+      "claim": "Offset Delta = f b |1/Z - 1/Z0|; f = 2000 px, b = 50 mm, Z0 = 1 m, 10 mm in front: 1.0 px",
+      "sourceQuote": "3D parallax (failure to rotate the camera around its optical center), small scene motions such as",
+      "sourceLocator": "§5.2, p. 51",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Checked by projecting a point with both cameras and the plane homography K(I - t n^T/Z0)K^-1: 1.0101 px. Conditions made explicit: displacement parallel to the image plane, Z along the optical axis, pixels of the second image."
+    },
+    {
+      "id": "c064",
+      "claim": "A camera turning about an axis at distance d moves its centre by 2 d sin(theta/2); 52 mm for 100 mm and 30 degrees",
+      "sourceQuote": "3D parallax (failure to rotate the camera around its optical center), small scene motions such as",
+      "sourceLocator": "§5.2, p. 51",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "Chord of a circle: 51.76 mm."
+    },
+    {
+      "id": "c065",
+      "claim": "Straight-seam rule: weight strictly between 0 and 1 on 2^(l+2) - 3 pixels, 1 <= l <= n-2, 0 <= a < 1/2; 125 pixels at level 5; wider with a mask pyramid",
+      "sourceQuote": "uniform value of unity is obtained on the left, a value of zero on the right, and a monotonic transition",
+      "sourceLocator": "§3.1",
+      "sourceId": "burt1983-multiresolution-spline",
+      "quoteVerified": true,
+      "note": "Recomputed by EXPAND: 61 at l = 4, 125 at l = 5 for a = 0.3, 0.375, 0.4. The former numbers (fifth level, 63 and 189 pixels) held for level index 5 and one seam position only: with a mask pyramid the count is 189 or 221 and the 0.1-0.9 width 63 to 65, by position. They were replaced by the formula of the multiband blending page."
+    },
+    {
+      "id": "c066",
+      "claim": "Shape correction of half-projective warps and AANAP towards a similarity changes lengths",
+      "sourceQuote": "with the least rotation angle.",
+      "sourceLocator": "§3.3-3.4; chang2014 §3",
+      "sourceId": "lin2015-aanap",
+      "quoteVerified": true,
+      "note": "Follows from the construction: the outer part is no longer the homography."
+    },
+    {
+      "id": "c068",
+      "claim": "Ray error tends to zero as all focal lengths grow and the rotations shrink; the wanted solution with noisy matches is then only a local minimum",
+      "sourceQuote": "estimating longer focal lengths, since the angles between rays become smaller as f increases.",
+      "sourceLocator": "§5.1, p. 50",
+      "sourceId": "szeliski2006-stitching-tutorial",
+      "quoteVerified": true,
+      "note": "All rays tend to (0,0,1) for R = I and f to infinity, so E tends to 0, below the positive value at the wanted solution."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "First verification of the survey against fourteen sources. Corrected in this pass: tasks field removed; decision table (scope of APAP and of deghosting separated, initial alignment for Shum-Szeliski, distortion for Brown-Lowe, exposure rows); tutorial wording on flat views, bundle adjustment and overlap bias; conditions of the expansion bound, of the parallax formula, of plane rectification and of the focal-length bias; blend widths replaced by the formula of the multiband blending page; measure column of the quality table."
+}

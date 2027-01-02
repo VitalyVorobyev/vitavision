@@ -8,7 +8,7 @@ tasks: [image-stitching]
 author: "Vitaly Vorobyev"
 difficulty: intermediate
 quality: historical
-prerequisites: [homography, ransac, svd-null-space, spatially-varying-image-stitching]
+prerequisites: [homography, ransac, svd-null-space, image-stitching, spatially-varying-image-stitching]
 failureModes: []
 relations:
   - type: generalized_by

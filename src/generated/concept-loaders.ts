@@ -21,6 +21,7 @@ export const conceptHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModul
   "image-denoising": () => import("./content/concepts/image-denoising.ts"),
   "image-gradient": () => import("./content/concepts/image-gradient.ts"),
   "image-pyramid": () => import("./content/concepts/image-pyramid.ts"),
+  "image-stitching": () => import("./content/concepts/image-stitching.ts"),
   "integral-image": () => import("./content/concepts/integral-image.ts"),
   "knowledge-distillation": () => import("./content/concepts/knowledge-distillation.ts"),
   "laser-triangulation": () => import("./content/concepts/laser-triangulation.ts"),

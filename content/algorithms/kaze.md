@@ -52,7 +52,7 @@ $$
 :::
 
 :::definition[Conductivity functions]
-Each of three choices of $g$ equals 1 on flat regions and falls as the gradient grows.
+Each of three choices of $g$ equals 1 on flat regions and falls as the gradient grows. The first two are the conductances of [Perona and Malik](/atlas/perona-malik-diffusion), evaluated here on the smoothed gradient.
 
 $$
 \begin{aligned}

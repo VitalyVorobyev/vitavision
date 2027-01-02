@@ -194,6 +194,7 @@ def canny(img, sigma, t_low, t_high):
 - Single-threshold marking causes streaking: a contour fluctuating near threshold is broken into segments. Hysteresis with $T_h/T_l \in [2, 3]$ (§VI) eliminates most false breaks; a contour must drop below $T_l$, not merely below $T_h$, to be interrupted.
 - The 2D Gaussian is separable into 1D filters (§VII), giving $O(N\sigma)$ smoothing cost for an $N$-pixel image, where the kernel length is proportional to $\sigma$.
 - The signal-to-noise ratio differs from edge to edge, so several operator widths are needed and the smallest width with sufficient SNR is preferred (§VIII); the paper's feature-synthesis scheme integrates them, and most edge information is recovered at the smallest channel. The open problem named in the conclusions is integrating different detector types (edge and ridge) into one description (§X).
+- Compared with Marr–Hildreth: see [When to choose Marr–Hildreth over Canny](/atlas/marr-hildreth-edge-detector#when-to-choose-marrhildreth-over-canny) on the Marr–Hildreth page.
 
 # References
 

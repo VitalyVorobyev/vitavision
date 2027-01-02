@@ -1,6 +1,7 @@
 ---
 title: "Structure Tensor"
 date: 2026-04-30
+updated: 2027-01-02
 summary: "A symmetric 2×2 matrix formed by summing the outer products of the image gradient over a local window, encoding the dominant orientation and anisotropy of local image structure."
 tags: ["keypoint-detection", "linear-algebra"]
 author: "Vitaly Vorobyev"
@@ -12,6 +13,8 @@ sources:
   references:
     - harris1988-corner
     - shi-tomasi1994-features
+    - bigun1987-linear-symmetry
+    - forstner1987-fast-operator
 ---
 
 # Definition
@@ -41,7 +44,7 @@ Classification of local image structure from $(\lambda_1, \lambda_2)$.
 
 - $\lambda_1 \approx \lambda_2 \approx 0$: flat region — no gradient in any direction.
 - $\lambda_1 \gg \lambda_2 \approx 0$: edge — strong gradient in one direction only.
-- $\lambda_1 \approx \lambda_2 \gg 0$: corner — strong gradient in two independent directions.
+- $\lambda_1 \approx \lambda_2 \gg 0$: strong gradient in two independent directions, as at a corner. Discs, rings and blobs fall in this class too.
 :::
 
 In practice $\lambda_2$ is never exactly zero; the boundaries are thresholds set relative to the image noise level (Harris and Stephens 1988, p. 150; Shi and Tomasi 1994, Sec. 4).
@@ -76,17 +79,41 @@ R_{\text{Forstner}} = \frac{\lambda_1 \lambda_2}{\lambda_1 + \lambda_2} = \frac{
 $$
 :::
 
-All three measures are maximized at true corners ($\lambda_1 \approx \lambda_2$ large) and small at flat regions and edges. Harris is negative at edges; Förstner and Shi-Tomasi are non-negative everywhere.
+The [Förstner interest operator](/atlas/forstner-interest-operator) thresholds this weight and also the roundness of the error ellipse, with $C$ the coherence defined below:
+
+$$
+q = \frac{4 \det(M)}{\mathrm{tr}^2(M)} = 1 - C.
+$$
+
+With unit window weights, $\sigma_n^2 M^{-1}$ is the covariance it gives a corner located in the window, for image noise variance $\sigma_n^2$. The centre of a circular feature uses the same matrix turned by 90°.
+
+All three measures are large where both eigenvalues are large, at corners and also at discs, rings and blobs. They are small at flat regions and edges. Harris is negative at edges; Förstner and Shi-Tomasi are non-negative everywhere.
 
 ## Anisotropy and coherence
 
-The coherence of the gradient field in the window is measured by the normalised eigenvalue difference (the certainty measure of Bigün and Granlund 1987, with exponent 2):
+The coherence of the gradient field in the window is measured by the normalised eigenvalue difference:
 
 $$
 C = \left(\frac{\lambda_1 - \lambda_2}{\lambda_1 + \lambda_2}\right)^2 \in [0, 1].
 $$
 
-$C = 1$ at perfect edges (one nonzero eigenvalue); $C = 0$ at isotropic junctions; in flat regions $C$ is undefined ($0/0$) and is set to $0$ by convention, or a small $\epsilon$ is added to the denominator. Coherence-enhancing anisotropic diffusion uses the unnormalised form $(\lambda_1 - \lambda_2)^2$: it smooths along the eigenvector of $\lambda_2$, with a diffusivity that increases with this coherence (Weickert 1998, Sec. 5.2).
+$C = 1$ at perfect edges (one nonzero eigenvalue); $C = 0$ at isotropic junctions. This is the relative certainty of Bigün and Granlund 1987, $\big((\lambda_1 - \lambda_2)/(\lambda_1 + \lambda_2)\big)^c$, with $c = 2$. In the paper $c > 0$ is a free constant, and its experiments show $c = 1$ and $c = 6$.
+
+In flat regions the ratio is $0/0$, and the paper defines the certainty as $0$ there. As an implementation convention, $C$ is also set to $0$ when $\mathrm{tr}\,M$ is below a noise floor, or a small $\epsilon$ is added to the denominator. $C$ does not depend on contrast, so weak texture can score high.
+
+The paper's second measure, the absolute certainty $\lambda_1 - \lambda_2$, keeps the contrast. Coherence-enhancing anisotropic diffusion uses its square, $(\lambda_1 - \lambda_2)^2$: it smooths along the eigenvector of $\lambda_2$, with a diffusivity that increases with that value (Weickert 1998, Sec. 5.2).
+
+## Double-angle form
+
+Each gradient is read as the complex number $I_x + j I_y$, with $j$ the imaginary unit. Squaring doubles its angle, so opposite gradients add instead of cancelling:
+
+$$
+z = \sum_\mathcal{W} w\,(I_x + j I_y)^2 = (M_{11} - M_{22}) + 2 j M_{12}.
+$$
+
+The argument of $z$ is $2\varphi$, with $\varphi$ the dominant gradient direction, normal to an edge. The modulus is $|z| = \lambda_1 - \lambda_2$, so $C = \big(|z| / \mathrm{tr}\,M\big)^2$.
+
+Bigün and Granlund 1987 derive this orientation in the Fourier domain. They fit a line through the origin to the energy of the window's transform in the least-squares sense. By Parseval's relation the fit needs only products of spatial derivatives, and its axis is the eigenvector of the largest eigenvalue of $M$.
 
 ## Two-scale construction
 
@@ -112,6 +139,8 @@ The eigenvalues of $M$ are proportional to the principal curvatures of $E$ at ze
 
 **Floating-point accumulation.** Each entry of $M$ is a sum of squared or cross-multiplied gradient values. The range of $I_x^2$ for 8-bit images depends on the derivative kernel: an unnormalized central difference gives $I_x^2 \le 255^2$ per pixel, and window sums grow with the window area, so integer implementations must use wide accumulators. Floating-point implementations with 32-bit floats can accumulate rounding error across large windows.
 
+**Sampling of the products.** Squaring a derivative image doubles its bandwidth. Bigün and Granlund 1987 ask for derivatives oversampled by at least a factor of 2 in every dimension before they are squared (Eq. 21).
+
 **Ill-conditioning.** When $\lambda_1 \gg \lambda_2 \approx 0$ (an edge), the Förstner and Shi-Tomasi responses are near zero and the Harris response is strongly negative ($R \approx -k\lambda_1^2$); $M$ is (nearly) rank-1. The determinant is computed from the windowed sums as $\det(M) = \langle I_x^2\rangle\langle I_y^2\rangle - \langle I_x I_y\rangle^2$, where $\langle\cdot\rangle = \sum_\mathcal{W} w\,(\cdot)$; near rank 1 this is a difference of two nearly equal products and loses precision to cancellation. Computing it via eigendecomposition and multiplying is equivalent but adds work.
 
 **Scale sensitivity.** With an unnormalized Gaussian window, entries of $M$ grow with $\sigma_i^2$ on uniform texture, so eigenvalue-type responses (Shi-Tomasi, Förstner) scale as $\sigma_i^2$ and the Harris response as $\sigma_i^4$; with a unit-sum window there is no such growth. Comparing responses across scales requires a scale normalization.
@@ -126,17 +155,18 @@ The eigenvalues of $M$ are proportional to the principal curvatures of $E$ at ze
 
 The structure tensor is the shared algebraic core of the Harris, Shi-Tomasi, and Förstner detectors. These three cornerness measures build $M$ from the same windowed gradient products and differ mainly in the scalar function of its eigenvalues used as the response.
 
+- **forstner-interest-operator** sums the gradient products over a window, thresholds $\det M / \mathrm{tr}\,M$ and $q$, and solves one $2 \times 2$ system with $M$, or with $M$ turned by 90°, for the point.
 - **harris-corner-detector** — computes $M$ as described above; the Harris response $R = \det(M) - k\,\mathrm{tr}(M)^2$ is the standard cornerness score.
 - **shi-tomasi-corner-detector** — identical structure tensor construction; the response is replaced by $\min(\lambda_1, \lambda_2)$, motivating the "Good Features to Track" name.
 - **lucas-kanade** — the iterative image registration update uses $M$ as the coefficient matrix of the per-iteration normal equation; the invertibility of $M$ is the precondition under which the gradient-based displacement estimate is well-defined.
 
-The structure tensor also appears in coherence-enhancing anisotropic diffusion, where the diffusion tensor takes its eigenvectors from $M$ and its diffusivity along the coherence direction from $(\lambda_1 - \lambda_2)^2$.
+The structure tensor also appears in coherence-enhancing anisotropic diffusion, where the diffusion tensor takes its eigenvectors from $M$ and its diffusivity along the coherence direction from $(\lambda_1 - \lambda_2)^2$ (Weickert 1998).
 
 # References
 
-- W. Förstner, E. Gülch. "A Fast Operator for Detection and Precise Location of Distinct Points, Corners and Centres of Circular Features." *ISPRS Intercommission Workshop*, 1987. Defines the weight of the estimated point as $1/\mathrm{tr}(M^{-1}) = \det(M)/\mathrm{tr}(M)$, half the harmonic mean of the eigenvalues.
+- W. Förstner, E. Gülch. "A Fast Operator for Detection and Precise Location of Distinct Points, Corners and Centres of Circular Features." *ISPRS Intercommission Workshop*, 1987. Selects windows by the weight $1/\mathrm{tr}(M^{-1}) = \det(M)/\mathrm{tr}(M)$ and the roundness $4\det(M)/\mathrm{tr}^2(M)$, then locates a corner or a circle centre.
 - C. Harris, M. Stephens. *A Combined Corner and Edge Detector.* Alvey Vision Conference, 1988. Original motivation via the autocorrelation surface and the trace-determinant response.
 - J. Shi, C. Tomasi. "Good Features to Track." *IEEE CVPR*, 1994. Derives $\min(\lambda_1, \lambda_2)$ as the theoretically correct tracking-quality measure.
 - H. Knutsson. "Representing Local Structure Using Tensors." *Scandinavian Conference on Image Analysis*, 1989. Tensor representation of local structure for signals of arbitrary dimensionality.
 - J. Weickert. *Anisotropic Diffusion in Image Processing.* B. G. Teubner, Stuttgart, 1998. Structure tensor with separate local and integration scales; coherence-enhancing diffusion.
-- J. Bigün, G. H. Granlund. "Optimal Orientation Detection of Linear Symmetry." *IEEE ICCV*, 1987. Least-squares orientation estimation as an eigenvalue problem, with certainty measures from the difference of the two eigenvalues.
+- J. Bigün, G. H. Granlund. "Optimal Orientation Detection of Linear Symmetry." *IEEE ICCV*, 1987. Least-squares orientation estimation as an eigenvalue problem, in double-angle form, with certainty measures from the difference of the two eigenvalues.

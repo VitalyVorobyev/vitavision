@@ -1,0 +1,445 @@
+{
+  "slug": "bigun1987-linear-symmetry",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "7e83ff57cbac3fd6185a63c4c9a00cb6e2a51779183c0139f651b7e4c306c68a",
+  "sources": [
+    {
+      "id": "bigun1987-linear-symmetry",
+      "cacheFile": "docs/papers/.cache/bigun1987-linear-symmetry.txt",
+      "cacheHash": "ada63b1e8d854670d2e77d36c6ccce6ab5b7824fe1b0e263285f2bfd53cbc6a9"
+    },
+    {
+      "id": "bigun1987-linear-symmetry",
+      "cacheFile": "docs/papers/.cache/bigun1987-linear-symmetry.pdf",
+      "cacheHash": "5037b0b0e19f997f5811174f198e160652bf7cae7149e718119bf26f7103b851"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 39,
+    "derived": 11,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "LaTeX re-typesetting of the ICCV 1987 paper, pp. 433-438; 17 pages; footnote cites an Appendix B that is not in the file",
+      "sourceQuote": "June 8-11, IEEE Computer Society Press, pp. 433-438, 1987.",
+      "sourceLocator": "p. 1 footnote; p. 8 footnote",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Definition 1: non-negative bounded function, real or complex; linearly symmetric if iso-gray values are parallel hyperplanes of dimension n-1",
+      "sourceQuote": "will call an image linearly symmetric if the isogray values constitute parallel hyperplanes",
+      "sourceLocator": "Definition 1, p. 2",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Lines and edges are linearly symmetric structures",
+      "sourceQuote": "Since lines and edges are linear symmetric struc-",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "C1: new approach based on the principal axis problem of rigid bodies, applied in the Fourier domain",
+      "sourceQuote": "known solution of the principal axis problem of rigid bodies in mechanics, but applied in",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "C2: computations can be performed in the spatial domain without a Fourier transformation",
+      "sourceQuote": "the necessary computations can be performed in the spatial domain without doing",
+      "sourceLocator": "Abstract",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C3: two certainty measures, relative or absolute distance between the two eigenvalues",
+      "sourceQuote": "or the absolute distances between the two eigenvalues, stating whether the fitted axis",
+      "sourceLocator": "Abstract",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C4: experiments confirm accurate orientation and reliable certainty in additive noise; qualitative only, no error figure",
+      "sourceQuote": "verified by experiments which confirm an accurate orientation estimation and reliable",
+      "sourceLocator": "Abstract",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C5: the 3-D results are predicted to be similar",
+      "sourceQuote": "We predict that the experimental results of this approach for the 3",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Prior approaches: gradient direction (noise amplification), 3 or 4 quadrature filters, fixed orthogonal functions",
+      "sourceQuote": "Another approach is to combine linearly the magnitudes of a number, 3 or 4, of quadrature,",
+      "sourceLocator": "§1, pp. 1-2",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Theorem 1: Fourier transform of a linearly symmetric image is concentrated on a line through the origin",
+      "sourceQuote": "Theorem 1 A linear symmetric image has a Fourier transform concentrated to a line",
+      "sourceLocator": "Theorem 1, p. 2",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Transforming every neighbourhood is very cumbersome",
+      "sourceQuote": "local neighbourhood is very cumbersome. We will show that the fitting of a straight line",
+      "sourceLocator": "p. 3",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eqs. 1-3: least-squares axis with mass |f^|^2 dE; d^2 = k0^t (I r^t r - r r^t) k0; V = k0^t J k0",
+      "sourceQuote": "gives the Euclidean distance between the point",
+      "sourceLocator": "Eqs. 1-3, p. 3",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eqs. 4-5: J_ii = int sum_{j != i} x_j^2 |f^|^2, off-diagonal -J_ij; minimum at the eigenvector of the least eigenvalue",
+      "sourceQuote": "for off-diagonal elements except for a sign change. The minimization problem formulated",
+      "sourceLocator": "Eqs. 4-5, p. 3",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Lemma 1, Eqs. 6-7: entries as integrals of products of spatial derivatives with 1/4pi^2, by Parseval",
+      "sourceQuote": "a differentiation in the spatial domain corresponds to multiplication by the respective",
+      "sourceLocator": "Lemma 1, p. 4",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Orientation unique when the least eigenvalue is simple; V = 0 iff linearly symmetric; otherwise any axis of the eigenspace",
+      "sourceQuote": "a linear symmetric image. When the multiplicity of the least eigenvalue is larger than 1,",
+      "sourceLocator": "p. 4",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Eq. 8 and perfectly balanced images",
+      "sourceQuote": "We will call such images perfectly balanced images with respect to",
+      "sourceLocator": "Eq. 8, p. 4",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Lemma 2: zero eigenvalue has multiplicity 1 or n; 1 iff linearly symmetric, n iff constant",
+      "sourceQuote": "1 if and only if we have a linearly symmetric image, and equal to n if and only if we have",
+      "sourceLocator": "Lemma 2, p. 5",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Two algorithms with the same orientation and different certainties",
+      "sourceQuote": "are the same and based on the eigenvector(s) of the least eigenvalue. They differ on the",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Eqs. 9-10: h_j = f w, Gaussian exp(-4/d_w^2 |r - r_j|^2), d_w controls the diameter",
+      "sourceQuote": "For simplicity we choose w a gaussian:",
+      "sourceLocator": "Eqs. 9-10, p. 7",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 11: orientation defined as 2 phi0, k and -k map to the same angle",
+      "sourceQuote": "will be mapped to the same angle, through",
+      "sourceLocator": "Eq. 11, p. 7",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eqs. 13-15: 2 phi0 = arg z, z = J22 - J11 + j 2 J12; two-argument arctangent takes the cosine part first",
+      "sourceQuote": "is obtained. Define the complex variable z as:",
+      "sourceLocator": "Eqs. 13-15, p. 8",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Eq. 16: C_f1 = ((l1 - l0)/(l1 + l0))^c = (|z|/(J22 + J11))^c, c > 0 controls the dynamic range, 0 by definition when J22 + J11 = 0, 1 iff l0 = 0",
+      "sourceQuote": "Here c is a positive constant, the purpose of which is to control the dynamic range of the",
+      "sourceLocator": "Eq. 16, p. 8",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Eq. 17: C_f2 = l1 - l0 = |z|; small energy counts as less reliable",
+      "sourceQuote": "An alternative certainty measure is:",
+      "sourceLocator": "Eq. 17, p. 8",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Justified when the certainty should decrease continuously as the image becomes constant",
+      "sourceQuote": "that the certainty decreases continuously as the image becomes constant.",
+      "sourceLocator": "p. 8",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Eqs. 18-19: interpixel function, Gaussian, not strictly band-limited",
+      "sourceQuote": "even though it is not an ideal interpixel function, since it is not strictly bandlimited.",
+      "sourceLocator": "Eqs. 18-19, p. 9",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Eqs. 20-22: J11 by a convolution of squared derivative samples; oversampling by 2; window applied to the squared derivative of f (derived)",
+      "sourceQuote": "oversampled by at least a factor 2 in every dimension. This is due to the fact that squaring",
+      "sourceLocator": "Eqs. 20-22, p. 9",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Eqs. 24-28: complex form, u the squared complex gradient; 2phi0 = arg(u*m), C_f1 = |u*m|^c/(|u|*m)^c, C_f2 = |u*m|/4pi^2",
+      "sourceQuote": "is the complex valued image obtained by taking the square of the gradient of the",
+      "sourceLocator": "Eqs. 24-28, p. 10",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Eq. 29: derivative filters from the interpixel expansion; printed d/dx_i should be d/dx_1",
+      "sourceQuote": "used before: Expansion of the image in its interpixel functions and application of the",
+      "sourceLocator": "Eq. 29, p. 11",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "5 real convolutions for C_f1 with 2phi0, 4 for C_f2",
+      "sourceQuote": "5 real convolutions are required, while in the second algorithm producing",
+      "sourceLocator": "§5, p. 16",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Compact forms, colour display, GOP-300",
+      "sourceQuote": "support for convolution. In the experiments below a GOP-300 computer has been used.",
+      "sourceLocator": "p. 11; §5, p. 16",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Test image: all directions, exponentially increasing radial frequency, noise on the right half, 0.25 f + 0.75 Y, N(0,32)",
+      "sourceQuote": "is added to the right half of the image with the proportion 1:3 that is",
+      "sourceLocator": "§4, p. 11; Fig. 2, p. 12",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The derivative filter size affects accuracy more than the averaging size; errors are mostly high-frequency and squaring moves them lower",
+      "sourceQuote": "filter size of the first step affects the accuracy of the orientation detection more than the size",
+      "sourceLocator": "§4, p. 11",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Fig. 3: 9x9 and 15x15 against 5x5 and 21x21; second removes noise at low and medium frequencies only",
+      "sourceQuote": "effect of the noise is removed at low and medium frequencies while at high frequencies the",
+      "sourceLocator": "p. 11; Fig. 3, p. 13",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Fig. 4: graphs 1 and 3 are C_f1 with c = 6 and 1, graph 2 C_f2; text says profile 1 for C_f2, a slip",
+      "sourceQuote": "with c = 6 and c= 1 respectively, while 2 corresponds to",
+      "sourceLocator": "Fig. 4, p. 14",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "C_f2 has a high degree of frequency dependence and is more suspect outside the pass band",
+      "sourceQuote": "it has a high degree of frequency dependence.",
+      "sourceLocator": "p. 14",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Fig. 5: 15x15 and 21x21 peaks at lower frequencies than 5x5 and 19x19",
+      "sourceQuote": "configuration at the two steps of the algorithm. 2 corresponds to 5 x 5 and 19 x 19",
+      "sourceLocator": "Fig. 5, p. 15",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Conclusion: 2-D verified, 3-D possible in a similar way, estimate optimal in least squares even without obvious linear symmetry",
+      "sourceQuote": "considered, the estimation found is optimal in the least squares sense.",
+      "sourceLocator": "§5, p. 16",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Builds on the authors' 1986 symmetry modelling and on rigid-body statics",
+      "sourceQuote": "known solution of the principal axis problem of rigid bodies in mechanics, but applied in",
+      "sourceLocator": "§1, p. 2; References, p. 17",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Section numbers in the introduction are off by one; Definition 1 against sinusoidal examples; proof of Theorem 1 indices; Eq. 2 text; left part of the circles; [8] and [9] not cited",
+      "sourceQuote": "for 2-dimensional images and in Section 3 the experiments and results for the 2",
+      "sourceLocator": "pp. 2-3, 11, 17",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c015",
+      "claim": "Eqs. 6-7 hold for real f; complex f needs a conjugate",
+      "sourceQuote": "Proof of the lemma is immediate by applying the Parseval relation and the fact that",
+      "sourceLocator": "p. 4",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "Checked on a complex test field: sum |d f|^2 matches, sum (d f)^2 does not."
+    },
+    {
+      "id": "c016",
+      "claim": "J = tr(T) I - T: same eigenvectors; least eigenvalue of J belongs to the largest of T; in 2-D the same pair of eigenvalues, eigenvectors exchanged; 1/4pi^2 cancels in orientation and C_f1",
+      "sourceQuote": "in the spatial domain by the following relation:",
+      "sourceLocator": "Lemma 1, p. 4",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "Confirmed numerically (eigenvalues 0.0783, 0.1724 for both; axes coincide). This is the identity with the structure tensor."
+    },
+    {
+      "id": "c020",
+      "claim": "Fig. 1 error printed 2a^2m^2; with m the energy it is 2ma^2, and 2ma^2, 2ma^2, 4ma^2 in 3-D",
+      "sourceQuote": "3-D respectively. m is energy. A spatial domain image corresponding to both a) and b)",
+      "sourceLocator": "Fig. 1, pp. 5-6",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "Confirmed: m = 3, a = 2 gives 24, 24, 48; the printed form gives 72."
+    },
+    {
+      "id": "c021",
+      "claim": "3-D counter-example: sites (+-1,+-1,0) give 4.5:4.5:8; the stated 5/2, 5/2, 4 needs the axis sites",
+      "sourceQuote": "equal masses (energies) at the Fourier sites:",
+      "sourceLocator": "p. 7",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "Confirmed: 4.5, 4.5, 8 against 2.5, 2.5, 4."
+    },
+    {
+      "id": "c025",
+      "claim": "Eq. 12: lambda_{0,1} = (J22 + J11 +- sqrt((J22-J11)^2 + 4 J12^2))/2; lambda_0 takes the minus sign",
+      "sourceQuote": "The eigenvector corresponding to the least eigenvalue can be found to be",
+      "sourceLocator": "Eqs. 12-13, pp. 7-8",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "The upper sign gives the largest eigenvalue (0.1724), while (13) and (16) use lambda_0 as the least."
+    },
+    {
+      "id": "c027",
+      "claim": "phi0 is the dominant gradient direction, normal to the iso-gray lines",
+      "sourceQuote": "the directions perpendicular to the axis belonging to the least eigenvalue.",
+      "sourceLocator": "p. 5",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "Follows from Theorem 1; checked on a plane wave at 0.6 rad."
+    },
+    {
+      "id": "c033",
+      "claim": "Eq. 23: m = (pi/4) dp^2 dw^2/(dp^2+dw^2) exp(-4/(dp^2+dw^2) |r_j - r_i|^2)",
+      "sourceQuote": "characterized by the coordinate vector",
+      "sourceLocator": "Eq. 23, p. 9",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "Numerical integral 1.680435 equals the closed form."
+    },
+    {
+      "id": "c034",
+      "claim": "Truncated at about 1 % of the maximum: radius 1.07 sqrt(dp^2+dw^2); sigma sqrt((dp^2+dw^2)/8)",
+      "sourceQuote": "about 1% of its maximum.",
+      "sourceLocator": "p. 10",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "sqrt(ln 100 / 4) = 1.073; 4/D^2 = 1/(2 sigma^2)."
+    },
+    {
+      "id": "c046",
+      "claim": "0 <= C_f1 <= 1 by the triangle inequality; independent of contrast, C_f2 not",
+      "sourceQuote": "the maximum value 1 if and only if",
+      "sourceLocator": "Eq. 16, p. 8",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "|u*m| <= |u|*m for m >= 0."
+    },
+    {
+      "id": "c049",
+      "claim": "Not stated: d_p, d_w, kernel coefficients, oversampling used, borders, image size, error measure, threshold, recommended c, 3-D certainty",
+      "sourceQuote": "sizes of filters in the two steps mentioned before.",
+      "sourceLocator": "§4, p. 11",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "Searched all 17 pages again; confirmed."
+    },
+    {
+      "id": "c050",
+      "claim": "structure-tensor: the page's coherence is Eq. 16 with c = 2",
+      "sourceQuote": "Here c is a positive constant, the purpose of which is to control the dynamic range of the",
+      "sourceLocator": "Eq. 16, p. 8",
+      "sourceId": "bigun1987-linear-symmetry",
+      "quoteVerified": true,
+      "note": "The experiments use c = 1 and 6; 2 is not in the paper. No typed edge."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "All 17 pages read as images; Lemma 1, the trace identity, the double-angle form, both certainties, Eq. 23 and misprints 7-8 recomputed. Corrected before this ledger: Knutsson 1982 removed from 'Builds on' (the paper names it as another approach). Added omission: Eq. 12 prints the eigenvalue signs in the order that contradicts lambda_0 as the least eigenvalue; misprint list renumbered."
+}

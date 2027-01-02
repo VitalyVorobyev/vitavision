@@ -78,6 +78,13 @@ tasks:
       learning: classifier backbones supply feature stacks reused by
       detection, segmentation, and retrieval downstream.
 
+  - slug: image-denoising
+    description: |
+      Estimate a clean image from one noisy observation, under a stated noise
+      model, while keeping edges and fine structure. Output is an image of the
+      same size. Covers edge-preserving smoothing filters that are used for
+      the same purpose.
+
   - slug: image-segmentation
     description: |
       Partition an image into perceptually coherent regions without prior

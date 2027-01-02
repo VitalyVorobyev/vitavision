@@ -158,7 +158,7 @@ In this sketch (implementation choices, not stated in the paper), `rotate` is an
 - Kernel half-length $m$ encodes the expected size of the corner (§3). Typical values are $m \in \{1, \dots, 4\}$ (i.e.\ $1 \times 3$ to $1 \times 9$ blurs).
 - The detector is noise-robust because box-filter sums of intensities suppress image noise (§1), whereas gradient-based detectors amplify the same noise through differentiation.
 - Skipping the $2\times$ supersample roughly doubles the subpixel error but requires considerably less computing time (§4.1, Fig. 7b: ≈0.25 s vs ≈0.055 s at 2 MP, about 4× less); the supersample multiplies the pixel count by four.
-- Under Gaussian blur the Förstner refinement localises more accurately than the proposed detector (§4.1, Fig. 5a); the detector is at its best on crisp input and under noise.
+- Under Gaussian blur the [Förstner](/atlas/forstner-interest-operator) refinement localises more accurately than the proposed detector (§4.1, Fig. 5a); the detector is at its best on crisp input and under noise.
 - The response map also yields per-corner orientation: fitting a subpixel peak to $f_r[x^\ast, y^\ast, \alpha]$ over $\alpha$ recovers both centreline angles, which a downstream grid-growing step can use to seed neighbour search.
 - Compared with ChESS: see [When to choose ChESS over Duda-Radon](/atlas/chess-corners#when-to-choose-chess-over-duda-radon) on the ChESS page, which hosts the comparison per the older-paper-hosts rule.
 

@@ -82,8 +82,8 @@ markers inside chessboard cells, not by the page's contour method.
   schedule: `docs/blog/plan.md`. The owner reviews and publishes.
 - **M15:** the cached classics are in: pages `park-martin-handeye`, `strobl-hirzinger-handeye`, `nister-visual-odometry`
   and the concept `minimal-solvers`; notes for Lindeberg 1994, Burt–Adelson 1983 and Stewénius 2006. Wave 10
-  (stereo, MVS, NeRF, 3D Gaussian splatting) followed, then waves 11 (features, matching, tracking) and 12
-  (optical flow) on the owner's go. Wave 13 (image formation and low-level processing) waits for the owner.
+  (stereo, MVS, NeRF, 3D Gaussian splatting) followed, then waves 11 (features, matching, tracking), 12
+  (optical flow) and 13 (smoothing, denoising, edges) on the owner's go. Wave 14 waits for the owner.
 
 ## Open items
 
@@ -104,7 +104,7 @@ markers inside chessboard cells, not by the page's contour method.
   (Horn 1987), which would support a link to `icp-registration`.
 - Proposed, not authored: `fast-normalized-cross-correlation` `compared_with` `lucas-kanade` (medium; needs a section
   on the Lucas–Kanade page).
-- Unregistered sources cited in prose: Förstner–Gülch 1987, Bigün–Granlund 1987, Weickert 1998 (`structure-tensor`),
+- Unregistered sources cited in prose: Knutsson 1989, Weickert 1998 (`structure-tensor`), Prewitt 1970, Scharr 2000 (`image-gradient`),
   Lindeberg 1998 (`scale-space`). Register them when the pages are next revised.
 - State a model's weights licence only if the repository or model card gives one; else write "not stated separately".
 
@@ -126,6 +126,10 @@ Resumed by the owner on 2027-01-01, one wave at a time on their go. Each wave sh
 - **11:** `mser`, `brisk`, `kaze`, `roma`, `tapir`, `cotracker`; surveys `local-feature-detection`, `point-tracking`.
 - **12:** `farneback-optical-flow`, `inverse-compositional-alignment`, `brox-warping-flow`, `tv-l1-optical-flow`,
   `classic-nl-flow`, `flownet`, `pwc-net`, `gmflow`; survey `optical-flow`; narrative `local-versus-global-motion` extended.
+- **13:** `marr-hildreth-edge-detector`, `forstner-interest-operator`, `perona-malik-diffusion`,
+  `rof-total-variation-denoising`, `bilateral-filter`, `non-local-means`, `bm3d`, `guided-filter`, `dncnn`; survey
+  `image-denoising`; `scale-space`, `image-pyramid`, `structure-tensor` and `image-gradient` revised from their original
+  papers; narrative `smoothing-without-losing-the-edge`.
 
 ## Rejected relations
 
@@ -150,6 +154,12 @@ Checked against the papers and not authored. Do not propose them again without a
   `lucas-kanade` or `black-anandan-robust-flow` ↔ `farneback-optical-flow` (table rows only); `black-anandan-robust-flow` →
   `brox-warping-flow`; `brox-warping-flow` or `tv-l1-optical-flow` → `classic-nl-flow`; `brox-warping-flow` → `flownet` (the
   refinement step is Brox and Malik 2011); `unet-segmentation` → `flownet`; `pwc-net` → `raft` as lineage.
+- `bilateral-filter` → `kinectfusion` (preprocessing of the depth map); `bilateral-filter` ↔
+  `pixelwise-view-selection-mvs`, `semi-global-matching`, `deeplab-semantic-segmentation` (they do not cite it);
+  `perona-malik-diffusion` ↔ `canny-edge-detector` (compared by pictures only); `rof-total-variation-denoising` ↔
+  `non-local-means` (one table without noise levels) and → `classic-nl-flow` (preprocessing);
+  `forstner-interest-operator` ↔ `duda-radon-corners` (that paper tests OpenCV's iterative refinement), ↔
+  `geiger-chessboard-detector` (same equation, no citation); `marr-hildreth-edge-detector` → `sift`.
 - Lab links with no support in the library repositories (owner, 2026-12-21): `calib-targets` →
   `geiger-chessboard-detector`; `ringgrid` → `loy-fast-radial-symmetry`.
 
@@ -167,6 +177,8 @@ Maintained with `bun run narratives:debt` after narrative changes. Paper-only no
 
 - 2027-01-01: author record "C. Schmid" (A5110279104) merged into Cordelia Schmid (A5109890544): same Inria Grenoble
   affiliation and co-authors on its 12 works.
+- 2027-01-02: author record "Jian Zhong Sun" (A5037419606) on the guided filter is Jian Sun of Microsoft Research
+  (A5101425421), co-author of ResNet and Faster R-CNN with Kaiming He: merged.
 - 2027-01-01: second author record "Michael J. Black" (A5105696049) merged into A5065396778: same institute and research
   area. Philipp Fischer of FlowNet is the Philipp Fischer of U-Net (A5041583196): OpenAlex gives both works to one record.
 - 2027-01-01 (owner): drafts stay in the public repository, so Access hides them on the site only. All blog ideas are

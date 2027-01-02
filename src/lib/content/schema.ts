@@ -125,6 +125,7 @@ export const taskValues = [
     "fundamental-matrix-estimation",
     "hand-eye-calibration",
     "image-classification",
+    "image-denoising",
     "image-segmentation",
     "image-stitching",
     "local-feature-matching",

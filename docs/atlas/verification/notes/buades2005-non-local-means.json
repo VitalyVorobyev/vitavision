@@ -1,0 +1,787 @@
+{
+  "slug": "buades2005-non-local-means",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "81538d4b638b2daaea2e8be919ddf23b5a89a7c9bf885129b8237566575b1088",
+  "sources": [
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.txt",
+      "cacheHash": "541f122eb5d760630d6b23440e1f66fb8969180fe39fa44d8e11d2fe08322a5f"
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.pdf",
+      "cacheHash": "6c5d67f2ad36e4fabd9ff21e66e27fc759720233e967c8f9fff9a9203a8d03d1"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.txt",
+      "cacheHash": "92f15c7e11161a954ea6e9d1a0532a218e9e07702e18a2b0a1eba9ede938cab7"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.pdf",
+      "cacheHash": "59ed6739077782d7dc3897a355d6356eb44c49ae31e94f50714c18e70285d34b"
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.txt",
+      "cacheHash": "a9e99cc61cd1b1282ce269ae164b7f7260ed3c961d845969d3d983cf78c4efb2"
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.pdf",
+      "cacheHash": "c4002eb4bef308dc4cecb79dd276011f08a252c62ad72a3c7925eb68af59faa5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 62,
+    "derived": 17,
+    "mismatch": 3,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "v(i) = u(i) + n(i)",
+      "sourceQuote": "original image from a noisy measurement,",
+      "sourceLocator": "§1 eq. (1), p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Gaussian white noise, zero mean, variance sigma^2, i.i.d.",
+      "sourceQuote": "a gaussian white noise. In that case, n(i) are i.i.d. gaussian",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "h 'usually depends on the standard deviation of the noise'",
+      "sourceQuote": "ter which usually depends on the standard deviation of the",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "D_h v smoother than v, n(D_h,v) like white noise",
+      "sourceQuote": "noise. Ideally, Dh v is smoother than v and n(Dh , v) looks",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Weighted mean whose weights depend on Gaussian-weighted patch distance; 'systematic use of all possible self-predictions'",
+      "sourceQuote": "tematic use of all possible self-predictions the image can",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Continuous NL formula with G_a, h, C(x)",
+      "sourceQuote": "normalizing constant, Ga is a Gaussian kernel and h acts",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C1 method noise quote",
+      "sourceQuote": "We propose a new measure, the method noise, to evalu-",
+      "sourceLocator": "Abstract",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C2 quote",
+      "sourceQuote": "noise for a wide class of denoising algorithms, namely the",
+      "sourceLocator": "Abstract",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C3 quote",
+      "sourceQuote": "rithm, the non local means (NL-means), based on a non lo-",
+      "sourceLocator": "Abstract",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C4 quote",
+      "sourceQuote": "some experiments comparing the NL-means algorithm and",
+      "sourceLocator": "Abstract",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Definition 1: method noise is u - D_h u",
+      "sourceQuote": "Then, we deﬁne the method noise as the image difference",
+      "sourceLocator": "§2, Def. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Method noise must look like noise even on non-noisy images, little structure",
+      "sourceQuote": "and should contain as little structure as possible. Since",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "u is 'always slightly noisy'",
+      "sourceQuote": "tween the original (always slightly noisy) image u and its",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Gaussian kernel (1/(4 pi h^2)) exp(-|x|^2/(4h^2))",
+      "sourceQuote": "paradigm of such kernels is of course the gaussian kernel",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Theorem 1: u - G_h*u = -h^2 Laplacian(u) + o(h^2)",
+      "sourceQuote": "Theorem 1 (Gabor 1960) The image method noise of the",
+      "sourceLocator": "Theorem 1, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Zero in harmonic parts, large near edges and texture",
+      "sourceQuote": "The gaussian method noise is zero in harmonic parts of",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "AF convolves only orthogonally to Du; idea goes back to Perona and Malik [11]",
+      "sourceQuote": "goes back to Perona and Malik [11]. It is deﬁned by",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "G_h in §2.2 is the one-dimensional Gauss function of variance h^2",
+      "sourceQuote": "and Gh is the one-dimensional Gauss function with vari-",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Theorem 2: -1/2 h^2 |Du| curv(u) + o(h^2), Du != 0, u in C^2",
+      "sourceQuote": "Theorem 2 The image method noise of an anisotropic ﬁlter",
+      "sourceLocator": "Theorem 2, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Straight edges well restored, flat and textured regions degraded",
+      "sourceQuote": "consequence, the straight edges are well restored while ﬂat",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "TV functional TV(u) + lambda int |v-u|^2; lambda is a Lagrange multiplier",
+      "sourceQuote": "given Lagrange multiplier. The minimum of the above min-",
+      "sourceLocator": "§2.3, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Theorem 3: -(1/(2 lambda)) curv(TVF(u))",
+      "sourceQuote": "Theorem 3 The method noise of the Total Variation mini-",
+      "sourceLocator": "Theorem 3, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Details and texture over-smoothed if lambda is too small",
+      "sourceQuote": "ture can be over smoothed if λ is too small.",
+      "sourceLocator": "§2.3, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Yaroslavsky filter, eq. (2)",
+      "sourceQuote": "averages pixels with a similar grey level value and belong-",
+      "sourceLocator": "§2.4 eq. (2), p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "SUSAN and bilateral filters, eq. (3), Gaussian weight on distance",
+      "sourceQuote": "versions, namely the SUSAN ﬁlter (1995) [14] and the Bilat-",
+      "sourceLocator": "§2.4 eq. (3), p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "In practice no difference between YNF and SNF",
+      "sourceQuote": "tice, there is no difference between YNFh,ρ and SNFh,ρ . If",
+      "sourceLocator": "§2.4, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Only the Yaroslavsky filter is compared",
+      "sourceQuote": "experimentation section we only compare the Yaroslavsky",
+      "sourceLocator": "§2.4, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Single-pixel comparison is not robust; artificial shocks, see [3]; no formula given here",
+      "sourceQuote": "tiﬁcial shocks which can be justiﬁed by the computation of",
+      "sourceLocator": "§2.4, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Frequency-domain filters are outside the scope",
+      "sourceQuote": "quency domain ﬁlters fall out of the scope of this paper.",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "NL[v](i) = sum_j w(i,j) v(j), weights in [0,1] with sum 1",
+      "sourceQuote": "weighted average of all the pixels in the image,",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "N_k: square neighbourhood of fixed size centred at k",
+      "sourceQuote": "size and centered at a pixel k. This similarity is measured",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "a > 0 is the standard deviation of the Gaussian kernel",
+      "sourceQuote": "where a > 0 is the standard deviation",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "w(i,j) = exp(-d^2/h^2)/Z(i)",
+      "sourceQuote": "These weights are deﬁned as,",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "E d(v) = d(u) + 2 sigma^2",
+      "sourceQuote": "equality",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Fig. 1: q3 has the grey value of p but a weight near zero",
+      "sourceQuote": "pixel q3 has the same grey level value of pixel p, but the",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Search window 21 x 21 in all experiments",
+      "sourceQuote": "tation we have ﬁxed a search window of 21×21 pixels and a",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Similarity window 7 x 7",
+      "sourceQuote": "similarity square neighborhood Ni of 7 × 7 pixels. If N 2 is",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "h = 10 sigma when noise of standard deviation sigma is added",
+      "sourceQuote": "been ﬁxed to 10 ∗ σ when a noise of standard deviation σ",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Complexity about 49 x 441 x N^2; 21609 per pixel",
+      "sourceQuote": "of the algorithm is about 49 × 441 × N 2 .",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Fast decay acts as an automatic threshold",
+      "sourceQuote": "as an automatic threshold, see Fig. 2.",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "NL-means estimates r(i) = E[Y_i | X_i = v(N_i without i)]; p = 48",
+      "sourceQuote": "valued and Xi = V (Ni \\{i}) is Rp valued. The NL-means",
+      "sourceLocator": "§4, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Theorem 4: strictly stationary and mixing process",
+      "sourceQuote": "tionary and mixing process.",
+      "sourceLocator": "Theorem 4, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Theorem 4: |NL_n(j) - r(j)| -> 0 a.s. for j in {1..n}",
+      "sourceQuote": "|N Ln (j) − r(j)| → 0",
+      "sourceLocator": "Theorem 4, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Full hypotheses and proof are in [12]",
+      "sourceQuote": "proof can be found in a more general framework in [12].",
+      "sourceLocator": "§4, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Theorem 5: N signal-independent white noise",
+      "sourceQuote": "V = U + N , where N is a signal independent white noise.",
+      "sourceLocator": "Theorem 5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Theorem 5(i): E[V(i)|X_i=x] = E[U(i)|X_i=x]",
+      "sourceQuote": "(i) E[V (i) | Xi = x] = E[U (i) | Xi = x] for all i ∈ I",
+      "sourceLocator": "Theorem 5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Theorem 5(ii): minimiser of the mean square error among functions of the neighbourhood without the centre",
+      "sourceQuote": "is the function of V (Ni \\{i}) that minimizes the mean",
+      "sourceLocator": "Theorem 5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Similar results for binary images in [9]; links left to future work",
+      "sourceQuote": "[9] and presented for the denoising of binary images. Theo-",
+      "sourceLocator": "§4, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Three criteria: method noise, visual quality, mean square error",
+      "sourceQuote": "teria: the method noise, the visual quality of the restored",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "All experiments add Gaussian white noise of standard deviation sigma",
+      "sourceQuote": "All experiments have been simulated by adding a gaussian",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Fig. 3: natural texture, standard deviation 35",
+      "sourceQuote": "noisy image (standard deviation 35),",
+      "sourceLocator": "Fig. 3, p. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Fig. 4: method noise on Lena, h fixed to remove noise of standard deviation 2.5",
+      "sourceQuote": "is been ﬁxed in order to remove a noise of standard devia-",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Fig. 5: natural image, standard deviation 20",
+      "sourceQuote": "(standard deviation 20), Gauss ﬁltering, anisotropic ﬁltering",
+      "sourceLocator": "Fig. 5, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "NL-means method noise shows no noticeable geometrical structures",
+      "sourceQuote": "present any noticeable geometrical structures. Figure 2 ex-",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Table 1, Lena 120 / 114 / 110 / 129 / 68",
+      "sourceQuote": "Lena 120 114 110 129 68",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Table 1, Baboon 507 / 418 / 365 / 381 / 292",
+      "sourceQuote": "Baboon 507 418 365 381 292",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "MSE cannot be computed in a real problem and does not assure visual quality",
+      "sourceQuote": "does not assure a high visual quality. So all above discussed",
+      "sourceLocator": "§5, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Most favourable case is the textured or periodic one",
+      "sourceQuote": "case for the NL-means is the textured or periodic case. In",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "compared_with tomasi1998-bilateral-filter (confidence medium): robust comparison, YNF run in the experiments",
+      "sourceQuote": "neighborhood. This fact allows a more robust comparison",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "sun2010-secrets cites this paper for the non-local term and its weight",
+      "sourceQuote": "introducing a weight into the non-local term [14, 15]:",
+      "sourceLocator": "§6 of Sun et al. 2010",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "dabov2007-bm3d cites the 2005 article in Multiscale Modeling and Simulation",
+      "sourceQuote": "algorithms, with a new one,",
+      "sourceLocator": "reference [10] of Dabov et al.",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Misprint 5: SUSAN dated 1995, reference of 1997",
+      "sourceQuote": "sion, 23(1):45–78, 1997.",
+      "sourceLocator": "§2.4 and reference [14]",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c005",
+      "claim": "Noise levels and MSE values are on the 8-bit scale; aligned Fig. 4 and Fig. 5 crops differ by a standard deviation of 20.0",
+      "sourceQuote": "(standard deviation 20), Gauss filtering, anisotropic",
+      "sourceLocator": "Fig. 5, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "checked: embedded crops aligned (shift 5, 0), standard deviation of the difference 20.0"
+    },
+    {
+      "id": "c034",
+      "claim": "Sum form of the distance, sum_k G_a(k)(v(i+k)-v(j+k))^2",
+      "sourceQuote": "where a > 0 is the standard deviation",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "the continuous form evaluated at 0 on the pixel grid; correct for a symmetric kernel"
+    },
+    {
+      "id": "c035",
+      "claim": "a and the normalisation of the discrete kernel are not stated",
+      "sourceQuote": "where a > 0 is the standard deviation",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "whole paper searched; no value and no normalisation"
+    },
+    {
+      "id": "c038",
+      "claim": "The identity needs i != j and kernel weights with sum 1; the paper states neither",
+      "sourceQuote": "expectation the Euclidean distance conserves the order of",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "correct: with other weights the offset is 2 sigma^2 times their sum"
+    },
+    {
+      "id": "c039",
+      "claim": "No special rule for j = i; w(i,i) = 1/Z(i) is the largest weight",
+      "sourceQuote": "where Z(i) is the normalizing constant",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "self-distance 0, so the factor is 1"
+    },
+    {
+      "id": "c056",
+      "claim": "Parameters of the four compared filters are not stated",
+      "sourceQuote": "the local smoothing ﬁlters.",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "whole paper searched"
+    },
+    {
+      "id": "c063",
+      "claim": "Table 1 states no noise level, image size or evaluation region",
+      "sourceQuote": "Table 1. Mean square error table. A smaller mean",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "caption and text searched"
+    },
+    {
+      "id": "c064",
+      "claim": "The Table 1 values are not those of the displayed Lena crop: about 425, 219, 207, 223, 128 on the crops",
+      "sourceQuote": "Lena 120 114 110 129 68",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "computed on the embedded images, 6 border pixels left out"
+    },
+    {
+      "id": "c067",
+      "claim": "With unit-sum weights, h = 10 sigma and equal content the exponent is 0.02 and the factor about 0.98; e^-1 near an RMS difference of 10 sigma",
+      "sourceQuote": "been ﬁxed to 10 ∗ σ when a noise of standard deviation σ",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "2/100 = 0.02; sqrt(98) sigma = 9.9 sigma"
+    },
+    {
+      "id": "c068",
+      "claim": "With the plain sum over 49 pixels, h = 10 sigma equals 1.43 sigma on the mean squared difference, factor about 0.38",
+      "sourceQuote": "similarity square neighborhood Ni of 7 × 7 pixels. If N 2 is",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "10/7 = 1.43; exp(-98/100) = 0.375"
+    },
+    {
+      "id": "c069",
+      "claim": "Runs on the embedded crops: difference to the published output 524 / 646 (unit sum, 10 sigma), 216 / 65 (plain sum), minimum 72 / 47 near 0.9 and 1.1 sigma",
+      "sourceQuote": "been ﬁxed to 10 ∗ σ when a noise of standard deviation σ",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "own implementation, margins of 10 and 12 pixels give the same picture"
+    },
+    {
+      "id": "c070",
+      "claim": "10 sigma cannot refer to a unit-sum kernel, although the identity of §3 requires one",
+      "sourceQuote": "been ﬁxed to 10 ∗ σ when a noise of standard deviation σ",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "confirmed by the runs above and by synthetic images (128 x 128): unit sum with 10 sigma is within 15 % of the error of a 21 x 21 box mean"
+    },
+    {
+      "id": "c071",
+      "claim": "Offset 2 sigma^2 is the same for all j != i and does not change the order",
+      "sourceQuote": "expectation the Euclidean distance conserves the order of",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "holds in expectation"
+    },
+    {
+      "id": "c077",
+      "claim": "Misprint 1: Z(i) printed with N_i twice",
+      "sourceQuote": "where Z(i) is the normalizing constant",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "confirmed on the page image; every term would be 1"
+    },
+    {
+      "id": "c078",
+      "claim": "Misprint 2: 'standard deviation h' against the printed kernel of variance 2h^2",
+      "sourceQuote": "deviation h and it is easily seen that",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "confirmed: with standard deviation h the numerical ratio to -h^2 Laplacian is 0.498, with the printed kernel 0.990"
+    },
+    {
+      "id": "c079",
+      "claim": "Misprint 3: G_h has two meanings",
+      "sourceQuote": "and Gh is the one-dimensional Gauss function with vari-",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "confirmed"
+    },
+    {
+      "id": "c080",
+      "claim": "Misprint 4: square outside the expectation bracket in Theorem 5(ii)",
+      "sourceQuote": "is the function of V (Ni \\{i}) that minimizes the mean",
+      "sourceLocator": "Theorem 5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "confirmed on the page image; harmless if E[.]^2 is read as E([.]^2)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c073",
+      "claim": "compared_with perona1990-anisotropic-diffusion (confidence medium)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "in the direction orthogonal to Du(x). The idea of such ﬁlter",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "the filter that is defined and tested is a directional Gaussian mean; the Perona-Malik equation is not run",
+      "proposedFix": "type none",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/buades2005-non-local-means.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "compared_with rudin1992-total-variation (confidence high)",
+      "location": "Stated relations",
+      "verdict": "mismatch",
+      "category": "relation",
+      "sourceQuote": "Rudin, Osher and Fatemi [13]. Given a noisy image v(x),",
+      "sourceLocator": "§2.3; Figs. 3-5; Table 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "compared on two images, but with unstated lambda and scheme and in the weighted form, not the constrained form of Rudin et al.",
+      "proposedFix": "confidence medium",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/buades2005-non-local-means.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c082",
+      "claim": "Suspected item 6: h = 10 sigma 'not resolvable from the paper'",
+      "location": "Suspected misprints",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "been ﬁxed to 10 ∗ σ when a noise of standard deviation σ",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "partly resolvable: the published crops exclude the unit-sum reading; the kernel stays open",
+      "proposedFix": "state the contradiction of §3 and §5 and the test",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/buades2005-non-local-means.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Theorem 5(i) needs zero-mean noise independent of U and of the noise in the neighbourhood; uncorrelated noise is not enough",
+      "location": "Assumptions",
+      "sourceQuote": "V = U + N , where N is a signal independent white noise.",
+      "sourceLocator": "Theorem 5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "proposedFix": "add to assumption 4",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/buades2005-non-local-means.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Table 1 is not the error of the displayed crops",
+      "location": "Experiments",
+      "sourceQuote": "Finally Table 1 displays the mean square error for the",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "buades2005-non-local-means",
+      "proposedFix": "add the crop values as derived",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/buades2005-non-local-means.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Items describe the note after correction; mismatch items describe the statement before it. Method implemented and run on synthetic 128 x 128 images and on the image crops embedded in the PDF."
+}

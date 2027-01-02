@@ -1,9 +1,9 @@
 {
   "slug": "scale-space",
   "kind": "concept",
-  "verifiedAt": "2027-01-01",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "1697d777274f4e0b4ec073e687e7b12c6fc7352d6b89ea2f466fc8dd8c185a01",
+  "pageHash": "0d24d9e6ad3e00733c571bf4b6c84d4532bdcaeba68fc74fdaa37fe8df6ecd7f",
   "sources": [
     {
       "id": "lindeberg1994-scale-space",
@@ -14,6 +14,36 @@
       "id": "lindeberg1994-scale-space",
       "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.pdf",
       "cacheHash": "41af9e475ede93837ba7198f21cd9c1dca97e2d7ed2b605111815cf7f7a72add"
+    },
+    {
+      "id": "witkin1983-scale-space",
+      "cacheFile": "docs/papers/.cache/witkin1983-scale-space.txt",
+      "cacheHash": "dc21aa9ef0b08313761051a1a091a314cf4d27d834311c9e5e45d36519044fcd"
+    },
+    {
+      "id": "witkin1983-scale-space",
+      "cacheFile": "docs/papers/.cache/witkin1983-scale-space.pdf",
+      "cacheHash": "4b70303a85788f7e79cc7f9cc6e24f0cfc975e3e956e01395b30aeff2d625820"
+    },
+    {
+      "id": "koenderink1984-structure-of-images",
+      "cacheFile": "docs/papers/.cache/koenderink1984-structure-of-images.txt",
+      "cacheHash": "9644851cf4e963ec6c2e826da57a44f95a52df797c14f1efb35c0082ed2d0fc9"
+    },
+    {
+      "id": "koenderink1984-structure-of-images",
+      "cacheFile": "docs/papers/.cache/koenderink1984-structure-of-images.pdf",
+      "cacheHash": "da9fde10c1d120d30f9d4f50d54719f5c5220ca46f8aaab1dae864f49577ca23"
+    },
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.txt",
+      "cacheHash": "946853ba492abc29ae4c4f02c310f573448f5c02f9f43fd1cb11c13b36ceaff6"
+    },
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.pdf",
+      "cacheHash": "777967d687b2d3ae04352d51a9df25874b1492a1bbef7eddbda6c4017d946acc"
     },
     {
       "id": "lowe2004-sift",
@@ -64,14 +94,24 @@
       "id": "bennett2013-chess",
       "cacheFile": "docs/papers/.cache/bennett2013-chess.pdf",
       "cacheHash": "5232a8c6d0923cb73a46b5d297307679832cc9a0b8abeffd99da65b0acf9f482"
+    },
+    {
+      "id": "perona1990-anisotropic-diffusion",
+      "cacheFile": "docs/papers/.cache/perona1990-anisotropic-diffusion.txt",
+      "cacheHash": "995f8c834efa95c7308db67f5a76e69442ab68d34c6cdacc618cefc8b7011932"
+    },
+    {
+      "id": "perona1990-anisotropic-diffusion",
+      "cacheFile": "docs/papers/.cache/perona1990-anisotropic-diffusion.pdf",
+      "cacheHash": "6939048dbbd97b20e2cf4fdeb26dc79589cdb9783c5de0c784236d14e2709d2b"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 39,
-    "derived": 10,
+    "match": 65,
+    "derived": 18,
     "mismatch": 0,
-    "not-in-source": 5,
+    "not-in-source": 4,
     "unverifiable": 0
   },
   "matches": [
@@ -97,14 +137,6 @@
       "sourceQuote": "using a continuous function of scale known as scale space (Witkin,",
       "sourceLocator": "Lowe 2004, Section 3, p. 5",
       "sourceId": "lowe2004-sift",
-      "quoteVerified": true
-    },
-    {
-      "id": "c006",
-      "claim": "Beyond linearity and shift invariance, several separate axiom sets each single out the Gaussian kernel (reviewed in Lindeberg 1994)",
-      "sourceQuote": "can be derived in a variety of di erent ways, non-creation of new level curves in scale-",
-      "sourceLocator": "Sec. 4.9, p. 28; also Sec. 2, p. 3",
-      "sourceId": "lindeberg1994-scale-space",
       "quoteVerified": true
     },
     {
@@ -300,14 +332,6 @@
       "quoteVerified": true
     },
     {
-      "id": "c045",
-      "claim": "J. Koenderink. 'The Structure of Images.' Biological Cybernetics 50(5), 1984.",
-      "sourceQuote": "Koenderink, J.J. 1984. The structure of images. Biological Cybernetics, 50:363-396.",
-      "sourceLocator": "Lowe 2004, References",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true
-    },
-    {
       "id": "c048",
       "claim": "(Lowe uses only the n = 2, γ = 1 case, σ²∇²G)",
       "sourceQuote": "scale-normalized Laplacian of Gaussian, σ 2 ∇2 G, as studied by Lindeberg (1994). Lindeberg",
@@ -332,59 +356,283 @@
       "quoteVerified": true
     },
     {
-      "id": "c052",
-      "claim": "causality with isotropy and homogeneity (Koenderink 1984)",
-      "sourceQuote": "scale-space representation was given by Koenderink (1984), who also gave a formal",
-      "sourceLocator": "Sec. 4.2, pp. 15-16",
-      "sourceId": "lindeberg1994-scale-space",
-      "quoteVerified": true
-    },
-    {
-      "id": "c053",
-      "claim": "causality, equivalently non-enhancement of local extrema",
-      "sourceQuote": "It is clear that this formulation is equivalent to the formulation in terms of level",
-      "sourceLocator": "Sec. 4.8, p. 24",
-      "sourceId": "lindeberg1994-scale-space",
-      "quoteVerified": true
-    },
-    {
-      "id": "c054",
-      "claim": "in 1-D, non-creation of extrema with a symmetric, normalized semigroup",
-      "sourceQuote": "parameter, and if the kernels are required to be symmetric and normalized, then the",
-      "sourceLocator": "Sec. 4.4, Eq. 21, p. 18",
-      "sourceId": "lindeberg1994-scale-space",
-      "quoteVerified": true
-    },
-    {
-      "id": "c055",
-      "claim": "scale invariance with a semigroup and rotational symmetry",
-      "sourceQuote": "tially by combining the earlier mentioned linearity, shift invariance and semi-group",
-      "sourceLocator": "Sec. 4.5, pp. 18-19",
-      "sourceId": "lindeberg1994-scale-space",
-      "quoteVerified": true
-    },
-    {
-      "id": "c056",
-      "claim": "In 1-D no new extrema are created, but in 2-D they can be.",
-      "sourceQuote": "The property that new local extrema can be created with increasing scale is inherent in two and higher dimensions.",
-      "sourceLocator": "Sec. 4.4, p. 18 (1-D: Sec. 4.1, p. 12)",
-      "sourceId": "lindeberg1994-scale-space",
-      "quoteVerified": true
-    },
-    {
-      "id": "c057",
-      "claim": "Koenderink 1984: first proof that Gaussian smoothing is necessary, from causality, isotropy and homogeneity.",
-      "sourceQuote": "tions and all scale levels must be treated in a similar manner, he showed that the",
-      "sourceLocator": "Sec. 4.2, pp. 15-16 ('The first proof of the necessity of Gaussian smoothing')",
-      "sourceId": "lindeberg1994-scale-space",
-      "quoteVerified": true
-    },
-    {
       "id": "c058",
       "claim": "sampling σ at a geometric progression (constant ratio between successive scales)",
       "sourceQuote": "and that the ratio between successive scale values should be constant.",
       "sourceLocator": "Sec. 8.1, Eq. 87, p. 41",
       "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n001",
+      "claim": "Several separate axiom sets single out the Gaussian kernel (reviewed in Lindeberg 1994)",
+      "sourceQuote": "non-creation of new local extrema, non-enhancement of local extrema, and scale",
+      "sourceLocator": "§4.9, p. 28",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n002",
+      "claim": "Koenderink assumes causality: every feature at a coarse scale must have a cause at a finer one",
+      "sourceQuote": "that of causality: any feature at a coarse level of",
+      "sourceLocator": "§2, p. 364",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "n003",
+      "claim": "with homogeneity and isotropy",
+      "sourceQuote": "hypothesis at this point: homogeneity and isotropy.",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "n004",
+      "claim": "and derives the diffusion equation",
+      "sourceQuote": "This is the well known heat conduction or diffusion",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "n005",
+      "claim": "For continuous images causality is equivalent to non-enhancement of local extrema (Lindeberg 1994, §4.8)",
+      "sourceQuote": "It is clear that this formulation is equivalent to the formulation in terms of level",
+      "sourceLocator": "§4.8, p. 24",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n006",
+      "claim": "1-D: no new extrema with a symmetric, normalized semigroup must be Gaussian (§4.4)",
+      "sourceQuote": "parameter, and if the kernels are required to be symmetric and normalized, then the",
+      "sourceLocator": "§4.4, Eq. 21, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n007",
+      "claim": "Witkin had stated the 1-D property without proof",
+      "sourceQuote": "additional zeroes may appear, but existing ones cannot in",
+      "sourceLocator": "§2, p. 1020",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n008",
+      "claim": "Witkin had stated the uniqueness without proof",
+      "sourceQuote": "above,) the gaussian is the only one guaranteed to satisfy",
+      "sourceLocator": "§2, p. 1020",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n009",
+      "claim": "Third route, Florack et al. (1992): linearity, shift invariance, semigroup with scale invariance",
+      "sourceQuote": "tially by combining the earlier mentioned linearity, shift invariance and semi-group",
+      "sourceLocator": "§4.5, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n010",
+      "claim": "with rotational symmetry and separability",
+      "sourceQuote": "rotational symmetry with separability in Cartesian coordinates, they show that these",
+      "sourceLocator": "§4.5.1, Remark, p. 20",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n012",
+      "claim": "smooths less across strong gradients",
+      "sourceQuote": "monotonically decreasing function with g ( 0 ) = 1 (see",
+      "sourceLocator": "§IV",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "n014",
+      "claim": "Non-enhancement: maxima do not rise, minima do not fall; holds in 1-D and 2-D",
+      "sourceQuote": "function of the space coordinates only) then its value must not increase when the scale",
+      "sourceLocator": "§4.8, p. 24",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n015",
+      "claim": "Causality holds in 1-D and 2-D for the Gaussian family",
+      "sourceQuote": "scale-space representation must satisfy the di",
+      "sourceLocator": "§4.2, p. 16",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n016",
+      "claim": "No new extrema: holds in 1-D",
+      "sourceQuote": "signals, and observed that new local extrema cannot be created in this family. Since",
+      "sourceLocator": "§4.1, p. 12",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n017",
+      "claim": "No new extrema: does not hold in 2-D",
+      "sourceQuote": "higher dimensions, since in two (and higher) dimensions there are no non-trivial",
+      "sourceLocator": "§4.4, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n018",
+      "claim": "A narrow ridge from a high hill to a lower one, so that the lower top is not a maximum; blurring erodes the ridge first and the lower hill becomes a maximum",
+      "sourceQuote": "faster than the hills. After a while it has eroded so much that the lower",
+      "sourceLocator": "§4.4, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n021",
+      "claim": "Witkin introduced the term for a 1-D signal smoothed by Gaussians of every width",
+      "sourceQuote": "profile of constant",
+      "sourceLocator": "§2, Eq. 1, p. 1020",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n022",
+      "claim": "F_xx = 0, F_xxx != 0",
+      "sourceQuote": "terms of the scale-space image, the inflections at all values",
+      "sourceLocator": "§2, Eq. 2, p. 1020",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n023",
+      "claim": "Zero-crossings of F_xx form arches; no arch is closed at its fine end",
+      "sourceQuote": "arches, closed above, but open below. The restriction that",
+      "sourceLocator": "§3, p. 1020",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n024",
+      "claim": "Identity: all points of one contour are taken to come from one event",
+      "sourceQuote": "lying on a common zero-contour in scale space, arise from",
+      "sourceLocator": "§3, p. 1020",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n025",
+      "claim": "Localisation: the position of the contour as sigma -> 0",
+      "sourceQuote": "tion, that the true location of an event giving rise to a",
+      "sourceLocator": "§3, p. 1020",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n026",
+      "claim": "Splitting, generally into three",
+      "sourceQuote": "occurs splits into three subintervals. In general, each undis-",
+      "sourceLocator": "§4, p. 1021",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n027",
+      "claim": "Tree: each interval is a node with an extent in x and a range of scales; children are the sub-intervals",
+      "sourceQuote": "whose offspring represent the smaller intervals into which I",
+      "sourceLocator": "§4, p. 1021",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n028",
+      "claim": "Stability: the range of scales over which an interval survives",
+      "sourceQuote": "over which the interval exists, its stability over scale changes.",
+      "sourceLocator": "§5, p. 1021",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n029",
+      "claim": "Witkin reports informally that stable intervals match what observers see, without a measured comparison",
+      "sourceQuote": "We have observed empirically a marked correspondence be-",
+      "sourceLocator": "§5, p. 1021",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n031",
+      "claim": "Marr and Hildreth: in 1-D the second derivative of a Gaussian is, up to a constant factor, the limit of a difference of two Gaussians",
+      "sourceQuote": "is the limit of the po function as",
+      "sourceLocator": "p. 210; App. B, pp. 215-216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "n032",
+      "claim": "Width ratio of about 1.6 as an engineering compromise",
+      "sourceQuote": "and the other inhibitory, the optimal choice on engineering grounds for",
+      "sourceLocator": "p. 210; App. B, p. 216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "n035",
+      "claim": "Koenderink (§5) derives from an accuracy argument that levels have to be spaced logarithmically in t",
+      "sourceQuote": "Thus you need a logarithmic spacing of sample",
+      "sourceLocator": "§5, p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "n036",
+      "claim": "marr-hildreth-edge-detector: zero-crossings at several widths, combined where they coincide across adjacent widths",
+      "sourceQuote": "adjacent sizes coincide, they can be taken together. If they do not, they probably",
+      "sourceLocator": "p. 202",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "n037",
+      "claim": "Reference: Witkin, IJCAI 1983, 1019-1022",
+      "sourceQuote": "ltering\", in Proc. 8th Int. Joint Conf. Art. Intell., (Karlsruhe,",
+      "sourceLocator": "References",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n038",
+      "claim": "Reference: Koenderink, Biological Cybernetics 50(5):363-370, 1984",
+      "sourceQuote": "Biol. Cybern. 50, 363-370 (1984)",
+      "sourceLocator": "p. 363",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "n039",
+      "claim": "Called the first proof of the necessity of Gaussian smoothing by Lindeberg (§4.2)",
+      "sourceQuote": "scale-space representation was given by Koenderink (1984), who also gave a formal",
+      "sourceLocator": "§4.2, p. 15",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "n040",
+      "claim": "Its closing note credits an earlier 1-D theorem, learned from Witkin",
+      "sourceQuote": "dimensional images, was brought to my attention by",
+      "sourceLocator": "Note, p. 370",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "n041",
+      "claim": "Reference: Marr and Hildreth, Proc. R. Soc. Lond. B 207:187-217, 1980",
+      "sourceQuote": "Lond. B 207, 187-217 (1980)",
+      "sourceLocator": "References",
+      "sourceId": "koenderink1984-structure-of-images",
       "quoteVerified": true
     }
   ],
@@ -478,6 +726,78 @@
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
       "note": "Check: 2^{1/3} = 1.2599, so a 26% step. Correct."
+    },
+    {
+      "id": "n011",
+      "claim": "Nonlinear equation dL/dt = div(g(|grad L|) grad L) with a decreasing g; no longer a Gaussian convolution",
+      "sourceQuote": "Consider the anisotropic diffusion equation",
+      "sourceLocator": "Eq. 3, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "With c = g(|grad I|), §IV. Constant g gives back the linear equation; a g that depends on L makes the map nonlinear, so it is not a convolution."
+    },
+    {
+      "id": "n013",
+      "claim": "In 2-D the third property does not follow from the first two",
+      "sourceQuote": "The property that new local extrema can be created with increasing scale is inherent in two and",
+      "sourceLocator": "§4.4, p. 18",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "The Gaussian family satisfies causality and non-enhancement in 2-D, yet extrema can appear. Reworded: the first two were called distinct, although they are equivalent for continuous images."
+    },
+    {
+      "id": "n019",
+      "claim": "Koenderink (1984, p. 366) states that the number cannot increase; this does not hold in 2-D",
+      "sourceQuote": "number of extrema cannot increase, and generally",
+      "sourceLocator": "§4, p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "The statement is in the paper. The counterexample is Lindeberg §4.4 and the run above."
+    },
+    {
+      "id": "n020",
+      "claim": "His derivation of the diffusion equation does not use it",
+      "sourceQuote": "the surface K=A, should point its convex side",
+      "sourceLocator": "§2, pp. 364-365 against §4, p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "The derivation uses the curvature condition at extrema, homogeneity and isotropy; the count comes later and rests on Thom's theorem."
+    },
+    {
+      "id": "n030",
+      "claim": "The paper does not specify sampling, truncation, borders or linking",
+      "sourceQuote": "continuously varying the scale parameter, sweeping out a",
+      "sourceLocator": "§1, p. 1019; whole paper read",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true,
+      "note": "All 4 pages read: none is given."
+    },
+    {
+      "id": "n033",
+      "claim": "This ratio is not SIFT's sigma_0 = 1.6",
+      "sourceQuote": "there is a cost to using a large σ in terms of efficiency, so we have chosen to use σ = 1.6,",
+      "sourceLocator": "§3.3, p. 10",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "One is a ratio of widths, the other a width in pixels; SIFT's ratio is 2^(1/3)."
+    },
+    {
+      "id": "n034",
+      "claim": "Their difference is narrow minus wide, opposite in sign to the DoG above",
+      "sourceQuote": "are the excitatory and inhibitory space constants. Writing",
+      "sourceLocator": "App. B, Eq. 3, p. 216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Excitatory (narrow) minus inhibitory (wide); the page's DoG is L(k sigma) - L(sigma)."
+    },
+    {
+      "id": "n042",
+      "claim": "Prerequisite convolution",
+      "sourceQuote": "L(x, y, σ) = G(x, y, σ) ∗ I(x, y),",
+      "sourceLocator": "§3, p. 5",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "convolution has no prerequisites; perona-malik-diffusion and marr-hildreth-edge-detector point here, no path back. No cycle."
     }
   ],
   "findings": [
@@ -496,7 +816,7 @@
       "resolution": {
         "status": "fixed",
         "ref": "doi:10.1023/A:1008045108935, Eq. 9",
-        "date": "2026-12-22"
+        "date": "2027-01-02"
       }
     },
     {
@@ -514,7 +834,7 @@
       "resolution": {
         "status": "accepted",
         "ref": "derivation",
-        "date": "2026-12-22"
+        "date": "2027-01-02"
       }
     },
     {
@@ -532,25 +852,7 @@
       "resolution": {
         "status": "accepted",
         "ref": "doi:10.1023/B:VISI.0000029664.99615.94",
-        "date": "2026-12-22"
-      }
-    },
-    {
-      "id": "c047",
-      "claim": "Chapter 3 covers image processing.",
-      "location": "References item 4",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Resolved: Crossref 10.1007/978-3-030-34372-9 (Springer, 2022) and chapter 10.1007/978-3-030-34372-9_3 \"Image Processing\", pp. 85-151. The section-level contents could not be read.",
-      "proposedFix": null,
-      "resolution": {
-        "status": "fixed",
-        "ref": "doi:10.1007/978-3-030-34372-9_3",
-        "date": "2026-12-22"
+        "date": "2027-01-02"
       }
     },
     {
@@ -568,10 +870,10 @@
       "resolution": {
         "status": "accepted",
         "ref": "labelled editorial; page label; derivation",
-        "date": "2026-12-22"
+        "date": "2027-01-02"
       }
     }
   ],
   "omissions": [],
-  "runNote": "Targeted re-check of attributions to Lindeberg 1994, now read directly: single six-axiom theorem replaced by the separate axiom sets; anti-aliasing threshold attributed to Lowe; r/sqrt2 restricted to a uniform disc; 'Lindeberg's scale-normalized Laplacian theory' cut; Koenderink entry corrected. Other items carried over from 2026-12-22."
+  "runNote": "Wave 13 revision read in full. Unchanged statements carried over from the ledger of 2027-01-01; all new or reworded statements checked against the cached PDFs, equations and figures on page images."
 }

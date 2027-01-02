@@ -1,0 +1,610 @@
+{
+  "slug": "perona-malik-diffusion",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "6ae5a4234c452ab2c014eccf1ec9bd205d180a96b71a84c769eb9b9c87166364",
+  "sources": [
+    {
+      "id": "perona1990-anisotropic-diffusion",
+      "cacheFile": "docs/papers/.cache/perona1990-anisotropic-diffusion.txt",
+      "cacheHash": "995f8c834efa95c7308db67f5a76e69442ab68d34c6cdacc618cefc8b7011932"
+    },
+    {
+      "id": "perona1990-anisotropic-diffusion",
+      "cacheFile": "docs/papers/.cache/perona1990-anisotropic-diffusion.pdf",
+      "cacheHash": "6939048dbbd97b20e2cf4fdeb26dc79589cdb9783c5de0c784236d14e2709d2b"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.txt",
+      "cacheHash": "1ac1bd9844539d878e950ead3c252b05346238e5b1fbaa48d4f81256f58cd007"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.pdf",
+      "cacheHash": "bf76297e13f6064de7c7af4a02cf1183ddeacfc763e177ccc78206ff6f12b2ca"
+    },
+    {
+      "id": "tomasi1998-bilateral-filter",
+      "cacheFile": "docs/papers/.cache/tomasi1998-bilateral-filter.txt",
+      "cacheHash": "fd37e831fc23c04b8b77d8408ba05fa0fdfeaf4e5441da047e865f6d0c1d0a82"
+    },
+    {
+      "id": "tomasi1998-bilateral-filter",
+      "cacheFile": "docs/papers/.cache/tomasi1998-bilateral-filter.pdf",
+      "cacheHash": "086f8530c42b274b2c4d6bfcf5242f925bd9c8e1cc0cc4bb461b4ff2a558c664"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 40,
+    "derived": 15,
+    "mismatch": 3,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Family I(x,y,t) of decreasing detail with boundaries sharp and in place",
+      "sourceQuote": "gion boundaries should be sharp and coincide with the",
+      "sourceLocator": "§II, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input is the original image, I(x,y,0) = I0",
+      "sourceQuote": "using the original image as the initial condition, and adi-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Edges are taken by thresholding the gradient",
+      "sourceQuote": "Edges detected by thresholding the gradient in Fig. 14.",
+      "sourceLocator": "Fig. 16, p. 636",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Smoothing acts mainly inside regions",
+      "sourceQuote": "This way the diffusion process will mainly take",
+      "sourceLocator": "§III, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "I_t = div(c grad I) = c Lap I + grad c . grad I",
+      "sourceQuote": "Consider the anisotropic diffusion equation",
+      "sourceLocator": "Eq. 3, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "c = g(|grad I|)",
+      "sourceQuote": "function of the magnitude of the gradient of the brightness",
+      "sourceLocator": "Eq. 4, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "g nonnegative, decreasing, g(0) = 1",
+      "sourceQuote": "monotonically decreasing function with g ( 0 ) = 1",
+      "sourceLocator": "§III, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Constant g gives linear diffusion, the Gaussian scale space",
+      "sourceQuote": "1 ) leads to Gaussian blurring (see Fig. 3).",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "g1 = exp(-(s/K)^2), g2 = 1/(1+(s/K)^2)",
+      "sourceQuote": "Different functions were used for g ( ) giving percep-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "g1 favours high-contrast edges, g2 wide regions",
+      "sourceQuote": "functions are different: the first privileges high-contrast",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Maxima and minima on the initial image for nonnegative differentiable c and adiabatic border",
+      "sourceQuote": "maxima may only belong to the initial condition.",
+      "sourceLocator": "Appendix, p. 638",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "The paper derives from it that no spurious detail appears",
+      "sourceQuote": "that no spurious detail should be generated passing from",
+      "sourceLocator": "§II, p. 630; §IV-A, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Gradient not bounded the same way when c varies; slope can increase",
+      "sourceQuote": "IV-B that in fact anisotropic diffusion can increase the",
+      "sourceLocator": "Appendix, p. 638",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The analysed edge is a blurred straight step, I_x > 0",
+      "sourceQuote": "We model an edge as a step function convolved with a",
+      "sourceLocator": "§IV-B, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "I_t = phi'(I_x) I_xx; d/dt I_x = phi'' I_xx^2 + phi' I_xxx",
+      "sourceQuote": "We are interested in looking at the variation in time of",
+      "sourceLocator": "Eqs. 5-6, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "At inflection I_xx = 0, I_xxx < 0; slope rises where phi' < 0",
+      "sourceQuote": "point of inflection corresponds to the point with maximum",
+      "sourceLocator": "§IV-B, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Four nearest-neighbour differences",
+      "sourceQuote": "for the gradient operator) indicates nearest-neighbor dif-",
+      "sourceLocator": "Eq. 8, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Update with four conductances and 0 <= lambda <= 1/4",
+      "sourceQuote": "where 0 IX I 1 / 4 for the numerical scheme to be sta-",
+      "sourceLocator": "Eqs. 7, 10, pp. 632-633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Not the exact discretisation; diagonal tensor g(|Ix|), g(|Iy|)",
+      "sourceQuote": "This scheme is not the exact discretization of (3), but",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Zero coefficient on the border",
+      "sourceQuote": "abatic boundary conditions, i.e., setting the conduction",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Mean grey value kept",
+      "sourceQuote": "the total amount of brightness in the image is preserved.",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "New value between min and max of the pixel and its four neighbours",
+      "sourceQuote": "facts X E [ 0 , 1/41, and c E [ 0 , 11, and defining ( I M ) : ,",
+      "sourceLocator": "Eqs. 11-13, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "K by hand, or the 90 % value of the histogram integral at every iteration",
+      "sourceQuote": "and K was set equal to the 90% value of its integral at",
+      "sourceLocator": "§V, pp. 633-634",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Noise estimator taken from Canny",
+      "sourceQuote": "described by Canny [4]: a histogram of the absolute val-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "More expensive than convolution-based detectors on sequential machines",
+      "sourceQuote": "putationally more expensive than convolution-based de-",
+      "sourceLocator": "§VI-A, p. 635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Diffusion runs as if \"backwards\"; concern called unwarranted; ripples excluded",
+      "sourceQuote": "In our case this concern is unwarranted: the maximum",
+      "sourceLocator": "§IV-B, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Areas with phi' < 0 are observed to shrink quickly",
+      "sourceQuote": "quickly shrink, and the process keeps stable.",
+      "sourceLocator": "§IV-B, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Insufficient when noise gradients exceed edge gradients and the noise level varies",
+      "sourceQuote": "of the noise varies significantly across the image the",
+      "sourceLocator": "§VII, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Varying contrast needs a local K; local estimates suggested",
+      "sourceQuote": "implemented using local contrast and noise estimates.",
+      "sourceLocator": "§VII, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Bilateral: one weighted average, weights fall with distance and value difference",
+      "sourceQuote": "an average of similar and nearby pixel values. In smooth",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "\"inherently iterative\"",
+      "sourceQuote": "differential equations, and are therefore inherently iterative.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Table: bilateral is one pass and may be repeated",
+      "sourceQuote": "for most image processing needs, multiple iterations have",
+      "sourceLocator": "§5, p. 5; Fig. 7",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Table: bilateral parameters are spatial and range widths; extent set by the spatial width",
+      "sourceQuote": "on the desired amount of low-pass filtering. A large",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Table: one weight from the CIE-Lab distance",
+      "sourceQuote": "CIE-Lab color space [16]. This space is based on a large",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Table: evidence of Perona-Malik is visual, against Gaussian smoothing and Canny",
+      "sourceQuote": "edges at comparable scales detected using the Canny detector (convo-",
+      "sourceLocator": "Figs. 10, 12, 15-17",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Table: evidence of the bilateral filter is visual, against ordinary low-pass and per-band filtering",
+      "sourceQuote": "pass filtering (b). Separate bilateral filtering (c) of the red, green, blue",
+      "sourceLocator": "Fig. 6",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation feeds_into kaze (confidence high)",
+      "sourceQuote": "3.1 Perona and Malik Diffusion Equation",
+      "sourceLocator": "§3.1, p. 217",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Caution of kaze: both conductances, smoothed gradient, implicit splitting",
+      "sourceQuote": "where the luminance function",
+      "sourceLocator": "§§3.1-3.2, pp. 217-218",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "relation compared_with bilateral-filter (confidence medium)",
+      "sourceQuote": "In this paper, we propose a noniterative scheme for edge",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Prerequisites image-denoising, scale-space, image-gradient",
+      "sourceQuote": "The essential idea of this approach is quite simple:",
+      "sourceLocator": "§I, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "g1: threshold K/sqrt2 = 0.707K, peak 0.429K; g2: threshold K, peak 0.5K",
+      "sourceQuote": "The images in this paper were ob-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "phi1' = (1-2s^2/K^2)exp(-(s/K)^2), zero at K/sqrt2, phi1 = K exp(-1/2)/sqrt2 = 0.4289K. phi2' = (1-(s/K)^2)/(1+(s/K)^2)^2, zero at K, phi2 = K/2. Correct"
+    },
+    {
+      "id": "c026",
+      "claim": "90 % is the figure of this paper",
+      "sourceQuote": "less than 80 percent) will be determined mainly the noise",
+      "sourceLocator": "§VI, p. 689",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Canny uses low percentiles, below 80 percent. The wording of the page is right"
+    },
+    {
+      "id": "c027",
+      "claim": "Procedure and Rust snippet agree with the scheme",
+      "sourceQuote": "The numerical scheme used to obtain the pictures in this",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Compiled as printed. Against an independent arc-flux version in double precision: largest difference 1.3e-5 after 37 steps. Empty, 1x1, one-row and one-column images run; lambda = 0.25 stays in range"
+    },
+    {
+      "id": "c028",
+      "claim": "Float storage, replicated pixels, fixed lambda and step count are choices; replicated pixels give zero flux; K = 0 on a flat image needs a guard",
+      "sourceQuote": "abatic boundary conditions, i.e., setting the conduction",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Replicated neighbour has difference 0. K = 0 on a flat image returned NaN"
+    },
+    {
+      "id": "c029",
+      "claim": "Cost per pixel and step: 4 differences, 4 evaluations, 5 multiplications, 4 additions",
+      "sourceQuote": "neighbor operations (4-8 differences, a function evalua-",
+      "sourceLocator": "§VI-A, p. 635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "4 products g*delta and 1 by lambda; 3 sums and 1 to the pixel"
+    },
+    {
+      "id": "c031",
+      "claim": "For fixed lambda the step count sets the scale; only constant images are stationary for g > 0",
+      "sourceQuote": "facts X E [ 0 , 1/41, and c E [ 0 , 11, and defining ( I M ) : ,",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "At a maximum all terms g*delta are <= 0 and sum to 0, so all neighbours are equal; the grid is connected"
+    },
+    {
+      "id": "c032",
+      "claim": "No data term",
+      "sourceQuote": "original image) are used as the initial condition. In the",
+      "sourceLocator": "§VI-B, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Data enter as the initial condition only"
+    },
+    {
+      "id": "c033",
+      "claim": "No stopping rule, no value of K or lambda for any figure",
+      "sourceQuote": "isotropic diffusion (10. 20. 80 iterations), (c) edges of the same. (d)",
+      "sourceLocator": "Figs. 9-14, pp. 634-635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Captions and text read as images: iteration counts only"
+    },
+    {
+      "id": "c036",
+      "claim": "No existence or uniqueness result",
+      "sourceQuote": "sult of the partial differential equation theory, the maxi-",
+      "sourceLocator": "§IV-A and Appendix",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Whole paper read; only the maximum principle is proved"
+    },
+    {
+      "id": "c037",
+      "claim": "Above 1/4 the maximum principle fails and the constant-conductance case can diverge",
+      "sourceQuote": "where 0 IX I 1 / 4 for the numerical scheme to be sta-",
+      "sourceLocator": "§V, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Weight 1-4 lambda becomes negative. Run on 33x33 at 0.26: diverged; on 3x3 and 4x4 it did not, since the largest eigenvalue there is below 8"
+    },
+    {
+      "id": "c040",
+      "claim": "Isolated pixel 200 above background, K = 10, lambda = 1/4: unchanged after 1000 steps (g1); less than 1 grey level left after 250 steps (g2)",
+      "sourceQuote": "plest estimate of the edge positions, the gradient of the",
+      "sourceLocator": "§III, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Run on 33x33, 65x65 and 129x97: g1 exactly 250; g2 50.70 over 50 after 250 steps"
+    },
+    {
+      "id": "c043",
+      "claim": "No experiment against diffusion in the bilateral paper",
+      "sourceQuote": "popular answer: local image variation is measured at every",
+      "sourceLocator": "§1, p. 1; §§4-6",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "All figures and sections read; diffusion appears in the introduction and in the references only"
+    },
+    {
+      "id": "c049",
+      "claim": "Diffusion keeps the mean grey value, the bilateral filter does not in general; 0, 0, 1 gives 0.333 to 0.306",
+      "sourceQuote": "normalization for the similarity function s depends on the",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "w = exp(-1/2): outputs w/(2+w) = 0.2327 twice and 1/(1+2w) = 0.4519, mean 0.3058. Other runs: skewed noise 19.77 to 18.02, isolated dot 0.0275 to 0.0173. Labelled as derived on the page"
+    },
+    {
+      "id": "c050",
+      "claim": "An isolated pixel passes the bilateral filter, as it passes diffusion with g1",
+      "sourceQuote": "closer to each other than",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Run: 200 above background, range width 10: 200.0 after the filter"
+    },
+    {
+      "id": "c051",
+      "claim": "Neither paper reports an error against ground truth",
+      "sourceQuote": "tually similar results. The images in this paper were ob-",
+      "sourceLocator": "Whole papers",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Both papers read; all evidence is pictures and plots"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c056",
+      "claim": "Before correction: 'under g2 it had vanished after about 250'",
+      "location": "Remarks",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "plest estimate of the edge positions, the gradient of the",
+      "sourceLocator": "§III, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "0.70 grey levels were left after 250 steps. Reworded",
+      "proposedFix": "State what is left",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c057",
+      "claim": "Before correction: above 1/4 'the constant-conductance case diverges'",
+      "location": "Remarks",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "where 0 IX I 1 / 4 for the numerical scheme to be sta-",
+      "sourceLocator": "§V, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Not on very small images. Now \"can diverge\"",
+      "proposedFix": "can diverge",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c058",
+      "claim": "Before correction: cost without the multiplications",
+      "location": "Remarks",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "neighbor operations (4-8 differences, a function evalua-",
+      "sourceLocator": "§VI-A, p. 635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "5 multiplications added",
+      "proposedFix": "Add them",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c059",
+      "claim": "Before correction: bilateral evidence 'against Gaussian low-pass'",
+      "location": "When to choose, table",
+      "verdict": "not-in-source",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": null,
+      "note": "Fig. 6 says \"ordinary low-pass filtering\"; its kernel is not stated",
+      "proposedFix": "ordinary low-pass",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c060",
+      "claim": "Before correction: choice by the mean grey value without support",
+      "location": "When to choose",
+      "verdict": "not-in-source",
+      "category": "derivation",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": null,
+      "note": "True by calculation; now labelled as derived, with the reason and an example",
+      "proposedFix": "Label as derived",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Full verification against the PDF, equations and figures read as page images. Method implemented from the page text and run; printed snippet compiled and run. Mismatch and not-in-source items describe the page before the correction; the edited lines were checked again."
+}

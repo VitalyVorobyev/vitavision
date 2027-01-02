@@ -1,0 +1,1020 @@
+{
+  "slug": "image-denoising",
+  "kind": "concept",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "490b4aac3b1f3c1a61d83e8224124295f974884237290d3d10ee4554c4dddd4a",
+  "sources": [
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.txt",
+      "cacheHash": "541f122eb5d760630d6b23440e1f66fb8969180fe39fa44d8e11d2fe08322a5f"
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.pdf",
+      "cacheHash": "6c5d67f2ad36e4fabd9ff21e66e27fc759720233e967c8f9fff9a9203a8d03d1"
+    },
+    {
+      "id": "buades2011-nlm-ipol",
+      "cacheFile": "docs/papers/.cache/buades2011-nlm-ipol.txt",
+      "cacheHash": "1416d5dcc406f45a353f65fbf3548d72236c55cad0ca675f9dd24fe0ffbea93c"
+    },
+    {
+      "id": "buades2011-nlm-ipol",
+      "cacheFile": "docs/papers/.cache/buades2011-nlm-ipol.pdf",
+      "cacheHash": "752ea0bb9cd47333b8e692862b7c20e6af6744e5aa76abb1e0a9833a6b5a64e1"
+    },
+    {
+      "id": "perona1990-anisotropic-diffusion",
+      "cacheFile": "docs/papers/.cache/perona1990-anisotropic-diffusion.txt",
+      "cacheHash": "995f8c834efa95c7308db67f5a76e69442ab68d34c6cdacc618cefc8b7011932"
+    },
+    {
+      "id": "perona1990-anisotropic-diffusion",
+      "cacheFile": "docs/papers/.cache/perona1990-anisotropic-diffusion.pdf",
+      "cacheHash": "6939048dbbd97b20e2cf4fdeb26dc79589cdb9783c5de0c784236d14e2709d2b"
+    },
+    {
+      "id": "rudin1992-total-variation",
+      "cacheFile": "docs/papers/.cache/rudin1992-total-variation.txt",
+      "cacheHash": "12ad73ca1b28dd325168dac7d59c62f76d0021dbc005b6b871b4e1c61d73bac3"
+    },
+    {
+      "id": "rudin1992-total-variation",
+      "cacheFile": "docs/papers/.cache/rudin1992-total-variation.pdf",
+      "cacheHash": "aaf7ae77a74f5a520c124338d07085765714fe32c379293027224b54043f7862"
+    },
+    {
+      "id": "tomasi1998-bilateral-filter",
+      "cacheFile": "docs/papers/.cache/tomasi1998-bilateral-filter.txt",
+      "cacheHash": "fd37e831fc23c04b8b77d8408ba05fa0fdfeaf4e5441da047e865f6d0c1d0a82"
+    },
+    {
+      "id": "tomasi1998-bilateral-filter",
+      "cacheFile": "docs/papers/.cache/tomasi1998-bilateral-filter.pdf",
+      "cacheHash": "086f8530c42b274b2c4d6bfcf5242f925bd9c8e1cc0cc4bb461b4ff2a558c664"
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.txt",
+      "cacheHash": "a9e99cc61cd1b1282ce269ae164b7f7260ed3c961d845969d3d983cf78c4efb2"
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.pdf",
+      "cacheHash": "c4002eb4bef308dc4cecb79dd276011f08a252c62ad72a3c7925eb68af59faa5"
+    },
+    {
+      "id": "he2013-guided-filter",
+      "cacheFile": "docs/papers/.cache/he2013-guided-filter.txt",
+      "cacheHash": "6946c976675e18dafb4b55f79244e8c7a39bb614342e8c2c285aeb50ae5f3d3c"
+    },
+    {
+      "id": "he2013-guided-filter",
+      "cacheFile": "docs/papers/.cache/he2013-guided-filter.pdf",
+      "cacheHash": "3c2cf1949edc72aec0d4541ca76a9b2e1d8a85d37b52081d08a1f98ea0fd65da"
+    },
+    {
+      "id": "zhang2017-dncnn",
+      "cacheFile": "docs/papers/.cache/zhang2017-dncnn.txt",
+      "cacheHash": "2c6399234fd37c31556e11a6f539d63d08944b51a65fdab09ff1c94e83643a50"
+    },
+    {
+      "id": "zhang2017-dncnn",
+      "cacheFile": "docs/papers/.cache/zhang2017-dncnn.pdf",
+      "cacheHash": "b18e48b3d041730b993dcc692c9e3de9524ba131d798a70a1556319066f804bc"
+    },
+    {
+      "id": "koenderink1984-structure-of-images",
+      "cacheFile": "docs/papers/.cache/koenderink1984-structure-of-images.txt",
+      "cacheHash": "9644851cf4e963ec6c2e826da57a44f95a52df797c14f1efb35c0082ed2d0fc9"
+    },
+    {
+      "id": "koenderink1984-structure-of-images",
+      "cacheFile": "docs/papers/.cache/koenderink1984-structure-of-images.pdf",
+      "cacheHash": "da9fde10c1d120d30f9d4f50d54719f5c5220ca46f8aaab1dae864f49577ca23"
+    },
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.txt",
+      "cacheHash": "946853ba492abc29ae4c4f02c310f573448f5c02f9f43fd1cb11c13b36ceaff6"
+    },
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.pdf",
+      "cacheHash": "777967d687b2d3ae04352d51a9df25874b1492a1bbef7eddbda6c4017d946acc"
+    },
+    {
+      "id": "forstner1987-fast-operator",
+      "cacheFile": "docs/papers/.cache/forstner1987-fast-operator.txt",
+      "cacheHash": "209d82e872464b5201d07b49ddccb4339844375b0414f94a603ae0c4f279d805"
+    },
+    {
+      "id": "forstner1987-fast-operator",
+      "cacheFile": "docs/papers/.cache/forstner1987-fast-operator.pdf",
+      "cacheHash": "94a22c3adc1957066b4bd226ccaefb41620f690de2a946f95fa3cf04e8c98bd2"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.txt",
+      "cacheHash": "4659ca48cd2b5cf0a75644bb1377b7fdb5117d0fd83cbdf35740e89237981610"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.pdf",
+      "cacheHash": "e2351135040b271021dc2deb1129014f83110bb8df824648aa4826c46386927f"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.txt",
+      "cacheHash": "92f15c7e11161a954ea6e9d1a0532a218e9e07702e18a2b0a1eba9ede938cab7"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.pdf",
+      "cacheHash": "59ed6739077782d7dc3897a355d6356eb44c49ae31e94f50714c18e70285d34b"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.txt",
+      "cacheHash": "1ac1bd9844539d878e950ead3c252b05346238e5b1fbaa48d4f81256f58cd007"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.pdf",
+      "cacheHash": "bf76297e13f6064de7c7af4a02cf1183ddeacfc763e177ccc78206ff6f12b2ca"
+    },
+    {
+      "id": "newcombe2011-kinectfusion",
+      "cacheFile": "docs/papers/.cache/newcombe2011-kinectfusion.txt",
+      "cacheHash": "3d2a30909ca6b8f83e2c5d716ad35d39e1885dafbe6d580dad809ef537c48d94"
+    },
+    {
+      "id": "newcombe2011-kinectfusion",
+      "cacheFile": "docs/papers/.cache/newcombe2011-kinectfusion.pdf",
+      "cacheHash": "19ebf6d57456eb5321ebde55bd324451ea65ad7348e5f70fc26b1ffff113d1b0"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 73,
+    "derived": 28,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "v(i) = u(i) + n(i): additive noise model",
+      "sourceQuote": "v(i) = u(i) + n(i),",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Every denoising method adds an assumption about the clean image",
+      "sourceQuote": "on some explicit or implicit assumptions about the true (noise-",
+      "sourceLocator": "Sec. I",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Noise model table: ROF additive, white, zero mean, sigma known in advance",
+      "sourceQuote": "This constraint signifies the fact that the white",
+      "sourceLocator": "Eqs. 2.1, 2.3b-c",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Noise model table: bilateral none; intensity-dependent similarity because noise grows with intensity",
+      "sourceQuote": "increases with image intensity, an intensity-dependent ver-",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Noise model table: NLM additive white Gaussian, variance sigma^2",
+      "sourceQuote": "a gaussian white noise. In that case, n(i) are i.i.d. gaussian",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Noise model table: BM3D additive white Gaussian, sigma known",
+      "sourceQuote": "mean Gaussian noise with variance",
+      "sourceLocator": "Sec. III",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Noise model table: guided filter none; input split into output plus unwanted components",
+      "sourceQuote": "as the input p subtracting some unwanted components n",
+      "sourceLocator": "Eq. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Noise model table: DnCNN AWGN, one level or levels 0 to 55",
+      "sourceQuote": "ing, we set the range of the noise levels as σ ∈ [0, 55], and",
+      "sourceLocator": "Sec. IV-A",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "2.85 s BM3D and 4.11 s blind DnCNN on one CPU, 512 x 512",
+      "sourceQuote": "512×512        2.85",
+      "sourceLocator": "Table IV",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Gaussian row: no sigma, kernel width, blurs edges and texture",
+      "sourceQuote": "convolution is optimal in ﬂat parts of the image but edges",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Perona-Malik row: four neighbours, conductance, K, step",
+      "sourceQuote": "neighbor operations (4-8 differences, a function evalua-",
+      "sourceLocator": "Sec. VI-A, Eqs. 7-10",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Perona-Malik row: cost 4 to 8 differences and sums with function evaluations or look-ups",
+      "sourceQuote": "tion or a table look-up, and 4-8 sums) iterated over the",
+      "sourceLocator": "Sec. VI-A",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Perona-Malik row: keeps the mean",
+      "sourceQuote": "the total amount of brightness in the image is preserved.",
+      "sourceLocator": "Sec. V",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Perona-Malik row: insufficient when noise gradients exceed edge gradients and the noise level varies",
+      "sourceQuote": "the noise is greater than that of the edges, and the level",
+      "sourceLocator": "Sec. VII",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "ROF row: needs sigma; residual constraint; no run time",
+      "sourceQuote": "that the standard deviation of the noise n(x, y) is",
+      "sourceLocator": "Eq. 2.3c",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "ROF row: smooths along level lines, blurred curved edges move",
+      "sourceQuote": "moves each level curve of u normal to itself with",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "ROF row: detail is lost when the data weight is small",
+      "sourceQuote": "ture can be over smoothed if λ is too small.",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Bilateral row: cost twice a nonseparable filter of the same size",
+      "sourceQuote": "as expensive as a nonseparable domain filter of the same",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Bilateral row: artificial shocks",
+      "sourceQuote": "grey level values in a single pixel is not so robust when",
+      "sourceLocator": "Sec. 2.4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Bilateral row: gradient reversal",
+      "sourceQuote": "may suffer from “gradient reversal” artifacts. The reason is",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "NLM row: 21 x 21 window, 7 x 7 patch, about 49 x 441 operations per pixel",
+      "sourceQuote": "of the algorithm is about 49 × 441 × N 2 .",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "BM3D row: groups of similar blocks shrunk in a 3-D transform domain; detail shared and features unique to a block",
+      "sourceQuote": "at the same time it preserves the essential unique features of",
+      "sourceLocator": "Abstract",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "BM3D row: PSNR drops sharply near sigma = 40 with the low-noise settings",
+      "sourceQuote": "The effect of this is the sharp drop of the output-PSNR observed for two",
+      "sourceLocator": "Sec. III footnote 2, Fig. 9",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "BM3D row: 4.1 s, 256 x 256 grey, sigma <= 40, 1.5 GHz Celeron M, Matlab",
+      "sourceQuote": "256 256 grayscale image       0.7 sec      4.1 sec     5.8 sec",
+      "sourceLocator": "Table I",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Guided row: 40 ms per megapixel, self-guided grey, C++, one core, 3.0 GHz Core i7",
+      "sourceQuote": "Intel core i7 3.0 GHz CPU and 8 GB RAM. The",
+      "sourceLocator": "Sec. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Guided row: halos",
+      "sourceQuote": "of other explicit filters—it may exhibit halos near some",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "DnCNN row: 35 x 35 at depth 17, 41 x 41 at depth 20",
+      "sourceQuote": "to 35 × 35 with the corresponding depth of 17. For other",
+      "sourceLocator": "Sec. III-A",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "DnCNN row: behind BM3D on Barbara",
+      "sourceQuote": "BM3D [2]         29.45      32.85     30.16       28.56     29.25    28.42     28.93    32.07     30.71",
+      "sourceLocator": "Table III",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "DnCNN row: 512 x 512 blind, 0.060 s Titan X, 4.11 s i7-5820K",
+      "sourceQuote": "3.41 / 0.051   4.11 / 0.060",
+      "sourceLocator": "Table IV",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "A wide class of methods denoises by averaging (Buades et al. 2005); the extension to all methods is the page's",
+      "sourceQuote": "share the same basic remark : denoising is achieved by ave-",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "He et al. use the matrix form for the bilateral and guided filters and class total variation as non-average",
+      "sourceQuote": "2.3 Nonaverage Filters",
+      "sourceLocator": "Secs. 2.3, 3, Eqs. 1-2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Koenderink derives the diffusion equation from causality and from homogeneity and isotropy; t = s^2/2",
+      "sourceQuote": "hypothesis at this point: homogeneity and isotropy.",
+      "sourceLocator": "pp. 364-365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Bilateral weight is the product of spatial and range Gaussians with the factor 1/2",
+      "sourceQuote": "Gaussian functions",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Perona-Malik step as a mean of five values, nonnegative for lambda <= 1/4",
+      "sourceQuote": "It is possible to verify that, whatever the choice of the",
+      "sourceLocator": "Eqs. 7, 8, 11-13",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "NLM weights and estimate over the search window",
+      "sourceQuote": "estimated value N L[v](i), for a pixel i, is computed as a",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "BM3D: 3-D transform, hard threshold, then Wiener",
+      "sourceQuote": "three successive steps: 3D transformation of a group, shrinkage",
+      "sourceLocator": "Abstract",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Elementwise averaging is biased unless the blocks are identical",
+      "sourceQuote": "become biased. The bias error can account for the largest share",
+      "sourceLocator": "Sec. II-C",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "DnCNN predicts the noise and subtracts it",
+      "sourceQuote": "further explain the rationale of residual learning formulation",
+      "sourceLocator": "Sec. III",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Method noise u - D_h u, without added noise",
+      "sourceQuote": "Then, we deﬁne the method noise as the image difference",
+      "sourceLocator": "Definition 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Gaussian method noise -h^2 Laplacian(u) + o(h^2), kernel exp(-|x|^2/4h^2)",
+      "sourceQuote": "u − Gh ∗ u = −h2 ∆u + o(h2 ),",
+      "sourceLocator": "Theorem 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Directional filter method noise -h^2|Du|curv(u)/2",
+      "sourceQuote": "u(x) − AFh u(x) = − h2 |Du|curv(u)(x) + o(h2 ),",
+      "sourceLocator": "Theorem 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Total variation method noise -curv(D_h u)/(2 lambda); an exact formula, not a leading term",
+      "sourceQuote": "u(x) − TVFλ (u)(x) = −",
+      "sourceLocator": "Theorem 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "NLM method noise shows no noticeable geometrical structures, one image by eye",
+      "sourceQuote": "present any noticeable geometrical structures. Figure 2 ex-",
+      "sourceLocator": "Sec. 5, Fig. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "MSE and PSNR with peak 255; colour mean over three channels",
+      "sourceQuote": "images is computed using the standard formula",
+      "sourceLocator": "Secs. VI-A, VI-B",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "ROF signal-to-noise ratio is a ratio of variances; judged by eye",
+      "sourceQuote": "Signal to noise ratio (SNR) is defined by:",
+      "sourceLocator": "Eq. 3.1",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "MSE needs no visual judgement, is not computable on a real problem, and a small one does not assure visual quality",
+      "sourceQuote": "rely on any visual interpretation. However, this error is not",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "BM3D at sigma 25: BSD68 mean 28.57",
+      "sourceQuote": "σ = 25      28.57",
+      "sourceLocator": "Table II",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "BM3D at sigma 25: Cameraman 29.45, Lena 32.07, 12-image mean 29.97; span 3.5 dB",
+      "sourceQuote": "28.93    32.07     30.71    29.90   29.61    29.71     29.969",
+      "sourceLocator": "Table III",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "BM3D on Cameraman at sigma 50: 25.84 dB in Dabov et al., 26.13 dB in Zhang et al.",
+      "sourceQuote": "50 / 14.16    25.84",
+      "sourceLocator": "Table III",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Table II values of BM3D, DnCNN-S, DnCNN-B at 15, 25, 50",
+      "sourceQuote": "σ = 50      25.62",
+      "sourceLocator": "Table II",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "MSE table Lena and Baboon",
+      "sourceQuote": "Lena        120    114    110      129      68",
+      "sourceLocator": "Table 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Yaroslavsky: fixed spatial neighbourhood; in practice no difference from the bilateral filter",
+      "sourceQuote": "tice, there is no difference between YNFh,ρ and SNFh,ρ . If",
+      "sourceLocator": "Sec. 2.4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Total variation defined in the weighted form",
+      "sourceQuote": "as the solution of the minimization problem",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "He et al.: guided against bilateral by examples and run time",
+      "sourceQuote": "40 ms/Mp. As a comparison (see Table 2), the O(N) time",
+      "sourceLocator": "Secs. 4, 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "Perona-Malik against Gaussian smoothing and Canny by eye",
+      "sourceQuote": "value (see Figs. 9-14), or using the “noise estimator”",
+      "sourceLocator": "Sec. V, Figs. 3, 12, 15",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Rudin et al. against a Wiener filter by eye",
+      "sourceQuote": "using a Weiner filter where the power spectrum",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Dabov et al. discuss NLM in words and do not measure it",
+      "sourceQuote": "to a zero-order polynomial approximation. Its effectiveness",
+      "sourceLocator": "Sec. VII; Fig. 4 legend",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Perona-Malik steepens above the flux peak, flattens below; position kept at every scale, shown without an error",
+      "sourceQuote": "of images at different scales since shape and position are",
+      "sourceLocator": "Secs. IV-B, VII",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "Total variation maintains straight edges",
+      "sourceQuote": "As in the anisotropic case, straight edges are maintained",
+      "sourceLocator": "Sec. 2.3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "Bilateral reverses the gradient of a detail layer at a soft edge",
+      "sourceQuote": "signal, the gradient reversal artifact on the edge appears.",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c085",
+      "claim": "Self-guided filter: no gradient reversal per window, approximately after averaging",
+      "sourceQuote": "model (4), it is guaranteed to not have gradient reversal in the",
+      "sourceLocator": "Sec. 3.4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "2011 rule: offset 2 sigma^2 clipped at zero, centre takes the largest other weight",
+      "sourceQuote": "The weight of the reference pixel p in the average is set to the maximum of the weights in",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "2011 grey parameters: h 0.40 to 0.30 sigma, patches 3 to 11, windows 21 and 35",
+      "sourceQuote": "75 < σ ≤ 100       11 × 11      35 × 35     0.30σ",
+      "sourceLocator": "Table 1",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c091",
+      "claim": "The histogram rule sets K, not sigma",
+      "sourceQuote": "described by Canny [4]: a histogram of the absolute val-",
+      "sourceLocator": "Sec. V",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "Perona-Malik border flux zero",
+      "sourceQuote": "coefficient to zero at the boundaries of the image. A con-",
+      "sourceLocator": "Sec. V",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "TV evolution: small step, no value of the bound; undefined in flat areas",
+      "sourceQuote": "A step size restriction is imposed for stability:",
+      "sourceLocator": "Eq. 2.9d",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "TV-L1 solves an ROF-type problem per flow component",
+      "sourceQuote": "This is the total variation based image denoising model of Rudin, Osher and",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c096",
+      "claim": "Classic+NL: ROF structure-texture split",
+      "sourceQuote": "[34] and apply the Rudin-Osher-Fatemi (ROF) structure",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c097",
+      "claim": "Classic+NL: non-local term with position, colour and occlusion weights",
+      "sourceQuote": "cording to their spatial distance, their color-value distance,",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c098",
+      "claim": "KAZE: nonlinear diffusion of the Perona-Malik type, smoothed gradient",
+      "sourceQuote": "our knowledge, this paper is the first one that exploits nonlinear diffusion filtering in",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c099",
+      "claim": "KinectFusion: bilateral filter on raw depth; raw depth fused",
+      "sourceQuote": "reference k. We apply a bilateral filter [27] to the raw depth map to",
+      "sourceLocator": "Sec. 3.1",
+      "sourceId": "newcombe2011-kinectfusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c100",
+      "claim": "Marr-Hildreth begins with Gaussian smoothing",
+      "sourceQuote": "This condition will be approximately true in smoothed images, and in the rest",
+      "sourceLocator": "Sec. 2",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c101",
+      "claim": "Canny begins with Gaussian smoothing",
+      "sourceQuote": "nitude of a Gaussian-smoothed image. We extend this simple detector",
+      "sourceLocator": "Abstract",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c003",
+      "claim": "Noise model table: Perona-Malik none",
+      "sourceQuote": "scheme that we have described proves insufficient to ob-",
+      "sourceLocator": "Sec. VII",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "Paper read in full: noise is discussed (Sec. VII) but no model is stated."
+    },
+    {
+      "id": "c010",
+      "claim": "None of the papers measures an error on signal-dependent sensor noise",
+      "sourceQuote": "that v is additive white Gaussian noise (AWGN) with standard",
+      "sourceLocator": "Sec. I",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "Text of the method papers searched; error tables are Buades Table 1, Dabov Tables II-IV, Zhang Tables II-V, all with added white Gaussian noise (or super-resolution/JPEG tasks)."
+    },
+    {
+      "id": "c013",
+      "claim": "Gaussian row: two 1-D passes linear in s; keeps the mean and an isolated straight step; moves curved edges",
+      "sourceQuote": "convolution of the image by a linear symmetric kernel. The",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Separable kernel of length proportional to s; position statements checked numerically (see the edge items)."
+    },
+    {
+      "id": "c021",
+      "claim": "ROF row: small regions lose contrast (derived)",
+      "sourceQuote": "Theorem 3 The method noise of the Total Variation mini-",
+      "sourceLocator": "Theorem 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Disc of radius R: curvature 2/R spread over the disc, loss 1/(lambda R)."
+    },
+    {
+      "id": "c025",
+      "claim": "Bilateral row: no rule linking the widths to the noise; impulse noise stays",
+      "sourceQuote": "as expensive as a nonseparable domain filter of the same",
+      "sourceLocator": "Secs. 2.1, 4, 7",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "The paper chooses widths by the desired amount of combination and calls its values 'to some extent arbitrary'. An isolated value far from all neighbours gets weights near zero."
+    },
+    {
+      "id": "c027",
+      "claim": "NLM row: with 2005 weights, a pixel whose patch distances are far above h is hardly changed (derived)",
+      "sourceQuote": "large Euclidean distances lead to nearly zero weights acting",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Self-weight 1, all others near 0."
+    },
+    {
+      "id": "c033",
+      "claim": "Guided row: noise next to strong edges stays when self-guided (derived)",
+      "sourceQuote": "Fig. 3. A 1D example of an ideal step edge. For a window that exactly",
+      "sourceLocator": "Sec. 3.2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "a = var/(var+eps) is near 1 in every window that contains the edge; agrees with the run on the bilateral-filter page."
+    },
+    {
+      "id": "c039",
+      "claim": "Weights sum to 1 for Gaussian, bilateral, NLM, guided filter and one Perona-Malik step",
+      "sourceQuote": "conditions 0 ≤ w(i, j) ≤ 1 and",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Row sums follow from the definitions; guided kernel sums to 1 (He et al. Sec. 3.3)."
+    },
+    {
+      "id": "c040",
+      "claim": "ROF and BM3D are not weighted averages of input samples; linear only with data-dependent quantities fixed",
+      "sourceQuote": "to a zero-order polynomial approximation. Its effectiveness",
+      "sourceLocator": "Sec. VII",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Qualification added. Dabov et al. set their estimate apart from weighted means."
+    },
+    {
+      "id": "c043",
+      "claim": "Guided filter fits q = aI + b per window and averages a and b; kernel sums to 1 and can be negative",
+      "sourceQuote": "given beforehand according to the application, and they can",
+      "sourceLocator": "Eqs. 4-11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Kernel Eq. 11 read on the page image; negative for (I_i-mu)(I_j-mu) < -(var+eps)."
+    },
+    {
+      "id": "c045",
+      "claim": "ROF steady state: weighted mean of own input value and neighbouring output values, weights mu and reciprocal gradient norms, mu > 0",
+      "sourceQuote": "As t increases, we approach a denoised version",
+      "sourceLocator": "Eq. 2.5a",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "(mu + sum 1/norm) u = mu v + sum u_nb/norm; eliminating the neighbours gives a nonnegative matrix with row sums 1 (checked numerically)."
+    },
+    {
+      "id": "c048",
+      "claim": "With fixed shrinkage each block estimate is linear in the group; coefficients can be negative and need not sum to 1 (derived)",
+      "sourceQuote": "three successive steps: 3D transformation of a group, shrinkage",
+      "sourceLocator": "Secs. III-A, III-B",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "T^-1 W T with Wiener factor below 1 on the DC term has row sums below 1; negative entries for a two-block Haar example."
+    },
+    {
+      "id": "c051",
+      "claim": "Output variance sigma^2 sum W^2 for fixed weights; 1/(4 pi s^2) for s >= 1",
+      "sourceQuote": "an average of the colors of nearby pixels. The variance law in probability theory ensures that if nine",
+      "sourceLocator": "Sec. 1",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Sampled Gaussian: ratio to 1/(4 pi s^2) is 1.0002 at s = 1, 1.0000 from 1.5, 1.29 at 0.5."
+    },
+    {
+      "id": "c056",
+      "claim": "The directional filter is not the Perona-Malik equation; no formula for the neighbourhood filter or NLM",
+      "sourceQuote": "in the direction orthogonal to Du(x). The idea of such ﬁlter",
+      "sourceLocator": "Secs. 2.2, 2.4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "The paper refers to [3] for the neighbourhood filter."
+    },
+    {
+      "id": "c059",
+      "claim": "24.61, 20.17 and 14.15 dB for unclipped noise of 15, 25, 50",
+      "sourceQuote": "15 / 24.61    31.91",
+      "sourceLocator": "Table III",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "20 log10(255/sigma)."
+    },
+    {
+      "id": "c064",
+      "claim": "BM3D against DnCNN means below 0.7 dB at sigma 25",
+      "sourceQuote": "29.23            29.16",
+      "sourceLocator": "Tables II, III",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "0.66/0.59 on BSD68, 0.467/0.393 on the 12 images."
+    },
+    {
+      "id": "c066",
+      "claim": "Noisy-input values such as 8.14 dB at sigma 100 agree with unclipped noise (derived); clipping not stated",
+      "sourceQuote": "100 / 8.14    22.81",
+      "sourceLocator": "Table III",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "20 log10(2.55) = 8.13. No statement on clipping or rounding in either text."
+    },
+    {
+      "id": "c075",
+      "claim": "No paper of the seven methods reports an error of edge or corner position",
+      "sourceQuote": "and the NL-means algorithm under three well deﬁned cri-",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Text of the seven papers and of the 2011 article searched for localisation, displacement and position terms; criteria are visual quality, MSE/PSNR, method noise, run time."
+    },
+    {
+      "id": "c076",
+      "claim": "Straight antisymmetric edge: zero-crossing kept by a symmetric kernel; gradient maximum kept for a (blurred) step",
+      "sourceQuote": "convolution of the image by a linear symmetric kernel. The",
+      "sourceLocator": "Sec. 2.1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Odd profile convolved with an even kernel stays odd, so the second derivative vanishes at the midpoint."
+    },
+    {
+      "id": "c077",
+      "claim": "Laplacian = f_nunu + kappa f_nu with kappa = div nu",
+      "sourceQuote": "be detected by convolving the image with the operator",
+      "sourceLocator": "Secs. 2, 3",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Checked on the disc: kappa = -1/r for the inward gradient. Symbol renamed, since n is the noise."
+    },
+    {
+      "id": "c078",
+      "claim": "Disc: gradient maximum s^2/(2R) inside, Laplacian zero s^2/(2R) outside; 0.1 px at R = 20, s1 = 2",
+      "sourceQuote": "be detected by convolving the image with the operator",
+      "sourceLocator": "Secs. 2, 3",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Numerical: R=20,s=2: -0.0997/+0.1003; R=20,s=4: -0.395/+0.404; R=20,s=10: -1.92/+2.69, so the condition R >> s is needed."
+    },
+    {
+      "id": "c079",
+      "claim": "Blurred single corner located inside the vertex, X-junction free of bias",
+      "sourceQuote": "precise location of distinct points, corners and centres of circular",
+      "sourceLocator": "Abstract",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Consistent with the calculation on the linked Forstner page; symmetry argument for the X-junction."
+    },
+    {
+      "id": "c082",
+      "claim": "Ideal disc: contrast lowered by 1/(lambda R), boundary in place (derived)",
+      "sourceQuote": "Theorem 3 The method noise of the Total Variation mini-",
+      "sourceLocator": "Theorem 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Certificate: z = -(r/R) inside, -(R/r) outside, |z| <= 1. Radial numerical solution R = 10, lambda = 0.5: drop 0.200, edge unmoved."
+    },
+    {
+      "id": "c084",
+      "claim": "sigma_r of half the step height moves both sides by about 10 % of the step, sigma_d = 5",
+      "sourceQuote": "as expensive as a nonseparable domain filter of the same",
+      "sourceLocator": "Sec. 2.1 (filter definition)",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Calculated: 10.3 % for 50 of 100 with half-width 11; 0.03 % at 25. Agrees with the bilateral-filter page."
+    },
+    {
+      "id": "c086",
+      "claim": "sigma, h, sigma_r, K in intensity units; BM3D thresholds squared differences per pixel, 0-255",
+      "sourceQuote": "15 / 24.61    31.91",
+      "sourceLocator": "Eqs. 4-7, Sec. VI",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Division by N1^2 in the distance; PSNR peak 255 fixes the scale."
+    },
+    {
+      "id": "c087",
+      "claim": "He et al. and Buades et al. omit the factor 1/2; Buades Gaussian has std sqrt(2) h per axis",
+      "sourceQuote": "→ Gh (x) = (4πh",
+      "sourceLocator": "Secs. 2.1, 2.4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "exp(-x^2/4h^2): variance 2h^2. He et al. Eq. 2 read on the page image."
+    },
+    {
+      "id": "c088",
+      "claim": "h = 10 sigma; 1.43 sigma if 49 squares are summed; factor above 0.9 within 3 sigma RMS for a kernel summing to 1",
+      "sourceQuote": "been ﬁxed to 10 ∗ σ when a noise of standard deviation σ",
+      "sourceLocator": "Sec. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "10/7 = 1.43; exp(-9/100) = 0.914. Wording aligned with the non-local-means page."
+    },
+    {
+      "id": "c092",
+      "claim": "Clipped noise has non-zero mean near 0 and 255 (derived)",
+      "sourceQuote": "teger values from 0 to 255. When Gaussian white",
+      "sourceLocator": "Sec. 3",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "One-sided truncation shifts the mean."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "First verification. Method papers checked at every passage the page uses (Buades 2005, Buades 2011, Perona-Malik, ROF and Tomasi-Manduchi read through; the others by section); tables, the theorems of Buades et al. and the kernel of He et al. on page images; derivations recalculated. Corrected on the page before this ledger was written: one PSNR column mixed two papers; averaging view not attributed to Buades et al.; ROF and BM3D not separated from weighted averages; Koenderink's hypotheses miscounted; 'leading term' for the exact total variation formula; 'square window' of the Yaroslavsky filter; conditions of costs; h = 10 sigma condition; unknowns on edge position stated."
+}

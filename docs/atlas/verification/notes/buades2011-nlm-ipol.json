@@ -1,0 +1,379 @@
+{
+  "slug": "buades2011-nlm-ipol",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "b25a3338bb19c6bddf3a505b19fff66a290b5c7c91cee78f8e6da8cbaaa7f20c",
+  "sources": [
+    {
+      "id": "buades2011-nlm-ipol",
+      "cacheFile": "docs/papers/.cache/buades2011-nlm-ipol.txt",
+      "cacheHash": "1416d5dcc406f45a353f65fbf3548d72236c55cad0ca675f9dd24fe0ffbea93c"
+    },
+    {
+      "id": "buades2011-nlm-ipol",
+      "cacheFile": "docs/papers/.cache/buades2011-nlm-ipol.pdf",
+      "cacheHash": "752ea0bb9cd47333b8e692862b7c20e6af6744e5aa76abb1e0a9833a6b5a64e1"
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.txt",
+      "cacheHash": "541f122eb5d760630d6b23440e1f66fb8969180fe39fa44d8e11d2fe08322a5f"
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.pdf",
+      "cacheHash": "6c5d67f2ad36e4fabd9ff21e66e27fc759720233e967c8f9fff9a9203a8d03d1"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 34,
+    "derived": 7,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "IPOL vol. 1, 2011, pp. 208-212, published 2011-09-13, CC BY-NC-SA",
+      "sourceQuote": "Published in Image Processing On Line on 2011–09–13.",
+      "sourceLocator": "title block, p. 208",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Title block has placeholder dates 2011-00-00",
+      "sourceQuote": "Submitted on 2011–00–00, accepted on 2011–00–00.",
+      "sourceLocator": "title block, p. 208",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Noise from photon counting, amplified by digital corrections",
+      "sourceQuote": "The noise can be amplified by digital corrections of the camera or by any",
+      "sourceLocator": "§1, p. 208",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "sigma is the standard deviation of the noise; no noise model, range or estimator stated",
+      "sourceQuote": "denotes the standard deviation of the noise and h is the filtering parameter set depending",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Average of pixels whose patches resemble, searched in a large window",
+      "sourceQuote": "blance is evaluated by comparing a whole window around each pixel, and not just the color. This",
+      "sourceLocator": "§1, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Continuous form NLu(p), d Euclidean, f decreasing, C(p) normalising",
+      "sourceQuote": "q, f is a decreasing function and C(p) is the normalizing factor.",
+      "sourceLocator": "§1, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "'Non-local' somewhat misleading, 'semi-local' more appropriate",
+      "sourceQuote": "is somewhat misleading. In fact Fourier methods for example are by far more nonlocal",
+      "sourceLocator": "§1, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Pixelwise and patchwise forms; the demo uses the patchwise one",
+      "sourceQuote": "is based on a patch version of the original NL-means. This version is",
+      "sourceLocator": "§1, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Pixelwise estimate and normaliser, square window (2r+1)^2",
+      "sourceQuote": "indicates a neighborhood centered at p and with size (2r + 1)",
+      "sourceLocator": "§2, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "21x21 for small and moderate sigma, 35x35 for large sigma",
+      "sourceQuote": "window is increased to 35 × 35 for large values of σ due to the necessity of finding more similar pixels",
+      "sourceLocator": "§2, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Distance: mean squared difference over patch and 3 channels, equal weights",
+      "sourceQuote": "color patches centered respectively at p and q",
+      "sourceLocator": "§2, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "All channels averaged with the same weights",
+      "sourceQuote": "resemblance is computed in the color image. So for each pixel, each channel value is the result of the",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Weight exp(-max(d^2 - 2 sigma^2, 0)/h^2)",
+      "sourceQuote": "accordingly to the exponential kernel.",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Squared distances below 2 sigma^2 get weight 1",
+      "sourceQuote": "patches with square distances smaller than 2σ 2 are set to 1, while larger distances decrease rapidly",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Reference weight is the maximum of the weights in B(p,r); otherwise w(p,p) = 1 and a larger h",
+      "sourceQuote": "average. Otherwise, w(p, p) should be equal to 1 and a larger value of h would be necessary to ensure",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Patchwise estimate, same weight formulation",
+      "sourceQuote": "has the same formulation than in the pixelwise implementation.",
+      "sourceLocator": "§3, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "N^2 = (2f+1)^2 estimates per pixel, averaged",
+      "sourceQuote": "possible estimates for each pixel. These estimates can be finally averaged at each pixel",
+      "sourceLocator": "§3, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Patchwise gains PSNR by aggregation",
+      "sourceQuote": "due to the larger noise reduction of the final aggregation process. Spurious noise oscillations near",
+      "sourceLocator": "§3, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Preservation of details is not improved",
+      "sourceQuote": "preservation of details is not improved by the patchwise version.",
+      "sourceLocator": "§3, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Patch and window grow with sigma, with reasons",
+      "sourceQuote": "larger patch to make patch comparison robust enough. At the same time, we need to increase the",
+      "sourceLocator": "§3.1, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "h = k sigma; k decreases as the patch grows",
+      "sourceQuote": "and therefore a smaller value of k can be used for filtering.",
+      "sourceLocator": "§3.1, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Table 1 is for the patchwise implementation",
+      "sourceQuote": "Table 1: Parameters of the patchwise implementation of the method.",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Grey and colour row 1: 0-15, 3x3, 21x21, 0.40; header",
+      "sourceQuote": "0 < σ ≤ 15         3×3         21 × 21     0.40σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Grey 15-30: 5x5, 21x21, 0.40; colour 0-25: 3x3, 21x21, 0.55",
+      "sourceQuote": "15 < σ ≤ 30         5×5         21 × 21     0.40σ       0 < σ ≤ 25       3×3         21 × 21     0.55σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Grey 30-45: 7x7, 35x35, 0.35; colour 25-55: 5x5, 35x35, 0.40",
+      "sourceQuote": "30 < σ ≤ 45         7×7         35 × 35     0.35σ      25 < σ ≤ 55       5×5         35 × 35     0.40σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Grey 45-75: 9x9, 35x35, 0.35; colour 55-100: 7x7, 35x35, 0.35",
+      "sourceQuote": "45 < σ ≤ 75         9×9         35 × 35     0.35σ      55 < σ ≤ 100      7×7         35 × 35     0.35σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Grey 75-100: 11x11, 35x35, 0.30",
+      "sourceQuote": "75 < σ ≤ 100       11 × 11      35 × 35     0.30σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Figure 1: colour image, sigma = 15, judged by eye, no error value",
+      "sourceQuote": "The example in Figure 1 illustrates how the NLmeans algorithm is able to remove the noise while",
+      "sourceLocator": "§4, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Patent notice: some files, scientific tool only, rights may be violated in certain countries",
+      "sourceQuote": "these files may violate exclusive patents rights in certain countries. The situation being different",
+      "sourceLocator": "Source Code, p. 208",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Patent EP 1,749,278 (2007)",
+      "sourceQuote": "EP Patent 1,749,278 (Feb. 7), 2007.",
+      "sourceLocator": "[3], p. 212",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "The other files are under the GPL",
+      "sourceQuote": "rest of files are distributed under GPL license. A C/C++ implementation is provided. Please",
+      "sourceLocator": "Source Code, p. 208",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Abstract: two implementations and some results",
+      "sourceQuote": "therefore licit to scan a vast portion of the image in search of all the pixels that really resemble",
+      "sourceLocator": "Abstract, p. 208",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Relation to buades2005: same method, [1] is the 2006 journal article, [2] the CVPR 2005 paper",
+      "sourceQuote": "new filter is called non-local means [1, 2] and it writes",
+      "sourceLocator": "§1, p. 209; References, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Equal importance of the patch pixels; h of the pixelwise version not stated; items under Not stated",
+      "sourceQuote": "have the same importance, and therefore the weight",
+      "sourceLocator": "§1, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "The maximum excludes p itself",
+      "sourceQuote": "The weight of the reference pixel p in the average is set to the maximum of the weights in",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "With w(p,p) = 1 inside the maximum the rule could not differ from the case it replaces. The authors' code archive (nlmeansC.tar.gz, 2021-08-17) skips the reference in the loop and adds it with the largest weight."
+    },
+    {
+      "id": "c017",
+      "claim": "Share of the reference value at most one half",
+      "sourceQuote": "the neighborhood B(p, r). This setting avoids the excessive weighting of the reference point in the",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "The sum of the other weights is at least their maximum."
+    },
+    {
+      "id": "c024",
+      "claim": "d^2 of noise patches: mean 2 sigma^2, standard deviation 2 sigma^2 sqrt(2/n)",
+      "sourceQuote": "patch increases. For larger sizes, the distance of two pure noise patches concentrates more around",
+      "sourceLocator": "§3.1, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Differences have variance 2 sigma^2; chi-squared with n degrees has variance 2n."
+    },
+    {
+      "id": "c031",
+      "claim": "Using the values pixelwise is an extrapolation",
+      "sourceQuote": "The set of parameters used by the method, for different values of",
+      "sourceLocator": "§3.1, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "No pixelwise table. Own run: the noise falls on every row, for example 416 to 70 at sigma 20."
+    },
+    {
+      "id": "c037",
+      "claim": "Assumptions 1-3 and failure regime: none stated, 2 sigma^2 condition derived",
+      "sourceQuote": "and therefore a smaller value of k can be used for filtering.",
+      "sourceLocator": "§3.1, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "E(n_p - n_q)^2 = 2 sigma^2 needs zero mean and independence."
+    },
+    {
+      "id": "c038",
+      "claim": "Offset removed and reference weight 1: h near 0.4 sigma leaves the noise almost unchanged, exponent -12.5; no guard for C = 0",
+      "sourceQuote": "average. Otherwise, w(p, p) should be equal to 1 and a larger value of h would be necessary to ensure",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "2/0.16 = 12.5. Own run: 408 of 416 left at sigma 20 with 5x5 patches, 22 of 24 at sigma 5 with 3x3 patches."
+    },
+    {
+      "id": "c040",
+      "claim": "Differences to the 2005 paper: Gaussian patch kernel, no offset, 7x7, 21x21, h = 10 sigma",
+      "sourceQuote": "been fixed to 10",
+      "sourceLocator": "§3, p. 3; §5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Both PDFs read; the 2005 paper has neither colour nor a patchwise form."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "2027-01-02: first verification; all 5 pages read as images, Table 1 digit by digit. Two additions to the note."
+}

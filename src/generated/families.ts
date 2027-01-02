@@ -20,12 +20,28 @@ export const atlasFamilies: AtlasFamily[] = [
     ]
   },
   {
+    "id": "denoising",
+    "label": "Denoising and smoothing",
+    "domain": "image-formation",
+    "pages": [
+      "image-denoising",
+      "perona-malik-diffusion",
+      "rof-total-variation-denoising",
+      "bilateral-filter",
+      "non-local-means",
+      "bm3d",
+      "guided-filter",
+      "dncnn"
+    ]
+  },
+  {
     "id": "local-features",
     "label": "Corners and local features",
     "domain": "features",
     "pages": [
       "local-feature-detection",
       "feature-descriptors",
+      "forstner-interest-operator",
       "harris-corner-detector",
       "shi-tomasi-corner-detector",
       "fast-corner-detector",
@@ -57,6 +73,7 @@ export const atlasFamilies: AtlasFamily[] = [
     "label": "Edges, lines and circles",
     "domain": "features",
     "pages": [
+      "marr-hildreth-edge-detector",
       "canny-edge-detector",
       "trujillo-partial-area-edge",
       "hough-transform",
@@ -501,8 +518,17 @@ export const familyOfPage: Record<string, string> = {
   "non-maximum-suppression": "image-operators",
   "image-pyramid": "image-operators",
   "scale-space": "image-operators",
+  "image-denoising": "denoising",
+  "perona-malik-diffusion": "denoising",
+  "rof-total-variation-denoising": "denoising",
+  "bilateral-filter": "denoising",
+  "non-local-means": "denoising",
+  "bm3d": "denoising",
+  "guided-filter": "denoising",
+  "dncnn": "denoising",
   "local-feature-detection": "local-features",
   "feature-descriptors": "local-features",
+  "forstner-interest-operator": "local-features",
   "harris-corner-detector": "local-features",
   "shi-tomasi-corner-detector": "local-features",
   "fast-corner-detector": "local-features",
@@ -520,6 +546,7 @@ export const familyOfPage: Record<string, string> = {
   "lightglue": "learned-matching",
   "roma": "learned-matching",
   "xfeat": "learned-matching",
+  "marr-hildreth-edge-detector": "edges-and-shapes",
   "canny-edge-detector": "edges-and-shapes",
   "trujillo-partial-area-edge": "edges-and-shapes",
   "hough-transform": "edges-and-shapes",

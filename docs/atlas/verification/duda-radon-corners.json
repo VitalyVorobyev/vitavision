@@ -1,9 +1,9 @@
 {
   "slug": "duda-radon-corners",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-26",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "0e729d676f2f1c4c3246f93656350e4c8f45ca487da82c6eed137083c4e60a35",
+  "pageHash": "06f4cecacce6f5698cc67e12dfe47e14dcb2ecd5585d03806e6cd7b8963f9edd",
   "sources": [
     {
       "id": "duda2018-accurate",
@@ -59,7 +59,7 @@
   ],
   "status": "verified",
   "counts": {
-    "match": 42,
+    "match": 43,
     "derived": 10,
     "mismatch": 0,
     "not-in-source": 0,
@@ -401,6 +401,14 @@
       "sourceLocator": "§4.1, Fig. 5(a), Fig. 5(b) (PDF p.6)",
       "sourceId": "duda2018-accurate",
       "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Link to the Förstner interest operator: the paper names the refinement after Förstner and Gülch 1987",
+      "sourceQuote": "Förstner proposed a sub-pixel corner localization method [6] frequently used as refinement",
+      "sourceLocator": "§2, p. 2; ref. [6]",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -497,5 +505,5 @@
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Only frontmatter changed (editorAlgorithmId, editorPreset); body and source caches identical to the previous run, items carried over."
+  "runNote": "One link to the Förstner interest operator added; one new item, others carried over from 2026-12-26 (claude-opus-5-6)."
 }

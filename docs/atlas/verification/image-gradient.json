@@ -1,9 +1,9 @@
 {
   "slug": "image-gradient",
   "kind": "concept",
-  "verifiedAt": "2026-12-26",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "b8b22f4ee637eb1f7e378cc0dc8cab1363a61ad0a898e1602486560d715fa607",
+  "pageHash": "13a4c7b711fd010801b10252c7a05d10336258dc80b2ebaab44f0e22498ef68a",
   "sources": [
     {
       "id": "harris1988-corner",
@@ -54,6 +54,26 @@
       "id": "dalal2005-hog",
       "cacheFile": "docs/papers/.cache/dalal2005-hog.pdf",
       "cacheHash": "eb2bad4bc1e30c9a467a135100ba2be4d12fd8736675af0268e98ebd179c46f0"
+    },
+    {
+      "id": "farid2004-differentiation",
+      "cacheFile": "docs/papers/.cache/farid2004-differentiation.txt",
+      "cacheHash": "9a86a5a8f21b840e574c8fbcd0bc5a93dfc9f7215fa3b2f650e8f75900fc95fb"
+    },
+    {
+      "id": "farid2004-differentiation",
+      "cacheFile": "docs/papers/.cache/farid2004-differentiation.pdf",
+      "cacheHash": "3468822e30c1e34af57cc3fbb819ebd5fe81292b7aba36ad90d9ca20dbf813a2"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.txt",
+      "cacheHash": "1ac1bd9844539d878e950ead3c252b05346238e5b1fbaa48d4f81256f58cd007"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.pdf",
+      "cacheHash": "bf76297e13f6064de7c7af4a02cf1183ddeacfc763e177ccc78206ff6f12b2ca"
     },
     {
       "id": "rosten2006-fast",
@@ -144,15 +164,35 @@
       "id": "ni2012-gfrs",
       "cacheFile": "docs/papers/.cache/ni2012-gfrs.pdf",
       "cacheHash": "3e86317fbb7a5aed01f3f80eebecac2e24f4df0593254376c4f77b910cdbc1f9"
+    },
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.txt",
+      "cacheHash": "946853ba492abc29ae4c4f02c310f573448f5c02f9f43fd1cb11c13b36ceaff6"
+    },
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.pdf",
+      "cacheHash": "777967d687b2d3ae04352d51a9df25874b1492a1bbef7eddbda6c4017d946acc"
+    },
+    {
+      "id": "forstner1987-fast-operator",
+      "cacheFile": "docs/papers/.cache/forstner1987-fast-operator.txt",
+      "cacheHash": "209d82e872464b5201d07b49ddccb4339844375b0414f94a603ae0c4f279d805"
+    },
+    {
+      "id": "forstner1987-fast-operator",
+      "cacheFile": "docs/papers/.cache/forstner1987-fast-operator.pdf",
+      "cacheHash": "94a22c3adc1957066b4bd226ccaefb41620f690de2a946f95fa3cf04e8c98bd2"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 25,
-    "derived": 16,
-    "mismatch": 0,
-    "not-in-source": 5,
-    "unverifiable": 3
+    "match": 37,
+    "derived": 23,
+    "mismatch": 1,
+    "not-in-source": 4,
+    "unverifiable": 4
   },
   "matches": [
     {
@@ -354,6 +394,102 @@
       "sourceLocator": "Sec. 2.1 ('In the case of bounded perspective projection')",
       "sourceId": "ni2012-gfrs",
       "quoteVerified": true
+    },
+    {
+      "id": "w13-02",
+      "claim": "3x3 Scharr has better rotational symmetry than Sobel (Placht et al. 2014, Sec. 2.1)",
+      "sourceQuote": "Scharr kernel for ﬁltering because of its better rotational symmetry compared",
+      "sourceLocator": "Sec. 2.1, step 1",
+      "sourceId": "placht2014-rochade",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-03",
+      "claim": "The same statement in Alcantarilla et al. 2012",
+      "sourceQuote": "These filters approximate rotation invariance significantly better than other popular fil-",
+      "sourceLocator": "KAZE Features, p. 221",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-05",
+      "claim": "Farid and Simoncelli design prefilter and derivative filter together; derivative along u equals u_x I_x + u_y I_y",
+      "sourceQuote": "matched set of filters—low-pass prefilter and differentiators up",
+      "sourceLocator": "§II, (9), (11); §V",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-06",
+      "claim": "Matched-pair criterion; integration over all directions reduces to one dimension",
+      "sourceQuote": "the direction of differentiation. In addition, in order to make the",
+      "sourceLocator": "§II, (14)-(16)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-07",
+      "claim": "Minimiser: generalised eigenvector of the smallest eigenvalue, prefilter scaled to unit sum",
+      "sourceQuote": "eigenvector associated with the minimal eigenvalue of",
+      "sourceLocator": "§III-A, (25)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-08",
+      "claim": "3-tap and 5-tap first-order filters in correlation order",
+      "sourceQuote": "AND SIZES. SHOWN ARE HALF OF THE FILTER TAPS, THE OTHER HALF ARE",
+      "sourceLocator": "Table I",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-10",
+      "claim": "The filters differentiate a low-pass version of the signal; the design ignores noise",
+      "sourceQuote": "design method. We have ignored noise, and have not incorpo-",
+      "sourceLocator": "§II; §V",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-11",
+      "claim": "Test: 32x32 noise-free gratings, 0.0078 to 0.4062 cycles/px, least-squares estimate over the image",
+      "sourceQuote": "orientation is computed as a least-squares estimate across the",
+      "sourceLocator": "§IV-A, p. 507",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-12",
+      "claim": "Radial slice at 0.4 cycles/px: Sobel about 10 degrees, 3-tap about 5, 5-tap about 0.4",
+      "sourceQuote": "frequency ranging from 0.0078 to 0.4062 cycles/pixel. The",
+      "sourceLocator": "Figs. 5, 6",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-19",
+      "claim": "marr-hildreth-edge-detector: zero-crossings of the Laplacian of the Gaussian-smoothed image, without an edge-orientation estimate",
+      "sourceQuote": "The only orientation-independent second-order differential operator is the",
+      "sourceLocator": "p. 194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-20",
+      "claim": "forstner-interest-operator: sums of gradient products select the window; least squares on lines gives a corner or a circle centre",
+      "sourceQuote": "local slope elements (slopels). In case of circular symmetrically fea-",
+      "sourceLocator": "§1.1.1 d; §1.1.2; §1.2",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "w13-21",
+      "claim": "The paper's implementation of the selection uses the Roberts gradient",
+      "sourceQuote": "and row direction, but the Roberts gradient (d/du,d/dv) is applied on",
+      "sourceLocator": "Implementation section",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -500,27 +636,72 @@
       "sourceId": "canny1986-edge",
       "quoteVerified": true,
       "note": "Correct now."
+    },
+    {
+      "id": "w13-01",
+      "claim": "Sobel output is 8 times the derivative; Scharr 32, Prewitt 6 with [-1, 0, 1]",
+      "sourceQuote": "commonly used differentiators: a standard (binomial) 2-tap",
+      "sourceLocator": "§IV-A",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Ramp of slope 1: weight sum times 2 = 8, 32, 6."
+    },
+    {
+      "id": "w13-09",
+      "claim": "Ramp response 0.85 and 0.99; rescaled 3-tap d = (-0.5, 0, 0.5), 5-tap d = (-0.110510, -0.278979, 0, 0.278979, 0.110510); direction unchanged",
+      "sourceQuote": "AND SIZES. SHOWN ARE HALF OF THE FILTER TAPS, THE OTHER HALF ARE",
+      "sourceLocator": "Table I",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "0.850574 and 0.991798."
+    },
+    {
+      "id": "w13-13",
+      "claim": "2-tap, binomial 3-tap and Sobel pairs have the same error: D1/P proportional to tan(omega/2)",
+      "sourceQuote": "commonly used differentiators: a standard (binomial) 2-tap",
+      "sourceLocator": "§IV-A; Fig. 5",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "2 sin(w/2)/cos(w/2) and sin(w)/((1+cos w)/2) both equal 2 tan(w/2); the three rows of Fig. 5 are equal."
+    },
+    {
+      "id": "w13-14",
+      "claim": "Table of largest direction errors, labelled as a calculation",
+      "sourceQuote": "AND SIZES. SHOWN ARE HALF OF THE FILTER TAPS, THE OTHER HALF ARE",
+      "sourceLocator": "Table I (taps); own calculation",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Transfer functions of the kernels, unsigned angle between lines. Discs: 1001 radii by 3601 directions in [0, 90] degrees; square: 1601 x 1601 points on [0, 0.4062]. A maximum needs no weighting. Agrees with a spatial least-squares run on 32x32 gratings to 4e-9 degrees (400 random cases)."
+    },
+    {
+      "id": "w13-15",
+      "claim": "By largest error Scharr is the best 3x3 pair of the table up to radius 0.4, the 3-tap pair over the square up to 0.4062",
+      "sourceQuote": "AND SIZES. SHOWN ARE HALF OF THE FILTER TAPS, THE OTHER HALF ARE",
+      "sourceLocator": "Table I (taps); own calculation",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "4.0 against 5.0; 10.5 against 5.1. The order on a circle changes at radius 0.412."
+    },
+    {
+      "id": "w13-17",
+      "claim": "Low-frequency approximation (1/4)|b - 1/6| omega^2 |sin 4 theta|; Scharr a quarter of Sobel, Prewitt twice Sobel",
+      "sourceQuote": "frequency ranging from 0.0078 to 0.4062 cycles/pixel. The",
+      "sourceLocator": "§IV-A; own calculation",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Within 0.7 percent at 0.03 cycles/px for all five smoothers. |b - 1/6| = 1/12, 1/48, 1/6."
+    },
+    {
+      "id": "w13-18",
+      "claim": "Prewitt smoother vanishes at 1/3 cycles/px and is negative above",
+      "sourceQuote": "frequency ranging from 0.0078 to 0.4062 cycles/pixel. The",
+      "sourceLocator": "§IV-A; own calculation",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "(1 + 2 cos omega)/3 = 0 at omega = 2 pi/3; explains the 90 degrees in the table."
     }
   ],
   "findings": [
-    {
-      "id": "c009",
-      "claim": "The 3×3 Scharr kernel has better rotational symmetry than Sobel (Placht et al. 2014, Sec. 2.1).",
-      "location": "Discrete derivative kernels",
-      "verdict": "not-in-source",
-      "category": "attribution",
-      "sourceQuote": null,
-      "sourceLocator": null,
-      "sourceId": null,
-      "quoteVerified": null,
-      "note": "Resolved: placht2014-rochade Sec. 2.1, step 1: \"a Scharr gradient computation with a kernel size of 3x3 is applied. We have chosen a Scharr kernel for filtering because of its better rotational symmetry compared to the more commonly used Sobel filter.\"",
-      "proposedFix": null,
-      "resolution": {
-        "status": "fixed",
-        "ref": "placht2014-rochade, gradient computation step",
-        "date": "2026-12-22"
-      }
-    },
     {
       "id": "c010",
       "claim": "The Prewitt kernel is the same structure with uniform row weights [1, 1, 1] instead of [1, 2, 1].",
@@ -646,8 +827,44 @@
         "ref": "dalal2005-hog Sec. 6.3",
         "date": "2026-12-22"
       }
+    },
+    {
+      "id": "w13-r1",
+      "claim": "Scharr smoothing weights [3, 10, 3]; scikit-image v0.24.0 SCHARR_SMOOTH = [3, 10, 3] / 16",
+      "location": "Discrete derivative kernels",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "skimage/filters/edges.py at tag v0.24.0: \"SCHARR_SMOOTH = np.array([3, 10, 3]) / 16\". The page calls them a library convention.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "scikit-image/scikit-image@v0.24.0 skimage/filters/edges.py",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "w13-x1",
+      "claim": "Earlier table: error at one direction of 26.6 degrees (0.34 and 0.17 in the 3-tap and 5-tap rows) and \"Scharr has the smaller error\" without the measure",
+      "location": "Numerical Concerns",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "AND SIZES. SHOWN ARE HALF OF THE FILTER TAPS, THE OTHER HALF ARE",
+      "sourceLocator": "Table I (taps); own calculation",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "The values are 0.345 and 0.165 (0.35 and 0.16). The single-direction columns hid the sign change of the Scharr error near 0.3 cycles/px. Replaced by the largest error over all directions; the ranking now names measure and range.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5); 2026-12-26: targeted check of the added /atlas links and 3 new items (claude-opus-5-6), other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "2027-01-02: matched derivative pairs, orientation errors and two new consumers checked in full (claude-opus-5-6); unchanged statements carried over from 2026-12-26 (claude-opus-5-6)"
 }

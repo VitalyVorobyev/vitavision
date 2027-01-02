@@ -18,12 +18,12 @@ Re-run the same inventory before planning a wave; the counts below go stale with
 
 | Item | Count |
 |---|---|
-| Published pages | 247 — 106 algorithms · 94 models · 47 concepts (0 drafts) |
-| Narratives | 23 published (+ `example-draft`) |
-| Registered sources | 284 — 282 papers · 2 repos · 0 docs |
-| Research notes | 266; every note has an index entry |
+| Published pages | 257 — 114 algorithms · 95 models · 48 concepts (0 drafts) |
+| Narratives | 24 published (+ `example-draft`) |
+| Registered sources | 298 — 296 papers · 2 repos · 0 docs |
+| Research notes | 280; every note has an index entry |
 | Registered, no note | 18 |
-| Note, but not `sources.primary` of any page ("note-only") | 52 |
+| Note, but not `sources.primary` of any page ("note-only") | 56 |
 | Cited ids missing from the index | 0 |
 | Concept pages without a `sources:` block | 0 |
 
@@ -32,16 +32,16 @@ Pages by `domain`:
 | Domain | Pages |
 |---|---|
 | geometry | 67 |
-| features | 63 |
+| features | 65 |
 | calibration | 23 |
 | representation-learning | 21 |
 | segmentation | 18 |
 | depth | 13 |
+| image-formation | 13 |
 | detection | 12 |
 | targets | 8 |
 | robot-guidance | 8 |
 | anomaly-detection | 6 |
-| image-formation | 5 |
 | stitching | 3 |
 
 Registered, no note (18): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `chou1991-finding`,
@@ -50,14 +50,14 @@ Registered, no note (18): `ainslie2023-gqa`, `ballard1981-generalized-hough`, `c
 `shiu1989-calibration`, `sinzinger2007-model-based`, `steger1998-curvilinear`, `tabatabai1984-subpixel-edge`,
 `wilson1996-relative-control`, `zhuang1994-axyb`.
 
-Note-only (52), grouped by what they are:
+Note-only (56), grouped by what they are:
 
 | Group | Ids | Cited as reference by |
 |---|---|---|
 | Page candidates and reference notes | `chen2005-xcorner`, `weng1992-camera`, `darcet2023-registers`, `he2019-moco`, `grill2020-byol` | 2–6 pages each |
 | Visual-servoing support | `hutchinson1996-tutorial`, `chaumette1998-potential-problems`, `chaumette2007-visual-servo-control-2`, `corke2001-partitioned`, `flandin2000-eye-in-hand-eye-to-hand` | the servoing pages |
 | Version / sibling of an existing page (stay references) | `ravi2024-sam2`, `carion2025-sam3` (sam), `zhang2023-mobilesamv2` (mobilesam), `sun2019-hrnetv2`, `wang2020-hrnet-journal` (hrnet), `yu2020-bisenet` (bisenet), `chen2017-deeplabv3`, `chen2018-deeplabv3plus` (deeplab), `cicek2016-3d-unet` (unet), `heikkila2000-circular` (heikkila) | family page; DeepLabV3/V3+ and 3D U-Net are in no `sources` block |
-| Supporting references (no page) | `baker2011-middlebury-flow`, `butler2012-sintel`, `mikolajczyk2005-descriptors`, `niblack1992-skeleton`, `schaefer2006-mls`, `igarashi2005-arap`, `rasmussen2006-gpml`, `bahdanau2014-align`, `katharopoulos2020-linear-attention`, `su2021-roformer`, `ba2016-layernorm`, `wu2018-groupnorm` | 1–3 pages each |
+| Supporting references (no page) | `bigun1987-linear-symmetry`, `buades2011-nlm-ipol`, `farid2004-differentiation`, `koenderink1984-structure-of-images`, `witkin1983-scale-space`, `baker2011-middlebury-flow`, `butler2012-sintel`, `mikolajczyk2005-descriptors`, `niblack1992-skeleton`, `schaefer2006-mls`, `igarashi2005-arap`, `rasmussen2006-gpml`, `bahdanau2014-align`, `katharopoulos2020-linear-attention`, `su2021-roformer`, `ba2016-layernorm`, `wu2018-groupnorm` | 1–3 pages each |
 | Datasets / benchmarks (no page kind for datasets) | `bergmann2019-mvtec-ad`, `bergmann2022-mvtec-loco`, `zou2022-visa`, `bertoldo2024-aupimo` | VAD pages; aupimo uncited |
 | Anomaly-detection 2024–26 batch (#180, uncited) | `baitieva2024-segad`, `li2024-mulsen-ad`, `mokhtar2025-velm`, `zhang2025-superad`, `gao2026-uniadet`, `fucka2026-anomalyvfm`, `sugawara2024-puad`, `zhang2026-logico` | — |
 | Repos (implementation evidence) | `repo-princeton-vl-raft`, `repo-colmap-colmap` | — |
@@ -448,24 +448,29 @@ detector), `image-gradient`, `non-maximum-suppression`, `integral-image`.
 |---|---|---|
 | Prewitt 1970, object enhancement and extraction | missing | |
 | Brown 1971, close-range camera calibration (distortion model) | missing | |
-| Marr & Hildreth 1980, theory of edge detection | missing | |
-| Witkin 1983, scale-space filtering (IJCAI) | missing | |
-| Burt & Adelson 1983, Laplacian pyramid (IEEE T-Comm) | note-only | `burt1983-laplacian-pyramid` |
-| Koenderink 1984, the structure of images | missing | |
+| Marr & Hildreth 1980, theory of edge detection | page | `marr-hildreth-edge-detector` |
+| Witkin 1983, scale-space filtering (IJCAI) | note-only | `witkin1983-scale-space` (`scale-space`) |
+| Burt & Adelson 1983, Laplacian pyramid (IEEE T-Comm) | page | `image-pyramid` (primary source) |
+| Koenderink 1984, the structure of images | note-only | `koenderink1984-structure-of-images` (`scale-space`) |
 | Crow 1984, summed-area tables | page | `integral-image` |
-| Förstner & Gülch 1987, fast interest operator | missing | |
-| Bigün & Granlund 1987, linear-symmetry orientation | missing | |
-| Knutsson 1989, local structure tensors (SCIA) | missing | |
-| Perona & Malik 1990, anisotropic diffusion (TPAMI) | missing | |
+| Förstner & Gülch 1987, fast interest operator | page | `forstner-interest-operator` |
+| Bigün & Granlund 1987, linear-symmetry orientation | note-only | `bigun1987-linear-symmetry` (`structure-tensor`) |
+| Knutsson 1989, local structure tensors (SCIA) | missing | no open copy |
+| Perona & Malik 1990, anisotropic diffusion (TPAMI) | page | `perona-malik-diffusion` |
+| Rudin, Osher & Fatemi 1992, total variation (Physica D) | page | `rof-total-variation-denoising` |
 | Lindeberg 1994, scale-space theory (book; J. Applied Statistics paper) | page | `scale-space` (primary source `lindeberg1994-scale-space`, the paper) |
-| Tomasi & Manduchi 1998, bilateral filter (ICCV) | missing | |
-| Scharr 2000, optimal derivative filters (thesis) | missing | |
-| Buades, Coll, Morel 2005, non-local means (CVPR) | missing | |
+| Tomasi & Manduchi 1998, bilateral filter (ICCV) | page | `bilateral-filter` |
+| Scharr 2000, optimal derivative filters (thesis) | missing | the Heidelberg archive refuses automated downloads |
+| Farid & Simoncelli 2004, derivative filters (T-IP) | note-only | `farid2004-differentiation` (`image-gradient`) |
+| Buades, Coll, Morel 2005, non-local means (CVPR) | page | `non-local-means` (with `buades2011-nlm-ipol`) |
+| Dabov et al. 2007, BM3D (T-IP) | page | `bm3d` |
+| He, Sun, Tang 2013, guided filter (TPAMI) | page | `guided-filter` |
+| Zhang et al. 2017, DnCNN (T-IP) | page | `dncnn` |
 
 Concepts: `pinhole-camera-model`, `camera-distortion-models`, `convolution`, `image-gradient`,
-`scale-space`, `image-pyramid`, `structure-tensor`, `integral-image`. Coverage: 1 page / 0 note-only /
-2 registered / 12 missing. The concepts exist but rest on unregistered classics (see Reference debt). Gaps: every
-primary source of the low-level concepts; denoising/edge-preserving filtering.
+`scale-space`, `image-pyramid`, `structure-tensor`, `integral-image`; survey `image-denoising`. Coverage: 12 page /
+4 note-only / 0 registered / 4 missing. Gaps: a sensor noise model (signal-dependent noise), colour and demosaicing,
+deblurring and super-resolution, denoisers after 2017.
 
 ### Representation learning & foundation models
 
@@ -579,13 +584,13 @@ blending and seams, post-APAP warps.
 | Depth | 3 | 0 | 0 | 9 |
 | Anomaly detection | 5 | 3 | 2 | 5 |
 | Metrology | 6 | 0 | 7 | 1 |
-| Image formation & low-level | 2 | 1 | 0 | 12 |
+| Image formation & low-level | 12 | 4 | 0 | 4 |
 | Representation learning | 8 | 2 | 0 | 6 |
 | Generative (diffusion) | 0 | 0 | 0 | 12 |
 | VLM / VLA | 16 | 0 | 0 | 0 |
 | Stitching | 3 | 0 | 0 | 9 |
 
-Counts are table rows (a row may bundle several pages). Empty fields: generative. Near-empty: image-formation primary sources.
+Counts are table rows (a row may bundle several pages). Empty fields: generative.
 
 ## Reference debt from verification
 
@@ -602,17 +607,14 @@ a registered open paper or reword it.
 | Szeliski, Computer Vision: Algorithms and Applications (2nd ed. 2022) | low-level concepts, stitching, stereo | register; author-hosted PDF exists → `paper-ingest` |
 | Gonzalez & Woods, Digital Image Processing | convolution, image-gradient | register as book; no open PDF — re-source or reword |
 | Lindeberg, Scale-Space Theory in Computer Vision (1994 book) | scale-space, image-pyramid, hessian-saddle-response | reference only; the 1994 J. Applied Statistics paper has a note |
-| Förstner & Gülch 1987 | structure-tensor, harris/shi-tomasi | `paper-ingest` (ISPRS proceedings; locate PDF) |
-| Knutsson 1989 | structure-tensor | `paper-ingest` |
-| Bigün & Granlund 1987 | structure-tensor | `paper-ingest` |
-| Scharr (2000 thesis; derivative filters) | image-gradient | `paper-ingest` |
+| Knutsson 1989 | structure-tensor | needs a PDF: no open copy found 2027-01-02 |
+| Scharr (2000 thesis, in German; derivative filters) | image-gradient | needs a PDF: open at Heidelberg (eprint 962), but only for a person in a browser |
 | Prewitt 1970 | image-gradient | register; book chapter — locate PDF |
 
 ### Source-less concept pages
 
 None. `scale-space`, `image-gradient` and `structure-tensor` have `sources:` blocks. They still lack the classics
-listed above (Witkin 1983 and Koenderink 1984 for `scale-space`; Prewitt and Scharr for `image-gradient`;
-Förstner–Gülch, Bigün–Granlund and Knutsson for `structure-tensor`).
+listed above (Prewitt and Scharr for `image-gradient`; Knutsson for `structure-tensor`).
 
 ### Cached-version mismatches
 
@@ -644,6 +646,8 @@ on it. The last one is not registered yet: any file name will do. Other editions
 | `devernay1995-subpixel-nms` | Devernay 1995, INRIA RR-2724 (the cached copy has 8 of 20 pages) | page |
 | `ballard1981-generalized-hough` | Ballard 1981, Pattern Recognition article (the cached copy is the 1979 technical report) | page; `hough-transform` |
 | `lucchese2003-saddle` | Lucchese & Mitra 2002, saddle points for subpixel feature detection (APCCAS) | X-corner pages |
+| — | Scharr 2000, Optimale Operatoren in der Digitalen Bildverarbeitung (thesis, Heidelberg eprint 962; a browser opens it) | `image-gradient` |
+| — | Knutsson 1989, Representing local structure using tensors (SCIA) | `structure-tensor` |
 | — | Gao et al. 2003, Complete solution classification for P3P (TPAMI) | page; `kneip-p3p` lineage |
 
 **Open copies found 2026-12-22, cached and not yet ingested** (all present in `docs/papers/.cache/` on
@@ -670,11 +674,11 @@ Split in two PRs if it exceeds 10 sources.
 |---|---|---|---|
 | 0a | Lindeberg 1994, J. Applied Statistics scale-space paper | done | `scale-space` sources |
 | 0a | Burt & Adelson 1983, Laplacian pyramid | done | `image-pyramid`, stitching |
-| 0a | Förstner & Gülch 1987 | missing | `structure-tensor` |
-| 0a | Bigün & Granlund 1987 | missing | `structure-tensor` |
+| 0a | Förstner & Gülch 1987 | done | `structure-tensor`; page |
+| 0a | Bigün & Granlund 1987 | done | `structure-tensor` |
 | 0a | Knutsson 1989 | missing | `structure-tensor` |
 | 0a | Scharr 2000 | missing | `image-gradient` |
-| 0a | Prewitt 1970 | missing | `image-gradient`, BL-027 peer |
+| 0a | Prewitt 1970 | missing | `image-gradient` |
 | 0a | Szeliski 2022 (2nd ed.) | missing | low-level + stitching references |
 | 0a | Hartley & Zisserman 2003; Gonzalez & Woods | missing | book registration; re-source per statement |
 | 0b | Nistér 2004, five-point | done | `epipolar-geometry`, `pose-estimation`; page |

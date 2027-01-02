@@ -1,0 +1,576 @@
+{
+  "slug": "dncnn",
+  "kind": "model",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "76e89927247ca24f5c70140c2521e46f0a1a1732fe7af0a3accc31f32a66b93f",
+  "sources": [
+    {
+      "id": "zhang2017-dncnn",
+      "cacheFile": "docs/papers/.cache/zhang2017-dncnn.txt",
+      "cacheHash": "2c6399234fd37c31556e11a6f539d63d08944b51a65fdab09ff1c94e83643a50",
+      "reason": "source_version_mismatch: cache is arXiv v1 (13 Aug 2016); the index cites the IEEE TIP 2017 article; figure numbers are those of v1"
+    },
+    {
+      "id": "zhang2017-dncnn",
+      "cacheFile": "docs/papers/.cache/zhang2017-dncnn.pdf",
+      "cacheHash": "b18e48b3d041730b993dcc692c9e3de9524ba131d798a70a1556319066f804bc",
+      "reason": "source_version_mismatch: cache is arXiv v1 (13 Aug 2016); the index cites the IEEE TIP 2017 article; figure numbers are those of v1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.txt",
+      "cacheHash": "95308db2a3c2bd52d132f36d5c213c1519555a4f7f8709ee82004e602ddef132"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.html",
+      "cacheHash": "07218bf9de78cd51bd9410dcd7de4e4f72a5ed7e0836172e0ac735df81005df1"
+    },
+    {
+      "id": "simonyan2014-vgg",
+      "cacheFile": "docs/papers/.cache/simonyan2014-vgg.pdf",
+      "cacheHash": "83728f9efc21081792902b4c17a4657022d1e4a92ec81655c2427f4ef0755e50"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.txt",
+      "cacheHash": "0f1be1d5737f27511355591fc9e1aca3946715bc647b2e15b12f539d499b0257"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.html",
+      "cacheHash": "f985001547df5c5d0246c0bbf0e6f2a1c1ae9d44acd72fe790a67fb067bef998"
+    },
+    {
+      "id": "he2016-resnet",
+      "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
+      "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "ioffe2015-batchnorm",
+      "cacheFile": "docs/papers/.cache/ioffe2015-batchnorm.txt",
+      "cacheHash": "a11c3a834ad16f30ed88be04384de1547ea34af1b9934397209df7d1d89abdef"
+    },
+    {
+      "id": "ioffe2015-batchnorm",
+      "cacheFile": "docs/papers/.cache/ioffe2015-batchnorm.html",
+      "cacheHash": "0bf448992905137e6432f307e2a1e21844a942c7051f5a2c24c8a190c00df6cf"
+    },
+    {
+      "id": "ioffe2015-batchnorm",
+      "cacheFile": "docs/papers/.cache/ioffe2015-batchnorm.pdf",
+      "cacheHash": "bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655"
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.txt",
+      "cacheHash": "a9e99cc61cd1b1282ce269ae164b7f7260ed3c961d845969d3d983cf78c4efb2"
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.pdf",
+      "cacheHash": "c4002eb4bef308dc4cecb79dd276011f08a252c62ad72a3c7925eb68af59faa5"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 37,
+    "derived": 7,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 5
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "y = x + v; the network R approximates v; x_hat = y - R(y)",
+      "sourceQuote": "learning formulation to train a residual mapping R(y) ≈ v,",
+      "sourceLocator": "§III-B",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Other discriminative denoisers map y to x; DnCNN predicts the noise",
+      "sourceQuote": "and then we have x = y − R(y). Formally, the averaged",
+      "sourceLocator": "§III-B",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "No noise-level input; one set of weights over a range of levels performs blind denoising",
+      "sourceQuote": "be utilized to denoise it without estimating its noise level.",
+      "sourceLocator": "§III-E",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "No pooling; all filters 3x3",
+      "sourceQuote": "volutional filters to be 3 × 3 but remove all pooling layers.",
+      "sourceLocator": "§III-A",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "c = 1 grey, c = 3 colour; the only skip subtracts the output from the input",
+      "sourceQuote": "employs a single residual unit to predict the residual image. We",
+      "sourceLocator": "§II-B.1; §III-C.1; Fig. 1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Layer table: Conv+ReLU 64 of 3x3xc; Conv+BN+ReLU 64 of 3x3x64 for layers 2 to D-1; Conv c of 3x3x64",
+      "sourceQuote": "1) Deep Architecture: Given the DnCNN with depth D,",
+      "sourceLocator": "§III-C.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Zero padding keeps the size; no boundary artifacts reported, no measurement",
+      "sourceQuote": "strategy does not result in any boundary artifacts. This good",
+      "sourceLocator": "§III-C.2",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Receptive field (2D+1)x(2D+1); 35x35 at D = 17",
+      "sourceQuote": "Therefore, the receptive field of DnCNN with depth of d",
+      "sourceLocator": "§III-A",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Depth 17 for DnCNN-S, 20 for DnCNN-B and DnCNN-3",
+      "sourceQuote": "network depth to 17 for DnCNN-S and 20 for DnCNN-B and",
+      "sourceLocator": "§IV-A.2",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Depth of CDnCNN-B not stated in the paper",
+      "sourceQuote": "the remaining 432 color images from Berkeley segmentation",
+      "sourceLocator": "§IV-A",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "The paper does not discuss batch-norm statistics at test time, input scaling, clipping",
+      "sourceQuote": "several merits, such as fast training, better performance, and",
+      "sourceLocator": "§II-B.2",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Loss (1): sum over pixels, mean over N pairs, factor 1/2",
+      "sourceQuote": "and then we have x = y − R(y). Formally, the averaged",
+      "sourceLocator": "§III-B, (1)",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "SGD, momentum 0.9, weight decay 1e-4, batch 128, 50 epochs; learning rate 1e-1 to 1e-4 exponentially",
+      "sourceQuote": "learning rate was decayed exponentially from 1e − 1 to 1e − 4",
+      "sourceLocator": "§IV-A.2",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "DnCNN-3 starts from the weights of DnCNN-B, the other models from He initialisation",
+      "sourceQuote": "learning. The parameters are initialized with DnCNN-B. We",
+      "sourceLocator": "§IV-A.1 (DnCNN-3); §IV-A.2 (method of [27])",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "MatConvNet",
+      "sourceQuote": "We use the MatConvNet package [37] to train the proposed",
+      "sourceLocator": "§IV-A.2",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "DnCNN-S: 400 images 180x180, 128x1600 patches 40x40, sigma 15, 25, 50",
+      "sourceQuote": "25 and 50. We set the patch size as 40 × 40, and crop",
+      "sourceLocator": "§IV-A.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "DnCNN-B: 128x3000 patches 50x50, sigma in [0, 55]",
+      "sourceQuote": "the patch size as 50 × 50. 128 × 3, 000 patches are cropped",
+      "sourceLocator": "§IV-A.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "CDnCNN-B: 432 colour images, 128x3000 patches 50x50, [0, 55]",
+      "sourceQuote": "are also set into the range of [0, 55] and 128 × 3, 000 patches",
+      "sourceLocator": "§IV-A.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "DnCNN-3: 91 + 200 images, 128x8000 patches 50x50; noise, bicubic down- and upsampling by 2, 3, 4, JPEG quality 5 to 99",
+      "sourceQuote": "bicubic downsampling and then bicubic upsampling the high-",
+      "sourceLocator": "§IV-A.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "BSD68 table: BM3D 31.07/28.57/25.62, DnCNN-S 31.73/29.23/26.23, DnCNN-B 31.61/29.16/26.23",
+      "sourceQuote": "BSD68 dataset are shown in Table II. As one can see, both",
+      "sourceLocator": "Table II",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "BSD68: 68 grey images outside the training set",
+      "sourceQuote": "denoising methods and they are not included in the training",
+      "sourceLocator": "§IV-A.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "512x512, sigma 25: DnCNN-B 0.060 s GPU, 4.11 s CPU; BM3D 2.85 s CPU; Titan X, i7-5820K, Matlab; transfer not counted",
+      "sourceQuote": "of the proposed DnCNN. As in [16], we do not count the",
+      "sourceLocator": "Table IV; §IV-A.2, §IV-D",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "The paper gives github.com/cszn/DnCNN",
+      "sourceQuote": "downloaded at https://github.com/cszn/DnCNN.",
+      "sourceLocator": "§IV-B",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "One residual connection against the many residual blocks of ResNet",
+      "sourceQuote": "employs a single residual unit to predict the residual image. We",
+      "sourceLocator": "§II-B.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Residual prediction used in super-resolution and demosaicking before ResNet",
+      "sourceQuote": "resolution [31] and color image demosaicking [32]. However,",
+      "sourceLocator": "§II-B.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Adapts the VGG design, without pooling",
+      "sourceQuote": "data. For network architecture design, we modify the VGG",
+      "sourceLocator": "§III, §III-A",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Generalisation of one-stage TNRD: ReLU, more layers, batch normalisation; not a proof",
+      "sourceQuote": "stage TNRD from three aspects: (i) replacing the influence",
+      "sourceLocator": "§III-D",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Ablation: residual learning with batch normalisation best under SGD and Adam, about 29.2 dB; under Adam the other three near 29.1",
+      "sourceQuote": "normalization to have the best results. In other words, it is",
+      "sourceLocator": "§III-C; Fig. 2",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "About 0.6 dB above BM3D on BSD68 at all three levels",
+      "sourceQuote": "contrast, our DnCNN-S model outperforms BM3D by 0.6dB",
+      "sourceLocator": "§IV-C",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "12 images: 32.859/30.436/27.178 against 32.372/29.969/26.722",
+      "sourceQuote": "Images           C.man      House   Peppers",
+      "sourceLocator": "Table III",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "DnCNN-B reaches 26.23 dB at sigma 50, the same as DnCNN-S",
+      "sourceQuote": "BSD68 dataset are shown in Table II. As one can see, both",
+      "sourceLocator": "Table II",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "DnCNN-3: 31.46/29.02/26.10 dB on BSD68",
+      "sourceQuote": "on all the quality factors.",
+      "sourceLocator": "Table V",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Barbara: BM3D 33.10/30.71/27.22 against DnCNN-S 32.64/30.00/26.22; repetitive texture",
+      "sourceQuote": "“House” and “Barbara”, which are dominated by repetitive",
+      "sourceLocator": "Table III; §IV-C",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Synthetic white Gaussian noise; no PSNR on real-camera noise",
+      "sourceQuote": "refer to our single DnCNN model for these three general image",
+      "sourceLocator": "§IV",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "On the CPU slower than BM3D",
+      "sourceQuote": "and CSF. Though it is slower than BM3D and TNRD, by",
+      "sourceLocator": "§IV-D; Table IV",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "relation learned_alternative_of bm3d (confidence medium); caution: about 0.6 dB on BSD68, BM3D ahead on Barbara",
+      "sourceQuote": "contrast, our DnCNN-S model outperforms BM3D by 0.6dB",
+      "sourceLocator": "§IV-C, Tables II, III",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "References: titles, authors, venues",
+      "sourceQuote": "sparse 3-D transform-domain collaborative filtering",
+      "sourceLocator": "References [2], [19], [21], [22]",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c009",
+      "claim": "Receptive field 41x41 at D = 20",
+      "sourceQuote": "Therefore, the receptive field of DnCNN with depth of d",
+      "sourceLocator": "§III-A",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "2*20+1 = 41; measured with input gradients on the page snippet: 35, 41, 41."
+    },
+    {
+      "id": "c013",
+      "claim": "Snippet: structure, loss (1) and denoise()",
+      "sourceQuote": "1) Deep Architecture: Given the DnCNN with depth D,",
+      "sourceLocator": "§III-B, §III-C",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "Extracted from the page and run as it stands (torch 2.16): layer counts for D = 17, 20; loss equals (1) evaluated directly; 1x1, 3x50, non-square and 3-channel inputs; depth 2 runs, depth 1 refused; a short training run raises PSNR from 20.2 to 28.9 dB."
+    },
+    {
+      "id": "c022",
+      "claim": "Noise levels are on the 0 to 255 grey scale",
+      "sourceQuote": "use 400 images of size 180 × 180 for training. We found",
+      "sourceLocator": "§IV-A; Figs. 4, 5",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "Noisy PSNR at level 50 is 14.76 and 15.00 dB; 20 log10(255/50) = 14.2 dB before clipping to the valid range. The code divides by 255."
+    },
+    {
+      "id": "c030",
+      "claim": "554,112 / 664,704 / 667,008 convolution weights; batch norm adds 128(D-2); one multiply-accumulate per weight and pixel; frontmatter 0.55M",
+      "sourceQuote": "1) Deep Architecture: Given the DnCNN with depth D,",
+      "sourceLocator": "§III-C.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "2*9*64*c + 9*64*64*(D-2), and counted on the page snippet."
+    },
+    {
+      "id": "c044",
+      "claim": "DnCNN-3 is 0.23 to 0.48 dB above AR-CNN on Classic5 and LIVE1",
+      "sourceQuote": "image deblocking, DnCNN-3 outperforms AR-CNN by about",
+      "sourceLocator": "Table V; §IV-E",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "Differences: 0.37, 0.48, 0.40, 0.43 and 0.23, 0.30, 0.31, 0.33."
+    },
+    {
+      "id": "c047",
+      "claim": "Levels above 55 are outside the training range; a level-specific model covers only its level",
+      "sourceQuote": "be utilized to denoise it without estimating its noise level.",
+      "sourceLocator": "§III-E",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "The paper requires the test level to belong to the training range."
+    },
+    {
+      "id": "c050",
+      "claim": "prerequisites image-denoising, convolutional-neural-network, normalization",
+      "sourceQuote": "several merits, such as fast training, better performance, and",
+      "sourceLocator": "§II",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "All three used by the page; no cycle (validator)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "r1",
+      "claim": "The author's KAIR test script uses depth 20 for the blind colour model",
+      "location": "Architecture",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "main_test_dncnn.py at cszn/KAIR@fc1732f: nb = 20 for 'dncnn_gray_blind', 'dncnn_color_blind', 'dncnn3'; 17 otherwise.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "cszn/KAIR@fc1732f4a4514e42ce15e5b3a1e18c828af47a1e main_test_dncnn.py",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r2",
+      "claim": "Author's code: intensities in [0,1], unclipped noise sigma/255, output rounded to 8 bits, PSNR with peak 255",
+      "location": "Architecture",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "main_test_dncnn.py, data/dataset_dncnn.py and utils/utils_image.py (uint2single, tensor2uint, calculate_psnr) at cszn/KAIR@fc1732f.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "cszn/KAIR@fc1732f4a4514e42ce15e5b3a1e18c828af47a1e main_test_dncnn.py, data/dataset_dncnn.py, utils/utils_image.py",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r3",
+      "claim": "README notes that batch normalisation can be merged into the convolutions",
+      "location": "Architecture",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "cszn/DnCNN README, section \"Merge batch normalization (PyTorch)\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "cszn/DnCNN@e93b278 README.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x1",
+      "claim": "Earlier text: all models use He initialisation",
+      "location": "Architecture: Training",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "learning. The parameters are initialized with DnCNN-B. We",
+      "sourceLocator": "§IV-A.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "Wrong for DnCNN-3. Page corrected.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "x2",
+      "claim": "Earlier text: \"bicubic upsampling by 2, 3, 4\"",
+      "location": "Architecture: Training",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "bicubic downsampling and then bicubic upsampling the high-",
+      "sourceLocator": "§IV-A.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true,
+      "note": "The input is first downsampled. Page corrected.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r4",
+      "claim": "cszn/DnCNN has no licence file; README recommends KAIR; KAIR at the commit: MIT, PyTorch",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "other",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "GitHub API 2027-01-02: cszn/DnCNN not a fork, licence endpoint 404, no licence file in the root; README \"I recommend to use the PyTorch code for training and testing\". cszn/KAIR not a fork, LICENSE at fc1732f \"MIT License\".",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "GitHub API, cszn/DnCNN and cszn/KAIR@fc1732f4a4514e42ce15e5b3a1e18c828af47a1e LICENSE",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "r5",
+      "claim": "KAIR default training options: L1 loss, Adam, batch 64",
+      "location": "Implementations",
+      "verdict": "unverifiable",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": null,
+      "quoteVerified": null,
+      "note": "options/train_dncnn.json at cszn/KAIR@fc1732f: G_lossfn_type \"l1\", G_optimizer_type \"adam\", dataloader_batch_size 64.",
+      "proposedFix": null,
+      "resolution": {
+        "status": "accepted",
+        "ref": "cszn/KAIR@fc1732f4a4514e42ce15e5b3a1e18c828af47a1e options/train_dncnn.json",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": []
+}

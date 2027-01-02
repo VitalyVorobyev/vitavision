@@ -1,0 +1,914 @@
+{
+  "slug": "marr1980-edge-detection",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9ba988fd55df0b8e8a234a4b6e4c9d2354249eaf68b6e9e0e0786eb97634c5a6",
+  "sources": [
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.txt",
+      "cacheHash": "946853ba492abc29ae4c4f02c310f573448f5c02f9f43fd1cb11c13b36ceaff6"
+    },
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.pdf",
+      "cacheHash": "777967d687b2d3ae04352d51a9df25874b1492a1bbef7eddbda6c4017d946acc"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 75,
+    "derived": 18,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Proc. R. Soc. Lond. B 207, 187-217, received 22 February 1979",
+      "sourceQuote": "Proc. R. Soc. Lond. B 207, 187-217 (1980)",
+      "sourceLocator": "p. 187",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "natural images with changes over a wide range of scales",
+      "sourceQuote": "wide range of scales (Marr",
+      "sourceLocator": "p. 189",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "physical causes are spatially localised at their own scale",
+      "sourceQuote": "these things can all be thought of as spatially localized",
+      "sourceLocator": "p. 189",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "linear intensity values, \"probably\", not logarithms (biological model)",
+      "sourceQuote": "on linear intensity values, rather than on their logarithms",
+      "sourceLocator": "p. 208",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "no noise model, grey-level range or image size requirement stated",
+      "sourceQuote": "noise and the image tesselation",
+      "sourceLocator": "p. 205",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "raw primal sketch as output; edge-segments, bars, blobs, terminations with attributes",
+      "sourceQuote": "description of the image. This description is called the raw primal sketch",
+      "sourceLocator": "abstract",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "smooth at several sizes, then detect the changes at each",
+      "sourceQuote": "in which one first takes local averages of the image at various resolutions",
+      "sourceLocator": "p. 189",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C1: second derivative of a Gaussian is the appropriate filter",
+      "sourceQuote": "is found to be the second derivative of a Gaussian",
+      "sourceLocator": "abstract",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C2: \"evidence is given that this representation is complete\"; body only \"probably completely\"",
+      "sourceQuote": "probably completely, by oriented zero-crossing segments and their amplitudes",
+      "sourceLocator": "p. 195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C3: rules for combining channels",
+      "sourceQuote": "are not independent, and rules are deduced for combining them into a",
+      "sourceLocator": "abstract",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C4: explains several basic psychophysical findings",
+      "sourceQuote": "The theory explains several basic psychophysical findings",
+      "sourceLocator": "abstract",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C5: band-limited Laplacian and its zero-crossings \"do not appear in the computer vision literature\"; Marr and Poggio (1979) first to depend primarily on zero-crossings",
+      "sourceQuote": "which was also the first theory to depend primarily on zero-crossings",
+      "sourceLocator": "p. 200",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "two requirements: small variance in frequency, small spatial variance",
+      "sourceQuote": "We may express this condition by requiring that its variance there",
+      "sourceLocator": "p. 189",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "only one distribution optimises the relation, the Gaussian (Leipnik 1960)",
+      "sourceQuote": "There is, moreover, only one distribution that optimizes this relation (Leipnik 1960), namely the Gaussian",
+      "sourceLocator": "p. 191",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "printed uncertainty bound Dx Dw >= pi/4",
+      "sourceQuote": "the uncertainty principle, which states that",
+      "sourceLocator": "p. 191",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Eqs. 1-2: 1-D Gaussian and its transform",
+      "sourceQuote": "with Fourier transform (1)",
+      "sourceLocator": "Eqs. 1, 2",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "an intensity change is a peak in the first directional derivative or a zero-crossing in the second; may be defined so",
+      "sourceQuote": "define an intensity change in this way, so that the task of detecting these changes",
+      "sourceLocator": "p. 192",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Eqs. 3-4: f = D^2[G*I] = D^2G*I",
+      "sourceQuote": "is the convolution operator. By the derivative rule for convolutions",
+      "sourceLocator": "Eqs. 3, 4",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Eq. 5: G'' with factor -1/(sigma^3 sqrt(2 pi)), zeros at x = +-sigma",
+      "sourceQuote": "and in one dimension",
+      "sourceLocator": "Eq. 5",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "at a straight edge the second directional derivative is zero in every direction at the edge, non-zero nearby except along y",
+      "sourceQuote": "derivative is zero in every direction, but it is non-zero nearby in every direction except along the y-axis",
+      "sourceLocator": "p. 193",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "derivative perpendicular to the line of zero-crossings is chosen",
+      "sourceQuote": "crossings line up along the y-axis, this is the direction that is chosen",
+      "sourceLocator": "Fig. 3 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "the Laplacian is the only orientation-independent second-order differential operator",
+      "sourceQuote": "The only orientation-independent second-order differential operator is the Laplacian",
+      "sourceLocator": "p. 194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "formula of the 2-D Laplacian of Gaussian, factor -1/(pi sigma^4), 1 - r^2/(2 sigma^2)",
+      "sourceQuote": "convolution V?G « J. In two dimensions,",
+      "sourceLocator": "p. 194, unnumbered",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "on-centre and off-centre parts of the filter output",
+      "sourceQuote": "either the positive or the negative part",
+      "sourceLocator": "p. 207",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Theorem 1: hypotheses (l, N(l), f twice continuously differentiable, f_xx = 0 on l, f_y constant in N(l)) and conclusion",
+      "sourceQuote": "is greater than the slope of the zero-crossing along any other line through O",
+      "sourceLocator": "App. A, p. 214",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "proof of theorem 1: second derivative along theta is f_xx cos^2 theta because f_xy = f_yy = 0",
+      "sourceQuote": "both zero. As required, therefore, the above quantity is zero at r = 0 and has maximum slope when",
+      "sourceLocator": "App. A, p. 214",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "condition of linear variation, \"near and parallel to the line of zero-crossings\"",
+      "sourceQuote": "the intensity variation near and parallel to the line of zero-crossings should locally be linear",
+      "sourceLocator": "p. 193",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Theorem 2: conditions (i) and (ii) equivalent if and only if f(0,y) is constant or linear on l",
+      "sourceQuote": "are equivalent if and only if f(0, y) is constant or linear on",
+      "sourceLocator": "App. A, p. 215",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "text reading of theorem 2: linear along but not necessarily near the line",
+      "sourceQuote": "is linear along but not necessarily near to a line of zero-crossings",
+      "sourceLocator": "p. 194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "condition assumed to hold approximately in smoothed images",
+      "sourceQuote": "This condition will be approximately true in smoothed images",
+      "sourceLocator": "p. 193",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "very non-linear variation along a segment displaces the crossing to one side",
+      "sourceQuote": "in a very non-linear way, the Laplacian",
+      "sourceLocator": "p. 194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "a line of zero-crossings can be divided into segments that approximately obey linear variation",
+      "sourceQuote": "divide a line of zero-crossings into small segments, each of which approximately obeys the condition of linear variation",
+      "sourceLocator": "p. 194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "amplitude as slope, model nu sin(omega x), nu = s/omega, 1/omega a space constant",
+      "sourceQuote": "is the measured slope of the zero- crossing",
+      "sourceLocator": "p. 195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "no zero-crossing rule, neighbourhood, interpolation, threshold or linking given; figures show the loci of zero values",
+      "sourceQuote": "shows just the loci of zero values",
+      "sourceLocator": "p. 200",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "neural AND rule between on-centre P and off-centre Q",
+      "sourceQuote": "through zero between P and Q (see figure 9a)",
+      "sourceLocator": "p. 208",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "captions: w = 2 sigma = 8 (Fig. 4), w = 2 sigma = 6, 12, 24 pixels (Fig. 6)",
+      "sourceQuote": "= 6, 12 and 24 pixels",
+      "sourceLocator": "Fig. 6 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "w is the width of the central excitatory region",
+      "sourceQuote": "width of the central excitatory region of the receptive field associated with the most excited channel",
+      "sourceLocator": "p. 203",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "foveal widths 3.1' and 6.2', for the one-dimensional projection",
+      "sourceQuote": "regions of these two channels scales linearly with eccentricity from 3.1",
+      "sourceLocator": "p. 208",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Fig. 1: sigma = 8 and 4, 320 x 320 image",
+      "sourceQuote": "The image is 320 x 320 picture elements",
+      "sourceLocator": "Fig. 1 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Fig. 5 widths 12 and 18",
+      "sourceQuote": "being 12 for (a) and (b), and 18 for (c)",
+      "sourceLocator": "Fig. 5 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Fig. 8 w = 9 and 18",
+      "sourceQuote": "crossings obtained from one of the images of figure 4, by means of masks with w = 9",
+      "sourceLocator": "Fig. 8 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "App. B eqs. 3, 5, 6: DoG and its transform",
+      "sourceQuote": "are the excitatory and inhibitory space constants",
+      "sourceLocator": "App. B",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "limit: the DoG tends to lap G as the ratio tends to unity; shown in 1-D",
+      "sourceQuote": "space constants, tends to unity",
+      "sourceLocator": "p. 207, App. B",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "ratio about 1.6 \"the optimal choice on engineering grounds\"",
+      "sourceQuote": "the optimal choice on engineering grounds for",
+      "sourceLocator": "p. 207",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "half-sensitivity bandwidth 1.8 octaves, half-power 1.3 octaves at 1.6, peak about 33 %",
+      "sourceQuote": "giving a half-sensitivity bandwidth of 1.8 octaves and a half power bandwidth of 1.3 octaves",
+      "sourceLocator": "p. 216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "half-power bandwidth of G'' about 1.2 octaves",
+      "sourceQuote": "bandwidth of about 1.2 octaves",
+      "sourceLocator": "p. 193",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "half-sensitivity bandwidth of lap G about 1.75 octaves, outside Logan's range",
+      "sourceQuote": "filter has a half-sensitivity bandwidth of about 1.75 octaves",
+      "sourceLocator": "p. 195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "ratios 1:1.75 (sustained), 1:3.0 (transient)",
+      "sourceQuote": "for the sustained, and 1:3.0 for the transient, channels",
+      "sourceLocator": "p. 206",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "1:1.75 for the geniculate approximation",
+      "sourceQuote": "in the ratio 1:1.75",
+      "sourceLocator": "p. 208",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "spatial coincidence assumption, quoted",
+      "sourceQuote": "over a contiguous range of sizes and the segment has the same position and orientation in each channel",
+      "sourceLocator": "p. 202",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "at least two channels, reasonably separated in frequency",
+      "sourceQuote": "number of channels required is two",
+      "sourceLocator": "p. 202",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "why a crossing ceases at a larger wavelength: averaging (thin bar) or two phenomena (shadow)",
+      "sourceQuote": "would be a thin bar, whose edges will be accurately located by small channels but not by large ones",
+      "sourceLocator": "p. 202",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "case 1: smallest channel to which the change is indistinguishable from a step; amplitude sqrt(nu1^2+nu2^2)",
+      "sourceQuote": "selects the smallest channel to which the intensity change is essentially indis-",
+      "sourceLocator": "p. 203",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "width 1/2 lambda, approximately w; \"in fact, lambda = pi w\"",
+      "sourceQuote": "over which intensity increases. This distance is",
+      "sourceLocator": "p. 203",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "selection in the psychophysics section: smallest channel whose crossing has maximum slope",
+      "sourceQuote": "whose zero-crossing there has maximum slope",
+      "sourceLocator": "p. 210",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "case 2: channels above about 2d unreliable; larger channels ignored",
+      "sourceQuote": "In these circumstances, the larger channels must be ignored",
+      "sourceLocator": "pp. 203-204",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "midpoint of the two crossings for opposite contrasts of similar magnitude",
+      "sourceQuote": "will be the midpoint of the two corresponding zero-crossings",
+      "sourceLocator": "p. 205",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "case 3: blobs with length, width, orientation, contrast; doubly terminated bars with l <= 3w",
+      "sourceQuote": "Doubly terminated bars, with | < 3w, are called blobs",
+      "sourceLocator": "Fig. 7 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "small-mask contours weave more, from structure, noise and tessellation",
+      "sourceQuote": "partly because of the image structure and partly because of noise and the image tesselation",
+      "sourceLocator": "p. 205",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "orientation has little meaning below w",
+      "sourceQuote": "Local orientation has little meaning over",
+      "sourceLocator": "p. 205",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Fig. 8 descriptor values",
+      "sourceQuote": "(POSITION 146 21)",
+      "sourceLocator": "Fig. 8 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c077",
+      "claim": "completeness: Logan's theorem, extension \"seems likely\", no proof",
+      "sourceQuote": "It seems likely than an",
+      "sourceLocator": "p. 195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "one-octave filter gives echoes; square-wave filter sees fewer crossings",
+      "sourceQuote": "This operator sees fewer zero-crossings, essentially because it is averaging out the changes that occur over a wider range of scales",
+      "sourceLocator": "p. 200",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c079",
+      "claim": "qualitative examples only; no error measure, ground truth, run time or hardware",
+      "sourceQuote": "It will be observed that these delineate well the visible edges in the images",
+      "sourceLocator": "p. 200",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "four channels spanning about three octaves",
+      "sourceQuote": "spanning about three octaves",
+      "sourceLocator": "p. 206",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "K = 800 quanta per receptor per second",
+      "sourceQuote": "per receptor per second",
+      "sourceLocator": "p. 208",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c082",
+      "claim": "10 to 20 image points against over 500 foveal cones",
+      "sourceQuote": "order of 10 to 20 image points at most",
+      "sourceLocator": "p. 200",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c083",
+      "claim": "convolutions relatively expensive, hence one non-oriented operator",
+      "sourceQuote": "are relatively expensive, and it would much lessen the computational burden",
+      "sourceLocator": "p. 193",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c084",
+      "claim": "four orientations apparently enough in practice",
+      "sourceQuote": "four orientations are apparently enough for this stage",
+      "sourceLocator": "p. 206",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c086",
+      "claim": "misprint 3: summary step (5) cites theorem 1 for the identity with the Laplacian",
+      "sourceQuote": "(5) By theorem 1 of appendix A, if the condition of linear variation holds",
+      "sourceLocator": "p. 194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c089",
+      "claim": "misprint 7: amplitude defined as slope, then as s/omega",
+      "sourceQuote": "has slope vw at the origin",
+      "sourceLocator": "p. 195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c090",
+      "claim": "misprints 10 and 11: references to Fig. 7c and Fig. 1(c); caption ratio sigma_e/sigma_i",
+      "sourceQuote": "are assigned a position and orientation (see figure 7c)",
+      "sourceLocator": "pp. 190, 205, 217",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c093",
+      "claim": "relation row, Rosenfeld and Kak",
+      "sourceQuote": "but they do not report its having been used very",
+      "sourceLocator": "p. 200",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c094",
+      "claim": "relation row, Wilson and Giese DoG",
+      "sourceQuote": "difference of two Gaussians",
+      "sourceLocator": "p. 193",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c095",
+      "claim": "canny1986-edge compares against this detector; the comparison is Canny's",
+      "sourceQuote": "suggested by Marr and Hildreth [18]. In fact, a one-di-",
+      "sourceLocator": "Canny 1986, §V",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c016",
+      "claim": "misprint 13: the printed bound cannot hold for Eqs. 1-2; 1/(4 pi) probably meant",
+      "sourceQuote": "Bracewell 1965, pp. 160-163",
+      "sourceLocator": "p. 191",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Energy spreads computed numerically: product 0.5 (angular), 0.0796 = 1/(4 pi) (cycles), both below 0.785. Confirmed"
+    },
+    {
+      "id": "c018",
+      "claim": "misprint 1: 2-D Gaussian printed with factor (1/2 pi sigma^2); normalised form 1/(2 pi sigma^2)",
+      "sourceQuote": "In two dimensions, G(r)",
+      "sourceLocator": "p. 191",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Integral of the printed form is (pi sigma^2)^2, not 1; numerical Laplacian of the normalised form reproduces the p. 194 formula at four radii. Confirmed"
+    },
+    {
+      "id": "c026",
+      "claim": "formulas negative at the centre, Figs. 2a, 2c, 11c drawn with a positive centre",
+      "sourceQuote": "(c) shows V?G, its rotationally symmetric two-",
+      "sourceLocator": "Fig. 2",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Figures read as images"
+    },
+    {
+      "id": "c027",
+      "claim": "the computed examples use the positive-centre filter: dark wires of Fig. 4a are black (negative) in 4b and 4c",
+      "sourceQuote": "In the third row, all positive values appear completely white, and all negative ones are black",
+      "sourceLocator": "p. 200, Fig. 4",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Checked on the rendered p. 196-197: a dark bar on a light ground gives a negative response only with -lap G"
+    },
+    {
+      "id": "c032",
+      "claim": "slope at O is f_xxx cos^3 theta; strict maximum needs f_xxx != 0 and a third derivative",
+      "sourceQuote": "is twice continuously differentiable and that",
+      "sourceLocator": "App. A, p. 214",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "d/dr[f_xx(r cos, r sin) cos^2] = f_xxx cos^3 + f_xxy sin cos^2 with f_xxy = 0. Correct"
+    },
+    {
+      "id": "c034",
+      "claim": "the \"only if\" part is not proved; counterexample f = x^2 + y^2",
+      "sourceQuote": "Conversely, if",
+      "sourceLocator": "App. A, p. 215",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Both conditions false (4 and 2), hence equivalent, f(0,y) = y^2. Correct; (a) and (b) are what the proof shows"
+    },
+    {
+      "id": "c046",
+      "claim": "zeros at +-sigma in 1-D (width 2 sigma), at r = sqrt2 sigma in 2-D (diameter 2 sqrt2 sigma); they agree through the 1-D projection of lap G",
+      "sourceQuote": "The one-dimensional projection of the widths w",
+      "sourceLocator": "p. 208",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Numerical roots 1.0000 and 1.4142 sigma; integral of lap G over y equals G'' at three abscissae"
+    },
+    {
+      "id": "c052",
+      "claim": "misprint 6: sign missing in App. B eq. 4; DoG (narrow minus wide) is about -sigma dsigma G''",
+      "sourceQuote": "This derivative is equal to",
+      "sourceLocator": "App. B, eq. 4",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Finite difference at x = 0.3: left side +0.86995, derivative -0.86996. Confirmed"
+    },
+    {
+      "id": "c055",
+      "claim": "check at 1.6: 1.83 and 1.27 octaves, peak 0.334; limit 1.76 and 1.22 octaves",
+      "sourceQuote": "up to about",
+      "sourceLocator": "App. B, p. 216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Own computation: 1.831, 1.270, 0.334; 1.765, 1.224 (first version of the note had 1.77)"
+    },
+    {
+      "id": "c057",
+      "claim": "misprint 14: bandwidth is not constant above ratio 3",
+      "sourceQuote": "increases faster from there to",
+      "sourceLocator": "App. B, p. 216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Eq. 6 gives 2.149, 2.388, 2.607, 3.142 octaves at 3, 4, 5, 8; Fig. 11a also rises. Confirmed"
+    },
+    {
+      "id": "c060",
+      "claim": "sigma about 1.24 sigma_e matches the zero of the 1.6 DoG, in 1-D and 2-D",
+      "sourceQuote": "with the appropriate",
+      "sourceLocator": "Fig. 11 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "1.2420 in both cases"
+    },
+    {
+      "id": "c068",
+      "claim": "misprint 8: 1/2 lambda = 1.57 w; spectral peak at 2.22 w for w = 2 sigma; lambda = pi w holds for w = sqrt2 sigma",
+      "sourceQuote": "most excited channel (in fact",
+      "sourceLocator": "p. 203",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Peak at omega = sqrt2/sigma; lambda/(2 sigma) = 2.2214; lambda/(sqrt2 sigma) = 3.1416. Confirmed"
+    },
+    {
+      "id": "c071",
+      "claim": "closer than w, the crossings overestimate the separation",
+      "sourceQuote": "the positions of the two edges, they will over estimate the distance between them",
+      "sourceLocator": "p. 205",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Own run: bar of width 6, separation 6.12, 7.20, 8.83, 12.52 at sigma 2, 3, 4, 6. Confirmed"
+    },
+    {
+      "id": "c085",
+      "claim": "misprint 9: hyperacuity printed as 5 minutes, larger than w = 3.1 minutes",
+      "sourceQuote": "which means roughly to within 5",
+      "sourceLocator": "p. 209",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Single prime on the 220 dpi crop. Confirmed as printed; \"seconds\" stays an inference"
+    },
+    {
+      "id": "c087",
+      "claim": "misprint 4: transform printed as -4 pi^2 w^2 exp(-sigma^2 w^2)",
+      "sourceQuote": "like —w? near the origin",
+      "sourceLocator": "p. 200",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Neither convention gives the printed exponent; read on the rendered page. Confirmed"
+    },
+    {
+      "id": "c088",
+      "claim": "misprint 5: \"small compared with sigma_e and sigma_i\" should be with their reciprocals",
+      "sourceQuote": "that are small compared with",
+      "sourceLocator": "App. B, p. 216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "dimensional argument. Confirmed"
+    },
+    {
+      "id": "c091",
+      "claim": "misprint 12: widths 4 in Fig. 8 against masks of 9 and 18",
+      "sourceQuote": "(wipTH 4))",
+      "sourceLocator": "Fig. 8 caption",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "unexplained in the text. Confirmed"
+    },
+    {
+      "id": "c092",
+      "claim": "own computation: disc crossing outside by about sigma^2/(2R); 0.30 sigma bulge at a 90 degree corner; third crossing between two equal steps of one sign more than 2 sigma apart, larger distance for unequal steps",
+      "sourceQuote": "zero-crossing displaced to one side",
+      "sourceLocator": "p. 194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Disc by boundary integral and on a grid (R = 10: 0.050, 0.202, 0.461, 1.345 at sigma 1, 2, 3, 5); corner maximum 0.296 sigma at 0.84 sigma from the vertex, zero exactly at the vertex; staircase d = 6: crossings at +-2.93 and 0 for sigma 2; 2027-01-02, page verification: bimodal gradient from d = 2.01 sigma for equal steps, 2.63 and 2.90 sigma at height ratios 0.5 and 0.3"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c039",
+      "claim": "First version: definition 1 quoted with \"zeros-crossings\"",
+      "location": "Zero-crossing segments",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "of zero-crossings in the second directional derivative operator whose",
+      "sourceLocator": "p. 195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "The page prints \"zero-crossings\"; the note carried a transcription slip and a remark about it",
+      "proposedFix": "quote as printed",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/marr1980-edge-detection.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c056",
+      "claim": "First version: limit of the half-sensitivity bandwidth for ratio 1 given as 1.77 octaves",
+      "location": "DoG",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "about 1.75 octaves, which puts it outside the range",
+      "sourceLocator": "p. 195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "own value 1.7647",
+      "proposedFix": "1.76",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/marr1980-edge-detection.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The printed uncertainty bound is inconsistent with the paper's own Gaussian pair",
+      "location": "Suspected misprints",
+      "sourceQuote": "the uncertainty principle, which states that",
+      "sourceLocator": "p. 191",
+      "sourceId": "marr1980-edge-detection",
+      "proposedFix": "add misprint 13",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/marr1980-edge-detection.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The claim of constant bandwidth above ratio 3 contradicts Fig. 11a and eq. 6",
+      "location": "Suspected misprints",
+      "sourceQuote": "increases faster from there to",
+      "sourceLocator": "p. 216",
+      "sourceId": "marr1980-edge-detection",
+      "proposedFix": "add misprint 14",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/marr1980-edge-detection.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o003",
+      "description": "Fig. 4 shows which sign the computed examples use",
+      "location": "Sign convention",
+      "sourceQuote": "In the third row, all positive values appear completely white, and all negative ones are black",
+      "sourceLocator": "p. 200, Fig. 4",
+      "sourceId": "marr1980-edge-detection",
+      "proposedFix": "state it",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/marr1980-edge-detection.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o004",
+      "description": "2 sigma is the width of the 1-D projection of the 2-D operator, which reconciles the captions with 2 sqrt2 sigma",
+      "location": "Filter width",
+      "sourceQuote": "The one-dimensional projection of the widths w",
+      "sourceLocator": "p. 208",
+      "sourceId": "marr1980-edge-detection",
+      "proposedFix": "add one sentence",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/marr1980-edge-detection.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o005",
+      "description": "Behaviour at curved edges, corners and between same-sign steps is only \"not stated\"; it can be computed",
+      "location": "Failure regime",
+      "sourceQuote": "zero-crossing displaced to one side",
+      "sourceLocator": "p. 194",
+      "sourceId": "marr1980-edge-detection",
+      "proposedFix": "add one derived line",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/marr1980-edge-detection.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Verified at ingestion; equations, tables and figures read as rendered pages; operator implemented and run (step with noise, bar, staircase, corner, disc, DoG bandwidths). Findings describe the note as first written; the note is corrected. Misprints 1-12 of the note confirmed, 13 and 14 added. 2027-01-02: statement on the third crossing between two steps corrected after the page verification (c092); other items carried over."
+}

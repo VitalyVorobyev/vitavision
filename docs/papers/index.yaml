@@ -218,6 +218,8 @@
   - geiger2012-automatic
   - donne2016-mate
   - duda2018-accurate
+  - witkin1983-scale-space
+  - forstner1987-fast-operator
 
 - id: chen2023-ccdn
   title: "CCDN: Checkerboard Corner Detection Network for Robust Camera Calibration"
@@ -437,7 +439,7 @@
   url: https://bmvc2018.org/contents/papers/0508.pdf
   doi: "openalex:W2894330449"
   pdf: duda2018-accurate.pdf
-  cites: [harris1988-corner, rufli2008-blurred, zhang2000-flexible, sinzinger2007-model-based, fisher1996-subpixel-peak, geiger2012-automatic]
+  cites: [harris1988-corner, rufli2008-blurred, zhang2000-flexible, sinzinger2007-model-based, fisher1996-subpixel-peak, geiger2012-automatic, forstner1987-fast-operator]
 
 - id: sinzinger2007-model-based
   title: "A model-based approach to junction detection using radial energy"
@@ -724,7 +726,7 @@
   url: https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf
   doi: "10.1023/B:VISI.0000029664.99615.94"
   pdf: lowe2004-sift.pdf
-  cites: [harris1988-corner, ballard1981-generalized-hough, lindeberg1994-scale-space, matas2002-mser]
+  cites: [harris1988-corner, ballard1981-generalized-hough, lindeberg1994-scale-space, matas2002-mser, witkin1983-scale-space, koenderink1984-structure-of-images]
 
 - id: canny1986-edge
   title: "A Computational Approach to Edge Detection"
@@ -735,7 +737,7 @@
   url: https://perso.limsi.fr/vezien/PAPIERS_ACS/canny1986.pdf
   doi: "10.1109/TPAMI.1986.4767851"
   pdf: canny1986-edge.pdf
-  cites: []
+  cites: [marr1980-edge-detection]
 
 - id: bay2006-surf
   title: "SURF: Speeded Up Robust Features"
@@ -746,7 +748,7 @@
   url: https://link.springer.com/content/pdf/10.1007/11744023_32.pdf
   doi: "10.1007/11744023_32"
   pdf: bay2006-surf.pdf
-  cites: [harris1988-corner, lowe2004-sift, viola2001-detector, matas2002-mser, mikolajczyk2005-affine-regions, mikolajczyk2005-descriptors]
+  cites: [harris1988-corner, lowe2004-sift, viola2001-detector, matas2002-mser, mikolajczyk2005-affine-regions, mikolajczyk2005-descriptors, koenderink1984-structure-of-images]
 
 - id: calonder2010-brief
   title: "BRIEF: Binary Robust Independent Elementary Features"
@@ -1157,6 +1159,7 @@
   cites:
     - lucas1981-lucas-kanade
     - horn1981-horn-schunck
+    - perona1990-anisotropic-diffusion
 
 
 - id: crow1984-summed-area
@@ -2360,6 +2363,9 @@
   cites:
   - canny1986-edge
   - burt1983-laplacian-pyramid
+  - marr1980-edge-detection
+  - koenderink1984-structure-of-images
+  - witkin1983-scale-space
 
 - id: burt1983-laplacian-pyramid
   title: "The Laplacian Pyramid as a Compact Image Code"
@@ -2953,7 +2959,7 @@
   url: https://accedacris.ulpgc.es/server/api/core/bitstreams/6fa8677b-a0bf-429d-aca6-d87b2b3a2b5b/content
   doi: "10.1016/j.imavis.2012.10.005"
   pdf: trujillo2013-partial-area.pdf
-  cites: [tabatabai1984-subpixel-edge, devernay1995-subpixel-nms]
+  cites: [tabatabai1984-subpixel-edge, devernay1995-subpixel-nms, perona1990-anisotropic-diffusion]
 
 - id: heikkila1997-four-step
   title: "A four-step camera calibration procedure with implicit image correction"
@@ -3019,7 +3025,7 @@
   url: https://cs-courses.mines.edu/csci507/schedule/24/ArUco.pdf
   doi: "10.1016/j.patcog.2014.01.005"
   pdf: garrido-jurado2014-aruco.pdf
-  cites: [canny1986-edge, harris1988-corner, klein2007-ptam]
+  cites: [canny1986-edge, harris1988-corner, klein2007-ptam, forstner1987-fast-operator]
 
 - id: besl1992-icp
   title: "A method for registration of 3-D shapes"
@@ -3433,7 +3439,7 @@
   url: https://www.doc.ic.ac.uk/~ajd/Publications/newcombe_etal_ismar2011.pdf
   doi: "10.1109/ismar.2011.6092378"
   pdf: newcombe2011-kinectfusion.pdf
-  cites: [besl1992-icp, klein2007-ptam]
+  cites: [besl1992-icp, klein2007-ptam, tomasi1998-bilateral-filter]
 
 - id: engel2014-lsd-slam
   title: "LSD-SLAM: Large-Scale Direct Monocular SLAM"
@@ -3639,7 +3645,7 @@
   url: https://www.doc.ic.ac.uk/~ajd/Publications/alcantarilla_etal_eccv2012.pdf
   doi: "10.1007/978-3-642-33783-3_16"
   pdf: alcantarilla2012-kaze.pdf
-  cites: [lowe2004-sift, mikolajczyk2005-affine-regions, mikolajczyk2005-descriptors, bay2006-surf]
+  cites: [lowe2004-sift, mikolajczyk2005-affine-regions, mikolajczyk2005-descriptors, bay2006-surf, koenderink1984-structure-of-images, perona1990-anisotropic-diffusion]
 
 - id: edstedt2024-roma
   title: "RoMa: Robust Dense Feature Matching"
@@ -3651,7 +3657,7 @@
   arxiv: "2305.15404"
   doi: "10.1109/cvpr52733.2024.01871"
   pdf: edstedt2024-roma.pdf
-  cites: [bay2006-surf, lindeberg1994-scale-space, black1996-robust, lowe2004-sift, he2016-resnet, schonberger2016-colmap, detone2018-superpoint, sarlin2020-superglue, caron2021-dino, sun2021-loftr, he2021-mae, oquab2023-dinov2, lindenberger2023-lightglue, rasmussen2006-gpml]
+  cites: [bay2006-surf, lindeberg1994-scale-space, black1996-robust, lowe2004-sift, he2016-resnet, schonberger2016-colmap, detone2018-superpoint, sarlin2020-superglue, caron2021-dino, sun2021-loftr, he2021-mae, oquab2023-dinov2, lindenberger2023-lightglue, rasmussen2006-gpml, witkin1983-scale-space, koenderink1984-structure-of-images]
 
 - id: doersch2023-tapir
   title: "TAPIR: Tracking Any Point with per-frame Initialization and temporal Refinement"
@@ -3719,7 +3725,7 @@
   url: https://lmb.informatik.uni-freiburg.de/Publications/2004/Bro04a/brox_eccv04_of.pdf
   doi: "10.1007/978-3-540-24673-2_3"
   pdf: brox2004-warping.pdf
-  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, black1996-robust]
+  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, black1996-robust, rudin1992-total-variation]
 
 - id: zach2007-tvl1
   title: "A Duality Based Approach for Realtime TV-L1 Optical Flow"
@@ -3730,7 +3736,7 @@
   url: https://www.cvlibs.net/projects/autonomous_vision_survey/literature/Zach2007DAGM.pdf
   doi: "10.1007/978-3-540-74936-3_22"
   pdf: zach2007-tvl1.pdf
-  cites: [horn1981-horn-schunck, brox2004-warping]
+  cites: [horn1981-horn-schunck, brox2004-warping, rudin1992-total-variation]
 
 - id: sun2010-secrets
   title: "Secrets of Optical Flow Estimation and Their Principles"
@@ -3741,7 +3747,7 @@
   url: https://cs.brown.edu/~dqsun/pubs/cvpr_2010_flow.pdf
   doi: "10.1109/cvpr.2010.5539939"
   pdf: sun2010-secrets.pdf
-  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, black1996-robust, brox2004-warping, zach2007-tvl1]
+  cites: [horn1981-horn-schunck, lucas1981-lucas-kanade, black1996-robust, brox2004-warping, zach2007-tvl1, rudin1992-total-variation, buades2005-non-local-means]
 
 - id: butler2012-sintel
   title: "A Naturalistic Open Source Movie for Optical Flow Evaluation"
@@ -3800,3 +3806,153 @@
   doi: "10.1007/s11263-010-0390-2"
   pdf: baker2011-middlebury-flow.pdf
   cites: [lucas1981-lucas-kanade, horn1981-horn-schunck, black1996-robust, scharstein2002-taxonomy, baker2004-lucas-kanade-20, brox2004-warping, sun2010-secrets]
+
+- id: marr1980-edge-detection
+  title: "Theory of Edge Detection"
+  authors: ["D. Marr", "E. Hildreth"]
+  authorIds: [A5108803445, A5108801111]
+  year: 1980
+  venue: "Proceedings of the Royal Society of London. Series B, Biological Sciences"
+  url: https://doi.org/10.1098/rspb.1980.0020
+  doi: "10.1098/rspb.1980.0020"
+  pdf: marr1980-edge-detection.pdf
+  cites: []
+
+- id: witkin1983-scale-space
+  title: "Scale-Space Filtering"
+  authors: ["A. P. Witkin"]
+  authorIds: [A5007629193]
+  year: 1983
+  venue: International Joint Conference on Artificial Intelligence (IJCAI)
+  url: https://www.ijcai.org/Proceedings/83-2/Papers/091.pdf
+  pdf: witkin1983-scale-space.pdf
+
+- id: koenderink1984-structure-of-images
+  title: "The Structure of Images"
+  authors: ["J. J. Koenderink"]
+  authorIds: [A5054397668]
+  year: 1984
+  venue: Biological Cybernetics
+  url: https://doi.org/10.1007/BF00336961
+  doi: "10.1007/bf00336961"
+  pdf: koenderink1984-structure-of-images.pdf
+  cites: [marr1980-edge-detection, witkin1983-scale-space]
+
+- id: forstner1987-fast-operator
+  title: "A Fast Operator for Detection and Precise Location of Distinct Points, Corners and Centres of Circular Features"
+  authors: ["W. Förstner", "E. Gülch"]
+  authorIds: [A5105516723, A5014843584]
+  year: 1987
+  venue: ISPRS Intercommission Conference on Fast Processing of Photogrammetric Data
+  url: https://www.ipb.uni-bonn.de/pdfs/Forstner1987Fast.pdf
+  pdf: forstner1987-fast-operator.pdf
+
+- id: bigun1987-linear-symmetry
+  title: "Optimal Orientation Detection of Linear Symmetry"
+  authors: ["J. Bigün", "G. H. Granlund"]
+  authorIds: [A5041524830, A5108521152]
+  year: 1987
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  url: https://www2.hh.se/staff/josef/public/publications/bigun87london.pdf
+  pdf: bigun1987-linear-symmetry.pdf
+  cites: []
+
+- id: perona1990-anisotropic-diffusion
+  title: "Scale-Space and Edge Detection Using Anisotropic Diffusion"
+  authors: ["P. Perona", "J. Malik"]
+  authorIds: [A5026825380, A5001594573]
+  year: 1990
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://authors.library.caltech.edu/6498/1/PERieeetpami90.pdf
+  doi: "10.1109/34.56205"
+  pdf: perona1990-anisotropic-diffusion.pdf
+  cites: [witkin1983-scale-space, canny1986-edge]
+
+- id: rudin1992-total-variation
+  title: "Nonlinear Total Variation Based Noise Removal Algorithms"
+  authors: ["L. I. Rudin", "S. Osher", "E. Fatemi"]
+  authorIds: [A5108518188, A5002037883, A5038387033]
+  year: 1992
+  venue: "Physica D: Nonlinear Phenomena"
+  url: https://doi.org/10.1016/0167-2789(92)90242-F
+  doi: "10.1016/0167-2789(92)90242-f"
+  pdf: rudin1992-total-variation.pdf
+  cites: []
+
+- id: tomasi1998-bilateral-filter
+  title: "Bilateral Filtering for Gray and Color Images"
+  authors: ["C. Tomasi", "R. Manduchi"]
+  authorIds: [A5079878449, A5075120422]
+  year: 1998
+  venue: IEEE International Conference on Computer Vision (ICCV)
+  url: https://users.soe.ucsc.edu/~manduchi/Papers/ICCV98.pdf
+  doi: "10.1109/iccv.1998.710815"
+  pdf: tomasi1998-bilateral-filter.pdf
+  cites: [perona1990-anisotropic-diffusion]
+
+- id: farid2004-differentiation
+  title: "Differentiation of Discrete Multidimensional Signals"
+  authors: ["H. Farid", "E. P. Simoncelli"]
+  authorIds: [A5102969395, A5080476548]
+  year: 2004
+  venue: IEEE Transactions on Image Processing
+  url: https://www.cns.nyu.edu/pub/lcv/farid03-reprint.pdf
+  doi: "10.1109/tip.2004.823819"
+  pdf: farid2004-differentiation.pdf
+  cites: [lucas1981-lucas-kanade]
+
+- id: buades2005-non-local-means
+  title: "A Non-Local Algorithm for Image Denoising"
+  authors: ["A. Buades", "B. Coll", "J.-M. Morel"]
+  authorIds: [A5010434823, A5015356763, A5057798674]
+  year: 2005
+  venue: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+  url: https://stanford.edu/class/ee367/reading/NLM.pdf
+  doi: "10.1109/cvpr.2005.38"
+  pdf: buades2005-non-local-means.pdf
+  cites: [perona1990-anisotropic-diffusion, rudin1992-total-variation, tomasi1998-bilateral-filter]
+
+- id: dabov2007-bm3d
+  title: "Image Denoising by Sparse 3-D Transform-Domain Collaborative Filtering"
+  authors: ["K. Dabov", "A. Foi", "V. Katkovnik", "K. Egiazarian"]
+  authorIds: [A5077311402, A5063956725, A5053964818, A5090213299]
+  year: 2007
+  venue: IEEE Transactions on Image Processing
+  url: https://webpages.tuni.fi/foi/GCF-BM3D/BM3D_TIP_2007.pdf
+  doi: "10.1109/tip.2007.901238"
+  pdf: dabov2007-bm3d.pdf
+  cites: []
+
+- id: he2013-guided-filter
+  title: "Guided Image Filtering"
+  authors: ["K. He", "J. Sun", "X. Tang"]
+  authorIds: [A5100700361, A5037419606, A5110380387]
+  year: 2013
+  venue: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  url: https://people.csail.mit.edu/kaiming/publications/pami12guidedfilter.pdf
+  doi: "10.1109/tpami.2012.213"
+  pdf: he2013-guided-filter.pdf
+  cites: [crow1984-summed-area, perona1990-anisotropic-diffusion, rudin1992-total-variation, tomasi1998-bilateral-filter, dabov2007-bm3d]
+
+- id: zhang2017-dncnn
+  title: "Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising"
+  authors: ["K. Zhang", "W. Zuo", "Y. Chen", "D. Meng", "L. Zhang"]
+  authorIds: [A5100323983, A5100636655, A5077938164, A5091017287, A5100433899]
+  year: 2017
+  venue: IEEE Transactions on Image Processing
+  url: https://arxiv.org/pdf/1608.03981
+  arxiv: "1608.03981"
+  doi: "10.1109/tip.2017.2662206"
+  pdf: zhang2017-dncnn.pdf
+  cites: [rudin1992-total-variation, buades2005-non-local-means, dabov2007-bm3d, krizhevsky2012-alexnet, simonyan2014-vgg, ioffe2015-batchnorm, szegedy2015-inception, he2016-resnet]
+
+- id: buades2011-nlm-ipol
+  title: "Non-Local Means Denoising"
+  authors: ["A. Buades", "B. Coll", "J.-M. Morel"]
+  authorIds: [A5010434823, A5015356763, A5057798674]
+  year: 2011
+  venue: Image Processing On Line (IPOL)
+  url: https://www.ipol.im/pub/art/2011/bcm_nlm/article.pdf
+  doi: "10.5201/ipol.2011.bcm_nlm"
+  pdf: buades2011-nlm-ipol.pdf
+  cites: [buades2005-non-local-means]

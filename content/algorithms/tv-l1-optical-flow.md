@@ -85,7 +85,7 @@ Where $\nabla I_1 = 0$ the third case is undefined, and an implementation sets $
 
 ## Total variation step
 
-With $v$ fixed, each component is a Rudin-Osher-Fatemi denoising problem for $v_d$. It is solved with the dual fixed-point iteration of Chambolle (2004).
+With $v$ fixed, each component is a [Rudin-Osher-Fatemi denoising](/atlas/rof-total-variation-denoising) problem for $v_d$. It is solved with the dual fixed-point iteration of Chambolle (2004).
 
 :::definition[Primal update]
 The flow component follows from its dual field.

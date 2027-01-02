@@ -1,0 +1,594 @@
+{
+  "slug": "marr-hildreth-edge-detector",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "f587b2a406022de1bb08b4f38dccc1223cd11eaf72bbe406c721d67b42d044e6",
+  "sources": [
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.txt",
+      "cacheHash": "946853ba492abc29ae4c4f02c310f573448f5c02f9f43fd1cb11c13b36ceaff6"
+    },
+    {
+      "id": "marr1980-edge-detection",
+      "cacheFile": "docs/papers/.cache/marr1980-edge-detection.pdf",
+      "cacheHash": "777967d687b2d3ae04352d51a9df25874b1492a1bbef7eddbda6c4017d946acc"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.txt",
+      "cacheHash": "265b7075e92a59967705a22f6b1009ac2939f1b036149bdb124c0e989ffad900"
+    },
+    {
+      "id": "canny1986-edge",
+      "cacheFile": "docs/papers/.cache/canny1986-edge.pdf",
+      "cacheHash": "2464c59390109588c4e505d66be833395290254d6e922e7a926912c88cb21c90"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 36,
+    "derived": 21,
+    "mismatch": 4,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "relation compared_with canny-edge-detector (confidence high)",
+      "sourceQuote": "In two dimensions however, the directional",
+      "sourceLocator": "§V, p.689",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "caution: the comparison is Canny's and analytical; neither paper reports a measured one",
+      "sourceQuote": "contributes nothing to localization or detection (the sur-",
+      "sourceLocator": "§VII, p.692",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "primary reference: Proc. R. Soc. Lond. B 207, 187-217, 1980",
+      "sourceQuote": "Proc. R. Soc. Lond. B 207, 187-217 (1980)",
+      "sourceLocator": "p.187",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "reference: Canny, IEEE TPAMI 8(6):679-698, 1986",
+      "sourceQuote": "IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE, VOL. PAMI-8, NO. 6, NOVEMBER 1986",
+      "sourceLocator": "running head, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "output is the set of zero-crossings of lap(G*I) at a chosen scale",
+      "sourceQuote": "intensity changes at a given scale are best detected by finding the zero",
+      "sourceLocator": "abstract, p.187",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "one linear, rotationally symmetric filter per scale, without a prior estimate of edge orientation",
+      "sourceQuote": "satisfied, these primary filters need not be orientation-dependent. Thus,",
+      "sourceLocator": "abstract, p.187",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "crossings from several scales are combined into edges, bars, blobs and terminations",
+      "sourceQuote": "in an image, using a primitive language of edge-segments, bars, blobs and termina-",
+      "sourceLocator": "p.188",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "lap G(r) = -1/(pi sigma^4) [1 - r^2/(2 sigma^2)] exp(-r^2/2 sigma^2)",
+      "sourceQuote": "convolution V?G « J. In two dimensions,",
+      "sourceLocator": "p.194, read on the rendered page",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "R = lap G * I = lap (G * I)",
+      "sourceQuote": "rule for convolutions,",
+      "sourceLocator": "Eqs. 3-4, p.192",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "an edge is a peak of the first directional derivative, a zero-crossing of the second",
+      "sourceQuote": "first directional derivative, or equivalently, a zero-crossing in the second direc-",
+      "sourceLocator": "p.192",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Direction theorem: f_xx = 0 on l, f_y constant in a neighbourhood; the second directional derivative crosses zero most steeply perpendicular to l",
+      "sourceQuote": "constant in N(2), the slope of the second directional derivative taken perpendicular",
+      "sourceLocator": "Theorem 1, p.214 (rendered)",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Laplacian theorem: f(0,y) constant or linear on l implies lap f = 0 on l iff f_xx = 0 on l",
+      "sourceQuote": "If f(0, y) is linear on J, 0®f/dy? = 0 on 1. Hence, V?f = 0 there implies that",
+      "sourceLocator": "Theorem 2 and proof, p.215 (rendered)",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "the condition of linear variation is the hypothesis of the first theorem: intensity near and parallel to the line should locally be linear",
+      "sourceQuote": "the intensity variation near and parallel to the line of zero-crossings should",
+      "sourceLocator": "p.193",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "the second theorem needs linearity along the line, not near it",
+      "sourceQuote": "is linear along but not necessarily near to a line of zero-crossings, then the",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "strongly non-linear variation along the edge displaces the crossing to one side",
+      "sourceQuote": "zero-crossing displaced to one side.",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "ratio about 1.6, an engineering compromise between bandwidth and sensitivity",
+      "sourceQuote": "and the other inhibitory, the optimal choice on engineering grounds for o;/oe is",
+      "sourceLocator": "p.207; App. B, p.216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "half-sensitivity bandwidth 1.8 octaves at ratio 1.6",
+      "sourceQuote": "is around 1.6, giving a half-sensitivity bandwidth of 1.8 octaves and a",
+      "sourceLocator": "App. B, p.216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "steps 1-2: compute R for every scale, locate zero-crossings",
+      "sourceQuote": "To detect changes at all scales, it is necessary only to add other channels, like the",
+      "sourceLocator": "p.195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "step 3: short straight segments with the perpendicular slope as amplitude",
+      "sourceQuote": "the slope of the directional derivative taken perpendicular to the segment. To",
+      "sourceLocator": "definitions 1-2, p.195",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "step 4: same position and orientation in at least two adjacent, reasonably separated scales, one physical cause",
+      "sourceQuote": "number of channels required is two, and that provided the two channels are",
+      "sourceLocator": "p.202",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "step 5: edges, bars, blobs with position, orientation, contrast, length, width; terminations with position and orientation",
+      "sourceQuote": "to them a length, width, orientation and (average) contrast; and the terminations",
+      "sourceLocator": "p.205; Fig. 8 caption, p.204",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "the paper defines no discrete version of steps 1 and 2; grid rule, threshold, mask, separable form and border are labelled implementation conventions",
+      "sourceQuote": "shows just the loci of zero values. It will be observed that these delineate well the",
+      "sourceLocator": "p.200",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "the paper has no threshold",
+      "sourceQuote": "the noise response. The Marr-Hildreth operator does not",
+      "sourceLocator": "§V, p.689",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "a second derivative also vanishes at gradient minima",
+      "sourceQuote": "The operator (47) actually locates either maxima or",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "the two crossings of a bar narrower than about w are too far apart",
+      "sourceQuote": "the positions of the two edges, they will over estimate the distance between them.",
+      "sourceLocator": "p.205",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "the along-edge derivative adds noise and no signal",
+      "sourceQuote": "contributes nothing to localization or detection (the sur-",
+      "sourceLocator": "§VII, p.692",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Canny keeps maxima of the smoothed gradient along the gradient direction, with hysteresis",
+      "sourceQuote": "An edge point is defined to be a local maximum (in the",
+      "sourceLocator": "§VII, p.691; §VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "1-D: almost identical detectors",
+      "sourceQuote": "mensional Marr-Hildreth edge detector is almost identi-",
+      "sourceLocator": "§V, p.689",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "2-D: Laplacian has components across and along the edge; Canny has the directional one",
+      "sourceQuote": "contain one contribution that is essentially the same as the",
+      "sourceLocator": "§VII, p.692",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "noise row: better detection and localisation for the directional operator",
+      "sourceQuote": "ization performance compared to the Laplacian. Another",
+      "sourceLocator": "§V, p.689",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "edge strength, Marr-Hildreth: slope at the crossing; no thresholding in the operator",
+      "sourceQuote": "use any form of thresholding, but an adaptive threshold-",
+      "sourceLocator": "§V, p.689; slope: Marr and Hildreth p.195",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "edge strength, Canny: response amplitude, thresholds from a noise estimate, hysteresis",
+      "sourceQuote": "scheme, which includes noise estimation and a novel",
+      "sourceLocator": "§V-VI, pp.689-690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "zero-crossings form closed contours, which do not always match contours in the image",
+      "sourceQuote": "do not always correspond to contours in the image.",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Canny contours: open chains; hysteresis makes breaks less likely",
+      "sourceQuote": "streaking is greatly reduced because for a contour to be",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "advice 2: Marr and Hildreth chose the Laplacian because one orientation-independent operator replaces several convolutions",
+      "sourceQuote": "their number could be reduced, for example, by using just one orientation-",
+      "sourceLocator": "pp.193-194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Canny's basic detector smooths with one isotropic Gaussian and takes the direction from the gradient",
+      "sourceQuote": "convolve with a symmetric Gaussian G and then compute",
+      "sourceLocator": "§VII, p.691, Eq. 46",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "G(r) = 1/(2 pi sigma^2) exp(-r^2/2 sigma^2), unit integral",
+      "sourceQuote": "We turn now to the question of how to represent the intensity changes thus",
+      "sourceLocator": "p.194, formula directly above",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "The lap G printed on p.194 is the Laplacian of this normalised Gaussian only (sympy)."
+    },
+    {
+      "id": "c011",
+      "claim": "filter negative at the centre; response positive on the dark side, negative on the bright side; the opposite sign gives the same positions",
+      "sourceQuote": "We can write the operator D?G as G”, and in one dimension",
+      "sourceLocator": "Eq. 5, p.192",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Confirmed on a step: G''(0) < 0; independent 2-D implementation gives R > 0 on the dark side, R < 0 on the bright side."
+    },
+    {
+      "id": "c012",
+      "claim": "w = 2 sigma is the width of the central lobe of the 1-D projection, which equals G''(x)",
+      "sourceQuote": "The one-dimensional projection of the widths w of the central excitatory",
+      "sourceLocator": "p.208; w = 2 sigma in the captions of Figs. 4 and 6",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Integral of lap G over y is G'' (sympy); its zeros are at +-sigma."
+    },
+    {
+      "id": "c013",
+      "claim": "2-D central disc has radius sqrt2 sigma, diameter 2 sqrt2 sigma",
+      "sourceQuote": "convolution V?G « J. In two dimensions,",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Zero of 1 - r^2/(2 sigma^2)."
+    },
+    {
+      "id": "c016",
+      "claim": "the strict inequality also needs f_xxx != 0 at the origin",
+      "sourceQuote": "both zero. As required, therefore, the above quantity is zero at r = 0 and has",
+      "sourceLocator": "Theorem 1 proof, p.214",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Slope along theta is f_xxx cos^3 theta; zero for all theta if f_xxx = 0."
+    },
+    {
+      "id": "c022",
+      "claim": "G_s - G_(s+ds) ~ -s ds lap G_s",
+      "sourceQuote": "DOG (G4, 03) = {1/(2n)t oe] exp (—2?/208)",
+      "sourceLocator": "App. B eqs. 3-5, pp.215-216 (rendered)",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "dG/ds = s lap G holds for the normalised Gaussian in 1-D and 2-D (sympy), hence the minus sign for narrow minus wide."
+    },
+    {
+      "id": "c023",
+      "claim": "the paper derives the limit in one dimension; in 2-D it follows from dG/ds = s lap G",
+      "sourceQuote": "to a constant (text equation 5).)",
+      "sourceLocator": "App. B, p.216",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "The first version put the formula with the 2-D G under \"in one dimension\"; reworded. Identity checked with sympy."
+    },
+    {
+      "id": "c033",
+      "claim": "a threshold can open the contours",
+      "sourceQuote": "crossings always form closed contours, which obviously",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "The slope varies along a contour; on a disc with a contrast ramp the threshold removes part of the boundary (run)."
+    },
+    {
+      "id": "c034",
+      "claim": "slope of the response at a straight step of height A is A/(sigma^3 sqrt(2 pi))",
+      "sourceQuote": "We can write the operator D?G as G”, and in one dimension",
+      "sourceLocator": "Eq. 5, p.192",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "R = A G'(x), slope |A G''(0)|; measured/predicted 0.93 at sigma 2 and 0.98 at sigma 4 over one pixel."
+    },
+    {
+      "id": "c035",
+      "claim": "lap G * I = G''(x)G(y)*I + G(x)G''(y)*I",
+      "sourceQuote": "convolution V?G « J. In two dimensions,",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "sympy; the snippet agrees with a direct 2-D mask."
+    },
+    {
+      "id": "c036",
+      "claim": "Rust snippet consistent with the stated method",
+      "sourceQuote": "convolution V?G « J. In two dimensions,",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Compiled with -D warnings; run on steps (5 sigmas, 4 grey ranges), oblique steps, discs, staircases, noise, constants, 1x1, empty, NaN, with overflow checks. Step error <= 0.034 px at sigma 2. An assertion min_slope > 0 was added: the function has no default and accepted 0."
+    },
+    {
+      "id": "c038",
+      "claim": "min_slope above zero; false crossings about 4 sigma from an edge, at most about 0.5 % of A/(sigma^3 sqrt(2 pi)); one tenth of that slope for the weakest step is safe if the strongest step is less than 20 times higher",
+      "sourceQuote": "We can write the operator D?G as G”, and in one dimension",
+      "sourceLocator": "Eq. 5, p.192",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "|G''(4 sigma)/G''(0)| = 15 e^-8 = 0.00503. One tenth: 150 cases (5 grey ranges incl. 1000-1001, 6 sigmas, 5 angles), no false crossing and no lost edge. 0.1/0.005 = 20; two steps of ratio 19 in one image run without false crossings."
+    },
+    {
+      "id": "c039",
+      "claim": "separable form costs O(N sigma) per scale",
+      "sourceQuote": "Gaussian is separable into n one-dimensional filters.",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Four 1-D passes with 2 ceil(4 sigma) + 1 taps."
+    },
+    {
+      "id": "c040",
+      "claim": "lap f = f_nn + kappa f_n with kappa = div n",
+      "sourceQuote": "derivative in two arbitrary orthogonal directions. If we",
+      "sourceLocator": "§VII, p.692",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Checked symbolically. The first version gave no sign convention for kappa; with n along the gradient kappa = div n, which is -1/r for a bright disc."
+    },
+    {
+      "id": "c041",
+      "claim": "disc R >> sigma: gradient maximum sigma^2/(2R) inside, Laplacian zero sigma^2/(2R) outside",
+      "sourceQuote": "zero-crossing displaced to one side.",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Exact radial derivative (Bessel I1): R 20, sigma 2: -0.0997, +0.1002 against 0.100; snippet on a grid +0.106."
+    },
+    {
+      "id": "c042",
+      "claim": "corner: contour through the vertex, bulge up to about 0.30 sigma",
+      "sourceQuote": "zero-crossing displaced to one side.",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "x h(x) + y h(y) = 0 with h = phi/Phi: maximum 0.296 sigma at 0.84 sigma from the vertex."
+    },
+    {
+      "id": "c045",
+      "claim": "two equal steps more than 2 sigma apart give a third crossing; unequal steps need a larger distance",
+      "sourceQuote": "The operator (47) actually locates either maxima or",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "The sum of two equal Gaussians is bimodal for d > 2 sigma; numerically 2.01 (equal), 2.63, 2.90, 3.36 at ratios 0.5, 0.3, 0.1."
+    },
+    {
+      "id": "c048",
+      "claim": "white noise: output standard deviation sqrt(8/3) = 1.63 times that of the across-edge second derivative",
+      "sourceQuote": "aligned along the edge direction. This second component",
+      "sourceLocator": "§VII, p.692",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Ratio of integrals of (u^2+v^2)^2 and u^4 under the Gaussian spectrum = 8/3."
+    },
+    {
+      "id": "c057",
+      "claim": "both analyses assume a locally straight edge; both are biased on a curved one",
+      "sourceQuote": "face is roughly constant in this direction), but increases",
+      "sourceLocator": "§VII, p.692; linear variation, Marr and Hildreth p.193",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Disc check: gradient maximum inside, Laplacian zero outside."
+    },
+    {
+      "id": "c058",
+      "claim": "advice 1: closed contours without a threshold; they close or end at the image border; a threshold can open them",
+      "sourceQuote": "crossings always form closed contours, which obviously",
+      "sourceLocator": "§VI, p.690",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Level set of a continuous function on a bounded domain. Labelled on the page as following from the definitions, not as advice of either paper. The first version did not say that the page's own threshold opens contours."
+    },
+    {
+      "id": "c061",
+      "claim": "choose Canny for significant noise or to reject weak contours by strength",
+      "sourceQuote": "at a maximum provides a good estimate of edge strength,",
+      "sourceLocator": "§V, p.689; §VII, p.692",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "Follows from the noise and edge-strength rows."
+    }
+  ],
+  "findings": [
+    {
+      "id": "c018",
+      "claim": "\"The paper calls the hypothesis the condition of linear variation\" placed after the Laplacian theorem",
+      "location": "When the Laplacian is justified",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "it can be used. They are weaker than the condition of linear variation, which",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "The name belongs to the hypothesis of theorem 1 (near and parallel); theorem 2 needs linearity along the line only.",
+      "proposedFix": "name the first theorem and state the weaker condition of the second",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/marr-hildreth-edge-detector.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c029",
+      "claim": "step 5, first version: terminations described with contrast, length and width",
+      "location": "Procedure",
+      "verdict": "mismatch",
+      "category": "definition",
+      "sourceQuote": "are assigned a position and orientation (see figure 7c).",
+      "sourceLocator": "p.205",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Blobs get length, width, orientation and contrast; terminations only position and orientation.",
+      "proposedFix": "separate terminations",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/marr-hildreth-edge-detector.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c037",
+      "claim": "first version: the threshold must exceed the rounding noise",
+      "location": "Implementation",
+      "verdict": "mismatch",
+      "category": "code",
+      "sourceQuote": "V2G(r) = —1/no4[1— 72/207] exp (—7?/20%).",
+      "sourceLocator": "p.194",
+      "sourceId": "marr1980-edge-detection",
+      "quoteVerified": true,
+      "note": "Rounding sets only the sign. The size of the false crossings comes from the mask end at 4 sigma: 15 e^-8 = 0.5 % of the step slope (measured 0.42 %), far above f32 rounding for ordinary images.",
+      "proposedFix": "state the mask end, the size and a safe value",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/marr-hildreth-edge-detector.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c044",
+      "claim": "first version: two steps of the same sign, more than 2 sigma apart, give a third crossing",
+      "location": "Remarks / Gradient minima",
+      "verdict": "mismatch",
+      "category": "derivation",
+      "sourceQuote": "The operator (47) actually locates either maxima or",
+      "sourceLocator": "§VII, p.691",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true,
+      "note": "True for equal steps only. For heights 1 and 0.5 the distance needed is 2.63 sigma, for 1 and 0.3 it is 2.90 sigma; the snippet at 2.5 sigma and 1:0.3 gives one crossing.",
+      "proposedFix": "say equal steps",
+      "resolution": {
+        "status": "fixed",
+        "ref": "content/algorithms/marr-hildreth-edge-detector.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "wave 13 page verification against rendered pages of both papers; snippet compiled and run, independent 2-D implementation, derived numbers recomputed. Findings describe the page as first written; the page is corrected."
+}

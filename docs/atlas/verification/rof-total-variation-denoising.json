@@ -1,0 +1,479 @@
+{
+  "slug": "rof-total-variation-denoising",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "58e79f17bfde00b66e2c89056db4b9e509fce9191e485395149a4bbb426e8aef",
+  "sources": [
+    {
+      "id": "rudin1992-total-variation",
+      "cacheFile": "docs/papers/.cache/rudin1992-total-variation.txt",
+      "cacheHash": "12ad73ca1b28dd325168dac7d59c62f76d0021dbc005b6b871b4e1c61d73bac3"
+    },
+    {
+      "id": "rudin1992-total-variation",
+      "cacheFile": "docs/papers/.cache/rudin1992-total-variation.pdf",
+      "cacheHash": "aaf7ae77a74f5a520c124338d07085765714fe32c379293027224b54043f7862"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.txt",
+      "cacheHash": "4659ca48cd2b5cf0a75644bb1377b7fdb5117d0fd83cbdf35740e89237981610"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.pdf",
+      "cacheHash": "e2351135040b271021dc2deb1129014f83110bb8df824648aa4826c46386927f"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.txt",
+      "cacheHash": "92f15c7e11161a954ea6e9d1a0532a218e9e07702e18a2b0a1eba9ede938cab7"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.pdf",
+      "cacheHash": "59ed6739077782d7dc3897a355d6356eb44c49ae31e94f50714c18e70285d34b"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 26,
+    "derived": 18,
+    "mismatch": 1,
+    "not-in-source": 2,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "u0 = u + n, additive noise",
+      "sourceQuote": "when n is the additive noise.",
+      "sourceLocator": "Eq. 2.1, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "White noise of zero mean, known standard deviation",
+      "sourceQuote": "noise n(x, y) in (2.1) is of zero mean and",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Sigma is known in advance",
+      "sourceQuote": "The second constraint uses a priori information\nthat the standard deviation of the noise n(x, y) is",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Small total variation under constraints from the noise",
+      "sourceQuote": "variation of the image is minimized subject to constraints involving the statistics of the noise.",
+      "sourceLocator": "Abstract",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Oscillation removed, sharp jumps kept",
+      "sourceQuote": "removal of spurious oscillations, while sharp sig-",
+      "sourceLocator": "§2, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Data weight computed during the iteration",
+      "sourceQuote": "This gives us a dynamic value A(t), which",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "min of the integral of |grad u| subject to equal mean and residual variance sigma^2",
+      "sourceQuote": "Thus, our constrained minimization problem",
+      "sourceLocator": "Eqs. 2.3a-b, 2.2c, pp. 260-261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "u_t = div(grad u/|grad u|) - lambda(u - u0), zero normal derivative",
+      "sourceQuote": "The solution procedure uses a parabolic equa-\ntion with time as an evolution parameter",
+      "sourceLocator": "Eqs. 2.5a-c, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Gradient descent to a steady state, which is the denoised image",
+      "sourceQuote": "steady state which is the denoised image.",
+      "sourceLocator": "Abstract",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Mean kept when the start has the mean of u0",
+      "sourceQuote": "our evolution procedure (2.5a-c) if the mean of",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Weight from multiplying by u - u0, integrating, u_t = 0",
+      "sourceQuote": "If steady state has been reached, the left side of",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "With lambda = 0 level curves move with curvature over gradient magnitude",
+      "sourceQuote": "moves each level curve of u normal to itself with\nnormal velocity equal to the curvature",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Differences undivided; m is minmod",
+      "sourceQuote": "m(a, b) = minmod(a, b)",
+      "sourceLocator": "Eqs. 2.9a-b, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "dt/h^2 <= c, no value of c",
+      "sourceQuote": "A step size restriction is imposed for stability:",
+      "sourceLocator": "Eq. 2.9d, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Start u0 + sigma phi, phi of zero mean and unit L2 norm",
+      "sourceQuote": "The modified initial data are chosen so that",
+      "sourceLocator": "Eq. 2.7d, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "\"good\" local minimum; lambda(t) \"appears to converge\"",
+      "sourceQuote": "appears to converge as",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Bars at SNR 1 and 0.5",
+      "sourceQuote": "Figs. 1 and 2 concern three parallel steps taken",
+      "sourceLocator": "§3, pp. 265-266; Figs. 1-2",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Resolution chart and airplane at SNR 1, tank",
+      "sourceQuote": "(b) Noisy “Resolution Chart”, SNR = 1.0.",
+      "sourceLocator": "Figs. 3-5",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Wiener filter with spectrum estimated from the noisy image",
+      "sourceQuote": "using a Weiner filter where the power spectrum\nwas estimated from fig. 3b.",
+      "sourceLocator": "§3, pp. 267-268",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "SNR is a ratio of sums of squares",
+      "sourceQuote": "Signal to noise ratio (SNR) is defined by:",
+      "sourceLocator": "Eq. 3.1, p. 265",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "TV-L1 uses the penalised form, weight 1/(2 theta)",
+      "sourceQuote": "This is the total variation based image denoising model of Rudin, Osher and",
+      "sourceLocator": "Eq. 6, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "The dual solver is from elsewhere",
+      "sourceQuote": "An efficient solution for the first step (Eq. 6) was proposed in [11], which uses a",
+      "sourceLocator": "§2.1, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Baseline of Classic+NL uses the structure and texture decomposition of this model",
+      "sourceQuote": "apply the Rudin-Osher-Fatemi (ROF) structure",
+      "sourceLocator": "§3.1",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "relation feeds_into tv-l1-optical-flow (confidence high)",
+      "sourceQuote": "This is the total variation based image denoising model of Rudin, Osher and",
+      "sourceLocator": "§2.1, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Caution: fixed weight, dual iteration of Chambolle",
+      "sourceQuote": "posed an efficient and exact numerical scheme to solve the Rudin-Osher-Fatemi",
+      "sourceLocator": "§2, p. 3",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Prerequisites image-denoising, image-gradient",
+      "sourceQuote": "Traditional methods attempt to reduce/",
+      "sourceLocator": "§1, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c008",
+      "claim": "The paper writes a factor 1/2, which gives a residual of 2 sigma^2",
+      "sourceQuote": "The second constraint uses a priori information",
+      "sourceLocator": "Eq. 2.3c, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Page image read. Run with 2 sigma^2 in the denominator: ratio 1.95, heading to 2, against 1.00 to 1.16 with sigma^2"
+    },
+    {
+      "id": "c013",
+      "claim": "lambda = -(1/(sigma^2 |Omega|)) integral(|grad u| - grad u0 . grad u/|grad u|)",
+      "sourceQuote": "If steady state has been reached, the left side of",
+      "sourceLocator": "Eq. 2.6, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Integration by parts gives the integral over int (u-u0)^2, here sigma^2 |Omega|. The paper has 2 sigma^2 from its factor 1/2 and a unit domain"
+    },
+    {
+      "id": "c014",
+      "claim": "Larger lambda keeps u closer to u0",
+      "sourceQuote": "our evolution procedure (2.5a-c) if the mean of",
+      "sourceLocator": "Eq. 2.5a, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Weight of the data term; runs: lambda 0.039 at sigma 10, 20.2 at sigma 0.1"
+    },
+    {
+      "id": "c017",
+      "claim": "B with minmod in the cross direction, 1/h factor, explicit update",
+      "sourceQuote": "The numerical approximation to (2.5), (2.6) is",
+      "sourceLocator": "Eq. 2.8a, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Page image read. The second fraction is written with the square under the root, as the first one and Eq. 2.5a require"
+    },
+    {
+      "id": "c018",
+      "claim": "The paper computes lambda with plain forward differences",
+      "sourceQuote": "and A” is defined discreetly via",
+      "sourceLocator": "Eq. 2.9c, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Page image read; no minmod there"
+    },
+    {
+      "id": "c019",
+      "claim": "Residual variance 1.14 to 1.16 sigma^2 on bars, 1.02 to 1.04 on a step edge",
+      "sourceQuote": "from fig. 3a. This is 38 by 38 pixels wide 256 gray",
+      "sourceLocator": "Eqs. 2.8a, 2.9c; §3",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Own runs, step 0.2 eps: bars 38x38, SNR 1 and 0.5, eps 1 and 0.1, three seeds: 1.139 to 1.156. Step 48x48, sigma 5 to 40: 1.022 to 1.042. With lambda from B: 1.000"
+    },
+    {
+      "id": "c022",
+      "claim": "Compact form: forward differences, eps^2 under the root, lambda from B, implicit data term, start at u0 are choices of the page",
+      "sourceQuote": "The numerical approximation to (2.5), (2.6) is",
+      "sourceLocator": "Eqs. 2.7d-2.9c, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Page keeps the scheme of the paper and its own conventions in separate sections; list completed"
+    },
+    {
+      "id": "c023",
+      "claim": "Discrete lambda = sum B (u - u0)/(N sigma^2) makes the steady residual variance sigma^2",
+      "sourceQuote": "If steady state has been reached, the left side of",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "At the steady state B = lambda(u-u0). Runs: 1.0000 for sigma 0.01 to 40 and eps 1 and 0.1"
+    },
+    {
+      "id": "c024",
+      "claim": "Procedure and Rust snippet agree; residual variance reaches sigma^2",
+      "sourceQuote": "The solution procedure uses a parabolic equa-",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Compiled as printed; same steady state as an independent double-precision version. Empty, 1x1, one-row, flat images and sigma = 0 run"
+    },
+    {
+      "id": "c025",
+      "claim": "The implicit data term leaves the steady state unchanged",
+      "sourceQuote": "The solution procedure uses a parabolic equa-",
+      "sourceLocator": "Eq. 2.5a",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "u(1+dt lambda) = u + dt(B + lambda u0) gives B = lambda(u-u0); the mean is kept too. Explicit and implicit runs agree at sigma 10, 1 and 0.5"
+    },
+    {
+      "id": "c026",
+      "claim": "The paper takes the data term explicitly and gives no stopping rule",
+      "sourceQuote": "The numerical approximation to (2.5), (2.6) is",
+      "sourceLocator": "Eq. 2.8a, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Page image read"
+    },
+    {
+      "id": "c027",
+      "claim": "Explicit term diverged at sigma 0.1 on a 32x32 noisy step with eps 1; implicit held sigma^2",
+      "sourceQuote": "A step size restriction is imposed for stability:",
+      "sourceLocator": "§2, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Own run: explicit diverges at 0.1 and 0.2, not at 0.5; implicit gives 1.0000"
+    },
+    {
+      "id": "c028",
+      "claim": "No blur in the model, no estimator of sigma",
+      "sourceQuote": "when n is the additive noise.",
+      "sourceLocator": "Eq. 2.1",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Whole paper read"
+    },
+    {
+      "id": "c029",
+      "claim": "Sigma above the standard deviation of u0 gives the constant mean image",
+      "sourceQuote": "nontrivial steady state.",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Runs with sigma 60, 100, 1000 on an image of standard deviation 50.75: range below 0.01 around the mean"
+    },
+    {
+      "id": "c030",
+      "claim": "Flux undefined at zero gradient, no rule given; explicit curvature step stable for dt <= eps/4",
+      "sourceQuote": "A step size restriction is imposed for stability:",
+      "sourceLocator": "Eqs. 2.8a, 2.9d",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Diffusivity at most 1/eps, four neighbours: dt 8/eps <= 2. Runs: steady at 0.20 and 0.25, oscillating at 0.27 and 0.30"
+    },
+    {
+      "id": "c031",
+      "claim": "Constraint set is a sphere, so the problem is nonconvex",
+      "sourceQuote": "Thus we have one linear and one nonlinear",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Equality constraint on a norm"
+    },
+    {
+      "id": "c037",
+      "claim": "No error measure and no running time",
+      "sourceQuote": "state-of-the-art for very noisy images.",
+      "sourceLocator": "Whole paper",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Only plots of the error are shown"
+    },
+    {
+      "id": "c039",
+      "claim": "It corresponds to lambda = 1/theta",
+      "sourceQuote": "This is the total variation based image denoising model of Rudin, Osher and",
+      "sourceLocator": "Eq. 6, p. 4",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true,
+      "note": "Euler-Lagrange equation: div p = (u-v)/theta"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c045",
+      "claim": "Before correction: '1.15 to 1.21 sigma^2' as the result of the paper's lambda",
+      "location": "Scheme of the paper",
+      "verdict": "mismatch",
+      "category": "figure",
+      "sourceQuote": "A step size restriction is imposed for stability:",
+      "sourceLocator": "Eq. 2.9c, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Values near 1.2 came from a step above the stability bound, and the excess depends on the image. Replaced by runs with a stable step on two images",
+      "proposedFix": "Give condition and range",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c046",
+      "claim": "Before correction: lambda from B and the implicit data term were missing in the list of choices of the page",
+      "location": "Compact form",
+      "verdict": "not-in-source",
+      "category": "implementation-detail",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": null,
+      "note": "List completed",
+      "proposedFix": "Add both",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c047",
+      "claim": "Before correction: Classic+NL sentence without a source, and stated for the final method",
+      "location": "Remarks",
+      "verdict": "not-in-source",
+      "category": "attribution",
+      "sourceQuote": null,
+      "sourceLocator": null,
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": null,
+      "note": "Source added; the paper states the step for its baseline",
+      "proposedFix": "Add source, say baseline",
+      "resolution": {
+        "status": "fixed",
+        "ref": "wave 13",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [],
+  "runNote": "Full verification against the PDF, equations and figures read as page images. Method implemented from the page text and run; printed snippet compiled and run. Mismatch and not-in-source items describe the page before the correction; the edited lines were checked again."
+}

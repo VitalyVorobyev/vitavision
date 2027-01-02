@@ -1,9 +1,9 @@
 {
   "slug": "tv-l1-optical-flow",
   "kind": "algorithm",
-  "verifiedAt": "2027-01-01",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "04c00e4bf8615aca5f13ab67a6bcc97a9b0bd2951b304df39a2fa2dc5f73b596",
+  "pageHash": "2ba9514785a40c4fa5cc01e3423267924d86c8bd90e9a80433eec0ba345a7977",
   "sources": [
     {
       "id": "zach2007-tvl1",
@@ -557,5 +557,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Full verification against the PDF, equations and tables read as page images. Method implemented from the page text and run; printed snippet compiled and run against the page formulas. Mismatch and not-in-source items describe the page before the correction; the edited lines were checked again."
+  "runNote": "2027-01-02: link to the ROF page added; text unchanged. Full verification against the PDF, equations and tables read as page images. Method implemented from the page text and run; printed snippet compiled and run against the page formulas. Mismatch and not-in-source items describe the page before the correction; the edited lines were checked again."
 }

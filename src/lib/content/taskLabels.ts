@@ -11,6 +11,7 @@ export const taskLabels: Record<Task, string> = {
     "fundamental-matrix-estimation": "Fundamental-matrix estimation",
     "hand-eye-calibration": "Hand–eye calibration",
     "image-classification": "Image classification",
+    "image-denoising": "Image denoising",
     "image-segmentation": "Image segmentation",
     "image-stitching": "Image stitching",
     "local-feature-matching": "Feature matching",

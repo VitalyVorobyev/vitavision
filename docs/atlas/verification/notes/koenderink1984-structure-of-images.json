@@ -1,0 +1,705 @@
+{
+  "slug": "koenderink1984-structure-of-images",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "08e50eef388fccc564a2ec6616ff90f133a34a4fe136383221ed2ddb310d1be0",
+  "sources": [
+    {
+      "id": "koenderink1984-structure-of-images",
+      "cacheFile": "docs/papers/.cache/koenderink1984-structure-of-images.txt",
+      "cacheHash": "9644851cf4e963ec6c2e826da57a44f95a52df797c14f1efb35c0082ed2d0fc9"
+    },
+    {
+      "id": "koenderink1984-structure-of-images",
+      "cacheFile": "docs/papers/.cache/koenderink1984-structure-of-images.pdf",
+      "cacheHash": "da9fde10c1d120d30f9d4f50d54719f5c5220ca46f8aaab1dae864f49577ca23"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.txt",
+      "cacheHash": "318b30d3fe74a0821c354fe2537221d47a22ce294daa2252fa873ccd40e6dd68"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.pdf",
+      "cacheHash": "41af9e475ede93837ba7198f21cd9c1dca97e2d7ed2b605111815cf7f7a72add"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 53,
+    "derived": 19,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Biol. Cybern. 50, 363-370 (1984), received April 20, 1984; closing Note",
+      "sourceQuote": "Biol. Cybern. 50, 363-370 (1984)",
+      "sourceLocator": "p. 363",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "an image is \"just a real function of two real variables\"; luminance need not be positive",
+      "sourceQuote": "function of two real variables",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "outer scale and inner scale",
+      "sourceQuote": "window (the “outer scale”) as well as a limited",
+      "sourceLocator": "§1",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "without prior knowledge all levels must be treated simultaneously, with links",
+      "sourceQuote": "this presupposes the existence of links, or",
+      "sourceLocator": "§1",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "family K(x,y,z) with K(x,y,0) = L(x,y), z measures inner scale",
+      "sourceQuote": "such that the parameter z measures inner scale",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "three-step programme; visual system models not covered",
+      "sourceQuote": "Ina latter phase of this program",
+      "sourceLocator": "§1",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C1: embedding essentially unique if no spurious detail is generated",
+      "sourceQuote": "constraint that no spurious detail should be generated when the resolution is diminished, is applied",
+      "sourceLocator": "abstract",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C2: governed by the diffusion equation; relation \"appears to have been overlooked previously\"",
+      "sourceQuote": "The relation to the diffusion equation appears to have been overlooked previously",
+      "sourceLocator": "§6",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C3: nested and juxtaposed blobs, each with a limited range; \"linear\" order of extrema",
+      "sourceQuote": "juxtaposed and nested set of light and dark blobs",
+      "sourceLocator": "abstract",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C4: sampling density; logarithmic natural axis",
+      "sourceQuote": "axis (leading to an informationally uniform sampling density) is logarithmic",
+      "sourceLocator": "abstract",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C5: a simple proof adjusted from an existing one, in 2-D",
+      "sourceQuote": "theorem in a very simple manner in the more general 2-",
+      "sourceLocator": "Note, p. 370",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "K_z depends only on the current level",
+      "sourceQuote": "any level to be given by a functional that depends solely",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "first hypothesis, causality, quoted",
+      "sourceQuote": "resolution is required to possess a (not necessarily unique) “cause” at a finer level of resolution although the reverse need not be true",
+      "sourceLocator": "§2, p. 364",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "it \"in effect forbids\" spurious resolution",
+      "sourceQuote": "forbids the generation of “spurious resolution”",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "second hypothesis, homogeneity and isotropy; no space-variant blurring; not essential",
+      "sourceQuote": "The inner scale depends only on the parameter z, and",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "generic primal image, \"easily eliminated later on\"",
+      "sourceQuote": "that is easily eliminated later on), then the Hessian never vanishes at the stationary points for z =0",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "identification by equal luminance and local minimum of distance",
+      "sourceQuote": "is a local minimum (structural proximity)",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "extrema and saddles by the sign of the Hessian; dark blob if K_xx+K_yy > 0",
+      "sourceQuote": "extrema if the Hessian",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "level surface points its convex side towards decreasing resolution at extrema",
+      "sourceQuote": "should point its convex side towards the direction of decreasing resolution at the extrema",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "otherwise luminance values could not be traced",
+      "sourceQuote": "possess luminance values that could not be traced to the less blurred images, contrary to the hypothesis",
+      "sourceLocator": "§2",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "principal curvatures and reduced quadratic",
+      "sourceQuote": "where the A, are the roots of the (quadratic!) equation",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Delta K = alpha^2(x,y,z) K_z, alpha arbitrary, nowhere vanishing",
+      "sourceQuote": "denotes an arbitrary but nowhere vanishing real function",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "derived at the extrema solely, extended to all points",
+      "sourceQuote": "derived at the location of the extrema solely",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Delta K = K_t after a monotone change of parameter",
+      "sourceQuote": "This is the well known heat conduction or diffusion equation. This equation governs the deep structure of the image",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "kernel exp(-|r-r'|^2/4t)/(4 pi t)",
+      "sourceQuote": "with the gaussian kernel",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "uniqueness sentence, with reference to the Note",
+      "sourceQuote": "Thus if spurious resolution is prohibited (the first hypothesis), then the family of gaussians is unique (Note 1)",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "finite region: harmonic L* removed, K = 0 on the boundary",
+      "sourceQuote": "as the solution of the heat conduction equation with as boundary condition",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "inflection and extrema methods not easily transposed to 2-D; parabolic curves and zero-crossings can fail to enclose single extrema",
+      "sourceQuote": "Both methods are not easily transposed to two dimensions",
+      "sourceLocator": "§3",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "equiluminance curves; saddle loops give a partial order",
+      "sourceQuote": "single self-intersection, the two loops define two",
+      "sourceLocator": "§3",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "\"the total number of extrema cannot increase\", said of 2-D images, by Thom's theorem",
+      "sourceQuote": "number of extrema cannot increase, and generally decreases if the blurring is sufficiently strong",
+      "sourceLocator": "§4, p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "extremum and saddle annihilate",
+      "sourceQuote": "extremum merges with a saddle-point, whereon both are annihilated",
+      "sourceLocator": "§4, p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "new extrema can be created in two and more dimensions",
+      "sourceQuote": "increasing scale is inherent in two and higher dimensions",
+      "sourceLocator": "Lindeberg 1994, §4.4",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "equivalence of causality and non-enhancement for continuous images",
+      "sourceQuote": "It is clear that this formulation is equivalent to the formulation in terms of level",
+      "sourceLocator": "Lindeberg 1994, §4.8",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "projection field s and dr/dt",
+      "sourceQuote": "Moreover, the steepest descent is in the direction of the gradient",
+      "sourceLocator": "§4, p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "ranges: one blank disc per pair, saddle on the border",
+      "sourceQuote": "plane the saddle-point lies on the border, the extremum inside it",
+      "sourceLocator": "§4, p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "realms: tube-like volumes closed at the merge; boundaries never meet",
+      "sourceQuote": "(Because of the structure of the s field the boundaries of different realms can never meet.)",
+      "sourceLocator": "§4, p. 367",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "range of existence of a blob",
+      "sourceQuote": "range from the top of the realm to the next lower top of any included subrealm",
+      "sourceLocator": "§4, p. 367",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "\"some evidence\" for long-lived features, citing Witkin",
+      "sourceQuote": "the visually most conspicuous ones (Witkin, 1983)",
+      "sourceLocator": "§4, p. 367",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "complete description in three parts; paths alone fix K up to alpha K + beta",
+      "sourceQuote": "But then the image is determined up to a",
+      "sourceLocator": "§4, pp. 367-368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "logical filtering by lifting off detail",
+      "sourceQuote": "For every range in the primal image plane you may solve",
+      "sourceLocator": "§4, p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "deblurring may terminate at t = -mu",
+      "sourceQuote": "then it has been shrunk to an impulse",
+      "sourceLocator": "§4, p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "cell radius 2 sqrt(tR), spacing sqrt(tR), R/ln 2 bits",
+      "sourceQuote": "cells sample uncorrelated fluxes if the points in the ground plane were uncorrelated",
+      "sourceLocator": "§5, p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "decay length 1/k^2, spectrum width 1/sqrt(2t), k_max = sqrt(R/t), d = pi sqrt(t/R)",
+      "sourceQuote": "The highest significant frequency is obviously",
+      "sourceLocator": "§5, p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "accuracy step sqrt2 e^(-R/2) d^2/pi^2; stability step 2 d^2/pi^2; relative step constant",
+      "sourceQuote": "Stability requires that the absolute value of the transfer function remains less than unity",
+      "sourceLocator": "§5, p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "logarithmic spacing, no preferred scale",
+      "sourceQuote": "Thus you need a logarithmic spacing of sample planes along the t-axis",
+      "sourceLocator": "§5, p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "cell volume sqrt2 pi^2 e^(-R/2)/R^2 in (r, q)",
+      "sourceQuote": "it depends on the metrical resolution alone",
+      "sourceLocator": "§5, p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "M = N exp(R/2)/sqrt2, about 7N at 1 %",
+      "sourceQuote": "This number is seen to grow exponentially with the required metrical accuracy",
+      "sourceLocator": "§5, p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "pyramids much coarser; family not derivable from them",
+      "sourceQuote": "image analysis are all much coarser than this (Burt et",
+      "sourceLocator": "§5, p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "K_t is Delta K, \"just Marr and Hildreth's (1980) scheme\"",
+      "sourceQuote": "thus it is just Marr and Hildreth’s (1980) scheme (although these",
+      "sourceLocator": "§6, p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "bandpass with \"relative (half-height) bandwidth of 0.5\"",
+      "sourceQuote": "filter with a relative (half-height) bandwidth of 0.5",
+      "sourceLocator": "§6, p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "zero-crossings singled out as locally stable under erosion",
+      "sourceQuote": "through the property that they are (locally) stable with respect to erosion",
+      "sourceLocator": "§6, p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "no experiment, error measure, run time or hardware",
+      "sourceQuote": "Thus quantization effects must be rather severe",
+      "sourceLocator": "§5, p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "Note: 1-D theorem learned from Witkin at Cold Spring Harbor, 1983",
+      "sourceQuote": "Andrew Witkin at the Marr Conference held at Cold Spring Harbor, 1983. Apparently the proof was complicated and yielded no intuitive insight",
+      "sourceLocator": "Note, p. 370",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c017",
+      "claim": "linearity, shift invariance and a semigroup are not listed as hypotheses",
+      "sourceQuote": "In the sequel I show that under a few rather general constraints",
+      "sourceLocator": "§1",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "All of §2 read: two named hypotheses plus the functional dependence on the level; the semigroup appears as a consequence on p. 365"
+    },
+    {
+      "id": "c026",
+      "claim": "t = integral of dz/alpha^2; the condition at the extrema is a sign condition met by other evolutions",
+      "sourceQuote": "where ¢ is a monotonically",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "K_z = K_t t_z gives t_z = 1/alpha^2. For K_t = c(K, grad K) Delta K with c > 0 the sign condition also holds. Correct"
+    },
+    {
+      "id": "c028",
+      "claim": "t = sigma^2/2",
+      "sourceQuote": "with the gaussian kernel",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "4t = 2 sigma^2, 4 pi t = 2 pi sigma^2. Correct"
+    },
+    {
+      "id": "c035",
+      "claim": "local model satisfies the diffusion equation; extremum at +sqrt(-2 dt), saddle at -sqrt(-2 dt)",
+      "sourceQuote": "(Note that K satisfies the diffusion equation.)",
+      "sourceLocator": "§4, p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Laplacian dx + 1 equals the t derivative; K_xx = dx, K_yy = 1. Correct"
+    },
+    {
+      "id": "c036",
+      "claim": "counterexample F = x^3 - 6x(t+y^2) + y^2 + 2t: 0 extrema for t < 0, 1 for 0 < t < 1/72",
+      "sourceQuote": "number of extrema cannot increase, and generally decreases if the blurring is sufficiently strong",
+      "sourceLocator": "§4, p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Own check: Laplacian = F_t = 2 - 6x; all stationary points found in closed form (y = 0 or x = 1/6), classified by the Hessian; Gauss-Hermite blur of F(.,t0) gives F(.,t0+dt). The printed claim is false in 2-D"
+    },
+    {
+      "id": "c037",
+      "claim": "bounded example: one maximum in, two after blurring",
+      "sourceQuote": "hill appears as a local maximum again",
+      "sourceLocator": "Lindeberg 1994, §4.4",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "Own run, two Gaussian hills (1 and 0.5, width 22) and a ridge of width 2.5 on a 512 x 512 grid: maxima 1, 1, 2, 2, 2, 1 at sigma 0, 1, 2, 8, 32, 40"
+    },
+    {
+      "id": "c041",
+      "claim": "the condition at extrema has the sign of non-enhancement",
+      "sourceQuote": "This sign is given by the sign of",
+      "sourceLocator": "§2, p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "maximum: Delta K < 0, hence K_z < 0; minimum: both positive"
+    },
+    {
+      "id": "c057",
+      "claim": "5-point stencil limit d^2/4, spectral corner limit d^2/pi^2",
+      "sourceQuote": "Stability requires that the absolute value of",
+      "sourceLocator": "§5, p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "largest symbol 8/d^2 and 2 pi^2/d^2 with |1 - s dt| < 1. Correct"
+    },
+    {
+      "id": "c060",
+      "claim": "half-height points 1.76 octaves apart",
+      "sourceQuote": "filter with a relative (half-height) bandwidth of 0.5",
+      "sourceLocator": "§6, p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "1.7647; difference over sum of the half-height frequencies is 0.545, the closest reading of \"0.5\""
+    },
+    {
+      "id": "c063",
+      "claim": "misprint 1: K_z = 0 printed",
+      "sourceQuote": "because we consider the case",
+      "sourceLocator": "p. 365",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page. with K_z = 0 the determinant vanishes identically"
+    },
+    {
+      "id": "c064",
+      "claim": "misprint 2: Hessian = 0 in the genericity list",
+      "sourceQuote": "stationary points (K,,= K,=0) are isolated",
+      "sourceLocator": "p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page. contradicts p. 364"
+    },
+    {
+      "id": "c065",
+      "claim": "misprint 3: \"t > 0\" for dt > 0",
+      "sourceQuote": "For t>0 both have vanished",
+      "sourceLocator": "p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page."
+    },
+    {
+      "id": "c066",
+      "claim": "misprint 4: dL for dK",
+      "sourceQuote": "must satisfy dL=VK-dr+K,dt=0",
+      "sourceLocator": "p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page."
+    },
+    {
+      "id": "c067",
+      "claim": "misprint 5: no increase of extrema in 2-D",
+      "sourceQuote": "number of extrema cannot increase",
+      "sourceLocator": "p. 366",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page. two counterexamples"
+    },
+    {
+      "id": "c068",
+      "claim": "misprint 6: s ^ (s - (s.e)e) is not normal to the surface",
+      "sourceQuote": "direction of the normal to these surfaces",
+      "sourceLocator": "p. 367",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page. equals |grad K|^2 K_t (K_y, -K_x, 0), tangent"
+    },
+    {
+      "id": "c069",
+      "claim": "misprint 7: error bound printed as d^4 dt^2/(2 pi^4)",
+      "sourceQuote": "have a relative error bounded by",
+      "sourceLocator": "p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page. pi^4 dt^2/(2 d^4) gives the printed step"
+    },
+    {
+      "id": "c070",
+      "claim": "misprint 8: R^2 in the resolution-space volume",
+      "sourceQuote": "is the total number of independent",
+      "sourceLocator": "p. 369",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page. single R gives M = 32.6 N at 1 %, not 7 N"
+    },
+    {
+      "id": "c071",
+      "claim": "misprint 9: overlapping cells called uncorrelated",
+      "sourceQuote": "cells sample uncorrelated fluxes",
+      "sourceLocator": "p. 368",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page. radius is twice the spacing"
+    },
+    {
+      "id": "c072",
+      "claim": "misprint 10: dates and pages in the references",
+      "sourceQuote": "Soc. Am. 69, 914-916 (1977)",
+      "sourceLocator": "p. 370",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "Confirmed on the rendered page. Marr and Hildreth 1980 date the same article 1979; Witkin ends on 1022"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c039",
+      "claim": "First version: the remark that 1-D follows from 2-D is attached to the count of extrema",
+      "location": "Deep structure",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "The theorem that Gaussian blurring uniquely avoids spurious resolution, but only for the case of one-",
+      "sourceLocator": "Note, p. 370",
+      "sourceId": "koenderink1984-structure-of-images",
+      "quoteVerified": true,
+      "note": "the remark concerns the uniqueness theorem",
+      "proposedFix": "separate the two",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/koenderink1984-structure-of-images.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c074",
+      "claim": "First version: \"first proof\" should not be used unless a secondary source is cited",
+      "location": "Atlas update plan",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "scale-space representation was given by Koenderink (1984), who also gave a formal",
+      "sourceLocator": "Lindeberg 1994, §4.2",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true,
+      "note": "the page's primary source is that secondary source",
+      "proposedFix": "attribute to Lindeberg 1994",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/koenderink1984-structure-of-images.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "Causality, non-enhancement and the count of extrema are not kept apart",
+      "location": "Deep structure",
+      "sourceQuote": "It is clear that this formulation is equivalent to the formulation in terms of level",
+      "sourceLocator": "Lindeberg 1994, §4.8",
+      "sourceId": "lindeberg1994-scale-space",
+      "proposedFix": "add the three statements",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/koenderink1984-structure-of-images.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "The polynomial counterexample is unbounded and its other stationary points are not named; no bounded example",
+      "location": "Deep structure",
+      "sourceQuote": "hill appears as a local maximum again",
+      "sourceLocator": "Lindeberg 1994, §4.4",
+      "sourceId": "lindeberg1994-scale-space",
+      "proposedFix": "add both",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/koenderink1984-structure-of-images.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Verified at ingestion; pp. 364-370 read as images; diffusion model, sampling constants and two counterexamples to the 2-D extremum count run. Findings describe the note as first written; the note is corrected. All ten misprints confirmed."
+}

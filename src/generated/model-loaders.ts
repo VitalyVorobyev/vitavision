@@ -24,6 +24,7 @@ export const modelHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModule>
   "dino": () => import("./content/models/dino.ts"),
   "dinov2": () => import("./content/models/dinov2.ts"),
   "dinov3": () => import("./content/models/dinov3.ts"),
+  "dncnn": () => import("./content/models/dncnn.ts"),
   "dope": () => import("./content/models/dope.ts"),
   "dpt": () => import("./content/models/dpt.ts"),
   "droid-slam": () => import("./content/models/droid-slam.ts"),

@@ -252,6 +252,52 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "bilateral-filter",
+    "frontmatter": {
+      "title": "Bilateral Filter",
+      "summary": "Edge-preserving smoothing: each output value is a normalised mean of nearby input values, weighted by spatial closeness and by value similarity.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 12,
+      "prerequisites": [
+        "image-denoising",
+        "convolution"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "guided-filter",
+          "confidence": "high",
+          "caution": "He et al. compare by visual examples and run time; no error against ground truth."
+        },
+        {
+          "type": "compared_with",
+          "target": "non-local-means",
+          "confidence": "medium",
+          "caution": "Buades et al. measure the Yaroslavsky filter and state that it does not differ from the bilateral filter in practice."
+        }
+      ],
+      "tags": [
+        "classical"
+      ],
+      "domain": "image-formation",
+      "tasks": [
+        "image-denoising"
+      ],
+      "sources": {
+        "primary": "tomasi1998-bilateral-filter",
+        "references": [
+          "he2013-guided-filter",
+          "buades2005-non-local-means"
+        ],
+        "notes": "Tomasi and Manduchi, ICCV 1998. Eqs. 1-6 (domain, range, bilateral),\nGaussian case with the factor 1/2 (Sec. 2.1), range filter as a gray\nmap (Eq. 7), CIE-Lab for colour (Sec. 5), iteration (Fig. 7). The paper\nreports no error measure and no run time.\n"
+      },
+      "date": "2027-01-02",
+      "year": 1998
+    }
+  },
+  {
     "slug": "black-anandan-robust-flow",
     "frontmatter": {
       "title": "Black-Anandan Robust Optical Flow",
@@ -289,6 +335,36 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-13",
       "year": 1996
+    }
+  },
+  {
+    "slug": "bm3d",
+    "frontmatter": {
+      "title": "BM3D",
+      "summary": "Two-step denoiser that stacks similar image blocks into 3-D groups, shrinks the spectrum of each group and averages the overlapping block estimates.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "advanced",
+      "readingTimeMinutes": 14,
+      "prerequisites": [
+        "image-denoising"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical"
+      ],
+      "domain": "image-formation",
+      "tasks": [
+        "image-denoising"
+      ],
+      "sources": {
+        "primary": "dabov2007-bm3d",
+        "references": [
+          "buades2005-non-local-means"
+        ],
+        "notes": "Dabov, Foi, Katkovnik, Egiazarian, IEEE TIP 2007. Step 1: Eqs. 4-6, 10, 12.\nStep 2: Eqs. 7-9, 11, 12. Parameters: Table I (Fast Profile, Normal Profile\nwith the switch at sigma = 40). Colour: Eq. 13. Results: Tables II and III,\nFigs. 8 and 9. All values on the 0-255 scale.\n"
+      },
+      "date": "2027-01-02",
+      "year": 2007
     }
   },
   {
@@ -1077,6 +1153,42 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "forstner-interest-operator",
+    "frontmatter": {
+      "title": "Förstner Interest Operator",
+      "summary": "Selects image windows whose predicted point error is small and round, then locates a corner or the centre of a circular feature in each with one 2×2 least-squares solve and a covariance.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 9,
+      "prerequisites": [
+        "structure-tensor",
+        "image-gradient",
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical",
+        "keypoint-detection",
+        "subpixel"
+      ],
+      "domain": "features",
+      "tasks": [
+        "corner-detection",
+        "feature-detection"
+      ],
+      "sources": {
+        "primary": "forstner1987-fast-operator",
+        "references": [
+          "duda2018-accurate",
+          "geiger2012-automatic"
+        ],
+        "notes": "Normal matrix N = sum g g^T (§1.1.2); w = det N / tr N and\nq = 4 det N / tr^2 N (defined through Eqs. 12 and 15); selection\nEq. 19; corner system Eqs. 7a-7c; circle system Eqs. 9a-9c;\ncovariance Eqs. 4, 10, 11, 8d. Gradient placement and re-centring are\nconventions; the displacement and the residual comparison are\nsynthetic tests added for this page.\n"
+      },
+      "date": "2027-01-02",
+      "year": 1987
+    }
+  },
+  {
     "slug": "fpfh-sac-ia",
     "frontmatter": {
       "title": "FPFH and SAC-IA: Fast Point Feature Histograms for 3D Registration",
@@ -1410,6 +1522,37 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-05-10",
       "year": 2001
+    }
+  },
+  {
+    "slug": "guided-filter",
+    "frontmatter": {
+      "title": "Guided Filter",
+      "summary": "Edge-preserving filtering under a guide image: the output is a linear function of the guide in every window, computed in time independent of the window radius.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "image-denoising",
+        "integral-image"
+      ],
+      "failureModes": [],
+      "tags": [
+        "classical"
+      ],
+      "domain": "image-formation",
+      "tasks": [
+        "image-denoising"
+      ],
+      "sources": {
+        "primary": "he2013-guided-filter",
+        "references": [
+          "tomasi1998-bilateral-filter"
+        ],
+        "notes": "He, Sun, Tang, TPAMI 2013 (pre-issue version). Local linear model and\nridge cost (Eqs. 4-6), coefficients and output (Eqs. 7-10), kernel\n(Eq. 11), colour guide (Eqs. 18-21), Algorithm 1, mean filter counts\n(Table 1), limitations (Sec. 5). Bilateral widths are written without\nthe factor 1/2 (Eq. 2).\n"
+      },
+      "date": "2027-01-02",
+      "year": 2013
     }
   },
   {
@@ -2486,6 +2629,44 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "marr-hildreth-edge-detector",
+    "frontmatter": {
+      "title": "Marr–Hildreth Edge Detector",
+      "summary": "Edge contours as the zero-crossings of the Laplacian of a Gaussian-smoothed image, computed at one or several scales.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 9,
+      "prerequisites": [
+        "convolution",
+        "image-gradient",
+        "scale-space"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "canny-edge-detector",
+          "confidence": "high",
+          "caution": "The comparison is Canny's and analytical; neither paper reports a measured one."
+        }
+      ],
+      "tags": [
+        "classical",
+        "multi-scale"
+      ],
+      "domain": "features",
+      "sources": {
+        "primary": "marr1980-edge-detection",
+        "references": [
+          "canny1986-edge"
+        ],
+        "notes": "Marr and Hildreth 1980. 2-D Gaussian normalised to unit integral, lap G\n(p. 194) with negative centre, w = 2 sigma as the width of the 1-D\nprojection (p. 208), Theorems 1 and 2 (pp. 214-215), DoG limit and ratio\n1.6 (App. B), spatial coincidence across channels (p. 202). The paper\ngives no grid rule, mask size, threshold or border handling.\nComparison from Canny 1986, Sections V to VII.\n"
+      },
+      "date": "2027-01-02",
+      "year": 1980
+    }
+  },
+  {
     "slug": "mei-rives-omni-calibration",
     "frontmatter": {
       "title": "Mei–Rives Omnidirectional Camera Calibration",
@@ -2714,6 +2895,51 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2027-01-01",
       "year": 2004
+    }
+  },
+  {
+    "slug": "non-local-means",
+    "frontmatter": {
+      "title": "Non-Local Means",
+      "summary": "Denoising by a weighted mean over a large search window, with weights that depend on the similarity of the patches around two pixels.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 14,
+      "prerequisites": [
+        "image-denoising"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "bm3d",
+          "confidence": "medium",
+          "caution": "Argued in the BM3D paper, not measured there; it cites the authors' journal review, not the 2005 paper."
+        },
+        {
+          "type": "feeds_into",
+          "target": "classic-nl-flow",
+          "confidence": "medium",
+          "caution": "The flow method takes the non-local term; its weights use position, colour and occlusion, not patch distances."
+        }
+      ],
+      "tags": [
+        "classical"
+      ],
+      "domain": "image-formation",
+      "tasks": [
+        "image-denoising"
+      ],
+      "sources": {
+        "primary": "buades2005-non-local-means",
+        "references": [
+          "buades2011-nlm-ipol",
+          "dabov2007-bm3d"
+        ],
+        "notes": "Buades, Coll, Morel, CVPR 2005: definition and weights (Sec. 3), method\nnoise (Definition 1), consistency (Theorems 4 and 5), 21x21 window, 7x7\npatch, h = 10 sigma, Table 1. IPOL 2011 article by the same authors: mean\nsquared distance with offset 2 sigma^2, maximum as reference weight,\npatchwise version, parameter table (Table 1). BM3D comparison: Sec. VII\nand Table I of Dabov et al. 2007.\n"
+      },
+      "date": "2027-01-02",
+      "year": 2005
     }
   },
   {
@@ -3092,6 +3318,55 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
     }
   },
   {
+    "slug": "perona-malik-diffusion",
+    "frontmatter": {
+      "title": "Perona–Malik Diffusion",
+      "summary": "Smooths a grey image by iterated diffusion whose conductance falls with the local gradient, so that noise and texture are averaged inside regions while strong boundaries stay sharp.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 10,
+      "prerequisites": [
+        "image-denoising",
+        "scale-space",
+        "image-gradient"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "kaze",
+          "confidence": "high",
+          "caution": "KAZE takes the equation and both conductances, evaluates them on a smoothed gradient and integrates with an implicit splitting scheme."
+        },
+        {
+          "type": "compared_with",
+          "target": "bilateral-filter",
+          "confidence": "medium",
+          "caution": "The 1998 paper contrasts one pass with iterative diffusion in text only, without an experiment."
+        }
+      ],
+      "tags": [
+        "classical",
+        "multi-scale"
+      ],
+      "domain": "image-formation",
+      "tasks": [
+        "image-denoising"
+      ],
+      "sources": {
+        "primary": "perona1990-anisotropic-diffusion",
+        "references": [
+          "canny1986-edge",
+          "alcantarilla2012-kaze",
+          "tomasi1998-bilateral-filter"
+        ],
+        "notes": "dI/dt = div(c grad I), c = g(|grad I|) (Eqs. 3-4). Conductances\nexp(-(s/K)^2) and 1/(1+(s/K)^2) (Section V). Four-neighbour explicit\nscheme with 0 <= lambda <= 1/4 (Eqs. 7, 8, 10), adiabatic border,\ndiscrete maximum principle (Eq. 11). K by hand or the 90 % point of the\ngradient histogram. Flux peaks, isolated-pixel behaviour and the step\nbound checks are derived or tested for this page.\n"
+      },
+      "date": "2027-01-02",
+      "year": 1990
+    }
+  },
+  {
     "slug": "photometric-visual-servoing",
     "frontmatter": {
       "title": "Photometric Visual Servoing",
@@ -3379,6 +3654,48 @@ export const algorithmPages: AlgorithmIndexEntry[] = [
       },
       "date": "2026-04-17",
       "year": 2014
+    }
+  },
+  {
+    "slug": "rof-total-variation-denoising",
+    "frontmatter": {
+      "title": "ROF Total-Variation Denoising",
+      "summary": "Removes additive noise of known standard deviation by finding an image of small total variation whose mean squared difference from the input equals the noise variance.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "image-denoising",
+        "image-gradient"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "tv-l1-optical-flow",
+          "confidence": "high",
+          "caution": "TV-L1 uses the form with a fixed weight and solves it with Chambolle's dual iteration, not the constrained time marching."
+        }
+      ],
+      "tags": [
+        "classical",
+        "variational",
+        "optimization"
+      ],
+      "domain": "image-formation",
+      "tasks": [
+        "image-denoising"
+      ],
+      "sources": {
+        "primary": "rudin1992-total-variation",
+        "references": [
+          "zach2007-tvl1",
+          "sun2010-secrets"
+        ],
+        "notes": "Minimise TV(u) subject to mean(u) = mean(u0) and mean((u-u0)^2) = sigma^2,\nevolved as u_t = div(grad u / |grad u|) - lambda (u - u0) with Neumann\nborder. lambda from the steady-state identity, computed here from the\nupdate's own divergence. Paper scheme uses minmod in the cross direction\n(Eqs. 2.8a, 2.9). The epsilon regularisation, step size, implicit data\nterm and replicated border are implementation conventions.\n"
+      },
+      "date": "2027-01-02",
+      "year": 1992
     }
   },
   {
@@ -6021,6 +6338,62 @@ export const modelPages: ModelIndexEntry[] = [
       ],
       "date": "2026-08-23",
       "year": 2025
+    }
+  },
+  {
+    "slug": "dncnn",
+    "frontmatter": {
+      "title": "DnCNN",
+      "summary": "Plain convolutional network that takes a noisy image, predicts the noise and subtracts it, trained on synthetic additive Gaussian noise at one level or over a range of levels.",
+      "author": "Vitaly Vorobyev",
+      "draft": false,
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 8,
+      "prerequisites": [
+        "image-denoising",
+        "convolutional-neural-network",
+        "normalization"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "bm3d",
+          "confidence": "medium",
+          "caution": "About 0.6 dB higher PSNR than BM3D on BSD68 with synthetic Gaussian noise; BM3D stays ahead on the repetitive texture of Barbara."
+        }
+      ],
+      "tags": [
+        "deep-learning",
+        "dense-prediction"
+      ],
+      "domain": "image-formation",
+      "tasks": [
+        "image-denoising"
+      ],
+      "arch_family": "cnn",
+      "params": "0.55M convolution weights (17 layers, grey)",
+      "sources": {
+        "primary": "zhang2017-dncnn",
+        "references": [
+          "simonyan2014-vgg",
+          "he2016-resnet",
+          "ioffe2015-batchnorm",
+          "dabov2007-bm3d"
+        ],
+        "notes": "§III-A receptive field (2D+1) and depths 17 and 20. §III-B layer table,\nzero padding, loss (1). §III-C and Fig. 2 ablation. §III-D link to\none-stage TNRD. §IV-A training settings and data. Table II (BSD68),\nTable III (12 images), Table IV (run time), Table V (three tasks).\nParameter counts are counted from the layer table, not reported.\n"
+      },
+      "implementations": [
+        {
+          "role": "official",
+          "repo": "https://github.com/cszn/KAIR",
+          "commit": "fc1732f4a4514e42ce15e5b3a1e18c828af47a1e",
+          "framework": "pytorch",
+          "license": "MIT"
+        }
+      ],
+      "date": "2027-01-02",
+      "year": 2017
     }
   },
   {
@@ -8863,6 +9236,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "gc-net",
           "confidence": "medium",
           "caution": "Eight residual blocks form most of the 2D feature tower; the cost volume and 3D network are GC-Net's own."
+        },
+        {
+          "type": "feeds_into",
+          "target": "dncnn",
+          "confidence": "medium",
+          "caution": "DnCNN uses one residual connection over the whole network, not residual blocks."
         }
       ],
       "tags": [
@@ -9915,6 +10294,12 @@ export const modelPages: ModelIndexEntry[] = [
           "target": "resnet",
           "confidence": "medium",
           "caution": "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
+        },
+        {
+          "type": "feeds_into",
+          "target": "dncnn",
+          "confidence": "medium",
+          "caution": "DnCNN keeps VGG's stacks of 3x3 convolutions and removes the pooling layers."
         }
       ],
       "tags": [
@@ -10828,13 +11213,49 @@ export const conceptPages: ConceptIndexEntry[] = [
     }
   },
   {
+    "slug": "image-denoising",
+    "frontmatter": {
+      "title": "Image Denoising",
+      "summary": "Removing additive noise from an image: Gaussian smoothing and seven edge-preserving, variational, patch-based and learned methods in one decision table, the error measures, which published numbers can be compared, and what smoothing does to edge positions.",
+      "author": "Vitaly Vorobyev",
+      "difficulty": "intermediate",
+      "readingTimeMinutes": 25,
+      "prerequisites": [
+        "convolution",
+        "scale-space"
+      ],
+      "failureModes": [],
+      "tags": [
+        "survey"
+      ],
+      "domain": "image-formation",
+      "sources": {
+        "primary": "buades2005-non-local-means",
+        "references": [
+          "buades2011-nlm-ipol",
+          "perona1990-anisotropic-diffusion",
+          "rudin1992-total-variation",
+          "tomasi1998-bilateral-filter",
+          "dabov2007-bm3d",
+          "he2013-guided-filter",
+          "zhang2017-dncnn",
+          "koenderink1984-structure-of-images",
+          "marr1980-edge-detection"
+        ],
+        "notes": "Survey of single-image denoising. Method facts from the cited papers.\nMethod noise: Buades et al. 2005, Definition 1 and Theorems 1 to 3.\nMSE values: Buades et al. Table 1. PSNR tables: Zhang et al. Tables II\nand III; one value of Dabov et al. Table III in the text.\nThe extension of the averaging view to all methods, the noise gain of\nfixed weights and the edge-position statements are derived for this page.\n"
+      },
+      "date": "2027-01-02",
+      "year": 2005
+    }
+  },
+  {
     "slug": "image-gradient",
     "frontmatter": {
       "title": "Image Gradient",
       "summary": "The 2-vector of partial derivatives of image intensity with respect to spatial coordinates, measuring the rate and direction of brightness change at each pixel.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 11,
+      "readingTimeMinutes": 16,
       "prerequisites": [
         "convolution"
       ],
@@ -10848,7 +11269,9 @@ export const conceptPages: ConceptIndexEntry[] = [
           "canny1986-edge",
           "lowe2004-sift",
           "placht2014-rochade",
-          "dalal2005-hog"
+          "dalal2005-hog",
+          "farid2004-differentiation",
+          "alcantarilla2012-kaze"
         ]
       },
       "date": "2026-04-30"
@@ -10858,24 +11281,26 @@ export const conceptPages: ConceptIndexEntry[] = [
     "slug": "image-pyramid",
     "frontmatter": {
       "title": "Image Pyramid",
-      "summary": "A discrete multi-resolution representation — a sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor.",
+      "summary": "A sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor, with its invertible band-pass form, the Laplacian pyramid.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 6,
+      "readingTimeMinutes": 14,
       "prerequisites": [],
       "tags": [
         "multi-scale"
       ],
       "domain": "image-formation",
       "sources": {
-        "primary": "lowe2004-sift",
+        "primary": "burt1983-laplacian-pyramid",
         "references": [
+          "lowe2004-sift",
           "abeles2021-pyramidal",
           "bay2006-surf"
         ]
       },
       "date": "2026-05-16",
-      "year": 2004
+      "updated": "2027-01-02",
+      "year": 1983
     }
   },
   {
@@ -11384,7 +11809,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "A one-parameter family of images obtained by progressively blurring an input image with Gaussians of increasing standard deviation, providing a principled multi-scale representation for detecting and describing image features.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 10,
+      "readingTimeMinutes": 14,
       "prerequisites": [
         "convolution"
       ],
@@ -11395,11 +11820,15 @@ export const conceptPages: ConceptIndexEntry[] = [
       "sources": {
         "primary": "lindeberg1994-scale-space",
         "references": [
+          "witkin1983-scale-space",
+          "koenderink1984-structure-of-images",
+          "marr1980-edge-detection",
           "lowe2004-sift",
           "abeles2021-pyramidal"
         ]
       },
       "date": "2026-04-30",
+      "updated": "2027-01-02",
       "year": 1994
     }
   },
@@ -11499,7 +11928,7 @@ export const conceptPages: ConceptIndexEntry[] = [
       "summary": "A symmetric 2×2 matrix formed by summing the outer products of the image gradient over a local window, encoding the dominant orientation and anisotropy of local image structure.",
       "author": "Vitaly Vorobyev",
       "difficulty": "intermediate",
-      "readingTimeMinutes": 9,
+      "readingTimeMinutes": 12,
       "prerequisites": [
         "image-gradient"
       ],
@@ -11511,10 +11940,13 @@ export const conceptPages: ConceptIndexEntry[] = [
       "sources": {
         "references": [
           "harris1988-corner",
-          "shi-tomasi1994-features"
+          "shi-tomasi1994-features",
+          "bigun1987-linear-symmetry",
+          "forstner1987-fast-operator"
         ]
       },
-      "date": "2026-04-30"
+      "date": "2026-04-30",
+      "updated": "2027-01-02"
     }
   },
   {
@@ -13466,6 +13898,90 @@ export const narrativePages: NarrativeIndexEntry[] = [
         1
       ],
       "q-ba-core": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "slug": "smoothing-without-losing-the-edge",
+    "title": "Smoothing Without Losing the Edge",
+    "summary": "Noise and edges live in the same pixels. Blur lowers the first and flattens or moves the second, and each later idea changes which pixels may be averaged.",
+    "tagline": "Which pixels may be averaged, from a Gaussian kernel to a trained network.",
+    "date": "2027-01-02",
+    "stats": {
+      "nodes": 12,
+      "steps": 8,
+      "debt": 0
+    },
+    "areas": [
+      {
+        "id": "blur",
+        "label": "Linear blur"
+      },
+      {
+        "id": "flow",
+        "label": "Diffusion and energies"
+      },
+      {
+        "id": "weights",
+        "label": "Weights and patches"
+      },
+      {
+        "id": "learned",
+        "label": "Learned"
+      }
+    ],
+    "domains": [
+      "image-formation",
+      "features"
+    ],
+    "preview": {
+      "kaze": [
+        0.5641025641025641,
+        0
+      ],
+      "guided-filter": [
+        0.717948717948718,
+        0
+      ],
+      "scale-space": [
+        0.3076923076923077,
+        0.2
+      ],
+      "bilateral-filter": [
+        0.38461538461538464,
+        0.2
+      ],
+      "non-local-means": [
+        0.5128205128205128,
+        0.2
+      ],
+      "perona-malik-diffusion": [
+        0.15384615384615385,
+        0.4
+      ],
+      "rof-total-variation-denoising": [
+        0.20512820512820512,
+        0.6
+      ],
+      "bm3d": [
+        0.5384615384615384,
+        0.6
+      ],
+      "canny-edge-detector": [
+        0.02564102564102564,
+        0.8
+      ],
+      "dncnn": [
+        0.9487179487179487,
+        0.8
+      ],
+      "marr-hildreth-edge-detector": [
+        0,
+        1
+      ],
+      "q-edge-displacement": [
         1,
         1
       ]
